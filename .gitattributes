@@ -1,0 +1,4 @@
+* text=auto eol=lf
+cpp/generated/** linguist-generated
+cpp/** linguist-language=C++
+third_party/** linguist-vendored
