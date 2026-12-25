@@ -203,645 +203,661 @@ double robustScale(const js::Array<double>& residuals, const js::Array<double>& 
   return ::rs::models::rlm::proposalScale(residuals, weights, method, k2, p);  // rlm.ts:434
 }
 
-// rlm.ts:437
-js::Array<double> weightedLeastSquares(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights) {
-  js::Array<js::Array<double>> rows = js::Array<js::Array<double>>{};  // rlm.ts:438
-  js::Array<double> response = js::Array<double>{};  // rlm.ts:439
+// rlm.ts:438
+js::Array<double> weightedLeastSquares(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, js::Opt<std::function<void(js::Array<double>)>> alias) {
+  js::Array<js::Array<double>> rows = js::Array<js::Array<double>>{};  // rlm.ts:439
+  js::Array<double> response = js::Array<double>{};  // rlm.ts:440
   for (double i = 0.0; (i < js::length(x)); i++) {
-    double w = js::get(weights, js::ii(i));  // rlm.ts:441
+    double w = js::get(weights, js::ii(i));  // rlm.ts:442
     if (!((w > 0.0))) {
       continue;
-    }  // rlm.ts:442
-    double sw = js::Math::sqrt(w);  // rlm.ts:443
-    rows.push(js::cast<js::Array<double>>(js::get(x, js::ii(i)).map([&](double v) -> double { return (v * sw); })));  // rlm.ts:444
-    response.push((js::get(y, js::ii(i)) * sw));  // rlm.ts:445
-  }  // rlm.ts:440
-  if ((js::length(rows) < (js::nullish<double>([&]() -> js::Opt<double> { auto __o17 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o17)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o17))); }(), [&]() { return 0.0; })))) {
-    throw js::Error(js::String("'x' is singular: singular fits are not implemented in 'rlm'"));  // rlm.ts:447
-  }  // rlm.ts:447
-  auto pow2 = [&](double m) -> double { return ((((m > 0.0) && js::Number::isFinite(m)) ? js::pow(2.0, js::Math::min(1023.0, js::Math::round(js::Math::log2(m)))) : 1.0)); };  // rlm.ts:453
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o18 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o18)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o18))); }(), [&]() { return 0.0; });  // rlm.ts:454
-  js::Array<double> scales = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return js::fn_of(pow2, "pow2")(js::cast<double>(rows.reduce([&](double m, js::Array<double> row) -> double { return js::Math::max(m, js::Math::abs(js::get(row, js::ii(j)))); }, 0.0))); });  // rlm.ts:455
-  double ys = js::fn_of(pow2, "pow2")(js::cast<double>(response.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)));  // rlm.ts:456
-  js::Obj<::rs::linalg::qr::QR> decomposition = ::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(rows.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v / js::get(scales, js::ii(j))); })); }))), js::cast<js::Opt<js::Obj<::rs::linalg::qr::QROptions>>>([&]() { auto __o19 = js::make<::rs::linalg::qr::QROptions>(); __o19->tol = js::cast<js::Opt<double>>(1e-12); return __o19; }()));  // rlm.ts:457
+    }  // rlm.ts:443
+    double sw = js::Math::sqrt(w);  // rlm.ts:444
+    rows.push(js::cast<js::Array<double>>(js::get(x, js::ii(i)).map([&](double v) -> double { return (v * sw); })));  // rlm.ts:445
+    response.push((js::get(y, js::ii(i)) * sw));  // rlm.ts:446
+  }  // rlm.ts:441
+  if (((js::length(rows) == 0.0) || ((js::is_undefined(alias) && (js::length(rows) < (js::nullish<double>([&]() -> js::Opt<double> { auto __o17 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o17)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o17))); }(), [&]() { return 0.0; }))))))) {
+    throw js::Error(js::String("'x' is singular: singular fits are not implemented in 'rlm'"));  // rlm.ts:448
+  }  // rlm.ts:448
+  auto pow2 = [&](double m) -> double { return ((((m > 0.0) && js::Number::isFinite(m)) ? js::pow(2.0, js::Math::min(1023.0, js::Math::round(js::Math::log2(m)))) : 1.0)); };  // rlm.ts:454
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o18 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o18)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o18))); }(), [&]() { return 0.0; });  // rlm.ts:455
+  js::Array<double> scales = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return js::fn_of(pow2, "pow2")(js::cast<double>(rows.reduce([&](double m, js::Array<double> row) -> double { return js::Math::max(m, js::Math::abs(js::get(row, js::ii(j)))); }, 0.0))); });  // rlm.ts:456
+  double ys = js::fn_of(pow2, "pow2")(js::cast<double>(response.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)));  // rlm.ts:457
+  js::Obj<::rs::linalg::qr::QR> decomposition = ::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(rows.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v / js::get(scales, js::ii(j))); })); }))), js::cast<js::Opt<js::Obj<::rs::linalg::qr::QROptions>>>([&]() { auto __o19 = js::make<::rs::linalg::qr::QROptions>(); __o19->tol = js::cast<js::Opt<double>>(1e-12); return __o19; }()));  // rlm.ts:458
   if ((js::deref(decomposition, "rank")->rank != p)) {
-    throw js::Error(js::String("'x' is singular: singular fits are not implemented in 'rlm'"));  // rlm.ts:458
-  }  // rlm.ts:458
-  return js::cast<js::Array<double>>((js::cast<js::Array<double>>(::rs::linalg::qr::qrCoef(decomposition, js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(js::cast<js::Array<double>>(response.map([&](double v) -> double { return (v / ys); })))))).map([&](double b, double j) -> double { return (((b * ys)) / js::get(scales, js::ii(j))); }));  // rlm.ts:459
+    if (js::is_undefined(alias)) {
+      throw js::Error(js::String("'x' is singular: singular fits are not implemented in 'rlm'"));  // rlm.ts:460
+    }  // rlm.ts:460
+    js::Array<double> kept = js::deref(decomposition, "pivot")->pivot.slice(0.0, js::cast<js::Opt<double>>(js::deref(decomposition, "rank")->rank));  // rlm.ts:461
+    js::fn_of(js::opt_ref(alias), "alias")(js::cast<js::Array<double>>(scales.flatMap([&](double _u, double j) -> js::Array<double> { return ((kept.includes(j) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{j})); })));  // rlm.ts:462
+  }  // rlm.ts:459
+  return js::cast<js::Array<double>>((js::cast<js::Array<double>>(::rs::linalg::qr::qrCoef(decomposition, js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(js::cast<js::Array<double>>(response.map([&](double v) -> double { return (v / ys); })))))).map([&](double b, double j) -> double { return (((b * ys)) / js::get(scales, js::ii(j))); }));  // rlm.ts:464
 }
 
-// rlm.ts:462
+// rlm.ts:467
 js::Array<js::Array<double>> crossProduct(const js::Array<js::Array<double>>& x, const js::Array<double>& weights) {
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o20 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o20)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o20))); }(), [&]() { return 0.0; });  // rlm.ts:463
-  js::Array<js::Array<double>> out = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // rlm.ts:464
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o20 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o20)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o20))); }(), [&]() { return 0.0; });  // rlm.ts:468
+  js::Array<js::Array<double>> out = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // rlm.ts:469
   for (double i = 0.0; (i < js::length(x)); i++) {
-    double w = js::get(weights, js::ii(i));  // rlm.ts:466
+    double w = js::get(weights, js::ii(i));  // rlm.ts:471
     if ((w == 0.0)) {
       continue;
-    }  // rlm.ts:467
+    }  // rlm.ts:472
     for (double j = 0.0; (j < p); j++) {
       for (double k = 0.0; (k <= j); k++) {
-        (js::ref(js::ref_row(out, js::ii(k)), js::ii(j)) = (js::get(js::get_row(out, js::ii(k)), js::ii(j)) + ((w * js::get(js::get_row(x, js::ii(i)), js::ii(k))) * js::get(js::get_row(x, js::ii(i)), js::ii(j)))));  // rlm.ts:469
-      }  // rlm.ts:468
-    }  // rlm.ts:468
-  }  // rlm.ts:465
+        (js::ref(js::ref_row(out, js::ii(k)), js::ii(j)) = (js::get(js::get_row(out, js::ii(k)), js::ii(j)) + ((w * js::get(js::get_row(x, js::ii(i)), js::ii(k))) * js::get(js::get_row(x, js::ii(i)), js::ii(j)))));  // rlm.ts:474
+      }  // rlm.ts:473
+    }  // rlm.ts:473
+  }  // rlm.ts:470
   for (double j = 0.0; (j < p); j++) {
     for (double k = 0.0; (k < j); k++) {
-      (js::ref(js::ref_row(out, js::ii(j)), js::ii(k)) = js::get(js::get_row(out, js::ii(k)), js::ii(j)));  // rlm.ts:472
-    }  // rlm.ts:472
-  }  // rlm.ts:472
-  return out;  // rlm.ts:473
+      (js::ref(js::ref_row(out, js::ii(j)), js::ii(k)) = js::get(js::get_row(out, js::ii(k)), js::ii(j)));  // rlm.ts:477
+    }  // rlm.ts:477
+  }  // rlm.ts:477
+  return out;  // rlm.ts:478
 }
 
-// rlm.ts:483
+// rlm.ts:488
 js::Obj<::rs::models::rlm::UnscaledCovariance> unscaledCovariance(const js::Array<js::Array<double>>& x, const js::Array<double>& weights) {
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o21 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o21)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o21))); }(), [&]() { return 0.0; });  // rlm.ts:484
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o21 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o21)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o21))); }(), [&]() { return 0.0; });  // rlm.ts:489
   js::Array<double> scales = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double {
-  double m = 0.0;  // rlm.ts:486
+  double m = 0.0;  // rlm.ts:491
   for (double i = 0.0; (i < js::length(x)); i++) {
     if ((js::get(weights, js::ii(i)) != 0.0)) {
-      (m = js::Math::max(m, js::Math::abs(js::get(js::get_row(x, js::ii(i)), js::ii(j)))));  // rlm.ts:487
-    }  // rlm.ts:487
-  }  // rlm.ts:487
-  return (((m > 0.0) && js::Number::isFinite(m)) ? js::pow(2.0, js::Math::min(1023.0, js::Math::round(js::Math::log2(m)))) : 1.0);  // rlm.ts:488
-});  // rlm.ts:485
-  js::Array<js::Array<double>> scaled = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v / js::get(scales, js::ii(j))); })); }));  // rlm.ts:490
-  js::Array<js::Array<double>> inverse = ::rs::linalg::chol::chol2inv(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(::rs::linalg::chol::chol(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(::rs::models::rlm::crossProduct(scaled, weights)))));  // rlm.ts:491
-  return [&]() { auto __o22 = js::make<::rs::models::rlm::UnscaledCovariance>(); __o22->covUnscaled = js::cast<js::Array<js::Array<double>>>(inverse.map([&](js::Array<double> row, double j) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double k) -> double { return ((v / js::get(scales, js::ii(j))) / js::get(scales, js::ii(k))); })); })); __o22->times = [=](double sd) mutable -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(inverse.map([&](js::Array<double> row, double j) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double k) -> double { return ((((((v * sd)) / js::get(scales, js::ii(j)))) * sd) / js::get(scales, js::ii(k))); })); })); }; return __o22; }();  // rlm.ts:492
+      (m = js::Math::max(m, js::Math::abs(js::get(js::get_row(x, js::ii(i)), js::ii(j)))));  // rlm.ts:492
+    }  // rlm.ts:492
+  }  // rlm.ts:492
+  return (((m > 0.0) && js::Number::isFinite(m)) ? js::pow(2.0, js::Math::min(1023.0, js::Math::round(js::Math::log2(m)))) : 1.0);  // rlm.ts:493
+});  // rlm.ts:490
+  js::Array<js::Array<double>> scaled = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v / js::get(scales, js::ii(j))); })); }));  // rlm.ts:495
+  js::Array<js::Array<double>> inverse = ::rs::linalg::chol::chol2inv(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(::rs::linalg::chol::chol(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(::rs::models::rlm::crossProduct(scaled, weights)))));  // rlm.ts:496
+  return [&]() { auto __o22 = js::make<::rs::models::rlm::UnscaledCovariance>(); __o22->covUnscaled = js::cast<js::Array<js::Array<double>>>(inverse.map([&](js::Array<double> row, double j) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double k) -> double { return ((v / js::get(scales, js::ii(j))) / js::get(scales, js::ii(k))); })); })); __o22->times = [=](double sd) mutable -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(inverse.map([&](js::Array<double> row, double j) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double k) -> double { return ((((((v * sd)) / js::get(scales, js::ii(j)))) * sd) / js::get(scales, js::ii(k))); })); })); }; return __o22; }();  // rlm.ts:497
 }
 
-// rlm.ts:498
+// rlm.ts:503
 js::Obj<::rs::_anon::covarianceScale_Result> covarianceScale(const js::Array<double>& residuals, double scale, const js::Array<js::Array<double>>& x, const js::Array<double>& weights, const js::Obj<::rs::models::rlm::RlmModel>& model, double p) {
-  auto __d23 = ::rs::models::rlm::effectiveResiduals(residuals, weights, js::arg_copy(js::deref(model, "wtMethod")->wtMethod));  // rlm.ts:499
+  auto __d23 = ::rs::models::rlm::effectiveResiduals(residuals, weights, js::arg_copy(js::deref(model, "wtMethod")->wtMethod));  // rlm.ts:504
   js::Array<double> u = js::deref(__d23, "u")->u;
   js::Array<double> q = js::deref(__d23, "q")->q;
   double n = js::deref(__d23, "n")->n;
-  js::Array<double> d = js::cast<js::Array<double>>(u.map([&](double v) -> double { return ::rs::models::rlm::psiDerivative(js::arg_copy(js::deref(model, "psi")->psi), (v / scale), js::arg_copy(model)); }));  // rlm.ts:500
-  double meanD = (js::cast<double>(q.reduce([&](double sum, double w, double i) -> double { return (sum + (w * js::get(d, js::ii(i)))); }, 0.0)) / n);  // rlm.ts:501
-  double varianceD = 0.0;  // rlm.ts:502
+  js::Array<double> d = js::cast<js::Array<double>>(u.map([&](double v) -> double { return ::rs::models::rlm::psiDerivative(js::arg_copy(js::deref(model, "psi")->psi), (v / scale), js::arg_copy(model)); }));  // rlm.ts:505
+  double meanD = (js::cast<double>(q.reduce([&](double sum, double w, double i) -> double { return (sum + (w * js::get(d, js::ii(i)))); }, 0.0)) / n);  // rlm.ts:506
+  double varianceD = 0.0;  // rlm.ts:507
   for (double i = 0.0; (i < js::length(d)); i++) {
-    (varianceD += (js::get(q, js::ii(i)) * js::pow(((js::get(d, js::ii(i)) - meanD)), 2.0)));  // rlm.ts:503
-  }  // rlm.ts:503
-  (varianceD /= (n - 1.0));  // rlm.ts:504
-  double kappa = (1.0 + ((((p / n)) * varianceD) / ((meanD * meanD))));  // rlm.ts:505
-  double score2 = 0.0;  // rlm.ts:506
+    (varianceD += (js::get(q, js::ii(i)) * js::pow(((js::get(d, js::ii(i)) - meanD)), 2.0)));  // rlm.ts:508
+  }  // rlm.ts:508
+  (varianceD /= (n - 1.0));  // rlm.ts:509
+  double kappa = (1.0 + ((((p / n)) * varianceD) / ((meanD * meanD))));  // rlm.ts:510
+  double score2 = 0.0;  // rlm.ts:511
   for (double i = 0.0; (i < js::length(u)); i++) {
-    (score2 += (js::get(q, js::ii(i)) * js::pow(::rs::models::rlm::psiScore(js::arg_copy(js::deref(model, "psi")->psi), (js::get(u, js::ii(i)) / scale), model), 2.0)));  // rlm.ts:507
-  }  // rlm.ts:507
-  double stddev = ((n > p) ? (((scale * kappa) * js::Math::sqrt((score2 / ((n - p))))) / meanD) : js::Number::NaN);  // rlm.ts:509
-  js::Array<double> designWeights = weights;  // rlm.ts:510
-  return [&]() { auto __o24 = js::make<::rs::_anon::covarianceScale_Result>(); __o24->stddev = stddev; __o24->cov = ::rs::models::rlm::unscaledCovariance(x, designWeights); return __o24; }();  // rlm.ts:511
+    (score2 += (js::get(q, js::ii(i)) * js::pow(::rs::models::rlm::psiScore(js::arg_copy(js::deref(model, "psi")->psi), (js::get(u, js::ii(i)) / scale), model), 2.0)));  // rlm.ts:512
+  }  // rlm.ts:512
+  double stddev = ((n > p) ? (((scale * kappa) * js::Math::sqrt((score2 / ((n - p))))) / meanD) : js::Number::NaN);  // rlm.ts:514
+  js::Array<double> designWeights = weights;  // rlm.ts:515
+  return [&]() { auto __o24 = js::make<::rs::_anon::covarianceScale_Result>(); __o24->stddev = stddev; __o24->cov = ::rs::models::rlm::unscaledCovariance(x, designWeights); return __o24; }();  // rlm.ts:516
 }
 
-double S_RHO_C = js::module_init<double>([]() -> double { return 1.548; }, "rlm.ts:515");  // rlm.ts:515
-double MAX_SUBSET_CANDIDATES = js::module_init<double>([]() -> double { return 10000.0; }, "rlm.ts:516");  // rlm.ts:516
-double MAX_CANDIDATE_ROW_EVALUATIONS = js::module_init<double>([]() -> double { return 5000000.0; }, "rlm.ts:517");  // rlm.ts:517
-// rlm.ts:527
+double S_RHO_C = js::module_init<double>([]() -> double { return 1.548; }, "rlm.ts:520");  // rlm.ts:520
+double MAX_SUBSET_CANDIDATES = js::module_init<double>([]() -> double { return 10000.0; }, "rlm.ts:521");  // rlm.ts:521
+double MAX_CANDIDATE_ROW_EVALUATIONS = js::module_init<double>([]() -> double { return 5000000.0; }, "rlm.ts:522");  // rlm.ts:522
+// rlm.ts:532
 js::BigInt binomial(double n, double k) {
   if (((k < 0.0) || (k > n))) {
-    return js::BigInt(0LL);  // rlm.ts:528
-  }  // rlm.ts:528
-  double m = js::Math::min(k, (n - k));  // rlm.ts:529
-  js::BigInt value = js::BigInt(1LL);  // rlm.ts:530
+    return js::BigInt(0LL);  // rlm.ts:533
+  }  // rlm.ts:533
+  double m = js::Math::min(k, (n - k));  // rlm.ts:534
+  js::BigInt value = js::BigInt(1LL);  // rlm.ts:535
   for (double i = 1.0; (i <= m); i++) {
-    (value = ((value * js::BigInt::from_number(((n - m) + i))) / js::BigInt::from_number(i)));  // rlm.ts:531
-  }  // rlm.ts:531
-  return value;  // rlm.ts:532
+    (value = ((value * js::BigInt::from_number(((n - m) + i))) / js::BigInt::from_number(i)));  // rlm.ts:536
+  }  // rlm.ts:536
+  return value;  // rlm.ts:537
 }
 
-// rlm.ts:535
+// rlm.ts:540
 js::Array<double> unrankSubset(double n, double p, js::BigInt initialRank) {
-  js::BigInt rank = initialRank;  // rlm.ts:536
-  js::Array<double> subset = js::Array<double>{};  // rlm.ts:537
-  double first = 0.0;  // rlm.ts:538
+  js::BigInt rank = initialRank;  // rlm.ts:541
+  js::Array<double> subset = js::Array<double>{};  // rlm.ts:542
+  double first = 0.0;  // rlm.ts:543
   for (double position = 0.0; (position < p); position++) {
-    double remaining = ((p - position) - 1.0);  // rlm.ts:540
-    bool selected = false;  // rlm.ts:541
+    double remaining = ((p - position) - 1.0);  // rlm.ts:545
+    bool selected = false;  // rlm.ts:546
     for (double candidate = first; (candidate <= ((n - remaining) - 1.0)); candidate++) {
-      js::BigInt count = ::rs::models::rlm::binomial(((n - candidate) - 1.0), remaining);  // rlm.ts:543
+      js::BigInt count = ::rs::models::rlm::binomial(((n - candidate) - 1.0), remaining);  // rlm.ts:548
       if ((rank < count)) {
-        subset.push(candidate);  // rlm.ts:545
-        (first = (candidate + 1.0));  // rlm.ts:546
-        (selected = true);  // rlm.ts:547
+        subset.push(candidate);  // rlm.ts:550
+        (first = (candidate + 1.0));  // rlm.ts:551
+        (selected = true);  // rlm.ts:552
         break;
-      }  // rlm.ts:544
-      (rank -= count);  // rlm.ts:550
-    }  // rlm.ts:542
+      }  // rlm.ts:549
+      (rank -= count);  // rlm.ts:555
+    }  // rlm.ts:547
     if (!selected) {
-      throw js::RangeError(js::String("invalid deterministic subset rank"));  // rlm.ts:552
-    }  // rlm.ts:552
-  }  // rlm.ts:539
-  return subset;  // rlm.ts:554
+      throw js::RangeError(js::String("invalid deterministic subset rank"));  // rlm.ts:557
+    }  // rlm.ts:557
+  }  // rlm.ts:544
+  return subset;  // rlm.ts:559
 }
 
-// rlm.ts:557
+// rlm.ts:562
 js::Obj<::rs::_anon::deterministicSubsets_Result> deterministicSubsets(double n, double p) {
-  js::BigInt total = ::rs::models::rlm::binomial(n, p);  // rlm.ts:558
-  double budget = js::Math::max(1.0, js::Math::min(::rs::models::rlm::MAX_SUBSET_CANDIDATES, js::Math::floor((::rs::models::rlm::MAX_CANDIDATE_ROW_EVALUATIONS / ((n * p))))));  // rlm.ts:559
-  double count = ((total < js::BigInt::from_number(budget)) ? js::to_number(total) : budget);  // rlm.ts:560
-  js::Array<js::Array<double>> subsets = js::Array<js::Array<double>>{};  // rlm.ts:561
+  js::BigInt total = ::rs::models::rlm::binomial(n, p);  // rlm.ts:563
+  double budget = js::Math::max(1.0, js::Math::min(::rs::models::rlm::MAX_SUBSET_CANDIDATES, js::Math::floor((::rs::models::rlm::MAX_CANDIDATE_ROW_EVALUATIONS / ((n * p))))));  // rlm.ts:564
+  double count = ((total < js::BigInt::from_number(budget)) ? js::to_number(total) : budget);  // rlm.ts:565
+  js::Array<js::Array<double>> subsets = js::Array<js::Array<double>>{};  // rlm.ts:566
   for (double i = 0.0; (i < count); i++) {
-    js::BigInt rank = ((count == 1.0) ? js::BigInt(0LL) : ((js::BigInt::from_number(i) * ((total - js::BigInt(1LL)))) / js::BigInt::from_number((count - 1.0))));  // rlm.ts:563
-    subsets.push(::rs::models::rlm::unrankSubset(n, p, rank));  // rlm.ts:564
-  }  // rlm.ts:562
-  return [&]() { auto __o25 = js::make<::rs::_anon::deterministicSubsets_Result>(); __o25->subsets = subsets; __o25->total = total; __o25->exhaustive = js::seq(js::BigInt::from_number(count), total); return __o25; }();  // rlm.ts:566
+    js::BigInt rank = ((count == 1.0) ? js::BigInt(0LL) : ((js::BigInt::from_number(i) * ((total - js::BigInt(1LL)))) / js::BigInt::from_number((count - 1.0))));  // rlm.ts:568
+    subsets.push(::rs::models::rlm::unrankSubset(n, p, rank));  // rlm.ts:569
+  }  // rlm.ts:567
+  return [&]() { auto __o25 = js::make<::rs::_anon::deterministicSubsets_Result>(); __o25->subsets = subsets; __o25->total = total; __o25->exhaustive = js::seq(js::BigInt::from_number(count), total); return __o25; }();  // rlm.ts:571
 }
 
-// rlm.ts:569
+// rlm.ts:574
 js::Array<double> residualVector(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& coefficients) {
-  return js::cast<js::Array<double>>(y.map([&](double value, double i) -> double { return (value - js::cast<double>(js::get(x, js::ii(i)).reduce([&](double sum, double v, double j) -> double { return (sum + (v * js::get(coefficients, js::ii(j)))); }, 0.0))); }));  // rlm.ts:570
+  return js::cast<js::Array<double>>(y.map([&](double value, double i) -> double { return (value - js::cast<double>(js::get(x, js::ii(i)).reduce([&](double sum, double v, double j) -> double { return (sum + (v * js::get(coefficients, js::ii(j)))); }, 0.0))); }));  // rlm.ts:575
 }
 
-// rlm.ts:573
+// rlm.ts:578
 js::Array<double> effectiveAbsoluteResiduals(const js::Array<double>& residuals, const js::Array<double>& weights, const js::String& wtMethod) {
-  return js::cast<js::Array<double>>(residuals.map([&](double value, double i) -> double { return js::Math::abs(((wtMethod == std::string_view("inv", 3)) ? (js::Math::sqrt(js::get(weights, js::ii(i))) * value) : value)); }));  // rlm.ts:574
+  return js::cast<js::Array<double>>(residuals.map([&](double value, double i) -> double { return js::Math::abs(((wtMethod == std::string_view("inv", 3)) ? (js::Math::sqrt(js::get(weights, js::ii(i))) * value) : value)); }));  // rlm.ts:579
 }
 
-// rlm.ts:577
+// rlm.ts:582
 js::Array<bool> majorityExactResiduals(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& coefficients) {
-  js::Array<double> fitted = js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double sum, double value, double j) -> double { return (sum + (value * js::get(coefficients, js::ii(j)))); }, 0.0)); }));  // rlm.ts:578
-  auto median = [&](js::Array<double> v) -> double { return js::get(v.sort([&](double a, double b) -> double { return (a - b); }), js::ii(js::Math::floor((js::length(v) / 2.0)))); };  // rlm.ts:581
-  double centre = js::fn_of(median, "median")(js::array_lit<double>{js::spread(y)}.a);  // rlm.ts:582
-  double spread = js::fn_of(median, "median")(js::cast<js::Array<double>>(y.map([&](double v) -> double { return js::Math::abs((v - centre)); })));  // rlm.ts:583
-  js::Array<double> others = js::cast<js::Array<double>>(y.filter([&](double v) -> bool { return (v != 0.0); }).map(std::function<double(double)>([](double v) { return js::Math::abs(v); })));  // rlm.ts:586
-  double typical = ((js::length(others) > 0.0) ? js::fn_of(median, "median")(others) : 0.0);  // rlm.ts:587
+  js::Array<double> fitted = js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double sum, double value, double j) -> double { return (sum + (value * js::get(coefficients, js::ii(j)))); }, 0.0)); }));  // rlm.ts:583
+  auto median = [&](js::Array<double> v) -> double { return js::get(v.sort([&](double a, double b) -> double { return (a - b); }), js::ii(js::Math::floor((js::length(v) / 2.0)))); };  // rlm.ts:586
+  double centre = js::fn_of(median, "median")(js::array_lit<double>{js::spread(y)}.a);  // rlm.ts:587
+  double spread = js::fn_of(median, "median")(js::cast<js::Array<double>>(y.map([&](double v) -> double { return js::Math::abs((v - centre)); })));  // rlm.ts:588
+  js::Array<double> others = js::cast<js::Array<double>>(y.filter([&](double v) -> bool { return (v != 0.0); }).map(std::function<double(double)>([](double v) { return js::Math::abs(v); })));  // rlm.ts:591
+  double typical = ((js::length(others) > 0.0) ? js::fn_of(median, "median")(others) : 0.0);  // rlm.ts:592
   return js::cast<js::Array<bool>>(y.map([&](double value, double i) -> bool {
-  double size = js::Math::max(((value == 0.0) ? typical : js::Math::abs(value)), js::Math::abs(js::get(fitted, js::ii(i))), js::Number::MIN_VALUE);  // rlm.ts:589
-  double tolerance = js::Math::min(((64.0 * js::Number::EPSILON) * size), js::Math::max(((4.0 * js::Number::EPSILON) * size), (1e-9 * spread)));  // rlm.ts:590
-  return (js::Math::abs((value - js::get(fitted, js::ii(i)))) <= tolerance);  // rlm.ts:591
-}));  // rlm.ts:588
+  double size = js::Math::max(((value == 0.0) ? typical : js::Math::abs(value)), js::Math::abs(js::get(fitted, js::ii(i))), js::Number::MIN_VALUE);  // rlm.ts:594
+  double tolerance = js::Math::min(((64.0 * js::Number::EPSILON) * size), js::Math::max(((4.0 * js::Number::EPSILON) * size), (1e-9 * spread)));  // rlm.ts:595
+  return (js::Math::abs((value - js::get(fitted, js::ii(i)))) <= tolerance);  // rlm.ts:596
+}));  // rlm.ts:593
 }
 
-// rlm.ts:595
+// rlm.ts:600
 double ltsObjective(const js::Array<double>& residuals, double h, const js::Array<double>& weights, const js::String& wtMethod) {
-  js::Array<double> squares = js::cast<js::Array<double>>(::rs::models::rlm::effectiveAbsoluteResiduals(residuals, weights, wtMethod).map([&](double value) -> double { return (value * value); }));  // rlm.ts:596
-  squares.sort([&](double a, double b) -> double { return (a - b); });  // rlm.ts:597
-  double total = 0.0;  // rlm.ts:598
+  js::Array<double> squares = js::cast<js::Array<double>>(::rs::models::rlm::effectiveAbsoluteResiduals(residuals, weights, wtMethod).map([&](double value) -> double { return (value * value); }));  // rlm.ts:601
+  squares.sort([&](double a, double b) -> double { return (a - b); });  // rlm.ts:602
+  double total = 0.0;  // rlm.ts:603
   for (double i = 0.0; (i < h); i++) {
-    (total += js::get(squares, js::ii(i)));  // rlm.ts:599
-  }  // rlm.ts:599
-  return total;  // rlm.ts:600
+    (total += js::get(squares, js::ii(i)));  // rlm.ts:604
+  }  // rlm.ts:604
+  return total;  // rlm.ts:605
 }
 
-// rlm.ts:603
+// rlm.ts:608
 js::Obj<::rs::models::rlm::RobustStart> ltsStart(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& observationWeights, const js::String& wtMethod) {
   if (((wtMethod == std::string_view("case", 4)) && observationWeights.some([&](double value) -> bool { return (value != 1.0); }))) {
-    throw js::RangeError(js::String("deterministic LTS initialization does not support case weights"));  // rlm.ts:610
-  }  // rlm.ts:609
-  double n = js::length(y);  // rlm.ts:612
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o26 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o26)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o26))); }(), [&]() { return 0.0; });  // rlm.ts:612
-  double h = (js::Math::floor((n / 2.0)) + js::Math::floor((((p + 1.0)) / 2.0)));  // rlm.ts:613
-  if ((h < p)) {
-    throw js::RangeError(js::String("not enough observations for a high-breakdown LTS start"));  // rlm.ts:614
+    throw js::RangeError(js::String("deterministic LTS initialization does not support case weights"));  // rlm.ts:615
   }  // rlm.ts:614
-  js::Obj<::rs::_anon::deterministicSubsets_Result> search = ::rs::models::rlm::deterministicSubsets(n, p);  // rlm.ts:615
-  js::Array<js::Obj<::rs::_anon::ltsStart_candidatesItem>> candidates = js::Array<js::Obj<::rs::_anon::ltsStart_candidatesItem>>{};  // rlm.ts:616
+  double n = js::length(y);  // rlm.ts:617
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o26 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o26)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o26))); }(), [&]() { return 0.0; });  // rlm.ts:617
+  double h = (js::Math::floor((n / 2.0)) + js::Math::floor((((p + 1.0)) / 2.0)));  // rlm.ts:618
+  if ((h < p)) {
+    throw js::RangeError(js::String("not enough observations for a high-breakdown LTS start"));  // rlm.ts:619
+  }  // rlm.ts:619
+  js::Obj<::rs::_anon::deterministicSubsets_Result> search = ::rs::models::rlm::deterministicSubsets(n, p);  // rlm.ts:620
+  js::Array<js::Obj<::rs::_anon::ltsStart_candidatesItem>> candidates = js::Array<js::Obj<::rs::_anon::ltsStart_candidatesItem>>{};  // rlm.ts:621
   for (double rank = 0.0; (rank < js::length(js::deref(search, "subsets")->subsets)); rank++) {
-    js::Array<double> indices = js::get(js::deref(search, "subsets")->subsets, js::ii(rank));  // rlm.ts:618
+    js::Array<double> indices = js::get(js::deref(search, "subsets")->subsets, js::ii(rank));  // rlm.ts:623
     try {
-      js::Array<double> beta = [&]() -> js::Array<double> { auto __arg27 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(indices.map([&](double i) -> js::Array<double> { return js::get(x, i); }))); auto __arg28 = js::arg_copy(js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::get(y, i); }))); auto __arg29 = js::arg_copy(js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::get(observationWeights, i); }))); return ::rs::models::rlm::weightedLeastSquares(__arg27, __arg28, __arg29); }();  // rlm.ts:620
-      double objective = ::rs::models::rlm::ltsObjective(js::arg_copy(::rs::models::rlm::residualVector(x, y, beta)), h, observationWeights, wtMethod);  // rlm.ts:625
+      js::Array<double> beta = [&]() -> js::Array<double> { auto __arg27 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(indices.map([&](double i) -> js::Array<double> { return js::get(x, i); }))); auto __arg28 = js::arg_copy(js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::get(y, i); }))); auto __arg29 = js::arg_copy(js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::get(observationWeights, i); }))); return ::rs::models::rlm::weightedLeastSquares(__arg27, __arg28, __arg29); }();  // rlm.ts:625
+      double objective = ::rs::models::rlm::ltsObjective(js::arg_copy(::rs::models::rlm::residualVector(x, y, beta)), h, observationWeights, wtMethod);  // rlm.ts:630
       if (js::Number::isFinite(objective)) {
-        candidates.push([&]() { auto __o30 = js::make<::rs::_anon::ltsStart_candidatesItem>(); __o30->coefficients = beta; __o30->objective = objective; __o30->rank = rank; return __o30; }());  // rlm.ts:626
-      }  // rlm.ts:626
+        candidates.push([&]() { auto __o30 = js::make<::rs::_anon::ltsStart_candidatesItem>(); __o30->coefficients = beta; __o30->objective = objective; __o30->rank = rank; return __o30; }());  // rlm.ts:631
+      }  // rlm.ts:631
     }
     catch (...) {
 
     }
-  }  // rlm.ts:617
-  candidates.sort([&](js::Obj<::rs::_anon::ltsStart_candidatesItem> a, js::Obj<::rs::_anon::ltsStart_candidatesItem> b) -> double { return js::logical_or<double>((js::deref(a, "objective")->objective - js::deref(b, "objective")->objective), [&]() { return (js::deref(a, "rank")->rank - js::deref(b, "rank")->rank); }); });  // rlm.ts:631
-  js::Opt<js::Obj<::rs::_anon::ltsStart_best>> best = js::hole<js::Opt<js::Obj<::rs::_anon::ltsStart_best>>>();  // rlm.ts:632
+  }  // rlm.ts:622
+  candidates.sort([&](js::Obj<::rs::_anon::ltsStart_candidatesItem> a, js::Obj<::rs::_anon::ltsStart_candidatesItem> b) -> double { return js::logical_or<double>((js::deref(a, "objective")->objective - js::deref(b, "objective")->objective), [&]() { return (js::deref(a, "rank")->rank - js::deref(b, "rank")->rank); }); });  // rlm.ts:636
+  js::Opt<js::Obj<::rs::_anon::ltsStart_best>> best = js::hole<js::Opt<js::Obj<::rs::_anon::ltsStart_best>>>();  // rlm.ts:637
   for (js::Obj<::rs::_anon::ltsStart_candidatesItem> candidate : js::arg_copy(candidates.slice(0.0, js::cast<js::Opt<double>>(16.0)))) {
-    js::Array<double> beta = js::deref(candidate, "coefficients")->coefficients;  // rlm.ts:634
-    double objective = js::deref(candidate, "objective")->objective;  // rlm.ts:635
+    js::Array<double> beta = js::deref(candidate, "coefficients")->coefficients;  // rlm.ts:639
+    double objective = js::deref(candidate, "objective")->objective;  // rlm.ts:640
     for (double iteration = 0.0; (iteration < 50.0); iteration++) {
-      js::Array<double> residuals = ::rs::models::rlm::residualVector(x, y, beta);  // rlm.ts:637
-      js::Array<js::Obj<::rs::_anon::ltsStart_orderItem>> order = js::cast<js::Array<js::Obj<::rs::_anon::ltsStart_orderItem>>>(::rs::models::rlm::effectiveAbsoluteResiduals(residuals, observationWeights, wtMethod).map([&](double value, double index) -> js::Obj<::rs::_anon::ltsStart_orderItem> { return ([&]() { auto __o31 = js::make<::rs::_anon::ltsStart_orderItem>(); __o31->value = value; __o31->index = index; return __o31; }()); })).sort([&](js::Obj<::rs::_anon::ltsStart_orderItem> a, js::Obj<::rs::_anon::ltsStart_orderItem> b) -> double { return js::logical_or<double>((js::deref(a, "value")->value - js::deref(b, "value")->value), [&]() { return (js::deref(a, "index")->index - js::deref(b, "index")->index); }); });  // rlm.ts:638
-      js::Array<double> selected = js::cast<js::Array<double>>(order.slice(0.0, js::cast<js::Opt<double>>(h)).map([&](js::Obj<::rs::_anon::ltsStart_orderItem> entry) -> double { return js::deref(entry, "index")->index; })).sort([&](double a, double b) -> double { return (a - b); });  // rlm.ts:641
-      js::Array<double> next = js::hole<js::Array<double>>();  // rlm.ts:642
+      js::Array<double> residuals = ::rs::models::rlm::residualVector(x, y, beta);  // rlm.ts:642
+      js::Array<js::Obj<::rs::_anon::ltsStart_orderItem>> order = js::cast<js::Array<js::Obj<::rs::_anon::ltsStart_orderItem>>>(::rs::models::rlm::effectiveAbsoluteResiduals(residuals, observationWeights, wtMethod).map([&](double value, double index) -> js::Obj<::rs::_anon::ltsStart_orderItem> { return ([&]() { auto __o31 = js::make<::rs::_anon::ltsStart_orderItem>(); __o31->value = value; __o31->index = index; return __o31; }()); })).sort([&](js::Obj<::rs::_anon::ltsStart_orderItem> a, js::Obj<::rs::_anon::ltsStart_orderItem> b) -> double { return js::logical_or<double>((js::deref(a, "value")->value - js::deref(b, "value")->value), [&]() { return (js::deref(a, "index")->index - js::deref(b, "index")->index); }); });  // rlm.ts:643
+      js::Array<double> selected = js::cast<js::Array<double>>(order.slice(0.0, js::cast<js::Opt<double>>(h)).map([&](js::Obj<::rs::_anon::ltsStart_orderItem> entry) -> double { return js::deref(entry, "index")->index; })).sort([&](double a, double b) -> double { return (a - b); });  // rlm.ts:646
+      js::Array<double> next = js::hole<js::Array<double>>();  // rlm.ts:647
       try {
-        (next = [&]() -> js::Array<double> { auto __arg32 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(selected.map([&](double i) -> js::Array<double> { return js::get(x, i); }))); auto __arg33 = js::arg_copy(js::cast<js::Array<double>>(selected.map([&](double i) -> double { return js::get(y, i); }))); auto __arg34 = js::arg_copy(js::cast<js::Array<double>>(selected.map([&](double i) -> double { return js::get(observationWeights, i); }))); return ::rs::models::rlm::weightedLeastSquares(__arg32, __arg33, __arg34); }());  // rlm.ts:644
+        (next = [&]() -> js::Array<double> { auto __arg32 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(selected.map([&](double i) -> js::Array<double> { return js::get(x, i); }))); auto __arg33 = js::arg_copy(js::cast<js::Array<double>>(selected.map([&](double i) -> double { return js::get(y, i); }))); auto __arg34 = js::arg_copy(js::cast<js::Array<double>>(selected.map([&](double i) -> double { return js::get(observationWeights, i); }))); return ::rs::models::rlm::weightedLeastSquares(__arg32, __arg33, __arg34); }());  // rlm.ts:649
       }
       catch (...) {
         break;
       }
-      double nextObjective = ::rs::models::rlm::ltsObjective(js::arg_copy(::rs::models::rlm::residualVector(x, y, next)), h, observationWeights, wtMethod);  // rlm.ts:652
+      double nextObjective = ::rs::models::rlm::ltsObjective(js::arg_copy(::rs::models::rlm::residualVector(x, y, next)), h, observationWeights, wtMethod);  // rlm.ts:657
       if ((nextObjective > (objective + (1e-12 * js::Math::max(1.0, objective))))) {
         break;
-      }  // rlm.ts:653
-      bool same = next.every([&](double value, double j) -> bool { return (js::Math::abs((value - js::get(beta, js::ii(j)))) <= (1e-12 * js::Math::max(1.0, js::Math::abs(value)))); });  // rlm.ts:654
-      (beta = next);  // rlm.ts:655
-      (objective = nextObjective);  // rlm.ts:656
+      }  // rlm.ts:658
+      bool same = next.every([&](double value, double j) -> bool { return (js::Math::abs((value - js::get(beta, js::ii(j)))) <= (1e-12 * js::Math::max(1.0, js::Math::abs(value)))); });  // rlm.ts:659
+      (beta = next);  // rlm.ts:660
+      (objective = nextObjective);  // rlm.ts:661
       if (same) {
         break;
-      }  // rlm.ts:657
-    }  // rlm.ts:636
+      }  // rlm.ts:662
+    }  // rlm.ts:641
     if ((js::is_undefined(best) || (objective < js::deref(js::opt_ref(best), "objective")->objective))) {
-      (best = js::cast<js::Opt<js::Obj<::rs::_anon::ltsStart_best>>>([&]() { auto __o35 = js::make<::rs::_anon::ltsStart_best>(); __o35->coefficients = beta; __o35->objective = objective; return __o35; }()));  // rlm.ts:659
-    }  // rlm.ts:659
-  }  // rlm.ts:633
+      (best = js::cast<js::Opt<js::Obj<::rs::_anon::ltsStart_best>>>([&]() { auto __o35 = js::make<::rs::_anon::ltsStart_best>(); __o35->coefficients = beta; __o35->objective = objective; return __o35; }()));  // rlm.ts:664
+    }  // rlm.ts:664
+  }  // rlm.ts:638
   if (js::is_undefined(best)) {
-    throw js::Error(js::String("deterministic LTS search found no full-rank subset"));  // rlm.ts:661
-  }  // rlm.ts:661
-  return [&]() { auto __o36 = js::make<::rs::models::rlm::RobustStart>(); js::spread_fields(__o36, best); __o36->evaluated = js::length(js::deref(search, "subsets")->subsets); __o36->total = js::deref(search, "total")->total; if (js::deref(search, "exhaustive")->exhaustive) {  } else { __o36->warning = js::cast<js::Opt<js::String>>(js::concat(js::concat(js::concat(js::concat(js::String("deterministic LTS search examined "), js::length(js::deref(search, "subsets")->subsets)), js::String(" of ")), js::to_string(js::deref(search, "total")->total)), js::String(" elemental subsets; a high-breakdown start is not certified"))); } return __o36; }();  // rlm.ts:662
+    throw js::Error(js::String("deterministic LTS search found no full-rank subset"));  // rlm.ts:666
+  }  // rlm.ts:666
+  return [&]() { auto __o36 = js::make<::rs::models::rlm::RobustStart>(); js::spread_fields(__o36, best); __o36->evaluated = js::length(js::deref(search, "subsets")->subsets); __o36->total = js::deref(search, "total")->total; if (js::deref(search, "exhaustive")->exhaustive) {  } else { __o36->warning = js::cast<js::Opt<js::String>>(js::concat(js::concat(js::concat(js::concat(js::String("deterministic LTS search examined "), js::length(js::deref(search, "subsets")->subsets)), js::String(" of ")), js::to_string(js::deref(search, "total")->total)), js::String(" elemental subsets; a high-breakdown start is not certified"))); } return __o36; }();  // rlm.ts:667
 }
 
-// rlm.ts:672
+// rlm.ts:677
 double sRhoValue(double u) {
-  double t = (u / ::rs::models::rlm::S_RHO_C);  // rlm.ts:673
+  double t = (u / ::rs::models::rlm::S_RHO_C);  // rlm.ts:678
   if ((js::Math::abs(t) >= 1.0)) {
-    return 1.0;  // rlm.ts:674
-  }  // rlm.ts:674
-  double remainder = (1.0 - (t * t));  // rlm.ts:675
-  return (1.0 - ((remainder * remainder) * remainder));  // rlm.ts:676
+    return 1.0;  // rlm.ts:679
+  }  // rlm.ts:679
+  double remainder = (1.0 - (t * t));  // rlm.ts:680
+  return (1.0 - ((remainder * remainder) * remainder));  // rlm.ts:681
 }
 
-// rlm.ts:679
+// rlm.ts:684
 double sRhoScale(const js::Array<double>& residuals, const js::Array<double>& weights, const js::String& wtMethod, double p) {
-  js::Array<double> absolute = ::rs::models::rlm::effectiveAbsoluteResiduals(residuals, weights, wtMethod);  // rlm.ts:680
-  double n = js::length(absolute);  // rlm.ts:681
-  double denominator = (n - p);  // rlm.ts:682
+  js::Array<double> absolute = ::rs::models::rlm::effectiveAbsoluteResiduals(residuals, weights, wtMethod);  // rlm.ts:685
+  double n = js::length(absolute);  // rlm.ts:686
+  double denominator = (n - p);  // rlm.ts:687
   if (!((denominator > 0.0))) {
-    return js::NaN;  // rlm.ts:683
-  }  // rlm.ts:683
-  double maximumMean = (js::length(absolute.filter([&](double value) -> bool { return (value > 0.0); })) / denominator);  // rlm.ts:684
-  if ((maximumMean <= 0.5)) {
-    return 0.0;  // rlm.ts:685
-  }  // rlm.ts:685
-  auto equation = [&](double scale) -> double {
-  double sum = 0.0;  // rlm.ts:687
-  for (double value : js::arg_copy(absolute)) {
-    (sum += ::rs::models::rlm::sRhoValue((value / scale)));  // rlm.ts:688
+    return js::NaN;  // rlm.ts:688
   }  // rlm.ts:688
-  return ((sum / denominator) - 0.5);  // rlm.ts:689
-};  // rlm.ts:686
-  double lo = 0.0;  // rlm.ts:691
-  double hi = js::cast<double>(absolute.reduce([&](double m, double v) -> double { return js::Math::max(m, v); }, 0.0));  // rlm.ts:692
-  if ((hi == 0.0)) {
-    return 0.0;  // rlm.ts:693
+  double maximumMean = (js::length(absolute.filter([&](double value) -> bool { return (value > 0.0); })) / denominator);  // rlm.ts:689
+  if ((maximumMean <= 0.5)) {
+    return 0.0;  // rlm.ts:690
+  }  // rlm.ts:690
+  auto equation = [&](double scale) -> double {
+  double sum = 0.0;  // rlm.ts:692
+  for (double value : js::arg_copy(absolute)) {
+    (sum += ::rs::models::rlm::sRhoValue((value / scale)));  // rlm.ts:693
   }  // rlm.ts:693
+  return ((sum / denominator) - 0.5);  // rlm.ts:694
+};  // rlm.ts:691
+  double lo = 0.0;  // rlm.ts:696
+  double hi = js::cast<double>(absolute.reduce([&](double m, double v) -> double { return js::Math::max(m, v); }, 0.0));  // rlm.ts:697
+  if ((hi == 0.0)) {
+    return 0.0;  // rlm.ts:698
+  }  // rlm.ts:698
   while (((js::fn_of(equation, "equation")(hi) > 0.0) && (hi < (js::Number::MAX_VALUE / 4.0)))) {
-    (hi *= 2.0);  // rlm.ts:694
-  }  // rlm.ts:694
+    (hi *= 2.0);  // rlm.ts:699
+  }  // rlm.ts:699
   if (!js::Number::isFinite(hi)) {
-    return js::NaN;  // rlm.ts:695
-  }  // rlm.ts:695
+    return js::NaN;  // rlm.ts:700
+  }  // rlm.ts:700
   for (double iteration = 0.0; (iteration < 64.0); iteration++) {
-    double mid = (lo + (((hi - lo)) / 2.0));  // rlm.ts:697
+    double mid = (lo + (((hi - lo)) / 2.0));  // rlm.ts:702
     if ((js::fn_of(equation, "equation")(mid) > 0.0)) {
-      (lo = mid);  // rlm.ts:698
-    }  // rlm.ts:698
+      (lo = mid);  // rlm.ts:703
+    }  // rlm.ts:703
     else {
-      (hi = mid);  // rlm.ts:699
+      (hi = mid);  // rlm.ts:704
     }
-  }  // rlm.ts:696
-  return (((lo + hi)) / 2.0);  // rlm.ts:701
+  }  // rlm.ts:701
+  return (((lo + hi)) / 2.0);  // rlm.ts:706
 }
 
-// rlm.ts:704
+// rlm.ts:709
 js::Obj<::rs::models::rlm::RobustStart> sStart(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& observationWeights, const js::String& wtMethod) {
   if (((wtMethod == std::string_view("case", 4)) && observationWeights.some([&](double value) -> bool { return (value != 1.0); }))) {
-    throw js::RangeError(js::String("MM estimation does not support case weights"));  // rlm.ts:711
-  }  // rlm.ts:710
-  double n = js::length(y);  // rlm.ts:713
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o37 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o37)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o37))); }(), [&]() { return 0.0; });  // rlm.ts:713
+    throw js::RangeError(js::String("MM estimation does not support case weights"));  // rlm.ts:716
+  }  // rlm.ts:715
+  double n = js::length(y);  // rlm.ts:718
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o37 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o37)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o37))); }(), [&]() { return 0.0; });  // rlm.ts:718
   if ((n <= p)) {
-    throw js::RangeError(js::String("not enough observations for a high-breakdown S start"));  // rlm.ts:714
-  }  // rlm.ts:714
-  js::Obj<::rs::_anon::deterministicSubsets_Result> search = ::rs::models::rlm::deterministicSubsets(n, p);  // rlm.ts:715
-  js::Array<js::Obj<::rs::_anon::ltsStart_candidatesItem>> candidates = js::Array<js::Obj<::rs::_anon::ltsStart_candidatesItem>>{};  // rlm.ts:716
+    throw js::RangeError(js::String("not enough observations for a high-breakdown S start"));  // rlm.ts:719
+  }  // rlm.ts:719
+  js::Obj<::rs::_anon::deterministicSubsets_Result> search = ::rs::models::rlm::deterministicSubsets(n, p);  // rlm.ts:720
+  js::Array<js::Obj<::rs::_anon::ltsStart_candidatesItem>> candidates = js::Array<js::Obj<::rs::_anon::ltsStart_candidatesItem>>{};  // rlm.ts:721
   for (double rank = 0.0; (rank < js::length(js::deref(search, "subsets")->subsets)); rank++) {
-    js::Array<double> indices = js::get(js::deref(search, "subsets")->subsets, js::ii(rank));  // rlm.ts:718
+    js::Array<double> indices = js::get(js::deref(search, "subsets")->subsets, js::ii(rank));  // rlm.ts:723
     try {
-      js::Array<double> beta = [&]() -> js::Array<double> { auto __arg38 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(indices.map([&](double i) -> js::Array<double> { return js::get(x, i); }))); auto __arg39 = js::arg_copy(js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::get(y, i); }))); auto __arg40 = js::arg_copy(js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::get(observationWeights, i); }))); return ::rs::models::rlm::weightedLeastSquares(__arg38, __arg39, __arg40); }();  // rlm.ts:720
-      double scale = ::rs::models::rlm::sRhoScale(js::arg_copy(::rs::models::rlm::residualVector(x, y, beta)), observationWeights, wtMethod, p);  // rlm.ts:725
+      js::Array<double> beta = [&]() -> js::Array<double> { auto __arg38 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(indices.map([&](double i) -> js::Array<double> { return js::get(x, i); }))); auto __arg39 = js::arg_copy(js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::get(y, i); }))); auto __arg40 = js::arg_copy(js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::get(observationWeights, i); }))); return ::rs::models::rlm::weightedLeastSquares(__arg38, __arg39, __arg40); }();  // rlm.ts:725
+      double scale = ::rs::models::rlm::sRhoScale(js::arg_copy(::rs::models::rlm::residualVector(x, y, beta)), observationWeights, wtMethod, p);  // rlm.ts:730
       if (js::Number::isFinite(scale)) {
-        candidates.push([&]() { auto __o41 = js::make<::rs::_anon::ltsStart_candidatesItem>(); __o41->coefficients = beta; __o41->objective = scale; __o41->rank = rank; return __o41; }());  // rlm.ts:726
-      }  // rlm.ts:726
+        candidates.push([&]() { auto __o41 = js::make<::rs::_anon::ltsStart_candidatesItem>(); __o41->coefficients = beta; __o41->objective = scale; __o41->rank = rank; return __o41; }());  // rlm.ts:731
+      }  // rlm.ts:731
     }
     catch (...) {
 
     }
-  }  // rlm.ts:717
-  candidates.sort([&](js::Obj<::rs::_anon::ltsStart_candidatesItem> a, js::Obj<::rs::_anon::ltsStart_candidatesItem> b) -> double { return js::logical_or<double>((js::deref(a, "objective")->objective - js::deref(b, "objective")->objective), [&]() { return (js::deref(a, "rank")->rank - js::deref(b, "rank")->rank); }); });  // rlm.ts:731
-  js::Opt<js::Obj<::rs::_anon::ltsStart_best>> best = js::hole<js::Opt<js::Obj<::rs::_anon::ltsStart_best>>>();  // rlm.ts:732
+  }  // rlm.ts:722
+  candidates.sort([&](js::Obj<::rs::_anon::ltsStart_candidatesItem> a, js::Obj<::rs::_anon::ltsStart_candidatesItem> b) -> double { return js::logical_or<double>((js::deref(a, "objective")->objective - js::deref(b, "objective")->objective), [&]() { return (js::deref(a, "rank")->rank - js::deref(b, "rank")->rank); }); });  // rlm.ts:736
+  js::Opt<js::Obj<::rs::_anon::ltsStart_best>> best = js::hole<js::Opt<js::Obj<::rs::_anon::ltsStart_best>>>();  // rlm.ts:737
   for (js::Obj<::rs::_anon::ltsStart_candidatesItem> candidate : js::arg_copy(candidates.slice(0.0, js::cast<js::Opt<double>>(16.0)))) {
-    js::Array<double> beta = js::deref(candidate, "coefficients")->coefficients;  // rlm.ts:734
-    double scale = js::deref(candidate, "objective")->objective;  // rlm.ts:735
+    js::Array<double> beta = js::deref(candidate, "coefficients")->coefficients;  // rlm.ts:739
+    double scale = js::deref(candidate, "objective")->objective;  // rlm.ts:740
     for (double iteration = 0.0; (iteration < 50.0); iteration++) {
       if (!((scale > 0.0))) {
         break;
-      }  // rlm.ts:737
-      js::Array<double> residuals = ::rs::models::rlm::residualVector(x, y, beta);  // rlm.ts:738
-      js::Array<double> absolute = ::rs::models::rlm::effectiveAbsoluteResiduals(residuals, observationWeights, wtMethod);  // rlm.ts:739
+      }  // rlm.ts:742
+      js::Array<double> residuals = ::rs::models::rlm::residualVector(x, y, beta);  // rlm.ts:743
+      js::Array<double> absolute = ::rs::models::rlm::effectiveAbsoluteResiduals(residuals, observationWeights, wtMethod);  // rlm.ts:744
       js::Array<double> refinementWeights = js::cast<js::Array<double>>(absolute.map([&](double value, double i) -> double {
-  double ratio = (value / ((scale * ::rs::models::rlm::S_RHO_C)));  // rlm.ts:741
-  return ((ratio < 1.0) ? (js::pow(((1.0 - (ratio * ratio))), 2.0) * js::get(observationWeights, js::ii(i))) : 0.0);  // rlm.ts:742
-}));  // rlm.ts:740
+  double ratio = (value / ((scale * ::rs::models::rlm::S_RHO_C)));  // rlm.ts:746
+  return ((ratio < 1.0) ? (js::pow(((1.0 - (ratio * ratio))), 2.0) * js::get(observationWeights, js::ii(i))) : 0.0);  // rlm.ts:747
+}));  // rlm.ts:745
       if ((js::length(refinementWeights.filter([&](double value) -> bool { return (value > 0.0); })) < p)) {
         break;
-      }  // rlm.ts:744
-      js::Array<double> next = js::hole<js::Array<double>>();  // rlm.ts:745
+      }  // rlm.ts:749
+      js::Array<double> next = js::hole<js::Array<double>>();  // rlm.ts:750
       try {
-        (next = ::rs::models::rlm::weightedLeastSquares(x, y, refinementWeights));  // rlm.ts:747
+        (next = ::rs::models::rlm::weightedLeastSquares(x, y, refinementWeights));  // rlm.ts:752
       }
       catch (...) {
         break;
       }
-      double nextScale = ::rs::models::rlm::sRhoScale(js::arg_copy(::rs::models::rlm::residualVector(x, y, next)), observationWeights, wtMethod, p);  // rlm.ts:751
-      double scaleTolerance = (1e-12 * js::Math::max(js::Math::abs(scale), js::Math::abs(nextScale), js::Number::MIN_VALUE));  // rlm.ts:752
+      double nextScale = ::rs::models::rlm::sRhoScale(js::arg_copy(::rs::models::rlm::residualVector(x, y, next)), observationWeights, wtMethod, p);  // rlm.ts:756
+      double scaleTolerance = (1e-12 * js::Math::max(js::Math::abs(scale), js::Math::abs(nextScale), js::Number::MIN_VALUE));  // rlm.ts:757
       if ((!((nextScale >= 0.0)) || (nextScale > (scale + scaleTolerance)))) {
         break;
-      }  // rlm.ts:753
-      bool same = next.every([&](double value, double j) -> bool { return (js::Math::abs((value - js::get(beta, js::ii(j)))) <= (1e-12 * js::Math::max(js::Math::abs(value), js::Math::abs(js::get(beta, js::ii(j))), js::Number::MIN_VALUE))); });  // rlm.ts:754
-      (beta = next);  // rlm.ts:756
-      (scale = nextScale);  // rlm.ts:757
+      }  // rlm.ts:758
+      bool same = next.every([&](double value, double j) -> bool { return (js::Math::abs((value - js::get(beta, js::ii(j)))) <= (1e-12 * js::Math::max(js::Math::abs(value), js::Math::abs(js::get(beta, js::ii(j))), js::Number::MIN_VALUE))); });  // rlm.ts:759
+      (beta = next);  // rlm.ts:761
+      (scale = nextScale);  // rlm.ts:762
       if (same) {
         break;
-      }  // rlm.ts:758
-    }  // rlm.ts:736
+      }  // rlm.ts:763
+    }  // rlm.ts:741
     if ((js::is_undefined(best) || (scale < js::deref(js::opt_ref(best), "objective")->objective))) {
-      (best = js::cast<js::Opt<js::Obj<::rs::_anon::ltsStart_best>>>([&]() { auto __o42 = js::make<::rs::_anon::ltsStart_best>(); __o42->coefficients = beta; __o42->objective = scale; return __o42; }()));  // rlm.ts:760
-    }  // rlm.ts:760
-  }  // rlm.ts:733
+      (best = js::cast<js::Opt<js::Obj<::rs::_anon::ltsStart_best>>>([&]() { auto __o42 = js::make<::rs::_anon::ltsStart_best>(); __o42->coefficients = beta; __o42->objective = scale; return __o42; }()));  // rlm.ts:765
+    }  // rlm.ts:765
+  }  // rlm.ts:738
   if (js::is_undefined(best)) {
-    throw js::Error(js::String("deterministic S search found no full-rank subset"));  // rlm.ts:762
-  }  // rlm.ts:762
-  return [&]() { auto __o43 = js::make<::rs::models::rlm::RobustStart>(); js::spread_fields(__o43, best); __o43->evaluated = js::length(js::deref(search, "subsets")->subsets); __o43->total = js::deref(search, "total")->total; if (js::deref(search, "exhaustive")->exhaustive) {  } else { __o43->warning = js::cast<js::Opt<js::String>>(js::concat(js::concat(js::concat(js::concat(js::String("deterministic S search examined "), js::length(js::deref(search, "subsets")->subsets)), js::String(" of ")), js::to_string(js::deref(search, "total")->total)), js::String(" elemental subsets; a high-breakdown start is not certified"))); } return __o43; }();  // rlm.ts:763
+    throw js::Error(js::String("deterministic S search found no full-rank subset"));  // rlm.ts:767
+  }  // rlm.ts:767
+  return [&]() { auto __o43 = js::make<::rs::models::rlm::RobustStart>(); js::spread_fields(__o43, best); __o43->evaluated = js::length(js::deref(search, "subsets")->subsets); __o43->total = js::deref(search, "total")->total; if (js::deref(search, "exhaustive")->exhaustive) {  } else { __o43->warning = js::cast<js::Opt<js::String>>(js::concat(js::concat(js::concat(js::concat(js::String("deterministic S search examined "), js::length(js::deref(search, "subsets")->subsets)), js::String(" of ")), js::to_string(js::deref(search, "total")->total)), js::String(" elemental subsets; a high-breakdown start is not certified"))); } return __o43; }();  // rlm.ts:768
 }
 
-// rlm.ts:787
+// rlm.ts:792
 js::Obj<::rs::models::rlm::RlmResult> rlm(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Opt<js::Obj<::rs::models::rlm::RlmOptions>>& options__arg) {
   js::Obj<::rs::models::rlm::RlmOptions> options = js::defaulted<js::Obj<::rs::models::rlm::RlmOptions>>(options__arg, [&]() { return [&]() { auto __o45 = js::make<::rs::models::rlm::RlmOptions>();  return __o45; }(); });
-  if (!js::options_known(options, ::rs::models::rlm::RLM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rlm::RLM_KEYS), js::arg_copy(js::String("rlm"))); }  // rlm.ts:789
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::rlm::RlmOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("init"), js::String("weights")})));  // rlm.ts:790
-  return ::rs::models::naAction::withNaAction<js::Obj<::rs::models::rlm::RlmResult>>(js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::rlm::RlmResult>, std::function<js::Obj<::rs::models::rlm::RlmResult>()>>>([=]() mutable -> js::Obj<::rs::models::rlm::RlmResult> { return ::rs::models::rlm::rlmFit(js::arg_copy(formula), js::arg_copy(data), js::cast<js::Opt<js::Obj<::rs::models::rlm::RlmOptions>>>(::rs::models::naAction::withoutNaAction(js::arg_copy(js::cast<js::Value>(options))))); })), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::cast<js::Value>(data), js::arg_copy(js::String("rlm")), js::arg_copy(js::cast<js::Opt<std::variant<js::Array<double>, std::function<js::Opt<js::Array<double>>()>>>>(js::undefined)), js::cast<js::Opt<std::function<void(js::Obj<::rs::internal::dataUsage::Usage>)>>>([&](js::Obj<::rs::internal::dataUsage::Usage> u) -> js::Obj<::rs::internal::dataUsage::Usage> { return ::rs::models::naFail::formulaMissing(js::arg_copy(formula), js::arg_copy(js::cast<js::Value>(data)), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(u), js::arg_copy(js::cast<js::Value>(js::deref(options, "weights")->weights))); }));  // rlm.ts:791
+  if (!js::options_known(options, ::rs::models::rlm::RLM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rlm::RLM_KEYS), js::arg_copy(js::String("rlm"))); }  // rlm.ts:794
+  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::rlm::RlmOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("init"), js::String("weights")})));  // rlm.ts:795
+  return ::rs::models::naAction::withNaAction<js::Obj<::rs::models::rlm::RlmResult>>(js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::rlm::RlmResult>, std::function<js::Obj<::rs::models::rlm::RlmResult>()>>>([=]() mutable -> js::Obj<::rs::models::rlm::RlmResult> { return ::rs::models::rlm::rlmFit(js::arg_copy(formula), js::arg_copy(data), js::cast<js::Opt<js::Obj<::rs::models::rlm::RlmOptions>>>(::rs::models::naAction::withoutNaAction(js::arg_copy(js::cast<js::Value>(options))))); })), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::cast<js::Value>(data), js::arg_copy(js::String("rlm")), js::arg_copy(js::cast<js::Opt<std::variant<js::Array<double>, std::function<js::Opt<js::Array<double>>()>>>>(js::undefined)), js::cast<js::Opt<std::function<void(js::Obj<::rs::internal::dataUsage::Usage>)>>>([&](js::Obj<::rs::internal::dataUsage::Usage> u) -> js::Obj<::rs::internal::dataUsage::Usage> { return ::rs::models::naFail::formulaMissing(js::arg_copy(formula), js::arg_copy(js::cast<js::Value>(data)), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(u), js::arg_copy(js::cast<js::Value>(js::deref(options, "weights")->weights))); }));  // rlm.ts:796
 }
 
-// rlm.ts:794
+// rlm.ts:799
 js::Obj<::rs::models::rlm::RlmResult> rlmFit(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Opt<js::Obj<::rs::models::rlm::RlmOptions>>& options__arg) {
   js::Obj<::rs::models::rlm::RlmOptions> options = js::defaulted<js::Obj<::rs::models::rlm::RlmOptions>>(options__arg, [&]() { return [&]() { auto __o47 = js::make<::rs::models::rlm::RlmOptions>();  return __o47; }(); });
-  js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return js::String("M"); });  // rlm.ts:795
+  js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return js::String("M"); });  // rlm.ts:800
   if (((method != std::string_view("M", 1)) && (method != std::string_view("MM", 2)))) {
-    throw js::RangeError(js::String("method must be 'M' or 'MM'"));  // rlm.ts:796
-  }  // rlm.ts:796
-  js::String psi = js::nullish<js::String>(js::deref(options, "psi")->psi, [&]() { return (((method == std::string_view("MM", 2)) ? js::String("bisquare") : js::String("huber"))); });  // rlm.ts:797
-  if ((((psi != std::string_view("huber", 5)) && (psi != std::string_view("hampel", 6))) && (psi != std::string_view("bisquare", 8)))) {
-    throw js::RangeError(js::String("unknown psi function"));  // rlm.ts:798
-  }  // rlm.ts:798
-  if (((method == std::string_view("MM", 2)) && (psi == std::string_view("huber", 5)))) {
-    throw js::RangeError(js::String("MM estimation requires a redescending psi function"));  // rlm.ts:799
-  }  // rlm.ts:799
-  js::String scaleEst = js::nullish<js::String>(js::deref(options, "scaleEst")->scaleEst, [&]() { return js::String("MAD"); });  // rlm.ts:800
-  if ((((scaleEst != std::string_view("MAD", 3)) && (scaleEst != std::string_view("Huber", 5))) && (scaleEst != std::string_view("proposal 2", 10)))) {
-    throw js::RangeError(js::String("unknown scale estimator"));  // rlm.ts:801
+    throw js::RangeError(js::String("method must be 'M' or 'MM'"));  // rlm.ts:801
   }  // rlm.ts:801
-  js::String wtMethod = js::nullish<js::String>(js::deref(options, "wtMethod")->wtMethod, [&]() { return js::String("inv"); });  // rlm.ts:802
-  if (((wtMethod != std::string_view("inv", 3)) && (wtMethod != std::string_view("case", 4)))) {
-    throw js::RangeError(js::String("wtMethod must be 'inv' or 'case'"));  // rlm.ts:803
+  js::String psi = js::nullish<js::String>(js::deref(options, "psi")->psi, [&]() { return (((method == std::string_view("MM", 2)) ? js::String("bisquare") : js::String("huber"))); });  // rlm.ts:802
+  if ((((psi != std::string_view("huber", 5)) && (psi != std::string_view("hampel", 6))) && (psi != std::string_view("bisquare", 8)))) {
+    throw js::RangeError(js::String("unknown psi function"));  // rlm.ts:803
   }  // rlm.ts:803
-  if ((((method == std::string_view("MM", 2)) && (wtMethod == std::string_view("case", 4))) && !js::is_undefined(js::deref(options, "weights")->weights))) {
-    throw js::RangeError(js::String("MM estimation does not support case weights"));  // rlm.ts:805
+  if (((method == std::string_view("MM", 2)) && (psi == std::string_view("huber", 5)))) {
+    throw js::RangeError(js::String("MM estimation requires a redescending psi function"));  // rlm.ts:804
   }  // rlm.ts:804
+  js::String scaleEst = js::nullish<js::String>(js::deref(options, "scaleEst")->scaleEst, [&]() { return js::String("MAD"); });  // rlm.ts:805
+  if ((((scaleEst != std::string_view("MAD", 3)) && (scaleEst != std::string_view("Huber", 5))) && (scaleEst != std::string_view("proposal 2", 10)))) {
+    throw js::RangeError(js::String("unknown scale estimator"));  // rlm.ts:806
+  }  // rlm.ts:806
+  js::String wtMethod = js::nullish<js::String>(js::deref(options, "wtMethod")->wtMethod, [&]() { return js::String("inv"); });  // rlm.ts:807
+  if (((wtMethod != std::string_view("inv", 3)) && (wtMethod != std::string_view("case", 4)))) {
+    throw js::RangeError(js::String("wtMethod must be 'inv' or 'case'"));  // rlm.ts:808
+  }  // rlm.ts:808
+  if ((((method == std::string_view("MM", 2)) && (wtMethod == std::string_view("case", 4))) && !js::is_undefined(js::deref(options, "weights")->weights))) {
+    throw js::RangeError(js::String("MM estimation does not support case weights"));  // rlm.ts:810
+  }  // rlm.ts:809
   if (((method == std::string_view("MM", 2)) && !js::is_undefined(js::deref(options, "init")->init))) {
-    (options = [&]() { auto __o48 = js::make<::rs::models::rlm::RlmOptions>(); js::spread_fields(__o48, options); return __o48; }());  // rlm.ts:810
-    (js::deref(options, "init")->init = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array, js::String>>>(js::undefined), true);  // rlm.ts:811
-  }  // rlm.ts:807
-  double k = js::nullish<double>(js::deref(options, "k")->k, [&]() { return 1.345; });  // rlm.ts:813
-  double a = js::nullish<double>(js::deref(options, "a")->a, [&]() { return 2.0; });  // rlm.ts:813
-  double b = js::nullish<double>(js::deref(options, "b")->b, [&]() { return 4.0; });  // rlm.ts:813
-  bool mmSmallC = ((((method == std::string_view("MM", 2)) && (psi == std::string_view("bisquare", 8))) && !js::is_undefined(js::deref(options, "c")->c)) && (js::cast<double>(js::deref(options, "c")->c) < ::rs::models::rlm::S_RHO_C));  // rlm.ts:816
-  double c = (mmSmallC ? 4.685 : js::nullish<double>(js::deref(options, "c")->c, [&]() { return (((psi == std::string_view("bisquare", 8)) ? 4.685 : 8.0)); }));  // rlm.ts:817
-  double k2 = js::nullish<double>(js::deref(options, "k2")->k2, [&]() { return 1.345; });  // rlm.ts:817
-  double maxit = js::nullish<double>(js::deref(options, "maxit")->maxit, [&]() { return 1000.0; });  // rlm.ts:818
-  double acc = js::nullish<double>(js::deref(options, "acc")->acc, [&]() { return 1e-10; });  // rlm.ts:818
+    (options = [&]() { auto __o48 = js::make<::rs::models::rlm::RlmOptions>(); js::spread_fields(__o48, options); return __o48; }());  // rlm.ts:815
+    (js::deref(options, "init")->init = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array, js::String>>>(js::undefined), true);  // rlm.ts:816
+  }  // rlm.ts:812
+  double k = js::nullish<double>(js::deref(options, "k")->k, [&]() { return 1.345; });  // rlm.ts:818
+  double a = js::nullish<double>(js::deref(options, "a")->a, [&]() { return 2.0; });  // rlm.ts:818
+  double b = js::nullish<double>(js::deref(options, "b")->b, [&]() { return 4.0; });  // rlm.ts:818
+  bool mmSmallC = ((((method == std::string_view("MM", 2)) && (psi == std::string_view("bisquare", 8))) && !js::is_undefined(js::deref(options, "c")->c)) && (js::cast<double>(js::deref(options, "c")->c) < ::rs::models::rlm::S_RHO_C));  // rlm.ts:821
+  double c = (mmSmallC ? 4.685 : js::nullish<double>(js::deref(options, "c")->c, [&]() { return (((psi == std::string_view("bisquare", 8)) ? 4.685 : 8.0)); }));  // rlm.ts:822
+  double k2 = js::nullish<double>(js::deref(options, "k2")->k2, [&]() { return 1.345; });  // rlm.ts:822
+  double maxit = js::nullish<double>(js::deref(options, "maxit")->maxit, [&]() { return 1000.0; });  // rlm.ts:823
+  double acc = js::nullish<double>(js::deref(options, "acc")->acc, [&]() { return 1e-10; });  // rlm.ts:823
   if ((!(((k > 0.0) && (k2 > 0.0))) || !js::Array<double>{k, k2}.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })))) {
-    throw js::RangeError(js::String("k and k2 must be positive and finite"));  // rlm.ts:819
-  }  // rlm.ts:819
+    throw js::RangeError(js::String("k and k2 must be positive and finite"));  // rlm.ts:824
+  }  // rlm.ts:824
   if ((!((((a > 0.0) && (a < b)) && (b < c))) || !js::Array<double>{a, b, c}.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })))) {
     if ((psi == std::string_view("hampel", 6))) {
-      throw js::RangeError(js::String("Hampel psi requires 0 < a < b < c"));  // rlm.ts:821
-    }  // rlm.ts:821
-  }  // rlm.ts:820
-  if (((psi == std::string_view("bisquare", 8)) && ((!((c > 0.0)) || !js::Number::isFinite(c))))) {
-    throw js::RangeError(js::String("bisquare c must be positive and finite"));  // rlm.ts:823
-  }  // rlm.ts:823
-  if ((!js::Number::isInteger(maxit) || (maxit < 1.0))) {
-    throw js::RangeError(js::String("maxit must be a positive integer"));  // rlm.ts:824
-  }  // rlm.ts:824
-  if ((!((acc > 0.0)) || !js::Number::isFinite(acc))) {
-    throw js::RangeError(js::String("acc must be positive and finite"));  // rlm.ts:825
+      throw js::RangeError(js::String("Hampel psi requires 0 < a < b < c"));  // rlm.ts:826
+    }  // rlm.ts:826
   }  // rlm.ts:825
-  js::Obj<::rs::models::formula::ParsedFormula> parsed = ::rs::models::formula::parseFormula(formula);  // rlm.ts:827
-  if (js::is_undefined(js::deref(parsed, "response")->response)) {
-    throw js::TypeError(js::String("formula must have a response"));  // rlm.ts:828
+  if (((psi == std::string_view("bisquare", 8)) && ((!((c > 0.0)) || !js::Number::isFinite(c))))) {
+    throw js::RangeError(js::String("bisquare c must be positive and finite"));  // rlm.ts:828
   }  // rlm.ts:828
-  js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>> designOptions = js::cast<js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>>>([&]() { auto __o49 = js::make<::rs::models::modelMatrix::DesignOptions>();  return __o49; }());  // rlm.ts:829
-  if (!js::is_undefined(js::deref(options, "weights")->weights)) {
-    (js::deref(js::cast<js::Obj<::rs::models::modelMatrix::DesignOptions>>(designOptions), "weights")->weights = js::deref(options, "weights")->weights);  // rlm.ts:830
+  if ((!js::Number::isInteger(maxit) || (maxit < 1.0))) {
+    throw js::RangeError(js::String("maxit must be a positive integer"));  // rlm.ts:829
+  }  // rlm.ts:829
+  if ((!((acc > 0.0)) || !js::Number::isFinite(acc))) {
+    throw js::RangeError(js::String("acc must be positive and finite"));  // rlm.ts:830
   }  // rlm.ts:830
-  js::Obj<::rs::models::modelMatrix::Design> d = ::rs::models::modelMatrix::design(parsed, data, designOptions);  // rlm.ts:831
-  if (!js::is_undefined(js::deref(d, "offset")->offset)) {
-    throw js::RangeError(js::String("offset() terms are not supported by rlm"));  // rlm.ts:832
-  }  // rlm.ts:832
-  if (js::is_undefined(js::deref(d, "y")->y)) {
-    throw js::TypeError(js::String("response must be numeric"));  // rlm.ts:833
+  js::Obj<::rs::models::formula::ParsedFormula> parsed = ::rs::models::formula::parseFormula(formula);  // rlm.ts:832
+  if (js::is_undefined(js::deref(parsed, "response")->response)) {
+    throw js::TypeError(js::String("formula must have a response"));  // rlm.ts:833
   }  // rlm.ts:833
-  js::Array<js::Array<double>> allX = js::deref(d, "x")->x;  // rlm.ts:834
-  js::Array<double> allY = js::cast<js::Array<double>>(js::deref(d, "y")->y);  // rlm.ts:835
-  js::Array<double> allWeights = js::nullish<js::Array<double>>(js::deref(js::deref(d, "frame")->frame, "weights")->weights, [&]() { return js::Array<double>::of_length(js::length(allY)).fill(1.0); });  // rlm.ts:836
-  if (allWeights.some([&](double w) -> bool { return (!js::Number::isFinite(w) || (w < 0.0)); })) {
-    throw js::RangeError(js::String("weights must be finite and non-negative"));  // rlm.ts:837
+  js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>> designOptions = js::cast<js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>>>([&]() { auto __o49 = js::make<::rs::models::modelMatrix::DesignOptions>();  return __o49; }());  // rlm.ts:834
+  if (!js::is_undefined(js::deref(options, "weights")->weights)) {
+    (js::deref(js::cast<js::Obj<::rs::models::modelMatrix::DesignOptions>>(designOptions), "weights")->weights = js::deref(options, "weights")->weights);  // rlm.ts:835
+  }  // rlm.ts:835
+  js::Obj<::rs::models::modelMatrix::Design> d = ::rs::models::modelMatrix::design(parsed, data, designOptions);  // rlm.ts:836
+  if (!js::is_undefined(js::deref(d, "offset")->offset)) {
+    throw js::RangeError(js::String("offset() terms are not supported by rlm"));  // rlm.ts:837
   }  // rlm.ts:837
-  if ((!allX.every([&](js::Array<double> row) -> bool { return row.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })); }) || !allY.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })))) {
-    throw js::RangeError(js::String("NA/NaN/Inf in model matrix or response"));  // rlm.ts:838
+  if (js::is_undefined(js::deref(d, "y")->y)) {
+    throw js::TypeError(js::String("response must be numeric"));  // rlm.ts:838
   }  // rlm.ts:838
-  auto positive = [&](js::Value _u, double i) -> bool { return (js::get(allWeights, i) > 0.0); };  // rlm.ts:842
-  bool zeroRows = !allWeights.every(positive);  // rlm.ts:843
-  js::Array<js::Array<double>> x = (zeroRows ? allX.filter(positive) : allX);  // rlm.ts:844
-  js::Array<double> y = (zeroRows ? allY.filter(positive) : allY);  // rlm.ts:845
-  js::Array<double> observationWeights = (zeroRows ? allWeights.filter(positive) : allWeights);  // rlm.ts:846
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o50 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o50)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o50))); }(), [&]() { return 0.0; });  // rlm.ts:847
+  js::Array<js::Array<double>> allX = js::deref(d, "x")->x;  // rlm.ts:839
+  js::Array<double> allY = js::cast<js::Array<double>>(js::deref(d, "y")->y);  // rlm.ts:840
+  js::Array<double> allWeights = js::nullish<js::Array<double>>(js::deref(js::deref(d, "frame")->frame, "weights")->weights, [&]() { return js::Array<double>::of_length(js::length(allY)).fill(1.0); });  // rlm.ts:841
+  if (allWeights.some([&](double w) -> bool { return (!js::Number::isFinite(w) || (w < 0.0)); })) {
+    throw js::RangeError(js::String("weights must be finite and non-negative"));  // rlm.ts:842
+  }  // rlm.ts:842
+  if ((!allX.every([&](js::Array<double> row) -> bool { return row.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })); }) || !allY.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })))) {
+    throw js::RangeError(js::String("NA/NaN/Inf in model matrix or response"));  // rlm.ts:843
+  }  // rlm.ts:843
+  auto positive = [&](js::Value _u, double i) -> bool { return (js::get(allWeights, i) > 0.0); };  // rlm.ts:847
+  bool zeroRows = !allWeights.every(positive);  // rlm.ts:848
+  js::Array<js::Array<double>> x = (zeroRows ? allX.filter(positive) : allX);  // rlm.ts:849
+  js::Array<double> y = (zeroRows ? allY.filter(positive) : allY);  // rlm.ts:850
+  js::Array<double> observationWeights = (zeroRows ? allWeights.filter(positive) : allWeights);  // rlm.ts:851
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o50 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o50)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o50))); }(), [&]() { return 0.0; });  // rlm.ts:852
   if ((p == 0.0)) {
-    throw js::Error(js::String("model has no coefficients"));  // rlm.ts:848
-  }  // rlm.ts:848
-  js::Array<double> leastSquaresCoefficients = ::rs::models::rlm::weightedLeastSquares(x, y, observationWeights);  // rlm.ts:850
-  js::Array<js::String> nameWarnings = js::Array<js::String>{};  // rlm.ts:851
-  js::Array<js::String> columnNames = ::rs::models::coefficientNames::distinctNames(js::arg_copy(js::deref(d, "colNames")->colNames), nameWarnings);  // rlm.ts:852
-  js::Obj<::rs::models::rlm::RlmModel> model = [&]() { auto __o51 = js::make<::rs::models::rlm::RlmModel>(); __o51->formula = formula; __o51->x = allX; __o51->y = allY; __o51->columnNames = columnNames; __o51->observationWeights = allWeights; __o51->wtMethod = wtMethod; __o51->psi = psi; __o51->scaleEst = scaleEst; __o51->k = k; __o51->a = a; __o51->b = b; __o51->c = c; __o51->k2 = k2; __o51->rows = js::deref(js::deref(d, "frame")->frame, "rows")->rows; return __o51; }();  // rlm.ts:853
-  js::Array<js::String> searchWarnings = js::Array<js::String>{};  // rlm.ts:857
-  js::Array<double> coefficients = js::hole<js::Array<double>>();  // rlm.ts:858
-  js::Opt<double> fixedScale = js::hole<js::Opt<double>>();  // rlm.ts:859
-  js::Opt<js::Obj<::rs::_anon::RlmResult_initialization>> initialization = js::hole<js::Opt<js::Obj<::rs::_anon::RlmResult_initialization>>>();  // rlm.ts:860
+    throw js::Error(js::String("model has no coefficients"));  // rlm.ts:853
+  }  // rlm.ts:853
+  js::Array<double> leastSquaresCoefficients = ::rs::models::rlm::weightedLeastSquares(x, y, observationWeights);  // rlm.ts:855
+  js::Array<js::String> nameWarnings = js::Array<js::String>{};  // rlm.ts:856
+  js::Array<js::String> columnNames = ::rs::models::coefficientNames::distinctNames(js::arg_copy(js::deref(d, "colNames")->colNames), nameWarnings);  // rlm.ts:857
+  js::Obj<::rs::models::rlm::RlmModel> model = [&]() { auto __o51 = js::make<::rs::models::rlm::RlmModel>(); __o51->formula = formula; __o51->x = allX; __o51->y = allY; __o51->columnNames = columnNames; __o51->observationWeights = allWeights; __o51->wtMethod = wtMethod; __o51->psi = psi; __o51->scaleEst = scaleEst; __o51->k = k; __o51->a = a; __o51->b = b; __o51->c = c; __o51->k2 = k2; __o51->rows = js::deref(js::deref(d, "frame")->frame, "rows")->rows; return __o51; }();  // rlm.ts:858
+  js::Array<js::String> searchWarnings = js::Array<js::String>{};  // rlm.ts:862
+  js::Array<double> coefficients = js::hole<js::Array<double>>();  // rlm.ts:863
+  js::Opt<double> fixedScale = js::hole<js::Opt<double>>();  // rlm.ts:864
+  js::Opt<js::Obj<::rs::_anon::RlmResult_initialization>> initialization = js::hole<js::Opt<js::Obj<::rs::_anon::RlmResult_initialization>>>();  // rlm.ts:865
   if ((method == std::string_view("MM", 2))) {
-    js::Obj<::rs::models::rlm::RobustStart> start = ::rs::models::rlm::sStart(x, y, observationWeights, wtMethod);  // rlm.ts:862
-    (coefficients = js::deref(start, "coefficients")->coefficients);  // rlm.ts:863
-    (fixedScale = js::cast<js::Opt<double>>(js::deref(start, "objective")->objective));  // rlm.ts:864
-    (initialization = js::cast<js::Opt<js::Obj<::rs::_anon::RlmResult_initialization>>>([&]() { auto __o52 = js::make<::rs::_anon::RlmResult_initialization>(); __o52->method = js::String("S"); __o52->coefficients = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(js::deref(model, "columnNames")->columnNames.map([&](js::String name, double index) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{name, js::get(js::deref(start, "coefficients")->coefficients, js::ii(index))}; }))); __o52->objective = js::deref(start, "objective")->objective; __o52->candidatesEvaluated = js::deref(start, "evaluated")->evaluated; __o52->candidateCount = js::to_string(js::deref(start, "total")->total); __o52->exhaustive = js::is_undefined(js::deref(start, "warning")->warning); return __o52; }()));  // rlm.ts:865
+    js::Obj<::rs::models::rlm::RobustStart> start = ::rs::models::rlm::sStart(x, y, observationWeights, wtMethod);  // rlm.ts:867
+    (coefficients = js::deref(start, "coefficients")->coefficients);  // rlm.ts:868
+    (fixedScale = js::cast<js::Opt<double>>(js::deref(start, "objective")->objective));  // rlm.ts:869
+    (initialization = js::cast<js::Opt<js::Obj<::rs::_anon::RlmResult_initialization>>>([&]() { auto __o52 = js::make<::rs::_anon::RlmResult_initialization>(); __o52->method = js::String("S"); __o52->coefficients = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(js::deref(model, "columnNames")->columnNames.map([&](js::String name, double index) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{name, js::get(js::deref(start, "coefficients")->coefficients, js::ii(index))}; }))); __o52->objective = js::deref(start, "objective")->objective; __o52->candidatesEvaluated = js::deref(start, "evaluated")->evaluated; __o52->candidateCount = js::to_string(js::deref(start, "total")->total); __o52->exhaustive = js::is_undefined(js::deref(start, "warning")->warning); return __o52; }()));  // rlm.ts:870
     if (!js::is_undefined(js::deref(start, "warning")->warning)) {
-      searchWarnings.push(js::cast<js::String>(js::deref(start, "warning")->warning));  // rlm.ts:871
-    }  // rlm.ts:871
-  }  // rlm.ts:861
+      searchWarnings.push(js::cast<js::String>(js::deref(start, "warning")->warning));  // rlm.ts:876
+    }  // rlm.ts:876
+  }  // rlm.ts:866
   else {
     if (js::seq(js::deref(options, "init")->init, js::String("lts"))) {
-      js::Obj<::rs::models::rlm::RobustStart> start = ::rs::models::rlm::ltsStart(x, y, observationWeights, wtMethod);  // rlm.ts:873
-      (coefficients = js::deref(start, "coefficients")->coefficients);  // rlm.ts:874
-      (initialization = js::cast<js::Opt<js::Obj<::rs::_anon::RlmResult_initialization>>>([&]() { auto __o53 = js::make<::rs::_anon::RlmResult_initialization>(); __o53->method = js::String("LTS"); __o53->coefficients = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(js::deref(model, "columnNames")->columnNames.map([&](js::String name, double index) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{name, js::get(js::deref(start, "coefficients")->coefficients, js::ii(index))}; }))); __o53->objective = js::deref(start, "objective")->objective; __o53->candidatesEvaluated = js::deref(start, "evaluated")->evaluated; __o53->candidateCount = js::to_string(js::deref(start, "total")->total); __o53->exhaustive = js::is_undefined(js::deref(start, "warning")->warning); return __o53; }()));  // rlm.ts:875
+      js::Obj<::rs::models::rlm::RobustStart> start = ::rs::models::rlm::ltsStart(x, y, observationWeights, wtMethod);  // rlm.ts:878
+      (coefficients = js::deref(start, "coefficients")->coefficients);  // rlm.ts:879
+      (initialization = js::cast<js::Opt<js::Obj<::rs::_anon::RlmResult_initialization>>>([&]() { auto __o53 = js::make<::rs::_anon::RlmResult_initialization>(); __o53->method = js::String("LTS"); __o53->coefficients = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(js::deref(model, "columnNames")->columnNames.map([&](js::String name, double index) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{name, js::get(js::deref(start, "coefficients")->coefficients, js::ii(index))}; }))); __o53->objective = js::deref(start, "objective")->objective; __o53->candidatesEvaluated = js::deref(start, "evaluated")->evaluated; __o53->candidateCount = js::to_string(js::deref(start, "total")->total); __o53->exhaustive = js::is_undefined(js::deref(start, "warning")->warning); return __o53; }()));  // rlm.ts:880
       if (!js::is_undefined(js::deref(start, "warning")->warning)) {
-        searchWarnings.push(js::cast<js::String>(js::deref(start, "warning")->warning));  // rlm.ts:881
-      }  // rlm.ts:881
-    }  // rlm.ts:872
+        searchWarnings.push(js::cast<js::String>(js::deref(start, "warning")->warning));  // rlm.ts:886
+      }  // rlm.ts:886
+    }  // rlm.ts:877
     else {
       if ((js::is_undefined(js::deref(options, "init")->init) || js::seq(js::deref(options, "init")->init, js::String("ls")))) {
-        (coefficients = leastSquaresCoefficients);  // rlm.ts:883
-      }  // rlm.ts:882
+        (coefficients = leastSquaresCoefficients);  // rlm.ts:888
+      }  // rlm.ts:887
       else {
         if (js::is_string(js::deref(options, "init")->init)) {
-          throw js::RangeError(js::String("init must be 'ls', 'lts' or a numeric coefficient vector"));  // rlm.ts:885
-        }  // rlm.ts:884
+          throw js::RangeError(js::String("init must be 'ls', 'lts' or a numeric coefficient vector"));  // rlm.ts:890
+        }  // rlm.ts:889
         else {
-          (coefficients = js::Array_from<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(options, "init")->init)));  // rlm.ts:887
+          (coefficients = js::Array_from<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(options, "init")->init)));  // rlm.ts:892
           if (((js::length(coefficients) != p) || !coefficients.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })))) {
-            throw js::RangeError(js::concat(js::concat(js::String("init must have "), p), js::String(" finite coefficients")));  // rlm.ts:888
-          }  // rlm.ts:888
+            throw js::RangeError(js::concat(js::concat(js::String("init must have "), p), js::String(" finite coefficients")));  // rlm.ts:893
+          }  // rlm.ts:893
         }
       }
     }
   }
-  js::Array<double> convergence = js::Array<double>{};  // rlm.ts:891
-  js::Array<bool> initialInliers = ::rs::models::rlm::majorityExactResiduals(x, y, coefficients);  // rlm.ts:892
-  bool converged = (js::length(initialInliers.filter([&](bool inlier, double i) -> bool { return (inlier && (js::get(observationWeights, js::ii(i)) > 0.0)); })) > (js::length(y) / 2.0));  // rlm.ts:893
-  double scale = (converged ? 0.0 : (js::nullish<double>(fixedScale, [&]() { return js::NaN; })));  // rlm.ts:894
-  js::Array<double> robustWeights = js::Array<double>::of_length(js::length(y)).fill(1.0);  // rlm.ts:895
-  js::Array<double> workingWeights = observationWeights.slice();  // rlm.ts:896
-  double iterations = 0.0;  // rlm.ts:897
+  js::Array<double> convergence = js::Array<double>{};  // rlm.ts:896
+  js::Array<bool> initialInliers = ::rs::models::rlm::majorityExactResiduals(x, y, coefficients);  // rlm.ts:897
+  bool converged = (js::length(initialInliers.filter([&](bool inlier, double i) -> bool { return (inlier && (js::get(observationWeights, js::ii(i)) > 0.0)); })) > (js::length(y) / 2.0));  // rlm.ts:898
+  double scale = (converged ? 0.0 : (js::nullish<double>(fixedScale, [&]() { return js::NaN; })));  // rlm.ts:899
+  js::Array<double> robustWeights = js::Array<double>::of_length(js::length(y)).fill(1.0);  // rlm.ts:900
+  js::Array<double> workingWeights = observationWeights.slice();  // rlm.ts:901
+  double iterations = 0.0;  // rlm.ts:902
+  js::Array<double> undetermined = js::Array<double>{};  // rlm.ts:904
   js::Array<double> columnScales = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double {
-  double m = js::cast<double>(x.reduce([&](double acc, js::Array<double> row) -> double { return js::Math::max(acc, js::Math::abs(js::get(row, js::ii(j)))); }, 0.0));  // rlm.ts:899
-  return (((m > 0.0) && js::Number::isFinite(m)) ? js::pow(2.0, js::Math::min(1023.0, js::Math::round(js::Math::log2(m)))) : 1.0);  // rlm.ts:900
-});  // rlm.ts:898
+  double m = js::cast<double>(x.reduce([&](double acc, js::Array<double> row) -> double { return js::Math::max(acc, js::Math::abs(js::get(row, js::ii(j)))); }, 0.0));  // rlm.ts:906
+  return (((m > 0.0) && js::Number::isFinite(m)) ? js::pow(2.0, js::Math::min(1023.0, js::Math::round(js::Math::log2(m)))) : 1.0);  // rlm.ts:907
+});  // rlm.ts:905
   auto effectiveObsWeights = [&](js::Array<double> residuals, double s) -> js::Array<double> {
-  js::Array<double> u = js::cast<js::Array<double>>(residuals.map([&](double r, double i) -> double { return ((((wtMethod == std::string_view("inv", 3)) ? (js::Math::sqrt(js::get(observationWeights, js::ii(i))) * r) : r)) / s); }));  // rlm.ts:903
-  return js::cast<js::Array<double>>(u.map([&](double v, double i) -> double { return (::rs::models::rlm::psiWeight(psi, v, model) * js::get(observationWeights, js::ii(i))); }));  // rlm.ts:904
-};  // rlm.ts:902
+  js::Array<double> u = js::cast<js::Array<double>>(residuals.map([&](double r, double i) -> double { return ((((wtMethod == std::string_view("inv", 3)) ? (js::Math::sqrt(js::get(observationWeights, js::ii(i))) * r) : r)) / s); }));  // rlm.ts:910
+  return js::cast<js::Array<double>>(u.map([&](double v, double i) -> double { return (::rs::models::rlm::psiWeight(psi, v, model) * js::get(observationWeights, js::ii(i))); }));  // rlm.ts:911
+};  // rlm.ts:909
   for (double iteration = 1.0; (!converged && (iteration <= maxit)); iteration++) {
-    (iterations = iteration);  // rlm.ts:907
-    js::Array<double> residuals = ::rs::models::rlm::residualVector(x, y, coefficients);  // rlm.ts:908
-    (scale = js::nullish<double>(fixedScale, [&]() { return ::rs::models::rlm::robustScale(residuals, observationWeights, wtMethod, scaleEst, k2, p); }));  // rlm.ts:909
+    (iterations = iteration);  // rlm.ts:914
+    js::Array<double> residuals = ::rs::models::rlm::residualVector(x, y, coefficients);  // rlm.ts:915
+    (scale = js::nullish<double>(fixedScale, [&]() { return ::rs::models::rlm::robustScale(residuals, observationWeights, wtMethod, scaleEst, k2, p); }));  // rlm.ts:916
     if ((!((scale > 0.0)) || !js::Number::isFinite(scale))) {
-      bool exact = ((scale == 0.0) && residuals.every([&](double r, double i) -> bool { return ((js::get(observationWeights, js::ii(i)) == 0.0) || (r == 0.0)); }));  // rlm.ts:911
+      bool exact = ((scale == 0.0) && residuals.every([&](double r, double i) -> bool { return ((js::get(observationWeights, js::ii(i)) == 0.0) || (r == 0.0)); }));  // rlm.ts:918
       if (exact) {
-        (converged = true);  // rlm.ts:912
+        (converged = true);  // rlm.ts:919
         break;
-      }  // rlm.ts:912
-      throw js::Error(js::String("robust scale is not positive and finite"));  // rlm.ts:913
-    }  // rlm.ts:910
+      }  // rlm.ts:919
+      throw js::Error(js::String("robust scale is not positive and finite"));  // rlm.ts:920
+    }  // rlm.ts:917
     (robustWeights = js::cast<js::Array<double>>(residuals.map([&](double r, double i) -> double {
-  double u = ((((wtMethod == std::string_view("inv", 3)) ? (js::Math::sqrt(js::get(observationWeights, js::ii(i))) * r) : r)) / scale);  // rlm.ts:916
-  return ::rs::models::rlm::psiWeight(psi, u, model);  // rlm.ts:917
-})));  // rlm.ts:915
-    (workingWeights = js::fn_of(effectiveObsWeights, "effectiveObsWeights")(residuals, scale));  // rlm.ts:919
-    js::Array<double> irls = ::rs::models::rlm::weightedLeastSquares(x, y, workingWeights);  // rlm.ts:920
-    double damping = ((psi == std::string_view("huber", 5)) ? 1.0 : 0.5);  // rlm.ts:924
-    js::Array<double> next = js::cast<js::Array<double>>(coefficients.map([&](double value, double j) -> double { return (value + (damping * ((js::get(irls, js::ii(j)) - value)))); }));  // rlm.ts:925
-    js::Array<double> nextResiduals = ::rs::models::rlm::residualVector(x, y, next);  // rlm.ts:926
-    js::Array<bool> nextInliers = ::rs::models::rlm::majorityExactResiduals(x, y, next);  // rlm.ts:927
+  double u = ((((wtMethod == std::string_view("inv", 3)) ? (js::Math::sqrt(js::get(observationWeights, js::ii(i))) * r) : r)) / scale);  // rlm.ts:923
+  return ::rs::models::rlm::psiWeight(psi, u, model);  // rlm.ts:924
+})));  // rlm.ts:922
+    (workingWeights = js::fn_of(effectiveObsWeights, "effectiveObsWeights")(residuals, scale));  // rlm.ts:926
+    (undetermined = js::Array<double>{});  // rlm.ts:930
+    js::Array<double> irls = ::rs::models::rlm::weightedLeastSquares(x, y, workingWeights, js::cast<js::Opt<std::function<void(js::Array<double>)>>>([&](js::Array<double> columns) -> js::Array<double> { return ((undetermined = columns)); }));  // rlm.ts:931
+    for (double j : js::arg_copy(undetermined)) {
+      (js::ref(irls, j) = 0.0);  // rlm.ts:932
+    }  // rlm.ts:932
+    double damping = (((psi == std::string_view("huber", 5)) || (js::length(undetermined) > 0.0)) ? 1.0 : 0.5);  // rlm.ts:936
+    js::Array<double> next = js::cast<js::Array<double>>(coefficients.map([&](double value, double j) -> double { return (value + (damping * ((js::get(irls, js::ii(j)) - value)))); }));  // rlm.ts:937
+    js::Array<double> nextResiduals = ::rs::models::rlm::residualVector(x, y, next);  // rlm.ts:938
+    js::Array<bool> nextInliers = ::rs::models::rlm::majorityExactResiduals(x, y, next);  // rlm.ts:939
     if ((js::length(nextInliers.filter([&](bool inlier, double i) -> bool { return (inlier && (js::get(observationWeights, js::ii(i)) > 0.0)); })) > (js::length(y) / 2.0))) {
-      (coefficients = next);  // rlm.ts:929
-      (scale = 0.0);  // rlm.ts:930
-      (converged = true);  // rlm.ts:931
+      (coefficients = next);  // rlm.ts:941
+      (scale = 0.0);  // rlm.ts:942
+      (converged = true);  // rlm.ts:943
       break;
-    }  // rlm.ts:928
-    double nextScale = js::nullish<double>(fixedScale, [&]() { return ::rs::models::rlm::robustScale(nextResiduals, observationWeights, wtMethod, scaleEst, k2, p); });  // rlm.ts:934
+    }  // rlm.ts:940
+    double nextScale = js::nullish<double>(fixedScale, [&]() { return ::rs::models::rlm::robustScale(nextResiduals, observationWeights, wtMethod, scaleEst, k2, p); });  // rlm.ts:946
     if ((!((nextScale > 0.0)) || !js::Number::isFinite(nextScale))) {
-      bool exact = ((nextScale == 0.0) && nextResiduals.every([&](double r, double i) -> bool { return ((js::get(observationWeights, js::ii(i)) == 0.0) || (r == 0.0)); }));  // rlm.ts:936
+      bool exact = ((nextScale == 0.0) && nextResiduals.every([&](double r, double i) -> bool { return ((js::get(observationWeights, js::ii(i)) == 0.0) || (r == 0.0)); }));  // rlm.ts:948
       if (exact) {
-        (coefficients = next);  // rlm.ts:937
-        (scale = 0.0);  // rlm.ts:937
-        (converged = true);  // rlm.ts:937
+        (coefficients = next);  // rlm.ts:949
+        (scale = 0.0);  // rlm.ts:949
+        (converged = true);  // rlm.ts:949
         break;
-      }  // rlm.ts:937
-      throw js::Error(js::String("robust scale is not positive and finite"));  // rlm.ts:938
-    }  // rlm.ts:935
-    double slope = ((psi == std::string_view("hampel", 6)) ? js::Math::max(1.0, (a / ((c - b)))) : 1.0);  // rlm.ts:944
-    js::Array<double> rounding = js::cast<js::Array<double>>(nextResiduals.map([&](double r, double i) -> double { return (((js::Math::abs(((((wtMethod == std::string_view("inv", 3)) ? js::Math::sqrt(js::get(observationWeights, js::ii(i))) : 1.0)) * r)) > (10.0 * nextScale)) ? 0.0 : ((4.0 * js::Number::EPSILON) * ((js::Math::abs(js::get(y, js::ii(i))) + js::Math::abs((js::get(y, js::ii(i)) - r))))))); }));  // rlm.ts:947
-    double scoreNorm = 0.0;  // rlm.ts:949
-    double scoreFloor = 0.0;  // rlm.ts:949
+      }  // rlm.ts:949
+      throw js::Error(js::String("robust scale is not positive and finite"));  // rlm.ts:950
+    }  // rlm.ts:947
+    double slope = ((psi == std::string_view("hampel", 6)) ? js::Math::max(1.0, (a / ((c - b)))) : 1.0);  // rlm.ts:956
+    js::Array<double> rounding = js::cast<js::Array<double>>(nextResiduals.map([&](double r, double i) -> double { return (((js::Math::abs(((((wtMethod == std::string_view("inv", 3)) ? js::Math::sqrt(js::get(observationWeights, js::ii(i))) : 1.0)) * r)) > (10.0 * nextScale)) ? 0.0 : ((4.0 * js::Number::EPSILON) * ((js::Math::abs(js::get(y, js::ii(i))) + js::Math::abs((js::get(y, js::ii(i)) - r))))))); }));  // rlm.ts:959
+    bool atRest = nextResiduals.every([&](double r, double i) -> bool { return ((js::get(observationWeights, js::ii(i)) == 0.0) || (js::Math::abs((r - js::get(residuals, js::ii(i)))) <= js::Math::max((acc * nextScale), ((4.0 * js::Number::EPSILON) * ((js::Math::abs(js::get(y, js::ii(i))) + js::Math::abs((js::get(y, js::ii(i)) - r)))))))); });  // rlm.ts:966
+    double scoreNorm = 0.0;  // rlm.ts:968
+    bool scoreSolved = true;  // rlm.ts:968
     for (double j = 0.0; (j < p); j++) {
-      double score = 0.0;  // rlm.ts:951
-      double magnitude = 0.0;  // rlm.ts:951
-      double noise = 0.0;  // rlm.ts:951
-      double colScale = js::get(columnScales, js::ii(j));  // rlm.ts:954
+      double score = 0.0;  // rlm.ts:970
+      double magnitude = 0.0;  // rlm.ts:970
+      double noise = 0.0;  // rlm.ts:970
+      double size = 0.0;  // rlm.ts:970
+      double colScale = js::get(columnScales, js::ii(j));  // rlm.ts:973
       for (double i = 0.0; (i < js::length(y)); i++) {
-        double rootWeight = ((wtMethod == std::string_view("inv", 3)) ? js::Math::sqrt(js::get(observationWeights, js::ii(i))) : js::get(observationWeights, js::ii(i)));  // rlm.ts:956
-        double u = ((((wtMethod == std::string_view("inv", 3)) ? (js::Math::sqrt(js::get(observationWeights, js::ii(i))) * js::get(nextResiduals, js::ii(i))) : js::get(nextResiduals, js::ii(i)))) / nextScale);  // rlm.ts:957
-        double xij = (js::get(js::get_row(x, js::ii(i)), js::ii(j)) / colScale);  // rlm.ts:958
-        double contribution = ((rootWeight * xij) * ::rs::models::rlm::psiScore(psi, u, model));  // rlm.ts:959
-        (score += contribution);  // rlm.ts:960
-        (magnitude += js::Math::abs(contribution));  // rlm.ts:961
-        (noise += ((((js::Math::abs((rootWeight * xij)) * slope) * (((wtMethod == std::string_view("inv", 3)) ? js::Math::sqrt(js::get(observationWeights, js::ii(i))) : 1.0))) * js::get(rounding, js::ii(i))) / nextScale));  // rlm.ts:962
-      }  // rlm.ts:955
-      (scoreNorm = js::Math::max(scoreNorm, ((magnitude == 0.0) ? js::Math::abs(score) : (js::Math::abs(score) / magnitude))));  // rlm.ts:964
-      if ((magnitude > 0.0)) {
-        (scoreFloor = js::Math::max(scoreFloor, (noise / magnitude)));  // rlm.ts:965
-      }  // rlm.ts:965
-    }  // rlm.ts:950
-    double scaleNorm = (js::is_undefined(fixedScale) ? (js::Math::abs((nextScale - scale)) / js::Math::max(js::Math::abs(nextScale), js::Math::abs(scale), js::Number::MIN_VALUE)) : 0.0);  // rlm.ts:967
-    double scaleFloor = (js::is_undefined(fixedScale) ? (js::cast<double>(rounding.reduce([&](double m, double e, double i) -> double { return js::Math::max(m, ((((wtMethod == std::string_view("inv", 3)) ? js::Math::sqrt(js::get(observationWeights, js::ii(i))) : 1.0)) * e)); }, 0.0)) / nextScale) : 0.0);  // rlm.ts:970
-    double residual = js::Math::max(scoreNorm, scaleNorm);  // rlm.ts:973
-    convergence.push(residual);  // rlm.ts:974
-    (coefficients = next);  // rlm.ts:975
-    (scale = nextScale);  // rlm.ts:976
-    if (((residual <= acc) || (((scoreNorm <= js::Math::max(acc, scoreFloor)) && (scaleNorm <= js::Math::max(acc, scaleFloor)))))) {
-      (converged = true);  // rlm.ts:977
+        double rootWeight = ((wtMethod == std::string_view("inv", 3)) ? js::Math::sqrt(js::get(observationWeights, js::ii(i))) : js::get(observationWeights, js::ii(i)));  // rlm.ts:975
+        double u = ((((wtMethod == std::string_view("inv", 3)) ? (js::Math::sqrt(js::get(observationWeights, js::ii(i))) * js::get(nextResiduals, js::ii(i))) : js::get(nextResiduals, js::ii(i)))) / nextScale);  // rlm.ts:976
+        double xij = (js::get(js::get_row(x, js::ii(i)), js::ii(j)) / colScale);  // rlm.ts:977
+        double contribution = ((rootWeight * xij) * ::rs::models::rlm::psiScore(psi, u, model));  // rlm.ts:978
+        (score += contribution);  // rlm.ts:979
+        (magnitude += js::Math::abs(contribution));  // rlm.ts:980
+        (size += js::Math::abs((rootWeight * xij)));  // rlm.ts:981
+        (noise += ((((js::Math::abs((rootWeight * xij)) * slope) * (((wtMethod == std::string_view("inv", 3)) ? js::Math::sqrt(js::get(observationWeights, js::ii(i))) : 1.0))) * js::get(rounding, js::ii(i))) / nextScale));  // rlm.ts:982
+      }  // rlm.ts:974
+      double relative = ((magnitude == 0.0) ? js::Math::abs(score) : (js::Math::abs(score) / magnitude));  // rlm.ts:984
+      (scoreNorm = js::Math::max(scoreNorm, relative));  // rlm.ts:985
+      if (!(((relative <= js::Math::max(acc, ((magnitude > 0.0) ? (noise / magnitude) : 0.0))) || ((atRest && (js::Math::abs(score) <= (acc * size))))))) {
+        (scoreSolved = false);  // rlm.ts:986
+      }  // rlm.ts:986
+    }  // rlm.ts:969
+    double scaleNorm = (js::is_undefined(fixedScale) ? (js::Math::abs((nextScale - scale)) / js::Math::max(js::Math::abs(nextScale), js::Math::abs(scale), js::Number::MIN_VALUE)) : 0.0);  // rlm.ts:988
+    double scaleFloor = (js::is_undefined(fixedScale) ? (js::cast<double>(rounding.reduce([&](double m, double e, double i) -> double { return js::Math::max(m, ((((wtMethod == std::string_view("inv", 3)) ? js::Math::sqrt(js::get(observationWeights, js::ii(i))) : 1.0)) * e)); }, 0.0)) / nextScale) : 0.0);  // rlm.ts:991
+    double residual = js::Math::max(scoreNorm, scaleNorm);  // rlm.ts:994
+    convergence.push(residual);  // rlm.ts:995
+    (coefficients = next);  // rlm.ts:996
+    (scale = nextScale);  // rlm.ts:997
+    if (((residual <= acc) || ((scoreSolved && (scaleNorm <= js::Math::max(acc, scaleFloor)))))) {
+      (converged = true);  // rlm.ts:998
       break;
-    }  // rlm.ts:977
-  }  // rlm.ts:906
-  js::Array<double> fittedValues = js::cast<js::Array<double>>(allX.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double sum, double v, double j) -> double { return (sum + (v * js::get(coefficients, js::ii(j)))); }, 0.0)); }));  // rlm.ts:979
-  js::Array<double> residuals = js::cast<js::Array<double>>(allY.map([&](double v, double i) -> double { return (v - js::get(fittedValues, js::ii(i))); }));  // rlm.ts:980
-  js::Array<double> usedResiduals = (zeroRows ? residuals.filter(positive) : residuals);  // rlm.ts:981
-  (scale = js::nullish<double>(fixedScale, [&]() { return ::rs::models::rlm::robustScale(usedResiduals, observationWeights, wtMethod, scaleEst, k2, p); }));  // rlm.ts:982
-  js::Array<bool> inlierMask = ::rs::models::rlm::majorityExactResiduals(allX, allY, coefficients);  // rlm.ts:983
-  bool exactFit = ((scale == 0.0) && residuals.every([&](double r, double i) -> bool { return ((js::get(allWeights, js::ii(i)) == 0.0) || (r == 0.0)); }));  // rlm.ts:984
-  bool majorityExactFit = ((scale == 0.0) && (js::length(inlierMask.filter([&](bool inlier, double i) -> bool { return (inlier && (js::get(allWeights, js::ii(i)) > 0.0)); })) > (js::length(y) / 2.0)));  // rlm.ts:985
+    }  // rlm.ts:998
+  }  // rlm.ts:913
+  if ((js::length(undetermined) > 0.0)) {
+    throw js::Error(js::concat(js::concat(js::concat(js::concat(js::concat(js::String("the coefficient"), (((js::length(undetermined) > 1.0) ? js::String("s ") : js::String(" ")))), js::cast<js::Array<js::String>>(undetermined.map([&](double j) -> js::String { return js::concat(js::concat(js::String("'"), js::get(columnNames, j)), js::String("'")); })).join(js::String(", "))), js::String(" cannot be estimated: the robust weights of all the rows that determine ")), (((js::length(undetermined) > 1.0) ? js::String("them") : js::String("it")))), js::String(" are 0")));  // rlm.ts:1001
+  }  // rlm.ts:1000
+  js::Array<double> fittedValues = js::cast<js::Array<double>>(allX.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double sum, double v, double j) -> double { return (sum + (v * js::get(coefficients, js::ii(j)))); }, 0.0)); }));  // rlm.ts:1004
+  js::Array<double> residuals = js::cast<js::Array<double>>(allY.map([&](double v, double i) -> double { return (v - js::get(fittedValues, js::ii(i))); }));  // rlm.ts:1005
+  js::Array<double> usedResiduals = (zeroRows ? residuals.filter(positive) : residuals);  // rlm.ts:1006
+  (scale = js::nullish<double>(fixedScale, [&]() { return ::rs::models::rlm::robustScale(usedResiduals, observationWeights, wtMethod, scaleEst, k2, p); }));  // rlm.ts:1007
+  js::Array<bool> inlierMask = ::rs::models::rlm::majorityExactResiduals(allX, allY, coefficients);  // rlm.ts:1008
+  bool exactFit = ((scale == 0.0) && residuals.every([&](double r, double i) -> bool { return ((js::get(allWeights, js::ii(i)) == 0.0) || (r == 0.0)); }));  // rlm.ts:1009
+  bool majorityExactFit = ((scale == 0.0) && (js::length(inlierMask.filter([&](bool inlier, double i) -> bool { return (inlier && (js::get(allWeights, js::ii(i)) > 0.0)); })) > (js::length(y) / 2.0)));  // rlm.ts:1010
   if ((((scale == 0.0) && !exactFit) && !majorityExactFit)) {
-    throw js::Error(js::String("robust scale is zero but fewer than half the observations lie on the fitted line"));  // rlm.ts:987
-  }  // rlm.ts:987
+    throw js::Error(js::String("robust scale is zero but fewer than half the observations lie on the fitted line"));  // rlm.ts:1012
+  }  // rlm.ts:1012
   (robustWeights = (majorityExactFit ? js::cast<js::Array<double>>(inlierMask.map([&](bool inlier, double i) -> double { return ((inlier && (js::get(allWeights, js::ii(i)) > 0.0)) ? 1.0 : 0.0); })) : (exactFit ? js::cast<js::Array<double>>(allWeights.map([&](double w) -> double { return ((w > 0.0) ? 1.0 : 0.0); })) : js::cast<js::Array<double>>(residuals.map([&](double r, double i) -> double {
-  double u = ((((wtMethod == std::string_view("inv", 3)) ? (js::Math::sqrt(js::get(allWeights, js::ii(i))) * r) : r)) / scale);  // rlm.ts:991
-  return ::rs::models::rlm::psiWeight(psi, u, model);  // rlm.ts:992
-})))));  // rlm.ts:988
-  (workingWeights = (majorityExactFit ? js::cast<js::Array<double>>(robustWeights.map([&](double weight, double i) -> double { return (weight * js::get(allWeights, js::ii(i))); })) : (exactFit ? allWeights.slice() : js::cast<js::Array<double>>(residuals.map([&](double _u, double i) -> double { return (js::get(robustWeights, js::ii(i)) * js::get(allWeights, js::ii(i))); })))));  // rlm.ts:994
-  auto undefinedCovariance = [=]() mutable -> js::Array<js::Array<double>> { return js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(js::Number::NaN); }); };  // rlm.ts:997
-  js::Obj<::rs::_anon::covarianceScale_Result> covariance = (majorityExactFit ? js::cast<js::Obj<::rs::_anon::covarianceScale_Result>>([&]() { auto __o54 = js::make<::rs::_anon::rlmFit_Obj>(); __o54->stddev = js::Number::NaN; __o54->cov = [&]() { auto __o55 = js::make<::rs::_anon::rlmFit_Obj_cov>(); __o55->covUnscaled = js::fn_of(undefinedCovariance, "undefinedCovariance")(); __o55->times = [=]() mutable -> js::Array<js::Array<double>> { return js::fn_of(undefinedCovariance, "undefinedCovariance")(); }; return __o55; }(); return __o54; }()) : (exactFit ? [&]() { auto __o56 = js::make<::rs::_anon::covarianceScale_Result>(); __o56->stddev = 0.0; __o56->cov = ::rs::models::rlm::unscaledCovariance(x, observationWeights); return __o56; }() : ::rs::models::rlm::covarianceScale(usedResiduals, scale, x, observationWeights, model, p)));  // rlm.ts:998
-  js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(((mmSmallC ? js::Array<js::String>{js::String("'c' must be at least 1.548 and has been ignored")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{})))), js::spread(js::deref(d, "warnings")->warnings), js::spread(nameWarnings), js::spread(searchWarnings)}.a;  // rlm.ts:1003
+  double u = ((((wtMethod == std::string_view("inv", 3)) ? (js::Math::sqrt(js::get(allWeights, js::ii(i))) * r) : r)) / scale);  // rlm.ts:1016
+  return ::rs::models::rlm::psiWeight(psi, u, model);  // rlm.ts:1017
+})))));  // rlm.ts:1013
+  (workingWeights = (majorityExactFit ? js::cast<js::Array<double>>(robustWeights.map([&](double weight, double i) -> double { return (weight * js::get(allWeights, js::ii(i))); })) : (exactFit ? allWeights.slice() : js::cast<js::Array<double>>(residuals.map([&](double _u, double i) -> double { return (js::get(robustWeights, js::ii(i)) * js::get(allWeights, js::ii(i))); })))));  // rlm.ts:1019
+  auto undefinedCovariance = [=]() mutable -> js::Array<js::Array<double>> { return js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(js::Number::NaN); }); };  // rlm.ts:1022
+  js::Obj<::rs::_anon::covarianceScale_Result> covariance = (majorityExactFit ? js::cast<js::Obj<::rs::_anon::covarianceScale_Result>>([&]() { auto __o54 = js::make<::rs::_anon::rlmFit_Obj>(); __o54->stddev = js::Number::NaN; __o54->cov = [&]() { auto __o55 = js::make<::rs::_anon::rlmFit_Obj_cov>(); __o55->covUnscaled = js::fn_of(undefinedCovariance, "undefinedCovariance")(); __o55->times = [=]() mutable -> js::Array<js::Array<double>> { return js::fn_of(undefinedCovariance, "undefinedCovariance")(); }; return __o55; }(); return __o54; }()) : (exactFit ? [&]() { auto __o56 = js::make<::rs::_anon::covarianceScale_Result>(); __o56->stddev = 0.0; __o56->cov = ::rs::models::rlm::unscaledCovariance(x, observationWeights); return __o56; }() : ::rs::models::rlm::covarianceScale(usedResiduals, scale, x, observationWeights, model, p)));  // rlm.ts:1023
+  js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(((mmSmallC ? js::Array<js::String>{js::String("'c' must be at least 1.548 and has been ignored")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{})))), js::spread(js::deref(d, "warnings")->warnings), js::spread(nameWarnings), js::spread(searchWarnings)}.a;  // rlm.ts:1028
   if (majorityExactFit) {
-    warnings.push(js::String("more than half of the observations lie exactly on the fitted line; scale and inference are undefined"));  // rlm.ts:1004
-  }  // rlm.ts:1004
+    warnings.push(js::String("more than half of the observations lie exactly on the fitted line; scale and inference are undefined"));  // rlm.ts:1029
+  }  // rlm.ts:1029
   if (!converged) {
-    warnings.push(js::concat(js::concat(js::String("'rlm' failed to converge in "), maxit), js::String(" steps")));  // rlm.ts:1005
-  }  // rlm.ts:1005
-  js::Obj<::rs::models::rlm::RlmResult> result = [&]() { auto __o57 = js::make<::rs::models::rlm::RlmResult>(); __o57->coefficients = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(columnNames.map([&](js::String name, double i) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{name, js::get(coefficients, js::ii(i))}; }))); __o57->fittedValues = fittedValues; __o57->residuals = residuals; __o57->robustWeights = robustWeights; __o57->workingWeights = workingWeights; __o57->scale = scale; __o57->stddev = js::deref(covariance, "stddev")->stddev; __o57->covariance = js::deref(js::deref(covariance, "cov")->cov, "times")->times(js::deref(covariance, "stddev")->stddev); __o57->covarianceUnscaled = js::deref(js::deref(covariance, "cov")->cov, "covUnscaled")->covUnscaled; __o57->converged = converged; __o57->iterations = iterations; __o57->convergence = convergence; __o57->warnings = warnings; __o57->model = model; if (js::is_undefined(initialization)) {  } else { __o57->initialization = initialization; } return __o57; }();  // rlm.ts:1006
-  return ::rs::internal::warnings::reported<js::Obj<::rs::models::rlm::RlmResult>>(js::arg_copy(js::String("rlm")), result, js::Array<js::Value>{});  // rlm.ts:1015
-}
-
-// rlm.ts:1031
-js::Obj<::rs::models::rlm::RlmSummaryResult> rlmSummary(const js::Obj<::rs::models::rlm::RlmResult>& fit, const js::Opt<js::Dict<js::Undefined>>& options__arg) {
-  js::Dict<js::Undefined> options = js::defaulted<js::Dict<js::Undefined>>(options__arg, [&]() { return [&]() { js::Dict<js::Undefined> __o61;  return __o61; }(); });
-  ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rlm::RLM_SUMMARY_KEYS), js::arg_copy(js::String("rlmSummary")));  // rlm.ts:1033
-  js::Array<js::String> rows = js::deref(js::deref(fit, "model")->model, "columnNames")->columnNames;  // rlm.ts:1034
-  js::Array<js::Array<double>> values = js::cast<js::Array<js::Array<double>>>(rows.map([&](js::String _u, double i) -> js::Array<double> {
-  double se = js::Math::sqrt(js::get(js::get_row(js::deref(fit, "covariance")->covariance, js::ii(i)), js::ii(i)));  // rlm.ts:1036
-  double value = js::get(js::deref(fit, "coefficients")->coefficients, js::get(rows, js::ii(i)));  // rlm.ts:1037
-  return js::Array<double>{value, se, (value / se)};  // rlm.ts:1038
-}));  // rlm.ts:1035
-  return js::cast<js::Obj<::rs::models::rlm::RlmSummaryResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::polrSummary_Anon>>(js::arg_copy(js::String("rlmSummary")), [&]() { auto __o62 = js::make<::rs::_anon::polrSummary_Anon>(); __o62->rows = rows; __o62->columns = std::array<js::String, 3>{js::String("Value"), js::String("Std. Error"), js::String("t value")}; __o62->values = values; __o62->warnings = js::deref(fit, "warnings")->warnings; return __o62; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // rlm.ts:1040
+    warnings.push(js::concat(js::concat(js::String("'rlm' failed to converge in "), maxit), js::String(" steps")));  // rlm.ts:1030
+  }  // rlm.ts:1030
+  js::Obj<::rs::models::rlm::RlmResult> result = [&]() { auto __o57 = js::make<::rs::models::rlm::RlmResult>(); __o57->coefficients = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(columnNames.map([&](js::String name, double i) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{name, js::get(coefficients, js::ii(i))}; }))); __o57->fittedValues = fittedValues; __o57->residuals = residuals; __o57->robustWeights = robustWeights; __o57->workingWeights = workingWeights; __o57->scale = scale; __o57->stddev = js::deref(covariance, "stddev")->stddev; __o57->covariance = js::deref(js::deref(covariance, "cov")->cov, "times")->times(js::deref(covariance, "stddev")->stddev); __o57->covarianceUnscaled = js::deref(js::deref(covariance, "cov")->cov, "covUnscaled")->covUnscaled; __o57->converged = converged; __o57->iterations = iterations; __o57->convergence = convergence; __o57->warnings = warnings; __o57->model = model; if (js::is_undefined(initialization)) {  } else { __o57->initialization = initialization; } return __o57; }();  // rlm.ts:1031
+  return ::rs::internal::warnings::reported<js::Obj<::rs::models::rlm::RlmResult>>(js::arg_copy(js::String("rlm")), result, js::Array<js::Value>{});  // rlm.ts:1040
 }
 
 // rlm.ts:1056
+js::Obj<::rs::models::rlm::RlmSummaryResult> rlmSummary(const js::Obj<::rs::models::rlm::RlmResult>& fit, const js::Opt<js::Dict<js::Undefined>>& options__arg) {
+  js::Dict<js::Undefined> options = js::defaulted<js::Dict<js::Undefined>>(options__arg, [&]() { return [&]() { js::Dict<js::Undefined> __o61;  return __o61; }(); });
+  ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rlm::RLM_SUMMARY_KEYS), js::arg_copy(js::String("rlmSummary")));  // rlm.ts:1058
+  js::Array<js::String> rows = js::deref(js::deref(fit, "model")->model, "columnNames")->columnNames;  // rlm.ts:1059
+  js::Array<js::Array<double>> values = js::cast<js::Array<js::Array<double>>>(rows.map([&](js::String _u, double i) -> js::Array<double> {
+  double se = js::Math::sqrt(js::get(js::get_row(js::deref(fit, "covariance")->covariance, js::ii(i)), js::ii(i)));  // rlm.ts:1061
+  double value = js::get(js::deref(fit, "coefficients")->coefficients, js::get(rows, js::ii(i)));  // rlm.ts:1062
+  return js::Array<double>{value, se, (value / se)};  // rlm.ts:1063
+}));  // rlm.ts:1060
+  return js::cast<js::Obj<::rs::models::rlm::RlmSummaryResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::polrSummary_Anon>>(js::arg_copy(js::String("rlmSummary")), [&]() { auto __o62 = js::make<::rs::_anon::polrSummary_Anon>(); __o62->rows = rows; __o62->columns = std::array<js::String, 3>{js::String("Value"), js::String("Std. Error"), js::String("t value")}; __o62->values = values; __o62->warnings = js::deref(fit, "warnings")->warnings; return __o62; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // rlm.ts:1065
+}
+
+// rlm.ts:1081
 js::Obj<::rs::models::rlm::RlmVcovResult> rlmVcov(const js::Obj<::rs::models::rlm::RlmResult>& fit, const js::Opt<js::Dict<js::Undefined>>& options__arg) {
   js::Dict<js::Undefined> options = js::defaulted<js::Dict<js::Undefined>>(options__arg, [&]() { return [&]() { js::Dict<js::Undefined> __o66;  return __o66; }(); });
-  ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rlm::RLM_VCOV_KEYS), js::arg_copy(js::String("rlmVcov")));  // rlm.ts:1058
-  return js::cast<js::Obj<::rs::models::rlm::RlmVcovResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::clmConfint_Anon>>(js::arg_copy(js::String("rlmVcov")), [&]() { auto __o67 = js::make<::rs::_anon::clmConfint_Anon>(); __o67->rows = js::deref(js::deref(fit, "model")->model, "columnNames")->columnNames; __o67->columns = js::deref(js::deref(fit, "model")->model, "columnNames")->columnNames; __o67->values = js::deref(fit, "covariance")->covariance; __o67->warnings = js::deref(fit, "warnings")->warnings; return __o67; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // rlm.ts:1059
+  ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rlm::RLM_VCOV_KEYS), js::arg_copy(js::String("rlmVcov")));  // rlm.ts:1083
+  return js::cast<js::Obj<::rs::models::rlm::RlmVcovResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::clmConfint_Anon>>(js::arg_copy(js::String("rlmVcov")), [&]() { auto __o67 = js::make<::rs::_anon::clmConfint_Anon>(); __o67->rows = js::deref(js::deref(fit, "model")->model, "columnNames")->columnNames; __o67->columns = js::deref(js::deref(fit, "model")->model, "columnNames")->columnNames; __o67->values = js::deref(fit, "covariance")->covariance; __o67->warnings = js::deref(fit, "warnings")->warnings; return __o67; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // rlm.ts:1084
 }
 
 }  // namespace rs::models::rlm

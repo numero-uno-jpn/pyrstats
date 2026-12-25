@@ -8,6 +8,7 @@ namespace rs::meta::noncentralHypergeometric {
 js::Obj<::rs::meta::noncentralHypergeometric::TableMargins> tableMargins(double a, double b, double c, double d);
 js::Opt<double> tableEnd(const js::Obj<::rs::meta::noncentralHypergeometric::TableMargins>& m);
 js::Obj<::rs::_anon::logDensity_Result> logDensity(const js::Obj<::rs::meta::noncentralHypergeometric::TableMargins>& m, double t);
+js::Obj<::rs::_anon::logDensity_Result> logDensityOfAll(const js::Obj<::rs::meta::noncentralHypergeometric::TableMargins>& __param0, double t);
 extern js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>> GH;
 js::Obj<::rs::_anon::gaussLegendre_Result> gaussHermite(double n);
 double modeOfIntegrand(const js::Obj<::rs::meta::noncentralHypergeometric::TableMargins>& m, double eta, double t2);

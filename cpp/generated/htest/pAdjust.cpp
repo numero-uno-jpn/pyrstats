@@ -3,95 +3,95 @@ namespace rs::htest::pAdjust {
 
 std::array<js::String, 2> P_ADJUST_KEYS = js::module_init<std::array<js::String, 2>>([]() -> std::array<js::String, 2> { return std::array<js::String, 2>{js::String("method"), js::String("n")}; }, "pAdjust.ts:22");  // pAdjust.ts:22
 js::Array<js::String> METHODS = js::module_init<js::Array<js::String>>([]() -> js::Array<js::String> { return js::Array<js::String>{js::String("holm"), js::String("hochberg"), js::String("hommel"), js::String("bonferroni"), js::String("BH"), js::String("BY"), js::String("fdr"), js::String("none")}; }, "pAdjust.ts:47");  // pAdjust.ts:47
-// pAdjust.ts:49
+// pAdjust.ts:50
 js::String matchMethod(const js::String& m) {
   if ((::rs::htest::pAdjust::METHODS).includes(m)) {
-    return m;  // pAdjust.ts:50
-  }  // pAdjust.ts:50
-  js::Array<js::String> hit = ::rs::htest::pAdjust::METHODS.filter([&](js::String v) -> bool { return js::s_startsWith(v, m); });  // pAdjust.ts:51
+    return m;  // pAdjust.ts:51
+  }  // pAdjust.ts:51
+  js::Array<js::String> hit = ::rs::htest::pAdjust::METHODS.filter([&](js::String v) -> bool { return js::s_startsWith(v, m); });  // pAdjust.ts:52
   if (((js::length(m) == 0.0) || (js::length(hit) != 1.0))) {
-    throw js::RangeError(js::concat(js::String("invalid method \""), m, js::String("\"")));  // pAdjust.ts:52
-  }  // pAdjust.ts:52
-  return js::get(hit, js::ii(0.0));  // pAdjust.ts:53
+    throw js::RangeError(js::concat(js::String("invalid method \""), m, js::String("\"")));  // pAdjust.ts:53
+  }  // pAdjust.ts:53
+  return js::get(hit, js::ii(0.0));  // pAdjust.ts:54
 }
 
-// pAdjust.ts:78
+// pAdjust.ts:79
 js::Array<double> pAdjust(std::variant<js::Array<double>, js::Float64Array> p, const js::Opt<std::variant<js::Obj<::rs::htest::pAdjust::PAdjustOptions>, js::String>>& options__arg) {
   std::variant<js::Obj<::rs::htest::pAdjust::PAdjustOptions>, js::String> options = js::defaulted<std::variant<js::Obj<::rs::htest::pAdjust::PAdjustOptions>, js::String>>(options__arg, [&]() { return js::cast<std::variant<js::Obj<::rs::htest::pAdjust::PAdjustOptions>, js::String>>([&]() { auto __o2 = js::make<::rs::htest::pAdjust::PAdjustOptions>();  return __o2; }()); });
   if (((js::is_number(options) || js::is_boolean(options)) || false)) {
-    (options = ::rs::internal::checkOptions::notOptions<std::variant<js::Obj<::rs::htest::pAdjust::PAdjustOptions>, js::String>>(options, js::arg_copy(js::cast<js::Value>(js::undefined)), js::arg_copy(js::String("pAdjust")), js::arg_copy(js::Array<js::String>{js::String("n"), js::String("method"), js::String("method: ...")})));  // pAdjust.ts:82
-  }  // pAdjust.ts:82
-  ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::pAdjust::P_ADJUST_KEYS), js::arg_copy(js::String("pAdjust")));  // pAdjust.ts:83
-  (p = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(p));  // pAdjust.ts:84
-  js::Obj<::rs::htest::pAdjust::PAdjustOptions> opts = (js::is_string(options) ? [&]() { auto __o3 = js::make<::rs::htest::pAdjust::PAdjustOptions>(); __o3->method = js::cast<js::Opt<js::String>>(options); return __o3; }() : (js::nullish<js::Obj<::rs::htest::pAdjust::PAdjustOptions>>(options, [&]() { return [&]() { auto __o4 = js::make<::rs::htest::pAdjust::PAdjustOptions>();  return __o4; }(); })));  // pAdjust.ts:87
-  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(opts), js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("method")}));  // pAdjust.ts:90
-  js::String method = ::rs::htest::pAdjust::matchMethod(js::arg_copy(js::nullish<js::String>(js::deref(opts, "method")->method, [&]() { return js::String("holm"); })));  // pAdjust.ts:91
-  js::Array<double> all = js::Array_from<double>(p);  // pAdjust.ts:92
-  js::Array<double> idx = js::Array<double>{};  // pAdjust.ts:93
+    (options = ::rs::internal::checkOptions::notOptions<std::variant<js::Obj<::rs::htest::pAdjust::PAdjustOptions>, js::String>>(options, js::arg_copy(js::cast<js::Value>(js::undefined)), js::arg_copy(js::String("pAdjust")), js::arg_copy(js::Array<js::String>{js::String("n"), js::String("method"), js::String("method: ...")})));  // pAdjust.ts:83
+  }  // pAdjust.ts:83
+  ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::pAdjust::P_ADJUST_KEYS), js::arg_copy(js::String("pAdjust")));  // pAdjust.ts:84
+  (p = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(p));  // pAdjust.ts:85
+  js::Obj<::rs::htest::pAdjust::PAdjustOptions> opts = (js::is_string(options) ? [&]() { auto __o3 = js::make<::rs::htest::pAdjust::PAdjustOptions>(); __o3->method = js::cast<js::Opt<js::String>>(options); return __o3; }() : (js::nullish<js::Obj<::rs::htest::pAdjust::PAdjustOptions>>(options, [&]() { return [&]() { auto __o4 = js::make<::rs::htest::pAdjust::PAdjustOptions>();  return __o4; }(); })));  // pAdjust.ts:88
+  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(opts), js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("method")}));  // pAdjust.ts:91
+  js::String method = ::rs::htest::pAdjust::matchMethod(js::arg_copy(js::nullish<js::String>(js::deref(opts, "method")->method, [&]() { return js::String("holm"); })));  // pAdjust.ts:92
+  js::Array<double> all = js::Array_from<double>(p);  // pAdjust.ts:93
+  js::Array<double> idx = js::Array<double>{};  // pAdjust.ts:94
   for (double i = 0.0; (i < js::length(all)); i++) {
     if (!js::Number::isNaN(js::get(all, js::ii(i)))) {
-      idx.push(i);  // pAdjust.ts:94
-    }  // pAdjust.ts:94
-  }  // pAdjust.ts:94
-  double lp = js::length(idx);  // pAdjust.ts:95
-  double n = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(opts, "n")->n), [&]() { return lp; });  // pAdjust.ts:96
+      idx.push(i);  // pAdjust.ts:95
+    }  // pAdjust.ts:95
+  }  // pAdjust.ts:95
+  double lp = js::length(idx);  // pAdjust.ts:96
+  double n = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(opts, "n")->n), [&]() { return lp; });  // pAdjust.ts:97
   if (!((n >= lp))) {
-    throw js::RangeError(js::String("n must be at least the number of non-NaN p-values"));  // pAdjust.ts:97
-  }  // pAdjust.ts:97
+    throw js::RangeError(js::String("n must be at least the number of non-NaN p-values"));  // pAdjust.ts:98
+  }  // pAdjust.ts:98
   if ((n == js::Infinity)) {
-    throw js::RangeError(js::String("n must be finite"));  // pAdjust.ts:99
-  }  // pAdjust.ts:99
+    throw js::RangeError(js::String("n must be finite"));  // pAdjust.ts:100
+  }  // pAdjust.ts:100
   if (((n <= 1.0) || (lp == 0.0))) {
-    return all;  // pAdjust.ts:101
-  }  // pAdjust.ts:101
-  js::Array<double> pv = js::cast<js::Array<double>>(idx.map([&](double i) -> double { return js::get(all, i); }));  // pAdjust.ts:102
-  js::Array<double> adj = ::rs::htest::pAdjust::adjust(pv, method, n);  // pAdjust.ts:103
-  js::Array<double> out = all.slice();  // pAdjust.ts:104
-  idx.forEach([&](double i, double k) -> double { return ((js::ref(out, i) = js::get(adj, js::ii(k)))); });  // pAdjust.ts:105
-  return out;  // pAdjust.ts:106
+    return all;  // pAdjust.ts:102
+  }  // pAdjust.ts:102
+  js::Array<double> pv = js::cast<js::Array<double>>(idx.map([&](double i) -> double { return js::get(all, i); }));  // pAdjust.ts:103
+  js::Array<double> adj = ::rs::htest::pAdjust::adjust(pv, method, n);  // pAdjust.ts:104
+  js::Array<double> out = all.slice();  // pAdjust.ts:105
+  idx.forEach([&](double i, double k) -> double { return ((js::ref(out, i) = js::get(adj, js::ii(k)))); });  // pAdjust.ts:106
+  return out;  // pAdjust.ts:107
 }
 
-// pAdjust.ts:110
+// pAdjust.ts:111
 js::Array<double> order(const js::Array<double>& p, bool decreasing) {
-  js::Array<double> o = js::cast<js::Array<double>>(p.map([&](double _u, double i) -> double { return i; }));  // pAdjust.ts:111
-  o.sort([&](double a, double b) -> double { return js::logical_or<double>(((decreasing ? (js::get(p, b) - js::get(p, a)) : (js::get(p, a) - js::get(p, b)))), [&]() { return (a - b); }); });  // pAdjust.ts:112
-  return o;  // pAdjust.ts:113
+  js::Array<double> o = js::cast<js::Array<double>>(p.map([&](double _u, double i) -> double { return i; }));  // pAdjust.ts:112
+  o.sort([&](double a, double b) -> double { return js::logical_or<double>(((decreasing ? (js::get(p, b) - js::get(p, a)) : (js::get(p, a) - js::get(p, b)))), [&]() { return (a - b); }); });  // pAdjust.ts:113
+  return o;  // pAdjust.ts:114
 }
 
-// pAdjust.ts:116
+// pAdjust.ts:117
 js::Array<double> adjust(const js::Array<double>& p, const js::String& method, double n) {
-  double lp = js::length(p);  // pAdjust.ts:117
-  js::Array<double> out = js::Array<double>::of_length(lp);  // pAdjust.ts:118
+  double lp = js::length(p);  // pAdjust.ts:118
+  js::Array<double> out = js::Array<double>::of_length(lp);  // pAdjust.ts:119
   {
     int __case6 = [&](const auto& __s5) -> int { int __case6 = -1; if (__s5 == std::string_view("none", 4)) __case6 = 0; else if (__s5 == std::string_view("bonferroni", 10)) __case6 = 1; else if (__s5 == std::string_view("holm", 4)) __case6 = 2; else if (__s5 == std::string_view("hochberg", 8)) __case6 = 3; else if (__s5 == std::string_view("BH", 2)) __case6 = 4; else if (__s5 == std::string_view("fdr", 3)) __case6 = 5; else if (__s5 == std::string_view("BY", 2)) __case6 = 6; else if (__s5 == std::string_view("hommel", 6)) __case6 = 7; return __case6; }(method);
     switch (__case6) {
       case 0: {
-        return p.slice();  // pAdjust.ts:121
+        return p.slice();  // pAdjust.ts:122
       }
       case 1: {
-        return js::cast<js::Array<double>>(p.map([&](double v) -> double { return js::Math::min(1.0, (n * v)); }));  // pAdjust.ts:123
+        return js::cast<js::Array<double>>(p.map([&](double v) -> double { return js::Math::min(1.0, (n * v)); }));  // pAdjust.ts:124
       }
       case 2: {
         {
-          js::Array<double> o = ::rs::htest::pAdjust::order(p, false);  // pAdjust.ts:126
-          double m = (-js::Infinity);  // pAdjust.ts:127
+          js::Array<double> o = ::rs::htest::pAdjust::order(p, false);  // pAdjust.ts:127
+          double m = (-js::Infinity);  // pAdjust.ts:128
           o.forEach([&](double j, double k) -> void {
-  (m = js::Math::max(m, (((n - k)) * js::get(p, j))));  // pAdjust.ts:129
-  (js::ref(out, j) = js::Math::min(1.0, m));  // pAdjust.ts:130
-});  // pAdjust.ts:128
-          return out;  // pAdjust.ts:132
+  (m = js::Math::max(m, (((n - k)) * js::get(p, j))));  // pAdjust.ts:130
+  (js::ref(out, j) = js::Math::min(1.0, m));  // pAdjust.ts:131
+});  // pAdjust.ts:129
+          return out;  // pAdjust.ts:133
         }
       }
       case 3: {
         {
-          js::Array<double> o = ::rs::htest::pAdjust::order(p, true);  // pAdjust.ts:136
-          double m = js::Infinity;  // pAdjust.ts:137
+          js::Array<double> o = ::rs::htest::pAdjust::order(p, true);  // pAdjust.ts:137
+          double m = js::Infinity;  // pAdjust.ts:138
           o.forEach([&](double j, double k) -> void {
-  double i = (lp - k);  // pAdjust.ts:139
-  (m = js::Math::min(m, ((((n - i) + 1.0)) * js::get(p, j))));  // pAdjust.ts:140
-  (js::ref(out, j) = js::Math::min(1.0, m));  // pAdjust.ts:141
-});  // pAdjust.ts:138
-          return out;  // pAdjust.ts:143
+  double i = (lp - k);  // pAdjust.ts:140
+  (m = js::Math::min(m, ((((n - i) + 1.0)) * js::get(p, j))));  // pAdjust.ts:141
+  (js::ref(out, j) = js::Math::min(1.0, m));  // pAdjust.ts:142
+});  // pAdjust.ts:139
+          return out;  // pAdjust.ts:144
         }
       }
       case 4: {
@@ -100,81 +100,81 @@ js::Array<double> adjust(const js::Array<double>& p, const js::String& method, d
       }
       case 6: {
         {
-          double q = 1.0;  // pAdjust.ts:152
+          double q = 1.0;  // pAdjust.ts:153
           if ((method == std::string_view("BY", 2))) {
-            js::Obj<::rs::internal::summary::WideSum> acc = ::rs::internal::summary::wideSum();  // pAdjust.ts:154
-            double m = js::Math::floor(n);  // pAdjust.ts:155
+            js::Obj<::rs::internal::summary::WideSum> acc = ::rs::internal::summary::wideSum();  // pAdjust.ts:155
+            double m = js::Math::floor(n);  // pAdjust.ts:156
             if ((m <= 1000000.0)) {
               for (double k = 1.0; (k <= m); k++) {
-                ::rs::internal::summary::wideSumAdd(acc, (1.0 / k), m);  // pAdjust.ts:157
-              }  // pAdjust.ts:157
-              (q = ::rs::internal::summary::wideSumValue(acc));  // pAdjust.ts:158
-            }  // pAdjust.ts:156
+                ::rs::internal::summary::wideSumAdd(acc, (1.0 / k), m);  // pAdjust.ts:158
+              }  // pAdjust.ts:158
+              (q = ::rs::internal::summary::wideSumValue(acc));  // pAdjust.ts:159
+            }  // pAdjust.ts:157
             else {
-              double m2 = (m * m);  // pAdjust.ts:161
-              (q = ((((js::Math::log(m) + 0.5772156649015329) + (1.0 / ((2.0 * m)))) - (1.0 / ((12.0 * m2)))) + (1.0 / (((120.0 * m2) * m2)))));  // pAdjust.ts:162
+              double m2 = (m * m);  // pAdjust.ts:162
+              (q = ((((js::Math::log(m) + 0.5772156649015329) + (1.0 / ((2.0 * m)))) - (1.0 / ((12.0 * m2)))) + (1.0 / (((120.0 * m2) * m2)))));  // pAdjust.ts:163
             }
-          }  // pAdjust.ts:153
-          double qn = (q * n);  // pAdjust.ts:167
-          double unit = (js::Number::isFinite(qn) ? 1.0 : 1024.0);  // pAdjust.ts:168
-          double qnu = (js::Number::isFinite(qn) ? qn : (q * ((n / 1024.0))));  // pAdjust.ts:169
-          js::Array<double> o = ::rs::htest::pAdjust::order(p, true);  // pAdjust.ts:170
-          double m = js::Infinity;  // pAdjust.ts:171
+          }  // pAdjust.ts:154
+          double qn = (q * n);  // pAdjust.ts:168
+          double unit = (js::Number::isFinite(qn) ? 1.0 : 1024.0);  // pAdjust.ts:169
+          double qnu = (js::Number::isFinite(qn) ? qn : (q * ((n / 1024.0))));  // pAdjust.ts:170
+          js::Array<double> o = ::rs::htest::pAdjust::order(p, true);  // pAdjust.ts:171
+          double m = js::Infinity;  // pAdjust.ts:172
           o.forEach([&](double j, double k) -> void {
-  double i = (lp - k);  // pAdjust.ts:173
-  (m = js::Math::min(m, ((((qnu / i)) * js::get(p, j)) * unit)));  // pAdjust.ts:174
-  (js::ref(out, j) = js::Math::min(1.0, m));  // pAdjust.ts:175
-});  // pAdjust.ts:172
-          return out;  // pAdjust.ts:177
+  double i = (lp - k);  // pAdjust.ts:174
+  (m = js::Math::min(m, ((((qnu / i)) * js::get(p, j)) * unit)));  // pAdjust.ts:175
+  (js::ref(out, j) = js::Math::min(1.0, m));  // pAdjust.ts:176
+});  // pAdjust.ts:173
+          return out;  // pAdjust.ts:178
         }
       }
       case 7: {
-        return ((n == 2.0) ? ::rs::htest::pAdjust::adjust(p, js::arg_copy(js::String("hochberg")), n) : ::rs::htest::pAdjust::hommel(p, n));  // pAdjust.ts:182
+        return ((n == 2.0) ? ::rs::htest::pAdjust::adjust(p, js::arg_copy(js::String("hochberg")), n) : ::rs::htest::pAdjust::hommel(p, n));  // pAdjust.ts:183
       }
     }
   }
   return js::cast<js::Array<double>>(js::undefined);  // (the end of the function)
 }
 
-double MAX_HOMMEL_N = js::module_init<double>([]() -> double { return js::pow(2.0, 16.0); }, "pAdjust.ts:187");  // pAdjust.ts:187
-// pAdjust.ts:193
+double MAX_HOMMEL_N = js::module_init<double>([]() -> double { return js::pow(2.0, 16.0); }, "pAdjust.ts:188");  // pAdjust.ts:188
+// pAdjust.ts:194
 js::Array<double> hommel(const js::Array<double>& p, double n) {
   if (!js::Number::isInteger(n)) {
-    throw js::RangeError(js::String("n must be an integer for the hommel method"));  // pAdjust.ts:194
-  }  // pAdjust.ts:194
+    throw js::RangeError(js::String("n must be an integer for the hommel method"));  // pAdjust.ts:195
+  }  // pAdjust.ts:195
   if ((n > ::rs::htest::pAdjust::MAX_HOMMEL_N)) {
-    throw js::RangeError(js::concat(js::String("n must be at most "), ::rs::htest::pAdjust::MAX_HOMMEL_N, js::String(" for the hommel method (O(n^2) work)")));  // pAdjust.ts:196
-  }  // pAdjust.ts:196
-  double lp = js::length(p);  // pAdjust.ts:197
-  js::Array<double> full = js::array_lit<double>{js::spread(p), js::spread(js::Array<double>::of_length((n - lp)).fill(1.0))}.a;  // pAdjust.ts:198
-  js::Array<double> o = ::rs::htest::pAdjust::order(full, false);  // pAdjust.ts:199
-  js::Array<double> s = js::cast<js::Array<double>>(o.map([&](double j) -> double { return js::get(full, j); }));  // pAdjust.ts:200
-  js::Array<double> a = s.slice();  // pAdjust.ts:201
+    throw js::RangeError(js::concat(js::String("n must be at most "), ::rs::htest::pAdjust::MAX_HOMMEL_N, js::String(" for the hommel method (O(n^2) work)")));  // pAdjust.ts:197
+  }  // pAdjust.ts:197
+  double lp = js::length(p);  // pAdjust.ts:198
+  js::Array<double> full = js::array_lit<double>{js::spread(p), js::spread(js::Array<double>::of_length((n - lp)).fill(1.0))}.a;  // pAdjust.ts:199
+  js::Array<double> o = ::rs::htest::pAdjust::order(full, false);  // pAdjust.ts:200
+  js::Array<double> s = js::cast<js::Array<double>>(o.map([&](double j) -> double { return js::get(full, j); }));  // pAdjust.ts:201
+  js::Array<double> a = s.slice();  // pAdjust.ts:202
   for (double m = n; (m >= 2.0); m--) {
-    double cim = js::Infinity;  // pAdjust.ts:204
+    double cim = js::Infinity;  // pAdjust.ts:205
     for (double k = 1.0; (k <= m); k++) {
-      (cim = js::Math::min(cim, (((m * js::get(s, (((n - m) + k) - 1.0)))) / k)));  // pAdjust.ts:205
-    }  // pAdjust.ts:205
+      (cim = js::Math::min(cim, (((m * js::get(s, (((n - m) + k) - 1.0)))) / k)));  // pAdjust.ts:206
+    }  // pAdjust.ts:206
     {
-      const double __start7 = (n - m);  // pAdjust.ts:206
+      const double __start7 = (n - m);  // pAdjust.ts:207
       if (js::Number::isInteger(__start7)) for (double i = __start7; (i < n); i++) {
-        (js::ref(a, js::ii(i)) = js::Math::max(js::get(a, js::ii(i)), cim));  // pAdjust.ts:206
+        (js::ref(a, js::ii(i)) = js::Math::max(js::get(a, js::ii(i)), cim));  // pAdjust.ts:207
       }
       else for (double i = __start7; (i < n); i++) {
-        (js::ref(a, i) = js::Math::max(js::get(a, i), cim));  // pAdjust.ts:206
+        (js::ref(a, i) = js::Math::max(js::get(a, i), cim));  // pAdjust.ts:207
       }
     }
     for (double i = 0.0; (i < (n - m)); i++) {
-      (js::ref(a, js::ii(i)) = js::Math::max(js::get(a, js::ii(i)), js::Math::min((m * js::get(s, js::ii(i))), cim)));  // pAdjust.ts:207
-    }  // pAdjust.ts:207
-  }  // pAdjust.ts:202
-  js::Array<double> out = js::Array<double>::of_length(lp);  // pAdjust.ts:209
+      (js::ref(a, js::ii(i)) = js::Math::max(js::get(a, js::ii(i)), js::Math::min((m * js::get(s, js::ii(i))), cim)));  // pAdjust.ts:208
+    }  // pAdjust.ts:208
+  }  // pAdjust.ts:203
+  js::Array<double> out = js::Array<double>::of_length(lp);  // pAdjust.ts:210
   o.forEach([&](double j, double k) -> void {
   if ((j < lp)) {
-    (js::ref(out, j) = js::get(a, js::ii(k)));  // pAdjust.ts:211
-  }  // pAdjust.ts:211
-});  // pAdjust.ts:210
-  return out;  // pAdjust.ts:213
+    (js::ref(out, j) = js::get(a, js::ii(k)));  // pAdjust.ts:212
+  }  // pAdjust.ts:212
+});  // pAdjust.ts:211
+  return out;  // pAdjust.ts:214
 }
 
 }  // namespace rs::htest::pAdjust

@@ -22,7 +22,7 @@ js::Obj<::rs::_anon::effectiveResiduals_Result> effectiveResiduals(const js::Arr
 double proposal2Constant(double k);
 double proposalScale(const js::Array<double>& residuals, const js::Array<double>& weights, const js::String& method, double k2, double p);
 double robustScale(const js::Array<double>& residuals, const js::Array<double>& weights, const js::String& method, const js::String& scaleEst, double k2, double p);
-js::Array<double> weightedLeastSquares(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights);
+js::Array<double> weightedLeastSquares(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, js::Opt<std::function<void(js::Array<double>)>> alias = {});
 js::Array<js::Array<double>> crossProduct(const js::Array<js::Array<double>>& x, const js::Array<double>& weights);
 js::Obj<::rs::models::rlm::UnscaledCovariance> unscaledCovariance(const js::Array<js::Array<double>>& x, const js::Array<double>& weights);
 js::Obj<::rs::_anon::covarianceScale_Result> covarianceScale(const js::Array<double>& residuals, double scale, const js::Array<js::Array<double>>& x, const js::Array<double>& weights, const js::Obj<::rs::models::rlm::RlmModel>& model, double p);

@@ -1468,7 +1468,7 @@ def arima(x_in: ArrayLike, *, order: Any = None, seasonal: Any = None, frequency
     init
         Starting values (NaN filled by defaults).
     method
-        "CSS-ML" (default), "ML" or "CSS".
+        "CSS-ML" (default), "ML" or "CSS". Where the CSS estimates are not stationary (R's error "non-stationary AR part from CSS"), "CSS-ML" starts ML from points inside.
     n_cond
         Initial observations ignored by CSS (at least the AR lags).
     kappa
@@ -6851,7 +6851,8 @@ def emm_confint(grid: Any, *, adjust: str | None = None, by: Any = UNSET, df: fl
         SD for lm, lmer and gaussian glm fits); without a valid σ the adjustment is skipped with R's warning. Default: the
         grid's `bias_adjust`, else false.
     cross_adjust
-        An adjustment across `by` groups of equal size: one of pAdjust's methods or "sidak".
+        An adjustment of the p values across `by` groups of equal size: one of pAdjust's methods or "sidak". Confidence
+        intervals do not change. No effect with one group, with groups of unequal sizes or on a joint test.
 
     rStats.js: emmConfint
     """
@@ -6930,7 +6931,8 @@ def emm_summary(grid: Any, *, infer: Any = None, level: float | None = None, adj
     df
         A fixed df for every row (Infinity for asymptotic results).
     cross_adjust
-        An adjustment across `by` groups of equal size: one of pAdjust's methods or "sidak".
+        An adjustment of the p values across `by` groups of equal size: one of pAdjust's methods or "sidak". Confidence
+        intervals do not change. No effect with one group, with groups of unequal sizes or on a joint test.
     bias_adjust
         Adjust back-transformed estimates (`type="response"`) for bias (R's `bias.adjust`): h(η) + h''(η) σ²/2 with h
         the inverse transformation, its SE |h'(η) + h'''(η) σ²/2| × SE and the interval limits the same function of the
@@ -6988,7 +6990,8 @@ def emm_test(grid: Any, *, joint: bool | None = None, adjust: str | None = None,
         SD for lm, lmer and gaussian glm fits); without a valid σ the adjustment is skipped with R's warning. Default: the
         grid's `bias_adjust`, else false.
     cross_adjust
-        An adjustment across `by` groups of equal size: one of pAdjust's methods or "sidak".
+        An adjustment of the p values across `by` groups of equal size: one of pAdjust's methods or "sidak". Confidence
+        intervals do not change. No effect with one group, with groups of unequal sizes or on a joint test.
 
     rStats.js: emmTest
     """
@@ -11377,7 +11380,7 @@ def lda(x: Any, grouping: Any, *, method: str | None = None, prior: ArrayLike | 
     x
         Predictor matrix.
     grouping
-        Class labels.
+        Class labels; a row whose label is missing (`None` or NaN) is left out.
     method
         Fitting method; only "moment" is supported. Default "moment".
     prior
@@ -11423,7 +11426,7 @@ def lda_predict(fit: Any, *, method: str | None = None, newdata: Any = None, pri
     method
         Prediction method; only "plug-in" is supported. Default "plug-in".
     newdata
-        New predictor rows; omitted to predict the observations used to fit the model.
+        New predictor rows, or (after a formula fit) columns by name as `{"x": [1, 6], "y": [2, 6]}`; omitted to predict the observations used to fit the model.
     prior
         Prior class probabilities for this prediction. Defaults to the fitted priors.
     dimen
@@ -17634,7 +17637,7 @@ def prediction_band_data(fit: Any, newdata: Any, *, level: float | None = None) 
     fit
         The fitted linear model used to calculate the fitted line and its intervals.
     newdata
-        The new predictor values at which to calculate fitted values and intervals.
+        The new predictor values at which to calculate fitted values and intervals: numbers or rows, or columns by name for a formula fit.
     level
 
     rStats.js: predictionBandData
@@ -25017,7 +25020,8 @@ def time_roc_compare(x: Any, y: Any, *, adjusted: bool | None = None) -> Any:
     y
         another, on the same subjects and times
     adjusted
-        Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default False.
+        Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default False. With ten or more
+        times this can take half a minute or longer.
 
     rStats.js: timeROCCompare
     """

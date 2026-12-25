@@ -126,7 +126,7 @@ js::Obj<::rs::models::lmerAnova::LmerCompareTable> compareModels(const js::Strin
   js::Array<js::Obj<::rs::_anon::ComparedModel_mixed>> mixed = js::cast<js::Array<js::Obj<::rs::_anon::ComparedModel_mixed>>>(models.flatMap([&](js::Obj<::rs::models::lmerAnova::ComparedModel> m) -> js::Array<js::Obj<::rs::_anon::ComparedModel_mixed>> { return ((js::is_undefined(js::deref(m, "mixed")->mixed) ? js::cast<js::Array<js::Obj<::rs::_anon::ComparedModel_mixed>>>(js::Array<js::Undefined>{}) : js::Array<js::Obj<::rs::_anon::ComparedModel_mixed>>{js::cast<js::Obj<::rs::_anon::ComparedModel_mixed>>(js::deref(m, "mixed")->mixed)})); }));  // lmerAnova.ts:286
   js::Opt<js::Obj<::rs::_anon::ComparedModel_mixed>> first = js::get_opt(mixed, js::ii(0.0));  // lmerAnova.ts:287
   if (!js::is_undefined(first)) {
-    if (mixed.some([&](js::Obj<::rs::_anon::ComparedModel_mixed> i) -> bool { return !js::seq(js::deref(i, "data")->data, js::deref(js::opt_ref(first), "data")->data); })) {
+    if (mixed.some([&](js::Obj<::rs::_anon::ComparedModel_mixed> i) -> bool { return false; })) {
       throw js::Error(js::String("all models must be fit to the same data object"));  // lmerAnova.ts:289
     }  // lmerAnova.ts:289
     if (mixed.some([&](js::Obj<::rs::_anon::ComparedModel_mixed> i) -> bool { return !::rs::models::lmerAnova::sameFrame(js::arg_copy(js::deref(i, "snapshot")->snapshot), js::arg_copy(js::deref(js::opt_ref(first), "snapshot")->snapshot)); })) {

@@ -25,60 +25,66 @@ double wholeLine(std::function<double(double)> f, js::Opt<double> lower__arg, js
 
 // dunnett.ts:59
 double conditionalUpper(double w, const js::Array<double>& lambda, bool twoSided) {
-  js::Array<double> sl = js::cast<js::Array<double>>(lambda.map(std::function<double(double)>([](double v) { return js::Math::sqrt(v); })));  // dunnett.ts:60
-  js::Array<double> s = js::cast<js::Array<double>>(lambda.map([&](double l) -> double { return js::Math::sqrt((1.0 - l)); }));  // dunnett.ts:61
+  js::Array<js::Obj<::rs::_anon::conditionalUpper_factorsItem>> factors = js::cast<js::Array<js::Obj<::rs::_anon::conditionalUpper_factorsItem>>>(js::array_lit<double>{js::spread(js::Set<double>(lambda))}.a.map([&](double l) -> js::Obj<::rs::_anon::conditionalUpper_factorsItem> { return ([&]() { auto __o1 = js::make<::rs::_anon::conditionalUpper_factorsItem>(); __o1->sl = js::Math::sqrt(l); __o1->s = js::Math::sqrt((1.0 - l)); __o1->count = js::length(lambda.filter([&](double v) -> bool { return (v == l); })); return __o1; }()); }));  // dunnett.ts:61
   auto f = [&](double z) -> double {
-  double logIn = 0.0;  // dunnett.ts:64
-  for (double i = 0.0; (i < js::length(sl)); i++) {
-    double a = ((((js::get(sl, js::ii(i)) * z) + w)) / js::get(s, js::ii(i)));  // dunnett.ts:66
+  double density = ::rs::htest::dunnett::phi(z);  // dunnett.ts:63
+  if ((density == 0.0)) {
+    return 0.0;  // dunnett.ts:64
+  }  // dunnett.ts:64
+  double logIn = 0.0;  // dunnett.ts:66
+  for (js::Obj<::rs::_anon::conditionalUpper_factorsItem> __e2 : js::arg_copy(factors)) {
+    double sl = js::deref(__e2, "sl")->sl;
+    double s = js::deref(__e2, "s")->s;
+    double count = js::deref(__e2, "count")->count;
+    double a = ((((sl * z) + w)) / s);  // dunnett.ts:68
     if (!twoSided) {
-      (logIn += ::rs::htest::dunnett::logPhi(a));  // dunnett.ts:68
+      (logIn += (count * ::rs::htest::dunnett::logPhi(a)));  // dunnett.ts:70
       continue;
-    }  // dunnett.ts:67
-    double b = ((((js::get(sl, js::ii(i)) * z) - w)) / js::get(s, js::ii(i)));  // dunnett.ts:71
-    double q = (::rs::distributions::normal::pnorm1(b, 0.0, 1.0, true, false) + ::rs::distributions::normal::pnorm1(a, 0.0, 1.0, false, false));  // dunnett.ts:73
+    }  // dunnett.ts:69
+    double b = ((((sl * z) - w)) / s);  // dunnett.ts:73
+    double q = (::rs::distributions::normal::pnorm1(b, 0.0, 1.0, true, false) + ::rs::distributions::normal::pnorm1(a, 0.0, 1.0, false, false));  // dunnett.ts:75
     if ((q < 0.5)) {
-      (logIn += js::Math::log1p((-q)));  // dunnett.ts:74
-    }  // dunnett.ts:74
+      (logIn += (count * js::Math::log1p((-q))));  // dunnett.ts:76
+    }  // dunnett.ts:76
     else {
-      (logIn += js::Math::log(js::Math::max(0.0, (((a + b) < 0.0) ? (::rs::distributions::normal::pnorm1(a, 0.0, 1.0, true, false) - ::rs::distributions::normal::pnorm1(b, 0.0, 1.0, true, false)) : (::rs::distributions::normal::pnorm1(b, 0.0, 1.0, false, false) - ::rs::distributions::normal::pnorm1(a, 0.0, 1.0, false, false))))));  // dunnett.ts:77
+      (logIn += (count * js::Math::log(js::Math::max(0.0, (((a + b) < 0.0) ? (::rs::distributions::normal::pnorm1(a, 0.0, 1.0, true, false) - ::rs::distributions::normal::pnorm1(b, 0.0, 1.0, true, false)) : (::rs::distributions::normal::pnorm1(b, 0.0, 1.0, false, false) - ::rs::distributions::normal::pnorm1(a, 0.0, 1.0, false, false)))))));  // dunnett.ts:79
     }
-  }  // dunnett.ts:65
-  return (::rs::htest::dunnett::phi(z) * (-js::Math::expm1(logIn)));  // dunnett.ts:79
+  }  // dunnett.ts:67
+  return (density * (-js::Math::expm1(logIn)));  // dunnett.ts:81
 };  // dunnett.ts:62
-  return ::rs::htest::dunnett::wholeLine(f);  // dunnett.ts:81
+  return (twoSided ? (2.0 * ::rs::htest::dunnett::wholeLine(f, js::cast<js::Opt<double>>(0.0))) : ::rs::htest::dunnett::wholeLine(f));  // dunnett.ts:85
 }
 
-// dunnett.ts:88
+// dunnett.ts:92
 double pDunnettUpper(double c, const js::Array<double>& lambda, double df, bool twoSided) {
   if ((js::Number::isNaN(c) || js::Number::isNaN(df))) {
-    return js::NaN;  // dunnett.ts:89
-  }  // dunnett.ts:89
-  if (twoSided) {
-    (c = js::Math::abs(c));  // dunnett.ts:90
-  }  // dunnett.ts:90
-  if ((c == js::Infinity)) {
-    return 0.0;  // dunnett.ts:91
-  }  // dunnett.ts:91
-  if ((c == (-js::Infinity))) {
-    return 1.0;  // dunnett.ts:92
-  }  // dunnett.ts:92
-  if ((twoSided && (c == 0.0))) {
-    return 1.0;  // dunnett.ts:93
+    return js::NaN;  // dunnett.ts:93
   }  // dunnett.ts:93
-  if ((df == js::Infinity)) {
-    return js::Math::min(1.0, ::rs::htest::dunnett::conditionalUpper(c, lambda, twoSided));  // dunnett.ts:94
+  if (twoSided) {
+    (c = js::Math::abs(c));  // dunnett.ts:94
   }  // dunnett.ts:94
-  double a = (df / 2.0);  // dunnett.ts:95
-  double logConst = (((js::Math::log(2.0) + (0.5 * js::Math::log(a))) - (0.5 * ::rs::htest::dunnett::LOG_2PI)) - ::rs::special::loader::stirlerr(a));  // dunnett.ts:96
+  if ((c == js::Infinity)) {
+    return 0.0;  // dunnett.ts:95
+  }  // dunnett.ts:95
+  if ((c == (-js::Infinity))) {
+    return 1.0;  // dunnett.ts:96
+  }  // dunnett.ts:96
+  if ((twoSided && (c == 0.0))) {
+    return 1.0;  // dunnett.ts:97
+  }  // dunnett.ts:97
+  if ((df == js::Infinity)) {
+    return js::Math::min(1.0, ::rs::htest::dunnett::conditionalUpper(c, lambda, twoSided));  // dunnett.ts:98
+  }  // dunnett.ts:98
+  double a = (df / 2.0);  // dunnett.ts:99
+  double logConst = (((js::Math::log(2.0) + (0.5 * js::Math::log(a))) - (0.5 * ::rs::htest::dunnett::LOG_2PI)) - ::rs::special::loader::stirlerr(a));  // dunnett.ts:100
   auto g = [&](double v) -> double {
-  double ld = (logConst - (a * ((js::Math::expm1((2.0 * v)) - (2.0 * v)))));  // dunnett.ts:98
+  double ld = (logConst - (a * ((js::Math::expm1((2.0 * v)) - (2.0 * v)))));  // dunnett.ts:102
   if ((ld < (-745.0))) {
-    return 0.0;  // dunnett.ts:99
-  }  // dunnett.ts:99
-  return (js::Math::exp(ld) * ::rs::htest::dunnett::conditionalUpper((c * js::Math::exp(v)), js::arg_copy(lambda), twoSided));  // dunnett.ts:100
-};  // dunnett.ts:97
-  return js::Math::min(1.0, ::rs::htest::dunnett::wholeLine(g, js::cast<js::Opt<double>>((-js::Infinity)), js::cast<js::Opt<bool>>(true)));  // dunnett.ts:102
+    return 0.0;  // dunnett.ts:103
+  }  // dunnett.ts:103
+  return (js::Math::exp(ld) * ::rs::htest::dunnett::conditionalUpper((c * js::Math::exp(v)), js::arg_copy(lambda), twoSided));  // dunnett.ts:104
+};  // dunnett.ts:101
+  return js::Math::min(1.0, ::rs::htest::dunnett::wholeLine(g, js::cast<js::Opt<double>>((-js::Infinity)), js::cast<js::Opt<bool>>(true)));  // dunnett.ts:106
 }
 
 }  // namespace rs::htest::dunnett

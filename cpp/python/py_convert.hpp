@@ -5,8 +5,12 @@
 //   `event` would count such a row as censored without a word;
 // - the fields of an options object are found by their Python or their JS names.
 #pragma once
+#include <cstdlib>
 #include <functional>
 #include <typeinfo>
+#ifndef _MSC_VER
+#include <cxxabi.h>
+#endif
 
 #include "js.hpp"
 #include "py_node.hpp"
@@ -67,6 +71,13 @@ Node to_node(const T& v);
 template <class S>
 std::string struct_name() {
   std::string s = typeid(S).name();  // ("struct rs::htest::tTest::TTestResult")
+#ifndef _MSC_VER  // (Linux and macOS give the mangled name; _display.py asks for the names of the grids)
+  int status = 0;
+  if (char* d = abi::__cxa_demangle(s.c_str(), nullptr, nullptr, &status)) {
+    s = d;
+    std::free(d);
+  }
+#endif
   const auto p = s.rfind(':');
   return p == std::string::npos ? s : s.substr(p + 1);
 }

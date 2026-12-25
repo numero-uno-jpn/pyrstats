@@ -2626,6 +2626,11 @@ bool same_value(const A& a, const B& b) {
     if (x == 0 && y == 0) return js::fp::signbit(x) == js::fp::signbit(y);
     return x == y;
   } else {
+    // (two numbers that a dynamic value, a union or an optional holds: lmerAnova's sameFrame, a missing value of the data)
+    if constexpr (!std::is_same_v<bare_t<A>, String> && !std::is_same_v<bare_t<B>, String>) {
+      const Value x = cast<Value>(a), y = cast<Value>(b);
+      if (x.template is<double>() && y.template is<double>()) return same_value(x.template as<double>(), y.template as<double>());
+    }
     return seq(a, b);
   }
 }

@@ -1,0 +1,62 @@
+# Publishes the wheels of a finished "wheels" run on PyPI: the very files that were tested there, nothing is built here.
+# PyPI trusts this workflow by name (Trusted Publishing: owner numero-uno-jpn, repository pyrstats, workflow publish.yml,
+# environment pypi or testpypi); there is no token. A version can be published only once.
+#
+#   gh workflow run publish.yml -f run=<id of the wheels run> -f version=0.1.0 -f target=testpypi
+name: publish
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Id of the "wheels" run (with macOS) whose wheels are published
+        type: string
+        required: true
+      version:
+        description: The version, as a check
+        type: string
+        required: true
+      target:
+        type: choice
+        options: [testpypi, pypi]
+        default: testpypi
+permissions: {}
+concurrency: { group: publish }
+defaults: { run: { shell: bash } }
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    permissions: { contents: read, actions: read }
+    env: { GH_TOKEN: '${{ github.token }}', RUN: '${{ inputs.run }}', VERSION: '${{ inputs.version }}' }
+    steps:
+      - name: The run is a successful one of "wheels" on this commit
+        run: |
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '"\(.path) \(.conclusion) \(.head_sha)"' | tee run.txt
+          grep -qx ".github/workflows/wheels.yml success $GITHUB_SHA" run.txt
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'wheel-*', merge-multiple: true, path: dist, run-id: '${{ inputs.run }}', github-token: '${{ github.token }}' }
+      - name: One wheel for each system, of this version
+        run: |
+          ls -l dist
+          for system in 'manylinux*_x86_64' 'manylinux*_aarch64' win_amd64 win_arm64 'macosx_*_arm64'; do
+            set -- dist/pyrstats-"$VERSION"-cp311-abi3-$system.whl
+            [ $# = 1 ] && [ -f "$1" ] || { echo "no single wheel for $system"; exit 1; }
+          done
+          [ "$(ls dist | wc -l)" = 5 ]
+          pipx run twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist, retention-days: 7 }
+
+  publish:
+    needs: check
+    runs-on: ubuntu-24.04
+    environment:
+      name: ${{ inputs.target }}
+      url: ${{ inputs.target == 'pypi' && 'https://pypi.org/p/pyrstats' || 'https://test.pypi.org/p/pyrstats' }}
+    permissions: { id-token: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          repository-url: ${{ inputs.target == 'pypi' && 'https://upload.pypi.org/legacy/' || 'https://test.pypi.org/legacy/' }}

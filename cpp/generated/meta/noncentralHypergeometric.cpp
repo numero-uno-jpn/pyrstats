@@ -33,296 +33,350 @@ js::Obj<::rs::_anon::logDensity_Result> logDensity(const js::Obj<::rs::meta::non
   double hi = js::deref(__d3, "hi")->hi;
   js::Float64Array lc = js::deref(__d3, "lc")->lc;
   double x = js::deref(__d3, "x")->x;
+  double n1 = js::deref(__d3, "n1")->n1;
+  double n2 = js::deref(__d3, "n2")->n2;
+  double m1 = js::deref(__d3, "m1")->m1;
   if ((hi == lo)) {
     return [&]() { auto __o4 = js::make<::rs::_anon::logDensity_Result>(); __o4->ll = 0.0; __o4->d1 = 0.0; __o4->d2 = 0.0; return __o4; }();  // noncentralHypergeometric.ts:32
   }  // noncentralHypergeometric.ts:32
-  double mx = (-js::Infinity);  // noncentralHypergeometric.ts:33
-  {
-    const double __start5 = lo;  // noncentralHypergeometric.ts:34
-    if (js::Number::isInteger(__start5)) for (double u = __start5; (u <= hi); u++) {
-      double v = (js::get(lc, (u - lo)) + (u * t));  // noncentralHypergeometric.ts:34
-      if ((v > mx)) {
-        (mx = v);  // noncentralHypergeometric.ts:34
-      }  // noncentralHypergeometric.ts:34
+  if (!((js::Math::abs(t) <= 700.0))) {
+    return ::rs::meta::noncentralHypergeometric::logDensityOfAll(m, t);  // noncentralHypergeometric.ts:34
+  }  // noncentralHypergeometric.ts:34
+  double odds = js::Math::exp(t);  // noncentralHypergeometric.ts:37
+  double rest = (n2 - m1);  // noncentralHypergeometric.ts:37
+  double mode = lo;  // noncentralHypergeometric.ts:38
+  for (double end = hi; (mode < end); ) {
+    double mid = js::Math::floor((((mode + end)) / 2.0));  // noncentralHypergeometric.ts:40
+    if ((((((n1 - mid)) * ((m1 - mid))) * odds) > (((mid + 1.0)) * (((rest + mid) + 1.0))))) {
+      (mode = (mid + 1.0));  // noncentralHypergeometric.ts:41
+    }  // noncentralHypergeometric.ts:41
+    else {
+      (end = mid);  // noncentralHypergeometric.ts:41
     }
-    else for (double u = __start5; (u <= hi); u++) {
-      double v = (js::get(lc, (u - lo)) + (u * t));  // noncentralHypergeometric.ts:34
-      if ((v > mx)) {
-        (mx = v);  // noncentralHypergeometric.ts:34
-      }  // noncentralHypergeometric.ts:34
-    }
-  }
-  double s = 0.0;  // noncentralHypergeometric.ts:35
-  double s1 = 0.0;  // noncentralHypergeometric.ts:35
-  double s2 = 0.0;  // noncentralHypergeometric.ts:35
-  {
-    const double __start6 = lo;  // noncentralHypergeometric.ts:36
-    if (js::Number::isInteger(__start6)) for (double u = __start6; (u <= hi); u++) {
-      double w = js::Math::exp(((js::get(lc, (u - lo)) + (u * t)) - mx));  // noncentralHypergeometric.ts:36
-      (s += w);  // noncentralHypergeometric.ts:36
-      (s1 += (w * u));  // noncentralHypergeometric.ts:36
-      (s2 += ((w * u) * u));  // noncentralHypergeometric.ts:36
-    }
-    else for (double u = __start6; (u <= hi); u++) {
-      double w = js::Math::exp(((js::get(lc, (u - lo)) + (u * t)) - mx));  // noncentralHypergeometric.ts:36
-      (s += w);  // noncentralHypergeometric.ts:36
-      (s1 += (w * u));  // noncentralHypergeometric.ts:36
-      (s2 += ((w * u) * u));  // noncentralHypergeometric.ts:36
-    }
-  }
-  double mean = (s1 / s);  // noncentralHypergeometric.ts:37
-  double varX = js::Math::max(0.0, ((s2 / s) - (mean * mean)));  // noncentralHypergeometric.ts:37
-  return [&]() { auto __o7 = js::make<::rs::_anon::logDensity_Result>(); __o7->ll = (((js::get(lc, (x - lo)) + (x * t)) - mx) - js::Math::log(s)); __o7->d1 = (x - mean); __o7->d2 = (-varX); return __o7; }();  // noncentralHypergeometric.ts:38
+  }  // noncentralHypergeometric.ts:39
+  double others = 0.0;  // noncentralHypergeometric.ts:45
+  double first = 0.0;  // noncentralHypergeometric.ts:45
+  double second = 0.0;  // noncentralHypergeometric.ts:45
+  for (double u = mode, w = 1.0; (u < hi); ) {
+    (w *= ((((((n1 - u)) * ((m1 - u))) * odds)) / ((((u + 1.0)) * (((rest + u) + 1.0))))));  // noncentralHypergeometric.ts:47
+    double distance = (++u - mode);  // noncentralHypergeometric.ts:48
+    double term = (w * distance);  // noncentralHypergeometric.ts:48
+    (others += w);  // noncentralHypergeometric.ts:49
+    (first += term);  // noncentralHypergeometric.ts:49
+    (second += (term * distance));  // noncentralHypergeometric.ts:49
+    if (((w < 1e-22) && ((term * distance) <= (1e-20 * second)))) {
+      break;
+    }  // noncentralHypergeometric.ts:50
+  }  // noncentralHypergeometric.ts:46
+  for (double u = mode, w = 1.0; (u > lo); ) {
+    (w *= (((u * ((rest + u)))) / ((((((n1 - u) + 1.0)) * (((m1 - u) + 1.0))) * odds))));  // noncentralHypergeometric.ts:53
+    double distance = (--u - mode);  // noncentralHypergeometric.ts:54
+    double term = (w * distance);  // noncentralHypergeometric.ts:54
+    (others += w);  // noncentralHypergeometric.ts:55
+    (first += term);  // noncentralHypergeometric.ts:55
+    (second += (term * distance));  // noncentralHypergeometric.ts:55
+    if (((w < 1e-22) && ((term * distance) <= (1e-20 * second)))) {
+      break;
+    }  // noncentralHypergeometric.ts:56
+  }  // noncentralHypergeometric.ts:52
+  double mean = (first / ((1.0 + others)));  // noncentralHypergeometric.ts:58
+  double variance = js::Math::max(0.0, ((second / ((1.0 + others))) - (mean * mean)));  // noncentralHypergeometric.ts:58
+  return [&]() { auto __o5 = js::make<::rs::_anon::logDensity_Result>(); __o5->ll = (((js::get(lc, (x - lo)) - js::get(lc, (mode - lo))) + (((x - mode)) * t)) - js::Math::log1p(others)); __o5->d1 = ((x - mode) - mean); __o5->d2 = (-variance); return __o5; }();  // noncentralHypergeometric.ts:59
 }
 
-js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>> GH = js::module_init<js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>>>([]() -> js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>> { return js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>>(); }, "noncentralHypergeometric.ts:42");  // noncentralHypergeometric.ts:42
-// noncentralHypergeometric.ts:43
+// noncentralHypergeometric.ts:63
+js::Obj<::rs::_anon::logDensity_Result> logDensityOfAll(const js::Obj<::rs::meta::noncentralHypergeometric::TableMargins>& __param0, double t) {
+  double lo = js::deref(__param0, "lo")->lo;
+  double hi = js::deref(__param0, "hi")->hi;
+  js::Float64Array lc = js::deref(__param0, "lc")->lc;
+  double x = js::deref(__param0, "x")->x;
+  double mx = (-js::Infinity);  // noncentralHypergeometric.ts:64
+  {
+    const double __start6 = lo;  // noncentralHypergeometric.ts:65
+    if (js::Number::isInteger(__start6)) for (double u = __start6; (u <= hi); u++) {
+      double v = (js::get(lc, (u - lo)) + (u * t));  // noncentralHypergeometric.ts:65
+      if ((v > mx)) {
+        (mx = v);  // noncentralHypergeometric.ts:65
+      }  // noncentralHypergeometric.ts:65
+    }
+    else for (double u = __start6; (u <= hi); u++) {
+      double v = (js::get(lc, (u - lo)) + (u * t));  // noncentralHypergeometric.ts:65
+      if ((v > mx)) {
+        (mx = v);  // noncentralHypergeometric.ts:65
+      }  // noncentralHypergeometric.ts:65
+    }
+  }
+  double s = 0.0;  // noncentralHypergeometric.ts:66
+  double s1 = 0.0;  // noncentralHypergeometric.ts:66
+  double s2 = 0.0;  // noncentralHypergeometric.ts:66
+  {
+    const double __start7 = lo;  // noncentralHypergeometric.ts:67
+    if (js::Number::isInteger(__start7)) for (double u = __start7; (u <= hi); u++) {
+      double w = js::Math::exp(((js::get(lc, (u - lo)) + (u * t)) - mx));  // noncentralHypergeometric.ts:67
+      (s += w);  // noncentralHypergeometric.ts:67
+      (s1 += (w * u));  // noncentralHypergeometric.ts:67
+      (s2 += ((w * u) * u));  // noncentralHypergeometric.ts:67
+    }
+    else for (double u = __start7; (u <= hi); u++) {
+      double w = js::Math::exp(((js::get(lc, (u - lo)) + (u * t)) - mx));  // noncentralHypergeometric.ts:67
+      (s += w);  // noncentralHypergeometric.ts:67
+      (s1 += (w * u));  // noncentralHypergeometric.ts:67
+      (s2 += ((w * u) * u));  // noncentralHypergeometric.ts:67
+    }
+  }
+  double mean = (s1 / s);  // noncentralHypergeometric.ts:68
+  double varX = js::Math::max(0.0, ((s2 / s) - (mean * mean)));  // noncentralHypergeometric.ts:68
+  return [&]() { auto __o8 = js::make<::rs::_anon::logDensity_Result>(); __o8->ll = (((js::get(lc, (x - lo)) + (x * t)) - mx) - js::Math::log(s)); __o8->d1 = (x - mean); __o8->d2 = (-varX); return __o8; }();  // noncentralHypergeometric.ts:69
+}
+
+js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>> GH = js::module_init<js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>>>([]() -> js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>> { return js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>>(); }, "noncentralHypergeometric.ts:73");  // noncentralHypergeometric.ts:73
+// noncentralHypergeometric.ts:74
 js::Obj<::rs::_anon::gaussLegendre_Result> gaussHermite(double n) {
-  js::Opt<js::Obj<::rs::_anon::gaussLegendre_Result>> hit = js::cast<js::Opt<js::Obj<::rs::_anon::gaussLegendre_Result>>>(::rs::meta::noncentralHypergeometric::GH.get(n));  // noncentralHypergeometric.ts:44
+  js::Opt<js::Obj<::rs::_anon::gaussLegendre_Result>> hit = js::cast<js::Opt<js::Obj<::rs::_anon::gaussLegendre_Result>>>(::rs::meta::noncentralHypergeometric::GH.get(n));  // noncentralHypergeometric.ts:75
   if (js::truthy(hit)) {
-    return js::cast<js::Obj<::rs::_anon::gaussLegendre_Result>>(hit);  // noncentralHypergeometric.ts:45
-  }  // noncentralHypergeometric.ts:45
-  js::Array<double> x = js::Array<double>::of_length(n).fill(0.0);  // noncentralHypergeometric.ts:47
-  js::Array<double> w = js::Array<double>::of_length(n).fill(0.0);  // noncentralHypergeometric.ts:47
-  double m = js::Math::floor((((n + 1.0)) / 2.0));  // noncentralHypergeometric.ts:48
-  double z = 0.0;  // noncentralHypergeometric.ts:49
+    return js::cast<js::Obj<::rs::_anon::gaussLegendre_Result>>(hit);  // noncentralHypergeometric.ts:76
+  }  // noncentralHypergeometric.ts:76
+  js::Array<double> x = js::Array<double>::of_length(n).fill(0.0);  // noncentralHypergeometric.ts:78
+  js::Array<double> w = js::Array<double>::of_length(n).fill(0.0);  // noncentralHypergeometric.ts:78
+  double m = js::Math::floor((((n + 1.0)) / 2.0));  // noncentralHypergeometric.ts:79
+  double z = 0.0;  // noncentralHypergeometric.ts:80
   for (double i = 0.0; (i < m); i++) {
     if ((i == 0.0)) {
-      (z = (js::Math::sqrt(((2.0 * n) + 1.0)) - (1.85575 * js::pow((((2.0 * n) + 1.0)), (-0.16667)))));  // noncentralHypergeometric.ts:51
-    }  // noncentralHypergeometric.ts:51
+      (z = (js::Math::sqrt(((2.0 * n) + 1.0)) - (1.85575 * js::pow((((2.0 * n) + 1.0)), (-0.16667)))));  // noncentralHypergeometric.ts:82
+    }  // noncentralHypergeometric.ts:82
     else {
       if ((i == 1.0)) {
-        (z -= (((1.14 * js::pow(n, 0.426))) / z));  // noncentralHypergeometric.ts:52
-      }  // noncentralHypergeometric.ts:52
+        (z -= (((1.14 * js::pow(n, 0.426))) / z));  // noncentralHypergeometric.ts:83
+      }  // noncentralHypergeometric.ts:83
       else {
         if ((i == 2.0)) {
-          (z = ((1.86 * z) - (0.86 * js::get(x, js::ii(0.0)))));  // noncentralHypergeometric.ts:53
-        }  // noncentralHypergeometric.ts:53
+          (z = ((1.86 * z) - (0.86 * js::get(x, js::ii(0.0)))));  // noncentralHypergeometric.ts:84
+        }  // noncentralHypergeometric.ts:84
         else {
           if ((i == 3.0)) {
-            (z = ((1.91 * z) - (0.91 * js::get(x, js::ii(1.0)))));  // noncentralHypergeometric.ts:54
-          }  // noncentralHypergeometric.ts:54
+            (z = ((1.91 * z) - (0.91 * js::get(x, js::ii(1.0)))));  // noncentralHypergeometric.ts:85
+          }  // noncentralHypergeometric.ts:85
           else {
-            (z = ((2.0 * z) - js::get(x, js::ii((i - 2.0)))));  // noncentralHypergeometric.ts:55
+            (z = ((2.0 * z) - js::get(x, js::ii((i - 2.0)))));  // noncentralHypergeometric.ts:86
           }
         }
       }
     }
-    double pp = 0.0;  // noncentralHypergeometric.ts:56
+    double pp = 0.0;  // noncentralHypergeometric.ts:87
     for (double it = 0.0; (it < 100.0); it++) {
-      double p1 = js::pow(js::Math::PI, (-0.25));  // noncentralHypergeometric.ts:58
-      double p2 = 0.0;  // noncentralHypergeometric.ts:58
+      double p1 = js::pow(js::Math::PI, (-0.25));  // noncentralHypergeometric.ts:89
+      double p2 = 0.0;  // noncentralHypergeometric.ts:89
       for (double j = 1.0; (j <= n); j++) {
-        double p3 = p2;  // noncentralHypergeometric.ts:59
-        (p2 = p1);  // noncentralHypergeometric.ts:59
-        (p1 = (((z * js::Math::sqrt((2.0 / j))) * p2) - (js::Math::sqrt((((j - 1.0)) / j)) * p3)));  // noncentralHypergeometric.ts:59
-      }  // noncentralHypergeometric.ts:59
-      (pp = (js::Math::sqrt((2.0 * n)) * p2));  // noncentralHypergeometric.ts:60
-      double z1 = z;  // noncentralHypergeometric.ts:61
-      (z = (z1 - (p1 / pp)));  // noncentralHypergeometric.ts:61
+        double p3 = p2;  // noncentralHypergeometric.ts:90
+        (p2 = p1);  // noncentralHypergeometric.ts:90
+        (p1 = (((z * js::Math::sqrt((2.0 / j))) * p2) - (js::Math::sqrt((((j - 1.0)) / j)) * p3)));  // noncentralHypergeometric.ts:90
+      }  // noncentralHypergeometric.ts:90
+      (pp = (js::Math::sqrt((2.0 * n)) * p2));  // noncentralHypergeometric.ts:91
+      double z1 = z;  // noncentralHypergeometric.ts:92
+      (z = (z1 - (p1 / pp)));  // noncentralHypergeometric.ts:92
       if ((js::Math::abs((z - z1)) <= (1e-15 * js::Math::max(1.0, js::Math::abs(z))))) {
         break;
-      }  // noncentralHypergeometric.ts:62
-    }  // noncentralHypergeometric.ts:57
-    (js::ref(x, js::ii(i)) = z);  // noncentralHypergeometric.ts:64
-    (js::ref(x, ((n - 1.0) - i)) = (-z));  // noncentralHypergeometric.ts:64
-    (js::ref(w, js::ii(i)) = (2.0 / ((pp * pp))));  // noncentralHypergeometric.ts:64
-    (js::ref(w, ((n - 1.0) - i)) = js::get(w, js::ii(i)));  // noncentralHypergeometric.ts:64
-  }  // noncentralHypergeometric.ts:50
-  js::Obj<::rs::_anon::gaussLegendre_Result> out = [&]() { auto __o8 = js::make<::rs::_anon::gaussLegendre_Result>(); __o8->x = x.reverse(); __o8->w = w.reverse(); return __o8; }();  // noncentralHypergeometric.ts:66
-  js::cast<js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>>>(::rs::meta::noncentralHypergeometric::GH.set(n, out));  // noncentralHypergeometric.ts:67
-  return out;  // noncentralHypergeometric.ts:68
+      }  // noncentralHypergeometric.ts:93
+    }  // noncentralHypergeometric.ts:88
+    (js::ref(x, js::ii(i)) = z);  // noncentralHypergeometric.ts:95
+    (js::ref(x, ((n - 1.0) - i)) = (-z));  // noncentralHypergeometric.ts:95
+    (js::ref(w, js::ii(i)) = (2.0 / ((pp * pp))));  // noncentralHypergeometric.ts:95
+    (js::ref(w, ((n - 1.0) - i)) = js::get(w, js::ii(i)));  // noncentralHypergeometric.ts:95
+  }  // noncentralHypergeometric.ts:81
+  js::Obj<::rs::_anon::gaussLegendre_Result> out = [&]() { auto __o9 = js::make<::rs::_anon::gaussLegendre_Result>(); __o9->x = x.reverse(); __o9->w = w.reverse(); return __o9; }();  // noncentralHypergeometric.ts:97
+  js::cast<js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>>>(::rs::meta::noncentralHypergeometric::GH.set(n, out));  // noncentralHypergeometric.ts:98
+  return out;  // noncentralHypergeometric.ts:99
 }
 
-// noncentralHypergeometric.ts:77
+// noncentralHypergeometric.ts:108
 double modeOfIntegrand(const js::Obj<::rs::meta::noncentralHypergeometric::TableMargins>& m, double eta, double t2) {
   auto at = [&](double b) -> js::Obj<::rs::_anon::modeOfIntegrand_atRet> {
-  js::Obj<::rs::_anon::logDensity_Result> d = ::rs::meta::noncentralHypergeometric::logDensity(js::arg_copy(m), (eta + b));  // noncentralHypergeometric.ts:79
-  double g1 = (js::deref(d, "d1")->d1 - (b / t2));  // noncentralHypergeometric.ts:79
-  return [&]() { auto __o9 = js::make<::rs::_anon::modeOfIntegrand_atRet>(); __o9->g1 = g1; __o9->step = (g1 / ((js::deref(d, "d2")->d2 - (1.0 / t2)))); return __o9; }();  // noncentralHypergeometric.ts:80
-};  // noncentralHypergeometric.ts:78
-  double b = 0.0;  // noncentralHypergeometric.ts:82
-  double step = js::Infinity;  // noncentralHypergeometric.ts:82
-  js::Array<double> points = js::Array<double>{b};  // noncentralHypergeometric.ts:83
-  js::Array<double> steps = js::Array<double>{};  // noncentralHypergeometric.ts:83
+  js::Obj<::rs::_anon::logDensity_Result> d = ::rs::meta::noncentralHypergeometric::logDensity(js::arg_copy(m), (eta + b));  // noncentralHypergeometric.ts:110
+  double g1 = (js::deref(d, "d1")->d1 - (b / t2));  // noncentralHypergeometric.ts:110
+  return [&]() { auto __o10 = js::make<::rs::_anon::modeOfIntegrand_atRet>(); __o10->g1 = g1; __o10->step = (g1 / ((js::deref(d, "d2")->d2 - (1.0 / t2)))); return __o10; }();  // noncentralHypergeometric.ts:111
+};  // noncentralHypergeometric.ts:109
+  double b = 0.0;  // noncentralHypergeometric.ts:113
+  double step = js::Infinity;  // noncentralHypergeometric.ts:113
+  js::Array<double> points = js::Array<double>{b};  // noncentralHypergeometric.ts:114
+  js::Array<double> steps = js::Array<double>{};  // noncentralHypergeometric.ts:114
   for (double it = 0.0; (it < 100.0); it++) {
-    ([&]() { auto __d10 = js::fn_of(at, "at")(b); step = js::deref(__d10, "step")->step; }());  // noncentralHypergeometric.ts:85
-    (b -= step);  // noncentralHypergeometric.ts:86
+    ([&]() { auto __d11 = js::fn_of(at, "at")(b); step = js::deref(__d11, "step")->step; }());  // noncentralHypergeometric.ts:116
+    (b -= step);  // noncentralHypergeometric.ts:117
     if ((js::Math::abs(step) <= (1e-14 * js::Math::max(1.0, js::Math::abs(b))))) {
-      return b;  // noncentralHypergeometric.ts:87
-    }  // noncentralHypergeometric.ts:87
-    double met = points.indexOf(b);  // noncentralHypergeometric.ts:89
+      return b;  // noncentralHypergeometric.ts:118
+    }  // noncentralHypergeometric.ts:118
+    double met = points.indexOf(b);  // noncentralHypergeometric.ts:120
     if ((met >= 0.0)) {
-      double period = ((it + 1.0) - met);  // noncentralHypergeometric.ts:91
-      double end = (met + (js::mod(((100.0 - met)), period)));  // noncentralHypergeometric.ts:91
-      (step = ((end == met) ? step : js::get(steps, (end - 1.0))));  // noncentralHypergeometric.ts:92
-      (b = js::get(points, end));  // noncentralHypergeometric.ts:93
+      double period = ((it + 1.0) - met);  // noncentralHypergeometric.ts:122
+      double end = (met + (js::mod(((100.0 - met)), period)));  // noncentralHypergeometric.ts:122
+      (step = ((end == met) ? step : js::get(steps, (end - 1.0))));  // noncentralHypergeometric.ts:123
+      (b = js::get(points, end));  // noncentralHypergeometric.ts:124
       break;
-    }  // noncentralHypergeometric.ts:90
-    points.push(b);  // noncentralHypergeometric.ts:96
-    steps.push(step);  // noncentralHypergeometric.ts:97
-  }  // noncentralHypergeometric.ts:84
+    }  // noncentralHypergeometric.ts:121
+    points.push(b);  // noncentralHypergeometric.ts:127
+    steps.push(step);  // noncentralHypergeometric.ts:128
+  }  // noncentralHypergeometric.ts:115
   if ((js::Math::abs(step) <= (1e-10 * js::Math::max(1.0, js::Math::abs(b))))) {
-    return b;  // noncentralHypergeometric.ts:100
-  }  // noncentralHypergeometric.ts:100
-  double lo = (t2 * ((js::deref(m, "x")->x - js::deref(m, "hi")->hi)));  // noncentralHypergeometric.ts:101
-  double hi = (t2 * ((js::deref(m, "x")->x - js::deref(m, "lo")->lo)));  // noncentralHypergeometric.ts:101
-  (b = (((lo + hi)) / 2.0));  // noncentralHypergeometric.ts:102
+    return b;  // noncentralHypergeometric.ts:131
+  }  // noncentralHypergeometric.ts:131
+  double lo = (t2 * ((js::deref(m, "x")->x - js::deref(m, "hi")->hi)));  // noncentralHypergeometric.ts:132
+  double hi = (t2 * ((js::deref(m, "x")->x - js::deref(m, "lo")->lo)));  // noncentralHypergeometric.ts:132
+  (b = (((lo + hi)) / 2.0));  // noncentralHypergeometric.ts:133
   for (double it = 0.0; (it < 2000.0); it++) {
-    auto __d11 = js::fn_of(at, "at")(b);  // noncentralHypergeometric.ts:104
-    double g1 = js::deref(__d11, "g1")->g1;
-    double s = js::deref(__d11, "step")->step;
+    auto __d12 = js::fn_of(at, "at")(b);  // noncentralHypergeometric.ts:135
+    double g1 = js::deref(__d12, "g1")->g1;
+    double s = js::deref(__d12, "step")->step;
     if ((g1 > 0.0)) {
-      (lo = b);  // noncentralHypergeometric.ts:105
-    }  // noncentralHypergeometric.ts:105
+      (lo = b);  // noncentralHypergeometric.ts:136
+    }  // noncentralHypergeometric.ts:136
     else {
       if ((g1 < 0.0)) {
-        (hi = b);  // noncentralHypergeometric.ts:106
-      }  // noncentralHypergeometric.ts:106
+        (hi = b);  // noncentralHypergeometric.ts:137
+      }  // noncentralHypergeometric.ts:137
       else {
-        return b;  // noncentralHypergeometric.ts:107
+        return b;  // noncentralHypergeometric.ts:138
       }
     }
-    double next = (b - s);  // noncentralHypergeometric.ts:109
+    double next = (b - s);  // noncentralHypergeometric.ts:140
     if ((!(((next > lo) && (next < hi))) || (js::Math::abs(s) > (0.5 * js::Math::abs(step))))) {
-      (next = (lo + (((hi - lo)) / 2.0)));  // noncentralHypergeometric.ts:110
-    }  // noncentralHypergeometric.ts:110
-    (step = (next - b));  // noncentralHypergeometric.ts:111
-    (b = next);  // noncentralHypergeometric.ts:112
+      (next = (lo + (((hi - lo)) / 2.0)));  // noncentralHypergeometric.ts:141
+    }  // noncentralHypergeometric.ts:141
+    (step = (next - b));  // noncentralHypergeometric.ts:142
+    (b = next);  // noncentralHypergeometric.ts:143
     if ((js::Math::abs(step) <= (1e-9 * js::Math::max(1.0, js::Math::abs(b))))) {
       break;
-    }  // noncentralHypergeometric.ts:114
-  }  // noncentralHypergeometric.ts:103
-  return b;  // noncentralHypergeometric.ts:116
+    }  // noncentralHypergeometric.ts:145
+  }  // noncentralHypergeometric.ts:134
+  return b;  // noncentralHypergeometric.ts:147
 }
 
-// noncentralHypergeometric.ts:125
+// noncentralHypergeometric.ts:156
 double logIntegrated(const js::Obj<::rs::meta::noncentralHypergeometric::TableMargins>& m, double eta, double tau, js::Opt<double> nodes__arg) {
   double nodes = js::defaulted<double>(nodes__arg, [&]() { return 40.0; });
   if ((tau == 0.0)) {
-    return js::deref(::rs::meta::noncentralHypergeometric::logDensity(m, eta), "ll")->ll;  // noncentralHypergeometric.ts:126
-  }  // noncentralHypergeometric.ts:126
-  double t2 = (tau * tau);  // noncentralHypergeometric.ts:127
-  double b = ::rs::meta::noncentralHypergeometric::modeOfIntegrand(m, eta, t2);  // noncentralHypergeometric.ts:128
-  double curv = (-((js::deref(::rs::meta::noncentralHypergeometric::logDensity(m, (eta + b)), "d2")->d2 - (1.0 / t2))));  // noncentralHypergeometric.ts:129
-  double s = js::Math::sqrt((2.0 / curv));  // noncentralHypergeometric.ts:130
-  auto __d12 = ::rs::meta::noncentralHypergeometric::gaussHermite(nodes);  // noncentralHypergeometric.ts:131
-  js::Array<double> x = js::deref(__d12, "x")->x;
-  js::Array<double> w = js::deref(__d12, "w")->w;
-  double mx = (-js::Infinity);  // noncentralHypergeometric.ts:132
+    return js::deref(::rs::meta::noncentralHypergeometric::logDensity(m, eta), "ll")->ll;  // noncentralHypergeometric.ts:157
+  }  // noncentralHypergeometric.ts:157
+  double t2 = (tau * tau);  // noncentralHypergeometric.ts:158
+  double b = ::rs::meta::noncentralHypergeometric::modeOfIntegrand(m, eta, t2);  // noncentralHypergeometric.ts:159
+  double curv = (-((js::deref(::rs::meta::noncentralHypergeometric::logDensity(m, (eta + b)), "d2")->d2 - (1.0 / t2))));  // noncentralHypergeometric.ts:160
+  double s = js::Math::sqrt((2.0 / curv));  // noncentralHypergeometric.ts:161
+  auto __d13 = ::rs::meta::noncentralHypergeometric::gaussHermite(nodes);  // noncentralHypergeometric.ts:162
+  js::Array<double> x = js::deref(__d13, "x")->x;
+  js::Array<double> w = js::deref(__d13, "w")->w;
+  double mx = (-js::Infinity);  // noncentralHypergeometric.ts:163
   js::Array<double> vals = js::cast<js::Array<double>>(x.map([&](double xi) -> double {
-  double u = (b + (s * xi));  // noncentralHypergeometric.ts:133
-  double v = ((js::deref(::rs::meta::noncentralHypergeometric::logDensity(js::arg_copy(m), (eta + u)), "ll")->ll - (((u * u)) / ((2.0 * t2)))) + (xi * xi));  // noncentralHypergeometric.ts:133
+  double u = (b + (s * xi));  // noncentralHypergeometric.ts:164
+  double v = ((js::deref(::rs::meta::noncentralHypergeometric::logDensity(js::arg_copy(m), (eta + u)), "ll")->ll - (((u * u)) / ((2.0 * t2)))) + (xi * xi));  // noncentralHypergeometric.ts:164
   if ((v > mx)) {
-    (mx = v);  // noncentralHypergeometric.ts:133
-  }  // noncentralHypergeometric.ts:133
-  return v;  // noncentralHypergeometric.ts:133
-}));  // noncentralHypergeometric.ts:133
-  double sum = 0.0;  // noncentralHypergeometric.ts:134
+    (mx = v);  // noncentralHypergeometric.ts:164
+  }  // noncentralHypergeometric.ts:164
+  return v;  // noncentralHypergeometric.ts:164
+}));  // noncentralHypergeometric.ts:164
+  double sum = 0.0;  // noncentralHypergeometric.ts:165
   vals.forEach([&](double v, double i) -> void {
-  (sum += (js::get(w, js::ii(i)) * js::Math::exp((v - mx))));  // noncentralHypergeometric.ts:135
-});  // noncentralHypergeometric.ts:135
-  return (((mx + js::Math::log(sum)) + js::Math::log(s)) - (0.5 * js::Math::log(((2.0 * js::Math::PI) * t2))));  // noncentralHypergeometric.ts:136
+  (sum += (js::get(w, js::ii(i)) * js::Math::exp((v - mx))));  // noncentralHypergeometric.ts:166
+});  // noncentralHypergeometric.ts:166
+  return (((mx + js::Math::log(sum)) + js::Math::log(s)) - (0.5 * js::Math::log(((2.0 * js::Math::PI) * t2))));  // noncentralHypergeometric.ts:167
 }
 
-// noncentralHypergeometric.ts:154
+// noncentralHypergeometric.ts:185
 js::Obj<::rs::meta::noncentralHypergeometric::WideIntegral> wideIntegral(const js::Obj<::rs::meta::noncentralHypergeometric::TableMargins>& m) {
-  auto __d13 = m;  // noncentralHypergeometric.ts:155
-  double lo = js::deref(__d13, "lo")->lo;
-  double hi = js::deref(__d13, "hi")->hi;
-  double x = js::deref(__d13, "x")->x;
-  js::Float64Array lc = js::deref(__d13, "lc")->lc;
+  auto __d14 = m;  // noncentralHypergeometric.ts:186
+  double lo = js::deref(__d14, "lo")->lo;
+  double hi = js::deref(__d14, "hi")->hi;
+  double x = js::deref(__d14, "x")->x;
+  js::Float64Array lc = js::deref(__d14, "lc")->lc;
   if ((hi == lo)) {
-    return [&]() { auto __o14 = js::make<::rs::meta::noncentralHypergeometric::WideIntegral>(); __o14->logLik = js::cast<std::function<double(double, double)>>([=]() mutable -> double { return 0.0; }); return __o14; }();  // noncentralHypergeometric.ts:156
-  }  // noncentralHypergeometric.ts:156
-  double h = js::Math::min(0.4, (0.5 / js::Math::sqrt(((((hi - lo)) / 4.0) + 1.0))));  // noncentralHypergeometric.ts:157
-  double end = js::cast<double>(::rs::meta::noncentralHypergeometric::tableEnd(m));  // noncentralHypergeometric.ts:158
+    return [&]() { auto __o15 = js::make<::rs::meta::noncentralHypergeometric::WideIntegral>(); __o15->logLik = js::cast<std::function<double(double, double)>>([=]() mutable -> double { return 0.0; }); return __o15; }();  // noncentralHypergeometric.ts:187
+  }  // noncentralHypergeometric.ts:187
+  double h = js::Math::min(0.4, (0.5 / js::Math::sqrt(((((hi - lo)) / 4.0) + 1.0))));  // noncentralHypergeometric.ts:188
+  double end = js::cast<double>(::rs::meta::noncentralHypergeometric::tableEnd(m));  // noncentralHypergeometric.ts:189
   auto logLatent = [=](double t) mutable -> double {
-  double mx = (-js::Infinity);  // noncentralHypergeometric.ts:161
+  double mx = (-js::Infinity);  // noncentralHypergeometric.ts:192
   {
-    const double __start15 = lo;  // noncentralHypergeometric.ts:162
-    if (js::Number::isInteger(__start15)) for (double u = __start15; (u <= hi); u++) {
-      (mx = js::Math::max(mx, (js::get(lc, (u - lo)) + (u * t))));  // noncentralHypergeometric.ts:162
-    }
-    else for (double u = __start15; (u <= hi); u++) {
-      (mx = js::Math::max(mx, (js::get(lc, (u - lo)) + (u * t))));  // noncentralHypergeometric.ts:162
-    }
-  }
-  double sum = 0.0;  // noncentralHypergeometric.ts:163
-  double away = 0.0;  // noncentralHypergeometric.ts:163
-  {
-    const double __start16 = lo;  // noncentralHypergeometric.ts:164
+    const double __start16 = lo;  // noncentralHypergeometric.ts:193
     if (js::Number::isInteger(__start16)) for (double u = __start16; (u <= hi); u++) {
-      double w = js::Math::exp(((js::get(lc, (u - lo)) + (u * t)) - mx));  // noncentralHypergeometric.ts:164
-      (sum += w);  // noncentralHypergeometric.ts:164
-      (away += (w * js::Math::abs((u - x))));  // noncentralHypergeometric.ts:164
+      (mx = js::Math::max(mx, (js::get(lc, (u - lo)) + (u * t))));  // noncentralHypergeometric.ts:193
     }
     else for (double u = __start16; (u <= hi); u++) {
-      double w = js::Math::exp(((js::get(lc, (u - lo)) + (u * t)) - mx));  // noncentralHypergeometric.ts:164
-      (sum += w);  // noncentralHypergeometric.ts:164
-      (away += (w * js::Math::abs((u - x))));  // noncentralHypergeometric.ts:164
+      (mx = js::Math::max(mx, (js::get(lc, (u - lo)) + (u * t))));  // noncentralHypergeometric.ts:193
     }
   }
-  return ((((js::get(lc, (x - lo)) + (x * t)) - mx) - js::Math::log(sum)) + js::Math::log((away / sum)));  // noncentralHypergeometric.ts:165
-};  // noncentralHypergeometric.ts:160
+  double sum = 0.0;  // noncentralHypergeometric.ts:194
+  double away = 0.0;  // noncentralHypergeometric.ts:194
+  {
+    const double __start17 = lo;  // noncentralHypergeometric.ts:195
+    if (js::Number::isInteger(__start17)) for (double u = __start17; (u <= hi); u++) {
+      double w = js::Math::exp(((js::get(lc, (u - lo)) + (u * t)) - mx));  // noncentralHypergeometric.ts:195
+      (sum += w);  // noncentralHypergeometric.ts:195
+      (away += (w * js::Math::abs((u - x))));  // noncentralHypergeometric.ts:195
+    }
+    else for (double u = __start17; (u <= hi); u++) {
+      double w = js::Math::exp(((js::get(lc, (u - lo)) + (u * t)) - mx));  // noncentralHypergeometric.ts:195
+      (sum += w);  // noncentralHypergeometric.ts:195
+      (away += (w * js::Math::abs((u - x))));  // noncentralHypergeometric.ts:195
+    }
+  }
+  return ((((js::get(lc, (x - lo)) + (x * t)) - mx) - js::Math::log(sum)) + js::Math::log((away / sum)));  // noncentralHypergeometric.ts:196
+};  // noncentralHypergeometric.ts:191
   auto atNodes = [&](std::function<double(double)> f) -> std::function<double(double)> {
-  js::Array<double> right = js::Array<double>{};  // noncentralHypergeometric.ts:168
-  js::Array<double> left = js::Array<double>{};  // noncentralHypergeometric.ts:168
+  js::Array<double> right = js::Array<double>{};  // noncentralHypergeometric.ts:199
+  js::Array<double> left = js::Array<double>{};  // noncentralHypergeometric.ts:199
   return [=](double j) mutable -> double {
-  js::Array<double> side = ((j < 0.0) ? left : right);  // noncentralHypergeometric.ts:170
-  double i = js::Math::abs(j);  // noncentralHypergeometric.ts:170
-  return ((js::is_unset(js::ref(side, i)) ? (js::ref(side, i) = js::fn_of(f, "f")((j * h))) : js::ref(side, i)));  // noncentralHypergeometric.ts:171
-};  // noncentralHypergeometric.ts:169
-};  // noncentralHypergeometric.ts:167
-  std::function<double(double)> density = js::fn_of(atNodes, "atNodes")([=](double t) mutable -> double { return js::deref(::rs::meta::noncentralHypergeometric::logDensity(js::arg_copy(m), t), "ll")->ll; });  // noncentralHypergeometric.ts:174
-  std::function<double(double)> latent = js::fn_of(atNodes, "atNodes")(logLatent);  // noncentralHypergeometric.ts:174
-  js::Obj<::rs::_anon::wideIntegral_last> last = [&]() { auto __o17 = js::make<::rs::_anon::wideIntegral_last>(); __o17->density = 0.0; __o17->latent = 0.0; return __o17; }();  // noncentralHypergeometric.ts:175
+  js::Array<double> side = ((j < 0.0) ? left : right);  // noncentralHypergeometric.ts:201
+  double i = js::Math::abs(j);  // noncentralHypergeometric.ts:201
+  return ((js::is_unset(js::ref(side, i)) ? (js::ref(side, i) = js::fn_of(f, "f")((j * h))) : js::ref(side, i)));  // noncentralHypergeometric.ts:202
+};  // noncentralHypergeometric.ts:200
+};  // noncentralHypergeometric.ts:198
+  std::function<double(double)> density = js::fn_of(atNodes, "atNodes")([=](double t) mutable -> double { return js::deref(::rs::meta::noncentralHypergeometric::logDensity(js::arg_copy(m), t), "ll")->ll; });  // noncentralHypergeometric.ts:205
+  std::function<double(double)> latent = js::fn_of(atNodes, "atNodes")(logLatent);  // noncentralHypergeometric.ts:205
+  js::Obj<::rs::_anon::wideIntegral_last> last = [&]() { auto __o18 = js::make<::rs::_anon::wideIntegral_last>(); __o18->density = 0.0; __o18->latent = 0.0; return __o18; }();  // noncentralHypergeometric.ts:206
   auto logSum = [=](std::function<double(double)> g, js::String kind) mutable -> double {
-  double j = js::field_get<double>(last, kind);  // noncentralHypergeometric.ts:178
-  double top = js::fn_of(g, "g")(j);  // noncentralHypergeometric.ts:178
+  double j = js::field_get<double>(last, kind);  // noncentralHypergeometric.ts:209
+  double top = js::fn_of(g, "g")(j);  // noncentralHypergeometric.ts:209
   for (double step = 1.0; ; ) {
-    double ahead = js::fn_of(g, "g")((j + step));  // noncentralHypergeometric.ts:180
+    double ahead = js::fn_of(g, "g")((j + step));  // noncentralHypergeometric.ts:211
     if ((ahead > top)) {
-      (j += step);  // noncentralHypergeometric.ts:181
-      (top = ahead);  // noncentralHypergeometric.ts:181
-      (step *= 2.0);  // noncentralHypergeometric.ts:181
+      (j += step);  // noncentralHypergeometric.ts:212
+      (top = ahead);  // noncentralHypergeometric.ts:212
+      (step *= 2.0);  // noncentralHypergeometric.ts:212
       continue;
-    }  // noncentralHypergeometric.ts:181
-    double behind = js::fn_of(g, "g")((j - step));  // noncentralHypergeometric.ts:182
+    }  // noncentralHypergeometric.ts:212
+    double behind = js::fn_of(g, "g")((j - step));  // noncentralHypergeometric.ts:213
     if ((behind > top)) {
-      (j -= step);  // noncentralHypergeometric.ts:183
-      (top = behind);  // noncentralHypergeometric.ts:183
-      (step *= (-2.0));  // noncentralHypergeometric.ts:183
+      (j -= step);  // noncentralHypergeometric.ts:214
+      (top = behind);  // noncentralHypergeometric.ts:214
+      (step *= (-2.0));  // noncentralHypergeometric.ts:214
       continue;
-    }  // noncentralHypergeometric.ts:183
+    }  // noncentralHypergeometric.ts:214
     if ((js::Math::abs(step) == 1.0)) {
       break;
-    }  // noncentralHypergeometric.ts:184
-    (step /= 2.0);  // noncentralHypergeometric.ts:185
-  }  // noncentralHypergeometric.ts:179
-  js::field_set(last, kind, j);  // noncentralHypergeometric.ts:187
-  double sum = 1.0;  // noncentralHypergeometric.ts:188
+    }  // noncentralHypergeometric.ts:215
+    (step /= 2.0);  // noncentralHypergeometric.ts:216
+  }  // noncentralHypergeometric.ts:210
+  js::field_set(last, kind, j);  // noncentralHypergeometric.ts:218
+  double sum = 1.0;  // noncentralHypergeometric.ts:219
   for (double side : js::arg_copy(js::Array<double>{(-1.0), 1.0})) {
     for (double i = 1.0; ; i++) {
-      double term = js::Math::exp((js::fn_of(g, "g")((j + (side * i))) - top));  // noncentralHypergeometric.ts:191
-      (sum += term);  // noncentralHypergeometric.ts:192
+      double term = js::Math::exp((js::fn_of(g, "g")((j + (side * i))) - top));  // noncentralHypergeometric.ts:222
+      (sum += term);  // noncentralHypergeometric.ts:223
       if (!((term > 1e-18))) {
         break;
-      }  // noncentralHypergeometric.ts:193
-    }  // noncentralHypergeometric.ts:190
-  }  // noncentralHypergeometric.ts:189
-  return ((top + js::Math::log(sum)) + js::Math::log(h));  // noncentralHypergeometric.ts:195
-};  // noncentralHypergeometric.ts:177
-  return [&]() { auto __o18 = js::make<::rs::meta::noncentralHypergeometric::WideIntegral>(); __o18->logLik = [=](double eta, double tau) mutable -> double {
+      }  // noncentralHypergeometric.ts:224
+    }  // noncentralHypergeometric.ts:221
+  }  // noncentralHypergeometric.ts:220
+  return ((top + js::Math::log(sum)) + js::Math::log(h));  // noncentralHypergeometric.ts:226
+};  // noncentralHypergeometric.ts:208
+  return [&]() { auto __o19 = js::make<::rs::meta::noncentralHypergeometric::WideIntegral>(); __o19->logLik = [=](double eta, double tau) mutable -> double {
   if ((tau < 1.0)) {
-    return ::rs::meta::noncentralHypergeometric::logIntegrated(js::arg_copy(m), eta, tau);  // noncentralHypergeometric.ts:199
-  }  // noncentralHypergeometric.ts:199
+    return ::rs::meta::noncentralHypergeometric::logIntegrated(js::arg_copy(m), eta, tau);  // noncentralHypergeometric.ts:230
+  }  // noncentralHypergeometric.ts:230
   if (((end != 0.0) && (tau > 8.0))) {
-    return js::fn_of(logSum, "logSum")([&](double j) -> double { return (js::fn_of(latent, "latent")(j) + ::rs::distributions::normal::pnorm1((((end * ((eta - (j * h))))) / tau), 0.0, 1.0, true, true)); }, js::String("latent"));  // noncentralHypergeometric.ts:200
-  }  // noncentralHypergeometric.ts:200
-  double t2 = ((2.0 * tau) * tau);  // noncentralHypergeometric.ts:201
-  return (js::fn_of(logSum, "logSum")([&](double j) -> double { return (js::fn_of(density, "density")(j) - ((((((j * h) - eta)) * (((j * h) - eta)))) / t2)); }, js::String("density")) - (0.5 * js::Math::log((js::Math::PI * t2))));  // noncentralHypergeometric.ts:202
-}; return __o18; }();  // noncentralHypergeometric.ts:197
+    return js::fn_of(logSum, "logSum")([&](double j) -> double { return (js::fn_of(latent, "latent")(j) + ::rs::distributions::normal::pnorm1((((end * ((eta - (j * h))))) / tau), 0.0, 1.0, true, true)); }, js::String("latent"));  // noncentralHypergeometric.ts:231
+  }  // noncentralHypergeometric.ts:231
+  double t2 = ((2.0 * tau) * tau);  // noncentralHypergeometric.ts:232
+  return (js::fn_of(logSum, "logSum")([&](double j) -> double { return (js::fn_of(density, "density")(j) - ((((((j * h) - eta)) * (((j * h) - eta)))) / t2)); }, js::String("density")) - (0.5 * js::Math::log((js::Math::PI * t2))));  // noncentralHypergeometric.ts:233
+}; return __o19; }();  // noncentralHypergeometric.ts:228
 }
 
 }  // namespace rs::meta::noncentralHypergeometric

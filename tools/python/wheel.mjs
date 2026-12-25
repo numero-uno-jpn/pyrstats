@@ -45,6 +45,11 @@ function redist() {
 const stage = path.join(work, 'wheel');
 fs.rmSync(stage, { recursive: true, force: true });
 for (const f of ['pyproject.toml', 'setup.py', 'README.md']) fs.cpSync(path.join(home, f), path.join(stage, f));
+// (PyPI shows the README without the files beside it: its links to them become links to the repository)
+if (!dev) {
+  const page = path.join(stage, 'README.md');
+  fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace(/\]\((?!https?:|#|mailto:)([^)\s]+)\)/g, '](https://github.com/numero-uno-jpn/pyrstats/blob/main/$1)'));
+}
 fs.cpSync(path.join(home, 'src'), path.join(stage, 'src'), { recursive: true, filter: (f) => !/__pycache__|\.lib$|\.exp$|egg-info/.test(f) && !f.endsWith(windows ? '.so' : '.pyd') });
 if (arm) fs.copyFileSync(path.join(work, '_core.pyd'), path.join(stage, 'src/pyrstats/_core.pyd'));
 fs.copyFileSync(path.join(repo, licences, 'LICENSE'), path.join(stage, 'LICENSE'));

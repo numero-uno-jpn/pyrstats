@@ -621,7 +621,8 @@ bool positiveDefinite(const js::Array<js::Array<double>>& a) {
 }
 
 // nls.ts:672
-js::Obj<::rs::_anon::fitCore_Result> fitCore(const std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>& expr, const js::Array<js::Dict<double>>& rows, const js::Array<double>& y, const js::Array<double>& weights, const js::Array<js::String>& names, const js::Array<double>& start, const js::String& algorithm, const js::Array<double>& lower, const js::Array<double>& upper, const js::Obj<::rs::_anon::fitCore_control>& control) {
+js::Obj<::rs::_anon::fitCore_Result> fitCore(const std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>& expr, const js::Array<js::Dict<double>>& rows, const js::Array<double>& y, const js::Array<double>& weights, const js::Array<js::String>& names, const js::Array<double>& start, const js::String& algorithm, const js::Array<double>& lower, const js::Array<double>& upper, const js::Obj<::rs::_anon::fitCore_control>& control, js::Opt<bool> newtonSteps__arg) {
+  bool newtonSteps = js::defaulted<bool>(newtonSteps__arg, [&]() { return (algorithm == std::string_view("port", 4)); });
   js::Array<double> values = js::array_lit<double>{js::spread(start)}.a;  // nls.ts:677
   std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>> current = ((algorithm == std::string_view("plinear", 7)) ? js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluateProfiled(expr, rows, y, weights, names, js::arg_copy(values))) : js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluate(expr, rows, y, weights, names, js::arg_copy(values), algorithm)));  // nls.ts:678
   bool converged = false;  // nls.ts:681
@@ -657,12 +658,12 @@ js::Obj<::rs::_anon::fitCore_Result> fitCore(const std::variant<js::Obj<::rs::_a
     for (double i = 0.0; (i < js::length(freeIndices)); i++) {
       (js::ref(delta, js::get(freeIndices, js::ii(i))) = js::get(reducedDelta, js::ii(i)));  // nls.ts:711
     }  // nls.ts:711
-    if ((((algorithm == std::string_view("port", 4)) && (iterations >= 20.0)) && short_)) {
+    if (((newtonSteps && (iterations >= 20.0)) && short_)) {
       (newton = true);  // nls.ts:716
     }  // nls.ts:716
     js::Opt<js::Array<double>> within = ((newton || ((((algorithm == std::string_view("port", 4)) && (iterations >= 40.0)) && (js::mod(iterations, 2.0) == 1.0)))) ? ::rs::models::nls::newtonStep(matrix, rhs, colScale, js::arg_copy(values), lower, upper, [&](js::Array<double> v) -> js::Array<double> {
-  js::Obj<::rs::_anon::evaluate_Result4> at = ::rs::models::nls::evaluate(js::arg_copy(expr), js::arg_copy(rows), js::arg_copy(y), js::arg_copy(weights), js::arg_copy(names), v, js::arg_copy(algorithm));  // nls.ts:719
-  return js::deref([&]() -> js::Obj<::rs::_anon::normalEquations_Result> { auto __arg49 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(at, "jacobian")->jacobian.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double e, double k) -> double { return (e / js::get(colScale, js::ii(k))); })); }))); auto __arg50 = js::arg_copy(js::deref(at, "residuals")->residuals); auto __arg51 = js::arg_copy(weights); return ::rs::models::nls::normalEquations(__arg49, __arg50, __arg51); }(), "rhs")->rhs;  // nls.ts:720
+  std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>> at = ((algorithm == std::string_view("plinear", 7)) ? js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluateProfiled(js::arg_copy(expr), js::arg_copy(rows), js::arg_copy(y), js::arg_copy(weights), js::arg_copy(names), v)) : js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluate(js::arg_copy(expr), js::arg_copy(rows), js::arg_copy(y), js::arg_copy(weights), js::arg_copy(names), v, js::arg_copy(algorithm))));  // nls.ts:719
+  return js::deref([&]() -> js::Obj<::rs::_anon::normalEquations_Result> { auto __arg51 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::visit_ref<js::Array<js::Array<double>>>(at, [&](const auto& __v49) -> const js::Array<js::Array<double>>& { return __v49->jacobian; }).map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double e, double k) -> double { return (e / js::get(colScale, js::ii(k))); })); }))); auto __arg52 = js::arg_copy(js::visit_ref<js::Array<double>>(at, [&](const auto& __v50) -> const js::Array<double>& { return __v50->residuals; })); auto __arg53 = js::arg_copy(weights); return ::rs::models::nls::normalEquations(__arg51, __arg52, __arg53); }(), "rhs")->rhs;  // nls.ts:720
 }) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // nls.ts:717
     js::Array<double> projectedDeltaScaled = js::nullish<js::Array<double>>(within, [&]() { return js::cast<js::Array<double>>(delta.map([&](double value, double i) -> double {
   if ((algorithm != std::string_view("port", 4))) {
@@ -678,7 +679,7 @@ js::Obj<::rs::_anon::fitCore_Result> fitCore(const std::variant<js::Obj<::rs::_a
 })); });  // nls.ts:723
     js::Array<double> projectedDelta = js::cast<js::Array<double>>(projectedDeltaScaled.map([&](double value, double i) -> double { return (value / js::get(colScale, js::ii(i))); }));  // nls.ts:734
     double offset = ((algorithm == std::string_view("port", 4)) ? 0.0 : js::deref(control, "scaleOffset")->scaleOffset);  // nls.ts:737
-    double scaledGradientNorm = js::Math::max(0.0, ::rs::models::nls::maxOf(js::arg_copy(js::cast<js::Array<double>>(rhs.map([&](double value, double i) -> double { return (js::seq(js::get_opt(projectedDelta, js::ii(i)), 0.0) ? 0.0 : (js::Math::abs(value) / ((js::Math::sqrt(js::Math::max(js::get(js::get_row(matrix, js::ii(i)), js::ii(i)), js::Number::MIN_VALUE)) * (((js::Math::sqrt(js::visit_ref<double>(current, [&](const auto& __v52) -> const double& { return __v52->objective; })) + offset) + js::Number::EPSILON)))))); })))));  // nls.ts:738
+    double scaledGradientNorm = js::Math::max(0.0, ::rs::models::nls::maxOf(js::arg_copy(js::cast<js::Array<double>>(rhs.map([&](double value, double i) -> double { return (js::seq(js::get_opt(projectedDelta, js::ii(i)), 0.0) ? 0.0 : (js::Math::abs(value) / ((js::Math::sqrt(js::Math::max(js::get(js::get_row(matrix, js::ii(i)), js::ii(i)), js::Number::MIN_VALUE)) * (((js::Math::sqrt(js::visit_ref<double>(current, [&](const auto& __v54) -> const double& { return __v54->objective; })) + offset) + js::Number::EPSILON)))))); })))));  // nls.ts:738
     double stepNorm = js::Math::max(0.0, ::rs::models::nls::maxOf(js::arg_copy(js::cast<js::Array<double>>(projectedDelta.map([&](double v, double i) -> double { return (js::Math::abs(v) / ((1.0 + js::Math::abs(js::get(values, js::ii(i)))))); })))));  // nls.ts:741
     js::Array<double> fullCandidate = js::cast<js::Array<double>>(values.map([&](double v, double i) -> double { return js::Math::min(js::get(upper, js::ii(i)), js::Math::max(js::get(lower, js::ii(i)), (v + js::get(projectedDelta, js::ii(i))))); }));  // nls.ts:742
     bool fullStepIsRounded = fullCandidate.every([&](double candidate, double i) -> bool { return (js::Math::abs((candidate - js::get(values, js::ii(i)))) <= ((4.0 * js::Number::EPSILON) * js::Math::max(js::Math::abs(candidate), js::Math::abs(js::get(values, js::ii(i))), js::Number::MIN_VALUE))); });  // nls.ts:743
@@ -688,7 +689,7 @@ js::Obj<::rs::_anon::fitCore_Result> fitCore(const std::variant<js::Obj<::rs::_a
     }  // nls.ts:746
     double stepTolerance = js::Math::max(1e-12, (js::Math::sqrt(js::deref(control, "tol")->tol) * 0.001));  // nls.ts:747
     double gradientTolerance = js::Math::max((js::deref(control, "tol")->tol * 100.0), 1e-13);  // nls.ts:748
-    double noise = ::rs::models::nls::objectiveNoise(js::arg_copy(js::visit_ref<js::Array<double>>(current, [&](const auto& __v53) -> const js::Array<double>& { return __v53->residuals; })), y, weights);  // nls.ts:753
+    double noise = ::rs::models::nls::objectiveNoise(js::arg_copy(js::visit_ref<js::Array<double>>(current, [&](const auto& __v55) -> const js::Array<double>& { return __v55->residuals; })), y, weights);  // nls.ts:753
     double predictedDecrease = js::cast<double>(projectedDeltaScaled.reduce([&](double sum, double value, double i) -> double { return (sum + (value * js::get(rhs, js::ii(i)))); }, 0.0));  // nls.ts:754
     auto boundedFall = [&]() -> bool {
   js::Array<double> low = js::cast<js::Array<double>>(values.map([&](double v, double i) -> double { return js::Math::min(0.0, (((js::get(lower, js::ii(i)) - v)) * js::get(colScale, js::ii(i)))); }));  // nls.ts:759
@@ -700,13 +701,13 @@ js::Obj<::rs::_anon::fitCore_Result> fitCore(const std::variant<js::Obj<::rs::_a
       continue;
     }  // nls.ts:764
     double promised = js::cast<double>(js::cast<js::Array<double>>(step).reduce([&](double s, double d, double i) -> double { return (s + (d * ((js::get(rhs, js::ii(i)) - (js::cast<double>(js::get(damped, js::ii(i)).reduce([&](double t, double v, double j) -> double { return (t + (v * js::get_elem<double>(step, j))); }, 0.0)) / 2.0))))); }, 0.0));  // nls.ts:765
-    if (!((promised > js::Math::max(noise, (js::pow(gradientTolerance, 2.0) * js::visit_ref<double>(current, [&](const auto& __v54) -> const double& { return __v54->objective; })))))) {
+    if (!((promised > js::Math::max(noise, (js::pow(gradientTolerance, 2.0) * js::visit_ref<double>(current, [&](const auto& __v56) -> const double& { return __v56->objective; })))))) {
       return false;  // nls.ts:767
     }  // nls.ts:767
     js::Array<double> candidate = js::cast<js::Array<double>>(values.map([&](double v, double i) -> double { return js::Math::min(js::get(upper, js::ii(i)), js::Math::max(js::get(lower, js::ii(i)), (v + (js::get_elem<double>(step, i) / js::get(colScale, js::ii(i)))))); }));  // nls.ts:768
     try {
       js::Obj<::rs::_anon::evaluate_Result4> trial = ::rs::models::nls::evaluate(js::arg_copy(expr), js::arg_copy(rows), js::arg_copy(y), js::arg_copy(weights), js::arg_copy(names), candidate, js::arg_copy(algorithm));  // nls.ts:770
-      double fall = (js::visit_ref<double>(current, [&](const auto& __v55) -> const double& { return __v55->objective; }) - js::deref(trial, "objective")->objective);  // nls.ts:771
+      double fall = (js::visit_ref<double>(current, [&](const auto& __v57) -> const double& { return __v57->objective; }) - js::deref(trial, "objective")->objective);  // nls.ts:771
       if ((fall > (0.0001 * promised))) {
         (values = candidate);  // nls.ts:772
         (current = js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(trial));  // nls.ts:772
@@ -722,9 +723,9 @@ js::Obj<::rs::_anon::fitCore_Result> fitCore(const std::variant<js::Obj<::rs::_a
 };  // nls.ts:758
     bool smallStep = ((algorithm == std::string_view("port", 4)) || (stepNorm <= stepTolerance));  // nls.ts:777
     if ((!smallStep && (predictedDecrease <= noise))) {
-      js::Opt<js::Array<double>> floor = ::rs::models::nls::roundingStepFloor(js::arg_copy(js::visit_ref<js::Array<js::Array<double>>>(current, [&](const auto& __v56) -> const js::Array<js::Array<double>>& { return __v56->jacobian; })), colScale, js::arg_copy(js::visit_ref<js::Array<double>>(current, [&](const auto& __v57) -> const js::Array<double>& { return __v57->residuals; })), y, weights, scaledMatrix, scales);  // nls.ts:786
+      js::Opt<js::Array<double>> floor = ::rs::models::nls::roundingStepFloor(js::arg_copy(js::visit_ref<js::Array<js::Array<double>>>(current, [&](const auto& __v58) -> const js::Array<js::Array<double>>& { return __v58->jacobian; })), colScale, js::arg_copy(js::visit_ref<js::Array<double>>(current, [&](const auto& __v59) -> const js::Array<double>& { return __v59->residuals; })), y, weights, scaledMatrix, scales);  // nls.ts:786
       auto relative = [&](double i) -> double { return (1.0 + js::Math::abs(js::get(values, i))); };  // nls.ts:787
-      if (js::truthy([&]() -> js::Opt<bool> { auto __o58 = floor; if (js::is_nullish(__o58)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(__o58).every([&](double f, double i) -> bool { return (f <= (js::Math::sqrt(js::deref(control, "tol")->tol) * js::fn_of(relative, "relative")(i))); })); }())) {
+      if (js::truthy([&]() -> js::Opt<bool> { auto __o60 = floor; if (js::is_nullish(__o60)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(__o60).every([&](double f, double i) -> bool { return (f <= (js::Math::sqrt(js::deref(control, "tol")->tol) * js::fn_of(relative, "relative")(i))); })); }())) {
         (smallStep = projectedDelta.every([&](double v, double i) -> bool { return (js::Math::abs(v) <= js::Math::max((stepTolerance * js::fn_of(relative, "relative")(i)), js::get_elem<double>(floor, i))); }));  // nls.ts:789
       }  // nls.ts:788
     }  // nls.ts:785
@@ -734,7 +735,7 @@ js::Obj<::rs::_anon::fitCore_Result> fitCore(const std::variant<js::Obj<::rs::_a
       }  // nls.ts:794
       try {
         std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>> polished = ((algorithm == std::string_view("plinear", 7)) ? js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluateProfiled(expr, rows, y, weights, names, fullCandidate)) : js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluate(expr, rows, y, weights, names, fullCandidate, algorithm)));  // nls.ts:798
-        if ((js::visit_ref<double>(polished, [&](const auto& __v59) -> const double& { return __v59->objective; }) <= js::visit_ref<double>(current, [&](const auto& __v60) -> const double& { return __v60->objective; }))) {
+        if ((js::visit_ref<double>(polished, [&](const auto& __v61) -> const double& { return __v61->objective; }) <= js::visit_ref<double>(current, [&](const auto& __v62) -> const double& { return __v62->objective; }))) {
           (values = fullCandidate);  // nls.ts:801
           (current = polished);  // nls.ts:801
         }  // nls.ts:801
@@ -756,8 +757,8 @@ js::Obj<::rs::_anon::fitCore_Result> fitCore(const std::variant<js::Obj<::rs::_a
       try {
         std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>> trial = ((algorithm == std::string_view("plinear", 7)) ? js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluateProfiled(expr, rows, y, weights, names, candidate)) : js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluate(expr, rows, y, weights, names, candidate, algorithm)));  // nls.ts:810
         double candidateStepNorm = (alpha * stepNorm);  // nls.ts:813
-        double fall = (js::visit_ref<double>(current, [&](const auto& __v61) -> const double& { return __v61->objective; }) - js::visit_ref<double>(trial, [&](const auto& __v62) -> const double& { return __v62->objective; }));  // nls.ts:814
-        if (((js::visit_ref<double>(trial, [&](const auto& __v63) -> const double& { return __v63->objective; }) < js::visit_ref<double>(current, [&](const auto& __v64) -> const double& { return __v64->objective; })) || (((candidateStepNorm <= (stepTolerance * 10.0)) && (js::visit_ref<double>(trial, [&](const auto& __v65) -> const double& { return __v65->objective; }) <= (js::visit_ref<double>(current, [&](const auto& __v66) -> const double& { return __v66->objective; }) + noise)))))) {
+        double fall = (js::visit_ref<double>(current, [&](const auto& __v63) -> const double& { return __v63->objective; }) - js::visit_ref<double>(trial, [&](const auto& __v64) -> const double& { return __v64->objective; }));  // nls.ts:814
+        if (((js::visit_ref<double>(trial, [&](const auto& __v65) -> const double& { return __v65->objective; }) < js::visit_ref<double>(current, [&](const auto& __v66) -> const double& { return __v66->objective; })) || (((candidateStepNorm <= (stepTolerance * 10.0)) && (js::visit_ref<double>(trial, [&](const auto& __v67) -> const double& { return __v67->objective; }) <= (js::visit_ref<double>(current, [&](const auto& __v68) -> const double& { return __v68->objective; }) + noise)))))) {
           (values = candidate);  // nls.ts:817
           (current = trial);  // nls.ts:817
           (accepted = true);  // nls.ts:817
@@ -789,12 +790,12 @@ js::Obj<::rs::_anon::fitCore_Result> fitCore(const std::variant<js::Obj<::rs::_a
     throw js::Error(failureReason);  // nls.ts:832
   }  // nls.ts:832
   std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>> final = ((algorithm == std::string_view("plinear", 7)) ? js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluateProfiled(expr, rows, y, weights, names, js::arg_copy(values))) : js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluate(expr, rows, y, weights, names, js::arg_copy(values), algorithm)));  // nls.ts:833
-  return js::cast<js::Obj<::rs::_anon::fitCore_Result>>(js::cast<std::variant<js::Obj<::rs::_anon::fitCore_Obj2>, js::Obj<::rs::_anon::fitCore_Obj>>>([&]() { js::Dict<js::Value> __o67; js::ref(__o67, "values") = js::to_value(values); js::spread_fields(__o67, final); js::ref(__o67, "iterations") = js::to_value(iterations); js::ref(__o67, "converged") = js::to_value(converged); js::spread_fields(__o67, ((converged ? js::cast<js::Value>(js::Dict<js::Value>()) : js::cast<js::Value>([&]() { auto __o68 = js::make<::rs::_anon::fitCore_Anon>(); __o68->failureReason = failureReason; return __o68; }())))); return js::Value(__o67); }()));  // nls.ts:836
+  return js::cast<js::Obj<::rs::_anon::fitCore_Result>>(js::cast<std::variant<js::Obj<::rs::_anon::fitCore_Obj2>, js::Obj<::rs::_anon::fitCore_Obj>>>([&]() { js::Dict<js::Value> __o69; js::ref(__o69, "values") = js::to_value(values); js::spread_fields(__o69, final); js::ref(__o69, "iterations") = js::to_value(iterations); js::ref(__o69, "converged") = js::to_value(converged); js::spread_fields(__o69, ((converged ? js::cast<js::Value>(js::Dict<js::Value>()) : js::cast<js::Value>([&]() { auto __o70 = js::make<::rs::_anon::fitCore_Anon>(); __o70->failureReason = failureReason; return __o70; }())))); return js::Value(__o69); }()));  // nls.ts:836
 }
 
 // nls.ts:839
 js::Array<js::Array<double>> covarianceFromJacobian(const js::Array<js::Array<double>>& J, const js::Array<double>& weights, double sigma2) {
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o69 = js::get_opt(J, js::ii(0.0)); if (js::is_nullish(__o69)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o69))); }(), [&]() { return 0.0; });  // nls.ts:840
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o71 = js::get_opt(J, js::ii(0.0)); if (js::is_nullish(__o71)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o71))); }(), [&]() { return 0.0; });  // nls.ts:840
   js::Array<double> columnNorms = js::cast<js::Array<double>>(::rs::models::nls::columnScales(J).map([&](double c, double a) -> double { return (c * js::Math::sqrt(js::cast<double>(J.reduce([&](double sum, js::Array<double> row, double i) -> double { return (sum + (js::get(weights, js::ii(i)) * js::pow(((js::get(row, js::ii(a)) / c)), 2.0))); }, 0.0)))); }));  // nls.ts:842
   if (columnNorms.some([&](double scale) -> bool { return (!((scale > 0.0)) || !js::Number::isFinite(scale)); })) {
     throw js::Error(js::String("singular gradient matrix; parameters are not locally identifiable"));  // nls.ts:845
@@ -821,24 +822,24 @@ js::Array<js::Array<double>> corrFromCovariance(const js::Array<js::Array<double
 
 // nls.ts:886
 js::Obj<::rs::models::nls::NlsResult> nls(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Opt<js::Obj<::rs::models::nls::NlsOptions>>& options__arg) {
-  js::Obj<::rs::models::nls::NlsOptions> options = js::defaulted<js::Obj<::rs::models::nls::NlsOptions>>(options__arg, [&]() { return [&]() { auto __o71 = js::make<::rs::models::nls::NlsOptions>();  return __o71; }(); });
+  js::Obj<::rs::models::nls::NlsOptions> options = js::defaulted<js::Obj<::rs::models::nls::NlsOptions>>(options__arg, [&]() { return [&]() { auto __o73 = js::make<::rs::models::nls::NlsOptions>();  return __o73; }(); });
   if (!js::options_known(options, ::rs::models::nls::NLS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::nls::NLS_KEYS), js::arg_copy(js::String("nls"))); }  // nls.ts:888
   ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("control")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::nls::NLS_CONTROL_KEYS), js::arg_copy(js::String("nls")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("control"))));  // nls.ts:889
   (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::nls::NlsOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights"), js::String("lower"), js::String("upper")})));  // nls.ts:890
-  js::Obj<::rs::_anon::nls_frame> frame = [&]() { auto __o72 = js::make<::rs::_anon::nls_frame>();  return __o72; }();  // nls.ts:893
+  js::Obj<::rs::_anon::nls_frame> frame = [&]() { auto __o74 = js::make<::rs::_anon::nls_frame>();  return __o74; }();  // nls.ts:893
   js::Obj<::rs::models::nls::NlsResult> fit = ::rs::models::naAction::withNaAction<js::Obj<::rs::models::nls::NlsResult>>(js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::nls::NlsResult>, std::function<js::Obj<::rs::models::nls::NlsResult>()>>>([=]() mutable -> js::Obj<::rs::models::nls::NlsResult> { return ::rs::models::nls::nlsFit(js::arg_copy(formula), js::arg_copy(data), js::cast<js::Opt<js::Obj<::rs::models::nls::NlsOptions>>>(::rs::models::naAction::withoutNaAction(js::arg_copy(js::cast<js::Value>(options)))), js::cast<js::Opt<js::Obj<::rs::_anon::nls_frame>>>(frame)); })), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::cast<js::Value>(data), js::arg_copy(js::String("nls")), js::arg_copy(js::cast<js::Opt<std::variant<js::Array<double>, std::function<js::Opt<js::Array<double>>()>>>>([=]() mutable -> js::Opt<js::Array<double>> { return js::deref(frame, "rows")->rows; })), js::cast<js::Opt<std::function<void(js::Obj<::rs::internal::dataUsage::Usage>)>>>([&](js::Obj<::rs::internal::dataUsage::Usage> u) -> js::Obj<::rs::internal::dataUsage::Usage> { return ::rs::models::naFail::formulaMissing(js::arg_copy(formula), js::arg_copy(js::cast<js::Value>(data)), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(u), js::arg_copy(js::cast<js::Value>(js::deref(options, "weights")->weights))); }));  // nls.ts:894
   js::Set<double> used = js::Set<double>(js::deref(frame, "used")->used);  // nls.ts:896
   js::Array<double> zero = (js::nullish<js::Array<double>>(js::deref(frame, "rows")->rows, [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); })).filter([&](double i) -> bool { return !used.has(i); });  // nls.ts:897
   if ((js::length(zero) > 0.0)) {
-    js::define_property(fit, ::rs::models::naAction::ZERO_WEIGHT_ROWS, [&]() { auto __o73 = js::make<::rs::_anon::attachState_Obj>(); __o73->value = js::cast<js::Value>(zero); __o73->enumerable = js::cast<js::Opt<bool>>(false); return __o73; }());  // nls.ts:898
+    js::define_property(fit, ::rs::models::naAction::ZERO_WEIGHT_ROWS, [&]() { auto __o75 = js::make<::rs::_anon::attachState_Obj>(); __o75->value = js::cast<js::Value>(zero); __o75->enumerable = js::cast<js::Opt<bool>>(false); return __o75; }());  // nls.ts:898
   }  // nls.ts:898
   return fit;  // nls.ts:899
 }
 
 // nls.ts:902
 js::Obj<::rs::models::nls::NlsResult> nlsFit(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Opt<js::Obj<::rs::models::nls::NlsOptions>>& options__arg, const js::Opt<js::Obj<::rs::_anon::nls_frame>>& frame__arg) {
-  js::Obj<::rs::models::nls::NlsOptions> options = js::defaulted<js::Obj<::rs::models::nls::NlsOptions>>(options__arg, [&]() { return [&]() { auto __o76 = js::make<::rs::models::nls::NlsOptions>();  return __o76; }(); });
-  js::Obj<::rs::_anon::nls_frame> frame = js::defaulted<js::Obj<::rs::_anon::nls_frame>>(frame__arg, [&]() { return [&]() { auto __o77 = js::make<::rs::_anon::nls_frame>();  return __o77; }(); });
+  js::Obj<::rs::models::nls::NlsOptions> options = js::defaulted<js::Obj<::rs::models::nls::NlsOptions>>(options__arg, [&]() { return [&]() { auto __o78 = js::make<::rs::models::nls::NlsOptions>();  return __o78; }(); });
+  js::Obj<::rs::_anon::nls_frame> frame = js::defaulted<js::Obj<::rs::_anon::nls_frame>>(frame__arg, [&]() { return [&]() { auto __o79 = js::make<::rs::_anon::nls_frame>();  return __o79; }(); });
   js::Obj<::rs::models::nlsFormula::ParsedNlsFormula> parsed = ::rs::models::nlsFormula::parseNlsFormula(formula);  // nls.ts:903
   js::Set<js::String> dataNames = js::Set<js::String>(js::Object_keys(data));  // nls.ts:904
   js::Dict<js::Array<double>> inputColumns = js::Object_fromEntries<js::Dict<js::Array<double>>>(js::cast<js::Array<std::tuple<js::String, js::Array<double>>>>(js::array_lit<js::String>{js::spread(dataNames)}.a.map([&](js::String name) -> std::tuple<js::String, js::Array<double>> { return std::tuple<js::String, js::Array<double>>{name, ::rs::models::nls::column(js::arg_copy(data), name)}; })));  // nls.ts:905
@@ -856,8 +857,8 @@ js::Obj<::rs::models::nls::NlsResult> nlsFit(const js::String& formula, const js
     throw js::SyntaxError(js::concat(js::String("response expression must not contain parameters: "), nonDataResponseVariables.join(js::String(", "))));  // nls.ts:913
   }  // nls.ts:912
   js::Array<double> rawY = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double {
-  js::Dict<double> row = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(inputColumns.entries().map([&](std::tuple<js::String, js::Array<double>> __p78) -> std::tuple<js::String, double> { js::String name = std::get<0>(__p78); js::Array<double> values = std::get<1>(__p78); return std::tuple<js::String, double>{name, js::get(values, js::ii(i))}; })));  // nls.ts:916
-  return ::rs::models::nlsFormula::evaluateNlsExpression(js::arg_copy(js::deref(parsed, "responseExpression")->responseExpression), row, js::arg_copy([&]() { js::Dict<double> __o80;  return __o80; }()));  // nls.ts:917
+  js::Dict<double> row = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(inputColumns.entries().map([&](std::tuple<js::String, js::Array<double>> __p80) -> std::tuple<js::String, double> { js::String name = std::get<0>(__p80); js::Array<double> values = std::get<1>(__p80); return std::tuple<js::String, double>{name, js::get(values, js::ii(i))}; })));  // nls.ts:916
+  return ::rs::models::nlsFormula::evaluateNlsExpression(js::arg_copy(js::deref(parsed, "responseExpression")->responseExpression), row, js::arg_copy([&]() { js::Dict<double> __o82;  return __o82; }()));  // nls.ts:917
 });  // nls.ts:915
   js::Array<js::String> variables = js::array_lit<js::String>{js::spread(::rs::models::nls::expressionVariables(js::arg_copy(js::deref(parsed, "expression")->expression)))}.a;  // nls.ts:919
   js::Array<js::String> startNames = (js::truthy(js::deref(options, "start")->start) ? js::Object_keys(js::deref(options, "start")->start) : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}));  // nls.ts:920
@@ -880,8 +881,8 @@ js::Obj<::rs::models::nls::NlsResult> nlsFit(const js::String& formula, const js
     throw js::RangeError(js::String("starting values must be finite"));  // nls.ts:936
   }  // nls.ts:936
   js::Opt<js::Obj<::rs::_anon::selfStartCall_Result>> ssCall = (js::truthy(js::deref(options, "start")->start) ? js::cast<js::Opt<js::Obj<::rs::_anon::selfStartCall_Result>>>(js::undefined) : ::rs::models::nls::selfStartCall(formula));  // nls.ts:940
-  js::Opt<js::String> ssInput = [&]() -> js::Opt<js::String> { auto __o82 = [&]() -> js::Opt<js::Array<js::String>> { auto __o81 = ssCall; if (js::is_nullish(__o81)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::cast<js::Opt<js::Array<js::String>>>(js::deref(js::cast<js::Obj<::rs::_anon::selfStartCall_Result>>(__o81), "inputs")->inputs); }(); if (js::is_nullish(__o82)) return js::cast<js::Opt<js::String>>(js::undefined); return js::get_opt(js::cast<js::Array<js::String>>(__o82), js::ii((js::length(js::deref(js::opt_ref(ssCall), "inputs")->inputs) - 1.0))); }();  // nls.ts:941
-  auto canonicalOf = [&](js::String name) -> js::String { return js::nullish<js::String>([&]() -> js::Opt<js::String> { auto __o84 = [&]() -> js::Opt<js::Map<js::String, js::String>> { auto __o86 = ssCall; if (js::is_nullish(__o86)) return js::cast<js::Opt<js::Map<js::String, js::String>>>(js::undefined); return js::cast<js::Opt<js::Map<js::String, js::String>>>(js::deref(js::cast<js::Obj<::rs::_anon::selfStartCall_Result>>(__o86), "canonical")->canonical); }(); if (js::is_nullish(__o84)) return js::cast<js::Opt<js::String>>(js::undefined); return js::cast<js::Opt<js::String>>(js::cast<js::Map<js::String, js::String>>(__o84).get(name)); }(), [&]() { return name; }); };  // nls.ts:942
+  js::Opt<js::String> ssInput = [&]() -> js::Opt<js::String> { auto __o84 = [&]() -> js::Opt<js::Array<js::String>> { auto __o83 = ssCall; if (js::is_nullish(__o83)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::cast<js::Opt<js::Array<js::String>>>(js::deref(js::cast<js::Obj<::rs::_anon::selfStartCall_Result>>(__o83), "inputs")->inputs); }(); if (js::is_nullish(__o84)) return js::cast<js::Opt<js::String>>(js::undefined); return js::get_opt(js::cast<js::Array<js::String>>(__o84), js::ii((js::length(js::deref(js::opt_ref(ssCall), "inputs")->inputs) - 1.0))); }();  // nls.ts:941
+  auto canonicalOf = [&](js::String name) -> js::String { return js::nullish<js::String>([&]() -> js::Opt<js::String> { auto __o86 = [&]() -> js::Opt<js::Map<js::String, js::String>> { auto __o88 = ssCall; if (js::is_nullish(__o88)) return js::cast<js::Opt<js::Map<js::String, js::String>>>(js::undefined); return js::cast<js::Opt<js::Map<js::String, js::String>>>(js::deref(js::cast<js::Obj<::rs::_anon::selfStartCall_Result>>(__o88), "canonical")->canonical); }(); if (js::is_nullish(__o86)) return js::cast<js::Opt<js::String>>(js::undefined); return js::cast<js::Opt<js::String>>(js::cast<js::Map<js::String, js::String>>(__o86).get(name)); }(), [&]() { return name; }); };  // nls.ts:942
   js::Opt<js::String> startPredictor = ((!js::is_undefined(ssInput) && dataNames.has(js::cast<js::String>(ssInput))) ? ssInput : variables.find([&](js::String v) -> bool { return dataNames.has(v); }));  // nls.ts:943
   js::Array<double> startX = ::rs::models::nls::column(data, js::arg_copy(js::nullish<js::String>(startPredictor, [&]() { return js::deref(parsed, "response")->response; })));  // nls.ts:944
   js::Array<bool> complete = js::cast<js::Array<bool>>(rawY.map([&](double v, double i) -> bool { return (js::Number::isFinite(v) && js::Number::isFinite(js::get(startX, js::ii(i)))); }));  // nls.ts:945
@@ -889,14 +890,14 @@ js::Obj<::rs::models::nls::NlsResult> nlsFit(const js::String& formula, const js
   js::Array<double> startYs = rawY.filter([&](double _u, double i) -> js::Opt<bool> { return js::get_opt(complete, i); });  // nls.ts:946
   auto selfStart = [&](double sign) -> js::Array<double> {
   js::Array<double> response = ((sign == 1.0) ? rawY : js::cast<js::Array<double>>(rawY.map([&](double v) -> double { return (-v); })));  // nls.ts:950
-  js::Array<double> start = js::cast<js::Array<double>>(parameterNames.map([&](js::String name) -> double { return [&]() -> double { auto __arg88 = js::arg_copy(js::fn_of(canonicalOf, "canonicalOf")(name)); auto __arg89 = startXs; auto __arg90 = js::arg_copy(((sign == 1.0) ? startYs : js::cast<js::Array<double>>(startYs.map([&](double v) -> double { return (-v); })))); auto __arg91 = js::arg_copy([&]() -> js::Opt<js::String> { auto __o87 = ssCall; if (js::is_nullish(__o87)) return js::cast<js::Opt<js::String>>(js::undefined); return js::cast<js::Opt<js::String>>(js::deref(js::cast<js::Obj<::rs::_anon::selfStartCall_Result>>(__o87), "model")->model); }()); return ::rs::models::nls::initialValue(__arg88, __arg89, __arg90, __arg91); }(); }));  // nls.ts:951
+  js::Array<double> start = js::cast<js::Array<double>>(parameterNames.map([&](js::String name) -> double { return [&]() -> double { auto __arg90 = js::arg_copy(js::fn_of(canonicalOf, "canonicalOf")(name)); auto __arg91 = startXs; auto __arg92 = js::arg_copy(((sign == 1.0) ? startYs : js::cast<js::Array<double>>(startYs.map([&](double v) -> double { return (-v); })))); auto __arg93 = js::arg_copy([&]() -> js::Opt<js::String> { auto __o89 = ssCall; if (js::is_nullish(__o89)) return js::cast<js::Opt<js::String>>(js::undefined); return js::cast<js::Opt<js::String>>(js::deref(js::cast<js::Obj<::rs::_anon::selfStartCall_Result>>(__o89), "model")->model); }()); return ::rs::models::nls::initialValue(__arg90, __arg91, __arg92, __arg93); }(); }));  // nls.ts:951
   if (js::RegExp("\\bSSmicmen\\s*\\(", "").test(formula)) {
     js::Opt<js::String> predictorName = startPredictor;  // nls.ts:953
     if (js::truthy(predictorName)) {
       js::Array<double> x = ::rs::models::nls::column(js::arg_copy(data), js::cast<js::String>(predictorName));  // nls.ts:955
-      js::Array<std::array<double, 2>> pairs = js::cast<js::Array<std::array<double, 2>>>(response.map([&](double value, double i) -> std::array<double, 2> { return std::array<double, 2>{js::get(x, js::ii(i)), value}; })).filter([&](std::array<double, 2> __p92) -> bool { double a = __p92[0]; double b = __p92[1]; return (((js::Number::isFinite(a) && js::Number::isFinite(b)) && (a > 0.0)) && (b > 0.0)); });  // nls.ts:956
-      js::Array<double> u = js::cast<js::Array<double>>(pairs.map([&](std::array<double, 2> __p93) -> double { double a = __p93[0]; return (1.0 / a); }));  // nls.ts:958
-      js::Array<double> v = js::cast<js::Array<double>>(pairs.map([&](std::array<double, 2> __p94) -> double { double b = __p94[1]; return (1.0 / b); }));  // nls.ts:958
+      js::Array<std::array<double, 2>> pairs = js::cast<js::Array<std::array<double, 2>>>(response.map([&](double value, double i) -> std::array<double, 2> { return std::array<double, 2>{js::get(x, js::ii(i)), value}; })).filter([&](std::array<double, 2> __p94) -> bool { double a = __p94[0]; double b = __p94[1]; return (((js::Number::isFinite(a) && js::Number::isFinite(b)) && (a > 0.0)) && (b > 0.0)); });  // nls.ts:956
+      js::Array<double> u = js::cast<js::Array<double>>(pairs.map([&](std::array<double, 2> __p95) -> double { double a = __p95[0]; return (1.0 / a); }));  // nls.ts:958
+      js::Array<double> v = js::cast<js::Array<double>>(pairs.map([&](std::array<double, 2> __p96) -> double { double b = __p96[1]; return (1.0 / b); }));  // nls.ts:958
       double meanU = (js::cast<double>(u.reduce([&](double sum, double value) -> double { return (sum + value); }, 0.0)) / js::length(u));  // nls.ts:959
       double meanV = (js::cast<double>(v.reduce([&](double sum, double value) -> double { return (sum + value); }, 0.0)) / js::length(v));  // nls.ts:960
       double slope = (js::cast<double>(u.reduce([&](double sum, double value, double i) -> double { return (sum + (((value - meanU)) * ((js::get(v, js::ii(i)) - meanV)))); }, 0.0)) / js::cast<double>(u.reduce([&](double sum, double value) -> double { return (sum + js::pow(((value - meanU)), 2.0)); }, 0.0)));  // nls.ts:961
@@ -950,7 +951,7 @@ js::Obj<::rs::models::nls::NlsResult> nlsFit(const js::String& formula, const js
   return ((sign == 1.0) ? start : js::cast<js::Array<double>>(start.map([&](double v, double i) -> double { return (::rs::models::nls::RESPONSE_SCALE_PARAMETERS.has(js::fn_of(canonicalOf, "canonicalOf")(js::get(parameterNames, js::ii(i)))) ? (-v) : v); })));  // nls.ts:987
 };  // nls.ts:949
   js::Array<double> start = (js::truthy(js::deref(options, "start")->start) ? js::cast<js::Array<double>>(parameterNames.map([&](js::String name) -> double { return js::get(js::cast<js::Dict<double>>(js::deref(options, "start")->start), name); })) : js::fn_of(selfStart, "selfStart")(1.0));  // nls.ts:989
-  if ((((js::seq([&]() -> js::Opt<js::String> { auto __o95 = ssCall; if (js::is_nullish(__o95)) return js::cast<js::Opt<js::String>>(js::undefined); return js::cast<js::Opt<js::String>>(js::deref(js::cast<js::Obj<::rs::_anon::selfStartCall_Result>>(__o95), "model")->model); }(), js::String("SSfol")) && dataNames.has(js::get(js::deref(js::opt_ref(ssCall), "inputs")->inputs, js::ii(0.0)))) && !js::is_undefined(ssInput)) && dataNames.has(js::cast<js::String>(ssInput)))) {
+  if ((((js::seq([&]() -> js::Opt<js::String> { auto __o97 = ssCall; if (js::is_nullish(__o97)) return js::cast<js::Opt<js::String>>(js::undefined); return js::cast<js::Opt<js::String>>(js::deref(js::cast<js::Obj<::rs::_anon::selfStartCall_Result>>(__o97), "model")->model); }(), js::String("SSfol")) && dataNames.has(js::get(js::deref(js::opt_ref(ssCall), "inputs")->inputs, js::ii(0.0)))) && !js::is_undefined(ssInput)) && dataNames.has(js::cast<js::String>(ssInput)))) {
     auto at = [&](js::String canon) -> double { return parameterNames.findIndex([&](js::String name) -> bool { return (js::fn_of(canonicalOf, "canonicalOf")(name) == canon); }); };  // nls.ts:994
     double iKe = js::fn_of(at, "at")(js::String("lKe"));  // nls.ts:995
     double iKa = js::fn_of(at, "at")(js::String("lKa"));  // nls.ts:995
@@ -986,7 +987,7 @@ js::Obj<::rs::models::nls::NlsResult> nlsFit(const js::String& formula, const js
     throw js::RangeError(js::String("weights must be finite and non-negative"));  // nls.ts:1016
   }  // nls.ts:1016
   js::Array<js::String> predictorNames = variables.filter([&](js::String name) -> bool { return dataNames.has(name); });  // nls.ts:1018
-  js::Dict<js::Array<double>> dataColumns = [&]() { js::Dict<js::Array<double>> __o97;  return __o97; }();  // nls.ts:1019
+  js::Dict<js::Array<double>> dataColumns = [&]() { js::Dict<js::Array<double>> __o99;  return __o99; }();  // nls.ts:1019
   for (js::String name : js::arg_copy(predictorNames)) {
     (js::ref(dataColumns, name) = ::rs::models::nls::column(data, name));  // nls.ts:1020
   }  // nls.ts:1020
@@ -1028,8 +1029,8 @@ js::Obj<::rs::models::nls::NlsResult> nlsFit(const js::String& formula, const js
   if ((lower.some([&](double v, double i) -> bool { return (js::Number::isNaN(v) || (v > js::get(upper, js::ii(i)))); }) || start.some([&](double v, double i) -> bool { return ((v < js::get(lower, js::ii(i))) || (v > js::get(upper, js::ii(i)))); }))) {
     throw js::RangeError(js::String("starting values must be within ordered lower and upper bounds"));  // nls.ts:1050
   }  // nls.ts:1049
-  js::Obj<::rs::models::nls::NlsControl> ctl = js::nullish<js::Obj<::rs::models::nls::NlsControl>>(js::deref(options, "control")->control, [&]() { return [&]() { auto __o98 = js::make<::rs::models::nls::NlsControl>();  return __o98; }(); });  // nls.ts:1052
-  js::Obj<::rs::_anon::fitCore_control> control = [&]() { auto __o99 = js::make<::rs::_anon::fitCore_control>(); __o99->maxiter = js::nullish<double>(js::deref(ctl, "maxiter")->maxiter, [&]() { return 100.0; }); __o99->tol = js::nullish<double>(js::deref(ctl, "tol")->tol, [&]() { return 1e-12; }); __o99->minFactor = js::nullish<double>(js::deref(ctl, "minFactor")->minFactor, [&]() { return (1.0 / 1024.0); }); __o99->warnOnly = js::nullish<bool>(js::deref(ctl, "warnOnly")->warnOnly, [&]() { return false; }); __o99->scaleOffset = js::nullish<double>(js::deref(ctl, "scaleOffset")->scaleOffset, [&]() { return 0.0; }); return __o99; }();  // nls.ts:1053
+  js::Obj<::rs::models::nls::NlsControl> ctl = js::nullish<js::Obj<::rs::models::nls::NlsControl>>(js::deref(options, "control")->control, [&]() { return [&]() { auto __o100 = js::make<::rs::models::nls::NlsControl>();  return __o100; }(); });  // nls.ts:1052
+  js::Obj<::rs::_anon::fitCore_control> control = [&]() { auto __o101 = js::make<::rs::_anon::fitCore_control>(); __o101->maxiter = js::nullish<double>(js::deref(ctl, "maxiter")->maxiter, [&]() { return 100.0; }); __o101->tol = js::nullish<double>(js::deref(ctl, "tol")->tol, [&]() { return 1e-12; }); __o101->minFactor = js::nullish<double>(js::deref(ctl, "minFactor")->minFactor, [&]() { return (1.0 / 1024.0); }); __o101->warnOnly = js::nullish<bool>(js::deref(ctl, "warnOnly")->warnOnly, [&]() { return false; }); __o101->scaleOffset = js::nullish<double>(js::deref(ctl, "scaleOffset")->scaleOffset, [&]() { return 0.0; }); return __o101; }();  // nls.ts:1053
   if (!(((js::deref(control, "maxiter")->maxiter >= 1.0) && js::Number::isInteger(js::deref(control, "maxiter")->maxiter)))) {
     throw js::RangeError(js::String("maxiter must be a positive integer"));  // nls.ts:1060
   }  // nls.ts:1060
@@ -1042,25 +1043,22 @@ js::Obj<::rs::models::nls::NlsResult> nlsFit(const js::String& formula, const js
   if (!(((js::deref(control, "scaleOffset")->scaleOffset >= 0.0) && js::Number::isFinite(js::deref(control, "scaleOffset")->scaleOffset)))) {
     throw js::RangeError(js::String("scaleOffset must be non-negative and finite"));  // nls.ts:1063
   }  // nls.ts:1063
-  auto fitFrom = [&](js::Array<double> from) -> js::Obj<::rs::_anon::fitCore_Result> { return ::rs::models::nls::fitCore(js::arg_copy(js::deref(parsed, "expression")->expression), dataRows, y, weights, parameterNames, from, algorithm, lower, upper, control); };  // nls.ts:1065
+  auto fitFrom = [&](js::Array<double> from, js::Opt<bool> newtonSteps) -> js::Obj<::rs::_anon::fitCore_Result> { return ::rs::models::nls::fitCore(js::arg_copy(js::deref(parsed, "expression")->expression), dataRows, y, weights, parameterNames, from, algorithm, lower, upper, control, newtonSteps); };  // nls.ts:1065
   bool turned = ((!js::truthy(js::deref(options, "start")->start) && !js::is_undefined(ssCall)) && (js::deref(js::opt_ref(ssCall), "model")->model != std::string_view("SSfol", 5)));  // nls.ts:1070
-  bool compareBoth = ((turned && (js::deref(js::opt_ref(ssCall), "model")->model == std::string_view("SSweibull", 9))) && ((js::nullish<double>([&]() -> js::Opt<double> { auto __o100 = ::rs::models::nls::linearTrend(startXs, startYs); if (js::is_nullish(__o100)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::_anon::linearTrend_Result>>(__o100), "slope")->slope); }(), [&]() { return 0.0; })) < 0.0));  // nls.ts:1071
+  bool compareBoth = ((turned && (js::deref(js::opt_ref(ssCall), "model")->model == std::string_view("SSweibull", 9))) && ((js::nullish<double>([&]() -> js::Opt<double> { auto __o102 = ::rs::models::nls::linearTrend(startXs, startYs); if (js::is_nullish(__o102)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::_anon::linearTrend_Result>>(__o102), "slope")->slope); }(), [&]() { return 0.0; })) < 0.0));  // nls.ts:1071
   js::Opt<js::Obj<::rs::_anon::fitCore_Result>> fitted = js::hole<js::Opt<js::Obj<::rs::_anon::fitCore_Result>>>();  // nls.ts:1072
   js::Value failure = js::hole<js::Value>();  // nls.ts:1072
   try {
-    (fitted = js::cast<js::Opt<js::Obj<::rs::_anon::fitCore_Result>>>(js::fn_of(fitFrom, "fitFrom")(start)));  // nls.ts:1073
+    (fitted = js::cast<js::Opt<js::Obj<::rs::_anon::fitCore_Result>>>(js::fn_of(fitFrom, "fitFrom")(start, js::cast<js::Opt<bool>>(js::undefined))));  // nls.ts:1073
   }
   catch (...) {
     js::Caught error = js::Caught::current();
-    if (!turned) {
-      js::rethrow(error);  // nls.ts:1073
-    }  // nls.ts:1073
     (failure = js::cast<js::Value>(error));  // nls.ts:1073
   }
-  if ((turned && ((compareBoth || !js::truthy([&]() -> js::Opt<bool> { auto __o101 = fitted; if (js::is_nullish(__o101)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::deref(js::cast<js::Obj<::rs::_anon::fitCore_Result>>(__o101), "converged")->converged); }()))))) {
+  if ((turned && ((compareBoth || !js::truthy([&]() -> js::Opt<bool> { auto __o103 = fitted; if (js::is_nullish(__o103)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::deref(js::cast<js::Obj<::rs::_anon::fitCore_Result>>(__o103), "converged")->converged); }()))))) {
     try {
-      js::Obj<::rs::_anon::fitCore_Result> other = js::fn_of(fitFrom, "fitFrom")(js::fn_of(selfStart, "selfStart")((-1.0)));  // nls.ts:1076
-      if ((js::deref(other, "converged")->converged && ((!js::truthy([&]() -> js::Opt<bool> { auto __o102 = fitted; if (js::is_nullish(__o102)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::deref(js::cast<js::Obj<::rs::_anon::fitCore_Result>>(__o102), "converged")->converged); }()) || (js::deref(other, "objective")->objective < js::deref(js::opt_ref(fitted), "objective")->objective))))) {
+      js::Obj<::rs::_anon::fitCore_Result> other = js::fn_of(fitFrom, "fitFrom")(js::fn_of(selfStart, "selfStart")((-1.0)), js::cast<js::Opt<bool>>(js::undefined));  // nls.ts:1076
+      if ((js::deref(other, "converged")->converged && ((!js::truthy([&]() -> js::Opt<bool> { auto __o104 = fitted; if (js::is_nullish(__o104)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::deref(js::cast<js::Obj<::rs::_anon::fitCore_Result>>(__o104), "converged")->converged); }()) || (js::deref(other, "objective")->objective < js::deref(js::opt_ref(fitted), "objective")->objective))))) {
         (fitted = js::cast<js::Opt<js::Obj<::rs::_anon::fitCore_Result>>>(other));  // nls.ts:1077
       }  // nls.ts:1077
     }
@@ -1068,475 +1066,497 @@ js::Obj<::rs::models::nls::NlsResult> nlsFit(const js::String& formula, const js
 
     }
   }  // nls.ts:1074
-  if (js::is_undefined(fitted)) {
-    throw js::thrown(failure);  // nls.ts:1080
-  }  // nls.ts:1080
-  js::Array<js::String> coefficientNames = ((algorithm == std::string_view("plinear", 7)) ? js::array_lit<js::String>{js::spread(parameterNames), js::String(".lin")}.a : parameterNames);  // nls.ts:1081
-  js::Dict<double> coefficients = [&]() { js::Dict<double> __o104;  return __o104; }();  // nls.ts:1082
-  parameterNames.forEach([&](js::String name, double i) -> void {
-  (js::ref(coefficients, name) = js::get(js::deref(js::opt_ref(fitted), "values")->values, js::ii(i)));  // nls.ts:1083
-});  // nls.ts:1083
-  if ((algorithm == std::string_view("plinear", 7))) {
-    (js::ref(coefficients, js::String(".lin")) = js::cast<double>(js::deref(js::opt_ref(fitted), "linear")->linear));  // nls.ts:1084
-  }  // nls.ts:1084
-  double dfResidual = (js::length(rows) - js::length(coefficientNames));  // nls.ts:1085
-  double sigma = js::Math::sqrt((js::deref(js::opt_ref(fitted), "objective")->objective / dfResidual));  // nls.ts:1086
-  double responseNorm = js::Math::sqrt(js::cast<double>(weights.reduce([&](double sum, double weight, double i) -> double { return (sum + ((weight * js::get(y, js::ii(i))) * js::get(y, js::ii(i)))); }, 0.0)));  // nls.ts:1087
-  bool exactFit = (js::Math::sqrt(js::deref(js::opt_ref(fitted), "objective")->objective) <= ((64.0 * js::Number::EPSILON) * js::Math::max(responseNorm, js::Number::MIN_VALUE)));  // nls.ts:1088
-  js::Array<js::Array<double>> fullJacobian = js::deref(js::opt_ref(fitted), "jacobian")->jacobian;  // nls.ts:1089
-  if ((algorithm == std::string_view("plinear", 7))) {
-    js::Dict<double> parameters = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(parameterNames.map([&](js::String name, double i) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{name, js::get(js::deref(js::opt_ref(fitted), "values")->values, js::ii(i))}; })));  // nls.ts:1091
-    (fullJacobian = js::cast<js::Array<js::Array<double>>>(dataRows.map([&](js::Dict<double> row) -> js::Array<double> {
-  js::Obj<::rs::_anon::evaluateNlsWithGradient_Result> result = ::rs::models::nlsFormula::evaluateNlsWithGradient(js::arg_copy(js::deref(parsed, "expression")->expression), row, parameters, parameterNames);  // nls.ts:1093
-  return js::array_lit<double>{js::spread(js::cast<js::Array<double>>(js::deref(result, "gradient")->gradient.map([&](double v) -> double { return (js::get(coefficients, js::String(".lin")) * v); }))), js::deref(result, "value")->value}.a;  // nls.ts:1094
-})));  // nls.ts:1092
-  }  // nls.ts:1090
-  js::Array<js::Array<double>> covariance = (exactFit ? js::cast<js::Array<js::Array<double>>>(coefficientNames.map([&]() -> js::Array<double> { return js::cast<js::Array<double>>(coefficientNames.map([&]() -> double { return js::Number::NaN; })); })) : ::rs::models::nls::covarianceFromJacobian(fullJacobian, weights, (sigma * sigma)));  // nls.ts:1097
-  js::Array<js::String> warnings = (js::deref(js::opt_ref(fitted), "converged")->converged ? js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}) : js::Array<js::String>{js::nullish<js::String>(js::deref(js::opt_ref(fitted), "failureReason")->failureReason, [&]() { return js::String("number of iterations exceeded; nonlinear fit did not converge"); })});  // nls.ts:1099
-  js::Obj<::rs::_anon::nlsFit_all> all = [&]() { auto __o105 = js::make<::rs::_anon::nlsFit_all>(); __o105->fitted = js::Array<double>{}; __o105->residuals = js::Array<double>{}; __o105->y = js::Array<double>{}; __o105->weights = js::Array<double>{}; return __o105; }();  // nls.ts:1104
-  double k = 0.0;  // nls.ts:1105
-  for (double i : js::arg_copy(frameRowsNa)) {
-    if (js::seq(js::get_opt(rows, js::ii(k)), i)) {
-      js::deref(all, "fitted")->fitted.push(js::get(js::deref(js::opt_ref(fitted), "fitted")->fitted, js::ii(k)));  // nls.ts:1108
-      js::deref(all, "residuals")->residuals.push(js::get(js::deref(js::opt_ref(fitted), "residuals")->residuals, js::ii(k)));  // nls.ts:1108
-      js::deref(all, "y")->y.push(js::get(y, js::ii(k)));  // nls.ts:1108
-      js::deref(all, "weights")->weights.push(js::get(weights, js::ii(k)));  // nls.ts:1108
-      k++;  // nls.ts:1109
-      continue;
-    }  // nls.ts:1107
-    js::Dict<double> row = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(predictorNames.map([&](js::String name) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{name, js::get(js::get_row(dataColumns, name), i)}; })));  // nls.ts:1112
-    double value = js::NaN;  // nls.ts:1113
+  if (((!js::truthy([&]() -> js::Opt<bool> { auto __o105 = fitted; if (js::is_nullish(__o105)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::deref(js::cast<js::Obj<::rs::_anon::fitCore_Result>>(__o105), "converged")->converged); }()) && (algorithm != std::string_view("port", 4))) && (js::deref(control, "maxiter")->maxiter >= 100.0))) {
     try {
-      (value = ::rs::models::nlsFormula::evaluateNlsExpression(js::arg_copy(js::deref(parsed, "expression")->expression), row, coefficients));  // nls.ts:1115
-      if ((algorithm == std::string_view("plinear", 7))) {
-        (value *= js::get(coefficients, js::String(".lin")));  // nls.ts:1116
-      }  // nls.ts:1116
+      js::Obj<::rs::_anon::fitCore_Result> other = js::fn_of(fitFrom, "fitFrom")(start, js::cast<js::Opt<bool>>(true));  // nls.ts:1085
+      if (js::deref(other, "converged")->converged) {
+        (fitted = js::cast<js::Opt<js::Obj<::rs::_anon::fitCore_Result>>>(other));  // nls.ts:1086
+      }  // nls.ts:1086
     }
     catch (...) {
-      (value = js::Number::NaN);  // nls.ts:1118
+
     }
-    js::deref(all, "fitted")->fitted.push(value);  // nls.ts:1120
-    js::deref(all, "residuals")->residuals.push((js::get(rawY, i) - value));  // nls.ts:1120
-    js::deref(all, "y")->y.push(js::get(rawY, i));  // nls.ts:1120
-    js::deref(all, "weights")->weights.push(0.0);  // nls.ts:1120
-  }  // nls.ts:1106
-  return js::cast<js::Obj<::rs::models::nls::NlsResult>>(::rs::internal::warnings::reported<js::Obj<::rs::models::nls::NlsModel>>(js::arg_copy(js::String("nls")), [&]() { auto __o106 = js::make<::rs::models::nls::NlsModel>(); __o106->formula = formula; __o106->response = js::deref(parsed, "response")->response; __o106->parameterNames = coefficientNames; __o106->coefficients = coefficients; __o106->fitted = js::deref(all, "fitted")->fitted; __o106->residuals = js::deref(all, "residuals")->residuals; __o106->y = js::deref(all, "y")->y; __o106->weights = js::deref(all, "weights")->weights; __o106->rows = frameRowsNa; __o106->data = dataColumns; __o106->expression = js::deref(parsed, "expression")->expression; __o106->deviance = js::deref(js::opt_ref(fitted), "objective")->objective; __o106->sigma = sigma; __o106->dfResidual = dfResidual; __o106->nobs = js::length(rows); __o106->covariance = covariance; __o106->correlation = ::rs::models::nls::corrFromCovariance(covariance); __o106->converged = js::deref(js::opt_ref(fitted), "converged")->converged; __o106->iterations = js::deref(js::opt_ref(fitted), "iterations")->iterations; __o106->algorithm = algorithm; __o106->warnings = warnings; __o106->exactFit = exactFit; return __o106; }(), js::Array<js::Value>{}));  // nls.ts:1122
-}
-
-// nls.ts:1146
-js::Obj<::rs::models::nls::NlsSummaryResult> nlsSummary(const js::Obj<::rs::models::nls::NlsResult>& fit) {
-  js::Array<js::String> rows = js::deref(fit, "parameterNames")->parameterNames;  // nls.ts:1147
-  js::Array<js::Array<double>> values = js::cast<js::Array<js::Array<double>>>(rows.map([&](js::String name, double i) -> js::Array<double> {
-  double estimate = js::get(js::deref(fit, "coefficients")->coefficients, name);  // nls.ts:1149
-  double se = js::Math::sqrt(js::get(js::get_row(js::deref(fit, "covariance")->covariance, js::ii(i)), js::ii(i)));  // nls.ts:1150
-  double t = (estimate / se);  // nls.ts:1151
-  double p = (2.0 * [&]() -> double { auto __arg107 = js::Math::abs(t); auto __arg108 = js::deref(fit, "dfResidual")->dfResidual; auto __arg109 = false; auto __arg110 = false; return ::rs::distributions::t::pt1(__arg107, __arg108, __arg109, __arg110); }());  // nls.ts:1152
-  return js::Array<double>{estimate, se, t, p};  // nls.ts:1153
-}));  // nls.ts:1148
-  return js::cast<js::Obj<::rs::models::nls::NlsSummaryResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::nlsSummary_Anon>>(js::arg_copy(js::String("nlsSummary")), [&]() { auto __o111 = js::make<::rs::_anon::nlsSummary_Anon>(); __o111->coefficients = [&]() { auto __o112 = js::make<::rs::_anon::NlsSummaryResult_coefficients>(); __o112->rows = rows; __o112->cols = js::Array<js::String>{js::String("Estimate"), js::String("Std. Error"), js::String("t value"), js::String("Pr(>|t|)")}; __o112->values = values; return __o112; }(); __o111->sigma = js::deref(fit, "sigma")->sigma; __o111->df = std::array<double, 2>{js::length(js::deref(fit, "parameterNames")->parameterNames), js::deref(fit, "dfResidual")->dfResidual}; __o111->deviance = js::deref(fit, "deviance")->deviance; __o111->nobs = js::deref(fit, "nobs")->nobs; __o111->warnings = js::array_lit<js::String>{js::spread(js::deref(fit, "warnings")->warnings)}.a; return __o111; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // nls.ts:1155
-}
-
-// nls.ts:1177
-js::Array<js::Array<double>> nlsVcov(const js::Obj<::rs::models::nls::NlsResult>& fit) {
-  return js::cast<js::Array<js::Array<double>>>(js::deref(fit, "covariance")->covariance.map([&](js::Array<double> row) -> js::Array<double> { return js::array_lit<double>{js::spread(row)}.a; }));  // nls.ts:1178
-}
-
-// nls.ts:1197
-js::Array<double> nlsPredict(const js::Obj<::rs::models::nls::NlsResult>& fit, const js::Obj<::rs::models::nls::NlsPredictOptions>& options) {
-  if (!js::options_known(options, ::rs::models::nls::NLS_PREDICT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::nls::NLS_PREDICT_KEYS), js::arg_copy(js::String("nlsPredict"))); }  // nls.ts:1199
-  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data = js::deref(options, "newdata")->newdata;  // nls.ts:1200
-  js::Array<double> lengths = js::cast<js::Array<double>>(data.values().map([&](std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array> col) -> double { return js::length(col); }));  // nls.ts:1201
-  double n = js::nullish<double>(js::get_opt(lengths, js::ii(0.0)), [&]() { return 0.0; });  // nls.ts:1202
-  if (lengths.some([&](double length) -> bool { return (length != n); })) {
-    throw js::RangeError(js::String("newdata columns must have equal lengths"));  // nls.ts:1203
-  }  // nls.ts:1203
-  js::Array<double> out = js::Array<double>{};  // nls.ts:1204
-  for (double i = 0.0; (i < n); i++) {
-    js::Dict<double> row = [&]() { js::Dict<double> __o114;  return __o114; }();  // nls.ts:1206
-    for (std::tuple<js::String, std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> __e115 : js::arg_copy(data.entries())) {
-      js::String name = std::get<0>(__e115);
-      std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array> col = std::get<1>(__e115);
-      (js::ref(row, name) = ::rs::internal::missing::cellNumber(js::arg_copy(js::cast<js::Value>(js::visit_as<js::Opt<std::variant<bool, double, js::Null, js::String>>>(col, [&](const auto& __v116) { return js::get(__v116, i); })))));  // nls.ts:1208
-    }  // nls.ts:1208
+  }  // nls.ts:1083
+  if (js::is_undefined(fitted)) {
+    throw js::thrown(failure);  // nls.ts:1089
+  }  // nls.ts:1089
+  js::Array<js::String> coefficientNames = ((algorithm == std::string_view("plinear", 7)) ? js::array_lit<js::String>{js::spread(parameterNames), js::String(".lin")}.a : parameterNames);  // nls.ts:1090
+  js::Dict<double> coefficients = [&]() { js::Dict<double> __o107;  return __o107; }();  // nls.ts:1091
+  parameterNames.forEach([&](js::String name, double i) -> void {
+  (js::ref(coefficients, name) = js::get(js::deref(js::opt_ref(fitted), "values")->values, js::ii(i)));  // nls.ts:1092
+});  // nls.ts:1092
+  if ((algorithm == std::string_view("plinear", 7))) {
+    (js::ref(coefficients, js::String(".lin")) = js::cast<double>(js::deref(js::opt_ref(fitted), "linear")->linear));  // nls.ts:1093
+  }  // nls.ts:1093
+  double dfResidual = (js::length(rows) - js::length(coefficientNames));  // nls.ts:1094
+  double sigma = js::Math::sqrt((js::deref(js::opt_ref(fitted), "objective")->objective / dfResidual));  // nls.ts:1095
+  double responseNorm = js::Math::sqrt(js::cast<double>(weights.reduce([&](double sum, double weight, double i) -> double { return (sum + ((weight * js::get(y, js::ii(i))) * js::get(y, js::ii(i)))); }, 0.0)));  // nls.ts:1096
+  bool exactFit = (js::Math::sqrt(js::deref(js::opt_ref(fitted), "objective")->objective) <= ((64.0 * js::Number::EPSILON) * js::Math::max(responseNorm, js::Number::MIN_VALUE)));  // nls.ts:1097
+  js::Array<js::Array<double>> fullJacobian = js::deref(js::opt_ref(fitted), "jacobian")->jacobian;  // nls.ts:1098
+  if ((algorithm == std::string_view("plinear", 7))) {
+    js::Dict<double> parameters = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(parameterNames.map([&](js::String name, double i) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{name, js::get(js::deref(js::opt_ref(fitted), "values")->values, js::ii(i))}; })));  // nls.ts:1100
+    (fullJacobian = js::cast<js::Array<js::Array<double>>>(dataRows.map([&](js::Dict<double> row) -> js::Array<double> {
+  js::Obj<::rs::_anon::evaluateNlsWithGradient_Result> result = ::rs::models::nlsFormula::evaluateNlsWithGradient(js::arg_copy(js::deref(parsed, "expression")->expression), row, parameters, parameterNames);  // nls.ts:1102
+  return js::array_lit<double>{js::spread(js::cast<js::Array<double>>(js::deref(result, "gradient")->gradient.map([&](double v) -> double { return (js::get(coefficients, js::String(".lin")) * v); }))), js::deref(result, "value")->value}.a;  // nls.ts:1103
+})));  // nls.ts:1101
+  }  // nls.ts:1099
+  js::Array<js::Array<double>> covariance = (exactFit ? js::cast<js::Array<js::Array<double>>>(coefficientNames.map([&]() -> js::Array<double> { return js::cast<js::Array<double>>(coefficientNames.map([&]() -> double { return js::Number::NaN; })); })) : ::rs::models::nls::covarianceFromJacobian(fullJacobian, weights, (sigma * sigma)));  // nls.ts:1106
+  js::Array<js::String> warnings = (js::deref(js::opt_ref(fitted), "converged")->converged ? js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}) : js::Array<js::String>{js::nullish<js::String>(js::deref(js::opt_ref(fitted), "failureReason")->failureReason, [&]() { return js::String("number of iterations exceeded; nonlinear fit did not converge"); })});  // nls.ts:1108
+  js::Obj<::rs::_anon::nlsFit_all> all = [&]() { auto __o108 = js::make<::rs::_anon::nlsFit_all>(); __o108->fitted = js::Array<double>{}; __o108->residuals = js::Array<double>{}; __o108->y = js::Array<double>{}; __o108->weights = js::Array<double>{}; return __o108; }();  // nls.ts:1113
+  double k = 0.0;  // nls.ts:1114
+  for (double i : js::arg_copy(frameRowsNa)) {
+    if (js::seq(js::get_opt(rows, js::ii(k)), i)) {
+      js::deref(all, "fitted")->fitted.push(js::get(js::deref(js::opt_ref(fitted), "fitted")->fitted, js::ii(k)));  // nls.ts:1117
+      js::deref(all, "residuals")->residuals.push(js::get(js::deref(js::opt_ref(fitted), "residuals")->residuals, js::ii(k)));  // nls.ts:1117
+      js::deref(all, "y")->y.push(js::get(y, js::ii(k)));  // nls.ts:1117
+      js::deref(all, "weights")->weights.push(js::get(weights, js::ii(k)));  // nls.ts:1117
+      k++;  // nls.ts:1118
+      continue;
+    }  // nls.ts:1116
+    js::Dict<double> row = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(predictorNames.map([&](js::String name) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{name, js::get(js::get_row(dataColumns, name), i)}; })));  // nls.ts:1121
+    double value = js::NaN;  // nls.ts:1122
     try {
-      double value = ::rs::models::nlsFormula::evaluateNlsExpression(js::arg_copy(js::deref(fit, "expression")->expression), row, js::arg_copy(js::deref(fit, "coefficients")->coefficients));  // nls.ts:1210
-      out.push(((js::deref(fit, "algorithm")->algorithm == std::string_view("plinear", 7)) ? (js::get(js::deref(fit, "coefficients")->coefficients, js::String(".lin")) * value) : value));  // nls.ts:1211
+      (value = ::rs::models::nlsFormula::evaluateNlsExpression(js::arg_copy(js::deref(parsed, "expression")->expression), row, coefficients));  // nls.ts:1124
+      if ((algorithm == std::string_view("plinear", 7))) {
+        (value *= js::get(coefficients, js::String(".lin")));  // nls.ts:1125
+      }  // nls.ts:1125
+    }
+    catch (...) {
+      (value = js::Number::NaN);  // nls.ts:1127
+    }
+    js::deref(all, "fitted")->fitted.push(value);  // nls.ts:1129
+    js::deref(all, "residuals")->residuals.push((js::get(rawY, i) - value));  // nls.ts:1129
+    js::deref(all, "y")->y.push(js::get(rawY, i));  // nls.ts:1129
+    js::deref(all, "weights")->weights.push(0.0);  // nls.ts:1129
+  }  // nls.ts:1115
+  return js::cast<js::Obj<::rs::models::nls::NlsResult>>(::rs::internal::warnings::reported<js::Obj<::rs::models::nls::NlsModel>>(js::arg_copy(js::String("nls")), [&]() { auto __o109 = js::make<::rs::models::nls::NlsModel>(); __o109->formula = formula; __o109->response = js::deref(parsed, "response")->response; __o109->parameterNames = coefficientNames; __o109->coefficients = coefficients; __o109->fitted = js::deref(all, "fitted")->fitted; __o109->residuals = js::deref(all, "residuals")->residuals; __o109->y = js::deref(all, "y")->y; __o109->weights = js::deref(all, "weights")->weights; __o109->rows = frameRowsNa; __o109->data = dataColumns; __o109->expression = js::deref(parsed, "expression")->expression; __o109->deviance = js::deref(js::opt_ref(fitted), "objective")->objective; __o109->sigma = sigma; __o109->dfResidual = dfResidual; __o109->nobs = js::length(rows); __o109->covariance = covariance; __o109->correlation = ::rs::models::nls::corrFromCovariance(covariance); __o109->converged = js::deref(js::opt_ref(fitted), "converged")->converged; __o109->iterations = js::deref(js::opt_ref(fitted), "iterations")->iterations; __o109->algorithm = algorithm; __o109->warnings = warnings; __o109->exactFit = exactFit; return __o109; }(), js::Array<js::Value>{}));  // nls.ts:1131
+}
+
+// nls.ts:1155
+js::Obj<::rs::models::nls::NlsSummaryResult> nlsSummary(const js::Obj<::rs::models::nls::NlsResult>& fit) {
+  js::Array<js::String> rows = js::deref(fit, "parameterNames")->parameterNames;  // nls.ts:1156
+  js::Array<js::Array<double>> values = js::cast<js::Array<js::Array<double>>>(rows.map([&](js::String name, double i) -> js::Array<double> {
+  double estimate = js::get(js::deref(fit, "coefficients")->coefficients, name);  // nls.ts:1158
+  double se = js::Math::sqrt(js::get(js::get_row(js::deref(fit, "covariance")->covariance, js::ii(i)), js::ii(i)));  // nls.ts:1159
+  double t = (estimate / se);  // nls.ts:1160
+  double p = (2.0 * [&]() -> double { auto __arg110 = js::Math::abs(t); auto __arg111 = js::deref(fit, "dfResidual")->dfResidual; auto __arg112 = false; auto __arg113 = false; return ::rs::distributions::t::pt1(__arg110, __arg111, __arg112, __arg113); }());  // nls.ts:1161
+  return js::Array<double>{estimate, se, t, p};  // nls.ts:1162
+}));  // nls.ts:1157
+  return js::cast<js::Obj<::rs::models::nls::NlsSummaryResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::nlsSummary_Anon>>(js::arg_copy(js::String("nlsSummary")), [&]() { auto __o114 = js::make<::rs::_anon::nlsSummary_Anon>(); __o114->coefficients = [&]() { auto __o115 = js::make<::rs::_anon::NlsSummaryResult_coefficients>(); __o115->rows = rows; __o115->cols = js::Array<js::String>{js::String("Estimate"), js::String("Std. Error"), js::String("t value"), js::String("Pr(>|t|)")}; __o115->values = values; return __o115; }(); __o114->sigma = js::deref(fit, "sigma")->sigma; __o114->df = std::array<double, 2>{js::length(js::deref(fit, "parameterNames")->parameterNames), js::deref(fit, "dfResidual")->dfResidual}; __o114->deviance = js::deref(fit, "deviance")->deviance; __o114->nobs = js::deref(fit, "nobs")->nobs; __o114->warnings = js::array_lit<js::String>{js::spread(js::deref(fit, "warnings")->warnings)}.a; return __o114; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // nls.ts:1164
+}
+
+// nls.ts:1186
+js::Array<js::Array<double>> nlsVcov(const js::Obj<::rs::models::nls::NlsResult>& fit) {
+  return js::cast<js::Array<js::Array<double>>>(js::deref(fit, "covariance")->covariance.map([&](js::Array<double> row) -> js::Array<double> { return js::array_lit<double>{js::spread(row)}.a; }));  // nls.ts:1187
+}
+
+// nls.ts:1206
+js::Array<double> nlsPredict(const js::Obj<::rs::models::nls::NlsResult>& fit, const js::Obj<::rs::models::nls::NlsPredictOptions>& options) {
+  if (!js::options_known(options, ::rs::models::nls::NLS_PREDICT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::nls::NLS_PREDICT_KEYS), js::arg_copy(js::String("nlsPredict"))); }  // nls.ts:1208
+  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data = js::deref(options, "newdata")->newdata;  // nls.ts:1209
+  js::Array<double> lengths = js::cast<js::Array<double>>(data.values().map([&](std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array> col) -> double { return js::length(col); }));  // nls.ts:1210
+  double n = js::nullish<double>(js::get_opt(lengths, js::ii(0.0)), [&]() { return 0.0; });  // nls.ts:1211
+  if (lengths.some([&](double length) -> bool { return (length != n); })) {
+    throw js::RangeError(js::String("newdata columns must have equal lengths"));  // nls.ts:1212
+  }  // nls.ts:1212
+  js::Array<double> out = js::Array<double>{};  // nls.ts:1213
+  for (double i = 0.0; (i < n); i++) {
+    js::Dict<double> row = [&]() { js::Dict<double> __o117;  return __o117; }();  // nls.ts:1215
+    for (std::tuple<js::String, std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> __e118 : js::arg_copy(data.entries())) {
+      js::String name = std::get<0>(__e118);
+      std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array> col = std::get<1>(__e118);
+      (js::ref(row, name) = ::rs::internal::missing::cellNumber(js::arg_copy(js::cast<js::Value>(js::visit_as<js::Opt<std::variant<bool, double, js::Null, js::String>>>(col, [&](const auto& __v119) { return js::get(__v119, i); })))));  // nls.ts:1217
+    }  // nls.ts:1217
+    try {
+      double value = ::rs::models::nlsFormula::evaluateNlsExpression(js::arg_copy(js::deref(fit, "expression")->expression), row, js::arg_copy(js::deref(fit, "coefficients")->coefficients));  // nls.ts:1219
+      out.push(((js::deref(fit, "algorithm")->algorithm == std::string_view("plinear", 7)) ? (js::get(js::deref(fit, "coefficients")->coefficients, js::String(".lin")) * value) : value));  // nls.ts:1220
     }
     catch (...) {
       js::Caught error = js::Caught::current();
-      js::Value missing = (js::is_error(error, "Error") ? js::RegExp("^unknown variable in nonlinear formula: (.*)$", "").exec(error.message) : js::cast<js::Value>(js::Null{}));  // nls.ts:1215
+      js::Value missing = (js::is_error(error, "Error") ? js::RegExp("^unknown variable in nonlinear formula: (.*)$", "").exec(error.message) : js::cast<js::Value>(js::Null{}));  // nls.ts:1224
       if (!js::is_null(missing)) {
-        throw js::Error(js::concat(js::String("nlsPredict: object '"), js::prop(missing, 1.0), js::String("' not found in newdata")));  // nls.ts:1216
-      }  // nls.ts:1216
-      out.push(js::Number::NaN);  // nls.ts:1217
+        throw js::Error(js::concat(js::String("nlsPredict: object '"), js::prop(missing, 1.0), js::String("' not found in newdata")));  // nls.ts:1225
+      }  // nls.ts:1225
+      out.push(js::Number::NaN);  // nls.ts:1226
     }
-  }  // nls.ts:1205
-  return out;  // nls.ts:1220
+  }  // nls.ts:1214
+  return out;  // nls.ts:1229
 }
 
-// nls.ts:1238
+// nls.ts:1247
 double promisedFall(const js::Array<js::Array<double>>& J, const js::Array<double>& residuals, const js::Array<double>& weights) {
-  js::Array<js::Array<double>> basis = js::Array<js::Array<double>>{};  // nls.ts:1239
-  js::Array<double> r = js::cast<js::Array<double>>(residuals.map([&](double v, double i) -> double { return (v * js::Math::sqrt(js::get(weights, js::ii(i)))); }));  // nls.ts:1239
-  auto dot = [&](js::Array<double> a, js::Array<double> b) -> double { return js::cast<double>(a.reduce([&](double sum, double v, double i) -> double { return (sum + (v * js::get(b, js::ii(i)))); }, 0.0)); };  // nls.ts:1240
-  double fall = 0.0;  // nls.ts:1241
-  for (double j = 0.0; (j < (js::nullish<double>([&]() -> js::Opt<double> { auto __o117 = js::get_opt(J, js::ii(0.0)); if (js::is_nullish(__o117)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o117))); }(), [&]() { return 0.0; }))); j++) {
-    double top = ::rs::models::nls::maxOf(js::arg_copy(js::cast<js::Array<double>>(J.map([&](js::Array<double> row) -> double { return js::Math::abs(js::get(row, js::ii(j))); }))));  // nls.ts:1243
+  js::Array<js::Array<double>> basis = js::Array<js::Array<double>>{};  // nls.ts:1248
+  js::Array<double> r = js::cast<js::Array<double>>(residuals.map([&](double v, double i) -> double { return (v * js::Math::sqrt(js::get(weights, js::ii(i)))); }));  // nls.ts:1248
+  auto dot = [&](js::Array<double> a, js::Array<double> b) -> double { return js::cast<double>(a.reduce([&](double sum, double v, double i) -> double { return (sum + (v * js::get(b, js::ii(i)))); }, 0.0)); };  // nls.ts:1249
+  double fall = 0.0;  // nls.ts:1250
+  for (double j = 0.0; (j < (js::nullish<double>([&]() -> js::Opt<double> { auto __o120 = js::get_opt(J, js::ii(0.0)); if (js::is_nullish(__o120)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o120))); }(), [&]() { return 0.0; }))); j++) {
+    double top = ::rs::models::nls::maxOf(js::arg_copy(js::cast<js::Array<double>>(J.map([&](js::Array<double> row) -> double { return js::Math::abs(js::get(row, js::ii(j))); }))));  // nls.ts:1252
     if ((top == 0.0)) {
       continue;
-    }  // nls.ts:1244
-    js::Array<double> v = js::cast<js::Array<double>>(J.map([&](js::Array<double> row, double i) -> double { return (((js::get(row, js::ii(j)) / top)) * js::Math::sqrt(js::get(weights, js::ii(i)))); }));  // nls.ts:1245
-    double own = js::Math::sqrt(js::fn_of(dot, "dot")(v, v));  // nls.ts:1246
+    }  // nls.ts:1253
+    js::Array<double> v = js::cast<js::Array<double>>(J.map([&](js::Array<double> row, double i) -> double { return (((js::get(row, js::ii(j)) / top)) * js::Math::sqrt(js::get(weights, js::ii(i)))); }));  // nls.ts:1254
+    double own = js::Math::sqrt(js::fn_of(dot, "dot")(v, v));  // nls.ts:1255
     for (double pass = 0.0; (pass < 2.0); pass++) {
       for (js::Array<double> q : js::arg_copy(basis)) {
-        double c = js::fn_of(dot, "dot")(q, v);  // nls.ts:1247
-        (v = js::cast<js::Array<double>>(v.map([&](double e, double i) -> double { return (e - (c * js::get(q, js::ii(i)))); })));  // nls.ts:1247
-      }  // nls.ts:1247
-    }  // nls.ts:1247
-    double length = js::Math::sqrt(js::fn_of(dot, "dot")(v, v));  // nls.ts:1248
+        double c = js::fn_of(dot, "dot")(q, v);  // nls.ts:1256
+        (v = js::cast<js::Array<double>>(v.map([&](double e, double i) -> double { return (e - (c * js::get(q, js::ii(i)))); })));  // nls.ts:1256
+      }  // nls.ts:1256
+    }  // nls.ts:1256
+    double length = js::Math::sqrt(js::fn_of(dot, "dot")(v, v));  // nls.ts:1257
     if (!((length > (1e-10 * own)))) {
       continue;
-    }  // nls.ts:1249
-    js::Array<double> q = js::cast<js::Array<double>>(v.map([&](double e) -> double { return (e / length); }));  // nls.ts:1250
-    basis.push(q);  // nls.ts:1251
-    (fall += js::pow(js::fn_of(dot, "dot")(q, r), 2.0));  // nls.ts:1252
-  }  // nls.ts:1242
-  return fall;  // nls.ts:1254
+    }  // nls.ts:1258
+    js::Array<double> q = js::cast<js::Array<double>>(v.map([&](double e) -> double { return (e / length); }));  // nls.ts:1259
+    basis.push(q);  // nls.ts:1260
+    (fall += js::pow(js::fn_of(dot, "dot")(q, r), 2.0));  // nls.ts:1261
+  }  // nls.ts:1251
+  return fall;  // nls.ts:1263
 }
 
-// nls.ts:1258
+// nls.ts:1267
 js::Obj<::rs::_anon::estimationRows_Result> estimationRows(const js::Obj<::rs::models::nls::NlsResult>& fit) {
-  js::Array<double> keep = js::cast<js::Array<double>>(js::deref(fit, "weights")->weights.map([&](double w, double k) -> double { return (((w > 0.0) ? k : (-1.0))); })).filter([&](double k) -> bool { return (k >= 0.0); });  // nls.ts:1259
-  return [&]() { auto __o118 = js::make<::rs::_anon::estimationRows_Result>(); __o118->rows = js::cast<js::Array<js::Dict<double>>>(keep.map([&](double k) -> js::Dict<double> { return js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(js::deref(fit, "data")->data.entries().map([&](std::tuple<js::String, js::Array<double>> __p119) -> std::tuple<js::String, double> { js::String name = std::get<0>(__p119); js::Array<double> col = std::get<1>(__p119); return std::tuple<js::String, double>{name, js::get(col, js::get(js::deref(fit, "rows")->rows, k))}; }))); })); __o118->y = js::cast<js::Array<double>>(keep.map([&](double k) -> double { return js::get(js::deref(fit, "y")->y, k); })); __o118->weights = js::cast<js::Array<double>>(keep.map([&](double k) -> double { return js::get(js::deref(fit, "weights")->weights, k); })); __o118->residuals = js::cast<js::Array<double>>(keep.map([&](double k) -> double { return js::get(js::deref(fit, "residuals")->residuals, k); })); return __o118; }();  // nls.ts:1260
+  js::Array<double> keep = js::cast<js::Array<double>>(js::deref(fit, "weights")->weights.map([&](double w, double k) -> double { return (((w > 0.0) ? k : (-1.0))); })).filter([&](double k) -> bool { return (k >= 0.0); });  // nls.ts:1268
+  return [&]() { auto __o121 = js::make<::rs::_anon::estimationRows_Result>(); __o121->rows = js::cast<js::Array<js::Dict<double>>>(keep.map([&](double k) -> js::Dict<double> { return js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(js::deref(fit, "data")->data.entries().map([&](std::tuple<js::String, js::Array<double>> __p122) -> std::tuple<js::String, double> { js::String name = std::get<0>(__p122); js::Array<double> col = std::get<1>(__p122); return std::tuple<js::String, double>{name, js::get(col, js::get(js::deref(fit, "rows")->rows, k))}; }))); })); __o121->y = js::cast<js::Array<double>>(keep.map([&](double k) -> double { return js::get(js::deref(fit, "y")->y, k); })); __o121->weights = js::cast<js::Array<double>>(keep.map([&](double k) -> double { return js::get(js::deref(fit, "weights")->weights, k); })); __o121->residuals = js::cast<js::Array<double>>(keep.map([&](double k) -> double { return js::get(js::deref(fit, "residuals")->residuals, k); })); return __o121; }();  // nls.ts:1269
 }
 
-// nls.ts:1271
-js::Obj<::rs::models::nls::ProfilePoint> profilePoint(const js::Obj<::rs::models::nls::NlsResult>& fit, double fixedIndex, double fixedValue, const js::Array<double>& initial) {
-  js::Obj<::rs::_anon::estimationRows_Result> est = ::rs::models::nls::estimationRows(fit);  // nls.ts:1272
-  js::Array<js::String> nonlinearNames = js::deref(fit, "parameterNames")->parameterNames.filter([&](js::String name) -> bool { return (name != std::string_view(".lin", 4)); });  // nls.ts:1273
-  js::Array<double> nuisanceIndices = js::cast<js::Array<double>>(nonlinearNames.map([&](js::String _u, double i) -> double { return i; })).filter([&](double i) -> bool { return (i != fixedIndex); });  // nls.ts:1274
-  js::Array<double> nuisance = js::array_lit<double>{js::spread(initial)}.a;  // nls.ts:1275
+// nls.ts:1284
+js::Obj<::rs::models::nls::ProfilePoint> profilePoint(const js::Obj<::rs::models::nls::NlsResult>& fit, double fixedIndex, double fixedValue, const js::Array<double>& initial, js::Opt<bool> polish__arg) {
+  bool polish = js::defaulted<bool>(polish__arg, [&]() { return false; });
+  js::Obj<::rs::_anon::estimationRows_Result> est = ::rs::models::nls::estimationRows(fit);  // nls.ts:1285
+  js::Array<js::String> nonlinearNames = js::deref(fit, "parameterNames")->parameterNames.filter([&](js::String name) -> bool { return (name != std::string_view(".lin", 4)); });  // nls.ts:1286
+  js::Array<double> nuisanceIndices = js::cast<js::Array<double>>(nonlinearNames.map([&](js::String _u, double i) -> double { return i; })).filter([&](double i) -> bool { return (i != fixedIndex); });  // nls.ts:1287
+  js::Array<double> nuisance = js::array_lit<double>{js::spread(initial)}.a;  // nls.ts:1288
   js::Array<double> nuisanceSe = js::cast<js::Array<double>>(nuisanceIndices.map([&](double i) -> double {
-  double k = js::deref(fit, "parameterNames")->parameterNames.indexOf(js::get(nonlinearNames, i));  // nls.ts:1278
-  double se = js::Math::sqrt(js::get(js::get_row(js::deref(fit, "covariance")->covariance, k), k));  // nls.ts:1278
-  return (((se > 0.0) && js::Number::isFinite(se)) ? se : js::logical_or<double>(js::Math::abs(js::get(js::deref(fit, "coefficients")->coefficients, js::get(nonlinearNames, i))), [&]() { return 1.0; }));  // nls.ts:1280
-}));  // nls.ts:1277
+  double k = js::deref(fit, "parameterNames")->parameterNames.indexOf(js::get(nonlinearNames, i));  // nls.ts:1291
+  double se = js::Math::sqrt(js::get(js::get_row(js::deref(fit, "covariance")->covariance, k), k));  // nls.ts:1291
+  return (((se > 0.0) && js::Number::isFinite(se)) ? se : js::logical_or<double>(js::Math::abs(js::get(js::deref(fit, "coefficients")->coefficients, js::get(nonlinearNames, i))), [&]() { return 1.0; }));  // nls.ts:1293
+}));  // nls.ts:1290
   auto parameters = [&]() -> js::Array<double> {
-  js::Array<double> full = js::cast<js::Array<double>>(nonlinearNames.map([&](js::String name) -> double { return js::get(js::deref(fit, "coefficients")->coefficients, name); }));  // nls.ts:1283
-  (js::ref(full, fixedIndex) = fixedValue);  // nls.ts:1284
+  js::Array<double> full = js::cast<js::Array<double>>(nonlinearNames.map([&](js::String name) -> double { return js::get(js::deref(fit, "coefficients")->coefficients, name); }));  // nls.ts:1296
+  (js::ref(full, fixedIndex) = fixedValue);  // nls.ts:1297
   nuisanceIndices.forEach([&](double index, double j) -> void {
-  (js::ref(full, index) = js::get(nuisance, js::ii(j)));  // nls.ts:1285
-});  // nls.ts:1285
-  return full;  // nls.ts:1286
-};  // nls.ts:1282
+  (js::ref(full, index) = js::get(nuisance, js::ii(j)));  // nls.ts:1298
+});  // nls.ts:1298
+  return full;  // nls.ts:1299
+};  // nls.ts:1295
   auto calculate = [&]() -> std::variant<js::Obj<::rs::_anon::profilePoint_calculateRet2>, js::Obj<::rs::_anon::profilePoint_calculateRet>> {
-  js::Array<double> vals = js::fn_of(parameters, "parameters")();  // nls.ts:1289
-  std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>> evaluated = ((js::deref(fit, "algorithm")->algorithm == std::string_view("plinear", 7)) ? js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluateProfiled(js::arg_copy(js::deref(fit, "expression")->expression), js::arg_copy(js::deref(est, "rows")->rows), js::arg_copy(js::deref(est, "y")->y), js::arg_copy(js::deref(est, "weights")->weights), nonlinearNames, vals)) : js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluate(js::arg_copy(js::deref(fit, "expression")->expression), js::arg_copy(js::deref(est, "rows")->rows), js::arg_copy(js::deref(est, "y")->y), js::arg_copy(js::deref(est, "weights")->weights), nonlinearNames, vals, js::arg_copy(js::String("default")))));  // nls.ts:1290
-  js::Array<js::Array<double>> jacobian = js::cast<js::Array<js::Array<double>>>(js::visit_ref<js::Array<js::Array<double>>>(evaluated, [&](const auto& __v120) -> const js::Array<js::Array<double>>& { return __v120->jacobian; }).map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(nuisanceIndices.map([&](double index) -> double { return js::get(row, index); })); }));  // nls.ts:1293
-  return std::visit([&](const auto& __s) -> std::variant<js::Obj<::rs::_anon::profilePoint_calculateRet2>, js::Obj<::rs::_anon::profilePoint_calculateRet>> { using __S = std::decay_t<decltype(__s)>; if constexpr (std::is_same_v<__S, js::Obj<::rs::_anon::evaluateProfiled_Result>>) { auto __o = js::make<::rs::_anon::profilePoint_calculateRet2>(); js::spread_fields(__o, __s); __o->jacobian = jacobian; return std::variant<js::Obj<::rs::_anon::profilePoint_calculateRet2>, js::Obj<::rs::_anon::profilePoint_calculateRet>>(__o); } else if constexpr (std::is_same_v<__S, js::Obj<::rs::_anon::evaluate_Result4>>) { auto __o = js::make<::rs::_anon::profilePoint_calculateRet>(); js::spread_fields(__o, __s); __o->jacobian = jacobian; return std::variant<js::Obj<::rs::_anon::profilePoint_calculateRet2>, js::Obj<::rs::_anon::profilePoint_calculateRet>>(__o); } }, evaluated);  // nls.ts:1294
-};  // nls.ts:1288
-  std::variant<js::Obj<::rs::_anon::profilePoint_calculateRet2>, js::Obj<::rs::_anon::profilePoint_calculateRet>> current = js::fn_of(calculate, "calculate")();  // nls.ts:1296
+  js::Array<double> vals = js::fn_of(parameters, "parameters")();  // nls.ts:1302
+  std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>> evaluated = ((js::deref(fit, "algorithm")->algorithm == std::string_view("plinear", 7)) ? js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluateProfiled(js::arg_copy(js::deref(fit, "expression")->expression), js::arg_copy(js::deref(est, "rows")->rows), js::arg_copy(js::deref(est, "y")->y), js::arg_copy(js::deref(est, "weights")->weights), nonlinearNames, vals)) : js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluate(js::arg_copy(js::deref(fit, "expression")->expression), js::arg_copy(js::deref(est, "rows")->rows), js::arg_copy(js::deref(est, "y")->y), js::arg_copy(js::deref(est, "weights")->weights), nonlinearNames, vals, js::arg_copy(js::String("default")))));  // nls.ts:1303
+  js::Array<js::Array<double>> jacobian = js::cast<js::Array<js::Array<double>>>(js::visit_ref<js::Array<js::Array<double>>>(evaluated, [&](const auto& __v123) -> const js::Array<js::Array<double>>& { return __v123->jacobian; }).map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(nuisanceIndices.map([&](double index) -> double { return js::get(row, index); })); }));  // nls.ts:1306
+  return std::visit([&](const auto& __s) -> std::variant<js::Obj<::rs::_anon::profilePoint_calculateRet2>, js::Obj<::rs::_anon::profilePoint_calculateRet>> { using __S = std::decay_t<decltype(__s)>; if constexpr (std::is_same_v<__S, js::Obj<::rs::_anon::evaluateProfiled_Result>>) { auto __o = js::make<::rs::_anon::profilePoint_calculateRet2>(); js::spread_fields(__o, __s); __o->jacobian = jacobian; return std::variant<js::Obj<::rs::_anon::profilePoint_calculateRet2>, js::Obj<::rs::_anon::profilePoint_calculateRet>>(__o); } else if constexpr (std::is_same_v<__S, js::Obj<::rs::_anon::evaluate_Result4>>) { auto __o = js::make<::rs::_anon::profilePoint_calculateRet>(); js::spread_fields(__o, __s); __o->jacobian = jacobian; return std::variant<js::Obj<::rs::_anon::profilePoint_calculateRet2>, js::Obj<::rs::_anon::profilePoint_calculateRet>>(__o); } }, evaluated);  // nls.ts:1307
+};  // nls.ts:1301
+  std::variant<js::Obj<::rs::_anon::profilePoint_calculateRet2>, js::Obj<::rs::_anon::profilePoint_calculateRet>> current = js::fn_of(calculate, "calculate")();  // nls.ts:1309
+  double level = 0.0;  // nls.ts:1310
   for (double iteration = 0.0; ((iteration < 200.0) && (js::length(nuisance) > 0.0)); iteration++) {
-    auto __d121 = ::rs::models::nls::normalEquations(js::arg_copy(js::visit_ref<js::Array<js::Array<double>>>(current, [&](const auto& __v122) -> const js::Array<js::Array<double>>& { return __v122->jacobian; })), js::arg_copy(js::visit_ref<js::Array<double>>(current, [&](const auto& __v123) -> const js::Array<double>& { return __v123->residuals; })), js::arg_copy(js::deref(est, "weights")->weights));  // nls.ts:1298
-    js::Array<js::Array<double>> matrix = js::deref(__d121, "matrix")->matrix;
-    js::Array<double> rhs = js::deref(__d121, "rhs")->rhs;
-    js::Opt<js::Array<double>> units = js::hole<js::Opt<js::Array<double>>>();  // nls.ts:1301
+    auto __d124 = ::rs::models::nls::normalEquations(js::arg_copy(js::visit_ref<js::Array<js::Array<double>>>(current, [&](const auto& __v125) -> const js::Array<js::Array<double>>& { return __v125->jacobian; })), js::arg_copy(js::visit_ref<js::Array<double>>(current, [&](const auto& __v126) -> const js::Array<double>& { return __v126->residuals; })), js::arg_copy(js::deref(est, "weights")->weights));  // nls.ts:1312
+    js::Array<js::Array<double>> matrix = js::deref(__d124, "matrix")->matrix;
+    js::Array<double> rhs = js::deref(__d124, "rhs")->rhs;
+    js::Opt<js::Array<double>> units = js::hole<js::Opt<js::Array<double>>>();  // nls.ts:1315
     if (matrix.some([&](js::Array<double> row, double i) -> bool { return !(((js::get(row, js::ii(i)) >= (js::Number::MIN_VALUE * js::pow(2.0, 52.0))) && (js::get(row, js::ii(i)) < js::Infinity))); })) {
-      (units = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(matrix.map([&](js::Array<double> _u, double j) -> double { return js::logical_or<double>(::rs::models::nls::maxOf(js::arg_copy(js::cast<js::Array<double>>(js::visit_ref<js::Array<js::Array<double>>>(current, [&](const auto& __v124) -> const js::Array<js::Array<double>>& { return __v124->jacobian; }).map([&](js::Array<double> row) -> double { return js::Math::abs(js::get(row, js::ii(j))); })))), [&]() { return 1.0; }); }))));  // nls.ts:1303
-      ([&]() { auto __d125 = [&]() -> js::Obj<::rs::_anon::normalEquations_Result> { auto __arg128 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::visit_ref<js::Array<js::Array<double>>>(current, [&](const auto& __v126) -> const js::Array<js::Array<double>>& { return __v126->jacobian; }).map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v / js::get_elem<double>(units, j)); })); }))); auto __arg129 = js::arg_copy(js::visit_ref<js::Array<double>>(current, [&](const auto& __v127) -> const js::Array<double>& { return __v127->residuals; })); auto __arg130 = js::arg_copy(js::deref(est, "weights")->weights); return ::rs::models::nls::normalEquations(__arg128, __arg129, __arg130); }(); matrix = js::deref(__d125, "matrix")->matrix; rhs = js::deref(__d125, "rhs")->rhs; }());  // nls.ts:1304
-    }  // nls.ts:1302
-    js::Array<double> scales = js::cast<js::Array<double>>(matrix.map([&](js::Array<double> row, double i) -> double { return js::Math::sqrt(js::Math::max(js::get(row, js::ii(i)), js::Number::MIN_VALUE)); }));  // nls.ts:1306
-    js::Array<js::Array<double>> scaled = js::cast<js::Array<js::Array<double>>>(matrix.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double value, double j) -> double { return (value / ((js::get(scales, js::ii(i)) * js::get(scales, js::ii(j))))); })); }));  // nls.ts:1307
-    js::Array<double> scaledRhs = js::cast<js::Array<double>>(rhs.map([&](double value, double i) -> double { return (value / js::get(scales, js::ii(i))); }));  // nls.ts:1308
-    double gradientNorm = js::Math::max(0.0, ::rs::models::nls::maxOf(js::arg_copy(js::cast<js::Array<double>>(rhs.map([&](double value, double i) -> double { return (js::Math::abs(value) / js::Math::sqrt(js::Math::max(js::get(js::get_row(matrix, js::ii(i)), js::ii(i)), js::Number::MIN_VALUE))); })))));  // nls.ts:1309
-    if ((gradientNorm <= (1e-11 * js::Math::sqrt(js::visit_ref<double>(current, [&](const auto& __v131) -> const double& { return __v131->objective; }))))) {
+      (units = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(matrix.map([&](js::Array<double> _u, double j) -> double { return js::logical_or<double>(::rs::models::nls::maxOf(js::arg_copy(js::cast<js::Array<double>>(js::visit_ref<js::Array<js::Array<double>>>(current, [&](const auto& __v127) -> const js::Array<js::Array<double>>& { return __v127->jacobian; }).map([&](js::Array<double> row) -> double { return js::Math::abs(js::get(row, js::ii(j))); })))), [&]() { return 1.0; }); }))));  // nls.ts:1317
+      ([&]() { auto __d128 = [&]() -> js::Obj<::rs::_anon::normalEquations_Result> { auto __arg131 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::visit_ref<js::Array<js::Array<double>>>(current, [&](const auto& __v129) -> const js::Array<js::Array<double>>& { return __v129->jacobian; }).map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v / js::get_elem<double>(units, j)); })); }))); auto __arg132 = js::arg_copy(js::visit_ref<js::Array<double>>(current, [&](const auto& __v130) -> const js::Array<double>& { return __v130->residuals; })); auto __arg133 = js::arg_copy(js::deref(est, "weights")->weights); return ::rs::models::nls::normalEquations(__arg131, __arg132, __arg133); }(); matrix = js::deref(__d128, "matrix")->matrix; rhs = js::deref(__d128, "rhs")->rhs; }());  // nls.ts:1318
+    }  // nls.ts:1316
+    js::Array<double> scales = js::cast<js::Array<double>>(matrix.map([&](js::Array<double> row, double i) -> double { return js::Math::sqrt(js::Math::max(js::get(row, js::ii(i)), js::Number::MIN_VALUE)); }));  // nls.ts:1320
+    js::Array<js::Array<double>> scaled = js::cast<js::Array<js::Array<double>>>(matrix.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double value, double j) -> double { return (value / ((js::get(scales, js::ii(i)) * js::get(scales, js::ii(j))))); })); }));  // nls.ts:1321
+    js::Array<double> scaledRhs = js::cast<js::Array<double>>(rhs.map([&](double value, double i) -> double { return (value / js::get(scales, js::ii(i))); }));  // nls.ts:1322
+    double gradientNorm = js::Math::max(0.0, ::rs::models::nls::maxOf(js::arg_copy(js::cast<js::Array<double>>(rhs.map([&](double value, double i) -> double { return (js::Math::abs(value) / js::Math::sqrt(js::Math::max(js::get(js::get_row(matrix, js::ii(i)), js::ii(i)), js::Number::MIN_VALUE))); })))));  // nls.ts:1323
+    if ((gradientNorm <= (1e-11 * js::Math::sqrt(js::visit_ref<double>(current, [&](const auto& __v134) -> const double& { return __v134->objective; }))))) {
       break;
-    }  // nls.ts:1311
-    bool accepted = false;  // nls.ts:1312
+    }  // nls.ts:1325
+    double roundingAllowance = (((8.0 * js::Number::EPSILON) * js::visit_ref<double>(current, [&](const auto& __v135) -> const double& { return __v135->objective; })) + ::rs::models::nls::objectiveNoise(js::arg_copy(js::visit_ref<js::Array<double>>(current, [&](const auto& __v136) -> const js::Array<double>& { return __v136->residuals; })), js::arg_copy(js::deref(est, "y")->y), js::arg_copy(js::deref(est, "weights")->weights)));  // nls.ts:1326
+    if (!polish) {
+      double fall = ::rs::models::nls::promisedFall(js::arg_copy(js::visit_ref<js::Array<js::Array<double>>>(current, [&](const auto& __v137) -> const js::Array<js::Array<double>>& { return __v137->jacobian; })), js::arg_copy(js::visit_ref<js::Array<double>>(current, [&](const auto& __v138) -> const js::Array<double>& { return __v138->residuals; })), js::arg_copy(js::deref(est, "weights")->weights));  // nls.ts:1328
+      (level = ((fall <= roundingAllowance) ? (level + 1.0) : 0.0));  // nls.ts:1329
+      if ((level > 3.0)) {
+        break;
+      }  // nls.ts:1330
+    }  // nls.ts:1327
+    bool accepted = false;  // nls.ts:1332
     for (double damping : js::arg_copy(js::Array<double>{0.0, 1e-12, 1e-10, 1e-8, 0.000001, 0.0001, 0.01})) {
-      js::Array<double> delta = js::hole<js::Array<double>>();  // nls.ts:1314
+      js::Array<double> delta = js::hole<js::Array<double>>();  // nls.ts:1334
       try {
-        js::Array<js::Array<double>> system = js::cast<js::Array<js::Array<double>>>(scaled.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double value, double j) -> double { return (value + (((i == j) ? damping : 0.0))); })); }));  // nls.ts:1316
-        (delta = js::cast<js::Array<double>>(::rs::models::nls::solve(system, scaledRhs).map([&](double value, double i) -> double { return ((value / js::get(scales, js::ii(i))) / (js::nullish<double>([&]() -> js::Opt<double> { auto __o132 = units; if (js::is_nullish(__o132)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o132), js::ii(i)); }(), [&]() { return 1.0; }))); })));  // nls.ts:1317
+        js::Array<js::Array<double>> system = js::cast<js::Array<js::Array<double>>>(scaled.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double value, double j) -> double { return (value + (((i == j) ? damping : 0.0))); })); }));  // nls.ts:1336
+        (delta = js::cast<js::Array<double>>(::rs::models::nls::solve(system, scaledRhs).map([&](double value, double i) -> double { return ((value / js::get(scales, js::ii(i))) / (js::nullish<double>([&]() -> js::Opt<double> { auto __o139 = units; if (js::is_nullish(__o139)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o139), js::ii(i)); }(), [&]() { return 1.0; }))); })));  // nls.ts:1337
       }
       catch (...) {
         continue;
       }
-      double stepNorm = js::Math::max(0.0, ::rs::models::nls::maxOf(js::arg_copy(js::cast<js::Array<double>>(delta.map([&](double value, double i) -> double { return (js::Math::abs(value) / ((js::get(nuisanceSe, js::ii(i)) + js::Math::abs(js::get(nuisance, js::ii(i)))))); })))));  // nls.ts:1319
+      double stepNorm = js::Math::max(0.0, ::rs::models::nls::maxOf(js::arg_copy(js::cast<js::Array<double>>(delta.map([&](double value, double i) -> double { return (js::Math::abs(value) / ((js::get(nuisanceSe, js::ii(i)) + js::Math::abs(js::get(nuisance, js::ii(i)))))); })))));  // nls.ts:1339
       if ((stepNorm <= 1e-12)) {
         continue;
-      }  // nls.ts:1320
-      double alpha = 1.0;  // nls.ts:1321
+      }  // nls.ts:1340
+      double alpha = 1.0;  // nls.ts:1341
       while ((alpha >= (1.0 / 4096.0))) {
-        js::Array<double> candidate = js::cast<js::Array<double>>(nuisance.map([&](double value, double i) -> double { return (value + (alpha * js::get(delta, js::ii(i)))); }));  // nls.ts:1323
-        js::Array<double> previous = nuisance;  // nls.ts:1324
-        (nuisance = candidate);  // nls.ts:1325
+        js::Array<double> candidate = js::cast<js::Array<double>>(nuisance.map([&](double value, double i) -> double { return (value + (alpha * js::get(delta, js::ii(i)))); }));  // nls.ts:1343
+        js::Array<double> previous = nuisance;  // nls.ts:1344
+        (nuisance = candidate);  // nls.ts:1345
         try {
-          std::variant<js::Obj<::rs::_anon::profilePoint_calculateRet2>, js::Obj<::rs::_anon::profilePoint_calculateRet>> trial = js::fn_of(calculate, "calculate")();  // nls.ts:1327
-          double roundingAllowance = (((8.0 * js::Number::EPSILON) * js::visit_ref<double>(current, [&](const auto& __v133) -> const double& { return __v133->objective; })) + ::rs::models::nls::objectiveNoise(js::arg_copy(js::visit_ref<js::Array<double>>(current, [&](const auto& __v134) -> const js::Array<double>& { return __v134->residuals; })), js::arg_copy(js::deref(est, "y")->y), js::arg_copy(js::deref(est, "weights")->weights)));  // nls.ts:1328
-          if (((js::visit_ref<double>(trial, [&](const auto& __v135) -> const double& { return __v135->objective; }) < js::visit_ref<double>(current, [&](const auto& __v136) -> const double& { return __v136->objective; })) || ((((alpha * stepNorm) <= 1e-10) && (js::visit_ref<double>(trial, [&](const auto& __v137) -> const double& { return __v137->objective; }) <= (js::visit_ref<double>(current, [&](const auto& __v138) -> const double& { return __v138->objective; }) + roundingAllowance)))))) {
-            (current = trial);  // nls.ts:1331
-            (accepted = true);  // nls.ts:1331
+          std::variant<js::Obj<::rs::_anon::profilePoint_calculateRet2>, js::Obj<::rs::_anon::profilePoint_calculateRet>> trial = js::fn_of(calculate, "calculate")();  // nls.ts:1347
+          if (((js::visit_ref<double>(trial, [&](const auto& __v140) -> const double& { return __v140->objective; }) < js::visit_ref<double>(current, [&](const auto& __v141) -> const double& { return __v141->objective; })) || ((((alpha * stepNorm) <= 1e-10) && (js::visit_ref<double>(trial, [&](const auto& __v142) -> const double& { return __v142->objective; }) <= (js::visit_ref<double>(current, [&](const auto& __v143) -> const double& { return __v143->objective; }) + roundingAllowance)))))) {
+            (current = trial);  // nls.ts:1350
+            (accepted = true);  // nls.ts:1350
             break;
-          }  // nls.ts:1329
+          }  // nls.ts:1348
         }
         catch (...) {
 
         }
-        (nuisance = previous);  // nls.ts:1334
-        (alpha /= 2.0);  // nls.ts:1335
-      }  // nls.ts:1322
+        (nuisance = previous);  // nls.ts:1353
+        (alpha /= 2.0);  // nls.ts:1354
+      }  // nls.ts:1342
       if (accepted) {
         break;
-      }  // nls.ts:1337
-    }  // nls.ts:1313
+      }  // nls.ts:1356
+    }  // nls.ts:1333
     if (!accepted) {
       break;
-    }  // nls.ts:1339
-  }  // nls.ts:1297
-  js::Array<double> fullValues = js::fn_of(parameters, "parameters")();  // nls.ts:1341
-  std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>> full = ((js::deref(fit, "algorithm")->algorithm == std::string_view("plinear", 7)) ? js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluateProfiled(js::arg_copy(js::deref(fit, "expression")->expression), js::arg_copy(js::deref(est, "rows")->rows), js::arg_copy(js::deref(est, "y")->y), js::arg_copy(js::deref(est, "weights")->weights), nonlinearNames, fullValues)) : js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluate(js::arg_copy(js::deref(fit, "expression")->expression), js::arg_copy(js::deref(est, "rows")->rows), js::arg_copy(js::deref(est, "y")->y), js::arg_copy(js::deref(est, "weights")->weights), nonlinearNames, fullValues, js::arg_copy(js::String("default")))));  // nls.ts:1342
-  return [&]() { auto __o139 = js::make<::rs::models::nls::ProfilePoint>(); __o139->value = fixedValue; __o139->objective = js::visit_ref<double>(full, [&](const auto& __v140) -> const double& { return __v140->objective; }); __o139->nuisance = nuisance; __o139->residuals = js::visit_ref<js::Array<double>>(full, [&](const auto& __v141) -> const js::Array<double>& { return __v141->residuals; }); __o139->jacobian = js::cast<js::Array<js::Array<double>>>(js::visit_ref<js::Array<js::Array<double>>>(full, [&](const auto& __v142) -> const js::Array<js::Array<double>>& { return __v142->jacobian; }).map([&](js::Array<double> row) -> js::Array<double> { return js::Array<double>{js::get(row, fixedIndex)}; })); __o139->slack = ::rs::models::nls::promisedFall(js::arg_copy(js::visit_ref<js::Array<js::Array<double>>>(current, [&](const auto& __v143) -> const js::Array<js::Array<double>>& { return __v143->jacobian; })), js::arg_copy(js::visit_ref<js::Array<double>>(current, [&](const auto& __v144) -> const js::Array<double>& { return __v144->residuals; })), js::arg_copy(js::deref(est, "weights")->weights)); return __o139; }();  // nls.ts:1345
+    }  // nls.ts:1358
+  }  // nls.ts:1311
+  js::Array<double> fullValues = js::fn_of(parameters, "parameters")();  // nls.ts:1360
+  std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>> full = ((js::deref(fit, "algorithm")->algorithm == std::string_view("plinear", 7)) ? js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluateProfiled(js::arg_copy(js::deref(fit, "expression")->expression), js::arg_copy(js::deref(est, "rows")->rows), js::arg_copy(js::deref(est, "y")->y), js::arg_copy(js::deref(est, "weights")->weights), nonlinearNames, fullValues)) : js::cast<std::variant<js::Obj<::rs::_anon::evaluateProfiled_Result>, js::Obj<::rs::_anon::evaluate_Result4>>>(::rs::models::nls::evaluate(js::arg_copy(js::deref(fit, "expression")->expression), js::arg_copy(js::deref(est, "rows")->rows), js::arg_copy(js::deref(est, "y")->y), js::arg_copy(js::deref(est, "weights")->weights), nonlinearNames, fullValues, js::arg_copy(js::String("default")))));  // nls.ts:1361
+  return [&]() { auto __o144 = js::make<::rs::models::nls::ProfilePoint>(); __o144->value = fixedValue; __o144->objective = js::visit_ref<double>(full, [&](const auto& __v145) -> const double& { return __v145->objective; }); __o144->nuisance = nuisance; __o144->residuals = js::visit_ref<js::Array<double>>(full, [&](const auto& __v146) -> const js::Array<double>& { return __v146->residuals; }); __o144->jacobian = js::cast<js::Array<js::Array<double>>>(js::visit_ref<js::Array<js::Array<double>>>(full, [&](const auto& __v147) -> const js::Array<js::Array<double>>& { return __v147->jacobian; }).map([&](js::Array<double> row) -> js::Array<double> { return js::Array<double>{js::get(row, fixedIndex)}; })); __o144->slack = ::rs::models::nls::promisedFall(js::arg_copy(js::visit_ref<js::Array<js::Array<double>>>(current, [&](const auto& __v148) -> const js::Array<js::Array<double>>& { return __v148->jacobian; })), js::arg_copy(js::visit_ref<js::Array<double>>(current, [&](const auto& __v149) -> const js::Array<double>& { return __v149->residuals; })), js::arg_copy(js::deref(est, "weights")->weights)); return __o144; }();  // nls.ts:1364
 }
 
-// nls.ts:1355
+// nls.ts:1374
 double profileEndpoint(const js::Obj<::rs::models::nls::NlsResult>& fit, double index, double direction, double target) {
-  js::Opt<js::Obj<::rs::_anon::profileEndpoint_failure>> failure = js::hole<js::Opt<js::Obj<::rs::_anon::profileEndpoint_failure>>>();  // nls.ts:1356
+  js::Opt<js::Obj<::rs::_anon::profileEndpoint_failure>> failure = js::hole<js::Opt<js::Obj<::rs::_anon::profileEndpoint_failure>>>();  // nls.ts:1375
   for (bool predict : js::arg_copy(js::Array<bool>{false, true})) {
     try {
-      double endpoint = ::rs::models::nls::searchEndpoint(fit, index, direction, target, predict);  // nls.ts:1359
+      double endpoint = ::rs::models::nls::searchEndpoint(fit, index, direction, target, predict);  // nls.ts:1378
       if (js::Number::isFinite(endpoint)) {
-        return ::rs::models::nls::onLowestBranch(fit, index, direction, target, endpoint);  // nls.ts:1360
-      }  // nls.ts:1360
+        return ::rs::models::nls::onLowestBranch(fit, index, direction, target, endpoint);  // nls.ts:1379
+      }  // nls.ts:1379
     }
     catch (...) {
       js::Caught error = js::Caught::current();
       if (!predict) {
-        (failure = js::cast<js::Opt<js::Obj<::rs::_anon::profileEndpoint_failure>>>([&]() { auto __o145 = js::make<::rs::_anon::profileEndpoint_failure>(); __o145->error = js::cast<js::Value>(error); return __o145; }()));  // nls.ts:1363
-      }  // nls.ts:1363
+        (failure = js::cast<js::Opt<js::Obj<::rs::_anon::profileEndpoint_failure>>>([&]() { auto __o150 = js::make<::rs::_anon::profileEndpoint_failure>(); __o150->error = js::cast<js::Value>(error); return __o150; }()));  // nls.ts:1382
+      }  // nls.ts:1382
     }
-  }  // nls.ts:1357
+  }  // nls.ts:1376
   if (!js::is_undefined(failure)) {
-    throw js::thrown(js::deref(js::opt_ref(failure), "error")->error);  // nls.ts:1366
-  }  // nls.ts:1366
-  return js::Number::NaN;  // nls.ts:1367
+    throw js::thrown(js::deref(js::opt_ref(failure), "error")->error);  // nls.ts:1385
+  }  // nls.ts:1385
+  return js::Number::NaN;  // nls.ts:1386
 }
 
-// nls.ts:1376
+// nls.ts:1395
 double onLowestBranch(const js::Obj<::rs::models::nls::NlsResult>& fit, double index, double direction, double target, double found) {
-  js::Array<js::String> names = js::deref(fit, "parameterNames")->parameterNames.filter([&](js::String name) -> bool { return (name != std::string_view(".lin", 4)); }).filter([&](js::String _u, double i) -> bool { return (i != index); });  // nls.ts:1377
-  js::Array<double> estimates = js::cast<js::Array<double>>(names.map([&](js::String name) -> double { return js::get(js::deref(fit, "coefficients")->coefficients, name); }));  // nls.ts:1378
+  js::Array<js::String> names = js::deref(fit, "parameterNames")->parameterNames.filter([&](js::String name) -> bool { return (name != std::string_view(".lin", 4)); }).filter([&](js::String _u, double i) -> bool { return (i != index); });  // nls.ts:1396
+  js::Array<double> estimates = js::cast<js::Array<double>>(names.map([&](js::String name) -> double { return js::get(js::deref(fit, "coefficients")->coefficients, name); }));  // nls.ts:1397
   js::Array<js::Array<double>> starts = js::array_lit<js::Array<double>>{estimates, js::spread(js::cast<js::Array<js::Array<double>>>(names.flatMap([&](js::String name, double i) -> js::Array<js::Array<double>> {
-  double k = js::deref(fit, "parameterNames")->parameterNames.indexOf(name);  // nls.ts:1380
-  double se = js::Math::sqrt(js::get(js::get_row(js::deref(fit, "covariance")->covariance, k), k));  // nls.ts:1380
-  return (((se > 0.0) && js::Number::isFinite(se)) ? js::cast<js::Array<js::Array<double>>>(js::Array<double>{(-2.0), 2.0}.map([&](double m) -> js::Array<double> { return js::cast<js::Array<double>>(estimates.map([&](double v, double j) -> double { return (((j == i) ? (v + (m * se)) : v)); })); })) : js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}));  // nls.ts:1381
-})))}.a;  // nls.ts:1379
-  double endpoint = found;  // nls.ts:1383
+  double k = js::deref(fit, "parameterNames")->parameterNames.indexOf(name);  // nls.ts:1399
+  double se = js::Math::sqrt(js::get(js::get_row(js::deref(fit, "covariance")->covariance, k), k));  // nls.ts:1399
+  return (((se > 0.0) && js::Number::isFinite(se)) ? js::cast<js::Array<js::Array<double>>>(js::Array<double>{(-2.0), 2.0}.map([&](double m) -> js::Array<double> { return js::cast<js::Array<double>>(estimates.map([&](double v, double j) -> double { return (((j == i) ? (v + (m * se)) : v)); })); })) : js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}));  // nls.ts:1400
+})))}.a;  // nls.ts:1398
+  js::Obj<::rs::_anon::estimationRows_Result> est = ::rs::models::nls::estimationRows(fit);  // nls.ts:1402
+  double endpoint = found;  // nls.ts:1403
   for (double branch = 0.0; (branch < 4.0); branch++) {
-    js::Opt<js::Obj<::rs::models::nls::ProfilePoint>> lowest = js::hole<js::Opt<js::Obj<::rs::models::nls::ProfilePoint>>>();  // nls.ts:1385
+    js::Opt<js::Obj<::rs::models::nls::ProfilePoint>> lowest = js::hole<js::Opt<js::Obj<::rs::models::nls::ProfilePoint>>>();  // nls.ts:1405
     for (js::Array<double> start : js::arg_copy(starts)) {
       try {
-        js::Obj<::rs::models::nls::ProfilePoint> point = ::rs::models::nls::profilePoint(fit, index, endpoint, start);  // nls.ts:1388
-        if (((js::deref(point, "objective")->objective < (target - (0.0001 * ((target - js::deref(fit, "deviance")->deviance))))) && (js::deref(point, "objective")->objective < (js::nullish<double>([&]() -> js::Opt<double> { auto __o146 = lowest; if (js::is_nullish(__o146)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::models::nls::ProfilePoint>>(__o146), "objective")->objective); }(), [&]() { return js::Infinity; }))))) {
-          (lowest = js::cast<js::Opt<js::Obj<::rs::models::nls::ProfilePoint>>>(point));  // nls.ts:1389
-        }  // nls.ts:1389
+        js::Obj<::rs::models::nls::ProfilePoint> point = ::rs::models::nls::profilePoint(fit, index, endpoint, start);  // nls.ts:1408
+        double below = js::Math::max((0.0001 * ((target - js::deref(fit, "deviance")->deviance))), (8.0 * ::rs::models::nls::objectiveNoise(js::arg_copy(js::deref(point, "residuals")->residuals), js::arg_copy(js::deref(est, "y")->y), js::arg_copy(js::deref(est, "weights")->weights))));  // nls.ts:1411
+        if (((js::deref(point, "objective")->objective < (target - below)) && (js::deref(point, "objective")->objective < (js::nullish<double>([&]() -> js::Opt<double> { auto __o151 = lowest; if (js::is_nullish(__o151)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::models::nls::ProfilePoint>>(__o151), "objective")->objective); }(), [&]() { return js::Infinity; }))))) {
+          (lowest = js::cast<js::Opt<js::Obj<::rs::models::nls::ProfilePoint>>>(point));  // nls.ts:1412
+        }  // nls.ts:1412
       }
       catch (...) {
 
       }
-    }  // nls.ts:1386
+    }  // nls.ts:1406
     if (js::is_undefined(lowest)) {
-      return endpoint;  // nls.ts:1392
-    }  // nls.ts:1392
-    (endpoint = ::rs::models::nls::searchEndpoint(fit, index, direction, target, false, lowest));  // nls.ts:1393
+      return endpoint;  // nls.ts:1415
+    }  // nls.ts:1415
+    (endpoint = ::rs::models::nls::searchEndpoint(fit, index, direction, target, false, lowest));  // nls.ts:1416
     if (!js::Number::isFinite(endpoint)) {
-      return js::Number::NaN;  // nls.ts:1394
-    }  // nls.ts:1394
-  }  // nls.ts:1384
-  return js::Number::NaN;  // nls.ts:1396
+      return js::Number::NaN;  // nls.ts:1417
+    }  // nls.ts:1417
+  }  // nls.ts:1404
+  return js::Number::NaN;  // nls.ts:1419
 }
 
-// nls.ts:1400
+// nls.ts:1423
 double searchEndpoint(const js::Obj<::rs::models::nls::NlsResult>& fit, double index, double direction, double target, bool predict, const js::Opt<js::Obj<::rs::models::nls::ProfilePoint>>& from) {
-  js::Array<js::String> names = js::deref(fit, "parameterNames")->parameterNames.filter([&](js::String name) -> bool { return (name != std::string_view(".lin", 4)); });  // nls.ts:1401
-  double estimate = js::get(js::deref(fit, "coefficients")->coefficients, js::get(names, index));  // nls.ts:1402
-  double seIndex = js::deref(fit, "parameterNames")->parameterNames.indexOf(js::get(names, index));  // nls.ts:1403
-  double se = js::Math::sqrt(js::get(js::get_row(js::deref(fit, "covariance")->covariance, seIndex), seIndex));  // nls.ts:1404
+  js::Array<js::String> names = js::deref(fit, "parameterNames")->parameterNames.filter([&](js::String name) -> bool { return (name != std::string_view(".lin", 4)); });  // nls.ts:1424
+  double estimate = js::get(js::deref(fit, "coefficients")->coefficients, js::get(names, index));  // nls.ts:1425
+  double seIndex = js::deref(fit, "parameterNames")->parameterNames.indexOf(js::get(names, index));  // nls.ts:1426
+  double se = js::Math::sqrt(js::get(js::get_row(js::deref(fit, "covariance")->covariance, seIndex), seIndex));  // nls.ts:1427
   if ((!((se > 0.0)) || !js::Number::isFinite(se))) {
-    return js::Number::NaN;  // nls.ts:1405
-  }  // nls.ts:1405
-  js::Array<js::String> nuisanceNames = names.filter([&](js::String _u, double i) -> bool { return (i != index); });  // nls.ts:1406
-  js::Array<double> warm = js::cast<js::Array<double>>(nuisanceNames.map([&](js::String name) -> double { return js::get(js::deref(fit, "coefficients")->coefficients, name); }));  // nls.ts:1407
-  js::Obj<::rs::_anon::estimationRows_Result> est = ::rs::models::nls::estimationRows(fit);  // nls.ts:1408
-  js::Obj<::rs::models::nls::ProfilePoint> center = [&]() { auto __o147 = js::make<::rs::models::nls::ProfilePoint>(); __o147->value = estimate; __o147->objective = js::deref(fit, "deviance")->deviance; __o147->nuisance = warm; __o147->residuals = js::deref(est, "residuals")->residuals; __o147->jacobian = js::Array<js::Array<double>>{}; __o147->slack = 0.0; return __o147; }();  // nls.ts:1409
-  js::Obj<::rs::models::nls::ProfilePoint> inside = js::nullish<js::Obj<::rs::models::nls::ProfilePoint>>(from, [&]() { return center; });  // nls.ts:1411
-  js::Opt<js::Obj<::rs::models::nls::ProfilePoint>> outside = js::hole<js::Opt<js::Obj<::rs::models::nls::ProfilePoint>>>();  // nls.ts:1411
-  double begun = (direction * ((js::deref(inside, "value")->value - estimate)));  // nls.ts:1412
-  double distance = (begun + js::Math::max((js::is_undefined(from) ? se : (se / 4.0)), (js::Math::abs(estimate) * 0.0001)));  // nls.ts:1413
+    return js::Number::NaN;  // nls.ts:1428
+  }  // nls.ts:1428
+  js::Array<js::String> nuisanceNames = names.filter([&](js::String _u, double i) -> bool { return (i != index); });  // nls.ts:1429
+  js::Array<double> warm = js::cast<js::Array<double>>(nuisanceNames.map([&](js::String name) -> double { return js::get(js::deref(fit, "coefficients")->coefficients, name); }));  // nls.ts:1430
+  js::Obj<::rs::_anon::estimationRows_Result> est = ::rs::models::nls::estimationRows(fit);  // nls.ts:1431
+  js::Obj<::rs::models::nls::ProfilePoint> center = [&]() { auto __o152 = js::make<::rs::models::nls::ProfilePoint>(); __o152->value = estimate; __o152->objective = js::deref(fit, "deviance")->deviance; __o152->nuisance = warm; __o152->residuals = js::deref(est, "residuals")->residuals; __o152->jacobian = js::Array<js::Array<double>>{}; __o152->slack = 0.0; return __o152; }();  // nls.ts:1432
+  js::Obj<::rs::models::nls::ProfilePoint> inside = js::nullish<js::Obj<::rs::models::nls::ProfilePoint>>(from, [&]() { return center; });  // nls.ts:1434
+  js::Opt<js::Obj<::rs::models::nls::ProfilePoint>> outside = js::hole<js::Opt<js::Obj<::rs::models::nls::ProfilePoint>>>();  // nls.ts:1434
+  double begun = (direction * ((js::deref(inside, "value")->value - estimate)));  // nls.ts:1435
+  double distance = (begun + js::Math::max((js::is_undefined(from) ? se : (se / 4.0)), (js::Math::abs(estimate) * 1e-13)));  // nls.ts:1438
   js::Array<double> slopes = js::cast<js::Array<double>>(nuisanceNames.map([&](js::String name) -> double {
-  double slope = (js::get(js::get_row(js::deref(fit, "covariance")->covariance, js::deref(fit, "parameterNames")->parameterNames.indexOf(name)), seIndex) / js::get(js::get_row(js::deref(fit, "covariance")->covariance, seIndex), seIndex));  // nls.ts:1416
-  return ((predict && js::Number::isFinite(slope)) ? slope : 0.0);  // nls.ts:1417
-}));  // nls.ts:1415
-  auto evaluateAt = [&](double value, std::variant<js::Obj<::rs::_anon::searchEndpoint_evaluateAtArg1>, js::Obj<::rs::models::nls::ProfilePoint>> from) -> js::Obj<::rs::models::nls::ProfilePoint> { return ::rs::models::nls::profilePoint(js::arg_copy(fit), index, value, js::arg_copy(js::cast<js::Array<double>>(js::visit_ref<js::Array<double>>(from, [&](const auto& __v148) -> const js::Array<double>& { return __v148->nuisance; }).map([&](double v, double i) -> double { return (v + (js::get(slopes, js::ii(i)) * ((value - js::visit_ref<double>(from, [&](const auto& __v149) -> const double& { return __v149->value; }))))); })))); };  // nls.ts:1419
+  double slope = (js::get(js::get_row(js::deref(fit, "covariance")->covariance, js::deref(fit, "parameterNames")->parameterNames.indexOf(name)), seIndex) / js::get(js::get_row(js::deref(fit, "covariance")->covariance, seIndex), seIndex));  // nls.ts:1441
+  return ((predict && js::Number::isFinite(slope)) ? slope : 0.0);  // nls.ts:1442
+}));  // nls.ts:1440
+  auto evaluateAt = [&](double value, std::variant<js::Obj<::rs::_anon::searchEndpoint_evaluateAtArg1>, js::Obj<::rs::models::nls::ProfilePoint>> from, js::Opt<bool> polish__arg) -> js::Obj<::rs::models::nls::ProfilePoint> { bool polish = js::defaulted<bool>(polish__arg, [&]() { return false; }); return ::rs::models::nls::profilePoint(js::arg_copy(fit), index, value, js::arg_copy(js::cast<js::Array<double>>(js::visit_ref<js::Array<double>>(from, [&](const auto& __v153) -> const js::Array<double>& { return __v153->nuisance; }).map([&](double v, double i) -> double { return (v + (js::get(slopes, js::ii(i)) * ((value - js::visit_ref<double>(from, [&](const auto& __v154) -> const double& { return __v154->value; }))))); }))), js::cast<js::Opt<bool>>(polish)); };  // nls.ts:1444
   for (double k = 0.0; (k < 60.0); k++) {
-    double candidateValue = (estimate + (direction * distance));  // nls.ts:1422
+    double candidateValue = (estimate + (direction * distance));  // nls.ts:1447
     try {
-      js::Obj<::rs::models::nls::ProfilePoint> candidate = js::fn_of(evaluateAt, "evaluateAt")(candidateValue, js::cast<std::variant<js::Obj<::rs::_anon::searchEndpoint_evaluateAtArg1>, js::Obj<::rs::models::nls::ProfilePoint>>>(inside));  // nls.ts:1424
+      js::Obj<::rs::models::nls::ProfilePoint> candidate = js::fn_of(evaluateAt, "evaluateAt")(candidateValue, js::cast<std::variant<js::Obj<::rs::_anon::searchEndpoint_evaluateAtArg1>, js::Obj<::rs::models::nls::ProfilePoint>>>(inside), js::hole<js::Opt<bool>>());  // nls.ts:1449
       if ((js::deref(candidate, "objective")->objective >= target)) {
-        (outside = js::cast<js::Opt<js::Obj<::rs::models::nls::ProfilePoint>>>(candidate));  // nls.ts:1425
+        (outside = js::cast<js::Opt<js::Obj<::rs::models::nls::ProfilePoint>>>(candidate));  // nls.ts:1450
         break;
-      }  // nls.ts:1425
-      (inside = candidate);  // nls.ts:1426
-      (distance *= 1.8);  // nls.ts:1427
+      }  // nls.ts:1450
+      (inside = candidate);  // nls.ts:1451
+      (distance *= 1.8);  // nls.ts:1452
     }
     catch (...) {
-      (distance = (begun + (((distance - begun)) * 0.5)));  // nls.ts:1429
+      (distance = (begun + (((distance - begun)) * 0.5)));  // nls.ts:1454
     }
-  }  // nls.ts:1421
+  }  // nls.ts:1446
   if (!js::truthy(outside)) {
-    return js::Number::NaN;  // nls.ts:1432
-  }  // nls.ts:1432
-  double innerT = begun;  // nls.ts:1433
-  double outerT = (direction * ((js::deref(js::opt_ref(outside), "value")->value - estimate)));  // nls.ts:1433
-  js::Obj<::rs::models::nls::ProfilePoint> current = js::cast<js::Obj<::rs::models::nls::ProfilePoint>>(outside);  // nls.ts:1434
-  double rootValue = js::Number::NaN;  // nls.ts:1435
+    return js::Number::NaN;  // nls.ts:1457
+  }  // nls.ts:1457
+  double innerT = begun;  // nls.ts:1458
+  double outerT = (direction * ((js::deref(js::opt_ref(outside), "value")->value - estimate)));  // nls.ts:1458
+  js::Obj<::rs::models::nls::ProfilePoint> current = js::cast<js::Obj<::rs::models::nls::ProfilePoint>>(outside);  // nls.ts:1459
+  double rootValue = js::Number::NaN;  // nls.ts:1460
   for (double iteration = 0.0; (iteration < 100.0); iteration++) {
-    double f = (js::deref(current, "objective")->objective - target);  // nls.ts:1437
-    double t = (direction * ((js::deref(current, "value")->value - estimate)));  // nls.ts:1438
+    double f = (js::deref(current, "objective")->objective - target);  // nls.ts:1462
+    double t = (direction * ((js::deref(current, "value")->value - estimate)));  // nls.ts:1463
     if ((js::Math::abs(f) <= (2e-11 * target))) {
-      (rootValue = js::deref(current, "value")->value);  // nls.ts:1439
+      (rootValue = js::deref(current, "value")->value);  // nls.ts:1464
       break;
-    }  // nls.ts:1439
+    }  // nls.ts:1464
     if ((js::Math::abs((outerT - innerT)) <= js::Math::max((1e-10 * se), ((4.0 * js::Number::EPSILON) * js::Math::abs(estimate))))) {
-      (rootValue = (estimate + (direction * ((((innerT + outerT)) / 2.0)))));  // nls.ts:1441
+      (rootValue = (estimate + (direction * ((((innerT + outerT)) / 2.0)))));  // nls.ts:1466
       break;
-    }  // nls.ts:1440
-    double derivative = (js::cast<double>(js::deref(current, "residuals")->residuals.reduce([&](double sum, double residual, double i) -> double { return (sum - (((2.0 * js::get(js::deref(est, "weights")->weights, js::ii(i))) * residual) * js::get(js::get_row(js::deref(current, "jacobian")->jacobian, js::ii(i)), js::ii(0.0)))); }, 0.0)) * direction);  // nls.ts:1444
-    double nextT = (t - (f / derivative));  // nls.ts:1446
+    }  // nls.ts:1465
+    double derivative = (js::cast<double>(js::deref(current, "residuals")->residuals.reduce([&](double sum, double residual, double i) -> double { return (sum - (((2.0 * js::get(js::deref(est, "weights")->weights, js::ii(i))) * residual) * js::get(js::get_row(js::deref(current, "jacobian")->jacobian, js::ii(i)), js::ii(0.0)))); }, 0.0)) * direction);  // nls.ts:1469
+    double nextT = (t - (f / derivative));  // nls.ts:1471
     if ((!js::Number::isFinite(nextT) || !(((nextT > innerT) && (nextT < outerT))))) {
-      (nextT = (((innerT + outerT)) / 2.0));  // nls.ts:1447
-    }  // nls.ts:1447
-    double nextValue = (estimate + (direction * nextT));  // nls.ts:1448
+      (nextT = (((innerT + outerT)) / 2.0));  // nls.ts:1472
+    }  // nls.ts:1472
+    double nextValue = (estimate + (direction * nextT));  // nls.ts:1473
     try {
-      js::Obj<::rs::models::nls::ProfilePoint> trial = js::fn_of(evaluateAt, "evaluateAt")(nextValue, js::cast<std::variant<js::Obj<::rs::_anon::searchEndpoint_evaluateAtArg1>, js::Obj<::rs::models::nls::ProfilePoint>>>(current));  // nls.ts:1450
+      js::Obj<::rs::models::nls::ProfilePoint> trial = js::fn_of(evaluateAt, "evaluateAt")(nextValue, js::cast<std::variant<js::Obj<::rs::_anon::searchEndpoint_evaluateAtArg1>, js::Obj<::rs::models::nls::ProfilePoint>>>(current), js::hole<js::Opt<bool>>());  // nls.ts:1475
       if ((js::deref(trial, "objective")->objective >= target)) {
-        (outerT = nextT);  // nls.ts:1451
-      }  // nls.ts:1451
+        (outerT = nextT);  // nls.ts:1476
+      }  // nls.ts:1476
       else {
-        (innerT = nextT);  // nls.ts:1452
+        (innerT = nextT);  // nls.ts:1477
       }
-      (current = trial);  // nls.ts:1453
+      (current = trial);  // nls.ts:1478
     }
     catch (...) {
-      (outerT = nextT);  // nls.ts:1455
-      (current = js::fn_of(evaluateAt, "evaluateAt")((estimate + (direction * ((((innerT + outerT)) / 2.0)))), js::cast<std::variant<js::Obj<::rs::_anon::searchEndpoint_evaluateAtArg1>, js::Obj<::rs::models::nls::ProfilePoint>>>(current)));  // nls.ts:1456
+      (outerT = nextT);  // nls.ts:1480
+      (current = js::fn_of(evaluateAt, "evaluateAt")((estimate + (direction * ((((innerT + outerT)) / 2.0)))), js::cast<std::variant<js::Obj<::rs::_anon::searchEndpoint_evaluateAtArg1>, js::Obj<::rs::models::nls::ProfilePoint>>>(current), js::hole<js::Opt<bool>>()));  // nls.ts:1481
     }
-  }  // nls.ts:1436
-  double endpoint = (js::Number::isFinite(rootValue) ? rootValue : (estimate + (direction * ((((innerT + outerT)) / 2.0)))));  // nls.ts:1459
-  js::Obj<::rs::models::nls::ProfilePoint> checked = js::fn_of(evaluateAt, "evaluateAt")(endpoint, (js::is_undefined(from) ? js::cast<std::variant<js::Obj<::rs::_anon::searchEndpoint_evaluateAtArg1>, js::Obj<::rs::models::nls::ProfilePoint>>>([&]() { auto __o150 = js::make<::rs::_anon::searchEndpoint_evaluateAtArg1>(); __o150->value = estimate; __o150->nuisance = js::cast<js::Array<double>>(nuisanceNames.map([&](js::String name) -> double { return js::get(js::deref(fit, "coefficients")->coefficients, name); })); return __o150; }()) : js::cast<std::variant<js::Obj<::rs::_anon::searchEndpoint_evaluateAtArg1>, js::Obj<::rs::models::nls::ProfilePoint>>>(inside)));  // nls.ts:1461
-  double allowance = js::Math::max((2e-8 * target), (0.000001 * ((target - js::deref(fit, "deviance")->deviance))), (8.0 * ::rs::models::nls::objectiveNoise(js::arg_copy(js::deref(checked, "residuals")->residuals), js::arg_copy(js::deref(est, "y")->y), js::arg_copy(js::deref(est, "weights")->weights))));  // nls.ts:1463
+  }  // nls.ts:1461
+  double endpoint = (js::Number::isFinite(rootValue) ? rootValue : (estimate + (direction * ((((innerT + outerT)) / 2.0)))));  // nls.ts:1484
+  js::Obj<::rs::models::nls::ProfilePoint> checked = js::fn_of(evaluateAt, "evaluateAt")(endpoint, (js::is_undefined(from) ? js::cast<std::variant<js::Obj<::rs::_anon::searchEndpoint_evaluateAtArg1>, js::Obj<::rs::models::nls::ProfilePoint>>>([&]() { auto __o155 = js::make<::rs::_anon::searchEndpoint_evaluateAtArg1>(); __o155->value = estimate; __o155->nuisance = js::cast<js::Array<double>>(nuisanceNames.map([&](js::String name) -> double { return js::get(js::deref(fit, "coefficients")->coefficients, name); })); return __o155; }()) : js::cast<std::variant<js::Obj<::rs::_anon::searchEndpoint_evaluateAtArg1>, js::Obj<::rs::models::nls::ProfilePoint>>>(inside)), js::cast<js::Opt<bool>>(true));  // nls.ts:1486
+  double allowance = js::Math::max((2e-8 * target), (0.000001 * ((target - js::deref(fit, "deviance")->deviance))), (8.0 * ::rs::models::nls::objectiveNoise(js::arg_copy(js::deref(checked, "residuals")->residuals), js::arg_copy(js::deref(est, "y")->y), js::arg_copy(js::deref(est, "weights")->weights))));  // nls.ts:1488
   if (!((js::Math::abs((js::deref(checked, "objective")->objective - target)) <= allowance))) {
-    return js::Number::NaN;  // nls.ts:1464
-  }  // nls.ts:1464
+    return js::Number::NaN;  // nls.ts:1489
+  }  // nls.ts:1489
   if (!((js::deref(checked, "slack")->slack <= ((0.001 * ((target - js::deref(fit, "deviance")->deviance))) + (8.0 * ::rs::models::nls::objectiveNoise(js::arg_copy(js::deref(checked, "residuals")->residuals), js::arg_copy(js::deref(est, "y")->y), js::arg_copy(js::deref(est, "weights")->weights))))))) {
-    return js::Number::NaN;  // nls.ts:1466
-  }  // nls.ts:1466
+    return js::Number::NaN;  // nls.ts:1491
+  }  // nls.ts:1491
   if (predict) {
-    js::Obj<::rs::models::nls::ProfilePoint> unmoved = ::rs::models::nls::profilePoint(fit, index, endpoint, js::arg_copy(js::cast<js::Array<double>>(nuisanceNames.map([&](js::String name) -> double { return js::get(js::deref(fit, "coefficients")->coefficients, name); }))));  // nls.ts:1470
+    js::Obj<::rs::models::nls::ProfilePoint> unmoved = ::rs::models::nls::profilePoint(fit, index, endpoint, js::arg_copy(js::cast<js::Array<double>>(nuisanceNames.map([&](js::String name) -> double { return js::get(js::deref(fit, "coefficients")->coefficients, name); }))));  // nls.ts:1495
     if ((js::deref(unmoved, "objective")->objective < (target - allowance))) {
-      return js::Number::NaN;  // nls.ts:1471
-    }  // nls.ts:1471
-  }  // nls.ts:1469
-  return endpoint;  // nls.ts:1473
+      return js::Number::NaN;  // nls.ts:1496
+    }  // nls.ts:1496
+  }  // nls.ts:1494
+  return endpoint;  // nls.ts:1498
 }
 
-// nls.ts:1496
+// nls.ts:1521
 js::Obj<::rs::models::nls::NlsConfintResult> nlsConfint(const js::Obj<::rs::models::nls::NlsResult>& fit, const js::Opt<js::Obj<::rs::models::nls::NlsConfintOptions>>& options__arg) {
-  js::Obj<::rs::models::nls::NlsConfintOptions> options = js::defaulted<js::Obj<::rs::models::nls::NlsConfintOptions>>(options__arg, [&]() { return [&]() { auto __o152 = js::make<::rs::models::nls::NlsConfintOptions>();  return __o152; }(); });
-  if (!js::options_known(options, ::rs::models::nls::NLS_CONFINT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::nls::NLS_CONFINT_KEYS), js::arg_copy(js::String("nlsConfint"))); }  // nls.ts:1498
-  js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return js::String("profile"); });  // nls.ts:1499
-  double level = js::nullish<double>(js::deref(options, "level")->level, [&]() { return 0.95; });  // nls.ts:1499
+  js::Obj<::rs::models::nls::NlsConfintOptions> options = js::defaulted<js::Obj<::rs::models::nls::NlsConfintOptions>>(options__arg, [&]() { return [&]() { auto __o157 = js::make<::rs::models::nls::NlsConfintOptions>();  return __o157; }(); });
+  if (!js::options_known(options, ::rs::models::nls::NLS_CONFINT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::nls::NLS_CONFINT_KEYS), js::arg_copy(js::String("nlsConfint"))); }  // nls.ts:1523
+  js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return js::String("profile"); });  // nls.ts:1524
+  double level = js::nullish<double>(js::deref(options, "level")->level, [&]() { return 0.95; });  // nls.ts:1524
   if ((!(((level > 0.0) && (level < 1.0))) || !js::Number::isFinite(level))) {
-    throw js::RangeError(js::String("level must be between 0 and 1"));  // nls.ts:1500
-  }  // nls.ts:1500
+    throw js::RangeError(js::String("level must be between 0 and 1"));  // nls.ts:1525
+  }  // nls.ts:1525
   if (((method != std::string_view("profile", 7)) && (method != std::string_view("wald", 4)))) {
-    throw js::Error(js::String("method must be 'profile' or 'wald'"));  // nls.ts:1501
-  }  // nls.ts:1501
-  js::Array<js::String> names = (js::truthy(js::deref(options, "parm")->parm) ? js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(js::deref(options, "parm")->parm))}.a : js::deref(fit, "parameterNames")->parameterNames.filter([&](js::String name) -> bool { return ((method == std::string_view("wald", 4)) || (name != std::string_view(".lin", 4))); }));  // nls.ts:1502
-  js::Array<js::String> warnings = js::Array<js::String>{};  // nls.ts:1503
-  js::Array<std::array<double, 2>> values = js::Array<std::array<double, 2>>{};  // nls.ts:1504
-  double tcrit = ::rs::distributions::t::qt1((((1.0 + level)) / 2.0), js::deref(fit, "dfResidual")->dfResidual, true, false);  // nls.ts:1505
-  double fcrit = ::rs::distributions::f::qf1(level, 1.0, js::deref(fit, "dfResidual")->dfResidual, true, false);  // nls.ts:1506
-  double target = (js::deref(fit, "deviance")->deviance + ((js::deref(fit, "sigma")->sigma * js::deref(fit, "sigma")->sigma) * fcrit));  // nls.ts:1507
+    throw js::Error(js::String("method must be 'profile' or 'wald'"));  // nls.ts:1526
+  }  // nls.ts:1526
+  js::Array<js::String> names = (js::truthy(js::deref(options, "parm")->parm) ? js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(js::deref(options, "parm")->parm))}.a : js::deref(fit, "parameterNames")->parameterNames.filter([&](js::String name) -> bool { return ((method == std::string_view("wald", 4)) || (name != std::string_view(".lin", 4))); }));  // nls.ts:1527
+  js::Array<js::String> warnings = js::Array<js::String>{};  // nls.ts:1528
+  js::Array<std::array<double, 2>> values = js::Array<std::array<double, 2>>{};  // nls.ts:1529
+  double tcrit = ::rs::distributions::t::qt1((((1.0 + level)) / 2.0), js::deref(fit, "dfResidual")->dfResidual, true, false);  // nls.ts:1530
+  double fcrit = ::rs::distributions::f::qf1(level, 1.0, js::deref(fit, "dfResidual")->dfResidual, true, false);  // nls.ts:1531
+  double target = (js::deref(fit, "deviance")->deviance + ((js::deref(fit, "sigma")->sigma * js::deref(fit, "sigma")->sigma) * fcrit));  // nls.ts:1532
   for (js::String name : js::arg_copy(names)) {
-    double index = js::deref(fit, "parameterNames")->parameterNames.indexOf(name);  // nls.ts:1509
+    double index = js::deref(fit, "parameterNames")->parameterNames.indexOf(name);  // nls.ts:1534
     if ((index < 0.0)) {
-      throw js::Error(js::concat(js::String("unknown parameter: "), name));  // nls.ts:1510
-    }  // nls.ts:1510
-    double estimate = js::get(js::deref(fit, "coefficients")->coefficients, name);  // nls.ts:1511
-    double se = js::Math::sqrt(js::get(js::get_row(js::deref(fit, "covariance")->covariance, index), index));  // nls.ts:1512
+      throw js::Error(js::concat(js::String("unknown parameter: "), name));  // nls.ts:1535
+    }  // nls.ts:1535
+    double estimate = js::get(js::deref(fit, "coefficients")->coefficients, name);  // nls.ts:1536
+    double se = js::Math::sqrt(js::get(js::get_row(js::deref(fit, "covariance")->covariance, index), index));  // nls.ts:1537
     if (((method == std::string_view("wald", 4)) || js::deref(fit, "exactFit")->exactFit)) {
-      values.push(std::array<double, 2>{(estimate - (tcrit * se)), (estimate + (tcrit * se))});  // nls.ts:1514
+      values.push(std::array<double, 2>{(estimate - (tcrit * se)), (estimate + (tcrit * se))});  // nls.ts:1539
       if (js::deref(fit, "exactFit")->exactFit) {
-        warnings.push(js::String("confidence intervals are unavailable for an exact fit"));  // nls.ts:1515
-      }  // nls.ts:1515
-    }  // nls.ts:1513
+        warnings.push(js::String("confidence intervals are unavailable for an exact fit"));  // nls.ts:1540
+      }  // nls.ts:1540
+    }  // nls.ts:1538
     else {
-      double profileIndex = js::deref(fit, "parameterNames")->parameterNames.filter([&](js::String parameter) -> bool { return (parameter != std::string_view(".lin", 4)); }).indexOf(name);  // nls.ts:1517
+      double profileIndex = js::deref(fit, "parameterNames")->parameterNames.filter([&](js::String parameter) -> bool { return (parameter != std::string_view(".lin", 4)); }).indexOf(name);  // nls.ts:1542
       if ((profileIndex < 0.0)) {
-        values.push(std::array<double, 2>{js::Number::NaN, js::Number::NaN});  // nls.ts:1519
-        warnings.push(js::concat(js::concat(js::String("profile confidence limits are unavailable for parameter '"), name), js::String("'")));  // nls.ts:1520
-      }  // nls.ts:1518
+        values.push(std::array<double, 2>{js::Number::NaN, js::Number::NaN});  // nls.ts:1544
+        warnings.push(js::concat(js::concat(js::String("profile confidence limits are unavailable for parameter '"), name), js::String("'")));  // nls.ts:1545
+      }  // nls.ts:1543
       else {
-        double lower = ::rs::models::nls::profileEndpoint(fit, profileIndex, (-1.0), target);  // nls.ts:1522
-        double upper = ::rs::models::nls::profileEndpoint(fit, profileIndex, 1.0, target);  // nls.ts:1523
-        values.push(std::array<double, 2>{lower, upper});  // nls.ts:1524
+        double lower = ::rs::models::nls::profileEndpoint(fit, profileIndex, (-1.0), target);  // nls.ts:1547
+        double upper = ::rs::models::nls::profileEndpoint(fit, profileIndex, 1.0, target);  // nls.ts:1548
+        values.push(std::array<double, 2>{lower, upper});  // nls.ts:1549
         if ((!js::Number::isFinite(lower) || !js::Number::isFinite(upper))) {
-          warnings.push(js::concat(js::concat(js::String("profile confidence limit could not be found for '"), name), js::String("'")));  // nls.ts:1526
-        }  // nls.ts:1525
+          warnings.push(js::concat(js::concat(js::String("profile confidence limit could not be found for '"), name), js::String("'")));  // nls.ts:1551
+        }  // nls.ts:1550
       }
     }
-  }  // nls.ts:1508
-  double percent = (((100.0 * ((1.0 - level))) / 2.0));  // nls.ts:1531
-  std::array<js::String, 2> cols = ((method == std::string_view("wald", 4)) ? std::array<js::String, 2>{js::concat(js::to_string(js::to_number(js::toPrecision(percent, js::cast<js::Opt<double>>(12.0)))), js::String(" %")), js::concat(js::to_string(js::to_number(js::toPrecision(((100.0 - percent)), js::cast<js::Opt<double>>(12.0)))), js::String(" %"))} : std::array<js::String, 2>{js::concat(js::to_string(js::to_number(js::toPrecision(percent, js::cast<js::Opt<double>>(12.0)))), js::String("%")), js::concat(js::to_string(js::to_number(js::toPrecision(((100.0 - percent)), js::cast<js::Opt<double>>(12.0)))), js::String("%"))});  // nls.ts:1532
-  return js::cast<js::Obj<::rs::models::nls::NlsConfintResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::nlsConfint_Anon>>(js::arg_copy(js::String("nlsConfint")), [&]() { auto __o153 = js::make<::rs::_anon::nlsConfint_Anon>(); __o153->rows = names; __o153->cols = cols; __o153->values = values; __o153->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(warnings))}.a; return __o153; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // nls.ts:1535
+  }  // nls.ts:1533
+  double percent = (((100.0 * ((1.0 - level))) / 2.0));  // nls.ts:1556
+  std::array<js::String, 2> cols = ((method == std::string_view("wald", 4)) ? std::array<js::String, 2>{js::concat(js::to_string(js::to_number(js::toPrecision(percent, js::cast<js::Opt<double>>(12.0)))), js::String(" %")), js::concat(js::to_string(js::to_number(js::toPrecision(((100.0 - percent)), js::cast<js::Opt<double>>(12.0)))), js::String(" %"))} : std::array<js::String, 2>{js::concat(js::to_string(js::to_number(js::toPrecision(percent, js::cast<js::Opt<double>>(12.0)))), js::String("%")), js::concat(js::to_string(js::to_number(js::toPrecision(((100.0 - percent)), js::cast<js::Opt<double>>(12.0)))), js::String("%"))});  // nls.ts:1557
+  return js::cast<js::Obj<::rs::models::nls::NlsConfintResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::nlsConfint_Anon>>(js::arg_copy(js::String("nlsConfint")), [&]() { auto __o158 = js::make<::rs::_anon::nlsConfint_Anon>(); __o158->rows = names; __o158->cols = cols; __o158->values = values; __o158->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(warnings))}.a; return __o158; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // nls.ts:1560
 }
 
-// nls.ts:1554
+// nls.ts:1579
 js::Obj<::rs::models::nls::NlsAnovaResult> nlsAnova(const js::Array<js::Obj<::rs::models::nls::NlsResult>>& fits) {
   if ((js::length(fits) < 2.0)) {
-    throw js::Error(js::String("nlsAnova requires at least two fitted models"));  // nls.ts:1555
-  }  // nls.ts:1555
-  js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(js::cast<js::Array<js::String>>(fits.flatMap([&](js::Obj<::rs::models::nls::NlsResult> fit) -> js::Array<js::String> { return js::deref(fit, "warnings")->warnings; }))))}.a;  // nls.ts:1556
+    throw js::Error(js::String("nlsAnova requires at least two fitted models"));  // nls.ts:1580
+  }  // nls.ts:1580
+  js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(js::cast<js::Array<js::String>>(fits.flatMap([&](js::Obj<::rs::models::nls::NlsResult> fit) -> js::Array<js::String> { return js::deref(fit, "warnings")->warnings; }))))}.a;  // nls.ts:1581
   for (double i = 1.0; (i < js::length(fits)); i++) {
-    js::Obj<::rs::models::nls::NlsResult> a = js::get(fits, js::ii((i - 1.0)));  // nls.ts:1558
-    js::Obj<::rs::models::nls::NlsResult> b = js::get(fits, js::ii(i));  // nls.ts:1558
+    js::Obj<::rs::models::nls::NlsResult> a = js::get(fits, js::ii((i - 1.0)));  // nls.ts:1583
+    js::Obj<::rs::models::nls::NlsResult> b = js::get(fits, js::ii(i));  // nls.ts:1583
     if (((js::length(js::deref(a, "y")->y) != js::length(js::deref(b, "y")->y)) || js::deref(a, "y")->y.some([&](double v, double j) -> bool { return !js::seq(v, js::get_opt(js::deref(b, "y")->y, js::ii(j))); }))) {
-      throw js::Error(js::String("models were not all fitted to the same response"));  // nls.ts:1559
-    }  // nls.ts:1559
+      throw js::Error(js::String("models were not all fitted to the same response"));  // nls.ts:1584
+    }  // nls.ts:1584
     if ((((((js::deref(a, "response")->response != js::deref(b, "response")->response) || (js::length(js::deref(a, "rows")->rows) != js::length(js::deref(b, "rows")->rows))) || js::deref(a, "rows")->rows.some([&](double row, double j) -> bool { return !js::seq(row, js::get_opt(js::deref(b, "rows")->rows, js::ii(j))); })) || (js::length(js::deref(a, "weights")->weights) != js::length(js::deref(b, "weights")->weights))) || js::deref(a, "weights")->weights.some([&](double w, double j) -> bool { return !js::seq(w, js::get_opt(js::deref(b, "weights")->weights, js::ii(j))); }))) {
-      throw js::Error(js::String("models were not all fitted to the same observations and weights"));  // nls.ts:1563
-    }  // nls.ts:1560
+      throw js::Error(js::String("models were not all fitted to the same observations and weights"));  // nls.ts:1588
+    }  // nls.ts:1585
     if (!js::deref(a, "parameterNames")->parameterNames.every([&](js::String name) -> bool { return js::deref(b, "parameterNames")->parameterNames.includes(name); })) {
-      throw js::Error(js::String("models are not nested"));  // nls.ts:1565
-    }  // nls.ts:1565
-  }  // nls.ts:1557
-  js::Obj<::rs::_anon::NlsAnovaResult_table> table = [&]() { auto __o154 = js::make<::rs::_anon::NlsAnovaResult_table>(); __o154->Model = js::cast<js::Array<js::String>>(fits.map([&](js::Obj<::rs::models::nls::NlsResult> f) -> js::String { return js::deref(f, "formula")->formula; })); __o154->Res_Df = js::cast<js::Array<double>>(fits.map([&](js::Obj<::rs::models::nls::NlsResult> f) -> double { return js::deref(f, "dfResidual")->dfResidual; })); __o154->Res_Sum_Sq = js::cast<js::Array<double>>(fits.map([&](js::Obj<::rs::models::nls::NlsResult> f) -> double { return js::deref(f, "deviance")->deviance; })); __o154->Df = js::cast<js::Array<std::variant<double, js::String>>>(js::Array<js::String>{js::String("NA")}); __o154->Sum_Sq = js::cast<js::Array<std::variant<double, js::String>>>(js::Array<js::String>{js::String("NA")}); __o154->F_value = js::cast<js::Array<std::variant<double, js::String>>>(js::Array<js::String>{js::String("NA")}); __o154->Pr__F_ = js::cast<js::Array<std::variant<double, js::String>>>(js::Array<js::String>{js::String("NA")}); return __o154; }();  // nls.ts:1567
+      throw js::Error(js::String("models are not nested"));  // nls.ts:1590
+    }  // nls.ts:1590
+  }  // nls.ts:1582
+  js::Obj<::rs::_anon::NlsAnovaResult_table> table = [&]() { auto __o159 = js::make<::rs::_anon::NlsAnovaResult_table>(); __o159->Model = js::cast<js::Array<js::String>>(fits.map([&](js::Obj<::rs::models::nls::NlsResult> f) -> js::String { return js::deref(f, "formula")->formula; })); __o159->Res_Df = js::cast<js::Array<double>>(fits.map([&](js::Obj<::rs::models::nls::NlsResult> f) -> double { return js::deref(f, "dfResidual")->dfResidual; })); __o159->Res_Sum_Sq = js::cast<js::Array<double>>(fits.map([&](js::Obj<::rs::models::nls::NlsResult> f) -> double { return js::deref(f, "deviance")->deviance; })); __o159->Df = js::cast<js::Array<std::variant<double, js::String>>>(js::Array<js::String>{js::String("NA")}); __o159->Sum_Sq = js::cast<js::Array<std::variant<double, js::String>>>(js::Array<js::String>{js::String("NA")}); __o159->F_value = js::cast<js::Array<std::variant<double, js::String>>>(js::Array<js::String>{js::String("NA")}); __o159->Pr__F_ = js::cast<js::Array<std::variant<double, js::String>>>(js::Array<js::String>{js::String("NA")}); return __o159; }();  // nls.ts:1592
   for (double i = 1.0; (i < js::length(fits)); i++) {
-    js::Obj<::rs::models::nls::NlsResult> a = js::get(fits, js::ii((i - 1.0)));  // nls.ts:1574
-    js::Obj<::rs::models::nls::NlsResult> b = js::get(fits, js::ii(i));  // nls.ts:1574
-    double df = (js::deref(a, "dfResidual")->dfResidual - js::deref(b, "dfResidual")->dfResidual);  // nls.ts:1575
+    js::Obj<::rs::models::nls::NlsResult> a = js::get(fits, js::ii((i - 1.0)));  // nls.ts:1599
+    js::Obj<::rs::models::nls::NlsResult> b = js::get(fits, js::ii(i));  // nls.ts:1599
+    double df = (js::deref(a, "dfResidual")->dfResidual - js::deref(b, "dfResidual")->dfResidual);  // nls.ts:1600
     if ((df <= 0.0)) {
-      throw js::Error(js::String("models are not nested in increasing parameter dimension"));  // nls.ts:1576
-    }  // nls.ts:1576
-    double sumSq = (js::deref(a, "deviance")->deviance - js::deref(b, "deviance")->deviance);  // nls.ts:1577
-    double f = (((sumSq / df)) / ((js::deref(b, "deviance")->deviance / js::deref(b, "dfResidual")->dfResidual)));  // nls.ts:1578
-    js::deref(table, "Df")->Df.push(js::cast<std::variant<double, js::String>>(df));  // nls.ts:1579
-    js::deref(table, "Sum Sq")->Sum_Sq.push(js::cast<std::variant<double, js::String>>(sumSq));  // nls.ts:1579
-    js::deref(table, "F value")->F_value.push(js::cast<std::variant<double, js::String>>(f));  // nls.ts:1579
-    js::deref(table, "Pr(>F)")->Pr__F_.push(js::cast<std::variant<double, js::String>>(::rs::distributions::f::pf1(f, df, js::deref(b, "dfResidual")->dfResidual, false, false)));  // nls.ts:1580
-  }  // nls.ts:1573
-  return js::cast<js::Obj<::rs::models::nls::NlsAnovaResult>>([&]() -> js::Obj<::rs::_anon::nlsAnova_Anon> { auto __s155 = fits; return ::rs::internal::warnings::reported<js::Obj<::rs::_anon::nlsAnova_Anon>>(js::arg_copy(js::String("nlsAnova")), [&]() { auto __o156 = js::make<::rs::_anon::nlsAnova_Anon>(); __o156->table = table; __o156->warnings = warnings; return __o156; }(), js::cast<js::Array<js::Value>>(__s155)); }());  // nls.ts:1582
+      throw js::Error(js::String("models are not nested in increasing parameter dimension"));  // nls.ts:1601
+    }  // nls.ts:1601
+    double sumSq = (js::deref(a, "deviance")->deviance - js::deref(b, "deviance")->deviance);  // nls.ts:1602
+    double f = (((sumSq / df)) / ((js::deref(b, "deviance")->deviance / js::deref(b, "dfResidual")->dfResidual)));  // nls.ts:1603
+    js::deref(table, "Df")->Df.push(js::cast<std::variant<double, js::String>>(df));  // nls.ts:1604
+    js::deref(table, "Sum Sq")->Sum_Sq.push(js::cast<std::variant<double, js::String>>(sumSq));  // nls.ts:1604
+    js::deref(table, "F value")->F_value.push(js::cast<std::variant<double, js::String>>(f));  // nls.ts:1604
+    js::deref(table, "Pr(>F)")->Pr__F_.push(js::cast<std::variant<double, js::String>>(::rs::distributions::f::pf1(f, df, js::deref(b, "dfResidual")->dfResidual, false, false)));  // nls.ts:1605
+  }  // nls.ts:1598
+  return js::cast<js::Obj<::rs::models::nls::NlsAnovaResult>>([&]() -> js::Obj<::rs::_anon::nlsAnova_Anon> { auto __s160 = fits; return ::rs::internal::warnings::reported<js::Obj<::rs::_anon::nlsAnova_Anon>>(js::arg_copy(js::String("nlsAnova")), [&]() { auto __o161 = js::make<::rs::_anon::nlsAnova_Anon>(); __o161->table = table; __o161->warnings = warnings; return __o161; }(), js::cast<js::Array<js::Value>>(__s160)); }());  // nls.ts:1607
 }
 
 }  // namespace rs::models::nls

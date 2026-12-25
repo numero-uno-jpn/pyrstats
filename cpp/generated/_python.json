@@ -10706,7 +10706,7 @@
        "required": false,
        "nullable": false,
        "type": "string",
-       "doc": "An adjustment across `by` groups of equal size: one of pAdjust's methods or \"sidak\"."
+       "doc": "An adjustment of the p values across `by` groups of equal size: one of pAdjust's methods or \"sidak\". Confidence\nintervals do not change. No effect with one group, with groups of unequal sizes or on a joint test."
       },
       {
        "name": "biasAdjust",
@@ -10822,7 +10822,7 @@
        "required": false,
        "nullable": false,
        "type": "string",
-       "doc": "An adjustment across `by` groups of equal size: one of pAdjust's methods or \"sidak\"."
+       "doc": "An adjustment of the p values across `by` groups of equal size: one of pAdjust's methods or \"sidak\". Confidence\nintervals do not change. No effect with one group, with groups of unequal sizes or on a joint test."
       }
      ]
     }
@@ -10931,7 +10931,7 @@
        "required": false,
        "nullable": false,
        "type": "string",
-       "doc": "An adjustment across `by` groups of equal size: one of pAdjust's methods or \"sidak\"."
+       "doc": "An adjustment of the p values across `by` groups of equal size: one of pAdjust's methods or \"sidak\". Confidence\nintervals do not change. No effect with one group, with groups of unequal sizes or on a joint test."
       }
      ]
     }
@@ -15785,8 +15785,8 @@
      "name": "grouping",
      "optional": false,
      "rest": false,
-     "type": "DataFrame | readonly GroupLabel[]",
-     "doc": "Class labels."
+     "type": "DataFrame | readonly (GroupLabel | null)[]",
+     "doc": "Class labels; a row whose label is missing (`null` or NaN) is left out."
     },
     {
      "name": "options",
@@ -15887,8 +15887,8 @@
        "name": "newdata",
        "required": false,
        "nullable": false,
-       "type": "VectorOrMatrix",
-       "doc": "New predictor rows; omitted to predict the observations used to fit the model."
+       "type": "VectorOrMatrix | DataFrame",
+       "doc": "New predictor rows, or (after a formula fit) columns by name as `{ x: [1, 6], y: [2, 6] }`; omitted to predict the observations used to fit the model."
       },
       {
        "name": "prior",
@@ -19036,8 +19036,8 @@
      "name": "newdata",
      "optional": false,
      "rest": false,
-     "type": "MatrixInput | Sample",
-     "doc": "The new predictor values at which to calculate fitted values and intervals."
+     "type": "MatrixInput | Sample | DataFrame",
+     "doc": "The new predictor values at which to calculate fitted values and intervals: numbers or rows, or columns by name for a formula fit."
     },
     {
      "name": "options",
@@ -34864,7 +34864,7 @@
        "required": false,
        "nullable": false,
        "type": "boolean",
-       "doc": "Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false."
+       "doc": "Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false. With ten or more\ntimes this can take half a minute or longer."
       }
      ]
     }
@@ -43123,7 +43123,7 @@
        "required": false,
        "nullable": false,
        "type": "\"ML\" | \"CSS-ML\" | \"CSS\"",
-       "doc": "\"CSS-ML\" (default), \"ML\" or \"CSS\"."
+       "doc": "\"CSS-ML\" (default), \"ML\" or \"CSS\". Where the CSS estimates are not stationary (R's error \"non-stationary AR part from CSS\"), \"CSS-ML\" starts ML from points inside."
       },
       {
        "name": "nCond",
@@ -48254,7 +48254,7 @@
    "multivariate/cancor/cancor": "  {\"multivariate/cancor\", \"cancor\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(a, 0); auto a1 = rspy::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(a, 1); auto a2 = rspy::arg<js::Opt<js::Obj<::rs::multivariate::cancor::CancorOptions>>>(a, 2); return rspy::to_node(::rs::multivariate::cancor::cancor(std::move(a0), std::move(a1), std::move(a2))); }},"
   },
   "multivariate/lda": {
-   "multivariate/lda/lda": "  {\"multivariate/lda\", \"lda\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(a, 0); auto a1 = rspy::arg<std::variant<js::Array<std::variant<double, js::String>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>(a, 1); auto a2 = rspy::arg<js::Opt<js::Obj<::rs::multivariate::lda::LdaOptions>>>(a, 2); return rspy::to_node(::rs::multivariate::lda::lda(std::move(a0), std::move(a1), std::move(a2))); }},",
+   "multivariate/lda/lda": "  {\"multivariate/lda\", \"lda\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(a, 0); auto a1 = rspy::arg<std::variant<js::Array<js::Opt<std::variant<double, js::String>>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>(a, 1); auto a2 = rspy::arg<js::Opt<js::Obj<::rs::multivariate::lda::LdaOptions>>>(a, 2); return rspy::to_node(::rs::multivariate::lda::lda(std::move(a0), std::move(a1), std::move(a2))); }},",
    "multivariate/lda/ldaPredict": "  {\"multivariate/lda\", \"ldaPredict\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<js::Obj<::rs::multivariate::lda::LdaFit>>(a, 0); auto a1 = rspy::arg<js::Opt<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>>(a, 1); return rspy::to_node(::rs::multivariate::lda::ldaPredict(std::move(a0), std::move(a1))); }},"
   },
   "multivariate/dist": {
@@ -48369,7 +48369,7 @@
   "plot/models": {
    "plot/models/lmDiagnosticsData": "  {\"plot/models\", \"lmDiagnosticsData\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<js::Obj<::rs::models::lm::LmResult>>(a, 0); auto a1 = rspy::arg<js::Opt<js::Obj<::rs::plot::models::LmDiagnosticsDataOptions>>>(a, 1); return rspy::to_node(::rs::plot::models::lmDiagnosticsData(std::move(a0), std::move(a1))); }},",
    "plot/models/coefPlotData": "  {\"plot/models\", \"coefPlotData\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<js::Obj<::rs::_anon::coefPlotData_fit>>(a, 0); auto a1 = rspy::arg<js::Opt<js::Obj<::rs::_anon::coefPlotData_options>>>(a, 1); return rspy::to_node(::rs::plot::models::coefPlotData(std::move(a0), std::move(a1))); }},",
-   "plot/models/predictionBandData": "  {\"plot/models\", \"predictionBandData\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<js::Obj<::rs::models::lm::LmResult>>(a, 0); auto a1 = rspy::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(a, 1); auto a2 = rspy::arg<js::Opt<js::Obj<::rs::_anon::metapropGlmm_Anon>>>(a, 2); return rspy::to_node(::rs::plot::models::predictionBandData(std::move(a0), std::move(a1), std::move(a2))); }},",
+   "plot/models/predictionBandData": "  {\"plot/models\", \"predictionBandData\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<js::Obj<::rs::models::lm::LmResult>>(a, 0); auto a1 = rspy::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(a, 1); auto a2 = rspy::arg<js::Opt<js::Obj<::rs::_anon::metapropGlmm_Anon>>>(a, 2); return rspy::to_node(::rs::plot::models::predictionBandData(std::move(a0), std::move(a1), std::move(a2))); }},",
    "plot/models/acfPlotData": "  {\"plot/models\", \"acfPlotData\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<js::Obj<::rs::timeseries::acf::AcfResult>>(a, 0); return rspy::to_node(::rs::plot::models::acfPlotData(std::move(a0))); }},",
    "plot/models/forecastPlotData": "  {\"plot/models\", \"forecastPlotData\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 0); auto a1 = rspy::arg<js::Obj<::rs::timeseries::forecastArima::ForecastResult>>(a, 1); auto a2 = rspy::arg<js::Opt<js::Obj<::rs::plot::models::ForecastPlotDataOptions>>>(a, 2); return rspy::to_node(::rs::plot::models::forecastPlotData(std::move(a0), std::move(a1), std::move(a2))); }},"
   },

@@ -45,433 +45,437 @@ js::Obj<::rs::_anon::inverseFromEigen_Result> inverseFromEigen(const js::Array<j
   return [&]() { auto __o5 = js::make<::rs::_anon::inverseFromEigen_Result>(); __o5->inverse = inv; __o5->inverseSqrt = invs; __o5->rank = js::length(keep); __o5->values = js::deref(e, "values")->values; __o5->vectors = q; return __o5; }();  // lda.ts:179
 }
 
-// lda.ts:181
+// lda.ts:186
+js::Obj<::rs::_anon::withinInverse_Result> withinInverse(const js::Array<js::Array<double>>& within, double rank) {
+  if (((rank == 0.0) || (rank == js::length(within)))) {
+    return js::cast<js::Obj<::rs::_anon::withinInverse_Result>>(::rs::multivariate::lda::inverseFromEigen(within, rank));  // lda.ts:187
+  }  // lda.ts:187
+  js::Array<double> d = js::cast<js::Array<double>>(within.map([&](js::Array<double> r, double i) -> double { return js::Math::sqrt(js::get(r, js::ii(i))); }));  // lda.ts:188
+  js::Obj<::rs::_anon::inverseFromEigen_Result> unit = ::rs::multivariate::lda::inverseFromEigen(js::arg_copy(js::cast<js::Array<js::Array<double>>>(within.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return ((v / js::get(d, js::ii(i))) / js::get(d, js::ii(j))); })); }))), rank);  // lda.ts:189
+  return [&]() { auto __o6 = js::make<::rs::_anon::withinInverse_Result>(); __o6->inverse = js::cast<js::Array<js::Array<double>>>(js::deref(unit, "inverse")->inverse.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return ((v / js::get(d, js::ii(i))) / js::get(d, js::ii(j))); })); })); __o6->inverseSqrt = js::cast<js::Array<js::Array<double>>>(js::deref(unit, "inverseSqrt")->inverseSqrt.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v / js::get(d, js::ii(i))); })); })); __o6->rank = js::deref(unit, "rank")->rank; return __o6; }();  // lda.ts:190
+}
+
+// lda.ts:196
 js::Array<double> normalisePrior(const js::Opt<js::Array<double>>& prior, const js::Array<double>& counts) {
-  js::Array<double> p = (js::is_undefined(prior) ? js::cast<js::Array<double>>(counts.map([&](double n) -> double { return (n / js::cast<double>(counts.reduce([&](double a, double b) -> double { return (a + b); }, 0.0))); })) : js::Array_from<double>(js::cast<js::Array<double>>(prior)));  // lda.ts:182
+  js::Array<double> p = (js::is_undefined(prior) ? js::cast<js::Array<double>>(counts.map([&](double n) -> double { return (n / js::cast<double>(counts.reduce([&](double a, double b) -> double { return (a + b); }, 0.0))); })) : js::Array_from<double>(js::cast<js::Array<double>>(prior)));  // lda.ts:197
   if (((js::length(p) != js::length(counts)) || p.some([&](double v) -> bool { return (!js::Number::isFinite(v) || (v <= 0.0)); }))) {
-    throw js::RangeError(js::String("prior must contain one positive finite value per group"));  // lda.ts:183
-  }  // lda.ts:183
-  double sum = js::cast<double>(p.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // lda.ts:184
+    throw js::RangeError(js::String("prior must contain one positive finite value per group"));  // lda.ts:198
+  }  // lda.ts:198
+  double sum = js::cast<double>(p.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // lda.ts:199
   if (js::Number::isFinite(sum)) {
-    return js::cast<js::Array<double>>(p.map([&](double v) -> double { return (v / sum); }));  // lda.ts:185
-  }  // lda.ts:185
-  double max_ = js::cast<double>(p.reduce([&](double a, double b) -> double { return js::Math::max(a, b); }, 0.0));  // lda.ts:186
-  js::Array<double> scaled = js::cast<js::Array<double>>(p.map([&](double v) -> double { return (v / max_); }));  // lda.ts:187
-  double scaledSum = js::cast<double>(scaled.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // lda.ts:188
-  return js::cast<js::Array<double>>(scaled.map([&](double v) -> double { return (v / scaledSum); }));  // lda.ts:189
+    return js::cast<js::Array<double>>(p.map([&](double v) -> double { return (v / sum); }));  // lda.ts:200
+  }  // lda.ts:200
+  double max_ = js::cast<double>(p.reduce([&](double a, double b) -> double { return js::Math::max(a, b); }, 0.0));  // lda.ts:201
+  js::Array<double> scaled = js::cast<js::Array<double>>(p.map([&](double v) -> double { return (v / max_); }));  // lda.ts:202
+  double scaledSum = js::cast<double>(scaled.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // lda.ts:203
+  return js::cast<js::Array<double>>(scaled.map([&](double v) -> double { return (v / scaledSum); }));  // lda.ts:204
 }
 
-// lda.ts:191
+// lda.ts:206
 js::Array<js::Array<double>> matrixInput(const std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>& x) {
-  return ::rs::linalg::matrix::fromMat(js::arg_copy(::rs::linalg::matrix::toMatOrColumn(x)));  // lda.ts:191
+  return ::rs::linalg::matrix::fromMat(js::arg_copy(::rs::linalg::matrix::toMatOrColumn(x)));  // lda.ts:206
 }
 
-// lda.ts:197
+// lda.ts:212
 js::Array<std::variant<double, js::String>> unlistedAsMissing(const js::Array<std::variant<double, js::String>>& groups, const js::Opt<js::Array<std::variant<double, js::String>>>& levels) {
   if (js::is_undefined(levels)) {
-    return groups;  // lda.ts:198
-  }  // lda.ts:198
-  js::Set<js::String> listed = js::Set<js::String>(js::cast<js::Array<js::String>>(js::cast<js::Array<std::variant<double, js::String>>>(levels).map([](const auto& __v) { return js::to_string(__v); })));  // lda.ts:199
-  js::Array<std::variant<double, js::String>> labels = ::rs::htest::groups::factorLabels(groups);  // lda.ts:200
+    return groups;  // lda.ts:213
+  }  // lda.ts:213
+  js::Set<js::String> listed = js::Set<js::String>(js::cast<js::Array<js::String>>(js::cast<js::Array<std::variant<double, js::String>>>(levels).map([](const auto& __v) { return js::to_string(__v); })));  // lda.ts:214
+  js::Array<std::variant<double, js::String>> labels = ::rs::htest::groups::factorLabels(groups);  // lda.ts:215
   return js::cast<js::Array<std::variant<double, js::String>>>(groups.map([&](std::variant<double, js::String> g, double i) -> std::variant<double, js::String> {
-  std::variant<double, js::String> l = js::get(labels, js::ii(i));  // lda.ts:202
-  return ((((js::is_number(l) && js::Number_isNaN_value(l))) || listed.has(js::to_string(l))) ? g : (js::cast<std::variant<double, js::String>>(js::Null{})));  // lda.ts:204
-}));  // lda.ts:201
+  std::variant<double, js::String> l = js::get(labels, js::ii(i));  // lda.ts:217
+  return ((((js::is_number(l) && js::Number_isNaN_value(l))) || listed.has(js::to_string(l))) ? g : (js::cast<std::variant<double, js::String>>(js::Null{})));  // lda.ts:219
+}));  // lda.ts:216
 }
 
-// lda.ts:208
+// lda.ts:223
 js::Obj<::rs::multivariate::lda::LdaFit> fitCore(const js::Array<js::Array<double>>& x0, const js::Array<std::variant<double, js::String>>& g0, const js::Obj<::rs::multivariate::lda::LdaOptions>& options, const js::Array<js::String>& xNames, const js::Opt<js::Array<std::variant<double, js::String>>>& declaredLevels) {
   if ((js::length(x0) != js::length(g0))) {
-    throw js::RangeError(js::String("x and grouping factor must have the same length"));  // lda.ts:209
-  }  // lda.ts:209
-  js::Array<js::Obj<::rs::_anon::fitCore_keepItem>> keep = js::cast<js::Array<js::Obj<::rs::_anon::fitCore_keepItem>>>(x0.map([&](js::Array<double> r, double i) -> js::Obj<::rs::_anon::fitCore_keepItem> { return ([&]() { auto __o6 = js::make<::rs::_anon::fitCore_keepItem>(); __o6->r = r; __o6->g = js::get(g0, js::ii(i)); return __o6; }()); })).filter([&](js::Obj<::rs::_anon::fitCore_keepItem> __p7) -> bool { js::Array<double> r = js::deref(__p7, "r")->r; std::variant<double, js::String> g = js::deref(__p7, "g")->g; return (((!r.some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); })) && !js::is_null_value(g)) && !js::is_undefined(g)) && !((js::is_number(g) && js::Number_isNaN_value(g)))); });  // lda.ts:210
-  if (keep.some([&](js::Obj<::rs::_anon::fitCore_keepItem> __p8) -> bool { js::Array<double> r = js::deref(__p8, "r")->r; return r.some([&](double v) -> bool { return !js::Number::isFinite(v); }); })) {
-    throw js::RangeError(js::String("x must contain finite values"));  // lda.ts:211
-  }  // lda.ts:211
-  js::Array<std::variant<double, js::String>> labels = ::rs::htest::groups::factorLabels(js::arg_copy(js::cast<js::Array<std::variant<double, js::String>>>(keep.map([&](js::Obj<::rs::_anon::fitCore_keepItem> v) -> std::variant<double, js::String> { return js::deref(v, "g")->g; }))));  // lda.ts:212
-  js::Set<js::String> observed = js::Set<js::String>(js::cast<js::Array<js::String>>(labels.map([](const auto& __v) { return js::to_string(__v); })));  // lda.ts:213
-  js::Opt<js::Array<js::String>> declared = (js::is_undefined(declaredLevels) ? js::cast<js::Opt<js::Array<js::String>>>(js::undefined) : js::cast<js::Opt<js::Array<js::String>>>(js::Array_from<js::String>(js::Set<js::String>(js::cast<js::Array<js::String>>(js::cast<js::Array<std::variant<double, js::String>>>(declaredLevels).map([](const auto& __v) { return js::to_string(__v); }))))));  // lda.ts:214
-  js::Array<js::String> levels = (js::is_undefined(declared) ? js::cast<js::Array<js::String>>(js::Array_from<std::variant<double, js::String>>(js::Set<std::variant<double, js::String>>(labels)).sort(js::cast<js::Opt<std::function<double(std::variant<double, js::String>, std::variant<double, js::String>)>>>(std::function<double(std::variant<double, js::String>, std::variant<double, js::String>)>(::rs::htest::groups::compareLabels))).map([](const auto& __v) { return js::to_string(__v); })) : js::cast<js::Array<js::String>>(declared).filter([&](js::String level) -> bool { return observed.has(level); }));  // lda.ts:217
-  js::Array<js::String> emptyLevels = js::nullish<js::Array<js::String>>([&]() -> js::Opt<js::Array<js::String>> { auto __o9 = declared; if (js::is_nullish(__o9)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(__o9).filter([&](js::String level) -> bool { return !observed.has(level); })); }(), [&]() { return js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}); });  // lda.ts:220
-  if ((js::length(levels) < 2.0)) {
-    throw js::RangeError(js::String("grouping factor must have at least 2 levels"));  // lda.ts:221
-  }  // lda.ts:221
-  js::Array<js::Array<double>> x = js::cast<js::Array<js::Array<double>>>(keep.map([&](js::Obj<::rs::_anon::fitCore_keepItem> v) -> js::Array<double> { return js::deref(v, "r")->r; }));  // lda.ts:222
-  js::Array<js::String> groups = js::cast<js::Array<js::String>>(labels.map([](const auto& __v) { return js::to_string(__v); }));  // lda.ts:223
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o10 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o10)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o10))); }(), [&]() { return 0.0; });  // lda.ts:224
-  double n = js::length(x);  // lda.ts:224
-  double g = js::length(levels);  // lda.ts:224
-  if (((p == 0.0) || x.some([&](js::Array<double> r) -> bool { return (js::length(r) != p); }))) {
-    throw js::RangeError(js::String("x must be a non-empty matrix with equal row lengths"));  // lda.ts:225
-  }  // lda.ts:225
-  js::Array<double> scale = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double {
-  double m = 0.0;  // lda.ts:226
-  for (const js::Array<double>& r : js::elements_ref(x)) {
-    (m = js::Math::max(m, js::Math::abs(js::get(r, js::ii(j)))));  // lda.ts:226
+    throw js::RangeError(js::String("x and grouping factor must have the same length"));  // lda.ts:224
+  }  // lda.ts:224
+  js::Array<js::Obj<::rs::_anon::fitCore_keepItem>> keep = js::cast<js::Array<js::Obj<::rs::_anon::fitCore_keepItem>>>(x0.map([&](js::Array<double> r, double i) -> js::Obj<::rs::_anon::fitCore_keepItem> { return ([&]() { auto __o7 = js::make<::rs::_anon::fitCore_keepItem>(); __o7->r = r; __o7->g = js::get(g0, js::ii(i)); return __o7; }()); })).filter([&](js::Obj<::rs::_anon::fitCore_keepItem> __p8) -> bool { js::Array<double> r = js::deref(__p8, "r")->r; std::variant<double, js::String> g = js::deref(__p8, "g")->g; return (((!r.some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); })) && !js::is_null_value(g)) && !js::is_undefined(g)) && !((js::is_number(g) && js::Number_isNaN_value(g)))); });  // lda.ts:225
+  if (keep.some([&](js::Obj<::rs::_anon::fitCore_keepItem> __p9) -> bool { js::Array<double> r = js::deref(__p9, "r")->r; return r.some([&](double v) -> bool { return !js::Number::isFinite(v); }); })) {
+    throw js::RangeError(js::String("x must contain finite values"));  // lda.ts:226
   }  // lda.ts:226
-  return js::logical_or<double>(m, [&]() { return 1.0; });  // lda.ts:226
-});  // lda.ts:226
-  js::Array<double> origin = js::Array<double>::of_length(p).fill(0.0);  // lda.ts:227
-  js::Array<double> spread = js::Array<double>::of_length(p).fill(1.0);  // lda.ts:228
+  js::Array<std::variant<double, js::String>> labels = ::rs::htest::groups::factorLabels(js::arg_copy(js::cast<js::Array<std::variant<double, js::String>>>(keep.map([&](js::Obj<::rs::_anon::fitCore_keepItem> v) -> std::variant<double, js::String> { return js::deref(v, "g")->g; }))));  // lda.ts:227
+  js::Set<js::String> observed = js::Set<js::String>(js::cast<js::Array<js::String>>(labels.map([](const auto& __v) { return js::to_string(__v); })));  // lda.ts:228
+  js::Opt<js::Array<js::String>> declared = (js::is_undefined(declaredLevels) ? js::cast<js::Opt<js::Array<js::String>>>(js::undefined) : js::cast<js::Opt<js::Array<js::String>>>(js::Array_from<js::String>(js::Set<js::String>(js::cast<js::Array<js::String>>(js::cast<js::Array<std::variant<double, js::String>>>(declaredLevels).map([](const auto& __v) { return js::to_string(__v); }))))));  // lda.ts:229
+  js::Array<js::String> levels = (js::is_undefined(declared) ? js::cast<js::Array<js::String>>(js::Array_from<std::variant<double, js::String>>(js::Set<std::variant<double, js::String>>(labels)).sort(js::cast<js::Opt<std::function<double(std::variant<double, js::String>, std::variant<double, js::String>)>>>(std::function<double(std::variant<double, js::String>, std::variant<double, js::String>)>(::rs::htest::groups::compareLabels))).map([](const auto& __v) { return js::to_string(__v); })) : js::cast<js::Array<js::String>>(declared).filter([&](js::String level) -> bool { return observed.has(level); }));  // lda.ts:232
+  js::Array<js::String> emptyLevels = js::nullish<js::Array<js::String>>([&]() -> js::Opt<js::Array<js::String>> { auto __o10 = declared; if (js::is_nullish(__o10)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(__o10).filter([&](js::String level) -> bool { return !observed.has(level); })); }(), [&]() { return js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}); });  // lda.ts:235
+  if ((js::length(levels) < 2.0)) {
+    throw js::RangeError(js::String("grouping factor must have at least 2 levels"));  // lda.ts:236
+  }  // lda.ts:236
+  js::Array<js::Array<double>> x = js::cast<js::Array<js::Array<double>>>(keep.map([&](js::Obj<::rs::_anon::fitCore_keepItem> v) -> js::Array<double> { return js::deref(v, "r")->r; }));  // lda.ts:237
+  js::Array<js::String> groups = js::cast<js::Array<js::String>>(labels.map([](const auto& __v) { return js::to_string(__v); }));  // lda.ts:238
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o11 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o11)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o11))); }(), [&]() { return 0.0; });  // lda.ts:239
+  double n = js::length(x);  // lda.ts:239
+  double g = js::length(levels);  // lda.ts:239
+  if (((p == 0.0) || x.some([&](js::Array<double> r) -> bool { return (js::length(r) != p); }))) {
+    throw js::RangeError(js::String("x must be a non-empty matrix with equal row lengths"));  // lda.ts:240
+  }  // lda.ts:240
+  js::Array<double> scale = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double {
+  double m = 0.0;  // lda.ts:241
+  for (const js::Array<double>& r : js::elements_ref(x)) {
+    (m = js::Math::max(m, js::Math::abs(js::get(r, js::ii(j)))));  // lda.ts:241
+  }  // lda.ts:241
+  return js::logical_or<double>(m, [&]() { return 1.0; });  // lda.ts:241
+});  // lda.ts:241
+  js::Array<double> origin = js::Array<double>::of_length(p).fill(0.0);  // lda.ts:242
+  js::Array<double> spread = js::Array<double>::of_length(p).fill(1.0);  // lda.ts:243
   for (double j = 0.0; (j < p); j++) {
-    double first = js::get(js::get_row(x, js::ii(0.0)), js::ii(j));  // lda.ts:230
-    double range = 0.0;  // lda.ts:231
+    double first = js::get(js::get_row(x, js::ii(0.0)), js::ii(j));  // lda.ts:245
+    double range = 0.0;  // lda.ts:246
     for (const js::Array<double>& row : js::elements_ref(x)) {
-      (range = js::Math::max(range, js::Math::abs((js::get(row, js::ii(j)) - first))));  // lda.ts:232
-    }  // lda.ts:232
+      (range = js::Math::max(range, js::Math::abs((js::get(row, js::ii(j)) - first))));  // lda.ts:247
+    }  // lda.ts:247
     if ((((range > 0.0) && js::Number::isFinite(range)) && (range < (0.0001 * js::get(scale, js::ii(j)))))) {
-      (js::ref(origin, js::ii(j)) = first);  // lda.ts:236
-      (js::ref(spread, js::ii(j)) = range);  // lda.ts:237
-      (js::ref(scale, js::ii(j)) = 1.0);  // lda.ts:238
-    }  // lda.ts:235
-  }  // lda.ts:229
-  js::Array<js::Array<double>> xs = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return ((((v / js::get(scale, js::ii(j))) - js::get(origin, js::ii(j)))) / js::get(spread, js::ii(j))); })); }));  // lda.ts:241
-  js::Array<js::Array<js::Array<double>>> by = js::cast<js::Array<js::Array<js::Array<double>>>>(levels.map([&](js::String l) -> js::Array<js::Array<double>> { return xs.filter([&](js::Array<double> _u, double i) -> bool { return js::seq(js::get_opt(groups, js::ii(i)), l); }); }));  // lda.ts:242
-  js::Array<double> counts = js::cast<js::Array<double>>(by.map([&](js::Array<js::Array<double>> a) -> double { return js::length(a); }));  // lda.ts:243
-  js::Array<js::Array<double>> means = js::cast<js::Array<js::Array<double>>>(by.map([&](js::Array<js::Array<double>> a) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return ::rs::internal::summary::mean(js::arg_copy(js::cast<js::Array<double>>(a.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })))); }); }));  // lda.ts:244
-  js::Opt<js::Array<double>> priorInput = js::deref(options, "prior")->prior;  // lda.ts:245
+      (js::ref(origin, js::ii(j)) = first);  // lda.ts:251
+      (js::ref(spread, js::ii(j)) = range);  // lda.ts:252
+      (js::ref(scale, js::ii(j)) = 1.0);  // lda.ts:253
+    }  // lda.ts:250
+  }  // lda.ts:244
+  js::Array<js::Array<double>> xs = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return ((((v / js::get(scale, js::ii(j))) - js::get(origin, js::ii(j)))) / js::get(spread, js::ii(j))); })); }));  // lda.ts:256
+  js::Array<js::Array<js::Array<double>>> by = js::cast<js::Array<js::Array<js::Array<double>>>>(levels.map([&](js::String l) -> js::Array<js::Array<double>> { return xs.filter([&](js::Array<double> _u, double i) -> bool { return js::seq(js::get_opt(groups, js::ii(i)), l); }); }));  // lda.ts:257
+  js::Array<double> counts = js::cast<js::Array<double>>(by.map([&](js::Array<js::Array<double>> a) -> double { return js::length(a); }));  // lda.ts:258
+  js::Array<js::Array<double>> means = js::cast<js::Array<js::Array<double>>>(by.map([&](js::Array<js::Array<double>> a) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return ::rs::internal::summary::mean(js::arg_copy(js::cast<js::Array<double>>(a.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })))); }); }));  // lda.ts:259
+  js::Opt<js::Array<double>> priorInput = js::deref(options, "prior")->prior;  // lda.ts:260
   if ((((!js::is_undefined(priorInput) && !js::is_undefined(declared)) && (js::length(js::cast<js::Array<double>>(priorInput)) == js::length(js::cast<js::Array<js::String>>(declared)))) && (js::length(js::cast<js::Array<js::String>>(declared)) != js::length(levels)))) {
-    (priorInput = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<js::String>>(declared).map([&](js::String level, double i) -> double { return (observed.has(level) ? js::get_elem<double>(priorInput, i) : 0.0); })).filter([&](double v) -> bool { return (v > 0.0); })));  // lda.ts:247
-  }  // lda.ts:246
-  js::Array<double> prior = ::rs::multivariate::lda::normalisePrior(priorInput, counts);  // lda.ts:249
-  js::Array<double> center = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return js::cast<double>(prior.reduce([&](double s, double w, double i) -> double { return (s + (w * js::get(js::get_row(means, js::ii(i)), js::ii(j)))); }, 0.0)); });  // lda.ts:250
-  js::Array<js::Array<double>> within = ::rs::internal::denseHelpers::zeros(p, js::cast<js::Opt<double>>(p));  // lda.ts:251
-  js::Array<js::Array<double>> between = ::rs::internal::denseHelpers::zeros(p, js::cast<js::Opt<double>>(p));  // lda.ts:251
-  js::Array<js::Array<double>> allDeviations = js::Array<js::Array<double>>{};  // lda.ts:252
+    (priorInput = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<js::String>>(declared).map([&](js::String level, double i) -> double { return (observed.has(level) ? js::get_elem<double>(priorInput, i) : 0.0); })).filter([&](double v) -> bool { return (v > 0.0); })));  // lda.ts:262
+  }  // lda.ts:261
+  js::Array<double> prior = ::rs::multivariate::lda::normalisePrior(priorInput, counts);  // lda.ts:264
+  js::Array<double> center = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return js::cast<double>(prior.reduce([&](double s, double w, double i) -> double { return (s + (w * js::get(js::get_row(means, js::ii(i)), js::ii(j)))); }, 0.0)); });  // lda.ts:265
+  js::Array<js::Array<double>> within = ::rs::internal::denseHelpers::zeros(p, js::cast<js::Opt<double>>(p));  // lda.ts:266
+  js::Array<js::Array<double>> between = ::rs::internal::denseHelpers::zeros(p, js::cast<js::Opt<double>>(p));  // lda.ts:266
+  js::Array<js::Array<double>> allDeviations = js::Array<js::Array<double>>{};  // lda.ts:267
   for (double k = 0.0; (k < g); k++) {
-    js::Array<js::Array<double>> deviations = js::cast<js::Array<js::Array<double>>>(js::get(by, js::ii(k)).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - js::get(js::get_row(means, js::ii(k)), js::ii(j))); })); }));  // lda.ts:254
+    js::Array<js::Array<double>> deviations = js::cast<js::Array<js::Array<double>>>(js::get(by, js::ii(k)).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - js::get(js::get_row(means, js::ii(k)), js::ii(j))); })); }));  // lda.ts:269
     for (js::Array<double> d : js::arg_copy(deviations)) {
-      allDeviations.push(d);  // lda.ts:255
-    }  // lda.ts:255
-    js::Array<js::Array<double>> w = ::rs::multivariate::lda::cross(deviations);  // lda.ts:256
+      allDeviations.push(d);  // lda.ts:270
+    }  // lda.ts:270
+    js::Array<js::Array<double>> w = ::rs::multivariate::lda::cross(deviations);  // lda.ts:271
     for (double i = 0.0; (i < p); i++) {
       for (double j = 0.0; (j < p); j++) {
-        (js::ref(js::ref_row(within, js::ii(i)), js::ii(j)) += js::get(js::get_row(w, js::ii(i)), js::ii(j)));  // lda.ts:257
-      }  // lda.ts:257
-    }  // lda.ts:257
-    js::Array<double> d = js::cast<js::Array<double>>(js::get(means, js::ii(k)).map([&](double v, double j) -> double { return (v - js::get(center, js::ii(j))); }));  // lda.ts:258
+        (js::ref(js::ref_row(within, js::ii(i)), js::ii(j)) += js::get(js::get_row(w, js::ii(i)), js::ii(j)));  // lda.ts:272
+      }  // lda.ts:272
+    }  // lda.ts:272
+    js::Array<double> d = js::cast<js::Array<double>>(js::get(means, js::ii(k)).map([&](double v, double j) -> double { return (v - js::get(center, js::ii(j))); }));  // lda.ts:273
     for (double i = 0.0; (i < p); i++) {
       for (double j = 0.0; (j < p); j++) {
-        (js::ref(js::ref_row(between, js::ii(i)), js::ii(j)) += (((n * js::get(prior, js::ii(k))) * js::get(d, js::ii(i))) * js::get(d, js::ii(j))));  // lda.ts:259
-      }  // lda.ts:259
-    }  // lda.ts:259
-  }  // lda.ts:253
-  double tol = js::nullish<double>(js::deref(options, "tol")->tol, [&]() { return 0.0001; });  // lda.ts:261
-  if (!((js::Number::isFinite(tol) && (tol >= 0.0)))) {
-    throw js::RangeError(js::String("'tol' must be a non-negative finite number"));  // lda.ts:262
-  }  // lda.ts:262
-  js::Array<double> withinSd = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double {
-  double df = js::Math::max(1.0, (n - g));  // lda.ts:264
-  if ((!js::seq(js::get_opt(origin, js::ii(j)), 0.0) || !js::seq(js::get_opt(spread, js::ii(j)), 1.0))) {
-    return ((js::Math::sqrt((js::get(js::get_row(within, js::ii(j)), js::ii(j)) / df)) * js::get(spread, js::ii(j))) * js::get(scale, js::ii(j)));  // lda.ts:266
-  }  // lda.ts:265
-  if (((js::get(scale, js::ii(j)) >= 1e-100) && (js::get(scale, js::ii(j)) <= 1e+100))) {
-    return js::Math::sqrt((((js::get(js::get_row(within, js::ii(j)), js::ii(j)) * js::get(scale, js::ii(j))) * js::get(scale, js::ii(j))) / df));  // lda.ts:269
+        (js::ref(js::ref_row(between, js::ii(i)), js::ii(j)) += (((n * js::get(prior, js::ii(k))) * js::get(d, js::ii(i))) * js::get(d, js::ii(j))));  // lda.ts:274
+      }  // lda.ts:274
+    }  // lda.ts:274
   }  // lda.ts:268
-  return (js::Math::sqrt((js::get(js::get_row(within, js::ii(j)), js::ii(j)) / df)) * js::get(scale, js::ii(j)));  // lda.ts:271
-});  // lda.ts:263
-  js::Array<double> largest = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return js::cast<double>(x.reduce([&](double m, js::Array<double> r) -> double { return js::Math::max(m, js::Math::abs(js::get(r, js::ii(j)))); }, 0.0)); });  // lda.ts:274
-  js::Array<double> constant = js::cast<js::Array<double>>(withinSd.map([&](double sd, double i) -> double { return ((sd <= (js::Number::EPSILON * js::get(largest, js::ii(i)))) ? (i + 1.0) : 0.0); })).filter([&](double i) -> bool { return (i > 0.0); });  // lda.ts:275
-  js::Array<double> belowTolerance = (js::is_undefined(js::deref(options, "tol")->tol) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::cast<js::Array<double>>(withinSd.map([&](double sd, double i) -> double { return ((sd < tol) ? (i + 1.0) : 0.0); })).filter([&](double i) -> bool { return (i > 0.0); }));  // lda.ts:276
-  js::Array<double> rejected = js::Array_from<double>(js::Set<double>(js::array_lit<double>{js::spread(constant), js::spread(belowTolerance)}.a)).sort([&](double a, double b) -> double { return (a - b); });  // lda.ts:277
+  double tol = js::nullish<double>(js::deref(options, "tol")->tol, [&]() { return 0.0001; });  // lda.ts:276
+  if (!((js::Number::isFinite(tol) && (tol >= 0.0)))) {
+    throw js::RangeError(js::String("'tol' must be a non-negative finite number"));  // lda.ts:277
+  }  // lda.ts:277
+  js::Array<double> withinSd = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double {
+  double df = js::Math::max(1.0, (n - g));  // lda.ts:279
+  if ((!js::seq(js::get_opt(origin, js::ii(j)), 0.0) || !js::seq(js::get_opt(spread, js::ii(j)), 1.0))) {
+    return ((js::Math::sqrt((js::get(js::get_row(within, js::ii(j)), js::ii(j)) / df)) * js::get(spread, js::ii(j))) * js::get(scale, js::ii(j)));  // lda.ts:281
+  }  // lda.ts:280
+  if (((js::get(scale, js::ii(j)) >= 1e-100) && (js::get(scale, js::ii(j)) <= 1e+100))) {
+    return js::Math::sqrt((((js::get(js::get_row(within, js::ii(j)), js::ii(j)) * js::get(scale, js::ii(j))) * js::get(scale, js::ii(j))) / df));  // lda.ts:284
+  }  // lda.ts:283
+  return (js::Math::sqrt((js::get(js::get_row(within, js::ii(j)), js::ii(j)) / df)) * js::get(scale, js::ii(j)));  // lda.ts:286
+});  // lda.ts:278
+  js::Array<double> largest = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return js::cast<double>(x.reduce([&](double m, js::Array<double> r) -> double { return js::Math::max(m, js::Math::abs(js::get(r, js::ii(j)))); }, 0.0)); });  // lda.ts:289
+  js::Array<double> constant = js::cast<js::Array<double>>(withinSd.map([&](double sd, double i) -> double { return ((sd <= (js::Number::EPSILON * js::get(largest, js::ii(i)))) ? (i + 1.0) : 0.0); })).filter([&](double i) -> bool { return (i > 0.0); });  // lda.ts:290
+  js::Array<double> belowTolerance = (js::is_undefined(js::deref(options, "tol")->tol) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::cast<js::Array<double>>(withinSd.map([&](double sd, double i) -> double { return ((sd < tol) ? (i + 1.0) : 0.0); })).filter([&](double i) -> bool { return (i > 0.0); }));  // lda.ts:291
+  js::Array<double> rejected = js::Array_from<double>(js::Set<double>(js::array_lit<double>{js::spread(constant), js::spread(belowTolerance)}.a)).sort([&](double a, double b) -> double { return (a - b); });  // lda.ts:292
   if (js::truthy(js::length(rejected))) {
-    throw js::RangeError(js::concat(js::String("variable"), ((js::length(rejected) > 1.0) ? js::String("s") : js::String("")), js::String(" "), rejected.join(js::String(" ")), js::String(" appear"), ((js::length(rejected) == 1.0) ? js::String("s") : js::String("")), js::String(" to be constant within groups")));  // lda.ts:278
-  }  // lda.ts:278
-  js::Array<js::Array<double>> rankDeviations = js::cast<js::Array<js::Array<double>>>(allDeviations.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v / js::Math::sqrt(js::get(js::get_row(within, js::ii(j)), js::ii(j)))); })); }));  // lda.ts:279
-  double exactRank = js::deref(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(rankDeviations), js::cast<js::Opt<js::Obj<::rs::linalg::qr::QROptions>>>([&]() { auto __o11 = js::make<::rs::linalg::qr::QROptions>(); __o11->tol = js::cast<js::Opt<double>>(1e-12); return __o11; }())), "rank")->rank;  // lda.ts:280
-  double rankTol = tol;  // lda.ts:283
-  double toleranceQr = js::deref(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(rankDeviations), js::cast<js::Opt<js::Obj<::rs::linalg::qr::QROptions>>>([&]() { auto __o12 = js::make<::rs::linalg::qr::QROptions>(); __o12->tol = js::cast<js::Opt<double>>(rankTol); return __o12; }())), "rank")->rank;  // lda.ts:284
-  if ((toleranceQr < exactRank)) {
-    js::Obj<::rs::linalg::qr::QR> q = ::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(rankDeviations), js::cast<js::Opt<js::Obj<::rs::linalg::qr::QROptions>>>([&]() { auto __o13 = js::make<::rs::linalg::qr::QROptions>(); __o13->tol = js::cast<js::Opt<double>>(rankTol); return __o13; }()));  // lda.ts:286
-    js::Array<double> dropped = js::cast<js::Array<double>>(js::deref(q, "pivot")->pivot.slice(js::deref(q, "rank")->rank).map([&](double i) -> double { return (i + 1.0); })).sort([&](double a, double b) -> double { return (a - b); });  // lda.ts:287
-    throw js::RangeError(js::concat(js::String("variables "), dropped.join(js::String(" ")), js::String(" appear to be constant within groups")));  // lda.ts:288
-  }  // lda.ts:285
-  js::Obj<::rs::_anon::inverseFromEigen_Result> metric = ::rs::multivariate::lda::inverseFromEigen(within, ::rs::multivariate::lda::correlationRank(within, tol));  // lda.ts:292
-  if ((js::deref(metric, "rank")->rank == 0.0)) {
-    throw js::RangeError(js::String("variables are constant within groups"));  // lda.ts:293
+    throw js::RangeError(js::concat(js::String("variable"), ((js::length(rejected) > 1.0) ? js::String("s") : js::String("")), js::String(" "), rejected.join(js::String(" ")), js::String(" appear"), ((js::length(rejected) == 1.0) ? js::String("s") : js::String("")), js::String(" to be constant within groups")));  // lda.ts:293
   }  // lda.ts:293
-  js::Array<js::String> warnings = js::cast<js::Array<js::String>>(emptyLevels.map([&](js::String level) -> js::String { return js::concat(js::String("group "), level, js::String(" is empty")); }));  // lda.ts:294
+  js::Array<js::Array<double>> rankDeviations = js::cast<js::Array<js::Array<double>>>(allDeviations.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v / js::Math::sqrt(js::get(js::get_row(within, js::ii(j)), js::ii(j)))); })); }));  // lda.ts:294
+  double exactRank = js::deref(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(rankDeviations), js::cast<js::Opt<js::Obj<::rs::linalg::qr::QROptions>>>([&]() { auto __o12 = js::make<::rs::linalg::qr::QROptions>(); __o12->tol = js::cast<js::Opt<double>>(1e-12); return __o12; }())), "rank")->rank;  // lda.ts:295
+  js::Obj<::rs::_anon::withinInverse_Result> metric = ::rs::multivariate::lda::withinInverse(within, ::rs::multivariate::lda::correlationRank(within, tol));  // lda.ts:300
+  if ((js::deref(metric, "rank")->rank == 0.0)) {
+    throw js::RangeError(js::String("variables are constant within groups"));  // lda.ts:301
+  }  // lda.ts:301
+  js::Array<js::String> warnings = js::cast<js::Array<js::String>>(emptyLevels.map([&](js::String level) -> js::String { return js::concat(js::String("group "), level, js::String(" is empty")); }));  // lda.ts:302
   if (((exactRank < p) || (js::deref(metric, "rank")->rank < p))) {
-    warnings.push(js::String("variables are collinear"));  // lda.ts:295
-  }  // lda.ts:295
-  js::Array<js::Array<double>> whitened = [&]() -> js::Array<js::Array<double>> { auto __arg14 = js::arg_copy(::rs::internal::denseHelpers::mul(js::arg_copy(js::deref(metric, "inverseSqrt")->inverseSqrt), between)); auto __arg15 = js::arg_copy(js::deref(metric, "inverseSqrt")->inverseSqrt); return ::rs::internal::denseHelpers::mul(__arg14, __arg15); }();  // lda.ts:296
-  js::Obj<::rs::linalg::eigen::EigenResult> be = ::rs::linalg::eigen::eigen(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(whitened), js::cast<js::Opt<js::Obj<::rs::linalg::eigen::EigenOptions>>>([&]() { auto __o16 = js::make<::rs::linalg::eigen::EigenOptions>(); __o16->symmetric = js::cast<js::Opt<bool>>(true); return __o16; }()));  // lda.ts:297
-  double max_ = js::Math::max(0.0, ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(be, "values")->values))));  // lda.ts:298
-  js::Array<double> keepRoots = js::cast<js::Array<double>>(js::deref(be, "values")->values.map([&](double v, double i) -> double { return ((v > ((max_ * tol) * tol)) ? i : (-1.0)); })).filter([&](double i) -> bool { return (i >= 0.0); }).slice(0.0, js::cast<js::Opt<double>>((g - 1.0)));  // lda.ts:300
+    warnings.push(js::String("variables are collinear"));  // lda.ts:303
+  }  // lda.ts:303
+  js::Array<js::Array<double>> half = js::deref(metric, "inverseSqrt")->inverseSqrt;  // lda.ts:304
+  js::Array<js::Array<double>> whitened = ::rs::internal::denseHelpers::mul(js::arg_copy(::rs::internal::denseHelpers::mul(js::arg_copy(js::cast<js::Array<js::Array<double>>>(half.map([&](js::Array<double> _u, double j) -> js::Array<double> { return js::cast<js::Array<double>>(half.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })); }))), between)), half);  // lda.ts:305
+  js::Obj<::rs::linalg::eigen::EigenResult> be = ::rs::linalg::eigen::eigen(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(whitened), js::cast<js::Opt<js::Obj<::rs::linalg::eigen::EigenOptions>>>([&]() { auto __o13 = js::make<::rs::linalg::eigen::EigenOptions>(); __o13->symmetric = js::cast<js::Opt<bool>>(true); return __o13; }()));  // lda.ts:306
+  double max_ = js::Math::max(0.0, ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(be, "values")->values))));  // lda.ts:307
+  js::Array<double> keepRoots = js::cast<js::Array<double>>(js::deref(be, "values")->values.map([&](double v, double i) -> double { return ((v > ((max_ * tol) * tol)) ? i : (-1.0)); })).filter([&](double i) -> bool { return (i >= 0.0); }).slice(0.0, js::cast<js::Opt<double>>((g - 1.0)));  // lda.ts:309
   if ((js::length(keepRoots) == 0.0)) {
-    throw js::Error(js::String("group means are numerically identical"));  // lda.ts:302
-  }  // lda.ts:302
-  double scaleFactor = js::Math::sqrt(js::Math::max(0.0, (n - g)));  // lda.ts:303
-  js::Array<js::Array<double>> scalingNorm = js::cast<js::Array<js::Array<double>>>(::rs::internal::denseHelpers::mul(js::arg_copy(js::deref(metric, "inverseSqrt")->inverseSqrt), js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(js::deref(be, "vectors")->vectors).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(keepRoots.map([&](double j) -> double { return js::get(r, j); })); })))).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v * scaleFactor); })); }));  // lda.ts:304
-  js::Array<js::Array<double>> scaling = js::cast<js::Array<js::Array<double>>>(scalingNorm.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return ((v / js::get(spread, js::ii(i))) / js::get(scale, js::ii(i))); })); }));  // lda.ts:305
-  for (double j = 0.0; (j < (js::nullish<double>([&]() -> js::Opt<double> { auto __o17 = js::get_opt(scaling, js::ii(0.0)); if (js::is_nullish(__o17)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o17))); }(), [&]() { return 0.0; }))); j++) {
-    double imax = 0.0;  // lda.ts:307
+    throw js::Error(js::String("group means are numerically identical"));  // lda.ts:311
+  }  // lda.ts:311
+  double scaleFactor = js::Math::sqrt(js::Math::max(0.0, (n - g)));  // lda.ts:312
+  js::Array<js::Array<double>> scalingNorm = js::cast<js::Array<js::Array<double>>>(::rs::internal::denseHelpers::mul(half, js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(js::deref(be, "vectors")->vectors).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(keepRoots.map([&](double j) -> double { return js::get(r, j); })); })))).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v * scaleFactor); })); }));  // lda.ts:313
+  js::Array<js::Array<double>> scaling = js::cast<js::Array<js::Array<double>>>(scalingNorm.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return ((v / js::get(spread, js::ii(i))) / js::get(scale, js::ii(i))); })); }));  // lda.ts:314
+  for (double j = 0.0; (j < (js::nullish<double>([&]() -> js::Opt<double> { auto __o14 = js::get_opt(scaling, js::ii(0.0)); if (js::is_nullish(__o14)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o14))); }(), [&]() { return 0.0; }))); j++) {
+    double imax = 0.0;  // lda.ts:316
     for (double i = 1.0; (i < js::length(scaling)); i++) {
       if ((js::Math::abs(js::get(js::get_row(scaling, js::ii(i)), js::ii(j))) > js::Math::abs(js::get(js::get_row(scaling, js::ii(imax)), js::ii(j))))) {
-        (imax = i);  // lda.ts:308
-      }  // lda.ts:308
-    }  // lda.ts:308
+        (imax = i);  // lda.ts:317
+      }  // lda.ts:317
+    }  // lda.ts:317
     if ((js::get(js::get_row(scaling, js::ii(imax)), js::ii(j)) < 0.0)) {
       for (js::Array<double> row : js::arg_copy(scalingNorm)) {
-        (js::ref(row, js::ii(j)) = (-js::get(row, js::ii(j))));  // lda.ts:310
-      }  // lda.ts:310
+        (js::ref(row, js::ii(j)) = (-js::get(row, js::ii(j))));  // lda.ts:319
+      }  // lda.ts:319
       for (js::Array<double> row : js::arg_copy(scaling)) {
-        (js::ref(row, js::ii(j)) = (-js::get(row, js::ii(j))));  // lda.ts:311
-      }  // lda.ts:311
-    }  // lda.ts:309
-  }  // lda.ts:306
-  js::Array<js::Array<double>> originalMeans = js::cast<js::Array<js::Array<double>>>(means.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (((js::get(origin, js::ii(j)) + (v * js::get(spread, js::ii(j))))) * js::get(scale, js::ii(j))); })); }));  // lda.ts:314
-  js::Array<js::Array<double>> covInv = js::cast<js::Array<js::Array<double>>>(js::deref(metric, "inverse")->inverse.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v * ((n - g))); })); }));  // lda.ts:315
-  js::Array<js::String> names = ((js::length(xNames) == p) ? xNames : js::Array_from_length<js::String>(p, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("x"), (i + 1.0)); }));  // lda.ts:316
-  return [&]() { auto __o18 = js::make<::rs::multivariate::lda::LdaFit>(); __o18->prior = prior; __o18->counts = counts; __o18->means = [&]() { auto __o19 = js::make<::rs::multivariate::lda::LdaTable>(); __o19->rows = js::cast<js::Opt<js::Array<js::String>>>(levels); __o19->cols = js::cast<js::Opt<js::Array<js::String>>>(names); __o19->values = originalMeans; return __o19; }(); __o18->scaling = [&]() { auto __o20 = js::make<::rs::multivariate::lda::LdaTable>(); __o20->rows = js::cast<js::Opt<js::Array<js::String>>>(names); __o20->cols = js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(keepRoots.map([&](double _u, double i) -> js::String { return js::concat(js::String("LD"), (i + 1.0)); }))); __o20->values = scaling; return __o20; }(); __o18->svd = js::fn_of(([&]() -> js::Array<double> {
-  js::Array<double> v = js::cast<js::Array<double>>(keepRoots.map([&](double i) -> double { return js::Math::sqrt(((js::Math::max(0.0, js::get(js::deref(be, "values")->values, i)) * ((n - g))) / js::Math::max(1.0, (g - 1.0)))); }));  // lda.ts:320
-  return v;  // lda.ts:320
-}), "(() => { const v = keepRoots.map((i) => Math.sqrt(Math.max(0")(); __o18->N = n; __o18->lev = js::nullish<js::Array<js::String>>(declared, [&]() { return levels; }); __o18->warnings = warnings; __o18->_means = means; __o18->_activeLev = levels; __o18->_center = center; __o18->_scaling = scalingNorm; __o18->_covInverse = covInv; __o18->_scale = scale; __o18->_origin = origin; __o18->_spread = spread; __o18->_x = xs; __o18->_xNames = names; __o18->_tol = tol; return __o18; }();  // lda.ts:317
+        (js::ref(row, js::ii(j)) = (-js::get(row, js::ii(j))));  // lda.ts:320
+      }  // lda.ts:320
+    }  // lda.ts:318
+  }  // lda.ts:315
+  js::Array<js::Array<double>> originalMeans = js::cast<js::Array<js::Array<double>>>(means.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (((js::get(origin, js::ii(j)) + (v * js::get(spread, js::ii(j))))) * js::get(scale, js::ii(j))); })); }));  // lda.ts:323
+  js::Array<js::Array<double>> covInv = js::cast<js::Array<js::Array<double>>>(js::deref(metric, "inverse")->inverse.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v * ((n - g))); })); }));  // lda.ts:324
+  js::Array<js::String> names = ((js::length(xNames) == p) ? xNames : js::Array_from_length<js::String>(p, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("x"), (i + 1.0)); }));  // lda.ts:325
+  return [&]() { auto __o15 = js::make<::rs::multivariate::lda::LdaFit>(); __o15->prior = prior; __o15->counts = counts; __o15->means = [&]() { auto __o16 = js::make<::rs::multivariate::lda::LdaTable>(); __o16->rows = js::cast<js::Opt<js::Array<js::String>>>(levels); __o16->cols = js::cast<js::Opt<js::Array<js::String>>>(names); __o16->values = originalMeans; return __o16; }(); __o15->scaling = [&]() { auto __o17 = js::make<::rs::multivariate::lda::LdaTable>(); __o17->rows = js::cast<js::Opt<js::Array<js::String>>>(names); __o17->cols = js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(keepRoots.map([&](double _u, double i) -> js::String { return js::concat(js::String("LD"), (i + 1.0)); }))); __o17->values = scaling; return __o17; }(); __o15->svd = js::fn_of(([&]() -> js::Array<double> {
+  js::Array<double> v = js::cast<js::Array<double>>(keepRoots.map([&](double i) -> double { return js::Math::sqrt(((js::Math::max(0.0, js::get(js::deref(be, "values")->values, i)) * ((n - g))) / js::Math::max(1.0, (g - 1.0)))); }));  // lda.ts:329
+  return v;  // lda.ts:329
+}), "(() => { const v = keepRoots.map((i) => Math.sqrt(Math.max(0")(); __o15->N = n; __o15->lev = js::nullish<js::Array<js::String>>(declared, [&]() { return levels; }); __o15->warnings = warnings; __o15->_means = means; __o15->_activeLev = levels; __o15->_center = center; __o15->_scaling = scalingNorm; __o15->_covInverse = covInv; __o15->_scale = scale; __o15->_origin = origin; __o15->_spread = spread; __o15->_x = xs; __o15->_xNames = names; __o15->_tol = tol; return __o15; }();  // lda.ts:326
 }
 
-// lda.ts:361
-std::variant<js::Obj<::rs::multivariate::lda::LdaCVResult>, js::Obj<::rs::multivariate::lda::LdaFit>> lda(std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String> x, std::variant<js::Array<std::variant<double, js::String>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>> grouping, const js::Opt<js::Obj<::rs::multivariate::lda::LdaOptions>>& options__arg) {
-  js::Obj<::rs::multivariate::lda::LdaOptions> options = js::defaulted<js::Obj<::rs::multivariate::lda::LdaOptions>>(options__arg, [&]() { return [&]() { auto __o22 = js::make<::rs::multivariate::lda::LdaOptions>();  return __o22; }(); });
-  if (!js::options_known(options, ::rs::multivariate::lda::LDA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::lda::LDA_KEYS), js::arg_copy(js::String("lda"))); }  // lda.ts:363
-  js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>> ldaUsage = js::hole<js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>();  // lda.ts:365
-  js::Array<js::Value> groupingAsGiven = js::array_or_none(grouping);  // lda.ts:367
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(x));  // lda.ts:368
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::lda::LdaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("prior")})));  // lda.ts:369
-  (grouping = ::rs::internal::missing::naLabels<std::variant<js::Array<std::variant<double, js::String>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>(grouping));  // lda.ts:370
+// lda.ts:370
+std::variant<js::Obj<::rs::multivariate::lda::LdaCVResult>, js::Obj<::rs::multivariate::lda::LdaFit>> lda(std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String> x, std::variant<js::Array<js::Opt<std::variant<double, js::String>>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>> grouping, const js::Opt<js::Obj<::rs::multivariate::lda::LdaOptions>>& options__arg) {
+  js::Obj<::rs::multivariate::lda::LdaOptions> options = js::defaulted<js::Obj<::rs::multivariate::lda::LdaOptions>>(options__arg, [&]() { return [&]() { auto __o19 = js::make<::rs::multivariate::lda::LdaOptions>();  return __o19; }(); });
+  if (!js::options_known(options, ::rs::multivariate::lda::LDA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::lda::LDA_KEYS), js::arg_copy(js::String("lda"))); }  // lda.ts:372
+  js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>> ldaUsage = js::hole<js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>();  // lda.ts:374
+  js::Array<js::Value> groupingAsGiven = js::array_or_none(grouping);  // lda.ts:376
+  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(x));  // lda.ts:377
+  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::lda::LdaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("prior")})));  // lda.ts:378
+  (grouping = ::rs::internal::missing::naLabels<std::variant<js::Array<js::Opt<std::variant<double, js::String>>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>(grouping));  // lda.ts:379
   if ((!js::is_undefined(js::deref(options, "method")->method) && (js::cast<js::String>(js::deref(options, "method")->method) != js::String("moment")))) {
-    throw js::RangeError(js::String("only method = 'moment' is supported"));  // lda.ts:371
-  }  // lda.ts:371
-  js::Array<js::Array<double>> values = js::hole<js::Array<js::Array<double>>>();  // lda.ts:372
-  js::Array<std::variant<double, js::String>> groups = js::hole<js::Array<std::variant<double, js::String>>>();  // lda.ts:372
-  js::Array<js::String> names = js::hole<js::Array<js::String>>();  // lda.ts:372
-  js::Opt<js::Obj<::rs::_anon::lda_matrixRows>> matrixRows = js::hole<js::Opt<js::Obj<::rs::_anon::lda_matrixRows>>>();  // lda.ts:373
-  js::Opt<js::Array<std::variant<double, js::String>>> matrixDeclared = js::hole<js::Opt<js::Array<std::variant<double, js::String>>>>();  // lda.ts:374
+    throw js::RangeError(js::String("only method = 'moment' is supported"));  // lda.ts:380
+  }  // lda.ts:380
+  js::Array<js::Array<double>> values = js::hole<js::Array<js::Array<double>>>();  // lda.ts:381
+  js::Array<std::variant<double, js::String>> groups = js::hole<js::Array<std::variant<double, js::String>>>();  // lda.ts:381
+  js::Array<js::String> names = js::hole<js::Array<js::String>>();  // lda.ts:381
+  js::Opt<js::Obj<::rs::_anon::lda_matrixRows>> matrixRows = js::hole<js::Opt<js::Obj<::rs::_anon::lda_matrixRows>>>();  // lda.ts:382
+  js::Opt<js::Array<std::variant<double, js::String>>> matrixDeclared = js::hole<js::Opt<js::Array<std::variant<double, js::String>>>>();  // lda.ts:383
   if (js::is_string(x)) {
-    js::Obj<::rs::models::formula::ParsedFormula> parsed = ::rs::models::formula::parseFormula(js::cast<js::String>(x));  // lda.ts:376
-    ::rs::models::offsets::rejectOffsets(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>, js::String>>>(js::deref(parsed, "rhs")->rhs)), js::arg_copy(js::String("lda")));  // lda.ts:377
-    js::Opt<js::String> response = js::deref(parsed, "response")->response;  // lda.ts:378
-    js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data0 = js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(grouping);  // lda.ts:380
-    js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> gdata = ((js::is_undefined(js::deref(parsed, "responseExpr")->responseExpr) || js::is_undefined(response)) ? data0 : js::deref(::rs::models::modelMatrix::evaluateCalls(js::arg_copy(js::Map<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::Array_from<std::tuple<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(js::Array<std::tuple<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>{std::tuple<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>{js::cast<js::String>(response), js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::deref(parsed, "responseExpr")->responseExpr)}}))), data0), "data")->data);  // lda.ts:381
+    js::Obj<::rs::models::formula::ParsedFormula> parsed = ::rs::models::formula::parseFormula(js::cast<js::String>(x));  // lda.ts:385
+    ::rs::models::offsets::rejectOffsets(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>, js::String>>>(js::deref(parsed, "rhs")->rhs)), js::arg_copy(js::String("lda")));  // lda.ts:386
+    js::Opt<js::String> response = js::deref(parsed, "response")->response;  // lda.ts:387
+    js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data0 = js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(grouping);  // lda.ts:389
+    js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> gdata = ((js::is_undefined(js::deref(parsed, "responseExpr")->responseExpr) || js::is_undefined(response)) ? data0 : js::deref(::rs::models::modelMatrix::evaluateCalls(js::arg_copy(js::Map<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::Array_from<std::tuple<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(js::Array<std::tuple<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>{std::tuple<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>{js::cast<js::String>(response), js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::deref(parsed, "responseExpr")->responseExpr)}}))), data0), "data")->data);  // lda.ts:390
     if ((!js::truthy(response) || !js::has_in(gdata, js::cast<js::String>(response)))) {
-      throw js::RangeError(js::String("formula response must name a grouping column in data"));  // lda.ts:382
-    }  // lda.ts:382
-    double tilde = js::s_indexOf(js::cast<js::String>(x), js::String("~"));  // lda.ts:383
+      throw js::RangeError(js::String("formula response must name a grouping column in data"));  // lda.ts:391
+    }  // lda.ts:391
+    double tilde = js::s_indexOf(js::cast<js::String>(x), js::String("~"));  // lda.ts:392
     if ((tilde < 0.0)) {
-      throw js::SyntaxError(js::String("invalid LDA formula"));  // lda.ts:384
-    }  // lda.ts:384
-    js::Array<js::String> predictors = ::rs::models::formula::dotColumns(parsed, js::arg_copy(js::Object_keys(data0)));  // lda.ts:385
-    js::String rhsText = js::s_replace(js::s_slice(js::cast<js::String>(x), (tilde + 1.0)), js::RegExp("(^|[\\s+*:/()-])\\.(?=$|[\\s+*:/()-])", "g"), [&](js::String _match, js::String prefix) -> js::String { return js::concat(prefix, predictors.join(js::String(" + "))); });  // lda.ts:386
-    auto __d23 = js::cast<js::Obj<::rs::_anon::lm_Anon>>(::rs::models::naAction::frameUsage<js::Obj<::rs::models::modelMatrix::Design>>(js::cast<std::function<js::Obj<::rs::models::modelMatrix::Design>(js::Obj<::rs::internal::dataUsage::Usage>)>>([&]() -> js::Obj<::rs::models::modelMatrix::Design> { return [&]() -> js::Obj<::rs::models::modelMatrix::Design> { auto __arg25 = js::arg_copy(::rs::models::formula::parseFormula(js::arg_copy(js::concat(js::String("~ "), rhsText)))); auto __arg26 = gdata; auto __arg27 = js::cast<js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>>>([&]() { auto __o24 = js::make<::rs::models::modelMatrix::DesignOptions>(); __o24->extraVariables = js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::cast<js::String>(response)}); __o24->dropUnusedLevels = js::cast<js::Opt<bool>>(false); if (js::is_undefined(js::deref(options, "levels")->levels)) {  } else { __o24->levels = js::deref(options, "levels")->levels; } return __o24; }()); return ::rs::models::modelMatrix::design(__arg25, __arg26, __arg27); }(); })));  // lda.ts:388
-    js::Obj<::rs::models::modelMatrix::Design> d = js::deref(__d23, "value")->value;
-    js::Obj<::rs::internal::dataUsage::Usage> sink = js::deref(__d23, "sink")->sink;
-    (ldaUsage = js::cast<js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>(sink));  // lda.ts:391
-    double offset = (js::deref(js::deref(d, "terms")->terms, "intercept")->intercept ? 1.0 : 0.0);  // lda.ts:392
-    if (((!js::is_undefined(js::deref(options, "groupLevels")->groupLevels) && !js::is_undefined(js::deref(options, "levels")->levels)) && js::has_in(js::deref(options, "levels")->levels, js::cast<js::String>(response)))) {
-      throw js::RangeError(js::concat(js::String("lda: give levels."), response, js::String(" or groupLevels, not both")));  // lda.ts:394
+      throw js::SyntaxError(js::String("invalid LDA formula"));  // lda.ts:393
     }  // lda.ts:393
-    js::Array<std::variant<double, js::String>> responseValues = js::Array_from<std::variant<double, js::String>>(js::cast<js::Array<std::variant<double, js::String>>>(js::get_opt(gdata, js::cast<js::String>(response))));  // lda.ts:396
-    js::Array<std::variant<double, js::String>> listedGroups = [&]() -> js::Array<std::variant<double, js::String>> { auto __arg28 = js::arg_copy(js::cast<js::Array<std::variant<double, js::String>>>(js::deref(js::deref(d, "frame")->frame, "rows")->rows.map([&](double row) -> std::variant<double, js::String> { return js::get(responseValues, row); }))); auto __arg29 = js::arg_copy(js::deref(options, "groupLevels")->groupLevels); return ::rs::multivariate::lda::unlistedAsMissing(__arg28, __arg29); }();  // lda.ts:398
-    js::Array<js::Obj<::rs::_anon::lda_usedItem>> used = js::cast<js::Array<js::Obj<::rs::_anon::lda_usedItem>>>(js::deref(js::deref(d, "frame")->frame, "rows")->rows.flatMap([&](double row, double k) -> js::Array<js::Obj<::rs::_anon::lda_usedItem>> { return ((js::is_null_value(js::get_opt(listedGroups, js::ii(k))) ? js::cast<js::Array<js::Obj<::rs::_anon::lda_usedItem>>>(js::Array<js::Undefined>{}) : js::Array<js::Obj<::rs::_anon::lda_usedItem>>{[&]() { auto __o30 = js::make<::rs::_anon::lda_usedItem>(); __o30->row = row; __o30->k = k; return __o30; }()})); }));  // lda.ts:399
+    js::Array<js::String> predictors = ::rs::models::formula::dotColumns(parsed, js::arg_copy(js::Object_keys(data0)));  // lda.ts:394
+    js::String rhsText = js::s_replace(js::s_slice(js::cast<js::String>(x), (tilde + 1.0)), js::RegExp("(^|[\\s+*:/()-])\\.(?=$|[\\s+*:/()-])", "g"), [&](js::String _match, js::String prefix) -> js::String { return js::concat(prefix, predictors.join(js::String(" + "))); });  // lda.ts:395
+    auto __d20 = js::cast<js::Obj<::rs::_anon::lm_Anon>>(::rs::models::naAction::frameUsage<js::Obj<::rs::models::modelMatrix::Design>>(js::cast<std::function<js::Obj<::rs::models::modelMatrix::Design>(js::Obj<::rs::internal::dataUsage::Usage>)>>([&]() -> js::Obj<::rs::models::modelMatrix::Design> { return [&]() -> js::Obj<::rs::models::modelMatrix::Design> { auto __arg22 = js::arg_copy(::rs::models::formula::parseFormula(js::arg_copy(js::concat(js::String("~ "), rhsText)))); auto __arg23 = gdata; auto __arg24 = js::cast<js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>>>([&]() { auto __o21 = js::make<::rs::models::modelMatrix::DesignOptions>(); __o21->extraVariables = js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::cast<js::String>(response)}); __o21->dropUnusedLevels = js::cast<js::Opt<bool>>(false); if (js::is_undefined(js::deref(options, "levels")->levels)) {  } else { __o21->levels = js::deref(options, "levels")->levels; } return __o21; }()); return ::rs::models::modelMatrix::design(__arg22, __arg23, __arg24); }(); })));  // lda.ts:397
+    js::Obj<::rs::models::modelMatrix::Design> d = js::deref(__d20, "value")->value;
+    js::Obj<::rs::internal::dataUsage::Usage> sink = js::deref(__d20, "sink")->sink;
+    (ldaUsage = js::cast<js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>(sink));  // lda.ts:400
+    double offset = (js::deref(js::deref(d, "terms")->terms, "intercept")->intercept ? 1.0 : 0.0);  // lda.ts:401
+    if (((!js::is_undefined(js::deref(options, "groupLevels")->groupLevels) && !js::is_undefined(js::deref(options, "levels")->levels)) && js::has_in(js::deref(options, "levels")->levels, js::cast<js::String>(response)))) {
+      throw js::RangeError(js::concat(js::String("lda: give levels."), response, js::String(" or groupLevels, not both")));  // lda.ts:403
+    }  // lda.ts:402
+    js::Array<std::variant<double, js::String>> responseValues = js::Array_from<std::variant<double, js::String>>(js::cast<js::Array<std::variant<double, js::String>>>(js::get_opt(gdata, js::cast<js::String>(response))));  // lda.ts:405
+    js::Array<std::variant<double, js::String>> listedGroups = [&]() -> js::Array<std::variant<double, js::String>> { auto __arg25 = js::arg_copy(js::cast<js::Array<std::variant<double, js::String>>>(js::deref(js::deref(d, "frame")->frame, "rows")->rows.map([&](double row) -> std::variant<double, js::String> { return js::get(responseValues, row); }))); auto __arg26 = js::arg_copy(js::deref(options, "groupLevels")->groupLevels); return ::rs::multivariate::lda::unlistedAsMissing(__arg25, __arg26); }();  // lda.ts:407
+    js::Array<js::Obj<::rs::_anon::lda_usedItem>> used = js::cast<js::Array<js::Obj<::rs::_anon::lda_usedItem>>>(js::deref(js::deref(d, "frame")->frame, "rows")->rows.flatMap([&](double row, double k) -> js::Array<js::Obj<::rs::_anon::lda_usedItem>> { return ((js::is_null_value(js::get_opt(listedGroups, js::ii(k))) ? js::cast<js::Array<js::Obj<::rs::_anon::lda_usedItem>>>(js::Array<js::Undefined>{}) : js::Array<js::Obj<::rs::_anon::lda_usedItem>>{[&]() { auto __o27 = js::make<::rs::_anon::lda_usedItem>(); __o27->row = row; __o27->k = k; return __o27; }()})); }));  // lda.ts:408
     js::deref(js::deref(d, "frame")->frame, "rows")->rows.forEach([&](double row, double k) -> void {
   if (js::is_null_value(js::get_opt(listedGroups, js::ii(k)))) {
-    js::deref(sink, "drop")->drop(row, js::String("notInLevels"), response);  // lda.ts:400
-  }  // lda.ts:400
-});  // lda.ts:400
-    js::Array<double> usedRows = js::cast<js::Array<double>>(used.map([&](js::Obj<::rs::_anon::lda_usedItem> u) -> double { return js::deref(u, "row")->row; }));  // lda.ts:401
-    js::Array<js::Array<double>> values = js::cast<js::Array<js::Array<double>>>(used.map([&](js::Obj<::rs::_anon::lda_usedItem> u) -> js::Array<double> { return js::get(js::deref(d, "x")->x, js::deref(u, "k")->k).slice(offset); }));  // lda.ts:402
-    js::Array<std::variant<double, js::String>> groups = js::cast<js::Array<std::variant<double, js::String>>>(used.map([&](js::Obj<::rs::_anon::lda_usedItem> u) -> std::variant<double, js::String> { return js::get(listedGroups, js::deref(u, "k")->k); }));  // lda.ts:403
-    (names = js::deref(d, "colNames")->colNames.slice(offset));  // lda.ts:404
-    js::Opt<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>> responseVariable = js::get_opt(js::deref(js::deref(d, "frame")->frame, "variables")->variables, js::ii(js::length(js::deref(js::deref(d, "terms")->terms, "variables")->variables)));  // lda.ts:405
-    js::Opt<js::Array<std::variant<double, js::String>>> declared = js::nullish<js::Opt<js::Array<std::variant<double, js::String>>>>(js::deref(options, "groupLevels")->groupLevels, [&]() { return js::cast<js::Opt<js::Array<std::variant<double, js::String>>>>(((js::seq([&]() -> js::Opt<js::String> { auto __o31 = responseVariable; if (js::is_nullish(__o31)) return js::cast<js::Opt<js::String>>(js::undefined); return js::visit_as<js::Opt<js::String>>(js::cast<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>>(__o31), [&](const auto& __v32) { return __v32->kind; }); }(), js::String("factor")) ? js::cast<js::Opt<js::Array<js::String>>>(js::deref(js::cast<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(responseVariable), "levels")->levels) : js::cast<js::Opt<js::Array<js::String>>>(js::undefined)))); });  // lda.ts:406
-    [&]() { auto __arg33 = js::arg_copy(::rs::models::naAction::naActionOption(js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("lda")))); auto __arg34 = js::length(usedRows); auto __arg35 = ::rs::models::naAction::frameRows(js::cast<js::Value>(gdata)); ::rs::models::naAction::naFail(__arg33, __arg34, __arg35); }();  // lda.ts:407
-    js::Obj<::rs::multivariate::lda::LdaFit> fit = ::rs::multivariate::lda::fitCore(values, groups, options, names, declared);  // lda.ts:408
+    js::deref(sink, "drop")->drop(row, js::String("notInLevels"), response);  // lda.ts:409
+  }  // lda.ts:409
+});  // lda.ts:409
+    js::Array<double> usedRows = js::cast<js::Array<double>>(used.map([&](js::Obj<::rs::_anon::lda_usedItem> u) -> double { return js::deref(u, "row")->row; }));  // lda.ts:410
+    js::Array<js::Array<double>> values = js::cast<js::Array<js::Array<double>>>(used.map([&](js::Obj<::rs::_anon::lda_usedItem> u) -> js::Array<double> { return js::get(js::deref(d, "x")->x, js::deref(u, "k")->k).slice(offset); }));  // lda.ts:411
+    js::Array<std::variant<double, js::String>> groups = js::cast<js::Array<std::variant<double, js::String>>>(used.map([&](js::Obj<::rs::_anon::lda_usedItem> u) -> std::variant<double, js::String> { return js::get(listedGroups, js::deref(u, "k")->k); }));  // lda.ts:412
+    (names = js::deref(d, "colNames")->colNames.slice(offset));  // lda.ts:413
+    js::Opt<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>> responseVariable = js::get_opt(js::deref(js::deref(d, "frame")->frame, "variables")->variables, js::ii(js::length(js::deref(js::deref(d, "terms")->terms, "variables")->variables)));  // lda.ts:414
+    js::Opt<js::Array<std::variant<double, js::String>>> declared = js::nullish<js::Opt<js::Array<std::variant<double, js::String>>>>(js::deref(options, "groupLevels")->groupLevels, [&]() { return js::cast<js::Opt<js::Array<std::variant<double, js::String>>>>(((js::seq([&]() -> js::Opt<js::String> { auto __o28 = responseVariable; if (js::is_nullish(__o28)) return js::cast<js::Opt<js::String>>(js::undefined); return js::visit_as<js::Opt<js::String>>(js::cast<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>>(__o28), [&](const auto& __v29) { return __v29->kind; }); }(), js::String("factor")) ? js::cast<js::Opt<js::Array<js::String>>>(js::deref(js::cast<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(responseVariable), "levels")->levels) : js::cast<js::Opt<js::Array<js::String>>>(js::undefined)))); });  // lda.ts:415
+    [&]() { auto __arg30 = js::arg_copy(::rs::models::naAction::naActionOption(js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("lda")))); auto __arg31 = js::length(usedRows); auto __arg32 = ::rs::models::naAction::frameRows(js::cast<js::Value>(gdata)); ::rs::models::naAction::naFail(__arg30, __arg31, __arg32); }();  // lda.ts:416
+    js::Obj<::rs::multivariate::lda::LdaFit> fit = ::rs::multivariate::lda::fitCore(values, groups, options, names, declared);  // lda.ts:417
     for (js::String w : js::arg_copy(::rs::internal::levels::levelsKeyWarnings(js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::cast<js::Value>(data0), js::cast<js::Opt<js::Array<js::String>>>(js::array_lit<js::String>{js::spread(js::deref(js::deref(d, "terms")->terms, "variables")->variables), js::cast<js::String>(response)}.a)))) {
       if (!js::deref(fit, "warnings")->warnings.includes(w)) {
-        js::deref(fit, "warnings")->warnings.push(w);  // lda.ts:410
-      }  // lda.ts:410
-    }  // lda.ts:410
+        js::deref(fit, "warnings")->warnings.push(w);  // lda.ts:419
+      }  // lda.ts:419
+    }  // lda.ts:419
     if (!js::truthy(js::deref(options, "CV")->CV)) {
-      return js::cast<std::variant<js::Obj<::rs::multivariate::lda::LdaCVResult>, js::Obj<::rs::multivariate::lda::LdaFit>>>([&]() -> js::Obj<::rs::multivariate::lda::LdaFit> { auto __arg42 = [&]() -> js::Obj<::rs::multivariate::lda::LdaFit> { auto __arg36 = ::rs::internal::warnings::reported<js::Obj<::rs::multivariate::lda::LdaFit>>(js::arg_copy(js::String("lda")), fit, js::Array<js::Value>{}); auto __arg37 = js::arg_copy(::rs::models::naAction::naActionOption(js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("lda")))); auto __arg38 = usedRows; auto __arg39 = ::rs::models::naAction::frameRows(js::cast<js::Value>(gdata)); auto __arg40 = js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(sink); return ::rs::models::naAction::recordNaAction<js::Obj<::rs::multivariate::lda::LdaFit>>(__arg36, __arg37, __arg38, __arg39, __arg40); }(); auto __arg43 = js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::_anon::clogit_AnonItem2>>{[&]() { auto __o41 = js::make<::rs::_anon::clogit_AnonItem2>(); __o41->dataUsage = (js::instance_of<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage) ? js::deref(js::cast<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage), "build")->build() : js::cast<js::Obj<::rs::internal::dataUsage::DataUsage>>(ldaUsage)); return __o41; }()})); return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::multivariate::lda::LdaFit>>(__arg42, __arg43); }());  // lda.ts:411
-    }  // lda.ts:411
-    (ldaUsage = js::cast<js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>(::rs::internal::dataUsage::fitUsage(usedRows, js::nullish<double>(::rs::models::naAction::frameRows(js::cast<js::Value>(gdata)), [&]() { return js::length(usedRows); }), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(sink))));  // lda.ts:412
-    js::Array<js::Opt<js::String>> classes = js::Array<js::Opt<js::String>>{};  // lda.ts:413
-    js::Array<js::Array<double>> posterior = js::Array<js::Array<double>>{};  // lda.ts:414
-    js::Array<double> fullPrior = js::deref(fit, "prior")->prior;  // lda.ts:415
-    js::Map<js::String, double> cvCounts = js::Map<js::String, double>();  // lda.ts:418
+      return js::cast<std::variant<js::Obj<::rs::multivariate::lda::LdaCVResult>, js::Obj<::rs::multivariate::lda::LdaFit>>>([&]() -> js::Obj<::rs::multivariate::lda::LdaFit> { auto __arg39 = [&]() -> js::Obj<::rs::multivariate::lda::LdaFit> { auto __arg33 = ::rs::internal::warnings::reported<js::Obj<::rs::multivariate::lda::LdaFit>>(js::arg_copy(js::String("lda")), fit, js::Array<js::Value>{}); auto __arg34 = js::arg_copy(::rs::models::naAction::naActionOption(js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("lda")))); auto __arg35 = usedRows; auto __arg36 = ::rs::models::naAction::frameRows(js::cast<js::Value>(gdata)); auto __arg37 = js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(sink); return ::rs::models::naAction::recordNaAction<js::Obj<::rs::multivariate::lda::LdaFit>>(__arg33, __arg34, __arg35, __arg36, __arg37); }(); auto __arg40 = js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::_anon::clogit_AnonItem2>>{[&]() { auto __o38 = js::make<::rs::_anon::clogit_AnonItem2>(); __o38->dataUsage = (js::instance_of<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage) ? js::deref(js::cast<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage), "build")->build() : js::cast<js::Obj<::rs::internal::dataUsage::DataUsage>>(ldaUsage)); return __o38; }()})); return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::multivariate::lda::LdaFit>>(__arg39, __arg40); }());  // lda.ts:420
+    }  // lda.ts:420
+    (ldaUsage = js::cast<js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>(::rs::internal::dataUsage::fitUsage(usedRows, js::nullish<double>(::rs::models::naAction::frameRows(js::cast<js::Value>(gdata)), [&]() { return js::length(usedRows); }), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(sink))));  // lda.ts:421
+    js::Array<js::Opt<js::String>> classes = js::Array<js::Opt<js::String>>{};  // lda.ts:422
+    js::Array<js::Array<double>> posterior = js::Array<js::Array<double>>{};  // lda.ts:423
+    js::Array<double> fullPrior = js::deref(fit, "prior")->prior;  // lda.ts:424
+    js::Map<js::String, double> cvCounts = js::Map<js::String, double>();  // lda.ts:427
     for (std::variant<double, js::String> g : js::arg_copy(groups)) {
       if (((!js::is_null_value(g) && !js::is_undefined(g)) && !((js::is_number(g) && js::Number_isNaN_value(g))))) {
-        js::cast<js::Map<js::String, double>>(cvCounts.set(js::to_string(g), ((js::nullish<double>(js::cast<js::Opt<double>>(cvCounts.get(js::to_string(g))), [&]() { return 0.0; })) + 1.0)));  // lda.ts:421
-      }  // lda.ts:420
-    }  // lda.ts:419
+        js::cast<js::Map<js::String, double>>(cvCounts.set(js::to_string(g), ((js::nullish<double>(js::cast<js::Opt<double>>(cvCounts.get(js::to_string(g))), [&]() { return 0.0; })) + 1.0)));  // lda.ts:430
+      }  // lda.ts:429
+    }  // lda.ts:428
     for (double i = 0.0; (i < js::length(values)); i++) {
-      std::variant<double, js::String> gi = js::get(groups, js::ii(i));  // lda.ts:425
+      std::variant<double, js::String> gi = js::get(groups, js::ii(i));  // lda.ts:434
       if ((((!js::is_null_value(gi) && !js::is_undefined(gi)) && !((js::is_number(gi) && js::Number_isNaN_value(gi)))) && js::seq(js::cast<js::Opt<double>>(cvCounts.get(js::to_string(gi))), 1.0))) {
-        classes.push(js::cast<js::Opt<js::String>>(js::Null{}));  // lda.ts:427
-        posterior.push(js::cast<js::Array<double>>(js::deref(fit, "_activeLev")->_activeLev.map([&]() -> double { return js::NaN; })));  // lda.ts:428
+        classes.push(js::cast<js::Opt<js::String>>(js::Null{}));  // lda.ts:436
+        posterior.push(js::cast<js::Array<double>>(js::deref(fit, "_activeLev")->_activeLev.map([&]() -> double { return js::NaN; })));  // lda.ts:437
         continue;
-      }  // lda.ts:426
-      js::Array<js::Array<double>> xx = values.filter([&](js::Array<double> _u, double j) -> bool { return (j != i); });  // lda.ts:431
-      js::Array<std::variant<double, js::String>> gg = groups.filter([&](std::variant<double, js::String> _u, double j) -> bool { return (j != i); });  // lda.ts:432
-      js::Obj<::rs::multivariate::lda::LdaFit> sub = ::rs::multivariate::lda::fitCore(xx, gg, js::arg_copy([&]() { auto __o44 = js::make<::rs::multivariate::lda::LdaOptions>(); js::spread_fields(__o44, options); __o44->prior = js::cast<js::Opt<js::Array<double>>>(fullPrior); __o44->CV = js::cast<js::Opt<bool>>(false); return __o44; }()), names, declared);  // lda.ts:433
-      js::Obj<::rs::multivariate::lda::LdaPrediction> pred = ::rs::multivariate::lda::ldaPredict(sub, js::cast<js::Opt<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>>([&]() { auto __o45 = js::make<::rs::multivariate::lda::LdaPredictionOptions>(); __o45->newdata = js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(js::Array<js::Array<double>>{js::get(values, js::ii(i))}); __o45->prior = js::cast<js::Opt<js::Array<double>>>(fullPrior); return __o45; }()));  // lda.ts:434
-      classes.push(js::get(js::deref(pred, "class")->class_, js::ii(0.0)));  // lda.ts:435
-      posterior.push(js::get(js::deref(js::deref(pred, "posterior")->posterior, "values")->values, js::ii(0.0)));  // lda.ts:436
-    }  // lda.ts:424
-    return js::cast<std::variant<js::Obj<::rs::multivariate::lda::LdaCVResult>, js::Obj<::rs::multivariate::lda::LdaFit>>>([&]() -> js::Obj<::rs::_anon::lda_Anon> { auto __arg49 = ::rs::internal::warnings::reported<js::Obj<::rs::_anon::lda_Anon>>(js::arg_copy(js::String("lda")), [&]() { auto __o46 = js::make<::rs::_anon::lda_Anon>(); __o46->class_ = classes; __o46->posterior = [&]() { auto __o47 = js::make<::rs::_anon::lda_Anon_posterior>(); __o47->rows = js::Null{}; __o47->cols = js::deref(fit, "_activeLev")->_activeLev; __o47->values = posterior; return __o47; }(); __o46->warnings = js::deref(fit, "warnings")->warnings.slice(); return __o46; }(), js::Array<js::Value>{}); auto __arg50 = js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::_anon::clogit_AnonItem2>>{[&]() { auto __o48 = js::make<::rs::_anon::clogit_AnonItem2>(); __o48->dataUsage = (js::instance_of<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage) ? js::deref(js::cast<js::Obj<::rs::_anon::lda_Anon2>>(ldaUsage), "build")->build() : js::cast<js::Obj<::rs::internal::dataUsage::DataUsage>>(ldaUsage)); return __o48; }()})); return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::lda_Anon>>(__arg49, __arg50); }());  // lda.ts:438
-  }  // lda.ts:375
+      }  // lda.ts:435
+      js::Array<js::Array<double>> xx = values.filter([&](js::Array<double> _u, double j) -> bool { return (j != i); });  // lda.ts:440
+      js::Array<std::variant<double, js::String>> gg = groups.filter([&](std::variant<double, js::String> _u, double j) -> bool { return (j != i); });  // lda.ts:441
+      js::Obj<::rs::multivariate::lda::LdaFit> sub = ::rs::multivariate::lda::fitCore(xx, gg, js::arg_copy([&]() { auto __o41 = js::make<::rs::multivariate::lda::LdaOptions>(); js::spread_fields(__o41, options); __o41->prior = js::cast<js::Opt<js::Array<double>>>(fullPrior); __o41->CV = js::cast<js::Opt<bool>>(false); return __o41; }()), names, declared);  // lda.ts:442
+      js::Obj<::rs::multivariate::lda::LdaPrediction> pred = ::rs::multivariate::lda::ldaPredict(sub, js::cast<js::Opt<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>>([&]() { auto __o42 = js::make<::rs::multivariate::lda::LdaPredictionOptions>(); __o42->newdata = js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>>(js::Array<js::Array<double>>{js::get(values, js::ii(i))}); __o42->prior = js::cast<js::Opt<js::Array<double>>>(fullPrior); return __o42; }()));  // lda.ts:443
+      classes.push(js::get(js::deref(pred, "class")->class_, js::ii(0.0)));  // lda.ts:444
+      posterior.push(js::get(js::deref(js::deref(pred, "posterior")->posterior, "values")->values, js::ii(0.0)));  // lda.ts:445
+    }  // lda.ts:433
+    return js::cast<std::variant<js::Obj<::rs::multivariate::lda::LdaCVResult>, js::Obj<::rs::multivariate::lda::LdaFit>>>([&]() -> js::Obj<::rs::_anon::lda_Anon> { auto __arg46 = ::rs::internal::warnings::reported<js::Obj<::rs::_anon::lda_Anon>>(js::arg_copy(js::String("lda")), [&]() { auto __o43 = js::make<::rs::_anon::lda_Anon>(); __o43->class_ = classes; __o43->posterior = [&]() { auto __o44 = js::make<::rs::_anon::lda_Anon_posterior>(); __o44->rows = js::Null{}; __o44->cols = js::deref(fit, "_activeLev")->_activeLev; __o44->values = posterior; return __o44; }(); __o43->warnings = js::deref(fit, "warnings")->warnings.slice(); return __o43; }(), js::Array<js::Value>{}); auto __arg47 = js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::_anon::clogit_AnonItem2>>{[&]() { auto __o45 = js::make<::rs::_anon::clogit_AnonItem2>(); __o45->dataUsage = (js::instance_of<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage) ? js::deref(js::cast<js::Obj<::rs::_anon::lda_Anon2>>(ldaUsage), "build")->build() : js::cast<js::Obj<::rs::internal::dataUsage::DataUsage>>(ldaUsage)); return __o45; }()})); return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::lda_Anon>>(__arg46, __arg47); }());  // lda.ts:447
+  }  // lda.ts:384
   else {
-    (values = ::rs::multivariate::lda::matrixInput(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x)));  // lda.ts:440
-    ::rs::internal::levels::checkLevelsKeys(js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::Array<js::String>{js::String("grouping")}), js::arg_copy(js::String("lda")));  // lda.ts:444
-    if ((!js::is_undefined([&]() -> js::Opt<js::Array<std::variant<bool, double, js::String>>> { auto __o51 = js::deref(options, "levels")->levels; if (js::is_nullish(__o51)) return js::cast<js::Opt<js::Array<std::variant<bool, double, js::String>>>>(js::undefined); return js::get_opt(js::cast<js::Dict<js::Array<std::variant<bool, double, js::String>>>>(__o51), js::String("grouping")); }()) && !js::is_undefined(js::deref(options, "groupLevels")->groupLevels))) {
-      throw js::RangeError(js::String("lda: give levels.grouping or groupLevels, not both"));  // lda.ts:445
-    }  // lda.ts:445
-    js::Array<std::variant<double, js::String>> labelled = js::cast<js::Array<std::variant<double, js::String>>>(((js::seq(grouping, groupingAsGiven) ? js::cast<std::variant<js::Array<js::Opt<std::variant<double, js::String>>>, js::Array<std::variant<double, js::String>>>>(grouping) : js::cast<std::variant<js::Array<js::Opt<std::variant<double, js::String>>>, js::Array<std::variant<double, js::String>>>>(js::Array_from<js::Opt<std::variant<double, js::String>>>(js::cast<js::Array<std::variant<double, js::String>>>(grouping), [&](std::variant<double, js::String> v, double i) -> js::Opt<std::variant<double, js::String>> { return ((js::seq(js::get(groupingAsGiven, js::ii(i)), js::String("")) ? js::cast<js::Opt<std::variant<double, js::String>>>(js::Null{}) : js::cast<js::Opt<std::variant<double, js::String>>>(v))); })))));  // lda.ts:447
-    js::Opt<js::Obj<::rs::_anon::orderedLevels_Result>> og = ::rs::internal::levels::orderedLevels(js::cast<js::Array<js::Value>>(labelled), js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy([&]() { auto __o52 = js::make<::rs::_anon::binaryLevels_call>(); __o52->fn = js::String("lda"); __o52->name = js::String("grouping"); return __o52; }()));  // lda.ts:448
-    (matrixDeclared = js::nullish<js::Opt<js::Array<std::variant<double, js::String>>>>([&]() -> js::Opt<js::Array<js::String>> { auto __o53 = og; if (js::is_nullish(__o53)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::cast<js::Opt<js::Array<js::String>>>(js::deref(js::cast<js::Obj<::rs::_anon::orderedLevels_Result>>(__o53), "order")->order); }(), [&]() { return js::deref(options, "groupLevels")->groupLevels; }));  // lda.ts:449
-    (groups = (!js::is_undefined(og) ? js::cast<js::Array<std::variant<double, js::String>>>(js::deref(js::opt_ref(og), "labels")->labels.map([&](std::variant<double, js::String> l) -> std::variant<double, js::String> { return ((js::is_number(l) ? (js::cast<std::variant<double, js::String>>(js::Null{})) : l)); })) : [&]() -> js::Array<std::variant<double, js::String>> { auto __arg54 = js::arg_copy(js::Array_from<std::variant<double, js::String>>(labelled)); auto __arg55 = js::arg_copy(js::deref(options, "groupLevels")->groupLevels); return ::rs::multivariate::lda::unlistedAsMissing(__arg54, __arg55); }()));  // lda.ts:450
-    (names = (js::truthy(js::deref(options, "xNames")->xNames) ? js::Array_from<js::String>(js::cast<js::Array<js::String>>(js::deref(options, "xNames")->xNames)) : js::Array_from_length<js::String>(js::nullish<double>([&]() -> js::Opt<double> { auto __o56 = js::get_opt(values, js::ii(0.0)); if (js::is_nullish(__o56)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o56))); }(), [&]() { return 0.0; }), [&](js::Value _u, double i) -> js::String { return js::concat(js::String("x"), (i + 1.0)); })));  // lda.ts:452
+    (values = ::rs::multivariate::lda::matrixInput(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x)));  // lda.ts:449
+    ::rs::internal::levels::checkLevelsKeys(js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::Array<js::String>{js::String("grouping")}), js::arg_copy(js::String("lda")));  // lda.ts:453
+    if ((!js::is_undefined([&]() -> js::Opt<js::Array<std::variant<bool, double, js::String>>> { auto __o48 = js::deref(options, "levels")->levels; if (js::is_nullish(__o48)) return js::cast<js::Opt<js::Array<std::variant<bool, double, js::String>>>>(js::undefined); return js::get_opt(js::cast<js::Dict<js::Array<std::variant<bool, double, js::String>>>>(__o48), js::String("grouping")); }()) && !js::is_undefined(js::deref(options, "groupLevels")->groupLevels))) {
+      throw js::RangeError(js::String("lda: give levels.grouping or groupLevels, not both"));  // lda.ts:454
+    }  // lda.ts:454
+    js::Array<std::variant<double, js::String>> labelled = js::cast<js::Array<std::variant<double, js::String>>>(((js::seq(grouping, groupingAsGiven) ? js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(grouping) : js::Array_from<js::Opt<std::variant<double, js::String>>>(js::cast<js::Array<std::variant<double, js::String>>>(grouping), [&](std::variant<double, js::String> v, double i) -> js::Opt<std::variant<double, js::String>> { return ((js::seq(js::get(groupingAsGiven, js::ii(i)), js::String("")) ? js::cast<js::Opt<std::variant<double, js::String>>>(js::Null{}) : js::cast<js::Opt<std::variant<double, js::String>>>(v))); }))));  // lda.ts:456
+    js::Opt<js::Obj<::rs::_anon::orderedLevels_Result>> og = ::rs::internal::levels::orderedLevels(js::cast<js::Array<js::Value>>(labelled), js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy([&]() { auto __o49 = js::make<::rs::_anon::binaryLevels_call>(); __o49->fn = js::String("lda"); __o49->name = js::String("grouping"); return __o49; }()));  // lda.ts:457
+    (matrixDeclared = js::nullish<js::Opt<js::Array<std::variant<double, js::String>>>>([&]() -> js::Opt<js::Array<js::String>> { auto __o50 = og; if (js::is_nullish(__o50)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::cast<js::Opt<js::Array<js::String>>>(js::deref(js::cast<js::Obj<::rs::_anon::orderedLevels_Result>>(__o50), "order")->order); }(), [&]() { return js::deref(options, "groupLevels")->groupLevels; }));  // lda.ts:458
+    (groups = (!js::is_undefined(og) ? js::cast<js::Array<std::variant<double, js::String>>>(js::deref(js::opt_ref(og), "labels")->labels.map([&](std::variant<double, js::String> l) -> std::variant<double, js::String> { return ((js::is_number(l) ? (js::cast<std::variant<double, js::String>>(js::Null{})) : l)); })) : [&]() -> js::Array<std::variant<double, js::String>> { auto __arg51 = js::arg_copy(js::Array_from<std::variant<double, js::String>>(labelled)); auto __arg52 = js::arg_copy(js::deref(options, "groupLevels")->groupLevels); return ::rs::multivariate::lda::unlistedAsMissing(__arg51, __arg52); }()));  // lda.ts:459
+    (names = (js::truthy(js::deref(options, "xNames")->xNames) ? js::Array_from<js::String>(js::cast<js::Array<js::String>>(js::deref(options, "xNames")->xNames)) : js::Array_from_length<js::String>(js::nullish<double>([&]() -> js::Opt<double> { auto __o53 = js::get_opt(values, js::ii(0.0)); if (js::is_nullish(__o53)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o53))); }(), [&]() { return 0.0; }), [&](js::Value _u, double i) -> js::String { return js::concat(js::String("x"), (i + 1.0)); })));  // lda.ts:461
     if (!js::is_undefined(js::deref(options, "naAction")->naAction)) {
-      js::String na = ::rs::models::naAction::naActionOption(js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("lda")));  // lda.ts:457
-      auto missing = [&](std::variant<double, js::String> v) -> bool { return ((js::is_null_value(v) || js::is_undefined(v)) || ((js::is_number(v) && js::Number_isNaN_value(v)))); };  // lda.ts:458
+      js::String na = ::rs::models::naAction::naActionOption(js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("lda")));  // lda.ts:466
+      auto missing = [&](std::variant<double, js::String> v) -> bool { return ((js::is_null_value(v) || js::is_undefined(v)) || ((js::is_number(v) && js::Number_isNaN_value(v)))); };  // lda.ts:467
       if ((js::length(groups) == js::length(values))) {
-        js::Array<double> rows = js::cast<js::Array<double>>(values.flatMap([&](js::Array<double> row, double i) -> js::Array<double> { return (((row.some([&](double v) -> bool { return js::Number::isNaN(v); }) || js::fn_of(missing, "missing")(js::get(groups, js::ii(i)))) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{i})); }));  // lda.ts:460
-        ::rs::models::naAction::naFail(na, js::length(rows), js::cast<js::Opt<double>>(js::length(values)));  // lda.ts:461
-        (matrixRows = js::cast<js::Opt<js::Obj<::rs::_anon::lda_matrixRows>>>([&]() { auto __o57 = js::make<::rs::_anon::lda_matrixRows>(); __o57->na = na; __o57->rows = rows; __o57->nInput = js::length(values); return __o57; }()));  // lda.ts:462
-        (ldaUsage = js::cast<js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>(::rs::internal::dataUsage::rowUsage(js::length(values), js::arg_copy(js::cast<js::Array<js::Obj<::rs::_anon::rowUsage_variablesItem>>>(js::Array<std::variant<js::Obj<::rs::_anon::lda_AnonItem>, js::Obj<::rs::_anon::lmMatrix_AnonItem>>>{js::cast<std::variant<js::Obj<::rs::_anon::lda_AnonItem>, js::Obj<::rs::_anon::lmMatrix_AnonItem>>>([&]() { auto __o58 = js::make<::rs::_anon::rowUsage_variablesItem>(); __o58->name = js::String("x"); __o58->missing = [&](double i) -> bool { return js::get(values, i).some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); })); }; return __o58; }()), js::cast<std::variant<js::Obj<::rs::_anon::lda_AnonItem>, js::Obj<::rs::_anon::lmMatrix_AnonItem>>>([&]() { auto __o59 = js::make<::rs::_anon::rowUsage_variablesItem>(); __o59->name = js::String("grouping"); __o59->missing = [&](double i) -> bool { return js::fn_of(missing, "missing")(js::get(groups, i)); }; __o59->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o59; }())})))));  // lda.ts:463
-        (values = js::cast<js::Array<js::Array<double>>>(rows.map([&](double i) -> js::Array<double> { return js::get(values, i); })));  // lda.ts:464
-        (groups = js::cast<js::Array<std::variant<double, js::String>>>(rows.map([&](double i) -> std::variant<double, js::String> { return js::get(groups, i); })));  // lda.ts:465
-      }  // lda.ts:459
-    }  // lda.ts:456
+        js::Array<double> rows = js::cast<js::Array<double>>(values.flatMap([&](js::Array<double> row, double i) -> js::Array<double> { return (((row.some([&](double v) -> bool { return js::Number::isNaN(v); }) || js::fn_of(missing, "missing")(js::get(groups, js::ii(i)))) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{i})); }));  // lda.ts:469
+        ::rs::models::naAction::naFail(na, js::length(rows), js::cast<js::Opt<double>>(js::length(values)));  // lda.ts:470
+        (matrixRows = js::cast<js::Opt<js::Obj<::rs::_anon::lda_matrixRows>>>([&]() { auto __o54 = js::make<::rs::_anon::lda_matrixRows>(); __o54->na = na; __o54->rows = rows; __o54->nInput = js::length(values); return __o54; }()));  // lda.ts:471
+        (ldaUsage = js::cast<js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>(::rs::internal::dataUsage::rowUsage(js::length(values), js::arg_copy(js::cast<js::Array<js::Obj<::rs::_anon::rowUsage_variablesItem>>>(js::Array<std::variant<js::Obj<::rs::_anon::lda_AnonItem>, js::Obj<::rs::_anon::lmMatrix_AnonItem>>>{js::cast<std::variant<js::Obj<::rs::_anon::lda_AnonItem>, js::Obj<::rs::_anon::lmMatrix_AnonItem>>>([&]() { auto __o55 = js::make<::rs::_anon::rowUsage_variablesItem>(); __o55->name = js::String("x"); __o55->missing = [&](double i) -> bool { return js::get(values, i).some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); })); }; return __o55; }()), js::cast<std::variant<js::Obj<::rs::_anon::lda_AnonItem>, js::Obj<::rs::_anon::lmMatrix_AnonItem>>>([&]() { auto __o56 = js::make<::rs::_anon::rowUsage_variablesItem>(); __o56->name = js::String("grouping"); __o56->missing = [&](double i) -> bool { return js::fn_of(missing, "missing")(js::get(groups, i)); }; __o56->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o56; }())})))));  // lda.ts:472
+        (values = js::cast<js::Array<js::Array<double>>>(rows.map([&](double i) -> js::Array<double> { return js::get(values, i); })));  // lda.ts:473
+        (groups = js::cast<js::Array<std::variant<double, js::String>>>(rows.map([&](double i) -> std::variant<double, js::String> { return js::get(groups, i); })));  // lda.ts:474
+      }  // lda.ts:468
+    }  // lda.ts:465
     if ((js::is_undefined(js::deref(options, "naAction")->naAction) && (js::length(groups) == js::length(values)))) {
       auto missing = [&](double i) -> bool {
-  js::Opt<std::variant<double, js::String>> v = js::get_opt(groups, i);  // lda.ts:471
-  return (js::is_null_value(v) || js::is_undefined(v));  // lda.ts:471
-};  // lda.ts:471
+  js::Opt<std::variant<double, js::String>> v = js::get_opt(groups, i);  // lda.ts:480
+  return (js::is_null_value(v) || js::is_undefined(v));  // lda.ts:480
+};  // lda.ts:480
       if (groups.some([&](std::variant<double, js::String> _u, double i) -> bool { return js::fn_of(missing, "missing")(i); })) {
-        (ldaUsage = js::cast<js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>(::rs::internal::dataUsage::rowUsage(js::length(values), js::arg_copy(js::cast<js::Array<js::Obj<::rs::_anon::rowUsage_variablesItem>>>(js::Array<js::Obj<::rs::_anon::lda_AnonItem>>{js::cast<js::Obj<::rs::_anon::lda_AnonItem>>([&]() { auto __o60 = js::make<::rs::_anon::rowUsage_variablesItem>(); __o60->name = js::String("grouping"); __o60->missing = missing; __o60->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o60; }())})))));  // lda.ts:472
-      }  // lda.ts:472
-    }  // lda.ts:470
+        (ldaUsage = js::cast<js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>(::rs::internal::dataUsage::rowUsage(js::length(values), js::arg_copy(js::cast<js::Array<js::Obj<::rs::_anon::rowUsage_variablesItem>>>(js::Array<js::Obj<::rs::_anon::lda_AnonItem>>{js::cast<js::Obj<::rs::_anon::lda_AnonItem>>([&]() { auto __o57 = js::make<::rs::_anon::rowUsage_variablesItem>(); __o57->name = js::String("grouping"); __o57->missing = missing; __o57->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o57; }())})))));  // lda.ts:481
+      }  // lda.ts:481
+    }  // lda.ts:479
     if (values.some([&](js::Array<double> row) -> bool { return row.some([&](double v) -> bool { return !js::Number::isFinite(v); }); })) {
-      throw js::RangeError(js::String("infinite, NA or NaN values in 'x'"));  // lda.ts:475
-    }  // lda.ts:474
+      throw js::RangeError(js::String("infinite, NA or NaN values in 'x'"));  // lda.ts:484
+    }  // lda.ts:483
     if (groups.some([&](std::variant<double, js::String> v) -> bool { return (js::is_number(v) && js::Number_isNaN_value(v)); })) {
-      throw js::RangeError(js::String("missing value where TRUE/FALSE needed"));  // lda.ts:478
-    }  // lda.ts:477
+      throw js::RangeError(js::String("missing value where TRUE/FALSE needed"));  // lda.ts:487
+    }  // lda.ts:486
   }
-  js::Obj<::rs::multivariate::lda::LdaFit> fit = ::rs::multivariate::lda::fitCore(values, groups, options, names, matrixDeclared);  // lda.ts:481
+  js::Obj<::rs::multivariate::lda::LdaFit> fit = ::rs::multivariate::lda::fitCore(values, groups, options, names, matrixDeclared);  // lda.ts:490
   if (!js::truthy(js::deref(options, "CV")->CV)) {
-    return js::cast<std::variant<js::Obj<::rs::multivariate::lda::LdaCVResult>, js::Obj<::rs::multivariate::lda::LdaFit>>>([&]() -> js::Obj<::rs::multivariate::lda::LdaFit> { auto __arg67 = (js::is_undefined(matrixRows) ? ::rs::internal::warnings::reported<js::Obj<::rs::multivariate::lda::LdaFit>>(js::arg_copy(js::String("lda")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::multivariate::lda::LdaFit>>(fit, js::arg_copy(js::nullish<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(ldaUsage, [&]() { return js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(js::length(values)); }))), js::Array<js::Value>{}) : [&]() -> js::Obj<::rs::multivariate::lda::LdaFit> { auto __arg61 = ::rs::internal::warnings::reported<js::Obj<::rs::multivariate::lda::LdaFit>>(js::arg_copy(js::String("lda")), fit, js::Array<js::Value>{}); auto __arg62 = js::arg_copy(js::deref(js::opt_ref(matrixRows), "na")->na); auto __arg63 = js::arg_copy(js::deref(js::opt_ref(matrixRows), "rows")->rows); auto __arg64 = js::cast<js::Opt<double>>(js::deref(js::opt_ref(matrixRows), "nInput")->nInput); auto __arg65 = js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(js::cast<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage)); return ::rs::models::naAction::recordNaAction<js::Obj<::rs::multivariate::lda::LdaFit>>(__arg61, __arg62, __arg63, __arg64, __arg65); }()); auto __arg68 = js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::_anon::lda_AnonItem2>>{[&]() { auto __o66 = js::make<::rs::_anon::lda_AnonItem2>(); __o66->dataUsage = (js::instance_of<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage) ? js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::DataUsage>>>(js::deref(js::cast<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage), "build")->build()) : js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::DataUsage>>>(ldaUsage)); return __o66; }()})); return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::multivariate::lda::LdaFit>>(__arg67, __arg68); }());  // lda.ts:482
-  }  // lda.ts:482
-  (js::is_unset(ldaUsage) ? (ldaUsage = js::cast<js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>(::rs::internal::dataUsage::fullUsage(js::length(values)))) : ldaUsage);  // lda.ts:483
-  js::Array<js::Opt<js::String>> classes = js::Array<js::Opt<js::String>>{};  // lda.ts:484
-  js::Array<js::Array<double>> posterior = js::Array<js::Array<double>>{};  // lda.ts:485
-  js::Array<double> fullPrior = js::deref(fit, "prior")->prior;  // lda.ts:486
-  js::Map<js::String, double> cvCounts = js::Map<js::String, double>();  // lda.ts:489
+    return js::cast<std::variant<js::Obj<::rs::multivariate::lda::LdaCVResult>, js::Obj<::rs::multivariate::lda::LdaFit>>>([&]() -> js::Obj<::rs::multivariate::lda::LdaFit> { auto __arg64 = (js::is_undefined(matrixRows) ? ::rs::internal::warnings::reported<js::Obj<::rs::multivariate::lda::LdaFit>>(js::arg_copy(js::String("lda")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::multivariate::lda::LdaFit>>(fit, js::arg_copy(js::nullish<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(ldaUsage, [&]() { return js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(js::length(values)); }))), js::Array<js::Value>{}) : [&]() -> js::Obj<::rs::multivariate::lda::LdaFit> { auto __arg58 = ::rs::internal::warnings::reported<js::Obj<::rs::multivariate::lda::LdaFit>>(js::arg_copy(js::String("lda")), fit, js::Array<js::Value>{}); auto __arg59 = js::arg_copy(js::deref(js::opt_ref(matrixRows), "na")->na); auto __arg60 = js::arg_copy(js::deref(js::opt_ref(matrixRows), "rows")->rows); auto __arg61 = js::cast<js::Opt<double>>(js::deref(js::opt_ref(matrixRows), "nInput")->nInput); auto __arg62 = js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(js::cast<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage)); return ::rs::models::naAction::recordNaAction<js::Obj<::rs::multivariate::lda::LdaFit>>(__arg58, __arg59, __arg60, __arg61, __arg62); }()); auto __arg65 = js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::_anon::lda_AnonItem2>>{[&]() { auto __o63 = js::make<::rs::_anon::lda_AnonItem2>(); __o63->dataUsage = (js::instance_of<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage) ? js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::DataUsage>>>(js::deref(js::cast<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage), "build")->build()) : js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::DataUsage>>>(ldaUsage)); return __o63; }()})); return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::multivariate::lda::LdaFit>>(__arg64, __arg65); }());  // lda.ts:491
+  }  // lda.ts:491
+  (js::is_unset(ldaUsage) ? (ldaUsage = js::cast<js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>(::rs::internal::dataUsage::fullUsage(js::length(values)))) : ldaUsage);  // lda.ts:492
+  js::Array<js::Opt<js::String>> classes = js::Array<js::Opt<js::String>>{};  // lda.ts:493
+  js::Array<js::Array<double>> posterior = js::Array<js::Array<double>>{};  // lda.ts:494
+  js::Array<double> fullPrior = js::deref(fit, "prior")->prior;  // lda.ts:495
+  js::Map<js::String, double> cvCounts = js::Map<js::String, double>();  // lda.ts:498
   for (std::variant<double, js::String> g : js::arg_copy(groups)) {
     if (((!js::is_null_value(g) && !js::is_undefined(g)) && !((js::is_number(g) && js::Number_isNaN_value(g))))) {
-      js::cast<js::Map<js::String, double>>(cvCounts.set(js::to_string(g), ((js::nullish<double>(js::cast<js::Opt<double>>(cvCounts.get(js::to_string(g))), [&]() { return 0.0; })) + 1.0)));  // lda.ts:492
-    }  // lda.ts:491
-  }  // lda.ts:490
+      js::cast<js::Map<js::String, double>>(cvCounts.set(js::to_string(g), ((js::nullish<double>(js::cast<js::Opt<double>>(cvCounts.get(js::to_string(g))), [&]() { return 0.0; })) + 1.0)));  // lda.ts:501
+    }  // lda.ts:500
+  }  // lda.ts:499
   for (double i = 0.0; (i < js::length(values)); i++) {
-    std::variant<double, js::String> gi = js::get(groups, js::ii(i));  // lda.ts:496
+    std::variant<double, js::String> gi = js::get(groups, js::ii(i));  // lda.ts:505
     if ((((!js::is_null_value(gi) && !js::is_undefined(gi)) && !((js::is_number(gi) && js::Number_isNaN_value(gi)))) && js::seq(js::cast<js::Opt<double>>(cvCounts.get(js::to_string(gi))), 1.0))) {
-      classes.push(js::cast<js::Opt<js::String>>(js::Null{}));  // lda.ts:498
-      posterior.push(js::cast<js::Array<double>>(js::deref(fit, "_activeLev")->_activeLev.map([&]() -> double { return js::NaN; })));  // lda.ts:499
+      classes.push(js::cast<js::Opt<js::String>>(js::Null{}));  // lda.ts:507
+      posterior.push(js::cast<js::Array<double>>(js::deref(fit, "_activeLev")->_activeLev.map([&]() -> double { return js::NaN; })));  // lda.ts:508
       continue;
-    }  // lda.ts:497
-    js::Array<js::Array<double>> xx = values.filter([&](js::Array<double> _u, double j) -> bool { return (j != i); });  // lda.ts:502
-    js::Array<std::variant<double, js::String>> gg = groups.filter([&](std::variant<double, js::String> _u, double j) -> bool { return (j != i); });  // lda.ts:503
-    js::Obj<::rs::multivariate::lda::LdaFit> sub = ::rs::multivariate::lda::fitCore(xx, gg, js::arg_copy([&]() { auto __o69 = js::make<::rs::multivariate::lda::LdaOptions>(); js::spread_fields(__o69, options); __o69->prior = js::cast<js::Opt<js::Array<double>>>(fullPrior); __o69->CV = js::cast<js::Opt<bool>>(false); return __o69; }()), names, matrixDeclared);  // lda.ts:504
-    js::Obj<::rs::multivariate::lda::LdaPrediction> pred = ::rs::multivariate::lda::ldaPredict(sub, js::cast<js::Opt<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>>([&]() { auto __o70 = js::make<::rs::multivariate::lda::LdaPredictionOptions>(); __o70->newdata = js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(js::Array<js::Array<double>>{js::get(values, js::ii(i))}); __o70->prior = js::cast<js::Opt<js::Array<double>>>(fullPrior); return __o70; }()));  // lda.ts:505
-    classes.push(js::get(js::deref(pred, "class")->class_, js::ii(0.0)));  // lda.ts:506
-    posterior.push(js::get(js::deref(js::deref(pred, "posterior")->posterior, "values")->values, js::ii(0.0)));  // lda.ts:507
-  }  // lda.ts:495
-  return js::cast<std::variant<js::Obj<::rs::multivariate::lda::LdaCVResult>, js::Obj<::rs::multivariate::lda::LdaFit>>>([&]() -> js::Obj<::rs::_anon::lda_Anon> { auto __arg74 = ::rs::internal::warnings::reported<js::Obj<::rs::_anon::lda_Anon>>(js::arg_copy(js::String("lda")), [&]() { auto __o71 = js::make<::rs::_anon::lda_Anon>(); __o71->class_ = classes; __o71->posterior = [&]() { auto __o72 = js::make<::rs::_anon::lda_Anon_posterior>(); __o72->rows = js::Null{}; __o72->cols = js::deref(fit, "_activeLev")->_activeLev; __o72->values = posterior; return __o72; }(); __o71->warnings = js::deref(fit, "warnings")->warnings.slice(); return __o71; }(), js::Array<js::Value>{}); auto __arg75 = js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::_anon::clogit_AnonItem2>>{[&]() { auto __o73 = js::make<::rs::_anon::clogit_AnonItem2>(); __o73->dataUsage = (js::instance_of<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage) ? js::deref(js::cast<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage), "build")->build() : js::cast<js::Obj<::rs::internal::dataUsage::DataUsage>>(ldaUsage)); return __o73; }()})); return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::lda_Anon>>(__arg74, __arg75); }());  // lda.ts:509
+    }  // lda.ts:506
+    js::Array<js::Array<double>> xx = values.filter([&](js::Array<double> _u, double j) -> bool { return (j != i); });  // lda.ts:511
+    js::Array<std::variant<double, js::String>> gg = groups.filter([&](std::variant<double, js::String> _u, double j) -> bool { return (j != i); });  // lda.ts:512
+    js::Obj<::rs::multivariate::lda::LdaFit> sub = ::rs::multivariate::lda::fitCore(xx, gg, js::arg_copy([&]() { auto __o66 = js::make<::rs::multivariate::lda::LdaOptions>(); js::spread_fields(__o66, options); __o66->prior = js::cast<js::Opt<js::Array<double>>>(fullPrior); __o66->CV = js::cast<js::Opt<bool>>(false); return __o66; }()), names, matrixDeclared);  // lda.ts:513
+    js::Obj<::rs::multivariate::lda::LdaPrediction> pred = ::rs::multivariate::lda::ldaPredict(sub, js::cast<js::Opt<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>>([&]() { auto __o67 = js::make<::rs::multivariate::lda::LdaPredictionOptions>(); __o67->newdata = js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>>(js::Array<js::Array<double>>{js::get(values, js::ii(i))}); __o67->prior = js::cast<js::Opt<js::Array<double>>>(fullPrior); return __o67; }()));  // lda.ts:514
+    classes.push(js::get(js::deref(pred, "class")->class_, js::ii(0.0)));  // lda.ts:515
+    posterior.push(js::get(js::deref(js::deref(pred, "posterior")->posterior, "values")->values, js::ii(0.0)));  // lda.ts:516
+  }  // lda.ts:504
+  return js::cast<std::variant<js::Obj<::rs::multivariate::lda::LdaCVResult>, js::Obj<::rs::multivariate::lda::LdaFit>>>([&]() -> js::Obj<::rs::_anon::lda_Anon> { auto __arg71 = ::rs::internal::warnings::reported<js::Obj<::rs::_anon::lda_Anon>>(js::arg_copy(js::String("lda")), [&]() { auto __o68 = js::make<::rs::_anon::lda_Anon>(); __o68->class_ = classes; __o68->posterior = [&]() { auto __o69 = js::make<::rs::_anon::lda_Anon_posterior>(); __o69->rows = js::Null{}; __o69->cols = js::deref(fit, "_activeLev")->_activeLev; __o69->values = posterior; return __o69; }(); __o68->warnings = js::deref(fit, "warnings")->warnings.slice(); return __o68; }(), js::Array<js::Value>{}); auto __arg72 = js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::_anon::clogit_AnonItem2>>{[&]() { auto __o70 = js::make<::rs::_anon::clogit_AnonItem2>(); __o70->dataUsage = (js::instance_of<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage) ? js::deref(js::cast<js::Obj<::rs::internal::dataUsage::Usage>>(ldaUsage), "build")->build() : js::cast<js::Obj<::rs::internal::dataUsage::DataUsage>>(ldaUsage)); return __o70; }()})); return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::lda_Anon>>(__arg71, __arg72); }());  // lda.ts:518
 }
 
-// lda.ts:519
+// lda.ts:528
 js::Obj<::rs::multivariate::lda::LdaPrediction> ldaPredict(const js::Obj<::rs::multivariate::lda::LdaFit>& fit, const js::Opt<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>& options__arg) {
-  js::Obj<::rs::multivariate::lda::LdaPredictionOptions> options = js::defaulted<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>(options__arg, [&]() { return [&]() { auto __o77 = js::make<::rs::multivariate::lda::LdaPredictionOptions>();  return __o77; }(); });
-  if (!js::options_known(options, ::rs::multivariate::lda::LDA_PREDICT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::lda::LDA_PREDICT_KEYS), js::arg_copy(js::String("ldaPredict"))); }  // lda.ts:521
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("newdata"), js::String("prior")})));  // lda.ts:522
-  (options = ::rs::internal::missing::naCellOptions<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("newdata")})));  // lda.ts:523
+  js::Obj<::rs::multivariate::lda::LdaPredictionOptions> options = js::defaulted<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>(options__arg, [&]() { return [&]() { auto __o74 = js::make<::rs::multivariate::lda::LdaPredictionOptions>();  return __o74; }(); });
+  if (!js::options_known(options, ::rs::multivariate::lda::LDA_PREDICT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::lda::LDA_PREDICT_KEYS), js::arg_copy(js::String("ldaPredict"))); }  // lda.ts:530
+  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("newdata"), js::String("prior")})));  // lda.ts:531
+  (options = ::rs::internal::missing::naCellOptions<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("newdata")})));  // lda.ts:532
   if ((!js::is_undefined(js::deref(options, "method")->method) && (js::cast<js::String>(js::deref(options, "method")->method) != js::String("plug-in")))) {
-    throw js::RangeError(js::String("only method = 'plug-in' is supported"));  // lda.ts:524
-  }  // lda.ts:524
-  js::Value given = js::cast<js::Value>(js::deref(options, "newdata")->newdata);  // lda.ts:526
+    throw js::RangeError(js::String("only method = 'plug-in' is supported"));  // lda.ts:533
+  }  // lda.ts:533
+  js::Value given = js::cast<js::Value>(js::deref(options, "newdata")->newdata);  // lda.ts:535
   if ((((((!js::is_undefined(given) && js::is_object(given)) && !js::is_null(given)) && !js::Array_isArray(given)) && !js::is_typed_array(given)) && ((!(js::has_in(given, js::String("values"))) || (((js::deref(fit, "_xNames")->_xNames.includes(js::String("values")) && !js::Array_isArray(js::get_elem<js::Value>(js::prop(js::to_value(given), js::String("values")), 0.0))) && js::deref(fit, "_xNames")->_xNames.every([&](js::String name) -> bool { return js::has_in((given), name); }))))))) {
-    js::Dict<std::variant<js::Array<double>, js::Float64Array>> cols = js::cast<js::Dict<std::variant<js::Array<double>, js::Float64Array>>>(given);  // lda.ts:530
-    js::Array<js::String> absent = js::deref(fit, "_xNames")->_xNames.filter([&](js::String name) -> bool { return !(js::has_in(cols, name)); });  // lda.ts:531
+    js::Dict<std::variant<js::Array<double>, js::Float64Array>> cols = js::cast<js::Dict<std::variant<js::Array<double>, js::Float64Array>>>(given);  // lda.ts:539
+    js::Array<js::String> absent = js::deref(fit, "_xNames")->_xNames.filter([&](js::String name) -> bool { return !(js::has_in(cols, name)); });  // lda.ts:540
     if ((js::length(absent) > 0.0)) {
-      throw js::RangeError(js::concat(js::String("ldaPredict: newdata has no column "), js::cast<js::String>(js::JSON_stringify(js::to_value(js::get_opt(absent, js::ii(0.0)))))));  // lda.ts:532
-    }  // lda.ts:532
-    double n = js::length(js::get(cols, js::get(js::deref(fit, "_xNames")->_xNames, js::ii(0.0))));  // lda.ts:533
+      throw js::RangeError(js::concat(js::String("ldaPredict: newdata has no column "), js::cast<js::String>(js::JSON_stringify(js::to_value(js::get_opt(absent, js::ii(0.0)))))));  // lda.ts:541
+    }  // lda.ts:541
+    double n = js::length(js::get(cols, js::get(js::deref(fit, "_xNames")->_xNames, js::ii(0.0))));  // lda.ts:542
     if (js::deref(fit, "_xNames")->_xNames.some([&](js::String name) -> bool { return (js::length(js::get(cols, name)) != n); })) {
-      throw js::RangeError(js::String("ldaPredict: the columns of newdata must have equal lengths"));  // lda.ts:534
-    }  // lda.ts:534
+      throw js::RangeError(js::String("ldaPredict: the columns of newdata must have equal lengths"));  // lda.ts:543
+    }  // lda.ts:543
     (given = js::cast<js::Value>(js::Array_from_length<js::Array<double>>(n, [&](js::Value _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(fit, "_xNames")->_xNames.map([&](js::String name) -> double {
-  js::Value v = js::cast<js::Value>(js::visit_as<js::Opt<double>>(js::get(cols, name), [&](const auto& __v78) { return js::get(__v78, i); }));  // lda.ts:535
-  return ((js::is_null(v) || js::seq(v, js::String(""))) ? js::NaN : js::to_number(v));  // lda.ts:535
-})); })));  // lda.ts:535
-  }  // lda.ts:527
-  js::Opt<js::Array<js::Array<double>>> raw = (js::is_undefined(given) ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined) : js::cast<js::Opt<js::Array<js::Array<double>>>>(::rs::multivariate::lda::matrixInput(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(given))));  // lda.ts:537
-  js::Array<js::Array<double>> x = (js::is_undefined(raw) ? js::deref(fit, "_x")->_x : js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(raw).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return ((((v / js::get(js::deref(fit, "_scale")->_scale, js::ii(j))) - js::get(js::deref(fit, "_origin")->_origin, js::ii(j)))) / js::get(js::deref(fit, "_spread")->_spread, js::ii(j))); })); })));  // lda.ts:538
-  double p = js::length(js::deref(fit, "_xNames")->_xNames);  // lda.ts:540
+  js::Value v = js::cast<js::Value>(js::visit_as<js::Opt<double>>(js::get(cols, name), [&](const auto& __v75) { return js::get(__v75, i); }));  // lda.ts:544
+  return ((js::is_null(v) || js::seq(v, js::String(""))) ? js::NaN : js::to_number(v));  // lda.ts:544
+})); })));  // lda.ts:544
+  }  // lda.ts:536
+  js::Opt<js::Array<js::Array<double>>> raw = (js::is_undefined(given) ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined) : js::cast<js::Opt<js::Array<js::Array<double>>>>(::rs::multivariate::lda::matrixInput(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(given))));  // lda.ts:546
+  js::Array<js::Array<double>> x = (js::is_undefined(raw) ? js::deref(fit, "_x")->_x : js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(raw).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return ((((v / js::get(js::deref(fit, "_scale")->_scale, js::ii(j))) - js::get(js::deref(fit, "_origin")->_origin, js::ii(j)))) / js::get(js::deref(fit, "_spread")->_spread, js::ii(j))); })); })));  // lda.ts:547
+  double p = js::length(js::deref(fit, "_xNames")->_xNames);  // lda.ts:549
   if (x.some([&](js::Array<double> r) -> bool { return ((js::length(r) != p) || r.some([&](double v) -> bool { return (!js::Number::isFinite(v) && !js::Number::isNaN(v)); })); })) {
-    throw js::RangeError(js::String("newdata must be a finite matrix with the fitted number of columns"));  // lda.ts:542
-  }  // lda.ts:542
-  js::Array<double> prior = ::rs::multivariate::lda::normalisePrior(js::arg_copy(js::cast<js::Opt<js::Array<double>>>(js::nullish<js::Array<double>>(js::deref(options, "prior")->prior, [&]() { return js::deref(fit, "prior")->prior; }))), js::arg_copy(js::deref(fit, "counts")->counts));  // lda.ts:543
-  js::Array<double> center = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return js::cast<double>(prior.reduce([&](double s, double w, double i) -> double { return (s + (w * js::get(js::get_row(js::deref(fit, "_means")->_means, js::ii(i)), js::ii(j)))); }, 0.0)); });  // lda.ts:544
-  double maxDim = js::nullish<double>([&]() -> js::Opt<double> { auto __o79 = js::get_opt(js::deref(fit, "_scaling")->_scaling, js::ii(0.0)); if (js::is_nullish(__o79)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o79))); }(), [&]() { return 0.0; });  // lda.ts:545
-  double dimen = js::Math::min(js::nullish<double>(js::deref(options, "dimen")->dimen, [&]() { return maxDim; }), maxDim);  // lda.ts:547
+    throw js::RangeError(js::String("newdata must be a finite matrix with the fitted number of columns"));  // lda.ts:551
+  }  // lda.ts:551
+  js::Array<double> prior = ::rs::multivariate::lda::normalisePrior(js::arg_copy(js::cast<js::Opt<js::Array<double>>>(js::nullish<js::Array<double>>(js::deref(options, "prior")->prior, [&]() { return js::deref(fit, "prior")->prior; }))), js::arg_copy(js::deref(fit, "counts")->counts));  // lda.ts:552
+  js::Array<double> center = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return js::cast<double>(prior.reduce([&](double s, double w, double i) -> double { return (s + (w * js::get(js::get_row(js::deref(fit, "_means")->_means, js::ii(i)), js::ii(j)))); }, 0.0)); });  // lda.ts:553
+  double maxDim = js::nullish<double>([&]() -> js::Opt<double> { auto __o76 = js::get_opt(js::deref(fit, "_scaling")->_scaling, js::ii(0.0)); if (js::is_nullish(__o76)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o76))); }(), [&]() { return 0.0; });  // lda.ts:554
+  double dimen = js::Math::min(js::nullish<double>(js::deref(options, "dimen")->dimen, [&]() { return maxDim; }), maxDim);  // lda.ts:556
   if ((!js::Number::isInteger(dimen) || (dimen < 1.0))) {
-    throw js::RangeError(js::String("dimen must be between 1 and the number of discriminant dimensions"));  // lda.ts:548
-  }  // lda.ts:548
-  js::Array<js::Array<double>> fullScores = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> r) -> js::Array<double> { return js::Array_from_length<double>(dimen, [&](js::Value _u, double k) -> double { return js::cast<double>(r.reduce([&](double s, double v, double j) -> double { return (s + (((v - js::get(center, js::ii(j)))) * js::get(js::get_row(js::deref(fit, "_scaling")->_scaling, js::ii(j)), js::ii(k)))); }, 0.0)); }); }));  // lda.ts:549
-  js::Array<js::Array<double>> meanScores = js::cast<js::Array<js::Array<double>>>(js::deref(fit, "_means")->_means.map([&](js::Array<double> mu) -> js::Array<double> { return js::Array_from_length<double>(dimen, [&](js::Value _u, double k) -> double { return js::cast<double>(mu.reduce([&](double s, double v, double j) -> double { return (s + (((v - js::get(center, js::ii(j)))) * js::get(js::get_row(js::deref(fit, "_scaling")->_scaling, js::ii(j)), js::ii(k)))); }, 0.0)); }); }));  // lda.ts:551
+    throw js::RangeError(js::String("dimen must be between 1 and the number of discriminant dimensions"));  // lda.ts:557
+  }  // lda.ts:557
+  js::Array<js::Array<double>> fullScores = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> r) -> js::Array<double> { return js::Array_from_length<double>(dimen, [&](js::Value _u, double k) -> double { return js::cast<double>(r.reduce([&](double s, double v, double j) -> double { return (s + (((v - js::get(center, js::ii(j)))) * js::get(js::get_row(js::deref(fit, "_scaling")->_scaling, js::ii(j)), js::ii(k)))); }, 0.0)); }); }));  // lda.ts:558
+  js::Array<js::Array<double>> meanScores = js::cast<js::Array<js::Array<double>>>(js::deref(fit, "_means")->_means.map([&](js::Array<double> mu) -> js::Array<double> { return js::Array_from_length<double>(dimen, [&](js::Value _u, double k) -> double { return js::cast<double>(mu.reduce([&](double s, double v, double j) -> double { return (s + (((v - js::get(center, js::ii(j)))) * js::get(js::get_row(js::deref(fit, "_scaling")->_scaling, js::ii(j)), js::ii(k)))); }, 0.0)); }); }));  // lda.ts:560
   auto stableScores = [&](js::Array<double> row) -> js::Obj<::rs::_anon::ldaPredict_stableScoresRet> {
-  double scale = js::cast<double>(row.reduce([&](double m, double v, double j) -> double { return js::Math::max(m, js::Math::abs((v - js::get(center, js::ii(j))))); }, 0.0));  // lda.ts:554
+  double scale = js::cast<double>(row.reduce([&](double m, double v, double j) -> double { return js::Math::max(m, js::Math::abs((v - js::get(center, js::ii(j))))); }, 0.0));  // lda.ts:563
   if ((scale == 0.0)) {
-    return [&]() { auto __o80 = js::make<::rs::_anon::ldaPredict_stableScoresRet>(); __o80->values = js::Array<double>::of_length(dimen).fill(0.0); __o80->scale = 0.0; return __o80; }();  // lda.ts:555
-  }  // lda.ts:555
-  return [&]() { auto __o81 = js::make<::rs::_anon::ldaPredict_stableScoresRet>(); __o81->scale = scale; __o81->values = js::Array_from_length<double>(dimen, [&](js::Value _u, double k) -> double { return js::cast<double>(row.reduce([&](double sum, double v, double j) -> double { return (sum + (((((v - js::get(center, js::ii(j)))) / scale)) * js::get(js::get_row(js::deref(fit, "_scaling")->_scaling, js::ii(j)), js::ii(k)))); }, 0.0)); }); return __o81; }();  // lda.ts:556
-};  // lda.ts:553
+    return [&]() { auto __o77 = js::make<::rs::_anon::ldaPredict_stableScoresRet>(); __o77->values = js::Array<double>::of_length(dimen).fill(0.0); __o77->scale = 0.0; return __o77; }();  // lda.ts:564
+  }  // lda.ts:564
+  return [&]() { auto __o78 = js::make<::rs::_anon::ldaPredict_stableScoresRet>(); __o78->scale = scale; __o78->values = js::Array_from_length<double>(dimen, [&](js::Value _u, double k) -> double { return js::cast<double>(row.reduce([&](double sum, double v, double j) -> double { return (sum + (((((v - js::get(center, js::ii(j)))) / scale)) * js::get(js::get_row(js::deref(fit, "_scaling")->_scaling, js::ii(j)), js::ii(k)))); }, 0.0)); }); return __o78; }();  // lda.ts:565
+};  // lda.ts:562
   js::Array<js::Obj<::rs::_anon::ldaPredict_posteriorRowsItem>> posteriorRows = js::cast<js::Array<js::Obj<::rs::_anon::ldaPredict_posteriorRowsItem>>>(fullScores.map([&](js::Array<double> row, double i) -> js::Obj<::rs::_anon::ldaPredict_posteriorRowsItem> {
   if (js::get(x, js::ii(i)).some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); }))) {
-    return [&]() { auto __o82 = js::make<::rs::_anon::ldaPredict_posteriorRowsItem>(); __o82->posterior = js::cast<js::Array<double>>(js::deref(fit, "_activeLev")->_activeLev.map([&]() -> double { return js::NaN; })); __o82->score = js::cast<js::Array<double>>(row.map([&]() -> double { return js::NaN; })); return __o82; }();  // lda.ts:563
-  }  // lda.ts:563
-  js::Array<double> distances = js::cast<js::Array<double>>(js::deref(fit, "_activeLev")->_activeLev.map([&](js::String _u, double g) -> double {
-  double distance = 0.0;  // lda.ts:565
-  for (double k = 0.0; (k < dimen); k++) {
-    double d = (js::get(row, js::ii(k)) - js::get(js::get_row(meanScores, js::ii(g)), js::ii(k)));  // lda.ts:567
-    (distance += (d * d));  // lda.ts:568
-  }  // lda.ts:566
-  return distance;  // lda.ts:570
-}));  // lda.ts:564
-  if (distances.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))) {
-    js::Array<double> logp = js::cast<js::Array<double>>(distances.map([&](double distance, double g) -> double { return (js::Math::log(js::get(prior, js::ii(g))) - (0.5 * distance)); }));  // lda.ts:573
-    double m = js::cast<double>(logp.reduce([&](double a, double b) -> double { return js::Math::max(a, b); }, (-js::Infinity)));  // lda.ts:574
-    js::Array<double> ex = js::cast<js::Array<double>>(logp.map([&](double v) -> double { return js::Math::exp((v - m)); }));  // lda.ts:575
-    double total = js::cast<double>(ex.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // lda.ts:576
-    return [&]() { auto __o83 = js::make<::rs::_anon::ldaPredict_posteriorRowsItem>(); __o83->posterior = js::cast<js::Array<double>>(ex.map([&](double v) -> double { return (v / total); })); __o83->score = row; return __o83; }();  // lda.ts:577
+    return [&]() { auto __o79 = js::make<::rs::_anon::ldaPredict_posteriorRowsItem>(); __o79->posterior = js::cast<js::Array<double>>(js::deref(fit, "_activeLev")->_activeLev.map([&]() -> double { return js::NaN; })); __o79->score = js::cast<js::Array<double>>(row.map([&]() -> double { return js::NaN; })); return __o79; }();  // lda.ts:572
   }  // lda.ts:572
-  js::Obj<::rs::_anon::ldaPredict_stableScoresRet> z = js::fn_of(stableScores, "stableScores")(js::get(x, js::ii(i)));  // lda.ts:581
-  js::Array<js::Obj<::rs::_anon::ldaPredict_projectionsItem>> projections = js::cast<js::Array<js::Obj<::rs::_anon::ldaPredict_projectionsItem>>>(meanScores.map([&](js::Array<double> mu, double g) -> js::Obj<::rs::_anon::ldaPredict_projectionsItem> { return ([&]() { auto __o84 = js::make<::rs::_anon::ldaPredict_projectionsItem>(); __o84->linear = js::cast<double>(js::deref(z, "values")->values.reduce([&](double sum, double v, double k) -> double { return (sum + (v * js::get(mu, js::ii(k)))); }, 0.0)); __o84->offset = (js::Math::log(js::get(prior, js::ii(g))) - (0.5 * js::cast<double>(mu.reduce([&](double sum, double v) -> double { return (sum + (v * v)); }, 0.0)))); return __o84; }()); }));  // lda.ts:582
-  double maxLinear = js::cast<double>(projections.reduce([&](double m, js::Obj<::rs::_anon::ldaPredict_projectionsItem> v) -> double { return js::Math::max(m, js::deref(v, "linear")->linear); }, (-js::Infinity)));  // lda.ts:586
-  js::Array<double> logp = js::cast<js::Array<double>>(projections.map([&](js::Obj<::rs::_anon::ldaPredict_projectionsItem> __p85) -> double {
-  double linear = js::deref(__p85, "linear")->linear;
-  double offset = js::deref(__p85, "offset")->offset;
-  double delta = (js::deref(z, "scale")->scale * ((linear - maxLinear)));  // lda.ts:588
-  return (offset + ((js::Number::isFinite(delta) ? delta : (-js::Infinity))));  // lda.ts:589
-}));  // lda.ts:587
-  double m = js::cast<double>(logp.reduce([&](double a, double b) -> double { return js::Math::max(a, b); }, (-js::Infinity)));  // lda.ts:591
-  js::Array<double> ex = js::cast<js::Array<double>>(logp.map([&](double v) -> double { return js::Math::exp((v - m)); }));  // lda.ts:592
-  double total = js::cast<double>(ex.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // lda.ts:593
-  return [&]() { auto __o86 = js::make<::rs::_anon::ldaPredict_posteriorRowsItem>(); __o86->posterior = js::cast<js::Array<double>>(ex.map([&](double v) -> double { return (v / total); })); __o86->score = js::cast<js::Array<double>>(js::deref(z, "values")->values.map([&](double v) -> double { return (v * js::deref(z, "scale")->scale); })); return __o86; }();  // lda.ts:594
-}));  // lda.ts:562
-  js::Array<js::Array<double>> posterior = js::cast<js::Array<js::Array<double>>>(posteriorRows.map([&](js::Obj<::rs::_anon::ldaPredict_posteriorRowsItem> r) -> js::Array<double> { return js::deref(r, "posterior")->posterior; }));  // lda.ts:599
-  js::Array<js::Array<double>> scores = js::cast<js::Array<js::Array<double>>>(posteriorRows.map([&](js::Obj<::rs::_anon::ldaPredict_posteriorRowsItem> r) -> js::Array<double> { return js::deref(r, "score")->score; }));  // lda.ts:600
-  return js::cast<js::Obj<::rs::multivariate::lda::LdaPrediction>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::ldaPredict_Anon>>([&]() { auto __o87 = js::make<::rs::_anon::ldaPredict_Anon>(); __o87->class_ = js::cast<js::Array<js::Opt<js::String>>>(posterior.map([&](js::Array<double> r) -> js::Opt<js::String> { return ((r.some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); })) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>(js::get(js::deref(fit, "_activeLev")->_activeLev, r.indexOf(::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(r))))))); })); __o87->posterior = [&]() { auto __o88 = js::make<::rs::_anon::lda_Anon_posterior>(); __o88->rows = js::Null{}; __o88->cols = js::deref(fit, "_activeLev")->_activeLev; __o88->values = posterior; return __o88; }(); __o87->x = [&]() { auto __o89 = js::make<::rs::_anon::lda_Anon_posterior>(); __o89->rows = js::Null{}; __o89->cols = js::Array_from_length<js::String>(dimen, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("LD"), (i + 1.0)); }); __o89->values = scores; return __o89; }(); return __o87; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::multivariate::lda::LdaFit>>{fit}))));  // lda.ts:601
+  js::Array<double> distances = js::cast<js::Array<double>>(js::deref(fit, "_activeLev")->_activeLev.map([&](js::String _u, double g) -> double {
+  double distance = 0.0;  // lda.ts:574
+  for (double k = 0.0; (k < dimen); k++) {
+    double d = (js::get(row, js::ii(k)) - js::get(js::get_row(meanScores, js::ii(g)), js::ii(k)));  // lda.ts:576
+    (distance += (d * d));  // lda.ts:577
+  }  // lda.ts:575
+  return distance;  // lda.ts:579
+}));  // lda.ts:573
+  if (distances.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))) {
+    js::Array<double> logp = js::cast<js::Array<double>>(distances.map([&](double distance, double g) -> double { return (js::Math::log(js::get(prior, js::ii(g))) - (0.5 * distance)); }));  // lda.ts:582
+    double m = js::cast<double>(logp.reduce([&](double a, double b) -> double { return js::Math::max(a, b); }, (-js::Infinity)));  // lda.ts:583
+    js::Array<double> ex = js::cast<js::Array<double>>(logp.map([&](double v) -> double { return js::Math::exp((v - m)); }));  // lda.ts:584
+    double total = js::cast<double>(ex.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // lda.ts:585
+    return [&]() { auto __o80 = js::make<::rs::_anon::ldaPredict_posteriorRowsItem>(); __o80->posterior = js::cast<js::Array<double>>(ex.map([&](double v) -> double { return (v / total); })); __o80->score = row; return __o80; }();  // lda.ts:586
+  }  // lda.ts:581
+  js::Obj<::rs::_anon::ldaPredict_stableScoresRet> z = js::fn_of(stableScores, "stableScores")(js::get(x, js::ii(i)));  // lda.ts:590
+  js::Array<js::Obj<::rs::_anon::ldaPredict_projectionsItem>> projections = js::cast<js::Array<js::Obj<::rs::_anon::ldaPredict_projectionsItem>>>(meanScores.map([&](js::Array<double> mu, double g) -> js::Obj<::rs::_anon::ldaPredict_projectionsItem> { return ([&]() { auto __o81 = js::make<::rs::_anon::ldaPredict_projectionsItem>(); __o81->linear = js::cast<double>(js::deref(z, "values")->values.reduce([&](double sum, double v, double k) -> double { return (sum + (v * js::get(mu, js::ii(k)))); }, 0.0)); __o81->offset = (js::Math::log(js::get(prior, js::ii(g))) - (0.5 * js::cast<double>(mu.reduce([&](double sum, double v) -> double { return (sum + (v * v)); }, 0.0)))); return __o81; }()); }));  // lda.ts:591
+  double maxLinear = js::cast<double>(projections.reduce([&](double m, js::Obj<::rs::_anon::ldaPredict_projectionsItem> v) -> double { return js::Math::max(m, js::deref(v, "linear")->linear); }, (-js::Infinity)));  // lda.ts:595
+  js::Array<double> logp = js::cast<js::Array<double>>(projections.map([&](js::Obj<::rs::_anon::ldaPredict_projectionsItem> __p82) -> double {
+  double linear = js::deref(__p82, "linear")->linear;
+  double offset = js::deref(__p82, "offset")->offset;
+  double delta = (js::deref(z, "scale")->scale * ((linear - maxLinear)));  // lda.ts:597
+  return (offset + ((js::Number::isFinite(delta) ? delta : (-js::Infinity))));  // lda.ts:598
+}));  // lda.ts:596
+  double m = js::cast<double>(logp.reduce([&](double a, double b) -> double { return js::Math::max(a, b); }, (-js::Infinity)));  // lda.ts:600
+  js::Array<double> ex = js::cast<js::Array<double>>(logp.map([&](double v) -> double { return js::Math::exp((v - m)); }));  // lda.ts:601
+  double total = js::cast<double>(ex.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // lda.ts:602
+  return [&]() { auto __o83 = js::make<::rs::_anon::ldaPredict_posteriorRowsItem>(); __o83->posterior = js::cast<js::Array<double>>(ex.map([&](double v) -> double { return (v / total); })); __o83->score = js::cast<js::Array<double>>(js::deref(z, "values")->values.map([&](double v) -> double { return (v * js::deref(z, "scale")->scale); })); return __o83; }();  // lda.ts:603
+}));  // lda.ts:571
+  js::Array<js::Array<double>> posterior = js::cast<js::Array<js::Array<double>>>(posteriorRows.map([&](js::Obj<::rs::_anon::ldaPredict_posteriorRowsItem> r) -> js::Array<double> { return js::deref(r, "posterior")->posterior; }));  // lda.ts:608
+  js::Array<js::Array<double>> scores = js::cast<js::Array<js::Array<double>>>(posteriorRows.map([&](js::Obj<::rs::_anon::ldaPredict_posteriorRowsItem> r) -> js::Array<double> { return js::deref(r, "score")->score; }));  // lda.ts:609
+  return js::cast<js::Obj<::rs::multivariate::lda::LdaPrediction>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::ldaPredict_Anon>>([&]() { auto __o84 = js::make<::rs::_anon::ldaPredict_Anon>(); __o84->class_ = js::cast<js::Array<js::Opt<js::String>>>(posterior.map([&](js::Array<double> r) -> js::Opt<js::String> { return ((r.some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); })) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>(js::get(js::deref(fit, "_activeLev")->_activeLev, r.indexOf(::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(r))))))); })); __o84->posterior = [&]() { auto __o85 = js::make<::rs::_anon::lda_Anon_posterior>(); __o85->rows = js::Null{}; __o85->cols = js::deref(fit, "_activeLev")->_activeLev; __o85->values = posterior; return __o85; }(); __o84->x = [&]() { auto __o86 = js::make<::rs::_anon::lda_Anon_posterior>(); __o86->rows = js::Null{}; __o86->cols = js::Array_from_length<js::String>(dimen, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("LD"), (i + 1.0)); }); __o86->values = scores; return __o86; }(); return __o84; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::multivariate::lda::LdaFit>>{fit}))));  // lda.ts:610
 }
 
 }  // namespace rs::multivariate::lda

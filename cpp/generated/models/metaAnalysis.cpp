@@ -1252,471 +1252,477 @@ js::Obj<::rs::models::metaAnalysis::RmaResult> rma(std::variant<js::Array<double
   (viOrOptions = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RmaOptions>>>>(viOrOptions));  // metaAnalysis.ts:1589
   (maybeOptions = ::rs::internal::missing::naOptions<js::Obj<::rs::models::metaAnalysis::RmaOptions>>(maybeOptions, js::arg_copy(js::Array<js::String>{js::String("mods"), js::String("weights")})));  // metaAnalysis.ts:1590
   bool isEscalc = (js::is_object(yi) && js::has_in(yi, js::String("yi")));  // metaAnalysis.ts:1591
-  js::Array<double> y = js::Array_from<double>((isEscalc ? js::cast<js::Array<double>>(js::prop(js::to_value(yi), js::String("yi"))) : (js::cast<js::Array<double>>(yi))));  // metaAnalysis.ts:1592
-  js::Obj<::rs::models::metaAnalysis::RmaOptions> opts = js::nullish<js::Obj<::rs::models::metaAnalysis::RmaOptions>>((js::cast<js::Opt<js::Obj<::rs::models::metaAnalysis::RmaOptions>>>(((isEscalc ? viOrOptions : js::cast<js::Opt<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RmaOptions>>>>(maybeOptions))))), [&]() { return [&]() { auto __o38 = js::make<::rs::models::metaAnalysis::RmaOptions>();  return __o38; }(); });  // metaAnalysis.ts:1593
-  js::Array<double> v = js::Array_from<double>((isEscalc ? js::cast<js::Array<double>>(js::prop(js::to_value(yi), js::String("vi"))) : (js::nullish<js::Array<double>>((js::cast<js::Opt<js::Array<double>>>(viOrOptions)), [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); }))));  // metaAnalysis.ts:1594
+  if (isEscalc) {
+    ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(viOrOptions), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::metaAnalysis::RMA_KEYS), js::arg_copy(js::String("rma")));  // metaAnalysis.ts:1593
+  }  // metaAnalysis.ts:1593
+  js::Array<double> y = js::Array_from<double>((isEscalc ? js::cast<js::Array<double>>(js::prop(js::to_value(yi), js::String("yi"))) : (js::cast<js::Array<double>>(yi))));  // metaAnalysis.ts:1594
+  js::Obj<::rs::models::metaAnalysis::RmaOptions> opts = js::nullish<js::Obj<::rs::models::metaAnalysis::RmaOptions>>((js::cast<js::Opt<js::Obj<::rs::models::metaAnalysis::RmaOptions>>>(((isEscalc ? viOrOptions : js::cast<js::Opt<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RmaOptions>>>>(maybeOptions))))), [&]() { return [&]() { auto __o38 = js::make<::rs::models::metaAnalysis::RmaOptions>();  return __o38; }(); });  // metaAnalysis.ts:1595
+  js::Array<double> v = js::Array_from<double>((isEscalc ? js::cast<js::Array<double>>(js::prop(js::to_value(yi), js::String("vi"))) : (js::nullish<js::Array<double>>((js::cast<js::Opt<js::Array<double>>>(viOrOptions)), [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); }))));  // metaAnalysis.ts:1596
   if (((js::length(y) == 0.0) || (js::length(v) != js::length(y)))) {
-    throw js::RangeError(js::String("yi and vi must have the same positive length"));  // metaAnalysis.ts:1595
-  }  // metaAnalysis.ts:1595
-  if (y.some([&](double z) -> bool { return !js::Number::isFinite(z); })) {
-    throw js::Error(js::String("NA/NaN/Inf in foreign function call (arg 1)"));  // metaAnalysis.ts:1596
-  }  // metaAnalysis.ts:1596
-  if (v.some([&](double z) -> bool { return !js::Number::isFinite(z); })) {
-    throw js::Error(js::String("NA/NaN/Inf in foreign function call (arg 1)"));  // metaAnalysis.ts:1597
+    throw js::RangeError(js::String("yi and vi must have the same positive length"));  // metaAnalysis.ts:1597
   }  // metaAnalysis.ts:1597
-  if ((js::seq(js::deref(opts, "method")->method, js::String("DL")) && v.some([&](double z) -> bool { return (z <= 0.0); }))) {
-    throw js::Error(js::String("DL estimator cannot be used when there are non-positive sampling variances in the data."));  // metaAnalysis.ts:1599
+  if (y.some([&](double z) -> bool { return !js::Number::isFinite(z); })) {
+    throw js::Error(js::String("NA/NaN/Inf in foreign function call (arg 1)"));  // metaAnalysis.ts:1598
   }  // metaAnalysis.ts:1598
-  if (v.some([&](double z) -> bool { return (z < 0.0); })) {
-    throw js::RangeError(js::String("sampling variances must be non-negative"));  // metaAnalysis.ts:1600
+  if (v.some([&](double z) -> bool { return !js::Number::isFinite(z); })) {
+    throw js::Error(js::String("NA/NaN/Inf in foreign function call (arg 1)"));  // metaAnalysis.ts:1599
+  }  // metaAnalysis.ts:1599
+  if ((js::seq(js::deref(opts, "method")->method, js::String("DL")) && v.some([&](double z) -> bool { return (z <= 0.0); }))) {
+    throw js::Error(js::String("DL estimator cannot be used when there are non-positive sampling variances in the data."));  // metaAnalysis.ts:1601
   }  // metaAnalysis.ts:1600
+  if (v.some([&](double z) -> bool { return (z < 0.0); })) {
+    throw js::RangeError(js::String("sampling variances must be non-negative"));  // metaAnalysis.ts:1602
+  }  // metaAnalysis.ts:1602
   if ((v.some([&](double z) -> bool { return (z == 0.0); }) && !js::Array<js::String>{js::String("EE"), js::String("FE")}.includes(js::nullish<js::String>(js::deref(opts, "method")->method, [&]() { return js::String("REML"); })))) {
-    throw js::RangeError(js::String("random-effects estimators require positive sampling variances"));  // metaAnalysis.ts:1602
-  }  // metaAnalysis.ts:1601
-  js::Opt<js::Array<double>> userWeights = (js::is_undefined(js::deref(opts, "weights")->weights) ? js::cast<js::Opt<js::Array<double>>>(js::Null{}) : js::cast<js::Opt<js::Array<double>>>(js::Array_from<double>(js::cast<js::Array<double>>(js::deref(opts, "weights")->weights), [](const auto& __v) { return js::to_number(__v); })));  // metaAnalysis.ts:1606
+    throw js::RangeError(js::String("random-effects estimators require positive sampling variances"));  // metaAnalysis.ts:1604
+  }  // metaAnalysis.ts:1603
+  js::Opt<js::Array<double>> userWeights = (js::is_undefined(js::deref(opts, "weights")->weights) ? js::cast<js::Opt<js::Array<double>>>(js::Null{}) : js::cast<js::Opt<js::Array<double>>>(js::Array_from<double>(js::cast<js::Array<double>>(js::deref(opts, "weights")->weights), [](const auto& __v) { return js::to_number(__v); })));  // metaAnalysis.ts:1608
   if (!js::is_null(userWeights)) {
     if ((js::length(js::cast<js::Array<double>>(userWeights)) != js::length(y))) {
-      throw js::RangeError(js::String("Length of 'yi' and 'weights' are not the same."));  // metaAnalysis.ts:1608
-    }  // metaAnalysis.ts:1608
-    if (js::cast<js::Array<double>>(userWeights).some([&](double z) -> bool { return !js::Number::isFinite(z); })) {
-      throw js::Error(js::String("NA/NaN/Inf in foreign function call (arg 1)"));  // metaAnalysis.ts:1609
-    }  // metaAnalysis.ts:1609
-    if (js::cast<js::Array<double>>(userWeights).some([&](double z) -> bool { return (z < 0.0); })) {
-      throw js::RangeError(js::String("Negative weights are not allowed."));  // metaAnalysis.ts:1610
+      throw js::RangeError(js::String("Length of 'yi' and 'weights' are not the same."));  // metaAnalysis.ts:1610
     }  // metaAnalysis.ts:1610
-    if (!js::cast<js::Array<double>>(userWeights).some([&](double z) -> bool { return (z > 0.0); })) {
-      throw js::RangeError(js::String("Model matrix is not full rank."));  // metaAnalysis.ts:1611
+    if (js::cast<js::Array<double>>(userWeights).some([&](double z) -> bool { return !js::Number::isFinite(z); })) {
+      throw js::Error(js::String("NA/NaN/Inf in foreign function call (arg 1)"));  // metaAnalysis.ts:1611
     }  // metaAnalysis.ts:1611
-  }  // metaAnalysis.ts:1607
+    if (js::cast<js::Array<double>>(userWeights).some([&](double z) -> bool { return (z < 0.0); })) {
+      throw js::RangeError(js::String("Negative weights are not allowed."));  // metaAnalysis.ts:1612
+    }  // metaAnalysis.ts:1612
+    if (!js::cast<js::Array<double>>(userWeights).some([&](double z) -> bool { return (z > 0.0); })) {
+      throw js::RangeError(js::String("Model matrix is not full rank."));  // metaAnalysis.ts:1613
+    }  // metaAnalysis.ts:1613
+  }  // metaAnalysis.ts:1609
   else {
     if ((js::seq(js::deref(opts, "method")->method, js::String("GENQ")) || js::seq(js::deref(opts, "method")->method, js::String("GENQM")))) {
-      throw js::RangeError(js::concat(js::String("Must specify the 'weights' argument when method='"), js::deref(opts, "method")->method, js::String("'.")));  // metaAnalysis.ts:1613
-    }  // metaAnalysis.ts:1612
+      throw js::RangeError(js::concat(js::String("Must specify the 'weights' argument when method='"), js::deref(opts, "method")->method, js::String("'.")));  // metaAnalysis.ts:1615
+    }  // metaAnalysis.ts:1614
   }
   if (((js::is_null(userWeights) && ((js::seq(js::deref(opts, "method")->method, js::String("EE")) || js::seq(js::deref(opts, "method")->method, js::String("FE"))))) && v.some([&](double z) -> bool { return (z == 0.0); }))) {
-    throw js::RangeError(js::String("rma: a sampling variance of 0 gives that study an infinite weight in an equal-effects model (give 'weights' or leave the study out)"));  // metaAnalysis.ts:1615
-  }  // metaAnalysis.ts:1614
-  js::String method = js::nullish<js::String>(js::deref(opts, "method")->method, [&]() { return js::String("REML"); });  // metaAnalysis.ts:1616
-  js::String test = js::nullish<js::String>(js::deref(opts, "test")->test, [&]() { return js::String("z"); });  // metaAnalysis.ts:1617
-  double level = ::rs::models::metaAnalysis::metaforLevel(js::nullish<double>(js::deref(opts, "level")->level, [&]() { return 95.0; }));  // metaAnalysis.ts:1618
-  bool intercept = js::nullish<bool>(js::deref(opts, "intercept")->intercept, [&]() { return true; });  // metaAnalysis.ts:1619
-  js::Obj<::rs::_anon::buildDesign_Result> built = ::rs::models::metaAnalysis::buildDesign(js::length(y), js::arg_copy(js::deref(opts, "mods")->mods), intercept, js::arg_copy(js::deref(opts, "data")->data), js::cast<js::Opt<bool>>(true), js::cast<js::Opt<bool>>(true));  // metaAnalysis.ts:1620
-  js::Array<js::Array<double>> X = js::deref(built, "x")->x;  // metaAnalysis.ts:1621
+    throw js::RangeError(js::String("rma: a sampling variance of 0 gives that study an infinite weight in an equal-effects model (give 'weights' or leave the study out)"));  // metaAnalysis.ts:1617
+  }  // metaAnalysis.ts:1616
+  js::String method = js::nullish<js::String>(js::deref(opts, "method")->method, [&]() { return js::String("REML"); });  // metaAnalysis.ts:1618
+  js::String test = js::nullish<js::String>(js::deref(opts, "test")->test, [&]() { return js::String("z"); });  // metaAnalysis.ts:1619
+  double level = ::rs::models::metaAnalysis::metaforLevel(js::nullish<double>(js::deref(opts, "level")->level, [&]() { return 95.0; }));  // metaAnalysis.ts:1620
+  bool intercept = js::nullish<bool>(js::deref(opts, "intercept")->intercept, [&]() { return true; });  // metaAnalysis.ts:1621
+  js::Obj<::rs::_anon::buildDesign_Result> built = ::rs::models::metaAnalysis::buildDesign(js::length(y), js::arg_copy(js::deref(opts, "mods")->mods), intercept, js::arg_copy(js::deref(opts, "data")->data), js::cast<js::Opt<bool>>(true), js::cast<js::Opt<bool>>(true));  // metaAnalysis.ts:1622
+  js::Array<js::Array<double>> X = js::deref(built, "x")->x;  // metaAnalysis.ts:1623
   if (X.some([&](js::Array<double> r) -> bool { return !r.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })); })) {
-    throw js::Error(js::String("infinite or missing values in 'x'"));  // metaAnalysis.ts:1624
-  }  // metaAnalysis.ts:1624
-  double p = js::length(js::get(X, js::ii(0.0)));  // metaAnalysis.ts:1625
-  double k = js::length(y);  // metaAnalysis.ts:1626
-  double df = (k - p);  // metaAnalysis.ts:1627
-  bool hasIntercept = (js::seq(js::get_opt(js::deref(built, "names")->names, js::ii(0.0)), js::String("intrcpt")) || ((!intercept && X.every([&](js::Array<double> r) -> bool { return js::seq(js::get_opt(r, js::ii(0.0)), 1.0); }))));  // metaAnalysis.ts:1628
+    throw js::Error(js::String("infinite or missing values in 'x'"));  // metaAnalysis.ts:1626
+  }  // metaAnalysis.ts:1626
+  double p = js::length(js::get(X, js::ii(0.0)));  // metaAnalysis.ts:1627
+  double k = js::length(y);  // metaAnalysis.ts:1628
+  double df = (k - p);  // metaAnalysis.ts:1629
+  bool hasIntercept = (js::seq(js::get_opt(js::deref(built, "names")->names, js::ii(0.0)), js::String("intrcpt")) || ((!intercept && X.every([&](js::Array<double> r) -> bool { return js::seq(js::get_opt(r, js::ii(0.0)), 1.0); }))));  // metaAnalysis.ts:1630
   if ((p == 0.0)) {
-    throw js::RangeError(js::String("the model must contain at least one coefficient"));  // metaAnalysis.ts:1629
-  }  // metaAnalysis.ts:1629
+    throw js::RangeError(js::String("the model must contain at least one coefficient"));  // metaAnalysis.ts:1631
+  }  // metaAnalysis.ts:1631
   if (((k < p) || ((((k == p) && (p > 1.0)) && !js::Array<js::String>{js::String("EE"), js::String("FE")}.includes(js::nullish<js::String>(js::deref(opts, "method")->method, [&]() { return js::String("REML"); })))))) {
-    throw js::Error(js::String("Number of parameters to be estimated is larger than the number of observations."));  // metaAnalysis.ts:1634
-  }  // metaAnalysis.ts:1633
-  if (!(((level > 0.0) && (level < 100.0)))) {
-    throw js::RangeError(js::String("level must be between 0 and 100"));  // metaAnalysis.ts:1635
+    throw js::Error(js::String("Number of parameters to be estimated is larger than the number of observations."));  // metaAnalysis.ts:1636
   }  // metaAnalysis.ts:1635
+  if (!(((level > 0.0) && (level < 100.0)))) {
+    throw js::RangeError(js::String("level must be between 0 and 100"));  // metaAnalysis.ts:1637
+  }  // metaAnalysis.ts:1637
   if (!js::Array<js::String>{js::String("EE"), js::String("FE"), js::String("DL"), js::String("HE"), js::String("HS"), js::String("HSk"), js::String("SJ"), js::String("ML"), js::String("REML"), js::String("EB"), js::String("PM"), js::String("PMM"), js::String("GENQ"), js::String("GENQM")}.includes(method)) {
-    throw js::RangeError(js::concat(js::String("unknown method '"), method, js::String("'")));  // metaAnalysis.ts:1637
-  }  // metaAnalysis.ts:1636
-  if (!js::Array<js::String>{js::String("z"), js::String("t"), js::String("knha")}.includes(test)) {
-    throw js::RangeError(js::concat(js::String("unknown test '"), test, js::String("'")));  // metaAnalysis.ts:1638
+    throw js::RangeError(js::concat(js::String("unknown method '"), method, js::String("'")));  // metaAnalysis.ts:1639
   }  // metaAnalysis.ts:1638
-  double ce = ::rs::models::metaAnalysis::extremeEffectScale(y, js::arg_copy(js::cast<js::Array<double>>(v.map([&](double z) -> double { return js::Math::sqrt(z); }))));  // metaAnalysis.ts:1641
+  if (!js::Array<js::String>{js::String("z"), js::String("t"), js::String("knha")}.includes(test)) {
+    throw js::RangeError(js::concat(js::String("unknown test '"), test, js::String("'")));  // metaAnalysis.ts:1640
+  }  // metaAnalysis.ts:1640
+  double ce = ::rs::models::metaAnalysis::extremeEffectScale(y, js::arg_copy(js::cast<js::Array<double>>(v.map([&](double z) -> double { return js::Math::sqrt(z); }))));  // metaAnalysis.ts:1643
   if (((ce != 1.0) && v.every([&](double z) -> bool { return ((z == 0.0) || (((z / ce) / ce) > 0.0)); }))) {
-    return js::cast<js::Obj<::rs::models::metaAnalysis::RmaResult>>(::rs::models::metaAnalysis::studiesOfFit(js::arg_copy(js::cast<js::Obj<::rs::_anon::studiesOfFit_Result>>(::rs::models::metaAnalysis::rescaleRma(js::arg_copy([&]() -> js::Obj<::rs::models::metaAnalysis::RmaResult> { auto __arg39 = js::cast<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::EscalcResult>>>(js::cast<js::Array<double>>(y.map([&](double z) -> double { return (z / ce); }))); auto __arg40 = js::cast<js::Opt<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RmaOptions>>>>(js::cast<js::Array<double>>(v.map([&](double z) -> double { return ((z / ce) / ce); }))); auto __arg41 = js::cast<js::Opt<js::Obj<::rs::models::metaAnalysis::RmaOptions>>>(opts); return ::rs::models::metaAnalysis::rma(__arg39, __arg40, __arg41); }()), ce, y, v)))));  // metaAnalysis.ts:1647
-  }  // metaAnalysis.ts:1646
-  std::function<js::Obj<::rs::_anon::weightedFit_Result>(double)> fitAt = ::rs::models::metaAnalysis::weightedFits(y, v, X);  // metaAnalysis.ts:1657
+    return js::cast<js::Obj<::rs::models::metaAnalysis::RmaResult>>(::rs::models::metaAnalysis::studiesOfFit(js::arg_copy(js::cast<js::Obj<::rs::_anon::studiesOfFit_Result>>(::rs::models::metaAnalysis::rescaleRma(js::arg_copy([&]() -> js::Obj<::rs::models::metaAnalysis::RmaResult> { auto __arg39 = js::cast<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::EscalcResult>>>(js::cast<js::Array<double>>(y.map([&](double z) -> double { return (z / ce); }))); auto __arg40 = js::cast<js::Opt<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RmaOptions>>>>(js::cast<js::Array<double>>(v.map([&](double z) -> double { return ((z / ce) / ce); }))); auto __arg41 = js::cast<js::Opt<js::Obj<::rs::models::metaAnalysis::RmaOptions>>>(opts); return ::rs::models::metaAnalysis::rma(__arg39, __arg40, __arg41); }()), ce, y, v)))));  // metaAnalysis.ts:1649
+  }  // metaAnalysis.ts:1648
+  std::function<js::Obj<::rs::_anon::weightedFit_Result>(double)> fitAt = ::rs::models::metaAnalysis::weightedFits(y, v, X);  // metaAnalysis.ts:1659
   if (((method == std::string_view("DL", 2)) && !js::Number::isFinite(js::deref(js::fn_of(fitAt, "fitAt")(0.0), "qe")->qe))) {
-    throw js::Error(js::String("NA/NaN/Inf in foreign function call (arg 1)"));  // metaAnalysis.ts:1659
-  }  // metaAnalysis.ts:1658
-  js::Obj<::rs::_anon::weightedFit_Result> baseFit = js::fn_of(fitAt, "fitAt")(0.0);  // metaAnalysis.ts:1660
-  double tau2 = ::rs::models::metaAnalysis::tauEstimate(y, v, X, method, js::arg_copy(js::nullish<js::Obj<::rs::models::metaAnalysis::RmaControl>>(js::deref(opts, "control")->control, [&]() { return [&]() { auto __o42 = js::make<::rs::models::metaAnalysis::RmaControl>();  return __o42; }(); })), userWeights, js::cast<js::Opt<std::function<js::Obj<::rs::_anon::weightedFit_Result>(double)>>>(fitAt));  // metaAnalysis.ts:1661
-  js::Obj<::rs::_anon::weightedFit_Result> fit = js::fn_of(fitAt, "fitAt")(tau2);  // metaAnalysis.ts:1662
-  js::Obj<::rs::_anon::userWeightedFit_Result> est = (js::is_null(userWeights) ? js::cast<js::Obj<::rs::_anon::userWeightedFit_Result>>(fit) : ::rs::models::metaAnalysis::userWeightedFit(y, v, X, tau2, js::cast<js::Array<double>>(userWeights)));  // metaAnalysis.ts:1664
-  double tau2Null = ((js::is_undefined(js::deref(opts, "mods")->mods) || (((p == 1.0) && X.every([&](js::Array<double> r) -> bool { return js::seq(js::get_opt(r, js::ii(0.0)), 1.0); })))) ? tau2 : [&]() -> double { auto __arg44 = y; auto __arg45 = v; auto __arg46 = js::arg_copy(js::Array_from_length<js::Array<double>>(k, [&]() -> js::Array<double> { return js::Array<double>{1.0}; })); auto __arg47 = method; auto __arg48 = js::arg_copy(js::nullish<js::Obj<::rs::models::metaAnalysis::RmaControl>>(js::deref(opts, "control")->control, [&]() { return [&]() { auto __o43 = js::make<::rs::models::metaAnalysis::RmaControl>();  return __o43; }(); })); auto __arg49 = userWeights; return ::rs::models::metaAnalysis::tauEstimate(__arg44, __arg45, __arg46, __arg47, __arg48, __arg49); }());  // metaAnalysis.ts:1665
-  double kh = (((test == std::string_view("knha", 4)) && (df > 0.0)) ? (js::deref(fit, "qe")->qe / df) : 1.0);  // metaAnalysis.ts:1679
-  js::Array<js::Array<double>> covariance = js::cast<js::Array<js::Array<double>>>(js::deref(est, "cov")->cov.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double z) -> double { return (z * kh); })); }));  // metaAnalysis.ts:1680
-  js::Array<double> se = js::cast<js::Array<double>>(js::deref(est, "se")->se.map([&](double z) -> double { return (z * js::Math::sqrt(kh)); }));  // metaAnalysis.ts:1681
-  js::Array<double> stat = js::cast<js::Array<double>>(js::deref(est, "beta")->beta.map([&](double b, double i) -> double { return (b / js::get(se, js::ii(i))); }));  // metaAnalysis.ts:1682
-  double crit = js::cast<double>(((test == std::string_view("z", 1)) ? ::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (((1.0 - (level / 100.0))) / 2.0))))) : ::rs::distributions::t::qt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (((1.0 - (level / 100.0))) / 2.0)))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df))));  // metaAnalysis.ts:1683
-  js::Array<double> pv = js::cast<js::Array<double>>(stat.map([&](double z) -> double { return (2.0 * js::cast<double>((((test == std::string_view("z", 1)) ? ::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(z))))) : ::rs::distributions::t::pt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(z)))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df)))))); }));  // metaAnalysis.ts:1684
-  js::Array<double> lower = js::cast<js::Array<double>>(js::deref(est, "beta")->beta.map([&](double b, double i) -> double { return (b - (crit * js::get(se, js::ii(i)))); }));  // metaAnalysis.ts:1685
-  js::Array<double> upper = js::cast<js::Array<double>>(js::deref(est, "beta")->beta.map([&](double b, double i) -> double { return (b + (crit * js::get(se, js::ii(i)))); }));  // metaAnalysis.ts:1686
-  double start = (hasIntercept ? 1.0 : 0.0);  // metaAnalysis.ts:1687
-  double m = ((p == 1.0) ? 1.0 : js::Math::max(1.0, (p - start)));  // metaAnalysis.ts:1688
-  double qm = 0.0;  // metaAnalysis.ts:1689
-  double qmp = 1.0;  // metaAnalysis.ts:1690
+    throw js::Error(js::String("NA/NaN/Inf in foreign function call (arg 1)"));  // metaAnalysis.ts:1661
+  }  // metaAnalysis.ts:1660
+  js::Obj<::rs::_anon::weightedFit_Result> baseFit = js::fn_of(fitAt, "fitAt")(0.0);  // metaAnalysis.ts:1662
+  double tau2 = ::rs::models::metaAnalysis::tauEstimate(y, v, X, method, js::arg_copy(js::nullish<js::Obj<::rs::models::metaAnalysis::RmaControl>>(js::deref(opts, "control")->control, [&]() { return [&]() { auto __o42 = js::make<::rs::models::metaAnalysis::RmaControl>();  return __o42; }(); })), userWeights, js::cast<js::Opt<std::function<js::Obj<::rs::_anon::weightedFit_Result>(double)>>>(fitAt));  // metaAnalysis.ts:1663
+  js::Obj<::rs::_anon::weightedFit_Result> fit = js::fn_of(fitAt, "fitAt")(tau2);  // metaAnalysis.ts:1664
+  js::Obj<::rs::_anon::userWeightedFit_Result> est = (js::is_null(userWeights) ? js::cast<js::Obj<::rs::_anon::userWeightedFit_Result>>(fit) : ::rs::models::metaAnalysis::userWeightedFit(y, v, X, tau2, js::cast<js::Array<double>>(userWeights)));  // metaAnalysis.ts:1666
+  double tau2Null = ((js::is_undefined(js::deref(opts, "mods")->mods) || (((p == 1.0) && X.every([&](js::Array<double> r) -> bool { return js::seq(js::get_opt(r, js::ii(0.0)), 1.0); })))) ? tau2 : [&]() -> double { auto __arg44 = y; auto __arg45 = v; auto __arg46 = js::arg_copy(js::Array_from_length<js::Array<double>>(k, [&]() -> js::Array<double> { return js::Array<double>{1.0}; })); auto __arg47 = method; auto __arg48 = js::arg_copy(js::nullish<js::Obj<::rs::models::metaAnalysis::RmaControl>>(js::deref(opts, "control")->control, [&]() { return [&]() { auto __o43 = js::make<::rs::models::metaAnalysis::RmaControl>();  return __o43; }(); })); auto __arg49 = userWeights; return ::rs::models::metaAnalysis::tauEstimate(__arg44, __arg45, __arg46, __arg47, __arg48, __arg49); }());  // metaAnalysis.ts:1667
+  double kh = (((test == std::string_view("knha", 4)) && (df > 0.0)) ? (js::deref(fit, "qe")->qe / df) : 1.0);  // metaAnalysis.ts:1681
+  js::Array<js::Array<double>> covariance = js::cast<js::Array<js::Array<double>>>(js::deref(est, "cov")->cov.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double z) -> double { return (z * kh); })); }));  // metaAnalysis.ts:1682
+  js::Array<double> se = js::cast<js::Array<double>>(js::deref(est, "se")->se.map([&](double z) -> double { return (z * js::Math::sqrt(kh)); }));  // metaAnalysis.ts:1683
+  js::Array<double> stat = js::cast<js::Array<double>>(js::deref(est, "beta")->beta.map([&](double b, double i) -> double { return (b / js::get(se, js::ii(i))); }));  // metaAnalysis.ts:1684
+  double crit = js::cast<double>(((test == std::string_view("z", 1)) ? ::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (((1.0 - (level / 100.0))) / 2.0))))) : ::rs::distributions::t::qt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (((1.0 - (level / 100.0))) / 2.0)))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df))));  // metaAnalysis.ts:1685
+  js::Array<double> pv = js::cast<js::Array<double>>(stat.map([&](double z) -> double { return (2.0 * js::cast<double>((((test == std::string_view("z", 1)) ? ::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(z))))) : ::rs::distributions::t::pt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(z)))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df)))))); }));  // metaAnalysis.ts:1686
+  js::Array<double> lower = js::cast<js::Array<double>>(js::deref(est, "beta")->beta.map([&](double b, double i) -> double { return (b - (crit * js::get(se, js::ii(i)))); }));  // metaAnalysis.ts:1687
+  js::Array<double> upper = js::cast<js::Array<double>>(js::deref(est, "beta")->beta.map([&](double b, double i) -> double { return (b + (crit * js::get(se, js::ii(i)))); }));  // metaAnalysis.ts:1688
+  double start = (hasIntercept ? 1.0 : 0.0);  // metaAnalysis.ts:1689
+  double m = ((p == 1.0) ? 1.0 : js::Math::max(1.0, (p - start)));  // metaAnalysis.ts:1690
+  double qm = 0.0;  // metaAnalysis.ts:1691
+  double qmp = 1.0;  // metaAnalysis.ts:1692
   if ((p == 1.0)) {
-    (qm = (js::get(stat, js::ii(0.0)) * js::get(stat, js::ii(0.0))));  // metaAnalysis.ts:1692
-    (qmp = js::cast<double>(((test == std::string_view("z", 1)) ? ::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(qm), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(1.0)), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o50 = js::make<::rs::_anon::pbetaScalar_options>(); __o50->lowerTail = js::cast<js::Opt<bool>>(false); return __o50; }())) : ::rs::distributions::f::pf(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(qm), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(1.0)), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o51 = js::make<::rs::_anon::pbetaScalar_options>(); __o51->lowerTail = js::cast<js::Opt<bool>>(false); return __o51; }())))));  // metaAnalysis.ts:1693
-  }  // metaAnalysis.ts:1691
+    (qm = (js::get(stat, js::ii(0.0)) * js::get(stat, js::ii(0.0))));  // metaAnalysis.ts:1694
+    (qmp = js::cast<double>(((test == std::string_view("z", 1)) ? ::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(qm), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(1.0)), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o50 = js::make<::rs::_anon::pbetaScalar_options>(); __o50->lowerTail = js::cast<js::Opt<bool>>(false); return __o50; }())) : ::rs::distributions::f::pf(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(qm), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(1.0)), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o51 = js::make<::rs::_anon::pbetaScalar_options>(); __o51->lowerTail = js::cast<js::Opt<bool>>(false); return __o51; }())))));  // metaAnalysis.ts:1695
+  }  // metaAnalysis.ts:1693
   else {
-    js::Array<double> z = stat.slice(start);  // metaAnalysis.ts:1696
-    js::Array<js::Array<double>> c = js::cast<js::Array<js::Array<double>>>(js::deref(est, "corr")->corr.slice(start).map([&](js::Array<double> row) -> js::Array<double> { return row.slice(start); }));  // metaAnalysis.ts:1697
-    js::Opt<js::Obj<::rs::models::designBasis::DesignCoordinates>> nearly = ::rs::models::metaAnalysis::coordinatesOf(X);  // metaAnalysis.ts:1698
+    js::Array<double> z = stat.slice(start);  // metaAnalysis.ts:1698
+    js::Array<js::Array<double>> c = js::cast<js::Array<js::Array<double>>>(js::deref(est, "corr")->corr.slice(start).map([&](js::Array<double> row) -> js::Array<double> { return row.slice(start); }));  // metaAnalysis.ts:1699
+    js::Opt<js::Obj<::rs::models::designBasis::DesignCoordinates>> nearly = ::rs::models::metaAnalysis::coordinatesOf(X);  // metaAnalysis.ts:1700
     try {
       if (!js::is_undefined(nearly)) {
-        js::Obj<::rs::_anon::userWeightedFit_Result> g = (js::is_null(userWeights) ? js::cast<js::Obj<::rs::_anon::userWeightedFit_Result>>(::rs::models::metaAnalysis::weightedFit(y, v, js::arg_copy(js::deref(js::opt_ref(nearly), "q")->q), tau2)) : ::rs::models::metaAnalysis::userWeightedFit(y, v, js::arg_copy(js::deref(js::opt_ref(nearly), "q")->q), tau2, js::cast<js::Array<double>>(userWeights)));  // metaAnalysis.ts:1702
-        js::Array<double> b = js::deref(g, "beta")->beta.slice(start);  // metaAnalysis.ts:1703
-        (qm = (::rs::internal::denseHelpers::dot(b, js::arg_copy(js::cast<js::Array<double>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(js::deref(g, "cov")->cov.slice(start).map([&](js::Array<double> row) -> js::Array<double> { return row.slice(start); }))), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(b))))) / kh));  // metaAnalysis.ts:1704
-      }  // metaAnalysis.ts:1700
+        js::Obj<::rs::_anon::userWeightedFit_Result> g = (js::is_null(userWeights) ? js::cast<js::Obj<::rs::_anon::userWeightedFit_Result>>(::rs::models::metaAnalysis::weightedFit(y, v, js::arg_copy(js::deref(js::opt_ref(nearly), "q")->q), tau2)) : ::rs::models::metaAnalysis::userWeightedFit(y, v, js::arg_copy(js::deref(js::opt_ref(nearly), "q")->q), tau2, js::cast<js::Array<double>>(userWeights)));  // metaAnalysis.ts:1704
+        js::Array<double> b = js::deref(g, "beta")->beta.slice(start);  // metaAnalysis.ts:1705
+        (qm = (::rs::internal::denseHelpers::dot(b, js::arg_copy(js::cast<js::Array<double>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(js::deref(g, "cov")->cov.slice(start).map([&](js::Array<double> row) -> js::Array<double> { return row.slice(start); }))), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(b))))) / kh));  // metaAnalysis.ts:1706
+      }  // metaAnalysis.ts:1702
       else {
-        (qm = ::rs::internal::denseHelpers::dot(z, js::arg_copy(js::cast<js::Array<double>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(c), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(z))))));  // metaAnalysis.ts:1705
+        (qm = ::rs::internal::denseHelpers::dot(z, js::arg_copy(js::cast<js::Array<double>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(c), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(z))))));  // metaAnalysis.ts:1707
       }
     }
     catch (...) {
-      (qm = js::NaN);  // metaAnalysis.ts:1707
+      (qm = js::NaN);  // metaAnalysis.ts:1709
     }
     if ((test != std::string_view("z", 1))) {
-      (qm /= m);  // metaAnalysis.ts:1711
-    }  // metaAnalysis.ts:1711
-    (qmp = js::cast<double>(((test == std::string_view("z", 1)) ? ::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(qm), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(m), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o52 = js::make<::rs::_anon::pbetaScalar_options>(); __o52->lowerTail = js::cast<js::Opt<bool>>(false); return __o52; }())) : ::rs::distributions::f::pf(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(qm), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(m), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o53 = js::make<::rs::_anon::pbetaScalar_options>(); __o53->lowerTail = js::cast<js::Opt<bool>>(false); return __o53; }())))));  // metaAnalysis.ts:1712
+      (qm /= m);  // metaAnalysis.ts:1713
+    }  // metaAnalysis.ts:1713
+    (qmp = js::cast<double>(((test == std::string_view("z", 1)) ? ::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(qm), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(m), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o52 = js::make<::rs::_anon::pbetaScalar_options>(); __o52->lowerTail = js::cast<js::Opt<bool>>(false); return __o52; }())) : ::rs::distributions::f::pf(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(qm), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(m), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o53 = js::make<::rs::_anon::pbetaScalar_options>(); __o53->lowerTail = js::cast<js::Opt<bool>>(false); return __o53; }())))));  // metaAnalysis.ts:1714
   }
-  double residualPrecision = js::deref(baseFit, "tracePNorm")->tracePNorm;  // metaAnalysis.ts:1714
-  double vtilde = ((df > 0.0) ? (((df * js::deref(baseFit, "minVariance")->minVariance)) / residualPrecision) : 0.0);  // metaAnalysis.ts:1715
-  double I2 = (((method == std::string_view("EE", 2)) || (method == std::string_view("FE", 2))) ? (((df > 0.0) && (js::deref(baseFit, "qe")->qe > 0.0)) ? (100.0 * js::Math::max(0.0, (((js::deref(baseFit, "qe")->qe - df)) / js::deref(baseFit, "qe")->qe))) : 0.0) : ((tau2 == 0.0) ? 0.0 : (((100.0 * tau2)) / ((tau2 + vtilde)))));  // metaAnalysis.ts:1718
-  double H2 = (((method == std::string_view("EE", 2)) || (method == std::string_view("FE", 2))) ? ((df > 0.0) ? (js::deref(baseFit, "qe")->qe / df) : 1.0) : ((tau2 == 0.0) ? 1.0 : (((tau2 + vtilde)) / vtilde)));  // metaAnalysis.ts:1726
+  double residualPrecision = js::deref(baseFit, "tracePNorm")->tracePNorm;  // metaAnalysis.ts:1716
+  double vtilde = ((df > 0.0) ? (((df * js::deref(baseFit, "minVariance")->minVariance)) / residualPrecision) : 0.0);  // metaAnalysis.ts:1717
+  double I2 = (((method == std::string_view("EE", 2)) || (method == std::string_view("FE", 2))) ? (((df > 0.0) && (js::deref(baseFit, "qe")->qe > 0.0)) ? (100.0 * js::Math::max(0.0, (((js::deref(baseFit, "qe")->qe - df)) / js::deref(baseFit, "qe")->qe))) : 0.0) : ((tau2 == 0.0) ? 0.0 : (((100.0 * tau2)) / ((tau2 + vtilde)))));  // metaAnalysis.ts:1720
+  double H2 = (((method == std::string_view("EE", 2)) || (method == std::string_view("FE", 2))) ? ((df > 0.0) ? (js::deref(baseFit, "qe")->qe / df) : 1.0) : ((tau2 == 0.0) ? 1.0 : (((tau2 + vtilde)) / vtilde)));  // metaAnalysis.ts:1728
   auto fixedR2 = [&]() -> double {
-  js::Array<double> vw = (js::is_null(userWeights) ? v : js::cast<js::Array<double>>(js::cast<js::Array<double>>(userWeights).map([&](double z) -> double { return (((z > 0.0) ? (1.0 / z) : js::Infinity)); })));  // metaAnalysis.ts:1739
-  double rss = js::deref(::rs::models::metaAnalysis::weightedFit(y, vw, X, 0.0), "qe")->qe;  // metaAnalysis.ts:1740
-  double tss = js::deref(::rs::models::metaAnalysis::weightedFit(y, vw, js::arg_copy(js::cast<js::Array<js::Array<double>>>(X.map([&]() -> js::Array<double> { return js::Array<double>{1.0}; }))), 0.0), "qe")->qe;  // metaAnalysis.ts:1741
+  js::Array<double> vw = (js::is_null(userWeights) ? v : js::cast<js::Array<double>>(js::cast<js::Array<double>>(userWeights).map([&](double z) -> double { return (((z > 0.0) ? (1.0 / z) : js::Infinity)); })));  // metaAnalysis.ts:1741
+  double rss = js::deref(::rs::models::metaAnalysis::weightedFit(y, vw, X, 0.0), "qe")->qe;  // metaAnalysis.ts:1742
+  double tss = js::deref(::rs::models::metaAnalysis::weightedFit(y, vw, js::arg_copy(js::cast<js::Array<js::Array<double>>>(X.map([&]() -> js::Array<double> { return js::Array<double>{1.0}; }))), 0.0), "qe")->qe;  // metaAnalysis.ts:1743
   if ((!((tss > 0.0)) || ((k - p) <= 0.0))) {
-    return 0.0;  // metaAnalysis.ts:1742
-  }  // metaAnalysis.ts:1742
-  return (100.0 * js::Math::max(0.0, (1.0 - (((rss / tss)) * ((((k - 1.0)) / ((k - p))))))));  // metaAnalysis.ts:1743
-};  // metaAnalysis.ts:1738
-  js::Opt<double> R2 = ((js::is_undefined(js::deref(opts, "mods")->mods) || (p == 1.0)) ? js::cast<js::Opt<double>>(js::Null{}) : js::cast<js::Opt<double>>((((method == std::string_view("EE", 2)) || (method == std::string_view("FE", 2))) ? (hasIntercept ? js::fn_of(fixedR2, "fixedR2")() : 0.0) : ((tau2Null > 0.0) ? (100.0 * js::Math::max(0.0, (((tau2Null - tau2)) / tau2Null))) : 0.0))));  // metaAnalysis.ts:1745
-  double info = ::rs::models::metaAnalysis::tau2StandardError(y, v, X, method, tau2, fit, fitAt, userWeights);  // metaAnalysis.ts:1755
-  js::Obj<::rs::_anon::rma_out> out = ::rs::models::metaAnalysis::withFormula<js::Obj<::rs::_anon::rma_out>>(js::cast<js::Obj<::rs::_anon::withFormula_built>>(built), ::rs::internal::warnings::reported<js::Obj<::rs::_anon::rma_out>>(js::arg_copy(js::String("rma")), [&]() { auto __o54 = js::make<::rs::_anon::rma_out>(); __o54->beta = [&]() { auto __o55 = js::make<::rs::_anon::rma_out_beta>(); __o55->dim = js::Array<double>{p, 1.0}; __o55->rowNames = ((p == 1.0) ? js::cast<std::variant<js::Array<js::String>, js::String>>((js::nullish<js::String>(js::get_opt(js::deref(built, "names")->names, js::ii(0.0)), [&]() { return js::String("intrcpt"); }))) : js::cast<std::variant<js::Array<js::String>, js::String>>(js::deref(built, "names")->names)); __o55->colNames = js::Null{}; __o55->rows = js::cast<js::Array<js::Array<double>>>(js::deref(est, "beta")->beta.map([&](double z) -> js::Array<double> { return js::Array<double>{z}; })); return __o55; }(); __o54->se = ::rs::models::metaAnalysis::scalar(se); __o54->zval = ::rs::models::metaAnalysis::scalar(stat); __o54->pval = ::rs::models::metaAnalysis::scalar(pv); __o54->ci_lb = ::rs::models::metaAnalysis::scalar(lower); __o54->ci_ub = ::rs::models::metaAnalysis::scalar(upper); __o54->tau2 = tau2; __o54->se_tau2 = info; __o54->QE = js::deref(baseFit, "qe")->qe; __o54->QEp = ((df == 0.0) ? 1.0 : js::cast<double>(::rs::distributions::chisq::pchisq(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::deref(baseFit, "qe")->qe)), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o56 = js::make<::rs::_anon::pbetaScalar_options>(); __o56->lowerTail = js::cast<js::Opt<bool>>(false); return __o56; }())))); __o54->QM = qm; __o54->QMp = qmp; __o54->R2 = R2; __o54->p = p; __o54->m = m; __o54->I2 = I2; __o54->H2 = H2; __o54->k = k; __o54->yi = y; __o54->vi = v; __o54->mods = X; __o54->intercept = hasIntercept; __o54->method = method; __o54->test = test; __o54->level = level; __o54->warnings = js::deref(built, "warnings")->warnings; __o54->covariance = covariance; __o54->tau2Null = tau2Null; __o54->weights = userWeights; return __o54; }(), js::Array<js::Value>{}));  // metaAnalysis.ts:1756
+    return 0.0;  // metaAnalysis.ts:1744
+  }  // metaAnalysis.ts:1744
+  return (100.0 * js::Math::max(0.0, (1.0 - (((rss / tss)) * ((((k - 1.0)) / ((k - p))))))));  // metaAnalysis.ts:1745
+};  // metaAnalysis.ts:1740
+  js::Opt<double> R2 = ((js::is_undefined(js::deref(opts, "mods")->mods) || (p == 1.0)) ? js::cast<js::Opt<double>>(js::Null{}) : js::cast<js::Opt<double>>((((method == std::string_view("EE", 2)) || (method == std::string_view("FE", 2))) ? (hasIntercept ? js::fn_of(fixedR2, "fixedR2")() : 0.0) : ((tau2Null > 0.0) ? (100.0 * js::Math::max(0.0, (((tau2Null - tau2)) / tau2Null))) : 0.0))));  // metaAnalysis.ts:1747
+  double info = ::rs::models::metaAnalysis::tau2StandardError(y, v, X, method, tau2, fit, fitAt, userWeights);  // metaAnalysis.ts:1757
+  js::Obj<::rs::_anon::rma_out> out = ::rs::models::metaAnalysis::withFormula<js::Obj<::rs::_anon::rma_out>>(js::cast<js::Obj<::rs::_anon::withFormula_built>>(built), ::rs::internal::warnings::reported<js::Obj<::rs::_anon::rma_out>>(js::arg_copy(js::String("rma")), [&]() { auto __o54 = js::make<::rs::_anon::rma_out>(); __o54->beta = [&]() { auto __o55 = js::make<::rs::_anon::rma_out_beta>(); __o55->dim = js::Array<double>{p, 1.0}; __o55->rowNames = ((p == 1.0) ? js::cast<std::variant<js::Array<js::String>, js::String>>((js::nullish<js::String>(js::get_opt(js::deref(built, "names")->names, js::ii(0.0)), [&]() { return js::String("intrcpt"); }))) : js::cast<std::variant<js::Array<js::String>, js::String>>(js::deref(built, "names")->names)); __o55->colNames = js::Null{}; __o55->rows = js::cast<js::Array<js::Array<double>>>(js::deref(est, "beta")->beta.map([&](double z) -> js::Array<double> { return js::Array<double>{z}; })); return __o55; }(); __o54->se = ::rs::models::metaAnalysis::scalar(se); __o54->zval = ::rs::models::metaAnalysis::scalar(stat); __o54->pval = ::rs::models::metaAnalysis::scalar(pv); __o54->ci_lb = ::rs::models::metaAnalysis::scalar(lower); __o54->ci_ub = ::rs::models::metaAnalysis::scalar(upper); __o54->tau2 = tau2; __o54->se_tau2 = info; __o54->QE = js::deref(baseFit, "qe")->qe; __o54->QEp = ((df == 0.0) ? 1.0 : js::cast<double>(::rs::distributions::chisq::pchisq(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::deref(baseFit, "qe")->qe)), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o56 = js::make<::rs::_anon::pbetaScalar_options>(); __o56->lowerTail = js::cast<js::Opt<bool>>(false); return __o56; }())))); __o54->QM = qm; __o54->QMp = qmp; __o54->R2 = R2; __o54->p = p; __o54->m = m; __o54->I2 = I2; __o54->H2 = H2; __o54->k = k; __o54->yi = y; __o54->vi = v; __o54->mods = X; __o54->intercept = hasIntercept; __o54->method = method; __o54->test = test; __o54->level = level; __o54->warnings = js::deref(built, "warnings")->warnings; __o54->covariance = covariance; __o54->tau2Null = tau2Null; __o54->weights = userWeights; return __o54; }(), js::Array<js::Value>{}));  // metaAnalysis.ts:1758
   if (isEscalc) {
-    js::field_set(out, js::String("escalcMeasure"), js::prop(js::to_value(yi), js::String("measure")));  // metaAnalysis.ts:1795
-  }  // metaAnalysis.ts:1795
-  return js::cast<js::Obj<::rs::models::metaAnalysis::RmaResult>>(::rs::models::metaAnalysis::studiesOfFit(js::cast<js::Obj<::rs::_anon::studiesOfFit_Result>>(out)));  // metaAnalysis.ts:1796
+    js::field_set(out, js::String("escalcMeasure"), js::prop(js::to_value(yi), js::String("measure")));  // metaAnalysis.ts:1797
+  }  // metaAnalysis.ts:1797
+  return js::cast<js::Obj<::rs::models::metaAnalysis::RmaResult>>(::rs::models::metaAnalysis::studiesOfFit(js::cast<js::Obj<::rs::_anon::studiesOfFit_Result>>(out)));  // metaAnalysis.ts:1798
 }
 
-// metaAnalysis.ts:1804
+// metaAnalysis.ts:1806
 js::Obj<::rs::_anon::confintRma_Result> confintRma(const js::Obj<::rs::models::metaAnalysis::RmaResult>& object, const js::Opt<js::Obj<::rs::models::metaAnalysis::ConfintRmaOptions>>& options__arg) {
   js::Obj<::rs::models::metaAnalysis::ConfintRmaOptions> options = js::defaulted<js::Obj<::rs::models::metaAnalysis::ConfintRmaOptions>>(options__arg, [&]() { return [&]() { auto __o58 = js::make<::rs::models::metaAnalysis::ConfintRmaOptions>();  return __o58; }(); });
-  if (!js::options_known(options, ::rs::models::metaAnalysis::CONFINT_RMA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::metaAnalysis::CONFINT_RMA_KEYS), js::arg_copy(js::String("confintRma"))); }  // metaAnalysis.ts:1845
-  ::rs::models::fitKind::requireKind(js::arg_copy(js::String("confintRma")), js::cast<js::Value>(object), js::Array<js::String>{js::String("rma")});  // metaAnalysis.ts:1846
-  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return ((((js::deref(object, "method")->method == std::string_view("GENQ", 4)) || (js::deref(object, "method")->method == std::string_view("GENQM", 5))) ? js::String("GENQ") : js::String("QP"))); });  // metaAnalysis.ts:1847
-  double level = ::rs::models::metaAnalysis::metaforLevel(js::nullish<double>(js::deref(options, "level")->level, [&]() { return js::deref(object, "level")->level; }));  // metaAnalysis.ts:1848
-  double alpha = (1.0 - (level / 100.0));  // metaAnalysis.ts:1849
+  if (!js::options_known(options, ::rs::models::metaAnalysis::CONFINT_RMA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::metaAnalysis::CONFINT_RMA_KEYS), js::arg_copy(js::String("confintRma"))); }  // metaAnalysis.ts:1847
+  ::rs::models::fitKind::requireKind(js::arg_copy(js::String("confintRma")), js::cast<js::Value>(object), js::Array<js::String>{js::String("rma")});  // metaAnalysis.ts:1848
+  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return ((((js::deref(object, "method")->method == std::string_view("GENQ", 4)) || (js::deref(object, "method")->method == std::string_view("GENQM", 5))) ? js::String("GENQ") : js::String("QP"))); });  // metaAnalysis.ts:1849
+  double level = ::rs::models::metaAnalysis::metaforLevel(js::nullish<double>(js::deref(options, "level")->level, [&]() { return js::deref(object, "level")->level; }));  // metaAnalysis.ts:1850
+  double alpha = (1.0 - (level / 100.0));  // metaAnalysis.ts:1851
   if (((((type != std::string_view("QP", 2)) && (type != std::string_view("PL", 2))) && (type != std::string_view("GENQ", 4))) && (type != std::string_view("HT", 2)))) {
-    throw js::RangeError(js::String("type must be 'QP', 'GENQ', 'PL' or 'HT'"));  // metaAnalysis.ts:1851
-  }  // metaAnalysis.ts:1850
+    throw js::RangeError(js::String("type must be 'QP', 'GENQ', 'PL' or 'HT'"));  // metaAnalysis.ts:1853
+  }  // metaAnalysis.ts:1852
   if (((js::deref(object, "method")->method == std::string_view("EE", 2)) || (js::deref(object, "method")->method == std::string_view("FE", 2)))) {
-    throw js::RangeError(js::String("Model does not contain a random-effects component."));  // metaAnalysis.ts:1853
-  }  // metaAnalysis.ts:1853
+    throw js::RangeError(js::String("Model does not contain a random-effects component."));  // metaAnalysis.ts:1855
+  }  // metaAnalysis.ts:1855
   if ((type == std::string_view("HT", 2))) {
     if ((js::length(js::get(js::deref(object, "mods")->mods, js::ii(0.0))) != 1.0)) {
-      throw js::RangeError(js::String("Method only applicable to models without moderators."));  // metaAnalysis.ts:1856
-    }  // metaAnalysis.ts:1855
-  }  // metaAnalysis.ts:1854
+      throw js::RangeError(js::String("Method only applicable to models without moderators."));  // metaAnalysis.ts:1858
+    }  // metaAnalysis.ts:1857
+  }  // metaAnalysis.ts:1856
   if ((((type == std::string_view("GENQ", 4)) && (js::deref(object, "method")->method != std::string_view("GENQ", 4))) && (js::deref(object, "method")->method != std::string_view("GENQM", 5)))) {
-    throw js::RangeError(js::String("Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option."));  // metaAnalysis.ts:1860
-  }  // metaAnalysis.ts:1859
-  js::Obj<::rs::_anon::weightedFit_Result> fit = ::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), js::deref(object, "tau2")->tau2);  // metaAnalysis.ts:1861
-  double df = (js::deref(object, "k")->k - js::length(js::get(js::deref(object, "mods")->mods, js::ii(0.0))));  // metaAnalysis.ts:1862
-  double lo = 0.0;  // metaAnalysis.ts:1863
-  double hi = js::NaN;  // metaAnalysis.ts:1864
-  bool empty = false;  // metaAnalysis.ts:1865
+    throw js::RangeError(js::String("Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option."));  // metaAnalysis.ts:1862
+  }  // metaAnalysis.ts:1861
+  js::Obj<::rs::_anon::weightedFit_Result> fit = ::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), js::deref(object, "tau2")->tau2);  // metaAnalysis.ts:1863
+  double df = (js::deref(object, "k")->k - js::length(js::get(js::deref(object, "mods")->mods, js::ii(0.0))));  // metaAnalysis.ts:1864
+  double lo = 0.0;  // metaAnalysis.ts:1865
+  double hi = js::NaN;  // metaAnalysis.ts:1866
+  bool empty = false;  // metaAnalysis.ts:1867
   if ((type == std::string_view("GENQ", 4))) {
-    [&]() { auto __d59 = js::cast<std::array<double, 2>>(::rs::meta::genq::genqRoots(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), js::arg_copy(js::cast<js::Array<double>>(js::deref(object, "weights")->weights)), js::arg_copy(js::Array<double>{(1.0 - (alpha / 2.0)), (alpha / 2.0)}))); lo = __d59[0]; hi = __d59[1]; }();  // metaAnalysis.ts:1869
-  }  // metaAnalysis.ts:1866
+    [&]() { auto __d59 = js::cast<std::array<double, 2>>(::rs::meta::genq::genqRoots(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), js::arg_copy(js::cast<js::Array<double>>(js::deref(object, "weights")->weights)), js::arg_copy(js::Array<double>{(1.0 - (alpha / 2.0)), (alpha / 2.0)}))); lo = __d59[0]; hi = __d59[1]; }();  // metaAnalysis.ts:1871
+  }  // metaAnalysis.ts:1868
   else {
     if ((type == std::string_view("QP", 2))) {
-      js::Obj<::rs::_anon::weightedFit_Result> base = ::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), 0.0);  // metaAnalysis.ts:1871
-      double qUpper = js::cast<double>(::rs::distributions::chisq::qchisq(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (alpha / 2.0)))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df)));  // metaAnalysis.ts:1872
-      double qLower = js::cast<double>(::rs::distributions::chisq::qchisq(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((alpha / 2.0))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df)));  // metaAnalysis.ts:1873
-      double qAtZero = js::deref(base, "qe")->qe;  // metaAnalysis.ts:1874
-      auto qAt = [&](double t) -> double { return js::deref(::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), t), "qe")->qe; };  // metaAnalysis.ts:1875
-      double start = ((js::deref(object, "tau2")->tau2 > 0.0) ? js::deref(object, "tau2")->tau2 : js::deref(base, "minVariance")->minVariance);  // metaAnalysis.ts:1876
-      (lo = ((qAtZero <= qUpper) ? 0.0 : ::rs::models::metaAnalysis::upperRoot([&](double t) -> double { return (js::fn_of(qAt, "qAt")(t) - qUpper); }, start)));  // metaAnalysis.ts:1877
-      (empty = (qAtZero <= qLower));  // metaAnalysis.ts:1881
-      (hi = (empty ? 0.0 : ::rs::models::metaAnalysis::upperRoot([&](double t) -> double { return (js::fn_of(qAt, "qAt")(t) - qLower); }, start)));  // metaAnalysis.ts:1882
-    }  // metaAnalysis.ts:1870
+      js::Obj<::rs::_anon::weightedFit_Result> base = ::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), 0.0);  // metaAnalysis.ts:1873
+      double qUpper = js::cast<double>(::rs::distributions::chisq::qchisq(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (alpha / 2.0)))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df)));  // metaAnalysis.ts:1874
+      double qLower = js::cast<double>(::rs::distributions::chisq::qchisq(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((alpha / 2.0))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df)));  // metaAnalysis.ts:1875
+      double qAtZero = js::deref(base, "qe")->qe;  // metaAnalysis.ts:1876
+      auto qAt = [&](double t) -> double { return js::deref(::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), t), "qe")->qe; };  // metaAnalysis.ts:1877
+      double start = ((js::deref(object, "tau2")->tau2 > 0.0) ? js::deref(object, "tau2")->tau2 : js::deref(base, "minVariance")->minVariance);  // metaAnalysis.ts:1878
+      (lo = ((qAtZero <= qUpper) ? 0.0 : ::rs::models::metaAnalysis::upperRoot([&](double t) -> double { return (js::fn_of(qAt, "qAt")(t) - qUpper); }, start)));  // metaAnalysis.ts:1879
+      (empty = (qAtZero <= qLower));  // metaAnalysis.ts:1883
+      (hi = (empty ? 0.0 : ::rs::models::metaAnalysis::upperRoot([&](double t) -> double { return (js::fn_of(qAt, "qAt")(t) - qLower); }, start)));  // metaAnalysis.ts:1884
+    }  // metaAnalysis.ts:1872
     else {
-      double cutoff = js::cast<double>(::rs::distributions::chisq::qchisq(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((level / 100.0))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(1.0))));  // metaAnalysis.ts:1884
-      bool reml = (js::deref(object, "method")->method == std::string_view("REML", 4));  // metaAnalysis.ts:1888
-      js::Opt<js::Array<double>> w = js::nullish<js::Opt<js::Array<double>>>(js::deref(object, "weights")->weights, [&]() { return js::cast<js::Opt<js::Array<double>>>(js::Null{}); });  // metaAnalysis.ts:1893
+      double cutoff = js::cast<double>(::rs::distributions::chisq::qchisq(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((level / 100.0))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(1.0))));  // metaAnalysis.ts:1886
+      bool reml = (js::deref(object, "method")->method == std::string_view("REML", 4));  // metaAnalysis.ts:1890
+      js::Opt<js::Array<double>> w = js::nullish<js::Opt<js::Array<double>>>(js::deref(object, "weights")->weights, [&]() { return js::cast<js::Opt<js::Array<double>>>(js::Null{}); });  // metaAnalysis.ts:1895
       auto llOf = [&](js::Obj<::rs::_anon::weightedFit_Result> f, double t) -> double {
   if (js::is_null(w)) {
-    return (reml ? js::deref(f, "logLik")->logLik : js::deref(f, "mlLogLik")->mlLogLik);  // metaAnalysis.ts:1895
-  }  // metaAnalysis.ts:1895
-  js::Array<double> b = js::deref(::rs::models::metaAnalysis::userWeightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), t, js::cast<js::Array<double>>(w)), "beta")->beta;  // metaAnalysis.ts:1896
+    return (reml ? js::deref(f, "logLik")->logLik : js::deref(f, "mlLogLik")->mlLogLik);  // metaAnalysis.ts:1897
+  }  // metaAnalysis.ts:1897
+  js::Array<double> b = js::deref(::rs::models::metaAnalysis::userWeightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), t, js::cast<js::Array<double>>(w)), "beta")->beta;  // metaAnalysis.ts:1898
   double ml = ((-0.5) * js::cast<double>(js::deref(object, "yi")->yi.reduce([&](double s, double y, double i) -> double {
-  double m = (js::get(js::deref(object, "vi")->vi, js::ii(i)) + t);  // metaAnalysis.ts:1900
-  double r = (y - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(js::deref(object, "mods")->mods, js::ii(i))), b));  // metaAnalysis.ts:1900
-  return ((s + js::Math::log(m)) + (((r * r)) / m));  // metaAnalysis.ts:1901
-}, 0.0)));  // metaAnalysis.ts:1897
-  return (reml ? (ml + ((js::deref(f, "logLik")->logLik - js::deref(f, "mlLogLik")->mlLogLik))) : ml);  // metaAnalysis.ts:1903
-};  // metaAnalysis.ts:1894
-      auto ll = [&](double t) -> double { return js::fn_of(llOf, "llOf")(::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), t), t); };  // metaAnalysis.ts:1905
-      double llHat = js::fn_of(llOf, "llOf")(fit, js::deref(object, "tau2")->tau2);  // metaAnalysis.ts:1906
-      auto target = [&](double t) -> double { return ((2.0 * ((llHat - js::fn_of(ll, "ll")(t)))) - cutoff); };  // metaAnalysis.ts:1907
+  double m = (js::get(js::deref(object, "vi")->vi, js::ii(i)) + t);  // metaAnalysis.ts:1902
+  double r = (y - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(js::deref(object, "mods")->mods, js::ii(i))), b));  // metaAnalysis.ts:1902
+  return ((s + js::Math::log(m)) + (((r * r)) / m));  // metaAnalysis.ts:1903
+}, 0.0)));  // metaAnalysis.ts:1899
+  return (reml ? (ml + ((js::deref(f, "logLik")->logLik - js::deref(f, "mlLogLik")->mlLogLik))) : ml);  // metaAnalysis.ts:1905
+};  // metaAnalysis.ts:1896
+      auto ll = [&](double t) -> double { return js::fn_of(llOf, "llOf")(::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), t), t); };  // metaAnalysis.ts:1907
+      double llHat = js::fn_of(llOf, "llOf")(fit, js::deref(object, "tau2")->tau2);  // metaAnalysis.ts:1908
+      auto target = [&](double t) -> double { return ((2.0 * ((llHat - js::fn_of(ll, "ll")(t)))) - cutoff); };  // metaAnalysis.ts:1909
       if ((js::deref(object, "tau2")->tau2 > 0.0)) {
-        (lo = ((js::fn_of(target, "target")(0.0) <= 0.0) ? 0.0 : ::rs::models::metaAnalysis::root(target, 0.0, js::deref(object, "tau2")->tau2)));  // metaAnalysis.ts:1911
-        double upper = (js::deref(object, "tau2")->tau2 * 2.0);  // metaAnalysis.ts:1912
-        double value = js::fn_of(target, "target")(upper);  // metaAnalysis.ts:1913
+        (lo = ((js::fn_of(target, "target")(0.0) <= 0.0) ? 0.0 : ::rs::models::metaAnalysis::root(target, 0.0, js::deref(object, "tau2")->tau2)));  // metaAnalysis.ts:1913
+        double upper = (js::deref(object, "tau2")->tau2 * 2.0);  // metaAnalysis.ts:1914
+        double value = js::fn_of(target, "target")(upper);  // metaAnalysis.ts:1915
         for (double i = 0.0; (((i < 2100.0) && (value < 0.0)) && js::Number::isFinite(upper)); i++) {
-          (upper *= 2.0);  // metaAnalysis.ts:1915
-          (value = js::fn_of(target, "target")(upper));  // metaAnalysis.ts:1916
-        }  // metaAnalysis.ts:1914
-        (hi = ((value >= 0.0) ? ::rs::models::metaAnalysis::root(target, js::deref(object, "tau2")->tau2, upper) : js::NaN));  // metaAnalysis.ts:1918
-      }  // metaAnalysis.ts:1908
+          (upper *= 2.0);  // metaAnalysis.ts:1917
+          (value = js::fn_of(target, "target")(upper));  // metaAnalysis.ts:1918
+        }  // metaAnalysis.ts:1916
+        (hi = ((value >= 0.0) ? ::rs::models::metaAnalysis::root(target, js::deref(object, "tau2")->tau2, upper) : js::NaN));  // metaAnalysis.ts:1920
+      }  // metaAnalysis.ts:1910
       else {
-        double upper = js::deref(::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), 0.0), "minVariance")->minVariance;  // metaAnalysis.ts:1920
-        double value = js::fn_of(target, "target")(upper);  // metaAnalysis.ts:1921
+        double upper = js::deref(::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), 0.0), "minVariance")->minVariance;  // metaAnalysis.ts:1922
+        double value = js::fn_of(target, "target")(upper);  // metaAnalysis.ts:1923
         for (double i = 0.0; (((i < 2100.0) && (value < 0.0)) && js::Number::isFinite(upper)); i++) {
-          (upper *= 2.0);  // metaAnalysis.ts:1923
-          (value = js::fn_of(target, "target")(upper));  // metaAnalysis.ts:1924
-        }  // metaAnalysis.ts:1922
-        (hi = ((value >= 0.0) ? ::rs::models::metaAnalysis::root(target, 0.0, upper) : js::NaN));  // metaAnalysis.ts:1926
+          (upper *= 2.0);  // metaAnalysis.ts:1925
+          (value = js::fn_of(target, "target")(upper));  // metaAnalysis.ts:1926
+        }  // metaAnalysis.ts:1924
+        (hi = ((value >= 0.0) ? ::rs::models::metaAnalysis::root(target, 0.0, upper) : js::NaN));  // metaAnalysis.ts:1928
       }
     }
   }
-  js::Obj<::rs::_anon::weightedFit_Result> base = ::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), 0.0);  // metaAnalysis.ts:1929
-  double vtilde = ((df > 0.0) ? (((df * js::deref(base, "minVariance")->minVariance)) / js::deref(base, "tracePNorm")->tracePNorm) : 0.0);  // metaAnalysis.ts:1930
-  auto transform = [&](double t) -> js::Array<double> { return js::Array<double>{t, js::Math::sqrt(t), (((100.0 * t)) / ((t + vtilde))), (((t + vtilde)) / vtilde)}; };  // metaAnalysis.ts:1931
-  js::Array<double> est = js::fn_of(transform, "transform")(js::deref(object, "tau2")->tau2);  // metaAnalysis.ts:1932
+  js::Obj<::rs::_anon::weightedFit_Result> base = ::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(object, "mods")->mods), 0.0);  // metaAnalysis.ts:1931
+  double vtilde = ((df > 0.0) ? (((df * js::deref(base, "minVariance")->minVariance)) / js::deref(base, "tracePNorm")->tracePNorm) : 0.0);  // metaAnalysis.ts:1932
+  auto transform = [&](double t) -> js::Array<double> { return js::Array<double>{t, js::Math::sqrt(t), (((100.0 * t)) / ((t + vtilde))), (((t + vtilde)) / vtilde)}; };  // metaAnalysis.ts:1933
+  js::Array<double> est = js::fn_of(transform, "transform")(js::deref(object, "tau2")->tau2);  // metaAnalysis.ts:1934
   if ((type == std::string_view("HT", 2))) {
-    double k = js::deref(object, "k")->k;  // metaAnalysis.ts:1937
-    double q = js::deref(base, "qe")->qe;  // metaAnalysis.ts:1937
-    double z = js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (alpha / 2.0))))));  // metaAnalysis.ts:1937
-    double seLogH = ((q > k) ? (((0.5 * ((js::Math::log(q) - js::Math::log((k - 1.0)))))) / ((js::Math::sqrt((2.0 * q)) - js::Math::sqrt(((2.0 * k) - 3.0))))) : js::Math::sqrt((((1.0 / ((2.0 * ((k - 2.0)))))) * ((1.0 - (1.0 / ((3.0 * js::pow(((k - 2.0)), 2.0)))))))));  // metaAnalysis.ts:1938
-    double h2lb = js::Math::max(1.0, (js::get(est, js::ii(3.0)) * js::Math::exp((((-2.0) * z) * seLogH))));  // metaAnalysis.ts:1940
-    double h2ub = (js::get(est, js::ii(3.0)) * js::Math::exp(((2.0 * z) * seLogH)));  // metaAnalysis.ts:1940
+    double k = js::deref(object, "k")->k;  // metaAnalysis.ts:1939
+    double q = js::deref(base, "qe")->qe;  // metaAnalysis.ts:1939
+    double z = js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (alpha / 2.0))))));  // metaAnalysis.ts:1939
+    double seLogH = ((q > k) ? (((0.5 * ((js::Math::log(q) - js::Math::log((k - 1.0)))))) / ((js::Math::sqrt((2.0 * q)) - js::Math::sqrt(((2.0 * k) - 3.0))))) : js::Math::sqrt((((1.0 / ((2.0 * ((k - 2.0)))))) * ((1.0 - (1.0 / ((3.0 * js::pow(((k - 2.0)), 2.0)))))))));  // metaAnalysis.ts:1940
+    double h2lb = js::Math::max(1.0, (js::get(est, js::ii(3.0)) * js::Math::exp((((-2.0) * z) * seLogH))));  // metaAnalysis.ts:1942
+    double h2ub = (js::get(est, js::ii(3.0)) * js::Math::exp(((2.0 * z) * seLogH)));  // metaAnalysis.ts:1942
     auto fromH2 = [&](double h) -> js::Array<double> {
-  double t = (((h - 1.0)) * vtilde);  // metaAnalysis.ts:1941
-  return js::Array<double>{t, js::Math::sqrt(t), (((100.0 * ((h - 1.0)))) / h), h};  // metaAnalysis.ts:1941
-};  // metaAnalysis.ts:1941
-    (lo = js::get(js::fn_of(fromH2, "fromH2")(h2lb), js::ii(0.0)));  // metaAnalysis.ts:1942
-    (hi = js::get(js::fn_of(fromH2, "fromH2")(h2ub), js::ii(0.0)));  // metaAnalysis.ts:1942
-  }  // metaAnalysis.ts:1933
-  js::Array<double> low = js::fn_of(transform, "transform")(lo);  // metaAnalysis.ts:1944
-  js::Array<double> up = js::fn_of(transform, "transform")(hi);  // metaAnalysis.ts:1945
-  js::Array<js::String> labels = js::Array<js::String>{js::String("tau^2"), js::String("tau"), js::String("I^2(%)"), js::String("H^2")};  // metaAnalysis.ts:1946
-  return js::cast<js::Obj<::rs::_anon::confintRma_Result>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::confintRma_Anon>>([&]() { auto __o60 = js::make<::rs::_anon::confintRma_Anon>(); __o60->random = [&]() { auto __o61 = js::make<::rs::_anon::confintRma_Result_random>(); __o61->dim = js::Array<double>{4.0, 3.0}; __o61->rowNames = labels; __o61->colNames = js::Array<js::String>{js::String("estimate"), js::String("ci.lb"), js::String("ci.ub")}; __o61->rows = js::cast<js::Array<js::Obj<::rs::_anon::confintRma_Result_random_rowsItem>>>(labels.map([&](js::String _u, double i) -> js::Obj<::rs::_anon::confintRma_Result_random_rowsItem> { return ([&]() { auto __o62 = js::make<::rs::_anon::confintRma_Result_random_rowsItem>(); __o62->estimate = js::get(est, js::ii(i)); __o62->ci_lb = js::get(low, js::ii(i)); __o62->ci_ub = js::get(up, js::ii(i)); return __o62; }()); })); return __o61; }(); __o60->digits = [&]() { auto __o63 = js::make<::rs::_anon::confintRma_Anon_digits>(); __o63->est = js::String("4"); __o63->se = js::String("4"); __o63->test = js::String("4"); __o63->pval = js::String("4"); __o63->ci = js::String("4"); __o63->var = js::String("4"); __o63->sevar = js::String("4"); __o63->fit = js::String("4"); __o63->het = js::String("4"); return __o63; }(); __o60->ci_null = empty; __o60->lb_sign = (empty ? js::String("<") : js::String("")); __o60->ub_sign = (empty ? js::String("<") : js::String("")); __o60->tau2_min = js::String("0"); __o60->warnings = js::deref(object, "warnings")->warnings.slice(); return __o60; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::metaAnalysis::RmaResult>>{object}))));  // metaAnalysis.ts:1947
+  double t = (((h - 1.0)) * vtilde);  // metaAnalysis.ts:1943
+  return js::Array<double>{t, js::Math::sqrt(t), (((100.0 * ((h - 1.0)))) / h), h};  // metaAnalysis.ts:1943
+};  // metaAnalysis.ts:1943
+    (lo = js::get(js::fn_of(fromH2, "fromH2")(h2lb), js::ii(0.0)));  // metaAnalysis.ts:1944
+    (hi = js::get(js::fn_of(fromH2, "fromH2")(h2ub), js::ii(0.0)));  // metaAnalysis.ts:1944
+  }  // metaAnalysis.ts:1935
+  js::Array<double> low = js::fn_of(transform, "transform")(lo);  // metaAnalysis.ts:1946
+  js::Array<double> up = js::fn_of(transform, "transform")(hi);  // metaAnalysis.ts:1947
+  js::Array<js::String> labels = js::Array<js::String>{js::String("tau^2"), js::String("tau"), js::String("I^2(%)"), js::String("H^2")};  // metaAnalysis.ts:1948
+  return js::cast<js::Obj<::rs::_anon::confintRma_Result>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::confintRma_Anon>>([&]() { auto __o60 = js::make<::rs::_anon::confintRma_Anon>(); __o60->random = [&]() { auto __o61 = js::make<::rs::_anon::confintRma_Result_random>(); __o61->dim = js::Array<double>{4.0, 3.0}; __o61->rowNames = labels; __o61->colNames = js::Array<js::String>{js::String("estimate"), js::String("ci.lb"), js::String("ci.ub")}; __o61->rows = js::cast<js::Array<js::Obj<::rs::_anon::confintRma_Result_random_rowsItem>>>(labels.map([&](js::String _u, double i) -> js::Obj<::rs::_anon::confintRma_Result_random_rowsItem> { return ([&]() { auto __o62 = js::make<::rs::_anon::confintRma_Result_random_rowsItem>(); __o62->estimate = js::get(est, js::ii(i)); __o62->ci_lb = js::get(low, js::ii(i)); __o62->ci_ub = js::get(up, js::ii(i)); return __o62; }()); })); return __o61; }(); __o60->digits = [&]() { auto __o63 = js::make<::rs::_anon::confintRma_Anon_digits>(); __o63->est = js::String("4"); __o63->se = js::String("4"); __o63->test = js::String("4"); __o63->pval = js::String("4"); __o63->ci = js::String("4"); __o63->var = js::String("4"); __o63->sevar = js::String("4"); __o63->fit = js::String("4"); __o63->het = js::String("4"); return __o63; }(); __o60->ci_null = empty; __o60->lb_sign = (empty ? js::String("<") : js::String("")); __o60->ub_sign = (empty ? js::String("<") : js::String("")); __o60->tau2_min = js::String("0"); __o60->warnings = js::deref(object, "warnings")->warnings.slice(); return __o60; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::metaAnalysis::RmaResult>>{object}))));  // metaAnalysis.ts:1949
 }
 
-// metaAnalysis.ts:1969
+// metaAnalysis.ts:1971
 js::Obj<::rs::_anon::predictRma_Result> predictRma(const js::Obj<::rs::models::metaAnalysis::RmaResult>& object, const js::Opt<js::Obj<::rs::models::metaAnalysis::PredictRmaOptions>>& options__arg) {
   js::Obj<::rs::models::metaAnalysis::PredictRmaOptions> options = js::defaulted<js::Obj<::rs::models::metaAnalysis::PredictRmaOptions>>(options__arg, [&]() { return [&]() { auto __o65 = js::make<::rs::models::metaAnalysis::PredictRmaOptions>();  return __o65; }(); });
-  if (!js::options_known(options, ::rs::models::metaAnalysis::PREDICT_RMA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::metaAnalysis::PREDICT_RMA_KEYS), js::arg_copy(js::String("predictRma"))); }  // metaAnalysis.ts:1991
-  ::rs::models::fitKind::requireKind(js::arg_copy(js::String("predictRma")), js::cast<js::Value>(object), js::Array<js::String>{js::String("rma")});  // metaAnalysis.ts:1992
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::metaAnalysis::PredictRmaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("newmods")})));  // metaAnalysis.ts:1993
+  if (!js::options_known(options, ::rs::models::metaAnalysis::PREDICT_RMA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::metaAnalysis::PREDICT_RMA_KEYS), js::arg_copy(js::String("predictRma"))); }  // metaAnalysis.ts:1993
+  ::rs::models::fitKind::requireKind(js::arg_copy(js::String("predictRma")), js::cast<js::Value>(object), js::Array<js::String>{js::String("rma")});  // metaAnalysis.ts:1994
+  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::metaAnalysis::PredictRmaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("newmods")})));  // metaAnalysis.ts:1995
   if (!js::is_undefined(js::deref(options, "newmods")->newmods)) {
-    (options = [&]() { auto __o66 = js::make<::rs::models::metaAnalysis::PredictRmaOptions>(); js::spread_fields(__o66, options); __o66->newmods = js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>>>>(::rs::internal::missing::naCells<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>>>(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>>>(js::deref(options, "newmods")->newmods))); return __o66; }());  // metaAnalysis.ts:1994
-  }  // metaAnalysis.ts:1994
-  ::rs::internal::choice::checkChoice(js::arg_copy(js::String("predictRma")), js::arg_copy(js::String("predtype")), js::arg_copy(js::cast<js::Value>(js::deref(options, "predtype")->predtype)), js::arg_copy(js::Array<js::String>{js::String("default"), js::String("riley")}));  // metaAnalysis.ts:1995
-  double level = ::rs::models::metaAnalysis::metaforLevel(js::nullish<double>(js::deref(options, "level")->level, [&]() { return js::deref(object, "level")->level; }));  // metaAnalysis.ts:1996
-  double alpha = (1.0 - (level / 100.0));  // metaAnalysis.ts:1997
-  double p = js::length(js::get(js::deref(object, "mods")->mods, js::ii(0.0)));  // metaAnalysis.ts:1998
-  js::Array<js::Array<double>> rows = js::hole<js::Array<js::Array<double>>>();  // metaAnalysis.ts:1999
+    (options = [&]() { auto __o66 = js::make<::rs::models::metaAnalysis::PredictRmaOptions>(); js::spread_fields(__o66, options); __o66->newmods = js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>>>>(::rs::internal::missing::naCells<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>>>(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>>>(js::deref(options, "newmods")->newmods))); return __o66; }());  // metaAnalysis.ts:1996
+  }  // metaAnalysis.ts:1996
+  ::rs::internal::choice::checkChoice(js::arg_copy(js::String("predictRma")), js::arg_copy(js::String("predtype")), js::arg_copy(js::cast<js::Value>(js::deref(options, "predtype")->predtype)), js::arg_copy(js::Array<js::String>{js::String("default"), js::String("riley")}));  // metaAnalysis.ts:1997
+  double level = ::rs::models::metaAnalysis::metaforLevel(js::nullish<double>(js::deref(options, "level")->level, [&]() { return js::deref(object, "level")->level; }));  // metaAnalysis.ts:1998
+  double alpha = (1.0 - (level / 100.0));  // metaAnalysis.ts:1999
+  double p = js::length(js::get(js::deref(object, "mods")->mods, js::ii(0.0)));  // metaAnalysis.ts:2000
+  js::Array<js::Array<double>> rows = js::hole<js::Array<js::Array<double>>>();  // metaAnalysis.ts:2001
   if (js::is_undefined(js::deref(options, "newmods")->newmods)) {
-    double moderators = (p - ((js::deref(object, "intercept")->intercept ? 1.0 : 0.0)));  // metaAnalysis.ts:2001
-    (rows = ((moderators == 0.0) ? js::Array<js::Array<double>>{(js::deref(object, "intercept")->intercept ? js::Array<double>{1.0} : js::Array<double>{})} : js::cast<js::Array<js::Array<double>>>(js::deref(object, "mods")->mods.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }))));  // metaAnalysis.ts:2002
-  }  // metaAnalysis.ts:2000
+    double moderators = (p - ((js::deref(object, "intercept")->intercept ? 1.0 : 0.0)));  // metaAnalysis.ts:2003
+    (rows = ((moderators == 0.0) ? js::Array<js::Array<double>>{(js::deref(object, "intercept")->intercept ? js::Array<double>{1.0} : js::Array<double>{})} : js::cast<js::Array<js::Array<double>>>(js::deref(object, "mods")->mods.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }))));  // metaAnalysis.ts:2004
+  }  // metaAnalysis.ts:2002
   else {
-    std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>> n = js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>>>(js::deref(options, "newmods")->newmods);  // metaAnalysis.ts:2004
-    ::rs::internal::newmods::checkNewmods(js::arg_copy(js::String("predictRma")), js::cast<js::Value>(n));  // metaAnalysis.ts:2005
+    std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>> n = js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>>>(js::deref(options, "newmods")->newmods);  // metaAnalysis.ts:2006
+    ::rs::internal::newmods::checkNewmods(js::arg_copy(js::String("predictRma")), js::cast<js::Value>(n));  // metaAnalysis.ts:2007
     if (!js::is_undefined(js::deref(object, "modsGiven")->modsGiven)) {
-      (rows = ::rs::internal::newmods::rowsOfGiven(js::arg_copy(js::String("predictRma")), js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(n), js::arg_copy(js::cast<js::Obj<::rs::internal::newmods::GivenModerators>>(js::deref(object, "modsGiven")->modsGiven)), js::deref(object, "intercept")->intercept));  // metaAnalysis.ts:2008
-    }  // metaAnalysis.ts:2008
+      (rows = ::rs::internal::newmods::rowsOfGiven(js::arg_copy(js::String("predictRma")), js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(n), js::arg_copy(js::cast<js::Obj<::rs::internal::newmods::GivenModerators>>(js::deref(object, "modsGiven")->modsGiven)), js::deref(object, "intercept")->intercept));  // metaAnalysis.ts:2010
+    }  // metaAnalysis.ts:2010
     else {
       if ((((js::length(n) > 0.0) && js::is_number(js::visit_as<js::Opt<std::variant<double, js::Array<double>, js::Float64Array>>>(n, [&](const auto& __v67) { return js::get(__v67, 0.0); }))) && ((p - ((js::deref(object, "intercept")->intercept ? 1.0 : 0.0))) > 1.0))) {
-        (rows = js::Array<js::Array<double>>{js::Array_from<double>(js::cast<js::Array<double>>(n))});  // metaAnalysis.ts:2009
-      }  // metaAnalysis.ts:2009
+        (rows = js::Array<js::Array<double>>{js::Array_from<double>(js::cast<js::Array<double>>(n))});  // metaAnalysis.ts:2011
+      }  // metaAnalysis.ts:2011
       else {
         if (((js::length(n) > 0.0) && js::is_number(js::visit_as<js::Opt<std::variant<double, js::Array<double>, js::Float64Array>>>(n, [&](const auto& __v68) { return js::get(__v68, 0.0); })))) {
-          (rows = js::Array_from<js::Array<double>>(js::cast<js::Array<double>>(n), [&](double z) -> js::Array<double> { return ((js::deref(object, "intercept")->intercept ? js::Array<double>{1.0, z} : js::Array<double>{z})); }));  // metaAnalysis.ts:2011
-        }  // metaAnalysis.ts:2010
+          (rows = js::Array_from<js::Array<double>>(js::cast<js::Array<double>>(n), [&](double z) -> js::Array<double> { return ((js::deref(object, "intercept")->intercept ? js::Array<double>{1.0, z} : js::Array<double>{z})); }));  // metaAnalysis.ts:2013
+        }  // metaAnalysis.ts:2012
         else {
-          (rows = js::Array_from<js::Array<double>>(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(n), [&](std::variant<js::Array<double>, js::Float64Array> r) -> js::Array<double> { return js::Array_from<double>(r); }));  // metaAnalysis.ts:2012
+          (rows = js::Array_from<js::Array<double>>(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(n), [&](std::variant<js::Array<double>, js::Float64Array> r) -> js::Array<double> { return js::Array_from<double>(r); }));  // metaAnalysis.ts:2014
         }
       }
     }
     if ((js::is_undefined(js::deref(object, "modsGiven")->modsGiven) && rows.some([&](js::Array<double> r) -> bool { return (js::length(r) == (p - ((js::deref(object, "intercept")->intercept ? 1.0 : 0.0)))); }))) {
-      (rows = js::cast<js::Array<js::Array<double>>>(rows.map([&](js::Array<double> r) -> js::Array<double> { return ((js::deref(object, "intercept")->intercept ? js::array_lit<double>{1.0, js::spread(r)}.a : r)); })));  // metaAnalysis.ts:2014
-    }  // metaAnalysis.ts:2013
-    if (rows.some([&](js::Array<double> r) -> bool { return (js::length(r) != p); })) {
-      throw js::RangeError(js::String("newmods has the wrong number of columns"));  // metaAnalysis.ts:2015
+      (rows = js::cast<js::Array<js::Array<double>>>(rows.map([&](js::Array<double> r) -> js::Array<double> { return ((js::deref(object, "intercept")->intercept ? js::array_lit<double>{1.0, js::spread(r)}.a : r)); })));  // metaAnalysis.ts:2016
     }  // metaAnalysis.ts:2015
+    if (rows.some([&](js::Array<double> r) -> bool { return (js::length(r) != p); })) {
+      throw js::RangeError(js::String("newmods has the wrong number of columns"));  // metaAnalysis.ts:2017
+    }  // metaAnalysis.ts:2017
   }
-  js::Array<double> beta = js::cast<js::Array<double>>(js::deref(js::deref(object, "beta")->beta, "rows")->rows.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); }));  // metaAnalysis.ts:2017
-  js::Opt<js::Obj<::rs::_anon::predictRma_nearly>> nearly = ::rs::models::metaAnalysis::predictionIn(object, rows);  // metaAnalysis.ts:2018
-  js::Array<double> pred = js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o69 = nearly; if (js::is_nullish(__o69)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::_anon::predictRma_nearly>>(__o69), "pred")->pred); }(), [&]() { return js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return ::rs::internal::denseHelpers::dot(r, beta); })); });  // metaAnalysis.ts:2019
-  js::Array<double> se = js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o70 = nearly; if (js::is_nullish(__o70)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::_anon::predictRma_nearly>>(__o70), "se")->se); }(), [&]() { return ::rs::models::metaAnalysis::predictionSe(object, rows); });  // metaAnalysis.ts:2020
-  double crit = js::cast<double>(((js::deref(object, "test")->test == std::string_view("z", 1)) ? ::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (alpha / 2.0))))) : ::rs::distributions::t::qt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (alpha / 2.0)))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((js::deref(object, "k")->k - p))))));  // metaAnalysis.ts:2021
-  double piCrit = (js::seq(js::deref(options, "predtype")->predtype, js::String("riley")) ? js::cast<double>(::rs::distributions::t::qt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (alpha / 2.0)))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::Math::max(1.0, ((js::deref(object, "k")->k - p) - 1.0)))))) : crit);  // metaAnalysis.ts:2023
-  js::Array<double> piScale = js::cast<js::Array<double>>(rows.map([&](js::Array<double> _u, double i) -> double { return js::Math::sqrt((js::pow(js::get(se, js::ii(i)), 2.0) + js::deref(object, "tau2")->tau2)); }));  // metaAnalysis.ts:2024
-  return js::cast<js::Obj<::rs::_anon::predictRma_Result>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::predictRma_Anon>>([&]() { auto __o71 = js::make<::rs::_anon::predictRma_Anon>(); __o71->pred = ::rs::models::metaAnalysis::scalar(pred); __o71->se = ::rs::models::metaAnalysis::scalar(se); __o71->ci_lb = ::rs::models::metaAnalysis::scalar(js::arg_copy(js::cast<js::Array<double>>(pred.map([&](double z, double i) -> double { return (z - (crit * js::get(se, js::ii(i)))); })))); __o71->ci_ub = ::rs::models::metaAnalysis::scalar(js::arg_copy(js::cast<js::Array<double>>(pred.map([&](double z, double i) -> double { return (z + (crit * js::get(se, js::ii(i)))); })))); __o71->pi_lb = ::rs::models::metaAnalysis::scalar(js::arg_copy(js::cast<js::Array<double>>(pred.map([&](double z, double i) -> double { return (z - (piCrit * js::get(piScale, js::ii(i)))); })))); __o71->pi_ub = ::rs::models::metaAnalysis::scalar(js::arg_copy(js::cast<js::Array<double>>(pred.map([&](double z, double i) -> double { return (z + (piCrit * js::get(piScale, js::ii(i)))); })))); __o71->warnings = js::deref(object, "warnings")->warnings.slice(); return __o71; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::metaAnalysis::RmaResult>>{object}))));  // metaAnalysis.ts:2025
+  js::Array<double> beta = js::cast<js::Array<double>>(js::deref(js::deref(object, "beta")->beta, "rows")->rows.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); }));  // metaAnalysis.ts:2019
+  js::Opt<js::Obj<::rs::_anon::predictRma_nearly>> nearly = ::rs::models::metaAnalysis::predictionIn(object, rows);  // metaAnalysis.ts:2020
+  js::Array<double> pred = js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o69 = nearly; if (js::is_nullish(__o69)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::_anon::predictRma_nearly>>(__o69), "pred")->pred); }(), [&]() { return js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return ::rs::internal::denseHelpers::dot(r, beta); })); });  // metaAnalysis.ts:2021
+  js::Array<double> se = js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o70 = nearly; if (js::is_nullish(__o70)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::_anon::predictRma_nearly>>(__o70), "se")->se); }(), [&]() { return ::rs::models::metaAnalysis::predictionSe(object, rows); });  // metaAnalysis.ts:2022
+  double crit = js::cast<double>(((js::deref(object, "test")->test == std::string_view("z", 1)) ? ::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (alpha / 2.0))))) : ::rs::distributions::t::qt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (alpha / 2.0)))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((js::deref(object, "k")->k - p))))));  // metaAnalysis.ts:2023
+  double piCrit = (js::seq(js::deref(options, "predtype")->predtype, js::String("riley")) ? js::cast<double>(::rs::distributions::t::qt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (alpha / 2.0)))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::Math::max(1.0, ((js::deref(object, "k")->k - p) - 1.0)))))) : crit);  // metaAnalysis.ts:2025
+  js::Array<double> piScale = js::cast<js::Array<double>>(rows.map([&](js::Array<double> _u, double i) -> double { return js::Math::sqrt((js::pow(js::get(se, js::ii(i)), 2.0) + js::deref(object, "tau2")->tau2)); }));  // metaAnalysis.ts:2026
+  return js::cast<js::Obj<::rs::_anon::predictRma_Result>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::predictRma_Anon>>([&]() { auto __o71 = js::make<::rs::_anon::predictRma_Anon>(); __o71->pred = ::rs::models::metaAnalysis::scalar(pred); __o71->se = ::rs::models::metaAnalysis::scalar(se); __o71->ci_lb = ::rs::models::metaAnalysis::scalar(js::arg_copy(js::cast<js::Array<double>>(pred.map([&](double z, double i) -> double { return (z - (crit * js::get(se, js::ii(i)))); })))); __o71->ci_ub = ::rs::models::metaAnalysis::scalar(js::arg_copy(js::cast<js::Array<double>>(pred.map([&](double z, double i) -> double { return (z + (crit * js::get(se, js::ii(i)))); })))); __o71->pi_lb = ::rs::models::metaAnalysis::scalar(js::arg_copy(js::cast<js::Array<double>>(pred.map([&](double z, double i) -> double { return (z - (piCrit * js::get(piScale, js::ii(i)))); })))); __o71->pi_ub = ::rs::models::metaAnalysis::scalar(js::arg_copy(js::cast<js::Array<double>>(pred.map([&](double z, double i) -> double { return (z + (piCrit * js::get(piScale, js::ii(i)))); })))); __o71->warnings = js::deref(object, "warnings")->warnings.slice(); return __o71; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::metaAnalysis::RmaResult>>{object}))));  // metaAnalysis.ts:2027
 }
 
-// metaAnalysis.ts:2040
+// metaAnalysis.ts:2042
 js::Opt<js::Obj<::rs::_anon::predictRma_nearly>> predictionIn(const js::Obj<::rs::models::metaAnalysis::RmaResult>& object, const js::Array<js::Array<double>>& rows) {
-  js::Opt<js::Obj<::rs::models::designBasis::DesignCoordinates>> c = ::rs::models::metaAnalysis::coordinatesOf(js::arg_copy(js::deref(object, "mods")->mods));  // metaAnalysis.ts:2041
-  double k = js::length(js::deref(object, "yi")->yi);  // metaAnalysis.ts:2041
-  double p = js::length(js::get(js::deref(object, "mods")->mods, js::ii(0.0)));  // metaAnalysis.ts:2041
+  js::Opt<js::Obj<::rs::models::designBasis::DesignCoordinates>> c = ::rs::models::metaAnalysis::coordinatesOf(js::arg_copy(js::deref(object, "mods")->mods));  // metaAnalysis.ts:2043
+  double k = js::length(js::deref(object, "yi")->yi);  // metaAnalysis.ts:2043
+  double p = js::length(js::get(js::deref(object, "mods")->mods, js::ii(0.0)));  // metaAnalysis.ts:2043
   if ((js::is_undefined(c) || (::rs::models::metaAnalysis::extremeEffectScale(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::cast<js::Array<double>>(js::deref(object, "vi")->vi.map(std::function<double(double)>([](double v) { return js::Math::sqrt(v); }))))) != 1.0))) {
-    return js::cast<js::Opt<js::Obj<::rs::_anon::predictRma_nearly>>>(js::undefined);  // metaAnalysis.ts:2042
-  }  // metaAnalysis.ts:2042
-  js::Obj<::rs::_anon::weightedFit_Result> base = ::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(js::opt_ref(c), "q")->q), js::deref(object, "tau2")->tau2);  // metaAnalysis.ts:2043
-  js::Obj<::rs::_anon::userWeightedFit_Result> f = (js::is_null(js::deref(object, "weights")->weights) ? js::cast<js::Obj<::rs::_anon::userWeightedFit_Result>>(base) : ::rs::models::metaAnalysis::userWeightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(js::opt_ref(c), "q")->q), js::deref(object, "tau2")->tau2, js::arg_copy(js::cast<js::Array<double>>(js::deref(object, "weights")->weights))));  // metaAnalysis.ts:2044
-  double kh = (((js::deref(object, "test")->test == std::string_view("knha", 4)) && (k > p)) ? (js::deref(base, "qe")->qe / ((k - p))) : 1.0);  // metaAnalysis.ts:2045
-  js::Array<js::Array<double>> z = js::cast<js::Array<js::Array<double>>>(rows.map([&](js::Array<double> r) -> js::Array<double> { return js::deref(js::cast<js::Obj<::rs::models::designBasis::DesignCoordinates>>(c), "row")->row(r); }));  // metaAnalysis.ts:2046
-  return js::cast<js::Opt<js::Obj<::rs::_anon::predictRma_nearly>>>([&]() { auto __o72 = js::make<::rs::_anon::predictRma_nearly>(); __o72->pred = js::cast<js::Array<double>>(z.map([&](js::Array<double> r) -> double { return ::rs::internal::denseHelpers::dot(r, js::arg_copy(js::deref(f, "beta")->beta)); })); __o72->se = js::cast<js::Array<double>>(z.map([&](js::Array<double> r) -> double { return js::Math::sqrt(js::Math::max(0.0, (kh * ::rs::internal::denseHelpers::dot(r, js::arg_copy(::rs::models::metaAnalysis::matVec(js::arg_copy(js::deref(f, "cov")->cov), r)))))); })); return __o72; }());  // metaAnalysis.ts:2047
+    return js::cast<js::Opt<js::Obj<::rs::_anon::predictRma_nearly>>>(js::undefined);  // metaAnalysis.ts:2044
+  }  // metaAnalysis.ts:2044
+  js::Obj<::rs::_anon::weightedFit_Result> base = ::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(js::opt_ref(c), "q")->q), js::deref(object, "tau2")->tau2);  // metaAnalysis.ts:2045
+  js::Obj<::rs::_anon::userWeightedFit_Result> f = (js::is_null(js::deref(object, "weights")->weights) ? js::cast<js::Obj<::rs::_anon::userWeightedFit_Result>>(base) : ::rs::models::metaAnalysis::userWeightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), js::arg_copy(js::deref(js::opt_ref(c), "q")->q), js::deref(object, "tau2")->tau2, js::arg_copy(js::cast<js::Array<double>>(js::deref(object, "weights")->weights))));  // metaAnalysis.ts:2046
+  double kh = (((js::deref(object, "test")->test == std::string_view("knha", 4)) && (k > p)) ? (js::deref(base, "qe")->qe / ((k - p))) : 1.0);  // metaAnalysis.ts:2047
+  js::Array<js::Array<double>> z = js::cast<js::Array<js::Array<double>>>(rows.map([&](js::Array<double> r) -> js::Array<double> { return js::deref(js::cast<js::Obj<::rs::models::designBasis::DesignCoordinates>>(c), "row")->row(r); }));  // metaAnalysis.ts:2048
+  return js::cast<js::Opt<js::Obj<::rs::_anon::predictRma_nearly>>>([&]() { auto __o72 = js::make<::rs::_anon::predictRma_nearly>(); __o72->pred = js::cast<js::Array<double>>(z.map([&](js::Array<double> r) -> double { return ::rs::internal::denseHelpers::dot(r, js::arg_copy(js::deref(f, "beta")->beta)); })); __o72->se = js::cast<js::Array<double>>(z.map([&](js::Array<double> r) -> double { return js::Math::sqrt(js::Math::max(0.0, (kh * ::rs::internal::denseHelpers::dot(r, js::arg_copy(::rs::models::metaAnalysis::matVec(js::arg_copy(js::deref(f, "cov")->cov), r)))))); })); return __o72; }());  // metaAnalysis.ts:2049
 }
 
-// metaAnalysis.ts:2055
+// metaAnalysis.ts:2057
 js::Array<double> predictionSe(const js::Obj<::rs::models::metaAnalysis::RmaResult>& object, const js::Array<js::Array<double>>& rows) {
-  js::Array<js::Array<double>> X = js::deref(object, "mods")->mods;  // metaAnalysis.ts:2056
-  double p = js::length(js::get(X, js::ii(0.0)));  // metaAnalysis.ts:2056
-  double k = js::length(X);  // metaAnalysis.ts:2056
-  js::Opt<double> icol = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return j; }).find([&](double j) -> bool { return X.every([&](js::Array<double> r) -> bool { return js::seq(js::get_opt(r, j), 1.0); }); });  // metaAnalysis.ts:2057
-  js::Array<double> centre = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return ((js::seq(j, icol) ? 0.0 : js::cast<double>(X.reduce([&](double s, js::Array<double> r) -> double { return (s + (js::get(r, js::ii(j)) / k)); }, 0.0)))); });  // metaAnalysis.ts:2058
-  bool shifted = (!js::is_undefined(icol) && centre.some([&](double m, double j) -> bool { return (js::Math::abs(m) > (1000.0 * ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::Math::abs((js::get(r, js::ii(j)) - m)); }))))))); }));  // metaAnalysis.ts:2059
-  double scale = ::rs::models::metaAnalysis::extremeEffectScale(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::cast<js::Array<double>>(js::deref(object, "vi")->vi.map(std::function<double(double)>([](double v) { return js::Math::sqrt(v); })))));  // metaAnalysis.ts:2060
+  js::Array<js::Array<double>> X = js::deref(object, "mods")->mods;  // metaAnalysis.ts:2058
+  double p = js::length(js::get(X, js::ii(0.0)));  // metaAnalysis.ts:2058
+  double k = js::length(X);  // metaAnalysis.ts:2058
+  js::Opt<double> icol = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return j; }).find([&](double j) -> bool { return X.every([&](js::Array<double> r) -> bool { return js::seq(js::get_opt(r, j), 1.0); }); });  // metaAnalysis.ts:2059
+  js::Array<double> centre = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return ((js::seq(j, icol) ? 0.0 : js::cast<double>(X.reduce([&](double s, js::Array<double> r) -> double { return (s + (js::get(r, js::ii(j)) / k)); }, 0.0)))); });  // metaAnalysis.ts:2060
+  bool shifted = (!js::is_undefined(icol) && centre.some([&](double m, double j) -> bool { return (js::Math::abs(m) > (1000.0 * ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::Math::abs((js::get(r, js::ii(j)) - m)); }))))))); }));  // metaAnalysis.ts:2061
+  double scale = ::rs::models::metaAnalysis::extremeEffectScale(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::cast<js::Array<double>>(js::deref(object, "vi")->vi.map(std::function<double(double)>([](double v) { return js::Math::sqrt(v); })))));  // metaAnalysis.ts:2062
   if ((!shifted || (scale != 1.0))) {
-    return js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return js::Math::sqrt(js::Math::max(0.0, ::rs::internal::denseHelpers::dot(r, js::arg_copy(::rs::models::metaAnalysis::matVec(js::arg_copy(js::deref(object, "covariance")->covariance), r))))); }));  // metaAnalysis.ts:2061
-  }  // metaAnalysis.ts:2061
-  js::Array<js::Array<double>> Z = js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - js::get(centre, js::ii(j))); })); }));  // metaAnalysis.ts:2062
-  js::Obj<::rs::_anon::weightedFit_Result> base = ::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), Z, js::deref(object, "tau2")->tau2);  // metaAnalysis.ts:2063
-  js::Array<js::Array<double>> cov = (js::is_null(js::deref(object, "weights")->weights) ? js::deref(base, "cov")->cov : js::deref(::rs::models::metaAnalysis::userWeightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), Z, js::deref(object, "tau2")->tau2, js::arg_copy(js::cast<js::Array<double>>(js::deref(object, "weights")->weights))), "cov")->cov);  // metaAnalysis.ts:2064
-  double kh = (((js::deref(object, "test")->test == std::string_view("knha", 4)) && (k > p)) ? (js::deref(base, "qe")->qe / ((k - p))) : 1.0);  // metaAnalysis.ts:2065
+    return js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return js::Math::sqrt(js::Math::max(0.0, ::rs::internal::denseHelpers::dot(r, js::arg_copy(::rs::models::metaAnalysis::matVec(js::arg_copy(js::deref(object, "covariance")->covariance), r))))); }));  // metaAnalysis.ts:2063
+  }  // metaAnalysis.ts:2063
+  js::Array<js::Array<double>> Z = js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - js::get(centre, js::ii(j))); })); }));  // metaAnalysis.ts:2064
+  js::Obj<::rs::_anon::weightedFit_Result> base = ::rs::models::metaAnalysis::weightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), Z, js::deref(object, "tau2")->tau2);  // metaAnalysis.ts:2065
+  js::Array<js::Array<double>> cov = (js::is_null(js::deref(object, "weights")->weights) ? js::deref(base, "cov")->cov : js::deref(::rs::models::metaAnalysis::userWeightedFit(js::arg_copy(js::deref(object, "yi")->yi), js::arg_copy(js::deref(object, "vi")->vi), Z, js::deref(object, "tau2")->tau2, js::arg_copy(js::cast<js::Array<double>>(js::deref(object, "weights")->weights))), "cov")->cov);  // metaAnalysis.ts:2066
+  double kh = (((js::deref(object, "test")->test == std::string_view("knha", 4)) && (k > p)) ? (js::deref(base, "qe")->qe / ((k - p))) : 1.0);  // metaAnalysis.ts:2067
   return js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double {
-  js::Array<double> z = js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - (js::get(centre, js::ii(j)) * js::get(r, js::cast<double>(icol)))); }));  // metaAnalysis.ts:2068
-  return js::Math::sqrt(js::Math::max(0.0, (kh * ::rs::internal::denseHelpers::dot(z, js::arg_copy(::rs::models::metaAnalysis::matVec(cov, z))))));  // metaAnalysis.ts:2069
-}));  // metaAnalysis.ts:2067
+  js::Array<double> z = js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - (js::get(centre, js::ii(j)) * js::get(r, js::cast<double>(icol)))); }));  // metaAnalysis.ts:2070
+  return js::Math::sqrt(js::Math::max(0.0, (kh * ::rs::internal::denseHelpers::dot(z, js::arg_copy(::rs::models::metaAnalysis::matVec(cov, z))))));  // metaAnalysis.ts:2071
+}));  // metaAnalysis.ts:2069
 }
 
-// metaAnalysis.ts:2079
+// metaAnalysis.ts:2081
 js::Obj<::rs::_anon::regtest_Result> regtest(std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RmaResult>> x, js::Opt<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RegtestOptions>>> viOrOptions, const js::Opt<js::Obj<::rs::models::metaAnalysis::RegtestOptions>>& maybeOptions__arg) {
   js::Obj<::rs::models::metaAnalysis::RegtestOptions> maybeOptions = js::defaulted<js::Obj<::rs::models::metaAnalysis::RegtestOptions>>(maybeOptions__arg, [&]() { return [&]() { auto __o74 = js::make<::rs::models::metaAnalysis::RegtestOptions>();  return __o74; }(); });
   if (::rs::internal::optionalArgs::isOptionsObject__t(viOrOptions)) {
-    ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(viOrOptions), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::metaAnalysis::REGTEST_KEYS), js::arg_copy(js::String("regtest")));  // metaAnalysis.ts:2111
-  }  // metaAnalysis.ts:2111
-  if (!js::options_known(maybeOptions, ::rs::models::metaAnalysis::REGTEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(maybeOptions), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::metaAnalysis::REGTEST_KEYS), js::arg_copy(js::String("regtest"))); }  // metaAnalysis.ts:2113
-  ::rs::models::fitKind::requireKind(js::arg_copy(js::String("regtest")), js::cast<js::Value>(x), js::Array<js::String>{js::String("rma")});  // metaAnalysis.ts:2114
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RmaResult>>>(x));  // metaAnalysis.ts:2115
-  (viOrOptions = ::rs::internal::missing::naOptions<js::Opt<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RegtestOptions>>>>(viOrOptions, js::arg_copy(js::Array<js::String>{js::String("ni")})));  // metaAnalysis.ts:2116
-  (viOrOptions = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RegtestOptions>>>>(viOrOptions));  // metaAnalysis.ts:2117
-  (maybeOptions = ::rs::internal::missing::naOptions<js::Obj<::rs::models::metaAnalysis::RegtestOptions>>(maybeOptions, js::arg_copy(js::Array<js::String>{js::String("ni")})));  // metaAnalysis.ts:2118
-  bool isFit = (js::is_object(x) && js::has_in(x, js::String("beta")));  // metaAnalysis.ts:2119
-  js::Obj<::rs::models::metaAnalysis::RegtestOptions> options = js::nullish<js::Obj<::rs::models::metaAnalysis::RegtestOptions>>((js::cast<js::Opt<js::Obj<::rs::models::metaAnalysis::RegtestOptions>>>(((isFit ? viOrOptions : js::cast<js::Opt<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RegtestOptions>>>>(maybeOptions))))), [&]() { return [&]() { auto __o75 = js::make<::rs::models::metaAnalysis::RegtestOptions>();  return __o75; }(); });  // metaAnalysis.ts:2120
-  ::rs::internal::choice::checkChoice(js::arg_copy(js::String("regtest")), js::arg_copy(js::String("model")), js::arg_copy(js::cast<js::Value>(js::deref(options, "model")->model)), js::arg_copy(js::Array<js::String>{js::String("rma"), js::String("lm")}));  // metaAnalysis.ts:2121
-  js::String model = js::nullish<js::String>(js::deref(options, "model")->model, [&]() { return js::String("rma"); });  // metaAnalysis.ts:2122
-  js::String predictor = js::nullish<js::String>(js::deref(options, "predictor")->predictor, [&]() { return js::String("sei"); });  // metaAnalysis.ts:2123
-  double level = ::rs::models::metaAnalysis::metaforLevel(js::nullish<double>(js::deref(options, "level")->level, [&]() { return 95.0; }));  // metaAnalysis.ts:2124
-  js::Array<double> y = js::Array_from<double>((isFit ? js::cast<js::Array<double>>(js::prop(js::to_value(x), js::String("yi"))) : (js::cast<js::Array<double>>(x))));  // metaAnalysis.ts:2125
-  js::Array<double> v = js::Array_from<double>((isFit ? js::cast<js::Array<double>>(js::prop(js::to_value(x), js::String("vi"))) : (js::nullish<js::Array<double>>((js::cast<js::Opt<js::Array<double>>>(viOrOptions)), [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); }))));  // metaAnalysis.ts:2126
+    ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(viOrOptions), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::metaAnalysis::REGTEST_KEYS), js::arg_copy(js::String("regtest")));  // metaAnalysis.ts:2113
+  }  // metaAnalysis.ts:2113
+  if (!js::options_known(maybeOptions, ::rs::models::metaAnalysis::REGTEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(maybeOptions), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::metaAnalysis::REGTEST_KEYS), js::arg_copy(js::String("regtest"))); }  // metaAnalysis.ts:2115
+  ::rs::models::fitKind::requireKind(js::arg_copy(js::String("regtest")), js::cast<js::Value>(x), js::Array<js::String>{js::String("rma")});  // metaAnalysis.ts:2116
+  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RmaResult>>>(x));  // metaAnalysis.ts:2117
+  (viOrOptions = ::rs::internal::missing::naOptions<js::Opt<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RegtestOptions>>>>(viOrOptions, js::arg_copy(js::Array<js::String>{js::String("ni")})));  // metaAnalysis.ts:2118
+  (viOrOptions = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RegtestOptions>>>>(viOrOptions));  // metaAnalysis.ts:2119
+  (maybeOptions = ::rs::internal::missing::naOptions<js::Obj<::rs::models::metaAnalysis::RegtestOptions>>(maybeOptions, js::arg_copy(js::Array<js::String>{js::String("ni")})));  // metaAnalysis.ts:2120
+  bool isFit = (js::is_object(x) && js::has_in(x, js::String("beta")));  // metaAnalysis.ts:2121
+  if (isFit) {
+    ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(viOrOptions), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::metaAnalysis::REGTEST_KEYS), js::arg_copy(js::String("regtest")));  // metaAnalysis.ts:2123
+  }  // metaAnalysis.ts:2123
+  js::Obj<::rs::models::metaAnalysis::RegtestOptions> options = js::nullish<js::Obj<::rs::models::metaAnalysis::RegtestOptions>>((js::cast<js::Opt<js::Obj<::rs::models::metaAnalysis::RegtestOptions>>>(((isFit ? viOrOptions : js::cast<js::Opt<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RegtestOptions>>>>(maybeOptions))))), [&]() { return [&]() { auto __o75 = js::make<::rs::models::metaAnalysis::RegtestOptions>();  return __o75; }(); });  // metaAnalysis.ts:2124
+  ::rs::internal::choice::checkChoice(js::arg_copy(js::String("regtest")), js::arg_copy(js::String("model")), js::arg_copy(js::cast<js::Value>(js::deref(options, "model")->model)), js::arg_copy(js::Array<js::String>{js::String("rma"), js::String("lm")}));  // metaAnalysis.ts:2125
+  js::String model = js::nullish<js::String>(js::deref(options, "model")->model, [&]() { return js::String("rma"); });  // metaAnalysis.ts:2126
+  js::String predictor = js::nullish<js::String>(js::deref(options, "predictor")->predictor, [&]() { return js::String("sei"); });  // metaAnalysis.ts:2127
+  double level = ::rs::models::metaAnalysis::metaforLevel(js::nullish<double>(js::deref(options, "level")->level, [&]() { return 95.0; }));  // metaAnalysis.ts:2128
+  js::Array<double> y = js::Array_from<double>((isFit ? js::cast<js::Array<double>>(js::prop(js::to_value(x), js::String("yi"))) : (js::cast<js::Array<double>>(x))));  // metaAnalysis.ts:2129
+  js::Array<double> v = js::Array_from<double>((isFit ? js::cast<js::Array<double>>(js::prop(js::to_value(x), js::String("vi"))) : (js::nullish<js::Array<double>>((js::cast<js::Opt<js::Array<double>>>(viOrOptions)), [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); }))));  // metaAnalysis.ts:2130
   if (((js::length(y) != js::length(v)) || (js::length(y) < 2.0))) {
-    throw js::RangeError(js::String("yi and vi must have equal lengths and at least two studies"));  // metaAnalysis.ts:2128
-  }  // metaAnalysis.ts:2127
-  if ((y.some([&](double z) -> bool { return !js::Number::isFinite(z); }) || v.some([&](double z) -> bool { return !js::Number::isFinite(z); }))) {
-    throw js::Error(js::String("NA/NaN/Inf in foreign function call (arg 1)"));  // metaAnalysis.ts:2131
+    throw js::RangeError(js::String("yi and vi must have equal lengths and at least two studies"));  // metaAnalysis.ts:2132
   }  // metaAnalysis.ts:2131
-  js::Array<js::String> predictors = js::Array<js::String>{js::String("sei"), js::String("vi"), js::String("ni"), js::String("ninv"), js::String("sqrtni"), js::String("sqrtninv")};  // metaAnalysis.ts:2133
+  if ((y.some([&](double z) -> bool { return !js::Number::isFinite(z); }) || v.some([&](double z) -> bool { return !js::Number::isFinite(z); }))) {
+    throw js::Error(js::String("NA/NaN/Inf in foreign function call (arg 1)"));  // metaAnalysis.ts:2135
+  }  // metaAnalysis.ts:2135
+  js::Array<js::String> predictors = js::Array<js::String>{js::String("sei"), js::String("vi"), js::String("ni"), js::String("ninv"), js::String("sqrtni"), js::String("sqrtninv")};  // metaAnalysis.ts:2137
   if (!predictors.includes(predictor)) {
-    throw js::RangeError(js::concat(js::String("'arg' should be one of "), js::cast<js::Array<js::String>>(predictors.map([&](js::String s) -> js::String { return js::concat(js::String("\""), s, js::String("\"")); })).join(js::String(", "))));  // metaAnalysis.ts:2134
-  }  // metaAnalysis.ts:2134
-  js::Array<double> sei = js::cast<js::Array<double>>(v.map([&](double z) -> double { return js::Math::sqrt(z); }));  // metaAnalysis.ts:2135
-  js::Array<double> z = js::hole<js::Array<double>>();  // metaAnalysis.ts:2138
+    throw js::RangeError(js::concat(js::String("'arg' should be one of "), js::cast<js::Array<js::String>>(predictors.map([&](js::String s) -> js::String { return js::concat(js::String("\""), s, js::String("\"")); })).join(js::String(", "))));  // metaAnalysis.ts:2138
+  }  // metaAnalysis.ts:2138
+  js::Array<double> sei = js::cast<js::Array<double>>(v.map([&](double z) -> double { return js::Math::sqrt(z); }));  // metaAnalysis.ts:2139
+  js::Array<double> z = js::hole<js::Array<double>>();  // metaAnalysis.ts:2142
   if (((predictor == std::string_view("sei", 3)) || (predictor == std::string_view("vi", 2)))) {
-    (z = ((predictor == std::string_view("sei", 3)) ? sei : v));  // metaAnalysis.ts:2139
-  }  // metaAnalysis.ts:2139
+    (z = ((predictor == std::string_view("sei", 3)) ? sei : v));  // metaAnalysis.ts:2143
+  }  // metaAnalysis.ts:2143
   else {
     if (js::is_undefined(js::deref(options, "ni")->ni)) {
-      throw js::RangeError(js::String("No sample size information available to use this predictor."));  // metaAnalysis.ts:2141
-    }  // metaAnalysis.ts:2141
+      throw js::RangeError(js::String("No sample size information available to use this predictor."));  // metaAnalysis.ts:2145
+    }  // metaAnalysis.ts:2145
     if ((js::length(js::cast<js::Array<double>>(js::deref(options, "ni")->ni)) != js::length(y))) {
-      throw js::RangeError(js::String("ni must have one value per study"));  // metaAnalysis.ts:2142
-    }  // metaAnalysis.ts:2142
-    js::Array<double> ni = js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "ni")->ni));  // metaAnalysis.ts:2143
-    (z = ((predictor == std::string_view("ni", 2)) ? ni : ((predictor == std::string_view("ninv", 4)) ? js::cast<js::Array<double>>(ni.map([&](double n) -> double { return (1.0 / n); })) : ((predictor == std::string_view("sqrtni", 6)) ? js::cast<js::Array<double>>(ni.map(std::function<double(double)>([](double v) { return js::Math::sqrt(v); }))) : js::cast<js::Array<double>>(ni.map([&](double n) -> double { return (1.0 / js::Math::sqrt(n)); }))))));  // metaAnalysis.ts:2144
+      throw js::RangeError(js::String("ni must have one value per study"));  // metaAnalysis.ts:2146
+    }  // metaAnalysis.ts:2146
+    js::Array<double> ni = js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "ni")->ni));  // metaAnalysis.ts:2147
+    (z = ((predictor == std::string_view("ni", 2)) ? ni : ((predictor == std::string_view("ninv", 4)) ? js::cast<js::Array<double>>(ni.map([&](double n) -> double { return (1.0 / n); })) : ((predictor == std::string_view("sqrtni", 6)) ? js::cast<js::Array<double>>(ni.map(std::function<double(double)>([](double v) { return js::Math::sqrt(v); }))) : js::cast<js::Array<double>>(ni.map([&](double n) -> double { return (1.0 / js::Math::sqrt(n)); }))))));  // metaAnalysis.ts:2148
   }
-  js::String method = (isFit ? js::cast<js::String>(js::prop(js::to_value(x), js::String("method"))) : js::String("REML"));  // metaAnalysis.ts:2148
-  js::String test = (isFit ? js::cast<js::String>(js::prop(js::to_value(x), js::String("test"))) : js::String("z"));  // metaAnalysis.ts:2148
-  bool fitIntercept = (isFit ? js::cast<bool>(js::prop(js::to_value(x), js::String("intercept"))) : true);  // metaAnalysis.ts:2151
-  js::Array<js::Array<double>> fitMods = (isFit ? js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(js::prop(js::to_value(x), js::String("mods"))).map([&](js::Array<double> r) -> js::Array<double> { return ((fitIntercept ? r.slice(1.0) : r.slice())); })) : js::cast<js::Array<js::Array<double>>>(y.map([&]() -> js::Array<double> { return js::Array<double>{}; })));  // metaAnalysis.ts:2152
-  bool hasMods = ((js::length(js::get(fitMods, js::ii(0.0))) > 0.0) || !fitIntercept);  // metaAnalysis.ts:2153
-  bool noLimit = ((hasMods || (predictor == std::string_view("ni", 2))) || (predictor == std::string_view("sqrtni", 6)));  // metaAnalysis.ts:2156
-  double est = js::NaN;  // metaAnalysis.ts:2157
-  double se = js::NaN;  // metaAnalysis.ts:2157
-  double stat = js::NaN;  // metaAnalysis.ts:2157
-  double df = js::NaN;  // metaAnalysis.ts:2157
-  double pv = js::NaN;  // metaAnalysis.ts:2157
-  js::Opt<js::Obj<::rs::models::metaAnalysis::RmaResult>> fitted = js::hole<js::Opt<js::Obj<::rs::models::metaAnalysis::RmaResult>>>();  // metaAnalysis.ts:2158
-  js::Opt<js::Obj<::rs::models::lm::LmResult>> lmFit = js::hole<js::Opt<js::Obj<::rs::models::lm::LmResult>>>();  // metaAnalysis.ts:2159
+  js::String method = (isFit ? js::cast<js::String>(js::prop(js::to_value(x), js::String("method"))) : js::String("REML"));  // metaAnalysis.ts:2152
+  js::String test = (isFit ? js::cast<js::String>(js::prop(js::to_value(x), js::String("test"))) : js::String("z"));  // metaAnalysis.ts:2152
+  bool fitIntercept = (isFit ? js::cast<bool>(js::prop(js::to_value(x), js::String("intercept"))) : true);  // metaAnalysis.ts:2155
+  js::Array<js::Array<double>> fitMods = (isFit ? js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(js::prop(js::to_value(x), js::String("mods"))).map([&](js::Array<double> r) -> js::Array<double> { return ((fitIntercept ? r.slice(1.0) : r.slice())); })) : js::cast<js::Array<js::Array<double>>>(y.map([&]() -> js::Array<double> { return js::Array<double>{}; })));  // metaAnalysis.ts:2156
+  bool hasMods = ((js::length(js::get(fitMods, js::ii(0.0))) > 0.0) || !fitIntercept);  // metaAnalysis.ts:2157
+  bool noLimit = ((hasMods || (predictor == std::string_view("ni", 2))) || (predictor == std::string_view("sqrtni", 6)));  // metaAnalysis.ts:2160
+  double est = js::NaN;  // metaAnalysis.ts:2161
+  double se = js::NaN;  // metaAnalysis.ts:2161
+  double stat = js::NaN;  // metaAnalysis.ts:2161
+  double df = js::NaN;  // metaAnalysis.ts:2161
+  double pv = js::NaN;  // metaAnalysis.ts:2161
+  js::Opt<js::Obj<::rs::models::metaAnalysis::RmaResult>> fitted = js::hole<js::Opt<js::Obj<::rs::models::metaAnalysis::RmaResult>>>();  // metaAnalysis.ts:2162
+  js::Opt<js::Obj<::rs::models::lm::LmResult>> lmFit = js::hole<js::Opt<js::Obj<::rs::models::lm::LmResult>>>();  // metaAnalysis.ts:2163
   if ((model == std::string_view("lm", 2))) {
-    js::Array<js::Array<double>> xx = js::cast<js::Array<js::Array<double>>>(z.map([&](double a, double i) -> js::Array<double> { return js::array_lit<double>{(a / js::get(sei, js::ii(i))), js::spread(((fitIntercept ? js::Array<double>{(1.0 / js::get(sei, js::ii(i)))} : js::cast<js::Array<double>>(js::Array<js::Undefined>{})))), js::spread(js::cast<js::Array<double>>(js::get(fitMods, js::ii(i)).map([&](double b) -> double { return (b / js::get(sei, js::ii(i))); })))}.a; }));  // metaAnalysis.ts:2164
-    js::Array<double> yy = js::cast<js::Array<double>>(y.map([&](double a, double i) -> double { return (a / js::get(sei, js::ii(i))); }));  // metaAnalysis.ts:2165
-    js::Obj<::rs::_anon::regtest_fit> fit = ::rs::models::metaAnalysis::linearRegression(xx, yy);  // metaAnalysis.ts:2166
-    (est = js::get(js::deref(fit, "beta")->beta, js::ii(1.0)));  // metaAnalysis.ts:2167
-    double seTest = js::Math::sqrt((js::get(js::get_row(js::deref(fit, "cov")->cov, js::ii(0.0)), js::ii(0.0)) * js::deref(fit, "sigma2")->sigma2));  // metaAnalysis.ts:2168
-    double seLimit = js::Math::sqrt((js::get(js::get_row(js::deref(fit, "cov")->cov, js::ii(1.0)), js::ii(1.0)) * js::deref(fit, "sigma2")->sigma2));  // metaAnalysis.ts:2169
-    (stat = (js::get(js::deref(fit, "beta")->beta, js::ii(0.0)) / seTest));  // metaAnalysis.ts:2170
-    (se = seLimit);  // metaAnalysis.ts:2171
-    (df = (js::length(y) - js::length(js::get(xx, js::ii(0.0)))));  // metaAnalysis.ts:2172
-    (pv = (2.0 * js::cast<double>(::rs::distributions::t::pt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(stat)))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df)))));  // metaAnalysis.ts:2173
+    js::Array<js::Array<double>> xx = js::cast<js::Array<js::Array<double>>>(z.map([&](double a, double i) -> js::Array<double> { return js::array_lit<double>{(a / js::get(sei, js::ii(i))), js::spread(((fitIntercept ? js::Array<double>{(1.0 / js::get(sei, js::ii(i)))} : js::cast<js::Array<double>>(js::Array<js::Undefined>{})))), js::spread(js::cast<js::Array<double>>(js::get(fitMods, js::ii(i)).map([&](double b) -> double { return (b / js::get(sei, js::ii(i))); })))}.a; }));  // metaAnalysis.ts:2168
+    js::Array<double> yy = js::cast<js::Array<double>>(y.map([&](double a, double i) -> double { return (a / js::get(sei, js::ii(i))); }));  // metaAnalysis.ts:2169
+    js::Obj<::rs::_anon::regtest_fit> fit = ::rs::models::metaAnalysis::linearRegression(xx, yy);  // metaAnalysis.ts:2170
+    (est = js::get(js::deref(fit, "beta")->beta, js::ii(1.0)));  // metaAnalysis.ts:2171
+    double seTest = js::Math::sqrt((js::get(js::get_row(js::deref(fit, "cov")->cov, js::ii(0.0)), js::ii(0.0)) * js::deref(fit, "sigma2")->sigma2));  // metaAnalysis.ts:2172
+    double seLimit = js::Math::sqrt((js::get(js::get_row(js::deref(fit, "cov")->cov, js::ii(1.0)), js::ii(1.0)) * js::deref(fit, "sigma2")->sigma2));  // metaAnalysis.ts:2173
+    (stat = (js::get(js::deref(fit, "beta")->beta, js::ii(0.0)) / seTest));  // metaAnalysis.ts:2174
+    (se = seLimit);  // metaAnalysis.ts:2175
+    (df = (js::length(y) - js::length(js::get(xx, js::ii(0.0)))));  // metaAnalysis.ts:2176
+    (pv = (2.0 * js::cast<double>(::rs::distributions::t::pt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(stat)))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df)))));  // metaAnalysis.ts:2177
     if (js::truthy(js::deref(options, "retFit")->retFit)) {
-      (lmFit = js::cast<js::Opt<js::Obj<::rs::models::lm::LmResult>>>(::rs::internal::warnings::unreported<js::Obj<::rs::models::lm::LmResult>>([&]() -> js::Obj<::rs::models::lm::LmResult> { return js::alt<js::Obj<::rs::models::lm::LmResult>>([&]() -> std::variant<js::Obj<::rs::models::lm::LmFormulaResult>, js::Obj<::rs::models::lm::LmResult>> { auto __arg77 = js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(js::cast<js::Array<js::Array<double>>>(z.map([&](double a, double i) -> js::Array<double> { return js::array_lit<double>{js::spread(js::get(fitMods, js::ii(i))), a}.a; }))); auto __arg78 = js::cast<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(y); auto __arg79 = js::cast<js::Opt<std::variant<js::Obj<::rs::models::lm::LmFormulaOptions>, js::Obj<::rs::models::lm::LmOptions>>>>([&]() { auto __o76 = js::make<::rs::models::lm::LmOptions>(); __o76->weights = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<double>>(v.map([&](double a) -> double { return (1.0 / a); }))); __o76->intercept = js::cast<js::Opt<bool>>(fitIntercept); return __o76; }()); return ::rs::models::lm::lm(__arg77, __arg78, __arg79); }()); })));  // metaAnalysis.ts:2176
-    }  // metaAnalysis.ts:2175
-  }  // metaAnalysis.ts:2160
+      (lmFit = js::cast<js::Opt<js::Obj<::rs::models::lm::LmResult>>>(::rs::internal::warnings::unreported<js::Obj<::rs::models::lm::LmResult>>([&]() -> js::Obj<::rs::models::lm::LmResult> { return js::alt<js::Obj<::rs::models::lm::LmResult>>([&]() -> std::variant<js::Obj<::rs::models::lm::LmFormulaResult>, js::Obj<::rs::models::lm::LmResult>> { auto __arg77 = js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(js::cast<js::Array<js::Array<double>>>(z.map([&](double a, double i) -> js::Array<double> { return js::array_lit<double>{js::spread(js::get(fitMods, js::ii(i))), a}.a; }))); auto __arg78 = js::cast<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(y); auto __arg79 = js::cast<js::Opt<std::variant<js::Obj<::rs::models::lm::LmFormulaOptions>, js::Obj<::rs::models::lm::LmOptions>>>>([&]() { auto __o76 = js::make<::rs::models::lm::LmOptions>(); __o76->weights = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<double>>(v.map([&](double a) -> double { return (1.0 / a); }))); __o76->intercept = js::cast<js::Opt<bool>>(fitIntercept); return __o76; }()); return ::rs::models::lm::lm(__arg77, __arg78, __arg79); }()); })));  // metaAnalysis.ts:2180
+    }  // metaAnalysis.ts:2179
+  }  // metaAnalysis.ts:2164
   else {
-    js::Opt<js::Array<double>> weights = (isFit ? (js::nullish<js::Opt<js::Array<double>>>(js::prop(js::to_value(x), js::String("weights")), [&]() { return js::cast<js::Opt<js::Array<double>>>(js::undefined); })) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // metaAnalysis.ts:2180
-    js::Array<js::Array<double>> mods = js::cast<js::Array<js::Array<double>>>(fitMods.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::array_lit<double>{js::spread(r), js::get(z, js::ii(i))}.a; }));  // metaAnalysis.ts:2181
-    (fitted = js::cast<js::Opt<js::Obj<::rs::models::metaAnalysis::RmaResult>>>(::rs::internal::warnings::unreported<js::Obj<::rs::models::metaAnalysis::RmaResult>>([&]() -> js::Obj<::rs::models::metaAnalysis::RmaResult> { return ::rs::models::metaAnalysis::rma(js::cast<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::EscalcResult>>>(y), js::cast<js::Opt<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RmaOptions>>>>(v), js::cast<js::Opt<js::Obj<::rs::models::metaAnalysis::RmaOptions>>>([&]() { auto __o80 = js::make<::rs::models::metaAnalysis::RmaOptions>(); __o80->method = js::cast<js::Opt<js::String>>(method); __o80->mods = js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Obj<::rs::models::metaAnalysis::ModeratorMatrix>, js::String>>>(mods); __o80->intercept = js::cast<js::Opt<bool>>(fitIntercept); __o80->test = js::cast<js::Opt<js::String>>(test); if (js::truthy(weights)) { __o80->weights = weights; } return __o80; }())); })));  // metaAnalysis.ts:2182
+    js::Opt<js::Array<double>> weights = (isFit ? (js::nullish<js::Opt<js::Array<double>>>(js::prop(js::to_value(x), js::String("weights")), [&]() { return js::cast<js::Opt<js::Array<double>>>(js::undefined); })) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // metaAnalysis.ts:2184
+    js::Array<js::Array<double>> mods = js::cast<js::Array<js::Array<double>>>(fitMods.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::array_lit<double>{js::spread(r), js::get(z, js::ii(i))}.a; }));  // metaAnalysis.ts:2185
+    (fitted = js::cast<js::Opt<js::Obj<::rs::models::metaAnalysis::RmaResult>>>(::rs::internal::warnings::unreported<js::Obj<::rs::models::metaAnalysis::RmaResult>>([&]() -> js::Obj<::rs::models::metaAnalysis::RmaResult> { return ::rs::models::metaAnalysis::rma(js::cast<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::EscalcResult>>>(y), js::cast<js::Opt<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RmaOptions>>>>(v), js::cast<js::Opt<js::Obj<::rs::models::metaAnalysis::RmaOptions>>>([&]() { auto __o80 = js::make<::rs::models::metaAnalysis::RmaOptions>(); __o80->method = js::cast<js::Opt<js::String>>(method); __o80->mods = js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Obj<::rs::models::metaAnalysis::ModeratorMatrix>, js::String>>>(mods); __o80->intercept = js::cast<js::Opt<bool>>(fitIntercept); __o80->test = js::cast<js::Opt<js::String>>(test); if (js::truthy(weights)) { __o80->weights = weights; } return __o80; }())); })));  // metaAnalysis.ts:2186
     if ((js::length(js::deref(js::deref(js::opt_ref(fitted), "beta")->beta, "rows")->rows) < (((fitIntercept ? 1.0 : 0.0)) + js::length(js::get(mods, js::ii(0.0)))))) {
-      throw js::RangeError(js::String("regtest: the model matrix is no longer of full rank after adding the predictor, which cannot be tested"));  // metaAnalysis.ts:2185
-    }  // metaAnalysis.ts:2184
-    (est = js::get(js::get_row(js::deref(js::deref(js::opt_ref(fitted), "beta")->beta, "rows")->rows, js::ii(0.0)), js::ii(0.0)));  // metaAnalysis.ts:2186
-    (se = (js::Array_isArray(js::deref(js::opt_ref(fitted), "se")->se) ? js::get_elem<double>(js::deref(js::opt_ref(fitted), "se")->se, 0.0) : js::cast<double>(js::deref(js::opt_ref(fitted), "se")->se)));  // metaAnalysis.ts:2187
-    double last = (js::length(js::deref(js::deref(js::opt_ref(fitted), "beta")->beta, "rows")->rows) - 1.0);  // metaAnalysis.ts:2189
-    double moderatorZ = (js::Array_isArray(js::deref(js::opt_ref(fitted), "zval")->zval) ? js::get_elem<double>(js::deref(js::opt_ref(fitted), "zval")->zval, last) : js::NaN);  // metaAnalysis.ts:2190
-    double moderatorP = (js::Array_isArray(js::deref(js::opt_ref(fitted), "pval")->pval) ? js::get_elem<double>(js::deref(js::opt_ref(fitted), "pval")->pval, last) : js::NaN);  // metaAnalysis.ts:2191
-    (stat = moderatorZ);  // metaAnalysis.ts:2192
-    (df = ((test == std::string_view("z", 1)) ? js::NaN : (js::length(y) - js::length(js::deref(js::deref(js::opt_ref(fitted), "beta")->beta, "rows")->rows))));  // metaAnalysis.ts:2193
-    (pv = moderatorP);  // metaAnalysis.ts:2194
+      throw js::RangeError(js::String("regtest: the model matrix is no longer of full rank after adding the predictor, which cannot be tested"));  // metaAnalysis.ts:2189
+    }  // metaAnalysis.ts:2188
+    (est = js::get(js::get_row(js::deref(js::deref(js::opt_ref(fitted), "beta")->beta, "rows")->rows, js::ii(0.0)), js::ii(0.0)));  // metaAnalysis.ts:2190
+    (se = (js::Array_isArray(js::deref(js::opt_ref(fitted), "se")->se) ? js::get_elem<double>(js::deref(js::opt_ref(fitted), "se")->se, 0.0) : js::cast<double>(js::deref(js::opt_ref(fitted), "se")->se)));  // metaAnalysis.ts:2191
+    double last = (js::length(js::deref(js::deref(js::opt_ref(fitted), "beta")->beta, "rows")->rows) - 1.0);  // metaAnalysis.ts:2193
+    double moderatorZ = (js::Array_isArray(js::deref(js::opt_ref(fitted), "zval")->zval) ? js::get_elem<double>(js::deref(js::opt_ref(fitted), "zval")->zval, last) : js::NaN);  // metaAnalysis.ts:2194
+    double moderatorP = (js::Array_isArray(js::deref(js::opt_ref(fitted), "pval")->pval) ? js::get_elem<double>(js::deref(js::opt_ref(fitted), "pval")->pval, last) : js::NaN);  // metaAnalysis.ts:2195
+    (stat = moderatorZ);  // metaAnalysis.ts:2196
+    (df = ((test == std::string_view("z", 1)) ? js::NaN : (js::length(y) - js::length(js::deref(js::deref(js::opt_ref(fitted), "beta")->beta, "rows")->rows))));  // metaAnalysis.ts:2197
+    (pv = moderatorP);  // metaAnalysis.ts:2198
   }
   if (noLimit) {
-    (est = (se = js::NaN));  // metaAnalysis.ts:2196
-  }  // metaAnalysis.ts:2196
-  double crit = js::cast<double>((js::Number::isNaN(df) ? ::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (((1.0 - (level / 100.0))) / 2.0))))) : ::rs::distributions::t::qt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (((1.0 - (level / 100.0))) / 2.0)))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df))));  // metaAnalysis.ts:2197
-  js::Array<js::String> warnings = (js::is_undefined(fitted) ? js::Array<js::String>{} : js::deref(js::opt_ref(fitted), "warnings")->warnings.slice());  // metaAnalysis.ts:2199
-  if (((model == std::string_view("lm", 2)) && (((!js::Number::isFinite(stat) || !js::Number::isFinite(pv)) || ((!noLimit && !js::Number::isFinite(se))))))) {
-    warnings.push(js::String("NaNs produced"));  // metaAnalysis.ts:2201
+    (est = (se = js::NaN));  // metaAnalysis.ts:2200
   }  // metaAnalysis.ts:2200
-  js::Obj<::rs::_anon::regtest_out> out = [&]() { auto __o81 = js::make<::rs::_anon::regtest_out>(); __o81->model = model; __o81->predictor = predictor; __o81->zval = stat; __o81->pval = pv; __o81->dfs = df; __o81->est = est; __o81->ci_lb = (est - (crit * se)); __o81->ci_ub = (est + (crit * se)); __o81->warnings = warnings; return __o81; }();  // metaAnalysis.ts:2202
-  std::variant<js::Obj<::rs::_anon::regtest_out>, js::Obj<::rs::_anon::regtest_result>> result = ::rs::internal::warnings::reported<std::variant<js::Obj<::rs::_anon::regtest_out>, js::Obj<::rs::_anon::regtest_result>>>(js::arg_copy(js::String("regtest")), (js::truthy(js::logical_and<js::Opt<bool>>(js::deref(options, "retFit")->retFit, [&]() { return js::cast<js::Opt<bool>>(!js::is_undefined((js::nullish<js::Opt<std::variant<js::Obj<::rs::models::lm::LmResult>, js::Obj<::rs::models::metaAnalysis::RmaResult>>>>(fitted, [&]() { return js::cast<js::Opt<std::variant<js::Obj<::rs::models::lm::LmResult>, js::Obj<::rs::models::metaAnalysis::RmaResult>>>>(lmFit); })))); })) ? js::cast<std::variant<js::Obj<::rs::_anon::regtest_out>, js::Obj<::rs::_anon::regtest_result>>>([&]() { auto __o82 = js::make<::rs::_anon::regtest_result>(); js::spread_fields(__o82, out); __o82->fit = js::cast<std::variant<js::Obj<::rs::models::lm::LmResult>, js::Obj<::rs::models::metaAnalysis::RmaResult>>>((js::nullish<js::Opt<std::variant<js::Obj<::rs::models::lm::LmResult>, js::Obj<::rs::models::metaAnalysis::RmaResult>>>>(fitted, [&]() { return js::cast<js::Opt<std::variant<js::Obj<::rs::models::lm::LmResult>, js::Obj<::rs::models::metaAnalysis::RmaResult>>>>(lmFit); }))); return __o82; }()) : js::cast<std::variant<js::Obj<::rs::_anon::regtest_out>, js::Obj<::rs::_anon::regtest_result>>>(out)), js::Array<js::Value>{});  // metaAnalysis.ts:2214
-  return js::cast<js::Obj<::rs::_anon::regtest_Result>>((isFit ? ::rs::internal::dataUsage::inheritUsage<std::variant<js::Obj<::rs::_anon::regtest_out>, js::Obj<::rs::_anon::regtest_result>>>(result, js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RmaResult>>>{x}))) : ::rs::internal::dataUsage::attachUsage<std::variant<js::Obj<::rs::_anon::regtest_out>, js::Obj<::rs::_anon::regtest_result>>>(result, js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(js::length(y))), js::cast<js::Opt<js::String>>(js::String("study")))));  // metaAnalysis.ts:2215
+  double crit = js::cast<double>((js::Number::isNaN(df) ? ::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (((1.0 - (level / 100.0))) / 2.0))))) : ::rs::distributions::t::qt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (((1.0 - (level / 100.0))) / 2.0)))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df))));  // metaAnalysis.ts:2201
+  js::Array<js::String> warnings = (js::is_undefined(fitted) ? js::Array<js::String>{} : js::deref(js::opt_ref(fitted), "warnings")->warnings.slice());  // metaAnalysis.ts:2203
+  if (((model == std::string_view("lm", 2)) && (((!js::Number::isFinite(stat) || !js::Number::isFinite(pv)) || ((!noLimit && !js::Number::isFinite(se))))))) {
+    warnings.push(js::String("NaNs produced"));  // metaAnalysis.ts:2205
+  }  // metaAnalysis.ts:2204
+  js::Obj<::rs::_anon::regtest_out> out = [&]() { auto __o81 = js::make<::rs::_anon::regtest_out>(); __o81->model = model; __o81->predictor = predictor; __o81->zval = stat; __o81->pval = pv; __o81->dfs = df; __o81->est = est; __o81->ci_lb = (est - (crit * se)); __o81->ci_ub = (est + (crit * se)); __o81->warnings = warnings; return __o81; }();  // metaAnalysis.ts:2206
+  std::variant<js::Obj<::rs::_anon::regtest_out>, js::Obj<::rs::_anon::regtest_result>> result = ::rs::internal::warnings::reported<std::variant<js::Obj<::rs::_anon::regtest_out>, js::Obj<::rs::_anon::regtest_result>>>(js::arg_copy(js::String("regtest")), (js::truthy(js::logical_and<js::Opt<bool>>(js::deref(options, "retFit")->retFit, [&]() { return js::cast<js::Opt<bool>>(!js::is_undefined((js::nullish<js::Opt<std::variant<js::Obj<::rs::models::lm::LmResult>, js::Obj<::rs::models::metaAnalysis::RmaResult>>>>(fitted, [&]() { return js::cast<js::Opt<std::variant<js::Obj<::rs::models::lm::LmResult>, js::Obj<::rs::models::metaAnalysis::RmaResult>>>>(lmFit); })))); })) ? js::cast<std::variant<js::Obj<::rs::_anon::regtest_out>, js::Obj<::rs::_anon::regtest_result>>>([&]() { auto __o82 = js::make<::rs::_anon::regtest_result>(); js::spread_fields(__o82, out); __o82->fit = js::cast<std::variant<js::Obj<::rs::models::lm::LmResult>, js::Obj<::rs::models::metaAnalysis::RmaResult>>>((js::nullish<js::Opt<std::variant<js::Obj<::rs::models::lm::LmResult>, js::Obj<::rs::models::metaAnalysis::RmaResult>>>>(fitted, [&]() { return js::cast<js::Opt<std::variant<js::Obj<::rs::models::lm::LmResult>, js::Obj<::rs::models::metaAnalysis::RmaResult>>>>(lmFit); }))); return __o82; }()) : js::cast<std::variant<js::Obj<::rs::_anon::regtest_out>, js::Obj<::rs::_anon::regtest_result>>>(out)), js::Array<js::Value>{});  // metaAnalysis.ts:2218
+  return js::cast<js::Obj<::rs::_anon::regtest_Result>>((isFit ? ::rs::internal::dataUsage::inheritUsage<std::variant<js::Obj<::rs::_anon::regtest_out>, js::Obj<::rs::_anon::regtest_result>>>(result, js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RmaResult>>>{x}))) : ::rs::internal::dataUsage::attachUsage<std::variant<js::Obj<::rs::_anon::regtest_out>, js::Obj<::rs::_anon::regtest_result>>>(result, js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(js::length(y))), js::cast<js::Opt<js::String>>(js::String("study")))));  // metaAnalysis.ts:2219
 }
 
-// metaAnalysis.ts:2217
+// metaAnalysis.ts:2221
 js::Obj<::rs::_anon::regtest_fit> linearRegression(const js::Array<js::Array<double>>& X0, const js::Array<double>& y) {
-  double q = js::length(js::get(X0, js::ii(0.0)));  // metaAnalysis.ts:2222
-  js::Array<double> sc = js::cast<js::Array<double>>(js::get(X0, js::ii(0.0)).map([&](double _u, double j) -> double { return js::logical_or<double>(::rs::timeseries::scale::powerOfTwoScale(js::arg_copy(js::cast<js::Array<double>>(X0.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })))), [&]() { return 1.0; }); }));  // metaAnalysis.ts:2223
-  js::Array<js::Array<double>> X = js::cast<js::Array<js::Array<double>>>(X0.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double z, double j) -> double { return (z / js::get(sc, js::ii(j))); })); }));  // metaAnalysis.ts:2224
-  js::Opt<js::Obj<::rs::_anon::columnBasis_Result>> basis = ::rs::models::mixedBasis::columnBasis(X);  // metaAnalysis.ts:2226
+  double q = js::length(js::get(X0, js::ii(0.0)));  // metaAnalysis.ts:2226
+  js::Array<double> sc = js::cast<js::Array<double>>(js::get(X0, js::ii(0.0)).map([&](double _u, double j) -> double { return js::logical_or<double>(::rs::timeseries::scale::powerOfTwoScale(js::arg_copy(js::cast<js::Array<double>>(X0.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })))), [&]() { return 1.0; }); }));  // metaAnalysis.ts:2227
+  js::Array<js::Array<double>> X = js::cast<js::Array<js::Array<double>>>(X0.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double z, double j) -> double { return (z / js::get(sc, js::ii(j))); })); }));  // metaAnalysis.ts:2228
+  js::Opt<js::Obj<::rs::_anon::columnBasis_Result>> basis = ::rs::models::mixedBasis::columnBasis(X);  // metaAnalysis.ts:2230
   if ((!js::is_undefined(basis) && (js::deref(js::opt_ref(basis), "smallest")->smallest < 0.002))) {
-    double n = js::length(X);  // metaAnalysis.ts:2228
-    js::Array<double> betaS = ::rs::models::mixedBasis::solveUpper(js::arg_copy(js::deref(js::opt_ref(basis), "r")->r), js::arg_copy(js::cast<js::Array<double>>(js::deref(js::opt_ref(basis), "r")->r.map([&](js::Array<double> _u, double a) -> double { return js::cast<double>(js::deref(js::opt_ref(basis), "q")->q.reduce([&](double s, js::Array<double> r, double i) -> double { return (s + (((js::get(r, js::ii(a)) * js::get(y, js::ii(i)))) / n)); }, 0.0)); }))));  // metaAnalysis.ts:2229
-    js::Array<js::Array<double>> inv = ::rs::models::mixedBasis::covarianceFromBasis(js::arg_copy(js::deref(js::opt_ref(basis), "r")->r), js::arg_copy(js::cast<js::Array<js::Array<double>>>(::rs::models::metaAnalysis::identity(q).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double z) -> double { return (z / n); })); }))));  // metaAnalysis.ts:2230
-    js::Array<double> res = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(js::deref(js::opt_ref(basis), "q")->q, js::ii(i))), js::arg_copy(js::cast<js::Array<double>>(js::deref(js::opt_ref(basis), "r")->r.map([&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double s, double z, double b) -> double { return (s + (z * js::get(betaS, js::ii(b)))); }, 0.0)); }))))); }));  // metaAnalysis.ts:2231
-    return [&]() { auto __o83 = js::make<::rs::_anon::regtest_fit>(); __o83->beta = js::cast<js::Array<double>>(betaS.map([&](double b, double j) -> double { return (b / js::get(sc, js::ii(j))); })); __o83->cov = js::cast<js::Array<js::Array<double>>>(inv.map([&](js::Array<double> r, double a) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double z, double b) -> double { return ((z / js::get(sc, js::ii(a))) / js::get(sc, js::ii(b))); })); })); __o83->sigma2 = ((n > q) ? (js::cast<double>(res.reduce([&](double s, double z) -> double { return (s + (z * z)); }, 0.0)) / ((n - q))) : js::NaN); return __o83; }();  // metaAnalysis.ts:2232
-  }  // metaAnalysis.ts:2227
-  js::Array<js::Array<double>> xtx = js::Array_from_length<js::Array<double>>(q, [&](js::Value _u, double a) -> js::Array<double> { return js::Array_from_length<double>(q, [&](js::Value _u, double b) -> double { return js::cast<double>(X.reduce([&](double s, js::Array<double> r) -> double { return (s + (js::get(r, js::ii(a)) * js::get(r, js::ii(b)))); }, 0.0)); }); });  // metaAnalysis.ts:2238
-  js::Array<js::Array<double>> invS = js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(xtx), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(::rs::models::metaAnalysis::identity(q))));  // metaAnalysis.ts:2241
-  js::Array<double> betaS = ::rs::models::metaAnalysis::matVec(invS, js::arg_copy(js::Array_from_length<double>(q, [&](js::Value _u, double a) -> double { return js::cast<double>(X.reduce([&](double s, js::Array<double> r, double i) -> double { return (s + (js::get(r, js::ii(a)) * js::get(y, js::ii(i)))); }, 0.0)); })));  // metaAnalysis.ts:2242
-  js::Array<double> res = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(X, js::ii(i))), betaS)); }));  // metaAnalysis.ts:2246
-  double sigma2 = ((js::length(y) > q) ? (js::cast<double>(res.reduce([&](double s, double z) -> double { return (s + (z * z)); }, 0.0)) / ((js::length(y) - q))) : js::NaN);  // metaAnalysis.ts:2247
-  js::Array<double> beta = js::cast<js::Array<double>>(betaS.map([&](double b, double j) -> double { return (b / js::get(sc, js::ii(j))); }));  // metaAnalysis.ts:2248
-  js::Array<js::Array<double>> inv = js::cast<js::Array<js::Array<double>>>(invS.map([&](js::Array<double> r, double a) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double z, double b) -> double { return ((z / js::get(sc, js::ii(a))) / js::get(sc, js::ii(b))); })); }));  // metaAnalysis.ts:2249
-  return [&]() { auto __o84 = js::make<::rs::_anon::regtest_fit>(); __o84->beta = beta; __o84->cov = inv; __o84->sigma2 = sigma2; return __o84; }();  // metaAnalysis.ts:2250
+    double n = js::length(X);  // metaAnalysis.ts:2232
+    js::Array<double> betaS = ::rs::models::mixedBasis::solveUpper(js::arg_copy(js::deref(js::opt_ref(basis), "r")->r), js::arg_copy(js::cast<js::Array<double>>(js::deref(js::opt_ref(basis), "r")->r.map([&](js::Array<double> _u, double a) -> double { return js::cast<double>(js::deref(js::opt_ref(basis), "q")->q.reduce([&](double s, js::Array<double> r, double i) -> double { return (s + (((js::get(r, js::ii(a)) * js::get(y, js::ii(i)))) / n)); }, 0.0)); }))));  // metaAnalysis.ts:2233
+    js::Array<js::Array<double>> inv = ::rs::models::mixedBasis::covarianceFromBasis(js::arg_copy(js::deref(js::opt_ref(basis), "r")->r), js::arg_copy(js::cast<js::Array<js::Array<double>>>(::rs::models::metaAnalysis::identity(q).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double z) -> double { return (z / n); })); }))));  // metaAnalysis.ts:2234
+    js::Array<double> res = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(js::deref(js::opt_ref(basis), "q")->q, js::ii(i))), js::arg_copy(js::cast<js::Array<double>>(js::deref(js::opt_ref(basis), "r")->r.map([&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double s, double z, double b) -> double { return (s + (z * js::get(betaS, js::ii(b)))); }, 0.0)); }))))); }));  // metaAnalysis.ts:2235
+    return [&]() { auto __o83 = js::make<::rs::_anon::regtest_fit>(); __o83->beta = js::cast<js::Array<double>>(betaS.map([&](double b, double j) -> double { return (b / js::get(sc, js::ii(j))); })); __o83->cov = js::cast<js::Array<js::Array<double>>>(inv.map([&](js::Array<double> r, double a) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double z, double b) -> double { return ((z / js::get(sc, js::ii(a))) / js::get(sc, js::ii(b))); })); })); __o83->sigma2 = ((n > q) ? (js::cast<double>(res.reduce([&](double s, double z) -> double { return (s + (z * z)); }, 0.0)) / ((n - q))) : js::NaN); return __o83; }();  // metaAnalysis.ts:2236
+  }  // metaAnalysis.ts:2231
+  js::Array<js::Array<double>> xtx = js::Array_from_length<js::Array<double>>(q, [&](js::Value _u, double a) -> js::Array<double> { return js::Array_from_length<double>(q, [&](js::Value _u, double b) -> double { return js::cast<double>(X.reduce([&](double s, js::Array<double> r) -> double { return (s + (js::get(r, js::ii(a)) * js::get(r, js::ii(b)))); }, 0.0)); }); });  // metaAnalysis.ts:2242
+  js::Array<js::Array<double>> invS = js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(xtx), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(::rs::models::metaAnalysis::identity(q))));  // metaAnalysis.ts:2245
+  js::Array<double> betaS = ::rs::models::metaAnalysis::matVec(invS, js::arg_copy(js::Array_from_length<double>(q, [&](js::Value _u, double a) -> double { return js::cast<double>(X.reduce([&](double s, js::Array<double> r, double i) -> double { return (s + (js::get(r, js::ii(a)) * js::get(y, js::ii(i)))); }, 0.0)); })));  // metaAnalysis.ts:2246
+  js::Array<double> res = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(X, js::ii(i))), betaS)); }));  // metaAnalysis.ts:2250
+  double sigma2 = ((js::length(y) > q) ? (js::cast<double>(res.reduce([&](double s, double z) -> double { return (s + (z * z)); }, 0.0)) / ((js::length(y) - q))) : js::NaN);  // metaAnalysis.ts:2251
+  js::Array<double> beta = js::cast<js::Array<double>>(betaS.map([&](double b, double j) -> double { return (b / js::get(sc, js::ii(j))); }));  // metaAnalysis.ts:2252
+  js::Array<js::Array<double>> inv = js::cast<js::Array<js::Array<double>>>(invS.map([&](js::Array<double> r, double a) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double z, double b) -> double { return ((z / js::get(sc, js::ii(a))) / js::get(sc, js::ii(b))); })); }));  // metaAnalysis.ts:2253
+  return [&]() { auto __o84 = js::make<::rs::_anon::regtest_fit>(); __o84->beta = beta; __o84->cov = inv; __o84->sigma2 = sigma2; return __o84; }();  // metaAnalysis.ts:2254
 }
 
 }  // namespace rs::models::metaAnalysis

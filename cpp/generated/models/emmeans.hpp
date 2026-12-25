@@ -33,6 +33,7 @@ js::Obj<::rs::models::emmGrid::EmmGrid> bindSimple(const js::Array<js::Obj<::rs:
 js::Obj<::rs::models::emmGrid::EmmGrid> pairs(const js::Obj<::rs::models::emmGrid::EmmGrid>& grid, const js::Opt<js::Obj<::rs::_anon::pairs_options>>& options__arg = {});
 extern js::Array<js::String> P_ADJUST;
 double sideOf(const js::Opt<std::variant<double, js::String>>& side);
+void checkCrossAdjust(const js::String& fn, const js::Opt<js::String>& method);
 js::Obj<::rs::_anon::rowsCovariance_Result> rowsCovariance(const js::Obj<::rs::_anon::rowsCovariance_g>& g, const js::Array<js::Array<double>>& rows);
 js::Obj<::rs::_anon::unscaledFromQR_Result2> scaledCovariance(const js::Obj<::rs::_anon::rowsCovariance_g>& g, const js::Array<js::Array<double>>& rows, const js::Array<double>& D);
 js::Array<double> timesJacobian(const js::Array<double>& l, const js::Array<js::Array<double>>& jac, double p);

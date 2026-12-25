@@ -201,6 +201,7 @@ def test_print_goes_to_stdout(capsys):
 
 def test_grids_are_shown_with_intervals_and_tests():
     e = rs.emmeans(rs.lm("y ~ g", DATA), "pairwise ~ g")
+    assert (e._type_name(), e.contrasts._type_name()) == ("EmmList", "EmmGrid")  # (on every system)
     means, contrasts = rs.format(e).split("contrasts")
     assert "lower CL" in means and "p-value" in contrasts
     assert "p-value" in rs.format(e.contrasts) and "p-value" in repr(e.contrasts)
@@ -494,3 +495,32 @@ def test_files(tmp_path):
         rs.read_csv(f)
     with pytest.raises(FileNotFoundError):
         rs.read_csv("no_such_file.csv")
+
+
+def test_mixed_models_of_the_same_data_are_compared():
+    # (each fit has its own copy of the data in C++: the contents are compared, not the object)
+    n = 60
+    x = [((7 * i) % 11) / 11 for i in range(n)]
+    y = [(i % 5) + 0.3 * x[i] + ((13 * i) % 7) / 7 for i in range(n)]
+    b = [float((11 * i) % 17 + 6 * x[i] > 10) for i in range(n)]
+    data = {"y": y, "b": b, "x": x, "z": [((5 * i) % 13) / 13 for i in range(n)], "g": [f"g{i % 6}" for i in range(n)]}
+    small, full = rs.lmer("y ~ x + (1 | g)", data), rs.lmer("y ~ x + z + (1 | g)", data)
+    assert len(rs.lmer_anova([small, full]).p_value) == 2
+    gsmall, gfull = (rs.glmer(f, data, family="binomial") for f in ("b ~ x + (1 | g)", "b ~ x + z + (1 | g)"))
+    assert len(rs.glmer_anova([gsmall, gfull]).p_value) == 2
+    other = rs.lmer("y ~ x + z + (1 | g)", {**data, "y": [v + 1 for v in y]})
+    with pytest.raises(ValueError, match="same data object"):
+        rs.lmer_anova([small, other])
+
+
+def test_mixed_models_of_data_with_a_missing_value():
+    # (the fits hold the data: a missing value equals itself where they are compared)
+    n = 40
+    x = [((7 * i) % 11) / 11 for i in range(n)]
+    y = [(i % 5) + 0.3 * x[i] + ((13 * i) % 7) / 7 for i in range(n)]
+    y[3] = float("nan")
+    data = {"y": y, "x": x, "z": [((5 * i) % 13) / 13 for i in range(n)], "g": [f"g{i % 5}" for i in range(n)]}
+    full, small = rs.lmer("y ~ x + z + (1 | g)", data), rs.lmer("y ~ x + (1 | g)", data)
+    assert len(rs.lmer_anova([small, full]).p_value) == 2
+    step = rs.lmer_step(full, reduce_random=False)
+    assert (step.model.data_usage.n_input, step.model.data_usage.n_used) == (n, n - 1)

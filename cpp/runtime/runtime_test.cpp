@@ -828,6 +828,15 @@ int main() {
     CHECK(std::get<double>(f(Value(3.0), 4.0)) == 7 && slow == 0);
     CHECK(std::get<double>(f(Value(3.0), Array<double>{4.0, 5.0})) == -1 && slow == 1);
   }
+  // Object.is of numbers in dynamic values, unions and optionals (1.49.3)
+  {
+    using Cell = Opt<std::variant<bool, double, String>>;
+    const std::variant<bool, double, Null, String> nan = NaN, text = String("a");
+    CHECK(same_value(Value(NaN), Cell(NaN)) && same_value(Value(NaN), nan) && same_value(NaN, Opt<double>(NaN)) && same_value(Value(NaN), Value(NaN)));
+    CHECK(!same_value(Value(0.0), Cell(-0.0)) && same_value(Value(-0.0), Cell(-0.0)) && !same_value(-0.0, Opt<double>(0.0)));
+    CHECK(same_value(Value(String("a")), text) && !same_value(Value(NaN), text) && !same_value(Value(NaN), Opt<double>()));
+    CHECK(!same_value(Value(Null{}), Cell(NaN)) && !same_value(Value(true), Cell(1.0)) && same_value(Value(1.0), Cell(1.0)));
+  }
   // Errors
   try {
     Array<double>::of_length(-1);

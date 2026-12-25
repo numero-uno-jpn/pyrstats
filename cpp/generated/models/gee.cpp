@@ -370,729 +370,730 @@ js::Obj<::rs::_anon::geeStep_Result> geeStep(const js::Array<js::Array<double>>&
     js::Array<double> a = js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::Math::sqrt((js::deref(family, "variance")->variance(js::get(js::deref(ev, "mu")->mu, i)) / js::get(weights, i))); }));  // gee.ts:534
     js::Array<js::Array<double>> R = ::rs::models::gee::correlationMatrix(js::length(rows), corstr, alpha, js::arg_copy(js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(waves, i); }))), zcor, pairOffset, positions);  // gee.ts:535
     (pairOffset += ((js::length(rows) * ((js::length(rows) - 1.0))) / 2.0));  // gee.ts:536
-    js::Array<js::Array<double>> V = js::cast<js::Array<js::Array<double>>>(R.map([&](js::Array<double> r, double j) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double k) -> double { return (((scale * js::get(a, js::ii(j))) * v) * js::get(a, js::ii(k))); })); }));  // gee.ts:537
-    js::Array<js::Array<double>> Vi = ::rs::models::gee::inverse(V);  // gee.ts:538
-    js::Array<js::Array<double>> D = js::cast<js::Array<js::Array<double>>>(rows.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(js::get(x, i).map([&](double v) -> double { return (v * js::get(js::deref(ev, "derivative")->derivative, i)); })); }));  // gee.ts:539
-    js::Array<double> residual = js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(js::deref(ev, "residuals")->residuals, i); }));  // gee.ts:540
-    js::Array<double> ViR = js::cast<js::Array<double>>(::rs::models::gee::multiply(Vi, js::arg_copy(js::cast<js::Array<js::Array<double>>>(residual.map([&](double v) -> js::Array<double> { return js::Array<double>{v}; })))).map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); }));  // gee.ts:541
-    js::Array<double> localScore = js::cast<js::Array<double>>([&]() -> js::Array<js::Array<double>> { auto __arg16 = js::arg_copy(::rs::models::gee::transpose(D)); auto __arg17 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(ViR.map([&](double v) -> js::Array<double> { return js::Array<double>{v}; }))); return ::rs::models::gee::multiply(__arg16, __arg17); }().map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); }));  // gee.ts:542
+    bool tiny = a.some([&](double v) -> bool { return ((v > 0.0) && (v < 1e-140)); });  // gee.ts:539
+    js::Array<js::Array<double>> V = js::cast<js::Array<js::Array<double>>>(R.map([&](js::Array<double> r, double j) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double k) -> double { return ((tiny ? (scale * v) : (((scale * js::get(a, js::ii(j))) * v) * js::get(a, js::ii(k))))); })); }));  // gee.ts:540
+    js::Array<js::Array<double>> Vi = ::rs::models::gee::inverse(V);  // gee.ts:541
+    js::Array<js::Array<double>> D = js::cast<js::Array<js::Array<double>>>(rows.map([&](double i, double j) -> js::Array<double> { return js::cast<js::Array<double>>(js::get(x, i).map([&](double v) -> double { return ((tiny ? (v * ((js::get(js::deref(ev, "derivative")->derivative, i) / js::get(a, js::ii(j))))) : (v * js::get(js::deref(ev, "derivative")->derivative, i)))); })); }));  // gee.ts:542
+    js::Array<double> residual = js::cast<js::Array<double>>(rows.map([&](double i, double j) -> double { return ((tiny ? (js::get(js::deref(ev, "residuals")->residuals, i) / js::get(a, js::ii(j))) : js::get(js::deref(ev, "residuals")->residuals, i))); }));  // gee.ts:543
+    js::Array<double> ViR = js::cast<js::Array<double>>(::rs::models::gee::multiply(Vi, js::arg_copy(js::cast<js::Array<js::Array<double>>>(residual.map([&](double v) -> js::Array<double> { return js::Array<double>{v}; })))).map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); }));  // gee.ts:544
+    js::Array<double> localScore = js::cast<js::Array<double>>([&]() -> js::Array<js::Array<double>> { auto __arg16 = js::arg_copy(::rs::models::gee::transpose(D)); auto __arg17 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(ViR.map([&](double v) -> js::Array<double> { return js::Array<double>{v}; }))); return ::rs::models::gee::multiply(__arg16, __arg17); }().map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); }));  // gee.ts:545
     for (double j = 0.0; (j < p); j++) {
-      (js::ref(score, js::ii(j)) += js::get(localScore, js::ii(j)));  // gee.ts:543
-    }  // gee.ts:543
-    js::Array<js::Array<double>> localBread = ::rs::models::gee::multiply(js::arg_copy(::rs::models::gee::multiply(js::arg_copy(::rs::models::gee::transpose(D)), Vi)), D);  // gee.ts:544
-    locals.push([&]() { auto __o18 = js::make<::rs::_anon::geeStep_Result_localsItem>(); __o18->bread = localBread; __o18->score = localScore; return __o18; }());  // gee.ts:545
-    for (double j = 0.0; (j < p); j++) {
-      for (double k = 0.0; (k < p); k++) {
-        (js::ref(js::ref_row(bread, js::ii(j)), js::ii(k)) = (js::get(js::get_row(bread, js::ii(j)), js::ii(k)) + js::get(js::get_row(localBread, js::ii(j)), js::ii(k))));  // gee.ts:546
-      }  // gee.ts:546
+      (js::ref(score, js::ii(j)) += js::get(localScore, js::ii(j)));  // gee.ts:546
     }  // gee.ts:546
+    js::Array<js::Array<double>> localBread = ::rs::models::gee::multiply(js::arg_copy(::rs::models::gee::multiply(js::arg_copy(::rs::models::gee::transpose(D)), Vi)), D);  // gee.ts:547
+    locals.push([&]() { auto __o18 = js::make<::rs::_anon::geeStep_Result_localsItem>(); __o18->bread = localBread; __o18->score = localScore; return __o18; }());  // gee.ts:548
     for (double j = 0.0; (j < p); j++) {
       for (double k = 0.0; (k < p); k++) {
-        (js::ref(js::ref_row(meat, js::ii(j)), js::ii(k)) = (js::get(js::get_row(meat, js::ii(j)), js::ii(k)) + (js::get(localScore, js::ii(j)) * js::get(localScore, js::ii(k)))));  // gee.ts:547
-      }  // gee.ts:547
-    }  // gee.ts:547
+        (js::ref(js::ref_row(bread, js::ii(j)), js::ii(k)) = (js::get(js::get_row(bread, js::ii(j)), js::ii(k)) + js::get(js::get_row(localBread, js::ii(j)), js::ii(k))));  // gee.ts:549
+      }  // gee.ts:549
+    }  // gee.ts:549
+    for (double j = 0.0; (j < p); j++) {
+      for (double k = 0.0; (k < p); k++) {
+        (js::ref(js::ref_row(meat, js::ii(j)), js::ii(k)) = (js::get(js::get_row(meat, js::ii(j)), js::ii(k)) + (js::get(localScore, js::ii(j)) * js::get(localScore, js::ii(k)))));  // gee.ts:550
+      }  // gee.ts:550
+    }  // gee.ts:550
   }  // gee.ts:533
-  return [&]() { auto __o19 = js::make<::rs::_anon::geeStep_Result>(); __o19->delta = ::rs::models::gee::solve(bread, score); __o19->bread = bread; __o19->meat = meat; __o19->eval = ev; __o19->locals = locals; return __o19; }();  // gee.ts:549
+  return [&]() { auto __o19 = js::make<::rs::_anon::geeStep_Result>(); __o19->delta = ::rs::models::gee::solve(bread, score); __o19->bread = bread; __o19->meat = meat; __o19->eval = ev; __o19->locals = locals; return __o19; }();  // gee.ts:552
 }
 
-// gee.ts:553
+// gee.ts:556
 double scaleMoment(const js::Array<double>& pearson, const js::Array<double>& weights) {
-  double total = 0.0;  // gee.ts:554
-  double weightSum = 0.0;  // gee.ts:554
+  double total = 0.0;  // gee.ts:557
+  double weightSum = 0.0;  // gee.ts:557
   for (double i = 0.0; (i < js::length(pearson)); i++) {
-    (total += (js::get(pearson, js::ii(i)) * js::get(pearson, js::ii(i))));  // gee.ts:556
-    (weightSum += js::get(weights, js::ii(i)));  // gee.ts:557
-  }  // gee.ts:555
-  return (total / weightSum);  // gee.ts:559
+    (total += (js::get(pearson, js::ii(i)) * js::get(pearson, js::ii(i))));  // gee.ts:559
+    (weightSum += js::get(weights, js::ii(i)));  // gee.ts:560
+  }  // gee.ts:558
+  return (total / weightSum);  // gee.ts:562
 }
 
-// gee.ts:569
+// gee.ts:572
 bool changesWithin(const js::Array<double>& before, const js::Array<double>& after, double epsilon, const js::Opt<js::Array<double>>& noise__arg) {
   js::Array<double> noise = js::defaulted<js::Array<double>>(noise__arg, [&]() { return js::Array<double>{}; });
   for (double j = 0.0; (j < js::length(after)); j++) {
-    double a = js::nullish<double>(js::get_opt(before, js::ii(j)), [&]() { return 0.0; });  // gee.ts:571
-    double b = js::get(after, js::ii(j));  // gee.ts:571
-    double change = js::Math::abs((b - a));  // gee.ts:572
+    double a = js::nullish<double>(js::get_opt(before, js::ii(j)), [&]() { return 0.0; });  // gee.ts:574
+    double b = js::get(after, js::ii(j));  // gee.ts:574
+    double change = js::Math::abs((b - a));  // gee.ts:575
     if (!((((change <= epsilon) || (change <= ((16.0 * js::Number::EPSILON) * js::Math::max(js::Math::abs(a), js::Math::abs(b))))) || (change <= (js::nullish<double>(js::get_opt(noise, js::ii(j)), [&]() { return 0.0; })))))) {
-      return false;  // gee.ts:573
-    }  // gee.ts:573
-  }  // gee.ts:570
-  return true;  // gee.ts:575
+      return false;  // gee.ts:576
+    }  // gee.ts:576
+  }  // gee.ts:573
+  return true;  // gee.ts:578
 }
 
-// gee.ts:586
+// gee.ts:589
 js::Array<double> roundingNoise(const js::Array<double>& y, const js::Array<double>& mu, const js::Array<js::Array<double>>& naive, double alphaCount, double scale) {
-  double largest = 0.0;  // gee.ts:587
-  double squares = 0.0;  // gee.ts:587
+  double largest = 0.0;  // gee.ts:590
+  double squares = 0.0;  // gee.ts:590
   for (double i = 0.0; (i < js::length(y)); i++) {
-    (largest = js::Math::max(largest, js::Math::abs(js::get(y, js::ii(i))), js::Math::abs(js::get(mu, js::ii(i)))));  // gee.ts:589
-    (squares += js::pow(((js::get(y, js::ii(i)) - js::get(mu, js::ii(i)))), 2.0));  // gee.ts:590
-  }  // gee.ts:588
-  double spread = js::Math::sqrt((squares / js::length(y)));  // gee.ts:592
-  double nu = ((spread > 0.0) ? js::Math::min(0.0001, (((8.0 * js::Number::EPSILON) * largest) / spread)) : 0.0001);  // gee.ts:593
-  double root = js::Math::sqrt(js::length(y));  // gee.ts:594
-  return js::array_lit<double>{js::spread(js::cast<js::Array<double>>(naive.map([&](js::Array<double> r, double j) -> double { return (((4.0 * nu) * root) * js::Math::sqrt(js::Math::max(0.0, js::get(r, js::ii(j))))); }))), js::spread(js::Array<double>::of_length(alphaCount).fill((4.0 * nu))), ((4.0 * nu) * scale)}.a;  // gee.ts:595
+    (largest = js::Math::max(largest, js::Math::abs(js::get(y, js::ii(i))), js::Math::abs(js::get(mu, js::ii(i)))));  // gee.ts:592
+    (squares += js::pow(((js::get(y, js::ii(i)) - js::get(mu, js::ii(i)))), 2.0));  // gee.ts:593
+  }  // gee.ts:591
+  double spread = js::Math::sqrt((squares / js::length(y)));  // gee.ts:595
+  double nu = ((spread > 0.0) ? js::Math::min(0.0001, (((8.0 * js::Number::EPSILON) * largest) / spread)) : 0.0001);  // gee.ts:596
+  double root = js::Math::sqrt(js::length(y));  // gee.ts:597
+  return js::array_lit<double>{js::spread(js::cast<js::Array<double>>(naive.map([&](js::Array<double> r, double j) -> double { return (((4.0 * nu) * root) * js::Math::sqrt(js::Math::max(0.0, js::get(r, js::ii(j))))); }))), js::spread(js::Array<double>::of_length(alphaCount).fill((4.0 * nu))), ((4.0 * nu) * scale)}.a;  // gee.ts:598
 }
 
-// gee.ts:599
+// gee.ts:602
 js::Obj<::rs::_anon::fitIndependenceForQIC_Result> fitIndependenceForQIC(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& startBeta, const js::Array<double>& offset, const js::Array<double>& weights, const js::Obj<::rs::models::glmFamily::Family>& family, const js::Array<js::Array<double>>& clusterGroups, const js::Array<double>& waves, bool scaleFix, double scaleValue, double epsilon, double maxit, std::function<js::Array<double>(js::Array<double>)> toGiven) {
-  js::Array<double> beta = js::Array_from<double>(startBeta);  // gee.ts:605
-  double scale = (scaleFix ? scaleValue : 1.0);  // gee.ts:605
-  double startScale = (scaleFix ? scale : ::rs::models::gee::scaleMoment(js::arg_copy(js::deref(::rs::models::gee::evaluate(x, y, beta, offset, family, weights), "pearson")->pearson), weights));  // gee.ts:606
+  js::Array<double> beta = js::Array_from<double>(startBeta);  // gee.ts:608
+  double scale = (scaleFix ? scaleValue : 1.0);  // gee.ts:608
+  double startScale = (scaleFix ? scale : ::rs::models::gee::scaleMoment(js::arg_copy(js::deref(::rs::models::gee::evaluate(x, y, beta, offset, family, weights), "pearson")->pearson), weights));  // gee.ts:609
   for (double iteration = 1.0; (iteration <= maxit); iteration++) {
-    js::Obj<::rs::_anon::geeStep_Result> step = ::rs::models::gee::geeStep(x, y, beta, offset, weights, family, clusterGroups, waves, js::arg_copy(js::String("independence")), js::arg_copy(js::Array<double>{}), scale, js::arg_copy(js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined)));  // gee.ts:608
-    js::Array<double> next = js::cast<js::Array<double>>(beta.map([&](double v, double j) -> double { return (v + js::get(js::deref(step, "delta")->delta, js::ii(j))); }));  // gee.ts:610
+    js::Obj<::rs::_anon::geeStep_Result> step = ::rs::models::gee::geeStep(x, y, beta, offset, weights, family, clusterGroups, waves, js::arg_copy(js::String("independence")), js::arg_copy(js::Array<double>{}), scale, js::arg_copy(js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined)));  // gee.ts:611
+    js::Array<double> next = js::cast<js::Array<double>>(beta.map([&](double v, double j) -> double { return (v + js::get(js::deref(step, "delta")->delta, js::ii(j))); }));  // gee.ts:613
     if (next.some([&](double v) -> bool { return !js::Number::isFinite(v); })) {
-      throw js::Error(js::String("non-finite coefficient in independence GEE iteration"));  // gee.ts:611
-    }  // gee.ts:611
-    js::Array<double> oldBeta = beta;  // gee.ts:612
-    double oldScale = ((iteration == 1.0) ? startScale : scale);  // gee.ts:612
-    (beta = next);  // gee.ts:613
-    js::Obj<::rs::_anon::evaluate_Result2> ev = ::rs::models::gee::evaluate(x, y, beta, offset, family, weights);  // gee.ts:614
+      throw js::Error(js::String("non-finite coefficient in independence GEE iteration"));  // gee.ts:614
+    }  // gee.ts:614
+    js::Array<double> oldBeta = beta;  // gee.ts:615
+    double oldScale = ((iteration == 1.0) ? startScale : scale);  // gee.ts:615
+    (beta = next);  // gee.ts:616
+    js::Obj<::rs::_anon::evaluate_Result2> ev = ::rs::models::gee::evaluate(x, y, beta, offset, family, weights);  // gee.ts:617
     if (!scaleFix) {
-      (scale = ::rs::models::gee::scaleMoment(js::arg_copy(js::deref(ev, "pearson")->pearson), weights));  // gee.ts:615
-    }  // gee.ts:615
+      (scale = ::rs::models::gee::scaleMoment(js::arg_copy(js::deref(ev, "pearson")->pearson), weights));  // gee.ts:618
+    }  // gee.ts:618
     if (::rs::models::gee::changesWithin(js::arg_copy(js::array_lit<double>{js::spread(js::fn_of(toGiven, "toGiven")(oldBeta)), oldScale}.a), js::arg_copy(js::array_lit<double>{js::spread(js::fn_of(toGiven, "toGiven")(beta)), scale}.a), epsilon)) {
       break;
-    }  // gee.ts:616
-  }  // gee.ts:607
-  return [&]() { auto __o20 = js::make<::rs::_anon::fitIndependenceForQIC_Result>(); __o20->beta = beta; __o20->scale = (scaleFix ? scaleValue : scale); return __o20; }();  // gee.ts:618
+    }  // gee.ts:619
+  }  // gee.ts:610
+  return [&]() { auto __o20 = js::make<::rs::_anon::fitIndependenceForQIC_Result>(); __o20->beta = beta; __o20->scale = (scaleFix ? scaleValue : scale); return __o20; }();  // gee.ts:621
 }
 
-// gee.ts:668
+// gee.ts:671
 js::Obj<::rs::models::gee::GeeResult> geeglm(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, js::Obj<::rs::models::gee::GeeOptions> options) {
-  if (!js::options_known(options, ::rs::models::gee::GEEGLM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEEGLM_KEYS), js::arg_copy(js::String("geeglm"))); }  // gee.ts:670
-  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("family")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEEGLM_FAMILY_KEYS), js::arg_copy(js::String("geeglm")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("family"))));  // gee.ts:671
-  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("family.link")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEEGLM_FAMILY_LINK_KEYS), js::arg_copy(js::String("geeglm")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("family.link"))));  // gee.ts:672
-  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("link")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEEGLM_FAMILY_LINK_KEYS), js::arg_copy(js::String("geeglm")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("link"))));  // gee.ts:673
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::gee::GeeOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("waves"), js::String("zcor"), js::String("weights"), js::String("offset")})));  // gee.ts:674
-  (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::models::gee::GeeOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("id")})));  // gee.ts:675
-  js::Obj<::rs::_anon::geeglm_frame> frame = [&]() { auto __o21 = js::make<::rs::_anon::geeglm_frame>();  return __o21; }();  // gee.ts:678
-  return ::rs::models::naAction::withNaAction<js::Obj<::rs::models::gee::GeeResult>>(js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::gee::GeeResult>, std::function<js::Obj<::rs::models::gee::GeeResult>()>>>([=]() mutable -> js::Obj<::rs::models::gee::GeeResult> { return ::rs::models::gee::geeglmFit(js::arg_copy(formula), js::arg_copy(data), js::arg_copy(js::cast<js::Obj<::rs::models::gee::GeeOptions>>(::rs::models::naAction::withoutNaAction(js::arg_copy(js::cast<js::Value>(options))))), js::cast<js::Opt<js::Obj<::rs::_anon::geeglm_frame>>>(frame)); })), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::cast<js::Value>(data), js::arg_copy(js::String("geeglm")), js::arg_copy(js::cast<js::Opt<std::variant<js::Array<double>, std::function<js::Opt<js::Array<double>>()>>>>([=]() mutable -> js::Opt<js::Array<double>> { return js::deref(frame, "rows")->rows; })), js::cast<js::Opt<std::function<void(js::Obj<::rs::internal::dataUsage::Usage>)>>>([&](js::Obj<::rs::internal::dataUsage::Usage> u) -> js::Obj<::rs::internal::dataUsage::Usage> { return ::rs::models::naFail::formulaMissing(js::arg_copy(formula), js::arg_copy(js::cast<js::Value>(data)), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(u), js::arg_copy(js::cast<js::Value>(js::deref(options, "weights")->weights))); }));  // gee.ts:679
+  if (!js::options_known(options, ::rs::models::gee::GEEGLM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEEGLM_KEYS), js::arg_copy(js::String("geeglm"))); }  // gee.ts:673
+  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("family")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEEGLM_FAMILY_KEYS), js::arg_copy(js::String("geeglm")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("family"))));  // gee.ts:674
+  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("family.link")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEEGLM_FAMILY_LINK_KEYS), js::arg_copy(js::String("geeglm")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("family.link"))));  // gee.ts:675
+  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("link")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEEGLM_FAMILY_LINK_KEYS), js::arg_copy(js::String("geeglm")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("link"))));  // gee.ts:676
+  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::gee::GeeOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("waves"), js::String("zcor"), js::String("weights"), js::String("offset")})));  // gee.ts:677
+  (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::models::gee::GeeOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("id")})));  // gee.ts:678
+  js::Obj<::rs::_anon::geeglm_frame> frame = [&]() { auto __o21 = js::make<::rs::_anon::geeglm_frame>();  return __o21; }();  // gee.ts:681
+  return ::rs::models::naAction::withNaAction<js::Obj<::rs::models::gee::GeeResult>>(js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::gee::GeeResult>, std::function<js::Obj<::rs::models::gee::GeeResult>()>>>([=]() mutable -> js::Obj<::rs::models::gee::GeeResult> { return ::rs::models::gee::geeglmFit(js::arg_copy(formula), js::arg_copy(data), js::arg_copy(js::cast<js::Obj<::rs::models::gee::GeeOptions>>(::rs::models::naAction::withoutNaAction(js::arg_copy(js::cast<js::Value>(options))))), js::cast<js::Opt<js::Obj<::rs::_anon::geeglm_frame>>>(frame)); })), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::cast<js::Value>(data), js::arg_copy(js::String("geeglm")), js::arg_copy(js::cast<js::Opt<std::variant<js::Array<double>, std::function<js::Opt<js::Array<double>>()>>>>([=]() mutable -> js::Opt<js::Array<double>> { return js::deref(frame, "rows")->rows; })), js::cast<js::Opt<std::function<void(js::Obj<::rs::internal::dataUsage::Usage>)>>>([&](js::Obj<::rs::internal::dataUsage::Usage> u) -> js::Obj<::rs::internal::dataUsage::Usage> { return ::rs::models::naFail::formulaMissing(js::arg_copy(formula), js::arg_copy(js::cast<js::Value>(data)), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(u), js::arg_copy(js::cast<js::Value>(js::deref(options, "weights")->weights))); }));  // gee.ts:682
 }
 
-// gee.ts:682
+// gee.ts:685
 js::Obj<::rs::models::gee::GeeResult> geeglmFit(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Obj<::rs::models::gee::GeeOptions>& options, const js::Opt<js::Obj<::rs::_anon::geeglm_frame>>& frame__arg) {
   js::Obj<::rs::_anon::geeglm_frame> frame = js::defaulted<js::Obj<::rs::_anon::geeglm_frame>>(frame__arg, [&]() { return [&]() { auto __o23 = js::make<::rs::_anon::geeglm_frame>();  return __o23; }(); });
   if (js::is_undefined(js::deref(options, "id")->id)) {
-    throw js::TypeError(js::String("id is required"));  // gee.ts:683
-  }  // gee.ts:683
+    throw js::TypeError(js::String("id is required"));  // gee.ts:686
+  }  // gee.ts:686
   if ((js::seq(js::deref(options, "family")->family, js::String("negative.binomial")) || (((js::is_object(js::deref(options, "family")->family) && !js::is_null_value(js::deref(options, "family")->family)) && (js::deref(js::cast<js::Obj<::rs::models::glmFamily::GlmFamilySpec>>(js::deref(options, "family")->family), "family")->family == std::string_view("negative.binomial", 17)))))) {
-    throw js::RangeError(js::String("the negative.binomial family is not available in geeglm"));  // gee.ts:685
-  }  // gee.ts:684
-  js::String corstr = js::nullish<js::String>(js::deref(options, "corstr")->corstr, [&]() { return js::String("independence"); });  // gee.ts:687
+    throw js::RangeError(js::String("the negative.binomial family is not available in geeglm"));  // gee.ts:688
+  }  // gee.ts:687
+  js::String corstr = js::nullish<js::String>(js::deref(options, "corstr")->corstr, [&]() { return js::String("independence"); });  // gee.ts:690
   if (!js::Array<js::String>{js::String("independence"), js::String("exchangeable"), js::String("ar1"), js::String("unstructured"), js::String("userdefined"), js::String("fixed")}.includes(corstr)) {
-    throw js::RangeError(js::String("unknown working correlation"));  // gee.ts:688
-  }  // gee.ts:688
-  js::Opt<js::String> requestedStdErr = js::deref(options, "std.err")->std_err;  // gee.ts:689
+    throw js::RangeError(js::String("unknown working correlation"));  // gee.ts:691
+  }  // gee.ts:691
+  js::Opt<js::String> requestedStdErr = js::deref(options, "std.err")->std_err;  // gee.ts:692
   if ((!js::is_undefined(requestedStdErr) && !js::Array<js::String>{js::String("san.se"), js::String("jack"), js::String("j1s"), js::String("fij")}.includes(js::cast<js::String>(requestedStdErr)))) {
-    throw js::RangeError(js::concat(js::String("std.err = \""), requestedStdErr, js::String("\" is not supported; use \"san.se\", \"jack\", \"j1s\" or \"fij\"")));  // gee.ts:691
-  }  // gee.ts:690
-  js::String stdErr = (js::nullish<js::String>(requestedStdErr, [&]() { return js::String("san.se"); }));  // gee.ts:692
-  double epsilon = js::nullish<double>(js::deref(options, "epsilon")->epsilon, [&]() { return 0.0001; });  // gee.ts:693
-  double maxit = js::nullish<double>(js::deref(options, "maxit")->maxit, [&]() { return 25.0; });  // gee.ts:693
+    throw js::RangeError(js::concat(js::String("std.err = \""), requestedStdErr, js::String("\" is not supported; use \"san.se\", \"jack\", \"j1s\" or \"fij\"")));  // gee.ts:694
+  }  // gee.ts:693
+  js::String stdErr = (js::nullish<js::String>(requestedStdErr, [&]() { return js::String("san.se"); }));  // gee.ts:695
+  double epsilon = js::nullish<double>(js::deref(options, "epsilon")->epsilon, [&]() { return 0.0001; });  // gee.ts:696
+  double maxit = js::nullish<double>(js::deref(options, "maxit")->maxit, [&]() { return 25.0; });  // gee.ts:696
   if ((((!((epsilon > 0.0)) || !js::Number::isFinite(epsilon)) || !js::Number::isInteger(maxit)) || (maxit < 1.0))) {
-    throw js::RangeError(js::String("invalid convergence controls"));  // gee.ts:694
-  }  // gee.ts:694
-  js::Obj<::rs::models::formula::ParsedFormula> parsedMean = ::rs::models::formula::parseFormula(formula);  // gee.ts:697
-  double inputN = js::nullish<double>([&]() -> js::Opt<double> { auto __o24 = js::get_opt(data.values(), js::ii(0.0)); if (js::is_nullish(__o24)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o24))); }(), [&]() { return 0.0; });  // gee.ts:698
-  js::Dict<js::Value> frameData = js::cast<js::Dict<js::Value>>([&]() { js::Dict<js::Value> __o25; js::spread_fields(__o25, data); return js::Value(__o25); }());  // gee.ts:699
-  js::Array<js::String> extras = js::Array<js::String>{};  // gee.ts:700
+    throw js::RangeError(js::String("invalid convergence controls"));  // gee.ts:697
+  }  // gee.ts:697
+  js::Obj<::rs::models::formula::ParsedFormula> parsedMean = ::rs::models::formula::parseFormula(formula);  // gee.ts:700
+  double inputN = js::nullish<double>([&]() -> js::Opt<double> { auto __o24 = js::get_opt(data.values(), js::ii(0.0)); if (js::is_nullish(__o24)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o24))); }(), [&]() { return 0.0; });  // gee.ts:701
+  js::Dict<js::Value> frameData = js::cast<js::Dict<js::Value>>([&]() { js::Dict<js::Value> __o25; js::spread_fields(__o25, data); return js::Value(__o25); }());  // gee.ts:702
+  js::Array<js::String> extras = js::Array<js::String>{};  // gee.ts:703
   auto addVectorColumn = [&](js::String base, js::Array<js::Value> values) -> void {
-  js::String name = js::concat(js::String("__gee_"), base);  // gee.ts:702
+  js::String name = js::concat(js::String("__gee_"), base);  // gee.ts:705
   while (js::has_in(frameData, name)) {
-    (name += js::to_string(js::String("_")));  // gee.ts:703
-  }  // gee.ts:703
-  (js::ref(frameData, name) = js::cast<js::Value>(js::Array_from<js::Value>(values)));  // gee.ts:704
-  extras.push(name);  // gee.ts:705
-};  // gee.ts:701
+    (name += js::to_string(js::String("_")));  // gee.ts:706
+  }  // gee.ts:706
+  (js::ref(frameData, name) = js::cast<js::Value>(js::Array_from<js::Value>(values)));  // gee.ts:707
+  extras.push(name);  // gee.ts:708
+};  // gee.ts:704
   if (js::is_string(js::deref(options, "id")->id)) {
-    extras.push(js::cast<js::String>(js::deref(options, "id")->id));  // gee.ts:707
-  }  // gee.ts:707
+    extras.push(js::cast<js::String>(js::deref(options, "id")->id));  // gee.ts:710
+  }  // gee.ts:710
   else {
-    js::fn_of(addVectorColumn, "addVectorColumn")(js::String("id"), js::cast<js::Array<js::Value>>(js::deref(options, "id")->id));  // gee.ts:708
+    js::fn_of(addVectorColumn, "addVectorColumn")(js::String("id"), js::cast<js::Array<js::Value>>(js::deref(options, "id")->id));  // gee.ts:711
   }
   if (js::is_string(js::deref(options, "waves")->waves)) {
-    extras.push(js::cast<js::String>(js::deref(options, "waves")->waves));  // gee.ts:709
-  }  // gee.ts:709
-  else {
-    if (!js::is_undefined(js::deref(options, "waves")->waves)) {
-      js::fn_of(addVectorColumn, "addVectorColumn")(js::String("waves"), js::cast<js::Array<js::Value>>(js::deref(options, "waves")->waves));  // gee.ts:710
-    }  // gee.ts:710
-  }
-  if (js::is_string(js::deref(options, "weights")->weights)) {
-    extras.push(js::cast<js::String>(js::deref(options, "weights")->weights));  // gee.ts:711
-  }  // gee.ts:711
-  if (js::is_string(js::deref(options, "offset")->offset)) {
-    extras.push(js::cast<js::String>(js::deref(options, "offset")->offset));  // gee.ts:712
+    extras.push(js::cast<js::String>(js::deref(options, "waves")->waves));  // gee.ts:712
   }  // gee.ts:712
   else {
-    if (!js::is_undefined(js::deref(options, "offset")->offset)) {
-      js::fn_of(addVectorColumn, "addVectorColumn")(js::String("offset"), js::cast<js::Array<js::Value>>(js::deref(options, "offset")->offset));  // gee.ts:713
+    if (!js::is_undefined(js::deref(options, "waves")->waves)) {
+      js::fn_of(addVectorColumn, "addVectorColumn")(js::String("waves"), js::cast<js::Array<js::Value>>(js::deref(options, "waves")->waves));  // gee.ts:713
     }  // gee.ts:713
   }
-  js::Obj<::rs::_anon::geeglmFit_designOptions> designOptions = [&]() { auto __o26 = js::make<::rs::_anon::geeglmFit_designOptions>(); __o26->extraVariables = extras; if (js::is_undefined(js::deref(options, "weights")->weights)) {  } else { __o26->weights = js::deref(options, "weights")->weights; } if (js::is_undefined(js::deref(options, "levels")->levels)) {  } else { __o26->levels = js::deref(options, "levels")->levels; __o26->anyResponse = js::cast<js::Opt<bool>>(true); } return __o26; }();  // gee.ts:714
-  js::Obj<::rs::models::modelMatrix::Design> d = ::rs::models::modelMatrix::design(parsedMean, js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(frameData), js::cast<js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>>>([&]() { auto __o27 = js::make<::rs::models::modelMatrix::DesignOptions>(); js::spread_fields(__o27, designOptions); __o27->dropUnusedLevels = js::cast<js::Opt<bool>>(true); return __o27; }()));  // gee.ts:719
+  if (js::is_string(js::deref(options, "weights")->weights)) {
+    extras.push(js::cast<js::String>(js::deref(options, "weights")->weights));  // gee.ts:714
+  }  // gee.ts:714
+  if (js::is_string(js::deref(options, "offset")->offset)) {
+    extras.push(js::cast<js::String>(js::deref(options, "offset")->offset));  // gee.ts:715
+  }  // gee.ts:715
+  else {
+    if (!js::is_undefined(js::deref(options, "offset")->offset)) {
+      js::fn_of(addVectorColumn, "addVectorColumn")(js::String("offset"), js::cast<js::Array<js::Value>>(js::deref(options, "offset")->offset));  // gee.ts:716
+    }  // gee.ts:716
+  }
+  js::Obj<::rs::_anon::geeglmFit_designOptions> designOptions = [&]() { auto __o26 = js::make<::rs::_anon::geeglmFit_designOptions>(); __o26->extraVariables = extras; if (js::is_undefined(js::deref(options, "weights")->weights)) {  } else { __o26->weights = js::deref(options, "weights")->weights; } if (js::is_undefined(js::deref(options, "levels")->levels)) {  } else { __o26->levels = js::deref(options, "levels")->levels; __o26->anyResponse = js::cast<js::Opt<bool>>(true); } return __o26; }();  // gee.ts:717
+  js::Obj<::rs::models::modelMatrix::Design> d = ::rs::models::modelMatrix::design(parsedMean, js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(frameData), js::cast<js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>>>([&]() { auto __o27 = js::make<::rs::models::modelMatrix::DesignOptions>(); js::spread_fields(__o27, designOptions); __o27->dropUnusedLevels = js::cast<js::Opt<bool>>(true); return __o27; }()));  // gee.ts:722
   if (((js::deref(js::deref(d, "terms")->terms, "response")->response >= 0.0) && js::is_undefined(js::deref(d, "y")->y))) {
-    std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>> rv = js::get(js::deref(js::deref(((js::is_undefined(js::deref(options, "levels")->levels) ? d : ::rs::models::modelMatrix::design(parsedMean, js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(frameData), js::cast<js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>>>(designOptions)))), "frame")->frame, "variables")->variables, js::deref(js::deref(d, "terms")->terms, "response")->response);  // gee.ts:724
-    js::String name = js::get(js::deref(js::deref(d, "terms")->terms, "variables")->variables, js::deref(js::deref(d, "terms")->terms, "response")->response);  // gee.ts:725
+    std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>> rv = js::get(js::deref(js::deref(((js::is_undefined(js::deref(options, "levels")->levels) ? d : ::rs::models::modelMatrix::design(parsedMean, js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(frameData), js::cast<js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>>>(designOptions)))), "frame")->frame, "variables")->variables, js::deref(js::deref(d, "terms")->terms, "response")->response);  // gee.ts:727
+    js::String name = js::get(js::deref(js::deref(d, "terms")->terms, "variables")->variables, js::deref(js::deref(d, "terms")->terms, "response")->response);  // gee.ts:728
     if ((((js::visit_ref<js::String>(rv, [&](const auto& __v28) -> const js::String& { return __v28->kind; }) != std::string_view("factor", 6)) || js::is_undefined(js::deref(options, "levels")->levels)) || !js::has_in(js::deref(options, "levels")->levels, name))) {
-      throw js::TypeError(js::String("the response must be numeric"));  // gee.ts:726
-    }  // gee.ts:726
-    js::String fam = (js::is_string(js::deref(options, "family")->family) ? js::cast<js::String>(js::deref(options, "family")->family) : (js::nullish<js::String>([&]() -> js::Opt<js::String> { auto __o29 = js::deref(options, "family")->family; if (js::is_nullish(__o29)) return js::cast<js::Opt<js::String>>(js::undefined); return js::cast<js::Opt<js::String>>(js::deref(js::cast<js::Obj<::rs::models::glmFamily::GlmFamilySpec>>(__o29), "family")->family); }(), [&]() { return js::String("gaussian"); })));  // gee.ts:727
-    if (((fam != std::string_view("binomial", 8)) && (fam != std::string_view("quasibinomial", 13)))) {
-      throw js::RangeError(js::concat(js::String("geeglm: levels of the response '"), name, js::String("' apply to the binomial families only")));  // gee.ts:728
-    }  // gee.ts:728
-    if ((js::length(js::deref(js::alt<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(rv), "levels")->levels) != 2.0)) {
-      throw js::RangeError(js::concat(js::String("geeglm: levels."), name, js::String(" must have exactly two values, [<0 value>, <1 value>]; it has "), js::length(js::deref(js::alt<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(rv), "levels")->levels)));  // gee.ts:729
+      throw js::TypeError(js::String("the response must be numeric"));  // gee.ts:729
     }  // gee.ts:729
-    (js::deref(d, "y")->y = js::cast<js::Opt<js::Array<double>>>(js::deref(js::alt<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(rv), "codes")->codes.slice()));  // gee.ts:730
-  }  // gee.ts:720
+    js::String fam = (js::is_string(js::deref(options, "family")->family) ? js::cast<js::String>(js::deref(options, "family")->family) : (js::nullish<js::String>([&]() -> js::Opt<js::String> { auto __o29 = js::deref(options, "family")->family; if (js::is_nullish(__o29)) return js::cast<js::Opt<js::String>>(js::undefined); return js::cast<js::Opt<js::String>>(js::deref(js::cast<js::Obj<::rs::models::glmFamily::GlmFamilySpec>>(__o29), "family")->family); }(), [&]() { return js::String("gaussian"); })));  // gee.ts:730
+    if (((fam != std::string_view("binomial", 8)) && (fam != std::string_view("quasibinomial", 13)))) {
+      throw js::RangeError(js::concat(js::String("geeglm: levels of the response '"), name, js::String("' apply to the binomial families only")));  // gee.ts:731
+    }  // gee.ts:731
+    if ((js::length(js::deref(js::alt<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(rv), "levels")->levels) != 2.0)) {
+      throw js::RangeError(js::concat(js::String("geeglm: levels."), name, js::String(" must have exactly two values, [<0 value>, <1 value>]; it has "), js::length(js::deref(js::alt<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(rv), "levels")->levels)));  // gee.ts:732
+    }  // gee.ts:732
+    (js::deref(d, "y")->y = js::cast<js::Opt<js::Array<double>>>(js::deref(js::alt<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(rv), "codes")->codes.slice()));  // gee.ts:733
+  }  // gee.ts:723
   if (js::is_undefined(js::deref(d, "y")->y)) {
-    throw js::TypeError(js::String("formula must have a response"));  // gee.ts:732
-  }  // gee.ts:732
-  js::Array<double> frameRows = js::deref(js::deref(d, "frame")->frame, "rows")->rows;  // gee.ts:733
-  double frameN = js::length(frameRows);  // gee.ts:733
-  double p = js::length(js::deref(d, "colNames")->colNames);  // gee.ts:733
-  (js::deref(frame, "rows")->rows = js::cast<js::Opt<js::Array<double>>>(frameRows));  // gee.ts:734
-  if (((frameN == 0.0) || (p == 0.0))) {
-    throw js::RangeError(js::String("no observations or no model columns"));  // gee.ts:735
+    throw js::TypeError(js::String("formula must have a response"));  // gee.ts:735
   }  // gee.ts:735
-  js::Dict<js::Array<js::String>> factorLevels = [&]() { js::Dict<js::Array<js::String>> __o31;  return __o31; }();  // gee.ts:738
+  js::Array<double> frameRows = js::deref(js::deref(d, "frame")->frame, "rows")->rows;  // gee.ts:736
+  double frameN = js::length(frameRows);  // gee.ts:736
+  double p = js::length(js::deref(d, "colNames")->colNames);  // gee.ts:736
+  (js::deref(frame, "rows")->rows = js::cast<js::Opt<js::Array<double>>>(frameRows));  // gee.ts:737
+  if (((frameN == 0.0) || (p == 0.0))) {
+    throw js::RangeError(js::String("no observations or no model columns"));  // gee.ts:738
+  }  // gee.ts:738
+  js::Dict<js::Array<js::String>> factorLevels = [&]() { js::Dict<js::Array<js::String>> __o31;  return __o31; }();  // gee.ts:741
   js::deref(js::deref(d, "terms")->terms, "variables")->variables.forEach([&](js::String v, double i) -> void {
-  js::Opt<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>> fv = js::get_opt(js::deref(js::deref(d, "frame")->frame, "variables")->variables, js::ii(i));  // gee.ts:739
+  js::Opt<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>> fv = js::get_opt(js::deref(js::deref(d, "frame")->frame, "variables")->variables, js::ii(i));  // gee.ts:742
   if (((i != js::deref(js::deref(d, "terms")->terms, "response")->response) && js::seq([&]() -> js::Opt<js::String> { auto __o32 = fv; if (js::is_nullish(__o32)) return js::cast<js::Opt<js::String>>(js::undefined); return js::visit_as<js::Opt<js::String>>(js::cast<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>>(__o32), [&](const auto& __v33) { return __v33->kind; }); }(), js::String("factor")))) {
-    (js::ref(factorLevels, v) = js::deref(js::cast<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(fv), "levels")->levels);  // gee.ts:739
-  }  // gee.ts:739
-});  // gee.ts:739
-  js::Array<std::variant<bool, double, js::String>> frameIds = ::rs::models::gee::clusterVector(js::arg_copy(js::deref(options, "id")->id), data, frameRows, inputN);  // gee.ts:740
-  js::Array<double> frameWaves = (js::is_undefined(js::deref(options, "waves")->waves) ? js::cast<js::Array<double>>(frameRows.map([&](double _u, double i) -> double { return i; })) : ::rs::models::gee::vector(js::arg_copy(js::deref(options, "waves")->waves), data, frameRows, inputN, 0.0, js::arg_copy(js::String("waves"))));  // gee.ts:741
-  js::Array<double> frameWeights = js::nullish<js::Array<double>>(js::deref(js::deref(d, "frame")->frame, "weights")->weights, [&]() { return js::Array<double>::of_length(frameN).fill(1.0); });  // gee.ts:742
+    (js::ref(factorLevels, v) = js::deref(js::cast<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(fv), "levels")->levels);  // gee.ts:742
+  }  // gee.ts:742
+});  // gee.ts:742
+  js::Array<std::variant<bool, double, js::String>> frameIds = ::rs::models::gee::clusterVector(js::arg_copy(js::deref(options, "id")->id), data, frameRows, inputN);  // gee.ts:743
+  js::Array<double> frameWaves = (js::is_undefined(js::deref(options, "waves")->waves) ? js::cast<js::Array<double>>(frameRows.map([&](double _u, double i) -> double { return i; })) : ::rs::models::gee::vector(js::arg_copy(js::deref(options, "waves")->waves), data, frameRows, inputN, 0.0, js::arg_copy(js::String("waves"))));  // gee.ts:744
+  js::Array<double> frameWeights = js::nullish<js::Array<double>>(js::deref(js::deref(d, "frame")->frame, "weights")->weights, [&]() { return js::Array<double>::of_length(frameN).fill(1.0); });  // gee.ts:745
   if (frameWeights.some([&](double v) -> bool { return (v < 0.0); })) {
-    throw js::RangeError(js::String("weights must be nonnegative"));  // gee.ts:743
-  }  // gee.ts:743
+    throw js::RangeError(js::String("weights must be nonnegative"));  // gee.ts:746
+  }  // gee.ts:746
   if (frameWeights.some([&](double v) -> bool { return !js::Number::isFinite(v); })) {
-    throw js::RangeError(js::String("weights must be finite"));  // gee.ts:744
-  }  // gee.ts:744
-  js::Array<double> frameOffset = js::nullish<js::Array<double>>(::rs::models::offsets::addOffsets(js::arg_copy(js::deref(d, "offset")->offset), js::arg_copy((js::is_undefined(js::deref(options, "offset")->offset) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(::rs::models::gee::vector(js::arg_copy(js::deref(options, "offset")->offset), data, frameRows, inputN, 0.0, js::arg_copy(js::String("offset"))))))), [&]() { return js::cast<js::Array<double>>(frameRows.map([&]() -> double { return 0.0; })); });  // gee.ts:745
-  js::Array<double> active = js::Array<double>{};  // gee.ts:747
+    throw js::RangeError(js::String("weights must be finite"));  // gee.ts:747
+  }  // gee.ts:747
+  js::Array<double> frameOffset = js::nullish<js::Array<double>>(::rs::models::offsets::addOffsets(js::arg_copy(js::deref(d, "offset")->offset), js::arg_copy((js::is_undefined(js::deref(options, "offset")->offset) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(::rs::models::gee::vector(js::arg_copy(js::deref(options, "offset")->offset), data, frameRows, inputN, 0.0, js::arg_copy(js::String("offset"))))))), [&]() { return js::cast<js::Array<double>>(frameRows.map([&]() -> double { return 0.0; })); });  // gee.ts:748
+  js::Array<double> active = js::Array<double>{};  // gee.ts:750
   for (double i = 0.0; (i < frameN); i++) {
     if ((js::get(frameWeights, js::ii(i)) > 0.0)) {
-      active.push(i);  // gee.ts:748
-    }  // gee.ts:748
-  }  // gee.ts:748
+      active.push(i);  // gee.ts:751
+    }  // gee.ts:751
+  }  // gee.ts:751
   if ((js::length(active) == 0.0)) {
-    throw js::RangeError(js::String("no observations with positive weight"));  // gee.ts:749
-  }  // gee.ts:749
-  js::Array<double> rows = js::cast<js::Array<double>>(active.map([&](double i) -> double { return js::get(frameRows, i); }));  // gee.ts:750
-  double n = js::length(rows);  // gee.ts:751
-  js::Array<js::Array<double>> xRows = js::cast<js::Array<js::Array<double>>>(active.map([&](double i) -> js::Array<double> { return js::get(js::deref(d, "x")->x, i); }));  // gee.ts:752
+    throw js::RangeError(js::String("no observations with positive weight"));  // gee.ts:752
+  }  // gee.ts:752
+  js::Array<double> rows = js::cast<js::Array<double>>(active.map([&](double i) -> double { return js::get(frameRows, i); }));  // gee.ts:753
+  double n = js::length(rows);  // gee.ts:754
+  js::Array<js::Array<double>> xRows = js::cast<js::Array<js::Array<double>>>(active.map([&](double i) -> js::Array<double> { return js::get(js::deref(d, "x")->x, i); }));  // gee.ts:755
   js::Array<double> colExp = (js::cast<js::Array<double>>(js::deref(d, "colNames")->colNames.map([&](js::String _u, double j) -> double {
-  double m = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(xRows.map([&](js::Array<double> r) -> double { return js::Math::abs(js::get(r, js::ii(j))); })))));  // gee.ts:757
-  double e = (((m > 0.0) && js::Number::isFinite(m)) ? js::Math::floor(js::Math::log2(m)) : 0.0);  // gee.ts:758
-  return ((js::Math::abs(e) > 30.0) ? e : 0.0);  // gee.ts:759
-})));  // gee.ts:756
-  js::Array<js::Array<double>> scaledX = (colExp.some([&](double e) -> bool { return (e != 0.0); }) ? js::cast<js::Array<js::Array<double>>>(xRows.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v * js::pow(2.0, (-js::get(colExp, js::ii(j))))); })); })) : xRows);  // gee.ts:761
-  double interceptColumn = js::deref(d, "colNames")->colNames.indexOf(js::String("(Intercept)"));  // gee.ts:765
+  double m = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(xRows.map([&](js::Array<double> r) -> double { return js::Math::abs(js::get(r, js::ii(j))); })))));  // gee.ts:760
+  double e = (((m > 0.0) && js::Number::isFinite(m)) ? js::Math::floor(js::Math::log2(m)) : 0.0);  // gee.ts:761
+  return ((js::Math::abs(e) > 30.0) ? e : 0.0);  // gee.ts:762
+})));  // gee.ts:759
+  js::Array<js::Array<double>> scaledX = (colExp.some([&](double e) -> bool { return (e != 0.0); }) ? js::cast<js::Array<js::Array<double>>>(xRows.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v * js::pow(2.0, (-js::get(colExp, js::ii(j))))); })); })) : xRows);  // gee.ts:764
+  double interceptColumn = js::deref(d, "colNames")->colNames.indexOf(js::String("(Intercept)"));  // gee.ts:768
   js::Array<double> shift = js::cast<js::Array<double>>(js::deref(d, "colNames")->colNames.map([&](js::String _u, double j) -> double {
   if (((interceptColumn < 0.0) || (j == interceptColumn))) {
-    return 0.0;  // gee.ts:767
-  }  // gee.ts:767
-  double mean = 0.0;  // gee.ts:768
+    return 0.0;  // gee.ts:770
+  }  // gee.ts:770
+  double mean = 0.0;  // gee.ts:771
   for (const js::Array<double>& r : js::elements_ref(scaledX)) {
-    (mean += (js::get(r, js::ii(j)) / js::length(scaledX)));  // gee.ts:769
-  }  // gee.ts:769
-  double spread = 0.0;  // gee.ts:770
+    (mean += (js::get(r, js::ii(j)) / js::length(scaledX)));  // gee.ts:772
+  }  // gee.ts:772
+  double spread = 0.0;  // gee.ts:773
   for (const js::Array<double>& r : js::elements_ref(scaledX)) {
-    (spread = js::Math::max(spread, js::Math::abs((js::get(r, js::ii(j)) - mean))));  // gee.ts:771
-  }  // gee.ts:771
-  return (((js::Number::isFinite(mean) && (spread > 0.0)) && (js::Math::abs(mean) > (1024.0 * spread))) ? mean : 0.0);  // gee.ts:772
-}));  // gee.ts:766
-  bool centred = shift.some([&](double m) -> bool { return (m != 0.0); });  // gee.ts:774
-  js::Array<js::Array<double>> x = (centred ? js::cast<js::Array<js::Array<double>>>(scaledX.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - js::get(shift, js::ii(j))); })); })) : scaledX);  // gee.ts:775
+    (spread = js::Math::max(spread, js::Math::abs((js::get(r, js::ii(j)) - mean))));  // gee.ts:774
+  }  // gee.ts:774
+  return (((js::Number::isFinite(mean) && (spread > 0.0)) && (js::Math::abs(mean) > (1024.0 * spread))) ? mean : 0.0);  // gee.ts:775
+}));  // gee.ts:769
+  bool centred = shift.some([&](double m) -> bool { return (m != 0.0); });  // gee.ts:777
+  js::Array<js::Array<double>> x = (centred ? js::cast<js::Array<js::Array<double>>>(scaledX.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - js::get(shift, js::ii(j))); })); })) : scaledX);  // gee.ts:778
   auto back = [&](js::Array<double> b) -> js::Array<double> {
-  js::Array<double> out = js::cast<js::Array<double>>(b.map([&](double v, double j) -> double { return (v * js::pow(2.0, (-js::get(colExp, js::ii(j))))); }));  // gee.ts:778
+  js::Array<double> out = js::cast<js::Array<double>>(b.map([&](double v, double j) -> double { return (v * js::pow(2.0, (-js::get(colExp, js::ii(j))))); }));  // gee.ts:781
   if (centred) {
     for (double j = 0.0; (j < js::length(b)); j++) {
       if (!js::seq(js::get_opt(shift, js::ii(j)), 0.0)) {
-        (js::ref(out, interceptColumn) = (js::get(out, interceptColumn) - (js::get(shift, js::ii(j)) * js::get(b, js::ii(j)))));  // gee.ts:779
-      }  // gee.ts:779
-    }  // gee.ts:779
-  }  // gee.ts:779
-  return out;  // gee.ts:780
-};  // gee.ts:777
+        (js::ref(out, interceptColumn) = (js::get(out, interceptColumn) - (js::get(shift, js::ii(j)) * js::get(b, js::ii(j)))));  // gee.ts:782
+      }  // gee.ts:782
+    }  // gee.ts:782
+  }  // gee.ts:782
+  return out;  // gee.ts:783
+};  // gee.ts:780
   auto backCov = [&](js::Array<js::Array<double>> m) -> js::Array<js::Array<double>> {
-  js::Array<js::Array<double>> rowsOfA = ::rs::models::gee::transpose(js::arg_copy(js::cast<js::Array<js::Array<double>>>(m.map([&](js::Array<double> _u, double j) -> js::Array<double> { return js::fn_of(back, "back")(js::cast<js::Array<double>>(m.map([&](js::Array<double> ___, double k) -> double { return (((k == j) ? 1.0 : 0.0)); }))); }))));  // gee.ts:784
-  js::Array<js::Array<double>> left = js::cast<js::Array<js::Array<double>>>(rowsOfA.map([&](js::Array<double> a) -> js::Array<double> { return js::cast<js::Array<double>>(js::get(m, js::ii(0.0)).map([&](double _u, double k) -> double { return js::cast<double>(m.reduce([&](double sum, js::Array<double> r, double i) -> double { return (sum + (js::get(a, js::ii(i)) * js::get(r, js::ii(k)))); }, 0.0)); })); }));  // gee.ts:785
-  return js::cast<js::Array<js::Array<double>>>(left.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(rowsOfA.map([&](js::Array<double> a) -> double { return js::cast<double>(r.reduce([&](double sum, double v, double k) -> double { return (sum + (v * js::get(a, js::ii(k)))); }, 0.0)); })); }));  // gee.ts:786
-};  // gee.ts:782
-  js::Array<double> y = js::cast<js::Array<double>>(active.map([&](double i) -> double { return js::get_elem<double>(js::deref(d, "y")->y, i); }));  // gee.ts:788
-  js::Array<std::variant<bool, double, js::String>> ids = js::cast<js::Array<std::variant<bool, double, js::String>>>(active.map([&](double i) -> std::variant<bool, double, js::String> { return js::get(frameIds, i); }));  // gee.ts:789
-  js::Array<double> waves = js::cast<js::Array<double>>(active.map([&](double i) -> double { return js::get(frameWaves, i); }));  // gee.ts:790
-  js::Array<double> weights = js::cast<js::Array<double>>(active.map([&](double i) -> double { return js::get(frameWeights, i); }));  // gee.ts:791
-  js::Array<double> offset = js::cast<js::Array<double>>(active.map([&](double i) -> double { return js::get(frameOffset, i); }));  // gee.ts:792
+  js::Array<js::Array<double>> rowsOfA = ::rs::models::gee::transpose(js::arg_copy(js::cast<js::Array<js::Array<double>>>(m.map([&](js::Array<double> _u, double j) -> js::Array<double> { return js::fn_of(back, "back")(js::cast<js::Array<double>>(m.map([&](js::Array<double> ___, double k) -> double { return (((k == j) ? 1.0 : 0.0)); }))); }))));  // gee.ts:787
+  js::Array<js::Array<double>> left = js::cast<js::Array<js::Array<double>>>(rowsOfA.map([&](js::Array<double> a) -> js::Array<double> { return js::cast<js::Array<double>>(js::get(m, js::ii(0.0)).map([&](double _u, double k) -> double { return js::cast<double>(m.reduce([&](double sum, js::Array<double> r, double i) -> double { return (sum + (js::get(a, js::ii(i)) * js::get(r, js::ii(k)))); }, 0.0)); })); }));  // gee.ts:788
+  return js::cast<js::Array<js::Array<double>>>(left.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(rowsOfA.map([&](js::Array<double> a) -> double { return js::cast<double>(r.reduce([&](double sum, double v, double k) -> double { return (sum + (v * js::get(a, js::ii(k)))); }, 0.0)); })); }));  // gee.ts:789
+};  // gee.ts:785
+  js::Array<double> y = js::cast<js::Array<double>>(active.map([&](double i) -> double { return js::get_elem<double>(js::deref(d, "y")->y, i); }));  // gee.ts:791
+  js::Array<std::variant<bool, double, js::String>> ids = js::cast<js::Array<std::variant<bool, double, js::String>>>(active.map([&](double i) -> std::variant<bool, double, js::String> { return js::get(frameIds, i); }));  // gee.ts:792
+  js::Array<double> waves = js::cast<js::Array<double>>(active.map([&](double i) -> double { return js::get(frameWaves, i); }));  // gee.ts:793
+  js::Array<double> weights = js::cast<js::Array<double>>(active.map([&](double i) -> double { return js::get(frameWeights, i); }));  // gee.ts:794
+  js::Array<double> offset = js::cast<js::Array<double>>(active.map([&](double i) -> double { return js::get(frameOffset, i); }));  // gee.ts:795
   if (x.some([&](js::Array<double> row) -> bool { return row.some([&](double v) -> bool { return !js::Number::isFinite(v); }); })) {
-    throw js::RangeError(js::String("NA/NaN/Inf in 'x'"));  // gee.ts:793
-  }  // gee.ts:793
+    throw js::RangeError(js::String("NA/NaN/Inf in 'x'"));  // gee.ts:796
+  }  // gee.ts:796
   if (y.some([&](double v) -> bool { return !js::Number::isFinite(v); })) {
-    throw js::RangeError(js::String("NA/NaN/Inf in 'y'"));  // gee.ts:794
-  }  // gee.ts:794
+    throw js::RangeError(js::String("NA/NaN/Inf in 'y'"));  // gee.ts:797
+  }  // gee.ts:797
   if (offset.some([&](double v) -> bool { return !js::Number::isFinite(v); })) {
-    throw js::RangeError(js::String("offset must be finite"));  // gee.ts:795
-  }  // gee.ts:795
-  js::Array<js::Array<double>> clusterGroups = ::rs::models::gee::groups(ids);  // gee.ts:796
+    throw js::RangeError(js::String("offset must be finite"));  // gee.ts:798
+  }  // gee.ts:798
+  js::Array<js::Array<double>> clusterGroups = ::rs::models::gee::groups(ids);  // gee.ts:799
   if (!js::is_undefined(js::deref(options, "waves")->waves)) {
-    js::Array<double> distinct = js::array_lit<double>{js::spread(js::Set<double>(waves))}.a.sort([&](double a, double b) -> double { return (a - b); });  // gee.ts:800
-    js::Map<double, double> rank = js::Map<double, double>(js::Array_from<std::tuple<double, double>>(js::cast<js::Array<std::array<double, 2>>>(distinct.map([&](double w, double k) -> std::array<double, 2> { return std::array<double, 2>{w, k}; }))));  // gee.ts:801
-    (waves = js::cast<js::Array<double>>(waves.map([&](double w) -> double { return js::cast<double>(js::cast<js::Opt<double>>(rank.get(w))); })));  // gee.ts:802
-  }  // gee.ts:799
+    js::Array<double> distinct = js::array_lit<double>{js::spread(js::Set<double>(waves))}.a.sort([&](double a, double b) -> double { return (a - b); });  // gee.ts:803
+    js::Map<double, double> rank = js::Map<double, double>(js::Array_from<std::tuple<double, double>>(js::cast<js::Array<std::array<double, 2>>>(distinct.map([&](double w, double k) -> std::array<double, 2> { return std::array<double, 2>{w, k}; }))));  // gee.ts:804
+    (waves = js::cast<js::Array<double>>(waves.map([&](double w) -> double { return js::cast<double>(js::cast<js::Opt<double>>(rank.get(w))); })));  // gee.ts:805
+  }  // gee.ts:802
   if (js::is_undefined(js::deref(options, "waves")->waves)) {
-    (waves = js::Array<double>::of_length(n).fill(0.0));  // gee.ts:805
+    (waves = js::Array<double>::of_length(n).fill(0.0));  // gee.ts:808
     for (js::Array<double> g : js::arg_copy(clusterGroups)) {
       for (double j = 0.0; (j < js::length(g)); j++) {
-        (js::ref(waves, js::get(g, js::ii(j))) = j);  // gee.ts:806
-      }  // gee.ts:806
-    }  // gee.ts:806
-  }  // gee.ts:804
+        (js::ref(waves, js::get(g, js::ii(j))) = j);  // gee.ts:809
+      }  // gee.ts:809
+    }  // gee.ts:809
+  }  // gee.ts:807
   if ((js::seq(js::deref(options, "corstr")->corstr, js::String("unstructured")) && clusterGroups.some([&](js::Array<double> g) -> bool { return (js::Set<double>(js::cast<js::Array<double>>(g.map([&](double i) -> double { return js::get(waves, i); }))).size() < js::length(g)); }))) {
-    throw js::RangeError(js::String("geeglm: with corstr \"unstructured\" the waves of a cluster must be distinct"));  // gee.ts:809
-  }  // gee.ts:808
-  js::Obj<::rs::models::glmFamily::Family> family = ::rs::models::glmFamily::makeFamily(js::arg_copy(js::nullish<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>(js::deref(options, "family")->family, [&]() { return js::cast<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>(js::String("gaussian")); })), js::arg_copy(js::deref(options, "link")->link));  // gee.ts:811
+    throw js::RangeError(js::String("geeglm: with corstr \"unstructured\" the waves of a cluster must be distinct"));  // gee.ts:812
+  }  // gee.ts:811
+  js::Obj<::rs::models::glmFamily::Family> family = ::rs::models::glmFamily::makeFamily(js::arg_copy(js::nullish<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>(js::deref(options, "family")->family, [&]() { return js::cast<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>(js::String("gaussian")); })), js::arg_copy(js::deref(options, "link")->link));  // gee.ts:814
   if (!js::is_undefined(js::deref(options, "zcor")->zcor)) {
     if (!js::Array_isArray(js::deref(options, "zcor")->zcor)) {
-      throw js::TypeError(js::String("zcor must be a matrix or numeric vector"));  // gee.ts:813
-    }  // gee.ts:813
-    js::Array<js::Value> raw = js::cast<js::Array<js::Value>>(js::deref(options, "zcor")->zcor);  // gee.ts:814
-    bool isVector = raw.every([&](js::Value value) -> bool { return js::is_number(value); });  // gee.ts:815
-    bool isMatrix = raw.every([&](js::Value row) -> bool { return js::Array_isArray(row); });  // gee.ts:816
+      throw js::TypeError(js::String("zcor must be a matrix or numeric vector"));  // gee.ts:816
+    }  // gee.ts:816
+    js::Array<js::Value> raw = js::cast<js::Array<js::Value>>(js::deref(options, "zcor")->zcor);  // gee.ts:817
+    bool isVector = raw.every([&](js::Value value) -> bool { return js::is_number(value); });  // gee.ts:818
+    bool isMatrix = raw.every([&](js::Value row) -> bool { return js::Array_isArray(row); });  // gee.ts:819
     if ((!isVector && !isMatrix)) {
-      throw js::TypeError(js::String("zcor must be a matrix or numeric vector"));  // gee.ts:817
-    }  // gee.ts:817
-  }  // gee.ts:812
+      throw js::TypeError(js::String("zcor must be a matrix or numeric vector"));  // gee.ts:820
+    }  // gee.ts:820
+  }  // gee.ts:815
   if (((((corstr == std::string_view("userdefined", 11)) || (corstr == std::string_view("fixed", 5)))) && js::is_undefined(js::deref(options, "zcor")->zcor))) {
-    throw js::TypeError(js::String("zcor is required for userdefined and fixed working correlations"));  // gee.ts:819
-  }  // gee.ts:819
-  js::Opt<js::Array<js::Array<double>>> zcor = js::hole<js::Opt<js::Array<js::Array<double>>>>();  // gee.ts:820
+    throw js::TypeError(js::String("zcor is required for userdefined and fixed working correlations"));  // gee.ts:822
+  }  // gee.ts:822
+  js::Opt<js::Array<js::Array<double>>> zcor = js::hole<js::Opt<js::Array<js::Array<double>>>>();  // gee.ts:823
   if (!js::is_undefined(js::deref(options, "zcor")->zcor)) {
-    js::Array<js::Value> rawZcor = js::Array_from<js::Value>(js::cast<js::Array<js::Value>>(js::deref(options, "zcor")->zcor));  // gee.ts:822
-    (zcor = js::cast<js::Opt<js::Array<js::Array<double>>>>((js::is_number(js::get(rawZcor, js::ii(0.0))) ? js::cast<js::Array<js::Array<double>>>(rawZcor.map([&](js::Value v) -> js::Array<double> { return js::Array<double>{js::cast<double>(v)}; })) : js::cast<js::Array<js::Array<double>>>(rawZcor.map([&](js::Value r) -> js::Array<double> { return js::Array_from<double>(js::cast<js::Array<double>>(r)); })))));  // gee.ts:823
-  }  // gee.ts:821
+    js::Array<js::Value> rawZcor = js::Array_from<js::Value>(js::cast<js::Array<js::Value>>(js::deref(options, "zcor")->zcor));  // gee.ts:825
+    (zcor = js::cast<js::Opt<js::Array<js::Array<double>>>>((js::is_number(js::get(rawZcor, js::ii(0.0))) ? js::cast<js::Array<js::Array<double>>>(rawZcor.map([&](js::Value v) -> js::Array<double> { return js::Array<double>{js::cast<double>(v)}; })) : js::cast<js::Array<js::Array<double>>>(rawZcor.map([&](js::Value r) -> js::Array<double> { return js::Array_from<double>(js::cast<js::Array<double>>(r)); })))));  // gee.ts:826
+  }  // gee.ts:824
   if (js::truthy([&]() -> js::Opt<bool> { auto __o34 = zcor; if (js::is_nullish(__o34)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<js::Array<double>>>(__o34).some([&](js::Array<double> r) -> bool { return r.some([&](double v) -> bool { return !js::Number::isFinite(v); }); })); }())) {
-    throw js::RangeError(js::String("zcor must contain finite numbers"));  // gee.ts:827
-  }  // gee.ts:827
+    throw js::RangeError(js::String("zcor must contain finite numbers"));  // gee.ts:830
+  }  // gee.ts:830
   if (!js::is_undefined(zcor)) {
-    double pairCount = 0.0;  // gee.ts:829
+    double pairCount = 0.0;  // gee.ts:832
     for (const js::Array<double>& g : js::elements_ref(clusterGroups)) {
-      (pairCount += ((js::length(g) * ((js::length(g) - 1.0))) / 2.0));  // gee.ts:830
-    }  // gee.ts:830
-    if ((js::length(js::cast<js::Array<js::Array<double>>>(zcor)) != pairCount)) {
-      throw js::RangeError(js::String("zcor must have one row per within-cluster pair"));  // gee.ts:831
-    }  // gee.ts:831
-    double columns = js::nullish<double>([&]() -> js::Opt<double> { auto __o35 = js::get_opt(js::cast<js::Array<js::Array<double>>>(zcor), js::ii(0.0)); if (js::is_nullish(__o35)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o35))); }(), [&]() { return 0.0; });  // gee.ts:832
-    if (((columns == 0.0) || js::cast<js::Array<js::Array<double>>>(zcor).some([&](js::Array<double> r) -> bool { return (js::length(r) != columns); }))) {
-      throw js::RangeError(js::String("zcor rows must have the same positive number of columns"));  // gee.ts:833
+      (pairCount += ((js::length(g) * ((js::length(g) - 1.0))) / 2.0));  // gee.ts:833
     }  // gee.ts:833
-    if (((corstr == std::string_view("fixed", 5)) && (((columns != 1.0) || js::cast<js::Array<js::Array<double>>>(zcor).some([&](js::Array<double> r) -> bool { return (js::Math::abs(js::get(r, js::ii(0.0))) > 1.0); }))))) {
-      throw js::RangeError(js::String("fixed zcor must be a one-column matrix of correlations in [-1, 1]"));  // gee.ts:835
+    if ((js::length(js::cast<js::Array<js::Array<double>>>(zcor)) != pairCount)) {
+      throw js::RangeError(js::String("zcor must have one row per within-cluster pair"));  // gee.ts:834
     }  // gee.ts:834
-  }  // gee.ts:828
-  js::Obj<::rs::internal::warnings::Warnings> warnings = js::make<::rs::internal::warnings::Warnings>();  // gee.ts:838
+    double columns = js::nullish<double>([&]() -> js::Opt<double> { auto __o35 = js::get_opt(js::cast<js::Array<js::Array<double>>>(zcor), js::ii(0.0)); if (js::is_nullish(__o35)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o35))); }(), [&]() { return 0.0; });  // gee.ts:835
+    if (((columns == 0.0) || js::cast<js::Array<js::Array<double>>>(zcor).some([&](js::Array<double> r) -> bool { return (js::length(r) != columns); }))) {
+      throw js::RangeError(js::String("zcor rows must have the same positive number of columns"));  // gee.ts:836
+    }  // gee.ts:836
+    if (((corstr == std::string_view("fixed", 5)) && (((columns != 1.0) || js::cast<js::Array<js::Array<double>>>(zcor).some([&](js::Array<double> r) -> bool { return (js::Math::abs(js::get(r, js::ii(0.0))) > 1.0); }))))) {
+      throw js::RangeError(js::String("fixed zcor must be a one-column matrix of correlations in [-1, 1]"));  // gee.ts:838
+    }  // gee.ts:837
+  }  // gee.ts:831
+  js::Obj<::rs::internal::warnings::Warnings> warnings = js::make<::rs::internal::warnings::Warnings>();  // gee.ts:841
   return ::rs::internal::warnings::withWarnings<js::Obj<::rs::models::gee::GeeResult>>(warnings, [&]() -> js::Obj<::rs::models::gee::GeeResult> {
-  js::Obj<::rs::models::glm::GlmResult> startFit = ::rs::internal::warnings::unreported<js::Obj<::rs::models::glm::GlmResult>>([&]() -> js::Obj<::rs::models::glm::GlmResult> { return js::alt<js::Obj<::rs::models::glm::GlmResult>>(::rs::models::glm::glm(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(x), js::cast<std::variant<js::Array<double>, js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(y), js::cast<js::Opt<std::variant<js::Obj<::rs::models::glm::GlmFormulaOptions>, js::Obj<::rs::models::glm::GlmOptions>>>>([&]() { auto __o36 = js::make<::rs::models::glm::GlmOptions>(); __o36->family = js::cast<js::Opt<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>>(js::nullish<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>(js::deref(options, "family")->family, [&]() { return js::cast<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>(js::String("gaussian")); })); if (js::is_undefined(js::deref(options, "link")->link)) {  } else { __o36->link = js::deref(options, "link")->link; } __o36->weights = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(weights); __o36->offset = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(offset); __o36->intercept = js::cast<js::Opt<bool>>(false); return __o36; }()))); });  // gee.ts:843
+  js::Obj<::rs::models::glm::GlmResult> startFit = ::rs::internal::warnings::unreported<js::Obj<::rs::models::glm::GlmResult>>([&]() -> js::Obj<::rs::models::glm::GlmResult> { return js::alt<js::Obj<::rs::models::glm::GlmResult>>(::rs::models::glm::glm(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(x), js::cast<std::variant<js::Array<double>, js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(y), js::cast<js::Opt<std::variant<js::Obj<::rs::models::glm::GlmFormulaOptions>, js::Obj<::rs::models::glm::GlmOptions>>>>([&]() { auto __o36 = js::make<::rs::models::glm::GlmOptions>(); __o36->family = js::cast<js::Opt<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>>(js::nullish<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>(js::deref(options, "family")->family, [&]() { return js::cast<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>(js::String("gaussian")); })); if (js::is_undefined(js::deref(options, "link")->link)) {  } else { __o36->link = js::deref(options, "link")->link; } __o36->weights = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(weights); __o36->offset = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(offset); __o36->intercept = js::cast<js::Opt<bool>>(false); return __o36; }()))); });  // gee.ts:846
   for (js::String w : js::arg_copy(js::deref(startFit, "warnings")->warnings)) {
-    js::deref(warnings, "add")->add(w);  // gee.ts:848
-  }  // gee.ts:848
+    js::deref(warnings, "add")->add(w);  // gee.ts:851
+  }  // gee.ts:851
   for (js::String w : js::arg_copy(::rs::internal::levels::levelsKeyWarnings(js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::cast<js::Value>(data)), js::cast<js::Opt<js::Array<js::String>>>(js::array_lit<js::String>{js::spread(js::deref(js::deref(d, "terms")->terms, "variables")->variables), js::spread(extras)}.a)))) {
-    js::deref(warnings, "add")->add(w);  // gee.ts:850
-  }  // gee.ts:850
-  js::Array<double> beta = js::deref(startFit, "coefficients")->coefficients.slice();  // gee.ts:851
-  bool scaleFix = js::nullish<bool>(js::deref(options, "scale.fix")->scale_fix, [&]() { return false; });  // gee.ts:852
-  if ((scaleFix && ((!(((js::nullish<double>(js::deref(options, "scale.value")->scale_value, [&]() { return 1.0; })) > 0.0)) || !js::Number::isFinite(js::nullish<double>(js::deref(options, "scale.value")->scale_value, [&]() { return 1.0; })))))) {
-    throw js::RangeError(js::String("scale.value must be positive and finite"));  // gee.ts:853
+    js::deref(warnings, "add")->add(w);  // gee.ts:853
   }  // gee.ts:853
-  double scale = (scaleFix ? (js::nullish<double>(js::deref(options, "scale.value")->scale_value, [&]() { return 1.0; })) : 1.0);  // gee.ts:856
-  double startScale = (scaleFix ? scale : ::rs::models::gee::scaleMoment(js::arg_copy(js::deref(::rs::models::gee::evaluate(x, y, beta, offset, family, weights), "pearson")->pearson), weights));  // gee.ts:857
-  double maxPairs = 0.0;  // gee.ts:858
+  js::Array<double> beta = js::deref(startFit, "coefficients")->coefficients.slice();  // gee.ts:854
+  bool scaleFix = js::nullish<bool>(js::deref(options, "scale.fix")->scale_fix, [&]() { return false; });  // gee.ts:855
+  if ((scaleFix && ((!(((js::nullish<double>(js::deref(options, "scale.value")->scale_value, [&]() { return 1.0; })) > 0.0)) || !js::Number::isFinite(js::nullish<double>(js::deref(options, "scale.value")->scale_value, [&]() { return 1.0; })))))) {
+    throw js::RangeError(js::String("scale.value must be positive and finite"));  // gee.ts:856
+  }  // gee.ts:856
+  double scale = (scaleFix ? (js::nullish<double>(js::deref(options, "scale.value")->scale_value, [&]() { return 1.0; })) : 1.0);  // gee.ts:859
+  double startScale = (scaleFix ? scale : ::rs::models::gee::scaleMoment(js::arg_copy(js::deref(::rs::models::gee::evaluate(x, y, beta, offset, family, weights), "pearson")->pearson), weights));  // gee.ts:860
+  double maxPairs = 0.0;  // gee.ts:861
   for (const js::Array<double>& g : js::elements_ref(clusterGroups)) {
-    (maxPairs = js::Math::max(maxPairs, ((js::length(g) * ((js::length(g) - 1.0))) / 2.0)));  // gee.ts:859
-  }  // gee.ts:859
-  js::Array<double> alpha = (((corstr == std::string_view("exchangeable", 12)) || (corstr == std::string_view("ar1", 3))) ? js::Array<double>{0.0} : ((corstr == std::string_view("unstructured", 12)) ? js::Array<double>::of_length(maxPairs).fill(0.0) : ((corstr == std::string_view("userdefined", 11)) ? js::Array<double>::of_length(js::nullish<double>([&]() -> js::Opt<double> { auto __o38 = [&]() -> js::Opt<js::Array<double>> { auto __o37 = zcor; if (js::is_nullish(__o37)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::get_opt(js::cast<js::Array<js::Array<double>>>(__o37), js::ii(0.0)); }(); if (js::is_nullish(__o38)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o38))); }(), [&]() { return 0.0; })).fill(0.0) : js::Array<double>{})));  // gee.ts:860
-  js::Array<js::Array<double>> bread = ::rs::models::gee::identity(p);  // gee.ts:863
-  js::Array<js::Array<double>> meat = ::rs::models::gee::identity(p);  // gee.ts:863
-  bool converged = false;  // gee.ts:863
-  double iteration = 0.0;  // gee.ts:863
+    (maxPairs = js::Math::max(maxPairs, ((js::length(g) * ((js::length(g) - 1.0))) / 2.0)));  // gee.ts:862
+  }  // gee.ts:862
+  js::Array<double> alpha = (((corstr == std::string_view("exchangeable", 12)) || (corstr == std::string_view("ar1", 3))) ? js::Array<double>{0.0} : ((corstr == std::string_view("unstructured", 12)) ? js::Array<double>::of_length(maxPairs).fill(0.0) : ((corstr == std::string_view("userdefined", 11)) ? js::Array<double>::of_length(js::nullish<double>([&]() -> js::Opt<double> { auto __o38 = [&]() -> js::Opt<js::Array<double>> { auto __o37 = zcor; if (js::is_nullish(__o37)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::get_opt(js::cast<js::Array<js::Array<double>>>(__o37), js::ii(0.0)); }(); if (js::is_nullish(__o38)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o38))); }(), [&]() { return 0.0; })).fill(0.0) : js::Array<double>{})));  // gee.ts:863
+  js::Array<js::Array<double>> bread = ::rs::models::gee::identity(p);  // gee.ts:866
+  js::Array<js::Array<double>> meat = ::rs::models::gee::identity(p);  // gee.ts:866
+  bool converged = false;  // gee.ts:866
+  double iteration = 0.0;  // gee.ts:866
   for ((iteration = 1.0); (iteration <= maxit); iteration++) {
-    js::Obj<::rs::_anon::geeStep_Result> step = ::rs::models::gee::geeStep(x, y, beta, offset, weights, family, clusterGroups, js::arg_copy(waves), corstr, alpha, scale, js::arg_copy(zcor));  // gee.ts:865
-    js::Array<double> next = js::cast<js::Array<double>>(beta.map([&](double v, double j) -> double { return (v + js::get(js::deref(step, "delta")->delta, js::ii(j))); }));  // gee.ts:866
+    js::Obj<::rs::_anon::geeStep_Result> step = ::rs::models::gee::geeStep(x, y, beta, offset, weights, family, clusterGroups, js::arg_copy(waves), corstr, alpha, scale, js::arg_copy(zcor));  // gee.ts:868
+    js::Array<double> next = js::cast<js::Array<double>>(beta.map([&](double v, double j) -> double { return (v + js::get(js::deref(step, "delta")->delta, js::ii(j))); }));  // gee.ts:869
     if (next.some([&](double v) -> bool { return !js::Number::isFinite(v); })) {
-      throw js::Error(js::String("non-finite coefficient in GEE iteration"));  // gee.ts:867
-    }  // gee.ts:867
-    js::Array<double> before = js::array_lit<double>{js::spread(js::fn_of(back, "back")(beta)), js::spread(alpha), ((iteration == 1.0) ? startScale : scale)}.a;  // gee.ts:868
-    (beta = next);  // gee.ts:869
-    (bread = js::deref(step, "bread")->bread);  // gee.ts:870
-    (meat = js::deref(step, "meat")->meat);  // gee.ts:871
-    js::Obj<::rs::_anon::evaluate_Result2> ev = ::rs::models::gee::evaluate(x, y, beta, offset, family, weights);  // gee.ts:872
+      throw js::Error(js::String("non-finite coefficient in GEE iteration"));  // gee.ts:870
+    }  // gee.ts:870
+    js::Array<double> before = js::array_lit<double>{js::spread(js::fn_of(back, "back")(beta)), js::spread(alpha), ((iteration == 1.0) ? startScale : scale)}.a;  // gee.ts:871
+    (beta = next);  // gee.ts:872
+    (bread = js::deref(step, "bread")->bread);  // gee.ts:873
+    (meat = js::deref(step, "meat")->meat);  // gee.ts:874
+    js::Obj<::rs::_anon::evaluate_Result2> ev = ::rs::models::gee::evaluate(x, y, beta, offset, family, weights);  // gee.ts:875
     if (!scaleFix) {
-      (scale = ::rs::models::gee::scaleMoment(js::arg_copy(js::deref(ev, "pearson")->pearson), weights));  // gee.ts:873
-    }  // gee.ts:873
+      (scale = ::rs::models::gee::scaleMoment(js::arg_copy(js::deref(ev, "pearson")->pearson), weights));  // gee.ts:876
+    }  // gee.ts:876
     if (((((corstr == std::string_view("exchangeable", 12)) || (corstr == std::string_view("ar1", 3))) || (corstr == std::string_view("unstructured", 12))) || (corstr == std::string_view("userdefined", 11)))) {
-      (alpha = js::cast<js::Array<double>>(::rs::models::gee::pairMoments(js::arg_copy(js::deref(ev, "pearson")->pearson), clusterGroups, js::arg_copy(waves), corstr, scale, js::arg_copy(zcor), weights).map([&](double v) -> double { return js::Math::max((-0.99), js::Math::min(0.99, v)); })));  // gee.ts:875
-    }  // gee.ts:874
-    js::Array<double> after = js::array_lit<double>{js::spread(js::fn_of(back, "back")(beta)), js::spread(alpha), scale}.a;  // gee.ts:877
+      (alpha = js::cast<js::Array<double>>(::rs::models::gee::pairMoments(js::arg_copy(js::deref(ev, "pearson")->pearson), clusterGroups, js::arg_copy(waves), corstr, scale, js::arg_copy(zcor), weights).map([&](double v) -> double { return js::Math::max((-0.99), js::Math::min(0.99, v)); })));  // gee.ts:878
+    }  // gee.ts:877
+    js::Array<double> after = js::array_lit<double>{js::spread(js::fn_of(back, "back")(beta)), js::spread(alpha), scale}.a;  // gee.ts:880
     if (::rs::models::gee::changesWithin(before, after, epsilon)) {
-      (converged = true);  // gee.ts:878
+      (converged = true);  // gee.ts:881
       break;
-    }  // gee.ts:878
-    js::Array<double> noise = js::Array<double>{};  // gee.ts:880
+    }  // gee.ts:881
+    js::Array<double> noise = js::Array<double>{};  // gee.ts:883
     try {
-      (noise = [&]() -> js::Array<double> { auto __arg39 = y; auto __arg40 = js::arg_copy(js::deref(ev, "mu")->mu); auto __arg41 = js::arg_copy(js::fn_of(backCov, "backCov")(::rs::models::gee::inverse(js::arg_copy(js::deref(step, "bread")->bread)))); auto __arg42 = js::length(alpha); auto __arg43 = scale; return ::rs::models::gee::roundingNoise(__arg39, __arg40, __arg41, __arg42, __arg43); }());  // gee.ts:882
+      (noise = [&]() -> js::Array<double> { auto __arg39 = y; auto __arg40 = js::arg_copy(js::deref(ev, "mu")->mu); auto __arg41 = js::arg_copy(js::fn_of(backCov, "backCov")(::rs::models::gee::inverse(js::arg_copy(js::deref(step, "bread")->bread)))); auto __arg42 = js::length(alpha); auto __arg43 = scale; return ::rs::models::gee::roundingNoise(__arg39, __arg40, __arg41, __arg42, __arg43); }());  // gee.ts:885
     }
     catch (...) {
-      (noise = js::Array<double>{});  // gee.ts:884
+      (noise = js::Array<double>{});  // gee.ts:887
     }
     if (((js::length(noise) > 0.0) && ::rs::models::gee::changesWithin(before, after, epsilon, js::cast<js::Opt<js::Array<double>>>(noise)))) {
-      (converged = true);  // gee.ts:886
+      (converged = true);  // gee.ts:889
       break;
-    }  // gee.ts:886
-  }  // gee.ts:864
+    }  // gee.ts:889
+  }  // gee.ts:867
   if (!converged) {
-    js::deref(warnings, "add")->add(js::concat(js::concat(js::String("geeglm did not converge in "), maxit), js::String(" iterations")));  // gee.ts:888
-  }  // gee.ts:888
-  js::Obj<::rs::_anon::geeStep_Result> finalStep = ::rs::models::gee::geeStep(x, y, beta, offset, weights, family, clusterGroups, js::arg_copy(waves), corstr, alpha, scale, js::arg_copy(zcor));  // gee.ts:889
-  (bread = js::deref(finalStep, "bread")->bread);  // gee.ts:890
-  (meat = js::deref(finalStep, "meat")->meat);  // gee.ts:891
-  js::Array<js::Array<double>> breadInv = ::rs::models::gee::inverse(bread);  // gee.ts:892
-  js::Array<js::Array<double>> covariance = ::rs::models::gee::multiply(js::arg_copy(::rs::models::gee::multiply(breadInv, meat)), breadInv);  // gee.ts:893
-  js::Opt<js::Array<js::Array<double>>> covarianceGiven = js::hole<js::Opt<js::Array<js::Array<double>>>>();  // gee.ts:898
+    js::deref(warnings, "add")->add(js::concat(js::concat(js::String("geeglm did not converge in "), maxit), js::String(" iterations")));  // gee.ts:891
+  }  // gee.ts:891
+  js::Obj<::rs::_anon::geeStep_Result> finalStep = ::rs::models::gee::geeStep(x, y, beta, offset, weights, family, clusterGroups, js::arg_copy(waves), corstr, alpha, scale, js::arg_copy(zcor));  // gee.ts:892
+  (bread = js::deref(finalStep, "bread")->bread);  // gee.ts:893
+  (meat = js::deref(finalStep, "meat")->meat);  // gee.ts:894
+  js::Array<js::Array<double>> breadInv = ::rs::models::gee::inverse(bread);  // gee.ts:895
+  js::Array<js::Array<double>> covariance = ::rs::models::gee::multiply(js::arg_copy(::rs::models::gee::multiply(breadInv, meat)), breadInv);  // gee.ts:896
+  js::Opt<js::Array<js::Array<double>>> covarianceGiven = js::hole<js::Opt<js::Array<js::Array<double>>>>();  // gee.ts:901
   if ((stdErr != std::string_view("san.se", 6))) {
-    double K = js::length(clusterGroups);  // gee.ts:900
-    double q = ((p + 1.0) + js::length(alpha));  // gee.ts:901
+    double K = js::length(clusterGroups);  // gee.ts:903
+    double q = ((p + 1.0) + js::length(alpha));  // gee.ts:904
     if (scaleFix) {
-      throw js::RangeError(js::concat(js::String("std.err = \""), stdErr, js::String("\" with scale.fix is not supported")));  // gee.ts:902
-    }  // gee.ts:902
-    js::Array<js::Array<double>> deltas = js::Array<js::Array<double>>{};  // gee.ts:903
+      throw js::RangeError(js::concat(js::String("std.err = \""), stdErr, js::String("\" with scale.fix is not supported")));  // gee.ts:905
+    }  // gee.ts:905
+    js::Array<js::Array<double>> deltas = js::Array<js::Array<double>>{};  // gee.ts:906
     if ((stdErr == std::string_view("fij", 3))) {
       if (!js::is_undefined(zcor)) {
-        throw js::RangeError(js::String("std.err = \"fij\" with zcor is not supported"));  // gee.ts:905
-      }  // gee.ts:905
-      js::Array<js::Set<double>> inputRows = js::cast<js::Array<js::Set<double>>>(clusterGroups.map([&](js::Array<double> g) -> js::Set<double> { return js::Set<double>(js::cast<js::Array<double>>(g.map([&](double i) -> double { return js::get(rows, i); }))); }));  // gee.ts:906
+        throw js::RangeError(js::String("std.err = \"fij\" with zcor is not supported"));  // gee.ts:908
+      }  // gee.ts:908
+      js::Array<js::Set<double>> inputRows = js::cast<js::Array<js::Set<double>>>(clusterGroups.map([&](js::Array<double> g) -> js::Set<double> { return js::Set<double>(js::cast<js::Array<double>>(g.map([&](double i) -> double { return js::get(rows, i); }))); }));  // gee.ts:909
       auto keep = [&](double len, js::Set<double> drop) -> js::Array<double> {
-  js::Array<double> out = js::Array<double>{};  // gee.ts:907
+  js::Array<double> out = js::Array<double>{};  // gee.ts:910
   for (double i = 0.0; (i < len); i++) {
     if (!drop.has(i)) {
-      out.push(i);  // gee.ts:907
-    }  // gee.ts:907
-  }  // gee.ts:907
-  return out;  // gee.ts:907
-};  // gee.ts:907
-      auto pick = [&](js::Value v, js::Array<double> kept) -> js::Value { return ((((js::Array_isArray(v) || js::is_typed_array(v))) && js::seq(js::prop(js::to_value(v), js::String("length")), inputN)) ? js::cast<js::Value>(js::cast<js::Array<js::Value>>(kept.map([&](double i) -> js::Value { return js::get((js::cast<js::Array<js::Value>>(v)), i); }))) : v); };  // gee.ts:908
+      out.push(i);  // gee.ts:910
+    }  // gee.ts:910
+  }  // gee.ts:910
+  return out;  // gee.ts:910
+};  // gee.ts:910
+      auto pick = [&](js::Value v, js::Array<double> kept) -> js::Value { return ((((js::Array_isArray(v) || js::is_typed_array(v))) && js::seq(js::prop(js::to_value(v), js::String("length")), inputN)) ? js::cast<js::Value>(js::cast<js::Array<js::Value>>(kept.map([&](double i) -> js::Value { return js::get((js::cast<js::Array<js::Value>>(v)), i); }))) : v); };  // gee.ts:911
       for (js::Set<double> drop : js::arg_copy(inputRows)) {
-        js::Array<double> kept = js::fn_of(keep, "keep")(inputN, drop);  // gee.ts:911
-        js::Dict<js::Value> sub = [&]() { js::Dict<js::Value> __o44;  return __o44; }();  // gee.ts:912
+        js::Array<double> kept = js::fn_of(keep, "keep")(inputN, drop);  // gee.ts:914
+        js::Dict<js::Value> sub = [&]() { js::Dict<js::Value> __o44;  return __o44; }();  // gee.ts:915
         for (std::tuple<js::String, std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> __e45 : js::arg_copy(data.entries())) {
           js::String k = std::get<0>(__e45);
           std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array> v = std::get<1>(__e45);
-          (js::ref(sub, k) = js::fn_of(pick, "pick")(js::cast<js::Value>(v), kept));  // gee.ts:913
-        }  // gee.ts:913
-        js::Dict<js::Value> subOptions = [&]() { js::Dict<js::Value> __o46; js::spread_fields(__o46, options); js::ref(__o46, "std.err") = js::cast<js::Value>(js::String("san.se")); return __o46; }();  // gee.ts:914
+          (js::ref(sub, k) = js::fn_of(pick, "pick")(js::cast<js::Value>(v), kept));  // gee.ts:916
+        }  // gee.ts:916
+        js::Dict<js::Value> subOptions = [&]() { js::Dict<js::Value> __o46; js::spread_fields(__o46, options); js::ref(__o46, "std.err") = js::cast<js::Value>(js::String("san.se")); return __o46; }();  // gee.ts:917
         for (js::String key : js::arg_copy(js::Array<js::String>{js::String("id"), js::String("waves"), js::String("weights"), js::String("offset")})) {
           if ((!js::is_undefined(js::get(subOptions, key)) && !js::is_string(js::get(subOptions, key)))) {
-            (js::ref(subOptions, key) = js::fn_of(pick, "pick")(js::get(subOptions, key), kept));  // gee.ts:915
-          }  // gee.ts:915
-        }  // gee.ts:915
-        js::Obj<::rs::models::gee::GeeResult> refit = ::rs::models::gee::geeglmFit(js::arg_copy(formula), js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(sub), js::cast<js::Obj<::rs::models::gee::GeeOptions>>(subOptions));  // gee.ts:916
+            (js::ref(subOptions, key) = js::fn_of(pick, "pick")(js::get(subOptions, key), kept));  // gee.ts:918
+          }  // gee.ts:918
+        }  // gee.ts:918
+        js::Obj<::rs::models::gee::GeeResult> refit = ::rs::models::gee::geeglmFit(js::arg_copy(formula), js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(sub), js::cast<js::Obj<::rs::models::gee::GeeOptions>>(subOptions));  // gee.ts:919
         if ((js::length(js::deref(refit, "coefficients")->coefficients) != p)) {
-          throw js::RangeError(js::String("std.err = \"fij\": a deleted cluster changed the model matrix"));  // gee.ts:917
-        }  // gee.ts:917
-        deltas.push(js::cast<js::Array<double>>(js::deref(refit, "coefficients")->coefficients.map([&](double v, double j) -> double { return (v - js::get(js::fn_of(back, "back")(beta), js::ii(j))); })));  // gee.ts:918
-      }  // gee.ts:910
-    }  // gee.ts:904
+          throw js::RangeError(js::String("std.err = \"fij\": a deleted cluster changed the model matrix"));  // gee.ts:920
+        }  // gee.ts:920
+        deltas.push(js::cast<js::Array<double>>(js::deref(refit, "coefficients")->coefficients.map([&](double v, double j) -> double { return (v - js::get(js::fn_of(back, "back")(beta), js::ii(j))); })));  // gee.ts:921
+      }  // gee.ts:913
+    }  // gee.ts:907
     else {
       for (js::Obj<::rs::_anon::geeStep_Result_localsItem> l : js::arg_copy(js::deref(finalStep, "locals")->locals)) {
-        js::Array<js::Array<double>> reduced = js::cast<js::Array<js::Array<double>>>(bread.map([&](js::Array<double> r, double a) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double b) -> double { return (v - js::get(js::get_row(js::deref(l, "bread")->bread, js::ii(a)), js::ii(b))); })); }));  // gee.ts:922
-        deltas.push(::rs::models::gee::solve(reduced, js::arg_copy(js::deref(l, "score")->score)));  // gee.ts:923
-      }  // gee.ts:921
+        js::Array<js::Array<double>> reduced = js::cast<js::Array<js::Array<double>>>(bread.map([&](js::Array<double> r, double a) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double b) -> double { return (v - js::get(js::get_row(js::deref(l, "bread")->bread, js::ii(a)), js::ii(b))); })); }));  // gee.ts:925
+        deltas.push(::rs::models::gee::solve(reduced, js::arg_copy(js::deref(l, "score")->score)));  // gee.ts:926
+      }  // gee.ts:924
     }
-    js::Array<js::Array<double>> scatter = ::rs::internal::denseHelpers::zeros(p, js::cast<js::Opt<double>>(p));  // gee.ts:927
+    js::Array<js::Array<double>> scatter = ::rs::internal::denseHelpers::zeros(p, js::cast<js::Opt<double>>(p));  // gee.ts:930
     for (js::Array<double> d2 : js::arg_copy(deltas)) {
       for (double a = 0.0; (a < p); a++) {
         for (double b = 0.0; (b < p); b++) {
-          (js::ref(js::ref_row(scatter, js::ii(a)), js::ii(b)) += (js::get(d2, js::ii(a)) * js::get(d2, js::ii(b))));  // gee.ts:928
-        }  // gee.ts:928
-      }  // gee.ts:928
-    }  // gee.ts:928
-    double factor = (((K - q)) / K);  // gee.ts:929
-    (covariance = js::cast<js::Array<js::Array<double>>>(scatter.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v * factor); })); })));  // gee.ts:931
+          (js::ref(js::ref_row(scatter, js::ii(a)), js::ii(b)) += (js::get(d2, js::ii(a)) * js::get(d2, js::ii(b))));  // gee.ts:931
+        }  // gee.ts:931
+      }  // gee.ts:931
+    }  // gee.ts:931
+    double factor = (((K - q)) / K);  // gee.ts:932
+    (covariance = js::cast<js::Array<js::Array<double>>>(scatter.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v * factor); })); })));  // gee.ts:934
     if ((stdErr == std::string_view("fij", 3))) {
-      (covarianceGiven = js::cast<js::Opt<js::Array<js::Array<double>>>>(covariance));  // gee.ts:932
-    }  // gee.ts:932
-  }  // gee.ts:899
-  js::Array<js::Array<double>> modelCovariance = js::cast<js::Array<js::Array<double>>>(breadInv.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }));  // gee.ts:934
-  js::Obj<::rs::_anon::fitIndependenceForQIC_Result> independentFit = ((corstr == std::string_view("independence", 12)) ? [&]() { auto __o47 = js::make<::rs::_anon::fitIndependenceForQIC_Result>(); __o47->beta = beta; __o47->scale = scale; return __o47; }() : ::rs::models::gee::fitIndependenceForQIC(x, y, js::arg_copy(js::deref(startFit, "coefficients")->coefficients), offset, weights, family, clusterGroups, js::arg_copy(waves), scaleFix, js::nullish<double>(js::deref(options, "scale.value")->scale_value, [&]() { return 1.0; }), epsilon, maxit, back));  // gee.ts:935
-  js::Obj<::rs::_anon::geeStep_Result> independentStep = ::rs::models::gee::geeStep(x, y, js::arg_copy(js::deref(independentFit, "beta")->beta), offset, weights, family, clusterGroups, js::arg_copy(waves), js::arg_copy(js::String("independence")), js::arg_copy(js::Array<double>{}), js::deref(independentFit, "scale")->scale, js::arg_copy(js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined)));  // gee.ts:938
-  js::Array<js::Array<double>> independenceCovariance = ::rs::models::gee::inverse(js::arg_copy(js::deref(independentStep, "bread")->bread));  // gee.ts:940
-  js::Obj<::rs::_anon::evaluate_Result2> ev = ::rs::models::gee::evaluate(x, y, beta, offset, family, weights);  // gee.ts:941
-  js::Array<double> fitted = js::Array<double>::of_length(frameN).fill(js::NaN);  // gee.ts:945
-  js::Array<double> linear = fitted.slice();  // gee.ts:945
-  js::Array<double> residuals = fitted.slice();  // gee.ts:945
-  js::Array<double> pearson = fitted.slice();  // gee.ts:945
+      (covarianceGiven = js::cast<js::Opt<js::Array<js::Array<double>>>>(covariance));  // gee.ts:935
+    }  // gee.ts:935
+  }  // gee.ts:902
+  js::Array<js::Array<double>> modelCovariance = js::cast<js::Array<js::Array<double>>>(breadInv.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }));  // gee.ts:937
+  js::Obj<::rs::_anon::fitIndependenceForQIC_Result> independentFit = ((corstr == std::string_view("independence", 12)) ? [&]() { auto __o47 = js::make<::rs::_anon::fitIndependenceForQIC_Result>(); __o47->beta = beta; __o47->scale = scale; return __o47; }() : ::rs::models::gee::fitIndependenceForQIC(x, y, js::arg_copy(js::deref(startFit, "coefficients")->coefficients), offset, weights, family, clusterGroups, js::arg_copy(waves), scaleFix, js::nullish<double>(js::deref(options, "scale.value")->scale_value, [&]() { return 1.0; }), epsilon, maxit, back));  // gee.ts:938
+  js::Obj<::rs::_anon::geeStep_Result> independentStep = ::rs::models::gee::geeStep(x, y, js::arg_copy(js::deref(independentFit, "beta")->beta), offset, weights, family, clusterGroups, js::arg_copy(waves), js::arg_copy(js::String("independence")), js::arg_copy(js::Array<double>{}), js::deref(independentFit, "scale")->scale, js::arg_copy(js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined)));  // gee.ts:941
+  js::Array<js::Array<double>> independenceCovariance = ::rs::models::gee::inverse(js::arg_copy(js::deref(independentStep, "bread")->bread));  // gee.ts:943
+  js::Obj<::rs::_anon::evaluate_Result2> ev = ::rs::models::gee::evaluate(x, y, beta, offset, family, weights);  // gee.ts:944
+  js::Array<double> fitted = js::Array<double>::of_length(frameN).fill(js::NaN);  // gee.ts:948
+  js::Array<double> linear = fitted.slice();  // gee.ts:948
+  js::Array<double> residuals = fitted.slice();  // gee.ts:948
+  js::Array<double> pearson = fitted.slice();  // gee.ts:948
   active.forEach([&](double r, double i) -> void {
-  (js::ref(fitted, r) = js::get(js::deref(ev, "mu")->mu, js::ii(i)));  // gee.ts:946
-  (js::ref(linear, r) = js::get(js::deref(ev, "eta")->eta, js::ii(i)));  // gee.ts:946
-  (js::ref(residuals, r) = js::get(js::deref(ev, "residuals")->residuals, js::ii(i)));  // gee.ts:946
-  (js::ref(pearson, r) = js::get(js::deref(ev, "pearson")->pearson, js::ii(i)));  // gee.ts:946
-});  // gee.ts:946
-  js::Set<double> activeSet = js::Set<double>(active);  // gee.ts:951
+  (js::ref(fitted, r) = js::get(js::deref(ev, "mu")->mu, js::ii(i)));  // gee.ts:949
+  (js::ref(linear, r) = js::get(js::deref(ev, "eta")->eta, js::ii(i)));  // gee.ts:949
+  (js::ref(residuals, r) = js::get(js::deref(ev, "residuals")->residuals, js::ii(i)));  // gee.ts:949
+  (js::ref(pearson, r) = js::get(js::deref(ev, "pearson")->pearson, js::ii(i)));  // gee.ts:949
+});  // gee.ts:949
+  js::Set<double> activeSet = js::Set<double>(active);  // gee.ts:954
   for (double i = 0.0; (i < frameN); i++) {
     if (activeSet.has(i)) {
       continue;
-    }  // gee.ts:953
-    js::Array<double> xi = js::cast<js::Array<double>>(js::get(js::deref(d, "x")->x, js::ii(i)).map([&](double v, double j) -> double { return (v * js::pow(2.0, (-js::get(colExp, js::ii(j))))); }));  // gee.ts:954
+    }  // gee.ts:956
+    js::Array<double> xi = js::cast<js::Array<double>>(js::get(js::deref(d, "x")->x, js::ii(i)).map([&](double v, double j) -> double { return (v * js::pow(2.0, (-js::get(colExp, js::ii(j))))); }));  // gee.ts:957
     if (centred) {
-      (xi = js::cast<js::Array<double>>(xi.map([&](double v, double j) -> double { return (v - js::get(shift, js::ii(j))); })));  // gee.ts:955
-    }  // gee.ts:955
-    js::Obj<::rs::_anon::evaluate_Result2> z = ::rs::models::gee::evaluate(js::arg_copy(js::Array<js::Array<double>>{xi}), js::arg_copy(js::Array<double>{js::get_elem<double>(js::deref(d, "y")->y, i)}), beta, js::arg_copy(js::Array<double>{js::get(frameOffset, js::ii(i))}), family, js::arg_copy(js::Array<double>{0.0}));  // gee.ts:956
-    (js::ref(fitted, js::ii(i)) = js::get(js::deref(z, "mu")->mu, js::ii(0.0)));  // gee.ts:957
-    (js::ref(linear, js::ii(i)) = js::get(js::deref(z, "eta")->eta, js::ii(0.0)));  // gee.ts:957
-    (js::ref(residuals, js::ii(i)) = js::get(js::deref(z, "residuals")->residuals, js::ii(0.0)));  // gee.ts:957
-    (js::ref(pearson, js::ii(i)) = js::get(js::deref(z, "pearson")->pearson, js::ii(0.0)));  // gee.ts:957
-  }  // gee.ts:952
-  js::Obj<::rs::models::gee::GeeResult> result = [&]() { auto __o48 = js::make<::rs::models::gee::GeeResult>(); __o48->coefficients = js::fn_of(back, "back")(beta); __o48->fittedValues = fitted; __o48->linearPredictors = linear; __o48->residuals = residuals; __o48->pearsonResiduals = pearson; __o48->covariance = js::nullish<js::Array<js::Array<double>>>(covarianceGiven, [&]() { return js::fn_of(backCov, "backCov")(covariance); }); __o48->modelCovariance = js::fn_of(backCov, "backCov")(modelCovariance); __o48->independenceCovariance = js::fn_of(backCov, "backCov")(independenceCovariance); __o48->alpha = alpha; __o48->scale = scale; __o48->iterations = (converged ? iteration : maxit); __o48->converged = converged; __o48->family = js::deref(family, "family")->family; __o48->link = js::deref(family, "name")->name; __o48->corstr = corstr; __o48->stdErr = stdErr; __o48->columnNames = js::deref(d, "colNames")->colNames; __o48->rows = rows; __o48->clusterIds = ids; __o48->waves = waves; __o48->warnings = js::deref(warnings, "list")->list.slice(); __o48->model = [&]() { auto __o49 = js::make<::rs::_anon::GeeResult_model>(); __o49->formula = formula; __o49->meanFormula = formula; __o49->offsetTerms = ::rs::models::offsets::offsetTerms(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>, js::String>>>(js::deref(parsedMean, "rhs")->rhs))); __o49->offsetOptionColumn = (js::is_string(js::deref(options, "offset")->offset) ? js::cast<js::Opt<js::String>>(js::deref(options, "offset")->offset) : js::cast<js::Opt<js::String>>(js::undefined)); __o49->hasExternalOffset = !js::is_undefined(js::deref(options, "offset")->offset); __o49->termAssign = js::deref(d, "assign")->assign.slice(); __o49->termLabels = js::deref(js::deref(d, "terms")->terms, "termLabels")->termLabels.slice(); __o49->responseVariable = js::get(js::deref(js::deref(d, "terms")->terms, "variables")->variables, js::deref(js::deref(d, "terms")->terms, "response")->response); __o49->intercept = js::deref(js::deref(d, "terms")->terms, "intercept")->intercept; __o49->x = xRows; __o49->y = y; __o49->ids = ids; __o49->waves = waves; __o49->weights = weights; __o49->offset = offset; __o49->family = js::nullish<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>(js::deref(options, "family")->family, [&]() { return js::cast<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>(js::String("gaussian")); }); __o49->link = js::deref(options, "link")->link; __o49->corstr = corstr; __o49->scaleFix = js::nullish<bool>(js::deref(options, "scale.fix")->scale_fix, [&]() { return false; }); __o49->scaleValue = js::nullish<double>(js::deref(options, "scale.value")->scale_value, [&]() { return 1.0; }); __o49->epsilon = epsilon; __o49->maxit = maxit; __o49->zcor = zcor; __o49->data = data; __o49->factorLevels = js::cast<js::Opt<js::Dict<js::Array<js::String>>>>(factorLevels); return __o49; }(); return __o48; }();  // gee.ts:959
-  return [&]() -> js::Obj<::rs::models::gee::GeeResult> { auto __arg50 = ::rs::internal::warnings::reported<js::Obj<::rs::models::gee::GeeResult>>(js::arg_copy(js::String("geeglm")), result, js::Array<js::Value>{}); auto __arg51 = js::arg_copy(js::deref(d, "formulaState")->formulaState); return ::rs::models::formulaPredict::setFormulaState<js::Obj<::rs::models::gee::GeeResult>>(__arg50, __arg51); }();  // gee.ts:972
-});  // gee.ts:839
+      (xi = js::cast<js::Array<double>>(xi.map([&](double v, double j) -> double { return (v - js::get(shift, js::ii(j))); })));  // gee.ts:958
+    }  // gee.ts:958
+    js::Obj<::rs::_anon::evaluate_Result2> z = ::rs::models::gee::evaluate(js::arg_copy(js::Array<js::Array<double>>{xi}), js::arg_copy(js::Array<double>{js::get_elem<double>(js::deref(d, "y")->y, i)}), beta, js::arg_copy(js::Array<double>{js::get(frameOffset, js::ii(i))}), family, js::arg_copy(js::Array<double>{0.0}));  // gee.ts:959
+    (js::ref(fitted, js::ii(i)) = js::get(js::deref(z, "mu")->mu, js::ii(0.0)));  // gee.ts:960
+    (js::ref(linear, js::ii(i)) = js::get(js::deref(z, "eta")->eta, js::ii(0.0)));  // gee.ts:960
+    (js::ref(residuals, js::ii(i)) = js::get(js::deref(z, "residuals")->residuals, js::ii(0.0)));  // gee.ts:960
+    (js::ref(pearson, js::ii(i)) = js::get(js::deref(z, "pearson")->pearson, js::ii(0.0)));  // gee.ts:960
+  }  // gee.ts:955
+  js::Obj<::rs::models::gee::GeeResult> result = [&]() { auto __o48 = js::make<::rs::models::gee::GeeResult>(); __o48->coefficients = js::fn_of(back, "back")(beta); __o48->fittedValues = fitted; __o48->linearPredictors = linear; __o48->residuals = residuals; __o48->pearsonResiduals = pearson; __o48->covariance = js::nullish<js::Array<js::Array<double>>>(covarianceGiven, [&]() { return js::fn_of(backCov, "backCov")(covariance); }); __o48->modelCovariance = js::fn_of(backCov, "backCov")(modelCovariance); __o48->independenceCovariance = js::fn_of(backCov, "backCov")(independenceCovariance); __o48->alpha = alpha; __o48->scale = scale; __o48->iterations = (converged ? iteration : maxit); __o48->converged = converged; __o48->family = js::deref(family, "family")->family; __o48->link = js::deref(family, "name")->name; __o48->corstr = corstr; __o48->stdErr = stdErr; __o48->columnNames = js::deref(d, "colNames")->colNames; __o48->rows = rows; __o48->clusterIds = ids; __o48->waves = waves; __o48->warnings = js::deref(warnings, "list")->list.slice(); __o48->model = [&]() { auto __o49 = js::make<::rs::_anon::GeeResult_model>(); __o49->formula = formula; __o49->meanFormula = formula; __o49->offsetTerms = ::rs::models::offsets::offsetTerms(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>, js::String>>>(js::deref(parsedMean, "rhs")->rhs))); __o49->offsetOptionColumn = (js::is_string(js::deref(options, "offset")->offset) ? js::cast<js::Opt<js::String>>(js::deref(options, "offset")->offset) : js::cast<js::Opt<js::String>>(js::undefined)); __o49->hasExternalOffset = !js::is_undefined(js::deref(options, "offset")->offset); __o49->termAssign = js::deref(d, "assign")->assign.slice(); __o49->termLabels = js::deref(js::deref(d, "terms")->terms, "termLabels")->termLabels.slice(); __o49->responseVariable = js::get(js::deref(js::deref(d, "terms")->terms, "variables")->variables, js::deref(js::deref(d, "terms")->terms, "response")->response); __o49->intercept = js::deref(js::deref(d, "terms")->terms, "intercept")->intercept; __o49->x = xRows; __o49->y = y; __o49->ids = ids; __o49->waves = waves; __o49->weights = weights; __o49->offset = offset; __o49->family = js::nullish<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>(js::deref(options, "family")->family, [&]() { return js::cast<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>(js::String("gaussian")); }); __o49->link = js::deref(options, "link")->link; __o49->corstr = corstr; __o49->scaleFix = js::nullish<bool>(js::deref(options, "scale.fix")->scale_fix, [&]() { return false; }); __o49->scaleValue = js::nullish<double>(js::deref(options, "scale.value")->scale_value, [&]() { return 1.0; }); __o49->epsilon = epsilon; __o49->maxit = maxit; __o49->zcor = zcor; __o49->data = data; __o49->factorLevels = js::cast<js::Opt<js::Dict<js::Array<js::String>>>>(factorLevels); return __o49; }(); return __o48; }();  // gee.ts:962
+  return [&]() -> js::Obj<::rs::models::gee::GeeResult> { auto __arg50 = ::rs::internal::warnings::reported<js::Obj<::rs::models::gee::GeeResult>>(js::arg_copy(js::String("geeglm")), result, js::Array<js::Value>{}); auto __arg51 = js::arg_copy(js::deref(d, "formulaState")->formulaState); return ::rs::models::formulaPredict::setFormulaState<js::Obj<::rs::models::gee::GeeResult>>(__arg50, __arg51); }();  // gee.ts:975
+});  // gee.ts:842
 }
 
-// gee.ts:983
+// gee.ts:986
 js::Obj<::rs::models::gee::GeeVcovResult> geeVcov(const js::Obj<::rs::models::gee::GeeResult>& fit, const js::Opt<js::Obj<::rs::models::gee::GeeVcovOptions>>& options__arg) {
   js::Obj<::rs::models::gee::GeeVcovOptions> options = js::defaulted<js::Obj<::rs::models::gee::GeeVcovOptions>>(options__arg, [&]() { return [&]() { auto __o53 = js::make<::rs::models::gee::GeeVcovOptions>();  return __o53; }(); });
-  if (!js::options_known(options, ::rs::models::gee::GEE_VCOV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEE_VCOV_KEYS), js::arg_copy(js::String("geeVcov"))); }  // gee.ts:985
-  if (js::Value __c54 = js::string_option(options, js::String("type")); !js::is_undefined(__c54)) { ::rs::internal::checkOptions::checkOptionChoice(__c54, js::arg_copy(js::String("type")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEE_VCOV_TYPE_VALUES), js::arg_copy(js::String("geeVcov")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("robust")}))); }  // gee.ts:986
-  js::Array<js::Array<double>> a = (js::seq(js::deref(options, "type")->type, js::String("naive")) ? js::deref(fit, "modelCovariance")->modelCovariance : js::deref(fit, "covariance")->covariance);  // gee.ts:987
-  return js::cast<js::Obj<::rs::models::gee::GeeVcovResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::clmConfint_Anon>>(js::arg_copy(js::String("geeVcov")), [&]() { auto __o55 = js::make<::rs::_anon::clmConfint_Anon>(); __o55->rows = js::deref(fit, "columnNames")->columnNames; __o55->columns = js::deref(fit, "columnNames")->columnNames; __o55->values = js::cast<js::Array<js::Array<double>>>(a.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); })); __o55->warnings = js::deref(fit, "warnings")->warnings.slice(); return __o55; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // gee.ts:988
+  if (!js::options_known(options, ::rs::models::gee::GEE_VCOV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEE_VCOV_KEYS), js::arg_copy(js::String("geeVcov"))); }  // gee.ts:988
+  if (js::Value __c54 = js::string_option(options, js::String("type")); !js::is_undefined(__c54)) { ::rs::internal::checkOptions::checkOptionChoice(__c54, js::arg_copy(js::String("type")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEE_VCOV_TYPE_VALUES), js::arg_copy(js::String("geeVcov")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("robust")}))); }  // gee.ts:989
+  js::Array<js::Array<double>> a = (js::seq(js::deref(options, "type")->type, js::String("naive")) ? js::deref(fit, "modelCovariance")->modelCovariance : js::deref(fit, "covariance")->covariance);  // gee.ts:990
+  return js::cast<js::Obj<::rs::models::gee::GeeVcovResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::clmConfint_Anon>>(js::arg_copy(js::String("geeVcov")), [&]() { auto __o55 = js::make<::rs::_anon::clmConfint_Anon>(); __o55->rows = js::deref(fit, "columnNames")->columnNames; __o55->columns = js::deref(fit, "columnNames")->columnNames; __o55->values = js::cast<js::Array<js::Array<double>>>(a.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); })); __o55->warnings = js::deref(fit, "warnings")->warnings.slice(); return __o55; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // gee.ts:991
 }
 
-// gee.ts:998
+// gee.ts:1001
 js::Obj<::rs::models::gee::GeeSummaryResult> geeSummary(const js::Obj<::rs::models::gee::GeeResult>& fit, const js::Opt<js::Dict<js::Undefined>>& options__arg) {
   js::Dict<js::Undefined> options = js::defaulted<js::Dict<js::Undefined>>(options__arg, [&]() { return [&]() { js::Dict<js::Undefined> __o59;  return __o59; }(); });
-  ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEE_SUMMARY_KEYS), js::arg_copy(js::String("geeSummary")));  // gee.ts:1000
+  ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEE_SUMMARY_KEYS), js::arg_copy(js::String("geeSummary")));  // gee.ts:1003
   js::Array<js::Array<double>> values = js::cast<js::Array<js::Array<double>>>(js::deref(fit, "coefficients")->coefficients.map([&](double estimate, double i) -> js::Array<double> {
-  double se = js::Math::sqrt(js::get(js::get_row(js::deref(fit, "covariance")->covariance, js::ii(i)), js::ii(i)));  // gee.ts:1002
-  double z = (estimate / se);  // gee.ts:1003
-  return js::Array<double>{estimate, se, (z * z), (2.0 * (js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(z))))))))};  // gee.ts:1004
-}));  // gee.ts:1001
-  return js::cast<js::Obj<::rs::models::gee::GeeSummaryResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::geeSummary_Anon>>(js::arg_copy(js::String("geeSummary")), [&]() { auto __o60 = js::make<::rs::_anon::geeSummary_Anon>(); __o60->rows = js::deref(fit, "columnNames")->columnNames; __o60->columns = std::array<js::String, 4>{js::String("Estimate"), js::String("Std. Error"), js::String("Wald"), js::String("Pr(>|W|)")}; __o60->values = values; __o60->scale = js::deref(fit, "scale")->scale; __o60->correlation = [&]() { auto __o61 = js::make<::rs::_anon::GeeSummaryResult_correlation>(); __o61->rows = js::cast<js::Array<js::String>>(js::deref(fit, "alpha")->alpha.map([&](double _u, double i) -> js::String { return js::concat(js::String("alpha"), ((i + 1.0))); })); __o61->estimate = js::deref(fit, "alpha")->alpha.slice(); return __o61; }(); __o60->warnings = js::deref(fit, "warnings")->warnings.slice(); return __o60; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // gee.ts:1006
+  double se = js::Math::sqrt(js::get(js::get_row(js::deref(fit, "covariance")->covariance, js::ii(i)), js::ii(i)));  // gee.ts:1005
+  double z = (estimate / se);  // gee.ts:1006
+  return js::Array<double>{estimate, se, (z * z), (2.0 * (js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(z))))))))};  // gee.ts:1007
+}));  // gee.ts:1004
+  return js::cast<js::Obj<::rs::models::gee::GeeSummaryResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::geeSummary_Anon>>(js::arg_copy(js::String("geeSummary")), [&]() { auto __o60 = js::make<::rs::_anon::geeSummary_Anon>(); __o60->rows = js::deref(fit, "columnNames")->columnNames; __o60->columns = std::array<js::String, 4>{js::String("Estimate"), js::String("Std. Error"), js::String("Wald"), js::String("Pr(>|W|)")}; __o60->values = values; __o60->scale = js::deref(fit, "scale")->scale; __o60->correlation = [&]() { auto __o61 = js::make<::rs::_anon::GeeSummaryResult_correlation>(); __o61->rows = js::cast<js::Array<js::String>>(js::deref(fit, "alpha")->alpha.map([&](double _u, double i) -> js::String { return js::concat(js::String("alpha"), ((i + 1.0))); })); __o61->estimate = js::deref(fit, "alpha")->alpha.slice(); return __o61; }(); __o60->warnings = js::deref(fit, "warnings")->warnings.slice(); return __o60; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // gee.ts:1009
 }
 
-// gee.ts:1018
+// gee.ts:1021
 js::Array<double> geePredict(const js::Obj<::rs::models::gee::GeeResult>& fit, const js::Opt<js::Obj<::rs::models::gee::GeePredictOptions>>& options__arg) {
   js::Obj<::rs::models::gee::GeePredictOptions> options = js::defaulted<js::Obj<::rs::models::gee::GeePredictOptions>>(options__arg, [&]() { return [&]() { auto __o63 = js::make<::rs::models::gee::GeePredictOptions>();  return __o63; }(); });
-  if (!js::options_known(options, ::rs::models::gee::GEE_PREDICT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEE_PREDICT_KEYS), js::arg_copy(js::String("geePredict"))); }  // gee.ts:1020
-  if (js::Value __c64 = js::string_option(options, js::String("type")); !js::is_undefined(__c64)) { ::rs::internal::checkOptions::checkOptionChoice(__c64, js::arg_copy(js::String("type")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEE_PREDICT_TYPE_VALUES), js::arg_copy(js::String("geePredict")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // gee.ts:1021
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::gee::GeePredictOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("newoffset")})));  // gee.ts:1022
-  js::Array<double> out = ::rs::models::gee::geePredictRows(fit, js::cast<js::Opt<js::Obj<::rs::models::gee::GeePredictOptions>>>(options));  // gee.ts:1023
-  return (js::is_undefined([&]() -> js::Value { auto __o65 = (js::cast<js::Opt<js::Obj<::rs::_anon::lmerPredict_Anon>>>(options)); if (js::is_nullish(__o65)) return js::cast<js::Value>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::lmerPredict_Anon>>(__o65), "newdata")->newdata; }()) ? ::rs::models::naAction::padOut<js::Array<double>>(js::cast<js::Value>(fit), out) : out);  // gee.ts:1024
+  if (!js::options_known(options, ::rs::models::gee::GEE_PREDICT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEE_PREDICT_KEYS), js::arg_copy(js::String("geePredict"))); }  // gee.ts:1023
+  if (js::Value __c64 = js::string_option(options, js::String("type")); !js::is_undefined(__c64)) { ::rs::internal::checkOptions::checkOptionChoice(__c64, js::arg_copy(js::String("type")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEE_PREDICT_TYPE_VALUES), js::arg_copy(js::String("geePredict")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // gee.ts:1024
+  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::gee::GeePredictOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("newoffset")})));  // gee.ts:1025
+  js::Array<double> out = ::rs::models::gee::geePredictRows(fit, js::cast<js::Opt<js::Obj<::rs::models::gee::GeePredictOptions>>>(options));  // gee.ts:1026
+  return (js::is_undefined([&]() -> js::Value { auto __o65 = (js::cast<js::Opt<js::Obj<::rs::_anon::lmerPredict_Anon>>>(options)); if (js::is_nullish(__o65)) return js::cast<js::Value>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::lmerPredict_Anon>>(__o65), "newdata")->newdata; }()) ? ::rs::models::naAction::padOut<js::Array<double>>(js::cast<js::Value>(fit), out) : out);  // gee.ts:1027
 }
 
-// gee.ts:1028
+// gee.ts:1031
 js::Array<double> geePredictRows(const js::Obj<::rs::models::gee::GeeResult>& fit, const js::Opt<js::Obj<::rs::models::gee::GeePredictOptions>>& options__arg) {
   js::Obj<::rs::models::gee::GeePredictOptions> options = js::defaulted<js::Obj<::rs::models::gee::GeePredictOptions>>(options__arg, [&]() { return [&]() { auto __o67 = js::make<::rs::models::gee::GeePredictOptions>();  return __o67; }(); });
   if ((js::is_undefined(js::deref(options, "newdata")->newdata) && js::is_undefined(js::deref(options, "newoffset")->newoffset))) {
-    return (js::seq(js::deref(options, "type")->type, js::String("response")) ? js::deref(fit, "fittedValues")->fittedValues.slice() : js::deref(fit, "linearPredictors")->linearPredictors.slice());  // gee.ts:1030
-  }  // gee.ts:1029
-  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> newdata = ::rs::models::formulaPredict::blankCells<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::nullish<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::deref(options, "newdata")->newdata, [&]() { return js::deref(js::deref(fit, "model")->model, "data")->data; }), js::arg_copy(js::cast<js::Dict<js::Array<js::Value>>>(js::nullish<js::Dict<js::Array<js::String>>>(js::deref(js::deref(fit, "model")->model, "factorLevels")->factorLevels, [&]() { return js::cast<js::Dict<js::Array<js::String>>>([&]() { js::Dict<js::Array<js::Value>> __o69;  return __o69; }()); }))), js::arg_copy(js::cast<js::Value>(js::deref(js::deref(fit, "model")->model, "data")->data)));  // gee.ts:1032
-  js::Dict<js::Value> predictionData = js::cast<js::Dict<js::Value>>([&]() { js::Dict<js::Value> __o70; js::spread_fields(__o70, newdata); return js::Value(__o70); }());  // gee.ts:1033
-  double predictionLength = js::nullish<double>([&]() -> js::Opt<double> { auto __o71 = js::get_opt(newdata.values(), js::ii(0.0)); if (js::is_nullish(__o71)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o71))); }(), [&]() { return 0.0; });  // gee.ts:1034
-  js::Dict<js::Array<js::String>> levels = js::nullish<js::Dict<js::Array<js::String>>>(js::deref(js::deref(fit, "model")->model, "factorLevels")->factorLevels, [&]() { return [&]() { js::Dict<js::Array<js::String>> __o73;  return __o73; }(); });  // gee.ts:1035
+    return (js::seq(js::deref(options, "type")->type, js::String("response")) ? js::deref(fit, "fittedValues")->fittedValues.slice() : js::deref(fit, "linearPredictors")->linearPredictors.slice());  // gee.ts:1033
+  }  // gee.ts:1032
+  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> newdata = ::rs::models::formulaPredict::blankCells<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::nullish<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::deref(options, "newdata")->newdata, [&]() { return js::deref(js::deref(fit, "model")->model, "data")->data; }), js::arg_copy(js::cast<js::Dict<js::Array<js::Value>>>(js::nullish<js::Dict<js::Array<js::String>>>(js::deref(js::deref(fit, "model")->model, "factorLevels")->factorLevels, [&]() { return js::cast<js::Dict<js::Array<js::String>>>([&]() { js::Dict<js::Array<js::Value>> __o69;  return __o69; }()); }))), js::arg_copy(js::cast<js::Value>(js::deref(js::deref(fit, "model")->model, "data")->data)));  // gee.ts:1035
+  js::Dict<js::Value> predictionData = js::cast<js::Dict<js::Value>>([&]() { js::Dict<js::Value> __o70; js::spread_fields(__o70, newdata); return js::Value(__o70); }());  // gee.ts:1036
+  double predictionLength = js::nullish<double>([&]() -> js::Opt<double> { auto __o71 = js::get_opt(newdata.values(), js::ii(0.0)); if (js::is_nullish(__o71)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o71))); }(), [&]() { return 0.0; });  // gee.ts:1037
+  js::Dict<js::Array<js::String>> levels = js::nullish<js::Dict<js::Array<js::String>>>(js::deref(js::deref(fit, "model")->model, "factorLevels")->factorLevels, [&]() { return [&]() { js::Dict<js::Array<js::String>> __o73;  return __o73; }(); });  // gee.ts:1038
   for (std::tuple<js::String, js::Array<js::String>> __e74 : js::arg_copy(levels.entries())) {
     js::String name = std::get<0>(__e74);
     js::Array<js::String> lv = std::get<1>(__e74);
-    ::rs::models::formulaPredict::checkNewLevels(name, js::arg_copy(js::cast<js::Array<js::Value>>((js::nullish<js::Value>(js::get(predictionData, name), [&]() { return js::cast<js::Value>(js::Array<js::Value>{}); })))), lv);  // gee.ts:1036
-  }  // gee.ts:1036
-  auto __d75 = ::rs::models::formula::parseFormula(js::arg_copy(js::deref(js::deref(fit, "model")->model, "meanFormula")->meanFormula));  // gee.ts:1039
+    ::rs::models::formulaPredict::checkNewLevels(name, js::arg_copy(js::cast<js::Array<js::Value>>((js::nullish<js::Value>(js::get(predictionData, name), [&]() { return js::cast<js::Value>(js::Array<js::Value>{}); })))), lv);  // gee.ts:1039
+  }  // gee.ts:1039
+  auto __d75 = ::rs::models::formula::parseFormula(js::arg_copy(js::deref(js::deref(fit, "model")->model, "meanFormula")->meanFormula));  // gee.ts:1042
   js::Opt<js::String> _r = js::deref(__d75, "response")->response;
   js::Opt<std::array<js::String, 2>> _rc = js::deref(__d75, "responseColumns")->responseColumns;
   js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> _re = js::deref(__d75, "responseExpr")->responseExpr;
   js::Obj<::rs::_anon::geePredictRows_rhsOnly> rhsOnly = js::rest_of<js::Obj<::rs::_anon::geePredictRows_rhsOnly>>(__d75, {"response", "responseColumns", "responseExpr"});
-  js::Obj<::rs::models::modelMatrix::Design> d = ::rs::models::modelMatrix::design(js::arg_copy([&]() { auto __o76 = js::make<::rs::models::formula::ParsedFormula>(); js::spread_fields(__o76, rhsOnly); __o76->response = js::cast<js::Opt<js::String>>(js::undefined); js::note_key(__o76, "response"); return __o76; }()), js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(predictionData), js::cast<js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>>>([&]() { auto __o77 = js::make<::rs::models::modelMatrix::DesignOptions>(); __o77->levels = js::cast<js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>>>(::rs::internal::levels::fittedLevelsOf(levels)); js::spread_fields(__o77, ::rs::models::formulaPredict::predictionState(js::cast<js::Value>(fit))); __o77->extraVariables = js::cast<js::Opt<js::Array<js::String>>>((js::is_undefined(js::deref(js::deref(fit, "model")->model, "offsetOptionColumn")->offsetOptionColumn) ? js::Array<js::String>{} : js::Array<js::String>{js::cast<js::String>(js::deref(js::deref(fit, "model")->model, "offsetOptionColumn")->offsetOptionColumn)})); return __o77; }()));  // gee.ts:1040
-  js::Obj<::rs::models::glmFamily::Family> family = ::rs::models::glmFamily::makeFamily(js::arg_copy(js::deref(js::deref(fit, "model")->model, "family")->family), js::arg_copy(js::deref(js::deref(fit, "model")->model, "link")->link));  // gee.ts:1045
-  double n = js::length(js::deref(d, "x")->x);  // gee.ts:1046
-  js::Array<double> offset = (js::is_undefined(js::deref(options, "newoffset")->newoffset) ? js::Array<double>::of_length(n).fill(0.0) : js::Array_from<double>(::rs::internal::missing::naCells<std::variant<js::Array<double>, js::Float64Array>>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(options, "newoffset")->newoffset))));  // gee.ts:1047
+  js::Obj<::rs::models::modelMatrix::Design> d = ::rs::models::modelMatrix::design(js::arg_copy([&]() { auto __o76 = js::make<::rs::models::formula::ParsedFormula>(); js::spread_fields(__o76, rhsOnly); __o76->response = js::cast<js::Opt<js::String>>(js::undefined); js::note_key(__o76, "response"); return __o76; }()), js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(predictionData), js::cast<js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>>>([&]() { auto __o77 = js::make<::rs::models::modelMatrix::DesignOptions>(); __o77->levels = js::cast<js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>>>(::rs::internal::levels::fittedLevelsOf(levels)); js::spread_fields(__o77, ::rs::models::formulaPredict::predictionState(js::cast<js::Value>(fit))); __o77->extraVariables = js::cast<js::Opt<js::Array<js::String>>>((js::is_undefined(js::deref(js::deref(fit, "model")->model, "offsetOptionColumn")->offsetOptionColumn) ? js::Array<js::String>{} : js::Array<js::String>{js::cast<js::String>(js::deref(js::deref(fit, "model")->model, "offsetOptionColumn")->offsetOptionColumn)})); return __o77; }()));  // gee.ts:1043
+  js::Obj<::rs::models::glmFamily::Family> family = ::rs::models::glmFamily::makeFamily(js::arg_copy(js::deref(js::deref(fit, "model")->model, "family")->family), js::arg_copy(js::deref(js::deref(fit, "model")->model, "link")->link));  // gee.ts:1048
+  double n = js::length(js::deref(d, "x")->x);  // gee.ts:1049
+  js::Array<double> offset = (js::is_undefined(js::deref(options, "newoffset")->newoffset) ? js::Array<double>::of_length(n).fill(0.0) : js::Array_from<double>(::rs::internal::missing::naCells<std::variant<js::Array<double>, js::Float64Array>>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(options, "newoffset")->newoffset))));  // gee.ts:1050
   if ((js::length(offset) != n)) {
-    throw js::RangeError(js::String("newoffset must have one value per retained row"));  // gee.ts:1048
-  }  // gee.ts:1048
+    throw js::RangeError(js::String("newoffset must have one value per retained row"));  // gee.ts:1051
+  }  // gee.ts:1051
   if (!js::is_undefined(js::deref(d, "offset")->offset)) {
     for (double i = 0.0; (i < n); i++) {
       if (!js::Number::isFinite(js::get_elem<double>(js::deref(d, "offset")->offset, i))) {
-        throw js::RangeError(js::String("offset variable must contain finite numbers"));  // gee.ts:1051
-      }  // gee.ts:1051
-      (js::ref(offset, js::ii(i)) = (js::get(offset, js::ii(i)) + js::get_elem<double>(js::deref(d, "offset")->offset, i)));  // gee.ts:1052
-    }  // gee.ts:1050
-  }  // gee.ts:1049
+        throw js::RangeError(js::String("offset variable must contain finite numbers"));  // gee.ts:1054
+      }  // gee.ts:1054
+      (js::ref(offset, js::ii(i)) = (js::get(offset, js::ii(i)) + js::get_elem<double>(js::deref(d, "offset")->offset, i)));  // gee.ts:1055
+    }  // gee.ts:1053
+  }  // gee.ts:1052
   if (!js::is_undefined(js::deref(js::deref(fit, "model")->model, "offsetOptionColumn")->offsetOptionColumn)) {
-    js::Array<js::Opt<std::variant<bool, double, js::String>>> raw = ::rs::models::gee::getColumn(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(predictionData), js::arg_copy(js::cast<js::String>(js::deref(js::deref(fit, "model")->model, "offsetOptionColumn")->offsetOptionColumn)));  // gee.ts:1056
+    js::Array<js::Opt<std::variant<bool, double, js::String>>> raw = ::rs::models::gee::getColumn(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(predictionData), js::arg_copy(js::cast<js::String>(js::deref(js::deref(fit, "model")->model, "offsetOptionColumn")->offsetOptionColumn)));  // gee.ts:1059
     for (double i = 0.0; (i < n); i++) {
-      js::Opt<std::variant<bool, double, js::Null, js::String>> v = js::cast<js::Opt<std::variant<bool, double, js::Null, js::String>>>(js::get(raw, js::get(js::deref(js::deref(d, "frame")->frame, "rows")->rows, js::ii(i))));  // gee.ts:1058
+      js::Opt<std::variant<bool, double, js::Null, js::String>> v = js::cast<js::Opt<std::variant<bool, double, js::Null, js::String>>>(js::get(raw, js::get(js::deref(js::deref(d, "frame")->frame, "rows")->rows, js::ii(i))));  // gee.ts:1061
       if ((!js::is_number(v) || !js::Number_isFinite_value(v))) {
-        throw js::RangeError(js::String("offset variable must contain finite numbers"));  // gee.ts:1059
-      }  // gee.ts:1059
-      (js::ref(offset, js::ii(i)) = (js::get(offset, js::ii(i)) + js::cast<double>(v)));  // gee.ts:1060
-    }  // gee.ts:1057
-  }  // gee.ts:1055
+        throw js::RangeError(js::String("offset variable must contain finite numbers"));  // gee.ts:1062
+      }  // gee.ts:1062
+      (js::ref(offset, js::ii(i)) = (js::get(offset, js::ii(i)) + js::cast<double>(v)));  // gee.ts:1063
+    }  // gee.ts:1060
+  }  // gee.ts:1058
   else {
     if ((js::deref(js::deref(fit, "model")->model, "hasExternalOffset")->hasExternalOffset && js::is_undefined(js::deref(options, "newoffset")->newoffset))) {
-      throw js::RangeError(js::String("newoffset is required when the fit used a vector offset"));  // gee.ts:1063
-    }  // gee.ts:1062
+      throw js::RangeError(js::String("newoffset is required when the fit used a vector offset"));  // gee.ts:1066
+    }  // gee.ts:1065
   }
-  js::Array<double> eta = js::cast<js::Array<double>>(js::deref(d, "x")->x.map([&](js::Array<double> r, double i) -> double { return (::rs::internal::denseHelpers::dot(r, js::arg_copy(js::deref(fit, "coefficients")->coefficients)) + js::get(offset, js::ii(i))); }));  // gee.ts:1065
-  js::Array<double> kept = (js::seq(js::deref(options, "type")->type, js::String("response")) ? js::cast<js::Array<double>>(eta.map([&](double v) -> double { return js::deref(family, "linkinv")->linkinv(v); })) : eta);  // gee.ts:1066
+  js::Array<double> eta = js::cast<js::Array<double>>(js::deref(d, "x")->x.map([&](js::Array<double> r, double i) -> double { return (::rs::internal::denseHelpers::dot(r, js::arg_copy(js::deref(fit, "coefficients")->coefficients)) + js::get(offset, js::ii(i))); }));  // gee.ts:1068
+  js::Array<double> kept = (js::seq(js::deref(options, "type")->type, js::String("response")) ? js::cast<js::Array<double>>(eta.map([&](double v) -> double { return js::deref(family, "linkinv")->linkinv(v); })) : eta);  // gee.ts:1069
   if (js::is_undefined(js::deref(options, "newdata")->newdata)) {
-    return kept;  // gee.ts:1068
-  }  // gee.ts:1068
-  js::Array<double> out = js::Array<double>::of_length(predictionLength).fill(js::NaN);  // gee.ts:1069
+    return kept;  // gee.ts:1071
+  }  // gee.ts:1071
+  js::Array<double> out = js::Array<double>::of_length(predictionLength).fill(js::NaN);  // gee.ts:1072
   js::deref(js::deref(d, "frame")->frame, "rows")->rows.forEach([&](double r, double k) -> void {
-  (js::ref(out, r) = js::get(kept, js::ii(k)));  // gee.ts:1070
-});  // gee.ts:1070
-  return out;  // gee.ts:1071
+  (js::ref(out, r) = js::get(kept, js::ii(k)));  // gee.ts:1073
+});  // gee.ts:1073
+  return out;  // gee.ts:1074
 }
 
-// gee.ts:1074
+// gee.ts:1077
 bool isGeeResult(const js::Value& value) {
-  return (((js::is_object(value) && !js::is_null(value)) && js::Array_isArray(js::prop(js::to_value(value), js::String("coefficients")))) && js::Array_isArray(js::prop(js::to_value(value), js::String("covariance"))));  // gee.ts:1075
+  return (((js::is_object(value) && !js::is_null(value)) && js::Array_isArray(js::prop(js::to_value(value), js::String("coefficients")))) && js::Array_isArray(js::prop(js::to_value(value), js::String("covariance"))));  // gee.ts:1078
 }
 
-// gee.ts:1079
+// gee.ts:1082
 js::Obj<::rs::_anon::waldBlock_Result> waldBlock(const js::Obj<::rs::models::gee::GeeResult>& fit, const js::Array<double>& indices) {
   if ((js::length(indices) == 0.0)) {
-    throw js::RangeError(js::String("the model comparison adds no coefficients"));  // gee.ts:1080
-  }  // gee.ts:1080
-  js::Array<double> beta = js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::get(js::deref(fit, "coefficients")->coefficients, i); }));  // gee.ts:1081
-  js::Array<js::Array<double>> covariance = js::cast<js::Array<js::Array<double>>>(indices.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(indices.map([&](double j) -> double { return js::get(js::get_row(js::deref(fit, "covariance")->covariance, i), j); })); }));  // gee.ts:1082
-  double statistic = ::rs::internal::denseHelpers::dot(beta, js::arg_copy(js::cast<js::Array<double>>([&]() -> js::Array<js::Array<double>> { auto __arg78 = js::arg_copy(::rs::models::gee::inverse(covariance)); auto __arg79 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(beta.map([&](double v) -> js::Array<double> { return js::Array<double>{v}; }))); return ::rs::models::gee::multiply(__arg78, __arg79); }().map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); }))));  // gee.ts:1083
-  return [&]() { auto __o80 = js::make<::rs::_anon::waldBlock_Result>(); __o80->df = js::length(indices); __o80->statistic = statistic; __o80->p = js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(statistic), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::length(indices))), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o81 = js::make<::rs::_anon::pbetaScalar_options>(); __o81->lowerTail = js::cast<js::Opt<bool>>(false); return __o81; }()))); return __o80; }();  // gee.ts:1084
+    throw js::RangeError(js::String("the model comparison adds no coefficients"));  // gee.ts:1083
+  }  // gee.ts:1083
+  js::Array<double> beta = js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::get(js::deref(fit, "coefficients")->coefficients, i); }));  // gee.ts:1084
+  js::Array<js::Array<double>> covariance = js::cast<js::Array<js::Array<double>>>(indices.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(indices.map([&](double j) -> double { return js::get(js::get_row(js::deref(fit, "covariance")->covariance, i), j); })); }));  // gee.ts:1085
+  double statistic = ::rs::internal::denseHelpers::dot(beta, js::arg_copy(js::cast<js::Array<double>>([&]() -> js::Array<js::Array<double>> { auto __arg78 = js::arg_copy(::rs::models::gee::inverse(covariance)); auto __arg79 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(beta.map([&](double v) -> js::Array<double> { return js::Array<double>{v}; }))); return ::rs::models::gee::multiply(__arg78, __arg79); }().map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); }))));  // gee.ts:1086
+  return [&]() { auto __o80 = js::make<::rs::_anon::waldBlock_Result>(); __o80->df = js::length(indices); __o80->statistic = statistic; __o80->p = js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(statistic), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::length(indices))), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o81 = js::make<::rs::_anon::pbetaScalar_options>(); __o81->lowerTail = js::cast<js::Opt<bool>>(false); return __o81; }()))); return __o80; }();  // gee.ts:1087
 }
 
-// gee.ts:1087
+// gee.ts:1090
 js::Obj<::rs::models::gee::GeeResult> refitForAnova(const js::Obj<::rs::models::gee::GeeResult>& fit, const js::String& formula) {
-  js::Array<double> rows = js::deref(fit, "rows")->rows;  // gee.ts:1088
-  js::Array<std::tuple<js::String, js::Array<js::Value>>> columns = js::cast<js::Array<std::tuple<js::String, js::Array<js::Value>>>>(js::deref(js::deref(fit, "model")->model, "data")->data.entries().map([&](std::tuple<js::String, std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> __p82) -> std::tuple<js::String, js::Array<js::Value>> { js::String name = std::get<0>(__p82); std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array> column = std::get<1>(__p82); return std::tuple<js::String, js::Array<js::Value>>{name, js::Array_from<js::Value>(js::cast<js::Array<js::Value>>(column))}; }));  // gee.ts:1089
-  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data = js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::Object_fromEntries<js::Dict<js::Array<js::Value>>>(js::cast<js::Array<std::tuple<js::String, js::Array<js::Value>>>>(columns.map([&](std::tuple<js::String, js::Array<js::Value>> __p83) -> std::tuple<js::String, js::Array<js::Value>> { js::String name = std::get<0>(__p83); js::Array<js::Value> column = std::get<1>(__p83); return std::tuple<js::String, js::Array<js::Value>>{name, js::cast<js::Array<js::Value>>(rows.map([&](double r) -> js::Value { return js::get(column, r); }))}; }))));  // gee.ts:1090
-  (js::ref(data, js::deref(js::deref(fit, "model")->model, "responseVariable")->responseVariable) = js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(js::deref(js::deref(fit, "model")->model, "y")->y.slice()));  // gee.ts:1093
-  js::Dict<js::Array<js::String>> levels = js::Object_fromEntries<js::Dict<js::Array<js::String>>>(js::cast<js::Array<std::tuple<js::String, js::Array<js::String>>>>(js::nullish<js::Dict<js::Array<js::String>>>(js::deref(js::deref(fit, "model")->model, "factorLevels")->factorLevels, [&]() { return js::cast<js::Dict<js::Array<js::String>>>(std::variant<js::Array<js::Array<js::String>>, js::Dict<js::Array<js::String>>>(js::Dict<js::Array<js::String>>())); }).entries().flatMap([&](std::tuple<js::String, js::Array<js::String>> __p85) -> js::Array<std::tuple<js::String, js::Array<js::String>>> { js::String name = std::get<0>(__p85); js::Array<js::String> lv = std::get<1>(__p85); return ((js::has_in(data, name) ? js::cast<js::Array<std::tuple<js::String, js::Array<js::String>>>>(std::array<std::tuple<js::String, js::Array<js::String>>, 1>{std::tuple<js::String, js::Array<js::String>>{name, ::rs::internal::levels::fittedLevels(lv)}}) : js::cast<js::Array<std::tuple<js::String, js::Array<js::String>>>>(std::tuple<>{}))); })));  // gee.ts:1094
-  js::Obj<::rs::models::gee::GeeOptions> options = [&]() { auto __o86 = js::make<::rs::models::gee::GeeOptions>(); __o86->id = js::cast<std::variant<js::Array<std::variant<bool, double, js::String>>, js::String>>(js::deref(js::deref(fit, "model")->model, "ids")->ids); __o86->waves = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array, js::String>>>(js::deref(js::deref(fit, "model")->model, "waves")->waves); __o86->family = js::cast<js::Opt<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>>(js::deref(js::deref(fit, "model")->model, "family")->family); if ((js::length(js::Object_keys(levels)) == 0.0)) {  } else { __o86->levels = js::cast<js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>>>(levels); } if (js::is_undefined(js::deref(js::deref(fit, "model")->model, "link")->link)) {  } else { __o86->link = js::deref(js::deref(fit, "model")->model, "link")->link; } __o86->corstr = js::cast<js::Opt<js::String>>(js::deref(js::deref(fit, "model")->model, "corstr")->corstr); __o86->std_err = js::cast<js::Opt<js::String>>(js::deref(fit, "stdErr")->stdErr); __o86->weights = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array, js::String>>>(js::deref(js::deref(fit, "model")->model, "weights")->weights); __o86->offset = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array, js::String>>>(js::deref(js::deref(fit, "model")->model, "offset")->offset); __o86->scale_fix = js::cast<js::Opt<bool>>(js::deref(js::deref(fit, "model")->model, "scaleFix")->scaleFix); __o86->scale_value = js::cast<js::Opt<double>>(js::deref(js::deref(fit, "model")->model, "scaleValue")->scaleValue); __o86->epsilon = js::cast<js::Opt<double>>(js::deref(js::deref(fit, "model")->model, "epsilon")->epsilon); __o86->maxit = js::cast<js::Opt<double>>(js::deref(js::deref(fit, "model")->model, "maxit")->maxit); if (js::is_undefined(js::deref(js::deref(fit, "model")->model, "zcor")->zcor)) {  } else { __o86->zcor = js::cast<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>>(js::deref(js::deref(fit, "model")->model, "zcor")->zcor); } return __o86; }();  // gee.ts:1096
-  return ::rs::models::gee::geeglm(formula, data, options);  // gee.ts:1104
+  js::Array<double> rows = js::deref(fit, "rows")->rows;  // gee.ts:1091
+  js::Array<std::tuple<js::String, js::Array<js::Value>>> columns = js::cast<js::Array<std::tuple<js::String, js::Array<js::Value>>>>(js::deref(js::deref(fit, "model")->model, "data")->data.entries().map([&](std::tuple<js::String, std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> __p82) -> std::tuple<js::String, js::Array<js::Value>> { js::String name = std::get<0>(__p82); std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array> column = std::get<1>(__p82); return std::tuple<js::String, js::Array<js::Value>>{name, js::Array_from<js::Value>(js::cast<js::Array<js::Value>>(column))}; }));  // gee.ts:1092
+  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data = js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::Object_fromEntries<js::Dict<js::Array<js::Value>>>(js::cast<js::Array<std::tuple<js::String, js::Array<js::Value>>>>(columns.map([&](std::tuple<js::String, js::Array<js::Value>> __p83) -> std::tuple<js::String, js::Array<js::Value>> { js::String name = std::get<0>(__p83); js::Array<js::Value> column = std::get<1>(__p83); return std::tuple<js::String, js::Array<js::Value>>{name, js::cast<js::Array<js::Value>>(rows.map([&](double r) -> js::Value { return js::get(column, r); }))}; }))));  // gee.ts:1093
+  (js::ref(data, js::deref(js::deref(fit, "model")->model, "responseVariable")->responseVariable) = js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(js::deref(js::deref(fit, "model")->model, "y")->y.slice()));  // gee.ts:1096
+  js::Dict<js::Array<js::String>> levels = js::Object_fromEntries<js::Dict<js::Array<js::String>>>(js::cast<js::Array<std::tuple<js::String, js::Array<js::String>>>>(js::nullish<js::Dict<js::Array<js::String>>>(js::deref(js::deref(fit, "model")->model, "factorLevels")->factorLevels, [&]() { return js::cast<js::Dict<js::Array<js::String>>>(std::variant<js::Array<js::Array<js::String>>, js::Dict<js::Array<js::String>>>(js::Dict<js::Array<js::String>>())); }).entries().flatMap([&](std::tuple<js::String, js::Array<js::String>> __p85) -> js::Array<std::tuple<js::String, js::Array<js::String>>> { js::String name = std::get<0>(__p85); js::Array<js::String> lv = std::get<1>(__p85); return ((js::has_in(data, name) ? js::cast<js::Array<std::tuple<js::String, js::Array<js::String>>>>(std::array<std::tuple<js::String, js::Array<js::String>>, 1>{std::tuple<js::String, js::Array<js::String>>{name, ::rs::internal::levels::fittedLevels(lv)}}) : js::cast<js::Array<std::tuple<js::String, js::Array<js::String>>>>(std::tuple<>{}))); })));  // gee.ts:1097
+  js::Obj<::rs::models::gee::GeeOptions> options = [&]() { auto __o86 = js::make<::rs::models::gee::GeeOptions>(); __o86->id = js::cast<std::variant<js::Array<std::variant<bool, double, js::String>>, js::String>>(js::deref(js::deref(fit, "model")->model, "ids")->ids); __o86->waves = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array, js::String>>>(js::deref(js::deref(fit, "model")->model, "waves")->waves); __o86->family = js::cast<js::Opt<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>>(js::deref(js::deref(fit, "model")->model, "family")->family); if ((js::length(js::Object_keys(levels)) == 0.0)) {  } else { __o86->levels = js::cast<js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>>>(levels); } if (js::is_undefined(js::deref(js::deref(fit, "model")->model, "link")->link)) {  } else { __o86->link = js::deref(js::deref(fit, "model")->model, "link")->link; } __o86->corstr = js::cast<js::Opt<js::String>>(js::deref(js::deref(fit, "model")->model, "corstr")->corstr); __o86->std_err = js::cast<js::Opt<js::String>>(js::deref(fit, "stdErr")->stdErr); __o86->weights = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array, js::String>>>(js::deref(js::deref(fit, "model")->model, "weights")->weights); __o86->offset = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array, js::String>>>(js::deref(js::deref(fit, "model")->model, "offset")->offset); __o86->scale_fix = js::cast<js::Opt<bool>>(js::deref(js::deref(fit, "model")->model, "scaleFix")->scaleFix); __o86->scale_value = js::cast<js::Opt<double>>(js::deref(js::deref(fit, "model")->model, "scaleValue")->scaleValue); __o86->epsilon = js::cast<js::Opt<double>>(js::deref(js::deref(fit, "model")->model, "epsilon")->epsilon); __o86->maxit = js::cast<js::Opt<double>>(js::deref(js::deref(fit, "model")->model, "maxit")->maxit); if (js::is_undefined(js::deref(js::deref(fit, "model")->model, "zcor")->zcor)) {  } else { __o86->zcor = js::cast<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>>(js::deref(js::deref(fit, "model")->model, "zcor")->zcor); } return __o86; }();  // gee.ts:1099
+  return ::rs::models::gee::geeglm(formula, data, options);  // gee.ts:1107
 }
 
-// gee.ts:1114
+// gee.ts:1117
 js::Obj<::rs::models::gee::GeeAnovaResult> geeAnova(const js::Obj<::rs::models::gee::GeeResult>& fit, const js::Opt<std::variant<js::Obj<::rs::models::gee::GeeAnovaOptions>, js::Obj<::rs::models::gee::GeeResult>>>& options__arg) {
   std::variant<js::Obj<::rs::models::gee::GeeAnovaOptions>, js::Obj<::rs::models::gee::GeeResult>> options = js::defaulted<std::variant<js::Obj<::rs::models::gee::GeeAnovaOptions>, js::Obj<::rs::models::gee::GeeResult>>>(options__arg, [&]() { return js::cast<std::variant<js::Obj<::rs::models::gee::GeeAnovaOptions>, js::Obj<::rs::models::gee::GeeResult>>>([&]() { auto __o88 = js::make<::rs::models::gee::GeeAnovaOptions>();  return __o88; }()); });
   if (!::rs::models::gee::isGeeResult(js::cast<js::Value>(options))) {
-    ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEE_ANOVA_KEYS), js::arg_copy(js::String("geeAnova")));  // gee.ts:1116
-  }  // gee.ts:1116
+    ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::gee::GEE_ANOVA_KEYS), js::arg_copy(js::String("geeAnova")));  // gee.ts:1119
+  }  // gee.ts:1119
   if (::rs::models::gee::isGeeResult(js::cast<js::Value>(options))) {
-    js::Obj<::rs::models::gee::GeeResult> reduced = js::alt<js::Obj<::rs::models::gee::GeeResult>>(options);  // gee.ts:1118
+    js::Obj<::rs::models::gee::GeeResult> reduced = js::alt<js::Obj<::rs::models::gee::GeeResult>>(options);  // gee.ts:1121
     if (((((js::length(js::deref(fit, "rows")->rows) != js::length(js::deref(reduced, "rows")->rows)) || js::deref(fit, "rows")->rows.some([&](double r, double i) -> bool { return !js::seq(r, js::get_opt(js::deref(reduced, "rows")->rows, js::ii(i))); })) || (js::length(js::deref(fit, "clusterIds")->clusterIds) != js::length(js::deref(reduced, "clusterIds")->clusterIds))) || js::deref(fit, "clusterIds")->clusterIds.some([&](std::variant<bool, double, js::String> v, double i) -> bool { return !js::seq(v, js::get_opt(js::deref(reduced, "clusterIds")->clusterIds, js::ii(i))); }))) {
-      throw js::RangeError(js::String("models must use the same observations and cluster identifiers"));  // gee.ts:1122
-    }  // gee.ts:1119
+      throw js::RangeError(js::String("models must use the same observations and cluster identifiers"));  // gee.ts:1125
+    }  // gee.ts:1122
     if (((js::length(js::deref(js::deref(fit, "model")->model, "y")->y) != js::length(js::deref(js::deref(reduced, "model")->model, "y")->y)) || js::deref(js::deref(fit, "model")->model, "y")->y.some([&](double v, double i) -> bool { return !js::seq(v, js::get_opt(js::deref(js::deref(reduced, "model")->model, "y")->y, js::ii(i))); }))) {
-      throw js::RangeError(js::String("models were not all fitted to the same response"));  // gee.ts:1125
-    }  // gee.ts:1124
-    js::Array<js::String> oldTerms = js::deref(js::deref(reduced, "model")->model, "termLabels")->termLabels;  // gee.ts:1127
+      throw js::RangeError(js::String("models were not all fitted to the same response"));  // gee.ts:1128
+    }  // gee.ts:1127
+    js::Array<js::String> oldTerms = js::deref(js::deref(reduced, "model")->model, "termLabels")->termLabels;  // gee.ts:1130
     if (((js::length(oldTerms) >= js::length(js::deref(js::deref(fit, "model")->model, "termLabels")->termLabels)) || oldTerms.some([&](js::String term, double i) -> bool { return !js::seq(js::get_opt(js::deref(js::deref(fit, "model")->model, "termLabels")->termLabels, js::ii(i)), term); }))) {
-      throw js::RangeError(js::String("the second model must be a nested prefix of the first model"));  // gee.ts:1130
-    }  // gee.ts:1128
-    js::Array<double> indices = js::cast<js::Array<double>>(js::deref(js::deref(fit, "model")->model, "termAssign")->termAssign.map([&](double a, double i) -> double { return ((a > js::length(oldTerms)) ? i : (-1.0)); })).filter([&](double i) -> bool { return (i >= 0.0); });  // gee.ts:1132
-    js::Obj<::rs::_anon::waldBlock_Result> test = ::rs::models::gee::waldBlock(fit, indices);  // gee.ts:1133
-    return js::cast<js::Obj<::rs::models::gee::GeeAnovaResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::geeAnova_Anon>>(js::arg_copy(js::String("geeAnova")), [&]() { auto __o89 = js::make<::rs::_anon::geeAnova_Anon>(); __o89->rows = js::Array<js::String>{js::deref(js::deref(fit, "model")->model, "formula")->formula}; __o89->columns = std::array<js::String, 3>{js::String("Df"), js::String("X2"), js::String("Pr(>Chi)")}; __o89->values = js::Array<js::Array<double>>{js::Array<double>{js::deref(test, "df")->df, js::deref(test, "statistic")->statistic, js::deref(test, "p")->p}}; __o89->warnings = js::Array<js::Undefined>{}; return __o89; }(), js::Array<js::Value>{js::cast<js::Value>(fit), js::cast<js::Value>(reduced)}));  // gee.ts:1134
-  }  // gee.ts:1117
+      throw js::RangeError(js::String("the second model must be a nested prefix of the first model"));  // gee.ts:1133
+    }  // gee.ts:1131
+    js::Array<double> indices = js::cast<js::Array<double>>(js::deref(js::deref(fit, "model")->model, "termAssign")->termAssign.map([&](double a, double i) -> double { return ((a > js::length(oldTerms)) ? i : (-1.0)); })).filter([&](double i) -> bool { return (i >= 0.0); });  // gee.ts:1135
+    js::Obj<::rs::_anon::waldBlock_Result> test = ::rs::models::gee::waldBlock(fit, indices);  // gee.ts:1136
+    return js::cast<js::Obj<::rs::models::gee::GeeAnovaResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::geeAnova_Anon>>(js::arg_copy(js::String("geeAnova")), [&]() { auto __o89 = js::make<::rs::_anon::geeAnova_Anon>(); __o89->rows = js::Array<js::String>{js::deref(js::deref(fit, "model")->model, "formula")->formula}; __o89->columns = std::array<js::String, 3>{js::String("Df"), js::String("X2"), js::String("Pr(>Chi)")}; __o89->values = js::Array<js::Array<double>>{js::Array<double>{js::deref(test, "df")->df, js::deref(test, "statistic")->statistic, js::deref(test, "p")->p}}; __o89->warnings = js::Array<js::Undefined>{}; return __o89; }(), js::Array<js::Value>{js::cast<js::Value>(fit), js::cast<js::Value>(reduced)}));  // gee.ts:1137
+  }  // gee.ts:1120
   if ((!js::is_undefined(js::deref(js::alt<js::Obj<::rs::models::gee::GeeAnovaOptions>>(options), "test")->test) && (js::cast<js::String>(js::deref(js::alt<js::Obj<::rs::models::gee::GeeAnovaOptions>>(options), "test")->test) != js::String("Wald")))) {
-    throw js::RangeError(js::String("only Wald tests are available"));  // gee.ts:1137
-  }  // gee.ts:1137
-  js::Array<js::String> labels = js::deref(js::deref(fit, "model")->model, "termLabels")->termLabels;  // gee.ts:1138
+    throw js::RangeError(js::String("only Wald tests are available"));  // gee.ts:1140
+  }  // gee.ts:1140
+  js::Array<js::String> labels = js::deref(js::deref(fit, "model")->model, "termLabels")->termLabels;  // gee.ts:1141
   if ((js::length(labels) == 0.0)) {
-    js::Obj<::rs::_anon::waldBlock_Result> test = ::rs::models::gee::waldBlock(fit, js::arg_copy(js::cast<js::Array<double>>(js::deref(fit, "coefficients")->coefficients.map([&](double _u, double i) -> double { return i; }))));  // gee.ts:1140
-    return js::cast<js::Obj<::rs::models::gee::GeeAnovaResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::geeAnova_Anon>>(js::arg_copy(js::String("geeAnova")), [&]() { auto __o90 = js::make<::rs::_anon::geeAnova_Anon>(); __o90->rows = js::Array<js::String>{js::String("Model")}; __o90->columns = std::array<js::String, 3>{js::String("Df"), js::String("X2"), js::String("Pr(>Chi)")}; __o90->values = js::Array<js::Array<double>>{js::Array<double>{js::deref(test, "df")->df, js::deref(test, "statistic")->statistic, js::deref(test, "p")->p}}; __o90->warnings = js::Array<js::Undefined>{}; return __o90; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // gee.ts:1141
-  }  // gee.ts:1139
-  js::Array<js::String> rows = js::Array<js::String>{};  // gee.ts:1147
-  js::Array<js::Array<double>> values = js::Array<js::Array<double>>{};  // gee.ts:1147
-  js::Obj<::rs::internal::warnings::Warnings> refitWarnings = js::make<::rs::internal::warnings::Warnings>();  // gee.ts:1147
+    js::Obj<::rs::_anon::waldBlock_Result> test = ::rs::models::gee::waldBlock(fit, js::arg_copy(js::cast<js::Array<double>>(js::deref(fit, "coefficients")->coefficients.map([&](double _u, double i) -> double { return i; }))));  // gee.ts:1143
+    return js::cast<js::Obj<::rs::models::gee::GeeAnovaResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::geeAnova_Anon>>(js::arg_copy(js::String("geeAnova")), [&]() { auto __o90 = js::make<::rs::_anon::geeAnova_Anon>(); __o90->rows = js::Array<js::String>{js::String("Model")}; __o90->columns = std::array<js::String, 3>{js::String("Df"), js::String("X2"), js::String("Pr(>Chi)")}; __o90->values = js::Array<js::Array<double>>{js::Array<double>{js::deref(test, "df")->df, js::deref(test, "statistic")->statistic, js::deref(test, "p")->p}}; __o90->warnings = js::Array<js::Undefined>{}; return __o90; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // gee.ts:1144
+  }  // gee.ts:1142
+  js::Array<js::String> rows = js::Array<js::String>{};  // gee.ts:1150
+  js::Array<js::Array<double>> values = js::Array<js::Array<double>>{};  // gee.ts:1150
+  js::Obj<::rs::internal::warnings::Warnings> refitWarnings = js::make<::rs::internal::warnings::Warnings>();  // gee.ts:1150
   for (double j = 0.0; (j < js::length(labels)); j++) {
-    js::Array<js::String> prefix = labels.slice(0.0, js::cast<js::Opt<double>>((j + 1.0)));  // gee.ts:1149
-    js::String rhs = js::concat(((js::deref(js::deref(fit, "model")->model, "intercept")->intercept ? js::String("") : js::String("0 + "))), prefix.join(js::String(" + ")));  // gee.ts:1150
-    js::String formula = js::concat(js::concat(js::deref(js::deref(fit, "model")->model, "responseVariable")->responseVariable, js::String(" ~ ")), rhs);  // gee.ts:1151
-    js::Obj<::rs::models::gee::GeeResult> prefixFit = ((j == (js::length(labels) - 1.0)) ? fit : ::rs::internal::warnings::unreported<js::Obj<::rs::models::gee::GeeResult>>([&]() -> js::Obj<::rs::models::gee::GeeResult> { return ::rs::models::gee::refitForAnova(js::arg_copy(fit), formula); }));  // gee.ts:1152
+    js::Array<js::String> prefix = labels.slice(0.0, js::cast<js::Opt<double>>((j + 1.0)));  // gee.ts:1152
+    js::String rhs = js::concat(((js::deref(js::deref(fit, "model")->model, "intercept")->intercept ? js::String("") : js::String("0 + "))), prefix.join(js::String(" + ")));  // gee.ts:1153
+    js::String formula = js::concat(js::concat(js::deref(js::deref(fit, "model")->model, "responseVariable")->responseVariable, js::String(" ~ ")), rhs);  // gee.ts:1154
+    js::Obj<::rs::models::gee::GeeResult> prefixFit = ((j == (js::length(labels) - 1.0)) ? fit : ::rs::internal::warnings::unreported<js::Obj<::rs::models::gee::GeeResult>>([&]() -> js::Obj<::rs::models::gee::GeeResult> { return ::rs::models::gee::refitForAnova(js::arg_copy(fit), formula); }));  // gee.ts:1155
     if (!js::seq(prefixFit, fit)) {
       for (js::String w : js::arg_copy(js::deref(prefixFit, "warnings")->warnings)) {
-        js::deref(refitWarnings, "add")->add(w);  // gee.ts:1153
-      }  // gee.ts:1153
-    }  // gee.ts:1153
-    js::Array<double> indices = js::cast<js::Array<double>>(js::deref(js::deref(prefixFit, "model")->model, "termAssign")->termAssign.map([&](double a, double i) -> double { return ((a == (j + 1.0)) ? i : (-1.0)); })).filter([&](double i) -> bool { return (i >= 0.0); });  // gee.ts:1154
-    js::Obj<::rs::_anon::waldBlock_Result> test = ::rs::models::gee::waldBlock(prefixFit, indices);  // gee.ts:1155
-    rows.push(js::get(labels, js::ii(j)));  // gee.ts:1156
-    values.push(js::Array<double>{js::deref(test, "df")->df, js::deref(test, "statistic")->statistic, js::deref(test, "p")->p});  // gee.ts:1157
-  }  // gee.ts:1148
-  return js::cast<js::Obj<::rs::models::gee::GeeAnovaResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::geeAnova_Anon2>>(js::arg_copy(js::String("geeAnova")), [&]() { auto __o91 = js::make<::rs::_anon::geeAnova_Anon2>(); __o91->rows = rows; __o91->columns = std::array<js::String, 3>{js::String("Df"), js::String("X2"), js::String("Pr(>Chi)")}; __o91->values = values; __o91->warnings = js::deref(refitWarnings, "list")->list; return __o91; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // gee.ts:1159
+        js::deref(refitWarnings, "add")->add(w);  // gee.ts:1156
+      }  // gee.ts:1156
+    }  // gee.ts:1156
+    js::Array<double> indices = js::cast<js::Array<double>>(js::deref(js::deref(prefixFit, "model")->model, "termAssign")->termAssign.map([&](double a, double i) -> double { return ((a == (j + 1.0)) ? i : (-1.0)); })).filter([&](double i) -> bool { return (i >= 0.0); });  // gee.ts:1157
+    js::Obj<::rs::_anon::waldBlock_Result> test = ::rs::models::gee::waldBlock(prefixFit, indices);  // gee.ts:1158
+    rows.push(js::get(labels, js::ii(j)));  // gee.ts:1159
+    values.push(js::Array<double>{js::deref(test, "df")->df, js::deref(test, "statistic")->statistic, js::deref(test, "p")->p});  // gee.ts:1160
+  }  // gee.ts:1151
+  return js::cast<js::Obj<::rs::models::gee::GeeAnovaResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::geeAnova_Anon2>>(js::arg_copy(js::String("geeAnova")), [&]() { auto __o91 = js::make<::rs::_anon::geeAnova_Anon2>(); __o91->rows = rows; __o91->columns = std::array<js::String, 3>{js::String("Df"), js::String("X2"), js::String("Pr(>Chi)")}; __o91->values = values; __o91->warnings = js::deref(refitWarnings, "list")->list; return __o91; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // gee.ts:1162
 }
 
-// gee.ts:1170
+// gee.ts:1173
 js::Obj<::rs::models::gee::GeeQICResult> geeQIC(const js::Obj<::rs::models::gee::GeeResult>& fit) {
-  js::Obj<::rs::models::glmFamily::Family> family = ::rs::models::glmFamily::makeFamily(js::arg_copy(js::deref(js::deref(fit, "model")->model, "family")->family), js::arg_copy(js::deref(js::deref(fit, "model")->model, "link")->link));  // gee.ts:1171
-  auto xlogy = [&](double a, double b) -> double { return (((a == 0.0) ? 0.0 : (a * js::Math::log(b)))); };  // gee.ts:1172
-  double q = 0.0;  // gee.ts:1173
-  js::Array<double> omitted = js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o92 = js::deref(fit, "naAction")->naAction; if (js::is_nullish(__o92)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::models::naAction::NaActionInfo>>(__o92), "omitted")->omitted); }(), [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); });  // gee.ts:1175
+  js::Obj<::rs::models::glmFamily::Family> family = ::rs::models::glmFamily::makeFamily(js::arg_copy(js::deref(js::deref(fit, "model")->model, "family")->family), js::arg_copy(js::deref(js::deref(fit, "model")->model, "link")->link));  // gee.ts:1174
+  auto xlogy = [&](double a, double b) -> double { return (((a == 0.0) ? 0.0 : (a * js::Math::log(b)))); };  // gee.ts:1175
+  double q = 0.0;  // gee.ts:1176
+  js::Array<double> omitted = js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o92 = js::deref(fit, "naAction")->naAction; if (js::is_nullish(__o92)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::models::naAction::NaActionInfo>>(__o92), "omitted")->omitted); }(), [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); });  // gee.ts:1178
   auto frameIndex = [&](double r) -> double {
-  double k = 0.0;  // gee.ts:1176
+  double k = 0.0;  // gee.ts:1179
   while (((k < js::length(omitted)) && (js::get(omitted, js::ii(k)) < r))) {
-    k++;  // gee.ts:1176
-  }  // gee.ts:1176
-  return (r - k);  // gee.ts:1176
-};  // gee.ts:1176
+    k++;  // gee.ts:1179
+  }  // gee.ts:1179
+  return (r - k);  // gee.ts:1179
+};  // gee.ts:1179
   for (double i = 0.0; (i < js::length(js::deref(js::deref(fit, "model")->model, "y")->y)); i++) {
-    double y = js::get(js::deref(js::deref(fit, "model")->model, "y")->y, js::ii(i));  // gee.ts:1178
-    double mu = js::get(js::deref(fit, "fittedValues")->fittedValues, js::fn_of(frameIndex, "frameIndex")(js::get(js::deref(fit, "rows")->rows, js::ii(i))));  // gee.ts:1178
-    double w = js::get(js::deref(js::deref(fit, "model")->model, "weights")->weights, js::ii(i));  // gee.ts:1178
+    double y = js::get(js::deref(js::deref(fit, "model")->model, "y")->y, js::ii(i));  // gee.ts:1181
+    double mu = js::get(js::deref(fit, "fittedValues")->fittedValues, js::fn_of(frameIndex, "frameIndex")(js::get(js::deref(fit, "rows")->rows, js::ii(i))));  // gee.ts:1181
+    double w = js::get(js::deref(js::deref(fit, "model")->model, "weights")->weights, js::ii(i));  // gee.ts:1181
     if ((js::deref(family, "family")->family == std::string_view("gaussian", 8))) {
-      (q -= ((0.5 * w) * js::pow(((y - mu)), 2.0)));  // gee.ts:1180
-    }  // gee.ts:1180
+      (q -= ((0.5 * w) * js::pow(((y - mu)), 2.0)));  // gee.ts:1183
+    }  // gee.ts:1183
     else {
       if (((js::deref(family, "family")->family == std::string_view("binomial", 8)) || (js::deref(family, "family")->family == std::string_view("quasibinomial", 13)))) {
-        (q += (w * ((js::fn_of(xlogy, "xlogy")(y, mu) + js::fn_of(xlogy, "xlogy")((1.0 - y), (1.0 - mu))))));  // gee.ts:1182
-      }  // gee.ts:1182
+        (q += (w * ((js::fn_of(xlogy, "xlogy")(y, mu) + js::fn_of(xlogy, "xlogy")((1.0 - y), (1.0 - mu))))));  // gee.ts:1185
+      }  // gee.ts:1185
       else {
         if (((js::deref(family, "family")->family == std::string_view("poisson", 7)) || (js::deref(family, "family")->family == std::string_view("quasipoisson", 12)))) {
-          (q += (w * ((js::fn_of(xlogy, "xlogy")(y, mu) - mu))));  // gee.ts:1183
-        }  // gee.ts:1183
+          (q += (w * ((js::fn_of(xlogy, "xlogy")(y, mu) - mu))));  // gee.ts:1186
+        }  // gee.ts:1186
         else {
           if ((js::deref(family, "family")->family == std::string_view("Gamma", 5))) {
-            (q += (w * ((((-y) / mu) - js::Math::log(mu)))));  // gee.ts:1184
-          }  // gee.ts:1184
+            (q += (w * ((((-y) / mu) - js::Math::log(mu)))));  // gee.ts:1187
+          }  // gee.ts:1187
           else {
             if ((js::deref(family, "family")->family == std::string_view("inverse.gaussian", 16))) {
-              (q += (w * (((1.0 / mu) - (y / (((2.0 * mu) * mu)))))));  // gee.ts:1186
-            }  // gee.ts:1186
+              (q += (w * (((1.0 / mu) - (y / (((2.0 * mu) * mu)))))));  // gee.ts:1189
+            }  // gee.ts:1189
             else {
               if (((js::deref(family, "family")->family == std::string_view("quasi", 5)) && (js::deref(family, "variance")->variance(2.0) == 1.0))) {
-                (q -= ((0.5 * w) * js::pow(((y - mu)), 2.0)));  // gee.ts:1187
-              }  // gee.ts:1187
+                (q -= ((0.5 * w) * js::pow(((y - mu)), 2.0)));  // gee.ts:1190
+              }  // gee.ts:1190
               else {
-                throw js::RangeError(js::concat(js::String("geeQIC: no quasi-likelihood for the family \""), js::deref(family, "family")->family, js::String("\" with this variance function")));  // gee.ts:1188
+                throw js::RangeError(js::concat(js::String("geeQIC: no quasi-likelihood for the family \""), js::deref(family, "family")->family, js::String("\" with this variance function")));  // gee.ts:1191
               }
             }
           }
         }
       }
     }
-  }  // gee.ts:1177
-  double p = js::length(js::deref(fit, "coefficients")->coefficients);  // gee.ts:1190
-  js::Array<js::Array<double>> cicMatrix = [&]() -> js::Array<js::Array<double>> { auto __arg93 = js::arg_copy(::rs::models::gee::inverse(js::arg_copy(js::deref(fit, "independenceCovariance")->independenceCovariance))); auto __arg94 = js::arg_copy(js::deref(fit, "covariance")->covariance); return ::rs::models::gee::multiply(__arg93, __arg94); }();  // gee.ts:1193
-  double cic = 0.0;  // gee.ts:1194
+  }  // gee.ts:1180
+  double p = js::length(js::deref(fit, "coefficients")->coefficients);  // gee.ts:1193
+  js::Array<js::Array<double>> cicMatrix = [&]() -> js::Array<js::Array<double>> { auto __arg93 = js::arg_copy(::rs::models::gee::inverse(js::arg_copy(js::deref(fit, "independenceCovariance")->independenceCovariance))); auto __arg94 = js::arg_copy(js::deref(fit, "covariance")->covariance); return ::rs::models::gee::multiply(__arg93, __arg94); }();  // gee.ts:1196
+  double cic = 0.0;  // gee.ts:1197
   for (double i = 0.0; (i < js::length(cicMatrix)); i++) {
-    (cic += js::get(js::get_row(cicMatrix, js::ii(i)), js::ii(i)));  // gee.ts:1195
-  }  // gee.ts:1195
-  double qic = (((-2.0) * q) + (2.0 * cic));  // gee.ts:1196
-  double qicu = (((-2.0) * q) + (2.0 * p));  // gee.ts:1197
-  double k = js::Set<js::String>(js::cast<js::Array<js::String>>(js::deref(fit, "clusterIds")->clusterIds.map([&](std::variant<bool, double, js::String> v) -> js::String { return js::to_string(v); }))).size();  // gee.ts:1198
-  double totalParams = (p + js::length(js::deref(fit, "alpha")->alpha));  // gee.ts:1200
-  return js::cast<js::Obj<::rs::models::gee::GeeQICResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::geeQIC_Anon>>(js::arg_copy(js::String("geeQIC")), [&]() { auto __o95 = js::make<::rs::_anon::geeQIC_Anon>(); __o95->QIC = qic; __o95->QICu = qicu; __o95->Q = q; __o95->CIC = cic; __o95->params = p; __o95->QICC = (qic + (((2.0 * totalParams) * ((totalParams + 1.0))) / (((k - totalParams) - 1.0)))); __o95->warnings = js::deref(fit, "warnings")->warnings.slice(); return __o95; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // gee.ts:1203
+    (cic += js::get(js::get_row(cicMatrix, js::ii(i)), js::ii(i)));  // gee.ts:1198
+  }  // gee.ts:1198
+  double qic = (((-2.0) * q) + (2.0 * cic));  // gee.ts:1199
+  double qicu = (((-2.0) * q) + (2.0 * p));  // gee.ts:1200
+  double k = js::Set<js::String>(js::cast<js::Array<js::String>>(js::deref(fit, "clusterIds")->clusterIds.map([&](std::variant<bool, double, js::String> v) -> js::String { return js::to_string(v); }))).size();  // gee.ts:1201
+  double totalParams = (p + js::length(js::deref(fit, "alpha")->alpha));  // gee.ts:1203
+  return js::cast<js::Obj<::rs::models::gee::GeeQICResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::geeQIC_Anon>>(js::arg_copy(js::String("geeQIC")), [&]() { auto __o95 = js::make<::rs::_anon::geeQIC_Anon>(); __o95->QIC = qic; __o95->QICu = qicu; __o95->Q = q; __o95->CIC = cic; __o95->params = p; __o95->QICC = (qic + (((2.0 * totalParams) * ((totalParams + 1.0))) / (((k - totalParams) - 1.0)))); __o95->warnings = js::deref(fit, "warnings")->warnings.slice(); return __o95; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // gee.ts:1206
 }
 
 }  // namespace rs::models::gee

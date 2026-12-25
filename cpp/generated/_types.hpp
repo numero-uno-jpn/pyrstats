@@ -1291,8 +1291,12 @@ struct commonOptions_Result;
 struct ciAt_Anon;
 struct ciThresholds_coordsOptions;
 struct ciThresholds_Anon;
+struct conditionalUpper_factorsItem;
 struct kruskalTest_Anon;
 struct friedmanTest_Anon;
+struct pageTest_Anon;
+struct pageTest_Anon____unscopables_53_;
+struct pageTest_Anon2;
 struct pageTest_counted;
 struct QuadeTestResult;
 struct quadeTest_Anon;
@@ -1613,6 +1617,7 @@ struct timeROCConfint_Anon2;
 struct comparison_x;
 struct timeROCCompare_Anon;
 struct timeROCCompare_Anon2;
+struct exceedanceTerm_draw;
 struct adaptiveGL_panelsItem;
 struct adaptiveGL_stackItem;
 struct SeSpPPVNPVOptions;
@@ -2233,6 +2238,7 @@ struct bootstrap_fit;
 struct bootQuantile_Result;
 struct parameterSet_groupsItem;
 struct parameterSet_varCorrItem;
+struct profileLimit_ends;
 struct bootStatistic_fit;
 struct bootOptions_Result;
 struct bootIntervals_boot;
@@ -2445,6 +2451,7 @@ struct isoMDS_objective;
 struct isoMDS_Anon;
 struct isoMDS_current;
 struct inverseFromEigen_Result;
+struct withinInverse_Result;
 struct fitCore_keepItem;
 struct lda_matrixRows;
 struct lda_usedItem;
@@ -2672,6 +2679,7 @@ struct orthogonalise_Result;
 struct arima_Anon;
 struct arima_Anon2;
 struct arimaFields_Result;
+struct arimaHighest_start;
 struct arimaFit_withoutLevelsRet;
 struct arimaFit_differencesRet;
 struct arimaFit_Anon;
@@ -4553,6 +4561,7 @@ struct MixedConfintOptions;
 struct MixedConfintResult;
 struct Parameter;
 struct ParameterSet;
+struct ProfileFailure;
 }  // namespace rs::models::mixedConfint
 namespace rs::models::mle {
 struct MleOptions;
@@ -31495,6 +31504,24 @@ struct ciThresholds_Anon {
   void js_fields(__V&& __visit) const { __visit("thresholds", thresholds); __visit("specificity", specificity); __visit("sensitivity", sensitivity); __visit("confLevel", confLevel); __visit("bootN", bootN); __visit("bootStratified", bootStratified); __visit("warnings", warnings); }
 };
 
+// conditionalUpper_factorsItem
+struct conditionalUpper_factorsItem {
+  static constexpr bool js_struct = true;
+  double sl = js::NaN;
+  double s = js::NaN;
+  double count = js::NaN;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("sl", sl); __visit("s", s); __visit("count", count); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("sl", sl); __visit("s", s); __visit("count", count); }
+};
+
 // kruskalTest_Anon
 struct kruskalTest_Anon {
   static constexpr bool js_struct = true;
@@ -31527,6 +31554,130 @@ struct friedmanTest_Anon {
   void js_fields(__V&& __visit) { __visit("value", value); __visit("usage", usage); }
   template <class __V>
   void js_fields(__V&& __visit) const { __visit("value", value); __visit("usage", usage); }
+};
+
+// pageTest_Anon
+struct pageTest_Anon {
+  static constexpr bool js_struct = true;
+  js::Opt<js::String> alternative{};
+  js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> levels{};
+  js::Opt<js::String> naAction{};
+  double length = js::NaN;
+  std::function<js::String()> toString{};
+  std::function<js::String(std::variant<js::Array<js::String>, js::String>, js::Opt<js::Obj<::rs::_anon::vcovHC_Anon_toLocaleStringArg1>>)> toLocaleString{};
+  std::function<js::Value()> pop{};
+  std::function<double(js::Array<js::Value>)> push{};
+  std::function<js::Array<js::Value>(js::Array<js::Value>)> concat{};
+  std::function<js::String(js::Opt<js::String>)> join{};
+  std::function<js::Array<js::Value>()> reverse{};
+  std::function<js::Value()> shift{};
+  std::function<js::Array<js::Value>(js::Opt<double>, js::Opt<double>)> slice{};
+  std::function<js::Obj<::rs::_anon::pageTest_Anon>(js::Opt<std::function<double(js::Value, js::Value)>>)> sort{};
+  std::function<js::Array<js::Value>(double, double, js::Array<js::Value>)> splice{};
+  std::function<double(js::Array<js::Value>)> unshift{};
+  std::function<double(js::Value, js::Opt<double>)> indexOf{};
+  std::function<double(js::Value, js::Opt<double>)> lastIndexOf{};
+  std::function<bool(std::function<js::Value(js::Value, double, js::Array<js::Value>)>, js::Value)> every{};
+  std::function<bool(std::function<js::Value(js::Value, double, js::Array<js::Value>)>, js::Value)> some{};
+  std::function<void(std::function<void(js::Value, double, js::Array<js::Value>)>, js::Value)> forEach{};
+  std::function<js::Array<js::Value>(std::function<js::Value(js::Value, double, js::Array<js::Value>)>, js::Value)> map{};
+  std::function<js::Array<js::Value>(std::function<js::Value(js::Value, double, js::Array<js::Value>)>, js::Value)> filter{};
+  std::function<js::Value(std::function<js::Value(js::Value, js::Value, double, js::Array<js::Value>)>, js::Value)> reduce{};
+  std::function<js::Value(std::function<js::Value(js::Value, js::Value, double, js::Array<js::Value>)>, js::Value)> reduceRight{};
+  std::function<js::Value(std::function<js::Value(js::Value, double, js::Array<js::Value>)>, js::Value)> find{};
+  std::function<double(std::function<js::Value(js::Value, double, js::Array<js::Value>)>, js::Value)> findIndex{};
+  std::function<js::Obj<::rs::_anon::pageTest_Anon>(js::Value, js::Opt<double>, js::Opt<double>)> fill{};
+  std::function<js::Obj<::rs::_anon::pageTest_Anon>(double, double, js::Opt<double>)> copyWithin{};
+  std::function<js::Iter<std::tuple<double, js::Value>>()> entries{};
+  std::function<js::Iter<double>()> keys{};
+  std::function<js::Iter<js::Value>()> values{};
+  std::function<bool(js::Value, js::Opt<double>)> includes{};
+  std::function<js::Array<js::Value>(std::function<js::Value(js::Value, double, js::Array<js::Value>)>, js::Value)> flatMap{};
+  std::function<js::Array<js::Value>(js::Opt<double>)> flat{};
+  std::function<js::Value(double)> at{};
+  std::function<js::Iter<js::Value>()> ___iterator_51_{};
+  js::Obj<::rs::_anon::pageTest_Anon____unscopables_53_> ___unscopables_53_{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("alternative", alternative); __visit("levels", levels); __visit("naAction", naAction); __visit("length", length); __visit("toString", toString); __visit("toLocaleString", toLocaleString); __visit("pop", pop); __visit("push", push); __visit("concat", concat); __visit("join", join); __visit("reverse", reverse); __visit("shift", shift); __visit("slice", slice); __visit("sort", sort); __visit("splice", splice); __visit("unshift", unshift); __visit("indexOf", indexOf); __visit("lastIndexOf", lastIndexOf); __visit("every", every); __visit("some", some); __visit("forEach", forEach); __visit("map", map); __visit("filter", filter); __visit("reduce", reduce); __visit("reduceRight", reduceRight); __visit("find", find); __visit("findIndex", findIndex); __visit("fill", fill); __visit("copyWithin", copyWithin); __visit("entries", entries); __visit("keys", keys); __visit("values", values); __visit("includes", includes); __visit("flatMap", flatMap); __visit("flat", flat); __visit("at", at); __visit("__@iterator@51", ___iterator_51_); __visit("__@unscopables@53", ___unscopables_53_); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("alternative", alternative); __visit("levels", levels); __visit("naAction", naAction); __visit("length", length); __visit("toString", toString); __visit("toLocaleString", toLocaleString); __visit("pop", pop); __visit("push", push); __visit("concat", concat); __visit("join", join); __visit("reverse", reverse); __visit("shift", shift); __visit("slice", slice); __visit("sort", sort); __visit("splice", splice); __visit("unshift", unshift); __visit("indexOf", indexOf); __visit("lastIndexOf", lastIndexOf); __visit("every", every); __visit("some", some); __visit("forEach", forEach); __visit("map", map); __visit("filter", filter); __visit("reduce", reduce); __visit("reduceRight", reduceRight); __visit("find", find); __visit("findIndex", findIndex); __visit("fill", fill); __visit("copyWithin", copyWithin); __visit("entries", entries); __visit("keys", keys); __visit("values", values); __visit("includes", includes); __visit("flatMap", flatMap); __visit("flat", flat); __visit("at", at); __visit("__@iterator@51", ___iterator_51_); __visit("__@unscopables@53", ___unscopables_53_); }
+};
+
+// pageTest_Anon____unscopables_53_
+struct pageTest_Anon____unscopables_53_ {
+  static constexpr bool js_struct = true;
+  js::Opt<bool> length{};
+  js::Opt<bool> toString{};
+  js::Opt<bool> toLocaleString{};
+  js::Opt<bool> pop{};
+  js::Opt<bool> push{};
+  js::Opt<bool> concat{};
+  js::Opt<bool> join{};
+  js::Opt<bool> reverse{};
+  js::Opt<bool> shift{};
+  js::Opt<bool> slice{};
+  js::Opt<bool> sort{};
+  js::Opt<bool> splice{};
+  js::Opt<bool> unshift{};
+  js::Opt<bool> indexOf{};
+  js::Opt<bool> lastIndexOf{};
+  js::Opt<bool> every{};
+  js::Opt<bool> some{};
+  js::Opt<bool> forEach{};
+  js::Opt<bool> map{};
+  js::Opt<bool> filter{};
+  js::Opt<bool> reduce{};
+  js::Opt<bool> reduceRight{};
+  js::Opt<bool> find{};
+  js::Opt<bool> findIndex{};
+  js::Opt<bool> fill{};
+  js::Opt<bool> copyWithin{};
+  js::Opt<bool> entries{};
+  js::Opt<bool> keys{};
+  js::Opt<bool> values{};
+  js::Opt<bool> includes{};
+  js::Opt<bool> flatMap{};
+  js::Opt<bool> flat{};
+  js::Opt<bool> at{};
+  js::Opt<bool> ___iterator_51_{};
+  js::Opt<bool> ___unscopables_53_{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("length", length); __visit("toString", toString); __visit("toLocaleString", toLocaleString); __visit("pop", pop); __visit("push", push); __visit("concat", concat); __visit("join", join); __visit("reverse", reverse); __visit("shift", shift); __visit("slice", slice); __visit("sort", sort); __visit("splice", splice); __visit("unshift", unshift); __visit("indexOf", indexOf); __visit("lastIndexOf", lastIndexOf); __visit("every", every); __visit("some", some); __visit("forEach", forEach); __visit("map", map); __visit("filter", filter); __visit("reduce", reduce); __visit("reduceRight", reduceRight); __visit("find", find); __visit("findIndex", findIndex); __visit("fill", fill); __visit("copyWithin", copyWithin); __visit("entries", entries); __visit("keys", keys); __visit("values", values); __visit("includes", includes); __visit("flatMap", flatMap); __visit("flat", flat); __visit("at", at); __visit("__@iterator@51", ___iterator_51_); __visit("__@unscopables@53", ___unscopables_53_); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("length", length); __visit("toString", toString); __visit("toLocaleString", toLocaleString); __visit("pop", pop); __visit("push", push); __visit("concat", concat); __visit("join", join); __visit("reverse", reverse); __visit("shift", shift); __visit("slice", slice); __visit("sort", sort); __visit("splice", splice); __visit("unshift", unshift); __visit("indexOf", indexOf); __visit("lastIndexOf", lastIndexOf); __visit("every", every); __visit("some", some); __visit("forEach", forEach); __visit("map", map); __visit("filter", filter); __visit("reduce", reduce); __visit("reduceRight", reduceRight); __visit("find", find); __visit("findIndex", findIndex); __visit("fill", fill); __visit("copyWithin", copyWithin); __visit("entries", entries); __visit("keys", keys); __visit("values", values); __visit("includes", includes); __visit("flatMap", flatMap); __visit("flat", flat); __visit("at", at); __visit("__@iterator@51", ___iterator_51_); __visit("__@unscopables@53", ___unscopables_53_); }
+};
+
+// pageTest_Anon
+struct pageTest_Anon2 {
+  static constexpr bool js_struct = true;
+  js::Opt<js::String> alternative{};
+  js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> levels{};
+  js::Opt<js::String> naAction{};
+  js::Value buffer{};
+  double byteLength = js::NaN;
+  double byteOffset = js::NaN;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("alternative", alternative); __visit("levels", levels); __visit("naAction", naAction); __visit("buffer", buffer); __visit("byteLength", byteLength); __visit("byteOffset", byteOffset); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("alternative", alternative); __visit("levels", levels); __visit("naAction", naAction); __visit("buffer", buffer); __visit("byteLength", byteLength); __visit("byteOffset", byteOffset); }
 };
 
 // pageTest_counted
@@ -37686,6 +37837,23 @@ struct timeROCCompare_Anon2 {
   void js_fields(__V&& __visit) const { __visit("times", times); __visit("auc1", auc1); __visit("auc2", auc2); __visit("warnings", warnings); }
 };
 
+// exceedanceTerm_draw
+struct exceedanceTerm_draw {
+  static constexpr bool js_struct = true;
+  double width = js::NaN;
+  double value = js::NaN;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("width", width); __visit("value", value); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("width", width); __visit("value", value); }
+};
+
 // adaptiveGL_panelsItem
 struct adaptiveGL_panelsItem {
   static constexpr bool js_struct = true;
@@ -41582,7 +41750,7 @@ struct userWeightedFit_Obj {
 // tauEstimate_Anon
 struct tauEstimate_Anon {
   static constexpr bool js_struct = true;
-  js::Opt<bool> ___LAST_ITERATE_122835_{};
+  js::Opt<bool> ___LAST_ITERATE_123156_{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -41590,9 +41758,9 @@ struct tauEstimate_Anon {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("@@symbol:local:lastIterate", ___LAST_ITERATE_122835_); }
+  void js_fields(__V&& __visit) { __visit("@@symbol:local:lastIterate", ___LAST_ITERATE_123156_); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("@@symbol:local:lastIterate", ___LAST_ITERATE_122835_); }
+  void js_fields(__V&& __visit) const { __visit("@@symbol:local:lastIterate", ___LAST_ITERATE_123156_); }
 };
 
 // roundingOnly_columnsItem
@@ -45914,8 +46082,8 @@ struct refitAt_ctl {
   js::Opt<js::Array<double>> rhoInit{};
   js::Opt<js::Array<double>> gamma2Init{};
   js::Opt<js::Array<double>> phiInit{};
-  js::Opt<bool> ___SEARCH_ALL_131393_{};
-  js::Opt<js::Array<js::Array<double>>> ___FOLLOW_131394_{};
+  js::Opt<bool> ___SEARCH_ALL_131714_{};
+  js::Opt<js::Array<js::Array<double>>> ___FOLLOW_131715_{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -45923,9 +46091,9 @@ struct refitAt_ctl {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("maxiter", maxiter); __visit("sigma2Init", sigma2Init); __visit("tau2Init", tau2Init); __visit("rhoInit", rhoInit); __visit("gamma2Init", gamma2Init); __visit("phiInit", phiInit); __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131393_); __visit("@@symbol:local:follow", ___FOLLOW_131394_); }
+  void js_fields(__V&& __visit) { __visit("maxiter", maxiter); __visit("sigma2Init", sigma2Init); __visit("tau2Init", tau2Init); __visit("rhoInit", rhoInit); __visit("gamma2Init", gamma2Init); __visit("phiInit", phiInit); __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131714_); __visit("@@symbol:local:follow", ___FOLLOW_131715_); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("maxiter", maxiter); __visit("sigma2Init", sigma2Init); __visit("tau2Init", tau2Init); __visit("rhoInit", rhoInit); __visit("gamma2Init", gamma2Init); __visit("phiInit", phiInit); __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131393_); __visit("@@symbol:local:follow", ___FOLLOW_131394_); }
+  void js_fields(__V&& __visit) const { __visit("maxiter", maxiter); __visit("sigma2Init", sigma2Init); __visit("tau2Init", tau2Init); __visit("rhoInit", rhoInit); __visit("gamma2Init", gamma2Init); __visit("phiInit", phiInit); __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131714_); __visit("@@symbol:local:follow", ___FOLLOW_131715_); }
 };
 
 // curveOf_Result
@@ -50565,6 +50733,25 @@ struct parameterSet_varCorrItem {
   void js_fields(__V&& __visit) const { __visit("sd", sd); __visit("corr", corr); }
 };
 
+// profileLimit_ends
+struct profileLimit_ends {
+  static constexpr bool js_struct = true;
+  double lower = js::NaN;
+  double upper = js::NaN;
+  double fLower = js::NaN;
+  double fUpper = js::NaN;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("lower", lower); __visit("upper", upper); __visit("fLower", fLower); __visit("fUpper", fUpper); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("lower", lower); __visit("upper", upper); __visit("fLower", fLower); __visit("fUpper", fUpper); }
+};
+
 // bootStatistic_fit
 struct bootStatistic_fit {
   static constexpr bool js_struct = true;
@@ -53154,6 +53341,7 @@ struct fitCore_Result2 {
   static constexpr bool js_struct = true;
   js::Array<double> b{};
   double ll = js::NaN;
+  double iterated = js::NaN;
   double iter = js::NaN;
   js::Array<js::Array<double>> V{};
   js::Array<js::Array<double>> VScaled{};
@@ -53168,9 +53356,9 @@ struct fitCore_Result2 {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("b", b); __visit("ll", ll); __visit("iter", iter); __visit("V", V); __visit("VScaled", VScaled); __visit("xExponent", xExponent); __visit("score", score); __visit("z", z); __visit("warn", warn); }
+  void js_fields(__V&& __visit) { __visit("b", b); __visit("ll", ll); __visit("iterated", iterated); __visit("iter", iter); __visit("V", V); __visit("VScaled", VScaled); __visit("xExponent", xExponent); __visit("score", score); __visit("z", z); __visit("warn", warn); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("b", b); __visit("ll", ll); __visit("iter", iter); __visit("V", V); __visit("VScaled", VScaled); __visit("xExponent", xExponent); __visit("score", score); __visit("z", z); __visit("warn", warn); }
+  void js_fields(__V&& __visit) const { __visit("b", b); __visit("ll", ll); __visit("iterated", iterated); __visit("iter", iter); __visit("V", V); __visit("VScaled", VScaled); __visit("xExponent", xExponent); __visit("score", score); __visit("z", z); __visit("warn", warn); }
 };
 
 // fitCore_evaluateRet
@@ -53572,6 +53760,7 @@ struct survregArraysAsIs_Anon {
   double ll = js::NaN;
   double iter = js::NaN;
   bool warn = false;
+  double iterated = js::NaN;
   js::Array<js::Array<double>> V{};
   js::Array<js::Array<double>> VScaled{};
   js::Array<double> xExponent{};
@@ -53584,9 +53773,9 @@ struct survregArraysAsIs_Anon {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("b", b); __visit("ll", ll); __visit("iter", iter); __visit("warn", warn); __visit("V", V); __visit("VScaled", VScaled); __visit("xExponent", xExponent); __visit("score", score); __visit("z", z); }
+  void js_fields(__V&& __visit) { __visit("b", b); __visit("ll", ll); __visit("iter", iter); __visit("warn", warn); __visit("iterated", iterated); __visit("V", V); __visit("VScaled", VScaled); __visit("xExponent", xExponent); __visit("score", score); __visit("z", z); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("b", b); __visit("ll", ll); __visit("iter", iter); __visit("warn", warn); __visit("V", V); __visit("VScaled", VScaled); __visit("xExponent", xExponent); __visit("score", score); __visit("z", z); }
+  void js_fields(__V&& __visit) const { __visit("b", b); __visit("ll", ll); __visit("iter", iter); __visit("warn", warn); __visit("iterated", iterated); __visit("V", V); __visit("VScaled", VScaled); __visit("xExponent", xExponent); __visit("score", score); __visit("z", z); }
 };
 
 // survregArraysAsIs_Anon
@@ -53599,6 +53788,7 @@ struct survregArraysAsIs_Anon2 {
   js::Array<double> score{};
   js::Array<double> z{};
   double ll = js::NaN;
+  double iterated = js::NaN;
   double iter = js::NaN;
   bool warn = false;
   std::vector<js::String> js_extra_keys;
@@ -53608,9 +53798,9 @@ struct survregArraysAsIs_Anon2 {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("b", b); __visit("V", V); __visit("VScaled", VScaled); __visit("xExponent", xExponent); __visit("score", score); __visit("z", z); __visit("ll", ll); __visit("iter", iter); __visit("warn", warn); }
+  void js_fields(__V&& __visit) { __visit("b", b); __visit("V", V); __visit("VScaled", VScaled); __visit("xExponent", xExponent); __visit("score", score); __visit("z", z); __visit("ll", ll); __visit("iterated", iterated); __visit("iter", iter); __visit("warn", warn); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("b", b); __visit("V", V); __visit("VScaled", VScaled); __visit("xExponent", xExponent); __visit("score", score); __visit("z", z); __visit("ll", ll); __visit("iter", iter); __visit("warn", warn); }
+  void js_fields(__V&& __visit) const { __visit("b", b); __visit("V", V); __visit("VScaled", VScaled); __visit("xExponent", xExponent); __visit("score", score); __visit("z", z); __visit("ll", ll); __visit("iterated", iterated); __visit("iter", iter); __visit("warn", warn); }
 };
 
 // survregArraysAsIs_Anon
@@ -54608,6 +54798,24 @@ struct inverseFromEigen_Result {
   void js_fields(__V&& __visit) { __visit("inverse", inverse); __visit("inverseSqrt", inverseSqrt); __visit("rank", rank); __visit("values", values); __visit("vectors", vectors); }
   template <class __V>
   void js_fields(__V&& __visit) const { __visit("inverse", inverse); __visit("inverseSqrt", inverseSqrt); __visit("rank", rank); __visit("values", values); __visit("vectors", vectors); }
+};
+
+// withinInverse_Result
+struct withinInverse_Result {
+  static constexpr bool js_struct = true;
+  js::Array<js::Array<double>> inverse{};
+  js::Array<js::Array<double>> inverseSqrt{};
+  double rank = js::NaN;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("inverse", inverse); __visit("inverseSqrt", inverseSqrt); __visit("rank", rank); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("inverse", inverse); __visit("inverseSqrt", inverseSqrt); __visit("rank", rank); }
 };
 
 // fitCore_keepItem
@@ -58871,6 +59079,22 @@ struct arimaFields_Result {
   void js_fields(__V&& __visit) { __visit("x", x); __visit("method", method); __visit("sigma2", sigma2); __visit("nobs", nobs); __visit("coefNames", coefNames); __visit("residuals", residuals); __visit("coef", coef); __visit("warnings", warnings); __visit("aic", aic); __visit("model", model); __visit("code", code); __visit("mask", mask); __visit("loglik", loglik); __visit("varCoef", varCoef); __visit("xreg", xreg); __visit("includeMean", includeMean); __visit("nCond", nCond); __visit("arma", arma); }
   template <class __V>
   void js_fields(__V&& __visit) const { __visit("x", x); __visit("method", method); __visit("sigma2", sigma2); __visit("nobs", nobs); __visit("coefNames", coefNames); __visit("residuals", residuals); __visit("coef", coef); __visit("warnings", warnings); __visit("aic", aic); __visit("model", model); __visit("code", code); __visit("mask", mask); __visit("loglik", loglik); __visit("varCoef", varCoef); __visit("xreg", xreg); __visit("includeMean", includeMean); __visit("nCond", nCond); __visit("arma", arma); }
+};
+
+// arimaHighest_start
+struct arimaHighest_start {
+  static constexpr bool js_struct = true;
+  bool moved = false;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("moved", moved); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("moved", moved); }
 };
 
 // arimaFit_withoutLevelsRet
@@ -84668,8 +84892,8 @@ struct Found {
 // meta/rmaMv.ts RefitControl
 struct RefitControl {
   static constexpr bool js_struct = true;
-  js::Opt<bool> ___SEARCH_ALL_131393_{};
-  js::Opt<js::Array<js::Array<double>>> ___FOLLOW_131394_{};
+  js::Opt<bool> ___SEARCH_ALL_131714_{};
+  js::Opt<js::Array<js::Array<double>>> ___FOLLOW_131715_{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -84677,9 +84901,9 @@ struct RefitControl {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131393_); __visit("@@symbol:local:follow", ___FOLLOW_131394_); }
+  void js_fields(__V&& __visit) { __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131714_); __visit("@@symbol:local:follow", ___FOLLOW_131715_); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131393_); __visit("@@symbol:local:follow", ___FOLLOW_131394_); }
+  void js_fields(__V&& __visit) const { __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131714_); __visit("@@symbol:local:follow", ___FOLLOW_131715_); }
 };
 
 }  // namespace rs::meta::rmaMv
@@ -87994,6 +88218,27 @@ struct ParameterSet {
   void js_fields(__V&& __visit) const { __visit("parameters", parameters); }
 };
 
+// models/mixedConfint.ts ProfileFailure
+struct ProfileFailure : js::EnableRcFromThis<ProfileFailure> {
+  static constexpr bool js_struct = true;
+  static constexpr const char* js_error_bases[] = {"ProfileFailure", "Error"};
+  js::String name{};
+  js::String message{};
+  js::Opt<js::String> stack{};
+  js::Value cause{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("name", name); __visit("message", message); __visit("stack", stack); __visit("cause", cause); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("name", name); __visit("message", message); __visit("stack", stack); __visit("cause", cause); }
+  ProfileFailure();
+};
+
 }  // namespace rs::models::mixedConfint
 
 namespace rs::models::mle {
@@ -91138,7 +91383,7 @@ struct LdaOptions : ::rs::models::naAction::NaActionOptions {
 struct LdaPredictionOptions {
   static constexpr bool js_struct = true;
   js::Opt<js::String> method{};
-  js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>> newdata{};
+  js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>> newdata{};
   js::Opt<js::Array<double>> prior{};
   js::Opt<double> dimen{};
   std::vector<js::String> js_extra_keys;

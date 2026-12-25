@@ -407,145 +407,172 @@ js::Obj<::rs::_anon::arima0Filter_Result> arima0Filter(const js::Array<double>& 
   double q = js::length(theta);  // statsTs.ts:501
   double r = js::Math::max(p, (q + 1.0));  // statsTs.ts:501
   double n = js::length(w);  // statsTs.ts:501
-  js::Array<js::Array<double>> P0 = ::rs::timeseries::arima::stationaryCovariance(phi, theta, r);  // statsTs.ts:502
-  js::Array<js::Array<double>> P = js::cast<js::Array<js::Array<double>>>(P0.map([&](js::Array<double> row) -> js::Array<double> { return row.slice(); }));  // statsTs.ts:503
-  js::Array<double> a = js::Array<double>::of_length(r).fill(0.0);  // statsTs.ts:503
-  js::Array<double> Rv = js::array_lit<double>{1.0, js::spread(js::Array_from_length<double>((r - 1.0), [&](js::Value _u, double i) -> double { return js::nullish<double>(js::get_opt(theta, js::ii(i)), [&]() { return 0.0; }); }))}.a;  // statsTs.ts:504
-  auto T = [&](js::Array<double> x) -> js::Array<double> { return js::Array_from_length<double>(r, [&](js::Value _u, double i) -> double { return (((js::nullish<double>(js::get_opt(phi, js::ii(i)), [&]() { return 0.0; })) * js::get(x, js::ii(0.0))) + ((((i + 1.0) < r) ? js::get(x, js::ii((i + 1.0))) : 0.0))); }); };  // statsTs.ts:505
-  js::Array<double> resid = js::Array<double>{};  // statsTs.ts:506
-  double ssq = 0.0;  // statsTs.ts:506
-  double sumlog = 0.0;  // statsTs.ts:506
-  bool fast = false;  // statsTs.ts:506
-  bool useFast = ((delta > 0.0) && w.every([&](double v) -> bool { return !js::Number::isNaN(v); }));  // statsTs.ts:508
+  js::Float64Array P = js::Float64Array(js::Array_from<double>(js::cast<js::Array<double>>(::rs::timeseries::arima::stationaryCovariance(phi, theta, r).flat())));  // statsTs.ts:503
+  js::Float64Array TP = js::Float64Array((r * r));  // statsTs.ts:503
+  js::Float64Array a = js::Float64Array(r);  // statsTs.ts:504
+  js::Float64Array PZ = js::Float64Array(r);  // statsTs.ts:504
+  js::Float64Array f = js::Float64Array(js::Array_from_length<double>(r, [&](js::Value _u, double i) -> double { return js::nullish<double>(js::get_opt(phi, i), [&]() { return 0.0; }); }));  // statsTs.ts:505
+  js::Float64Array Rv = js::Float64Array(js::Array_from_length<double>(r, [&](js::Value _u, double i) -> double { return (((i == 0.0) ? 1.0 : js::nullish<double>(js::get_opt(theta, (i - 1.0)), [&]() { return 0.0; }))); }));  // statsTs.ts:506
+  js::Array<double> resid = js::Array<double>{};  // statsTs.ts:507
+  double ssq = 0.0;  // statsTs.ts:507
+  double sumlog = 0.0;  // statsTs.ts:507
+  double used = 0.0;  // statsTs.ts:507
+  bool fast = false;  // statsTs.ts:507
+  bool useFast = ((delta > 0.0) && w.every([&](double v) -> bool { return !js::Number::isNaN(v); }));  // statsTs.ts:509
   for (double t = 0.0; (t < n); t++) {
     if (!fast) {
       if ((t > 0.0)) {
-        (a = js::fn_of(T, "T")(a));  // statsTs.ts:512
-        js::Array<js::Array<double>> TP = js::cast<js::Array<js::Array<double>>>(P.map([&](js::Array<double> _u, double c) -> js::Array<double> { return js::fn_of(T, "T")(js::cast<js::Array<double>>(P.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(c)); }))); }));  // statsTs.ts:513
-        (P = js::cast<js::Array<js::Array<double>>>(js::Array_from_length<js::Array<double>>(r, [&](js::Value _u, double i) -> js::Array<double> { return js::fn_of(T, "T")(js::cast<js::Array<double>>(TP.map([&](js::Array<double> c) -> double { return js::get(c, js::ii(i)); }))); }).map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double k) -> double { return (v + (js::get(Rv, js::ii(i)) * js::get(Rv, js::ii(k)))); })); })));  // statsTs.ts:514
-      }  // statsTs.ts:511
-      if (((useFast && (t > 0.0)) && ((js::get(js::get_row(P, js::ii(0.0)), js::ii(0.0)) - 1.0) < delta))) {
-        (fast = true);  // statsTs.ts:516
-      }  // statsTs.ts:516
-    }  // statsTs.ts:510
-    if (fast) {
-      double v = js::get(w, js::ii(t));  // statsTs.ts:519
-      for (double i = 0.0; (i < p); i++) {
-        (v -= (js::get(phi, js::ii(i)) * (((((t - i) - 1.0) >= 0.0) ? js::get(w, js::ii(((t - i) - 1.0))) : 0.0))));  // statsTs.ts:519
+        double a0 = js::get(a, js::ii(0.0));  // statsTs.ts:513
+        for (double i = 0.0; (i < r); i++) {
+          (js::ref(a, js::ii(i)) = ((js::get(f, js::ii(i)) * a0) + ((((i + 1.0) < r) ? js::get(a, js::ii((i + 1.0))) : 0.0))));  // statsTs.ts:514
+        }  // statsTs.ts:514
+        for (double i = 0.0; (i < r); i++) {
+          for (double c = 0.0; (c < r); c++) {
+            (js::ref(TP, js::ii(((i * r) + c))) = ((js::get(f, js::ii(i)) * js::get(P, js::ii(c))) + ((((i + 1.0) < r) ? js::get(P, js::ii(((((i + 1.0)) * r) + c))) : 0.0))));  // statsTs.ts:516
+          }  // statsTs.ts:516
+        }  // statsTs.ts:516
+        for (double i = 0.0; (i < r); i++) {
+          for (double k = 0.0; (k < r); k++) {
+            (js::ref(P, js::ii(((i * r) + k))) = (((js::get(f, js::ii(k)) * js::get(TP, js::ii((i * r)))) + ((((k + 1.0) < r) ? js::get(TP, js::ii((((i * r) + k) + 1.0))) : 0.0))) + (js::get(Rv, js::ii(i)) * js::get(Rv, js::ii(k)))));  // statsTs.ts:517
+          }  // statsTs.ts:517
+        }  // statsTs.ts:517
+      }  // statsTs.ts:512
+      if (((useFast && (t > 0.0)) && ((js::get(P, js::ii(0.0)) - 1.0) < delta))) {
+        (fast = true);  // statsTs.ts:519
       }  // statsTs.ts:519
+    }  // statsTs.ts:511
+    if (fast) {
+      double v = js::get(w, js::ii(t));  // statsTs.ts:522
+      for (double i = 0.0; (i < p); i++) {
+        (v -= (js::get(phi, js::ii(i)) * (((((t - i) - 1.0) >= 0.0) ? js::get(w, js::ii(((t - i) - 1.0))) : 0.0))));  // statsTs.ts:522
+      }  // statsTs.ts:522
       for (double k = 0.0; (k < q); k++) {
-        (v -= (js::get(theta, js::ii(k)) * (((((t - k) - 1.0) >= 0.0) ? js::get(resid, js::ii(((t - k) - 1.0))) : 0.0))));  // statsTs.ts:520
-      }  // statsTs.ts:520
-      resid.push(v);  // statsTs.ts:521
-      (ssq += (v * v));  // statsTs.ts:521
+        (v -= (js::get(theta, js::ii(k)) * (((((t - k) - 1.0) >= 0.0) ? js::get(resid, js::ii(((t - k) - 1.0))) : 0.0))));  // statsTs.ts:523
+      }  // statsTs.ts:523
+      resid.push(v);  // statsTs.ts:524
+      (ssq += (v * v));  // statsTs.ts:524
+      if (!js::Number::isNaN(v)) {
+        used++;  // statsTs.ts:524
+      }  // statsTs.ts:524
       continue;
-    }  // statsTs.ts:518
-    double F = js::get(js::get_row(P, js::ii(0.0)), js::ii(0.0));  // statsTs.ts:523
+    }  // statsTs.ts:521
+    double F = js::get(P, js::ii(0.0));  // statsTs.ts:526
     if (js::Number::isNaN(js::get(w, js::ii(t)))) {
-      resid.push(js::NaN);  // statsTs.ts:524
+      resid.push(js::NaN);  // statsTs.ts:527
       continue;
-    }  // statsTs.ts:524
-    double v = (js::get(w, js::ii(t)) - js::get(a, js::ii(0.0)));  // statsTs.ts:525
-    double e = (v / js::Math::sqrt(F));  // statsTs.ts:525
-    resid.push(e);  // statsTs.ts:525
-    (ssq += (e * e));  // statsTs.ts:525
-    (sumlog += js::Math::log(F));  // statsTs.ts:525
-    js::Array<double> PZ = js::cast<js::Array<double>>(P.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(0.0)); }));  // statsTs.ts:526
-    (a = js::cast<js::Array<double>>(a.map([&](double ak, double k) -> double { return (ak + (((js::get(PZ, js::ii(k)) * v)) / F)); })));  // statsTs.ts:526
-    (P = js::cast<js::Array<js::Array<double>>>(P.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double pv, double k) -> double { return (pv - (((js::get(PZ, js::ii(i)) * js::get(PZ, js::ii(k)))) / F)); })); })));  // statsTs.ts:526
-  }  // statsTs.ts:509
-  return [&]() { auto __o33 = js::make<::rs::_anon::arima0Filter_Result>(); __o33->ssq = ssq; __o33->sumlog = sumlog; __o33->n = js::length(resid.filter([&](double v) -> bool { return !js::Number::isNaN(v); })); __o33->resid = resid; return __o33; }();  // statsTs.ts:528
+    }  // statsTs.ts:527
+    double v = (js::get(w, js::ii(t)) - js::get(a, js::ii(0.0)));  // statsTs.ts:528
+    double e = (v / js::Math::sqrt(F));  // statsTs.ts:528
+    resid.push(e);  // statsTs.ts:528
+    (ssq += (e * e));  // statsTs.ts:528
+    (sumlog += js::Math::log(F));  // statsTs.ts:528
+    if (!js::Number::isNaN(e)) {
+      used++;  // statsTs.ts:528
+    }  // statsTs.ts:528
+    for (double i = 0.0; (i < r); i++) {
+      (js::ref(PZ, js::ii(i)) = js::get(P, js::ii((i * r))));  // statsTs.ts:529
+    }  // statsTs.ts:529
+    for (double k = 0.0; (k < r); k++) {
+      (js::ref(a, js::ii(k)) = (js::get(a, js::ii(k)) + (((js::get(PZ, js::ii(k)) * v)) / F)));  // statsTs.ts:530
+    }  // statsTs.ts:530
+    for (double i = 0.0; (i < r); i++) {
+      for (double k = 0.0; (k < r); k++) {
+        (js::ref(P, js::ii(((i * r) + k))) = (js::get(P, js::ii(((i * r) + k))) - (((js::get(PZ, js::ii(i)) * js::get(PZ, js::ii(k)))) / F)));  // statsTs.ts:531
+      }  // statsTs.ts:531
+    }  // statsTs.ts:531
+  }  // statsTs.ts:510
+  return [&]() { auto __o33 = js::make<::rs::_anon::arima0Filter_Result>(); __o33->ssq = ssq; __o33->sumlog = sumlog; __o33->n = used; __o33->resid = resid; return __o33; }();  // statsTs.ts:533
 }
 
-// statsTs.ts:555
+// statsTs.ts:560
 js::Obj<::rs::timeseries::arima::ArimaResult> arima0(js::Array<double> x, const js::Opt<js::Obj<::rs::timeseries::statsTs::Arima0Options>>& options__arg) {
   js::Obj<::rs::timeseries::statsTs::Arima0Options> options = js::defaulted<js::Obj<::rs::timeseries::statsTs::Arima0Options>>(options__arg, [&]() { return [&]() { auto __o35 = js::make<::rs::timeseries::statsTs::Arima0Options>();  return __o35; }(); });
-  if (!js::options_known(options, ::rs::timeseries::statsTs::ARIMA0_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::statsTs::ARIMA0_KEYS), js::arg_copy(js::String("arima0"))); }  // statsTs.ts:557
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // statsTs.ts:558
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::statsTs::Arima0Options>>(options, js::arg_copy(js::Array<js::String>{js::String("order"), js::String("seasonal")})));  // statsTs.ts:559
-  std::array<double, 3> order = js::nullish<std::array<double, 3>>(js::deref(options, "order")->order, [&]() { return std::array<double, 3>{0.0, 0.0, 0.0}; });  // statsTs.ts:560
-  std::array<double, 3> seasonal = js::nullish<std::array<double, 3>>(js::deref(options, "seasonal")->seasonal, [&]() { return std::array<double, 3>{0.0, 0.0, 0.0}; });  // statsTs.ts:560
-  double frequency = js::nullish<double>(js::deref(options, "frequency")->frequency, [&]() { return 1.0; });  // statsTs.ts:560
+  if (!js::options_known(options, ::rs::timeseries::statsTs::ARIMA0_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::statsTs::ARIMA0_KEYS), js::arg_copy(js::String("arima0"))); }  // statsTs.ts:562
+  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // statsTs.ts:563
+  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::statsTs::Arima0Options>>(options, js::arg_copy(js::Array<js::String>{js::String("order"), js::String("seasonal")})));  // statsTs.ts:564
+  std::array<double, 3> order = js::nullish<std::array<double, 3>>(js::deref(options, "order")->order, [&]() { return std::array<double, 3>{0.0, 0.0, 0.0}; });  // statsTs.ts:565
+  std::array<double, 3> seasonal = js::nullish<std::array<double, 3>>(js::deref(options, "seasonal")->seasonal, [&]() { return std::array<double, 3>{0.0, 0.0, 0.0}; });  // statsTs.ts:565
+  double frequency = js::nullish<double>(js::deref(options, "frequency")->frequency, [&]() { return 1.0; });  // statsTs.ts:565
   if (!((frequency > 0.0))) {
-    throw js::RangeError(js::String("'frequency' must be positive"));  // statsTs.ts:562
-  }  // statsTs.ts:562
-  bool isSeasonal = js::cast<js::Array<double>>(seasonal).some([&](double v) -> bool { return (v > 0.0); });  // statsTs.ts:564
+    throw js::RangeError(js::String("'frequency' must be positive"));  // statsTs.ts:567
+  }  // statsTs.ts:567
+  bool isSeasonal = js::cast<js::Array<double>>(seasonal).some([&](double v) -> bool { return (v > 0.0); });  // statsTs.ts:569
   if ((isSeasonal && !((frequency >= 1.0)))) {
-    throw js::RangeError(js::String("the seasonal period must be at least 1"));  // statsTs.ts:565
-  }  // statsTs.ts:565
-  double s = (isSeasonal ? js::Math::trunc(frequency) : frequency);  // statsTs.ts:566
-  double delta0 = js::nullish<double>(js::deref(options, "delta")->delta, [&]() { return 0.01; });  // statsTs.ts:567
-  js::Array<double> w = ::rs::timeseries::input::tsInput(x, js::arg_copy(js::String("arima0")), js::cast<js::Opt<js::Obj<::rs::_anon::tsInput_options>>>([&]() { auto __o36 = js::make<::rs::_anon::tsInput_options>(); __o36->missing = js::cast<js::Opt<js::String>>(js::String("allow")); return __o36; }()));  // statsTs.ts:568
-  js::Array<double> levels = w;  // statsTs.ts:569
-  js::Array<js::String> naWarning = (((delta0 >= 0.0) && w.some([&](double v) -> bool { return js::Number::isNaN(v); })) ? js::Array<js::String>{js::String("NAs present: setting 'delta' to -1")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}));  // statsTs.ts:571
-  double delta = ((js::length(naWarning) > 0.0) ? (-1.0) : delta0);  // statsTs.ts:572
+    throw js::RangeError(js::String("the seasonal period must be at least 1"));  // statsTs.ts:570
+  }  // statsTs.ts:570
+  double s = (isSeasonal ? js::Math::trunc(frequency) : frequency);  // statsTs.ts:571
+  double delta0 = js::nullish<double>(js::deref(options, "delta")->delta, [&]() { return 0.01; });  // statsTs.ts:572
+  js::Array<double> w = ::rs::timeseries::input::tsInput(x, js::arg_copy(js::String("arima0")), js::cast<js::Opt<js::Obj<::rs::_anon::tsInput_options>>>([&]() { auto __o36 = js::make<::rs::_anon::tsInput_options>(); __o36->missing = js::cast<js::Opt<js::String>>(js::String("allow")); return __o36; }()));  // statsTs.ts:573
+  js::Array<double> levels = w;  // statsTs.ts:574
+  js::Array<js::String> naWarning = (((delta0 >= 0.0) && w.some([&](double v) -> bool { return js::Number::isNaN(v); })) ? js::Array<js::String>{js::String("NAs present: setting 'delta' to -1")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}));  // statsTs.ts:576
+  double delta = ((js::length(naWarning) > 0.0) ? (-1.0) : delta0);  // statsTs.ts:577
   for (double k = 0.0; (k < order[1]); k++) {
-    (w = js::cast<js::Array<double>>(w.slice(1.0).map([&](double v, double i) -> double { return (v - js::get(w, js::ii(i))); })));  // statsTs.ts:573
-  }  // statsTs.ts:573
+    (w = js::cast<js::Array<double>>(w.slice(1.0).map([&](double v, double i) -> double { return (v - js::get(w, js::ii(i))); })));  // statsTs.ts:578
+  }  // statsTs.ts:578
   for (double k = 0.0; (k < seasonal[1]); k++) {
-    (w = js::cast<js::Array<double>>(w.slice(s).map([&](double v, double i) -> double { return (v - js::get(w, js::ii(i))); })));  // statsTs.ts:574
-  }  // statsTs.ts:574
-  bool includeMean = ((js::nullish<bool>(js::deref(options, "includeMean")->includeMean, [&]() { return true; })) && ((order[1] + seasonal[1]) == 0.0));  // statsTs.ts:575
-  double c0 = ::rs::timeseries::scale::powerOfTwoScale(w);  // statsTs.ts:581
-  double c = ((js::Math::abs(js::Math::log2(c0)) > 30.0) ? c0 : 1.0);  // statsTs.ts:581
-  js::Array<double> wOriginal = w;  // statsTs.ts:582
+    (w = js::cast<js::Array<double>>(w.slice(s).map([&](double v, double i) -> double { return (v - js::get(w, js::ii(i))); })));  // statsTs.ts:579
+  }  // statsTs.ts:579
+  bool includeMean = ((js::nullish<bool>(js::deref(options, "includeMean")->includeMean, [&]() { return true; })) && ((order[1] + seasonal[1]) == 0.0));  // statsTs.ts:580
+  double c0 = ::rs::timeseries::scale::powerOfTwoScale(w);  // statsTs.ts:586
+  double c = ((js::Math::abs(js::Math::log2(c0)) > 30.0) ? c0 : 1.0);  // statsTs.ts:586
+  js::Array<double> wOriginal = w;  // statsTs.ts:587
   if ((c != 1.0)) {
-    (w = js::cast<js::Array<double>>(w.map([&](double v) -> double { return (v / c); })));  // statsTs.ts:583
-  }  // statsTs.ts:583
-  js::Obj<::rs::timeseries::arima::ArimaResult> fit = ::rs::internal::warnings::unreported<js::Obj<::rs::timeseries::arima::ArimaResult>>([&]() -> js::Obj<::rs::timeseries::arima::ArimaResult> { return ::rs::timeseries::arima::arima(w, js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaOptions>>>([&]() { auto __o37 = js::make<::rs::timeseries::arima::ArimaOptions>(); __o37->order = js::cast<js::Opt<std::array<double, 3>>>(std::array<double, 3>{order[0], 0.0, order[2]}); __o37->seasonal = js::cast<js::Opt<std::variant<js::Obj<::rs::timeseries::arima::ArimaSeasonal>, std::array<double, 3>>>>([&]() { auto __o38 = js::make<::rs::timeseries::arima::ArimaSeasonal>(); __o38->order = js::cast<js::Opt<std::array<double, 3>>>(std::array<double, 3>{seasonal[0], 0.0, seasonal[2]}); __o38->period = js::cast<js::Opt<double>>(s); return __o38; }()); __o37->frequency = js::cast<js::Opt<double>>(s); __o37->includeMean = js::cast<js::Opt<bool>>(includeMean); __o37->method = js::cast<js::Opt<js::String>>(js::String("ML")); return __o37; }())); });  // statsTs.ts:585
-  auto __d39 = std::array<double, 4>{order[0], order[2], seasonal[0], seasonal[2]};  // statsTs.ts:586
+    (w = js::cast<js::Array<double>>(w.map([&](double v) -> double { return (v / c); })));  // statsTs.ts:588
+  }  // statsTs.ts:588
+  js::Obj<::rs::timeseries::arima::ArimaResult> fit = ::rs::internal::warnings::unreported<js::Obj<::rs::timeseries::arima::ArimaResult>>([&]() -> js::Obj<::rs::timeseries::arima::ArimaResult> { return ::rs::timeseries::arima::arima(w, js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaOptions>>>([&]() { auto __o37 = js::make<::rs::timeseries::arima::ArimaOptions>(); __o37->order = js::cast<js::Opt<std::array<double, 3>>>(std::array<double, 3>{order[0], 0.0, order[2]}); __o37->seasonal = js::cast<js::Opt<std::variant<js::Obj<::rs::timeseries::arima::ArimaSeasonal>, std::array<double, 3>>>>([&]() { auto __o38 = js::make<::rs::timeseries::arima::ArimaSeasonal>(); __o38->order = js::cast<js::Opt<std::array<double, 3>>>(std::array<double, 3>{seasonal[0], 0.0, seasonal[2]}); __o38->period = js::cast<js::Opt<double>>(s); return __o38; }()); __o37->frequency = js::cast<js::Opt<double>>(s); __o37->includeMean = js::cast<js::Opt<bool>>(includeMean); __o37->method = js::cast<js::Opt<js::String>>(js::String("ML")); return __o37; }())); });  // statsTs.ts:590
+  auto __d39 = std::array<double, 4>{order[0], order[2], seasonal[0], seasonal[2]};  // statsTs.ts:591
   double p = __d39[0];
   double q = __d39[1];
   double P = __d39[2];
   double Q = __d39[3];
-  double narma = (((p + q) + P) + Q);  // statsTs.ts:587
+  double narma = (((p + q) + P) + Q);  // statsTs.ts:592
   auto obj = [=](js::Array<double> c) mutable -> double {
-  js::Array<double> ar = c.slice(0.0, js::cast<js::Opt<double>>(p));  // statsTs.ts:589
-  js::Array<double> ma = c.slice(p, js::cast<js::Opt<double>>((p + q)));  // statsTs.ts:589
-  js::Array<double> sar = c.slice((p + q), js::cast<js::Opt<double>>(((p + q) + P)));  // statsTs.ts:589
-  js::Array<double> sma = c.slice(((p + q) + P), js::cast<js::Opt<double>>(narma));  // statsTs.ts:589
-  auto __d40 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // statsTs.ts:590
+  js::Array<double> ar = c.slice(0.0, js::cast<js::Opt<double>>(p));  // statsTs.ts:594
+  js::Array<double> ma = c.slice(p, js::cast<js::Opt<double>>((p + q)));  // statsTs.ts:594
+  js::Array<double> sar = c.slice((p + q), js::cast<js::Opt<double>>(((p + q) + P)));  // statsTs.ts:594
+  js::Array<double> sma = c.slice(((p + q) + P), js::cast<js::Opt<double>>(narma));  // statsTs.ts:594
+  auto __d40 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // statsTs.ts:595
   js::Array<double> phi = js::deref(__d40, "phi")->phi;
   js::Array<double> theta = js::deref(__d40, "theta")->theta;
   if (js::truthy(js::logical_and<std::variant<bool, double>>(js::length(phi), [&]() { return js::cast<std::variant<bool, double>>((::rs::timeseries::arima::minRootModulus(js::cast<js::Array<double>>(phi.map([&](double v) -> double { return (-v); }))) <= 1.0)); }))) {
-    return js::Infinity;  // statsTs.ts:591
-  }  // statsTs.ts:591
-  double mu = (includeMean ? js::get(c, narma) : 0.0);  // statsTs.ts:592
-  js::Obj<::rs::_anon::arima0Filter_Result> f = ::rs::timeseries::statsTs::arima0Filter(js::arg_copy(js::cast<js::Array<double>>(w.map([&](double v) -> double { return (v - mu); }))), phi, theta, delta);  // statsTs.ts:593
-  return ((0.5 * js::Math::log((js::deref(f, "ssq")->ssq / js::deref(f, "n")->n))) + (((0.5 * js::deref(f, "sumlog")->sumlog)) / js::deref(f, "n")->n));  // statsTs.ts:594
-};  // statsTs.ts:588
-  js::Array<double> coef = js::deref(fit, "coef")->coef.slice();  // statsTs.ts:596
-  double code = 0.0;  // statsTs.ts:596
+    return js::Infinity;  // statsTs.ts:596
+  }  // statsTs.ts:596
+  double mu = (includeMean ? js::get(c, narma) : 0.0);  // statsTs.ts:597
+  js::Obj<::rs::_anon::arima0Filter_Result> f = ::rs::timeseries::statsTs::arima0Filter(js::arg_copy(js::cast<js::Array<double>>(w.map([&](double v) -> double { return (v - mu); }))), phi, theta, delta);  // statsTs.ts:598
+  return ((0.5 * js::Math::log((js::deref(f, "ssq")->ssq / js::deref(f, "n")->n))) + (((0.5 * js::deref(f, "sumlog")->sumlog)) / js::deref(f, "n")->n));  // statsTs.ts:599
+};  // statsTs.ts:593
+  js::Array<double> coef = js::deref(fit, "coef")->coef.slice();  // statsTs.ts:601
+  double code = 0.0;  // statsTs.ts:601
   if (((delta > 0.0) && (js::length(coef) > 0.0))) {
-    double best = js::fn_of(obj, "obj")(coef);  // statsTs.ts:598
+    double best = js::fn_of(obj, "obj")(coef);  // statsTs.ts:603
     for (double round = 0.0; (round < 3.0); round++) {
       js::Obj<::rs::optim::optim::OptimResult> r = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(coef, [=](js::Array<double> c) mutable -> double {
-  double v = js::fn_of(obj, "obj")(c);  // statsTs.ts:600
-  return (js::Number::isFinite(v) ? v : 1e+300);  // statsTs.ts:600
-}, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o41 = js::make<::rs::optim::optim::OptimOptions>(); __o41->method = js::cast<js::Opt<js::String>>(js::String("Nelder-Mead")); __o41->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o42 = js::make<::rs::optim::optim::OptimControl>(); __o42->reltol = js::cast<js::Opt<double>>(1e-14); __o42->maxit = js::cast<js::Opt<double>>(5000.0); return __o42; }()); return __o41; }())); });  // statsTs.ts:600
+  double v = js::fn_of(obj, "obj")(c);  // statsTs.ts:605
+  return (js::Number::isFinite(v) ? v : 1e+300);  // statsTs.ts:605
+}, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o41 = js::make<::rs::optim::optim::OptimOptions>(); __o41->method = js::cast<js::Opt<js::String>>(js::String("Nelder-Mead")); __o41->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o42 = js::make<::rs::optim::optim::OptimControl>(); __o42->reltol = js::cast<js::Opt<double>>(1e-14); __o42->maxit = js::cast<js::Opt<double>>(5000.0); return __o42; }()); return __o41; }())); });  // statsTs.ts:605
       if (!((js::deref(r, "value")->value < (best - 1e-15)))) {
         break;
-      }  // statsTs.ts:601
-      (best = js::deref(r, "value")->value);  // statsTs.ts:601
-      (coef = js::deref(r, "par")->par);  // statsTs.ts:601
-      (code = js::deref(r, "convergence")->convergence);  // statsTs.ts:601
-    }  // statsTs.ts:599
-  }  // statsTs.ts:597
-  js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(naWarning), js::spread((((code == 1.0) ? js::Array<js::String>{js::concat(js::String("possible convergence problem: optim gave code = "), code)} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}))))}.a;  // statsTs.ts:606
-  js::Array<double> ar = coef.slice(0.0, js::cast<js::Opt<double>>(p));  // statsTs.ts:607
-  js::Array<double> ma = coef.slice(p, js::cast<js::Opt<double>>((p + q)));  // statsTs.ts:607
-  js::Array<double> sar = coef.slice((p + q), js::cast<js::Opt<double>>(((p + q) + P)));  // statsTs.ts:607
-  js::Array<double> sma = coef.slice(((p + q) + P), js::cast<js::Opt<double>>(narma));  // statsTs.ts:607
-  auto __d43 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // statsTs.ts:608
+      }  // statsTs.ts:606
+      (best = js::deref(r, "value")->value);  // statsTs.ts:606
+      (coef = js::deref(r, "par")->par);  // statsTs.ts:606
+      (code = js::deref(r, "convergence")->convergence);  // statsTs.ts:606
+    }  // statsTs.ts:604
+  }  // statsTs.ts:602
+  js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(naWarning), js::spread((((code == 1.0) ? js::Array<js::String>{js::concat(js::String("possible convergence problem: optim gave code = "), code)} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}))))}.a;  // statsTs.ts:611
+  js::Array<double> ar = coef.slice(0.0, js::cast<js::Opt<double>>(p));  // statsTs.ts:612
+  js::Array<double> ma = coef.slice(p, js::cast<js::Opt<double>>((p + q)));  // statsTs.ts:612
+  js::Array<double> sar = coef.slice((p + q), js::cast<js::Opt<double>>(((p + q) + P)));  // statsTs.ts:612
+  js::Array<double> sma = coef.slice(((p + q) + P), js::cast<js::Opt<double>>(narma));  // statsTs.ts:612
+  auto __d43 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // statsTs.ts:613
   js::Array<double> phi = js::deref(__d43, "phi")->phi;
   js::Array<double> theta = js::deref(__d43, "theta")->theta;
-  double mu = (includeMean ? js::get(coef, narma) : 0.0);  // statsTs.ts:609
-  js::Obj<::rs::_anon::arima0Filter_Result> f = ::rs::timeseries::statsTs::arima0Filter(js::arg_copy(js::cast<js::Array<double>>(w.map([&](double v) -> double { return (v - mu); }))), phi, theta, delta);  // statsTs.ts:610
-  double sigma2 = (js::deref(f, "ssq")->ssq / js::deref(f, "n")->n);  // statsTs.ts:611
-  double loglik = ((-0.5) * ((((js::deref(f, "n")->n * js::Math::log(((2.0 * js::Math::PI) * sigma2))) + js::deref(f, "sumlog")->sumlog) + js::deref(f, "n")->n)));  // statsTs.ts:611
-  js::Obj<::rs::timeseries::arima::ArimaStateModel> state = (((order[1] + seasonal[1]) == 0.0) ? js::deref(fit, "model")->model : js::deref(::rs::internal::warnings::unreported<js::Obj<::rs::timeseries::arima::ArimaResult>>([&]() -> js::Obj<::rs::timeseries::arima::ArimaResult> { return [&]() -> js::Obj<::rs::timeseries::arima::ArimaResult> { auto __arg46 = ((c == 1.0) ? levels : js::cast<js::Array<double>>(levels.map([&](double v) -> double { return (v / c); }))); auto __arg47 = js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaOptions>>>([&]() { auto __o44 = js::make<::rs::timeseries::arima::ArimaOptions>(); __o44->order = js::cast<js::Opt<std::array<double, 3>>>(order); __o44->seasonal = js::cast<js::Opt<std::variant<js::Obj<::rs::timeseries::arima::ArimaSeasonal>, std::array<double, 3>>>>([&]() { auto __o45 = js::make<::rs::timeseries::arima::ArimaSeasonal>(); __o45->order = js::cast<js::Opt<std::array<double, 3>>>(seasonal); __o45->period = js::cast<js::Opt<double>>(s); return __o45; }()); __o44->frequency = js::cast<js::Opt<double>>(s); __o44->includeMean = js::cast<js::Opt<bool>>(false); __o44->method = js::cast<js::Opt<js::String>>(js::String("ML")); __o44->transformPars = js::cast<js::Opt<bool>>(false); if ((js::length(coef) > 0.0)) { __o44->fixed = js::cast<js::Opt<js::Array<double>>>(coef); } return __o44; }()); return ::rs::timeseries::arima::arima(__arg46, __arg47); }(); }), "model")->model);  // statsTs.ts:615
-  js::Obj<::rs::timeseries::arima::ArimaResult> out = [&]() { auto __o48 = js::make<::rs::timeseries::arima::ArimaResult>(); js::spread_fields(__o48, js::rest_of<js::Dict<js::Value>>(::rs::timeseries::arima::arimaFields(fit), {"sigma2", "aic", "loglik", "arma"})); __o48->coef = coef; __o48->sigma2 = sigma2; __o48->loglik = loglik; __o48->aic = (((-2.0) * loglik) + (2.0 * ((js::length(coef) + 1.0)))); __o48->residuals = js::deref(f, "resid")->resid; __o48->arma = std::array<double, 7>{p, q, P, Q, s, order[1], seasonal[1]}; __o48->warnings = warnings; __o48->model = state; return __o48; }();  // statsTs.ts:620
-  return ::rs::internal::warnings::reported<js::Obj<::rs::timeseries::arima::ArimaResult>>(js::arg_copy(js::String("arima0")), ((c == 1.0) ? out : ::rs::timeseries::arima::unscaleArima(out, c, wOriginal)), js::Array<js::Value>{});  // statsTs.ts:621
+  double mu = (includeMean ? js::get(coef, narma) : 0.0);  // statsTs.ts:614
+  js::Obj<::rs::_anon::arima0Filter_Result> f = ::rs::timeseries::statsTs::arima0Filter(js::arg_copy(js::cast<js::Array<double>>(w.map([&](double v) -> double { return (v - mu); }))), phi, theta, delta);  // statsTs.ts:615
+  double sigma2 = (js::deref(f, "ssq")->ssq / js::deref(f, "n")->n);  // statsTs.ts:616
+  double loglik = ((-0.5) * ((((js::deref(f, "n")->n * js::Math::log(((2.0 * js::Math::PI) * sigma2))) + js::deref(f, "sumlog")->sumlog) + js::deref(f, "n")->n)));  // statsTs.ts:616
+  js::Obj<::rs::timeseries::arima::ArimaStateModel> state = (((order[1] + seasonal[1]) == 0.0) ? js::deref(fit, "model")->model : js::deref(::rs::internal::warnings::unreported<js::Obj<::rs::timeseries::arima::ArimaResult>>([&]() -> js::Obj<::rs::timeseries::arima::ArimaResult> { return [&]() -> js::Obj<::rs::timeseries::arima::ArimaResult> { auto __arg46 = ((c == 1.0) ? levels : js::cast<js::Array<double>>(levels.map([&](double v) -> double { return (v / c); }))); auto __arg47 = js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaOptions>>>([&]() { auto __o44 = js::make<::rs::timeseries::arima::ArimaOptions>(); __o44->order = js::cast<js::Opt<std::array<double, 3>>>(order); __o44->seasonal = js::cast<js::Opt<std::variant<js::Obj<::rs::timeseries::arima::ArimaSeasonal>, std::array<double, 3>>>>([&]() { auto __o45 = js::make<::rs::timeseries::arima::ArimaSeasonal>(); __o45->order = js::cast<js::Opt<std::array<double, 3>>>(seasonal); __o45->period = js::cast<js::Opt<double>>(s); return __o45; }()); __o44->frequency = js::cast<js::Opt<double>>(s); __o44->includeMean = js::cast<js::Opt<bool>>(false); __o44->method = js::cast<js::Opt<js::String>>(js::String("ML")); __o44->transformPars = js::cast<js::Opt<bool>>(false); if ((js::length(coef) > 0.0)) { __o44->fixed = js::cast<js::Opt<js::Array<double>>>(coef); } return __o44; }()); return ::rs::timeseries::arima::arima(__arg46, __arg47); }(); }), "model")->model);  // statsTs.ts:620
+  js::Obj<::rs::timeseries::arima::ArimaResult> out = [&]() { auto __o48 = js::make<::rs::timeseries::arima::ArimaResult>(); js::spread_fields(__o48, js::rest_of<js::Dict<js::Value>>(::rs::timeseries::arima::arimaFields(fit), {"sigma2", "aic", "loglik", "arma"})); __o48->coef = coef; __o48->sigma2 = sigma2; __o48->loglik = loglik; __o48->aic = (((-2.0) * loglik) + (2.0 * ((js::length(coef) + 1.0)))); __o48->residuals = js::deref(f, "resid")->resid; __o48->arma = std::array<double, 7>{p, q, P, Q, s, order[1], seasonal[1]}; __o48->warnings = warnings; __o48->model = state; return __o48; }();  // statsTs.ts:625
+  return ::rs::internal::warnings::reported<js::Obj<::rs::timeseries::arima::ArimaResult>>(js::arg_copy(js::String("arima0")), ((c == 1.0) ? out : ::rs::timeseries::arima::unscaleArima(out, c, wOriginal)), js::Array<js::Value>{});  // statsTs.ts:626
 }
 
 }  // namespace rs::timeseries::statsTs

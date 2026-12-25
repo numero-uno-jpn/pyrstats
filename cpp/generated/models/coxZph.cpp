@@ -208,354 +208,356 @@ js::Obj<::rs::models::coxZph::CoxZphResult> coxZph(const js::Obj<::rs::models::c
   js::Opt<js::Obj<::rs::models::designBasis::DesignBasis>> own = (js::is_undefined(js::deref(js::opt_ref(data), "basis")->basis) ? js::cast<js::Opt<js::Obj<::rs::models::designBasis::DesignBasis>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::models::designBasis::DesignBasis>>>(js::deref(::rs::models::coxph::stratumBasis(js::arg_copy([&]() { auto __o4 = js::make<::rs::_anon::stratumBasis_data>(); __o4->x = kept; __o4->stratumEnd = js::deref(js::opt_ref(data), "stratumEnd")->stratumEnd; __o4->time = js::deref(js::opt_ref(data), "sortedTime")->sortedTime; __o4->event = js::deref(js::opt_ref(data), "sortedEvent")->sortedEvent; if (js::is_undefined(js::deref(js::opt_ref(data), "sortedStart")->sortedStart)) {  } else { __o4->start = js::deref(js::opt_ref(data), "sortedStart")->sortedStart; } return __o4; }()), js::arg_copy(::rs::models::coxZph::zeros(p))), "basis")->basis));  // coxZph.ts:241
   js::Array<js::Array<double>> X = js::nullish<js::Array<js::Array<double>>>([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o5 = own; if (js::is_nullish(__o5)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::designBasis::DesignBasis>>(__o5), "q")->q); }(), [&]() { return kept; });  // coxZph.ts:242
   js::Array<double> beta = (js::is_undefined(own) ? betaGiven : ::rs::models::designBasis::toBasis(js::arg_copy(js::deref(js::opt_ref(own), "r")->r), betaGiven));  // coxZph.ts:243
-  js::Array<js::Array<double>> info = ::rs::models::coxZph::square(p);  // coxZph.ts:244
-  js::Array<js::Array<double>> cross = ::rs::models::coxZph::square(p);  // coxZph.ts:245
-  js::Array<js::Array<double>> thetaInfo = ::rs::models::coxZph::square(p);  // coxZph.ts:246
-  js::Array<double> U = ::rs::models::coxZph::zeros(p);  // coxZph.ts:247
-  js::Array<js::Obj<::rs::models::coxZph::EventRecord>> events = js::Array<js::Obj<::rs::models::coxZph::EventRecord>>{};  // coxZph.ts:248
-  js::Array<double> informative = js::Array<double>{};  // coxZph.ts:250
+  js::Array<double> lost = (!js::is_undefined(js::deref(js::opt_ref(data), "sortedStart")->sortedStart) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::cast<js::Array<double>>(js::deref(fit, "coefficients")->coefficients.flatMap([&](double v, double j) -> js::Array<double> { return (((js::Number::isNaN(v) && !js::seq(js::get_opt(js::deref(js::opt_ref(data), "betaScaled")->betaScaled, js::ii(j)), 0.0)) ? js::Array<double>{j} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); })));  // coxZph.ts:246
+  js::Array<double> fixedPart = js::cast<js::Array<double>>(js::deref(js::opt_ref(data), "sortedX")->sortedX.map([&](js::Array<double> row, double i) -> double { return js::cast<double>(lost.reduce([&](double s, double j) -> double { return (s + (js::get(js::deref(js::opt_ref(data), "betaScaled")->betaScaled, j) * js::get(row, j))); }, js::nullish<double>([&]() -> js::Opt<double> { auto __o6 = js::deref(js::opt_ref(data), "sortedOffset")->sortedOffset; if (js::is_nullish(__o6)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o6), js::ii(i)); }(), [&]() { return 0.0; }))); }));  // coxZph.ts:247
+  js::Array<js::Array<double>> info = ::rs::models::coxZph::square(p);  // coxZph.ts:248
+  js::Array<js::Array<double>> cross = ::rs::models::coxZph::square(p);  // coxZph.ts:249
+  js::Array<js::Array<double>> thetaInfo = ::rs::models::coxZph::square(p);  // coxZph.ts:250
+  js::Array<double> U = ::rs::models::coxZph::zeros(p);  // coxZph.ts:251
+  js::Array<js::Obj<::rs::models::coxZph::EventRecord>> events = js::Array<js::Obj<::rs::models::coxZph::EventRecord>>{};  // coxZph.ts:252
+  js::Array<double> informative = js::Array<double>{};  // coxZph.ts:254
   for (double lo = 0.0; (lo < js::length(js::deref(js::opt_ref(data), "sortedTime")->sortedTime)); ) {
-    double hi = lo;  // coxZph.ts:253
+    double hi = lo;  // coxZph.ts:257
     while (!js::truthy(js::get_opt(js::deref(js::opt_ref(data), "stratumEnd")->stratumEnd, hi))) {
-      hi++;  // coxZph.ts:254
-    }  // coxZph.ts:254
+      hi++;  // coxZph.ts:258
+    }  // coxZph.ts:258
     for (double i = lo; (i <= hi); ) {
-      double t = js::get(js::deref(js::opt_ref(data), "sortedTime")->sortedTime, js::ii(i));  // coxZph.ts:256
-      double end = i;  // coxZph.ts:257
+      double t = js::get(js::deref(js::opt_ref(data), "sortedTime")->sortedTime, js::ii(i));  // coxZph.ts:260
+      double end = i;  // coxZph.ts:261
       while (((end < hi) && js::seq(js::get_opt(js::deref(js::opt_ref(data), "sortedTime")->sortedTime, js::ii((end + 1.0))), t))) {
-        end++;  // coxZph.ts:258
-      }  // coxZph.ts:258
-      js::Array<double> deaths = js::Array<double>{};  // coxZph.ts:259
+        end++;  // coxZph.ts:262
+      }  // coxZph.ts:262
+      js::Array<double> deaths = js::Array<double>{};  // coxZph.ts:263
       for (double j = i; (j <= end); j++) {
         if (js::truthy(js::get_opt(js::deref(js::opt_ref(data), "sortedEvent")->sortedEvent, j))) {
-          deaths.push(j);  // coxZph.ts:260
-        }  // coxZph.ts:260
-      }  // coxZph.ts:260
+          deaths.push(j);  // coxZph.ts:264
+        }  // coxZph.ts:264
+      }  // coxZph.ts:264
       if ((js::length(deaths) > 0.0)) {
-        js::Array<double> risk = js::Array<double>{};  // coxZph.ts:262
-        double shift = (-js::Infinity);  // coxZph.ts:263
+        js::Array<double> risk = js::Array<double>{};  // coxZph.ts:266
+        double shift = (-js::Infinity);  // coxZph.ts:267
         for (double j = lo; (j <= hi); j++) {
-          bool atRisk = (js::is_undefined(js::deref(js::opt_ref(data), "sortedStart")->sortedStart) ? (js::get(js::deref(js::opt_ref(data), "sortedTime")->sortedTime, js::ii(j)) >= t) : ((js::get_elem<double>(js::deref(js::opt_ref(data), "sortedStart")->sortedStart, j) < t) && (js::get(js::deref(js::opt_ref(data), "sortedTime")->sortedTime, js::ii(j)) >= t)));  // coxZph.ts:265
+          bool atRisk = (js::is_undefined(js::deref(js::opt_ref(data), "sortedStart")->sortedStart) ? (js::get(js::deref(js::opt_ref(data), "sortedTime")->sortedTime, js::ii(j)) >= t) : ((js::get_elem<double>(js::deref(js::opt_ref(data), "sortedStart")->sortedStart, j) < t) && (js::get(js::deref(js::opt_ref(data), "sortedTime")->sortedTime, js::ii(j)) >= t)));  // coxZph.ts:269
           if (!atRisk) {
             continue;
-          }  // coxZph.ts:268
-          risk.push(j);  // coxZph.ts:269
-          double eta = js::nullish<double>([&]() -> js::Opt<double> { auto __o6 = js::deref(js::opt_ref(data), "sortedOffset")->sortedOffset; if (js::is_nullish(__o6)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o6), js::ii(j)); }(), [&]() { return 0.0; });  // coxZph.ts:270
+          }  // coxZph.ts:272
+          risk.push(j);  // coxZph.ts:273
+          double eta = js::get(fixedPart, js::ii(j));  // coxZph.ts:274
           for (double k = 0.0; (k < p); k++) {
-            (eta += (js::get(beta, js::ii(k)) * js::get(js::get_row(X, js::ii(j)), js::ii(k))));  // coxZph.ts:271
-          }  // coxZph.ts:271
-          (shift = js::Math::max(shift, eta));  // coxZph.ts:272
-        }  // coxZph.ts:264
+            (eta += (js::get(beta, js::ii(k)) * js::get(js::get_row(X, js::ii(j)), js::ii(k))));  // coxZph.ts:275
+          }  // coxZph.ts:275
+          (shift = js::Math::max(shift, eta));  // coxZph.ts:276
+        }  // coxZph.ts:268
         if (((js::length(risk) == 0.0) || !js::Number::isFinite(shift))) {
-          throw js::Error(js::String("empty Cox proportional-hazards risk set"));  // coxZph.ts:274
-        }  // coxZph.ts:274
-        js::Array<double> firstRow = js::get(kept, js::get(risk, js::ii(0.0)));  // coxZph.ts:276
+          throw js::Error(js::String("empty Cox proportional-hazards risk set"));  // coxZph.ts:278
+        }  // coxZph.ts:278
+        js::Array<double> firstRow = js::get(kept, js::get(risk, js::ii(0.0)));  // coxZph.ts:280
         if (risk.some([&](double j) -> bool { return js::get(kept, j).some([&](double v, double k) -> bool { return !js::seq(v, js::get_opt(firstRow, js::ii(k))); }); })) {
-          informative.push(js::get(gCentered, js::get(js::deref(js::opt_ref(data), "sortedToInput")->sortedToInput, js::get(deaths, js::ii(0.0)))));  // coxZph.ts:277
-        }  // coxZph.ts:277
-        js::Array<double> S1 = ::rs::models::coxZph::zeros(p);  // coxZph.ts:278
-        js::Array<js::Array<double>> S2 = ::rs::models::coxZph::square(p);  // coxZph.ts:279
-        js::Array<double> E1 = ::rs::models::coxZph::zeros(p);  // coxZph.ts:280
-        js::Array<js::Array<double>> E2 = ::rs::models::coxZph::square(p);  // coxZph.ts:281
-        double S0 = 0.0;  // coxZph.ts:282
-        double E0 = 0.0;  // coxZph.ts:283
+          informative.push(js::get(gCentered, js::get(js::deref(js::opt_ref(data), "sortedToInput")->sortedToInput, js::get(deaths, js::ii(0.0)))));  // coxZph.ts:281
+        }  // coxZph.ts:281
+        js::Array<double> S1 = ::rs::models::coxZph::zeros(p);  // coxZph.ts:282
+        js::Array<js::Array<double>> S2 = ::rs::models::coxZph::square(p);  // coxZph.ts:283
+        js::Array<double> E1 = ::rs::models::coxZph::zeros(p);  // coxZph.ts:284
+        js::Array<js::Array<double>> E2 = ::rs::models::coxZph::square(p);  // coxZph.ts:285
+        double S0 = 0.0;  // coxZph.ts:286
+        double E0 = 0.0;  // coxZph.ts:287
         for (double j : js::arg_copy(risk)) {
-          double eta = js::nullish<double>([&]() -> js::Opt<double> { auto __o7 = js::deref(js::opt_ref(data), "sortedOffset")->sortedOffset; if (js::is_nullish(__o7)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o7), j); }(), [&]() { return 0.0; });  // coxZph.ts:285
+          double eta = js::get(fixedPart, j);  // coxZph.ts:289
           for (double k = 0.0; (k < p); k++) {
-            (eta += (js::get(beta, js::ii(k)) * js::get(js::get_row(X, j), js::ii(k))));  // coxZph.ts:286
-          }  // coxZph.ts:286
-          double wr = (js::get(js::deref(js::opt_ref(data), "sortedWeight")->sortedWeight, j) * js::Math::exp((eta - shift)));  // coxZph.ts:287
-          (S0 += wr);  // coxZph.ts:288
+            (eta += (js::get(beta, js::ii(k)) * js::get(js::get_row(X, j), js::ii(k))));  // coxZph.ts:290
+          }  // coxZph.ts:290
+          double wr = (js::get(js::deref(js::opt_ref(data), "sortedWeight")->sortedWeight, j) * js::Math::exp((eta - shift)));  // coxZph.ts:291
+          (S0 += wr);  // coxZph.ts:292
           for (double a = 0.0; (a < p); a++) {
-            double xa = js::get(js::get_row(X, j), js::ii(a));  // coxZph.ts:290
-            (js::ref(S1, js::ii(a)) += (wr * xa));  // coxZph.ts:291
+            double xa = js::get(js::get_row(X, j), js::ii(a));  // coxZph.ts:294
+            (js::ref(S1, js::ii(a)) += (wr * xa));  // coxZph.ts:295
             for (double b = 0.0; (b < p); b++) {
-              (js::ref(js::ref_row(S2, js::ii(a)), js::ii(b)) += ((wr * xa) * js::get(js::get_row(X, j), js::ii(b))));  // coxZph.ts:292
-            }  // coxZph.ts:292
-          }  // coxZph.ts:289
-          if (js::truthy(js::logical_and<js::Opt<bool>>(js::get_opt(js::deref(js::opt_ref(data), "sortedEvent")->sortedEvent, j), [&]() { return js::cast<js::Opt<bool>>(js::seq(js::get_opt(js::deref(js::opt_ref(data), "sortedTime")->sortedTime, j), t)); }))) {
-            (E0 += wr);  // coxZph.ts:295
-            for (double a = 0.0; (a < p); a++) {
-              double xa = js::get(js::get_row(X, j), js::ii(a));  // coxZph.ts:297
-              (js::ref(E1, js::ii(a)) += (wr * xa));  // coxZph.ts:298
-              for (double b = 0.0; (b < p); b++) {
-                (js::ref(js::ref_row(E2, js::ii(a)), js::ii(b)) += ((wr * xa) * js::get(js::get_row(X, j), js::ii(b))));  // coxZph.ts:299
-              }  // coxZph.ts:299
+              (js::ref(js::ref_row(S2, js::ii(a)), js::ii(b)) += ((wr * xa) * js::get(js::get_row(X, j), js::ii(b))));  // coxZph.ts:296
             }  // coxZph.ts:296
-          }  // coxZph.ts:294
-        }  // coxZph.ts:284
-        double dw = 0.0;  // coxZph.ts:303
-        js::Array<double> eventSum = ::rs::models::coxZph::zeros(p);  // coxZph.ts:304
+          }  // coxZph.ts:293
+          if (js::truthy(js::logical_and<js::Opt<bool>>(js::get_opt(js::deref(js::opt_ref(data), "sortedEvent")->sortedEvent, j), [&]() { return js::cast<js::Opt<bool>>(js::seq(js::get_opt(js::deref(js::opt_ref(data), "sortedTime")->sortedTime, j), t)); }))) {
+            (E0 += wr);  // coxZph.ts:299
+            for (double a = 0.0; (a < p); a++) {
+              double xa = js::get(js::get_row(X, j), js::ii(a));  // coxZph.ts:301
+              (js::ref(E1, js::ii(a)) += (wr * xa));  // coxZph.ts:302
+              for (double b = 0.0; (b < p); b++) {
+                (js::ref(js::ref_row(E2, js::ii(a)), js::ii(b)) += ((wr * xa) * js::get(js::get_row(X, j), js::ii(b))));  // coxZph.ts:303
+              }  // coxZph.ts:303
+            }  // coxZph.ts:300
+          }  // coxZph.ts:298
+        }  // coxZph.ts:288
+        double dw = 0.0;  // coxZph.ts:307
+        js::Array<double> eventSum = ::rs::models::coxZph::zeros(p);  // coxZph.ts:308
         for (double j : js::arg_copy(deaths)) {
-          double w = js::get(js::deref(js::opt_ref(data), "sortedWeight")->sortedWeight, j);  // coxZph.ts:306
-          (dw += w);  // coxZph.ts:307
+          double w = js::get(js::deref(js::opt_ref(data), "sortedWeight")->sortedWeight, j);  // coxZph.ts:310
+          (dw += w);  // coxZph.ts:311
           for (double a = 0.0; (a < p); a++) {
-            (js::ref(eventSum, js::ii(a)) += (w * js::get(js::get_row(X, j), js::ii(a))));  // coxZph.ts:308
-          }  // coxZph.ts:308
-        }  // coxZph.ts:305
-        double d = js::length(deaths);  // coxZph.ts:310
-        double steps = (((js::deref(js::opt_ref(data), "ties")->ties == std::string_view("efron", 5)) && (d > 1.0)) ? d : 1.0);  // coxZph.ts:311
-        js::Array<double> xbar = ::rs::models::coxZph::zeros(p);  // coxZph.ts:312
-        js::Array<js::Array<double>> V = ::rs::models::coxZph::square(p);  // coxZph.ts:313
+            (js::ref(eventSum, js::ii(a)) += (w * js::get(js::get_row(X, j), js::ii(a))));  // coxZph.ts:312
+          }  // coxZph.ts:312
+        }  // coxZph.ts:309
+        double d = js::length(deaths);  // coxZph.ts:314
+        double steps = (((js::deref(js::opt_ref(data), "ties")->ties == std::string_view("efron", 5)) && (d > 1.0)) ? d : 1.0);  // coxZph.ts:315
+        js::Array<double> xbar = ::rs::models::coxZph::zeros(p);  // coxZph.ts:316
+        js::Array<js::Array<double>> V = ::rs::models::coxZph::square(p);  // coxZph.ts:317
         for (double m = 0.0; (m < steps); m++) {
-          double f = (m / steps);  // coxZph.ts:315
-          double denom = (S0 - (f * E0));  // coxZph.ts:316
-          js::Array<double> xb = js::cast<js::Array<double>>(S1.map([&](double v, double k) -> double { return (((v - (f * js::get(E1, js::ii(k))))) / denom); }));  // coxZph.ts:317
+          double f = (m / steps);  // coxZph.ts:319
+          double denom = (S0 - (f * E0));  // coxZph.ts:320
+          js::Array<double> xb = js::cast<js::Array<double>>(S1.map([&](double v, double k) -> double { return (((v - (f * js::get(E1, js::ii(k))))) / denom); }));  // coxZph.ts:321
           for (double a = 0.0; (a < p); a++) {
-            (js::ref(xbar, js::ii(a)) += (js::get(xb, js::ii(a)) / steps));  // coxZph.ts:318
-          }  // coxZph.ts:318
-          double factor = (dw / steps);  // coxZph.ts:319
+            (js::ref(xbar, js::ii(a)) += (js::get(xb, js::ii(a)) / steps));  // coxZph.ts:322
+          }  // coxZph.ts:322
+          double factor = (dw / steps);  // coxZph.ts:323
           for (double a = 0.0; (a < p); a++) {
             for (double b = 0.0; (b < p); b++) {
-              (js::ref(js::ref_row(V, js::ii(a)), js::ii(b)) += (factor * (((((js::get(js::get_row(S2, js::ii(a)), js::ii(b)) - (f * js::get(js::get_row(E2, js::ii(a)), js::ii(b))))) / denom) - (js::get(xb, js::ii(a)) * js::get(xb, js::ii(b)))))));  // coxZph.ts:321
-            }  // coxZph.ts:320
-          }  // coxZph.ts:320
-        }  // coxZph.ts:314
-        js::Array<double> score = js::cast<js::Array<double>>(eventSum.map([&](double v, double k) -> double { return (v - (dw * js::get(xbar, js::ii(k)))); }));  // coxZph.ts:324
-        double input = js::get(js::deref(js::opt_ref(data), "sortedToInput")->sortedToInput, js::get(deaths, js::ii(0.0)));  // coxZph.ts:325
-        double g = js::get(gCentered, input);  // coxZph.ts:326
+              (js::ref(js::ref_row(V, js::ii(a)), js::ii(b)) += (factor * (((((js::get(js::get_row(S2, js::ii(a)), js::ii(b)) - (f * js::get(js::get_row(E2, js::ii(a)), js::ii(b))))) / denom) - (js::get(xb, js::ii(a)) * js::get(xb, js::ii(b)))))));  // coxZph.ts:325
+            }  // coxZph.ts:324
+          }  // coxZph.ts:324
+        }  // coxZph.ts:318
+        js::Array<double> score = js::cast<js::Array<double>>(eventSum.map([&](double v, double k) -> double { return (v - (dw * js::get(xbar, js::ii(k)))); }));  // coxZph.ts:328
+        double input = js::get(js::deref(js::opt_ref(data), "sortedToInput")->sortedToInput, js::get(deaths, js::ii(0.0)));  // coxZph.ts:329
+        double g = js::get(gCentered, input);  // coxZph.ts:330
         for (double a = 0.0; (a < p); a++) {
-          (js::ref(U, js::ii(a)) += (g * js::get(score, js::ii(a))));  // coxZph.ts:328
+          (js::ref(U, js::ii(a)) += (g * js::get(score, js::ii(a))));  // coxZph.ts:332
           for (double b = 0.0; (b < p); b++) {
-            (js::ref(js::ref_row(info, js::ii(a)), js::ii(b)) += js::get(js::get_row(V, js::ii(a)), js::ii(b)));  // coxZph.ts:330
-            (js::ref(js::ref_row(cross, js::ii(a)), js::ii(b)) += (g * js::get(js::get_row(V, js::ii(a)), js::ii(b))));  // coxZph.ts:331
-            (js::ref(js::ref_row(thetaInfo, js::ii(a)), js::ii(b)) += ((g * g) * js::get(js::get_row(V, js::ii(a)), js::ii(b))));  // coxZph.ts:332
-          }  // coxZph.ts:329
-        }  // coxZph.ts:327
+            (js::ref(js::ref_row(info, js::ii(a)), js::ii(b)) += js::get(js::get_row(V, js::ii(a)), js::ii(b)));  // coxZph.ts:334
+            (js::ref(js::ref_row(cross, js::ii(a)), js::ii(b)) += (g * js::get(js::get_row(V, js::ii(a)), js::ii(b))));  // coxZph.ts:335
+            (js::ref(js::ref_row(thetaInfo, js::ii(a)), js::ii(b)) += ((g * g) * js::get(js::get_row(V, js::ii(a)), js::ii(b))));  // coxZph.ts:336
+          }  // coxZph.ts:333
+        }  // coxZph.ts:331
         if (!js::is_undefined(js::deref(js::opt_ref(data), "start")->start)) {
-          deaths.reverse();  // coxZph.ts:335
-        }  // coxZph.ts:335
+          deaths.reverse();  // coxZph.ts:339
+        }  // coxZph.ts:339
         for (double j : js::arg_copy(deaths)) {
-          double rowInput = js::get(js::deref(js::opt_ref(data), "sortedToInput")->sortedToInput, j);  // coxZph.ts:337
-          js::Array<double> residual = js::get(X, j).slice();  // coxZph.ts:338
+          double rowInput = js::get(js::deref(js::opt_ref(data), "sortedToInput")->sortedToInput, j);  // coxZph.ts:341
+          js::Array<double> residual = js::get(X, j).slice();  // coxZph.ts:342
           for (double a = 0.0; (a < p); a++) {
-            (js::ref(residual, js::ii(a)) -= js::get(xbar, js::ii(a)));  // coxZph.ts:339
-          }  // coxZph.ts:339
-          events.push([&]() { auto __o8 = js::make<::rs::models::coxZph::EventRecord>(); __o8->input = rowInput; __o8->time = t; __o8->stratum = js::get(js::deref(js::opt_ref(data), "stratumIndex")->stratumIndex, j); __o8->g = js::get(gInput, rowInput); __o8->residual = residual; return __o8; }());  // coxZph.ts:340
-        }  // coxZph.ts:336
-      }  // coxZph.ts:261
-      (i = (end + 1.0));  // coxZph.ts:349
-    }  // coxZph.ts:255
-    (lo = (hi + 1.0));  // coxZph.ts:351
-  }  // coxZph.ts:252
+            (js::ref(residual, js::ii(a)) -= js::get(xbar, js::ii(a)));  // coxZph.ts:343
+          }  // coxZph.ts:343
+          events.push([&]() { auto __o7 = js::make<::rs::models::coxZph::EventRecord>(); __o7->input = rowInput; __o7->time = t; __o7->stratum = js::get(js::deref(js::opt_ref(data), "stratumIndex")->stratumIndex, j); __o7->g = js::get(gInput, rowInput); __o7->residual = residual; return __o7; }());  // coxZph.ts:344
+        }  // coxZph.ts:340
+      }  // coxZph.ts:265
+      (i = (end + 1.0));  // coxZph.ts:353
+    }  // coxZph.ts:259
+    (lo = (hi + 1.0));  // coxZph.ts:355
+  }  // coxZph.ts:256
   if (((js::length(informative) > 0.0) && ((::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(informative)) - ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(informative))) <= (1e-14 * ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(gCentered.filter(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })).map(std::function<double(double)>([](double v) { return js::Math::abs(v); })))))))))) {
-    throw js::Error(js::String("the transform is constant at the event times with different covariates at risk"));  // coxZph.ts:357
-  }  // coxZph.ts:356
-  js::Array<js::Array<double>> solved = js::hole<js::Array<js::Array<double>>>();  // coxZph.ts:360
+    throw js::Error(js::String("the transform is constant at the event times with different covariates at risk"));  // coxZph.ts:361
+  }  // coxZph.ts:360
+  js::Array<js::Array<double>> solved = js::hole<js::Array<js::Array<double>>>();  // coxZph.ts:364
   try {
-    (solved = js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(info), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(cross))));  // coxZph.ts:362
+    (solved = js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(info), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(cross))));  // coxZph.ts:366
   }
   catch (...) {
-    throw js::Error(js::String("the proportional-hazards information is singular"));  // coxZph.ts:364
+    throw js::Error(js::String("the proportional-hazards information is singular"));  // coxZph.ts:368
   }
-  js::Array<js::Array<double>> M = ::rs::models::coxZph::square(p);  // coxZph.ts:366
+  js::Array<js::Array<double>> M = ::rs::models::coxZph::square(p);  // coxZph.ts:370
   for (double a = 0.0; (a < p); a++) {
     for (double b = 0.0; (b < p); b++) {
-      double correction = 0.0;  // coxZph.ts:368
+      double correction = 0.0;  // coxZph.ts:372
       for (double k = 0.0; (k < p); k++) {
-        (correction += (js::get(js::get_row(cross, js::ii(k)), js::ii(a)) * js::get(js::get_row(solved, js::ii(k)), js::ii(b))));  // coxZph.ts:369
-      }  // coxZph.ts:369
-      (js::ref(js::ref_row(M, js::ii(a)), js::ii(b)) = (js::get(js::get_row(thetaInfo, js::ii(a)), js::ii(b)) - correction));  // coxZph.ts:370
-    }  // coxZph.ts:367
-  }  // coxZph.ts:367
+        (correction += (js::get(js::get_row(cross, js::ii(k)), js::ii(a)) * js::get(js::get_row(solved, js::ii(k)), js::ii(b))));  // coxZph.ts:373
+      }  // coxZph.ts:373
+      (js::ref(js::ref_row(M, js::ii(a)), js::ii(b)) = (js::get(js::get_row(thetaInfo, js::ii(a)), js::ii(b)) - correction));  // coxZph.ts:374
+    }  // coxZph.ts:371
+  }  // coxZph.ts:371
   for (double a = 0.0; (a < p); a++) {
     for (double b = 0.0; (b < a); b++) {
-      double v = (((js::get(js::get_row(M, js::ii(a)), js::ii(b)) + js::get(js::get_row(M, js::ii(b)), js::ii(a)))) / 2.0);  // coxZph.ts:373
-      (js::ref(js::ref_row(M, js::ii(a)), js::ii(b)) = v);  // coxZph.ts:374
-      (js::ref(js::ref_row(M, js::ii(b)), js::ii(a)) = v);  // coxZph.ts:375
-    }  // coxZph.ts:372
-  }  // coxZph.ts:372
-  js::Opt<js::Obj<::rs::models::survivalFormula::SurvFormulaInfo>> sinfo = ::rs::models::survivalFormula::survInfoOf(js::cast<js::Value>(fit));  // coxZph.ts:379
-  js::Opt<js::Array<js::Array<double>>> formulaGroups = ((js::is_undefined(sinfo) || !js::is_undefined(js::deref(options, "terms")->terms)) ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined) : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(js::array_lit<double>{js::spread(js::Set<double>(js::deref(js::opt_ref(sinfo), "assign")->assign))}.a.map([&](double a) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(js::opt_ref(sinfo), "assign")->assign.flatMap([&](double t, double j) -> js::Array<double> { return (((t == a) ? js::Array<double>{j} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); })); }))));  // coxZph.ts:380
-  js::Array<js::Array<double>> sourceGroups = js::cast<js::Array<js::Array<double>>>(js::nullish<js::Array<js::Value>>(formulaGroups, [&]() { return (((js::seq(js::deref(options, "terms")->terms, false) || js::is_undefined(js::deref(options, "terms")->terms)) ? js::cast<js::Array<js::Value>>(js::cast<js::Array<js::Array<double>>>(columns.map([&](double j) -> js::Array<double> { return js::Array<double>{j}; }))) : js::cast<js::Array<js::Value>>(js::deref(options, "terms")->terms))); }));  // coxZph.ts:382
-  js::Set<double> seen = js::Set<double>();  // coxZph.ts:384
-  js::Array<js::Array<double>> groups = js::Array<js::Array<double>>{};  // coxZph.ts:385
-  js::Array<double> groupSourceIndex = js::Array<double>{};  // coxZph.ts:386
+      double v = (((js::get(js::get_row(M, js::ii(a)), js::ii(b)) + js::get(js::get_row(M, js::ii(b)), js::ii(a)))) / 2.0);  // coxZph.ts:377
+      (js::ref(js::ref_row(M, js::ii(a)), js::ii(b)) = v);  // coxZph.ts:378
+      (js::ref(js::ref_row(M, js::ii(b)), js::ii(a)) = v);  // coxZph.ts:379
+    }  // coxZph.ts:376
+  }  // coxZph.ts:376
+  js::Opt<js::Obj<::rs::models::survivalFormula::SurvFormulaInfo>> sinfo = ::rs::models::survivalFormula::survInfoOf(js::cast<js::Value>(fit));  // coxZph.ts:383
+  js::Opt<js::Array<js::Array<double>>> formulaGroups = ((js::is_undefined(sinfo) || !js::is_undefined(js::deref(options, "terms")->terms)) ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined) : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(js::array_lit<double>{js::spread(js::Set<double>(js::deref(js::opt_ref(sinfo), "assign")->assign))}.a.map([&](double a) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(js::opt_ref(sinfo), "assign")->assign.flatMap([&](double t, double j) -> js::Array<double> { return (((t == a) ? js::Array<double>{j} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); })); }))));  // coxZph.ts:384
+  js::Array<js::Array<double>> sourceGroups = js::cast<js::Array<js::Array<double>>>(js::nullish<js::Array<js::Value>>(formulaGroups, [&]() { return (((js::seq(js::deref(options, "terms")->terms, false) || js::is_undefined(js::deref(options, "terms")->terms)) ? js::cast<js::Array<js::Value>>(js::cast<js::Array<js::Array<double>>>(columns.map([&](double j) -> js::Array<double> { return js::Array<double>{j}; }))) : js::cast<js::Array<js::Value>>(js::deref(options, "terms")->terms))); }));  // coxZph.ts:386
+  js::Set<double> seen = js::Set<double>();  // coxZph.ts:388
+  js::Array<js::Array<double>> groups = js::Array<js::Array<double>>{};  // coxZph.ts:389
+  js::Array<double> groupSourceIndex = js::Array<double>{};  // coxZph.ts:390
   sourceGroups.forEach([&](js::Array<double> group, double gi) -> void {
   if ((!js::Array_isArray(group) || (js::length(js::cast<js::Array<js::Value>>(group)) == 0.0))) {
-    throw js::RangeError(js::String("each terms group must be a non-empty array"));  // coxZph.ts:388
-  }  // coxZph.ts:388
-  js::Array<double> kept = js::Array<double>{};  // coxZph.ts:389
+    throw js::RangeError(js::String("each terms group must be a non-empty array"));  // coxZph.ts:392
+  }  // coxZph.ts:392
+  js::Array<double> kept = js::Array<double>{};  // coxZph.ts:393
   for (js::Value col : js::arg_copy(js::cast<js::Array<js::Value>>(group))) {
     if (((!js::Number_isInteger_value(col) || js::rel_lt(col, 0.0)) || js::rel_ge(col, js::length(js::deref(fit, "coefficients")->coefficients)))) {
-      throw js::RangeError(js::String("terms column indices must be zero-based and within x"));  // coxZph.ts:392
-    }  // coxZph.ts:391
+      throw js::RangeError(js::String("terms column indices must be zero-based and within x"));  // coxZph.ts:396
+    }  // coxZph.ts:395
     if (seen.has(js::cast<double>(col))) {
-      throw js::RangeError(js::String("terms groups must not overlap"));  // coxZph.ts:394
-    }  // coxZph.ts:394
-    js::cast<js::Set<double>>(seen.add(js::cast<double>(col)));  // coxZph.ts:395
+      throw js::RangeError(js::String("terms groups must not overlap"));  // coxZph.ts:398
+    }  // coxZph.ts:398
+    js::cast<js::Set<double>>(seen.add(js::cast<double>(col)));  // coxZph.ts:399
     if (columns.includes(js::cast<double>(col))) {
-      kept.push(js::cast<double>(col));  // coxZph.ts:396
-    }  // coxZph.ts:396
-  }  // coxZph.ts:390
+      kept.push(js::cast<double>(col));  // coxZph.ts:400
+    }  // coxZph.ts:400
+  }  // coxZph.ts:394
   if ((js::length(kept) > 0.0)) {
-    groups.push(kept);  // coxZph.ts:399
-    groupSourceIndex.push(gi);  // coxZph.ts:400
-  }  // coxZph.ts:398
-});  // coxZph.ts:387
+    groups.push(kept);  // coxZph.ts:403
+    groupSourceIndex.push(gi);  // coxZph.ts:404
+  }  // coxZph.ts:402
+});  // coxZph.ts:391
   columns.forEach([&](double col) -> void {
   if (!seen.has(col)) {
-    groups.push(js::Array<double>{col});  // coxZph.ts:405
-    groupSourceIndex.push(js::length(sourceGroups));  // coxZph.ts:406
-  }  // coxZph.ts:404
-});  // coxZph.ts:403
+    groups.push(js::Array<double>{col});  // coxZph.ts:409
+    groupSourceIndex.push(js::length(sourceGroups));  // coxZph.ts:410
+  }  // coxZph.ts:408
+});  // coxZph.ts:407
   if ((js::length(groups) == 0.0)) {
-    throw js::Error(js::String("the proportional-hazards test has no estimable terms"));  // coxZph.ts:409
-  }  // coxZph.ts:409
+    throw js::Error(js::String("the proportional-hazards test has no estimable terms"));  // coxZph.ts:413
+  }  // coxZph.ts:413
   auto termOf = [&](js::Array<double> group) -> js::Opt<js::String> {
   if (js::is_undefined(sinfo)) {
-    return js::cast<js::Opt<js::String>>(js::undefined);  // coxZph.ts:415
-  }  // coxZph.ts:415
-  double a = js::get(js::deref(js::opt_ref(sinfo), "assign")->assign, js::get(group, js::ii(0.0)));  // coxZph.ts:416
-  js::Array<double> cols = js::cast<js::Array<double>>(js::deref(js::opt_ref(sinfo), "assign")->assign.flatMap([&](double t, double j) -> js::Array<double> { return (((t == a) ? js::Array<double>{j} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // coxZph.ts:417
-  return (((js::length(cols) == js::length(group)) && cols.every([&](double c) -> bool { return group.includes(c); })) ? js::get_opt(js::deref(js::opt_ref(sinfo), "termLabels")->termLabels, (a - 1.0)) : js::cast<js::Opt<js::String>>(js::undefined));  // coxZph.ts:418
-};  // coxZph.ts:414
-  js::Array<js::Obj<::rs::_anon::coxZph_expandedItem>> expanded = js::Array<js::Obj<::rs::_anon::coxZph_expandedItem>>{};  // coxZph.ts:420
+    return js::cast<js::Opt<js::String>>(js::undefined);  // coxZph.ts:419
+  }  // coxZph.ts:419
+  double a = js::get(js::deref(js::opt_ref(sinfo), "assign")->assign, js::get(group, js::ii(0.0)));  // coxZph.ts:420
+  js::Array<double> cols = js::cast<js::Array<double>>(js::deref(js::opt_ref(sinfo), "assign")->assign.flatMap([&](double t, double j) -> js::Array<double> { return (((t == a) ? js::Array<double>{j} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // coxZph.ts:421
+  return (((js::length(cols) == js::length(group)) && cols.every([&](double c) -> bool { return group.includes(c); })) ? js::get_opt(js::deref(js::opt_ref(sinfo), "termLabels")->termLabels, (a - 1.0)) : js::cast<js::Opt<js::String>>(js::undefined));  // coxZph.ts:422
+};  // coxZph.ts:418
+  js::Array<js::Obj<::rs::_anon::coxZph_expandedItem>> expanded = js::Array<js::Obj<::rs::_anon::coxZph_expandedItem>>{};  // coxZph.ts:424
   groups.forEach([&](js::Array<double> group, double gi) -> void {
   if ((collapse && (js::length(group) > 1.0))) {
-    expanded.push([&]() { auto __o9 = js::make<::rs::_anon::coxZph_expandedItem>(); __o9->col = (-1.0); __o9->group = gi; __o9->collapsed = true; return __o9; }());  // coxZph.ts:423
-  }  // coxZph.ts:422
+    expanded.push([&]() { auto __o8 = js::make<::rs::_anon::coxZph_expandedItem>(); __o8->col = (-1.0); __o8->group = gi; __o8->collapsed = true; return __o8; }());  // coxZph.ts:427
+  }  // coxZph.ts:426
   else {
     for (double col : js::arg_copy(group)) {
-      expanded.push([&]() { auto __o10 = js::make<::rs::_anon::coxZph_expandedItem>(); __o10->col = col; __o10->group = gi; __o10->collapsed = false; return __o10; }());  // coxZph.ts:425
-    }  // coxZph.ts:425
+      expanded.push([&]() { auto __o9 = js::make<::rs::_anon::coxZph_expandedItem>(); __o9->col = col; __o9->group = gi; __o9->collapsed = false; return __o9; }());  // coxZph.ts:429
+    }  // coxZph.ts:429
   }
-});  // coxZph.ts:421
-  double q = js::length(expanded);  // coxZph.ts:428
-  js::Array<js::Array<double>> L = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return ::rs::models::coxZph::zeros(q); });  // coxZph.ts:429
-  js::Array<double> intercept = js::Array<double>{};  // coxZph.ts:430
-  js::Array<js::String> rowNames = js::Array<js::String>{};  // coxZph.ts:431
+});  // coxZph.ts:425
+  double q = js::length(expanded);  // coxZph.ts:432
+  js::Array<js::Array<double>> L = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return ::rs::models::coxZph::zeros(q); });  // coxZph.ts:433
+  js::Array<double> intercept = js::Array<double>{};  // coxZph.ts:434
+  js::Array<js::String> rowNames = js::Array<js::String>{};  // coxZph.ts:435
   expanded.forEach([&](js::Obj<::rs::_anon::coxZph_expandedItem> term, double j) -> void {
-  js::Array<double> group = js::get(groups, js::deref(term, "group")->group);  // coxZph.ts:433
-  double sourceIndex = js::get(groupSourceIndex, js::deref(term, "group")->group);  // coxZph.ts:434
+  js::Array<double> group = js::get(groups, js::deref(term, "group")->group);  // coxZph.ts:437
+  double sourceIndex = js::get(groupSourceIndex, js::deref(term, "group")->group);  // coxZph.ts:438
   if (js::deref(term, "collapsed")->collapsed) {
     for (double col : js::arg_copy(group)) {
-      double k = columns.indexOf(col);  // coxZph.ts:437
-      (js::ref(js::ref_row(L, k), js::ii(j)) = js::get(betaGiven, k));  // coxZph.ts:438
-    }  // coxZph.ts:436
-    intercept.push(1.0);  // coxZph.ts:440
-    rowNames.push((js::is_undefined(formulaGroups) ? (js::nullish<js::String>(js::fn_of(termOf, "termOf")(group), [&]() { return js::concat(js::String("g"), (sourceIndex + 1.0)); })) : js::get(js::deref(js::cast<js::Obj<::rs::models::survivalFormula::SurvFormulaInfo>>(sinfo), "termLabels")->termLabels, (js::get(js::deref(js::cast<js::Obj<::rs::models::survivalFormula::SurvFormulaInfo>>(sinfo), "assign")->assign, js::get(group, js::ii(0.0))) - 1.0))));  // coxZph.ts:441
-  }  // coxZph.ts:435
+      double k = columns.indexOf(col);  // coxZph.ts:441
+      (js::ref(js::ref_row(L, k), js::ii(j)) = js::get(betaGiven, k));  // coxZph.ts:442
+    }  // coxZph.ts:440
+    intercept.push(1.0);  // coxZph.ts:444
+    rowNames.push((js::is_undefined(formulaGroups) ? (js::nullish<js::String>(js::fn_of(termOf, "termOf")(group), [&]() { return js::concat(js::String("g"), (sourceIndex + 1.0)); })) : js::get(js::deref(js::cast<js::Obj<::rs::models::survivalFormula::SurvFormulaInfo>>(sinfo), "termLabels")->termLabels, (js::get(js::deref(js::cast<js::Obj<::rs::models::survivalFormula::SurvFormulaInfo>>(sinfo), "assign")->assign, js::get(group, js::ii(0.0))) - 1.0))));  // coxZph.ts:445
+  }  // coxZph.ts:439
   else {
-    double k = columns.indexOf(js::deref(term, "col")->col);  // coxZph.ts:443
-    (js::ref(js::ref_row(L, k), js::ii(j)) = js::get(js::deref(js::opt_ref(data), "inverseCovariateScale")->inverseCovariateScale, js::deref(term, "col")->col));  // coxZph.ts:444
-    intercept.push(js::get(js::deref(fit, "coefficients")->coefficients, js::deref(term, "col")->col));  // coxZph.ts:445
-    rowNames.push(((!js::is_undefined(sinfo) && ((!js::is_undefined(formulaGroups) || js::seq(js::deref(options, "terms")->terms, false)))) ? (((!js::is_undefined(formulaGroups) && (js::length(group) == 1.0)) ? js::get(js::deref(js::opt_ref(sinfo), "termLabels")->termLabels, (js::get(js::deref(js::opt_ref(sinfo), "assign")->assign, js::deref(term, "col")->col) - 1.0)) : js::get(js::deref(js::opt_ref(sinfo), "coefNames")->coefNames, js::deref(term, "col")->col))) : (!js::is_undefined(sinfo) ? (((js::length(group) == 1.0) ? js::nullish<js::String>(js::fn_of(termOf, "termOf")(group), [&]() { return js::get(js::deref(js::opt_ref(sinfo), "coefNames")->coefNames, js::deref(term, "col")->col); }) : js::get(js::deref(js::opt_ref(sinfo), "coefNames")->coefNames, js::deref(term, "col")->col))) : ((js::length(group) > 1.0) ? js::concat(js::String("g"), (sourceIndex + 1.0), js::String("x"), (js::deref(term, "col")->col + 1.0)) : js::concat(js::String("x"), (js::deref(term, "col")->col + 1.0))))));  // coxZph.ts:446
+    double k = columns.indexOf(js::deref(term, "col")->col);  // coxZph.ts:447
+    (js::ref(js::ref_row(L, k), js::ii(j)) = js::get(js::deref(js::opt_ref(data), "inverseCovariateScale")->inverseCovariateScale, js::deref(term, "col")->col));  // coxZph.ts:448
+    intercept.push(js::get(js::deref(fit, "coefficients")->coefficients, js::deref(term, "col")->col));  // coxZph.ts:449
+    rowNames.push(((!js::is_undefined(sinfo) && ((!js::is_undefined(formulaGroups) || js::seq(js::deref(options, "terms")->terms, false)))) ? (((!js::is_undefined(formulaGroups) && (js::length(group) == 1.0)) ? js::get(js::deref(js::opt_ref(sinfo), "termLabels")->termLabels, (js::get(js::deref(js::opt_ref(sinfo), "assign")->assign, js::deref(term, "col")->col) - 1.0)) : js::get(js::deref(js::opt_ref(sinfo), "coefNames")->coefNames, js::deref(term, "col")->col))) : (!js::is_undefined(sinfo) ? (((js::length(group) == 1.0) ? js::nullish<js::String>(js::fn_of(termOf, "termOf")(group), [&]() { return js::get(js::deref(js::opt_ref(sinfo), "coefNames")->coefNames, js::deref(term, "col")->col); }) : js::get(js::deref(js::opt_ref(sinfo), "coefNames")->coefNames, js::deref(term, "col")->col))) : ((js::length(group) > 1.0) ? js::concat(js::String("g"), (sourceIndex + 1.0), js::String("x"), (js::deref(term, "col")->col + 1.0)) : js::concat(js::String("x"), (js::deref(term, "col")->col + 1.0))))));  // coxZph.ts:450
   }
-});  // coxZph.ts:432
+});  // coxZph.ts:436
   if (!js::is_undefined(own)) {
-    js::Array<js::Array<double>> onBasis = ::rs::models::emmLinalg::transpose(js::arg_copy(js::cast<js::Array<js::Array<double>>>(::rs::models::emmLinalg::transpose(L).map([&](js::Array<double> column) -> js::Array<double> { return ::rs::models::designBasis::toBasis(js::arg_copy(js::deref(js::opt_ref(own), "r")->r), column); }))));  // coxZph.ts:454
-    L.forEach([&](js::Array<double> row, double k) -> void { row.forEach([&](double _u, double j) -> double { return ((js::ref(row, js::ii(j)) = js::get(js::get_row(onBasis, js::ii(k)), js::ii(j)))); }); });  // coxZph.ts:455
-  }  // coxZph.ts:452
+    js::Array<js::Array<double>> onBasis = ::rs::models::emmLinalg::transpose(js::arg_copy(js::cast<js::Array<js::Array<double>>>(::rs::models::emmLinalg::transpose(L).map([&](js::Array<double> column) -> js::Array<double> { return ::rs::models::designBasis::toBasis(js::arg_copy(js::deref(js::opt_ref(own), "r")->r), column); }))));  // coxZph.ts:458
+    L.forEach([&](js::Array<double> row, double k) -> void { row.forEach([&](double _u, double j) -> double { return ((js::ref(row, js::ii(j)) = js::get(js::get_row(onBasis, js::ii(k)), js::ii(j)))); }); });  // coxZph.ts:459
+  }  // coxZph.ts:456
   js::Array<double> columnExp = js::Array_from_length<double>(q, [&](js::Value _u, double j) -> double {
-  double max_ = 0.0;  // coxZph.ts:462
+  double max_ = 0.0;  // coxZph.ts:466
   for (double k = 0.0; (k < p); k++) {
-    (max_ = js::Math::max(max_, js::Math::abs(js::get(js::get_row(L, js::ii(k)), js::ii(j)))));  // coxZph.ts:463
-  }  // coxZph.ts:463
+    (max_ = js::Math::max(max_, js::Math::abs(js::get(js::get_row(L, js::ii(k)), js::ii(j)))));  // coxZph.ts:467
+  }  // coxZph.ts:467
   if (!(((max_ > 0.0) && js::Number::isFinite(max_)))) {
-    throw js::Error(js::String("the proportional-hazards residual variance is singular"));  // coxZph.ts:464
-  }  // coxZph.ts:464
-  return js::Math::floor(js::Math::log2(max_));  // coxZph.ts:465
-});  // coxZph.ts:461
-  js::Array<js::Array<double>> scaledL = js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexp(v, (-js::get(columnExp, js::ii(j)))); })); }));  // coxZph.ts:467
-  js::Opt<js::Obj<::rs::models::designBasis::DesignBasis>> ofL = (js::is_undefined(own) ? js::cast<js::Opt<js::Obj<::rs::models::designBasis::DesignBasis>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::models::designBasis::DesignBasis>>>(::rs::models::designBasis::designBasis(scaledL)));  // coxZph.ts:469
-  js::Array<js::Array<double>> left = js::nullish<js::Array<js::Array<double>>>([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o11 = ofL; if (js::is_nullish(__o11)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::designBasis::DesignBasis>>(__o11), "q")->q); }(), [&]() { return scaledL; });  // coxZph.ts:470
-  js::Array<js::Array<double>> IL = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return ::rs::models::coxZph::zeros(q); });  // coxZph.ts:471
+    throw js::Error(js::String("the proportional-hazards residual variance is singular"));  // coxZph.ts:468
+  }  // coxZph.ts:468
+  return js::Math::floor(js::Math::log2(max_));  // coxZph.ts:469
+});  // coxZph.ts:465
+  js::Array<js::Array<double>> scaledL = js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexp(v, (-js::get(columnExp, js::ii(j)))); })); }));  // coxZph.ts:471
+  js::Opt<js::Obj<::rs::models::designBasis::DesignBasis>> ofL = (js::is_undefined(own) ? js::cast<js::Opt<js::Obj<::rs::models::designBasis::DesignBasis>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::models::designBasis::DesignBasis>>>(::rs::models::designBasis::designBasis(scaledL)));  // coxZph.ts:473
+  js::Array<js::Array<double>> left = js::nullish<js::Array<js::Array<double>>>([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o10 = ofL; if (js::is_nullish(__o10)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::designBasis::DesignBasis>>(__o10), "q")->q); }(), [&]() { return scaledL; });  // coxZph.ts:474
+  js::Array<js::Array<double>> IL = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return ::rs::models::coxZph::zeros(q); });  // coxZph.ts:475
   for (double a = 0.0; (a < p); a++) {
     for (double j = 0.0; (j < q); j++) {
       for (double b = 0.0; (b < p); b++) {
-        (js::ref(js::ref_row(IL, js::ii(a)), js::ii(j)) += (js::get(js::get_row(info, js::ii(a)), js::ii(b)) * js::get(js::get_row(left, js::ii(b)), js::ii(j))));  // coxZph.ts:473
-      }  // coxZph.ts:473
-    }  // coxZph.ts:472
-  }  // coxZph.ts:472
-  js::Array<js::Array<double>> J = ::rs::models::coxZph::square(q);  // coxZph.ts:475
-  for (double a = 0.0; (a < q); a++) {
-    for (double b = 0.0; (b < q); b++) {
-      for (double k = 0.0; (k < p); k++) {
-        (js::ref(js::ref_row(J, js::ii(a)), js::ii(b)) += (js::get(js::get_row(left, js::ii(k)), js::ii(a)) * js::get(js::get_row(IL, js::ii(k)), js::ii(b))));  // coxZph.ts:477
+        (js::ref(js::ref_row(IL, js::ii(a)), js::ii(j)) += (js::get(js::get_row(info, js::ii(a)), js::ii(b)) * js::get(js::get_row(left, js::ii(b)), js::ii(j))));  // coxZph.ts:477
       }  // coxZph.ts:477
     }  // coxZph.ts:476
   }  // coxZph.ts:476
+  js::Array<js::Array<double>> J = ::rs::models::coxZph::square(q);  // coxZph.ts:479
+  for (double a = 0.0; (a < q); a++) {
+    for (double b = 0.0; (b < q); b++) {
+      for (double k = 0.0; (k < p); k++) {
+        (js::ref(js::ref_row(J, js::ii(a)), js::ii(b)) += (js::get(js::get_row(left, js::ii(k)), js::ii(a)) * js::get(js::get_row(IL, js::ii(k)), js::ii(b))));  // coxZph.ts:481
+      }  // coxZph.ts:481
+    }  // coxZph.ts:480
+  }  // coxZph.ts:480
   for (double a = 0.0; (a < q); a++) {
     for (double b = 0.0; (b < a); b++) {
-      double v = (((js::get(js::get_row(J, js::ii(a)), js::ii(b)) + js::get(js::get_row(J, js::ii(b)), js::ii(a)))) / 2.0);  // coxZph.ts:480
-      (js::ref(js::ref_row(J, js::ii(a)), js::ii(b)) = v);  // coxZph.ts:481
-      (js::ref(js::ref_row(J, js::ii(b)), js::ii(a)) = v);  // coxZph.ts:482
-    }  // coxZph.ts:479
-  }  // coxZph.ts:479
-  js::Array<js::Array<double>> Jinv = js::hole<js::Array<js::Array<double>>>();  // coxZph.ts:484
+      double v = (((js::get(js::get_row(J, js::ii(a)), js::ii(b)) + js::get(js::get_row(J, js::ii(b)), js::ii(a)))) / 2.0);  // coxZph.ts:484
+      (js::ref(js::ref_row(J, js::ii(a)), js::ii(b)) = v);  // coxZph.ts:485
+      (js::ref(js::ref_row(J, js::ii(b)), js::ii(a)) = v);  // coxZph.ts:486
+    }  // coxZph.ts:483
+  }  // coxZph.ts:483
+  js::Array<js::Array<double>> Jinv = js::hole<js::Array<js::Array<double>>>();  // coxZph.ts:488
   try {
-    (Jinv = js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(J))));  // coxZph.ts:486
+    (Jinv = js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(J))));  // coxZph.ts:490
   }
   catch (...) {
-    throw js::Error(js::String("the proportional-hazards residual variance is singular"));  // coxZph.ts:488
+    throw js::Error(js::String("the proportional-hazards residual variance is singular"));  // coxZph.ts:492
   }
   for (double a = 0.0; (a < q); a++) {
     for (double b = 0.0; (b < a); b++) {
-      double v = (((js::get(js::get_row(Jinv, js::ii(a)), js::ii(b)) + js::get(js::get_row(Jinv, js::ii(b)), js::ii(a)))) / 2.0);  // coxZph.ts:491
-      (js::ref(js::ref_row(Jinv, js::ii(a)), js::ii(b)) = v);  // coxZph.ts:492
-      (js::ref(js::ref_row(Jinv, js::ii(b)), js::ii(a)) = v);  // coxZph.ts:493
-    }  // coxZph.ts:490
-  }  // coxZph.ts:490
-  js::Array<js::Array<double>> variance = js::cast<js::Array<js::Array<double>>>(((js::is_undefined(ofL) ? Jinv : ::rs::models::designBasis::covarianceOfDesign(js::arg_copy(js::deref(js::opt_ref(ofL), "r")->r), Jinv))).map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (js::length(eventInput) * ::rs::internal::summary::ldexpWide(v, (((-js::get(columnExp, js::ii(i))) - js::get(columnExp, js::ii(j))) - js::deref(js::opt_ref(data), "weightExp")->weightExp))); })); }));  // coxZph.ts:497
+      double v = (((js::get(js::get_row(Jinv, js::ii(a)), js::ii(b)) + js::get(js::get_row(Jinv, js::ii(b)), js::ii(a)))) / 2.0);  // coxZph.ts:495
+      (js::ref(js::ref_row(Jinv, js::ii(a)), js::ii(b)) = v);  // coxZph.ts:496
+      (js::ref(js::ref_row(Jinv, js::ii(b)), js::ii(a)) = v);  // coxZph.ts:497
+    }  // coxZph.ts:494
+  }  // coxZph.ts:494
+  js::Array<js::Array<double>> variance = js::cast<js::Array<js::Array<double>>>(((js::is_undefined(ofL) ? Jinv : ::rs::models::designBasis::covarianceOfDesign(js::arg_copy(js::deref(js::opt_ref(ofL), "r")->r), Jinv))).map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (js::length(eventInput) * ::rs::internal::summary::ldexpWide(v, (((-js::get(columnExp, js::ii(i))) - js::get(columnExp, js::ii(j))) - js::deref(js::opt_ref(data), "weightExp")->weightExp))); })); }));  // coxZph.ts:501
   js::Array<js::Array<double>> y = js::cast<js::Array<js::Array<double>>>(events.map([&](js::Obj<::rs::models::coxZph::EventRecord> event) -> js::Array<double> {
-  js::Array<double> ls = ::rs::models::coxZph::zeros(q);  // coxZph.ts:501
+  js::Array<double> ls = ::rs::models::coxZph::zeros(q);  // coxZph.ts:505
   for (double a = 0.0; (a < q); a++) {
     for (double k = 0.0; (k < p); k++) {
-      (js::ref(ls, js::ii(a)) += (js::get(js::get_row(left, js::ii(k)), js::ii(a)) * js::get(js::deref(event, "residual")->residual, js::ii(k))));  // coxZph.ts:502
-    }  // coxZph.ts:502
-  }  // coxZph.ts:502
-  js::Opt<js::Array<double>> moved = (js::is_undefined(ofL) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(::rs::models::mixedBasis::solveUpper(js::arg_copy(js::deref(js::opt_ref(ofL), "r")->r), js::arg_copy(js::cast<js::Array<double>>(Jinv.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, ls); }))))));  // coxZph.ts:503
-  return js::cast<js::Array<double>>(intercept.map([&](double b, double j) -> double {
-  double delta = js::nullish<double>([&]() -> js::Opt<double> { auto __o12 = moved; if (js::is_nullish(__o12)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o12), js::ii(j)); }(), [&]() { return 0.0; });  // coxZph.ts:505
-  if (js::is_undefined(moved)) {
-    for (double k = 0.0; (k < q); k++) {
-      (delta += (js::get(ls, js::ii(k)) * js::get(js::get_row(Jinv, js::ii(k)), js::ii(j))));  // coxZph.ts:506
+      (js::ref(ls, js::ii(a)) += (js::get(js::get_row(left, js::ii(k)), js::ii(a)) * js::get(js::deref(event, "residual")->residual, js::ii(k))));  // coxZph.ts:506
     }  // coxZph.ts:506
   }  // coxZph.ts:506
-  return (b + (js::length(eventInput) * ::rs::internal::summary::ldexpWide(delta, ((-js::get(columnExp, js::ii(j))) - js::deref(js::opt_ref(data), "weightExp")->weightExp))));  // coxZph.ts:507
+  js::Opt<js::Array<double>> moved = (js::is_undefined(ofL) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(::rs::models::mixedBasis::solveUpper(js::arg_copy(js::deref(js::opt_ref(ofL), "r")->r), js::arg_copy(js::cast<js::Array<double>>(Jinv.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, ls); }))))));  // coxZph.ts:507
+  return js::cast<js::Array<double>>(intercept.map([&](double b, double j) -> double {
+  double delta = js::nullish<double>([&]() -> js::Opt<double> { auto __o11 = moved; if (js::is_nullish(__o11)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o11), js::ii(j)); }(), [&]() { return 0.0; });  // coxZph.ts:509
+  if (js::is_undefined(moved)) {
+    for (double k = 0.0; (k < q); k++) {
+      (delta += (js::get(ls, js::ii(k)) * js::get(js::get_row(Jinv, js::ii(k)), js::ii(j))));  // coxZph.ts:510
+    }  // coxZph.ts:510
+  }  // coxZph.ts:510
+  return (b + (js::length(eventInput) * ::rs::internal::summary::ldexpWide(delta, ((-js::get(columnExp, js::ii(j))) - js::deref(js::opt_ref(data), "weightExp")->weightExp))));  // coxZph.ts:511
+}));  // coxZph.ts:508
 }));  // coxZph.ts:504
-}));  // coxZph.ts:500
-  js::Array<double> chisq = js::Array<double>{};  // coxZph.ts:513
-  js::Array<double> df = js::Array<double>{};  // coxZph.ts:514
-  js::Array<double> pValues = js::Array<double>{};  // coxZph.ts:515
-  js::Array<js::Array<double>> testGroups = js::cast<js::Array<js::Array<double>>>(expanded.map([&](js::Obj<::rs::_anon::coxZph_expandedItem> term) -> js::Array<double> { return (js::deref(term, "collapsed")->collapsed ? js::cast<js::Array<double>>(js::get(groups, js::deref(term, "group")->group).map([&](double col) -> double { return columns.indexOf(col); })) : js::Array<double>{columns.indexOf(js::deref(term, "col")->col)}); }));  // coxZph.ts:516
+  js::Array<double> chisq = js::Array<double>{};  // coxZph.ts:517
+  js::Array<double> df = js::Array<double>{};  // coxZph.ts:518
+  js::Array<double> pValues = js::Array<double>{};  // coxZph.ts:519
+  js::Array<js::Array<double>> testGroups = js::cast<js::Array<js::Array<double>>>(expanded.map([&](js::Obj<::rs::_anon::coxZph_expandedItem> term) -> js::Array<double> { return (js::deref(term, "collapsed")->collapsed ? js::cast<js::Array<double>>(js::get(groups, js::deref(term, "group")->group).map([&](double col) -> double { return columns.indexOf(col); })) : js::Array<double>{columns.indexOf(js::deref(term, "col")->col)}); }));  // coxZph.ts:520
   for (js::Array<double> group : js::arg_copy(testGroups)) {
-    js::Array<js::Array<double>> sub = js::cast<js::Array<js::Array<double>>>(group.map([&](double a) -> js::Array<double> { return js::cast<js::Array<double>>(group.map([&](double b) -> double { return js::get(js::get_row(M, a), b); })); }));  // coxZph.ts:520
-    js::Array<double> u = js::cast<js::Array<double>>(group.map([&](double a) -> double { return js::get(U, a); }));  // coxZph.ts:521
+    js::Array<js::Array<double>> sub = js::cast<js::Array<js::Array<double>>>(group.map([&](double a) -> js::Array<double> { return js::cast<js::Array<double>>(group.map([&](double b) -> double { return js::get(js::get_row(M, a), b); })); }));  // coxZph.ts:524
+    js::Array<double> u = js::cast<js::Array<double>>(group.map([&](double a) -> double { return js::get(U, a); }));  // coxZph.ts:525
     if (!js::is_undefined(own)) {
-      js::Array<js::Array<double>> P = ::rs::models::emmLinalg::transpose(js::arg_copy(js::deref(::rs::models::designBasis::designBasis(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(js::opt_ref(own), "r")->r.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(group.map([&](double a) -> double { return js::get(row, a); })); })))), "q")->q));  // coxZph.ts:525
-      (sub = js::cast<js::Array<js::Array<double>>>(P.map([&](js::Array<double> a) -> js::Array<double> { return js::cast<js::Array<double>>(P.map([&](js::Array<double> b) -> double { return js::cast<double>(a.reduce([&](double sum, double v, double i) -> double { return (sum + (v * ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(M, js::ii(i))), js::arg_copy(b)))); }, 0.0)); })); })));  // coxZph.ts:526
-      (u = js::cast<js::Array<double>>(P.map([&](js::Array<double> a) -> double { return ::rs::internal::denseHelpers::dot(a, U); })));  // coxZph.ts:527
-    }  // coxZph.ts:522
-    js::Array<double> estimate = js::hole<js::Array<double>>();  // coxZph.ts:529
+      js::Array<js::Array<double>> P = ::rs::models::emmLinalg::transpose(js::arg_copy(js::deref(::rs::models::designBasis::designBasis(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(js::opt_ref(own), "r")->r.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(group.map([&](double a) -> double { return js::get(row, a); })); })))), "q")->q));  // coxZph.ts:529
+      (sub = js::cast<js::Array<js::Array<double>>>(P.map([&](js::Array<double> a) -> js::Array<double> { return js::cast<js::Array<double>>(P.map([&](js::Array<double> b) -> double { return js::cast<double>(a.reduce([&](double sum, double v, double i) -> double { return (sum + (v * ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(M, js::ii(i))), js::arg_copy(b)))); }, 0.0)); })); })));  // coxZph.ts:530
+      (u = js::cast<js::Array<double>>(P.map([&](js::Array<double> a) -> double { return ::rs::internal::denseHelpers::dot(a, U); })));  // coxZph.ts:531
+    }  // coxZph.ts:526
+    js::Array<double> estimate = js::hole<js::Array<double>>();  // coxZph.ts:533
     try {
-      (estimate = js::cast<js::Array<double>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(sub), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(u))));  // coxZph.ts:531
+      (estimate = js::cast<js::Array<double>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(sub), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(u))));  // coxZph.ts:535
     }
     catch (...) {
-      throw js::Error(js::String("the proportional-hazards term information is singular"));  // coxZph.ts:533
+      throw js::Error(js::String("the proportional-hazards term information is singular"));  // coxZph.ts:537
     }
-    double stat = [&]() -> double { auto __arg13 = js::Math::max(0.0, js::cast<double>(u.reduce([&](double sum, double v, double i) -> double { return (sum + (v * js::get(estimate, js::ii(i)))); }, 0.0))); auto __arg14 = js::deref(js::opt_ref(data), "weightExp")->weightExp; return ::rs::internal::summary::ldexp(__arg13, __arg14); }();  // coxZph.ts:535
-    chisq.push(stat);  // coxZph.ts:536
-    df.push(js::length(group));  // coxZph.ts:537
-    pValues.push(js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(stat), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::length(group))), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o15 = js::make<::rs::_anon::pbetaScalar_options>(); __o15->lowerTail = js::cast<js::Opt<bool>>(false); return __o15; }()))));  // coxZph.ts:538
-  }  // coxZph.ts:519
+    double stat = [&]() -> double { auto __arg12 = js::Math::max(0.0, js::cast<double>(u.reduce([&](double sum, double v, double i) -> double { return (sum + (v * js::get(estimate, js::ii(i)))); }, 0.0))); auto __arg13 = js::deref(js::opt_ref(data), "weightExp")->weightExp; return ::rs::internal::summary::ldexp(__arg12, __arg13); }();  // coxZph.ts:539
+    chisq.push(stat);  // coxZph.ts:540
+    df.push(js::length(group));  // coxZph.ts:541
+    pValues.push(js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(stat), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::length(group))), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o14 = js::make<::rs::_anon::pbetaScalar_options>(); __o14->lowerTail = js::cast<js::Opt<bool>>(false); return __o14; }()))));  // coxZph.ts:542
+  }  // coxZph.ts:523
   if (global) {
-    js::Array<double> estimate = js::hole<js::Array<double>>();  // coxZph.ts:541
+    js::Array<double> estimate = js::hole<js::Array<double>>();  // coxZph.ts:545
     try {
-      (estimate = js::cast<js::Array<double>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(M), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(U))));  // coxZph.ts:543
+      (estimate = js::cast<js::Array<double>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(M), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(U))));  // coxZph.ts:547
     }
     catch (...) {
-      throw js::Error(js::String("the global proportional-hazards information is singular"));  // coxZph.ts:545
+      throw js::Error(js::String("the global proportional-hazards information is singular"));  // coxZph.ts:549
     }
-    double stat = [&]() -> double { auto __arg16 = js::Math::max(0.0, js::cast<double>(U.reduce([&](double sum, double v, double i) -> double { return (sum + (v * js::get(estimate, js::ii(i)))); }, 0.0))); auto __arg17 = js::deref(js::opt_ref(data), "weightExp")->weightExp; return ::rs::internal::summary::ldexp(__arg16, __arg17); }();  // coxZph.ts:547
-    chisq.push(stat);  // coxZph.ts:548
-    df.push(p);  // coxZph.ts:549
-    pValues.push(js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(stat), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(p), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o18 = js::make<::rs::_anon::pbetaScalar_options>(); __o18->lowerTail = js::cast<js::Opt<bool>>(false); return __o18; }()))));  // coxZph.ts:550
-    rowNames.push(js::String("GLOBAL"));  // coxZph.ts:551
-  }  // coxZph.ts:540
-  js::Obj<::rs::models::coxZph::CoxZphResult> result = [&]() { auto __o19 = js::make<::rs::models::coxZph::CoxZphResult>(); __o19->rowNames = rowNames; __o19->chisq = chisq; __o19->df = df; __o19->p = pValues; __o19->pValue = pValues; __o19->x = js::cast<js::Array<double>>(events.map([&](js::Obj<::rs::models::coxZph::EventRecord> event) -> double { return js::deref(event, "g")->g; })); __o19->time = js::cast<js::Array<double>>(events.map([&](js::Obj<::rs::models::coxZph::EventRecord> event) -> double { return js::deref(event, "time")->time; })); if (js::is_undefined(js::deref(js::opt_ref(data), "strata")->strata)) {  } else { __o19->strata = js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(events.map([&](js::Obj<::rs::models::coxZph::EventRecord> event) -> js::String { return ::rs::internal::levels::levelText(js::arg_copy(js::cast<js::Value>(js::get_elem<std::variant<double, js::String>>(js::deref(js::opt_ref(data), "strata")->strata, js::deref(event, "input")->input)))); }))); } __o19->y = y; __o19->var = variance; __o19->transform = transform; __o19->warnings = warnings; return __o19; }();  // coxZph.ts:554
-  return ::rs::internal::warnings::reported<js::Obj<::rs::models::coxZph::CoxZphResult>>(js::arg_copy(js::String("coxZph")), result, js::Array<js::Value>{js::cast<js::Value>(fit)});  // coxZph.ts:568
+    double stat = [&]() -> double { auto __arg15 = js::Math::max(0.0, js::cast<double>(U.reduce([&](double sum, double v, double i) -> double { return (sum + (v * js::get(estimate, js::ii(i)))); }, 0.0))); auto __arg16 = js::deref(js::opt_ref(data), "weightExp")->weightExp; return ::rs::internal::summary::ldexp(__arg15, __arg16); }();  // coxZph.ts:551
+    chisq.push(stat);  // coxZph.ts:552
+    df.push(p);  // coxZph.ts:553
+    pValues.push(js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(stat), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(p), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o17 = js::make<::rs::_anon::pbetaScalar_options>(); __o17->lowerTail = js::cast<js::Opt<bool>>(false); return __o17; }()))));  // coxZph.ts:554
+    rowNames.push(js::String("GLOBAL"));  // coxZph.ts:555
+  }  // coxZph.ts:544
+  js::Obj<::rs::models::coxZph::CoxZphResult> result = [&]() { auto __o18 = js::make<::rs::models::coxZph::CoxZphResult>(); __o18->rowNames = rowNames; __o18->chisq = chisq; __o18->df = df; __o18->p = pValues; __o18->pValue = pValues; __o18->x = js::cast<js::Array<double>>(events.map([&](js::Obj<::rs::models::coxZph::EventRecord> event) -> double { return js::deref(event, "g")->g; })); __o18->time = js::cast<js::Array<double>>(events.map([&](js::Obj<::rs::models::coxZph::EventRecord> event) -> double { return js::deref(event, "time")->time; })); if (js::is_undefined(js::deref(js::opt_ref(data), "strata")->strata)) {  } else { __o18->strata = js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(events.map([&](js::Obj<::rs::models::coxZph::EventRecord> event) -> js::String { return ::rs::internal::levels::levelText(js::arg_copy(js::cast<js::Value>(js::get_elem<std::variant<double, js::String>>(js::deref(js::opt_ref(data), "strata")->strata, js::deref(event, "input")->input)))); }))); } __o18->y = y; __o18->var = variance; __o18->transform = transform; __o18->warnings = warnings; return __o18; }();  // coxZph.ts:558
+  return ::rs::internal::warnings::reported<js::Obj<::rs::models::coxZph::CoxZphResult>>(js::arg_copy(js::String("coxZph")), result, js::Array<js::Value>{js::cast<js::Value>(fit)});  // coxZph.ts:572
 }
 
 }  // namespace rs::models::coxZph

@@ -139,207 +139,207 @@ js::Obj<::rs::smoothing::smoothSpline::SmoothSplineResult> smoothSpline(js::Arra
   if (!js::Number::isInteger(nknots)) {
     throw js::RangeError(js::String("'nknots' must be an integer"));  // smoothSpline.ts:263
   }  // smoothSpline.ts:263
-  js::Array<double> inner = (js::seq(js::deref(options, "allKnots")->allKnots, true) ? xbar.slice() : js::Array_from_length<double>(nknots, [&](js::Value _u, double i) -> double { return js::get(xbar, (js::Math::floor((1.0 + (i * ((((nx - 1.0)) / ((nknots - 1.0))))))) - 1.0)); }));  // smoothSpline.ts:264
-  js::Array<double> knot = js::array_lit<double>{js::get(inner, js::ii(0.0)), js::get(inner, js::ii(0.0)), js::get(inner, js::ii(0.0)), js::spread(inner), js::get(inner, (nknots - 1.0)), js::get(inner, (nknots - 1.0)), js::get(inner, (nknots - 1.0))}.a;  // smoothSpline.ts:265
-  double nk = (nknots + 2.0);  // smoothSpline.ts:266
-  js::Array<js::Array<double>> B = js::cast<js::Array<js::Array<double>>>(xbar.map([&](double u) -> js::Array<double> { return ::rs::models::formulaExpr::bsplineValues(knot, 4.0, u); }));  // smoothSpline.ts:268
-  js::Array<js::Array<double>> XtWX = js::Array_from_length<js::Array<double>>(nk, [&]() -> js::Array<double> { return js::Array<double>::of_length(nk).fill(0.0); });  // smoothSpline.ts:269
-  js::Array<double> XtWz = js::Array<double>::of_length(nk).fill(0.0);  // smoothSpline.ts:270
+  js::Array<double> inner = (js::seq(js::deref(options, "allKnots")->allKnots, true) ? xbar.slice() : js::Array_from_length<double>(nknots, [&](js::Value _u, double i) -> double { return js::get(xbar, ((i == (nknots - 1.0)) ? (nx - 1.0) : (js::Math::floor((1.0 + (i * ((((nx - 1.0)) / ((nknots - 1.0))))))) - 1.0))); }));  // smoothSpline.ts:266
+  js::Array<double> knot = js::array_lit<double>{js::get(inner, js::ii(0.0)), js::get(inner, js::ii(0.0)), js::get(inner, js::ii(0.0)), js::spread(inner), js::get(inner, (nknots - 1.0)), js::get(inner, (nknots - 1.0)), js::get(inner, (nknots - 1.0))}.a;  // smoothSpline.ts:267
+  double nk = (nknots + 2.0);  // smoothSpline.ts:268
+  js::Array<js::Array<double>> B = js::cast<js::Array<js::Array<double>>>(xbar.map([&](double u) -> js::Array<double> { return ::rs::models::formulaExpr::bsplineValues(knot, 4.0, u); }));  // smoothSpline.ts:270
+  js::Array<js::Array<double>> XtWX = js::Array_from_length<js::Array<double>>(nk, [&]() -> js::Array<double> { return js::Array<double>::of_length(nk).fill(0.0); });  // smoothSpline.ts:271
+  js::Array<double> XtWz = js::Array<double>::of_length(nk).fill(0.0);  // smoothSpline.ts:272
   B.forEach([&](js::Array<double> row, double k) -> void {
   for (double i = 0.0; (i < nk); i++) {
     if (js::seq(js::get_opt(row, js::ii(i)), 0.0)) {
       continue;
-    }  // smoothSpline.ts:273
-    (js::ref(XtWz, js::ii(i)) += ((js::get(wk, js::ii(k)) * js::get(row, js::ii(i))) * js::get(yin, js::ii(k))));  // smoothSpline.ts:274
+    }  // smoothSpline.ts:275
+    (js::ref(XtWz, js::ii(i)) += ((js::get(wk, js::ii(k)) * js::get(row, js::ii(i))) * js::get(yin, js::ii(k))));  // smoothSpline.ts:276
     for (double j = 0.0; (j < nk); j++) {
       if (!js::seq(js::get_opt(row, js::ii(j)), 0.0)) {
-        (js::ref(js::ref_row(XtWX, js::ii(i)), js::ii(j)) += ((js::get(wk, js::ii(k)) * js::get(row, js::ii(i))) * js::get(row, js::ii(j))));  // smoothSpline.ts:275
-      }  // smoothSpline.ts:275
-    }  // smoothSpline.ts:275
-  }  // smoothSpline.ts:272
-});  // smoothSpline.ts:271
-  js::Array<js::Array<double>> Omega = js::Array_from_length<js::Array<double>>(nk, [&]() -> js::Array<double> { return js::Array<double>::of_length(nk).fill(0.0); });  // smoothSpline.ts:279
+        (js::ref(js::ref_row(XtWX, js::ii(i)), js::ii(j)) += ((js::get(wk, js::ii(k)) * js::get(row, js::ii(i))) * js::get(row, js::ii(j))));  // smoothSpline.ts:277
+      }  // smoothSpline.ts:277
+    }  // smoothSpline.ts:277
+  }  // smoothSpline.ts:274
+});  // smoothSpline.ts:273
+  js::Array<js::Array<double>> Omega = js::Array_from_length<js::Array<double>>(nk, [&]() -> js::Array<double> { return js::Array<double>::of_length(nk).fill(0.0); });  // smoothSpline.ts:281
   for (double q = 3.0; (q < (js::length(knot) - 4.0)); q++) {
-    double lo = js::get(knot, js::ii(q));  // smoothSpline.ts:281
-    double hi = js::get(knot, js::ii((q + 1.0)));  // smoothSpline.ts:281
-    double h = (hi - lo);  // smoothSpline.ts:281
+    double lo = js::get(knot, js::ii(q));  // smoothSpline.ts:283
+    double hi = js::get(knot, js::ii((q + 1.0)));  // smoothSpline.ts:283
+    double h = (hi - lo);  // smoothSpline.ts:283
     if (!((h > 0.0))) {
       continue;
-    }  // smoothSpline.ts:282
-    js::Array<double> m1 = ::rs::models::formulaExpr::bsplineValues(knot, 4.0, (lo + (0.25 * h)), js::cast<js::Opt<double>>(2.0));  // smoothSpline.ts:284
-    js::Array<double> m2 = ::rs::models::formulaExpr::bsplineValues(knot, 4.0, (lo + (0.75 * h)), js::cast<js::Opt<double>>(2.0));  // smoothSpline.ts:284
-    js::Array<double> s = js::cast<js::Array<double>>(m1.map([&](double v, double i) -> double { return (((js::get(m2, js::ii(i)) - v)) / ((0.5 * h))); }));  // smoothSpline.ts:285
-    js::Array<double> a0 = js::cast<js::Array<double>>(m1.map([&](double v, double i) -> double { return (v - ((js::get(s, js::ii(i)) * 0.25) * h)); }));  // smoothSpline.ts:286
+    }  // smoothSpline.ts:284
+    js::Array<double> m1 = ::rs::models::formulaExpr::bsplineValues(knot, 4.0, (lo + (0.25 * h)), js::cast<js::Opt<double>>(2.0));  // smoothSpline.ts:286
+    js::Array<double> m2 = ::rs::models::formulaExpr::bsplineValues(knot, 4.0, (lo + (0.75 * h)), js::cast<js::Opt<double>>(2.0));  // smoothSpline.ts:286
+    js::Array<double> s = js::cast<js::Array<double>>(m1.map([&](double v, double i) -> double { return (((js::get(m2, js::ii(i)) - v)) / ((0.5 * h))); }));  // smoothSpline.ts:287
+    js::Array<double> a0 = js::cast<js::Array<double>>(m1.map([&](double v, double i) -> double { return (v - ((js::get(s, js::ii(i)) * 0.25) * h)); }));  // smoothSpline.ts:288
     for (double i = 0.0; (i < nk); i++) {
       if ((js::seq(js::get_opt(a0, js::ii(i)), 0.0) && js::seq(js::get_opt(s, js::ii(i)), 0.0))) {
         continue;
-      }  // smoothSpline.ts:288
+      }  // smoothSpline.ts:290
       for (double j = 0.0; (j < nk); j++) {
         if ((js::seq(js::get_opt(a0, js::ii(j)), 0.0) && js::seq(js::get_opt(s, js::ii(j)), 0.0))) {
           continue;
-        }  // smoothSpline.ts:290
-        (js::ref(js::ref_row(Omega, js::ii(i)), js::ii(j)) += (h * ((((js::get(a0, js::ii(i)) * js::get(a0, js::ii(j))) + ((((((js::get(a0, js::ii(i)) * js::get(s, js::ii(j))) + (js::get(a0, js::ii(j)) * js::get(s, js::ii(i))))) * h)) / 2.0)) + ((((::rs::smoothing::smoothSpline::KAPPA * js::get(s, js::ii(i))) * js::get(s, js::ii(j))) * h) * h)))));  // smoothSpline.ts:291
-      }  // smoothSpline.ts:289
-    }  // smoothSpline.ts:287
-  }  // smoothSpline.ts:280
-  double t1 = 0.0;  // smoothSpline.ts:295
-  double t2 = 0.0;  // smoothSpline.ts:295
+        }  // smoothSpline.ts:292
+        (js::ref(js::ref_row(Omega, js::ii(i)), js::ii(j)) += (h * ((((js::get(a0, js::ii(i)) * js::get(a0, js::ii(j))) + ((((((js::get(a0, js::ii(i)) * js::get(s, js::ii(j))) + (js::get(a0, js::ii(j)) * js::get(s, js::ii(i))))) * h)) / 2.0)) + ((((::rs::smoothing::smoothSpline::KAPPA * js::get(s, js::ii(i))) * js::get(s, js::ii(j))) * h) * h)))));  // smoothSpline.ts:293
+      }  // smoothSpline.ts:291
+    }  // smoothSpline.ts:289
+  }  // smoothSpline.ts:282
+  double t1 = 0.0;  // smoothSpline.ts:297
+  double t2 = 0.0;  // smoothSpline.ts:297
   for (double i = 2.0; (i <= (nk - 4.0)); i++) {
-    (t1 += js::get(js::get_row(XtWX, js::ii(i)), js::ii(i)));  // smoothSpline.ts:298
-    (t2 += js::get(js::get_row(Omega, js::ii(i)), js::ii(i)));  // smoothSpline.ts:299
-  }  // smoothSpline.ts:297
-  double ratio = (t1 / t2);  // smoothSpline.ts:301
-  double dfOffset = js::nullish<double>(js::deref(options, "dfOffset")->dfOffset, [&]() { return 0.0; });  // smoothSpline.ts:302
-  double penalty = js::nullish<double>(js::deref(options, "penalty")->penalty, [&]() { return 1.0; });  // smoothSpline.ts:302
+    (t1 += js::get(js::get_row(XtWX, js::ii(i)), js::ii(i)));  // smoothSpline.ts:300
+    (t2 += js::get(js::get_row(Omega, js::ii(i)), js::ii(i)));  // smoothSpline.ts:301
+  }  // smoothSpline.ts:299
+  double ratio = (t1 / t2);  // smoothSpline.ts:303
+  double dfOffset = js::nullish<double>(js::deref(options, "dfOffset")->dfOffset, [&]() { return 0.0; });  // smoothSpline.ts:304
+  double penalty = js::nullish<double>(js::deref(options, "penalty")->penalty, [&]() { return 1.0; });  // smoothSpline.ts:304
   if (!((dfOffset >= 0.0))) {
-    throw js::RangeError(js::String("df.offset must be numeric and >= 0"));  // smoothSpline.ts:303
-  }  // smoothSpline.ts:303
+    throw js::RangeError(js::String("df.offset must be numeric and >= 0"));  // smoothSpline.ts:305
+  }  // smoothSpline.ts:305
   if (!((penalty > 0.0))) {
-    throw js::RangeError(js::String("penalty must be numeric and > 0"));  // smoothSpline.ts:304
-  }  // smoothSpline.ts:304
-  bool cv = js::seq(js::deref(options, "cv")->cv, true);  // smoothSpline.ts:305
+    throw js::RangeError(js::String("penalty must be numeric and > 0"));  // smoothSpline.ts:306
+  }  // smoothSpline.ts:306
+  bool cv = js::seq(js::deref(options, "cv")->cv, true);  // smoothSpline.ts:307
   if ((cv && (nx < js::length(x)))) {
-    warnings.push(js::String("cross-validation with non-unique 'x' values seems doubtful"));  // smoothSpline.ts:307
-  }  // smoothSpline.ts:307
-  js::Opt<double> dfTarget = js::deref(options, "df")->df;  // smoothSpline.ts:308
-  if ((!js::is_undefined(dfTarget) && !(((js::cast<double>(dfTarget) > 1.0) && (js::cast<double>(dfTarget) <= nx))))) {
-    warnings.push(js::concat(js::String("not using invalid df; must have 1 < df <= n := #{unique x} = "), nx));  // smoothSpline.ts:310
-    (dfTarget = js::cast<js::Opt<double>>(js::undefined));  // smoothSpline.ts:311
+    warnings.push(js::String("cross-validation with non-unique 'x' values seems doubtful"));  // smoothSpline.ts:309
   }  // smoothSpline.ts:309
-  double nObs = npos;  // smoothSpline.ts:313
+  js::Opt<double> dfTarget = js::deref(options, "df")->df;  // smoothSpline.ts:310
+  if ((!js::is_undefined(dfTarget) && !(((js::cast<double>(dfTarget) > 1.0) && (js::cast<double>(dfTarget) <= nx))))) {
+    warnings.push(js::concat(js::String("not using invalid df; must have 1 < df <= n := #{unique x} = "), nx));  // smoothSpline.ts:312
+    (dfTarget = js::cast<js::Opt<double>>(js::undefined));  // smoothSpline.ts:313
+  }  // smoothSpline.ts:311
+  double nObs = npos;  // smoothSpline.ts:315
   auto evaluate = [&](double lambda) -> js::Obj<::rs::smoothing::smoothSpline::Eval> {
-  js::Array<js::Array<double>> A = js::cast<js::Array<js::Array<double>>>(XtWX.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v + (lambda * js::get(js::get_row(Omega, js::ii(i)), js::ii(j)))); })); }));  // smoothSpline.ts:317
-  js::Opt<js::Array<js::Array<double>>> L = ::rs::smoothing::smoothSpline::cholesky(A);  // smoothSpline.ts:318
+  js::Array<js::Array<double>> A = js::cast<js::Array<js::Array<double>>>(XtWX.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v + (lambda * js::get(js::get_row(Omega, js::ii(i)), js::ii(j)))); })); }));  // smoothSpline.ts:319
+  js::Opt<js::Array<js::Array<double>>> L = ::rs::smoothing::smoothSpline::cholesky(A);  // smoothSpline.ts:320
   if (js::is_null(L)) {
-    throw js::RangeError(js::String("smoothing parameter value too extreme"));  // smoothSpline.ts:319
-  }  // smoothSpline.ts:319
-  js::Array<double> coef = ::rs::internal::denseHelpers::cholSolve(js::cast<js::Array<js::Array<double>>>(L), XtWz);  // smoothSpline.ts:320
-  js::Array<double> f = js::cast<js::Array<double>>(B.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double s, double v, double i) -> double { return (s + (v * js::get(coef, js::ii(i)))); }, 0.0)); }));  // smoothSpline.ts:321
-  js::Array<js::Array<double>> Ainv = js::Array_from_length<js::Array<double>>(nk, [&](js::Value _u, double j) -> js::Array<double> { return ::rs::internal::denseHelpers::cholSolve(js::cast<js::Array<js::Array<double>>>(L), js::arg_copy(js::Array_from_length<double>(nk, [&](js::Value _u, double i) -> double { return (((i == j) ? 1.0 : 0.0)); }))); });  // smoothSpline.ts:323
+    throw js::RangeError(js::String("smoothing parameter value too extreme"));  // smoothSpline.ts:321
+  }  // smoothSpline.ts:321
+  js::Array<double> coef = ::rs::internal::denseHelpers::cholSolve(js::cast<js::Array<js::Array<double>>>(L), XtWz);  // smoothSpline.ts:322
+  js::Array<double> f = js::cast<js::Array<double>>(B.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double s, double v, double i) -> double { return (s + (v * js::get(coef, js::ii(i)))); }, 0.0)); }));  // smoothSpline.ts:323
+  js::Array<js::Array<double>> Ainv = js::Array_from_length<js::Array<double>>(nk, [&](js::Value _u, double j) -> js::Array<double> { return ::rs::internal::denseHelpers::cholSolve(js::cast<js::Array<js::Array<double>>>(L), js::arg_copy(js::Array_from_length<double>(nk, [&](js::Value _u, double i) -> double { return (((i == j) ? 1.0 : 0.0)); }))); });  // smoothSpline.ts:325
   js::Array<double> lev = js::cast<js::Array<double>>(B.map([&](js::Array<double> row, double k) -> double {
-  double q = 0.0;  // smoothSpline.ts:325
+  double q = 0.0;  // smoothSpline.ts:327
   for (double a = 0.0; (a < nk); a++) {
     if (js::seq(js::get_opt(row, js::ii(a)), 0.0)) {
       continue;
-    }  // smoothSpline.ts:327
+    }  // smoothSpline.ts:329
     for (double b = 0.0; (b < nk); b++) {
       if (!js::seq(js::get_opt(row, js::ii(b)), 0.0)) {
-        (q += ((js::get(row, js::ii(a)) * js::get(row, js::ii(b))) * js::get(js::get_row(Ainv, js::ii(a)), js::ii(b))));  // smoothSpline.ts:328
-      }  // smoothSpline.ts:328
-    }  // smoothSpline.ts:328
-  }  // smoothSpline.ts:326
-  return (js::get(wk, js::ii(k)) * q);  // smoothSpline.ts:330
-}));  // smoothSpline.ts:324
-  double df = js::cast<double>(lev.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // smoothSpline.ts:332
-  double rss = 0.0;  // smoothSpline.ts:333
+        (q += ((js::get(row, js::ii(a)) * js::get(row, js::ii(b))) * js::get(js::get_row(Ainv, js::ii(a)), js::ii(b))));  // smoothSpline.ts:330
+      }  // smoothSpline.ts:330
+    }  // smoothSpline.ts:330
+  }  // smoothSpline.ts:328
+  return (js::get(wk, js::ii(k)) * q);  // smoothSpline.ts:332
+}));  // smoothSpline.ts:326
+  double df = js::cast<double>(lev.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // smoothSpline.ts:334
+  double rss = 0.0;  // smoothSpline.ts:335
   for (double i = 0.0; (i < n0); i++) {
-    (rss += (js::get(wn, js::ii(i)) * js::pow(((js::get(yv, js::ii(i)) - js::get(f, js::get(groupOf, js::ii(i))))), 2.0)));  // smoothSpline.ts:334
-  }  // smoothSpline.ts:334
-  double gcv = ((rss / nObs) / js::pow(((1.0 - (((dfOffset + (penalty * df))) / nObs))), 2.0));  // smoothSpline.ts:335
-  double cvMse = 0.0;  // smoothSpline.ts:336
+    (rss += (js::get(wn, js::ii(i)) * js::pow(((js::get(yv, js::ii(i)) - js::get(f, js::get(groupOf, js::ii(i))))), 2.0)));  // smoothSpline.ts:336
+  }  // smoothSpline.ts:336
+  double gcv = ((rss / nObs) / js::pow(((1.0 - (((dfOffset + (penalty * df))) / nObs))), 2.0));  // smoothSpline.ts:337
+  double cvMse = 0.0;  // smoothSpline.ts:338
   for (double k = 0.0; (k < nx); k++) {
-    (cvMse += (js::get(wk, js::ii(k)) * js::pow(((((js::get(yin, js::ii(k)) - js::get(f, js::ii(k)))) / ((1.0 - js::get(lev, js::ii(k)))))), 2.0)));  // smoothSpline.ts:337
-  }  // smoothSpline.ts:337
-  (cvMse /= nx);  // smoothSpline.ts:338
-  double pn = 0.0;  // smoothSpline.ts:340
-  double pd = 0.0;  // smoothSpline.ts:340
+    (cvMse += (js::get(wk, js::ii(k)) * js::pow(((((js::get(yin, js::ii(k)) - js::get(f, js::ii(k)))) / ((1.0 - js::get(lev, js::ii(k)))))), 2.0)));  // smoothSpline.ts:339
+  }  // smoothSpline.ts:339
+  (cvMse /= nx);  // smoothSpline.ts:340
+  double pn = 0.0;  // smoothSpline.ts:342
+  double pd = 0.0;  // smoothSpline.ts:342
   for (double i = 0.0; (i < n0); i++) {
-    double k = js::get(groupOf, js::ii(i));  // smoothSpline.ts:342
+    double k = js::get(groupOf, js::ii(i));  // smoothSpline.ts:344
     if (!((js::get(wn, js::ii(i)) > 0.0))) {
       continue;
-    }  // smoothSpline.ts:343
-    double h = (((js::get(lev, k) * js::get(wn, js::ii(i)))) / js::get(wk, k));  // smoothSpline.ts:344
-    (pn += (js::get(wn, js::ii(i)) * js::pow(((((js::get(yv, js::ii(i)) - js::get(f, k))) / ((1.0 - h)))), 2.0)));  // smoothSpline.ts:345
-    (pd += js::get(wn, js::ii(i)));  // smoothSpline.ts:346
-  }  // smoothSpline.ts:341
-  double penCrit = 0.0;  // smoothSpline.ts:348
+    }  // smoothSpline.ts:345
+    double h = (((js::get(lev, k) * js::get(wn, js::ii(i)))) / js::get(wk, k));  // smoothSpline.ts:346
+    (pn += (js::get(wn, js::ii(i)) * js::pow(((((js::get(yv, js::ii(i)) - js::get(f, k))) / ((1.0 - h)))), 2.0)));  // smoothSpline.ts:347
+    (pd += js::get(wn, js::ii(i)));  // smoothSpline.ts:348
+  }  // smoothSpline.ts:343
+  double penCrit = 0.0;  // smoothSpline.ts:350
   for (double k = 0.0; (k < nx); k++) {
-    (penCrit += (js::get(wk, js::ii(k)) * js::pow(((js::get(yin, js::ii(k)) - js::get(f, js::ii(k)))), 2.0)));  // smoothSpline.ts:349
-  }  // smoothSpline.ts:349
-  return [&]() { auto __o4 = js::make<::rs::smoothing::smoothSpline::Eval>(); __o4->lambda = lambda; __o4->coef = coef; __o4->f = f; __o4->lev = lev; __o4->df = df; __o4->gcv = gcv; __o4->cvMse = cvMse; __o4->cvCrit = (pn / pd); __o4->penCrit = penCrit; __o4->dfCrit = (js::is_undefined(dfTarget) ? js::NaN : (3.0 + js::pow(((js::cast<double>(dfTarget) - df)), 2.0))); return __o4; }();  // smoothSpline.ts:350
-};  // smoothSpline.ts:316
-  auto critOf = [&](js::Obj<::rs::smoothing::smoothSpline::Eval> e) -> double { return ((!js::is_undefined(dfTarget) ? js::deref(e, "dfCrit")->dfCrit : (cv ? js::deref(e, "cvMse")->cvMse : js::deref(e, "gcv")->gcv))); };  // smoothSpline.ts:352
-  js::Obj<::rs::smoothing::smoothSpline::Eval> last = js::hole<js::Obj<::rs::smoothing::smoothSpline::Eval>>();  // smoothSpline.ts:353
-  double spar = js::NaN;  // smoothSpline.ts:354
-  double crit = js::NaN;  // smoothSpline.ts:354
-  double iter = 0.0;  // smoothSpline.ts:354
+    (penCrit += (js::get(wk, js::ii(k)) * js::pow(((js::get(yin, js::ii(k)) - js::get(f, js::ii(k)))), 2.0)));  // smoothSpline.ts:351
+  }  // smoothSpline.ts:351
+  return [&]() { auto __o4 = js::make<::rs::smoothing::smoothSpline::Eval>(); __o4->lambda = lambda; __o4->coef = coef; __o4->f = f; __o4->lev = lev; __o4->df = df; __o4->gcv = gcv; __o4->cvMse = cvMse; __o4->cvCrit = (pn / pd); __o4->penCrit = penCrit; __o4->dfCrit = (js::is_undefined(dfTarget) ? js::NaN : (3.0 + js::pow(((js::cast<double>(dfTarget) - df)), 2.0))); return __o4; }();  // smoothSpline.ts:352
+};  // smoothSpline.ts:318
+  auto critOf = [&](js::Obj<::rs::smoothing::smoothSpline::Eval> e) -> double { return ((!js::is_undefined(dfTarget) ? js::deref(e, "dfCrit")->dfCrit : (cv ? js::deref(e, "cvMse")->cvMse : js::deref(e, "gcv")->gcv))); };  // smoothSpline.ts:354
+  js::Obj<::rs::smoothing::smoothSpline::Eval> last = js::hole<js::Obj<::rs::smoothing::smoothSpline::Eval>>();  // smoothSpline.ts:355
+  double spar = js::NaN;  // smoothSpline.ts:356
+  double crit = js::NaN;  // smoothSpline.ts:356
+  double iter = 0.0;  // smoothSpline.ts:356
   if (!js::is_undefined(js::deref(options, "lambda")->lambda)) {
     if (!(((js::cast<double>(js::deref(options, "lambda")->lambda) > 0.0) && (js::cast<double>(js::deref(options, "lambda")->lambda) < 10000000000.0)))) {
-      throw js::RangeError(js::String("smoothing parameter value too extreme"));  // smoothSpline.ts:356
-    }  // smoothSpline.ts:356
-    (last = js::fn_of(evaluate, "evaluate")(js::cast<double>(js::deref(options, "lambda")->lambda)));  // smoothSpline.ts:357
-    (crit = js::fn_of(critOf, "critOf")(last));  // smoothSpline.ts:358
-  }  // smoothSpline.ts:355
+      throw js::RangeError(js::String("smoothing parameter value too extreme"));  // smoothSpline.ts:358
+    }  // smoothSpline.ts:358
+    (last = js::fn_of(evaluate, "evaluate")(js::cast<double>(js::deref(options, "lambda")->lambda)));  // smoothSpline.ts:359
+    (crit = js::fn_of(critOf, "critOf")(last));  // smoothSpline.ts:360
+  }  // smoothSpline.ts:357
   else {
     if (!js::is_undefined(js::deref(options, "spar")->spar)) {
-      (spar = js::cast<double>(js::deref(options, "spar")->spar));  // smoothSpline.ts:360
-      (last = js::fn_of(evaluate, "evaluate")((ratio * js::pow(256.0, (((3.0 * spar) - 1.0))))));  // smoothSpline.ts:361
-      (crit = js::fn_of(critOf, "critOf")(last));  // smoothSpline.ts:362
-    }  // smoothSpline.ts:359
+      (spar = js::cast<double>(js::deref(options, "spar")->spar));  // smoothSpline.ts:362
+      (last = js::fn_of(evaluate, "evaluate")((ratio * js::pow(256.0, (((3.0 * spar) - 1.0))))));  // smoothSpline.ts:363
+      (crit = js::fn_of(critOf, "critOf")(last));  // smoothSpline.ts:364
+    }  // smoothSpline.ts:361
     else {
-      js::Obj<::rs::smoothing::smoothSpline::SmoothSplineControl> c = js::nullish<js::Obj<::rs::smoothing::smoothSpline::SmoothSplineControl>>(js::deref(options, "controlSpar")->controlSpar, [&]() { return [&]() { auto __o5 = js::make<::rs::smoothing::smoothSpline::SmoothSplineControl>();  return __o5; }(); });  // smoothSpline.ts:364
-      double low = js::nullish<double>(js::deref(c, "low")->low, [&]() { return (-1.5); });  // smoothSpline.ts:365
-      double high = js::nullish<double>(js::deref(c, "high")->high, [&]() { return 1.5; });  // smoothSpline.ts:365
-      double evals = 0.0;  // smoothSpline.ts:366
-      js::Opt<js::Obj<::rs::smoothing::smoothSpline::Eval>> lastE = js::hole<js::Opt<js::Obj<::rs::smoothing::smoothSpline::Eval>>>();  // smoothSpline.ts:367
+      js::Obj<::rs::smoothing::smoothSpline::SmoothSplineControl> c = js::nullish<js::Obj<::rs::smoothing::smoothSpline::SmoothSplineControl>>(js::deref(options, "controlSpar")->controlSpar, [&]() { return [&]() { auto __o5 = js::make<::rs::smoothing::smoothSpline::SmoothSplineControl>();  return __o5; }(); });  // smoothSpline.ts:366
+      double low = js::nullish<double>(js::deref(c, "low")->low, [&]() { return (-1.5); });  // smoothSpline.ts:367
+      double high = js::nullish<double>(js::deref(c, "high")->high, [&]() { return 1.5; });  // smoothSpline.ts:367
+      double evals = 0.0;  // smoothSpline.ts:368
+      js::Opt<js::Obj<::rs::smoothing::smoothSpline::Eval>> lastE = js::hole<js::Opt<js::Obj<::rs::smoothing::smoothSpline::Eval>>>();  // smoothSpline.ts:369
       auto objective = [&](double s) -> double {
-  evals++;  // smoothSpline.ts:369
-  (lastE = js::cast<js::Opt<js::Obj<::rs::smoothing::smoothSpline::Eval>>>(js::fn_of(evaluate, "evaluate")((ratio * js::pow(256.0, (((3.0 * s) - 1.0)))))));  // smoothSpline.ts:370
-  return js::fn_of(critOf, "critOf")(js::cast<js::Obj<::rs::smoothing::smoothSpline::Eval>>(lastE));  // smoothSpline.ts:371
-};  // smoothSpline.ts:368
-      js::Obj<::rs::optim::localmin::LocalMinResult> r = ::rs::optim::localmin::localMin(objective, low, high, js::cast<js::Opt<double>>(js::nullish<double>(js::deref(c, "tol")->tol, [&]() { return 0.0001; })), js::cast<js::Opt<double>>(js::nullish<double>(js::deref(c, "eps")->eps, [&]() { return 2e-8; })), js::cast<js::Opt<double>>(js::nullish<double>(js::deref(c, "maxit")->maxit, [&]() { return 500.0; })));  // smoothSpline.ts:373
-      (spar = js::deref(r, "x")->x);  // smoothSpline.ts:374
-      (crit = js::deref(r, "fx")->fx);  // smoothSpline.ts:375
-      (iter = evals);  // smoothSpline.ts:376
-      (last = js::cast<js::Obj<::rs::smoothing::smoothSpline::Eval>>(lastE));  // smoothSpline.ts:378
+  evals++;  // smoothSpline.ts:371
+  (lastE = js::cast<js::Opt<js::Obj<::rs::smoothing::smoothSpline::Eval>>>(js::fn_of(evaluate, "evaluate")((ratio * js::pow(256.0, (((3.0 * s) - 1.0)))))));  // smoothSpline.ts:372
+  return js::fn_of(critOf, "critOf")(js::cast<js::Obj<::rs::smoothing::smoothSpline::Eval>>(lastE));  // smoothSpline.ts:373
+};  // smoothSpline.ts:370
+      js::Obj<::rs::optim::localmin::LocalMinResult> r = ::rs::optim::localmin::localMin(objective, low, high, js::cast<js::Opt<double>>(js::nullish<double>(js::deref(c, "tol")->tol, [&]() { return 0.0001; })), js::cast<js::Opt<double>>(js::nullish<double>(js::deref(c, "eps")->eps, [&]() { return 2e-8; })), js::cast<js::Opt<double>>(js::nullish<double>(js::deref(c, "maxit")->maxit, [&]() { return 500.0; })));  // smoothSpline.ts:375
+      (spar = js::deref(r, "x")->x);  // smoothSpline.ts:376
+      (crit = js::deref(r, "fx")->fx);  // smoothSpline.ts:377
+      (iter = evals);  // smoothSpline.ts:378
+      (last = js::cast<js::Obj<::rs::smoothing::smoothSpline::Eval>>(lastE));  // smoothSpline.ts:380
     }
   }
-  js::Array<double> fitted = js::Array_from_length<double>(n0, [&](js::Value _u, double i) -> double { return js::get(js::deref(last, "f")->f, js::get(groupOf, js::ii(i))); });  // smoothSpline.ts:380
-  auto back = [&](js::Array<double> v) -> js::Array<double> { return (((sc == 1.0) ? v : js::cast<js::Array<double>>(v.map([&](double t) -> double { return (t * sc); })))); };  // smoothSpline.ts:382
-  auto square = [&](double v) -> double { return ((v * sc) * sc); };  // smoothSpline.ts:383
-  return ::rs::internal::warnings::reported<js::Obj<::rs::smoothing::smoothSpline::SmoothSplineResult>>(js::arg_copy(js::String("smoothSpline")), [&]() { auto __o6 = js::make<::rs::smoothing::smoothSpline::SmoothSplineResult>(); __o6->x = ux; __o6->y = js::fn_of(back, "back")(js::deref(last, "f")->f); __o6->w = wk; __o6->yin = js::fn_of(back, "back")(yin); __o6->lev = js::deref(last, "lev")->lev; __o6->df = js::deref(last, "df")->df; __o6->lambda = js::deref(last, "lambda")->lambda; __o6->spar = spar; __o6->ratio = ratio; __o6->crit = (js::is_undefined(dfTarget) ? js::fn_of(square, "square")(crit) : crit); __o6->cvCrit = js::fn_of(square, "square")((cv ? js::deref(last, "cvCrit")->cvCrit : js::deref(last, "gcv")->gcv)); __o6->penCrit = js::fn_of(square, "square")(js::deref(last, "penCrit")->penCrit); __o6->iter = iter; __o6->fit = [&]() { auto __o7 = js::make<::rs::_anon::SmoothSplineResult_fit>(); __o7->knot = knot; __o7->nk = nk; __o7->coef = js::fn_of(back, "back")(js::deref(last, "coef")->coef); __o7->min_ = min_; __o7->range = range; return __o7; }(); __o6->fitted = js::fn_of(back, "back")(fitted); __o6->residuals = js::fn_of(back, "back")(js::cast<js::Array<double>>(yv.map([&](double v, double i) -> double { return (v - js::get(fitted, js::ii(i))); }))); __o6->warnings = warnings; return __o6; }(), js::Array<js::Value>{});  // smoothSpline.ts:384
+  js::Array<double> fitted = js::Array_from_length<double>(n0, [&](js::Value _u, double i) -> double { return js::get(js::deref(last, "f")->f, js::get(groupOf, js::ii(i))); });  // smoothSpline.ts:382
+  auto back = [&](js::Array<double> v) -> js::Array<double> { return (((sc == 1.0) ? v : js::cast<js::Array<double>>(v.map([&](double t) -> double { return (t * sc); })))); };  // smoothSpline.ts:384
+  auto square = [&](double v) -> double { return ((v * sc) * sc); };  // smoothSpline.ts:385
+  return ::rs::internal::warnings::reported<js::Obj<::rs::smoothing::smoothSpline::SmoothSplineResult>>(js::arg_copy(js::String("smoothSpline")), [&]() { auto __o6 = js::make<::rs::smoothing::smoothSpline::SmoothSplineResult>(); __o6->x = ux; __o6->y = js::fn_of(back, "back")(js::deref(last, "f")->f); __o6->w = wk; __o6->yin = js::fn_of(back, "back")(yin); __o6->lev = js::deref(last, "lev")->lev; __o6->df = js::deref(last, "df")->df; __o6->lambda = js::deref(last, "lambda")->lambda; __o6->spar = spar; __o6->ratio = ratio; __o6->crit = (js::is_undefined(dfTarget) ? js::fn_of(square, "square")(crit) : crit); __o6->cvCrit = js::fn_of(square, "square")((cv ? js::deref(last, "cvCrit")->cvCrit : js::deref(last, "gcv")->gcv)); __o6->penCrit = js::fn_of(square, "square")(js::deref(last, "penCrit")->penCrit); __o6->iter = iter; __o6->fit = [&]() { auto __o7 = js::make<::rs::_anon::SmoothSplineResult_fit>(); __o7->knot = knot; __o7->nk = nk; __o7->coef = js::fn_of(back, "back")(js::deref(last, "coef")->coef); __o7->min_ = min_; __o7->range = range; return __o7; }(); __o6->fitted = js::fn_of(back, "back")(fitted); __o6->residuals = js::fn_of(back, "back")(js::cast<js::Array<double>>(yv.map([&](double v, double i) -> double { return (v - js::get(fitted, js::ii(i))); }))); __o6->warnings = warnings; return __o6; }(), js::Array<js::Value>{});  // smoothSpline.ts:386
 }
 
-// smoothSpline.ts:420
+// smoothSpline.ts:422
 js::Array<double> predictSmoothSpline(const js::Obj<::rs::smoothing::smoothSpline::SmoothSplineResult>& fit, js::Array<double> x, const js::Opt<js::Obj<::rs::smoothing::smoothSpline::PredictSmoothSplineOptions>>& options__arg) {
   js::Obj<::rs::smoothing::smoothSpline::PredictSmoothSplineOptions> options = js::defaulted<js::Obj<::rs::smoothing::smoothSpline::PredictSmoothSplineOptions>>(options__arg, [&]() { return [&]() { auto __o9 = js::make<::rs::smoothing::smoothSpline::PredictSmoothSplineOptions>();  return __o9; }(); });
-  if (!js::options_known(options, ::rs::smoothing::smoothSpline::PREDICT_SMOOTH_SPLINE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::smoothSpline::PREDICT_SMOOTH_SPLINE_KEYS), js::arg_copy(js::String("predictSmoothSpline"))); }  // smoothSpline.ts:422
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // smoothSpline.ts:423
-  (x = ::rs::internal::missing::naCells<js::Array<double>>(x));  // smoothSpline.ts:424
-  double deriv = js::nullish<double>(js::deref(options, "deriv")->deriv, [&]() { return 0.0; });  // smoothSpline.ts:425
+  if (!js::options_known(options, ::rs::smoothing::smoothSpline::PREDICT_SMOOTH_SPLINE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::smoothSpline::PREDICT_SMOOTH_SPLINE_KEYS), js::arg_copy(js::String("predictSmoothSpline"))); }  // smoothSpline.ts:424
+  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // smoothSpline.ts:425
+  (x = ::rs::internal::missing::naCells<js::Array<double>>(x));  // smoothSpline.ts:426
+  double deriv = js::nullish<double>(js::deref(options, "deriv")->deriv, [&]() { return 0.0; });  // smoothSpline.ts:427
   if ((!((deriv >= 0.0)) || !js::Number::isInteger(deriv))) {
-    throw js::RangeError(js::String("'deriv' must be a non-negative integer"));  // smoothSpline.ts:426
-  }  // smoothSpline.ts:426
-  auto __d10 = js::deref(fit, "fit")->fit;  // smoothSpline.ts:427
+    throw js::RangeError(js::String("'deriv' must be a non-negative integer"));  // smoothSpline.ts:428
+  }  // smoothSpline.ts:428
+  auto __d10 = js::deref(fit, "fit")->fit;  // smoothSpline.ts:429
   js::Array<double> knot = js::deref(__d10, "knot")->knot;
   js::Array<double> coef = js::deref(__d10, "coef")->coef;
   double min_ = js::deref(__d10, "min")->min_;
   double range = js::deref(__d10, "range")->range;
   auto at = [&](double u, double d) -> double {
   if ((d >= 4.0)) {
-    return 0.0;  // smoothSpline.ts:429
-  }  // smoothSpline.ts:429
-  js::Array<double> b = ::rs::models::formulaExpr::bsplineValues(knot, 4.0, u, js::cast<js::Opt<double>>(d));  // smoothSpline.ts:430
-  return (js::cast<double>(b.reduce([&](double s, double v, double i) -> double { return (s + (v * js::get(coef, js::ii(i)))); }, 0.0)) / js::pow(range, d));  // smoothSpline.ts:431
-};  // smoothSpline.ts:428
+    return 0.0;  // smoothSpline.ts:431
+  }  // smoothSpline.ts:431
+  js::Array<double> b = ::rs::models::formulaExpr::bsplineValues(knot, 4.0, u, js::cast<js::Opt<double>>(d));  // smoothSpline.ts:432
+  return (js::cast<double>(b.reduce([&](double s, double v, double i) -> double { return (s + (v * js::get(coef, js::ii(i)))); }, 0.0)) / js::pow(range, d));  // smoothSpline.ts:433
+};  // smoothSpline.ts:430
   return js::cast<js::Array<double>>(x.map([&](double xv) -> double {
   if (js::Number::isNaN(xv)) {
-    return js::NaN;  // smoothSpline.ts:434
-  }  // smoothSpline.ts:434
-  double u = (((xv - min_)) / range);  // smoothSpline.ts:435
-  if (((u >= 0.0) && (u <= 1.0))) {
-    return js::fn_of(at, "at")(u, deriv);  // smoothSpline.ts:436
+    return js::NaN;  // smoothSpline.ts:436
   }  // smoothSpline.ts:436
-  double end = ((u < 0.0) ? 0.0 : 1.0);  // smoothSpline.ts:437
-  if ((deriv >= 2.0)) {
-    return 0.0;  // smoothSpline.ts:438
+  double u = (((xv - min_)) / range);  // smoothSpline.ts:437
+  if (((u >= 0.0) && (u <= 1.0))) {
+    return js::fn_of(at, "at")(u, deriv);  // smoothSpline.ts:438
   }  // smoothSpline.ts:438
-  double slope = js::fn_of(at, "at")(end, 1.0);  // smoothSpline.ts:439
-  if ((deriv == 1.0)) {
-    return slope;  // smoothSpline.ts:440
+  double end = ((u < 0.0) ? 0.0 : 1.0);  // smoothSpline.ts:439
+  if ((deriv >= 2.0)) {
+    return 0.0;  // smoothSpline.ts:440
   }  // smoothSpline.ts:440
-  return (js::fn_of(at, "at")(end, 0.0) + (slope * ((xv - ((min_ + (end * range)))))));  // smoothSpline.ts:441
-}));  // smoothSpline.ts:433
+  double slope = js::fn_of(at, "at")(end, 1.0);  // smoothSpline.ts:441
+  if ((deriv == 1.0)) {
+    return slope;  // smoothSpline.ts:442
+  }  // smoothSpline.ts:442
+  return (js::fn_of(at, "at")(end, 0.0) + (slope * ((xv - ((min_ + (end * range)))))));  // smoothSpline.ts:443
+}));  // smoothSpline.ts:435
 }
 
 }  // namespace rs::smoothing::smoothSpline

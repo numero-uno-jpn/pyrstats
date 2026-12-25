@@ -788,71 +788,71 @@ double equicorrelatedExceedance(double k, double df, double q, js::Opt<double> r
   auto inner = [&](double c) -> double {
   double reach = ((a * c) + (9.0 * b));  // mvt.ts:884
   double end = ((reach > (12.0 + (2.0 * b))) ? js::Math::min(reach, 60.0) : 12.0);  // mvt.ts:885
-  return ::rs::distributions::mvt::integrate([&](double x) -> double {
-  double r = (a * x);  // mvt.ts:887
-  double up = ::rs::distributions::normal::pnorm1((((c - r)) / b), 0.0, 1.0, false, false);  // mvt.ts:888
-  double lo = ::rs::distributions::normal::pnorm1(((((-c) - r)) / b), 0.0, 1.0, true, false);  // mvt.ts:889
-  double out = js::Math::min(1.0, (up + lo));  // mvt.ts:890
-  double g = (1.0 - out);  // mvt.ts:891
-  double sum = 0.0;  // mvt.ts:892
-  double gp = 1.0;  // mvt.ts:893
+  return (2.0 * ::rs::distributions::mvt::integrate([&](double x) -> double {
+  double r = (a * x);  // mvt.ts:888
+  double up = ::rs::distributions::normal::pnorm1((((c - r)) / b), 0.0, 1.0, false, false);  // mvt.ts:889
+  double lo = ::rs::distributions::normal::pnorm1(((((-c) - r)) / b), 0.0, 1.0, true, false);  // mvt.ts:890
+  double out = js::Math::min(1.0, (up + lo));  // mvt.ts:891
+  double g = (1.0 - out);  // mvt.ts:892
+  double sum = 0.0;  // mvt.ts:893
+  double gp = 1.0;  // mvt.ts:894
   for (double i = 0.0; (i < k); i++) {
-    (sum += gp);  // mvt.ts:895
-    (gp *= g);  // mvt.ts:896
-  }  // mvt.ts:894
-  return ((((js::Math::exp((((-0.5) * x) * x)) / js::Math::sqrt((2.0 * js::Math::PI)))) * out) * sum);  // mvt.ts:898
-}, (-end), end, ((end == 12.0) ? panels[0] : js::Math::ceil((((panels[0] * end)) / 12.0))));  // mvt.ts:886
+    (sum += gp);  // mvt.ts:896
+    (gp *= g);  // mvt.ts:897
+  }  // mvt.ts:895
+  return ((((js::Math::exp((((-0.5) * x) * x)) / js::Math::sqrt((2.0 * js::Math::PI)))) * out) * sum);  // mvt.ts:899
+}, 0.0, end, js::Math::ceil((((panels[0] * end)) / 24.0))));  // mvt.ts:887
 };  // mvt.ts:882
   if (!((df <= ::rs::distributions::mvt::MAX_T_DF))) {
-    return js::fn_of(inner, "inner")(q);  // mvt.ts:901
-  }  // mvt.ts:901
-  double logC = (((((df / 2.0)) * js::Math::log((df / 2.0))) - ::rs::special::gamma::lgamma((df / 2.0))) + js::Math::log(2.0));  // mvt.ts:903
-  bool large = (df > 10000.0);  // mvt.ts:906
-  double logPeak = ((js::Math::LN2 + (0.5 * js::Math::log((df / ((4.0 * js::Math::PI)))))) - (1.0 / ((6.0 * df))));  // mvt.ts:907
+    return js::fn_of(inner, "inner")(q);  // mvt.ts:902
+  }  // mvt.ts:902
+  double logC = (((((df / 2.0)) * js::Math::log((df / 2.0))) - ::rs::special::gamma::lgamma((df / 2.0))) + js::Math::log(2.0));  // mvt.ts:904
+  bool large = (df > 10000.0);  // mvt.ts:907
+  double logPeak = ((js::Math::LN2 + (0.5 * js::Math::log((df / ((4.0 * js::Math::PI)))))) - (1.0 / ((6.0 * df))));  // mvt.ts:908
   std::function<double(double)> dens = (large ? std::function<double(double)>([&](double v) -> double { return js::Math::exp((logPeak - (((df / 2.0)) * ((js::Math::expm1((2.0 * v)) - (2.0 * v)))))); }) : std::function<double(double)>([&](double v) -> double {
-  double s = js::Math::exp(v);  // mvt.ts:911
-  return js::Math::exp(((logC + (df * v)) - ((((df * s) * s)) / 2.0)));  // mvt.ts:912
-}));  // mvt.ts:908
-  double sd = (1.0 / js::Math::sqrt((2.0 * df)));  // mvt.ts:917
-  double hi = (large ? (14.0 * sd) : ((12.0 * sd) + 1.0));  // mvt.ts:919
-  auto logQuantile = [&](double p) -> double { return (0.5 * js::Math::log((::rs::distributions::gamma::qgamma1(p, (df / 2.0), 2.0, true, false) / df))); };  // mvt.ts:920
-  double rough = [&]() -> double { auto __arg50 = [&](double v) -> double { return (js::fn_of(dens, "dens")(v) * js::fn_of(inner, "inner")((q * js::Math::exp(v)))); }; auto __arg51 = js::Math::max(js::fn_of(logQuantile, "logQuantile")(1e-8), (-700.0)); auto __arg52 = hi; auto __arg53 = (panels[1] / 4.0); return ::rs::distributions::mvt::integrate(__arg50, __arg51, __arg52, __arg53); }();  // mvt.ts:921
-  double lo = js::Math::max(js::fn_of(logQuantile, "logQuantile")(js::Math::max(1e-300, (1e-14 * js::Math::min(rough, 1.0)))), (-700.0));  // mvt.ts:922
-  return ::rs::distributions::mvt::integrate([&](double v) -> double { return (js::fn_of(dens, "dens")(v) * js::fn_of(inner, "inner")((q * js::Math::exp(v)))); }, lo, hi, panels[1]);  // mvt.ts:923
+  double s = js::Math::exp(v);  // mvt.ts:912
+  return js::Math::exp(((logC + (df * v)) - ((((df * s) * s)) / 2.0)));  // mvt.ts:913
+}));  // mvt.ts:909
+  double sd = (1.0 / js::Math::sqrt((2.0 * df)));  // mvt.ts:918
+  double hi = (large ? (14.0 * sd) : ((12.0 * sd) + 1.0));  // mvt.ts:920
+  auto logQuantile = [&](double p) -> double { return (0.5 * js::Math::log((::rs::distributions::gamma::qgamma1(p, (df / 2.0), 2.0, true, false) / df))); };  // mvt.ts:921
+  double rough = [&]() -> double { auto __arg50 = [&](double v) -> double { return (js::fn_of(dens, "dens")(v) * js::fn_of(inner, "inner")((q * js::Math::exp(v)))); }; auto __arg51 = js::Math::max(js::fn_of(logQuantile, "logQuantile")(1e-8), (-700.0)); auto __arg52 = hi; auto __arg53 = (panels[1] / 4.0); return ::rs::distributions::mvt::integrate(__arg50, __arg51, __arg52, __arg53); }();  // mvt.ts:922
+  double lo = js::Math::max(js::fn_of(logQuantile, "logQuantile")(js::Math::max(1e-300, (1e-14 * js::Math::min(rough, 1.0)))), (-700.0));  // mvt.ts:923
+  return ::rs::distributions::mvt::integrate([&](double v) -> double { return (js::fn_of(dens, "dens")(v) * js::fn_of(inner, "inner")((q * js::Math::exp(v)))); }, lo, hi, panels[1]);  // mvt.ts:924
 }
 
-// mvt.ts:927
+// mvt.ts:928
 double equicorrelatedQuantile(double k, double df, double alpha, js::Opt<double> rho__arg) {
   double rho = js::defaulted<double>(rho__arg, [&]() { return 0.5; });
-  auto g = [&](double q) -> double { return (js::Math::log(::rs::distributions::mvt::equicorrelatedExceedance(k, df, q, js::cast<js::Opt<double>>(rho))) - js::Math::log(alpha)); };  // mvt.ts:928
-  double lo = 0.01;  // mvt.ts:929
-  double hi = 4.0;  // mvt.ts:930
+  auto g = [&](double q) -> double { return (js::Math::log(::rs::distributions::mvt::equicorrelatedExceedance(k, df, q, js::cast<js::Opt<double>>(rho))) - js::Math::log(alpha)); };  // mvt.ts:929
+  double lo = 0.01;  // mvt.ts:930
+  double hi = 4.0;  // mvt.ts:931
   while ((js::fn_of(g, "g")(hi) > 0.0)) {
-    (hi *= 2.0);  // mvt.ts:931
-  }  // mvt.ts:931
-  double glo = js::fn_of(g, "g")(lo);  // mvt.ts:932
-  double ghi = js::fn_of(g, "g")(hi);  // mvt.ts:933
+    (hi *= 2.0);  // mvt.ts:932
+  }  // mvt.ts:932
+  double glo = js::fn_of(g, "g")(lo);  // mvt.ts:933
+  double ghi = js::fn_of(g, "g")(hi);  // mvt.ts:934
   for (double it = 0.0; ((it < 100.0) && ((hi - lo) > (1e-12 * hi))); it++) {
-    double m = (hi - (((ghi * ((hi - lo)))) / ((ghi - glo))));  // mvt.ts:935
+    double m = (hi - (((ghi * ((hi - lo)))) / ((ghi - glo))));  // mvt.ts:936
     if (!(((m > lo) && (m < hi)))) {
-      (m = (0.5 * ((lo + hi))));  // mvt.ts:936
-    }  // mvt.ts:936
-    double gm = js::fn_of(g, "g")(m);  // mvt.ts:937
+      (m = (0.5 * ((lo + hi))));  // mvt.ts:937
+    }  // mvt.ts:937
+    double gm = js::fn_of(g, "g")(m);  // mvt.ts:938
     if ((gm == 0.0)) {
-      return m;  // mvt.ts:938
-    }  // mvt.ts:938
-    if ((((gm > 0.0)) == ((glo > 0.0)))) {
-      (lo = m);  // mvt.ts:940
-      (glo = gm);  // mvt.ts:941
-      (ghi /= 2.0);  // mvt.ts:942
+      return m;  // mvt.ts:939
     }  // mvt.ts:939
+    if ((((gm > 0.0)) == ((glo > 0.0)))) {
+      (lo = m);  // mvt.ts:941
+      (glo = gm);  // mvt.ts:942
+      (ghi /= 2.0);  // mvt.ts:943
+    }  // mvt.ts:940
     else {
-      (hi = m);  // mvt.ts:944
-      (ghi = gm);  // mvt.ts:945
-      (glo /= 2.0);  // mvt.ts:946
+      (hi = m);  // mvt.ts:945
+      (ghi = gm);  // mvt.ts:946
+      (glo /= 2.0);  // mvt.ts:947
     }
-  }  // mvt.ts:934
-  return (0.5 * ((lo + hi)));  // mvt.ts:949
+  }  // mvt.ts:935
+  return (0.5 * ((lo + hi)));  // mvt.ts:950
 }
 
 }  // namespace rs::distributions::mvt

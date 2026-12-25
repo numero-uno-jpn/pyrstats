@@ -432,1221 +432,1287 @@ double quantile(double p, const js::String& d, double nu) {
 js::Obj<::rs::_anon::fitCore_Result2> fitCore(const js::Array<js::Array<double>>& X, const js::Array<double>& y, const js::Array<double>& lo, const js::Array<double>& hi, const js::Array<double>& status, const js::Array<double>& weights, const js::Array<double>& offset, const js::Array<double>& strata, double k, const js::String& d, double nu, js::Opt<double> fixed, const js::Array<double>& start, double maxiter, double tol, js::Opt<double> tolerChol__arg, js::Opt<double> llShift__arg) {
   double tolerChol = js::defaulted<double>(tolerChol__arg, [&]() { return ::rs::models::survreg::TOLER_CHOL; });
   double llShift = js::defaulted<double>(llShift__arg, [&]() { return 0.0; });
-  double p = js::length(js::get(X, js::ii(0.0)));  // survreg.ts:666
-  double q = (p + ((js::is_undefined(fixed) ? k : 0.0)));  // survreg.ts:667
-  js::Obj<::rs::_anon::scaleDesign_Result> scaled = ::rs::models::survreg::scaleDesign(X, js::cast<js::Opt<double>>(tolerChol));  // survreg.ts:668
-  js::Array<js::Array<double>> design = js::deref(scaled, "values")->values;  // survreg.ts:669
-  js::Array<double> xExponent = js::deref(scaled, "exponent")->exponent;  // survreg.ts:670
-  js::Array<double> b = js::cast<js::Array<double>>(start.map([&](double v, double j) -> double { return (((j < p) ? ::rs::internal::summary::ldexpWide(v, js::get(xExponent, js::ii(j))) : v)); }));  // survreg.ts:671
+  double p = js::length(js::get(X, js::ii(0.0)));  // survreg.ts:667
+  double q = (p + ((js::is_undefined(fixed) ? k : 0.0)));  // survreg.ts:668
+  js::Obj<::rs::_anon::scaleDesign_Result> scaled = ::rs::models::survreg::scaleDesign(X, js::cast<js::Opt<double>>(tolerChol));  // survreg.ts:669
+  js::Array<js::Array<double>> design = js::deref(scaled, "values")->values;  // survreg.ts:670
+  js::Array<double> xExponent = js::deref(scaled, "exponent")->exponent;  // survreg.ts:671
+  js::Array<double> b = js::cast<js::Array<double>>(start.map([&](double v, double j) -> double { return (((j < p) ? ::rs::internal::summary::ldexpWide(v, js::get(xExponent, js::ii(j))) : v)); }));  // survreg.ts:672
   auto evaluate = [&](js::Array<double> v, bool withH) -> js::Obj<::rs::_anon::fitCore_evaluateRet> {
-  double ll = 0.0;  // survreg.ts:678
-  js::Array<js::Value> u = js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0));  // survreg.ts:679
-  js::Array<js::Array<js::Value>> H = js::Array_from_length<js::Array<js::Value>>(q, [&]() -> js::Array<js::Value> { return js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0)); });  // survreg.ts:680
-  js::Array<js::Array<js::Value>> B = js::Array_from_length<js::Array<js::Value>>(q, [&]() -> js::Array<js::Value> { return js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0)); });  // survreg.ts:681
+  double ll = 0.0;  // survreg.ts:679
+  js::Array<js::Value> u = js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0));  // survreg.ts:680
+  js::Array<js::Array<js::Value>> H = js::Array_from_length<js::Array<js::Value>>(q, [&]() -> js::Array<js::Value> { return js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0)); });  // survreg.ts:681
+  js::Array<js::Array<js::Value>> B = js::Array_from_length<js::Array<js::Value>>(q, [&]() -> js::Array<js::Value> { return js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0)); });  // survreg.ts:682
   js::Array<js::Obj<::rs::_anon::fitCore_rowsOfItem>> rowsOf = js::Array_from_length<js::Obj<::rs::_anon::fitCore_rowsOfItem>>(js::length(y), [&](js::Value _u, double i) -> js::Obj<::rs::_anon::fitCore_rowsOfItem> {
-  double s = js::get(strata, js::ii(i));  // survreg.ts:683
-  double eta = (::rs::models::survreg::dot(js::arg_copy(js::get(design, js::ii(i))), js::arg_copy(v.slice(0.0, js::cast<js::Opt<double>>(p)))) + js::get(offset, js::ii(i)));  // survreg.ts:684
-  double sig = js::nullish<double>(fixed, [&]() { return js::Math::exp(js::get(v, (p + s))); });  // survreg.ts:685
-  js::Obj<::rs::models::survreg::Deriv> g = ::rs::models::survreg::deriv(js::get(lo, js::ii(i)), js::get(hi, js::ii(i)), js::get(status, js::ii(i)), eta, sig, js::arg_copy(d), nu);  // survreg.ts:686
-  js::Array<js::Value> si = js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0));  // survreg.ts:687
+  double s = js::get(strata, js::ii(i));  // survreg.ts:684
+  double eta = (::rs::models::survreg::dot(js::arg_copy(js::get(design, js::ii(i))), js::arg_copy(v.slice(0.0, js::cast<js::Opt<double>>(p)))) + js::get(offset, js::ii(i)));  // survreg.ts:685
+  double sig = js::nullish<double>(fixed, [&]() { return js::Math::exp(js::get(v, (p + s))); });  // survreg.ts:686
+  js::Obj<::rs::models::survreg::Deriv> g = ::rs::models::survreg::deriv(js::get(lo, js::ii(i)), js::get(hi, js::ii(i)), js::get(status, js::ii(i)), eta, sig, js::arg_copy(d), nu);  // survreg.ts:687
+  js::Array<js::Value> si = js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0));  // survreg.ts:688
   for (double j = 0.0; (j < p); j++) {
-    (js::ref(si, js::ii(j)) = js::cast<js::Value>((js::get(js::get_row(design, js::ii(i)), js::ii(j)) * js::deref(g, "e")->e)));  // survreg.ts:688
-  }  // survreg.ts:688
-  if (js::is_undefined(fixed)) {
-    (js::ref(si, (p + s)) = js::cast<js::Value>(js::deref(g, "t")->t));  // survreg.ts:689
+    (js::ref(si, js::ii(j)) = js::cast<js::Value>((js::get(js::get_row(design, js::ii(i)), js::ii(j)) * js::deref(g, "e")->e)));  // survreg.ts:689
   }  // survreg.ts:689
-  return [&]() { auto __o18 = js::make<::rs::_anon::fitCore_rowsOfItem>(); __o18->s = s; __o18->g = g; __o18->si = si; __o18->wi = js::get(weights, js::ii(i)); return __o18; }();  // survreg.ts:690
-});  // survreg.ts:682
-  auto log2Of = [&](double x) -> double { return ((((x == 0.0) || !js::Number::isFinite(x)) ? (-js::Infinity) : js::Math::log2(js::Math::abs(x)))); };  // survreg.ts:693
-  double topU = (-js::Infinity);  // survreg.ts:694
-  double topB = (-js::Infinity);  // survreg.ts:695
-  double topH = (-js::Infinity);  // survreg.ts:696
+  if (js::is_undefined(fixed)) {
+    (js::ref(si, (p + s)) = js::cast<js::Value>(js::deref(g, "t")->t));  // survreg.ts:690
+  }  // survreg.ts:690
+  return [&]() { auto __o18 = js::make<::rs::_anon::fitCore_rowsOfItem>(); __o18->s = s; __o18->g = g; __o18->si = si; __o18->wi = js::get(weights, js::ii(i)); return __o18; }();  // survreg.ts:691
+});  // survreg.ts:683
+  auto log2Of = [&](double x) -> double { return ((((x == 0.0) || !js::Number::isFinite(x)) ? (-js::Infinity) : js::Math::log2(js::Math::abs(x)))); };  // survreg.ts:694
+  double topU = (-js::Infinity);  // survreg.ts:695
+  double topB = (-js::Infinity);  // survreg.ts:696
+  double topH = (-js::Infinity);  // survreg.ts:697
   for (double i = 0.0; (i < js::length(y)); i++) {
-    auto __d19 = js::get(rowsOf, js::ii(i));  // survreg.ts:698
+    auto __d19 = js::get(rowsOf, js::ii(i));  // survreg.ts:699
     js::Obj<::rs::models::survreg::Deriv> g = js::deref(__d19, "g")->g;
     js::Array<js::Value> si = js::deref(__d19, "si")->si;
     double wi = js::deref(__d19, "wi")->wi;
-    double lw = js::fn_of(log2Of, "log2Of")(wi);  // survreg.ts:699
-    double xMax = js::Math::max(0.0, ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::get(design, js::ii(i)).map([&](double x) -> double { return js::fn_of(log2Of, "log2Of")(x); }))))));  // survreg.ts:700
+    double lw = js::fn_of(log2Of, "log2Of")(wi);  // survreg.ts:700
+    double xMax = js::Math::max(0.0, ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::get(design, js::ii(i)).map([&](double x) -> double { return js::fn_of(log2Of, "log2Of")(x); }))))));  // survreg.ts:701
     for (js::Value x : js::arg_copy(si)) {
-      (topU = js::Math::max(topU, (lw + js::fn_of(log2Of, "log2Of")(js::cast<double>(x)))));  // survreg.ts:702
-      (topB = js::Math::max(topB, (lw + (2.0 * js::fn_of(log2Of, "log2Of")(js::cast<double>(x))))));  // survreg.ts:703
-    }  // survreg.ts:701
+      (topU = js::Math::max(topU, (lw + js::fn_of(log2Of, "log2Of")(js::cast<double>(x)))));  // survreg.ts:703
+      (topB = js::Math::max(topB, (lw + (2.0 * js::fn_of(log2Of, "log2Of")(js::cast<double>(x))))));  // survreg.ts:704
+    }  // survreg.ts:702
     if (withH) {
-      (topH = js::Math::max(topH, ((lw + (2.0 * xMax)) + js::Math::max(js::fn_of(log2Of, "log2Of")(js::deref(g, "ee")->ee), js::fn_of(log2Of, "log2Of")(js::deref(g, "et")->et), js::fn_of(log2Of, "log2Of")(js::deref(g, "tt")->tt)))));  // survreg.ts:705
-    }  // survreg.ts:705
-  }  // survreg.ts:697
-  double kU = ((topU > 900.0) ? js::Math::ceil(topU) : 0.0);  // survreg.ts:707
-  double kH = ((topH > 900.0) ? js::Math::ceil(topH) : 0.0);  // survreg.ts:708
-  double kB = ((topB > 900.0) ? js::Math::ceil(topB) : 0.0);  // survreg.ts:709
+      (topH = js::Math::max(topH, ((lw + (2.0 * xMax)) + js::Math::max(js::fn_of(log2Of, "log2Of")(js::deref(g, "ee")->ee), js::fn_of(log2Of, "log2Of")(js::deref(g, "et")->et), js::fn_of(log2Of, "log2Of")(js::deref(g, "tt")->tt)))));  // survreg.ts:706
+    }  // survreg.ts:706
+  }  // survreg.ts:698
+  double kU = ((topU > 900.0) ? js::Math::ceil(topU) : 0.0);  // survreg.ts:708
+  double kH = ((topH > 900.0) ? js::Math::ceil(topH) : 0.0);  // survreg.ts:709
+  double kB = ((topB > 900.0) ? js::Math::ceil(topB) : 0.0);  // survreg.ts:710
   for (double i = 0.0; (i < js::length(y)); i++) {
-    auto __d20 = js::get(rowsOf, js::ii(i));  // survreg.ts:711
+    auto __d20 = js::get(rowsOf, js::ii(i));  // survreg.ts:712
     double s = js::deref(__d20, "s")->s;
     js::Obj<::rs::models::survreg::Deriv> g = js::deref(__d20, "g")->g;
     js::Array<js::Value> si = js::deref(__d20, "si")->si;
     double wi = js::deref(__d20, "wi")->wi;
-    (ll += (wi * js::deref(g, "g")->g));  // survreg.ts:712
+    (ll += (wi * js::deref(g, "g")->g));  // survreg.ts:713
     if (((kU == 0.0) && (kB == 0.0))) {
       for (double aa = 0.0; (aa < q); aa++) {
-        (js::ref(u, js::ii(aa)) = js::cast<js::Value>(js::cast<double>(js::ref(u, js::ii(aa))) + (wi * js::cast<double>(js::get(si, js::ii(aa))))));  // survreg.ts:715
+        (js::ref(u, js::ii(aa)) = js::cast<js::Value>(js::cast<double>(js::ref(u, js::ii(aa))) + (wi * js::cast<double>(js::get(si, js::ii(aa))))));  // survreg.ts:716
         for (double cc = 0.0; (cc < q); cc++) {
-          (js::ref(js::ref_row(B, js::ii(aa)), js::ii(cc)) = js::cast<js::Value>(js::cast<double>(js::ref(js::ref_row(B, js::ii(aa)), js::ii(cc))) + ((wi * js::cast<double>(js::get(si, js::ii(aa)))) * js::cast<double>(js::get(si, js::ii(cc))))));  // survreg.ts:716
-        }  // survreg.ts:716
-      }  // survreg.ts:714
-    }  // survreg.ts:713
+          (js::ref(js::ref_row(B, js::ii(aa)), js::ii(cc)) = js::cast<js::Value>(js::cast<double>(js::ref(js::ref_row(B, js::ii(aa)), js::ii(cc))) + ((wi * js::cast<double>(js::get(si, js::ii(aa)))) * js::cast<double>(js::get(si, js::ii(cc))))));  // survreg.ts:717
+        }  // survreg.ts:717
+      }  // survreg.ts:715
+    }  // survreg.ts:714
     else {
-      double kw = (((wi > 0.0) && js::Number::isFinite(wi)) ? js::Math::floor(js::Math::log2(wi)) : 0.0);  // survreg.ts:720
-      double w1 = ::rs::internal::summary::ldexpWide(wi, (-kw));  // survreg.ts:721
-      double half = js::Math::floor((((kB - kw)) / 2.0));  // survreg.ts:722
+      double kw = (((wi > 0.0) && js::Number::isFinite(wi)) ? js::Math::floor(js::Math::log2(wi)) : 0.0);  // survreg.ts:721
+      double w1 = ::rs::internal::summary::ldexpWide(wi, (-kw));  // survreg.ts:722
+      double half = js::Math::floor((((kB - kw)) / 2.0));  // survreg.ts:723
       for (double aa = 0.0; (aa < q); aa++) {
-        (js::ref(u, js::ii(aa)) = js::cast<js::Value>(js::cast<double>(js::ref(u, js::ii(aa))) + (w1 * ::rs::internal::summary::ldexpWide(js::cast<double>(js::get(si, js::ii(aa))), (kw - kU)))));  // survreg.ts:724
-        double sa = ::rs::internal::summary::ldexpWide(js::cast<double>(js::get(si, js::ii(aa))), (-half));  // survreg.ts:725
+        (js::ref(u, js::ii(aa)) = js::cast<js::Value>(js::cast<double>(js::ref(u, js::ii(aa))) + (w1 * ::rs::internal::summary::ldexpWide(js::cast<double>(js::get(si, js::ii(aa))), (kw - kU)))));  // survreg.ts:725
+        double sa = ::rs::internal::summary::ldexpWide(js::cast<double>(js::get(si, js::ii(aa))), (-half));  // survreg.ts:726
         for (double cc = 0.0; (cc < q); cc++) {
-          (js::ref(js::ref_row(B, js::ii(aa)), js::ii(cc)) = js::cast<js::Value>(js::cast<double>(js::ref(js::ref_row(B, js::ii(aa)), js::ii(cc))) + ((w1 * sa) * ::rs::internal::summary::ldexpWide(js::cast<double>(js::get(si, js::ii(cc))), ((kw + half) - kB)))));  // survreg.ts:726
-        }  // survreg.ts:726
-      }  // survreg.ts:723
+          (js::ref(js::ref_row(B, js::ii(aa)), js::ii(cc)) = js::cast<js::Value>(js::cast<double>(js::ref(js::ref_row(B, js::ii(aa)), js::ii(cc))) + ((w1 * sa) * ::rs::internal::summary::ldexpWide(js::cast<double>(js::get(si, js::ii(cc))), ((kw + half) - kB)))));  // survreg.ts:727
+        }  // survreg.ts:727
+      }  // survreg.ts:724
     }
     if (withH) {
-      double ee = ((kH == 0.0) ? js::deref(g, "ee")->ee : ::rs::internal::summary::ldexpWide(js::deref(g, "ee")->ee, (-kH)));  // survreg.ts:730
-      double et = ((kH == 0.0) ? js::deref(g, "et")->et : ::rs::internal::summary::ldexpWide(js::deref(g, "et")->et, (-kH)));  // survreg.ts:731
-      double tt = ((kH == 0.0) ? js::deref(g, "tt")->tt : ::rs::internal::summary::ldexpWide(js::deref(g, "tt")->tt, (-kH)));  // survreg.ts:732
+      double ee = ((kH == 0.0) ? js::deref(g, "ee")->ee : ::rs::internal::summary::ldexpWide(js::deref(g, "ee")->ee, (-kH)));  // survreg.ts:731
+      double et = ((kH == 0.0) ? js::deref(g, "et")->et : ::rs::internal::summary::ldexpWide(js::deref(g, "et")->et, (-kH)));  // survreg.ts:732
+      double tt = ((kH == 0.0) ? js::deref(g, "tt")->tt : ::rs::internal::summary::ldexpWide(js::deref(g, "tt")->tt, (-kH)));  // survreg.ts:733
       for (double aa = 0.0; (aa < p); aa++) {
         for (double cc = 0.0; (cc < p); cc++) {
-          (js::ref(js::ref_row(H, js::ii(aa)), js::ii(cc)) = js::cast<js::Value>(js::cast<double>(js::ref(js::ref_row(H, js::ii(aa)), js::ii(cc))) + (((wi * js::get(js::get_row(design, js::ii(i)), js::ii(aa))) * js::get(js::get_row(design, js::ii(i)), js::ii(cc))) * ee)));  // survreg.ts:734
-        }  // survreg.ts:734
-        if (js::is_undefined(fixed)) {
-          (js::ref(js::ref_row(H, js::ii(aa)), (p + s)) = js::cast<js::Value>(js::cast<double>(js::ref(js::ref_row(H, js::ii(aa)), (p + s))) + ((wi * js::get(js::get_row(design, js::ii(i)), js::ii(aa))) * et)));  // survreg.ts:735
+          (js::ref(js::ref_row(H, js::ii(aa)), js::ii(cc)) = js::cast<js::Value>(js::cast<double>(js::ref(js::ref_row(H, js::ii(aa)), js::ii(cc))) + (((wi * js::get(js::get_row(design, js::ii(i)), js::ii(aa))) * js::get(js::get_row(design, js::ii(i)), js::ii(cc))) * ee)));  // survreg.ts:735
         }  // survreg.ts:735
-      }  // survreg.ts:733
+        if (js::is_undefined(fixed)) {
+          (js::ref(js::ref_row(H, js::ii(aa)), (p + s)) = js::cast<js::Value>(js::cast<double>(js::ref(js::ref_row(H, js::ii(aa)), (p + s))) + ((wi * js::get(js::get_row(design, js::ii(i)), js::ii(aa))) * et)));  // survreg.ts:736
+        }  // survreg.ts:736
+      }  // survreg.ts:734
       if (js::is_undefined(fixed)) {
         for (double cc = 0.0; (cc < p); cc++) {
-          (js::ref(js::ref_row(H, (p + s)), js::ii(cc)) = js::cast<js::Value>(js::cast<double>(js::ref(js::ref_row(H, (p + s)), js::ii(cc))) + ((wi * js::get(js::get_row(design, js::ii(i)), js::ii(cc))) * et)));  // survreg.ts:738
-        }  // survreg.ts:738
-        (js::ref(js::ref_row(H, (p + s)), (p + s)) = js::cast<js::Value>(js::cast<double>(js::ref(js::ref_row(H, (p + s)), (p + s))) + (wi * tt)));  // survreg.ts:739
-      }  // survreg.ts:737
-    }  // survreg.ts:729
-  }  // survreg.ts:710
-  js::Array<js::Value> score = ((kU == 0.0) ? u : js::cast<js::Array<js::Value>>(js::cast<js::Array<double>>(u.map([&](js::Value x) -> double { return ::rs::internal::summary::ldexpWide(js::cast<double>(x), kU); }))));  // survreg.ts:744
-  return [&]() { auto __o21 = js::make<::rs::_anon::fitCore_evaluateRet>(); __o21->ll = ll; __o21->u = u; __o21->H = H; __o21->B = B; __o21->kU = kU; __o21->kH = kH; __o21->kB = kB; __o21->score = score; return __o21; }();  // survreg.ts:745
-};  // survreg.ts:677
-  js::Set<double> exact = ::rs::models::survreg::aliasedColumns(design, tolerChol);  // survreg.ts:751
-  js::Set<double> aliased = js::Set<double>(exact);  // survreg.ts:752
+          (js::ref(js::ref_row(H, (p + s)), js::ii(cc)) = js::cast<js::Value>(js::cast<double>(js::ref(js::ref_row(H, (p + s)), js::ii(cc))) + ((wi * js::get(js::get_row(design, js::ii(i)), js::ii(cc))) * et)));  // survreg.ts:739
+        }  // survreg.ts:739
+        (js::ref(js::ref_row(H, (p + s)), (p + s)) = js::cast<js::Value>(js::cast<double>(js::ref(js::ref_row(H, (p + s)), (p + s))) + (wi * tt)));  // survreg.ts:740
+      }  // survreg.ts:738
+    }  // survreg.ts:730
+  }  // survreg.ts:711
+  js::Array<js::Value> score = ((kU == 0.0) ? u : js::cast<js::Array<js::Value>>(js::cast<js::Array<double>>(u.map([&](js::Value x) -> double { return ::rs::internal::summary::ldexpWide(js::cast<double>(x), kU); }))));  // survreg.ts:745
+  return [&]() { auto __o21 = js::make<::rs::_anon::fitCore_evaluateRet>(); __o21->ll = ll; __o21->u = u; __o21->H = H; __o21->B = B; __o21->kU = kU; __o21->kH = kH; __o21->kB = kB; __o21->score = score; return __o21; }();  // survreg.ts:746
+};  // survreg.ts:678
+  js::Set<double> exact = ::rs::models::survreg::aliasedColumns(design, tolerChol);  // survreg.ts:752
+  js::Set<double> aliased = js::Set<double>(exact);  // survreg.ts:753
   if ((p > 1.0)) {
-    js::Array<js::Array<double>> g = js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double a) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double c) -> double { return js::cast<double>(design.reduce([&](double t, js::Array<double> r) -> double { return (t + (js::get(r, js::ii(a)) * js::get(r, js::ii(c)))); }, 0.0)); }); });  // survreg.ts:754
-    ::rs::models::survreg::cholFactor(g, tolerChol, js::cast<js::Opt<js::Set<double>>>(exact));  // survreg.ts:755
+    js::Array<js::Array<double>> g = js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double a) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double c) -> double { return js::cast<double>(design.reduce([&](double t, js::Array<double> r) -> double { return (t + (js::get(r, js::ii(a)) * js::get(r, js::ii(c)))); }, 0.0)); }); });  // survreg.ts:755
+    ::rs::models::survreg::cholFactor(g, tolerChol, js::cast<js::Opt<js::Set<double>>>(exact));  // survreg.ts:756
     for (double j = 0.0; (j < p); j++) {
       if (js::seq(js::get_opt(js::get(g, js::ii(j)), js::ii(j)), 0.0)) {
-        js::cast<js::Set<double>>(aliased.add(j));  // survreg.ts:756
-      }  // survreg.ts:756
-    }  // survreg.ts:756
-  }  // survreg.ts:753
-  bool saturated = (js::length(weights.filter([&](double w) -> bool { return (w > 0.0); })) <= (p - exact.size()));  // survreg.ts:758
+        js::cast<js::Set<double>>(aliased.add(j));  // survreg.ts:757
+      }  // survreg.ts:757
+    }  // survreg.ts:757
+  }  // survreg.ts:754
+  bool saturated = (js::length(weights.filter([&](double w) -> bool { return (w > 0.0); })) <= (p - exact.size()));  // survreg.ts:759
   auto factorAt = [&](js::Obj<::rs::_anon::fitCore_evaluateRet> e) -> js::Obj<::rs::_anon::fitCore_factorAtRet> {
-  js::Array<js::Array<double>> f = js::cast<js::Array<js::Array<double>>>(js::deref(e, "H")->H.map([&](js::Array<js::Value> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](js::Value x) -> double { return (-js::cast<double>(x)); })); }));  // survreg.ts:760
-  double rank = ::rs::models::survreg::cholFactor(f, tolerChol, js::cast<js::Opt<js::Set<double>>>(exact), js::cast<js::Opt<bool>>(saturated));  // survreg.ts:761
-  return [&]() { auto __o22 = js::make<::rs::_anon::fitCore_factorAtRet>(); __o22->factor = f; __o22->rank = rank; return __o22; }();  // survreg.ts:762
-};  // survreg.ts:759
-  js::Array<double> kept = js::Array_from_length<double>(q, [&](js::Value _u, double j) -> double { return j; }).filter([&](double j) -> bool { return !aliased.has(j); });  // survreg.ts:764
+  js::Array<js::Array<double>> f = js::cast<js::Array<js::Array<double>>>(js::deref(e, "H")->H.map([&](js::Array<js::Value> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](js::Value x) -> double { return (-js::cast<double>(x)); })); }));  // survreg.ts:761
+  double rank = ::rs::models::survreg::cholFactor(f, tolerChol, js::cast<js::Opt<js::Set<double>>>(exact), js::cast<js::Opt<bool>>(saturated));  // survreg.ts:762
+  return [&]() { auto __o22 = js::make<::rs::_anon::fitCore_factorAtRet>(); __o22->factor = f; __o22->rank = rank; return __o22; }();  // survreg.ts:763
+};  // survreg.ts:760
+  js::Array<double> kept = js::Array_from_length<double>(q, [&](js::Value _u, double j) -> double { return j; }).filter([&](double j) -> bool { return !aliased.has(j); });  // survreg.ts:765
   auto scoreStep = [&](js::Obj<::rs::_anon::fitCore_evaluateRet> e) -> js::Array<double> {
-  auto back = [&](js::Array<double> x) -> js::Array<double> { return (((js::deref(e, "kU")->kU == js::deref(e, "kB")->kB) ? x : js::cast<js::Array<double>>(x.map([&](double t) -> double { return ::rs::internal::summary::ldexpWide(t, (js::deref(e, "kU")->kU - js::deref(e, "kB")->kB)); })))); };  // survreg.ts:766
+  auto back = [&](js::Array<double> x) -> js::Array<double> { return (((js::deref(e, "kU")->kU == js::deref(e, "kB")->kB) ? x : js::cast<js::Array<double>>(x.map([&](double t) -> double { return ::rs::internal::summary::ldexpWide(t, (js::deref(e, "kU")->kU - js::deref(e, "kB")->kB)); })))); };  // survreg.ts:767
   if ((aliased.size() == 0.0)) {
-    return js::fn_of(back, "back")([&]() -> js::Array<double> { auto __arg23 = js::arg_copy(::rs::models::survreg::inv(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(e, "B")->B)))); auto __arg24 = js::arg_copy(js::cast<js::Array<double>>(js::deref(e, "u")->u)); return ::rs::models::survreg::matVec(__arg23, __arg24); }());  // survreg.ts:767
-  }  // survreg.ts:767
-  js::Array<double> sub = js::fn_of(back, "back")([&]() -> js::Array<double> { auto __arg25 = js::arg_copy(::rs::models::survreg::inv(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<js::Value>>>(kept.map([&](double a) -> js::Array<js::Value> { return js::cast<js::Array<js::Value>>(kept.map([&](double c) -> js::Value { return js::get(js::get_row(js::deref(e, "B")->B, a), c); })); })))))); auto __arg26 = js::arg_copy(js::cast<js::Array<double>>(js::cast<js::Array<js::Value>>(kept.map([&](double a) -> js::Value { return js::get(js::deref(e, "u")->u, a); })))); return ::rs::models::survreg::matVec(__arg25, __arg26); }());  // survreg.ts:768
-  js::Array<js::Value> delta = js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0));  // survreg.ts:769
-  kept.forEach([&](double j, double k) -> double { return js::cast<double>(((js::ref(delta, j) = js::cast<js::Value>(js::get(sub, js::ii(k)))))); });  // survreg.ts:770
-  return js::cast<js::Array<double>>(delta);  // survreg.ts:771
-};  // survreg.ts:765
+    return js::fn_of(back, "back")([&]() -> js::Array<double> { auto __arg23 = js::arg_copy(::rs::models::survreg::inv(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(e, "B")->B)))); auto __arg24 = js::arg_copy(js::cast<js::Array<double>>(js::deref(e, "u")->u)); return ::rs::models::survreg::matVec(__arg23, __arg24); }());  // survreg.ts:768
+  }  // survreg.ts:768
+  js::Array<double> sub = js::fn_of(back, "back")([&]() -> js::Array<double> { auto __arg25 = js::arg_copy(::rs::models::survreg::inv(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<js::Value>>>(kept.map([&](double a) -> js::Array<js::Value> { return js::cast<js::Array<js::Value>>(kept.map([&](double c) -> js::Value { return js::get(js::get_row(js::deref(e, "B")->B, a), c); })); })))))); auto __arg26 = js::arg_copy(js::cast<js::Array<double>>(js::cast<js::Array<js::Value>>(kept.map([&](double a) -> js::Value { return js::get(js::deref(e, "u")->u, a); })))); return ::rs::models::survreg::matVec(__arg25, __arg26); }());  // survreg.ts:769
+  js::Array<js::Value> delta = js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0));  // survreg.ts:770
+  kept.forEach([&](double j, double k) -> double { return js::cast<double>(((js::ref(delta, j) = js::cast<js::Value>(js::get(sub, js::ii(k)))))); });  // survreg.ts:771
+  return js::cast<js::Array<double>>(delta);  // survreg.ts:772
+};  // survreg.ts:766
   auto stepAt = [&](js::Array<double> v) -> js::Obj<::rs::_anon::fitCore_stepAtRet> {
-  js::Obj<::rs::_anon::fitCore_evaluateRet> e = js::fn_of(evaluate, "evaluate")(v, true);  // survreg.ts:774
-  js::Obj<::rs::_anon::fitCore_factorAtRet> f = js::fn_of(factorAt, "factorAt")(e);  // survreg.ts:775
-  auto newton = [&](js::Array<double> x) -> js::Array<double> { return (((js::deref(e, "kU")->kU == js::deref(e, "kH")->kH) ? x : js::cast<js::Array<double>>(x.map([&](double t) -> double { return ::rs::internal::summary::ldexpWide(t, (js::deref(e, "kU")->kU - js::deref(e, "kH")->kH)); })))); };  // survreg.ts:776
-  js::Array<double> delta = ((js::deref(f, "rank")->rank >= 0.0) ? js::fn_of(newton, "newton")(::rs::internal::denseHelpers::cholSolveLdl(js::arg_copy(js::deref(f, "factor")->factor), js::arg_copy(js::cast<js::Array<double>>(js::deref(e, "u")->u)))) : js::fn_of(scoreStep, "scoreStep")(e));  // survreg.ts:777
-  return [&]() { auto __o27 = js::make<::rs::_anon::fitCore_stepAtRet>(); __o27->e = e; __o27->delta = delta; return __o27; }();  // survreg.ts:778
-};  // survreg.ts:773
-  js::Obj<::rs::_anon::fitCore_evaluateRet> cur = js::fn_of(evaluate, "evaluate")(b, true);  // survreg.ts:780
-  double best = js::deref(cur, "ll")->ll;  // survreg.ts:781
-  double iter = 0.0;  // survreg.ts:782
-  bool warn = false;  // survreg.ts:783
-  bool converged = false;  // survreg.ts:784
-  bool stalled = false;  // survreg.ts:789
+  js::Obj<::rs::_anon::fitCore_evaluateRet> e = js::fn_of(evaluate, "evaluate")(v, true);  // survreg.ts:775
+  js::Obj<::rs::_anon::fitCore_factorAtRet> f = js::fn_of(factorAt, "factorAt")(e);  // survreg.ts:776
+  auto newton = [&](js::Array<double> x) -> js::Array<double> { return (((js::deref(e, "kU")->kU == js::deref(e, "kH")->kH) ? x : js::cast<js::Array<double>>(x.map([&](double t) -> double { return ::rs::internal::summary::ldexpWide(t, (js::deref(e, "kU")->kU - js::deref(e, "kH")->kH)); })))); };  // survreg.ts:777
+  js::Array<double> delta = ((js::deref(f, "rank")->rank >= 0.0) ? js::fn_of(newton, "newton")(::rs::internal::denseHelpers::cholSolveLdl(js::arg_copy(js::deref(f, "factor")->factor), js::arg_copy(js::cast<js::Array<double>>(js::deref(e, "u")->u)))) : js::fn_of(scoreStep, "scoreStep")(e));  // survreg.ts:778
+  return [&]() { auto __o27 = js::make<::rs::_anon::fitCore_stepAtRet>(); __o27->e = e; __o27->delta = delta; return __o27; }();  // survreg.ts:779
+};  // survreg.ts:774
+  js::Obj<::rs::_anon::fitCore_evaluateRet> cur = js::fn_of(evaluate, "evaluate")(b, true);  // survreg.ts:781
+  double best = js::deref(cur, "ll")->ll;  // survreg.ts:782
+  double iter = 0.0;  // survreg.ts:783
+  bool warn = false;  // survreg.ts:784
+  bool converged = false;  // survreg.ts:785
+  bool stalled = false;  // survreg.ts:790
   auto firstStep = [&]() -> js::Obj<::rs::_anon::fitCore_stepAtRet> {
   try {
-    return js::fn_of(stepAt, "stepAt")(b);  // survreg.ts:792
+    return js::fn_of(stepAt, "stepAt")(b);  // survreg.ts:793
   }
   catch (...) {
-    return [&]() { auto __o28 = js::make<::rs::_anon::fitCore_stepAtRet>(); __o28->e = cur; __o28->delta = js::cast<js::Array<double>>(js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0))); return __o28; }();  // survreg.ts:794
+    return [&]() { auto __o28 = js::make<::rs::_anon::fitCore_stepAtRet>(); __o28->e = cur; __o28->delta = js::cast<js::Array<double>>(js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0))); return __o28; }();  // survreg.ts:795
   }
   return js::cast<js::Obj<::rs::_anon::fitCore_stepAtRet>>(js::undefined);  // (the end of the function)
-};  // survreg.ts:790
-  auto zeroStep = [&](js::Array<double> delta, js::Obj<::rs::_anon::fitCore_evaluateRet> e) -> bool { return (delta.every([&](double x) -> bool { return (x == 0.0); }) && kept.some([&](double j) -> bool { return (!js::seq(js::get(js::deref(e, "u")->u, j), 0.0) && !js::Number_isNaN_value(js::get(js::deref(e, "u")->u, j))); })); };  // survreg.ts:800
-  js::Obj<::rs::_anon::fitCore_stepAtRet> initial = js::fn_of(firstStep, "firstStep")();  // survreg.ts:802
-  auto outOfRange = [&](js::Obj<::rs::_anon::fitCore_evaluateRet> e) -> bool { return (!js::Number::isFinite(js::deref(e, "ll")->ll) || js::deref(e, "u")->u.some([&](js::Value x) -> bool { return !js::Number_isFinite_value(x); })); };  // survreg.ts:810
+};  // survreg.ts:791
+  auto zeroStep = [&](js::Array<double> delta, js::Obj<::rs::_anon::fitCore_evaluateRet> e) -> bool { return (delta.every([&](double x) -> bool { return (x == 0.0); }) && kept.some([&](double j) -> bool { return (!js::seq(js::get(js::deref(e, "u")->u, j), 0.0) && !js::Number_isNaN_value(js::get(js::deref(e, "u")->u, j))); })); };  // survreg.ts:801
+  js::Obj<::rs::_anon::fitCore_stepAtRet> initial = js::fn_of(firstStep, "firstStep")();  // survreg.ts:803
+  auto outOfRange = [&](js::Obj<::rs::_anon::fitCore_evaluateRet> e) -> bool { return (!js::Number::isFinite(js::deref(e, "ll")->ll) || js::deref(e, "u")->u.some([&](js::Value x) -> bool { return !js::Number_isFinite_value(x); })); };  // survreg.ts:811
   if ((((maxiter > 0.0) && js::is_undefined(fixed)) && ((js::fn_of(outOfRange, "outOfRange")(cur) || js::fn_of(zeroStep, "zeroStep")(js::deref(initial, "delta")->delta, js::deref(initial, "e")->e))))) {
-    js::Array<double> raised = b.slice();  // survreg.ts:812
+    js::Array<double> raised = b.slice();  // survreg.ts:813
     auto raise = [&](double by) -> js::Obj<::rs::_anon::fitCore_evaluateRet> {
   for (double ss = 0.0; (ss < k); ss++) {
-    (js::ref(raised, js::ii((p + ss))) = (js::get(raised, js::ii((p + ss))) + by));  // survreg.ts:814
-  }  // survreg.ts:814
-  return js::fn_of(evaluate, "evaluate")(raised, true);  // survreg.ts:815
-};  // survreg.ts:813
+    (js::ref(raised, js::ii((p + ss))) = (js::get(raised, js::ii((p + ss))) + by));  // survreg.ts:815
+  }  // survreg.ts:815
+  return js::fn_of(evaluate, "evaluate")(raised, true);  // survreg.ts:816
+};  // survreg.ts:814
     if (js::fn_of(outOfRange, "outOfRange")(cur)) {
       for (double tries = 0.0; (tries < 300.0); tries++) {
-        js::Obj<::rs::_anon::fitCore_evaluateRet> e = js::fn_of(raise, "raise")((4.0 * js::Math::LN2));  // survreg.ts:819
+        js::Obj<::rs::_anon::fitCore_evaluateRet> e = js::fn_of(raise, "raise")((4.0 * js::Math::LN2));  // survreg.ts:820
         if (!js::fn_of(outOfRange, "outOfRange")(e)) {
-          b.splice(0.0, js::cast<js::Opt<double>>(js::length(b)), js::spread(raised));  // survreg.ts:821
-          (cur = e);  // survreg.ts:822
-          (best = js::deref(e, "ll")->ll);  // survreg.ts:823
+          b.splice(0.0, js::cast<js::Opt<double>>(js::length(b)), js::spread(raised));  // survreg.ts:822
+          (cur = e);  // survreg.ts:823
+          (best = js::deref(e, "ll")->ll);  // survreg.ts:824
           break;
-        }  // survreg.ts:820
-      }  // survreg.ts:818
-    }  // survreg.ts:817
+        }  // survreg.ts:821
+      }  // survreg.ts:819
+    }  // survreg.ts:818
     while (!js::fn_of(outOfRange, "outOfRange")(cur)) {
-      js::Obj<::rs::_anon::fitCore_evaluateRet> e = js::fn_of(raise, "raise")(js::Math::LN2);  // survreg.ts:829
+      js::Obj<::rs::_anon::fitCore_evaluateRet> e = js::fn_of(raise, "raise")(js::Math::LN2);  // survreg.ts:830
       if ((js::fn_of(outOfRange, "outOfRange")(e) || !((js::deref(e, "ll")->ll > best)))) {
         break;
-      }  // survreg.ts:830
-      b.splice(0.0, js::cast<js::Opt<double>>(js::length(b)), js::spread(raised));  // survreg.ts:831
-      (cur = e);  // survreg.ts:832
-      (best = js::deref(e, "ll")->ll);  // survreg.ts:833
-    }  // survreg.ts:828
-    (initial = js::fn_of(firstStep, "firstStep")());  // survreg.ts:835
-  }  // survreg.ts:811
-  js::Array<double> trial = js::cast<js::Array<double>>(b.map([&](double x, double j) -> double { return (x + js::get(js::deref(initial, "delta")->delta, js::ii(j))); }));  // survreg.ts:837
+      }  // survreg.ts:831
+      b.splice(0.0, js::cast<js::Opt<double>>(js::length(b)), js::spread(raised));  // survreg.ts:832
+      (cur = e);  // survreg.ts:833
+      (best = js::deref(e, "ll")->ll);  // survreg.ts:834
+    }  // survreg.ts:829
+    (initial = js::fn_of(firstStep, "firstStep")());  // survreg.ts:836
+  }  // survreg.ts:812
+  js::Array<double> trial = js::cast<js::Array<double>>(b.map([&](double x, double j) -> double { return (x + js::get(js::deref(initial, "delta")->delta, js::ii(j))); }));  // survreg.ts:838
   if (((maxiter > 0.0) && js::fn_of(zeroStep, "zeroStep")(js::deref(initial, "delta")->delta, js::deref(initial, "e")->e))) {
-    (stalled = true);  // survreg.ts:838
-  }  // survreg.ts:838
+    (stalled = true);  // survreg.ts:839
+  }  // survreg.ts:839
   auto inverseOf = [&](js::Obj<::rs::_anon::fitCore_factorAtRet> f, js::Obj<::rs::_anon::fitCore_evaluateRet> e) -> js::Array<js::Array<double>> {
-  js::Array<js::Array<double>> V = ::rs::models::survreg::cholInverse(js::arg_copy(js::deref(f, "factor")->factor));  // survreg.ts:841
-  return ((js::deref(e, "kH")->kH == 0.0) ? V : js::cast<js::Array<js::Array<double>>>(V.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double x) -> double { return ::rs::internal::summary::ldexpWide(x, (-js::deref(e, "kH")->kH)); })); })));  // survreg.ts:842
-};  // survreg.ts:840
+  js::Array<js::Array<double>> V = ::rs::models::survreg::cholInverse(js::arg_copy(js::deref(f, "factor")->factor));  // survreg.ts:842
+  return ((js::deref(e, "kH")->kH == 0.0) ? V : js::cast<js::Array<js::Array<double>>>(V.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double x) -> double { return ::rs::internal::summary::ldexpWide(x, (-js::deref(e, "kH")->kH)); })); })));  // survreg.ts:843
+};  // survreg.ts:841
   if ((maxiter == 0.0)) {
-    js::Obj<::rs::_anon::fitCore_factorAtRet> f = js::fn_of(factorAt, "factorAt")(cur);  // survreg.ts:845
-    js::Array<js::Array<double>> V = js::fn_of(inverseOf, "inverseOf")(f, cur);  // survreg.ts:846
-    js::Array<js::Array<double>> VScaled = js::cast<js::Array<js::Array<double>>>(V.map([&](js::Array<double> row) -> js::Array<double> { return row.slice(); }));  // survreg.ts:847
-    js::Array<double> z = js::cast<js::Array<double>>(V.map([&](js::Array<double> row, double j) -> double { return ((js::seq(js::get_opt(row, js::ii(j)), 0.0) ? js::NaN : (js::get(b, js::ii(j)) / js::Math::sqrt(js::Math::max(0.0, js::get(row, js::ii(j))))))); }));  // survreg.ts:848
-    return [&]() { auto __o29 = js::make<::rs::_anon::fitCore_Result2>(); __o29->b = js::cast<js::Array<double>>(b.map([&](double v, double j) -> double { return (((j < p) ? ::rs::internal::summary::ldexpWide(v, (-js::get(xExponent, js::ii(j)))) : v)); })); __o29->ll = js::deref(cur, "ll")->ll; __o29->iter = iter; __o29->V = js::cast<js::Array<js::Array<double>>>(V.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexpWide(v, ((((i < p) ? (-js::get(xExponent, js::ii(i))) : 0.0)) + (((j < p) ? (-js::get(xExponent, js::ii(j))) : 0.0)))); })); })); __o29->VScaled = VScaled; __o29->xExponent = xExponent; __o29->score = js::cast<js::Array<double>>(js::cast<js::Array<js::Value>>(js::deref(cur, "score")->score.map([&](js::Value v, double j) -> js::Value { return (((j < p) ? js::cast<js::Value>(::rs::internal::summary::ldexpWide(js::cast<double>(v), js::get(xExponent, js::ii(j)))) : v)); }))); __o29->z = z; __o29->warn = warn; return __o29; }();  // survreg.ts:849
-  }  // survreg.ts:844
-  bool afterCut = false;  // survreg.ts:863
+    js::Obj<::rs::_anon::fitCore_factorAtRet> f = js::fn_of(factorAt, "factorAt")(cur);  // survreg.ts:846
+    js::Array<js::Array<double>> V = js::fn_of(inverseOf, "inverseOf")(f, cur);  // survreg.ts:847
+    js::Array<js::Array<double>> VScaled = js::cast<js::Array<js::Array<double>>>(V.map([&](js::Array<double> row) -> js::Array<double> { return row.slice(); }));  // survreg.ts:848
+    js::Array<double> z = js::cast<js::Array<double>>(V.map([&](js::Array<double> row, double j) -> double { return ((js::seq(js::get_opt(row, js::ii(j)), 0.0) ? js::NaN : (js::get(b, js::ii(j)) / js::Math::sqrt(js::Math::max(0.0, js::get(row, js::ii(j))))))); }));  // survreg.ts:849
+    return [&]() { auto __o29 = js::make<::rs::_anon::fitCore_Result2>(); __o29->b = js::cast<js::Array<double>>(b.map([&](double v, double j) -> double { return (((j < p) ? ::rs::internal::summary::ldexpWide(v, (-js::get(xExponent, js::ii(j)))) : v)); })); __o29->ll = js::deref(cur, "ll")->ll; __o29->iterated = js::deref(cur, "ll")->ll; __o29->iter = iter; __o29->V = js::cast<js::Array<js::Array<double>>>(V.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexpWide(v, ((((i < p) ? (-js::get(xExponent, js::ii(i))) : 0.0)) + (((j < p) ? (-js::get(xExponent, js::ii(j))) : 0.0)))); })); })); __o29->VScaled = VScaled; __o29->xExponent = xExponent; __o29->score = js::cast<js::Array<double>>(js::cast<js::Array<js::Value>>(js::deref(cur, "score")->score.map([&](js::Value v, double j) -> js::Value { return (((j < p) ? js::cast<js::Value>(::rs::internal::summary::ldexpWide(js::cast<double>(v), js::get(xExponent, js::ii(j)))) : v)); }))); __o29->z = z; __o29->warn = warn; return __o29; }();  // survreg.ts:850
+  }  // survreg.ts:845
+  bool afterCut = false;  // survreg.ts:865
   for (double it = 1.0; (it <= maxiter); it++) {
     if (stalled) {
       break;
-    }  // survreg.ts:865
-    js::Obj<::rs::_anon::fitCore_evaluateRet> next = js::fn_of(evaluate, "evaluate")(trial, true);  // survreg.ts:866
-    bool cutTrial = ((afterCut && js::Number::isFinite(js::deref(next, "ll")->ll)) && (js::deref(next, "ll")->ll > best));  // survreg.ts:873
-    (afterCut = false);  // survreg.ts:874
+    }  // survreg.ts:867
+    js::Obj<::rs::_anon::fitCore_evaluateRet> next = js::fn_of(evaluate, "evaluate")(trial, true);  // survreg.ts:868
+    bool cutTrial = ((afterCut && js::Number::isFinite(js::deref(next, "ll")->ll)) && (js::deref(next, "ll")->ll > best));  // survreg.ts:875
+    (afterCut = false);  // survreg.ts:876
     if (((!cutTrial && js::Number::isFinite(js::deref(next, "ll")->ll)) && (js::Math::abs((1.0 - (((best + llShift)) / ((js::deref(next, "ll")->ll + llShift))))) <= tol))) {
-      b.splice(0.0, js::cast<js::Opt<double>>(js::length(b)), js::spread(trial));  // survreg.ts:878
-      (cur = next);  // survreg.ts:879
-      (best = js::deref(next, "ll")->ll);  // survreg.ts:880
-      (iter = it);  // survreg.ts:881
-      (converged = true);  // survreg.ts:882
+      b.splice(0.0, js::cast<js::Opt<double>>(js::length(b)), js::spread(trial));  // survreg.ts:880
+      (cur = next);  // survreg.ts:881
+      (best = js::deref(next, "ll")->ll);  // survreg.ts:882
+      (iter = it);  // survreg.ts:883
+      (converged = true);  // survreg.ts:884
       break;
-    }  // survreg.ts:877
+    }  // survreg.ts:879
     if ((!js::Number::isFinite(js::deref(next, "ll")->ll) || (js::deref(next, "ll")->ll < best))) {
-      js::Array<double> old = trial.slice();  // survreg.ts:886
-      (trial = js::cast<js::Array<double>>(b.map([&](double x, double j) -> double { return (x + (((js::get(old, js::ii(j)) - x)) / 3.0)); })));  // survreg.ts:887
+      js::Array<double> old = trial.slice();  // survreg.ts:888
+      (trial = js::cast<js::Array<double>>(b.map([&](double x, double j) -> double { return (x + (((js::get(old, js::ii(j)) - x)) / 3.0)); })));  // survreg.ts:889
       for (double ss = 0.0; (ss < k); ss++) {
         if (js::is_undefined(fixed)) {
-          (js::ref(trial, js::ii((p + ss))) = js::Math::max(js::get(trial, js::ii((p + ss))), (js::get(b, js::ii((p + ss))) - 1.1)));  // survreg.ts:889
-        }  // survreg.ts:889
-      }  // survreg.ts:888
-      (iter = it);  // survreg.ts:890
-      (afterCut = true);  // survreg.ts:891
+          (js::ref(trial, js::ii((p + ss))) = js::Math::max(js::get(trial, js::ii((p + ss))), (js::get(b, js::ii((p + ss))) - 1.1)));  // survreg.ts:891
+        }  // survreg.ts:891
+      }  // survreg.ts:890
+      (iter = it);  // survreg.ts:892
+      (afterCut = true);  // survreg.ts:893
       continue;
-    }  // survreg.ts:885
-    b.splice(0.0, js::cast<js::Opt<double>>(js::length(b)), js::spread(trial));  // survreg.ts:894
-    (cur = next);  // survreg.ts:895
-    (best = js::deref(next, "ll")->ll);  // survreg.ts:896
-    (iter = it);  // survreg.ts:897
+    }  // survreg.ts:887
+    b.splice(0.0, js::cast<js::Opt<double>>(js::length(b)), js::spread(trial));  // survreg.ts:896
+    (cur = next);  // survreg.ts:897
+    (best = js::deref(next, "ll")->ll);  // survreg.ts:898
+    (iter = it);  // survreg.ts:899
     if ((it < maxiter)) {
       try {
-        js::Obj<::rs::_anon::fitCore_stepAtRet> nstep = js::fn_of(stepAt, "stepAt")(b);  // survreg.ts:900
-        (trial = js::cast<js::Array<double>>(b.map([&](double x, double j) -> double { return (x + js::get(js::deref(nstep, "delta")->delta, js::ii(j))); })));  // survreg.ts:901
+        js::Obj<::rs::_anon::fitCore_stepAtRet> nstep = js::fn_of(stepAt, "stepAt")(b);  // survreg.ts:902
+        (trial = js::cast<js::Array<double>>(b.map([&](double x, double j) -> double { return (x + js::get(js::deref(nstep, "delta")->delta, js::ii(j))); })));  // survreg.ts:903
         if (js::fn_of(zeroStep, "zeroStep")(js::deref(nstep, "delta")->delta, js::deref(nstep, "e")->e)) {
-          (stalled = true);  // survreg.ts:902
-        }  // survreg.ts:902
+          (stalled = true);  // survreg.ts:904
+        }  // survreg.ts:904
       }
       catch (...) {
-        (trial = b.slice());  // survreg.ts:904
-        (stalled = true);  // survreg.ts:905
+        (trial = b.slice());  // survreg.ts:906
+        (stalled = true);  // survreg.ts:907
       }
-    }  // survreg.ts:898
+    }  // survreg.ts:900
     else {
       try {
-        js::Obj<::rs::_anon::fitCore_stepAtRet> nstep = js::fn_of(stepAt, "stepAt")(b);  // survreg.ts:910
-        js::Array<double> candidate = js::cast<js::Array<double>>(b.map([&](double x, double j) -> double { return (x + js::get(js::deref(nstep, "delta")->delta, js::ii(j))); }));  // survreg.ts:911
-        js::Obj<::rs::_anon::fitCore_evaluateRet> ev = js::fn_of(evaluate, "evaluate")(candidate, false);  // survreg.ts:912
+        js::Obj<::rs::_anon::fitCore_stepAtRet> nstep = js::fn_of(stepAt, "stepAt")(b);  // survreg.ts:912
+        js::Array<double> candidate = js::cast<js::Array<double>>(b.map([&](double x, double j) -> double { return (x + js::get(js::deref(nstep, "delta")->delta, js::ii(j))); }));  // survreg.ts:913
+        js::Obj<::rs::_anon::fitCore_evaluateRet> ev = js::fn_of(evaluate, "evaluate")(candidate, false);  // survreg.ts:914
         if ((js::Number::isFinite(js::deref(ev, "ll")->ll) && (js::deref(ev, "ll")->ll >= best))) {
-          b.splice(0.0, js::cast<js::Opt<double>>(js::length(b)), js::spread(candidate));  // survreg.ts:913
-        }  // survreg.ts:913
+          b.splice(0.0, js::cast<js::Opt<double>>(js::length(b)), js::spread(candidate));  // survreg.ts:915
+        }  // survreg.ts:915
       }
       catch (...) {
 
       }
     }
-  }  // survreg.ts:864
+  }  // survreg.ts:866
+  double iterated = best;  // survreg.ts:923
+  if (((!converged && (maxiter >= 30.0)) && js::Number::isFinite(best))) {
+    js::Array<double> at = b.slice();  // survreg.ts:925
+    js::Obj<::rs::_anon::fitCore_evaluateRet> e = js::fn_of(evaluate, "evaluate")(at, true);  // survreg.ts:926
+    double raise = 0.0;  // survreg.ts:926
+    bool reached = false;  // survreg.ts:926
+    double level = 0.0;  // survreg.ts:926
+    bool tried = false;  // survreg.ts:926
+    auto moves = [&](js::Array<double> step) -> double {
+  js::Array<double> slopes = step.slice(0.0, js::cast<js::Opt<double>>(p));  // survreg.ts:932
+  return js::Math::max(::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(step.slice(p).map(std::function<double(double)>([](double v) { return js::Math::abs(v); })))))), ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(design.map([&](js::Array<double> row, double i) -> double { return (((js::get(weights, js::ii(i)) > 0.0) ? (js::Math::abs(::rs::models::survreg::dot(row, slopes)) / (js::nullish<double>(fixed, [&]() { return js::Math::exp(js::get(at, (p + js::get(strata, js::ii(i))))); }))) : 0.0)); }))))));  // survreg.ts:933
+};  // survreg.ts:931
+    for (double tries = 0.0; (((tries < 500.0) && !reached) && (level < 8.0)); tries++) {
+      if ((!js::array_lit<js::Value>{js::cast<js::Value>(js::deref(e, "ll")->ll), js::spread(js::deref(e, "u")->u), js::spread(js::cast<js::Array<js::Value>>(js::deref(e, "H")->H.flat()))}.a.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })) || (js::deref(e, "kU")->kU != js::deref(e, "kH")->kH))) {
+        break;
+      }  // survreg.ts:937
+      auto __d30 = js::fn_of(factorAt, "factorAt")(e);  // survreg.ts:938
+      double ownRank = js::deref(__d30, "rank")->rank;
+      bool own = (ownRank >= 0.0);  // survreg.ts:938
+      js::Array<double> size = js::cast<js::Array<double>>(kept.map([&](double j) -> double { return (js::Math::abs(js::cast<double>(js::get(js::get_row(js::deref(e, "H")->H, j), j))) + js::Math::abs(js::cast<double>(js::get(js::get_row(js::deref(e, "B")->B, j), j)))); }));  // survreg.ts:939
+      js::Array<js::Array<double>> raised = js::Array_from_length<js::Array<double>>(q, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(q, [&](js::Value _u, double j) -> double { return (-js::cast<double>(js::get(js::get_row(js::deref(e, "H")->H, js::ii(i)), js::ii(j)))); }); });  // survreg.ts:940
+      kept.forEach([&](double j, double i) -> double { return ((js::ref(js::ref_row(raised, j), j) += (raise * js::get(size, js::ii(i))))); });  // survreg.ts:941
+      double rank = ::rs::models::survreg::cholFactor(raised, tolerChol, js::cast<js::Opt<js::Set<double>>>(exact), js::cast<js::Opt<bool>>(saturated));  // survreg.ts:942
+      js::Opt<js::Array<double>> step = ((rank >= 0.0) ? js::cast<js::Opt<js::Array<double>>>(::rs::internal::denseHelpers::cholSolveLdl(raised, js::arg_copy(js::cast<js::Array<double>>(js::deref(e, "u")->u)))) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // survreg.ts:943
+      js::Opt<js::Obj<::rs::_anon::fitCore_evaluateRet>> next = (js::truthy([&]() -> js::Opt<bool> { auto __o31 = step; if (js::is_nullish(__o31)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(__o31).every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))); }()) ? js::cast<js::Opt<js::Obj<::rs::_anon::fitCore_evaluateRet>>>(js::fn_of(evaluate, "evaluate")(js::cast<js::Array<double>>(at.map([&](double x, double j) -> double { return (x + js::get_elem<double>(step, j)); })), true)) : js::cast<js::Opt<js::Obj<::rs::_anon::fitCore_evaluateRet>>>(js::undefined));  // survreg.ts:944
+      bool close = (!js::is_undefined(next) && (js::Math::abs((js::deref(js::opt_ref(next), "ll")->ll - js::deref(e, "ll")->ll)) <= (tol * js::Math::abs((js::deref(js::opt_ref(next), "ll")->ll + llShift)))));  // survreg.ts:946
+      bool flat = ((close && own) && (raise == 0.0));  // survreg.ts:947
+      if (flat) {
+        level++;  // survreg.ts:949
+        (reached = ((ownRank == js::length(kept)) && (js::fn_of(moves, "moves")(js::cast<js::Array<double>>(step)) <= 0.001)));  // survreg.ts:950
+      }  // survreg.ts:948
+      if (js::truthy(js::logical_and<js::Opt<bool>>(next, [&]() { return js::cast<js::Opt<bool>>(((flat || (js::deref(js::opt_ref(next), "ll")->ll >= js::deref(e, "ll")->ll)))); }))) {
+        at.forEach([&](double x, double j) -> double { return ((js::ref(at, js::ii(j)) = (x + js::get_elem<double>(step, j)))); });  // survreg.ts:953
+        (e = js::cast<js::Obj<::rs::_anon::fitCore_evaluateRet>>(next));  // survreg.ts:954
+        (raise = ((raise < 0.000001) ? 0.0 : (raise / 10.0)));  // survreg.ts:955
+        if (!close) {
+          (tried = false);  // survreg.ts:956
+        }  // survreg.ts:956
+      }  // survreg.ts:952
+      else {
+        if ((raise > 1000000000000.0)) {
+          break;
+        }  // survreg.ts:957
+        else {
+          (raise = ((raise == 0.0) ? 0.000001 : (raise * 10.0)));  // survreg.ts:958
+        }
+      }
+      if (((close && !flat) && !tried)) {
+        (tried = true);  // survreg.ts:962
+        (raise = 0.0);  // survreg.ts:963
+      }  // survreg.ts:961
+    }  // survreg.ts:936
+    if (js::is_undefined(fixed)) {
+      js::Array<js::Set<double>> sides = js::Array_from_length<js::Set<double>>(k, [&]() -> js::Set<double> { return js::Set<double>(); });  // survreg.ts:969
+      status.forEach([&](double v, double i) -> std::variant<bool, js::Set<double>> { return js::logical_and<std::variant<bool, js::Set<double>>>((js::get(weights, js::ii(i)) > 0.0), [&]() { return js::cast<std::variant<bool, js::Set<double>>>(js::cast<js::Set<double>>(js::get(sides, js::get(strata, js::ii(i))).add(v))); }); });  // survreg.ts:970
+      if (sides.some([&](js::Set<double> v) -> bool { return ((v.size() == 1.0) && ((v.has(0.0) || v.has(2.0)))); })) {
+        (level = 0.0);  // survreg.ts:971
+      }  // survreg.ts:971
+    }  // survreg.ts:968
+    if (((level > 0.0) && (js::deref(e, "ll")->ll > (best + (0.000001 * ((1.0 + js::Math::abs(best)))))))) {
+      b.splice(0.0, js::cast<js::Opt<double>>(js::length(b)), js::spread(at));  // survreg.ts:975
+      (best = js::deref(e, "ll")->ll);  // survreg.ts:976
+      (converged = reached);  // survreg.ts:977
+      (stalled = !reached);  // survreg.ts:978
+    }  // survreg.ts:974
+  }  // survreg.ts:924
   if ((((((iter == maxiter) && (maxiter >= 2.0)) && !converged)) || stalled)) {
-    (warn = true);  // survreg.ts:917
-  }  // survreg.ts:917
-  js::Obj<::rs::_anon::fitCore_evaluateRet> final = js::fn_of(evaluate, "evaluate")(b, true);  // survreg.ts:918
-  js::Obj<::rs::_anon::fitCore_factorAtRet> f = js::fn_of(factorAt, "factorAt")(final);  // survreg.ts:919
-  js::Array<js::Array<double>> V = js::fn_of(inverseOf, "inverseOf")(f, final);  // survreg.ts:920
-  js::Array<js::Array<double>> VScaled = js::cast<js::Array<js::Array<double>>>(V.map([&](js::Array<double> row) -> js::Array<double> { return row.slice(); }));  // survreg.ts:921
-  js::Array<double> z = js::cast<js::Array<double>>(V.map([&](js::Array<double> row, double j) -> double { return ((js::seq(js::get_opt(row, js::ii(j)), 0.0) ? js::NaN : (js::get(b, js::ii(j)) / js::Math::sqrt(js::Math::max(0.0, js::get(row, js::ii(j))))))); }));  // survreg.ts:922
-  return [&]() { auto __o30 = js::make<::rs::_anon::fitCore_Result2>(); __o30->b = js::cast<js::Array<double>>(b.map([&](double v, double j) -> double { return (((j < p) ? ::rs::internal::summary::ldexpWide(v, (-js::get(xExponent, js::ii(j)))) : v)); })); __o30->ll = best; __o30->iter = iter; __o30->V = js::cast<js::Array<js::Array<double>>>(V.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexpWide(v, ((((i < p) ? (-js::get(xExponent, js::ii(i))) : 0.0)) + (((j < p) ? (-js::get(xExponent, js::ii(j))) : 0.0)))); })); })); __o30->VScaled = VScaled; __o30->xExponent = xExponent; __o30->score = js::cast<js::Array<double>>(js::cast<js::Array<js::Value>>(js::deref(final, "score")->score.map([&](js::Value v, double j) -> js::Value { return (((j < p) ? js::cast<js::Value>(::rs::internal::summary::ldexpWide(js::cast<double>(v), js::get(xExponent, js::ii(j)))) : v)); }))); __o30->z = z; __o30->warn = warn; return __o30; }();  // survreg.ts:923
+    (warn = true);  // survreg.ts:981
+  }  // survreg.ts:981
+  js::Obj<::rs::_anon::fitCore_evaluateRet> final = js::fn_of(evaluate, "evaluate")(b, true);  // survreg.ts:982
+  js::Obj<::rs::_anon::fitCore_factorAtRet> f = js::fn_of(factorAt, "factorAt")(final);  // survreg.ts:983
+  js::Array<js::Array<double>> V = js::fn_of(inverseOf, "inverseOf")(f, final);  // survreg.ts:984
+  js::Array<js::Array<double>> VScaled = js::cast<js::Array<js::Array<double>>>(V.map([&](js::Array<double> row) -> js::Array<double> { return row.slice(); }));  // survreg.ts:985
+  js::Array<double> z = js::cast<js::Array<double>>(V.map([&](js::Array<double> row, double j) -> double { return ((js::seq(js::get_opt(row, js::ii(j)), 0.0) ? js::NaN : (js::get(b, js::ii(j)) / js::Math::sqrt(js::Math::max(0.0, js::get(row, js::ii(j))))))); }));  // survreg.ts:986
+  return [&]() { auto __o32 = js::make<::rs::_anon::fitCore_Result2>(); __o32->b = js::cast<js::Array<double>>(b.map([&](double v, double j) -> double { return (((j < p) ? ::rs::internal::summary::ldexpWide(v, (-js::get(xExponent, js::ii(j)))) : v)); })); __o32->ll = best; __o32->iterated = iterated; __o32->iter = iter; __o32->V = js::cast<js::Array<js::Array<double>>>(V.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexpWide(v, ((((i < p) ? (-js::get(xExponent, js::ii(i))) : 0.0)) + (((j < p) ? (-js::get(xExponent, js::ii(j))) : 0.0)))); })); })); __o32->VScaled = VScaled; __o32->xExponent = xExponent; __o32->score = js::cast<js::Array<double>>(js::cast<js::Array<js::Value>>(js::deref(final, "score")->score.map([&](js::Value v, double j) -> js::Value { return (((j < p) ? js::cast<js::Value>(::rs::internal::summary::ldexpWide(js::cast<double>(v), js::get(xExponent, js::ii(j)))) : v)); }))); __o32->z = z; __o32->warn = warn; return __o32; }();  // survreg.ts:987
 }
 
-// survreg.ts:981
+// survreg.ts:1047
 js::Obj<::rs::models::survreg::SurvregResult> survreg(std::variant<js::Array<double>, js::String> time, js::Opt<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>> event, const js::Opt<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::models::survreg::SurvregFormulaOptions>>>& x__arg, const js::Opt<js::Obj<::rs::models::survreg::SurvregOptions>>& options__arg) {
   std::variant<js::Array<js::Array<double>>, js::Obj<::rs::models::survreg::SurvregFormulaOptions>> x = js::defaulted<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::models::survreg::SurvregFormulaOptions>>>(x__arg, [&]() { return js::cast<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::models::survreg::SurvregFormulaOptions>>>(js::Array<js::Undefined>{}); });
-  js::Obj<::rs::models::survreg::SurvregOptions> options = js::defaulted<js::Obj<::rs::models::survreg::SurvregOptions>>(options__arg, [&]() { return [&]() { auto __o32 = js::make<::rs::models::survreg::SurvregOptions>();  return __o32; }(); });
+  js::Obj<::rs::models::survreg::SurvregOptions> options = js::defaulted<js::Obj<::rs::models::survreg::SurvregOptions>>(options__arg, [&]() { return [&]() { auto __o34 = js::make<::rs::models::survreg::SurvregOptions>();  return __o34; }(); });
   if (::rs::internal::optionalArgs::isOptionsObject__t(x)) {
-    ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(x), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::survreg::SURVREG_KEYS_2), js::arg_copy(js::String("survreg")));  // survreg.ts:988
-  }  // survreg.ts:988
+    ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(x), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::survreg::SURVREG_KEYS_2), js::arg_copy(js::String("survreg")));  // survreg.ts:1054
+  }  // survreg.ts:1054
   if (::rs::internal::optionalArgs::isOptionsObject__t(x)) {
-    ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(x), js::arg_copy(js::String("control")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::survreg::SURVREG_CONTROL_KEYS), js::arg_copy(js::String("survreg")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("control"))));  // survreg.ts:989
-  }  // survreg.ts:989
-  if (!js::options_known(options, ::rs::models::survreg::SURVREG_KEYS_3)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::survreg::SURVREG_KEYS_3), js::arg_copy(js::String("survreg"))); }  // survreg.ts:991
-  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("control")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::survreg::SURVREG_CONTROL_KEYS), js::arg_copy(js::String("survreg")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("control"))));  // survreg.ts:992
-  (time = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::String>>(time));  // survreg.ts:993
-  (x = ::rs::internal::missing::naOptions<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::models::survreg::SurvregFormulaOptions>>>(x, js::arg_copy(js::Array<js::String>{js::String("init")})));  // survreg.ts:994
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::models::survreg::SurvregFormulaOptions>>>(x));  // survreg.ts:995
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::survreg::SurvregOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("time2"), js::String("weights"), js::String("offset"), js::String("init")})));  // survreg.ts:996
-  (event = ::rs::internal::missing::naLabels<js::Opt<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>>(event));  // survreg.ts:997
-  (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::models::survreg::SurvregOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("strata"), js::String("cluster")})));  // survreg.ts:998
+    ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(x), js::arg_copy(js::String("control")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::survreg::SURVREG_CONTROL_KEYS), js::arg_copy(js::String("survreg")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("control"))));  // survreg.ts:1055
+  }  // survreg.ts:1055
+  if (!js::options_known(options, ::rs::models::survreg::SURVREG_KEYS_3)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::survreg::SURVREG_KEYS_3), js::arg_copy(js::String("survreg"))); }  // survreg.ts:1057
+  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("control")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::survreg::SURVREG_CONTROL_KEYS), js::arg_copy(js::String("survreg")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("control"))));  // survreg.ts:1058
+  (time = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::String>>(time));  // survreg.ts:1059
+  (x = ::rs::internal::missing::naOptions<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::models::survreg::SurvregFormulaOptions>>>(x, js::arg_copy(js::Array<js::String>{js::String("init")})));  // survreg.ts:1060
+  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::models::survreg::SurvregFormulaOptions>>>(x));  // survreg.ts:1061
+  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::survreg::SurvregOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("time2"), js::String("weights"), js::String("offset"), js::String("init")})));  // survreg.ts:1062
+  (event = ::rs::internal::missing::naLabels<js::Opt<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>>(event));  // survreg.ts:1063
+  (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::models::survreg::SurvregOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("strata"), js::String("cluster")})));  // survreg.ts:1064
   if (js::is_string(time)) {
-    return ::rs::models::survreg::survregFormula(js::cast<js::String>(time), js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(event), js::arg_copy(js::alt_or_null<js::Obj<::rs::models::survreg::SurvregFormulaOptions>>(((js::Array_isArray(x) ? js::cast<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::models::survreg::SurvregFormulaOptions>>>([&]() { auto __o33 = js::make<::rs::models::survreg::SurvregFormulaOptions>();  return __o33; }()) : x)))));  // survreg.ts:1000
-  }  // survreg.ts:999
-  js::Opt<js::Array<js::Opt<std::variant<bool, double, js::String>>>> ev = js::cast<js::Opt<js::Array<js::Opt<std::variant<bool, double, js::String>>>>>(event);  // survreg.ts:1002
+    return ::rs::models::survreg::survregFormula(js::cast<js::String>(time), js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(event), js::arg_copy(js::alt_or_null<js::Obj<::rs::models::survreg::SurvregFormulaOptions>>(((js::Array_isArray(x) ? js::cast<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::models::survreg::SurvregFormulaOptions>>>([&]() { auto __o35 = js::make<::rs::models::survreg::SurvregFormulaOptions>();  return __o35; }()) : x)))));  // survreg.ts:1066
+  }  // survreg.ts:1065
+  js::Opt<js::Array<js::Opt<std::variant<bool, double, js::String>>>> ev = js::cast<js::Opt<js::Array<js::Opt<std::variant<bool, double, js::String>>>>>(event);  // survreg.ts:1068
   if (!js::is_undefined(js::deref(options, "levels")->levels)) {
-    ::rs::internal::levels::checkLevelsKeys(js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::Array<js::String>{js::String("event")}), js::arg_copy(js::String("survreg")));  // survreg.ts:1004
-    auto __d34 = options;  // survreg.ts:1005
-    js::Dict<js::Array<std::variant<bool, double, js::String>>> levels = js::cast<js::Dict<js::Array<std::variant<bool, double, js::String>>>>(js::deref(__d34, "levels")->levels);
-    js::Obj<::rs::_anon::survreg_rest> rest = js::rest_of<js::Obj<::rs::_anon::survreg_rest>>(__d34, {"levels"});
+    ::rs::internal::levels::checkLevelsKeys(js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::Array<js::String>{js::String("event")}), js::arg_copy(js::String("survreg")));  // survreg.ts:1070
+    auto __d36 = options;  // survreg.ts:1071
+    js::Dict<js::Array<std::variant<bool, double, js::String>>> levels = js::cast<js::Dict<js::Array<std::variant<bool, double, js::String>>>>(js::deref(__d36, "levels")->levels);
+    js::Obj<::rs::_anon::survreg_rest> rest = js::rest_of<js::Obj<::rs::_anon::survreg_rest>>(__d36, {"levels"});
     if (!js::is_undefined(js::get_opt(levels, js::String("event")))) {
       if ((((js::nullish<js::String>(js::deref(rest, "type")->type, [&]() { return js::String("right"); })) != std::string_view("right", 5)) && !js::seq(js::deref(rest, "type")->type, js::String("left")))) {
-        throw js::RangeError(js::String("survreg: levels.event applies to right and left censoring only"));  // survreg.ts:1007
-      }  // survreg.ts:1007
+        throw js::RangeError(js::String("survreg: levels.event applies to right and left censoring only"));  // survreg.ts:1073
+      }  // survreg.ts:1073
       if (js::is_undefined(ev)) {
-        throw js::RangeError(js::String("survreg: levels.event is given without 'event'"));  // survreg.ts:1008
-      }  // survreg.ts:1008
-      (ev = js::cast<js::Opt<js::Array<js::Opt<std::variant<bool, double, js::String>>>>>(::rs::internal::levels::binaryLevels(js::cast<js::Array<js::Value>>(ev), js::cast<js::Value>(levels), js::arg_copy([&]() { auto __o35 = js::make<::rs::_anon::binaryLevels_call>(); __o35->fn = js::String("survreg"); __o35->name = js::String("event"); __o35->survival = js::cast<js::Opt<bool>>(true); return __o35; }()))));  // survreg.ts:1009
-    }  // survreg.ts:1006
-    (options = js::cast<js::Obj<::rs::models::survreg::SurvregOptions>>(rest));  // survreg.ts:1011
-  }  // survreg.ts:1003
-  auto __d36 = options;  // survreg.ts:1013
-  js::Opt<js::Array<js::Opt<std::variant<bool, double, js::String>>>> cluster = js::deref(__d36, "cluster")->cluster;
-  if ((!js::is_undefined(cluster) && (js::length(js::cast<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(cluster)) != js::length(js::cast<js::Array<double>>(time))))) {
-    throw js::RangeError(js::String("'cluster' must have the same length as 'time'"));  // survreg.ts:1014
-  }  // survreg.ts:1014
-  auto unlabelled = [&](double i) -> bool { return (!js::is_undefined(cluster) && ((js::is_nullish(js::get_elem<js::Opt<std::variant<bool, double, js::String>>>(cluster, i)) || js::Number_isNaN_value(js::get_elem<js::Opt<std::variant<bool, double, js::String>>>(cluster, i))))); };  // survreg.ts:1016
-  js::Obj<::rs::models::survreg::SurvregResult> fit0 = ::rs::models::survreg::survregArrays((js::is_undefined(cluster) ? js::cast<js::Array<double>>(time) : js::cast<js::Array<double>>(js::cast<js::Array<double>>(time).map([&](double v, double i) -> double { return ((js::fn_of(unlabelled, "unlabelled")(i) ? js::NaN : v)); }))), js::cast<js::Opt<js::Array<std::variant<bool, double>>>>(ev), js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(x)), js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregOptions>>>(options));  // survreg.ts:1017
-  js::Obj<::rs::models::survreg::SurvregResult> fit = [&]() -> js::Obj<::rs::models::survreg::SurvregResult> { auto __arg37 = fit0; auto __arg38 = js::arg_copy(js::cast<js::Opt<js::Array<js::Opt<std::variant<bool, double, js::String>>>>>((js::is_undefined(cluster) ? js::cast<js::Opt<js::Array<std::variant<bool, double, js::String>>>>(js::undefined) : js::cast<js::Opt<js::Array<std::variant<bool, double, js::String>>>>(js::cast<js::Array<std::variant<bool, double, js::String>>>(js::deref(fit0, "rows")->rows.map([&](double i) -> std::variant<bool, double, js::String> { return js::cast<std::variant<bool, double, js::String>>(js::get_elem<js::Opt<std::variant<bool, double, js::String>>>(cluster, i)); })))))); auto __arg39 = js::deref(options, "robust")->robust; return ::rs::models::survreg::applyRobust(__arg37, __arg38, __arg39); }();  // survreg.ts:1023
-  js::Obj<::rs::models::survreg::SurvregOptions> o = options;  // survreg.ts:1025
-  return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::survreg::SurvregResult>>(fit, js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::keptUsage(js::length(js::cast<js::Array<double>>(time)), js::arg_copy(js::deref(fit, "rows")->rows), js::arg_copy(js::cast<js::Array<js::Obj<::rs::_anon::keptUsage_variablesItem>>>(js::Array<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>{js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>([&]() { auto __o40 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o40->name = js::String("time"); __o40->values = js::cast<js::Opt<js::Array<js::Value>>>(time); return __o40; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>([&]() { auto __o41 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o41->name = js::String("event"); __o41->values = js::cast<js::Opt<js::Array<js::Value>>>(ev); return __o41; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>([&]() { auto __o42 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o42->name = js::String("x"); __o42->values = js::cast<js::Opt<js::Array<js::Value>>>(js::cast<js::Array<js::Array<double>>>(x)); return __o42; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>([&]() { auto __o43 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o43->name = js::String("time2"); __o43->values = js::cast<js::Opt<js::Array<js::Value>>>(js::deref(o, "time2")->time2); return __o43; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>([&]() { auto __o44 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o44->name = js::String("cluster"); __o44->values = js::cast<js::Opt<js::Array<js::Value>>>(cluster); __o44->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o44; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>([&]() { auto __o45 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o45->name = js::String("(weights)"); __o45->values = js::cast<js::Opt<js::Array<js::Value>>>(js::deref(o, "weights")->weights); __o45->reason = js::cast<js::Opt<js::String>>(js::String("missingWeight")); return __o45; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>([&]() { auto __o46 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o46->name = js::String("(offset)"); __o46->values = js::cast<js::Opt<js::Array<js::Value>>>(js::deref(o, "offset")->offset); return __o46; }())})), js::arg_copy(js::cast<js::Opt<js::Array<js::Value>>>(js::undefined)), js::arg_copy(js::cast<js::Opt<js::Array<js::Value>>>(js::deref(o, "weights")->weights))))));  // survreg.ts:1026
-}
-
-// survreg.ts:1048
-js::Obj<::rs::models::survreg::SurvregResult> survregFormula(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Obj<::rs::models::survreg::SurvregFormulaOptions>& options) {
-  ::rs::models::naFail::failBeforeFit(formula, js::cast<js::Value>(data), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::arg_copy(js::String("survreg")));  // survreg.ts:1049
-  return ::rs::models::naAction::withNaAction<js::Obj<::rs::models::survreg::SurvregResult>>(js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::survreg::SurvregResult>, std::function<js::Obj<::rs::models::survreg::SurvregResult>()>>>([=]() mutable -> js::Obj<::rs::models::survreg::SurvregResult> { return ::rs::models::survreg::survregFormulaFit(js::arg_copy(formula), js::arg_copy(data), js::arg_copy(js::cast<js::Obj<::rs::models::survreg::SurvregFormulaOptions>>(::rs::models::naAction::withoutNaAction(js::arg_copy(js::cast<js::Value>(options)))))); })), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::cast<js::Value>(data), js::arg_copy(js::String("survreg")), js::arg_copy(js::cast<js::Opt<std::variant<js::Array<double>, std::function<js::Opt<js::Array<double>>()>>>>(js::undefined)), js::cast<js::Opt<std::function<void(js::Obj<::rs::internal::dataUsage::Usage>)>>>([&](js::Obj<::rs::internal::dataUsage::Usage> u) -> js::Obj<::rs::internal::dataUsage::Usage> { return ::rs::models::naFail::formulaMissing(js::arg_copy(formula), js::arg_copy(js::cast<js::Value>(data)), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(u), js::arg_copy(js::cast<js::Value>(js::deref(options, "weights")->weights))); }));  // survreg.ts:1050
-}
-
-// survreg.ts:1053
-js::Obj<::rs::models::survreg::SurvregResult> survregFormulaFit(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Obj<::rs::models::survreg::SurvregFormulaOptions>& options) {
-  auto __d47 = options;  // survreg.ts:1054
-  js::Opt<std::variant<js::Array<js::Opt<double>>, js::Float64Array, js::String>> weights = js::deref(__d47, "weights")->weights;
-  js::Opt<js::Dict<js::String>> contrasts = js::deref(__d47, "contrasts")->contrasts;
-  js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> levels = js::deref(__d47, "levels")->levels;
-  js::Obj<::rs::_anon::survregFormulaFit_rest> rest = js::rest_of<js::Obj<::rs::_anon::survregFormulaFit_rest>>(__d47, {"weights", "contrasts", "levels"});
-  js::Obj<::rs::models::survivalFormula::SurvFrame> f = ::rs::models::survivalFormula::survFrame(formula, data, js::cast<js::Opt<js::Obj<::rs::models::survivalFormula::SurvFrameOptions>>>([&]() { auto __o48 = js::make<::rs::models::survivalFormula::SurvFrameOptions>(); if (js::is_undefined(weights)) {  } else { __o48->weights = weights; } if (js::is_undefined(contrasts)) {  } else { __o48->contrasts = contrasts; } if (js::is_undefined(levels)) {  } else { __o48->levels = levels; } return __o48; }()));  // survreg.ts:1055
-  if (!js::is_undefined(js::deref(f, "start")->start)) {
-    throw js::RangeError(js::String("survreg: counting-process data Surv(start, stop, status) are not supported"));  // survreg.ts:1061
-  }  // survreg.ts:1060
-  js::Obj<::rs::models::survreg::SurvregOptions> o = [&]() { auto __o49 = js::make<::rs::models::survreg::SurvregOptions>(); js::spread_fields(__o49, rest); __o49->intercept = js::cast<js::Opt<bool>>(js::deref(f, "intercept")->intercept); return __o49; }();  // survreg.ts:1062
-  if (!js::is_undefined(js::deref(f, "weights")->weights)) {
-    (js::deref(o, "weights")->weights = js::deref(f, "weights")->weights);  // survreg.ts:1063
-  }  // survreg.ts:1063
-  if (!js::is_undefined(js::deref(js::deref(f, "design")->design, "offset")->offset)) {
-    (js::deref(o, "offset")->offset = js::deref(js::deref(f, "design")->design, "offset")->offset);  // survreg.ts:1064
-  }  // survreg.ts:1064
-  if (!js::is_undefined(js::deref(f, "strata")->strata)) {
-    (js::deref(o, "strata")->strata = js::cast<js::Opt<js::Array<std::variant<bool, double, js::String>>>>(js::deref(js::cast<js::Obj<::rs::_anon::SurvFrame_strata>>(js::deref(f, "strata")->strata), "codes")->codes));  // survreg.ts:1066
-  }  // survreg.ts:1066
-  js::Obj<::rs::models::survreg::SurvregResult> fit0 = ::rs::models::survreg::survregArrays(js::deref(f, "time")->time, js::cast<js::Opt<js::Array<std::variant<bool, double>>>>(js::deref(f, "status")->status), js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(f, "x")->x), js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregOptions>>>(o));  // survreg.ts:1067
-  js::Obj<::rs::models::survreg::SurvregResult> fit = ::rs::models::survreg::applyRobust(fit0, js::arg_copy(js::cast<js::Opt<js::Array<js::Opt<std::variant<bool, double, js::String>>>>>(js::deref(f, "cluster")->cluster)), js::deref(rest, "robust")->robust);  // survreg.ts:1068
-  if ((js::length(js::deref(f, "warnings")->warnings) > 0.0)) {
-    (js::deref(fit, "warnings")->warnings = js::array_lit<js::String>{js::spread(js::deref(f, "warnings")->warnings), js::spread(js::deref(fit, "warnings")->warnings.filter([&](js::String w) -> bool { return !js::deref(f, "warnings")->warnings.includes(w); }))}.a);  // survreg.ts:1069
+        throw js::RangeError(js::String("survreg: levels.event is given without 'event'"));  // survreg.ts:1074
+      }  // survreg.ts:1074
+      (ev = js::cast<js::Opt<js::Array<js::Opt<std::variant<bool, double, js::String>>>>>(::rs::internal::levels::binaryLevels(js::cast<js::Array<js::Value>>(ev), js::cast<js::Value>(levels), js::arg_copy([&]() { auto __o37 = js::make<::rs::_anon::binaryLevels_call>(); __o37->fn = js::String("survreg"); __o37->name = js::String("event"); __o37->survival = js::cast<js::Opt<bool>>(true); return __o37; }()))));  // survreg.ts:1075
+    }  // survreg.ts:1072
+    (options = js::cast<js::Obj<::rs::models::survreg::SurvregOptions>>(rest));  // survreg.ts:1077
   }  // survreg.ts:1069
-  js::Array<js::String> names = js::array_lit<js::String>{js::spread(((js::deref(f, "intercept")->intercept ? js::Array<js::String>{js::String("(Intercept)")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{})))), js::spread(js::deref(f, "colNames")->colNames)}.a;  // survreg.ts:1070
-  double p = js::length(js::deref(fit, "coefNames")->coefNames);  // survreg.ts:1071
-  (js::deref(fit, "coefNames")->coefNames = names);  // survreg.ts:1072
-  (js::deref(fit, "tableRowNames")->tableRowNames = js::array_lit<js::String>{js::spread(names), js::spread(js::deref(fit, "tableRowNames")->tableRowNames.slice(p))}.a);  // survreg.ts:1073
-  (js::deref(fit, "rows")->rows = js::deref(f, "rows")->rows);  // survreg.ts:1074
-  if (!js::is_undefined(js::deref(f, "strata")->strata)) {
-    js::Array<js::String> names = js::deref(js::cast<js::Obj<::rs::_anon::SurvFrame_strata>>(js::deref(f, "strata")->strata), "names")->names;  // survreg.ts:1076
-    auto nameOf = [&](std::variant<bool, double, js::String> l) -> js::String { return js::nullish<js::String>(js::get_opt(names, js::to_number(l)), [&]() { return js::to_string(l); }); };  // survreg.ts:1077
-    js::Array<js::String> lv = js::cast<js::Array<js::String>>(js::deref(fit, "strataLevels")->strataLevels.map([](const auto& __v) { return js::to_string(__v); }));  // survreg.ts:1078
-    (js::deref(fit, "tableRowNames")->tableRowNames = js::cast<js::Array<js::String>>(js::deref(fit, "tableRowNames")->tableRowNames.map([&](js::String r, double k) -> js::String { return ((((k >= p) && lv.includes(r)) ? js::fn_of(nameOf, "nameOf")(js::cast<std::variant<bool, double, js::String>>(r)) : r)); })));  // survreg.ts:1079
-    (js::deref(fit, "strataLevels")->strataLevels = js::cast<js::Array<std::variant<bool, double, js::String>>>(js::cast<js::Array<js::String>>(js::deref(fit, "strataLevels")->strataLevels.map(nameOf))));  // survreg.ts:1080
-  }  // survreg.ts:1075
-  return ::rs::models::survivalFormula::attachSurvInfo<js::Obj<::rs::models::survreg::SurvregResult>>(fit, f);  // survreg.ts:1082
+  auto __d38 = options;  // survreg.ts:1079
+  js::Opt<js::Array<js::Opt<std::variant<bool, double, js::String>>>> cluster = js::deref(__d38, "cluster")->cluster;
+  if ((!js::is_undefined(cluster) && (js::length(js::cast<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(cluster)) != js::length(js::cast<js::Array<double>>(time))))) {
+    throw js::RangeError(js::String("'cluster' must have the same length as 'time'"));  // survreg.ts:1080
+  }  // survreg.ts:1080
+  auto unlabelled = [&](double i) -> bool { return (!js::is_undefined(cluster) && ((js::is_nullish(js::get_elem<js::Opt<std::variant<bool, double, js::String>>>(cluster, i)) || js::Number_isNaN_value(js::get_elem<js::Opt<std::variant<bool, double, js::String>>>(cluster, i))))); };  // survreg.ts:1082
+  js::Obj<::rs::models::survreg::SurvregResult> fit0 = ::rs::models::survreg::survregArrays((js::is_undefined(cluster) ? js::cast<js::Array<double>>(time) : js::cast<js::Array<double>>(js::cast<js::Array<double>>(time).map([&](double v, double i) -> double { return ((js::fn_of(unlabelled, "unlabelled")(i) ? js::NaN : v)); }))), js::cast<js::Opt<js::Array<std::variant<bool, double>>>>(ev), js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(x)), js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregOptions>>>(options));  // survreg.ts:1083
+  js::Obj<::rs::models::survreg::SurvregResult> fit = [&]() -> js::Obj<::rs::models::survreg::SurvregResult> { auto __arg39 = fit0; auto __arg40 = js::arg_copy(js::cast<js::Opt<js::Array<js::Opt<std::variant<bool, double, js::String>>>>>((js::is_undefined(cluster) ? js::cast<js::Opt<js::Array<std::variant<bool, double, js::String>>>>(js::undefined) : js::cast<js::Opt<js::Array<std::variant<bool, double, js::String>>>>(js::cast<js::Array<std::variant<bool, double, js::String>>>(js::deref(fit0, "rows")->rows.map([&](double i) -> std::variant<bool, double, js::String> { return js::cast<std::variant<bool, double, js::String>>(js::get_elem<js::Opt<std::variant<bool, double, js::String>>>(cluster, i)); })))))); auto __arg41 = js::deref(options, "robust")->robust; return ::rs::models::survreg::applyRobust(__arg39, __arg40, __arg41); }();  // survreg.ts:1089
+  js::Obj<::rs::models::survreg::SurvregOptions> o = options;  // survreg.ts:1091
+  return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::survreg::SurvregResult>>(fit, js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::keptUsage(js::length(js::cast<js::Array<double>>(time)), js::arg_copy(js::deref(fit, "rows")->rows), js::arg_copy(js::cast<js::Array<js::Obj<::rs::_anon::keptUsage_variablesItem>>>(js::Array<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>{js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>([&]() { auto __o42 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o42->name = js::String("time"); __o42->values = js::cast<js::Opt<js::Array<js::Value>>>(time); return __o42; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>([&]() { auto __o43 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o43->name = js::String("event"); __o43->values = js::cast<js::Opt<js::Array<js::Value>>>(ev); return __o43; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>([&]() { auto __o44 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o44->name = js::String("x"); __o44->values = js::cast<js::Opt<js::Array<js::Value>>>(js::cast<js::Array<js::Array<double>>>(x)); return __o44; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>([&]() { auto __o45 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o45->name = js::String("time2"); __o45->values = js::cast<js::Opt<js::Array<js::Value>>>(js::deref(o, "time2")->time2); return __o45; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>([&]() { auto __o46 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o46->name = js::String("cluster"); __o46->values = js::cast<js::Opt<js::Array<js::Value>>>(cluster); __o46->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o46; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>([&]() { auto __o47 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o47->name = js::String("(weights)"); __o47->values = js::cast<js::Opt<js::Array<js::Value>>>(js::deref(o, "weights")->weights); __o47->reason = js::cast<js::Opt<js::String>>(js::String("missingWeight")); return __o47; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem3>, js::Obj<::rs::_anon::survreg_AnonItem2>, js::Obj<::rs::_anon::survreg_AnonItem>>>([&]() { auto __o48 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o48->name = js::String("(offset)"); __o48->values = js::cast<js::Opt<js::Array<js::Value>>>(js::deref(o, "offset")->offset); return __o48; }())})), js::arg_copy(js::cast<js::Opt<js::Array<js::Value>>>(js::undefined)), js::arg_copy(js::cast<js::Opt<js::Array<js::Value>>>(js::deref(o, "weights")->weights))))));  // survreg.ts:1092
 }
 
-// survreg.ts:1091
+// survreg.ts:1114
+js::Obj<::rs::models::survreg::SurvregResult> survregFormula(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Obj<::rs::models::survreg::SurvregFormulaOptions>& options) {
+  ::rs::models::naFail::failBeforeFit(formula, js::cast<js::Value>(data), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::arg_copy(js::String("survreg")));  // survreg.ts:1115
+  return ::rs::models::naAction::withNaAction<js::Obj<::rs::models::survreg::SurvregResult>>(js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::survreg::SurvregResult>, std::function<js::Obj<::rs::models::survreg::SurvregResult>()>>>([=]() mutable -> js::Obj<::rs::models::survreg::SurvregResult> { return ::rs::models::survreg::survregFormulaFit(js::arg_copy(formula), js::arg_copy(data), js::arg_copy(js::cast<js::Obj<::rs::models::survreg::SurvregFormulaOptions>>(::rs::models::naAction::withoutNaAction(js::arg_copy(js::cast<js::Value>(options)))))); })), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::cast<js::Value>(data), js::arg_copy(js::String("survreg")), js::arg_copy(js::cast<js::Opt<std::variant<js::Array<double>, std::function<js::Opt<js::Array<double>>()>>>>(js::undefined)), js::cast<js::Opt<std::function<void(js::Obj<::rs::internal::dataUsage::Usage>)>>>([&](js::Obj<::rs::internal::dataUsage::Usage> u) -> js::Obj<::rs::internal::dataUsage::Usage> { return ::rs::models::naFail::formulaMissing(js::arg_copy(formula), js::arg_copy(js::cast<js::Value>(data)), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(u), js::arg_copy(js::cast<js::Value>(js::deref(options, "weights")->weights))); }));  // survreg.ts:1116
+}
+
+// survreg.ts:1119
+js::Obj<::rs::models::survreg::SurvregResult> survregFormulaFit(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Obj<::rs::models::survreg::SurvregFormulaOptions>& options) {
+  auto __d49 = options;  // survreg.ts:1120
+  js::Opt<std::variant<js::Array<js::Opt<double>>, js::Float64Array, js::String>> weights = js::deref(__d49, "weights")->weights;
+  js::Opt<js::Dict<js::String>> contrasts = js::deref(__d49, "contrasts")->contrasts;
+  js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> levels = js::deref(__d49, "levels")->levels;
+  js::Obj<::rs::_anon::survregFormulaFit_rest> rest = js::rest_of<js::Obj<::rs::_anon::survregFormulaFit_rest>>(__d49, {"weights", "contrasts", "levels"});
+  js::Obj<::rs::models::survivalFormula::SurvFrame> f = ::rs::models::survivalFormula::survFrame(formula, data, js::cast<js::Opt<js::Obj<::rs::models::survivalFormula::SurvFrameOptions>>>([&]() { auto __o50 = js::make<::rs::models::survivalFormula::SurvFrameOptions>(); if (js::is_undefined(weights)) {  } else { __o50->weights = weights; } if (js::is_undefined(contrasts)) {  } else { __o50->contrasts = contrasts; } if (js::is_undefined(levels)) {  } else { __o50->levels = levels; } return __o50; }()));  // survreg.ts:1121
+  if (!js::is_undefined(js::deref(f, "start")->start)) {
+    throw js::RangeError(js::String("survreg: counting-process data Surv(start, stop, status) are not supported"));  // survreg.ts:1127
+  }  // survreg.ts:1126
+  js::Obj<::rs::models::survreg::SurvregOptions> o = [&]() { auto __o51 = js::make<::rs::models::survreg::SurvregOptions>(); js::spread_fields(__o51, rest); __o51->intercept = js::cast<js::Opt<bool>>(js::deref(f, "intercept")->intercept); return __o51; }();  // survreg.ts:1128
+  if (!js::is_undefined(js::deref(f, "weights")->weights)) {
+    (js::deref(o, "weights")->weights = js::deref(f, "weights")->weights);  // survreg.ts:1129
+  }  // survreg.ts:1129
+  if (!js::is_undefined(js::deref(js::deref(f, "design")->design, "offset")->offset)) {
+    (js::deref(o, "offset")->offset = js::deref(js::deref(f, "design")->design, "offset")->offset);  // survreg.ts:1130
+  }  // survreg.ts:1130
+  if (!js::is_undefined(js::deref(f, "strata")->strata)) {
+    (js::deref(o, "strata")->strata = js::cast<js::Opt<js::Array<std::variant<bool, double, js::String>>>>(js::deref(js::cast<js::Obj<::rs::_anon::SurvFrame_strata>>(js::deref(f, "strata")->strata), "codes")->codes));  // survreg.ts:1132
+  }  // survreg.ts:1132
+  js::Obj<::rs::models::survreg::SurvregResult> fit0 = ::rs::models::survreg::survregArrays(js::deref(f, "time")->time, js::cast<js::Opt<js::Array<std::variant<bool, double>>>>(js::deref(f, "status")->status), js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(f, "x")->x), js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregOptions>>>(o));  // survreg.ts:1133
+  js::Obj<::rs::models::survreg::SurvregResult> fit = ::rs::models::survreg::applyRobust(fit0, js::arg_copy(js::cast<js::Opt<js::Array<js::Opt<std::variant<bool, double, js::String>>>>>(js::deref(f, "cluster")->cluster)), js::deref(rest, "robust")->robust);  // survreg.ts:1134
+  if ((js::length(js::deref(f, "warnings")->warnings) > 0.0)) {
+    (js::deref(fit, "warnings")->warnings = js::array_lit<js::String>{js::spread(js::deref(f, "warnings")->warnings), js::spread(js::deref(fit, "warnings")->warnings.filter([&](js::String w) -> bool { return !js::deref(f, "warnings")->warnings.includes(w); }))}.a);  // survreg.ts:1135
+  }  // survreg.ts:1135
+  js::Array<js::String> names = js::array_lit<js::String>{js::spread(((js::deref(f, "intercept")->intercept ? js::Array<js::String>{js::String("(Intercept)")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{})))), js::spread(js::deref(f, "colNames")->colNames)}.a;  // survreg.ts:1136
+  double p = js::length(js::deref(fit, "coefNames")->coefNames);  // survreg.ts:1137
+  (js::deref(fit, "coefNames")->coefNames = names);  // survreg.ts:1138
+  (js::deref(fit, "tableRowNames")->tableRowNames = js::array_lit<js::String>{js::spread(names), js::spread(js::deref(fit, "tableRowNames")->tableRowNames.slice(p))}.a);  // survreg.ts:1139
+  (js::deref(fit, "rows")->rows = js::deref(f, "rows")->rows);  // survreg.ts:1140
+  if (!js::is_undefined(js::deref(f, "strata")->strata)) {
+    js::Array<js::String> names = js::deref(js::cast<js::Obj<::rs::_anon::SurvFrame_strata>>(js::deref(f, "strata")->strata), "names")->names;  // survreg.ts:1142
+    auto nameOf = [&](std::variant<bool, double, js::String> l) -> js::String { return js::nullish<js::String>(js::get_opt(names, js::to_number(l)), [&]() { return js::to_string(l); }); };  // survreg.ts:1143
+    js::Array<js::String> lv = js::cast<js::Array<js::String>>(js::deref(fit, "strataLevels")->strataLevels.map([](const auto& __v) { return js::to_string(__v); }));  // survreg.ts:1144
+    (js::deref(fit, "tableRowNames")->tableRowNames = js::cast<js::Array<js::String>>(js::deref(fit, "tableRowNames")->tableRowNames.map([&](js::String r, double k) -> js::String { return ((((k >= p) && lv.includes(r)) ? js::fn_of(nameOf, "nameOf")(js::cast<std::variant<bool, double, js::String>>(r)) : r)); })));  // survreg.ts:1145
+    (js::deref(fit, "strataLevels")->strataLevels = js::cast<js::Array<std::variant<bool, double, js::String>>>(js::cast<js::Array<js::String>>(js::deref(fit, "strataLevels")->strataLevels.map(nameOf))));  // survreg.ts:1146
+  }  // survreg.ts:1141
+  return ::rs::models::survivalFormula::attachSurvInfo<js::Obj<::rs::models::survreg::SurvregResult>>(fit, f);  // survreg.ts:1148
+}
+
+// survreg.ts:1157
 js::Obj<::rs::models::survreg::SurvregResult> applyRobust(const js::Obj<::rs::models::survreg::SurvregResult>& fit, const js::Opt<js::Array<js::Opt<std::variant<bool, double, js::String>>>>& cluster, js::Opt<bool> robust) {
   if ((!js::is_undefined(robust) && !js::is_boolean(robust))) {
-    throw js::TypeError(js::String("'robust' must be true or false"));  // survreg.ts:1092
-  }  // survreg.ts:1092
-  bool use = js::nullish<bool>(robust, [&]() { return !js::is_undefined(cluster); });  // survreg.ts:1093
+    throw js::TypeError(js::String("'robust' must be true or false"));  // survreg.ts:1158
+  }  // survreg.ts:1158
+  bool use = js::nullish<bool>(robust, [&]() { return !js::is_undefined(cluster); });  // survreg.ts:1159
   if (!use) {
-    return fit;  // survreg.ts:1094
-  }  // survreg.ts:1094
-  double n = js::length(js::deref(fit, "rows")->rows);  // survreg.ts:1095
-  js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>> state = ::rs::models::survreg::survregScaledState(fit);  // survreg.ts:1096
-  js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> basis = [&]() -> js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> { auto __o50 = state; if (js::is_nullish(__o50)) return js::cast<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o50), "basis")->basis; }();  // survreg.ts:1097
-  js::Array<js::Array<double>> dfbeta = js::cast<js::Array<js::Array<double>>>(::rs::models::survreg::survregResidualsRows(fit, js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregResidualsOptions>>>([&]() { auto __o51 = js::make<::rs::models::survreg::SurvregResidualsOptions>(); __o51->type = js::cast<js::Opt<js::String>>(js::String("dfbeta")); __o51->weighted = js::cast<js::Opt<bool>>(true); return __o51; }()), js::cast<js::Opt<bool>>(!js::is_undefined(basis))));  // survreg.ts:1099
-  double q = js::length(js::deref(fit, "var")->var);  // survreg.ts:1100
-  js::Map<js::String, double> index = js::Map<js::String, double>();  // survreg.ts:1101
-  js::Array<js::Array<double>> sums = js::Array<js::Array<double>>{};  // survreg.ts:1102
+    return fit;  // survreg.ts:1160
+  }  // survreg.ts:1160
+  double n = js::length(js::deref(fit, "rows")->rows);  // survreg.ts:1161
+  js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>> state = ::rs::models::survreg::survregScaledState(fit);  // survreg.ts:1162
+  js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> basis = [&]() -> js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> { auto __o52 = state; if (js::is_nullish(__o52)) return js::cast<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o52), "basis")->basis; }();  // survreg.ts:1163
+  js::Array<js::Array<double>> dfbeta = js::cast<js::Array<js::Array<double>>>(::rs::models::survreg::survregResidualsRows(fit, js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregResidualsOptions>>>([&]() { auto __o53 = js::make<::rs::models::survreg::SurvregResidualsOptions>(); __o53->type = js::cast<js::Opt<js::String>>(js::String("dfbeta")); __o53->weighted = js::cast<js::Opt<bool>>(true); return __o53; }()), js::cast<js::Opt<bool>>(!js::is_undefined(basis))));  // survreg.ts:1165
+  double q = js::length(js::deref(fit, "var")->var);  // survreg.ts:1166
+  js::Map<js::String, double> index = js::Map<js::String, double>();  // survreg.ts:1167
+  js::Array<js::Array<double>> sums = js::Array<js::Array<double>>{};  // survreg.ts:1168
   for (double i = 0.0; (i < n); i++) {
-    js::String label = (js::is_undefined(cluster) ? js::to_string(i) : js::to_string(js::get_elem<js::Opt<std::variant<bool, double, js::String>>>(cluster, i)));  // survreg.ts:1104
-    js::Opt<double> g = js::cast<js::Opt<double>>(index.get(label));  // survreg.ts:1105
+    js::String label = (js::is_undefined(cluster) ? js::to_string(i) : js::to_string(js::get_elem<js::Opt<std::variant<bool, double, js::String>>>(cluster, i)));  // survreg.ts:1170
+    js::Opt<double> g = js::cast<js::Opt<double>>(index.get(label));  // survreg.ts:1171
     if (js::is_undefined(g)) {
-      (g = js::cast<js::Opt<double>>(js::length(sums)));  // survreg.ts:1107
-      js::cast<js::Map<js::String, double>>(index.set(label, js::cast<double>(g)));  // survreg.ts:1108
-      sums.push(js::Array<double>::of_length(q).fill(0.0));  // survreg.ts:1109
-    }  // survreg.ts:1106
+      (g = js::cast<js::Opt<double>>(js::length(sums)));  // survreg.ts:1173
+      js::cast<js::Map<js::String, double>>(index.set(label, js::cast<double>(g)));  // survreg.ts:1174
+      sums.push(js::Array<double>::of_length(q).fill(0.0));  // survreg.ts:1175
+    }  // survreg.ts:1172
     for (double j = 0.0; (j < q); j++) {
-      (js::ref(js::ref_row(sums, js::cast<double>(g)), js::ii(j)) += js::get(js::get_row(dfbeta, js::ii(i)), js::ii(j)));  // survreg.ts:1111
-    }  // survreg.ts:1111
-  }  // survreg.ts:1103
-  js::Array<js::Array<double>> v = js::Array_from_length<js::Array<double>>(q, [&]() -> js::Array<double> { return js::Array<double>::of_length(q).fill(0.0); });  // survreg.ts:1113
+      (js::ref(js::ref_row(sums, js::cast<double>(g)), js::ii(j)) += js::get(js::get_row(dfbeta, js::ii(i)), js::ii(j)));  // survreg.ts:1177
+    }  // survreg.ts:1177
+  }  // survreg.ts:1169
+  js::Array<js::Array<double>> v = js::Array_from_length<js::Array<double>>(q, [&]() -> js::Array<double> { return js::Array<double>::of_length(q).fill(0.0); });  // survreg.ts:1179
   for (js::Array<double> row : js::arg_copy(sums)) {
     for (double a = 0.0; (a < q); a++) {
       for (double b = 0.0; (b < q); b++) {
-        (js::ref(js::ref_row(v, js::ii(a)), js::ii(b)) += (js::get(row, js::ii(a)) * js::get(row, js::ii(b))));  // survreg.ts:1114
-      }  // survreg.ts:1114
-    }  // survreg.ts:1114
-  }  // survreg.ts:1114
-  double p0 = js::length(js::deref(fit, "coefficients")->coefficients);  // survreg.ts:1115
-  double yE = js::nullish<double>([&]() -> js::Opt<double> { auto __o52 = state; if (js::is_nullish(__o52)) return js::cast<js::Opt<double>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o52), "yExponent")->yExponent; }(), [&]() { return 0.0; });  // survreg.ts:1116
-  auto exponent = [&](double j) -> double { return (((js::is_undefined(state) || (j >= p0)) ? 0.0 : (js::get(js::deref(js::opt_ref(state), "xExponent")->xExponent, j) - yE))); };  // survreg.ts:1118
-  js::Array<js::Array<double>> robustV = js::Array_from_length<js::Array<double>>(q, [&]() -> js::Array<double> { return js::Array<double>::of_length(q).fill(0.0); });  // survreg.ts:1119
+        (js::ref(js::ref_row(v, js::ii(a)), js::ii(b)) += (js::get(row, js::ii(a)) * js::get(row, js::ii(b))));  // survreg.ts:1180
+      }  // survreg.ts:1180
+    }  // survreg.ts:1180
+  }  // survreg.ts:1180
+  double p0 = js::length(js::deref(fit, "coefficients")->coefficients);  // survreg.ts:1181
+  double yE = js::nullish<double>([&]() -> js::Opt<double> { auto __o54 = state; if (js::is_nullish(__o54)) return js::cast<js::Opt<double>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o54), "yExponent")->yExponent; }(), [&]() { return 0.0; });  // survreg.ts:1182
+  auto exponent = [&](double j) -> double { return (((js::is_undefined(state) || (j >= p0)) ? 0.0 : (js::get(js::deref(js::opt_ref(state), "xExponent")->xExponent, j) - yE))); };  // survreg.ts:1184
+  js::Array<js::Array<double>> robustV = js::Array_from_length<js::Array<double>>(q, [&]() -> js::Array<double> { return js::Array<double>::of_length(q).fill(0.0); });  // survreg.ts:1185
   for (js::Array<double> row : js::arg_copy(sums)) {
-    js::Array<double> s = js::cast<js::Array<double>>(row.map([&](double x, double j) -> double { return ::rs::internal::summary::ldexpWide(x, js::fn_of(exponent, "exponent")(j)); }));  // survreg.ts:1121
+    js::Array<double> s = js::cast<js::Array<double>>(row.map([&](double x, double j) -> double { return ::rs::internal::summary::ldexpWide(x, js::fn_of(exponent, "exponent")(j)); }));  // survreg.ts:1187
     for (double a = 0.0; (a < q); a++) {
       for (double b = 0.0; (b < q); b++) {
-        (js::ref(js::ref_row(robustV, js::ii(a)), js::ii(b)) += (js::get(s, js::ii(a)) * js::get(s, js::ii(b))));  // survreg.ts:1122
-      }  // survreg.ts:1122
-    }  // survreg.ts:1122
-  }  // survreg.ts:1120
-  js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> robustBasis = js::hole<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>();  // survreg.ts:1124
+        (js::ref(js::ref_row(robustV, js::ii(a)), js::ii(b)) += (js::get(s, js::ii(a)) * js::get(s, js::ii(b))));  // survreg.ts:1188
+      }  // survreg.ts:1188
+    }  // survreg.ts:1188
+  }  // survreg.ts:1186
+  js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> robustBasis = js::hole<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>();  // survreg.ts:1190
   if ((!js::is_undefined(state) && !js::is_undefined(basis))) {
-    auto down = [&](double j) -> double { return (((j < p0) ? (-yE) : 0.0)); };  // survreg.ts:1127
-    js::Array<js::Array<double>> core = js::Array_from_length<js::Array<double>>(q, [&]() -> js::Array<double> { return js::Array<double>::of_length(q).fill(0.0); });  // survreg.ts:1128
+    auto down = [&](double j) -> double { return (((j < p0) ? (-yE) : 0.0)); };  // survreg.ts:1193
+    js::Array<js::Array<double>> core = js::Array_from_length<js::Array<double>>(q, [&]() -> js::Array<double> { return js::Array<double>::of_length(q).fill(0.0); });  // survreg.ts:1194
     for (js::Array<double> row : js::arg_copy(sums)) {
-      js::Array<double> s = js::cast<js::Array<double>>(row.map([&](double x, double j) -> double { return ::rs::internal::summary::ldexpWide(x, js::fn_of(down, "down")(j)); }));  // survreg.ts:1130
+      js::Array<double> s = js::cast<js::Array<double>>(row.map([&](double x, double j) -> double { return ::rs::internal::summary::ldexpWide(x, js::fn_of(down, "down")(j)); }));  // survreg.ts:1196
       for (double a = 0.0; (a < q); a++) {
         for (double b = 0.0; (b < q); b++) {
-          (js::ref(js::ref_row(core, js::ii(a)), js::ii(b)) += (js::get(s, js::ii(a)) * js::get(s, js::ii(b))));  // survreg.ts:1131
-        }  // survreg.ts:1131
-      }  // survreg.ts:1131
-    }  // survreg.ts:1129
-    (robustBasis = js::cast<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>([&]() { auto __o53 = js::make<::rs::_anon::SurvregNumericState_basis>(); js::spread_fields(__o53, basis); __o53->robustV = js::cast<js::Opt<js::Array<js::Array<double>>>>(core); return __o53; }()));  // survreg.ts:1133
-    (robustV = ::rs::models::designBasis::covarianceOfDesign(js::arg_copy(js::deref(js::opt_ref(basis), "r")->r), core));  // survreg.ts:1134
-    (v = js::cast<js::Array<js::Array<double>>>(robustV.map([&](js::Array<double> row, double a) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double x, double b) -> double { return ::rs::internal::summary::ldexpWide(x, ((-js::fn_of(exponent, "exponent")(a)) - js::fn_of(exponent, "exponent")(b))); })); })));  // survreg.ts:1135
-  }  // survreg.ts:1125
-  js::Array<double> se = js::cast<js::Array<double>>(js::deref(fit, "value")->value.map([&](double _u, double j) -> double { return (((js::get(js::get_row(v, js::ii(j)), js::ii(j)) > 0.0) && (js::get(js::get_row(v, js::ii(j)), js::ii(j)) < js::Infinity)) ? js::Math::sqrt(js::get(js::get_row(v, js::ii(j)), js::ii(j))) : ::rs::internal::summary::ldexpWide(js::Math::sqrt(js::get(js::get_row(robustV, js::ii(j)), js::ii(j))), (-js::fn_of(exponent, "exponent")(j)))); }));  // survreg.ts:1138
-  js::Array<double> z = js::cast<js::Array<double>>(js::deref(fit, "value")->value.map([&](double val, double j) -> double { return ((js::Number::isNaN(js::get(js::deref(fit, "z")->z, js::ii(j))) ? js::get(js::deref(fit, "z")->z, js::ii(j)) : (val / js::get(se, js::ii(j))))); }));  // survreg.ts:1140
-  js::Array<double> p = js::cast<js::Array<double>>(z.map([&](double zz, double j) -> double { return ((js::Number::isNaN(js::get(js::deref(fit, "z")->z, js::ii(j))) ? js::get(js::deref(fit, "p")->p, js::ii(j)) : (2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(zz))))))))); }));  // survreg.ts:1141
-  return [&]() { auto __o54 = js::make<::rs::models::survreg::SurvregResult>(); js::spread_fields(__o54, fit); __o54->var = v; __o54->naiveVar = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(fit, "var")->var); __o54->usedRobust = js::cast<js::Opt<bool>>(true); if (js::is_undefined(cluster)) {  } else { __o54->nCluster = js::cast<js::Opt<double>>(js::length(sums)); } __o54->table = [&]() { auto __o55 = js::make<::rs::models::survreg::SurvregTable>(); __o55->value = js::deref(js::deref(fit, "table")->table, "value")->value; __o55->se = se; __o55->z = z; __o55->p = p; return __o55; }(); __o54->se = se; __o54->z = z; __o54->p = p; if (js::is_undefined(state)) {  } else { __o54->numericState = js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>>>([&]() { auto __o56 = js::make<::rs::models::survreg::SurvregNumericState>(); js::spread_fields(__o56, state); __o56->robustV = js::cast<js::Opt<js::Array<js::Array<double>>>>(robustV); if (js::is_undefined(robustBasis)) {  } else { __o56->basis = robustBasis; } return __o56; }()); } return __o54; }();  // survreg.ts:1142
+          (js::ref(js::ref_row(core, js::ii(a)), js::ii(b)) += (js::get(s, js::ii(a)) * js::get(s, js::ii(b))));  // survreg.ts:1197
+        }  // survreg.ts:1197
+      }  // survreg.ts:1197
+    }  // survreg.ts:1195
+    (robustBasis = js::cast<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>([&]() { auto __o55 = js::make<::rs::_anon::SurvregNumericState_basis>(); js::spread_fields(__o55, basis); __o55->robustV = js::cast<js::Opt<js::Array<js::Array<double>>>>(core); return __o55; }()));  // survreg.ts:1199
+    (robustV = ::rs::models::designBasis::covarianceOfDesign(js::arg_copy(js::deref(js::opt_ref(basis), "r")->r), core));  // survreg.ts:1200
+    (v = js::cast<js::Array<js::Array<double>>>(robustV.map([&](js::Array<double> row, double a) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double x, double b) -> double { return ::rs::internal::summary::ldexpWide(x, ((-js::fn_of(exponent, "exponent")(a)) - js::fn_of(exponent, "exponent")(b))); })); })));  // survreg.ts:1201
+  }  // survreg.ts:1191
+  js::Array<double> se = js::cast<js::Array<double>>(js::deref(fit, "value")->value.map([&](double _u, double j) -> double { return (((js::get(js::get_row(v, js::ii(j)), js::ii(j)) > 0.0) && (js::get(js::get_row(v, js::ii(j)), js::ii(j)) < js::Infinity)) ? js::Math::sqrt(js::get(js::get_row(v, js::ii(j)), js::ii(j))) : ::rs::internal::summary::ldexpWide(js::Math::sqrt(js::get(js::get_row(robustV, js::ii(j)), js::ii(j))), (-js::fn_of(exponent, "exponent")(j)))); }));  // survreg.ts:1204
+  js::Array<double> z = js::cast<js::Array<double>>(js::deref(fit, "value")->value.map([&](double val, double j) -> double { return ((js::Number::isNaN(js::get(js::deref(fit, "z")->z, js::ii(j))) ? js::get(js::deref(fit, "z")->z, js::ii(j)) : (val / js::get(se, js::ii(j))))); }));  // survreg.ts:1206
+  js::Array<double> p = js::cast<js::Array<double>>(z.map([&](double zz, double j) -> double { return ((js::Number::isNaN(js::get(js::deref(fit, "z")->z, js::ii(j))) ? js::get(js::deref(fit, "p")->p, js::ii(j)) : (2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(zz))))))))); }));  // survreg.ts:1207
+  return [&]() { auto __o56 = js::make<::rs::models::survreg::SurvregResult>(); js::spread_fields(__o56, fit); __o56->var = v; __o56->naiveVar = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(fit, "var")->var); __o56->usedRobust = js::cast<js::Opt<bool>>(true); if (js::is_undefined(cluster)) {  } else { __o56->nCluster = js::cast<js::Opt<double>>(js::length(sums)); } __o56->table = [&]() { auto __o57 = js::make<::rs::models::survreg::SurvregTable>(); __o57->value = js::deref(js::deref(fit, "table")->table, "value")->value; __o57->se = se; __o57->z = z; __o57->p = p; return __o57; }(); __o56->se = se; __o56->z = z; __o56->p = p; if (js::is_undefined(state)) {  } else { __o56->numericState = js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>>>([&]() { auto __o58 = js::make<::rs::models::survreg::SurvregNumericState>(); js::spread_fields(__o58, state); __o58->robustV = js::cast<js::Opt<js::Array<js::Array<double>>>>(robustV); if (js::is_undefined(robustBasis)) {  } else { __o58->basis = robustBasis; } return __o58; }()); } return __o56; }();  // survreg.ts:1208
 }
 
-// survreg.ts:1160
+// survreg.ts:1226
 double responseExponent(const js::Array<double>& time, const js::Obj<::rs::models::survreg::SurvregOptions>& options) {
-  js::String d = js::nullish<js::String>(js::deref(options, "dist")->dist, [&]() { return js::String("weibull"); });  // survreg.ts:1161
+  js::String d = js::nullish<js::String>(js::deref(options, "dist")->dist, [&]() { return js::String("weibull"); });  // survreg.ts:1227
   if (!js::Array<js::String>{js::String("gaussian"), js::String("logistic"), js::String("t"), js::String("extreme")}.includes(d)) {
-    return 0.0;  // survreg.ts:1162
-  }  // survreg.ts:1162
-  double lo = js::Infinity;  // survreg.ts:1163
-  double hi = (-js::Infinity);  // survreg.ts:1164
+    return 0.0;  // survreg.ts:1228
+  }  // survreg.ts:1228
+  double lo = js::Infinity;  // survreg.ts:1229
+  double hi = (-js::Infinity);  // survreg.ts:1230
   auto add = [&](js::Opt<double> v, double i) -> void {
-  double c = ((js::nullish<double>(v, [&]() { return js::NaN; })) - (js::nullish<double>([&]() -> js::Opt<double> { auto __o57 = js::deref(options, "offset")->offset; if (js::is_nullish(__o57)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o57), i); }(), [&]() { return 0.0; })));  // survreg.ts:1166
+  double c = ((js::nullish<double>(v, [&]() { return js::NaN; })) - (js::nullish<double>([&]() -> js::Opt<double> { auto __o59 = js::deref(options, "offset")->offset; if (js::is_nullish(__o59)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o59), i); }(), [&]() { return 0.0; })));  // survreg.ts:1232
   if (!js::Number::isFinite(c)) {
-    return;  // survreg.ts:1167
-  }  // survreg.ts:1167
-  (lo = js::Math::min(lo, c));  // survreg.ts:1168
-  (hi = js::Math::max(hi, c));  // survreg.ts:1169
-};  // survreg.ts:1165
-  time.forEach([&](double v, double i) -> void { js::fn_of(add, "add")(js::cast<js::Opt<double>>(v), i); });  // survreg.ts:1171
-  [&]() -> void { auto __o58 = js::deref(options, "time2")->time2; if (js::is_nullish(__o58)) return; js::cast<js::Array<double>>(__o58).forEach([&](double v, double i) -> void { js::fn_of(add, "add")(js::cast<js::Opt<double>>(v), i); }); }();  // survreg.ts:1172
-  double range = (hi - lo);  // survreg.ts:1173
+    return;  // survreg.ts:1233
+  }  // survreg.ts:1233
+  (lo = js::Math::min(lo, c));  // survreg.ts:1234
+  (hi = js::Math::max(hi, c));  // survreg.ts:1235
+};  // survreg.ts:1231
+  time.forEach([&](double v, double i) -> void { js::fn_of(add, "add")(js::cast<js::Opt<double>>(v), i); });  // survreg.ts:1237
+  [&]() -> void { auto __o60 = js::deref(options, "time2")->time2; if (js::is_nullish(__o60)) return; js::cast<js::Array<double>>(__o60).forEach([&](double v, double i) -> void { js::fn_of(add, "add")(js::cast<js::Opt<double>>(v), i); }); }();  // survreg.ts:1238
+  double range = (hi - lo);  // survreg.ts:1239
   if (!(((range > 0.0) && (range < js::Infinity)))) {
-    return 0.0;  // survreg.ts:1174
-  }  // survreg.ts:1174
-  double e = js::Math::floor(js::Math::log2(range));  // survreg.ts:1175
-  return ((js::Math::abs(e) > ::rs::models::survreg::RESPONSE_EXPONENT_LIMIT) ? e : 0.0);  // survreg.ts:1176
+    return 0.0;  // survreg.ts:1240
+  }  // survreg.ts:1240
+  double e = js::Math::floor(js::Math::log2(range));  // survreg.ts:1241
+  return ((js::Math::abs(e) > ::rs::models::survreg::RESPONSE_EXPONENT_LIMIT) ? e : 0.0);  // survreg.ts:1242
 }
 
-double RESPONSE_EXPONENT_LIMIT = js::module_init<double>([]() -> double { return 10.0; }, "survreg.ts:1178");  // survreg.ts:1178
-// survreg.ts:1189
+double RESPONSE_EXPONENT_LIMIT = js::module_init<double>([]() -> double { return 10.0; }, "survreg.ts:1244");  // survreg.ts:1244
+// survreg.ts:1255
 js::Obj<::rs::models::survreg::SurvregResult> survregArrays(js::Array<double> time, js::Opt<js::Array<std::variant<bool, double>>> event, const js::Opt<js::Array<js::Array<double>>>& x__arg, const js::Opt<js::Obj<::rs::models::survreg::SurvregOptions>>& options__arg) {
   js::Array<js::Array<double>> x = js::defaulted<js::Array<js::Array<double>>>(x__arg, [&]() { return js::Array<js::Array<double>>{}; });
-  js::Obj<::rs::models::survreg::SurvregOptions> options = js::defaulted<js::Obj<::rs::models::survreg::SurvregOptions>>(options__arg, [&]() { return [&]() { auto __o60 = js::make<::rs::models::survreg::SurvregOptions>();  return __o60; }(); });
-  auto na = [&](js::Value v) -> js::Value { return ((js::is_nullish(v) ? js::cast<js::Value>(js::NaN) : v)); };  // survreg.ts:1196
-  (time = js::Array_from<double>(time, na));  // survreg.ts:1197
+  js::Obj<::rs::models::survreg::SurvregOptions> options = js::defaulted<js::Obj<::rs::models::survreg::SurvregOptions>>(options__arg, [&]() { return [&]() { auto __o62 = js::make<::rs::models::survreg::SurvregOptions>();  return __o62; }(); });
+  auto na = [&](js::Value v) -> js::Value { return ((js::is_nullish(v) ? js::cast<js::Value>(js::NaN) : v)); };  // survreg.ts:1262
+  (time = js::Array_from<double>(time, na));  // survreg.ts:1263
   if (!js::is_undefined(event)) {
-    (event = js::cast<js::Opt<js::Array<std::variant<bool, double>>>>(js::Array_from<std::variant<bool, double>>(js::cast<js::Array<std::variant<bool, double>>>(event), na)));  // survreg.ts:1198
-  }  // survreg.ts:1198
-  (x = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> r) -> js::Array<double> { return js::Array_from<double>(r, na); })));  // survreg.ts:1199
-  (options = [&]() { auto __o61 = js::make<::rs::models::survreg::SurvregOptions>(); js::spread_fields(__o61, options); return __o61; }());  // survreg.ts:1200
+    (event = js::cast<js::Opt<js::Array<std::variant<bool, double>>>>(js::Array_from<std::variant<bool, double>>(js::cast<js::Array<std::variant<bool, double>>>(event), na)));  // survreg.ts:1264
+  }  // survreg.ts:1264
+  (x = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> r) -> js::Array<double> { return js::Array_from<double>(r, na); })));  // survreg.ts:1265
+  (options = [&]() { auto __o63 = js::make<::rs::models::survreg::SurvregOptions>(); js::spread_fields(__o63, options); return __o63; }());  // survreg.ts:1266
   for (js::String k : js::arg_copy(js::Array_from<js::String>(std::array<js::String, 3>{js::String("time2"), js::String("weights"), js::String("offset")}))) {
     if (!js::is_undefined(js::field_get<js::Opt<js::Array<double>>>(options, k))) {
-      js::field_set(options, k, js::Array_from<double>(js::field_get<js::Array<double>>(options, k), na));  // survreg.ts:1201
-    }  // survreg.ts:1201
-  }  // survreg.ts:1201
-  double e = ::rs::models::survreg::responseExponent(time, options);  // survreg.ts:1202
+      js::field_set(options, k, js::Array_from<double>(js::field_get<js::Array<double>>(options, k), na));  // survreg.ts:1267
+    }  // survreg.ts:1267
+  }  // survreg.ts:1267
+  double e = ::rs::models::survreg::responseExponent(time, options);  // survreg.ts:1268
   if ((e == 0.0)) {
-    return ::rs::models::survreg::survregArraysAsIs(time, event, js::cast<js::Opt<js::Array<js::Array<double>>>>(x), js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregOptions>>>(options));  // survreg.ts:1203
-  }  // survreg.ts:1203
-  auto down = [&](double v) -> double { return ::rs::internal::summary::ldexpWide(v, (-e)); };  // survreg.ts:1204
-  js::Obj<::rs::models::survreg::SurvregOptions> scaledOptions = [&]() { auto __o62 = js::make<::rs::models::survreg::SurvregOptions>(); js::spread_fields(__o62, options); return __o62; }();  // survreg.ts:1205
+    return ::rs::models::survreg::survregArraysAsIs(time, event, js::cast<js::Opt<js::Array<js::Array<double>>>>(x), js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregOptions>>>(options));  // survreg.ts:1269
+  }  // survreg.ts:1269
+  auto down = [&](double v) -> double { return ::rs::internal::summary::ldexpWide(v, (-e)); };  // survreg.ts:1270
+  js::Obj<::rs::models::survreg::SurvregOptions> scaledOptions = [&]() { auto __o64 = js::make<::rs::models::survreg::SurvregOptions>(); js::spread_fields(__o64, options); return __o64; }();  // survreg.ts:1271
   if (!js::is_undefined(js::deref(options, "time2")->time2)) {
-    (js::deref(scaledOptions, "time2")->time2 = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(js::deref(options, "time2")->time2).map(down))));  // survreg.ts:1206
-  }  // survreg.ts:1206
+    (js::deref(scaledOptions, "time2")->time2 = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(js::deref(options, "time2")->time2).map(down))));  // survreg.ts:1272
+  }  // survreg.ts:1272
   if (!js::is_undefined(js::deref(options, "offset")->offset)) {
-    (js::deref(scaledOptions, "offset")->offset = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(js::deref(options, "offset")->offset).map(down))));  // survreg.ts:1207
-  }  // survreg.ts:1207
+    (js::deref(scaledOptions, "offset")->offset = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(js::deref(options, "offset")->offset).map(down))));  // survreg.ts:1273
+  }  // survreg.ts:1273
   if ((!js::is_undefined(js::deref(options, "scale")->scale) && (js::cast<double>(js::deref(options, "scale")->scale) > 0.0))) {
-    (js::deref(scaledOptions, "scale")->scale = js::cast<js::Opt<double>>(js::fn_of(down, "down")(js::cast<double>(js::deref(options, "scale")->scale))));  // survreg.ts:1209
-  }  // survreg.ts:1209
-  double p0 = ((js::length(x) == 0.0) ? 0.0 : js::length(js::get(x, js::ii(0.0))));  // survreg.ts:1210
-  double p = (p0 + (((js::nullish<bool>(js::deref(options, "intercept")->intercept, [&]() { return true; })) ? 1.0 : 0.0)));  // survreg.ts:1211
+    (js::deref(scaledOptions, "scale")->scale = js::cast<js::Opt<double>>(js::fn_of(down, "down")(js::cast<double>(js::deref(options, "scale")->scale))));  // survreg.ts:1275
+  }  // survreg.ts:1275
+  double p0 = ((js::length(x) == 0.0) ? 0.0 : js::length(js::get(x, js::ii(0.0))));  // survreg.ts:1276
+  double p = (p0 + (((js::nullish<bool>(js::deref(options, "intercept")->intercept, [&]() { return true; })) ? 1.0 : 0.0)));  // survreg.ts:1277
   if (!js::is_undefined(js::deref(options, "init")->init)) {
-    (js::deref(scaledOptions, "init")->init = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(js::deref(options, "init")->init).map([&](double v, double j) -> double { return (((j < p) ? js::fn_of(down, "down")(v) : (v - (e * js::Math::LN2)))); }))));  // survreg.ts:1212
-  }  // survreg.ts:1212
-  js::Obj<::rs::models::survreg::SurvregResult> inner = ::rs::internal::warnings::unreported<js::Obj<::rs::models::survreg::SurvregResult>>([&]() -> js::Obj<::rs::models::survreg::SurvregResult> { return ::rs::models::survreg::survregArraysAsIs(js::arg_copy(js::cast<js::Array<double>>(time.map(down))), js::arg_copy(event), js::cast<js::Opt<js::Array<js::Array<double>>>>(x), js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregOptions>>>(scaledOptions), js::cast<js::Opt<double>>(e)); });  // survreg.ts:1213
-  return ::rs::internal::warnings::reported<js::Obj<::rs::models::survreg::SurvregResult>>(js::arg_copy(js::String("survreg")), ::rs::models::survreg::responseUnscaled(inner, e), js::Array<js::Value>{});  // survreg.ts:1214
+    (js::deref(scaledOptions, "init")->init = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(js::deref(options, "init")->init).map([&](double v, double j) -> double { return (((j < p) ? js::fn_of(down, "down")(v) : (v - (e * js::Math::LN2)))); }))));  // survreg.ts:1278
+  }  // survreg.ts:1278
+  js::Obj<::rs::models::survreg::SurvregResult> inner = ::rs::internal::warnings::unreported<js::Obj<::rs::models::survreg::SurvregResult>>([&]() -> js::Obj<::rs::models::survreg::SurvregResult> { return ::rs::models::survreg::survregArraysAsIs(js::arg_copy(js::cast<js::Array<double>>(time.map(down))), js::arg_copy(event), js::cast<js::Opt<js::Array<js::Array<double>>>>(x), js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregOptions>>>(scaledOptions), js::cast<js::Opt<double>>(e)); });  // survreg.ts:1279
+  return ::rs::internal::warnings::reported<js::Obj<::rs::models::survreg::SurvregResult>>(js::arg_copy(js::String("survreg")), ::rs::models::survreg::responseUnscaled(inner, e), js::Array<js::Value>{});  // survreg.ts:1280
 }
 
-double EXTREME_RESPONSE = js::module_init<double>([]() -> double { return 300.0; }, "survreg.ts:1218");  // survreg.ts:1218
-// survreg.ts:1221
+double EXTREME_RESPONSE = js::module_init<double>([]() -> double { return 300.0; }, "survreg.ts:1284");  // survreg.ts:1284
+// survreg.ts:1287
 js::Obj<::rs::models::survreg::SurvregResult> responseUnscaled(const js::Obj<::rs::models::survreg::SurvregResult>& f, double e) {
-  double p = js::length(js::deref(f, "coefficients")->coefficients);  // survreg.ts:1222
-  auto up = [&](double v) -> double { return ::rs::internal::summary::ldexpWide(v, e); };  // survreg.ts:1223
-  double ls = (e * js::Math::LN2);  // survreg.ts:1224
-  auto isCoef = [&](double j) -> bool { return (j < p); };  // survreg.ts:1225
-  double exact = 0.0;  // survreg.ts:1227
+  double p = js::length(js::deref(f, "coefficients")->coefficients);  // survreg.ts:1288
+  auto up = [&](double v) -> double { return ::rs::internal::summary::ldexpWide(v, e); };  // survreg.ts:1289
+  double ls = (e * js::Math::LN2);  // survreg.ts:1290
+  auto isCoef = [&](double j) -> bool { return (j < p); };  // survreg.ts:1291
+  double exact = 0.0;  // survreg.ts:1293
   js::deref(f, "status")->status.forEach([&](double s, double i) -> void {
   if ((s == 1.0)) {
-    (exact += js::get(js::deref(f, "weights")->weights, js::ii(i)));  // survreg.ts:1229
-  }  // survreg.ts:1229
-});  // survreg.ts:1228
-  js::Array<double> value = js::cast<js::Array<double>>(js::deref(f, "value")->value.map([&](double v, double j) -> double { return ((js::fn_of(isCoef, "isCoef")(j) ? js::fn_of(up, "up")(v) : (v + ls))); }));  // survreg.ts:1231
-  js::Array<double> se = js::cast<js::Array<double>>(js::deref(f, "se")->se.map([&](double v, double j) -> double { return ((js::fn_of(isCoef, "isCoef")(j) ? js::fn_of(up, "up")(v) : v)); }));  // survreg.ts:1232
-  js::Array<double> z = js::cast<js::Array<double>>(js::deref(f, "z")->z.map([&](double v, double j) -> double { return (((js::fn_of(isCoef, "isCoef")(j) || js::Number::isNaN(v)) ? v : (js::get(value, js::ii(j)) / js::get(se, js::ii(j))))); }));  // survreg.ts:1234
-  js::Array<double> pv = js::cast<js::Array<double>>(js::deref(f, "p")->p.map([&](double v, double j) -> double { return (((js::fn_of(isCoef, "isCoef")(j) || js::Number::isNaN(js::get(z, js::ii(j)))) ? v : (2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(js::get(z, js::ii(j))))))))))); }));  // survreg.ts:1235
-  js::Obj<::rs::models::survreg::SurvregResult> out = [&]() { auto __o63 = js::make<::rs::models::survreg::SurvregResult>(); js::spread_fields(__o63, f); __o63->coefficients = js::cast<js::Array<double>>(js::deref(f, "coefficients")->coefficients.map(up)); __o63->scale = js::cast<js::Array<double>>(js::deref(f, "scale")->scale.map(up)); __o63->table = [&]() { auto __o64 = js::make<::rs::models::survreg::SurvregTable>(); __o64->value = value; __o64->se = se; __o64->z = z; __o64->p = pv; return __o64; }(); __o63->icoef = js::cast<js::Array<double>>(js::deref(f, "icoef")->icoef.map([&](double v, double j) -> double { return (((j == 0.0) ? js::fn_of(up, "up")(v) : (v + ls))); })); __o63->var = js::cast<js::Array<js::Array<double>>>(js::deref(f, "var")->var.map([&](js::Array<double> row, double a) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double b) -> double { return ::rs::internal::summary::ldexpWide(v, (((js::fn_of(isCoef, "isCoef")(a) ? e : 0.0)) + ((js::fn_of(isCoef, "isCoef")(b) ? e : 0.0)))); })); })); __o63->loglik = std::array<double, 2>{(js::deref(f, "loglik")->loglik[0] - (exact * ls)), (js::deref(f, "loglik")->loglik[1] - (exact * ls))}; __o63->linearPredictors = js::cast<js::Array<double>>(js::deref(f, "linearPredictors")->linearPredictors.map(up)); __o63->score = js::cast<js::Array<double>>(js::deref(f, "score")->score.map([&](double v, double j) -> double { return ((js::fn_of(isCoef, "isCoef")(j) ? ::rs::internal::summary::ldexpWide(v, (-e)) : v)); })); __o63->value = value; __o63->se = se; __o63->z = z.slice(); __o63->p = pv.slice(); __o63->offset = js::cast<js::Array<double>>(js::deref(f, "offset")->offset.map(up)); __o63->y = js::cast<js::Array<double>>(js::deref(f, "y")->y.map(up)); __o63->lower = js::cast<js::Array<double>>(js::deref(f, "lower")->lower.map(up)); __o63->upper = js::cast<js::Array<double>>(js::deref(f, "upper")->upper.map(up)); return __o63; }();  // survreg.ts:1236
-  js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>> state = ::rs::models::survreg::survregScaledState(f);  // survreg.ts:1255
+    (exact += js::get(js::deref(f, "weights")->weights, js::ii(i)));  // survreg.ts:1295
+  }  // survreg.ts:1295
+});  // survreg.ts:1294
+  js::Array<double> value = js::cast<js::Array<double>>(js::deref(f, "value")->value.map([&](double v, double j) -> double { return ((js::fn_of(isCoef, "isCoef")(j) ? js::fn_of(up, "up")(v) : (v + ls))); }));  // survreg.ts:1297
+  js::Array<double> se = js::cast<js::Array<double>>(js::deref(f, "se")->se.map([&](double v, double j) -> double { return ((js::fn_of(isCoef, "isCoef")(j) ? js::fn_of(up, "up")(v) : v)); }));  // survreg.ts:1298
+  js::Array<double> z = js::cast<js::Array<double>>(js::deref(f, "z")->z.map([&](double v, double j) -> double { return (((js::fn_of(isCoef, "isCoef")(j) || js::Number::isNaN(v)) ? v : (js::get(value, js::ii(j)) / js::get(se, js::ii(j))))); }));  // survreg.ts:1300
+  js::Array<double> pv = js::cast<js::Array<double>>(js::deref(f, "p")->p.map([&](double v, double j) -> double { return (((js::fn_of(isCoef, "isCoef")(j) || js::Number::isNaN(js::get(z, js::ii(j)))) ? v : (2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(js::get(z, js::ii(j))))))))))); }));  // survreg.ts:1301
+  js::Obj<::rs::models::survreg::SurvregResult> out = [&]() { auto __o65 = js::make<::rs::models::survreg::SurvregResult>(); js::spread_fields(__o65, f); __o65->coefficients = js::cast<js::Array<double>>(js::deref(f, "coefficients")->coefficients.map(up)); __o65->scale = js::cast<js::Array<double>>(js::deref(f, "scale")->scale.map(up)); __o65->table = [&]() { auto __o66 = js::make<::rs::models::survreg::SurvregTable>(); __o66->value = value; __o66->se = se; __o66->z = z; __o66->p = pv; return __o66; }(); __o65->icoef = js::cast<js::Array<double>>(js::deref(f, "icoef")->icoef.map([&](double v, double j) -> double { return (((j == 0.0) ? js::fn_of(up, "up")(v) : (v + ls))); })); __o65->var = js::cast<js::Array<js::Array<double>>>(js::deref(f, "var")->var.map([&](js::Array<double> row, double a) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double b) -> double { return ::rs::internal::summary::ldexpWide(v, (((js::fn_of(isCoef, "isCoef")(a) ? e : 0.0)) + ((js::fn_of(isCoef, "isCoef")(b) ? e : 0.0)))); })); })); __o65->loglik = std::array<double, 2>{(js::deref(f, "loglik")->loglik[0] - (exact * ls)), (js::deref(f, "loglik")->loglik[1] - (exact * ls))}; __o65->linearPredictors = js::cast<js::Array<double>>(js::deref(f, "linearPredictors")->linearPredictors.map(up)); __o65->score = js::cast<js::Array<double>>(js::deref(f, "score")->score.map([&](double v, double j) -> double { return ((js::fn_of(isCoef, "isCoef")(j) ? ::rs::internal::summary::ldexpWide(v, (-e)) : v)); })); __o65->value = value; __o65->se = se; __o65->z = z.slice(); __o65->p = pv.slice(); __o65->offset = js::cast<js::Array<double>>(js::deref(f, "offset")->offset.map(up)); __o65->y = js::cast<js::Array<double>>(js::deref(f, "y")->y.map(up)); __o65->lower = js::cast<js::Array<double>>(js::deref(f, "lower")->lower.map(up)); __o65->upper = js::cast<js::Array<double>>(js::deref(f, "upper")->upper.map(up)); return __o65; }();  // survreg.ts:1302
+  js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>> state = ::rs::models::survreg::survregScaledState(f);  // survreg.ts:1321
   if ((!js::is_undefined(state) && (js::Math::abs(e) > ::rs::models::survreg::EXTREME_RESPONSE))) {
-    (js::deref(out, "numericState")->numericState = js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>>>([&]() { auto __o65 = js::make<::rs::models::survreg::SurvregNumericState>(); js::spread_fields(__o65, state); __o65->xExponent = js::deref(js::opt_ref(state), "xExponent")->xExponent.slice(); __o65->yExponent = js::cast<js::Opt<double>>(e); return __o65; }()));  // survreg.ts:1257
-  }  // survreg.ts:1256
+    (js::deref(out, "numericState")->numericState = js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>>>([&]() { auto __o67 = js::make<::rs::models::survreg::SurvregNumericState>(); js::spread_fields(__o67, state); __o67->xExponent = js::deref(js::opt_ref(state), "xExponent")->xExponent.slice(); __o67->yExponent = js::cast<js::Opt<double>>(e); return __o67; }()));  // survreg.ts:1323
+  }  // survreg.ts:1322
   else {
     if (!js::is_undefined(state)) {
-      auto upV = [&](js::Array<js::Array<double>> V) -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(V.map([&](js::Array<double> row, double a) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double b) -> double { return ::rs::internal::summary::ldexpWide(v, (((js::fn_of(isCoef, "isCoef")(a) ? e : 0.0)) + ((js::fn_of(isCoef, "isCoef")(b) ? e : 0.0)))); })); })); };  // survreg.ts:1259
-      auto __d66 = js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(state);  // survreg.ts:1261
-      js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> basis = js::deref(__d66, "basis")->basis;
-      (js::deref(out, "numericState")->numericState = js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>>>([&]() { auto __o67 = js::make<::rs::models::survreg::SurvregNumericState>(); __o67->V = js::fn_of(upV, "upV")(js::deref(js::opt_ref(state), "V")->V); __o67->xExponent = js::deref(js::opt_ref(state), "xExponent")->xExponent.slice(); if (js::is_undefined(basis)) {  } else { __o67->basis = js::cast<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>([&]() { auto __o68 = js::make<::rs::_anon::SurvregNumericState_basis>(); __o68->r = js::deref(js::opt_ref(basis), "r")->r; __o68->b = js::cast<js::Array<double>>(js::deref(js::opt_ref(basis), "b")->b.map([&](double v, double j) -> double { return ((js::fn_of(isCoef, "isCoef")(j) ? js::fn_of(up, "up")(v) : (v + ls))); })); __o68->V = js::fn_of(upV, "upV")(js::deref(js::opt_ref(basis), "V")->V); return __o68; }()); } return __o67; }()));  // survreg.ts:1262
-    }  // survreg.ts:1258
+      auto upV = [&](js::Array<js::Array<double>> V) -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(V.map([&](js::Array<double> row, double a) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double b) -> double { return ::rs::internal::summary::ldexpWide(v, (((js::fn_of(isCoef, "isCoef")(a) ? e : 0.0)) + ((js::fn_of(isCoef, "isCoef")(b) ? e : 0.0)))); })); })); };  // survreg.ts:1325
+      auto __d68 = js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(state);  // survreg.ts:1327
+      js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> basis = js::deref(__d68, "basis")->basis;
+      (js::deref(out, "numericState")->numericState = js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>>>([&]() { auto __o69 = js::make<::rs::models::survreg::SurvregNumericState>(); __o69->V = js::fn_of(upV, "upV")(js::deref(js::opt_ref(state), "V")->V); __o69->xExponent = js::deref(js::opt_ref(state), "xExponent")->xExponent.slice(); if (js::is_undefined(basis)) {  } else { __o69->basis = js::cast<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>([&]() { auto __o70 = js::make<::rs::_anon::SurvregNumericState_basis>(); __o70->r = js::deref(js::opt_ref(basis), "r")->r; __o70->b = js::cast<js::Array<double>>(js::deref(js::opt_ref(basis), "b")->b.map([&](double v, double j) -> double { return ((js::fn_of(isCoef, "isCoef")(j) ? js::fn_of(up, "up")(v) : (v + ls))); })); __o70->V = js::fn_of(upV, "upV")(js::deref(js::opt_ref(basis), "V")->V); return __o70; }()); } return __o69; }()));  // survreg.ts:1328
+    }  // survreg.ts:1324
   }
-  return out;  // survreg.ts:1270
+  return out;  // survreg.ts:1336
 }
 
-// survreg.ts:1274
+// survreg.ts:1340
 bool isMissingStratum(const js::Value& v) {
-  return (js::is_nullish(v) || ((js::is_number(v) && js::Number_isNaN_value(v))));  // survreg.ts:1274
+  return (js::is_nullish(v) || ((js::is_number(v) && js::Number_isNaN_value(v))));  // survreg.ts:1340
 }
 
-// survreg.ts:1281
+// survreg.ts:1347
 js::Obj<::rs::_anon::strataOfRows_Result> strataOfRows(const js::Array<std::variant<bool, double, js::String>>& values) {
-  std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> value = js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>((values.every([&](std::variant<bool, double, js::String> v) -> bool { return js::is_number(v); }) ? js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result>, js::Obj<::rs::_anon::strataOfRows_Anon2>, js::Obj<::rs::_anon::strataOfRows_Anon>>>([&]() { auto __o69 = js::make<::rs::_anon::columnValue_Result>(); __o69->k = js::String("num"); __o69->v = js::cast<js::Array<double>>(values); return __o69; }()) : js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result>, js::Obj<::rs::_anon::strataOfRows_Anon2>, js::Obj<::rs::_anon::strataOfRows_Anon>>>((values.every([&](std::variant<bool, double, js::String> v) -> bool { return js::is_boolean(v); }) ? js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o70 = js::make<::rs::_anon::columnValue_Result2>(); __o70->k = js::String("lgl"); __o70->v = js::cast<js::Array<js::Opt<bool>>>(js::cast<js::Array<bool>>(values)); return __o70; }()) : js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o71 = js::make<::rs::_anon::columnValue_Result3>(); __o71->k = js::String("str"); __o71->v = js::cast<js::Array<js::Opt<js::String>>>(js::cast<js::Array<js::String>>(values.map([](const auto& __v) { return js::to_string(__v); }))); return __o71; }())))));  // survreg.ts:1282
-  auto __d72 = ::rs::models::survivalFormula::levelsOf(value);  // survreg.ts:1287
-  js::Array<js::String> levels = js::deref(__d72, "levels")->levels;
-  js::Array<double> codes = js::deref(__d72, "codes")->codes;
-  js::Array<std::variant<bool, double, js::String>> shown = ((js::visit_ref<js::String>(value, [&](const auto& __v73) -> const js::String& { return __v73->k; }) == std::string_view("num", 3)) ? js::cast<js::Array<std::variant<bool, double, js::String>>>(::rs::internal::levels::numberLevels<double>(js::cast<js::Array<double>>(values))) : values);  // survreg.ts:1289
-  js::Array<std::variant<bool, double, js::String>> out = js::Array<std::variant<bool, double, js::String>>::of_length(js::length(levels));  // survreg.ts:1290
+  std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> value = js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>((values.every([&](std::variant<bool, double, js::String> v) -> bool { return js::is_number(v); }) ? js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result>, js::Obj<::rs::_anon::strataOfRows_Anon2>, js::Obj<::rs::_anon::strataOfRows_Anon>>>([&]() { auto __o71 = js::make<::rs::_anon::columnValue_Result>(); __o71->k = js::String("num"); __o71->v = js::cast<js::Array<double>>(values); return __o71; }()) : js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result>, js::Obj<::rs::_anon::strataOfRows_Anon2>, js::Obj<::rs::_anon::strataOfRows_Anon>>>((values.every([&](std::variant<bool, double, js::String> v) -> bool { return js::is_boolean(v); }) ? js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o72 = js::make<::rs::_anon::columnValue_Result2>(); __o72->k = js::String("lgl"); __o72->v = js::cast<js::Array<js::Opt<bool>>>(js::cast<js::Array<bool>>(values)); return __o72; }()) : js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o73 = js::make<::rs::_anon::columnValue_Result3>(); __o73->k = js::String("str"); __o73->v = js::cast<js::Array<js::Opt<js::String>>>(js::cast<js::Array<js::String>>(values.map([](const auto& __v) { return js::to_string(__v); }))); return __o73; }())))));  // survreg.ts:1348
+  auto __d74 = ::rs::models::survivalFormula::levelsOf(value);  // survreg.ts:1353
+  js::Array<js::String> levels = js::deref(__d74, "levels")->levels;
+  js::Array<double> codes = js::deref(__d74, "codes")->codes;
+  js::Array<std::variant<bool, double, js::String>> shown = ((js::visit_ref<js::String>(value, [&](const auto& __v75) -> const js::String& { return __v75->k; }) == std::string_view("num", 3)) ? js::cast<js::Array<std::variant<bool, double, js::String>>>(::rs::internal::levels::numberLevels<double>(js::cast<js::Array<double>>(values))) : values);  // survreg.ts:1355
+  js::Array<std::variant<bool, double, js::String>> out = js::Array<std::variant<bool, double, js::String>>::of_length(js::length(levels));  // survreg.ts:1356
   codes.forEach([&](double c, double i) -> void {
   if (js::is_undefined(js::get_opt(out, c))) {
-    (js::ref(out, c) = js::get(shown, js::ii(i)));  // survreg.ts:1292
-  }  // survreg.ts:1292
-});  // survreg.ts:1291
-  return [&]() { auto __o74 = js::make<::rs::_anon::strataOfRows_Result>(); __o74->levels = out; __o74->codes = codes; return __o74; }();  // survreg.ts:1294
+    (js::ref(out, c) = js::get(shown, js::ii(i)));  // survreg.ts:1358
+  }  // survreg.ts:1358
+});  // survreg.ts:1357
+  return [&]() { auto __o76 = js::make<::rs::_anon::strataOfRows_Result>(); __o76->levels = out; __o76->codes = codes; return __o76; }();  // survreg.ts:1360
 }
 
-// survreg.ts:1297
+// survreg.ts:1363
 js::Obj<::rs::models::survreg::SurvregResult> survregArraysAsIs(const js::Array<double>& time, const js::Opt<js::Array<std::variant<bool, double>>>& event, const js::Opt<js::Array<js::Array<double>>>& x__arg, const js::Opt<js::Obj<::rs::models::survreg::SurvregOptions>>& options__arg, js::Opt<double> responseExp__arg) {
   js::Array<js::Array<double>> x = js::defaulted<js::Array<js::Array<double>>>(x__arg, [&]() { return js::Array<js::Array<double>>{}; });
-  js::Obj<::rs::models::survreg::SurvregOptions> options = js::defaulted<js::Obj<::rs::models::survreg::SurvregOptions>>(options__arg, [&]() { return [&]() { auto __o76 = js::make<::rs::models::survreg::SurvregOptions>();  return __o76; }(); });
+  js::Obj<::rs::models::survreg::SurvregOptions> options = js::defaulted<js::Obj<::rs::models::survreg::SurvregOptions>>(options__arg, [&]() { return [&]() { auto __o78 = js::make<::rs::models::survreg::SurvregOptions>();  return __o78; }(); });
   double responseExp = js::defaulted<double>(responseExp__arg, [&]() { return 0.0; });
-  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("right"); });  // survreg.ts:1304
-  js::String d = js::nullish<js::String>(js::deref(options, "dist")->dist, [&]() { return js::String("weibull"); });  // survreg.ts:1305
-  double nu = js::nullish<double>(js::nullish<js::Opt<double>>(js::deref(options, "df")->df, [&]() { return js::deref(options, "parms")->parms; }), [&]() { return 4.0; });  // survreg.ts:1306
-  bool intercept = js::nullish<bool>(js::deref(options, "intercept")->intercept, [&]() { return true; });  // survreg.ts:1307
-  double n0 = js::length(time);  // survreg.ts:1308
-  js::Array<js::Value> events = (js::is_undefined(event) ? js::Array<js::Value>::of_length(n0).fill(js::cast<js::Value>(1.0)) : js::cast<js::Array<js::Value>>((((type == std::string_view("right", 5)) || (type == std::string_view("left", 4))) ? ::rs::internal::eventCode::eventStatus(js::cast<js::Array<js::Value>>(event), js::arg_copy(js::String("event"))) : js::Array_from<double>(js::cast<js::Array<std::variant<bool, double>>>(event), [](const auto& __v) { return js::to_number(__v); }))));  // survreg.ts:1311
+  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("right"); });  // survreg.ts:1370
+  js::String d = js::nullish<js::String>(js::deref(options, "dist")->dist, [&]() { return js::String("weibull"); });  // survreg.ts:1371
+  double nu = js::nullish<double>(js::nullish<js::Opt<double>>(js::deref(options, "df")->df, [&]() { return js::deref(options, "parms")->parms; }), [&]() { return 4.0; });  // survreg.ts:1372
+  bool intercept = js::nullish<bool>(js::deref(options, "intercept")->intercept, [&]() { return true; });  // survreg.ts:1373
+  double n0 = js::length(time);  // survreg.ts:1374
+  js::Array<js::Value> events = (js::is_undefined(event) ? js::Array<js::Value>::of_length(n0).fill(js::cast<js::Value>(1.0)) : js::cast<js::Array<js::Value>>((((type == std::string_view("right", 5)) || (type == std::string_view("left", 4))) ? ::rs::internal::eventCode::eventStatus(js::cast<js::Array<js::Value>>(event), js::arg_copy(js::String("event"))) : js::Array_from<double>(js::cast<js::Array<std::variant<bool, double>>>(event), [](const auto& __v) { return js::to_number(__v); }))));  // survreg.ts:1377
   if (((js::length(events) != n0) || (((js::length(x) != 0.0) && (js::length(x) != n0))))) {
-    throw js::RangeError(js::String("variable lengths differ"));  // survreg.ts:1317
-  }  // survreg.ts:1317
+    throw js::RangeError(js::String("variable lengths differ"));  // survreg.ts:1383
+  }  // survreg.ts:1383
   if (((type) == std::string_view("counting", 8))) {
-    throw js::Error(js::String("start-stop type Surv objects are not supported"));  // survreg.ts:1318
-  }  // survreg.ts:1318
+    throw js::Error(js::String("start-stop type Surv objects are not supported"));  // survreg.ts:1384
+  }  // survreg.ts:1384
   if (!js::Array<js::String>{js::String("right"), js::String("left"), js::String("interval"), js::String("interval2")}.includes(type)) {
-    throw js::TypeError(js::String("invalid survival type"));  // survreg.ts:1319
-  }  // survreg.ts:1319
+    throw js::TypeError(js::String("invalid survival type"));  // survreg.ts:1385
+  }  // survreg.ts:1385
   if (!js::Array<js::String>{js::String("extreme"), js::String("logistic"), js::String("gaussian"), js::String("weibull"), js::String("exponential"), js::String("rayleigh"), js::String("loggaussian"), js::String("lognormal"), js::String("loglogistic"), js::String("t")}.includes(d)) {
-    throw js::RangeError(js::String("'arg' should be one of \xe2""\x80""\x9c""extreme\xe2""\x80""\x9d"", \xe2""\x80""\x9c""logistic\xe2""\x80""\x9d"", \xe2""\x80""\x9c""gaussian\xe2""\x80""\x9d"", \xe2""\x80""\x9c""weibull\xe2""\x80""\x9d"", \xe2""\x80""\x9c""exponential\xe2""\x80""\x9d"", \xe2""\x80""\x9c""rayleigh\xe2""\x80""\x9d"", \xe2""\x80""\x9c""loggaussian\xe2""\x80""\x9d"", \xe2""\x80""\x9c""lognormal\xe2""\x80""\x9d"", \xe2""\x80""\x9c""loglogistic\xe2""\x80""\x9d"", \xe2""\x80""\x9c""t\xe2""\x80""\x9d"""));  // survreg.ts:1334
-  }  // survreg.ts:1320
+    throw js::RangeError(js::String("'arg' should be one of \xe2""\x80""\x9c""extreme\xe2""\x80""\x9d"", \xe2""\x80""\x9c""logistic\xe2""\x80""\x9d"", \xe2""\x80""\x9c""gaussian\xe2""\x80""\x9d"", \xe2""\x80""\x9c""weibull\xe2""\x80""\x9d"", \xe2""\x80""\x9c""exponential\xe2""\x80""\x9d"", \xe2""\x80""\x9c""rayleigh\xe2""\x80""\x9d"", \xe2""\x80""\x9c""loggaussian\xe2""\x80""\x9d"", \xe2""\x80""\x9c""lognormal\xe2""\x80""\x9d"", \xe2""\x80""\x9c""loglogistic\xe2""\x80""\x9d"", \xe2""\x80""\x9c""t\xe2""\x80""\x9d"""));  // survreg.ts:1400
+  }  // survreg.ts:1386
   if (((((type == std::string_view("interval", 8)) || (type == std::string_view("interval2", 9)))) && js::is_undefined(js::deref(options, "time2")->time2))) {
-    throw js::TypeError(js::String("time2 is required for interval data"));  // survreg.ts:1338
-  }  // survreg.ts:1337
+    throw js::TypeError(js::String("time2 is required for interval data"));  // survreg.ts:1404
+  }  // survreg.ts:1403
   if ((!js::is_undefined(js::deref(options, "time2")->time2) && (js::length(js::cast<js::Array<double>>(js::deref(options, "time2")->time2)) != n0))) {
-    throw js::RangeError(js::String("variable lengths differ (found for 'time2')"));  // survreg.ts:1340
-  }  // survreg.ts:1339
+    throw js::RangeError(js::String("variable lengths differ (found for 'time2')"));  // survreg.ts:1406
+  }  // survreg.ts:1405
   if ((!js::is_undefined(js::deref(options, "scale")->scale) && ((!js::Number_isFinite_value(js::deref(options, "scale")->scale) || (js::cast<double>(js::deref(options, "scale")->scale) < 0.0))))) {
-    throw js::RangeError(js::String("Invalid scale value"));  // survreg.ts:1342
-  }  // survreg.ts:1341
+    throw js::RangeError(js::String("Invalid scale value"));  // survreg.ts:1408
+  }  // survreg.ts:1407
   if (((d == std::string_view("t", 1)) && ((!((nu >= 3.0)) || !js::Number::isFinite(nu))))) {
-    throw js::RangeError(js::String("Degrees of freedom must be >=3"));  // survreg.ts:1343
-  }  // survreg.ts:1343
+    throw js::RangeError(js::String("Degrees of freedom must be >=3"));  // survreg.ts:1409
+  }  // survreg.ts:1409
   if ((!js::is_undefined(js::deref(options, "df")->df) && !js::is_undefined(js::deref(options, "parms")->parms))) {
-    throw js::RangeError(js::String("give the degrees of freedom of the t distribution as 'df' or as 'parms', not both"));  // survreg.ts:1345
-  }  // survreg.ts:1344
+    throw js::RangeError(js::String("give the degrees of freedom of the t distribution as 'df' or as 'parms', not both"));  // survreg.ts:1411
+  }  // survreg.ts:1410
   if (((d != std::string_view("t", 1)) && ((!js::is_undefined(js::deref(options, "df")->df) || !js::is_undefined(js::deref(options, "parms")->parms))))) {
-    throw js::RangeError(js::String("Extreme value distribution has no optional parameters"));  // survreg.ts:1347
-  }  // survreg.ts:1346
-  bool logTime = js::Array<js::String>{js::String("weibull"), js::String("exponential"), js::String("rayleigh"), js::String("loggaussian"), js::String("lognormal"), js::String("loglogistic")}.includes(d);  // survreg.ts:1348
-  js::Opt<double> fixed0 = ((!js::is_undefined(js::deref(options, "scale")->scale) && (js::cast<double>(js::deref(options, "scale")->scale) > 0.0)) ? js::deref(options, "scale")->scale : js::cast<js::Opt<double>>(js::undefined));  // survreg.ts:1349
-  js::Opt<double> fixed = (((d == std::string_view("exponential", 11)) || (d == std::string_view("rayleigh", 8))) ? js::cast<js::Opt<double>>((((d == std::string_view("exponential", 11)) ? 1.0 : 0.5))) : fixed0);  // survreg.ts:1350
-  js::Opt<js::Array<double>> time2 = js::deref(options, "time2")->time2;  // survreg.ts:1351
-  std::variant<js::Array<double>, js::Array<js::Value>> weights = js::nullish<std::variant<js::Array<double>, js::Array<js::Value>>>(js::deref(options, "weights")->weights, [&]() { return js::cast<std::variant<js::Array<double>, js::Array<js::Value>>>(js::Array<js::Value>::of_length(n0).fill(js::cast<js::Value>(1.0))); });  // survreg.ts:1352
-  std::variant<js::Array<double>, js::Array<js::Value>> offset = js::nullish<std::variant<js::Array<double>, js::Array<js::Value>>>(js::deref(options, "offset")->offset, [&]() { return js::cast<std::variant<js::Array<double>, js::Array<js::Value>>>(js::Array<js::Value>::of_length(n0).fill(js::cast<js::Value>(0.0))); });  // survreg.ts:1353
-  std::variant<js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>> strataIn = js::nullish<std::variant<js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>>>(js::deref(options, "strata")->strata, [&]() { return js::cast<std::variant<js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>>>(js::Array<js::Value>::of_length(n0).fill(js::cast<js::Value>(js::String("1")))); });  // survreg.ts:1354
-  for (std::variant<std::tuple<std::variant<js::Array<double>, js::Array<js::Value>>, js::String>, std::tuple<std::variant<js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>>, js::String>> __e77 : js::arg_copy(js::Array_from<std::variant<std::tuple<std::variant<js::Array<double>, js::Array<js::Value>>, js::String>, std::tuple<std::variant<js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>>, js::String>>>(std::tuple<std::tuple<std::variant<js::Array<double>, js::Array<js::Value>>, js::String>, std::tuple<std::variant<js::Array<double>, js::Array<js::Value>>, js::String>, std::tuple<std::variant<js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>>, js::String>>{std::tuple<std::variant<js::Array<double>, js::Array<js::Value>>, js::String>{weights, js::String("weights")}, std::tuple<std::variant<js::Array<double>, js::Array<js::Value>>, js::String>{offset, js::String("offset")}, std::tuple<std::variant<js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>>, js::String>{strataIn, js::String("strata")}}))) {
-    std::variant<js::Array<double>, js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>> a = js::visit_as<std::variant<js::Array<double>, js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>>>(__e77, [&](const auto& __v78) { return js::get(__v78, 0.0); });
-    js::String name = js::visit_as<js::String>(__e77, [&](const auto& __v79) { return js::get(__v79, 1.0); });
+    throw js::RangeError(js::String("Extreme value distribution has no optional parameters"));  // survreg.ts:1413
+  }  // survreg.ts:1412
+  bool logTime = js::Array<js::String>{js::String("weibull"), js::String("exponential"), js::String("rayleigh"), js::String("loggaussian"), js::String("lognormal"), js::String("loglogistic")}.includes(d);  // survreg.ts:1414
+  js::Opt<double> fixed0 = ((!js::is_undefined(js::deref(options, "scale")->scale) && (js::cast<double>(js::deref(options, "scale")->scale) > 0.0)) ? js::deref(options, "scale")->scale : js::cast<js::Opt<double>>(js::undefined));  // survreg.ts:1415
+  js::Opt<double> fixed = (((d == std::string_view("exponential", 11)) || (d == std::string_view("rayleigh", 8))) ? js::cast<js::Opt<double>>((((d == std::string_view("exponential", 11)) ? 1.0 : 0.5))) : fixed0);  // survreg.ts:1416
+  js::Opt<js::Array<double>> time2 = js::deref(options, "time2")->time2;  // survreg.ts:1417
+  std::variant<js::Array<double>, js::Array<js::Value>> weights = js::nullish<std::variant<js::Array<double>, js::Array<js::Value>>>(js::deref(options, "weights")->weights, [&]() { return js::cast<std::variant<js::Array<double>, js::Array<js::Value>>>(js::Array<js::Value>::of_length(n0).fill(js::cast<js::Value>(1.0))); });  // survreg.ts:1418
+  std::variant<js::Array<double>, js::Array<js::Value>> offset = js::nullish<std::variant<js::Array<double>, js::Array<js::Value>>>(js::deref(options, "offset")->offset, [&]() { return js::cast<std::variant<js::Array<double>, js::Array<js::Value>>>(js::Array<js::Value>::of_length(n0).fill(js::cast<js::Value>(0.0))); });  // survreg.ts:1419
+  std::variant<js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>> strataIn = js::nullish<std::variant<js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>>>(js::deref(options, "strata")->strata, [&]() { return js::cast<std::variant<js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>>>(js::Array<js::Value>::of_length(n0).fill(js::cast<js::Value>(js::String("1")))); });  // survreg.ts:1420
+  for (std::variant<std::tuple<std::variant<js::Array<double>, js::Array<js::Value>>, js::String>, std::tuple<std::variant<js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>>, js::String>> __e79 : js::arg_copy(js::Array_from<std::variant<std::tuple<std::variant<js::Array<double>, js::Array<js::Value>>, js::String>, std::tuple<std::variant<js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>>, js::String>>>(std::tuple<std::tuple<std::variant<js::Array<double>, js::Array<js::Value>>, js::String>, std::tuple<std::variant<js::Array<double>, js::Array<js::Value>>, js::String>, std::tuple<std::variant<js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>>, js::String>>{std::tuple<std::variant<js::Array<double>, js::Array<js::Value>>, js::String>{weights, js::String("weights")}, std::tuple<std::variant<js::Array<double>, js::Array<js::Value>>, js::String>{offset, js::String("offset")}, std::tuple<std::variant<js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>>, js::String>{strataIn, js::String("strata")}}))) {
+    std::variant<js::Array<double>, js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>> a = js::visit_as<std::variant<js::Array<double>, js::Array<js::Value>, js::Array<std::variant<bool, double, js::String>>>>(__e79, [&](const auto& __v80) { return js::get(__v80, 0.0); });
+    js::String name = js::visit_as<js::String>(__e79, [&](const auto& __v81) { return js::get(__v81, 1.0); });
     if ((js::length(a) != n0)) {
-      throw js::RangeError(js::concat(js::String("variable lengths differ (found for '"), name, js::String("')")));  // survreg.ts:1360
-    }  // survreg.ts:1360
-  }  // survreg.ts:1355
-  js::Array<double> rows = js::Array<double>{};  // survreg.ts:1362
-  js::Array<double> yy = js::Array<double>{};  // survreg.ts:1363
-  js::Array<double> lo = js::Array<double>{};  // survreg.ts:1364
-  js::Array<double> hi = js::Array<double>{};  // survreg.ts:1365
-  js::Array<double> st = js::Array<double>{};  // survreg.ts:1366
-  js::Array<double> ww = js::Array<double>{};  // survreg.ts:1367
-  js::Array<double> oo = js::Array<double>{};  // survreg.ts:1368
-  js::Array<js::Array<double>> xx = js::Array<js::Array<double>>{};  // survreg.ts:1369
-  js::Array<js::String> dataWarnings = js::Array<js::String>{};  // survreg.ts:1370
+      throw js::RangeError(js::concat(js::String("variable lengths differ (found for '"), name, js::String("')")));  // survreg.ts:1426
+    }  // survreg.ts:1426
+  }  // survreg.ts:1421
+  js::Array<double> rows = js::Array<double>{};  // survreg.ts:1428
+  js::Array<double> yy = js::Array<double>{};  // survreg.ts:1429
+  js::Array<double> lo = js::Array<double>{};  // survreg.ts:1430
+  js::Array<double> hi = js::Array<double>{};  // survreg.ts:1431
+  js::Array<double> st = js::Array<double>{};  // survreg.ts:1432
+  js::Array<double> ww = js::Array<double>{};  // survreg.ts:1433
+  js::Array<double> oo = js::Array<double>{};  // survreg.ts:1434
+  js::Array<js::Array<double>> xx = js::Array<js::Array<double>>{};  // survreg.ts:1435
+  js::Array<js::String> dataWarnings = js::Array<js::String>{};  // survreg.ts:1436
   auto addWarning = [&](js::String s) -> void {
   if (!dataWarnings.includes(s)) {
-    dataWarnings.push(s);  // survreg.ts:1372
-  }  // survreg.ts:1372
-};  // survreg.ts:1371
+    dataWarnings.push(s);  // survreg.ts:1438
+  }  // survreg.ts:1438
+};  // survreg.ts:1437
   for (double i = 0.0; (i < n0); i++) {
-    js::Array<double> xi = ((js::length(x) == 0.0) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array_from<double>(js::get(x, js::ii(i))));  // survreg.ts:1375
-    bool missingTime = ((type == std::string_view("interval2", 9)) ? (js::Number::isNaN(js::get(time, js::ii(i))) && js::Number::isNaN(js::get_elem<double>(time2, i))) : ((type == std::string_view("interval", 8)) ? ((::rs::models::survreg::safelyNumber(js::arg_copy(js::get(events, js::ii(i)))) == 3.0) ? (js::Number::isNaN(js::get(time, js::ii(i))) || js::Number::isNaN(js::get_elem<double>(time2, i))) : js::Number::isNaN(js::get(time, js::ii(i)))) : js::Number::isNaN(js::get(time, js::ii(i)))));  // survreg.ts:1376
-    if ((((((missingTime || (((type != std::string_view("interval2", 9)) && js::Number_isNaN_value(js::get(events, js::ii(i)))))) || js::Number_isNaN_value(js::visit_as<js::Value>(weights, [&](const auto& __v80) { return js::get(__v80, i); }))) || js::Number_isNaN_value(js::visit_as<js::Value>(offset, [&](const auto& __v81) { return js::get(__v81, i); }))) || ::rs::models::survreg::isMissingStratum(js::arg_copy(js::visit_as<js::Value>(strataIn, [&](const auto& __v82) { return js::get(__v82, i); })))) || xi.some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); })))) {
+    js::Array<double> xi = ((js::length(x) == 0.0) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array_from<double>(js::get(x, js::ii(i))));  // survreg.ts:1441
+    bool missingTime = ((type == std::string_view("interval2", 9)) ? (js::Number::isNaN(js::get(time, js::ii(i))) && js::Number::isNaN(js::get_elem<double>(time2, i))) : ((type == std::string_view("interval", 8)) ? ((::rs::models::survreg::safelyNumber(js::arg_copy(js::get(events, js::ii(i)))) == 3.0) ? (js::Number::isNaN(js::get(time, js::ii(i))) || js::Number::isNaN(js::get_elem<double>(time2, i))) : js::Number::isNaN(js::get(time, js::ii(i)))) : js::Number::isNaN(js::get(time, js::ii(i)))));  // survreg.ts:1442
+    if ((((((missingTime || (((type != std::string_view("interval2", 9)) && js::Number_isNaN_value(js::get(events, js::ii(i)))))) || js::Number_isNaN_value(js::visit_as<js::Value>(weights, [&](const auto& __v82) { return js::get(__v82, i); }))) || js::Number_isNaN_value(js::visit_as<js::Value>(offset, [&](const auto& __v83) { return js::get(__v83, i); }))) || ::rs::models::survreg::isMissingStratum(js::arg_copy(js::visit_as<js::Value>(strataIn, [&](const auto& __v84) { return js::get(__v84, i); })))) || xi.some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); })))) {
       continue;
-    }  // survreg.ts:1384
-    if (!(js::rel_gt(js::visit_as<js::Value>(weights, [&](const auto& __v83) { return js::get(__v83, i); }), 0.0))) {
-      throw js::RangeError(js::String("Invalid weights, must be >0"));  // survreg.ts:1393
-    }  // survreg.ts:1393
+    }  // survreg.ts:1450
+    if (!(js::rel_gt(js::visit_as<js::Value>(weights, [&](const auto& __v85) { return js::get(__v85, i); }), 0.0))) {
+      throw js::RangeError(js::String("Invalid weights, must be >0"));  // survreg.ts:1459
+    }  // survreg.ts:1459
     if (xi.some([&](double v) -> bool { return !js::Number::isFinite(v); })) {
-      throw js::Error(js::String("data contains an infinite predictor"));  // survreg.ts:1394
-    }  // survreg.ts:1394
-    double l = js::get(time, js::ii(i));  // survreg.ts:1395
-    double u = js::get(time, js::ii(i));  // survreg.ts:1396
-    double s = js::to_number(js::get(events, js::ii(i)));  // survreg.ts:1397
+      throw js::Error(js::String("data contains an infinite predictor"));  // survreg.ts:1460
+    }  // survreg.ts:1460
+    double l = js::get(time, js::ii(i));  // survreg.ts:1461
+    double u = js::get(time, js::ii(i));  // survreg.ts:1462
+    double s = js::to_number(js::get(events, js::ii(i)));  // survreg.ts:1463
     if ((type == std::string_view("right", 5))) {
       if ((s == 0.0)) {
-        (u = js::Infinity);  // survreg.ts:1400
-      }  // survreg.ts:1400
-    }  // survreg.ts:1399
+        (u = js::Infinity);  // survreg.ts:1466
+      }  // survreg.ts:1466
+    }  // survreg.ts:1465
     else {
       if ((type == std::string_view("left", 4))) {
         if ((s == 0.0)) {
-          (l = (-js::Infinity));  // survreg.ts:1402
-        }  // survreg.ts:1402
-        (s = ((s == 1.0) ? 1.0 : 2.0));  // survreg.ts:1403
-      }  // survreg.ts:1401
+          (l = (-js::Infinity));  // survreg.ts:1468
+        }  // survreg.ts:1468
+        (s = ((s == 1.0) ? 1.0 : 2.0));  // survreg.ts:1469
+      }  // survreg.ts:1467
       else {
         if ((type == std::string_view("interval", 8))) {
-          (u = js::get_elem<double>(time2, i));  // survreg.ts:1405
+          (u = js::get_elem<double>(time2, i));  // survreg.ts:1471
           if ((s == 0.0)) {
-            (l = js::get(time, js::ii(i)));  // survreg.ts:1407
-            (u = js::Infinity);  // survreg.ts:1408
-          }  // survreg.ts:1406
+            (l = js::get(time, js::ii(i)));  // survreg.ts:1473
+            (u = js::Infinity);  // survreg.ts:1474
+          }  // survreg.ts:1472
           else {
             if ((s == 1.0)) {
-              (u = l);  // survreg.ts:1410
-            }  // survreg.ts:1409
+              (u = l);  // survreg.ts:1476
+            }  // survreg.ts:1475
             else {
               if ((s == 2.0)) {
-                (u = js::get(time, js::ii(i)));  // survreg.ts:1412
-                (l = (-js::Infinity));  // survreg.ts:1413
-              }  // survreg.ts:1411
+                (u = js::get(time, js::ii(i)));  // survreg.ts:1478
+                (l = (-js::Infinity));  // survreg.ts:1479
+              }  // survreg.ts:1477
               else {
                 if ((s != 3.0)) {
-                  js::fn_of(addWarning, "addWarning")(js::String("Invalid status value, converted to NA"));  // survreg.ts:1415
+                  js::fn_of(addWarning, "addWarning")(js::String("Invalid status value, converted to NA"));  // survreg.ts:1481
                   continue;
-                }  // survreg.ts:1414
+                }  // survreg.ts:1480
               }
             }
           }
           if (((s == 3.0) && (l > u))) {
-            js::fn_of(addWarning, "addWarning")(js::String("Invalid interval: start > stop, NA created"));  // survreg.ts:1419
+            js::fn_of(addWarning, "addWarning")(js::String("Invalid interval: start > stop, NA created"));  // survreg.ts:1485
             continue;
-          }  // survreg.ts:1418
+          }  // survreg.ts:1484
           if (((s == 3.0) && (l == u))) {
-            throw js::Error(js::String("initial iteration failed (use starting estimates?)"));  // survreg.ts:1422
-          }  // survreg.ts:1422
-        }  // survreg.ts:1404
+            throw js::Error(js::String("initial iteration failed (use starting estimates?)"));  // survreg.ts:1488
+          }  // survreg.ts:1488
+        }  // survreg.ts:1470
         else {
           if ((type == std::string_view("interval2", 9))) {
-            double lower = js::get(time, js::ii(i));  // survreg.ts:1424
-            double upper = js::get_elem<double>(time2, i);  // survreg.ts:1425
+            double lower = js::get(time, js::ii(i));  // survreg.ts:1490
+            double upper = js::get_elem<double>(time2, i);  // survreg.ts:1491
             if ((js::Number::isNaN(lower) && js::Number::isNaN(upper))) {
               continue;
-            }  // survreg.ts:1426
+            }  // survreg.ts:1492
             if ((lower > upper)) {
-              js::fn_of(addWarning, "addWarning")(js::String("Invalid interval: start > stop, NA created"));  // survreg.ts:1428
+              js::fn_of(addWarning, "addWarning")(js::String("Invalid interval: start > stop, NA created"));  // survreg.ts:1494
               continue;
-            }  // survreg.ts:1427
+            }  // survreg.ts:1493
             if ((lower == upper)) {
-              (l = lower);  // survreg.ts:1432
-              (u = upper);  // survreg.ts:1433
-              (s = 1.0);  // survreg.ts:1434
-            }  // survreg.ts:1431
+              (l = lower);  // survreg.ts:1498
+              (u = upper);  // survreg.ts:1499
+              (s = 1.0);  // survreg.ts:1500
+            }  // survreg.ts:1497
             else {
               if ((!js::Number::isFinite(lower) || (((lower == 0.0) && logTime)))) {
-                (l = (-js::Infinity));  // survreg.ts:1438
-                (u = upper);  // survreg.ts:1439
-                (s = 2.0);  // survreg.ts:1440
-              }  // survreg.ts:1435
+                (l = (-js::Infinity));  // survreg.ts:1504
+                (u = upper);  // survreg.ts:1505
+                (s = 2.0);  // survreg.ts:1506
+              }  // survreg.ts:1501
               else {
                 if (!js::Number::isFinite(upper)) {
-                  (l = lower);  // survreg.ts:1442
-                  (u = js::Infinity);  // survreg.ts:1443
-                  (s = 0.0);  // survreg.ts:1444
-                }  // survreg.ts:1441
+                  (l = lower);  // survreg.ts:1508
+                  (u = js::Infinity);  // survreg.ts:1509
+                  (s = 0.0);  // survreg.ts:1510
+                }  // survreg.ts:1507
                 else {
-                  (l = lower);  // survreg.ts:1446
-                  (u = upper);  // survreg.ts:1447
-                  (s = 3.0);  // survreg.ts:1448
+                  (l = lower);  // survreg.ts:1512
+                  (u = upper);  // survreg.ts:1513
+                  (s = 3.0);  // survreg.ts:1514
                 }
               }
             }
-          }  // survreg.ts:1423
+          }  // survreg.ts:1489
         }
       }
     }
     if (logTime) {
       if ((((js::Number::isFinite(l) && (l < 0.0))) || ((js::Number::isFinite(u) && (u < 0.0))))) {
-        js::fn_of(addWarning, "addWarning")(js::String("NaNs produced"));  // survreg.ts:1452
-      }  // survreg.ts:1452
+        js::fn_of(addWarning, "addWarning")(js::String("NaNs produced"));  // survreg.ts:1518
+      }  // survreg.ts:1518
       if (((((l == js::Infinity) || (u == (-js::Infinity))) || ((js::Number::isFinite(l) && (l <= 0.0)))) || ((js::Number::isFinite(u) && (u <= 0.0))))) {
-        throw js::Error(js::String("Invalid survival times for this distribution"));  // survreg.ts:1454
-      }  // survreg.ts:1453
+        throw js::Error(js::String("Invalid survival times for this distribution"));  // survreg.ts:1520
+      }  // survreg.ts:1519
       if (js::Number::isFinite(l)) {
-        (l = js::Math::log(l));  // survreg.ts:1455
-      }  // survreg.ts:1455
+        (l = js::Math::log(l));  // survreg.ts:1521
+      }  // survreg.ts:1521
       if (js::Number::isFinite(u)) {
-        (u = js::Math::log(u));  // survreg.ts:1456
-      }  // survreg.ts:1456
-    }  // survreg.ts:1451
-    rows.push(i);  // survreg.ts:1458
-    yy.push(((s == 1.0) ? u : ((js::Number::isFinite(l) && js::Number::isFinite(u)) ? ::rs::internal::extremes::midpoint(l, u) : (js::Number::isFinite(l) ? l : u))));  // survreg.ts:1459
-    lo.push(l);  // survreg.ts:1460
-    hi.push(u);  // survreg.ts:1461
-    st.push(s);  // survreg.ts:1462
-    ww.push(js::cast<double>(js::visit_as<js::Value>(weights, [&](const auto& __v84) { return js::get(__v84, i); })));  // survreg.ts:1463
-    oo.push(js::cast<double>(js::visit_as<js::Value>(offset, [&](const auto& __v85) { return js::get(__v85, i); })));  // survreg.ts:1464
-    xx.push(xi);  // survreg.ts:1465
-  }  // survreg.ts:1374
-  auto __d86 = ::rs::models::survreg::strataOfRows(js::arg_copy(js::cast<js::Array<std::variant<bool, double, js::String>>>(js::cast<js::Array<js::Value>>(rows.map([&](double i) -> js::Value { return js::visit_as<js::Value>(strataIn, [&](const auto& __v87) { return js::get(__v87, i); }); })))));  // survreg.ts:1468
-  js::Array<std::variant<bool, double, js::String>> strataValues = js::deref(__d86, "levels")->levels;
-  js::Array<double> sid = js::deref(__d86, "codes")->codes;
-  js::Array<js::String> lev = js::cast<js::Array<js::String>>(strataValues.map([](const auto& __v) { return js::to_string(__v); }));  // survreg.ts:1469
+        (u = js::Math::log(u));  // survreg.ts:1522
+      }  // survreg.ts:1522
+    }  // survreg.ts:1517
+    rows.push(i);  // survreg.ts:1524
+    yy.push(((s == 1.0) ? u : ((js::Number::isFinite(l) && js::Number::isFinite(u)) ? ::rs::internal::extremes::midpoint(l, u) : (js::Number::isFinite(l) ? l : u))));  // survreg.ts:1525
+    lo.push(l);  // survreg.ts:1526
+    hi.push(u);  // survreg.ts:1527
+    st.push(s);  // survreg.ts:1528
+    ww.push(js::cast<double>(js::visit_as<js::Value>(weights, [&](const auto& __v86) { return js::get(__v86, i); })));  // survreg.ts:1529
+    oo.push(js::cast<double>(js::visit_as<js::Value>(offset, [&](const auto& __v87) { return js::get(__v87, i); })));  // survreg.ts:1530
+    xx.push(xi);  // survreg.ts:1531
+  }  // survreg.ts:1440
+  auto __d88 = ::rs::models::survreg::strataOfRows(js::arg_copy(js::cast<js::Array<std::variant<bool, double, js::String>>>(js::cast<js::Array<js::Value>>(rows.map([&](double i) -> js::Value { return js::visit_as<js::Value>(strataIn, [&](const auto& __v89) { return js::get(__v89, i); }); })))));  // survreg.ts:1534
+  js::Array<std::variant<bool, double, js::String>> strataValues = js::deref(__d88, "levels")->levels;
+  js::Array<double> sid = js::deref(__d88, "codes")->codes;
+  js::Array<js::String> lev = js::cast<js::Array<js::String>>(strataValues.map([](const auto& __v) { return js::to_string(__v); }));  // survreg.ts:1535
   if ((!js::is_undefined(fixed) && (js::length(lev) > 1.0))) {
-    throw js::Error(js::String("The scale argument is not valid with multiple strata"));  // survreg.ts:1470
-  }  // survreg.ts:1470
+    throw js::Error(js::String("The scale argument is not valid with multiple strata"));  // survreg.ts:1536
+  }  // survreg.ts:1536
   if ((js::length(rows) == 0.0)) {
-    throw js::Error(js::String("initial iteration failed (use starting estimates?)"));  // survreg.ts:1471
-  }  // survreg.ts:1471
+    throw js::Error(js::String("initial iteration failed (use starting estimates?)"));  // survreg.ts:1537
+  }  // survreg.ts:1537
   if (!st.some([&](double s) -> bool { return ((s == 1.0) || (s == 3.0)); })) {
-    throw js::Error(js::String("initial iteration failed (use starting estimates?)"));  // survreg.ts:1472
-  }  // survreg.ts:1472
+    throw js::Error(js::String("initial iteration failed (use starting estimates?)"));  // survreg.ts:1538
+  }  // survreg.ts:1538
   if (yy.some([&](double v) -> bool { return !js::Number::isFinite(v); })) {
-    throw js::Error(js::String("initial iteration failed (use starting estimates?)"));  // survreg.ts:1473
-  }  // survreg.ts:1473
+    throw js::Error(js::String("initial iteration failed (use starting estimates?)"));  // survreg.ts:1539
+  }  // survreg.ts:1539
   if (xx.some([&](js::Array<double> r) -> bool { return (js::length(r) != js::length(js::get(xx, js::ii(0.0)))); })) {
-    throw js::TypeError(js::String("all rows of the matrix must have the same length"));  // survreg.ts:1475
-  }  // survreg.ts:1474
-  double p0 = js::length(js::get(xx, js::ii(0.0)));  // survreg.ts:1476
-  double p = (p0 + ((intercept ? 1.0 : 0.0)));  // survreg.ts:1477
-  js::Array<js::Array<double>> X = js::cast<js::Array<js::Array<double>>>(xx.map([&](js::Array<double> r) -> js::Array<double> { return ((intercept ? js::array_lit<double>{1.0, js::spread(r)}.a : r)); }));  // survreg.ts:1478
-  double k = js::length(lev);  // survreg.ts:1479
-  js::Array<double> centers = js::cast<js::Array<double>>(yy.map([&](double v, double i) -> double { return (v - js::get(oo, js::ii(i))); }));  // survreg.ts:1480
-  double sw = js::cast<double>(ww.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // survreg.ts:1481
-  double mean = (js::cast<double>(centers.reduce([&](double a, double b, double i) -> double { return (a + (b * js::get(ww, js::ii(i)))); }, 0.0)) / sw);  // survreg.ts:1482
-  double variance = (js::cast<double>(centers.reduce([&](double a, double b, double i) -> double { return (a + (js::get(ww, js::ii(i)) * js::pow(((b - mean)), 2.0))); }, 0.0)) / sw);  // survreg.ts:1483
-  double centerRange = (::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(centers)) - ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(centers)));  // survreg.ts:1484
-  double vd = (((((d == std::string_view("extreme", 7)) || (d == std::string_view("weibull", 7))) || (d == std::string_view("exponential", 11))) || (d == std::string_view("rayleigh", 8))) ? (variance / 1.64) : (((d == std::string_view("logistic", 8)) || (d == std::string_view("loglogistic", 11))) ? (variance / 3.2) : ((d == std::string_view("t", 1)) ? (((variance * ((nu - 2.0)))) / nu) : variance)));  // survreg.ts:1485
-  double sig0 = js::nullish<double>(fixed, [&]() { return (2.0 * js::Math::sqrt(vd)); });  // survreg.ts:1493
+    throw js::TypeError(js::String("all rows of the matrix must have the same length"));  // survreg.ts:1541
+  }  // survreg.ts:1540
+  double p0 = js::length(js::get(xx, js::ii(0.0)));  // survreg.ts:1542
+  double p = (p0 + ((intercept ? 1.0 : 0.0)));  // survreg.ts:1543
+  js::Array<js::Array<double>> X = js::cast<js::Array<js::Array<double>>>(xx.map([&](js::Array<double> r) -> js::Array<double> { return ((intercept ? js::array_lit<double>{1.0, js::spread(r)}.a : r)); }));  // survreg.ts:1544
+  double k = js::length(lev);  // survreg.ts:1545
+  js::Array<double> centers = js::cast<js::Array<double>>(yy.map([&](double v, double i) -> double { return (v - js::get(oo, js::ii(i))); }));  // survreg.ts:1546
+  double sw = js::cast<double>(ww.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // survreg.ts:1547
+  double mean = (js::cast<double>(centers.reduce([&](double a, double b, double i) -> double { return (a + (b * js::get(ww, js::ii(i)))); }, 0.0)) / sw);  // survreg.ts:1548
+  double variance = (js::cast<double>(centers.reduce([&](double a, double b, double i) -> double { return (a + (js::get(ww, js::ii(i)) * js::pow(((b - mean)), 2.0))); }, 0.0)) / sw);  // survreg.ts:1549
+  double centerRange = (::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(centers)) - ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(centers)));  // survreg.ts:1550
+  double vd = (((((d == std::string_view("extreme", 7)) || (d == std::string_view("weibull", 7))) || (d == std::string_view("exponential", 11))) || (d == std::string_view("rayleigh", 8))) ? (variance / 1.64) : (((d == std::string_view("logistic", 8)) || (d == std::string_view("loglogistic", 11))) ? (variance / 3.2) : ((d == std::string_view("t", 1)) ? (((variance * ((nu - 2.0)))) / nu) : variance)));  // survreg.ts:1551
+  double sig0 = js::nullish<double>(fixed, [&]() { return (2.0 * js::Math::sqrt(vd)); });  // survreg.ts:1559
   if ((js::is_undefined(fixed) && ((!((sig0 > 0.0)) || !((centerRange > 0.0)))))) {
-    throw js::Error(js::String("initial iteration failed (use starting estimates?)"));  // survreg.ts:1495
-  }  // survreg.ts:1494
-  double q = (p + ((js::is_undefined(fixed) ? k : 0.0)));  // survreg.ts:1496
-  js::Array<js::Value> base = js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0));  // survreg.ts:1497
+    throw js::Error(js::String("initial iteration failed (use starting estimates?)"));  // survreg.ts:1561
+  }  // survreg.ts:1560
+  double q = (p + ((js::is_undefined(fixed) ? k : 0.0)));  // survreg.ts:1562
+  js::Array<js::Value> base = js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0));  // survreg.ts:1563
   if (intercept) {
-    (js::ref(base, js::ii(0.0)) = js::cast<js::Value>(mean));  // survreg.ts:1498
-  }  // survreg.ts:1498
+    (js::ref(base, js::ii(0.0)) = js::cast<js::Value>(mean));  // survreg.ts:1564
+  }  // survreg.ts:1564
   if (js::is_undefined(fixed)) {
     for (double s = 0.0; (s < k); s++) {
-      (js::ref(base, js::ii((p + s))) = js::cast<js::Value>(js::Math::log(sig0)));  // survreg.ts:1499
-    }  // survreg.ts:1499
-  }  // survreg.ts:1499
-  js::Obj<::rs::models::survreg::SurvregControl> control = js::nullish<js::Obj<::rs::models::survreg::SurvregControl>>(js::deref(options, "control")->control, [&]() { return [&]() { auto __o88 = js::make<::rs::models::survreg::SurvregControl>();  return __o88; }(); });  // survreg.ts:1500
-  double maxiter = js::nullish<double>(js::deref(control, "maxiter")->maxiter, [&]() { return 30.0; });  // survreg.ts:1501
-  double tol = js::nullish<double>(js::deref(control, "relTolerance")->relTolerance, [&]() { return 1e-9; });  // survreg.ts:1502
+      (js::ref(base, js::ii((p + s))) = js::cast<js::Value>(js::Math::log(sig0)));  // survreg.ts:1565
+    }  // survreg.ts:1565
+  }  // survreg.ts:1565
+  js::Obj<::rs::models::survreg::SurvregControl> control = js::nullish<js::Obj<::rs::models::survreg::SurvregControl>>(js::deref(options, "control")->control, [&]() { return [&]() { auto __o90 = js::make<::rs::models::survreg::SurvregControl>();  return __o90; }(); });  // survreg.ts:1566
+  double maxiter = js::nullish<double>(js::deref(control, "maxiter")->maxiter, [&]() { return 30.0; });  // survreg.ts:1567
+  double tol = js::nullish<double>(js::deref(control, "relTolerance")->relTolerance, [&]() { return 1e-9; });  // survreg.ts:1568
   if ((((!js::Number::isInteger(maxiter) || (maxiter < 0.0)) || !js::Number::isFinite(tol)) || (tol < 0.0))) {
-    throw js::RangeError(js::String("invalid control"));  // survreg.ts:1504
-  }  // survreg.ts:1503
+    throw js::RangeError(js::String("invalid control"));  // survreg.ts:1570
+  }  // survreg.ts:1569
   if ((!js::is_undefined(js::deref(control, "tolerChol")->tolerChol) && ((!js::Number_isFinite_value(js::deref(control, "tolerChol")->tolerChol) || (js::cast<double>(js::deref(control, "tolerChol")->tolerChol) < 0.0))))) {
-    throw js::RangeError(js::String("invalid control"));  // survreg.ts:1506
-  }  // survreg.ts:1505
-  js::Array<js::Array<double>> nullX = js::cast<js::Array<js::Array<double>>>(X.map([&]() -> js::Array<double> { return js::Array<double>{1.0}; }));  // survreg.ts:1507
-  bool isNull = X.every([&](js::Array<double> r) -> bool { return ((js::length(r) == 1.0) && js::seq(js::get_opt(r, js::ii(0.0)), 1.0)); });  // survreg.ts:1508
+    throw js::RangeError(js::String("invalid control"));  // survreg.ts:1572
+  }  // survreg.ts:1571
+  js::Array<js::Array<double>> nullX = js::cast<js::Array<js::Array<double>>>(X.map([&]() -> js::Array<double> { return js::Array<double>{1.0}; }));  // survreg.ts:1573
+  bool isNull = X.every([&](js::Array<double> r) -> bool { return ((js::length(r) == 1.0) && js::seq(js::get_opt(r, js::ii(0.0)), 1.0)); });  // survreg.ts:1574
   if (((!js::is_undefined(js::deref(options, "init")->init) && (js::length(js::cast<js::Array<double>>(js::deref(options, "init")->init)) != p)) && (js::length(js::cast<js::Array<double>>(js::deref(options, "init")->init)) != q))) {
-    throw js::Error(js::String("Wrong length for initial parameters"));  // survreg.ts:1510
-  }  // survreg.ts:1509
-  js::Array<js::Obj<::rs::models::survreg::Deriv>> nullStartDeriv = js::cast<js::Array<js::Obj<::rs::models::survreg::Deriv>>>(yy.map([&](double center, double i) -> js::Obj<::rs::models::survreg::Deriv> { return ::rs::models::survreg::deriv(js::get(lo, js::ii(i)), js::get(hi, js::ii(i)), js::get(st, js::ii(i)), center, js::nullish<double>(fixed, [&]() { return sig0; }), d, nu); }));  // survreg.ts:1511
+    throw js::Error(js::String("Wrong length for initial parameters"));  // survreg.ts:1576
+  }  // survreg.ts:1575
+  js::Array<js::Obj<::rs::models::survreg::Deriv>> nullStartDeriv = js::cast<js::Array<js::Obj<::rs::models::survreg::Deriv>>>(yy.map([&](double center, double i) -> js::Obj<::rs::models::survreg::Deriv> { return ::rs::models::survreg::deriv(js::get(lo, js::ii(i)), js::get(hi, js::ii(i)), js::get(st, js::ii(i)), center, js::nullish<double>(fixed, [&]() { return sig0; }), d, nu); }));  // survreg.ts:1577
   js::Array<js::Obj<::rs::_anon::survregArraysAsIs_nullTermsItem>> nullTerms = js::cast<js::Array<js::Obj<::rs::_anon::survregArraysAsIs_nullTermsItem>>>(nullStartDeriv.map([&](js::Obj<::rs::models::survreg::Deriv> g, double i) -> js::Obj<::rs::_anon::survregArraysAsIs_nullTermsItem> {
-  double w = ((-js::get(ww, js::ii(i))) * js::deref(g, "ee")->ee);  // survreg.ts:1513
-  return (((w > 0.0) && js::Number::isFinite(w)) ? [&]() { auto __o89 = js::make<::rs::_anon::survregArraysAsIs_nullTermsItem>(); __o89->w = w; __o89->r = ((js::get(yy, js::ii(i)) - (js::deref(g, "e")->e / js::deref(g, "ee")->ee)) - js::get(oo, js::ii(i))); return __o89; }() : [&]() { auto __o90 = js::make<::rs::_anon::survregArraysAsIs_nullTermsItem>(); __o90->w = 0.0; __o90->r = 0.0; return __o90; }());  // survreg.ts:1514
-}));  // survreg.ts:1512
-  double nullDen = js::cast<double>(nullTerms.reduce([&](double s, js::Obj<::rs::_anon::survregArraysAsIs_nullTermsItem> v) -> double { return (s + js::deref(v, "w")->w); }, 0.0));  // survreg.ts:1516
+  double w = ((-js::get(ww, js::ii(i))) * js::deref(g, "ee")->ee);  // survreg.ts:1579
+  return (((w > 0.0) && js::Number::isFinite(w)) ? [&]() { auto __o91 = js::make<::rs::_anon::survregArraysAsIs_nullTermsItem>(); __o91->w = w; __o91->r = ((js::get(yy, js::ii(i)) - (js::deref(g, "e")->e / js::deref(g, "ee")->ee)) - js::get(oo, js::ii(i))); return __o91; }() : [&]() { auto __o92 = js::make<::rs::_anon::survregArraysAsIs_nullTermsItem>(); __o92->w = 0.0; __o92->r = 0.0; return __o92; }());  // survreg.ts:1580
+}));  // survreg.ts:1578
+  double nullDen = js::cast<double>(nullTerms.reduce([&](double s, js::Obj<::rs::_anon::survregArraysAsIs_nullTermsItem> v) -> double { return (s + js::deref(v, "w")->w); }, 0.0));  // survreg.ts:1582
   if (!((nullDen > 0.0))) {
-    throw js::Error(js::String("initial iteration failed (use starting estimates?)"));  // survreg.ts:1517
-  }  // survreg.ts:1517
-  double nullBeta = (js::cast<double>(nullTerms.reduce([&](double s, js::Obj<::rs::_anon::survregArraysAsIs_nullTermsItem> v) -> double { return (s + (js::deref(v, "w")->w * js::deref(v, "r")->r)); }, 0.0)) / nullDen);  // survreg.ts:1518
-  js::Array<js::Value> nullStart = js::array_lit<js::Value>{js::cast<js::Value>(((!js::is_undefined(js::deref(options, "init")->init) && isNull) ? js::get_elem<double>(js::deref(options, "init")->init, 0.0) : nullBeta)), js::spread(((js::is_undefined(fixed) ? js::Array<js::Value>::of_length(k).fill(js::cast<js::Value>(js::Math::log(sig0))) : js::cast<js::Array<js::Value>>(js::Array<js::Undefined>{}))))}.a;  // survreg.ts:1519
+    throw js::Error(js::String("initial iteration failed (use starting estimates?)"));  // survreg.ts:1583
+  }  // survreg.ts:1583
+  double nullBeta = (js::cast<double>(nullTerms.reduce([&](double s, js::Obj<::rs::_anon::survregArraysAsIs_nullTermsItem> v) -> double { return (s + (js::deref(v, "w")->w * js::deref(v, "r")->r)); }, 0.0)) / nullDen);  // survreg.ts:1584
+  js::Array<js::Value> nullStart = js::array_lit<js::Value>{js::cast<js::Value>(((!js::is_undefined(js::deref(options, "init")->init) && isNull) ? js::get_elem<double>(js::deref(options, "init")->init, 0.0) : nullBeta)), js::spread(((js::is_undefined(fixed) ? js::Array<js::Value>::of_length(k).fill(js::cast<js::Value>(js::Math::log(sig0))) : js::cast<js::Array<js::Value>>(js::Array<js::Undefined>{}))))}.a;  // survreg.ts:1585
   if (((isNull && !js::is_undefined(js::deref(options, "init")->init)) && (js::length(js::cast<js::Array<double>>(js::deref(options, "init")->init)) == q))) {
     for (double s = 0.0; (s < k); s++) {
-      (js::ref(nullStart, js::ii((1.0 + s))) = js::cast<js::Value>(js::get_elem<double>(js::deref(options, "init")->init, (1.0 + s))));  // survreg.ts:1524
-    }  // survreg.ts:1524
-  }  // survreg.ts:1523
-  double nullMaxiter = (isNull ? maxiter : js::Math::max(maxiter, 1000.0));  // survreg.ts:1527
-  double llShift = 0.0;  // survreg.ts:1530
+      (js::ref(nullStart, js::ii((1.0 + s))) = js::cast<js::Value>(js::get_elem<double>(js::deref(options, "init")->init, (1.0 + s))));  // survreg.ts:1590
+    }  // survreg.ts:1590
+  }  // survreg.ts:1589
+  double nullMaxiter = (isNull ? maxiter : js::Math::max(maxiter, 1000.0));  // survreg.ts:1593
+  double llShift = 0.0;  // survreg.ts:1596
   if ((responseExp != 0.0)) {
-    st.forEach([&](double v, double i) -> double { return ((llShift -= ((v == 1.0) ? ((js::get(ww, js::ii(i)) * responseExp) * js::Math::LN2) : 0.0))); });  // survreg.ts:1531
-  }  // survreg.ts:1531
-  js::Obj<::rs::_anon::fitCore_Result2> nullFit = ::rs::models::survreg::fitCore(nullX, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, js::cast<js::Array<double>>(nullStart), nullMaxiter, tol, js::cast<js::Opt<double>>(js::nullish<double>(js::deref(control, "tolerChol")->tolerChol, [&]() { return ::rs::models::survreg::TOLER_CHOL; })), js::cast<js::Opt<double>>(llShift));  // survreg.ts:1532
-  double tolerChol = js::nullish<double>(js::deref(control, "tolerChol")->tolerChol, [&]() { return ::rs::models::survreg::TOLER_CHOL; });  // survreg.ts:1551
+    st.forEach([&](double v, double i) -> double { return ((llShift -= ((v == 1.0) ? ((js::get(ww, js::ii(i)) * responseExp) * js::Math::LN2) : 0.0))); });  // survreg.ts:1597
+  }  // survreg.ts:1597
+  js::Obj<::rs::_anon::fitCore_Result2> nullFit = ::rs::models::survreg::fitCore(nullX, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, js::cast<js::Array<double>>(nullStart), nullMaxiter, tol, js::cast<js::Opt<double>>(js::nullish<double>(js::deref(control, "tolerChol")->tolerChol, [&]() { return ::rs::models::survreg::TOLER_CHOL; })), js::cast<js::Opt<double>>(llShift));  // survreg.ts:1598
+  double tolerChol = js::nullish<double>(js::deref(control, "tolerChol")->tolerChol, [&]() { return ::rs::models::survreg::TOLER_CHOL; });  // survreg.ts:1617
   js::Array<double> oneSided = (!js::is_undefined(fixed) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array_from_length<double>(k, [&](js::Value _u, double s) -> double { return s; }).filter([&](double s) -> bool {
-  js::Set<double> kinds = js::Set<double>(st.filter([&](double _u, double i) -> bool { return (js::seq(js::get_opt(sid, js::ii(i)), s) && (js::get(ww, js::ii(i)) > 0.0)); }));  // survreg.ts:1555
-  return ((kinds.size() == 1.0) && ((kinds.has(0.0) || kinds.has(2.0))));  // survreg.ts:1556
-}));  // survreg.ts:1554
+  js::Set<double> kinds = js::Set<double>(st.filter([&](double _u, double i) -> bool { return (js::seq(js::get_opt(sid, js::ii(i)), s) && (js::get(ww, js::ii(i)) > 0.0)); }));  // survreg.ts:1621
+  return ((kinds.size() == 1.0) && ((kinds.has(0.0) || kinds.has(2.0))));  // survreg.ts:1622
+}));  // survreg.ts:1620
   auto besideOneSided = [&](js::Array<js::Array<double>> D, js::Obj<::rs::_anon::fitCore_Result2> fit) -> js::Obj<::rs::_anon::fitCore_Result2> {
   if (((js::length(oneSided) == 0.0) || (js::length(oneSided) == k))) {
-    return fit;  // survreg.ts:1560
-  }  // survreg.ts:1560
-  js::Array<double> alone = js::cast<js::Array<double>>(ww.map([&](double w, double i) -> double { return ((oneSided.includes(js::get(sid, js::ii(i))) ? 0.0 : w)); }));  // survreg.ts:1561
-  js::Array<double> scales = js::deref(nullFit, "b")->b.slice(1.0);  // survreg.ts:1561
-  double least = js::Math_min_of(scales.filter([&](double v, double s) -> bool { return (!oneSided.includes(s) && js::Number::isFinite(v)); }));  // survreg.ts:1562
-  js::Obj<::rs::_anon::fitCore_Result2> rest = ::rs::models::survreg::fitCore(D, yy, lo, hi, st, alone, oo, sid, k, d, nu, fixed, js::arg_copy(js::array_lit<double>{js::spread(((intercept ? js::array_lit<js::Value>{js::cast<js::Value>(js::get(js::deref(nullFit, "b")->b, js::ii(0.0))), js::spread(js::Array<js::Value>::of_length((p - 1.0)).fill(js::cast<js::Value>(0.0)))}.a : js::Array<js::Value>::of_length(p).fill(js::cast<js::Value>(0.0))))), js::spread(scales)}.a), maxiter, tol, js::cast<js::Opt<double>>(tolerChol), js::cast<js::Opt<double>>(llShift));  // survreg.ts:1563
+    return fit;  // survreg.ts:1626
+  }  // survreg.ts:1626
+  js::Array<double> alone = js::cast<js::Array<double>>(ww.map([&](double w, double i) -> double { return ((oneSided.includes(js::get(sid, js::ii(i))) ? 0.0 : w)); }));  // survreg.ts:1627
+  js::Array<double> scales = js::deref(nullFit, "b")->b.slice(1.0);  // survreg.ts:1627
+  double least = js::Math_min_of(scales.filter([&](double v, double s) -> bool { return (!oneSided.includes(s) && js::Number::isFinite(v)); }));  // survreg.ts:1628
+  js::Obj<::rs::_anon::fitCore_Result2> rest = ::rs::models::survreg::fitCore(D, yy, lo, hi, st, alone, oo, sid, k, d, nu, fixed, js::arg_copy(js::array_lit<double>{js::spread(((intercept ? js::array_lit<js::Value>{js::cast<js::Value>(js::get(js::deref(nullFit, "b")->b, js::ii(0.0))), js::spread(js::Array<js::Value>::of_length((p - 1.0)).fill(js::cast<js::Value>(0.0)))}.a : js::Array<js::Value>::of_length(p).fill(js::cast<js::Value>(0.0))))), js::spread(scales)}.a), maxiter, tol, js::cast<js::Opt<double>>(tolerChol), js::cast<js::Opt<double>>(llShift));  // survreg.ts:1629
   if (!js::Number::isFinite(js::deref(rest, "ll")->ll)) {
-    return fit;  // survreg.ts:1564
-  }  // survreg.ts:1564
-  js::Obj<::rs::_anon::fitCore_Result2> best = fit;  // survreg.ts:1565
+    return fit;  // survreg.ts:1630
+  }  // survreg.ts:1630
+  js::Obj<::rs::_anon::fitCore_Result2> best = fit;  // survreg.ts:1631
   auto from = [&](js::Array<double> b, std::function<double(double)> shift) -> bool {
-  js::Obj<::rs::_anon::fitCore_Result2> next = ::rs::models::survreg::fitCore(js::arg_copy(D), yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, js::arg_copy(js::cast<js::Array<double>>(b.map([&](double v, double j) -> double { return ((((j >= p) && oneSided.includes((j - p))) ? js::fn_of(shift, "shift")(v) : v)); }))), maxiter, tol, js::cast<js::Opt<double>>(tolerChol), js::cast<js::Opt<double>>(llShift));  // survreg.ts:1567
+  js::Obj<::rs::_anon::fitCore_Result2> next = ::rs::models::survreg::fitCore(js::arg_copy(D), yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, js::arg_copy(js::cast<js::Array<double>>(b.map([&](double v, double j) -> double { return ((((j >= p) && oneSided.includes((j - p))) ? js::fn_of(shift, "shift")(v) : v)); }))), maxiter, tol, js::cast<js::Opt<double>>(tolerChol), js::cast<js::Opt<double>>(llShift));  // survreg.ts:1633
   if (!((js::deref(next, "ll")->ll > (js::deref(best, "ll")->ll + (0.000001 * ((1.0 + js::Math::abs(js::deref(best, "ll")->ll)))))))) {
-    return false;  // survreg.ts:1568
-  }  // survreg.ts:1568
-  (best = next);  // survreg.ts:1569
-  return true;  // survreg.ts:1570
-};  // survreg.ts:1566
+    return false;  // survreg.ts:1634
+  }  // survreg.ts:1634
+  (best = next);  // survreg.ts:1635
+  return true;  // survreg.ts:1636
+};  // survreg.ts:1632
   for (double step : js::arg_copy(js::Array<double>{(-2.0), 0.0, 2.0, 6.0})) {
-    js::fn_of(from, "from")(js::deref(rest, "b")->b, js::cast<std::function<double(double)>>([&]() -> double { return (least - step); }));  // survreg.ts:1572
-  }  // survreg.ts:1572
+    js::fn_of(from, "from")(js::deref(rest, "b")->b, js::cast<std::function<double(double)>>([&]() -> double { return (least - step); }));  // survreg.ts:1638
+  }  // survreg.ts:1638
   for (double round = 0.0; (round < 12.0); round++) {
-    bool lower = js::fn_of(from, "from")(js::deref(best, "b")->b, [&](double v) -> double { return (v - 1.5); });  // survreg.ts:1576
-    js::Array<bool> wide = js::cast<js::Array<bool>>(js::Array<double>{0.0, 2.0, 4.0}.map([&](double step) -> bool { return js::fn_of(from, "from")(js::deref(best, "b")->b, js::cast<std::function<double(double)>>([&]() -> double { return (least - step); })); }));  // survreg.ts:1576
+    bool lower = js::fn_of(from, "from")(js::deref(best, "b")->b, [&](double v) -> double { return (v - 1.5); });  // survreg.ts:1642
+    js::Array<bool> wide = js::cast<js::Array<bool>>(js::Array<double>{0.0, 2.0, 4.0}.map([&](double step) -> bool { return js::fn_of(from, "from")(js::deref(best, "b")->b, js::cast<std::function<double(double)>>([&]() -> double { return (least - step); })); }));  // survreg.ts:1642
     if ((!lower && !wide.includes(true))) {
       break;
-    }  // survreg.ts:1577
-  }  // survreg.ts:1575
-  return best;  // survreg.ts:1579
-};  // survreg.ts:1559
+    }  // survreg.ts:1643
+  }  // survreg.ts:1641
+  return best;  // survreg.ts:1645
+};  // survreg.ts:1625
   auto fitDesign = [&](js::Array<js::Array<double>> D, js::Opt<js::Array<double>> init) -> js::Obj<::rs::_anon::fitCore_Result2> {
-  js::Array<js::Value> start = base.slice();  // survreg.ts:1583
+  js::Array<js::Value> start = base.slice();  // survreg.ts:1649
   if (js::is_undefined(fixed)) {
     for (double s = 0.0; (s < k); s++) {
-      (js::ref(start, js::ii((p + s))) = js::cast<js::Value>(js::get(js::deref(nullFit, "b")->b, js::ii((1.0 + s)))));  // survreg.ts:1584
-    }  // survreg.ts:1584
-  }  // survreg.ts:1584
+      (js::ref(start, js::ii((p + s))) = js::cast<js::Value>(js::get(js::deref(nullFit, "b")->b, js::ii((1.0 + s)))));  // survreg.ts:1650
+    }  // survreg.ts:1650
+  }  // survreg.ts:1650
   if (!js::is_undefined(init)) {
     for (double j = 0.0; (j < p); j++) {
-      (js::ref(start, js::ii(j)) = js::cast<js::Value>(js::get_elem<double>(init, j)));  // survreg.ts:1586
-    }  // survreg.ts:1586
+      (js::ref(start, js::ii(j)) = js::cast<js::Value>(js::get_elem<double>(init, j)));  // survreg.ts:1652
+    }  // survreg.ts:1652
     if ((js::length(js::cast<js::Array<double>>(init)) == q)) {
       for (double j = p; (j < q); j++) {
-        (js::ref(start, js::ii(j)) = js::cast<js::Value>(js::get_elem<double>(init, j)));  // survreg.ts:1587
-      }  // survreg.ts:1587
-    }  // survreg.ts:1587
-  }  // survreg.ts:1585
+        (js::ref(start, js::ii(j)) = js::cast<js::Value>(js::get_elem<double>(init, j)));  // survreg.ts:1653
+      }  // survreg.ts:1653
+    }  // survreg.ts:1653
+  }  // survreg.ts:1651
   else {
     if ((p > 0.0)) {
       js::Array<js::Obj<::rs::_anon::survregArraysAsIs_nullTermsItem>> z = js::cast<js::Array<js::Obj<::rs::_anon::survregArraysAsIs_nullTermsItem>>>(D.map([&](js::Array<double> _u, double i) -> js::Obj<::rs::_anon::survregArraysAsIs_nullTermsItem> {
-  double sig = js::nullish<double>(fixed, [&]() { return js::Math::exp(js::get(js::deref(nullFit, "b")->b, (1.0 + js::get(sid, js::ii(i))))); });  // survreg.ts:1591
-  js::Obj<::rs::models::survreg::Deriv> gg = ::rs::models::survreg::deriv(js::get(lo, js::ii(i)), js::get(hi, js::ii(i)), js::get(st, js::ii(i)), js::get(yy, js::ii(i)), sig, d, nu);  // survreg.ts:1592
-  double w = ((-js::get(ww, js::ii(i))) * js::deref(gg, "ee")->ee);  // survreg.ts:1593
-  return (((w > 0.0) && js::Number::isFinite(w)) ? [&]() { auto __o91 = js::make<::rs::_anon::survregArraysAsIs_nullTermsItem>(); __o91->w = w; __o91->r = ((js::get(yy, js::ii(i)) - (js::deref(gg, "e")->e / js::deref(gg, "ee")->ee)) - js::get(oo, js::ii(i))); return __o91; }() : [&]() { auto __o92 = js::make<::rs::_anon::survregArraysAsIs_nullTermsItem>(); __o92->w = 0.0; __o92->r = 0.0; return __o92; }());  // survreg.ts:1594
-}));  // survreg.ts:1590
-      js::Obj<::rs::_anon::scaleDesign_Result> scaled = ::rs::models::survreg::scaleDesign(D, js::cast<js::Opt<double>>(tolerChol));  // survreg.ts:1596
-      js::Array<js::Array<double>> A = js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double a) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double b) -> double { return js::cast<double>(js::deref(scaled, "values")->values.reduce([&](double s, js::Array<double> row, double i) -> double { return (s + ((js::deref(js::get(z, js::ii(i)), "w")->w * js::get(row, js::ii(a))) * js::get(row, js::ii(b)))); }, 0.0)); }); });  // survreg.ts:1597
-      js::Array<double> rhs = js::Array_from_length<double>(p, [&](js::Value _u, double a) -> double { return js::cast<double>(js::deref(scaled, "values")->values.reduce([&](double s, js::Array<double> row, double i) -> double { return (s + ((js::deref(js::get(z, js::ii(i)), "w")->w * js::get(row, js::ii(a))) * js::deref(js::get(z, js::ii(i)), "r")->r)); }, 0.0)); });  // survreg.ts:1600
+  double sig = js::nullish<double>(fixed, [&]() { return js::Math::exp(js::get(js::deref(nullFit, "b")->b, (1.0 + js::get(sid, js::ii(i))))); });  // survreg.ts:1657
+  js::Obj<::rs::models::survreg::Deriv> gg = ::rs::models::survreg::deriv(js::get(lo, js::ii(i)), js::get(hi, js::ii(i)), js::get(st, js::ii(i)), js::get(yy, js::ii(i)), sig, d, nu);  // survreg.ts:1658
+  double w = ((-js::get(ww, js::ii(i))) * js::deref(gg, "ee")->ee);  // survreg.ts:1659
+  return (((w > 0.0) && js::Number::isFinite(w)) ? [&]() { auto __o93 = js::make<::rs::_anon::survregArraysAsIs_nullTermsItem>(); __o93->w = w; __o93->r = ((js::get(yy, js::ii(i)) - (js::deref(gg, "e")->e / js::deref(gg, "ee")->ee)) - js::get(oo, js::ii(i))); return __o93; }() : [&]() { auto __o94 = js::make<::rs::_anon::survregArraysAsIs_nullTermsItem>(); __o94->w = 0.0; __o94->r = 0.0; return __o94; }());  // survreg.ts:1660
+}));  // survreg.ts:1656
+      js::Obj<::rs::_anon::scaleDesign_Result> scaled = ::rs::models::survreg::scaleDesign(D, js::cast<js::Opt<double>>(tolerChol));  // survreg.ts:1662
+      js::Array<js::Array<double>> A = js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double a) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double b) -> double { return js::cast<double>(js::deref(scaled, "values")->values.reduce([&](double s, js::Array<double> row, double i) -> double { return (s + ((js::deref(js::get(z, js::ii(i)), "w")->w * js::get(row, js::ii(a))) * js::get(row, js::ii(b)))); }, 0.0)); }); });  // survreg.ts:1663
+      js::Array<double> rhs = js::Array_from_length<double>(p, [&](js::Value _u, double a) -> double { return js::cast<double>(js::deref(scaled, "values")->values.reduce([&](double s, js::Array<double> row, double i) -> double { return (s + ((js::deref(js::get(z, js::ii(i)), "w")->w * js::get(row, js::ii(a))) * js::deref(js::get(z, js::ii(i)), "r")->r)); }, 0.0)); });  // survreg.ts:1666
       try {
-        js::Array<js::Array<double>> factor = js::cast<js::Array<js::Array<double>>>(A.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }));  // survreg.ts:1604
-        double rank = ::rs::models::survreg::cholFactor(factor, tolerChol, js::cast<js::Opt<js::Set<double>>>(::rs::models::survreg::aliasedColumns(js::arg_copy(js::deref(scaled, "values")->values), tolerChol)));  // survreg.ts:1605
-        js::Array<double> theta = ((rank >= 0.0) ? ::rs::internal::denseHelpers::cholSolveLdl(factor, rhs) : ::rs::models::survreg::matVec(js::arg_copy(js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(A)))), rhs));  // survreg.ts:1606
-        start.splice(0.0, js::cast<js::Opt<double>>(p), js::spread(js::cast<js::Array<double>>(theta.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexpWide(v, (-js::get(js::deref(scaled, "exponent")->exponent, js::ii(j)))); }))));  // survreg.ts:1607
+        js::Array<js::Array<double>> factor = js::cast<js::Array<js::Array<double>>>(A.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }));  // survreg.ts:1670
+        double rank = ::rs::models::survreg::cholFactor(factor, tolerChol, js::cast<js::Opt<js::Set<double>>>(::rs::models::survreg::aliasedColumns(js::arg_copy(js::deref(scaled, "values")->values), tolerChol)));  // survreg.ts:1671
+        js::Array<double> theta = ((rank >= 0.0) ? ::rs::internal::denseHelpers::cholSolveLdl(factor, rhs) : ::rs::models::survreg::matVec(js::arg_copy(js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(A)))), rhs));  // survreg.ts:1672
+        start.splice(0.0, js::cast<js::Opt<double>>(p), js::spread(js::cast<js::Array<double>>(theta.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexpWide(v, (-js::get(js::deref(scaled, "exponent")->exponent, js::ii(j)))); }))));  // survreg.ts:1673
       }
       catch (...) {
 
       }
-    }  // survreg.ts:1588
+    }  // survreg.ts:1654
   }
-  js::Obj<::rs::_anon::fitCore_Result2> fit = ::rs::models::survreg::fitCore(D, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, js::cast<js::Array<double>>(start), maxiter, tol, js::cast<js::Opt<double>>(tolerChol), js::cast<js::Opt<double>>(llShift));  // survreg.ts:1610
-  if ((((intercept && js::is_undefined(init)) && (maxiter >= 2.0)) && ((js::deref(fit, "ll")->ll + (1e-10 * ((1.0 + js::Math::abs(js::deref(nullFit, "ll")->ll))))) < js::deref(nullFit, "ll")->ll))) {
-    js::Array<js::Value> fromNull = js::array_lit<js::Value>{js::cast<js::Value>(js::get(js::deref(nullFit, "b")->b, js::ii(0.0))), js::spread(js::Array<js::Value>::of_length((p - 1.0)).fill(js::cast<js::Value>(0.0))), js::spread(((js::is_undefined(fixed) ? js::deref(nullFit, "b")->b.slice(1.0) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))))}.a;  // survreg.ts:1617
-    js::Obj<::rs::_anon::fitCore_Result2> again = ::rs::models::survreg::fitCore(D, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, js::cast<js::Array<double>>(fromNull), maxiter, tol, js::cast<js::Opt<double>>(tolerChol), js::cast<js::Opt<double>>(llShift));  // survreg.ts:1618
-    if ((!js::deref(again, "warn")->warn && (js::deref(again, "ll")->ll > js::deref(fit, "ll")->ll))) {
-      return js::fn_of(besideOneSided, "besideOneSided")(D, again);  // survreg.ts:1619
-    }  // survreg.ts:1619
-    js::Obj<::rs::_anon::fitCore_Result2> higher = js::fn_of(besideOneSided, "besideOneSided")(D, ((js::deref(again, "ll")->ll > js::deref(fit, "ll")->ll) ? again : fit));  // survreg.ts:1622
-    return (((js::deref(higher, "ll")->ll + (1e-10 * ((1.0 + js::Math::abs(js::deref(nullFit, "ll")->ll))))) < js::deref(nullFit, "ll")->ll) ? [&]() { auto __o93 = js::make<::rs::_anon::fitCore_Result2>(); js::spread_fields(__o93, higher); __o93->warn = true; return __o93; }() : higher);  // survreg.ts:1623
-  }  // survreg.ts:1616
-  return ((((p > 0.0) && js::is_undefined(init)) && (maxiter >= 2.0)) ? js::fn_of(besideOneSided, "besideOneSided")(D, fit) : fit);  // survreg.ts:1625
-};  // survreg.ts:1582
-  js::Obj<::rs::_anon::fitCore_Result2> model = nullFit;  // survreg.ts:1627
-  js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> basisState = js::hole<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>();  // survreg.ts:1628
-  js::Opt<js::Array<double>> eta = js::hole<js::Opt<js::Array<double>>>();  // survreg.ts:1629
+  js::Obj<::rs::_anon::fitCore_Result2> fit = ::rs::models::survreg::fitCore(D, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, js::cast<js::Array<double>>(start), maxiter, tol, js::cast<js::Opt<double>>(tolerChol), js::cast<js::Opt<double>>(llShift));  // survreg.ts:1676
+  if ((((intercept && js::is_undefined(init)) && (maxiter >= 2.0)) && ((((js::deref(fit, "warn")->warn ? js::deref(fit, "iterated")->iterated : js::deref(fit, "ll")->ll)) + (1e-10 * ((1.0 + js::Math::abs(js::deref(nullFit, "ll")->ll))))) < js::deref(nullFit, "ll")->ll))) {
+    js::Array<js::Value> fromNull = js::array_lit<js::Value>{js::cast<js::Value>(js::get(js::deref(nullFit, "b")->b, js::ii(0.0))), js::spread(js::Array<js::Value>::of_length((p - 1.0)).fill(js::cast<js::Value>(0.0))), js::spread(((js::is_undefined(fixed) ? js::deref(nullFit, "b")->b.slice(1.0) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))))}.a;  // survreg.ts:1685
+    js::Obj<::rs::_anon::fitCore_Result2> again = ::rs::models::survreg::fitCore(D, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, js::cast<js::Array<double>>(fromNull), maxiter, tol, js::cast<js::Opt<double>>(tolerChol), js::cast<js::Opt<double>>(llShift));  // survreg.ts:1686
+    if ((!js::deref(again, "warn")->warn && (js::deref(again, "ll")->ll > (js::deref(fit, "ll")->ll - ((js::deref(fit, "warn")->warn ? (0.000001 * ((1.0 + js::Math::abs(js::deref(fit, "ll")->ll)))) : 0.0)))))) {
+      return js::fn_of(besideOneSided, "besideOneSided")(D, again);  // survreg.ts:1687
+    }  // survreg.ts:1687
+    js::Obj<::rs::_anon::fitCore_Result2> higher = js::fn_of(besideOneSided, "besideOneSided")(D, ((js::deref(again, "ll")->ll > js::deref(fit, "ll")->ll) ? again : fit));  // survreg.ts:1690
+    return (((js::deref(higher, "ll")->ll + (1e-10 * ((1.0 + js::Math::abs(js::deref(nullFit, "ll")->ll))))) < js::deref(nullFit, "ll")->ll) ? [&]() { auto __o95 = js::make<::rs::_anon::fitCore_Result2>(); js::spread_fields(__o95, higher); __o95->warn = true; return __o95; }() : higher);  // survreg.ts:1691
+  }  // survreg.ts:1684
+  return ((((p > 0.0) && js::is_undefined(init)) && (maxiter >= 2.0)) ? js::fn_of(besideOneSided, "besideOneSided")(D, fit) : fit);  // survreg.ts:1693
+};  // survreg.ts:1648
+  js::Obj<::rs::_anon::fitCore_Result2> model = nullFit;  // survreg.ts:1695
+  js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> basisState = js::hole<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>();  // survreg.ts:1696
+  js::Opt<js::Array<double>> eta = js::hole<js::Opt<js::Array<double>>>();  // survreg.ts:1697
   if (!isNull) {
-    auto __d94 = ::rs::models::survreg::scaleDesign(X);  // survreg.ts:1637
-    js::Array<js::Array<double>> values = js::deref(__d94, "values")->values;
-    js::Array<double> exponent = js::deref(__d94, "exponent")->exponent;
-    js::Opt<js::Obj<::rs::models::designBasis::DesignBasis>> basis = ((p > 1.0) ? js::cast<js::Opt<js::Obj<::rs::models::designBasis::DesignBasis>>>(::rs::models::designBasis::designBasis(values)) : js::cast<js::Opt<js::Obj<::rs::models::designBasis::DesignBasis>>>(js::undefined));  // survreg.ts:1638
-    auto dropped = [&](js::Array<double> z) -> js::Array<double> { return js::cast<js::Array<double>>(z.slice(0.0, js::cast<js::Opt<double>>(p)).flatMap([&](double v, double j) -> js::Array<double> { return ((js::Number::isNaN(v) ? js::Array<double>{j} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); })); };  // survreg.ts:1639
+    auto __d96 = ::rs::models::survreg::scaleDesign(X);  // survreg.ts:1705
+    js::Array<js::Array<double>> values = js::deref(__d96, "values")->values;
+    js::Array<double> exponent = js::deref(__d96, "exponent")->exponent;
+    js::Opt<js::Obj<::rs::models::designBasis::DesignBasis>> basis = ((p > 1.0) ? js::cast<js::Opt<js::Obj<::rs::models::designBasis::DesignBasis>>>(::rs::models::designBasis::designBasis(values)) : js::cast<js::Opt<js::Obj<::rs::models::designBasis::DesignBasis>>>(js::undefined));  // survreg.ts:1706
+    auto dropped = [&](js::Array<double> z) -> js::Array<double> { return js::cast<js::Array<double>>(z.slice(0.0, js::cast<js::Opt<double>>(p)).flatMap([&](double v, double j) -> js::Array<double> { return ((js::Number::isNaN(v) ? js::Array<double>{j} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); })); };  // survreg.ts:1707
     auto fitInBasis = [&]() -> void {
-  js::Opt<js::Array<double>> init = (js::is_undefined(js::deref(options, "init")->init) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(js::deref(options, "init")->init).map([&](double v, double j) -> double { return (((j < p) ? ::rs::internal::summary::ldexpWide(v, js::get(exponent, js::ii(j))) : v)); }))));  // survreg.ts:1641
-  js::Obj<::rs::models::designBasis::DesignBasis> own = js::cast<js::Obj<::rs::models::designBasis::DesignBasis>>(basis);  // survreg.ts:1643
-  js::Array<double> offsets = oo;  // survreg.ts:1644
-  js::Obj<::rs::_anon::fitCore_Result2> fit = js::fn_of(fitDesign, "fitDesign")(js::deref(own, "q")->q, (js::is_undefined(init) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::array_lit<double>{js::spread(::rs::models::designBasis::toBasis(js::arg_copy(js::deref(own, "r")->r), js::arg_copy(js::cast<js::Array<double>>(init).slice(0.0, js::cast<js::Opt<double>>(p))))), js::spread(js::cast<js::Array<double>>(init).slice(p))}.a)));  // survreg.ts:1645
-  js::Array<double> more = js::fn_of(dropped, "dropped")(js::deref(fit, "z")->z).filter([&](double j) -> bool { return !js::deref(own, "aliased")->aliased.has(j); });  // survreg.ts:1649
+  js::Opt<js::Array<double>> init = (js::is_undefined(js::deref(options, "init")->init) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(js::deref(options, "init")->init).map([&](double v, double j) -> double { return (((j < p) ? ::rs::internal::summary::ldexpWide(v, js::get(exponent, js::ii(j))) : v)); }))));  // survreg.ts:1709
+  js::Obj<::rs::models::designBasis::DesignBasis> own = js::cast<js::Obj<::rs::models::designBasis::DesignBasis>>(basis);  // survreg.ts:1711
+  js::Array<double> offsets = oo;  // survreg.ts:1712
+  js::Obj<::rs::_anon::fitCore_Result2> fit = js::fn_of(fitDesign, "fitDesign")(js::deref(own, "q")->q, (js::is_undefined(init) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::array_lit<double>{js::spread(::rs::models::designBasis::toBasis(js::arg_copy(js::deref(own, "r")->r), js::arg_copy(js::cast<js::Array<double>>(init).slice(0.0, js::cast<js::Opt<double>>(p))))), js::spread(js::cast<js::Array<double>>(init).slice(p))}.a)));  // survreg.ts:1713
+  js::Array<double> more = js::fn_of(dropped, "dropped")(js::deref(fit, "z")->z).filter([&](double j) -> bool { return !js::deref(own, "aliased")->aliased.has(j); });  // survreg.ts:1717
   if ((js::length(more) > 0.0)) {
-    js::Array<double> at = ::rs::models::mixedBasis::solveUpper(js::arg_copy(js::deref(own, "r")->r), js::arg_copy(js::deref(fit, "b")->b.slice(0.0, js::cast<js::Opt<double>>(p))));  // survreg.ts:1651
-    js::Array<double> left = js::cast<js::Array<double>>(at.map([&](double v, double j) -> double { return ((more.includes(j) ? v : 0.0)); }));  // survreg.ts:1652
-    js::Array<double> rest = js::cast<js::Array<double>>(at.map([&](double v, double j) -> double { return ((more.includes(j) ? 0.0 : v)); }));  // survreg.ts:1653
-    (own = ::rs::models::designBasis::designBasis(values, js::cast<js::Opt<js::Set<double>>>(js::Set<double>(more))));  // survreg.ts:1654
-    (offsets = js::cast<js::Array<double>>(oo.map([&](double v, double i) -> double { return (v + ::rs::models::survreg::dot(js::arg_copy(js::get(values, js::ii(i))), left)); })));  // survreg.ts:1655
-    js::Array<double> g = js::array_lit<double>{js::spread(::rs::models::designBasis::toBasis(js::arg_copy(js::deref(own, "r")->r), rest)), js::spread(js::deref(fit, "b")->b.slice(p))}.a;  // survreg.ts:1656
-    js::Obj<::rs::_anon::fitCore_Result2> again = ::rs::models::survreg::fitCore(js::arg_copy(js::deref(own, "q")->q), yy, lo, hi, st, ww, offsets, sid, k, d, nu, fixed, g, 0.0, tol, js::cast<js::Opt<double>>(tolerChol), js::cast<js::Opt<double>>(llShift));  // survreg.ts:1657
-    more.forEach([&](double j) -> double { return ((js::ref(g, j) = js::get(left, j))); });  // survreg.ts:1658
-    (fit = [&]() { auto __o95 = js::make<::rs::_anon::fitCore_Result2>(); js::spread_fields(__o95, again); __o95->b = g; __o95->ll = js::deref(fit, "ll")->ll; __o95->iter = js::deref(fit, "iter")->iter; __o95->warn = js::deref(fit, "warn")->warn; return __o95; }());  // survreg.ts:1659
-  }  // survreg.ts:1650
-  auto __d96 = own;  // survreg.ts:1661
-  js::Array<js::Array<double>> Q = js::deref(__d96, "q")->q;
-  js::Array<js::Array<double>> r = js::deref(__d96, "r")->r;
-  js::Array<double> g = js::deref(fit, "b")->b.slice(0.0, js::cast<js::Opt<double>>(p));  // survreg.ts:1662
-  js::Array<double> scaledB = js::array_lit<double>{js::spread(::rs::models::mixedBasis::solveUpper(r, g)), js::spread(js::deref(fit, "b")->b.slice(p))}.a;  // survreg.ts:1663
-  js::Array<js::Array<double>> VScaled = ::rs::models::designBasis::covarianceOfDesign(r, js::arg_copy(js::deref(fit, "V")->V));  // survreg.ts:1664
-  auto e = [&](double j) -> double { return (((j < p) ? js::get(exponent, j) : 0.0)); };  // survreg.ts:1665
-  (model = [&]() { auto __o97 = js::make<::rs::_anon::fitCore_Result2>(); js::spread_fields(__o97, fit); __o97->b = js::cast<js::Array<double>>(scaledB.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexpWide(v, (-js::fn_of(e, "e")(j))); })); __o97->V = js::cast<js::Array<js::Array<double>>>(VScaled.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexpWide(v, ((-js::fn_of(e, "e")(i)) - js::fn_of(e, "e")(j))); })); })); __o97->VScaled = VScaled; __o97->xExponent = exponent; __o97->score = js::cast<js::Array<double>>(js::deref(fit, "score")->score.map([&](double v, double j) -> double { return ((j < p) ? ::rs::internal::summary::ldexpWide(js::cast<double>(r.reduce([&](double a, js::Array<double> row, double i) -> double { return (((i > j) ? a : (a + (js::get(row, js::ii(j)) * js::get(js::deref(fit, "score")->score, js::ii(i)))))); }, 0.0)), js::fn_of(e, "e")(j)) : v); })); __o97->z = js::cast<js::Array<double>>(VScaled.map([&](js::Array<double> row, double j) -> double { return (((js::get(row, js::ii(j)) > 0.0) ? (js::get(scaledB, js::ii(j)) / js::Math::sqrt(js::get(row, js::ii(j)))) : js::NaN)); })); return __o97; }());  // survreg.ts:1666
-  (basisState = js::cast<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>([&]() { auto __o98 = js::make<::rs::_anon::SurvregNumericState_basis>(); __o98->r = r; __o98->b = js::deref(fit, "b")->b; __o98->V = js::deref(fit, "V")->V; return __o98; }()));  // survreg.ts:1678
-  (eta = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(Q.map([&](js::Array<double> row, double i) -> double { return (::rs::models::survreg::dot(row, g) + js::get(offsets, js::ii(i))); }))));  // survreg.ts:1679
-};  // survreg.ts:1640
+    js::Array<double> at = ::rs::models::mixedBasis::solveUpper(js::arg_copy(js::deref(own, "r")->r), js::arg_copy(js::deref(fit, "b")->b.slice(0.0, js::cast<js::Opt<double>>(p))));  // survreg.ts:1719
+    js::Array<double> left = js::cast<js::Array<double>>(at.map([&](double v, double j) -> double { return ((more.includes(j) ? v : 0.0)); }));  // survreg.ts:1720
+    js::Array<double> rest = js::cast<js::Array<double>>(at.map([&](double v, double j) -> double { return ((more.includes(j) ? 0.0 : v)); }));  // survreg.ts:1721
+    (own = ::rs::models::designBasis::designBasis(values, js::cast<js::Opt<js::Set<double>>>(js::Set<double>(more))));  // survreg.ts:1722
+    (offsets = js::cast<js::Array<double>>(oo.map([&](double v, double i) -> double { return (v + ::rs::models::survreg::dot(js::arg_copy(js::get(values, js::ii(i))), left)); })));  // survreg.ts:1723
+    js::Array<double> g = js::array_lit<double>{js::spread(::rs::models::designBasis::toBasis(js::arg_copy(js::deref(own, "r")->r), rest)), js::spread(js::deref(fit, "b")->b.slice(p))}.a;  // survreg.ts:1724
+    js::Obj<::rs::_anon::fitCore_Result2> again = ::rs::models::survreg::fitCore(js::arg_copy(js::deref(own, "q")->q), yy, lo, hi, st, ww, offsets, sid, k, d, nu, fixed, g, 0.0, tol, js::cast<js::Opt<double>>(tolerChol), js::cast<js::Opt<double>>(llShift));  // survreg.ts:1725
+    more.forEach([&](double j) -> double { return ((js::ref(g, j) = js::get(left, j))); });  // survreg.ts:1726
+    (fit = [&]() { auto __o97 = js::make<::rs::_anon::fitCore_Result2>(); js::spread_fields(__o97, again); __o97->b = g; __o97->ll = js::deref(fit, "ll")->ll; __o97->iter = js::deref(fit, "iter")->iter; __o97->warn = js::deref(fit, "warn")->warn; return __o97; }());  // survreg.ts:1727
+  }  // survreg.ts:1718
+  auto __d98 = own;  // survreg.ts:1729
+  js::Array<js::Array<double>> Q = js::deref(__d98, "q")->q;
+  js::Array<js::Array<double>> r = js::deref(__d98, "r")->r;
+  js::Array<double> g = js::deref(fit, "b")->b.slice(0.0, js::cast<js::Opt<double>>(p));  // survreg.ts:1730
+  js::Array<double> scaledB = js::array_lit<double>{js::spread(::rs::models::mixedBasis::solveUpper(r, g)), js::spread(js::deref(fit, "b")->b.slice(p))}.a;  // survreg.ts:1731
+  js::Array<js::Array<double>> VScaled = ::rs::models::designBasis::covarianceOfDesign(r, js::arg_copy(js::deref(fit, "V")->V));  // survreg.ts:1732
+  auto e = [&](double j) -> double { return (((j < p) ? js::get(exponent, j) : 0.0)); };  // survreg.ts:1733
+  (model = [&]() { auto __o99 = js::make<::rs::_anon::fitCore_Result2>(); js::spread_fields(__o99, fit); __o99->b = js::cast<js::Array<double>>(scaledB.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexpWide(v, (-js::fn_of(e, "e")(j))); })); __o99->V = js::cast<js::Array<js::Array<double>>>(VScaled.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexpWide(v, ((-js::fn_of(e, "e")(i)) - js::fn_of(e, "e")(j))); })); })); __o99->VScaled = VScaled; __o99->xExponent = exponent; __o99->score = js::cast<js::Array<double>>(js::deref(fit, "score")->score.map([&](double v, double j) -> double { return ((j < p) ? ::rs::internal::summary::ldexpWide(js::cast<double>(r.reduce([&](double a, js::Array<double> row, double i) -> double { return (((i > j) ? a : (a + (js::get(row, js::ii(j)) * js::get(js::deref(fit, "score")->score, js::ii(i)))))); }, 0.0)), js::fn_of(e, "e")(j)) : v); })); __o99->z = js::cast<js::Array<double>>(VScaled.map([&](js::Array<double> row, double j) -> double { return (((js::get(row, js::ii(j)) > 0.0) ? (js::get(scaledB, js::ii(j)) / js::Math::sqrt(js::get(row, js::ii(j)))) : js::NaN)); })); return __o99; }());  // survreg.ts:1734
+  (basisState = js::cast<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>([&]() { auto __o100 = js::make<::rs::_anon::SurvregNumericState_basis>(); __o100->r = r; __o100->b = js::deref(fit, "b")->b; __o100->V = js::deref(fit, "V")->V; return __o100; }()));  // survreg.ts:1746
+  (eta = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(Q.map([&](js::Array<double> row, double i) -> double { return (::rs::models::survreg::dot(row, g) + js::get(offsets, js::ii(i))); }))));  // survreg.ts:1747
+};  // survreg.ts:1708
     if ((!js::is_undefined(basis) && (js::deref(js::opt_ref(basis), "smallest")->smallest < ::rs::models::designBasis::ILL_CONDITIONED))) {
-      js::fn_of(fitInBasis, "fitInBasis")();  // survreg.ts:1681
-    }  // survreg.ts:1681
+      js::fn_of(fitInBasis, "fitInBasis")();  // survreg.ts:1749
+    }  // survreg.ts:1749
     else {
-      (model = js::fn_of(fitDesign, "fitDesign")(X, js::deref(options, "init")->init));  // survreg.ts:1683
+      (model = js::fn_of(fitDesign, "fitDesign")(X, js::deref(options, "init")->init));  // survreg.ts:1751
       if ((!js::is_undefined(basis) && js::fn_of(dropped, "dropped")(js::deref(model, "z")->z).some([&](double j) -> bool { return !js::deref(js::opt_ref(basis), "aliased")->aliased.has(j); }))) {
-        js::Obj<::rs::_anon::fitCore_Result2> plain = model;  // survreg.ts:1687
-        js::fn_of(fitInBasis, "fitInBasis")();  // survreg.ts:1688
+        js::Obj<::rs::_anon::fitCore_Result2> plain = model;  // survreg.ts:1755
+        js::fn_of(fitInBasis, "fitInBasis")();  // survreg.ts:1756
         if (!(((js::length(js::fn_of(dropped, "dropped")(js::deref(model, "z")->z)) < js::length(js::fn_of(dropped, "dropped")(js::deref(plain, "z")->z))) && (js::deref(model, "ll")->ll >= (js::deref(plain, "ll")->ll - (1e-9 * ((1.0 + js::Math::abs(js::deref(plain, "ll")->ll))))))))) {
-          (model = plain);  // survreg.ts:1690
-          (basisState = js::cast<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>((eta = js::cast<js::Opt<js::Array<double>>>(js::undefined))));  // survreg.ts:1691
-        }  // survreg.ts:1689
-      }  // survreg.ts:1686
+          (model = plain);  // survreg.ts:1758
+          (basisState = js::cast<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>((eta = js::cast<js::Opt<js::Array<double>>>(js::undefined))));  // survreg.ts:1759
+        }  // survreg.ts:1757
+      }  // survreg.ts:1754
     }
-  }  // survreg.ts:1630
-  double jac = (logTime ? (js::cast<double>(rows.reduce([&](double s, double orig, double j) -> double { return (s + ((js::seq(js::get_opt(st, js::ii(j)), 1.0) ? (js::get(ww, js::ii(j)) * js::Math::log(js::get(time, orig))) : 0.0))); }, 0.0)) * (-1.0)) : 0.0);  // survreg.ts:1696
-  js::Array<js::Array<double>> varmat = js::cast<js::Array<js::Array<double>>>(js::deref(model, "V")->V.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }));  // survreg.ts:1697
-  js::Array<double> coefs = js::cast<js::Array<double>>(js::deref(model, "b")->b.slice(0.0, js::cast<js::Opt<double>>(p)).map([&](double v, double j) -> double { return ((js::Number::isNaN(js::get(js::deref(model, "z")->z, js::ii(j))) ? js::NaN : v)); }));  // survreg.ts:1698
+  }  // survreg.ts:1698
+  double jac = (logTime ? (js::cast<double>(rows.reduce([&](double s, double orig, double j) -> double { return (s + ((js::seq(js::get_opt(st, js::ii(j)), 1.0) ? (js::get(ww, js::ii(j)) * js::Math::log(js::get(time, orig))) : 0.0))); }, 0.0)) * (-1.0)) : 0.0);  // survreg.ts:1764
+  js::Array<js::Array<double>> varmat = js::cast<js::Array<js::Array<double>>>(js::deref(model, "V")->V.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }));  // survreg.ts:1765
+  js::Array<double> coefs = js::cast<js::Array<double>>(js::deref(model, "b")->b.slice(0.0, js::cast<js::Opt<double>>(p)).map([&](double v, double j) -> double { return ((js::Number::isNaN(js::get(js::deref(model, "z")->z, js::ii(j))) ? js::NaN : v)); }));  // survreg.ts:1766
   auto seOf = [&](double j) -> double {
-  double v = js::nullish<double>([&]() -> js::Opt<double> { auto __o99 = js::get_opt(js::deref(model, "VScaled")->VScaled, j); if (js::is_nullish(__o99)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o99), j); }(), [&]() { return 0.0; });  // survreg.ts:1702
-  return ((v == 0.0) ? 0.0 : [&]() -> double { auto __arg100 = js::Math::sqrt(js::Math::max(0.0, v)); auto __arg101 = ((j < p) ? (-js::get(js::deref(model, "xExponent")->xExponent, j)) : 0.0); return ::rs::internal::summary::ldexpWide(__arg100, __arg101); }());  // survreg.ts:1703
-};  // survreg.ts:1701
-  js::Array<double> scales = (!js::is_undefined(fixed) ? js::Array<double>{js::cast<double>(fixed)} : js::Array_from_length<double>(k, [&](js::Value _u, double s) -> double { return js::Math::exp(js::get(js::deref(model, "b")->b, js::ii((p + s)))); }));  // survreg.ts:1705
-  js::Array<double> means = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (js::cast<double>(X.reduce([&](double s, js::Array<double> r) -> double { return (s + js::get(r, js::ii(j))); }, 0.0)) / js::length(X)); });  // survreg.ts:1706
-  js::Array<double> lp = js::nullish<js::Array<double>>(eta, [&]() { return js::cast<js::Array<double>>(X.map([&](js::Array<double> r, double i) -> double { return (::rs::models::survreg::dot(r, js::arg_copy(js::deref(model, "b")->b.slice(0.0, js::cast<js::Opt<double>>(p)))) + js::get(oo, js::ii(i))); })); });  // survreg.ts:1708
-  double chi = (2.0 * (((js::deref(model, "ll")->ll + jac) - ((js::deref(nullFit, "ll")->ll + jac)))));  // survreg.ts:1709
-  double chiDf = ((p + ((js::is_undefined(fixed) ? k : 0.0))) - ((1.0 + ((js::is_undefined(fixed) ? k : 0.0)))));  // survreg.ts:1710
-  js::Array<js::String> tableNames = js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(coefs.map([&](double _u, double j) -> js::String { return ((((j == 0.0) && intercept) ? js::String("(Intercept)") : js::concat(js::String("x"), (j + ((intercept ? 0.0 : 1.0)))))); }))), js::spread(((js::is_undefined(fixed) ? (((k == 1.0) ? js::Array<js::String>{js::String("Log(scale)")} : lev)) : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}))))}.a;  // survreg.ts:1711
-  js::Array<double> values = js::array_lit<double>{js::spread(coefs), js::spread(((js::is_undefined(fixed) ? js::deref(model, "b")->b.slice(p) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))))}.a;  // survreg.ts:1715
-  js::Array<double> seAll = js::cast<js::Array<double>>(values.map([&](double _u, double j) -> double { return js::fn_of(seOf, "seOf")(j); }));  // survreg.ts:1716
-  js::Array<double> zAll = js::cast<js::Array<double>>(values.map([&](double _u, double j) -> double { return js::get(js::deref(model, "z")->z, js::ii(j)); }));  // survreg.ts:1717
-  js::Array<double> pAll = js::cast<js::Array<double>>(zAll.map([&](double v) -> double { return (2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(v))))))); }));  // survreg.ts:1718
-  js::Obj<::rs::models::survreg::SurvregResult> result = [&]() { auto __o102 = js::make<::rs::models::survreg::SurvregResult>(); __o102->coefficients = coefs; __o102->coefNames = tableNames.slice(0.0, js::cast<js::Opt<double>>(p)); __o102->scale = scales; __o102->table = [&]() { auto __o103 = js::make<::rs::models::survreg::SurvregTable>(); __o103->value = values; __o103->se = seAll; __o103->z = zAll; __o103->p = pAll; return __o103; }(); __o102->strataLevels = strataValues; __o102->hasOffset = !js::is_undefined(js::deref(options, "offset")->offset); __o102->icoef = ((js::is_undefined(fixed) || (js::length(rows) == 1.0)) ? js::deref(nullFit, "b")->b.slice() : js::Array<double>{js::get(js::deref(nullFit, "b")->b, js::ii(0.0)), js::Math::log(js::cast<double>(fixed))}); __o102->var = varmat; __o102->loglik = std::array<double, 2>{(js::deref(nullFit, "ll")->ll + jac), (js::deref(model, "ll")->ll + jac)}; __o102->iter = js::deref(model, "iter")->iter; __o102->df = (p + ((js::is_undefined(fixed) ? k : 0.0))); __o102->idf = (1.0 + ((js::is_undefined(fixed) ? k : 0.0))); __o102->dfResidual = (js::length(rows) - ((p + ((js::is_undefined(fixed) ? k : 0.0))))); __o102->n = js::length(rows); __o102->linearPredictors = lp; __o102->means = means; __o102->score = js::deref(model, "score")->score.slice(); __o102->tableRowNames = tableNames; __o102->value = values; __o102->se = seAll; __o102->z = zAll; __o102->p = pAll; __o102->chi = chi; __o102->chiDf = chiDf; __o102->chiP = js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(chi), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(chiDf), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o104 = js::make<::rs::_anon::pbetaScalar_options>(); __o104->lowerTail = js::cast<js::Opt<bool>>(false); return __o104; }()))); __o102->dist = d; __o102->distributionDf = nu; __o102->parms = nu; __o102->intercept = intercept; __o102->x = X; __o102->offset = oo; __o102->rows = rows; __o102->weights = ww; __o102->strata = sid; __o102->y = yy; __o102->lower = lo; __o102->upper = hi; __o102->status = st; __o102->type = type; __o102->warnings = js::array_lit<js::String>{js::spread(dataWarnings), js::spread((((js::deref(model, "warn")->warn || js::deref(nullFit, "warn")->warn) ? js::Array<js::String>{js::String("Ran out of iterations and did not converge")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{})))), js::spread((((((((d == std::string_view("exponential", 11)) || (d == std::string_view("rayleigh", 8)))) && !js::is_undefined(js::deref(options, "scale")->scale)) && (js::cast<double>(js::deref(options, "scale")->scale) > 0.0)) ? js::Array<js::String>{js::concat(((d == std::string_view("exponential", 11)) ? js::String("Exponential") : js::String("Rayleigh")), js::String(" has a fixed scale, user specified value ignored"))} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}))))}.a; return __o102; }();  // survreg.ts:1719
-  (js::deref(result, "numericState")->numericState = js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>>>([&]() { auto __o105 = js::make<::rs::models::survreg::SurvregNumericState>(); __o105->V = js::deref(model, "VScaled")->VScaled; __o105->xExponent = js::deref(model, "xExponent")->xExponent; if (js::is_undefined(basisState)) {  } else { __o105->basis = basisState; } return __o105; }()));  // survreg.ts:1768
-  return ::rs::internal::warnings::reported<js::Obj<::rs::models::survreg::SurvregResult>>(js::arg_copy(js::String("survreg")), result, js::Array<js::Value>{});  // survreg.ts:1769
+  double v = js::nullish<double>([&]() -> js::Opt<double> { auto __o101 = js::get_opt(js::deref(model, "VScaled")->VScaled, j); if (js::is_nullish(__o101)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o101), j); }(), [&]() { return 0.0; });  // survreg.ts:1770
+  return ((v == 0.0) ? 0.0 : [&]() -> double { auto __arg102 = js::Math::sqrt(js::Math::max(0.0, v)); auto __arg103 = ((j < p) ? (-js::get(js::deref(model, "xExponent")->xExponent, j)) : 0.0); return ::rs::internal::summary::ldexpWide(__arg102, __arg103); }());  // survreg.ts:1771
+};  // survreg.ts:1769
+  js::Array<double> scales = (!js::is_undefined(fixed) ? js::Array<double>{js::cast<double>(fixed)} : js::Array_from_length<double>(k, [&](js::Value _u, double s) -> double { return js::Math::exp(js::get(js::deref(model, "b")->b, js::ii((p + s)))); }));  // survreg.ts:1773
+  js::Array<double> means = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (js::cast<double>(X.reduce([&](double s, js::Array<double> r) -> double { return (s + js::get(r, js::ii(j))); }, 0.0)) / js::length(X)); });  // survreg.ts:1774
+  js::Array<double> lp = js::nullish<js::Array<double>>(eta, [&]() { return js::cast<js::Array<double>>(X.map([&](js::Array<double> r, double i) -> double { return (::rs::models::survreg::dot(r, js::arg_copy(js::deref(model, "b")->b.slice(0.0, js::cast<js::Opt<double>>(p)))) + js::get(oo, js::ii(i))); })); });  // survreg.ts:1776
+  double chi = (2.0 * (((js::deref(model, "ll")->ll + jac) - ((js::deref(nullFit, "ll")->ll + jac)))));  // survreg.ts:1777
+  double chiDf = ((p + ((js::is_undefined(fixed) ? k : 0.0))) - ((1.0 + ((js::is_undefined(fixed) ? k : 0.0)))));  // survreg.ts:1778
+  js::Array<js::String> tableNames = js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(coefs.map([&](double _u, double j) -> js::String { return ((((j == 0.0) && intercept) ? js::String("(Intercept)") : js::concat(js::String("x"), (j + ((intercept ? 0.0 : 1.0)))))); }))), js::spread(((js::is_undefined(fixed) ? (((k == 1.0) ? js::Array<js::String>{js::String("Log(scale)")} : lev)) : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}))))}.a;  // survreg.ts:1779
+  js::Array<double> values = js::array_lit<double>{js::spread(coefs), js::spread(((js::is_undefined(fixed) ? js::deref(model, "b")->b.slice(p) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))))}.a;  // survreg.ts:1783
+  js::Array<double> seAll = js::cast<js::Array<double>>(values.map([&](double _u, double j) -> double { return js::fn_of(seOf, "seOf")(j); }));  // survreg.ts:1784
+  js::Array<double> zAll = js::cast<js::Array<double>>(values.map([&](double _u, double j) -> double { return js::get(js::deref(model, "z")->z, js::ii(j)); }));  // survreg.ts:1785
+  js::Array<double> pAll = js::cast<js::Array<double>>(zAll.map([&](double v) -> double { return (2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(v))))))); }));  // survreg.ts:1786
+  js::Obj<::rs::models::survreg::SurvregResult> result = [&]() { auto __o104 = js::make<::rs::models::survreg::SurvregResult>(); __o104->coefficients = coefs; __o104->coefNames = tableNames.slice(0.0, js::cast<js::Opt<double>>(p)); __o104->scale = scales; __o104->table = [&]() { auto __o105 = js::make<::rs::models::survreg::SurvregTable>(); __o105->value = values; __o105->se = seAll; __o105->z = zAll; __o105->p = pAll; return __o105; }(); __o104->strataLevels = strataValues; __o104->hasOffset = !js::is_undefined(js::deref(options, "offset")->offset); __o104->icoef = ((js::is_undefined(fixed) || (js::length(rows) == 1.0)) ? js::deref(nullFit, "b")->b.slice() : js::Array<double>{js::get(js::deref(nullFit, "b")->b, js::ii(0.0)), js::Math::log(js::cast<double>(fixed))}); __o104->var = varmat; __o104->loglik = std::array<double, 2>{(js::deref(nullFit, "ll")->ll + jac), (js::deref(model, "ll")->ll + jac)}; __o104->iter = js::deref(model, "iter")->iter; __o104->df = (p + ((js::is_undefined(fixed) ? k : 0.0))); __o104->idf = (1.0 + ((js::is_undefined(fixed) ? k : 0.0))); __o104->dfResidual = (js::length(rows) - ((p + ((js::is_undefined(fixed) ? k : 0.0))))); __o104->n = js::length(rows); __o104->linearPredictors = lp; __o104->means = means; __o104->score = js::deref(model, "score")->score.slice(); __o104->tableRowNames = tableNames; __o104->value = values; __o104->se = seAll; __o104->z = zAll; __o104->p = pAll; __o104->chi = chi; __o104->chiDf = chiDf; __o104->chiP = js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(chi), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(chiDf), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o106 = js::make<::rs::_anon::pbetaScalar_options>(); __o106->lowerTail = js::cast<js::Opt<bool>>(false); return __o106; }()))); __o104->dist = d; __o104->distributionDf = nu; __o104->parms = nu; __o104->intercept = intercept; __o104->x = X; __o104->offset = oo; __o104->rows = rows; __o104->weights = ww; __o104->strata = sid; __o104->y = yy; __o104->lower = lo; __o104->upper = hi; __o104->status = st; __o104->type = type; __o104->warnings = js::array_lit<js::String>{js::spread(dataWarnings), js::spread((((js::deref(model, "warn")->warn || js::deref(nullFit, "warn")->warn) ? js::Array<js::String>{js::String("Ran out of iterations and did not converge")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{})))), js::spread((((((((d == std::string_view("exponential", 11)) || (d == std::string_view("rayleigh", 8)))) && !js::is_undefined(js::deref(options, "scale")->scale)) && (js::cast<double>(js::deref(options, "scale")->scale) > 0.0)) ? js::Array<js::String>{js::concat(((d == std::string_view("exponential", 11)) ? js::String("Exponential") : js::String("Rayleigh")), js::String(" has a fixed scale, user specified value ignored"))} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}))))}.a; return __o104; }();  // survreg.ts:1787
+  (js::deref(result, "numericState")->numericState = js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>>>([&]() { auto __o107 = js::make<::rs::models::survreg::SurvregNumericState>(); __o107->V = js::deref(model, "VScaled")->VScaled; __o107->xExponent = js::deref(model, "xExponent")->xExponent; if (js::is_undefined(basisState)) {  } else { __o107->basis = basisState; } return __o107; }()));  // survreg.ts:1836
+  return ::rs::internal::warnings::reported<js::Obj<::rs::models::survreg::SurvregResult>>(js::arg_copy(js::String("survreg")), result, js::Array<js::Value>{});  // survreg.ts:1837
 }
 
-// survreg.ts:1784
+// survreg.ts:1852
 std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Obj<::rs::models::survreg::SurvregPredictionResult>> survregPredict(const js::Obj<::rs::models::survreg::SurvregResult>& fit, const js::Opt<js::Obj<::rs::models::survreg::SurvregPredictOptions>>& options__arg) {
-  js::Obj<::rs::models::survreg::SurvregPredictOptions> options = js::defaulted<js::Obj<::rs::models::survreg::SurvregPredictOptions>>(options__arg, [&]() { return [&]() { auto __o107 = js::make<::rs::models::survreg::SurvregPredictOptions>();  return __o107; }(); });
-  if (!js::options_known(options, ::rs::models::survreg::SURVREG_PREDICT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::survreg::SURVREG_PREDICT_KEYS), js::arg_copy(js::String("survregPredict"))); }  // survreg.ts:1789
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::survreg::SurvregPredictOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("p"), js::String("newX"), js::String("newOffset")})));  // survreg.ts:1790
-  (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::models::survreg::SurvregPredictOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("newStrata")})));  // survreg.ts:1791
-  (options = ::rs::internal::missing::naCellOptions<js::Obj<::rs::models::survreg::SurvregPredictOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("newX"), js::String("newOffset")})));  // survreg.ts:1792
+  js::Obj<::rs::models::survreg::SurvregPredictOptions> options = js::defaulted<js::Obj<::rs::models::survreg::SurvregPredictOptions>>(options__arg, [&]() { return [&]() { auto __o109 = js::make<::rs::models::survreg::SurvregPredictOptions>();  return __o109; }(); });
+  if (!js::options_known(options, ::rs::models::survreg::SURVREG_PREDICT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::survreg::SURVREG_PREDICT_KEYS), js::arg_copy(js::String("survregPredict"))); }  // survreg.ts:1857
+  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::survreg::SurvregPredictOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("p"), js::String("newX"), js::String("newOffset")})));  // survreg.ts:1858
+  (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::models::survreg::SurvregPredictOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("newStrata")})));  // survreg.ts:1859
+  (options = ::rs::internal::missing::naCellOptions<js::Obj<::rs::models::survreg::SurvregPredictOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("newX"), js::String("newOffset")})));  // survreg.ts:1860
   if (!js::is_undefined(js::deref(options, "newdata")->newdata)) {
-    auto __d108 = options;  // survreg.ts:1795
-    js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> newdata = js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::deref(__d108, "newdata")->newdata);
-    js::Obj<::rs::_anon::survregPredict_rest> rest = js::rest_of<js::Obj<::rs::_anon::survregPredict_rest>>(__d108, {"newdata"});
-    js::Opt<js::Obj<::rs::models::formulaPredict::FormulaModelInfo>> info = ::rs::models::formulaPredict::formulaInfoOf(js::cast<js::Value>(fit));  // survreg.ts:1796
-    js::Opt<js::Obj<::rs::models::survivalFormula::SurvFormulaInfo>> sinfo = ::rs::models::survivalFormula::survInfoOf(js::cast<js::Value>(fit));  // survreg.ts:1797
+    auto __d110 = options;  // survreg.ts:1863
+    js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> newdata = js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::deref(__d110, "newdata")->newdata);
+    js::Obj<::rs::_anon::survregPredict_rest> rest = js::rest_of<js::Obj<::rs::_anon::survregPredict_rest>>(__d110, {"newdata"});
+    js::Opt<js::Obj<::rs::models::formulaPredict::FormulaModelInfo>> info = ::rs::models::formulaPredict::formulaInfoOf(js::cast<js::Value>(fit));  // survreg.ts:1864
+    js::Opt<js::Obj<::rs::models::survivalFormula::SurvFormulaInfo>> sinfo = ::rs::models::survivalFormula::survInfoOf(js::cast<js::Value>(fit));  // survreg.ts:1865
     if ((js::is_undefined(info) || js::is_undefined(sinfo))) {
-      throw js::TypeError(js::String("newdata needs a fit from survreg with a formula"));  // survreg.ts:1799
-    }  // survreg.ts:1798
-    js::Obj<::rs::_anon::predictionMatrix_Result> pm = ::rs::models::formulaPredict::predictionMatrix(js::cast<js::Obj<::rs::models::formulaPredict::FormulaModelInfo>>(info), newdata);  // survreg.ts:1800
-    js::Obj<::rs::models::survreg::SurvregPredictOptions> o = [&]() { auto __o109 = js::make<::rs::models::survreg::SurvregPredictOptions>(); js::spread_fields(__o109, rest); __o109->newX = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(js::deref(pm, "x")->x.map([&](js::Array<double> r) -> js::Array<double> { return ((js::deref(js::opt_ref(info), "intercept")->intercept ? r.slice(1.0) : r)); }))); return __o109; }();  // survreg.ts:1801
-    js::Opt<js::Array<js::Opt<js::String>>> st = ::rs::models::survivalFormula::strataNamesOf(js::cast<js::Obj<::rs::models::survivalFormula::SurvFormulaInfo>>(sinfo), newdata);  // survreg.ts:1802
+      throw js::TypeError(js::String("newdata needs a fit from survreg with a formula"));  // survreg.ts:1867
+    }  // survreg.ts:1866
+    js::Obj<::rs::_anon::predictionMatrix_Result> pm = ::rs::models::formulaPredict::predictionMatrix(js::cast<js::Obj<::rs::models::formulaPredict::FormulaModelInfo>>(info), newdata);  // survreg.ts:1868
+    js::Obj<::rs::models::survreg::SurvregPredictOptions> o = [&]() { auto __o111 = js::make<::rs::models::survreg::SurvregPredictOptions>(); js::spread_fields(__o111, rest); __o111->newX = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(js::deref(pm, "x")->x.map([&](js::Array<double> r) -> js::Array<double> { return ((js::deref(js::opt_ref(info), "intercept")->intercept ? r.slice(1.0) : r)); }))); return __o111; }();  // survreg.ts:1869
+    js::Opt<js::Array<js::Opt<js::String>>> st = ::rs::models::survivalFormula::strataNamesOf(js::cast<js::Obj<::rs::models::survivalFormula::SurvFormulaInfo>>(sinfo), newdata);  // survreg.ts:1870
     if (!js::is_undefined(st)) {
       if (js::cast<js::Array<js::Opt<js::String>>>(st).some([&](js::Opt<js::String> v) -> bool { return js::is_null(v); })) {
-        throw js::RangeError(js::String("newdata has missing strata"));  // survreg.ts:1804
-      }  // survreg.ts:1804
-      (js::deref(o, "newStrata")->newStrata = js::cast<js::Opt<js::Array<std::variant<bool, double, js::String>>>>(js::cast<js::Array<js::String>>(st)));  // survreg.ts:1805
-    }  // survreg.ts:1803
+        throw js::RangeError(js::String("newdata has missing strata"));  // survreg.ts:1872
+      }  // survreg.ts:1872
+      (js::deref(o, "newStrata")->newStrata = js::cast<js::Opt<js::Array<std::variant<bool, double, js::String>>>>(js::cast<js::Array<js::String>>(st)));  // survreg.ts:1873
+    }  // survreg.ts:1871
     if (js::deref(fit, "hasOffset")->hasOffset) {
-      (js::deref(o, "newOffset")->newOffset = js::cast<js::Opt<js::Array<double>>>(js::deref(pm, "offset")->offset));  // survreg.ts:1807
-    }  // survreg.ts:1807
-    return ::rs::models::survreg::survregPredict(fit, js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregPredictOptions>>>(o));  // survreg.ts:1808
-  }  // survreg.ts:1793
-  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("lp"); });  // survreg.ts:1810
-  js::Array<js::Array<double>> X = (js::is_undefined(js::deref(options, "newX")->newX) ? js::deref(fit, "x")->x : js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(js::deref(options, "newX")->newX).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(((js::deref(fit, "intercept")->intercept ? js::array_lit<double>{1.0, js::spread(r)}.a : js::Array_from<double>(r))).map([&](double v) -> double { return js::nullish<double>(v, [&]() { return js::NaN; }); })); })));  // survreg.ts:1812
-  js::Array<js::Value> off = (js::deref(fit, "hasOffset")->hasOffset ? (js::nullish<js::Array<js::Value>>([&]() -> js::Opt<js::Array<double>> { auto __o110 = js::deref(options, "newOffset")->newOffset; if (js::is_nullish(__o110)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(__o110).map([&](double v) -> double { return js::nullish<double>(v, [&]() { return js::NaN; }); })); }(), [&]() { return ((js::is_undefined(js::deref(options, "newX")->newX) ? js::cast<js::Array<js::Value>>(js::deref(fit, "offset")->offset) : js::Array<js::Value>::of_length(js::length(X)).fill(js::cast<js::Value>(0.0)))); })) : js::Array<js::Value>::of_length(js::length(X)).fill(js::cast<js::Value>(0.0)));  // survreg.ts:1813
+      (js::deref(o, "newOffset")->newOffset = js::cast<js::Opt<js::Array<double>>>(js::deref(pm, "offset")->offset));  // survreg.ts:1875
+    }  // survreg.ts:1875
+    return ::rs::models::survreg::survregPredict(fit, js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregPredictOptions>>>(o));  // survreg.ts:1876
+  }  // survreg.ts:1861
+  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("lp"); });  // survreg.ts:1878
+  js::Array<js::Array<double>> X = (js::is_undefined(js::deref(options, "newX")->newX) ? js::deref(fit, "x")->x : js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(js::deref(options, "newX")->newX).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(((js::deref(fit, "intercept")->intercept ? js::array_lit<double>{1.0, js::spread(r)}.a : js::Array_from<double>(r))).map([&](double v) -> double { return js::nullish<double>(v, [&]() { return js::NaN; }); })); })));  // survreg.ts:1880
+  js::Array<js::Value> off = (js::deref(fit, "hasOffset")->hasOffset ? (js::nullish<js::Array<js::Value>>([&]() -> js::Opt<js::Array<double>> { auto __o112 = js::deref(options, "newOffset")->newOffset; if (js::is_nullish(__o112)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(__o112).map([&](double v) -> double { return js::nullish<double>(v, [&]() { return js::NaN; }); })); }(), [&]() { return ((js::is_undefined(js::deref(options, "newX")->newX) ? js::cast<js::Array<js::Value>>(js::deref(fit, "offset")->offset) : js::Array<js::Value>::of_length(js::length(X)).fill(js::cast<js::Value>(0.0)))); })) : js::Array<js::Value>::of_length(js::length(X)).fill(js::cast<js::Value>(0.0)));  // survreg.ts:1881
   if ((js::length(off) != js::length(X))) {
-    throw js::RangeError(js::String("variable lengths differ (found for 'newOffset')"));  // survreg.ts:1816
-  }  // survreg.ts:1816
-  js::Array<js::String> lev = js::cast<js::Array<js::String>>(js::deref(fit, "strataLevels")->strataLevels.map([](const auto& __v) { return js::to_string(__v); }));  // survreg.ts:1817
-  js::Array<double> ss = js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o111 = js::deref(options, "newStrata")->newStrata; if (js::is_nullish(__o111)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<std::variant<bool, double, js::String>>>(__o111).map([&](std::variant<bool, double, js::String> v) -> double { return lev.indexOf(js::to_string(v)); })); }(), [&]() { return ((js::is_undefined(js::deref(options, "newX")->newX) ? js::deref(fit, "strata")->strata.slice() : js::cast<js::Array<double>>(X.map([&]() -> double { return 0.0; })))); });  // survreg.ts:1818
+    throw js::RangeError(js::String("variable lengths differ (found for 'newOffset')"));  // survreg.ts:1884
+  }  // survreg.ts:1884
+  js::Array<js::String> lev = js::cast<js::Array<js::String>>(js::deref(fit, "strataLevels")->strataLevels.map([](const auto& __v) { return js::to_string(__v); }));  // survreg.ts:1885
+  js::Array<double> ss = js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o113 = js::deref(options, "newStrata")->newStrata; if (js::is_nullish(__o113)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<std::variant<bool, double, js::String>>>(__o113).map([&](std::variant<bool, double, js::String> v) -> double { return lev.indexOf(js::to_string(v)); })); }(), [&]() { return ((js::is_undefined(js::deref(options, "newX")->newX) ? js::deref(fit, "strata")->strata.slice() : js::cast<js::Array<double>>(X.map([&]() -> double { return 0.0; })))); });  // survreg.ts:1886
   if ((((js::length(js::deref(fit, "strataLevels")->strataLevels) > 1.0) && js::is_undefined(js::deref(options, "newStrata")->newStrata)) && !js::is_undefined(js::deref(options, "newX")->newX))) {
-    throw js::Error(js::String("object 's' not found"));  // survreg.ts:1822
-  }  // survreg.ts:1821
+    throw js::Error(js::String("object 's' not found"));  // survreg.ts:1890
+  }  // survreg.ts:1889
   if ((!js::is_undefined(js::deref(options, "newStrata")->newStrata) && (js::length(js::cast<js::Array<std::variant<bool, double, js::String>>>(js::deref(options, "newStrata")->newStrata)) != js::length(X)))) {
-    throw js::RangeError(js::String("variable lengths differ (found for 'newStrata')"));  // survreg.ts:1824
-  }  // survreg.ts:1823
+    throw js::RangeError(js::String("variable lengths differ (found for 'newStrata')"));  // survreg.ts:1892
+  }  // survreg.ts:1891
   if ((!js::is_undefined(js::deref(options, "newX")->newX) && X.some([&](js::Array<double> r) -> bool { return (js::length(r) != js::length(js::deref(fit, "coefficients")->coefficients)); }))) {
-    throw js::RangeError(js::String("newX has the wrong number of columns"));  // survreg.ts:1826
-  }  // survreg.ts:1825
+    throw js::RangeError(js::String("newX has the wrong number of columns"));  // survreg.ts:1894
+  }  // survreg.ts:1893
   if (ss.some([&](double s) -> bool { return (s < 0.0); })) {
-    throw js::Error(js::String("unknown stratum in newStrata"));  // survreg.ts:1827
-  }  // survreg.ts:1827
+    throw js::Error(js::String("unknown stratum in newStrata"));  // survreg.ts:1895
+  }  // survreg.ts:1895
   if (!js::Array<js::String>{js::String("lp"), js::String("linear"), js::String("link"), js::String("response"), js::String("quantile"), js::String("uquantile")}.includes(type)) {
-    throw js::RangeError(js::String("invalid prediction type"));  // survreg.ts:1829
-  }  // survreg.ts:1828
-  js::Array<double> ps = (js::is_undefined(js::deref(options, "p")->p) ? js::Array<double>{0.1, 0.9} : (js::is_number(js::deref(options, "p")->p) ? js::Array<double>{js::cast<double>(js::deref(options, "p")->p)} : js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "p")->p))));  // survreg.ts:1830
-  bool logTime = js::Array<js::String>{js::String("weibull"), js::String("exponential"), js::String("rayleigh"), js::String("loggaussian"), js::String("lognormal"), js::String("loglogistic")}.includes(js::deref(fit, "dist")->dist);  // survreg.ts:1831
+    throw js::RangeError(js::String("invalid prediction type"));  // survreg.ts:1897
+  }  // survreg.ts:1896
+  js::Array<double> ps = (js::is_undefined(js::deref(options, "p")->p) ? js::Array<double>{0.1, 0.9} : (js::is_number(js::deref(options, "p")->p) ? js::Array<double>{js::cast<double>(js::deref(options, "p")->p)} : js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "p")->p))));  // survreg.ts:1898
+  bool logTime = js::Array<js::String>{js::String("weibull"), js::String("exponential"), js::String("rayleigh"), js::String("loggaussian"), js::String("lognormal"), js::String("loglogistic")}.includes(js::deref(fit, "dist")->dist);  // survreg.ts:1899
   js::Array<js::Value> pred = js::cast<js::Array<js::Value>>(X.map([&](js::Array<double> r, double i) -> js::Value {
   if (r.some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); }))) {
-    return js::cast<js::Value>((((type == std::string_view("quantile", 8)) || (type == std::string_view("uquantile", 9))) ? js::cast<std::variant<double, js::Array<double>>>(js::cast<js::Array<double>>(ps.map([&]() -> double { return js::NaN; }))) : js::cast<std::variant<double, js::Array<double>>>(js::NaN)));  // survreg.ts:1833
-  }  // survreg.ts:1833
-  js::Value eta = js::cast<js::Value>(((js::is_undefined(js::deref(options, "newX")->newX) && js::is_undefined(js::deref(options, "newOffset")->newOffset)) ? js::get(js::deref(fit, "linearPredictors")->linearPredictors, js::ii(i)) : (::rs::models::survreg::dot(r, js::arg_copy(js::deref(fit, "coefficients")->coefficients)) + js::cast<double>(js::get(off, js::ii(i))))));  // survreg.ts:1834
-  double sig = ((js::length(js::deref(fit, "scale")->scale) == 1.0) ? js::get(js::deref(fit, "scale")->scale, js::ii(0.0)) : js::get(js::deref(fit, "scale")->scale, js::get(ss, js::ii(i))));  // survreg.ts:1838
+    return js::cast<js::Value>((((type == std::string_view("quantile", 8)) || (type == std::string_view("uquantile", 9))) ? js::cast<std::variant<double, js::Array<double>>>(js::cast<js::Array<double>>(ps.map([&]() -> double { return js::NaN; }))) : js::cast<std::variant<double, js::Array<double>>>(js::NaN)));  // survreg.ts:1901
+  }  // survreg.ts:1901
+  js::Value eta = js::cast<js::Value>(((js::is_undefined(js::deref(options, "newX")->newX) && js::is_undefined(js::deref(options, "newOffset")->newOffset)) ? js::get(js::deref(fit, "linearPredictors")->linearPredictors, js::ii(i)) : (::rs::models::survreg::dot(r, js::arg_copy(js::deref(fit, "coefficients")->coefficients)) + js::cast<double>(js::get(off, js::ii(i))))));  // survreg.ts:1902
+  double sig = ((js::length(js::deref(fit, "scale")->scale) == 1.0) ? js::get(js::deref(fit, "scale")->scale, js::ii(0.0)) : js::get(js::deref(fit, "scale")->scale, js::get(ss, js::ii(i))));  // survreg.ts:1906
   if ((((type == std::string_view("lp", 2)) || (type == std::string_view("linear", 6))) || (type == std::string_view("link", 4)))) {
-    return eta;  // survreg.ts:1839
-  }  // survreg.ts:1839
+    return eta;  // survreg.ts:1907
+  }  // survreg.ts:1907
   if ((type == std::string_view("response", 8))) {
-    return (logTime ? js::cast<js::Value>(js::Math::exp(js::cast<double>(eta))) : eta);  // survreg.ts:1840
-  }  // survreg.ts:1840
+    return (logTime ? js::cast<js::Value>(js::Math::exp(js::cast<double>(eta))) : eta);  // survreg.ts:1908
+  }  // survreg.ts:1908
   return js::cast<js::Value>(js::cast<js::Array<js::Value>>(ps.map([&](double p) -> js::Value {
-  js::Value q = js::cast<js::Value>((js::cast<double>(eta) + (sig * ::rs::models::survreg::quantile(p, js::arg_copy(js::deref(fit, "dist")->dist), js::deref(fit, "distributionDf")->distributionDf))));  // survreg.ts:1842
-  return ((type == std::string_view("uquantile", 9)) ? q : (logTime ? js::cast<js::Value>(js::Math::exp(js::cast<double>(q))) : q));  // survreg.ts:1843
-})));  // survreg.ts:1841
-}));  // survreg.ts:1832
-  std::variant<js::Array<double>, js::Array<js::Array<double>>> fitValue = (((type == std::string_view("quantile", 8)) || (type == std::string_view("uquantile", 9))) ? ((js::length(ps) == 1.0) ? js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Array<double>>(pred.map([&](js::Value v) -> double { return js::get((js::cast<js::Array<double>>(v)), js::ii(0.0)); }))) : js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>((js::cast<js::Array<js::Array<double>>>(pred)))) : js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>((js::cast<js::Array<double>>(pred))));  // survreg.ts:1846
+  js::Value q = js::cast<js::Value>((js::cast<double>(eta) + (sig * ::rs::models::survreg::quantile(p, js::arg_copy(js::deref(fit, "dist")->dist), js::deref(fit, "distributionDf")->distributionDf))));  // survreg.ts:1910
+  return ((type == std::string_view("uquantile", 9)) ? q : (logTime ? js::cast<js::Value>(js::Math::exp(js::cast<double>(q))) : q));  // survreg.ts:1911
+})));  // survreg.ts:1909
+}));  // survreg.ts:1900
+  std::variant<js::Array<double>, js::Array<js::Array<double>>> fitValue = (((type == std::string_view("quantile", 8)) || (type == std::string_view("uquantile", 9))) ? ((js::length(ps) == 1.0) ? js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Array<double>>(pred.map([&](js::Value v) -> double { return js::get((js::cast<js::Array<double>>(v)), js::ii(0.0)); }))) : js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>((js::cast<js::Array<js::Array<double>>>(pred)))) : js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>((js::cast<js::Array<double>>(pred))));  // survreg.ts:1914
   if (!js::truthy(js::deref(options, "seFit")->seFit)) {
-    return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Obj<::rs::models::survreg::SurvregPredictionResult>>>(::rs::models::naAction::padPrediction<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Value>(fit), js::arg_copy(js::cast<js::Value>(js::deref(options, "newX")->newX)), fitValue));  // survreg.ts:1853
-  }  // survreg.ts:1853
+    return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Obj<::rs::models::survreg::SurvregPredictionResult>>>(::rs::models::naAction::padPrediction<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Value>(fit), js::arg_copy(js::cast<js::Value>(js::deref(options, "newX")->newX)), fitValue));  // survreg.ts:1921
+  }  // survreg.ts:1921
   js::Array<std::variant<double, js::Array<double>>> se = js::cast<js::Array<std::variant<double, js::Array<double>>>>(X.map([&](js::Array<double> r, double i) -> std::variant<double, js::Array<double>> {
   if (r.some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); }))) {
-    return (((type == std::string_view("quantile", 8)) || (type == std::string_view("uquantile", 9))) ? js::cast<std::variant<double, js::Array<double>>>(js::cast<js::Array<double>>(ps.map([&]() -> double { return js::NaN; }))) : js::cast<std::variant<double, js::Array<double>>>(js::NaN));  // survreg.ts:1855
-  }  // survreg.ts:1855
-  js::Value eta = js::cast<js::Value>(((js::is_undefined(js::deref(options, "newX")->newX) && js::is_undefined(js::deref(options, "newOffset")->newOffset)) ? js::get(js::deref(fit, "linearPredictors")->linearPredictors, js::ii(i)) : (::rs::models::survreg::dot(r, js::arg_copy(js::deref(fit, "coefficients")->coefficients)) + js::cast<double>(js::get(off, js::ii(i))))));  // survreg.ts:1856
-  double sig = ((js::length(js::deref(fit, "scale")->scale) == 1.0) ? js::get(js::deref(fit, "scale")->scale, js::ii(0.0)) : js::get(js::deref(fit, "scale")->scale, js::get(ss, js::ii(i))));  // survreg.ts:1860
-  js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>> numeric = ::rs::models::survreg::survregScaledState(js::arg_copy(fit));  // survreg.ts:1861
-  js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> basis = [&]() -> js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> { auto __o112 = numeric; if (js::is_nullish(__o112)) return js::cast<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o112), "basis")->basis; }();  // survreg.ts:1863
-  js::Array<js::Array<double>> covariance = js::nullish<js::Array<js::Array<double>>>(((js::truthy(js::deref(fit, "usedRobust")->usedRobust) ? [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o113 = (js::nullish<js::Opt<std::variant<js::Obj<::rs::_anon::SurvregNumericState_basis>, js::Obj<::rs::models::survreg::SurvregNumericState>>>>(basis, [&]() { return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::SurvregNumericState_basis>, js::Obj<::rs::models::survreg::SurvregNumericState>>>>(numeric); })); if (js::is_nullish(__o113)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::visit_as<js::Opt<js::Array<js::Array<double>>>>(js::cast<std::variant<js::Obj<::rs::_anon::SurvregNumericState_basis>, js::Obj<::rs::models::survreg::SurvregNumericState>>>(__o113), [&](const auto& __v114) { return __v114->robustV; }); }() : [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o115 = (js::nullish<js::Opt<std::variant<js::Obj<::rs::_anon::SurvregNumericState_basis>, js::Obj<::rs::models::survreg::SurvregNumericState>>>>(basis, [&]() { return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::SurvregNumericState_basis>, js::Obj<::rs::models::survreg::SurvregNumericState>>>>(numeric); })); if (js::is_nullish(__o115)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::visit_as<js::Opt<js::Array<js::Array<double>>>>(js::cast<std::variant<js::Obj<::rs::_anon::SurvregNumericState_basis>, js::Obj<::rs::models::survreg::SurvregNumericState>>>(__o115), [&](const auto& __v116) { return __v116->V; }); }())), [&]() { return js::deref(fit, "var")->var; });  // survreg.ts:1864
-  double yE = js::nullish<double>([&]() -> js::Opt<double> { auto __o117 = numeric; if (js::is_nullish(__o117)) return js::cast<js::Opt<double>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o117), "yExponent")->yExponent; }(), [&]() { return 0.0; });  // survreg.ts:1865
-  js::Array<double> inUnits = (js::truthy(numeric) ? js::cast<js::Array<double>>(r.map([&](double x, double j) -> double { return ::rs::internal::summary::ldexpWide(x, (-js::get(js::deref(js::opt_ref(numeric), "xExponent")->xExponent, js::ii(j)))); })) : r);  // survreg.ts:1866
-  js::Array<double> row = (js::truthy(basis) ? ::rs::models::designBasis::rowOnBasis(js::arg_copy(js::deref(js::opt_ref(basis), "r")->r), inUnits) : inUnits);  // survreg.ts:1867
+    return (((type == std::string_view("quantile", 8)) || (type == std::string_view("uquantile", 9))) ? js::cast<std::variant<double, js::Array<double>>>(js::cast<js::Array<double>>(ps.map([&]() -> double { return js::NaN; }))) : js::cast<std::variant<double, js::Array<double>>>(js::NaN));  // survreg.ts:1923
+  }  // survreg.ts:1923
+  js::Value eta = js::cast<js::Value>(((js::is_undefined(js::deref(options, "newX")->newX) && js::is_undefined(js::deref(options, "newOffset")->newOffset)) ? js::get(js::deref(fit, "linearPredictors")->linearPredictors, js::ii(i)) : (::rs::models::survreg::dot(r, js::arg_copy(js::deref(fit, "coefficients")->coefficients)) + js::cast<double>(js::get(off, js::ii(i))))));  // survreg.ts:1924
+  double sig = ((js::length(js::deref(fit, "scale")->scale) == 1.0) ? js::get(js::deref(fit, "scale")->scale, js::ii(0.0)) : js::get(js::deref(fit, "scale")->scale, js::get(ss, js::ii(i))));  // survreg.ts:1928
+  js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>> numeric = ::rs::models::survreg::survregScaledState(js::arg_copy(fit));  // survreg.ts:1929
+  js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> basis = [&]() -> js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> { auto __o114 = numeric; if (js::is_nullish(__o114)) return js::cast<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o114), "basis")->basis; }();  // survreg.ts:1931
+  js::Array<js::Array<double>> covariance = js::nullish<js::Array<js::Array<double>>>(((js::truthy(js::deref(fit, "usedRobust")->usedRobust) ? [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o115 = (js::nullish<js::Opt<std::variant<js::Obj<::rs::_anon::SurvregNumericState_basis>, js::Obj<::rs::models::survreg::SurvregNumericState>>>>(basis, [&]() { return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::SurvregNumericState_basis>, js::Obj<::rs::models::survreg::SurvregNumericState>>>>(numeric); })); if (js::is_nullish(__o115)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::visit_as<js::Opt<js::Array<js::Array<double>>>>(js::cast<std::variant<js::Obj<::rs::_anon::SurvregNumericState_basis>, js::Obj<::rs::models::survreg::SurvregNumericState>>>(__o115), [&](const auto& __v116) { return __v116->robustV; }); }() : [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o117 = (js::nullish<js::Opt<std::variant<js::Obj<::rs::_anon::SurvregNumericState_basis>, js::Obj<::rs::models::survreg::SurvregNumericState>>>>(basis, [&]() { return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::SurvregNumericState_basis>, js::Obj<::rs::models::survreg::SurvregNumericState>>>>(numeric); })); if (js::is_nullish(__o117)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::visit_as<js::Opt<js::Array<js::Array<double>>>>(js::cast<std::variant<js::Obj<::rs::_anon::SurvregNumericState_basis>, js::Obj<::rs::models::survreg::SurvregNumericState>>>(__o117), [&](const auto& __v118) { return __v118->V; }); }())), [&]() { return js::deref(fit, "var")->var; });  // survreg.ts:1932
+  double yE = js::nullish<double>([&]() -> js::Opt<double> { auto __o119 = numeric; if (js::is_nullish(__o119)) return js::cast<js::Opt<double>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o119), "yExponent")->yExponent; }(), [&]() { return 0.0; });  // survreg.ts:1933
+  js::Array<double> inUnits = (js::truthy(numeric) ? js::cast<js::Array<double>>(r.map([&](double x, double j) -> double { return ::rs::internal::summary::ldexpWide(x, (-js::get(js::deref(js::opt_ref(numeric), "xExponent")->xExponent, js::ii(j)))); })) : r);  // survreg.ts:1934
+  js::Array<double> row = (js::truthy(basis) ? ::rs::models::designBasis::rowOnBasis(js::arg_copy(js::deref(js::opt_ref(basis), "r")->r), inUnits) : inUnits);  // survreg.ts:1935
   auto one = [&](double z) -> double {
-  js::Array<js::Value> v = js::Array<js::Value>::of_length(js::length(covariance)).fill(js::cast<js::Value>(0.0));  // survreg.ts:1869
+  js::Array<js::Value> v = js::Array<js::Value>::of_length(js::length(covariance)).fill(js::cast<js::Value>(0.0));  // survreg.ts:1937
   for (double j = 0.0; (j < js::length(r)); j++) {
-    (js::ref(v, js::ii(j)) = js::cast<js::Value>(js::get(row, js::ii(j))));  // survreg.ts:1870
-  }  // survreg.ts:1870
+    (js::ref(v, js::ii(j)) = js::cast<js::Value>(js::get(row, js::ii(j))));  // survreg.ts:1938
+  }  // survreg.ts:1938
   if ((js::length(covariance) > js::length(r))) {
-    (js::ref(v, (js::length(r) + js::get(ss, js::ii(i)))) = js::cast<js::Value>(::rs::internal::summary::ldexpWide((z * sig), (-yE))));  // survreg.ts:1871
-  }  // survreg.ts:1871
-  return ::rs::internal::summary::ldexpWide(js::Math::sqrt(js::Math::max(0.0, ::rs::models::survreg::dot(js::cast<js::Array<double>>(v), js::arg_copy(::rs::models::survreg::matVec(covariance, js::cast<js::Array<double>>(v)))))), yE);  // survreg.ts:1872
-};  // survreg.ts:1868
+    (js::ref(v, (js::length(r) + js::get(ss, js::ii(i)))) = js::cast<js::Value>(::rs::internal::summary::ldexpWide((z * sig), (-yE))));  // survreg.ts:1939
+  }  // survreg.ts:1939
+  return ::rs::internal::summary::ldexpWide(js::Math::sqrt(js::Math::max(0.0, ::rs::models::survreg::dot(js::cast<js::Array<double>>(v), js::arg_copy(::rs::models::survreg::matVec(covariance, js::cast<js::Array<double>>(v)))))), yE);  // survreg.ts:1940
+};  // survreg.ts:1936
   if ((((type == std::string_view("lp", 2)) || (type == std::string_view("linear", 6))) || (type == std::string_view("link", 4)))) {
-    return js::cast<std::variant<double, js::Array<double>>>(js::fn_of(one, "one")(0.0));  // survreg.ts:1874
-  }  // survreg.ts:1874
+    return js::cast<std::variant<double, js::Array<double>>>(js::fn_of(one, "one")(0.0));  // survreg.ts:1942
+  }  // survreg.ts:1942
   if ((type == std::string_view("response", 8))) {
-    return js::cast<std::variant<double, js::Array<double>>>((logTime ? ::rs::models::survreg::expProduct(js::cast<double>(eta), js::fn_of(one, "one")(0.0)) : js::fn_of(one, "one")(0.0)));  // survreg.ts:1875
-  }  // survreg.ts:1875
+    return js::cast<std::variant<double, js::Array<double>>>((logTime ? ::rs::models::survreg::expProduct(js::cast<double>(eta), js::fn_of(one, "one")(0.0)) : js::fn_of(one, "one")(0.0)));  // survreg.ts:1943
+  }  // survreg.ts:1943
   return js::cast<std::variant<double, js::Array<double>>>(js::cast<js::Array<double>>(ps.map([&](double p) -> double {
-  double z = ::rs::models::survreg::quantile(p, js::arg_copy(js::deref(fit, "dist")->dist), js::deref(fit, "parms")->parms);  // survreg.ts:1877
-  double s = js::fn_of(one, "one")(z);  // survreg.ts:1878
-  js::Value q = js::cast<js::Value>((js::cast<double>(eta) + (sig * z)));  // survreg.ts:1879
-  return ((type == std::string_view("uquantile", 9)) ? s : (logTime ? ::rs::models::survreg::expProduct(js::cast<double>(q), s) : s));  // survreg.ts:1880
-})));  // survreg.ts:1876
-}));  // survreg.ts:1854
-  std::variant<js::Array<double>, js::Array<js::Array<double>>> seFit = (((type == std::string_view("quantile", 8)) || (type == std::string_view("uquantile", 9))) ? ((js::length(ps) == 1.0) ? js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Array<double>>(se.map([&](std::variant<double, js::Array<double>> v) -> double { return js::get((js::cast<js::Array<double>>(v)), js::ii(0.0)); }))) : js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>((js::cast<js::Array<js::Array<double>>>(se)))) : js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>((js::cast<js::Array<double>>(se))));  // survreg.ts:1883
-  return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Obj<::rs::models::survreg::SurvregPredictionResult>>>(::rs::models::naAction::padPrediction<js::Obj<::rs::_anon::survregPredict_Anon>>(js::cast<js::Value>(fit), js::arg_copy(js::cast<js::Value>(js::deref(options, "newX")->newX)), [&]() { auto __o118 = js::make<::rs::_anon::survregPredict_Anon>(); __o118->fit = fitValue; __o118->seFit = seFit; __o118->warnings = js::Array<js::Undefined>{}; return __o118; }()));  // survreg.ts:1889
+  double z = ::rs::models::survreg::quantile(p, js::arg_copy(js::deref(fit, "dist")->dist), js::deref(fit, "parms")->parms);  // survreg.ts:1945
+  double s = js::fn_of(one, "one")(z);  // survreg.ts:1946
+  js::Value q = js::cast<js::Value>((js::cast<double>(eta) + (sig * z)));  // survreg.ts:1947
+  return ((type == std::string_view("uquantile", 9)) ? s : (logTime ? ::rs::models::survreg::expProduct(js::cast<double>(q), s) : s));  // survreg.ts:1948
+})));  // survreg.ts:1944
+}));  // survreg.ts:1922
+  std::variant<js::Array<double>, js::Array<js::Array<double>>> seFit = (((type == std::string_view("quantile", 8)) || (type == std::string_view("uquantile", 9))) ? ((js::length(ps) == 1.0) ? js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Array<double>>(se.map([&](std::variant<double, js::Array<double>> v) -> double { return js::get((js::cast<js::Array<double>>(v)), js::ii(0.0)); }))) : js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>((js::cast<js::Array<js::Array<double>>>(se)))) : js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>((js::cast<js::Array<double>>(se))));  // survreg.ts:1951
+  return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Obj<::rs::models::survreg::SurvregPredictionResult>>>(::rs::models::naAction::padPrediction<js::Obj<::rs::_anon::survregPredict_Anon>>(js::cast<js::Value>(fit), js::arg_copy(js::cast<js::Value>(js::deref(options, "newX")->newX)), [&]() { auto __o120 = js::make<::rs::_anon::survregPredict_Anon>(); __o120->fit = fitValue; __o120->seFit = seFit; __o120->warnings = js::Array<js::Undefined>{}; return __o120; }()));  // survreg.ts:1957
 }
 
-// survreg.ts:1904
+// survreg.ts:1972
 std::variant<js::Array<double>, js::Array<js::Array<double>>> survregResiduals(const js::Obj<::rs::models::survreg::SurvregResult>& fit, const js::Opt<js::Obj<::rs::models::survreg::SurvregResidualsOptions>>& options__arg) {
-  js::Obj<::rs::models::survreg::SurvregResidualsOptions> options = js::defaulted<js::Obj<::rs::models::survreg::SurvregResidualsOptions>>(options__arg, [&]() { return [&]() { auto __o120 = js::make<::rs::models::survreg::SurvregResidualsOptions>();  return __o120; }(); });
-  if (!js::options_known(options, ::rs::models::survreg::SURVREG_RESIDUALS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::survreg::SURVREG_RESIDUALS_KEYS), js::arg_copy(js::String("survregResiduals"))); }  // survreg.ts:1906
-  return ::rs::models::naAction::padOut<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Value>(fit), ::rs::models::survreg::survregResidualsRows(fit, js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregResidualsOptions>>>(options)));  // survreg.ts:1907
+  js::Obj<::rs::models::survreg::SurvregResidualsOptions> options = js::defaulted<js::Obj<::rs::models::survreg::SurvregResidualsOptions>>(options__arg, [&]() { return [&]() { auto __o122 = js::make<::rs::models::survreg::SurvregResidualsOptions>();  return __o122; }(); });
+  if (!js::options_known(options, ::rs::models::survreg::SURVREG_RESIDUALS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::survreg::SURVREG_RESIDUALS_KEYS), js::arg_copy(js::String("survregResiduals"))); }  // survreg.ts:1974
+  return ::rs::models::naAction::padOut<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Value>(fit), ::rs::models::survreg::survregResidualsRows(fit, js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregResidualsOptions>>>(options)));  // survreg.ts:1975
 }
 
-// survreg.ts:1914
+// survreg.ts:1982
 std::variant<js::Array<double>, js::Array<js::Array<double>>> survregResidualsRows(const js::Obj<::rs::models::survreg::SurvregResult>& fit, const js::Opt<js::Obj<::rs::models::survreg::SurvregResidualsOptions>>& options__arg, js::Opt<bool> inBasis__arg) {
-  js::Obj<::rs::models::survreg::SurvregResidualsOptions> options = js::defaulted<js::Obj<::rs::models::survreg::SurvregResidualsOptions>>(options__arg, [&]() { return [&]() { auto __o122 = js::make<::rs::models::survreg::SurvregResidualsOptions>();  return __o122; }(); });
+  js::Obj<::rs::models::survreg::SurvregResidualsOptions> options = js::defaulted<js::Obj<::rs::models::survreg::SurvregResidualsOptions>>(options__arg, [&]() { return [&]() { auto __o124 = js::make<::rs::models::survreg::SurvregResidualsOptions>();  return __o124; }(); });
   bool inBasis = js::defaulted<bool>(inBasis__arg, [&]() { return false; });
-  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("response"); });  // survreg.ts:1915
-  double nu = js::deref(fit, "distributionDf")->distributionDf;  // survreg.ts:1916
-  double p = js::length(js::deref(fit, "coefficients")->coefficients);  // survreg.ts:1917
-  double q = js::length(js::deref(fit, "var")->var);  // survreg.ts:1918
-  bool weighted = js::nullish<bool>(js::deref(options, "weighted")->weighted, [&]() { return false; });  // survreg.ts:1919
+  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("response"); });  // survreg.ts:1983
+  double nu = js::deref(fit, "distributionDf")->distributionDf;  // survreg.ts:1984
+  double p = js::length(js::deref(fit, "coefficients")->coefficients);  // survreg.ts:1985
+  double q = js::length(js::deref(fit, "var")->var);  // survreg.ts:1986
+  bool weighted = js::nullish<bool>(js::deref(options, "weighted")->weighted, [&]() { return false; });  // survreg.ts:1987
   if (!js::Array<js::String>{js::String("response"), js::String("deviance"), js::String("working"), js::String("dfbeta"), js::String("dfbetas"), js::String("ldcase"), js::String("ldresp"), js::String("ldshape"), js::String("matrix")}.includes(type)) {
-    throw js::RangeError(js::String("invalid residual type"));  // survreg.ts:1921
-  }  // survreg.ts:1920
-  js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>> numeric = ::rs::models::survreg::survregScaledState(fit);  // survreg.ts:1922
-  js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> basis = [&]() -> js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> { auto __o123 = numeric; if (js::is_nullish(__o123)) return js::cast<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o123), "basis")->basis; }();  // survreg.ts:1923
-  js::Array<js::Array<double>> V = js::nullish<js::Array<js::Array<double>>>(js::nullish<js::Opt<js::Array<js::Array<double>>>>([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o124 = basis; if (js::is_nullish(__o124)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::_anon::SurvregNumericState_basis>>(__o124), "V")->V); }(), [&]() { return [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o125 = numeric; if (js::is_nullish(__o125)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o125), "V")->V); }(); }), [&]() { return js::deref(fit, "var")->var; });  // survreg.ts:1924
-  double yE = js::nullish<double>([&]() -> js::Opt<double> { auto __o126 = numeric; if (js::is_nullish(__o126)) return js::cast<js::Opt<double>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o126), "yExponent")->yExponent; }(), [&]() { return 0.0; });  // survreg.ts:1925
+    throw js::RangeError(js::String("invalid residual type"));  // survreg.ts:1989
+  }  // survreg.ts:1988
+  js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>> numeric = ::rs::models::survreg::survregScaledState(fit);  // survreg.ts:1990
+  js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> basis = [&]() -> js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>> { auto __o125 = numeric; if (js::is_nullish(__o125)) return js::cast<js::Opt<js::Obj<::rs::_anon::SurvregNumericState_basis>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o125), "basis")->basis; }();  // survreg.ts:1991
+  js::Array<js::Array<double>> V = js::nullish<js::Array<js::Array<double>>>(js::nullish<js::Opt<js::Array<js::Array<double>>>>([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o126 = basis; if (js::is_nullish(__o126)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::_anon::SurvregNumericState_basis>>(__o126), "V")->V); }(), [&]() { return [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o127 = numeric; if (js::is_nullish(__o127)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o127), "V")->V); }(); }), [&]() { return js::deref(fit, "var")->var; });  // survreg.ts:1992
+  double yE = js::nullish<double>([&]() -> js::Opt<double> { auto __o128 = numeric; if (js::is_nullish(__o128)) return js::cast<js::Opt<double>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o128), "yExponent")->yExponent; }(), [&]() { return 0.0; });  // survreg.ts:1993
   if (((yE != 0.0) && (type != std::string_view("matrix", 6)))) {
-    auto down = [&](double a) -> double { return ::rs::internal::summary::ldexpWide(a, (-yE)); };  // survreg.ts:1929
-    js::Obj<::rs::models::survreg::SurvregResult> scaled = [&]() { auto __o127 = js::make<::rs::models::survreg::SurvregResult>(); js::spread_fields(__o127, fit); __o127->linearPredictors = js::cast<js::Array<double>>(js::deref(fit, "linearPredictors")->linearPredictors.map(down)); __o127->scale = js::cast<js::Array<double>>(js::deref(fit, "scale")->scale.map(down)); __o127->lower = js::cast<js::Array<double>>(js::deref(fit, "lower")->lower.map(down)); __o127->upper = js::cast<js::Array<double>>(js::deref(fit, "upper")->upper.map(down)); __o127->y = js::cast<js::Array<double>>(js::deref(fit, "y")->y.map(down)); __o127->numericState = js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>>>([&]() { auto __o128 = js::make<::rs::models::survreg::SurvregNumericState>(); js::spread_fields(__o128, js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(numeric)); __o128->yExponent = js::cast<js::Opt<double>>(0.0); return __o128; }()); return __o127; }();  // survreg.ts:1930
-    std::variant<js::Array<double>, js::Array<js::Array<double>>> res = ::rs::models::survreg::survregResidualsRows(scaled, js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregResidualsOptions>>>(options), js::cast<js::Opt<bool>>(inBasis));  // survreg.ts:1934
+    auto down = [&](double a) -> double { return ::rs::internal::summary::ldexpWide(a, (-yE)); };  // survreg.ts:1997
+    js::Obj<::rs::models::survreg::SurvregResult> scaled = [&]() { auto __o129 = js::make<::rs::models::survreg::SurvregResult>(); js::spread_fields(__o129, fit); __o129->linearPredictors = js::cast<js::Array<double>>(js::deref(fit, "linearPredictors")->linearPredictors.map(down)); __o129->scale = js::cast<js::Array<double>>(js::deref(fit, "scale")->scale.map(down)); __o129->lower = js::cast<js::Array<double>>(js::deref(fit, "lower")->lower.map(down)); __o129->upper = js::cast<js::Array<double>>(js::deref(fit, "upper")->upper.map(down)); __o129->y = js::cast<js::Array<double>>(js::deref(fit, "y")->y.map(down)); __o129->numericState = js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregNumericState>>>([&]() { auto __o130 = js::make<::rs::models::survreg::SurvregNumericState>(); js::spread_fields(__o130, js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(numeric)); __o130->yExponent = js::cast<js::Opt<double>>(0.0); return __o130; }()); return __o129; }();  // survreg.ts:1998
+    std::variant<js::Array<double>, js::Array<js::Array<double>>> res = ::rs::models::survreg::survregResidualsRows(scaled, js::cast<js::Opt<js::Obj<::rs::models::survreg::SurvregResidualsOptions>>>(options), js::cast<js::Opt<bool>>(inBasis));  // survreg.ts:2002
     if ((type == std::string_view("dfbeta", 6))) {
-      return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>((js::cast<js::Array<js::Array<double>>>(res)).map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double a, double j) -> double { return (((j < p) ? ::rs::internal::summary::ldexpWide(a, yE) : a)); })); })));  // survreg.ts:1935
-    }  // survreg.ts:1935
+      return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>((js::cast<js::Array<js::Array<double>>>(res)).map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double a, double j) -> double { return (((j < p) ? ::rs::internal::summary::ldexpWide(a, yE) : a)); })); })));  // survreg.ts:2003
+    }  // survreg.ts:2003
     if (((type == std::string_view("working", 7)) || (type == std::string_view("response", 8)))) {
-      return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Array<double>>((js::cast<js::Array<double>>(res)).map([&](double a) -> double { return ::rs::internal::summary::ldexpWide(a, yE); })));  // survreg.ts:1936
-    }  // survreg.ts:1936
-    return res;  // survreg.ts:1937
-  }  // survreg.ts:1926
+      return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Array<double>>((js::cast<js::Array<double>>(res)).map([&](double a) -> double { return ::rs::internal::summary::ldexpWide(a, yE); })));  // survreg.ts:2004
+    }  // survreg.ts:2004
+    return res;  // survreg.ts:2005
+  }  // survreg.ts:1994
   js::Array<std::variant<double, js::Array<double>>> rows = js::cast<js::Array<std::variant<double, js::Array<double>>>>(js::deref(fit, "x")->x.map([&](js::Array<double> x, double i) -> std::variant<double, js::Array<double>> {
-  double eta = js::get(js::deref(fit, "linearPredictors")->linearPredictors, js::ii(i));  // survreg.ts:1940
-  double sig = ((js::length(js::deref(fit, "scale")->scale) == 1.0) ? js::get(js::deref(fit, "scale")->scale, js::ii(0.0)) : js::get(js::deref(fit, "scale")->scale, js::get(js::deref(fit, "strata")->strata, js::ii(i))));  // survreg.ts:1941
-  js::Obj<::rs::models::survreg::Deriv> g = ::rs::models::survreg::deriv(js::get(js::deref(fit, "lower")->lower, js::ii(i)), js::get(js::deref(fit, "upper")->upper, js::ii(i)), js::get(js::deref(fit, "status")->status, js::ii(i)), eta, sig, js::arg_copy(js::deref(fit, "dist")->dist), nu);  // survreg.ts:1942
-  double v = (weighted ? js::get(js::deref(fit, "weights")->weights, js::ii(i)) : 1.0);  // survreg.ts:1943
-  js::Array<double> scaledX = js::cast<js::Array<double>>(x.map([&](double value, double j) -> double { return ((js::truthy(numeric) ? ::rs::internal::summary::ldexpWide(value, (-js::get(js::deref(js::opt_ref(numeric), "xExponent")->xExponent, js::ii(j)))) : value)); }));  // survreg.ts:1944
-  js::Array<double> sx = (js::truthy(basis) ? ::rs::models::designBasis::rowOnBasis(js::arg_copy(js::deref(js::opt_ref(basis), "r")->r), scaledX) : scaledX);  // survreg.ts:1945
-  js::Array<js::Value> s = js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0));  // survreg.ts:1946
+  double eta = js::get(js::deref(fit, "linearPredictors")->linearPredictors, js::ii(i));  // survreg.ts:2008
+  double sig = ((js::length(js::deref(fit, "scale")->scale) == 1.0) ? js::get(js::deref(fit, "scale")->scale, js::ii(0.0)) : js::get(js::deref(fit, "scale")->scale, js::get(js::deref(fit, "strata")->strata, js::ii(i))));  // survreg.ts:2009
+  js::Obj<::rs::models::survreg::Deriv> g = ::rs::models::survreg::deriv(js::get(js::deref(fit, "lower")->lower, js::ii(i)), js::get(js::deref(fit, "upper")->upper, js::ii(i)), js::get(js::deref(fit, "status")->status, js::ii(i)), eta, sig, js::arg_copy(js::deref(fit, "dist")->dist), nu);  // survreg.ts:2010
+  double v = (weighted ? js::get(js::deref(fit, "weights")->weights, js::ii(i)) : 1.0);  // survreg.ts:2011
+  js::Array<double> scaledX = js::cast<js::Array<double>>(x.map([&](double value, double j) -> double { return ((js::truthy(numeric) ? ::rs::internal::summary::ldexpWide(value, (-js::get(js::deref(js::opt_ref(numeric), "xExponent")->xExponent, js::ii(j)))) : value)); }));  // survreg.ts:2012
+  js::Array<double> sx = (js::truthy(basis) ? ::rs::models::designBasis::rowOnBasis(js::arg_copy(js::deref(js::opt_ref(basis), "r")->r), scaledX) : scaledX);  // survreg.ts:2013
+  js::Array<js::Value> s = js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0));  // survreg.ts:2014
   for (double j = 0.0; (j < p); j++) {
-    (js::ref(s, js::ii(j)) = js::cast<js::Value>((js::get(sx, js::ii(j)) * js::deref(g, "e")->e)));  // survreg.ts:1947
-  }  // survreg.ts:1947
+    (js::ref(s, js::ii(j)) = js::cast<js::Value>((js::get(sx, js::ii(j)) * js::deref(g, "e")->e)));  // survreg.ts:2015
+  }  // survreg.ts:2015
   if ((q > p)) {
-    (js::ref(s, (p + js::get(js::deref(fit, "strata")->strata, js::ii(i)))) = js::cast<js::Value>(js::deref(g, "t")->t));  // survreg.ts:1948
-  }  // survreg.ts:1948
-  js::Array<double> dfbFit = ::rs::models::survreg::matVec(V, js::cast<js::Array<double>>(s));  // survreg.ts:1949
-  js::Array<double> dfbScaled = (js::truthy(js::logical_and<js::Opt<bool>>(basis, [&]() { return js::cast<js::Opt<bool>>(!inBasis); })) ? js::array_lit<double>{js::spread(::rs::models::mixedBasis::solveUpper(js::arg_copy(js::deref(js::opt_ref(basis), "r")->r), js::arg_copy(dfbFit.slice(0.0, js::cast<js::Opt<double>>(p))))), js::spread(dfbFit.slice(p))}.a : dfbFit);  // survreg.ts:1951
-  js::Array<double> dfb = js::cast<js::Array<double>>(dfbScaled.map([&](double value, double j) -> double { return ((js::truthy(js::logical_and<js::Opt<bool>>(js::logical_and<js::Opt<bool>>(numeric, [&]() { return js::cast<js::Opt<bool>>((j < p)); }), [&]() { return js::cast<js::Opt<bool>>(!inBasis); })) ? ::rs::internal::summary::ldexpWide(value, (-js::get(js::deref(js::opt_ref(numeric), "xExponent")->xExponent, js::ii(j)))) : value)); }));  // survreg.ts:1952
-  double quad = ::rs::models::survreg::dot(js::cast<js::Array<double>>(s), dfbFit);  // survreg.ts:1953
+    (js::ref(s, (p + js::get(js::deref(fit, "strata")->strata, js::ii(i)))) = js::cast<js::Value>(js::deref(g, "t")->t));  // survreg.ts:2016
+  }  // survreg.ts:2016
+  js::Array<double> dfbFit = ::rs::models::survreg::matVec(V, js::cast<js::Array<double>>(s));  // survreg.ts:2017
+  js::Array<double> dfbScaled = (js::truthy(js::logical_and<js::Opt<bool>>(basis, [&]() { return js::cast<js::Opt<bool>>(!inBasis); })) ? js::array_lit<double>{js::spread(::rs::models::mixedBasis::solveUpper(js::arg_copy(js::deref(js::opt_ref(basis), "r")->r), js::arg_copy(dfbFit.slice(0.0, js::cast<js::Opt<double>>(p))))), js::spread(dfbFit.slice(p))}.a : dfbFit);  // survreg.ts:2019
+  js::Array<double> dfb = js::cast<js::Array<double>>(dfbScaled.map([&](double value, double j) -> double { return ((js::truthy(js::logical_and<js::Opt<bool>>(js::logical_and<js::Opt<bool>>(numeric, [&]() { return js::cast<js::Opt<bool>>((j < p)); }), [&]() { return js::cast<js::Opt<bool>>(!inBasis); })) ? ::rs::internal::summary::ldexpWide(value, (-js::get(js::deref(js::opt_ref(numeric), "xExponent")->xExponent, js::ii(j)))) : value)); }));  // survreg.ts:2020
+  double quad = ::rs::models::survreg::dot(js::cast<js::Array<double>>(s), dfbFit);  // survreg.ts:2021
   if ((type == std::string_view("matrix", 6))) {
-    return js::cast<std::variant<double, js::Array<double>>>(js::cast<js::Array<double>>(js::Array<double>{js::deref(g, "g")->g, js::deref(g, "e")->e, js::deref(g, "ee")->ee, js::deref(g, "t")->t, js::deref(g, "tt")->tt, js::deref(g, "et")->et}.map([&](double a) -> double { return (a * v); })));  // survreg.ts:1954
-  }  // survreg.ts:1954
+    return js::cast<std::variant<double, js::Array<double>>>(js::cast<js::Array<double>>(js::Array<double>{js::deref(g, "g")->g, js::deref(g, "e")->e, js::deref(g, "ee")->ee, js::deref(g, "t")->t, js::deref(g, "tt")->tt, js::deref(g, "et")->et}.map([&](double a) -> double { return (a * v); })));  // survreg.ts:2022
+  }  // survreg.ts:2022
   if ((type == std::string_view("working", 7))) {
-    return js::cast<std::variant<double, js::Array<double>>>(((((-js::deref(g, "e")->e) / js::deref(g, "ee")->ee)) * v));  // survreg.ts:1955
-  }  // survreg.ts:1955
+    return js::cast<std::variant<double, js::Array<double>>>(((((-js::deref(g, "e")->e) / js::deref(g, "ee")->ee)) * v));  // survreg.ts:2023
+  }  // survreg.ts:2023
   if ((type == std::string_view("dfbeta", 6))) {
-    return js::cast<std::variant<double, js::Array<double>>>(js::cast<js::Array<double>>(dfb.map([&](double a) -> double { return (a * v); })));  // survreg.ts:1956
-  }  // survreg.ts:1956
+    return js::cast<std::variant<double, js::Array<double>>>(js::cast<js::Array<double>>(dfb.map([&](double a) -> double { return (a * v); })));  // survreg.ts:2024
+  }  // survreg.ts:2024
   if ((type == std::string_view("dfbetas", 7))) {
-    return js::cast<std::variant<double, js::Array<double>>>(js::cast<js::Array<double>>(dfbScaled.map([&](double a, double j) -> double { return (((a / js::Math::sqrt(js::nullish<double>([&]() -> js::Opt<double> { auto __o130 = js::get_opt((js::nullish<js::Array<js::Array<double>>>([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o129 = numeric; if (js::is_nullish(__o129)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o129), "V")->V); }(), [&]() { return V; })), js::ii(j)); if (js::is_nullish(__o130)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o130), js::ii(j)); }(), [&]() { return js::NaN; })))) * v); })));  // survreg.ts:1957
-  }  // survreg.ts:1957
+    return js::cast<std::variant<double, js::Array<double>>>(js::cast<js::Array<double>>(dfbScaled.map([&](double a, double j) -> double { return (((a / js::Math::sqrt(js::nullish<double>([&]() -> js::Opt<double> { auto __o132 = js::get_opt((js::nullish<js::Array<js::Array<double>>>([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o131 = numeric; if (js::is_nullish(__o131)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::survreg::SurvregNumericState>>(__o131), "V")->V); }(), [&]() { return V; })), js::ii(j)); if (js::is_nullish(__o132)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o132), js::ii(j)); }(), [&]() { return js::NaN; })))) * v); })));  // survreg.ts:2025
+  }  // survreg.ts:2025
   if ((type == std::string_view("ldcase", 6))) {
-    return js::cast<std::variant<double, js::Array<double>>>((quad * v));  // survreg.ts:1958
-  }  // survreg.ts:1958
+    return js::cast<std::variant<double, js::Array<double>>>((quad * v));  // survreg.ts:2026
+  }  // survreg.ts:2026
   if (((type == std::string_view("ldresp", 6)) || (type == std::string_view("ldshape", 7)))) {
-    js::Array<js::Value> d = js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0));  // survreg.ts:1960
+    js::Array<js::Value> d = js::Array<js::Value>::of_length(q).fill(js::cast<js::Value>(0.0));  // survreg.ts:2028
     for (double j = 0.0; (j < p); j++) {
-      (js::ref(d, js::ii(j)) = js::cast<js::Value>(((type == std::string_view("ldresp", 6)) ? (sig * (((-js::get(sx, js::ii(j))) * js::deref(g, "ee")->ee))) : (js::get(sx, js::ii(j)) * js::deref(g, "et")->et))));  // survreg.ts:1961
-    }  // survreg.ts:1961
+      (js::ref(d, js::ii(j)) = js::cast<js::Value>(((type == std::string_view("ldresp", 6)) ? (sig * (((-js::get(sx, js::ii(j))) * js::deref(g, "ee")->ee))) : (js::get(sx, js::ii(j)) * js::deref(g, "et")->et))));  // survreg.ts:2029
+    }  // survreg.ts:2029
     if ((q > p)) {
-      (js::ref(d, (p + js::get(js::deref(fit, "strata")->strata, js::ii(i)))) = js::cast<js::Value>(((type == std::string_view("ldresp", 6)) ? ((-sig) * js::deref(g, "et")->et) : js::deref(g, "tt")->tt)));  // survreg.ts:1962
-    }  // survreg.ts:1962
-    return js::cast<std::variant<double, js::Array<double>>>((::rs::models::survreg::dot(js::cast<js::Array<double>>(d), js::arg_copy(::rs::models::survreg::matVec(V, js::cast<js::Array<double>>(d)))) * v));  // survreg.ts:1963
-  }  // survreg.ts:1959
-  double logD = (::rs::models::survreg::logDensity(0.0, js::arg_copy(js::deref(fit, "dist")->dist), nu) - js::Math::log(sig));  // survreg.ts:1965
-  double center = (js::seq(js::get_opt(js::deref(fit, "status")->status, js::ii(i)), 3.0) ? ::rs::internal::extremes::midpoint(js::get(js::deref(fit, "lower")->lower, js::ii(i)), js::get(js::deref(fit, "upper")->upper, js::ii(i))) : js::get(js::deref(fit, "y")->y, js::ii(i)));  // survreg.ts:1966
+      (js::ref(d, (p + js::get(js::deref(fit, "strata")->strata, js::ii(i)))) = js::cast<js::Value>(((type == std::string_view("ldresp", 6)) ? ((-sig) * js::deref(g, "et")->et) : js::deref(g, "tt")->tt)));  // survreg.ts:2030
+    }  // survreg.ts:2030
+    return js::cast<std::variant<double, js::Array<double>>>((::rs::models::survreg::dot(js::cast<js::Array<double>>(d), js::arg_copy(::rs::models::survreg::matVec(V, js::cast<js::Array<double>>(d)))) * v));  // survreg.ts:2031
+  }  // survreg.ts:2027
+  double logD = (::rs::models::survreg::logDensity(0.0, js::arg_copy(js::deref(fit, "dist")->dist), nu) - js::Math::log(sig));  // survreg.ts:2033
+  double center = (js::seq(js::get_opt(js::deref(fit, "status")->status, js::ii(i)), 3.0) ? ::rs::internal::extremes::midpoint(js::get(js::deref(fit, "lower")->lower, js::ii(i)), js::get(js::deref(fit, "upper")->upper, js::ii(i))) : js::get(js::deref(fit, "y")->y, js::ii(i)));  // survreg.ts:2034
   if ((js::seq(js::get_opt(js::deref(fit, "status")->status, js::ii(i)), 3.0) && (((((js::deref(fit, "dist")->dist == std::string_view("extreme", 7)) || (js::deref(fit, "dist")->dist == std::string_view("weibull", 7))) || (js::deref(fit, "dist")->dist == std::string_view("exponential", 11))) || (js::deref(fit, "dist")->dist == std::string_view("rayleigh", 8)))))) {
-    (center = ::rs::models::survreg::extremeIntervalCenter(js::get(js::deref(fit, "lower")->lower, js::ii(i)), js::get(js::deref(fit, "upper")->upper, js::ii(i)), sig));  // survreg.ts:1971
-  }  // survreg.ts:1967
-  double dev = (js::seq(js::get_opt(js::deref(fit, "status")->status, js::ii(i)), 0.0) ? 1.0 : (js::seq(js::get_opt(js::deref(fit, "status")->status, js::ii(i)), 2.0) ? (-1.0) : js::Math::sign((center - eta))));  // survreg.ts:1972
+    (center = ::rs::models::survreg::extremeIntervalCenter(js::get(js::deref(fit, "lower")->lower, js::ii(i)), js::get(js::deref(fit, "upper")->upper, js::ii(i)), sig));  // survreg.ts:2039
+  }  // survreg.ts:2035
+  double dev = (js::seq(js::get_opt(js::deref(fit, "status")->status, js::ii(i)), 0.0) ? 1.0 : (js::seq(js::get_opt(js::deref(fit, "status")->status, js::ii(i)), 2.0) ? (-1.0) : js::Math::sign((center - eta))));  // survreg.ts:2040
   if ((type == std::string_view("deviance", 8))) {
-    double gmax = (js::seq(js::get_opt(js::deref(fit, "status")->status, js::ii(i)), 1.0) ? logD : 0.0);  // survreg.ts:1974
+    double gmax = (js::seq(js::get_opt(js::deref(fit, "status")->status, js::ii(i)), 1.0) ? logD : 0.0);  // survreg.ts:2042
     if (js::seq(js::get_opt(js::deref(fit, "status")->status, js::ii(i)), 3.0)) {
-      double b = ::rs::models::survreg::intervalWidthOverScale(js::get(js::deref(fit, "lower")->lower, js::ii(i)), js::get(js::deref(fit, "upper")->upper, js::ii(i)), sig);  // survreg.ts:1976
+      double b = ::rs::models::survreg::intervalWidthOverScale(js::get(js::deref(fit, "lower")->lower, js::ii(i)), js::get(js::deref(fit, "upper")->upper, js::ii(i)), sig);  // survreg.ts:2044
       if (((((js::deref(fit, "dist")->dist == std::string_view("extreme", 7)) || (js::deref(fit, "dist")->dist == std::string_view("weibull", 7))) || (js::deref(fit, "dist")->dist == std::string_view("exponential", 11))) || (js::deref(fit, "dist")->dist == std::string_view("rayleigh", 8)))) {
-        (gmax = ::rs::models::survreg::extremeIntervalMaxLogProbability(js::get(js::deref(fit, "lower")->lower, js::ii(i)), js::get(js::deref(fit, "upper")->upper, js::ii(i)), sig));  // survreg.ts:1978
-      }  // survreg.ts:1977
+        (gmax = ::rs::models::survreg::extremeIntervalMaxLogProbability(js::get(js::deref(fit, "lower")->lower, js::ii(i)), js::get(js::deref(fit, "upper")->upper, js::ii(i)), sig));  // survreg.ts:2046
+      }  // survreg.ts:2045
       else {
         if (((js::deref(fit, "dist")->dist == std::string_view("logistic", 8)) || (js::deref(fit, "dist")->dist == std::string_view("loglogistic", 11)))) {
-          (gmax = js::Math::log(js::Math::tanh((b / 4.0))));  // survreg.ts:1980
-        }  // survreg.ts:1979
+          (gmax = js::Math::log(js::Math::tanh((b / 4.0))));  // survreg.ts:2048
+        }  // survreg.ts:2047
         else {
           if ((((js::deref(fit, "dist")->dist == std::string_view("gaussian", 8)) || (js::deref(fit, "dist")->dist == std::string_view("loggaussian", 11))) || (js::deref(fit, "dist")->dist == std::string_view("lognormal", 9)))) {
-            (gmax = js::Math::log(((2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((b / 2.0)))))) - 1.0)));  // survreg.ts:1982
-          }  // survreg.ts:1981
+            (gmax = js::Math::log(((2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((b / 2.0)))))) - 1.0)));  // survreg.ts:2050
+          }  // survreg.ts:2049
           else {
             if ((js::deref(fit, "dist")->dist == std::string_view("t", 1))) {
-              (gmax = js::Math::log(((2.0 * js::cast<double>(::rs::distributions::t::pt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((b / 2.0))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::deref(fit, "distributionDf")->distributionDf))))) - 1.0)));  // survreg.ts:1984
-            }  // survreg.ts:1983
+              (gmax = js::Math::log(((2.0 * js::cast<double>(::rs::distributions::t::pt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((b / 2.0))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::deref(fit, "distributionDf")->distributionDf))))) - 1.0)));  // survreg.ts:2052
+            }  // survreg.ts:2051
           }
         }
       }
-    }  // survreg.ts:1975
-    return js::cast<std::variant<double, js::Array<double>>>(((dev * js::Math::sqrt(js::Math::max(0.0, (2.0 * ((gmax - js::deref(g, "g")->g)))))) * v));  // survreg.ts:1987
-  }  // survreg.ts:1973
-  double response = (center - eta);  // survreg.ts:1989
-  return js::cast<std::variant<double, js::Array<double>>>(((((js::Array<js::String>{js::String("weibull"), js::String("exponential"), js::String("rayleigh"), js::String("loggaussian"), js::String("lognormal"), js::String("loglogistic")}.includes(js::deref(fit, "dist")->dist) ? ::rs::models::survreg::expDifference(center, eta) : response)) * v)));  // survreg.ts:1990
-}));  // survreg.ts:1939
+    }  // survreg.ts:2043
+    return js::cast<std::variant<double, js::Array<double>>>(((dev * js::Math::sqrt(js::Math::max(0.0, (2.0 * ((gmax - js::deref(g, "g")->g)))))) * v));  // survreg.ts:2055
+  }  // survreg.ts:2041
+  double response = (center - eta);  // survreg.ts:2057
+  return js::cast<std::variant<double, js::Array<double>>>(((((js::Array<js::String>{js::String("weibull"), js::String("exponential"), js::String("rayleigh"), js::String("loggaussian"), js::String("lognormal"), js::String("loglogistic")}.includes(js::deref(fit, "dist")->dist) ? ::rs::models::survreg::expDifference(center, eta) : response)) * v)));  // survreg.ts:2058
+}));  // survreg.ts:2007
   if (((type == std::string_view("dfbeta", 6)) || (type == std::string_view("dfbetas", 7)))) {
-    return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(rows);  // survreg.ts:1996
-  }  // survreg.ts:1996
-  return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(rows);  // survreg.ts:1997
+    return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(rows);  // survreg.ts:2064
+  }  // survreg.ts:2064
+  return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(rows);  // survreg.ts:2065
 }
 
 }  // namespace rs::models::survreg

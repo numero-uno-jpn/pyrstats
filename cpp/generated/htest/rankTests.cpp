@@ -190,256 +190,259 @@ js::Obj<::rs::htest::types::HTest> pageTest(std::variant<js::Array<double>, js::
     else {
       (matrix = js::cast<js::Array<js::Array<double>>>((js::cast<js::Array<js::Array<double>>>(y)).map([&](js::Array<double> row) -> js::Array<double> { return js::Array_from<double>(row); })));  // rankTests.ts:322
       (options = js::alt_or_null<js::Obj<::rs::htest::rankTests::PageTestOptions>>(groupsOrOptions));  // rankTests.ts:323
+      if ((js::Array_isArray(options) || js::is_typed_array(options))) {
+        if (!js::options_known(options, ::rs::htest::rankTests::PAGE_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::PAGE_TEST_KEYS), js::arg_copy(js::String("pageTest"))); }  // rankTests.ts:325
+      }  // rankTests.ts:325
     }
   }
   if (((!js::is_undefined([&]() -> js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> { auto __o22 = options; if (js::is_nullish(__o22)) return js::cast<js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::htest::rankTests::PageTestOptions>>(__o22), "levels")->levels; }()) && !js::Array_isArray(blocks)) && !js::is_typed_array(blocks))) {
-    throw js::RangeError(js::String("pageTest: levels apply to the form (x, groups, blocks)"));  // rankTests.ts:325
-  }  // rankTests.ts:325
-  double n = js::length(matrix);  // rankTests.ts:326
-  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o23 = js::get_opt(matrix, js::ii(0.0)); if (js::is_nullish(__o23)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o23))); }(), [&]() { return 0.0; });  // rankTests.ts:327
+    throw js::RangeError(js::String("pageTest: levels apply to the form (x, groups, blocks)"));  // rankTests.ts:327
+  }  // rankTests.ts:327
+  double n = js::length(matrix);  // rankTests.ts:328
+  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o23 = js::get_opt(matrix, js::ii(0.0)); if (js::is_nullish(__o23)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o23))); }(), [&]() { return 0.0; });  // rankTests.ts:329
   if ((((n < 1.0) || (k < 2.0)) || matrix.some([&](js::Array<double> row) -> bool { return (js::length(row) != k); }))) {
-    throw js::RangeError(js::String("'y' must be a non-empty matrix with at least two columns"));  // rankTests.ts:329
-  }  // rankTests.ts:328
+    throw js::RangeError(js::String("'y' must be a non-empty matrix with at least two columns"));  // rankTests.ts:331
+  }  // rankTests.ts:330
   if (matrix.some([&](js::Array<double> row) -> bool { return row.some([&](double v) -> bool { return ((v == js::Infinity) || (v == (-js::Infinity))); }); })) {
-    throw js::RangeError(js::String("missing or non-finite values are not allowed in a block"));  // rankTests.ts:335
-  }  // rankTests.ts:334
-  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // rankTests.ts:337
-  js::Array<double> sums = js::Array<double>::of_length(k).fill(0.0);  // rankTests.ts:338
+    throw js::RangeError(js::String("missing or non-finite values are not allowed in a block"));  // rankTests.ts:337
+  }  // rankTests.ts:336
+  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // rankTests.ts:339
+  js::Array<double> sums = js::Array<double>::of_length(k).fill(0.0);  // rankTests.ts:340
   for (js::Array<double> row : js::arg_copy(matrix)) {
-    js::Array<double> observed = row.filter([&](double v) -> bool { return !js::Number::isNaN(v); });  // rankTests.ts:340
-    js::Array<double> r0 = ::rs::internal::summary::rank(observed);  // rankTests.ts:341
-    double o = 0.0;  // rankTests.ts:342
-    double m = js::length(observed);  // rankTests.ts:342
-    js::Array<double> ranks = js::cast<js::Array<double>>(row.map([&](double v) -> double { return ((js::Number::isNaN(v) ? ++m : js::get(r0, js::ii(o++)))); }));  // rankTests.ts:343
+    js::Array<double> observed = row.filter([&](double v) -> bool { return !js::Number::isNaN(v); });  // rankTests.ts:342
+    js::Array<double> r0 = ::rs::internal::summary::rank(observed);  // rankTests.ts:343
+    double o = 0.0;  // rankTests.ts:344
+    double m = js::length(observed);  // rankTests.ts:344
+    js::Array<double> ranks = js::cast<js::Array<double>>(row.map([&](double v) -> double { return ((js::Number::isNaN(v) ? ++m : js::get(r0, js::ii(o++)))); }));  // rankTests.ts:345
     for (double j = 0.0; (j < k); j++) {
-      (js::ref(sums, js::ii(j)) += js::get(ranks, js::ii(j)));  // rankTests.ts:344
-    }  // rankTests.ts:344
-  }  // rankTests.ts:339
-  double estimate = 0.0;  // rankTests.ts:346
+      (js::ref(sums, js::ii(j)) += js::get(ranks, js::ii(j)));  // rankTests.ts:346
+    }  // rankTests.ts:346
+  }  // rankTests.ts:341
+  double estimate = 0.0;  // rankTests.ts:348
   for (double j = 0.0; (j < k); j++) {
-    (estimate += (((j + 1.0)) * js::get(sums, js::ii(j))));  // rankTests.ts:347
-  }  // rankTests.ts:347
-  double expected = (((n * k) * js::pow(((k + 1.0)), 2.0)) / 4.0);  // rankTests.ts:348
-  double v = ((((n * js::pow(k, 2.0)) * ((k - 1.0))) * js::pow(((k + 1.0)), 2.0)) / 144.0);  // rankTests.ts:349
-  double diff = (estimate - expected);  // rankTests.ts:352
-  double corrected = ((alternative == std::string_view("greater", 7)) ? (diff - 0.5) : ((alternative == std::string_view("less", 4)) ? (diff + 0.5) : (js::Math::sign(diff) * js::Math::max(0.0, (js::Math::abs(diff) - 0.5)))));  // rankTests.ts:353
-  double statistic = (corrected / js::Math::sqrt(v));  // rankTests.ts:355
-  double pValue = ((alternative == std::string_view("less", 4)) ? js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(statistic))) : ((alternative == std::string_view("greater", 7)) ? js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(statistic), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o24 = js::make<::rs::distributions::normal::NormalOptions>(); __o24->lowerTail = js::cast<js::Opt<bool>>(false); return __o24; }()))) : (2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(statistic)))))))));  // rankTests.ts:356
-  js::Obj<::rs::_anon::pageTest_counted> counted = ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::pageTest_counted>>([&]() { auto __o25 = js::make<::rs::_anon::pageTest_counted>(); __o25->method = js::String("Page's ordered aligned rank sum test"); __o25->alternative = alternative; __o25->statistic = statistic; __o25->statisticName = js::String("z"); __o25->pValue = pValue; __o25->estimate = estimate; __o25->warnings = js::Array<js::Undefined>{}; return __o25; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(n), js::cast<js::Opt<js::String>>(js::String("block")));  // rankTests.ts:361
-  return js::cast<js::Obj<::rs::htest::types::HTest>>((js::is_undefined(dataRows) ? counted : ::rs::internal::dataUsage::rowsWithInner<js::Obj<::rs::_anon::pageTest_counted>>(counted, js::cast<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(dataRows))));  // rankTests.ts:370
+    (estimate += (((j + 1.0)) * js::get(sums, js::ii(j))));  // rankTests.ts:349
+  }  // rankTests.ts:349
+  double expected = (((n * k) * js::pow(((k + 1.0)), 2.0)) / 4.0);  // rankTests.ts:350
+  double v = ((((n * js::pow(k, 2.0)) * ((k - 1.0))) * js::pow(((k + 1.0)), 2.0)) / 144.0);  // rankTests.ts:351
+  double diff = (estimate - expected);  // rankTests.ts:354
+  double corrected = ((alternative == std::string_view("greater", 7)) ? (diff - 0.5) : ((alternative == std::string_view("less", 4)) ? (diff + 0.5) : (js::Math::sign(diff) * js::Math::max(0.0, (js::Math::abs(diff) - 0.5)))));  // rankTests.ts:355
+  double statistic = (corrected / js::Math::sqrt(v));  // rankTests.ts:357
+  double pValue = ((alternative == std::string_view("less", 4)) ? js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(statistic))) : ((alternative == std::string_view("greater", 7)) ? js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(statistic), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o24 = js::make<::rs::distributions::normal::NormalOptions>(); __o24->lowerTail = js::cast<js::Opt<bool>>(false); return __o24; }()))) : (2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(statistic)))))))));  // rankTests.ts:358
+  js::Obj<::rs::_anon::pageTest_counted> counted = ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::pageTest_counted>>([&]() { auto __o25 = js::make<::rs::_anon::pageTest_counted>(); __o25->method = js::String("Page's ordered aligned rank sum test"); __o25->alternative = alternative; __o25->statistic = statistic; __o25->statisticName = js::String("z"); __o25->pValue = pValue; __o25->estimate = estimate; __o25->warnings = js::Array<js::Undefined>{}; return __o25; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(n), js::cast<js::Opt<js::String>>(js::String("block")));  // rankTests.ts:363
+  return js::cast<js::Obj<::rs::htest::types::HTest>>((js::is_undefined(dataRows) ? counted : ::rs::internal::dataUsage::rowsWithInner<js::Obj<::rs::_anon::pageTest_counted>>(counted, js::cast<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(dataRows))));  // rankTests.ts:372
 }
 
-// rankTests.ts:404
+// rankTests.ts:406
 js::Obj<::rs::htest::rankTests::ChisqStatTestResult> cochranQTest(js::Array<js::Array<js::Opt<std::variant<bool, double, js::String>>>> y, const js::Opt<js::Obj<::rs::htest::rankTests::CochranQTestOptions>>& options__arg) {
   js::Obj<::rs::htest::rankTests::CochranQTestOptions> options = js::defaulted<js::Obj<::rs::htest::rankTests::CochranQTestOptions>>(options__arg, [&]() { return [&]() { auto __o27 = js::make<::rs::htest::rankTests::CochranQTestOptions>();  return __o27; }(); });
-  if (!js::options_known(options, ::rs::htest::rankTests::COCHRAN_QTEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::COCHRAN_QTEST_KEYS), js::arg_copy(js::String("cochranQTest"))); }  // rankTests.ts:406
-  (y = ::rs::internal::missing::naNumbers<js::Array<js::Array<js::Opt<std::variant<bool, double, js::String>>>>>(y));  // rankTests.ts:407
-  (y = ::rs::internal::missing::naLabels<js::Array<js::Array<js::Opt<std::variant<bool, double, js::String>>>>>(y));  // rankTests.ts:408
-  ::rs::internal::levels::checkLevelsKeys(js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::Array<js::String>{js::String("y")}), js::arg_copy(js::String("cochranQTest")));  // rankTests.ts:410
+  if (!js::options_known(options, ::rs::htest::rankTests::COCHRAN_QTEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::COCHRAN_QTEST_KEYS), js::arg_copy(js::String("cochranQTest"))); }  // rankTests.ts:408
+  (y = ::rs::internal::missing::naNumbers<js::Array<js::Array<js::Opt<std::variant<bool, double, js::String>>>>>(y));  // rankTests.ts:409
+  (y = ::rs::internal::missing::naLabels<js::Array<js::Array<js::Opt<std::variant<bool, double, js::String>>>>>(y));  // rankTests.ts:410
+  ::rs::internal::levels::checkLevelsKeys(js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::Array<js::String>{js::String("y")}), js::arg_copy(js::String("cochranQTest")));  // rankTests.ts:412
   if (!js::is_undefined([&]() -> js::Opt<js::Array<std::variant<bool, double, js::String>>> { auto __o28 = js::deref(options, "levels")->levels; if (js::is_nullish(__o28)) return js::cast<js::Opt<js::Array<std::variant<bool, double, js::String>>>>(js::undefined); return js::get_opt(js::cast<js::Dict<js::Array<std::variant<bool, double, js::String>>>>(__o28), js::String("y")); }())) {
     if ((!js::Array_isArray(y) || js::cast<js::Array<js::Value>>(y).some([&](js::Value r) -> bool { return !js::Array_isArray(r); }))) {
-      throw js::TypeError(js::String("'y' must be an array of rows"));  // rankTests.ts:412
-    }  // rankTests.ts:412
-    js::Array<double> flat = js::cast<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __arg30 = js::arg_copy(js::cast<js::Array<js::Value>>(js::cast<js::Array<js::Value>>(y).flat())); auto __arg31 = js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)); auto __arg32 = js::arg_copy([&]() { auto __o29 = js::make<::rs::_anon::binaryLevels_call>(); __o29->fn = js::String("cochranQTest"); __o29->name = js::String("y"); return __o29; }()); return ::rs::internal::levels::binaryLevels(__arg30, __arg31, __arg32); }());  // rankTests.ts:413
-    double k = 0.0;  // rankTests.ts:414
-    (y = js::cast<js::Array<js::Array<js::Opt<std::variant<bool, double, js::String>>>>>(js::cast<js::Array<js::Value>>(js::cast<js::Array<js::Value>>(y).map([&](js::Value r) -> js::Value { return js::cast<js::Value>(js::cast<js::Array<js::Value>>(r).map([&]() -> double { return js::get(flat, js::ii(k++)); })); }))));  // rankTests.ts:415
-  }  // rankTests.ts:411
+      throw js::TypeError(js::String("'y' must be an array of rows"));  // rankTests.ts:414
+    }  // rankTests.ts:414
+    js::Array<double> flat = js::cast<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __arg30 = js::arg_copy(js::cast<js::Array<js::Value>>(js::cast<js::Array<js::Value>>(y).flat())); auto __arg31 = js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)); auto __arg32 = js::arg_copy([&]() { auto __o29 = js::make<::rs::_anon::binaryLevels_call>(); __o29->fn = js::String("cochranQTest"); __o29->name = js::String("y"); return __o29; }()); return ::rs::internal::levels::binaryLevels(__arg30, __arg31, __arg32); }());  // rankTests.ts:415
+    double k = 0.0;  // rankTests.ts:416
+    (y = js::cast<js::Array<js::Array<js::Opt<std::variant<bool, double, js::String>>>>>(js::cast<js::Array<js::Value>>(js::cast<js::Array<js::Value>>(y).map([&](js::Value r) -> js::Value { return js::cast<js::Value>(js::cast<js::Array<js::Value>>(r).map([&]() -> double { return js::get(flat, js::ii(k++)); })); }))));  // rankTests.ts:417
+  }  // rankTests.ts:413
   if (y.some([&](js::Array<js::Opt<std::variant<bool, double, js::String>>> r) -> bool { return r.some([&](js::Opt<std::variant<bool, double, js::String>> v) -> bool { return ((!js::Number_isNaN_value(v) && !js::seq(v, 0.0)) && !js::seq(v, 1.0)); }); })) {
-    throw js::RangeError(js::String("the responses must be 0 or 1 (or NaN)"));  // rankTests.ts:417
-  }  // rankTests.ts:417
-  return [&]() { auto __o33 = js::make<::rs::htest::rankTests::ChisqStatTestResult>(); js::spread_fields(__o33, ::rs::htest::rankTests::friedmanTest(js::cast<std::variant<js::Array<js::Array<double>>, js::String>>(y))); __o33->method = js::String("Cochran's Q test"); __o33->statisticName = js::String("Q"); return __o33; }();  // rankTests.ts:418
+    throw js::RangeError(js::String("the responses must be 0 or 1 (or NaN)"));  // rankTests.ts:419
+  }  // rankTests.ts:419
+  return [&]() { auto __o33 = js::make<::rs::htest::rankTests::ChisqStatTestResult>(); js::spread_fields(__o33, ::rs::htest::rankTests::friedmanTest(js::cast<std::variant<js::Array<js::Array<double>>, js::String>>(y))); __o33->method = js::String("Cochran's Q test"); __o33->statisticName = js::String("Q"); return __o33; }();  // rankTests.ts:420
 }
 
-// rankTests.ts:467
+// rankTests.ts:469
 js::Obj<::rs::htest::rankTests::QuadeTestResult> quadeTest(std::variant<js::Array<js::Array<double>>, js::String> y, const js::Opt<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>& data, const js::Opt<js::Obj<::rs::models::naAction::TestNaActionOptions>>& options__arg) {
   js::Obj<::rs::models::naAction::TestNaActionOptions> options = js::defaulted<js::Obj<::rs::models::naAction::TestNaActionOptions>>(options__arg, [&]() { return [&]() { auto __o35 = js::make<::rs::models::naAction::TestNaActionOptions>();  return __o35; }(); });
-  if (!js::options_known(options, ::rs::htest::rankTests::QUADE_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::QUADE_TEST_KEYS), js::arg_copy(js::String("quadeTest"))); }  // rankTests.ts:469
-  if (js::Value __c36 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c36)) { ::rs::internal::checkOptions::checkOptionChoice(__c36, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::QUADE_TEST_NA_ACTION_VALUES), js::arg_copy(js::String("quadeTest")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rankTests.ts:470
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::String>>(y));  // rankTests.ts:471
+  if (!js::options_known(options, ::rs::htest::rankTests::QUADE_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::QUADE_TEST_KEYS), js::arg_copy(js::String("quadeTest"))); }  // rankTests.ts:471
+  if (js::Value __c36 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c36)) { ::rs::internal::checkOptions::checkOptionChoice(__c36, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::QUADE_TEST_NA_ACTION_VALUES), js::arg_copy(js::String("quadeTest")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rankTests.ts:472
+  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::String>>(y));  // rankTests.ts:473
   if (js::is_string(y)) {
-    auto __d37 = js::cast<js::Obj<::rs::_anon::friedmanTest_Anon>>(::rs::models::naFail::testFormulaData<js::Array<js::Array<double>>>(js::cast<js::String>(y), js::cast<js::Value>(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(data)), js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("quadeTest")), [&]() -> js::Array<js::Array<double>> { return ::rs::htest::testFormula::blockData(js::arg_copy(js::cast<js::String>(y)), js::arg_copy(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(data))); }));  // rankTests.ts:473
+    auto __d37 = js::cast<js::Obj<::rs::_anon::friedmanTest_Anon>>(::rs::models::naFail::testFormulaData<js::Array<js::Array<double>>>(js::cast<js::String>(y), js::cast<js::Value>(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(data)), js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("quadeTest")), [&]() -> js::Array<js::Array<double>> { return ::rs::htest::testFormula::blockData(js::arg_copy(js::cast<js::String>(y)), js::arg_copy(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(data))); }));  // rankTests.ts:475
     js::Array<js::Array<double>> m = js::deref(__d37, "value")->value;
     js::Obj<::rs::internal::dataUsage::Usage> usage = js::deref(__d37, "usage")->usage;
-    return ::rs::internal::dataUsage::rowsWithInner<js::Obj<::rs::htest::rankTests::QuadeTestResult>>(::rs::htest::rankTests::quadeTest(js::cast<std::variant<js::Array<js::Array<double>>, js::String>>(m)), js::cast<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage));  // rankTests.ts:474
-  }  // rankTests.ts:472
-  ::rs::internal::sampleForm::checkBlocks(js::cast<js::Value>(y), js::arg_copy(js::String("quadeTest")));  // rankTests.ts:476
-  js::Obj<::rs::internal::dataUsage::Usage> blocks = js::make<::rs::internal::dataUsage::Usage>(js::String("block"), js::length(js::cast<js::Array<js::Array<double>>>(y)));  // rankTests.ts:477
-  js::Array<js::Array<double>> rows = ::rs::htest::groups::completeRows(js::cast<js::Array<js::Array<double>>>(y), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(blocks));  // rankTests.ts:478
-  double b = js::length(rows);  // rankTests.ts:483
-  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o38 = js::get_opt(js::cast<js::Array<js::Array<double>>>(y), js::ii(0.0)); if (js::is_nullish(__o38)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o38))); }(), [&]() { return 0.0; });  // rankTests.ts:484
+    return ::rs::internal::dataUsage::rowsWithInner<js::Obj<::rs::htest::rankTests::QuadeTestResult>>(::rs::htest::rankTests::quadeTest(js::cast<std::variant<js::Array<js::Array<double>>, js::String>>(m)), js::cast<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage));  // rankTests.ts:476
+  }  // rankTests.ts:474
+  ::rs::internal::sampleForm::checkBlocks(js::cast<js::Value>(y), js::arg_copy(js::String("quadeTest")));  // rankTests.ts:478
+  js::Obj<::rs::internal::dataUsage::Usage> blocks = js::make<::rs::internal::dataUsage::Usage>(js::String("block"), js::length(js::cast<js::Array<js::Array<double>>>(y)));  // rankTests.ts:479
+  js::Array<js::Array<double>> rows = ::rs::htest::groups::completeRows(js::cast<js::Array<js::Array<double>>>(y), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(blocks));  // rankTests.ts:480
+  double b = js::length(rows);  // rankTests.ts:485
+  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o38 = js::get_opt(js::cast<js::Array<js::Array<double>>>(y), js::ii(0.0)); if (js::is_nullish(__o38)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o38))); }(), [&]() { return 0.0; });  // rankTests.ts:486
   if (((js::length(rows) < 2.0) || (k < 2.0))) {
-    throw js::RangeError(js::String("'y' must have at least two complete rows and two columns"));  // rankTests.ts:485
-  }  // rankTests.ts:485
+    throw js::RangeError(js::String("'y' must have at least two complete rows and two columns"));  // rankTests.ts:487
+  }  // rankTests.ts:487
   auto rangesOf = [&](js::Array<js::Array<double>> rs_) -> js::Obj<::rs::internal::roundingTies::Rounded> {
-  js::Array<std::array<double, 2>> ends = js::cast<js::Array<std::array<double, 2>>>(rs_.map([&](js::Array<double> r) -> std::array<double, 2> { return std::array<double, 2>{::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(r)), ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(r))}; }));  // rankTests.ts:487
-  return [&]() { auto __o39 = js::make<::rs::internal::roundingTies::Rounded>(); __o39->value = js::cast<js::Array<double>>(ends.map([&](std::array<double, 2> __p40) -> double { double hi = __p40[0]; double lo = __p40[1]; return (hi - lo); })); __o39->error = js::cast<js::Array<double>>(ends.map([&](std::array<double, 2> __p41) -> double { double hi = __p41[0]; double lo = __p41[1]; return (((hi == lo) ? 0.0 : ((::rs::internal::roundingTies::dataError(hi) + ::rs::internal::roundingTies::dataError(lo)) + ::rs::internal::roundingTies::subtractionError(hi, lo)))); })); return __o39; }();  // rankTests.ts:488
-};  // rankTests.ts:486
-  js::Obj<::rs::internal::roundingTies::Rounded> ranges = js::fn_of(rangesOf, "rangesOf")(rows);  // rankTests.ts:490
+  js::Array<std::array<double, 2>> ends = js::cast<js::Array<std::array<double, 2>>>(rs_.map([&](js::Array<double> r) -> std::array<double, 2> { return std::array<double, 2>{::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(r)), ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(r))}; }));  // rankTests.ts:489
+  return [&]() { auto __o39 = js::make<::rs::internal::roundingTies::Rounded>(); __o39->value = js::cast<js::Array<double>>(ends.map([&](std::array<double, 2> __p40) -> double { double hi = __p40[0]; double lo = __p40[1]; return (hi - lo); })); __o39->error = js::cast<js::Array<double>>(ends.map([&](std::array<double, 2> __p41) -> double { double hi = __p41[0]; double lo = __p41[1]; return (((hi == lo) ? 0.0 : ((::rs::internal::roundingTies::dataError(hi) + ::rs::internal::roundingTies::dataError(lo)) + ::rs::internal::roundingTies::subtractionError(hi, lo)))); })); return __o39; }();  // rankTests.ts:490
+};  // rankTests.ts:488
+  js::Obj<::rs::internal::roundingTies::Rounded> ranges = js::fn_of(rangesOf, "rangesOf")(rows);  // rankTests.ts:492
   if ((js::deref(ranges, "value")->value.some([&](double v) -> bool { return (v == js::Infinity); }) && rows.every([&](js::Array<double> r) -> bool { return r.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })); }))) {
-    (ranges = js::fn_of(rangesOf, "rangesOf")(js::deref(::rs::internal::summary::scaleToUnit(rows), "groups")->groups));  // rankTests.ts:494
-  }  // rankTests.ts:493
-  js::Array<double> q = ::rs::internal::summary::rank(js::arg_copy((js::deref(ranges, "value")->value.some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); })) ? js::deref(ranges, "value")->value : ::rs::internal::roundingTies::tieRounded(ranges))));  // rankTests.ts:498
-  js::Array<double> colS = js::Array<double>::of_length(k).fill(0.0);  // rankTests.ts:499
-  double A = 0.0;  // rankTests.ts:500
+    (ranges = js::fn_of(rangesOf, "rangesOf")(js::deref(::rs::internal::summary::scaleToUnit(rows), "groups")->groups));  // rankTests.ts:496
+  }  // rankTests.ts:495
+  js::Array<double> q = ::rs::internal::summary::rank(js::arg_copy((js::deref(ranges, "value")->value.some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); })) ? js::deref(ranges, "value")->value : ::rs::internal::roundingTies::tieRounded(ranges))));  // rankTests.ts:500
+  js::Array<double> colS = js::Array<double>::of_length(k).fill(0.0);  // rankTests.ts:501
+  double A = 0.0;  // rankTests.ts:502
   rows.forEach([&](js::Array<double> row, double i) -> void {
-  js::Array<double> r = ::rs::internal::summary::rank(row);  // rankTests.ts:502
+  js::Array<double> r = ::rs::internal::summary::rank(row);  // rankTests.ts:504
   for (double j = 0.0; (j < k); j++) {
-    double s = (js::get(q, js::ii(i)) * ((js::get(r, js::ii(j)) - (((k + 1.0)) / 2.0))));  // rankTests.ts:504
-    (A += (s * s));  // rankTests.ts:505
-    (js::ref(colS, js::ii(j)) += s);  // rankTests.ts:506
-  }  // rankTests.ts:503
-});  // rankTests.ts:501
-  double B = 0.0;  // rankTests.ts:509
+    double s = (js::get(q, js::ii(i)) * ((js::get(r, js::ii(j)) - (((k + 1.0)) / 2.0))));  // rankTests.ts:506
+    (A += (s * s));  // rankTests.ts:507
+    (js::ref(colS, js::ii(j)) += s);  // rankTests.ts:508
+  }  // rankTests.ts:505
+});  // rankTests.ts:503
+  double B = 0.0;  // rankTests.ts:511
   for (double s : js::arg_copy(colS)) {
-    (B += (s * s));  // rankTests.ts:510
-  }  // rankTests.ts:510
-  (B /= b);  // rankTests.ts:511
-  double df1 = (k - 1.0);  // rankTests.ts:512
-  double df2 = (((b - 1.0)) * ((k - 1.0)));  // rankTests.ts:513
-  double statistic = js::NaN;  // rankTests.ts:514
-  double pValue = js::NaN;  // rankTests.ts:515
-  std::array<double, 2> parameter = std::array<double, 2>{df1, df2};  // rankTests.ts:516
+    (B += (s * s));  // rankTests.ts:512
+  }  // rankTests.ts:512
+  (B /= b);  // rankTests.ts:513
+  double df1 = (k - 1.0);  // rankTests.ts:514
+  double df2 = (((b - 1.0)) * ((k - 1.0)));  // rankTests.ts:515
+  double statistic = js::NaN;  // rankTests.ts:516
+  double pValue = js::NaN;  // rankTests.ts:517
+  std::array<double, 2> parameter = std::array<double, 2>{df1, df2};  // rankTests.ts:518
   if ((A == B)) {
-    (statistic = js::NaN);  // rankTests.ts:518
-    (parameter = std::array<double, 2>{js::NaN, js::NaN});  // rankTests.ts:519
-    double lf = 0.0;  // rankTests.ts:523
+    (statistic = js::NaN);  // rankTests.ts:520
+    (parameter = std::array<double, 2>{js::NaN, js::NaN});  // rankTests.ts:521
+    double lf = 0.0;  // rankTests.ts:525
     for (double i = 2.0; (i <= k); i++) {
-      (lf += js::Math::log(i));  // rankTests.ts:524
-    }  // rankTests.ts:524
-    (pValue = ((A == 0.0) ? js::NaN : js::Math::exp((((1.0 - b)) * lf))));  // rankTests.ts:525
-  }  // rankTests.ts:517
+      (lf += js::Math::log(i));  // rankTests.ts:526
+    }  // rankTests.ts:526
+    (pValue = ((A == 0.0) ? js::NaN : js::Math::exp((((1.0 - b)) * lf))));  // rankTests.ts:527
+  }  // rankTests.ts:519
   else {
-    (statistic = (((((b - 1.0)) * B)) / ((A - B))));  // rankTests.ts:527
-    (pValue = ::rs::distributions::f::pf1(statistic, df1, df2, false, false));  // rankTests.ts:528
+    (statistic = (((((b - 1.0)) * B)) / ((A - B))));  // rankTests.ts:529
+    (pValue = ::rs::distributions::f::pf1(statistic, df1, df2, false, false));  // rankTests.ts:530
   }
-  return js::cast<js::Obj<::rs::htest::rankTests::QuadeTestResult>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::quadeTest_Anon>>([&]() { auto __o42 = js::make<::rs::_anon::quadeTest_Anon>(); __o42->method = js::String("Quade test"); __o42->statistic = statistic; __o42->statisticName = js::String("Quade F"); __o42->parameter = parameter; __o42->parameterName = std::array<js::String, 2>{js::String("num df"), js::String("denom df")}; __o42->pValue = pValue; __o42->warnings = js::Array<js::Undefined>{}; return __o42; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(blocks)));  // rankTests.ts:530
+  return js::cast<js::Obj<::rs::htest::rankTests::QuadeTestResult>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::quadeTest_Anon>>([&]() { auto __o42 = js::make<::rs::_anon::quadeTest_Anon>(); __o42->method = js::String("Quade test"); __o42->statistic = statistic; __o42->statisticName = js::String("Quade F"); __o42->parameter = parameter; __o42->parameterName = std::array<js::String, 2>{js::String("num df"), js::String("denom df")}; __o42->pValue = pValue; __o42->warnings = js::Array<js::Undefined>{}; return __o42; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(blocks)));  // rankTests.ts:532
 }
 
-// rankTests.ts:573
+// rankTests.ts:575
 js::Obj<::rs::htest::rankTests::ChisqStatTestResult> flignerTest(std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String> x, js::Opt<std::variant<js::Array<std::variant<double, js::String>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>> g, const js::Opt<js::Obj<::rs::models::naAction::TestNaActionOptions>>& options__arg) {
   js::Obj<::rs::models::naAction::TestNaActionOptions> options = js::defaulted<js::Obj<::rs::models::naAction::TestNaActionOptions>>(options__arg, [&]() { return [&]() { auto __o44 = js::make<::rs::models::naAction::TestNaActionOptions>();  return __o44; }(); });
-  if (!js::options_known(options, ::rs::htest::rankTests::FLIGNER_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::FLIGNER_TEST_KEYS), js::arg_copy(js::String("flignerTest"))); }  // rankTests.ts:575
-  if (js::Value __c45 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c45)) { ::rs::internal::checkOptions::checkOptionChoice(__c45, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::FLIGNER_TEST_NA_ACTION_VALUES), js::arg_copy(js::String("flignerTest")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rankTests.ts:576
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(x));  // rankTests.ts:577
-  (g = ::rs::internal::missing::naLabels<js::Opt<std::variant<js::Array<std::variant<double, js::String>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>>(g));  // rankTests.ts:578
+  if (!js::options_known(options, ::rs::htest::rankTests::FLIGNER_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::FLIGNER_TEST_KEYS), js::arg_copy(js::String("flignerTest"))); }  // rankTests.ts:577
+  if (js::Value __c45 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c45)) { ::rs::internal::checkOptions::checkOptionChoice(__c45, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::FLIGNER_TEST_NA_ACTION_VALUES), js::arg_copy(js::String("flignerTest")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rankTests.ts:578
+  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(x));  // rankTests.ts:579
+  (g = ::rs::internal::missing::naLabels<js::Opt<std::variant<js::Array<std::variant<double, js::String>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>>(g));  // rankTests.ts:580
   if (js::is_string(x)) {
-    auto __d46 = js::cast<js::Obj<::rs::_anon::kruskalTest_Anon>>(::rs::models::naFail::testFormulaData<js::Obj<::rs::_anon::kSampleData_Result>>(js::cast<js::String>(x), js::cast<js::Value>(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(g)), js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("flignerTest")), [&]() -> js::Obj<::rs::_anon::kSampleData_Result> { return ::rs::htest::testFormula::kSampleData(js::arg_copy(js::cast<js::String>(x)), js::arg_copy(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(g))); }));  // rankTests.ts:580
+    auto __d46 = js::cast<js::Obj<::rs::_anon::kruskalTest_Anon>>(::rs::models::naFail::testFormulaData<js::Obj<::rs::_anon::kSampleData_Result>>(js::cast<js::String>(x), js::cast<js::Value>(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(g)), js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("flignerTest")), [&]() -> js::Obj<::rs::_anon::kSampleData_Result> { return ::rs::htest::testFormula::kSampleData(js::arg_copy(js::cast<js::String>(x)), js::arg_copy(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(g))); }));  // rankTests.ts:582
     js::Obj<::rs::_anon::kSampleData_Result> d = js::deref(__d46, "value")->value;
     js::Obj<::rs::internal::dataUsage::Usage> usage = js::deref(__d46, "usage")->usage;
-    return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::rankTests::ChisqStatTestResult>>(::rs::htest::rankTests::flignerTest(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(js::deref(d, "values")->values), js::cast<js::Opt<std::variant<js::Array<std::variant<double, js::String>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>>(js::deref(js::deref(d, "group")->group, "codes")->codes)), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage));  // rankTests.ts:581
-  }  // rankTests.ts:579
-  auto __d47 = ::rs::htest::groups::labelledGroups(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x), js::cast<js::Opt<js::Array<std::variant<double, js::String>>>>(g), js::cast<js::Opt<js::String>>(js::String("error")));  // rankTests.ts:583
+    return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::rankTests::ChisqStatTestResult>>(::rs::htest::rankTests::flignerTest(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(js::deref(d, "values")->values), js::cast<js::Opt<std::variant<js::Array<std::variant<double, js::String>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>>(js::deref(js::deref(d, "group")->group, "codes")->codes)), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage));  // rankTests.ts:583
+  }  // rankTests.ts:581
+  auto __d47 = ::rs::htest::groups::labelledGroups(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x), js::cast<js::Opt<js::Array<std::variant<double, js::String>>>>(g), js::cast<js::Opt<js::String>>(js::String("error")));  // rankTests.ts:585
   js::Array<js::Array<double>> groups = js::deref(__d47, "groups")->groups;
   js::Obj<::rs::internal::dataUsage::Usage> usage = js::deref(__d47, "usage")->usage;
-  double k = js::length(groups);  // rankTests.ts:584
+  double k = js::length(groups);  // rankTests.ts:586
   if ((k < 2.0)) {
-    throw js::RangeError(js::String("all observations are in the same group"));  // rankTests.ts:585
-  }  // rankTests.ts:585
+    throw js::RangeError(js::String("all observations are in the same group"));  // rankTests.ts:587
+  }  // rankTests.ts:587
   auto deviations = [&](js::Array<js::Array<double>> gs) -> js::Obj<::rs::internal::roundingTies::Rounded> {
-  js::Array<js::Obj<::rs::internal::roundingTies::Rounded>> parts = js::cast<js::Array<js::Obj<::rs::internal::roundingTies::Rounded>>>(gs.map([&](js::Array<double> grp) -> js::Obj<::rs::internal::roundingTies::Rounded> { return ::rs::internal::roundingTies::medianDeviations(grp, ::rs::htest::groups::median(grp)); }));  // rankTests.ts:587
-  return [&]() { auto __o48 = js::make<::rs::internal::roundingTies::Rounded>(); __o48->value = js::cast<js::Array<double>>(parts.flatMap([&](js::Obj<::rs::internal::roundingTies::Rounded> d) -> js::Array<double> { return js::deref(d, "value")->value; })); __o48->error = js::cast<js::Array<double>>(parts.flatMap([&](js::Obj<::rs::internal::roundingTies::Rounded> d) -> js::Array<double> { return js::deref(d, "error")->error; })); return __o48; }();  // rankTests.ts:588
-};  // rankTests.ts:586
-  js::Obj<::rs::internal::roundingTies::Rounded> centred = js::fn_of(deviations, "deviations")(groups);  // rankTests.ts:590
+  js::Array<js::Obj<::rs::internal::roundingTies::Rounded>> parts = js::cast<js::Array<js::Obj<::rs::internal::roundingTies::Rounded>>>(gs.map([&](js::Array<double> grp) -> js::Obj<::rs::internal::roundingTies::Rounded> { return ::rs::internal::roundingTies::medianDeviations(grp, ::rs::htest::groups::median(grp)); }));  // rankTests.ts:589
+  return [&]() { auto __o48 = js::make<::rs::internal::roundingTies::Rounded>(); __o48->value = js::cast<js::Array<double>>(parts.flatMap([&](js::Obj<::rs::internal::roundingTies::Rounded> d) -> js::Array<double> { return js::deref(d, "value")->value; })); __o48->error = js::cast<js::Array<double>>(parts.flatMap([&](js::Obj<::rs::internal::roundingTies::Rounded> d) -> js::Array<double> { return js::deref(d, "error")->error; })); return __o48; }();  // rankTests.ts:590
+};  // rankTests.ts:588
+  js::Obj<::rs::internal::roundingTies::Rounded> centred = js::fn_of(deviations, "deviations")(groups);  // rankTests.ts:592
   if (js::deref(centred, "value")->value.some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); }))) {
-    throw js::RangeError(js::String("a group has an infinite median: its deviations are undefined"));  // rankTests.ts:593
-  }  // rankTests.ts:593
+    throw js::RangeError(js::String("a group has an infinite median: its deviations are undefined"));  // rankTests.ts:595
+  }  // rankTests.ts:595
   if ((js::deref(centred, "value")->value.some([&](double v) -> bool { return (v == js::Infinity); }) && groups.every([&](js::Array<double> grp) -> bool { return grp.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })); }))) {
-    (centred = js::fn_of(deviations, "deviations")(js::deref(::rs::internal::summary::scaleToUnit(groups), "groups")->groups));  // rankTests.ts:597
-  }  // rankTests.ts:596
-  double n = js::length(js::deref(centred, "value")->value);  // rankTests.ts:599
-  js::Array<double> r = ::rs::internal::summary::rank(js::arg_copy(::rs::internal::roundingTies::tieRounded(centred)));  // rankTests.ts:600
-  js::Array<double> a = js::cast<js::Array<double>>(r.map([&](double v) -> double { return js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + (v / ((n + 1.0))))) / 2.0))))); }));  // rankTests.ts:601
-  double total = 0.0;  // rankTests.ts:602
+    (centred = js::fn_of(deviations, "deviations")(js::deref(::rs::internal::summary::scaleToUnit(groups), "groups")->groups));  // rankTests.ts:599
+  }  // rankTests.ts:598
+  double n = js::length(js::deref(centred, "value")->value);  // rankTests.ts:601
+  js::Array<double> r = ::rs::internal::summary::rank(js::arg_copy(::rs::internal::roundingTies::tieRounded(centred)));  // rankTests.ts:602
+  js::Array<double> a = js::cast<js::Array<double>>(r.map([&](double v) -> double { return js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + (v / ((n + 1.0))))) / 2.0))))); }));  // rankTests.ts:603
+  double total = 0.0;  // rankTests.ts:604
   for (double v : js::arg_copy(a)) {
-    (total += v);  // rankTests.ts:603
-  }  // rankTests.ts:603
-  double abar = (total / n);  // rankTests.ts:604
-  double stat = 0.0;  // rankTests.ts:606
-  double pos = 0.0;  // rankTests.ts:607
+    (total += v);  // rankTests.ts:605
+  }  // rankTests.ts:605
+  double abar = (total / n);  // rankTests.ts:606
+  double stat = 0.0;  // rankTests.ts:608
+  double pos = 0.0;  // rankTests.ts:609
   for (const js::Array<double>& grp : js::elements_ref(groups)) {
-    double s = 0.0;  // rankTests.ts:609
+    double s = 0.0;  // rankTests.ts:611
     for (double i = 0.0; (i < js::length(grp)); i++) {
-      (s += js::get(a, js::ii((pos + i))));  // rankTests.ts:610
-    }  // rankTests.ts:610
-    (pos += js::length(grp));  // rankTests.ts:611
-    (stat += (js::length(grp) * js::pow((((s / js::length(grp)) - abar)), 2.0)));  // rankTests.ts:612
-  }  // rankTests.ts:608
-  (stat = (a.every([&](double v) -> bool { return js::seq(v, js::get_opt(a, js::ii(0.0))); }) ? js::NaN : (stat / ::rs::internal::summary::variance(a))));  // rankTests.ts:615
-  return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::rankTests::ChisqStatTestResult>>(::rs::htest::rankTests::chisqResult(js::arg_copy(js::String("Fligner-Killeen test of homogeneity of variances")), js::arg_copy(js::String("Fligner-Killeen:med chi-squared")), stat, (k - 1.0)), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage));  // rankTests.ts:616
+      (s += js::get(a, js::ii((pos + i))));  // rankTests.ts:612
+    }  // rankTests.ts:612
+    (pos += js::length(grp));  // rankTests.ts:613
+    (stat += (js::length(grp) * js::pow((((s / js::length(grp)) - abar)), 2.0)));  // rankTests.ts:614
+  }  // rankTests.ts:610
+  (stat = (a.every([&](double v) -> bool { return js::seq(v, js::get_opt(a, js::ii(0.0))); }) ? js::NaN : (stat / ::rs::internal::summary::variance(a))));  // rankTests.ts:617
+  return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::rankTests::ChisqStatTestResult>>(::rs::htest::rankTests::chisqResult(js::arg_copy(js::String("Fligner-Killeen test of homogeneity of variances")), js::arg_copy(js::String("Fligner-Killeen:med chi-squared")), stat, (k - 1.0)), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage));  // rankTests.ts:618
 }
 
-// rankTests.ts:659
+// rankTests.ts:661
 js::Obj<::rs::htest::types::HTest> moodTest(std::variant<js::Array<double>, js::Float64Array, js::String> x, std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array> y, const js::Opt<js::Obj<::rs::htest::rankTests::MoodTestOptions>>& options__arg) {
   js::Obj<::rs::htest::rankTests::MoodTestOptions> options = js::defaulted<js::Obj<::rs::htest::rankTests::MoodTestOptions>>(options__arg, [&]() { return [&]() { auto __o50 = js::make<::rs::htest::rankTests::MoodTestOptions>();  return __o50; }(); });
-  if (!js::options_known(options, ::rs::htest::rankTests::MOOD_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::MOOD_TEST_KEYS), js::arg_copy(js::String("moodTest"))); }  // rankTests.ts:661
-  if (js::Value __c51 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c51)) { ::rs::internal::checkOptions::checkOptionChoice(__c51, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::MOOD_TEST_NA_ACTION_VALUES), js::arg_copy(js::String("moodTest")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rankTests.ts:662
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::String>>(x));  // rankTests.ts:663
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(y));  // rankTests.ts:664
+  if (!js::options_known(options, ::rs::htest::rankTests::MOOD_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::MOOD_TEST_KEYS), js::arg_copy(js::String("moodTest"))); }  // rankTests.ts:663
+  if (js::Value __c51 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c51)) { ::rs::internal::checkOptions::checkOptionChoice(__c51, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::MOOD_TEST_NA_ACTION_VALUES), js::arg_copy(js::String("moodTest")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rankTests.ts:664
+  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::String>>(x));  // rankTests.ts:665
+  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(y));  // rankTests.ts:666
   if (js::is_string(x)) {
-    auto __d52 = js::cast<js::Obj<::rs::_anon::corTest_Anon>>(::rs::models::naFail::testFormulaData<js::Obj<::rs::_anon::twoGroupData_Result>>(js::cast<js::String>(x), js::cast<js::Value>(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(y)), js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("moodTest")), [&]() -> js::Obj<::rs::_anon::twoGroupData_Result> { return ::rs::htest::testFormula::twoGroupData(js::arg_copy(js::cast<js::String>(x)), js::arg_copy(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(y)), js::arg_copy(js::deref(options, "levels")->levels)); }));  // rankTests.ts:666
+    auto __d52 = js::cast<js::Obj<::rs::_anon::corTest_Anon>>(::rs::models::naFail::testFormulaData<js::Obj<::rs::_anon::twoGroupData_Result>>(js::cast<js::String>(x), js::cast<js::Value>(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(y)), js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("moodTest")), [&]() -> js::Obj<::rs::_anon::twoGroupData_Result> { return ::rs::htest::testFormula::twoGroupData(js::arg_copy(js::cast<js::String>(x)), js::arg_copy(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(y)), js::arg_copy(js::deref(options, "levels")->levels)); }));  // rankTests.ts:668
     js::Obj<::rs::_anon::twoGroupData_Result> d = js::deref(__d52, "value")->value;
     js::Obj<::rs::internal::dataUsage::Usage> usage = js::deref(__d52, "usage")->usage;
-    return js::cast<js::Obj<::rs::htest::types::HTest>>([&]() -> js::Obj<::rs::_anon::predict_Anon3> { auto __arg53 = js::arg_copy(js::String("moodTest")); auto __arg54 = js::arg_copy(js::cast<js::Obj<::rs::_anon::predict_Anon3>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::types::HTest>>(::rs::htest::rankTests::moodTest(js::cast<std::variant<js::Array<double>, js::Float64Array, js::String>>(js::deref(d, "x")->x), js::cast<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(js::deref(d, "y")->y), js::cast<js::Opt<js::Obj<::rs::htest::rankTests::MoodTestOptions>>>(::rs::htest::testFormula::withoutLevels<js::Obj<::rs::htest::rankTests::MoodTestOptions>>(options, js::arg_copy(js::String("moodTest")), true))), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)))); auto __arg55 = js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)); auto __arg56 = js::cast<js::Value>(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(y)); return ::rs::htest::testFormula::withLevelsKeyWarnings(__arg53, __arg54, __arg55, __arg56); }());  // rankTests.ts:667
-  }  // rankTests.ts:665
-  ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("moodTest(x, y) takes two samples, or moodTest(\"y ~ g\", data)")));  // rankTests.ts:669
-  ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(y), js::arg_copy(js::String("y")), js::arg_copy(js::String("moodTest(x, y) takes two samples, or moodTest(\"y ~ g\", data)")));  // rankTests.ts:670
-  ::rs::htest::testFormula::withoutLevels<js::Obj<::rs::htest::rankTests::MoodTestOptions>>(options, js::arg_copy(js::String("moodTest")), false);  // rankTests.ts:671
-  js::Obj<::rs::internal::dataUsage::Usage> usage = ::rs::internal::dataUsage::Usage::ofSamples(js::String("row"), [&]() { js::Dict<double> __o58; js::ref(__o58, "x") = js::length(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x)); js::ref(__o58, "y") = js::cast<double>(js::prop(js::to_value(y), js::String("length"))); return __o58; }());  // rankTests.ts:673
+    return js::cast<js::Obj<::rs::htest::types::HTest>>([&]() -> js::Obj<::rs::_anon::predict_Anon3> { auto __arg53 = js::arg_copy(js::String("moodTest")); auto __arg54 = js::arg_copy(js::cast<js::Obj<::rs::_anon::predict_Anon3>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::types::HTest>>(::rs::htest::rankTests::moodTest(js::cast<std::variant<js::Array<double>, js::Float64Array, js::String>>(js::deref(d, "x")->x), js::cast<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(js::deref(d, "y")->y), js::cast<js::Opt<js::Obj<::rs::htest::rankTests::MoodTestOptions>>>(::rs::htest::testFormula::withoutLevels<js::Obj<::rs::htest::rankTests::MoodTestOptions>>(options, js::arg_copy(js::String("moodTest")), true))), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)))); auto __arg55 = js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)); auto __arg56 = js::cast<js::Value>(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(y)); return ::rs::htest::testFormula::withLevelsKeyWarnings(__arg53, __arg54, __arg55, __arg56); }());  // rankTests.ts:669
+  }  // rankTests.ts:667
+  ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("moodTest(x, y) takes two samples, or moodTest(\"y ~ g\", data)")));  // rankTests.ts:671
+  ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(y), js::arg_copy(js::String("y")), js::arg_copy(js::String("moodTest(x, y) takes two samples, or moodTest(\"y ~ g\", data)")));  // rankTests.ts:672
+  ::rs::htest::testFormula::withoutLevels<js::Obj<::rs::htest::rankTests::MoodTestOptions>>(options, js::arg_copy(js::String("moodTest")), false);  // rankTests.ts:673
+  js::Obj<::rs::internal::dataUsage::Usage> usage = ::rs::internal::dataUsage::Usage::ofSamples(js::String("row"), [&]() { js::Dict<double> __o58; js::ref(__o58, "x") = js::length(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x)); js::ref(__o58, "y") = js::cast<double>(js::prop(js::to_value(y), js::String("length"))); return __o58; }());  // rankTests.ts:675
   auto finite = [&](std::variant<js::Array<double>, js::Float64Array> v, js::String name) -> js::Array<double> { return js::Array_from<double>(v).filter([&](double t, double i) -> bool {
   if (!js::Number::isFinite(t)) {
-    js::deref(js::cast<js::Obj<::rs::internal::dataUsage::Usage>>(js::deref(usage, "sample")->sample(name)), "drop")->drop(i, (js::Number::isNaN(t) ? js::String("missing") : js::String("nonFinite")), js::cast<js::Opt<js::String>>(name));  // rankTests.ts:675
-  }  // rankTests.ts:675
-  return js::Number::isFinite(t);  // rankTests.ts:676
-}); };  // rankTests.ts:674
-  js::Array<double> xs = js::fn_of(finite, "finite")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x), js::String("x"));  // rankTests.ts:678
-  js::Array<double> ys = js::fn_of(finite, "finite")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y), js::String("y"));  // rankTests.ts:679
-  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // rankTests.ts:680
-  double m = js::length(xs);  // rankTests.ts:681
-  double n = js::length(ys);  // rankTests.ts:682
-  double N = (m + n);  // rankTests.ts:683
+    js::deref(js::cast<js::Obj<::rs::internal::dataUsage::Usage>>(js::deref(usage, "sample")->sample(name)), "drop")->drop(i, (js::Number::isNaN(t) ? js::String("missing") : js::String("nonFinite")), js::cast<js::Opt<js::String>>(name));  // rankTests.ts:677
+  }  // rankTests.ts:677
+  return js::Number::isFinite(t);  // rankTests.ts:678
+}); };  // rankTests.ts:676
+  js::Array<double> xs = js::fn_of(finite, "finite")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x), js::String("x"));  // rankTests.ts:680
+  js::Array<double> ys = js::fn_of(finite, "finite")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y), js::String("y"));  // rankTests.ts:681
+  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // rankTests.ts:682
+  double m = js::length(xs);  // rankTests.ts:683
+  double n = js::length(ys);  // rankTests.ts:684
+  double N = (m + n);  // rankTests.ts:685
   if ((N < 3.0)) {
-    throw js::RangeError(js::String("not enough observations"));  // rankTests.ts:684
-  }  // rankTests.ts:684
+    throw js::RangeError(js::String("not enough observations"));  // rankTests.ts:686
+  }  // rankTests.ts:686
   if (((m == 0.0) || (n == 0.0))) {
-    throw js::RangeError(js::String("not enough observations in each sample"));  // rankTests.ts:685
-  }  // rankTests.ts:685
-  js::Array<double> z = xs.concat(ys);  // rankTests.ts:686
-  js::Array<double> order = js::Array_from_length<double>(N, [&](js::Value _u, double i) -> double { return i; }).sort([&](double p, double q) -> double { return (js::get(z, p) - js::get(z, q)); });  // rankTests.ts:688
-  js::Array<double> a = js::Array<double>::of_length(N);  // rankTests.ts:689
-  double i = 0.0;  // rankTests.ts:690
+    throw js::RangeError(js::String("not enough observations in each sample"));  // rankTests.ts:687
+  }  // rankTests.ts:687
+  js::Array<double> z = xs.concat(ys);  // rankTests.ts:688
+  js::Array<double> order = js::Array_from_length<double>(N, [&](js::Value _u, double i) -> double { return i; }).sort([&](double p, double q) -> double { return (js::get(z, p) - js::get(z, q)); });  // rankTests.ts:690
+  js::Array<double> a = js::Array<double>::of_length(N);  // rankTests.ts:691
+  double i = 0.0;  // rankTests.ts:692
   while ((i < N)) {
-    double j = i;  // rankTests.ts:692
+    double j = i;  // rankTests.ts:694
     while ((((j + 1.0) < N) && js::seq(js::get_opt(z, js::get(order, js::ii((j + 1.0)))), js::get_opt(z, js::get(order, js::ii(i)))))) {
-      j++;  // rankTests.ts:693
-    }  // rankTests.ts:693
-    double s = 0.0;  // rankTests.ts:694
-    for (double t = i; (t <= j); t++) {
-      (s += js::pow((((t + 1.0) - (((N + 1.0)) / 2.0))), 2.0));  // rankTests.ts:695
+      j++;  // rankTests.ts:695
     }  // rankTests.ts:695
-    (s /= ((j - i) + 1.0));  // rankTests.ts:696
+    double s = 0.0;  // rankTests.ts:696
     for (double t = i; (t <= j); t++) {
-      (js::ref(a, js::get(order, js::ii(t))) = s);  // rankTests.ts:697
+      (s += js::pow((((t + 1.0) - (((N + 1.0)) / 2.0))), 2.0));  // rankTests.ts:697
     }  // rankTests.ts:697
-    (i = (j + 1.0));  // rankTests.ts:698
-  }  // rankTests.ts:691
-  double T = 0.0;  // rankTests.ts:700
+    (s /= ((j - i) + 1.0));  // rankTests.ts:698
+    for (double t = i; (t <= j); t++) {
+      (js::ref(a, js::get(order, js::ii(t))) = s);  // rankTests.ts:699
+    }  // rankTests.ts:699
+    (i = (j + 1.0));  // rankTests.ts:700
+  }  // rankTests.ts:693
+  double T = 0.0;  // rankTests.ts:702
   for (double t = 0.0; (t < m); t++) {
-    (T += js::get(a, js::ii(t)));  // rankTests.ts:701
-  }  // rankTests.ts:701
-  double abar = 0.0;  // rankTests.ts:702
-  for (double v : js::arg_copy(a)) {
-    (abar += v);  // rankTests.ts:703
+    (T += js::get(a, js::ii(t)));  // rankTests.ts:703
   }  // rankTests.ts:703
-  (abar /= N);  // rankTests.ts:704
-  double ss = 0.0;  // rankTests.ts:705
+  double abar = 0.0;  // rankTests.ts:704
   for (double v : js::arg_copy(a)) {
-    (ss += js::pow(((v - abar)), 2.0));  // rankTests.ts:706
-  }  // rankTests.ts:706
-  double E = (m * abar);  // rankTests.ts:707
-  double V = (((((m * n)) / ((N * ((N - 1.0)))))) * ss);  // rankTests.ts:708
-  double zstat = (a.every([&](double v) -> bool { return js::seq(v, js::get_opt(a, js::ii(0.0))); }) ? js::NaN : (((T - E)) / js::Math::sqrt(V)));  // rankTests.ts:711
-  double pValue = ((alternative == std::string_view("less", 4)) ? js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(zstat))) : ((alternative == std::string_view("greater", 7)) ? js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(zstat), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o59 = js::make<::rs::distributions::normal::NormalOptions>(); __o59->lowerTail = js::cast<js::Opt<bool>>(false); return __o59; }()))) : (2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(zstat)))))))));  // rankTests.ts:712
-  return js::cast<js::Obj<::rs::htest::types::HTest>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::lblTest_Anon>>([&]() { auto __o60 = js::make<::rs::_anon::lblTest_Anon>(); __o60->method = js::String("Mood two-sample test of scale"); __o60->alternative = alternative; __o60->statistic = zstat; __o60->statisticName = js::String("Z"); __o60->pValue = pValue; __o60->warnings = js::Array<js::Undefined>{}; return __o60; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)));  // rankTests.ts:718
+    (abar += v);  // rankTests.ts:705
+  }  // rankTests.ts:705
+  (abar /= N);  // rankTests.ts:706
+  double ss = 0.0;  // rankTests.ts:707
+  for (double v : js::arg_copy(a)) {
+    (ss += js::pow(((v - abar)), 2.0));  // rankTests.ts:708
+  }  // rankTests.ts:708
+  double E = (m * abar);  // rankTests.ts:709
+  double V = (((((m * n)) / ((N * ((N - 1.0)))))) * ss);  // rankTests.ts:710
+  double zstat = (a.every([&](double v) -> bool { return js::seq(v, js::get_opt(a, js::ii(0.0))); }) ? js::NaN : (((T - E)) / js::Math::sqrt(V)));  // rankTests.ts:713
+  double pValue = ((alternative == std::string_view("less", 4)) ? js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(zstat))) : ((alternative == std::string_view("greater", 7)) ? js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(zstat), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o59 = js::make<::rs::distributions::normal::NormalOptions>(); __o59->lowerTail = js::cast<js::Opt<bool>>(false); return __o59; }()))) : (2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(zstat)))))))));  // rankTests.ts:714
+  return js::cast<js::Obj<::rs::htest::types::HTest>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::lblTest_Anon>>([&]() { auto __o60 = js::make<::rs::_anon::lblTest_Anon>(); __o60->method = js::String("Mood two-sample test of scale"); __o60->alternative = alternative; __o60->statistic = zstat; __o60->statisticName = js::String("Z"); __o60->pValue = pValue; __o60->warnings = js::Array<js::Undefined>{}; return __o60; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)));  // rankTests.ts:720
 }
 
 }  // namespace rs::htest::rankTests

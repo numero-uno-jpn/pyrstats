@@ -13,7 +13,7 @@ js::Set<double> topN(const js::Array<double>& score, double n);
 js::Array<js::Obj<::rs::_anon::asymptoticRiseStart_selectedItem>> smooth(const js::Array<double>& x, const js::Array<double>& y, double f);
 js::Obj<::rs::_anon::lmDiagnosticsData_Result> lmDiagnosticsData(const js::Obj<::rs::models::lm::LmResult>& fit, const js::Opt<js::Obj<::rs::plot::models::LmDiagnosticsDataOptions>>& options__arg = {});
 js::Obj<::rs::_anon::coefPlotData_Result> coefPlotData(const js::Obj<::rs::_anon::coefPlotData_fit>& fit, const js::Opt<js::Obj<::rs::_anon::coefPlotData_options>>& options__arg = {});
-js::Obj<::rs::_anon::predictionBandData_Result> predictionBandData(const js::Obj<::rs::models::lm::LmResult>& fit, std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> newdata, const js::Opt<js::Obj<::rs::_anon::metapropGlmm_Anon>>& options__arg = {});
+js::Obj<::rs::_anon::predictionBandData_Result> predictionBandData(const js::Obj<::rs::models::lm::LmResult>& fit, std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array> newdata, const js::Opt<js::Obj<::rs::_anon::metapropGlmm_Anon>>& options__arg = {});
 js::Obj<::rs::_anon::acfPlotData_Result> acfPlotData(const js::Obj<::rs::timeseries::acf::AcfResult>& a);
 js::Obj<::rs::_anon::forecastPlotData_Result> forecastPlotData(std::variant<js::Array<double>, js::Float64Array> history, const js::Obj<::rs::timeseries::forecastArima::ForecastResult>& fc, const js::Opt<js::Obj<::rs::plot::models::ForecastPlotDataOptions>>& options__arg = {});
 

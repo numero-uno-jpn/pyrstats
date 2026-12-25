@@ -10,11 +10,12 @@ extern std::array<js::String, 4> LDA_PREDICT_KEYS;
 js::Array<js::Array<double>> cross(const js::Array<js::Array<double>>& a);
 double correlationRank(const js::Array<js::Array<double>>& a, double tol);
 js::Obj<::rs::_anon::inverseFromEigen_Result> inverseFromEigen(const js::Array<js::Array<double>>& a, double rank);
+js::Obj<::rs::_anon::withinInverse_Result> withinInverse(const js::Array<js::Array<double>>& within, double rank);
 js::Array<double> normalisePrior(const js::Opt<js::Array<double>>& prior, const js::Array<double>& counts);
 js::Array<js::Array<double>> matrixInput(const std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>& x);
 js::Array<std::variant<double, js::String>> unlistedAsMissing(const js::Array<std::variant<double, js::String>>& groups, const js::Opt<js::Array<std::variant<double, js::String>>>& levels);
 js::Obj<::rs::multivariate::lda::LdaFit> fitCore(const js::Array<js::Array<double>>& x0, const js::Array<std::variant<double, js::String>>& g0, const js::Obj<::rs::multivariate::lda::LdaOptions>& options, const js::Array<js::String>& xNames, const js::Opt<js::Array<std::variant<double, js::String>>>& declaredLevels = {});
-std::variant<js::Obj<::rs::multivariate::lda::LdaCVResult>, js::Obj<::rs::multivariate::lda::LdaFit>> lda(std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String> x, std::variant<js::Array<std::variant<double, js::String>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>> grouping, const js::Opt<js::Obj<::rs::multivariate::lda::LdaOptions>>& options__arg = {});
+std::variant<js::Obj<::rs::multivariate::lda::LdaCVResult>, js::Obj<::rs::multivariate::lda::LdaFit>> lda(std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String> x, std::variant<js::Array<js::Opt<std::variant<double, js::String>>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>> grouping, const js::Opt<js::Obj<::rs::multivariate::lda::LdaOptions>>& options__arg = {});
 js::Obj<::rs::multivariate::lda::LdaPrediction> ldaPredict(const js::Obj<::rs::multivariate::lda::LdaFit>& fit, const js::Opt<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>& options__arg = {});
 
 }  // namespace rs::multivariate::lda

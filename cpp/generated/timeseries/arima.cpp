@@ -520,1566 +520,1608 @@ js::Array<js::Array<double>> stationaryCovarianceDoubling(const js::Array<double
 }
 
 // arima.ts:429
-js::Obj<::rs::timeseries::arima::FilterResult> kalman(const js::Array<double>& y, const js::Array<double>& phi, const js::Array<double>& theta, const js::Array<double>& delta, double kappa, js::Opt<bool> light__arg, const js::Opt<js::Set<double>>& diffuse, const js::Opt<js::Array<js::Array<double>>>& beside) {
+js::Obj<::rs::timeseries::arima::FilterResult> kalman(const js::Array<double>& y, const js::Array<double>& phi, const js::Array<double>& theta, const js::Array<double>& delta, double kappa, js::Opt<bool> light__arg, const js::Opt<js::Set<double>>& diffuse, const js::Opt<js::Array<js::Array<double>>>& beside, js::Opt<bool> wide__arg) {
   bool light = js::defaulted<bool>(light__arg, [&]() { return false; });
+  bool wide = js::defaulted<bool>(wide__arg, [&]() { return false; });
   double p = js::length(phi);  // arima.ts:430
   double q = js::length(theta);  // arima.ts:430
   double r = js::Math::max(p, (q + 1.0));  // arima.ts:430
   double nd = js::length(delta);  // arima.ts:430
   double rd = (r + nd);  // arima.ts:430
-  js::Array<js::Array<double>> P0 = ::rs::timeseries::arima::stationaryCovariance(phi, theta, r);  // arima.ts:431
-  js::Float64Array ph = js::Float64Array(r);  // arima.ts:432
+  double spread = (1000000.0 * js::cast<double>(theta.reduce([&](double s, double v) -> double { return (s + (v * v)); }, 1.0)));  // arima.ts:431
+  js::Array<js::Array<double>> P0 = (wide ? js::Array_from_length<js::Array<double>>(r, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(r, [&](js::Value _u, double j) -> double { return (((i == j) ? spread : 0.0)); }); }) : ::rs::timeseries::arima::stationaryCovariance(phi, theta, r));  // arima.ts:432
+  js::Float64Array ph = js::Float64Array(r);  // arima.ts:433
   for (double i = 0.0; (i < p); i++) {
-    (js::ref(ph, js::ii(i)) = js::get(phi, js::ii(i)));  // arima.ts:432
-  }  // arima.ts:432
-  js::Float64Array dl = js::Float64Array(js::Array_from<double>(delta));  // arima.ts:433
-  js::Float64Array a = js::Float64Array(rd);  // arima.ts:434
-  js::Float64Array P = js::Float64Array((rd * rd));  // arima.ts:435
+    (js::ref(ph, js::ii(i)) = js::get(phi, js::ii(i)));  // arima.ts:433
+  }  // arima.ts:433
+  js::Float64Array dl = js::Float64Array(js::Array_from<double>(delta));  // arima.ts:434
+  js::Float64Array a = js::Float64Array(rd);  // arima.ts:435
+  js::Float64Array P = js::Float64Array((rd * rd));  // arima.ts:436
   for (double i = 0.0; (i < rd); i++) {
     for (double j = 0.0; (j < rd); j++) {
-      (js::ref(P, js::ii(((i * rd) + j))) = (((i < r) && (j < r)) ? js::get(js::get_row(P0, js::ii(i)), js::ii(j)) : ((i == j) ? kappa : 0.0)));  // arima.ts:436
-    }  // arima.ts:436
-  }  // arima.ts:436
-  js::Float64Array Rv = js::Float64Array(r);  // arima.ts:437
-  (js::ref(Rv, js::ii(0.0)) = 1.0);  // arima.ts:437
-  for (double i = 1.0; (i < r); i++) {
-    (js::ref(Rv, js::ii(i)) = js::nullish<double>(js::get_opt(theta, js::ii((i - 1.0))), [&]() { return 0.0; }));  // arima.ts:437
+      (js::ref(P, js::ii(((i * rd) + j))) = (((i < r) && (j < r)) ? js::get(js::get_row(P0, js::ii(i)), js::ii(j)) : ((i == j) ? kappa : 0.0)));  // arima.ts:437
+    }  // arima.ts:437
   }  // arima.ts:437
-  double n = js::length(y);  // arima.ts:439
-  js::Array<double> resid = (light ? js::Array<double>{} : js::Array<double>::of_length(n).fill(js::NaN));  // arima.ts:439
-  js::Array<double> counted = js::Array<double>{};  // arima.ts:439
-  double ssq = 0.0;  // arima.ts:440
-  double sumlog = 0.0;  // arima.ts:440
-  double nu = 0.0;  // arima.ts:440
-  js::Opt<js::Array<js::Array<double>>> innovations = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::logical_and<js::Opt<js::Array<js::Array<js::Undefined>>>>(beside, [&]() { return js::cast<js::Opt<js::Array<js::Array<js::Undefined>>>>(js::array_lit<js::Array<js::Undefined>>{js::spread(js::cast<js::Array<js::Array<js::Undefined>>>(js::cast<js::Array<js::Array<double>>>(beside).map([&]() -> js::Array<js::Undefined> { return js::Array<js::Undefined>{}; }))), js::cast<js::Array<js::Undefined>>(js::Array<double>{})}.a); }));  // arima.ts:441
-  js::Array<js::Float64Array> states = js::cast<js::Array<js::Float64Array>>((js::nullish<js::Array<js::Array<double>>>(beside, [&]() { return js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}); })).map([&]() -> js::Float64Array { return js::Float64Array(rd); }));  // arima.ts:442
-  js::Float64Array next = js::Float64Array(rd);  // arima.ts:442
+  js::Float64Array Rv = js::Float64Array(r);  // arima.ts:438
+  (js::ref(Rv, js::ii(0.0)) = 1.0);  // arima.ts:438
+  for (double i = 1.0; (i < r); i++) {
+    (js::ref(Rv, js::ii(i)) = js::nullish<double>(js::get_opt(theta, js::ii((i - 1.0))), [&]() { return 0.0; }));  // arima.ts:438
+  }  // arima.ts:438
+  double n = js::length(y);  // arima.ts:440
+  js::Array<double> resid = (light ? js::Array<double>{} : js::Array<double>::of_length(n).fill(js::NaN));  // arima.ts:440
+  js::Array<double> counted = js::Array<double>{};  // arima.ts:440
+  double ssq = 0.0;  // arima.ts:441
+  double sumlog = 0.0;  // arima.ts:441
+  double nu = 0.0;  // arima.ts:441
+  js::Opt<js::Array<js::Array<double>>> innovations = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::logical_and<js::Opt<js::Array<js::Array<js::Undefined>>>>(beside, [&]() { return js::cast<js::Opt<js::Array<js::Array<js::Undefined>>>>(js::array_lit<js::Array<js::Undefined>>{js::spread(js::cast<js::Array<js::Array<js::Undefined>>>(js::cast<js::Array<js::Array<double>>>(beside).map([&]() -> js::Array<js::Undefined> { return js::Array<js::Undefined>{}; }))), js::cast<js::Array<js::Undefined>>(js::Array<double>{})}.a); }));  // arima.ts:442
+  js::Array<js::Float64Array> states = js::cast<js::Array<js::Float64Array>>((js::nullish<js::Array<js::Array<double>>>(beside, [&]() { return js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}); })).map([&]() -> js::Float64Array { return js::Float64Array(rd); }));  // arima.ts:443
+  js::Float64Array next = js::Float64Array(rd);  // arima.ts:443
   auto applyT = [&](js::Float64Array x, double off, double stride, js::Float64Array out, double oo, double ostride) -> void {
-  double x0 = js::get(x, off);  // arima.ts:446
+  double x0 = js::get(x, off);  // arima.ts:447
   for (double i = 0.0; (i < r); i++) {
-    (js::ref(out, (oo + (ostride * i))) = ((js::get(ph, js::ii(i)) * x0) + ((((i + 1.0) < r) ? js::get(x, (off + (stride * ((i + 1.0))))) : 0.0))));  // arima.ts:447
-  }  // arima.ts:447
-  if ((nd > 0.0)) {
-    double z = x0;  // arima.ts:449
-    for (double k = 0.0; (k < nd); k++) {
-      (z += (js::get(dl, js::ii(k)) * js::get(x, (off + (stride * ((r + k)))))));  // arima.ts:449
-    }  // arima.ts:449
-    (js::ref(out, (oo + (ostride * r))) = z);  // arima.ts:450
-    for (double k = 1.0; (k < nd); k++) {
-      (js::ref(out, (oo + (ostride * ((r + k))))) = js::get(x, (off + (stride * (((r + k) - 1.0))))));  // arima.ts:451
-    }  // arima.ts:451
+    (js::ref(out, (oo + (ostride * i))) = ((js::get(ph, js::ii(i)) * x0) + ((((i + 1.0) < r) ? js::get(x, (off + (stride * ((i + 1.0))))) : 0.0))));  // arima.ts:448
   }  // arima.ts:448
-};  // arima.ts:445
-  js::Float64Array M = js::Float64Array((rd * rd));  // arima.ts:454
-  js::Float64Array a2 = js::Float64Array(rd);  // arima.ts:454
-  js::Float64Array PZ = js::Float64Array(rd);  // arima.ts:454
-  js::Float64Array Pn = js::Float64Array((rd * rd));  // arima.ts:455
+  if ((nd > 0.0)) {
+    double z = x0;  // arima.ts:450
+    for (double k = 0.0; (k < nd); k++) {
+      (z += (js::get(dl, js::ii(k)) * js::get(x, (off + (stride * ((r + k)))))));  // arima.ts:450
+    }  // arima.ts:450
+    (js::ref(out, (oo + (ostride * r))) = z);  // arima.ts:451
+    for (double k = 1.0; (k < nd); k++) {
+      (js::ref(out, (oo + (ostride * ((r + k))))) = js::get(x, (off + (stride * (((r + k) - 1.0))))));  // arima.ts:452
+    }  // arima.ts:452
+  }  // arima.ts:449
+};  // arima.ts:446
+  js::Float64Array M = js::Float64Array((rd * rd));  // arima.ts:455
+  js::Float64Array a2 = js::Float64Array(rd);  // arima.ts:455
+  js::Float64Array PZ = js::Float64Array(rd);  // arima.ts:455
+  js::Float64Array Pn = js::Float64Array((rd * rd));  // arima.ts:456
   for (double t = 0.0; (t < n); t++) {
     if ((t > 0.0)) {
-      js::fn_of(applyT, "applyT")(a, 0.0, 1.0, a2, 0.0, 1.0);  // arima.ts:458
+      js::fn_of(applyT, "applyT")(a, 0.0, 1.0, a2, 0.0, 1.0);  // arima.ts:459
       {
-        js::Float64Array tmp = a;  // arima.ts:458
-        (a = a2);  // arima.ts:458
-        (a2 = tmp);  // arima.ts:458
+        js::Float64Array tmp = a;  // arima.ts:459
+        (a = a2);  // arima.ts:459
+        (a2 = tmp);  // arima.ts:459
       }
       for (double c = 0.0; (c < js::length(states)); c++) {
-        js::fn_of(applyT, "applyT")(js::get(states, js::ii(c)), 0.0, 1.0, next, 0.0, 1.0);  // arima.ts:459
-        js::Float64Array tmp = js::get(states, js::ii(c));  // arima.ts:459
-        (js::ref(states, js::ii(c)) = next);  // arima.ts:459
-        (next = tmp);  // arima.ts:459
-      }  // arima.ts:459
+        js::fn_of(applyT, "applyT")(js::get(states, js::ii(c)), 0.0, 1.0, next, 0.0, 1.0);  // arima.ts:460
+        js::Float64Array tmp = js::get(states, js::ii(c));  // arima.ts:460
+        (js::ref(states, js::ii(c)) = next);  // arima.ts:460
+        (next = tmp);  // arima.ts:460
+      }  // arima.ts:460
       for (double i = 0.0; (i < r); i++) {
-        double pi = js::get(ph, js::ii(i));  // arima.ts:465
-        double o = (i * rd);  // arima.ts:465
+        double pi = js::get(ph, js::ii(i));  // arima.ts:466
+        double o = (i * rd);  // arima.ts:466
         if (((i + 1.0) < r)) {
-          double o1 = (o + rd);  // arima.ts:466
+          double o1 = (o + rd);  // arima.ts:467
           for (double j = 0.0; (j < rd); j++) {
-            (js::ref(M, js::ii((o + j))) = ((pi * js::get(P, js::ii(j))) + js::get(P, js::ii((o1 + j)))));  // arima.ts:466
-          }  // arima.ts:466
-        }  // arima.ts:466
+            (js::ref(M, js::ii((o + j))) = ((pi * js::get(P, js::ii(j))) + js::get(P, js::ii((o1 + j)))));  // arima.ts:467
+          }  // arima.ts:467
+        }  // arima.ts:467
         else {
           for (double j = 0.0; (j < rd); j++) {
-            (js::ref(M, js::ii((o + j))) = ((pi * js::get(P, js::ii(j))) + 0.0));  // arima.ts:467
-          }  // arima.ts:467
+            (js::ref(M, js::ii((o + j))) = ((pi * js::get(P, js::ii(j))) + 0.0));  // arima.ts:468
+          }  // arima.ts:468
         }
-      }  // arima.ts:464
+      }  // arima.ts:465
       if ((nd > 0.0)) {
-        double o = (r * rd);  // arima.ts:470
+        double o = (r * rd);  // arima.ts:471
         for (double j = 0.0; (j < rd); j++) {
-          double z = js::get(P, js::ii(j));  // arima.ts:471
+          double z = js::get(P, js::ii(j));  // arima.ts:472
           for (double k = 0.0; (k < nd); k++) {
-            (z += (js::get(dl, js::ii(k)) * js::get(P, js::ii(((((r + k)) * rd) + j)))));  // arima.ts:471
-          }  // arima.ts:471
-          (js::ref(M, js::ii((o + j))) = z);  // arima.ts:471
-        }  // arima.ts:471
-        for (double k = 1.0; (k < nd); k++) {
-          double o2 = (((r + k)) * rd);  // arima.ts:472
-          double o3 = ((((r + k) - 1.0)) * rd);  // arima.ts:472
-          for (double j = 0.0; (j < rd); j++) {
-            (js::ref(M, js::ii((o2 + j))) = js::get(P, js::ii((o3 + j))));  // arima.ts:472
+            (z += (js::get(dl, js::ii(k)) * js::get(P, js::ii(((((r + k)) * rd) + j)))));  // arima.ts:472
           }  // arima.ts:472
+          (js::ref(M, js::ii((o + j))) = z);  // arima.ts:472
         }  // arima.ts:472
-      }  // arima.ts:469
+        for (double k = 1.0; (k < nd); k++) {
+          double o2 = (((r + k)) * rd);  // arima.ts:473
+          double o3 = ((((r + k) - 1.0)) * rd);  // arima.ts:473
+          for (double j = 0.0; (j < rd); j++) {
+            (js::ref(M, js::ii((o2 + j))) = js::get(P, js::ii((o3 + j))));  // arima.ts:473
+          }  // arima.ts:473
+        }  // arima.ts:473
+      }  // arima.ts:470
       for (double i = 0.0; (i < rd); i++) {
-        double o = (i * rd);  // arima.ts:476
-        double x0 = js::get(M, js::ii(o));  // arima.ts:476
+        double o = (i * rd);  // arima.ts:477
+        double x0 = js::get(M, js::ii(o));  // arima.ts:477
         for (double j = 0.0; (j < r); j++) {
-          (js::ref(Pn, js::ii(((j * rd) + i))) = ((js::get(ph, js::ii(j)) * x0) + ((((j + 1.0) < r) ? js::get(M, js::ii(((o + j) + 1.0))) : 0.0))));  // arima.ts:477
-        }  // arima.ts:477
-        if ((nd > 0.0)) {
-          double z = x0;  // arima.ts:479
-          for (double k = 0.0; (k < nd); k++) {
-            (z += (js::get(dl, js::ii(k)) * js::get(M, js::ii(((o + r) + k)))));  // arima.ts:479
-          }  // arima.ts:479
-          (js::ref(Pn, js::ii(((r * rd) + i))) = z);  // arima.ts:480
-          for (double k = 1.0; (k < nd); k++) {
-            (js::ref(Pn, js::ii(((((r + k)) * rd) + i))) = js::get(M, js::ii((((o + r) + k) - 1.0))));  // arima.ts:481
-          }  // arima.ts:481
+          (js::ref(Pn, js::ii(((j * rd) + i))) = ((js::get(ph, js::ii(j)) * x0) + ((((j + 1.0) < r) ? js::get(M, js::ii(((o + j) + 1.0))) : 0.0))));  // arima.ts:478
         }  // arima.ts:478
-      }  // arima.ts:475
+        if ((nd > 0.0)) {
+          double z = x0;  // arima.ts:480
+          for (double k = 0.0; (k < nd); k++) {
+            (z += (js::get(dl, js::ii(k)) * js::get(M, js::ii(((o + r) + k)))));  // arima.ts:480
+          }  // arima.ts:480
+          (js::ref(Pn, js::ii(((r * rd) + i))) = z);  // arima.ts:481
+          for (double k = 1.0; (k < nd); k++) {
+            (js::ref(Pn, js::ii(((((r + k)) * rd) + i))) = js::get(M, js::ii((((o + r) + k) - 1.0))));  // arima.ts:482
+          }  // arima.ts:482
+        }  // arima.ts:479
+      }  // arima.ts:476
       for (double i = 0.0; (i < r); i++) {
         for (double j = 0.0; (j < r); j++) {
-          (js::ref(Pn, js::ii(((i * rd) + j))) += (js::get(Rv, js::ii(i)) * js::get(Rv, js::ii(j))));  // arima.ts:484
-        }  // arima.ts:484
-      }  // arima.ts:484
-      for (double i = 0.0; (i < rd); i++) {
-        for (double j = (i + 1.0); (j < rd); j++) {
-          double m = (((js::get(Pn, js::ii(((i * rd) + j))) + js::get(Pn, js::ii(((j * rd) + i))))) / 2.0);  // arima.ts:485
-          (js::ref(Pn, js::ii(((i * rd) + j))) = m);  // arima.ts:485
-          (js::ref(Pn, js::ii(((j * rd) + i))) = m);  // arima.ts:485
+          (js::ref(Pn, js::ii(((i * rd) + j))) += (js::get(Rv, js::ii(i)) * js::get(Rv, js::ii(j))));  // arima.ts:485
         }  // arima.ts:485
       }  // arima.ts:485
+      for (double i = 0.0; (i < rd); i++) {
+        for (double j = (i + 1.0); (j < rd); j++) {
+          double m = (((js::get(Pn, js::ii(((i * rd) + j))) + js::get(Pn, js::ii(((j * rd) + i))))) / 2.0);  // arima.ts:486
+          (js::ref(Pn, js::ii(((i * rd) + j))) = m);  // arima.ts:486
+          (js::ref(Pn, js::ii(((j * rd) + i))) = m);  // arima.ts:486
+        }  // arima.ts:486
+      }  // arima.ts:486
       {
-        js::Float64Array tmp = P;  // arima.ts:486
-        (P = Pn);  // arima.ts:486
-        (Pn = tmp);  // arima.ts:486
+        js::Float64Array tmp = P;  // arima.ts:487
+        (P = Pn);  // arima.ts:487
+        (Pn = tmp);  // arima.ts:487
       }
-    }  // arima.ts:457
-    double yt = js::get(y, js::ii(t));  // arima.ts:488
+    }  // arima.ts:458
+    double yt = js::get(y, js::ii(t));  // arima.ts:489
     if (js::Number::isNaN(yt)) {
       continue;
-    }  // arima.ts:489
-    double fc = js::get(a, js::ii(0.0));  // arima.ts:491
+    }  // arima.ts:490
+    double fc = js::get(a, js::ii(0.0));  // arima.ts:492
     for (double k = 0.0; (k < nd); k++) {
-      (fc += (js::get(dl, js::ii(k)) * js::get(a, js::ii((r + k)))));  // arima.ts:491
-    }  // arima.ts:491
-    for (double i = 0.0; (i < rd); i++) {
-      double v = js::get(P, js::ii((i * rd)));  // arima.ts:492
-      for (double k = 0.0; (k < nd); k++) {
-        (v += (js::get(P, js::ii((((i * rd) + r) + k))) * js::get(dl, js::ii(k))));  // arima.ts:492
-      }  // arima.ts:492
-      (js::ref(PZ, js::ii(i)) = v);  // arima.ts:492
+      (fc += (js::get(dl, js::ii(k)) * js::get(a, js::ii((r + k)))));  // arima.ts:492
     }  // arima.ts:492
-    double F = js::get(PZ, js::ii(0.0));  // arima.ts:493
-    for (double k = 0.0; (k < nd); k++) {
-      (F += (js::get(PZ, js::ii((r + k))) * js::get(dl, js::ii(k))));  // arima.ts:493
-    }  // arima.ts:493
-    double v = (yt - fc);  // arima.ts:494
-    if (!light) {
-      (js::ref(resid, js::ii(t)) = (v / js::Math::sqrt(F)));  // arima.ts:495
-    }  // arima.ts:495
-    if ((js::truthy(diffuse) ? !js::cast<js::Set<double>>(diffuse).has(t) : (F < 10000.0))) {
-      (ssq += (((v * v)) / F));  // arima.ts:496
-      (sumlog += js::Math::log(F));  // arima.ts:496
-      nu++;  // arima.ts:496
-      if (!light) {
-        counted.push(t);  // arima.ts:496
-      }  // arima.ts:496
-    }  // arima.ts:496
-    if (js::truthy(js::logical_and<js::Opt<js::Array<js::Array<double>>>>(innovations, [&]() { return beside; }))) {
-      double root = js::Math::sqrt(F);  // arima.ts:498
-      states.forEach([&](js::Float64Array b, double c) -> void {
-  double e = (js::get(js::get_elem<js::Array<double>>(beside, c), js::ii(t)) - js::get(b, js::ii(0.0)));  // arima.ts:500
-  for (double k = 0.0; (k < nd); k++) {
-    (e -= (js::get(dl, js::ii(k)) * js::get(b, js::ii((r + k)))));  // arima.ts:500
-  }  // arima.ts:500
-  js::get_elem<js::Array<double>>(innovations, c).push((e / root));  // arima.ts:501
-  for (double k = 0.0; (k < rd); k++) {
-    (js::ref(b, js::ii(k)) += (((js::get(PZ, js::ii(k)) * e)) / F));  // arima.ts:502
-  }  // arima.ts:502
-});  // arima.ts:499
-      js::get_elem<js::Array<double>>(innovations, js::length(states)).push((v / root));  // arima.ts:504
-    }  // arima.ts:497
-    for (double k = 0.0; (k < rd); k++) {
-      (js::ref(a, js::ii(k)) += (((js::get(PZ, js::ii(k)) * v)) / F));  // arima.ts:506
-    }  // arima.ts:506
     for (double i = 0.0; (i < rd); i++) {
-      double pi = (js::get(PZ, js::ii(i)) / F);  // arima.ts:507
-      for (double j = 0.0; (j < rd); j++) {
-        (js::ref(P, js::ii(((i * rd) + j))) -= (pi * js::get(PZ, js::ii(j))));  // arima.ts:507
-      }  // arima.ts:507
+      double v = js::get(P, js::ii((i * rd)));  // arima.ts:493
+      for (double k = 0.0; (k < nd); k++) {
+        (v += (js::get(P, js::ii((((i * rd) + r) + k))) * js::get(dl, js::ii(k))));  // arima.ts:493
+      }  // arima.ts:493
+      (js::ref(PZ, js::ii(i)) = v);  // arima.ts:493
+    }  // arima.ts:493
+    double F = js::get(PZ, js::ii(0.0));  // arima.ts:494
+    for (double k = 0.0; (k < nd); k++) {
+      (F += (js::get(PZ, js::ii((r + k))) * js::get(dl, js::ii(k))));  // arima.ts:494
+    }  // arima.ts:494
+    double v = (yt - fc);  // arima.ts:495
+    if (!light) {
+      (js::ref(resid, js::ii(t)) = (v / js::Math::sqrt(F)));  // arima.ts:496
+    }  // arima.ts:496
+    if ((js::truthy(diffuse) ? !js::cast<js::Set<double>>(diffuse).has(t) : (F < 10000.0))) {
+      (ssq += (((v * v)) / F));  // arima.ts:497
+      (sumlog += js::Math::log(F));  // arima.ts:497
+      nu++;  // arima.ts:497
+      if (!light) {
+        counted.push(t);  // arima.ts:497
+      }  // arima.ts:497
+    }  // arima.ts:497
+    if (js::truthy(js::logical_and<js::Opt<js::Array<js::Array<double>>>>(innovations, [&]() { return beside; }))) {
+      double root = js::Math::sqrt(F);  // arima.ts:499
+      states.forEach([&](js::Float64Array b, double c) -> void {
+  double e = (js::get(js::get_elem<js::Array<double>>(beside, c), js::ii(t)) - js::get(b, js::ii(0.0)));  // arima.ts:501
+  for (double k = 0.0; (k < nd); k++) {
+    (e -= (js::get(dl, js::ii(k)) * js::get(b, js::ii((r + k)))));  // arima.ts:501
+  }  // arima.ts:501
+  js::get_elem<js::Array<double>>(innovations, c).push((e / root));  // arima.ts:502
+  for (double k = 0.0; (k < rd); k++) {
+    (js::ref(b, js::ii(k)) += (((js::get(PZ, js::ii(k)) * e)) / F));  // arima.ts:503
+  }  // arima.ts:503
+});  // arima.ts:500
+      js::get_elem<js::Array<double>>(innovations, js::length(states)).push((v / root));  // arima.ts:505
+    }  // arima.ts:498
+    for (double k = 0.0; (k < rd); k++) {
+      (js::ref(a, js::ii(k)) += (((js::get(PZ, js::ii(k)) * v)) / F));  // arima.ts:507
     }  // arima.ts:507
-  }  // arima.ts:456
-  (M, js::undefined);  // arima.ts:509
+    for (double i = 0.0; (i < rd); i++) {
+      double pi = (js::get(PZ, js::ii(i)) / F);  // arima.ts:508
+      for (double j = 0.0; (j < rd); j++) {
+        (js::ref(P, js::ii(((i * rd) + j))) -= (pi * js::get(PZ, js::ii(j))));  // arima.ts:508
+      }  // arima.ts:508
+    }  // arima.ts:508
+  }  // arima.ts:457
+  (M, js::undefined);  // arima.ts:510
   if (light) {
-    return [&]() { auto __o15 = js::make<::rs::timeseries::arima::FilterResult>(); __o15->ssq = ssq; __o15->sumlog = sumlog; __o15->nu = nu; __o15->resid = resid; __o15->a = js::Array<double>{}; __o15->P = js::Array<js::Array<double>>{}; __o15->counted = counted; js::spread_fields(__o15, (js::logical_and<js::Opt<js::Obj<::rs::_anon::kalman_Anon>>>(innovations, [&]() { return js::cast<js::Opt<js::Obj<::rs::_anon::kalman_Anon>>>([&]() { auto __o16 = js::make<::rs::_anon::kalman_Anon>(); __o16->innovations = js::cast<js::Array<js::Array<double>>>(innovations); return __o16; }()); }))); return __o15; }();  // arima.ts:510
-  }  // arima.ts:510
-  js::Array<js::Array<double>> Pout = js::Array<js::Array<double>>{};  // arima.ts:511
-  for (double i = 0.0; (i < rd); i++) {
-    Pout.push(js::Array_from<double>(js::cast<js::Float64Array>(P.subarray((i * rd), js::cast<js::Opt<double>>((((i + 1.0)) * rd))))));  // arima.ts:511
+    return [&]() { auto __o15 = js::make<::rs::timeseries::arima::FilterResult>(); __o15->ssq = ssq; __o15->sumlog = sumlog; __o15->nu = nu; __o15->resid = resid; __o15->a = js::Array<double>{}; __o15->P = js::Array<js::Array<double>>{}; __o15->counted = counted; js::spread_fields(__o15, (js::logical_and<js::Opt<js::Obj<::rs::_anon::kalman_Anon>>>(innovations, [&]() { return js::cast<js::Opt<js::Obj<::rs::_anon::kalman_Anon>>>([&]() { auto __o16 = js::make<::rs::_anon::kalman_Anon>(); __o16->innovations = js::cast<js::Array<js::Array<double>>>(innovations); return __o16; }()); }))); return __o15; }();  // arima.ts:511
   }  // arima.ts:511
-  return [&]() { auto __o17 = js::make<::rs::timeseries::arima::FilterResult>(); __o17->ssq = ssq; __o17->sumlog = sumlog; __o17->nu = nu; __o17->resid = resid; __o17->a = js::Array_from<double>(a); __o17->P = Pout; __o17->counted = counted; return __o17; }();  // arima.ts:512
+  auto unusable = [&](double v, double i) -> bool { return (!js::Number::isFinite(v) || !((js::get(P, ((i * rd) + i)) > (-0.000001)))); };  // arima.ts:515
+  if ((((!wide && (p > 0.0)) && a.some(unusable)) && ::rs::timeseries::arima::arToPacf(phi).some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); })))) {
+    return ::rs::timeseries::arima::kalman(y, phi, theta, delta, kappa, js::cast<js::Opt<bool>>(light), diffuse, beside, js::cast<js::Opt<bool>>(true));  // arima.ts:516
+  }  // arima.ts:516
+  js::Array<js::Array<double>> Pout = js::Array<js::Array<double>>{};  // arima.ts:517
+  for (double i = 0.0; (i < rd); i++) {
+    Pout.push(js::Array_from<double>(js::cast<js::Float64Array>(P.subarray((i * rd), js::cast<js::Opt<double>>((((i + 1.0)) * rd))))));  // arima.ts:517
+  }  // arima.ts:517
+  return [&]() { auto __o17 = js::make<::rs::timeseries::arima::FilterResult>(); __o17->ssq = ssq; __o17->sumlog = sumlog; __o17->nu = nu; __o17->resid = resid; __o17->a = js::Array_from<double>(a); __o17->P = Pout; __o17->counted = counted; return __o17; }();  // arima.ts:518
 }
 
-// arima.ts:521
+// arima.ts:527
 js::Obj<::rs::_anon::likelihoodGivenLevels_Result> likelihoodGivenLevels(const js::Array<double>& y, const js::Array<double>& phi, const js::Array<double>& theta, const js::Array<double>& delta, const js::Array<js::Array<double>>& levels) {
-  js::Obj<::rs::timeseries::arima::FilterResult> f = ::rs::timeseries::arima::kalman(y, phi, theta, delta, 0.0, js::cast<js::Opt<bool>>(true), js::arg_copy(js::cast<js::Opt<js::Set<double>>>(js::Set<double>())), js::cast<js::Opt<js::Array<js::Array<double>>>>(levels));  // arima.ts:522
-  js::Array<js::Array<double>> columns = js::cast<js::Array<js::Array<double>>>(js::deref(f, "innovations")->innovations);  // arima.ts:523
-  js::Array<js::Array<double>> basis = js::Array<js::Array<double>>{};  // arima.ts:523
-  auto __d18 = f;  // arima.ts:524
+  js::Obj<::rs::timeseries::arima::FilterResult> f = ::rs::timeseries::arima::kalman(y, phi, theta, delta, 0.0, js::cast<js::Opt<bool>>(true), js::arg_copy(js::cast<js::Opt<js::Set<double>>>(js::Set<double>())), js::cast<js::Opt<js::Array<js::Array<double>>>>(levels));  // arima.ts:528
+  js::Array<js::Array<double>> columns = js::cast<js::Array<js::Array<double>>>(js::deref(f, "innovations")->innovations);  // arima.ts:529
+  js::Array<js::Array<double>> basis = js::Array<js::Array<double>>{};  // arima.ts:529
+  auto __d18 = f;  // arima.ts:530
   double sumlog = js::deref(__d18, "sumlog")->sumlog;
   auto dot = [&](js::Array<double> a, js::Array<double> b) -> double {
-  double z = 0.0;  // arima.ts:525
+  double z = 0.0;  // arima.ts:531
   for (double i = 0.0; (i < js::length(a)); i++) {
-    (z += (js::get(a, js::ii(i)) * js::get(b, js::ii(i))));  // arima.ts:525
-  }  // arima.ts:525
-  return z;  // arima.ts:525
-};  // arima.ts:525
+    (z += (js::get(a, js::ii(i)) * js::get(b, js::ii(i))));  // arima.ts:531
+  }  // arima.ts:531
+  return z;  // arima.ts:531
+};  // arima.ts:531
   auto residual = [&](js::Array<double> v) -> js::Array<double> {
   for (double pass = 0.0; (pass < 2.0); pass++) {
     for (js::Array<double> b : js::arg_copy(basis)) {
-      double c = js::fn_of(dot, "dot")(b, v);  // arima.ts:528
+      double c = js::fn_of(dot, "dot")(b, v);  // arima.ts:534
       for (double i = 0.0; (i < js::length(v)); i++) {
-        (js::ref(v, js::ii(i)) -= (c * js::get(b, js::ii(i))));  // arima.ts:528
-      }  // arima.ts:528
-    }  // arima.ts:528
-  }  // arima.ts:528
-  return v;  // arima.ts:529
-};  // arima.ts:527
+        (js::ref(v, js::ii(i)) -= (c * js::get(b, js::ii(i))));  // arima.ts:534
+      }  // arima.ts:534
+    }  // arima.ts:534
+  }  // arima.ts:534
+  return v;  // arima.ts:535
+};  // arima.ts:533
   for (double j = 0.0; (j < js::length(levels)); j++) {
-    js::Array<double> v = js::fn_of(residual, "residual")(js::get(columns, js::ii(j)));  // arima.ts:532
-    double size = js::Math::sqrt(js::fn_of(dot, "dot")(v, v));  // arima.ts:532
-    (sumlog += (2.0 * js::Math::log(size)));  // arima.ts:533
-    basis.push(js::cast<js::Array<double>>(v.map([&](double e) -> double { return (e / size); })));  // arima.ts:533
-  }  // arima.ts:531
-  js::Array<double> e = js::fn_of(residual, "residual")(js::get(columns, js::ii(js::length(levels))));  // arima.ts:535
-  return [&]() { auto __o19 = js::make<::rs::_anon::likelihoodGivenLevels_Result>(); __o19->ssq = js::fn_of(dot, "dot")(e, e); __o19->sumlog = sumlog; __o19->nu = (js::deref(f, "nu")->nu - js::length(levels)); return __o19; }();  // arima.ts:536
+    js::Array<double> v = js::fn_of(residual, "residual")(js::get(columns, js::ii(j)));  // arima.ts:538
+    double size = js::Math::sqrt(js::fn_of(dot, "dot")(v, v));  // arima.ts:538
+    (sumlog += (2.0 * js::Math::log(size)));  // arima.ts:539
+    basis.push(js::cast<js::Array<double>>(v.map([&](double e) -> double { return (e / size); })));  // arima.ts:539
+  }  // arima.ts:537
+  js::Array<double> e = js::fn_of(residual, "residual")(js::get(columns, js::ii(js::length(levels))));  // arima.ts:541
+  return [&]() { auto __o19 = js::make<::rs::_anon::likelihoodGivenLevels_Result>(); __o19->ssq = js::fn_of(dot, "dot")(e, e); __o19->sumlog = sumlog; __o19->nu = (js::deref(f, "nu")->nu - js::length(levels)); return __o19; }();  // arima.ts:542
 }
 
-// arima.ts:545
+// arima.ts:551
 js::Array<double> innovationsGivenLevels(const js::Array<double>& y, const js::Array<double>& phi, const js::Array<double>& theta, const js::Array<double>& delta, const js::Array<js::Array<double>>& levels, const js::Set<double>& determining) {
-  js::Array<js::Array<double>> columns = js::cast<js::Array<js::Array<double>>>(js::deref(::rs::timeseries::arima::kalman(y, phi, theta, delta, 0.0, js::cast<js::Opt<bool>>(true), js::arg_copy(js::cast<js::Opt<js::Set<double>>>(js::Set<double>())), js::cast<js::Opt<js::Array<js::Array<double>>>>(levels)), "innovations")->innovations);  // arima.ts:546
-  double k = js::length(levels);  // arima.ts:546
-  js::Array<js::Opt<js::Array<double>>> triangle = js::cast<js::Array<js::Opt<js::Array<double>>>>(js::Array<js::Undefined>::of_length(k).fill(js::undefined));  // arima.ts:547
-  double at = 0.0;  // arima.ts:548
+  js::Array<js::Array<double>> columns = js::cast<js::Array<js::Array<double>>>(js::deref(::rs::timeseries::arima::kalman(y, phi, theta, delta, 0.0, js::cast<js::Opt<bool>>(true), js::arg_copy(js::cast<js::Opt<js::Set<double>>>(js::Set<double>())), js::cast<js::Opt<js::Array<js::Array<double>>>>(levels)), "innovations")->innovations);  // arima.ts:552
+  double k = js::length(levels);  // arima.ts:552
+  js::Array<js::Opt<js::Array<double>>> triangle = js::cast<js::Array<js::Opt<js::Array<double>>>>(js::Array<js::Undefined>::of_length(k).fill(js::undefined));  // arima.ts:553
+  double at = 0.0;  // arima.ts:554
   return js::cast<js::Array<double>>(y.map([&](double v, double t) -> double {
   if (js::Number::isNaN(v)) {
-    return js::NaN;  // arima.ts:550
-  }  // arima.ts:550
-  js::Array<double> row = js::cast<js::Array<double>>(columns.map([&](js::Array<double> c) -> double { return js::get(c, js::ii(at)); }));  // arima.ts:551
-  at++;  // arima.ts:552
+    return js::NaN;  // arima.ts:556
+  }  // arima.ts:556
+  js::Array<double> row = js::cast<js::Array<double>>(columns.map([&](js::Array<double> c) -> double { return js::get(c, js::ii(at)); }));  // arima.ts:557
+  at++;  // arima.ts:558
   for (double j = 0.0; (j < k); j++) {
-    js::Opt<js::Array<double>> old = js::get(triangle, js::ii(j));  // arima.ts:554
+    js::Opt<js::Array<double>> old = js::get(triangle, js::ii(j));  // arima.ts:560
     if (js::is_undefined(old)) {
       if ((determining.has(t) && (js::Math::abs(js::get(row, js::ii(j))) > 1e-9))) {
-        (js::ref(triangle, js::ii(j)) = js::cast<js::Opt<js::Array<double>>>(row.slice()));  // arima.ts:557
-        return 0.0;  // arima.ts:557
-      }  // arima.ts:557
+        (js::ref(triangle, js::ii(j)) = js::cast<js::Opt<js::Array<double>>>(row.slice()));  // arima.ts:563
+        return 0.0;  // arima.ts:563
+      }  // arima.ts:563
       continue;
-    }  // arima.ts:555
-    double size = (js::Math::hypot(js::get_elem<double>(old, j), js::get(row, js::ii(j))) * js::Math::sign(js::get_elem<double>(old, j)));  // arima.ts:560
-    double c = (js::get_elem<double>(old, j) / size);  // arima.ts:560
-    double s = (js::get(row, js::ii(j)) / size);  // arima.ts:560
-    for (double i = j; (i <= k); i++) {
-      double a = js::get_elem<double>(old, i);  // arima.ts:561
-      double b = js::get(row, js::ii(i));  // arima.ts:561
-      (js::ref(js::cast<js::Array<double>>(old), js::ii(i)) = ((c * a) + (s * b)));  // arima.ts:561
-      (js::ref(row, js::ii(i)) = ((c * b) - (s * a)));  // arima.ts:561
     }  // arima.ts:561
-  }  // arima.ts:553
-  return js::get(row, js::ii(k));  // arima.ts:563
-}));  // arima.ts:549
+    double size = (js::Math::hypot(js::get_elem<double>(old, j), js::get(row, js::ii(j))) * js::Math::sign(js::get_elem<double>(old, j)));  // arima.ts:566
+    double c = (js::get_elem<double>(old, j) / size);  // arima.ts:566
+    double s = (js::get(row, js::ii(j)) / size);  // arima.ts:566
+    for (double i = j; (i <= k); i++) {
+      double a = js::get_elem<double>(old, i);  // arima.ts:567
+      double b = js::get(row, js::ii(i));  // arima.ts:567
+      (js::ref(js::cast<js::Array<double>>(old), js::ii(i)) = ((c * a) + (s * b)));  // arima.ts:567
+      (js::ref(row, js::ii(i)) = ((c * b) - (s * a)));  // arima.ts:567
+    }  // arima.ts:567
+  }  // arima.ts:559
+  return js::get(row, js::ii(k));  // arima.ts:569
+}));  // arima.ts:555
 }
 
-// arima.ts:571
+// arima.ts:577
 js::Obj<::rs::_anon::cssResiduals_Result> cssResiduals(const js::Array<double>& x, const js::Array<double>& phi, const js::Array<double>& theta, const js::Array<double>& delta, double nCond, const js::Array<double>& arLags) {
-  double n = js::length(x);  // arima.ts:572
-  double nd = js::length(delta);  // arima.ts:572
-  js::Array<double> w = js::Array<double>::of_length(n).fill(js::NaN);  // arima.ts:573
+  double n = js::length(x);  // arima.ts:578
+  double nd = js::length(delta);  // arima.ts:578
+  js::Array<double> w = js::Array<double>::of_length(n).fill(js::NaN);  // arima.ts:579
   ::rs::timeseries::arima::differenced(x, delta).forEach([&](double v, double i) -> void {
-  (js::ref(w, js::ii((i + nd))) = v);  // arima.ts:574
-});  // arima.ts:574
-  js::Array<double> e = js::Array<double>::of_length(n).fill(0.0);  // arima.ts:575
-  double ssq = 0.0;  // arima.ts:575
-  double nu = 0.0;  // arima.ts:575
+  (js::ref(w, js::ii((i + nd))) = v);  // arima.ts:580
+});  // arima.ts:580
+  js::Array<double> e = js::Array<double>::of_length(n).fill(0.0);  // arima.ts:581
+  double ssq = 0.0;  // arima.ts:581
+  double nu = 0.0;  // arima.ts:581
   for (double t = nCond; (t < n); t++) {
-    double v = js::get(w, t);  // arima.ts:577
+    double v = js::get(w, t);  // arima.ts:583
     for (double lag : js::arg_copy(arLags)) {
-      (v -= (js::get(phi, (lag - 1.0)) * ((((t - lag) >= 0.0) ? js::get(w, (t - lag)) : 0.0))));  // arima.ts:578
-    }  // arima.ts:578
+      (v -= (js::get(phi, (lag - 1.0)) * ((((t - lag) >= 0.0) ? js::get(w, (t - lag)) : 0.0))));  // arima.ts:584
+    }  // arima.ts:584
     for (double j = 0.0; (j < js::length(theta)); j++) {
-      (v -= (js::get(theta, js::ii(j)) * (((((t - j) - 1.0) >= 0.0) ? js::get(e, ((t - j) - 1.0)) : 0.0))));  // arima.ts:579
-    }  // arima.ts:579
-    (js::ref(e, t) = v);  // arima.ts:580
+      (v -= (js::get(theta, js::ii(j)) * (((((t - j) - 1.0) >= 0.0) ? js::get(e, ((t - j) - 1.0)) : 0.0))));  // arima.ts:585
+    }  // arima.ts:585
+    (js::ref(e, t) = v);  // arima.ts:586
     if (!js::Number::isNaN(v)) {
-      (ssq += (v * v));  // arima.ts:581
-      nu++;  // arima.ts:581
-    }  // arima.ts:581
+      (ssq += (v * v));  // arima.ts:587
+      nu++;  // arima.ts:587
+    }  // arima.ts:587
     else {
-      (js::ref(e, t) = 0.0);  // arima.ts:581
+      (js::ref(e, t) = 0.0);  // arima.ts:587
     }
-  }  // arima.ts:576
-  js::Array<double> resid = js::cast<js::Array<double>>(e.map([&](double v, double t) -> double { return (((t < nCond) ? 0.0 : (js::Number::isNaN(js::get(w, js::ii(t))) ? js::NaN : v))); }));  // arima.ts:583
-  return [&]() { auto __o20 = js::make<::rs::_anon::cssResiduals_Result>(); __o20->ssq = ssq; __o20->nu = nu; __o20->resid = resid; return __o20; }();  // arima.ts:584
+  }  // arima.ts:582
+  js::Array<double> resid = js::cast<js::Array<double>>(e.map([&](double v, double t) -> double { return (((t < nCond) ? 0.0 : (js::Number::isNaN(js::get(w, js::ii(t))) ? js::NaN : v))); }));  // arima.ts:589
+  return [&]() { auto __o20 = js::make<::rs::_anon::cssResiduals_Result>(); __o20->ssq = ssq; __o20->nu = nu; __o20->resid = resid; return __o20; }();  // arima.ts:590
 }
 
-// arima.ts:595
+// arima.ts:601
 js::Obj<::rs::timeseries::arima::ArimaOptions> checkedOrders(const js::Obj<::rs::timeseries::arima::ArimaOptions>& opt) {
   auto check = [&](js::Array<double> o, js::String name) -> js::Array<double> {
   if (((!js::Array_isArray(o) || (js::length(js::cast<js::Array<js::Value>>(o)) != 3.0)) || !js::cast<js::Array<js::Value>>(o).every([&](js::Value v) -> bool { return ((js::is_number(v) && js::Number_isFinite_value(v)) && (js::cast<double>(v) >= 0.0)); }))) {
-    throw js::RangeError(js::concat(js::String("'"), name, js::String("' must be a non-negative numeric vector of length 3")));  // arima.ts:598
-  }  // arima.ts:597
-  return js::cast<js::Array<double>>(js::cast<js::Array<js::Value>>(o).map(std::function<double(double)>([](double v) { return js::Math::trunc(v); })));  // arima.ts:600
-};  // arima.ts:596
-  js::Opt<std::variant<js::Obj<::rs::timeseries::arima::ArimaSeasonal>, std::array<double, 3>>> seas = js::deref(opt, "seasonal")->seasonal;  // arima.ts:602
-  return [&]() { auto __o21 = js::make<::rs::timeseries::arima::ArimaOptions>(); js::spread_fields(__o21, opt); if (!js::is_undefined(js::deref(opt, "order")->order)) { __o21->order = js::cast<js::Opt<std::array<double, 3>>>(js::cast<std::array<double, 3>>(js::fn_of(check, "check")(js::cast<js::Array<double>>(js::deref(opt, "order")->order), js::String("order")))); } js::spread_fields(__o21, ((js::Array_isArray(seas) ? [&]() { auto __o22 = js::make<::rs::timeseries::arima::ArimaOptions>(); __o22->seasonal = js::cast<js::Opt<std::variant<js::Obj<::rs::timeseries::arima::ArimaSeasonal>, std::array<double, 3>>>>(js::cast<std::array<double, 3>>(js::fn_of(check, "check")(js::cast<js::Array<double>>(seas), js::String("seasonal")))); return __o22; }() : ((!js::is_undefined(seas) && !js::is_undefined(js::deref((js::cast<js::Obj<::rs::timeseries::arima::ArimaSeasonal>>(seas)), "order")->order)) ? [&]() { auto __o23 = js::make<::rs::timeseries::arima::ArimaOptions>(); __o23->seasonal = js::cast<js::Opt<std::variant<js::Obj<::rs::timeseries::arima::ArimaSeasonal>, std::array<double, 3>>>>([&]() { auto __o24 = js::make<::rs::timeseries::arima::ArimaSeasonal>(); js::spread_fields(__o24, (js::cast<js::Obj<::rs::timeseries::arima::ArimaSeasonal>>(seas))); __o24->order = js::cast<js::Opt<std::array<double, 3>>>(js::cast<std::array<double, 3>>(js::fn_of(check, "check")(js::cast<js::Array<double>>(js::cast<std::array<double, 3>>(js::deref((js::cast<js::Obj<::rs::timeseries::arima::ArimaSeasonal>>(seas)), "order")->order)), js::String("seasonal$order")))); return __o24; }()); return __o23; }() : [&]() { auto __o25 = js::make<::rs::timeseries::arima::ArimaOptions>();  return __o25; }())))); return __o21; }();  // arima.ts:603
+    throw js::RangeError(js::concat(js::String("'"), name, js::String("' must be a non-negative numeric vector of length 3")));  // arima.ts:604
+  }  // arima.ts:603
+  return js::cast<js::Array<double>>(js::cast<js::Array<js::Value>>(o).map(std::function<double(double)>([](double v) { return js::Math::trunc(v); })));  // arima.ts:606
+};  // arima.ts:602
+  js::Opt<std::variant<js::Obj<::rs::timeseries::arima::ArimaSeasonal>, std::array<double, 3>>> seas = js::deref(opt, "seasonal")->seasonal;  // arima.ts:608
+  return [&]() { auto __o21 = js::make<::rs::timeseries::arima::ArimaOptions>(); js::spread_fields(__o21, opt); if (!js::is_undefined(js::deref(opt, "order")->order)) { __o21->order = js::cast<js::Opt<std::array<double, 3>>>(js::cast<std::array<double, 3>>(js::fn_of(check, "check")(js::cast<js::Array<double>>(js::deref(opt, "order")->order), js::String("order")))); } js::spread_fields(__o21, ((js::Array_isArray(seas) ? [&]() { auto __o22 = js::make<::rs::timeseries::arima::ArimaOptions>(); __o22->seasonal = js::cast<js::Opt<std::variant<js::Obj<::rs::timeseries::arima::ArimaSeasonal>, std::array<double, 3>>>>(js::cast<std::array<double, 3>>(js::fn_of(check, "check")(js::cast<js::Array<double>>(seas), js::String("seasonal")))); return __o22; }() : ((!js::is_undefined(seas) && !js::is_undefined(js::deref((js::cast<js::Obj<::rs::timeseries::arima::ArimaSeasonal>>(seas)), "order")->order)) ? [&]() { auto __o23 = js::make<::rs::timeseries::arima::ArimaOptions>(); __o23->seasonal = js::cast<js::Opt<std::variant<js::Obj<::rs::timeseries::arima::ArimaSeasonal>, std::array<double, 3>>>>([&]() { auto __o24 = js::make<::rs::timeseries::arima::ArimaSeasonal>(); js::spread_fields(__o24, (js::cast<js::Obj<::rs::timeseries::arima::ArimaSeasonal>>(seas))); __o24->order = js::cast<js::Opt<std::array<double, 3>>>(js::cast<std::array<double, 3>>(js::fn_of(check, "check")(js::cast<js::Array<double>>(js::cast<std::array<double, 3>>(js::deref((js::cast<js::Obj<::rs::timeseries::arima::ArimaSeasonal>>(seas)), "order")->order)), js::String("seasonal$order")))); return __o24; }()); return __o23; }() : [&]() { auto __o25 = js::make<::rs::timeseries::arima::ArimaOptions>();  return __o25; }())))); return __o21; }();  // arima.ts:609
 }
 
-// arima.ts:612
+// arima.ts:618
 js::Obj<::rs::_anon::normalizeSeasonal_Result> normalizeSeasonal(const js::Obj<::rs::timeseries::arima::ArimaOptions>& opt) {
-  js::Opt<std::variant<js::Obj<::rs::timeseries::arima::ArimaSeasonal>, std::array<double, 3>>> seas = js::deref(opt, "seasonal")->seasonal;  // arima.ts:613
+  js::Opt<std::variant<js::Obj<::rs::timeseries::arima::ArimaSeasonal>, std::array<double, 3>>> seas = js::deref(opt, "seasonal")->seasonal;  // arima.ts:619
   if (((!js::is_undefined(seas) && !js::Array_isArray(seas)) && js::is_undefined(js::deref((js::cast<js::Obj<::rs::timeseries::arima::ArimaSeasonal>>(seas)), "order")->order))) {
-    throw js::RangeError(js::String("'seasonal' must be a list with component 'order'"));  // arima.ts:615
-  }  // arima.ts:615
-  js::Array<double> order = (js::Array_isArray(seas) ? (js::cast<js::Array<double>>(seas)) : js::cast<js::Array<double>>((js::nullish<std::array<double, 3>>([&]() -> js::Opt<std::array<double, 3>> { auto __o26 = (js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaSeasonal>>>(seas)); if (js::is_nullish(__o26)) return js::cast<js::Opt<std::array<double, 3>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::timeseries::arima::ArimaSeasonal>>(__o26), "order")->order; }(), [&]() { return std::array<double, 3>{0.0, 0.0, 0.0}; }))));  // arima.ts:616
-  double period = js::nullish<double>(js::nullish<js::Opt<double>>(((js::Array_isArray(seas) ? js::cast<js::Opt<double>>(js::undefined) : [&]() -> js::Opt<double> { auto __o27 = (js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaSeasonal>>>(seas)); if (js::is_nullish(__o27)) return js::cast<js::Opt<double>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::timeseries::arima::ArimaSeasonal>>(__o27), "period")->period; }())), [&]() { return js::deref(opt, "frequency")->frequency; }), [&]() { return 1.0; });  // arima.ts:617
+    throw js::RangeError(js::String("'seasonal' must be a list with component 'order'"));  // arima.ts:621
+  }  // arima.ts:621
+  js::Array<double> order = (js::Array_isArray(seas) ? (js::cast<js::Array<double>>(seas)) : js::cast<js::Array<double>>((js::nullish<std::array<double, 3>>([&]() -> js::Opt<std::array<double, 3>> { auto __o26 = (js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaSeasonal>>>(seas)); if (js::is_nullish(__o26)) return js::cast<js::Opt<std::array<double, 3>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::timeseries::arima::ArimaSeasonal>>(__o26), "order")->order; }(), [&]() { return std::array<double, 3>{0.0, 0.0, 0.0}; }))));  // arima.ts:622
+  double period = js::nullish<double>(js::nullish<js::Opt<double>>(((js::Array_isArray(seas) ? js::cast<js::Opt<double>>(js::undefined) : [&]() -> js::Opt<double> { auto __o27 = (js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaSeasonal>>>(seas)); if (js::is_nullish(__o27)) return js::cast<js::Opt<double>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::timeseries::arima::ArimaSeasonal>>(__o27), "period")->period; }())), [&]() { return js::deref(opt, "frequency")->frequency; }), [&]() { return 1.0; });  // arima.ts:623
   if (((((js::get(order, js::ii(0.0)) + js::get(order, js::ii(1.0))) + js::get(order, js::ii(2.0))) > 0.0) && !((period >= 1.0)))) {
-    throw js::RangeError(js::String("the seasonal period must be at least 1"));  // arima.ts:620
-  }  // arima.ts:620
-  return [&]() { auto __o28 = js::make<::rs::_anon::normalizeSeasonal_Result>(); __o28->P = js::get(order, js::ii(0.0)); __o28->D = js::get(order, js::ii(1.0)); __o28->Q = js::get(order, js::ii(2.0)); __o28->s = js::Math::trunc(period); return __o28; }();  // arima.ts:622
+    throw js::RangeError(js::String("the seasonal period must be at least 1"));  // arima.ts:626
+  }  // arima.ts:626
+  return [&]() { auto __o28 = js::make<::rs::_anon::normalizeSeasonal_Result>(); __o28->P = js::get(order, js::ii(0.0)); __o28->D = js::get(order, js::ii(1.0)); __o28->Q = js::get(order, js::ii(2.0)); __o28->s = js::Math::trunc(period); return __o28; }();  // arima.ts:628
 }
 
-// arima.ts:626
+// arima.ts:632
 js::Array<double> differenced(const js::Array<double>& v, const js::Array<double>& delta) {
-  return js::cast<js::Array<double>>(v.slice(js::length(delta)).map([&](double w, double i) -> double { return js::cast<double>(delta.reduce([&](double z, double dk, double k) -> double { return (((dk == 0.0) ? z : (z - (dk * js::get(v, js::ii((((i + js::length(delta)) - k) - 1.0))))))); }, w)); }));  // arima.ts:627
+  return js::cast<js::Array<double>>(v.slice(js::length(delta)).map([&](double w, double i) -> double { return js::cast<double>(delta.reduce([&](double z, double dk, double k) -> double { return (((dk == 0.0) ? z : (z - (dk * js::get(v, js::ii((((i + js::length(delta)) - k) - 1.0))))))); }, w)); }));  // arima.ts:633
 }
 
-// arima.ts:636
+// arima.ts:642
 js::Obj<::rs::_anon::removedParts_Result> removedParts(const js::Array<js::Array<double>>& columns, const js::Array<double>& rows, double n, const js::Array<double>& delta) {
-  double nd = js::length(delta);  // arima.ts:637
-  js::Array<double> lags = js::cast<js::Array<double>>(delta.flatMap([&](double dk, double k) -> js::Array<double> { return (((dk == 0.0) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{k})); }));  // arima.ts:637
+  double nd = js::length(delta);  // arima.ts:643
+  js::Array<double> lags = js::cast<js::Array<double>>(delta.flatMap([&](double dk, double k) -> js::Array<double> { return (((dk == 0.0) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{k})); }));  // arima.ts:643
   auto extend = [&](js::Array<double> start) -> js::Array<double> {
-  js::Array<double> g = start.slice(0.0, js::cast<js::Opt<double>>(n));  // arima.ts:639
+  js::Array<double> g = start.slice(0.0, js::cast<js::Opt<double>>(n));  // arima.ts:645
   for (double t = js::length(g); (t < n); t++) {
-    double v = 0.0;  // arima.ts:640
+    double v = 0.0;  // arima.ts:646
     for (double k : js::arg_copy(lags)) {
-      (v += (js::get(delta, k) * js::get(g, ((t - k) - 1.0))));  // arima.ts:640
-    }  // arima.ts:640
-    g.push(v);  // arima.ts:640
-  }  // arima.ts:640
-  return g;  // arima.ts:641
-};  // arima.ts:638
-  js::Array<double> level = js::cast<js::Array<double>>(columns.map([&](js::Array<double> col) -> double { return js::get(col, js::get(rows, js::ii(0.0))); }));  // arima.ts:644
-  js::Array<js::Array<double>> starts = js::hole<js::Array<js::Array<double>>>();  // arima.ts:645
-  js::Array<double> determining = js::hole<js::Array<double>>();  // arima.ts:645
-  if (((js::length(rows) >= nd) && (((nd == 0.0) || js::seq(js::get_opt(rows, js::ii((nd - 1.0))), (nd - 1.0)))))) {
-    (determining = rows.slice(0.0, js::cast<js::Opt<double>>(nd)));  // arima.ts:647
-    (starts = js::cast<js::Array<js::Array<double>>>(columns.map([&](js::Array<double> col, double c) -> js::Array<double> { return js::cast<js::Array<double>>(col.slice(0.0, js::cast<js::Opt<double>>(nd)).map([&](double v) -> double { return (v - js::get(level, js::ii(c))); })); })));  // arima.ts:648
+      (v += (js::get(delta, k) * js::get(g, ((t - k) - 1.0))));  // arima.ts:646
+    }  // arima.ts:646
+    g.push(v);  // arima.ts:646
   }  // arima.ts:646
+  return g;  // arima.ts:647
+};  // arima.ts:644
+  js::Array<double> level = js::cast<js::Array<double>>(columns.map([&](js::Array<double> col) -> double { return js::get(col, js::get(rows, js::ii(0.0))); }));  // arima.ts:650
+  js::Array<js::Array<double>> starts = js::hole<js::Array<js::Array<double>>>();  // arima.ts:651
+  js::Array<double> determining = js::hole<js::Array<double>>();  // arima.ts:651
+  if (((js::length(rows) >= nd) && (((nd == 0.0) || js::seq(js::get_opt(rows, js::ii((nd - 1.0))), (nd - 1.0)))))) {
+    (determining = rows.slice(0.0, js::cast<js::Opt<double>>(nd)));  // arima.ts:653
+    (starts = js::cast<js::Array<js::Array<double>>>(columns.map([&](js::Array<double> col, double c) -> js::Array<double> { return js::cast<js::Array<double>>(col.slice(0.0, js::cast<js::Opt<double>>(nd)).map([&](double v) -> double { return (v - js::get(level, js::ii(c))); })); })));  // arima.ts:654
+  }  // arima.ts:652
   else {
-    js::Array<js::Array<double>> basis = js::Array_from_length<js::Array<double>>(nd, [&](js::Value _u, double j) -> js::Array<double> { return js::fn_of(extend, "extend")(js::Array_from_length<double>(nd, [&](js::Value _u, double i) -> double { return (((i == j) ? 1.0 : 0.0)); })); });  // arima.ts:651
-    js::Array<js::Obj<::rs::_anon::removedParts_solvedItem>> solved = js::Array<js::Obj<::rs::_anon::removedParts_solvedItem>>{};  // arima.ts:652
-    (determining = js::Array<double>{});  // arima.ts:652
+    js::Array<js::Array<double>> basis = js::Array_from_length<js::Array<double>>(nd, [&](js::Value _u, double j) -> js::Array<double> { return js::fn_of(extend, "extend")(js::Array_from_length<double>(nd, [&](js::Value _u, double i) -> double { return (((i == j) ? 1.0 : 0.0)); })); });  // arima.ts:657
+    js::Array<js::Obj<::rs::_anon::removedParts_solvedItem>> solved = js::Array<js::Obj<::rs::_anon::removedParts_solvedItem>>{};  // arima.ts:658
+    (determining = js::Array<double>{});  // arima.ts:658
     for (double t : js::arg_copy(rows)) {
       if ((js::length(solved) == nd)) {
         break;
-      }  // arima.ts:654
-      js::Array<double> row = js::array_lit<double>{js::spread(js::cast<js::Array<double>>(basis.map([&](js::Array<double> g) -> double { return js::get(g, t); }))), js::spread(js::cast<js::Array<double>>(columns.map([&](js::Array<double> col, double c) -> double { return (js::get(col, t) - js::get(level, js::ii(c))); })))}.a;  // arima.ts:655
-      double own = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(row.slice(0.0, js::cast<js::Opt<double>>(nd)).map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))))));  // arima.ts:656
+      }  // arima.ts:660
+      js::Array<double> row = js::array_lit<double>{js::spread(js::cast<js::Array<double>>(basis.map([&](js::Array<double> g) -> double { return js::get(g, t); }))), js::spread(js::cast<js::Array<double>>(columns.map([&](js::Array<double> col, double c) -> double { return (js::get(col, t) - js::get(level, js::ii(c))); })))}.a;  // arima.ts:661
+      double own = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(row.slice(0.0, js::cast<js::Opt<double>>(nd)).map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))))));  // arima.ts:662
       for (js::Obj<::rs::_anon::removedParts_solvedItem> __e29 : js::arg_copy(solved)) {
         double pivot = js::deref(__e29, "pivot")->pivot;
         js::Array<double> r = js::deref(__e29, "row")->row;
-        double f = js::get(row, pivot);  // arima.ts:657
+        double f = js::get(row, pivot);  // arima.ts:663
         if ((f != 0.0)) {
           for (double j = 0.0; (j < js::length(row)); j++) {
-            (js::ref(row, js::ii(j)) -= (f * js::get(r, js::ii(j))));  // arima.ts:657
-          }  // arima.ts:657
-        }  // arima.ts:657
-      }  // arima.ts:657
-      double pivot = 0.0;  // arima.ts:658
+            (js::ref(row, js::ii(j)) -= (f * js::get(r, js::ii(j))));  // arima.ts:663
+          }  // arima.ts:663
+        }  // arima.ts:663
+      }  // arima.ts:663
+      double pivot = 0.0;  // arima.ts:664
       for (double j = 1.0; (j < nd); j++) {
         if ((js::Math::abs(js::get(row, js::ii(j))) > js::Math::abs(js::get(row, js::ii(pivot))))) {
-          (pivot = j);  // arima.ts:658
-        }  // arima.ts:658
-      }  // arima.ts:658
+          (pivot = j);  // arima.ts:664
+        }  // arima.ts:664
+      }  // arima.ts:664
       if (!((js::Math::abs(js::get(row, js::ii(pivot))) > (1e-9 * own)))) {
         continue;
-      }  // arima.ts:659
-      double by = js::get(row, js::ii(pivot));  // arima.ts:660
+      }  // arima.ts:665
+      double by = js::get(row, js::ii(pivot));  // arima.ts:666
       for (double j = 0.0; (j < js::length(row)); j++) {
-        (js::ref(row, js::ii(j)) /= by);  // arima.ts:660
-      }  // arima.ts:660
+        (js::ref(row, js::ii(j)) /= by);  // arima.ts:666
+      }  // arima.ts:666
       for (js::Obj<::rs::_anon::removedParts_solvedItem> __e30 : js::arg_copy(solved)) {
         js::Array<double> r = js::deref(__e30, "row")->row;
-        double f = js::get(r, js::ii(pivot));  // arima.ts:661
+        double f = js::get(r, js::ii(pivot));  // arima.ts:667
         if ((f != 0.0)) {
           for (double j = 0.0; (j < js::length(row)); j++) {
-            (js::ref(r, js::ii(j)) -= (f * js::get(row, js::ii(j))));  // arima.ts:661
-          }  // arima.ts:661
-        }  // arima.ts:661
-      }  // arima.ts:661
-      solved.push([&]() { auto __o31 = js::make<::rs::_anon::removedParts_solvedItem>(); __o31->pivot = pivot; __o31->row = row; return __o31; }());  // arima.ts:662
-      determining.push(t);  // arima.ts:662
-    }  // arima.ts:653
+            (js::ref(r, js::ii(j)) -= (f * js::get(row, js::ii(j))));  // arima.ts:667
+          }  // arima.ts:667
+        }  // arima.ts:667
+      }  // arima.ts:667
+      solved.push([&]() { auto __o31 = js::make<::rs::_anon::removedParts_solvedItem>(); __o31->pivot = pivot; __o31->row = row; return __o31; }());  // arima.ts:668
+      determining.push(t);  // arima.ts:668
+    }  // arima.ts:659
     (starts = js::cast<js::Array<js::Array<double>>>(columns.map([&](js::Array<double> _u, double c) -> js::Array<double> {
-  js::Array<double> start = js::Array<double>::of_length(nd).fill(0.0);  // arima.ts:664
+  js::Array<double> start = js::Array<double>::of_length(nd).fill(0.0);  // arima.ts:670
   for (js::Obj<::rs::_anon::removedParts_solvedItem> __e32 : js::arg_copy(solved)) {
     double pivot = js::deref(__e32, "pivot")->pivot;
     js::Array<double> row = js::deref(__e32, "row")->row;
-    (js::ref(start, pivot) = js::get(row, js::ii((nd + c))));  // arima.ts:664
-  }  // arima.ts:664
-  return start;  // arima.ts:664
-})));  // arima.ts:664
+    (js::ref(start, pivot) = js::get(row, js::ii((nd + c))));  // arima.ts:670
+  }  // arima.ts:670
+  return start;  // arima.ts:670
+})));  // arima.ts:670
   }
-  return [&]() { auto __o33 = js::make<::rs::_anon::removedParts_Result>(); __o33->parts = js::cast<js::Array<js::Array<double>>>(starts.map([&](js::Array<double> start, double c) -> js::Array<double> { return js::cast<js::Array<double>>(js::fn_of(extend, "extend")(start).map([&](double v) -> double { return (v + js::get(level, js::ii(c))); })); })); __o33->determining = determining; return __o33; }();  // arima.ts:666
+  return [&]() { auto __o33 = js::make<::rs::_anon::removedParts_Result>(); __o33->parts = js::cast<js::Array<js::Array<double>>>(starts.map([&](js::Array<double> start, double c) -> js::Array<double> { return js::cast<js::Array<double>>(js::fn_of(extend, "extend")(start).map([&](double v) -> double { return (v + js::get(level, js::ii(c))); })); })); __o33->determining = determining; return __o33; }();  // arima.ts:672
 }
 
-// arima.ts:673
+// arima.ts:679
 js::Obj<::rs::_anon::orthogonalise_Result> orthogonalise(const js::Array<js::Array<double>>& columns, const js::Array<double>& rows) {
-  js::Array<js::Array<double>> basis = js::Array<js::Array<double>>{};  // arima.ts:674
-  js::Array<double> norms = js::Array<double>{};  // arima.ts:674
-  auto dot = [&](js::Array<double> a, js::Array<double> b) -> double { return js::cast<double>(a.reduce([&](double s, double v, double i) -> double { return (s + (v * js::get(b, js::ii(i)))); }, 0.0)); };  // arima.ts:675
+  js::Array<js::Array<double>> basis = js::Array<js::Array<double>>{};  // arima.ts:680
+  js::Array<double> norms = js::Array<double>{};  // arima.ts:680
+  auto dot = [&](js::Array<double> a, js::Array<double> b) -> double { return js::cast<double>(a.reduce([&](double s, double v, double i) -> double { return (s + (v * js::get(b, js::ii(i)))); }, 0.0)); };  // arima.ts:681
   for (js::Array<double> column : js::arg_copy(columns)) {
-    js::Array<double> v = js::cast<js::Array<double>>(rows.map([&](double t) -> double { return js::get(column, t); }));  // arima.ts:677
-    double top = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(v.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))))));  // arima.ts:678
+    js::Array<double> v = js::cast<js::Array<double>>(rows.map([&](double t) -> double { return js::get(column, t); }));  // arima.ts:683
+    double top = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(v.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))))));  // arima.ts:684
     if ((top > 0.0)) {
-      (v = js::cast<js::Array<double>>(v.map([&](double w) -> double { return (w / top); })));  // arima.ts:679
-    }  // arima.ts:679
-    double own = js::Math::sqrt(js::fn_of(dot, "dot")(v, v));  // arima.ts:680
+      (v = js::cast<js::Array<double>>(v.map([&](double w) -> double { return (w / top); })));  // arima.ts:685
+    }  // arima.ts:685
+    double own = js::Math::sqrt(js::fn_of(dot, "dot")(v, v));  // arima.ts:686
     for (double pass = 0.0; (pass < 2.0); pass++) {
       for (js::Array<double> b : js::arg_copy(basis)) {
-        double bb = js::fn_of(dot, "dot")(b, b);  // arima.ts:682
+        double bb = js::fn_of(dot, "dot")(b, b);  // arima.ts:688
         if ((bb > 0.0)) {
-          double c = (js::fn_of(dot, "dot")(b, v) / bb);  // arima.ts:683
-          (v = js::cast<js::Array<double>>(v.map([&](double w, double i) -> double { return (w - (c * js::get(b, js::ii(i)))); })));  // arima.ts:683
-        }  // arima.ts:683
-      }  // arima.ts:681
-    }  // arima.ts:681
-    double norm = ((own > 0.0) ? (js::Math::sqrt(js::fn_of(dot, "dot")(v, v)) / own) : 0.0);  // arima.ts:685
-    norms.push(norm);  // arima.ts:686
-    basis.push(((norm > ::rs::timeseries::arima::COLLINEAR) ? v : js::cast<js::Array<double>>(v.map([&]() -> double { return 0.0; }))));  // arima.ts:687
-  }  // arima.ts:676
-  return [&]() { auto __o34 = js::make<::rs::_anon::orthogonalise_Result>(); __o34->norms = norms; __o34->basis = basis; return __o34; }();  // arima.ts:689
+          double c = (js::fn_of(dot, "dot")(b, v) / bb);  // arima.ts:689
+          (v = js::cast<js::Array<double>>(v.map([&](double w, double i) -> double { return (w - (c * js::get(b, js::ii(i)))); })));  // arima.ts:689
+        }  // arima.ts:689
+      }  // arima.ts:687
+    }  // arima.ts:687
+    double norm = ((own > 0.0) ? (js::Math::sqrt(js::fn_of(dot, "dot")(v, v)) / own) : 0.0);  // arima.ts:691
+    norms.push(norm);  // arima.ts:692
+    basis.push(((norm > ::rs::timeseries::arima::COLLINEAR) ? v : js::cast<js::Array<double>>(v.map([&]() -> double { return 0.0; }))));  // arima.ts:693
+  }  // arima.ts:682
+  return [&]() { auto __o34 = js::make<::rs::_anon::orthogonalise_Result>(); __o34->norms = norms; __o34->basis = basis; return __o34; }();  // arima.ts:695
 }
 
-double COLLINEAR = js::module_init<double>([]() -> double { return 1e-11; }, "arima.ts:693");  // arima.ts:693
-// arima.ts:699
+double COLLINEAR = js::module_init<double>([]() -> double { return 1e-11; }, "arima.ts:699");  // arima.ts:699
+// arima.ts:705
 bool regressorsIdentified(const js::Array<js::Array<double>>& xreg, const js::Array<double>& observed, double n, double d, double D, double s) {
-  auto at = [&](double t) -> double { return ((((2.0 * t)) / js::Math::max(1.0, (n - 1.0))) - 1.0); };  // arima.ts:700
-  js::Array<js::Array<double>> removed = js::Array<js::Array<double>>{};  // arima.ts:701
+  auto at = [&](double t) -> double { return ((((2.0 * t)) / js::Math::max(1.0, (n - 1.0))) - 1.0); };  // arima.ts:706
+  js::Array<js::Array<double>> removed = js::Array<js::Array<double>>{};  // arima.ts:707
   for (double j = 0.0; (j < (d + D)); j++) {
-    removed.push(js::Array_from_length<double>(n, [&](js::Value _u, double t) -> double { return js::pow(js::fn_of(at, "at")(t), j); }));  // arima.ts:702
-  }  // arima.ts:702
+    removed.push(js::Array_from_length<double>(n, [&](js::Value _u, double t) -> double { return js::pow(js::fn_of(at, "at")(t), j); }));  // arima.ts:708
+  }  // arima.ts:708
   if ((s > 1.0)) {
     for (double j = 0.0; (j < D); j++) {
       for (double k = 1.0; (k < s); k++) {
-        removed.push(js::Array_from_length<double>(n, [&](js::Value _u, double t) -> double { return (((js::mod(t, s) == k) ? js::pow(js::fn_of(at, "at")(t), j) : 0.0)); }));  // arima.ts:703
-      }  // arima.ts:703
-    }  // arima.ts:703
-  }  // arima.ts:703
-  return js::deref(::rs::timeseries::arima::orthogonalise(js::arg_copy(js::array_lit<js::Array<double>>{js::spread(removed), js::spread(xreg)}.a), observed), "norms")->norms.slice(js::length(removed)).every([&](double v) -> bool { return (v > ::rs::timeseries::arima::COLLINEAR); });  // arima.ts:705
+        removed.push(js::Array_from_length<double>(n, [&](js::Value _u, double t) -> double { return (((js::mod(t, s) == k) ? js::pow(js::fn_of(at, "at")(t), j) : 0.0)); }));  // arima.ts:709
+      }  // arima.ts:709
+    }  // arima.ts:709
+  }  // arima.ts:709
+  return js::deref(::rs::timeseries::arima::orthogonalise(js::arg_copy(js::array_lit<js::Array<double>>{js::spread(removed), js::spread(xreg)}.a), observed), "norms")->norms.slice(js::length(removed)).every([&](double v) -> bool { return (v > ::rs::timeseries::arima::COLLINEAR); });  // arima.ts:711
 }
 
-// arima.ts:713
+// arima.ts:719
 bool identifiedInCss(const js::Array<js::Array<double>>& xreg, const js::Array<double>& complete, const js::Array<double>& delta, const js::Array<double>& arLags, double nCond) {
-  js::Set<double> known = js::Set<double>(complete);  // arima.ts:714
-  double nd = js::length(delta);  // arima.ts:714
-  double n = js::length(js::get(xreg, js::ii(0.0)));  // arima.ts:714
-  js::Array<bool> isDifference = js::Array_from_length<bool>(n, [&](js::Value _u, double t) -> bool { return (((t >= nd) && known.has(t)) && delta.every([&](double dk, double k) -> bool { return ((dk == 0.0) || known.has(((t - k) - 1.0))); })); });  // arima.ts:715
-  js::Set<double> rows = js::Set<double>();  // arima.ts:716
+  js::Set<double> known = js::Set<double>(complete);  // arima.ts:720
+  double nd = js::length(delta);  // arima.ts:720
+  double n = js::length(js::get(xreg, js::ii(0.0)));  // arima.ts:720
+  js::Array<bool> isDifference = js::Array_from_length<bool>(n, [&](js::Value _u, double t) -> bool { return (((t >= nd) && known.has(t)) && delta.every([&](double dk, double k) -> bool { return ((dk == 0.0) || known.has(((t - k) - 1.0))); })); });  // arima.ts:721
+  js::Set<double> rows = js::Set<double>();  // arima.ts:722
   for (double t = nCond; (t < n); t++) {
-    js::Array<double> used = js::cast<js::Array<double>>(js::array_lit<double>{0.0, js::spread(arLags)}.a.map([&](double lag) -> double { return (t - lag); })).filter([&](double u) -> bool { return (u >= 0.0); });  // arima.ts:718
+    js::Array<double> used = js::cast<js::Array<double>>(js::array_lit<double>{0.0, js::spread(arLags)}.a.map([&](double lag) -> double { return (t - lag); })).filter([&](double u) -> bool { return (u >= 0.0); });  // arima.ts:724
     if (used.every([&](double u) -> js::Opt<bool> { return js::get_opt(isDifference, u); })) {
       for (double u : js::arg_copy(used)) {
-        js::cast<js::Set<double>>(rows.add((u - nd)));  // arima.ts:719
-      }  // arima.ts:719
-    }  // arima.ts:719
-  }  // arima.ts:717
-  js::Array<double> at = js::array_lit<double>{js::spread(rows)}.a;  // arima.ts:721
-  js::Array<js::Array<double>> columns = js::cast<js::Array<js::Array<double>>>(xreg.map([&](js::Array<double> col) -> js::Array<double> { return ::rs::timeseries::arima::differenced(col, js::arg_copy(delta)); }));  // arima.ts:721
-  bool vanishes = columns.some([&](js::Array<double> col, double j) -> bool { return !((::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(at.map([&](double t) -> double { return js::Math::abs(js::get(col, t)); }))))) > (1e-14 * ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(complete.map([&](double t) -> double { return js::Math::abs(js::get(js::get_row(xreg, js::ii(j)), t)); })))))))); });  // arima.ts:723
-  return (!vanishes && js::deref(::rs::timeseries::arima::orthogonalise(columns, at), "norms")->norms.every([&](double v) -> bool { return (v > ::rs::timeseries::arima::COLLINEAR); }));  // arima.ts:724
+        js::cast<js::Set<double>>(rows.add((u - nd)));  // arima.ts:725
+      }  // arima.ts:725
+    }  // arima.ts:725
+  }  // arima.ts:723
+  js::Array<double> at = js::array_lit<double>{js::spread(rows)}.a;  // arima.ts:727
+  js::Array<js::Array<double>> columns = js::cast<js::Array<js::Array<double>>>(xreg.map([&](js::Array<double> col) -> js::Array<double> { return ::rs::timeseries::arima::differenced(col, js::arg_copy(delta)); }));  // arima.ts:727
+  bool vanishes = columns.some([&](js::Array<double> col, double j) -> bool { return !((::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(at.map([&](double t) -> double { return js::Math::abs(js::get(col, t)); }))))) > (1e-14 * ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(complete.map([&](double t) -> double { return js::Math::abs(js::get(js::get_row(xreg, js::ii(j)), t)); })))))))); });  // arima.ts:729
+  return (!vanishes && js::deref(::rs::timeseries::arima::orthogonalise(columns, at), "norms")->norms.every([&](double v) -> bool { return (v > ::rs::timeseries::arima::COLLINEAR); }));  // arima.ts:730
 }
 
-// arima.ts:757
+// arima.ts:763
 js::Obj<::rs::timeseries::arima::ArimaResult> arima(js::Array<double> xIn, const js::Opt<js::Obj<::rs::timeseries::arima::ArimaOptions>>& options__arg) {
   js::Obj<::rs::timeseries::arima::ArimaOptions> options = js::defaulted<js::Obj<::rs::timeseries::arima::ArimaOptions>>(options__arg, [&]() { return [&]() { auto __o36 = js::make<::rs::timeseries::arima::ArimaOptions>();  return __o36; }(); });
-  if (!js::options_known(options, ::rs::timeseries::arima::ARIMA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::arima::ARIMA_KEYS), js::arg_copy(js::String("arima"))); }  // arima.ts:759
-  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("seasonal")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::arima::ARIMA_SEASONAL_KEYS), js::arg_copy(js::String("arima")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("seasonal"))));  // arima.ts:760
-  if (js::Value __c37 = js::string_option(options, js::String("hessian")); !js::is_undefined(__c37)) { ::rs::internal::checkOptions::checkOptionChoice(__c37, js::arg_copy(js::String("hessian")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::arima::ARIMA_HESSIAN_VALUES), js::arg_copy(js::String("arima"))); }  // arima.ts:761
-  (xIn = ::rs::internal::missing::naNumbers<js::Array<double>>(xIn));  // arima.ts:762
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::arima::ArimaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("order"), js::String("seasonal"), js::String("xreg"), js::String("fixed"), js::String("init")})));  // arima.ts:763
-  (options = ::rs::timeseries::arima::checkedOrders(options));  // arima.ts:764
-  js::Array<double> x = ::rs::timeseries::input::tsInput(js::arg_copy(js::cast<js::Array<double>>(xIn.map([&](double v) -> double { return (((js::is_null_value(v) || js::is_undefined(v)) ? js::NaN : js::to_number(v))); }))), js::arg_copy(js::String("arima")), js::cast<js::Opt<js::Obj<::rs::_anon::tsInput_options>>>([&]() { auto __o38 = js::make<::rs::_anon::tsInput_options>(); __o38->missing = js::cast<js::Opt<js::String>>(js::String("allow")); return __o38; }()));  // arima.ts:766
+  if (!js::options_known(options, ::rs::timeseries::arima::ARIMA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::arima::ARIMA_KEYS), js::arg_copy(js::String("arima"))); }  // arima.ts:765
+  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("seasonal")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::arima::ARIMA_SEASONAL_KEYS), js::arg_copy(js::String("arima")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("seasonal"))));  // arima.ts:766
+  if (js::Value __c37 = js::string_option(options, js::String("hessian")); !js::is_undefined(__c37)) { ::rs::internal::checkOptions::checkOptionChoice(__c37, js::arg_copy(js::String("hessian")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::arima::ARIMA_HESSIAN_VALUES), js::arg_copy(js::String("arima"))); }  // arima.ts:767
+  (xIn = ::rs::internal::missing::naNumbers<js::Array<double>>(xIn));  // arima.ts:768
+  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::arima::ArimaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("order"), js::String("seasonal"), js::String("xreg"), js::String("fixed"), js::String("init")})));  // arima.ts:769
+  (options = ::rs::timeseries::arima::checkedOrders(options));  // arima.ts:770
+  js::Array<double> x = ::rs::timeseries::input::tsInput(js::arg_copy(js::cast<js::Array<double>>(xIn.map([&](double v) -> double { return (((js::is_null_value(v) || js::is_undefined(v)) ? js::NaN : js::to_number(v))); }))), js::arg_copy(js::String("arima")), js::cast<js::Opt<js::Obj<::rs::_anon::tsInput_options>>>([&]() { auto __o38 = js::make<::rs::_anon::tsInput_options>(); __o38->missing = js::cast<js::Opt<js::String>>(js::String("allow")); return __o38; }()));  // arima.ts:772
   if ((!js::is_undefined(js::deref(options, "frequency")->frequency) && !((js::cast<double>(js::deref(options, "frequency")->frequency) > 0.0)))) {
-    throw js::RangeError(js::String("'frequency' must be positive"));  // arima.ts:768
-  }  // arima.ts:768
-  double c = ::rs::timeseries::scale::powerOfTwoScale(x);  // arima.ts:772
+    throw js::RangeError(js::String("'frequency' must be positive"));  // arima.ts:774
+  }  // arima.ts:774
+  double c = ::rs::timeseries::scale::powerOfTwoScale(x);  // arima.ts:778
   if ((js::Math::abs(js::Math::log2(c)) <= 200.0)) {
-    return ::rs::internal::warnings::reported<js::Obj<::rs::timeseries::arima::ArimaResult>>(js::arg_copy(js::String("arima")), ::rs::timeseries::arima::arimaFit(x, options), js::Array<js::Value>{});  // arima.ts:773
-  }  // arima.ts:773
+    return ::rs::internal::warnings::reported<js::Obj<::rs::timeseries::arima::ArimaResult>>(js::arg_copy(js::String("arima")), ::rs::timeseries::arima::arimaHighest(x, options), js::Array<js::Value>{});  // arima.ts:779
+  }  // arima.ts:779
   double narma0 = (((js::nullish<double>([&]() -> js::Opt<double> { auto __o39 = js::deref(options, "order")->order; if (js::is_nullish(__o39)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::cast<std::array<double, 3>>(__o39)[0]); }(), [&]() { return 0.0; })) + (js::nullish<double>([&]() -> js::Opt<double> { auto __o40 = js::deref(options, "order")->order; if (js::is_nullish(__o40)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::cast<std::array<double, 3>>(__o40)[2]); }(), [&]() { return 0.0; }))) + js::fn_of(([&]() -> double {
-  auto __d41 = ::rs::timeseries::arima::normalizeSeasonal(js::arg_copy(options));  // arima.ts:774
+  auto __d41 = ::rs::timeseries::arima::normalizeSeasonal(js::arg_copy(options));  // arima.ts:780
   double P = js::deref(__d41, "P")->P;
   double Q = js::deref(__d41, "Q")->Q;
-  return (P + Q);  // arima.ts:774
-}), "(() => { const { P, Q } = normalizeSeasonal(options); return")());  // arima.ts:774
-  auto regScale = [&](js::Opt<js::Array<double>> v) -> js::Opt<js::Array<double>> { return [&]() -> js::Opt<js::Array<double>> { auto __o42 = v; if (js::is_nullish(__o42)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(__o42).map([&](double u, double i) -> double { return (((i >= narma0) ? (u / c) : u)); })); }(); };  // arima.ts:775
-  js::Obj<::rs::timeseries::arima::ArimaResult> fs = [&]() -> js::Obj<::rs::timeseries::arima::ArimaResult> { auto __arg44 = js::arg_copy(js::cast<js::Array<double>>(x.map([&](double v) -> double { return (v / c); }))); auto __arg45 = js::arg_copy([&]() { auto __o43 = js::make<::rs::timeseries::arima::ArimaOptions>(); js::spread_fields(__o43, options); if (js::truthy(js::deref(options, "fixed")->fixed)) { __o43->fixed = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::fn_of(regScale, "regScale")(js::deref(options, "fixed")->fixed))); } if (js::truthy(js::deref(options, "init")->init)) { __o43->init = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::fn_of(regScale, "regScale")(js::deref(options, "init")->init))); } return __o43; }()); return ::rs::timeseries::arima::arimaFit(__arg44, __arg45); }();  // arima.ts:776
-  return ::rs::internal::warnings::reported<js::Obj<::rs::timeseries::arima::ArimaResult>>(js::arg_copy(js::String("arima")), ::rs::timeseries::arima::unscaleArima(fs, c, x), js::Array<js::Value>{});  // arima.ts:778
+  return (P + Q);  // arima.ts:780
+}), "(() => { const { P, Q } = normalizeSeasonal(options); return")());  // arima.ts:780
+  auto regScale = [&](js::Opt<js::Array<double>> v) -> js::Opt<js::Array<double>> { return [&]() -> js::Opt<js::Array<double>> { auto __o42 = v; if (js::is_nullish(__o42)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(__o42).map([&](double u, double i) -> double { return (((i >= narma0) ? (u / c) : u)); })); }(); };  // arima.ts:781
+  js::Obj<::rs::timeseries::arima::ArimaResult> fs = [&]() -> js::Obj<::rs::timeseries::arima::ArimaResult> { auto __arg44 = js::arg_copy(js::cast<js::Array<double>>(x.map([&](double v) -> double { return (v / c); }))); auto __arg45 = js::arg_copy([&]() { auto __o43 = js::make<::rs::timeseries::arima::ArimaOptions>(); js::spread_fields(__o43, options); if (js::truthy(js::deref(options, "fixed")->fixed)) { __o43->fixed = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::fn_of(regScale, "regScale")(js::deref(options, "fixed")->fixed))); } if (js::truthy(js::deref(options, "init")->init)) { __o43->init = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::fn_of(regScale, "regScale")(js::deref(options, "init")->init))); } return __o43; }()); return ::rs::timeseries::arima::arimaHighest(__arg44, __arg45); }();  // arima.ts:782
+  return ::rs::internal::warnings::reported<js::Obj<::rs::timeseries::arima::ArimaResult>>(js::arg_copy(js::String("arima")), ::rs::timeseries::arima::unscaleArima(fs, c, x), js::Array<js::Value>{});  // arima.ts:784
 }
 
-// arima.ts:794
+// arima.ts:800
 js::Obj<::rs::timeseries::arima::ArimaResult> unscaleArima(const js::Obj<::rs::timeseries::arima::ArimaResult>& fs, double c, const js::Array<double>& x) {
-  double narma = (((js::deref(fs, "arma")->arma[0] + js::deref(fs, "arma")->arma[1]) + js::deref(fs, "arma")->arma[2]) + js::deref(fs, "arma")->arma[3]);  // arima.ts:795
-  js::Array<double> free = js::cast<js::Array<double>>(js::cast<js::Array<double>>(js::deref(fs, "mask")->mask.map([&](bool m, double i) -> double { return ((m ? i : (-1.0))); })).filter([&](double i) -> bool { return (i >= 0.0); }).map([&](double i) -> double { return (((i >= narma) ? c : 1.0)); }));  // arima.ts:796
-  double logc = js::Math::log(c);  // arima.ts:797
-  js::Obj<::rs::timeseries::arima::ArimaResult> r = [&]() { auto __o46 = js::make<::rs::timeseries::arima::ArimaResult>(); js::spread_fields(__o46, fs); __o46->coef = js::cast<js::Array<double>>(js::deref(fs, "coef")->coef.map([&](double v, double i) -> double { return (((i >= narma) ? (v * c) : v)); })); __o46->sigma2 = ((js::deref(fs, "sigma2")->sigma2 * c) * c); __o46->varCoef = js::cast<js::Array<js::Array<double>>>(js::deref(fs, "varCoef")->varCoef.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return ((v * js::get(free, js::ii(i))) * js::get(free, js::ii(j))); })); })); __o46->loglik = (js::deref(fs, "loglik")->loglik - (js::deref(fs, "nobs")->nobs * logc)); __o46->aic = (js::deref(fs, "aic")->aic + ((2.0 * js::deref(fs, "nobs")->nobs) * logc)); __o46->residuals = js::cast<js::Array<double>>(js::deref(fs, "residuals")->residuals.map([&](double v) -> double { return (v * c); })); __o46->model = [&]() { auto __o47 = js::make<::rs::timeseries::arima::ArimaStateModel>(); js::spread_fields(__o47, js::deref(fs, "model")->model); __o47->a = js::cast<js::Array<double>>(js::deref(js::deref(fs, "model")->model, "a")->a.map([&](double v) -> double { return (v * c); })); return __o47; }(); __o46->x = x; return __o46; }();  // arima.ts:798
-  (js::deref(r, "scaledFit")->scaledFit = js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>>>([&]() { auto __o48 = js::make<::rs::timeseries::arima::ArimaScaledFit>(); __o48->fit = fs; __o48->c = c; return __o48; }()));  // arima.ts:802
-  return r;  // arima.ts:803
+  double narma = (((js::deref(fs, "arma")->arma[0] + js::deref(fs, "arma")->arma[1]) + js::deref(fs, "arma")->arma[2]) + js::deref(fs, "arma")->arma[3]);  // arima.ts:801
+  js::Array<double> free = js::cast<js::Array<double>>(js::cast<js::Array<double>>(js::deref(fs, "mask")->mask.map([&](bool m, double i) -> double { return ((m ? i : (-1.0))); })).filter([&](double i) -> bool { return (i >= 0.0); }).map([&](double i) -> double { return (((i >= narma) ? c : 1.0)); }));  // arima.ts:802
+  double logc = js::Math::log(c);  // arima.ts:803
+  js::Obj<::rs::timeseries::arima::ArimaResult> r = [&]() { auto __o46 = js::make<::rs::timeseries::arima::ArimaResult>(); js::spread_fields(__o46, fs); __o46->coef = js::cast<js::Array<double>>(js::deref(fs, "coef")->coef.map([&](double v, double i) -> double { return (((i >= narma) ? (v * c) : v)); })); __o46->sigma2 = ((js::deref(fs, "sigma2")->sigma2 * c) * c); __o46->varCoef = js::cast<js::Array<js::Array<double>>>(js::deref(fs, "varCoef")->varCoef.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return ((v * js::get(free, js::ii(i))) * js::get(free, js::ii(j))); })); })); __o46->loglik = (js::deref(fs, "loglik")->loglik - (js::deref(fs, "nobs")->nobs * logc)); __o46->aic = (js::deref(fs, "aic")->aic + ((2.0 * js::deref(fs, "nobs")->nobs) * logc)); __o46->residuals = js::cast<js::Array<double>>(js::deref(fs, "residuals")->residuals.map([&](double v) -> double { return (v * c); })); __o46->model = [&]() { auto __o47 = js::make<::rs::timeseries::arima::ArimaStateModel>(); js::spread_fields(__o47, js::deref(fs, "model")->model); __o47->a = js::cast<js::Array<double>>(js::deref(js::deref(fs, "model")->model, "a")->a.map([&](double v) -> double { return (v * c); })); return __o47; }(); __o46->x = x; return __o46; }();  // arima.ts:804
+  (js::deref(r, "scaledFit")->scaledFit = js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>>>([&]() { auto __o48 = js::make<::rs::timeseries::arima::ArimaScaledFit>(); __o48->fit = fs; __o48->c = c; return __o48; }()));  // arima.ts:808
+  return r;  // arima.ts:809
 }
 
-// arima.ts:807
+// arima.ts:813
 void registerScaledArima(const js::Obj<::rs::timeseries::arima::ArimaResult>& r, const js::Obj<::rs::timeseries::arima::ArimaResult>& fs, double c) {
-  (js::deref(r, "scaledFit")->scaledFit = js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>>>([&]() { auto __o49 = js::make<::rs::timeseries::arima::ArimaScaledFit>(); __o49->fit = fs; __o49->c = c; return __o49; }()));  // arima.ts:807
-}
-
-// arima.ts:810
-js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>> scaledArima(const js::Obj<::rs::timeseries::arima::ArimaResult>& r) {
-  js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>> s = ((js::is_object(r) && !js::is_null_value(r)) ? js::deref(r, "scaledFit")->scaledFit : js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>>>(js::undefined));  // arima.ts:811
-  return ((js::is_object(s) && !js::is_null_value(s)) ? s : js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>>>(js::undefined));  // arima.ts:812
+  (js::deref(r, "scaledFit")->scaledFit = js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>>>([&]() { auto __o49 = js::make<::rs::timeseries::arima::ArimaScaledFit>(); __o49->fit = fs; __o49->c = c; return __o49; }()));  // arima.ts:813
 }
 
 // arima.ts:816
-js::Obj<::rs::_anon::arimaFields_Result> arimaFields(const js::Obj<::rs::timeseries::arima::ArimaResult>& r) {
-  auto __d50 = r;  // arima.ts:817
-  js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>> _s = js::deref(__d50, "scaledFit")->scaledFit;
-  js::Obj<::rs::_anon::arimaFields_Result> fields = js::rest_of<js::Obj<::rs::_anon::arimaFields_Result>>(__d50, {"scaledFit"});
-  return fields;  // arima.ts:818
+js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>> scaledArima(const js::Obj<::rs::timeseries::arima::ArimaResult>& r) {
+  js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>> s = ((js::is_object(r) && !js::is_null_value(r)) ? js::deref(r, "scaledFit")->scaledFit : js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>>>(js::undefined));  // arima.ts:817
+  return ((js::is_object(s) && !js::is_null_value(s)) ? s : js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>>>(js::undefined));  // arima.ts:818
 }
 
-double LEVEL_LOGLIK = js::module_init<double>([]() -> double { return 0.01; }, "arima.ts:822");  // arima.ts:822
-double LEVEL_RATIO = js::module_init<double>([]() -> double { return 10000.0; }, "arima.ts:826");  // arima.ts:826
-double PRIOR_SHARE = js::module_init<double>([]() -> double { return 0.001; }, "arima.ts:829");  // arima.ts:829
-double LEVEL_SHARE = js::module_init<double>([]() -> double { return 0.01; }, "arima.ts:831");  // arima.ts:831
-double ABOVE_SADDLE = js::module_init<double>([]() -> double { return 0.001; }, "arima.ts:834");  // arima.ts:834
-double UNIT_ROOT = js::module_init<double>([]() -> double { return (1.0 + 0.0001); }, "arima.ts:837");  // arima.ts:837
-double NEAR_UNIT_ROOT = js::module_init<double>([]() -> double { return 1.005; }, "arima.ts:840");  // arima.ts:840
-// arima.ts:842
-js::Obj<::rs::timeseries::arima::ArimaResult> arimaFit(const js::Array<double>& x, const js::Obj<::rs::timeseries::arima::ArimaOptions>& options) {
+// arima.ts:822
+js::Obj<::rs::_anon::arimaFields_Result> arimaFields(const js::Obj<::rs::timeseries::arima::ArimaResult>& r) {
+  auto __d50 = r;  // arima.ts:823
+  js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>> _s = js::deref(__d50, "scaledFit")->scaledFit;
+  js::Obj<::rs::_anon::arimaFields_Result> fields = js::rest_of<js::Obj<::rs::_anon::arimaFields_Result>>(__d50, {"scaledFit"});
+  return fields;  // arima.ts:824
+}
+
+double LEVEL_LOGLIK = js::module_init<double>([]() -> double { return 0.01; }, "arima.ts:828");  // arima.ts:828
+double LEVEL_RATIO = js::module_init<double>([]() -> double { return 10000.0; }, "arima.ts:832");  // arima.ts:832
+double PRIOR_SHARE = js::module_init<double>([]() -> double { return 0.001; }, "arima.ts:835");  // arima.ts:835
+double LEVEL_SHARE = js::module_init<double>([]() -> double { return 0.01; }, "arima.ts:837");  // arima.ts:837
+double ABOVE_SADDLE = js::module_init<double>([]() -> double { return 0.001; }, "arima.ts:840");  // arima.ts:840
+double UNIT_ROOT = js::module_init<double>([]() -> double { return (1.0 + 0.0001); }, "arima.ts:843");  // arima.ts:843
+double NEAR_UNIT_ROOT = js::module_init<double>([]() -> double { return 1.005; }, "arima.ts:846");  // arima.ts:846
+// arima.ts:852
+js::Obj<::rs::timeseries::arima::ArimaResult> arimaHighest(const js::Array<double>& x, const js::Obj<::rs::timeseries::arima::ArimaOptions>& options) {
+  js::Obj<::rs::_anon::arimaHighest_start> start = [&]() { auto __o51 = js::make<::rs::_anon::arimaHighest_start>(); __o51->moved = false; return __o51; }();  // arima.ts:853
+  js::Opt<js::Obj<::rs::timeseries::arima::ArimaResult>> fit = js::hole<js::Opt<js::Obj<::rs::timeseries::arima::ArimaResult>>>();  // arima.ts:854
+  js::Value failure = js::hole<js::Value>();  // arima.ts:854
+  try {
+    (fit = js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaResult>>>(::rs::timeseries::arima::arimaFit(x, options, js::cast<js::Opt<js::Obj<::rs::_anon::arimaHighest_start>>>(start))));  // arima.ts:855
+  }
+  catch (...) {
+    js::Caught e = js::Caught::current();
+    if (!js::deref(start, "moved")->moved) {
+      js::rethrow(e);  // arima.ts:855
+    }  // arima.ts:855
+    (failure = js::cast<js::Value>(e));  // arima.ts:855
+  }
+  if (!js::deref(start, "moved")->moved) {
+    return js::cast<js::Obj<::rs::timeseries::arima::ArimaResult>>(fit);  // arima.ts:856
+  }  // arima.ts:856
+  js::Opt<js::Obj<::rs::timeseries::arima::ArimaResult>> own = js::hole<js::Opt<js::Obj<::rs::timeseries::arima::ArimaResult>>>();  // arima.ts:857
+  try {
+    (own = js::cast<js::Opt<js::Obj<::rs::timeseries::arima::ArimaResult>>>(::rs::timeseries::arima::arimaFit(x, js::arg_copy([&]() { auto __o52 = js::make<::rs::timeseries::arima::ArimaOptions>(); js::spread_fields(__o52, options); __o52->method = js::cast<js::Opt<js::String>>(js::String("ML")); return __o52; }()))));  // arima.ts:858
+  }
+  catch (...) {
+
+  }
+  if (js::truthy(js::logical_and<js::Opt<bool>>(own, [&]() { return js::cast<js::Opt<bool>>(!js::truthy((js::logical_and<js::Opt<bool>>(fit, [&]() { return js::cast<js::Opt<bool>>((js::deref(js::opt_ref(fit), "loglik")->loglik >= (js::deref(js::opt_ref(own), "loglik")->loglik - 0.000001))); })))); }))) {
+    return [&]() { auto __o53 = js::make<::rs::timeseries::arima::ArimaResult>(); js::spread_fields(__o53, own); __o53->method = js::String("CSS-ML"); return __o53; }();  // arima.ts:859
+  }  // arima.ts:859
+  if (!js::truthy(fit)) {
+    throw js::thrown(failure);  // arima.ts:860
+  }  // arima.ts:860
+  return js::cast<js::Obj<::rs::timeseries::arima::ArimaResult>>(fit);  // arima.ts:861
+}
+
+// arima.ts:864
+js::Obj<::rs::timeseries::arima::ArimaResult> arimaFit(const js::Array<double>& x, const js::Obj<::rs::timeseries::arima::ArimaOptions>& options, const js::Opt<js::Obj<::rs::_anon::arimaHighest_start>>& cssStarting__arg) {
+  js::Obj<::rs::_anon::arimaHighest_start> cssStarting = js::defaulted<js::Obj<::rs::_anon::arimaHighest_start>>(cssStarting__arg, [&]() { return [&]() { auto __o55 = js::make<::rs::_anon::arimaHighest_start>(); __o55->moved = false; return __o55; }(); });
   auto residualSeries__cell = js::make_rc<std::function<js::Array<double>(js::Array<double>)>>(js::hole<std::function<js::Array<double>(js::Array<double>)>>());
   bool curved = js::hole<bool>();
   auto ownLevels__cell = js::make_rc<bool>(js::hole<bool>());
-  double n = js::length(x);  // arima.ts:843
-  auto __d51 = (js::nullish<std::array<double, 3>>(js::deref(options, "order")->order, [&]() { return std::array<double, 3>{0.0, 0.0, 0.0}; }));  // arima.ts:844
-  double p = __d51[0];
-  double d = __d51[1];
-  double q = __d51[2];
-  auto __d52 = ::rs::timeseries::arima::normalizeSeasonal(options);  // arima.ts:845
-  double P = js::deref(__d52, "P")->P;
-  double D = js::deref(__d52, "D")->D;
-  double Q = js::deref(__d52, "Q")->Q;
-  double s = js::deref(__d52, "s")->s;
-  js::Array<double> delta = ::rs::timeseries::arima::differencingDelta(d, D, s);  // arima.ts:846
+  double n = js::length(x);  // arima.ts:865
+  auto __d56 = (js::nullish<std::array<double, 3>>(js::deref(options, "order")->order, [&]() { return std::array<double, 3>{0.0, 0.0, 0.0}; }));  // arima.ts:866
+  double p = __d56[0];
+  double d = __d56[1];
+  double q = __d56[2];
+  auto __d57 = ::rs::timeseries::arima::normalizeSeasonal(options);  // arima.ts:867
+  double P = js::deref(__d57, "P")->P;
+  double D = js::deref(__d57, "D")->D;
+  double Q = js::deref(__d57, "Q")->Q;
+  double s = js::deref(__d57, "s")->s;
+  js::Array<double> delta = ::rs::timeseries::arima::differencingDelta(d, D, s);  // arima.ts:868
   if (((js::length(x.filter([&](double v) -> bool { return !js::Number::isNaN(v); })) - js::length(delta)) <= 0.0)) {
-    throw js::RangeError(js::String("too few non-missing observations"));  // arima.ts:849
-  }  // arima.ts:849
-  js::Array<js::Array<double>> xreg0 = js::cast<js::Array<js::Array<double>>>((js::nullish<js::Array<js::Array<double>>>(js::deref(options, "xreg")->xreg, [&]() { return js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}); })).map([&](js::Array<double> col) -> js::Array<double> { return js::cast<js::Array<double>>(col.map([](const auto& __v) { return js::to_number(__v); })); }));  // arima.ts:850
+    throw js::RangeError(js::String("too few non-missing observations"));  // arima.ts:871
+  }  // arima.ts:871
+  js::Array<js::Array<double>> xreg0 = js::cast<js::Array<js::Array<double>>>((js::nullish<js::Array<js::Array<double>>>(js::deref(options, "xreg")->xreg, [&]() { return js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}); })).map([&](js::Array<double> col) -> js::Array<double> { return js::cast<js::Array<double>>(col.map([](const auto& __v) { return js::to_number(__v); })); }));  // arima.ts:872
   if (xreg0.some([&](js::Array<double> col) -> bool { return (js::length(col) != n); })) {
-    throw js::RangeError(js::String("lengths of 'x' and 'xreg' do not match"));  // arima.ts:853
-  }  // arima.ts:853
-  bool includeMean = ((js::nullish<bool>(js::deref(options, "includeMean")->includeMean, [&]() { return true; })) && ((d + D) == 0.0));  // arima.ts:854
-  js::Array<js::Array<double>> xreg = (includeMean ? js::array_lit<js::Array<double>>{js::Array<double>::of_length(n).fill(1.0), js::spread(xreg0)}.a : xreg0);  // arima.ts:855
-  double nreg = js::length(xreg);  // arima.ts:856
-  double narma = (((p + q) + P) + Q);  // arima.ts:856
-  double ncoef = (narma + nreg);  // arima.ts:856
+    throw js::RangeError(js::String("lengths of 'x' and 'xreg' do not match"));  // arima.ts:875
+  }  // arima.ts:875
+  bool includeMean = ((js::nullish<bool>(js::deref(options, "includeMean")->includeMean, [&]() { return true; })) && ((d + D) == 0.0));  // arima.ts:876
+  js::Array<js::Array<double>> xreg = (includeMean ? js::array_lit<js::Array<double>>{js::Array<double>::of_length(n).fill(1.0), js::spread(xreg0)}.a : xreg0);  // arima.ts:877
+  double nreg = js::length(xreg);  // arima.ts:878
+  double narma = (((p + q) + P) + Q);  // arima.ts:878
+  double ncoef = (narma + nreg);  // arima.ts:878
   if ((!js::is_undefined(js::deref(options, "xregNames")->xregNames) && (js::length(js::cast<js::Array<js::String>>(js::deref(options, "xregNames")->xregNames)) != js::length(xreg0)))) {
-    throw js::RangeError(js::concat(js::String("'xregNames' must have one name per column of 'xreg' ("), js::length(js::cast<js::Array<js::String>>(js::deref(options, "xregNames")->xregNames)), js::String(" names, "), js::length(xreg0), js::String(" columns)")));  // arima.ts:858
-  }  // arima.ts:858
-  js::Array<js::String> xregNames = js::nullish<js::Array<js::String>>(js::deref(options, "xregNames")->xregNames, [&]() { return (((js::length(xreg0) == 1.0) ? js::Array<js::String>{js::String("xreg")} : js::cast<js::Array<js::String>>(xreg0.map([&](js::Array<double> _u, double i) -> js::String { return js::concat(js::String("xreg"), (i + 1.0)); })))); });  // arima.ts:859
-  js::Array<js::String> coefNames = js::array_lit<js::String>{js::spread(js::Array_from_length<js::String>(p, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("ar"), (i + 1.0)); })), js::spread(js::Array_from_length<js::String>(q, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("ma"), (i + 1.0)); })), js::spread(js::Array_from_length<js::String>(P, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("sar"), (i + 1.0)); })), js::spread(js::Array_from_length<js::String>(Q, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("sma"), (i + 1.0)); })), js::spread(((includeMean ? js::Array<js::String>{js::String("intercept")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{})))), js::spread(xregNames)}.a;  // arima.ts:860
-  js::Array<double> fixed = (js::truthy(js::deref(options, "fixed")->fixed) ? js::cast<js::Array<double>>(js::cast<js::Array<double>>(js::deref(options, "fixed")->fixed).map([](const auto& __v) { return js::to_number(__v); })) : js::Array<double>::of_length(ncoef).fill(js::NaN));  // arima.ts:863
+    throw js::RangeError(js::concat(js::String("'xregNames' must have one name per column of 'xreg' ("), js::length(js::cast<js::Array<js::String>>(js::deref(options, "xregNames")->xregNames)), js::String(" names, "), js::length(xreg0), js::String(" columns)")));  // arima.ts:880
+  }  // arima.ts:880
+  js::Array<js::String> xregNames = js::nullish<js::Array<js::String>>(js::deref(options, "xregNames")->xregNames, [&]() { return (((js::length(xreg0) == 1.0) ? js::Array<js::String>{js::String("xreg")} : js::cast<js::Array<js::String>>(xreg0.map([&](js::Array<double> _u, double i) -> js::String { return js::concat(js::String("xreg"), (i + 1.0)); })))); });  // arima.ts:881
+  js::Array<js::String> coefNames = js::array_lit<js::String>{js::spread(js::Array_from_length<js::String>(p, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("ar"), (i + 1.0)); })), js::spread(js::Array_from_length<js::String>(q, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("ma"), (i + 1.0)); })), js::spread(js::Array_from_length<js::String>(P, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("sar"), (i + 1.0)); })), js::spread(js::Array_from_length<js::String>(Q, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("sma"), (i + 1.0)); })), js::spread(((includeMean ? js::Array<js::String>{js::String("intercept")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{})))), js::spread(xregNames)}.a;  // arima.ts:882
+  js::Array<double> fixed = (js::truthy(js::deref(options, "fixed")->fixed) ? js::cast<js::Array<double>>(js::cast<js::Array<double>>(js::deref(options, "fixed")->fixed).map([](const auto& __v) { return js::to_number(__v); })) : js::Array<double>::of_length(ncoef).fill(js::NaN));  // arima.ts:885
   if ((js::length(fixed) != ncoef)) {
-    throw js::RangeError(js::concat(js::String("wrong length for 'fixed' ("), js::length(fixed), js::String(" instead of "), ncoef, js::String(")")));  // arima.ts:864
-  }  // arima.ts:864
-  js::Array<bool> mask = js::cast<js::Array<bool>>(fixed.map([&](double v) -> bool { return js::Number::isNaN(v); }));  // arima.ts:865
-  js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return js::String("CSS-ML"); });  // arima.ts:866
+    throw js::RangeError(js::concat(js::String("wrong length for 'fixed' ("), js::length(fixed), js::String(" instead of "), ncoef, js::String(")")));  // arima.ts:886
+  }  // arima.ts:886
+  js::Array<bool> mask = js::cast<js::Array<bool>>(fixed.map([&](double v) -> bool { return js::Number::isNaN(v); }));  // arima.ts:887
+  js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return js::String("CSS-ML"); });  // arima.ts:888
   if (!js::Array<js::String>{js::String("CSS-ML"), js::String("ML"), js::String("CSS")}.includes(method)) {
-    throw js::RangeError(js::String("'arg' should be one of \"CSS-ML\", \"ML\", \"CSS\""));  // arima.ts:869
-  }  // arima.ts:869
+    throw js::RangeError(js::String("'arg' should be one of \"CSS-ML\", \"ML\", \"CSS\""));  // arima.ts:891
+  }  // arima.ts:891
   if (((method == std::string_view("CSS-ML", 6)) && x.some([&](double v) -> bool { return js::Number::isNaN(v); }))) {
-    (method = js::String("ML"));  // arima.ts:870
-  }  // arima.ts:870
-  double kappa = js::nullish<double>(js::deref(options, "kappa")->kappa, [&]() { return 1000000.0; });  // arima.ts:871
-  bool transformPars = ((js::nullish<bool>(js::deref(options, "transformPars")->transformPars, [&]() { return true; })) && (method != std::string_view("CSS", 3)));  // arima.ts:872
+    (method = js::String("ML"));  // arima.ts:892
+  }  // arima.ts:892
+  double kappa = js::nullish<double>(js::deref(options, "kappa")->kappa, [&]() { return 1000000.0; });  // arima.ts:893
+  bool transformPars = ((js::nullish<bool>(js::deref(options, "transformPars")->transformPars, [&]() { return true; })) && (method != std::string_view("CSS", 3)));  // arima.ts:894
   if (((transformPars && mask.slice(0.0, js::cast<js::Opt<double>>(p)).some([&](bool m) -> bool { return !m; })) || (transformPars && mask.slice((p + q), js::cast<js::Opt<double>>(((p + q) + P))).some([&](bool m) -> bool { return !m; })))) {
-    (transformPars = false);  // arima.ts:873
-  }  // arima.ts:873
-  js::Array<js::String> warnings = js::Array<js::String>{};  // arima.ts:877
+    (transformPars = false);  // arima.ts:895
+  }  // arima.ts:895
+  js::Array<js::String> warnings = js::Array<js::String>{};  // arima.ts:899
   if (((js::nullish<bool>(js::deref(options, "transformPars")->transformPars, [&]() { return true; })) && ((mask.slice(0.0, js::cast<js::Opt<double>>(p)).some([&](bool m) -> bool { return !m; }) || mask.slice((p + q), js::cast<js::Opt<double>>(((p + q) + P))).some([&](bool m) -> bool { return !m; }))))) {
-    warnings.push(js::String("some AR parameters were fixed: setting transform.pars = FALSE"));  // arima.ts:879
-  }  // arima.ts:878
-  double nCondCss = (((d + (D * s)) + js::Math::max(js::nullish<double>(js::deref(options, "nCond")->nCond, [&]() { return 0.0; }), (p + (P * s)))) - ((!js::is_undefined(js::deref(options, "nCond")->nCond) ? 0.0 : 0.0)));  // arima.ts:881
-  double nCond = js::Math::max(js::nullish<double>(js::deref(options, "nCond")->nCond, [&]() { return 0.0; }), (((d + (D * s)) + p) + (P * s)));  // arima.ts:882
-  (nCondCss, js::undefined);  // arima.ts:883
-  auto isUsed = [&](double i) -> bool { return !(js::seq(js::get_opt(fixed, i), 0.0)); };  // arima.ts:885
-  js::Array<double> arLags = js::cast<js::Array<double>>(js::array_lit<double>{0.0, js::spread(js::cast<js::Array<double>>(js::Array_from_length<double>(P, [&](js::Value _u, double j) -> double { return j; }).filter([&](double j) -> bool { return js::fn_of(isUsed, "isUsed")(((p + q) + j)); }).map([&](double j) -> double { return (((j + 1.0)) * s); })))}.a.flatMap([&](double seasonal) -> js::Array<double> { return js::cast<js::Array<double>>(js::array_lit<double>{0.0, js::spread(js::cast<js::Array<double>>(js::Array_from_length<double>(p, [&](js::Value _u, double i) -> double { return i; }).filter(isUsed).map([&](double i) -> double { return (i + 1.0); })))}.a.map([&](double lag) -> double { return (seasonal + lag); })); })).filter([&](double lag, double i, js::Array<double> all) -> bool { return ((lag > 0.0) && (all.indexOf(lag) == i)); }).sort([&](double a, double b) -> double { return (a - b); });  // arima.ts:886
-  js::Array<double> init = js::Array<double>::of_length(ncoef).fill(0.0);  // arima.ts:891
-  js::Array<double> regScales = js::Array<double>::of_length(nreg).fill(1.0);  // arima.ts:892
-  js::Opt<js::Array<js::Array<double>>> toOriginal = js::hole<js::Opt<js::Array<js::Array<double>>>>();  // arima.ts:894
-  js::Array<double> complete = js::cast<js::Array<double>>(x.map([&](double v, double t) -> double { return (((!js::Number::isNaN(v) && xreg.every([&](js::Array<double> col) -> bool { return !js::Number::isNaN(js::get(col, js::ii(t))); })) ? t : (-1.0))); })).filter([&](double t) -> bool { return (t >= 0.0); });  // arima.ts:896
-  bool levelFree = ((js::length(delta) > 0.0) && js::is_undefined(js::deref(options, "kappa")->kappa));  // arima.ts:903
+    warnings.push(js::String("some AR parameters were fixed: setting transform.pars = FALSE"));  // arima.ts:901
+  }  // arima.ts:900
+  double nCondCss = (((d + (D * s)) + js::Math::max(js::nullish<double>(js::deref(options, "nCond")->nCond, [&]() { return 0.0; }), (p + (P * s)))) - ((!js::is_undefined(js::deref(options, "nCond")->nCond) ? 0.0 : 0.0)));  // arima.ts:903
+  double nCond = js::Math::max(js::nullish<double>(js::deref(options, "nCond")->nCond, [&]() { return 0.0; }), (((d + (D * s)) + p) + (P * s)));  // arima.ts:904
+  (nCondCss, js::undefined);  // arima.ts:905
+  auto isUsed = [&](double i) -> bool { return !(js::seq(js::get_opt(fixed, i), 0.0)); };  // arima.ts:907
+  js::Array<double> arLags = js::cast<js::Array<double>>(js::array_lit<double>{0.0, js::spread(js::cast<js::Array<double>>(js::Array_from_length<double>(P, [&](js::Value _u, double j) -> double { return j; }).filter([&](double j) -> bool { return js::fn_of(isUsed, "isUsed")(((p + q) + j)); }).map([&](double j) -> double { return (((j + 1.0)) * s); })))}.a.flatMap([&](double seasonal) -> js::Array<double> { return js::cast<js::Array<double>>(js::array_lit<double>{0.0, js::spread(js::cast<js::Array<double>>(js::Array_from_length<double>(p, [&](js::Value _u, double i) -> double { return i; }).filter(isUsed).map([&](double i) -> double { return (i + 1.0); })))}.a.map([&](double lag) -> double { return (seasonal + lag); })); })).filter([&](double lag, double i, js::Array<double> all) -> bool { return ((lag > 0.0) && (all.indexOf(lag) == i)); }).sort([&](double a, double b) -> double { return (a - b); });  // arima.ts:908
+  js::Array<double> init = js::Array<double>::of_length(ncoef).fill(0.0);  // arima.ts:913
+  js::Array<double> regScales = js::Array<double>::of_length(nreg).fill(1.0);  // arima.ts:914
+  js::Opt<js::Array<js::Array<double>>> toOriginal = js::hole<js::Opt<js::Array<js::Array<double>>>>();  // arima.ts:916
+  js::Array<double> complete = js::cast<js::Array<double>>(x.map([&](double v, double t) -> double { return (((!js::Number::isNaN(v) && xreg.every([&](js::Array<double> col) -> bool { return !js::Number::isNaN(js::get(col, js::ii(t))); })) ? t : (-1.0))); })).filter([&](double t) -> bool { return (t >= 0.0); });  // arima.ts:918
+  bool levelFree = ((js::length(delta) > 0.0) && js::is_undefined(js::deref(options, "kappa")->kappa));  // arima.ts:925
   auto withoutLevels = [&](js::Array<js::Array<double>> columns) -> js::Obj<::rs::_anon::arimaFit_withoutLevelsRet> {
-  js::Array<js::Array<double>> removed = js::deref(::rs::timeseries::arima::removedParts(columns, complete, n, delta), "parts")->parts;  // arima.ts:905
-  return [&]() { auto __o53 = js::make<::rs::_anon::arimaFit_withoutLevelsRet>(); __o53->columns = js::cast<js::Array<js::Array<double>>>(columns.map([&](js::Array<double> col, double c) -> js::Array<double> { return js::cast<js::Array<double>>(col.map([&](double v, double t) -> double { return (v - js::get(js::get_row(removed, js::ii(c)), js::ii(t))); })); })); __o53->removed = removed; return __o53; }();  // arima.ts:906
-};  // arima.ts:904
-  js::Opt<js::Set<double>> diffuse = ((kappa >= 1000000.0) ? js::cast<js::Opt<js::Set<double>>>(js::Set<double>(js::deref(::rs::timeseries::arima::removedParts(js::arg_copy(js::Array<js::Array<double>>{}), complete, n, delta), "determining")->determining)) : js::cast<js::Opt<js::Set<double>>>(js::undefined));  // arima.ts:913
-  js::Array<double> freeRegs = js::cast<js::Array<double>>(xreg.map([&](js::Array<double> _u, double i) -> double { return i; })).filter([&](double i) -> js::Opt<bool> { return js::get_opt(mask, (narma + i)); });  // arima.ts:914
+  js::Array<js::Array<double>> removed = js::deref(::rs::timeseries::arima::removedParts(columns, complete, n, delta), "parts")->parts;  // arima.ts:927
+  return [&]() { auto __o58 = js::make<::rs::_anon::arimaFit_withoutLevelsRet>(); __o58->columns = js::cast<js::Array<js::Array<double>>>(columns.map([&](js::Array<double> col, double c) -> js::Array<double> { return js::cast<js::Array<double>>(col.map([&](double v, double t) -> double { return (v - js::get(js::get_row(removed, js::ii(c)), js::ii(t))); })); })); __o58->removed = removed; return __o58; }();  // arima.ts:928
+};  // arima.ts:926
+  js::Opt<js::Set<double>> diffuse = ((kappa >= 1000000.0) ? js::cast<js::Opt<js::Set<double>>>(js::Set<double>(js::deref(::rs::timeseries::arima::removedParts(js::arg_copy(js::Array<js::Array<double>>{}), complete, n, delta), "determining")->determining)) : js::cast<js::Opt<js::Set<double>>>(js::undefined));  // arima.ts:935
+  js::Array<double> freeRegs = js::cast<js::Array<double>>(xreg.map([&](js::Array<double> _u, double i) -> double { return i; })).filter([&](double i) -> js::Opt<bool> { return js::get_opt(mask, (narma + i)); });  // arima.ts:936
   if ((js::length(freeRegs) > 0.0)) {
-    js::Array<double> response = (mask.slice(narma).every([](const auto& __v) { return js::truthy(__v); }) ? x : js::cast<js::Array<double>>(x.map([&](double v, double t) -> double { return js::cast<double>(xreg.reduce([&](double z, js::Array<double> col, double i) -> double { return ((js::truthy(js::get_opt(mask, (narma + i))) ? z : (z - (js::get(fixed, (narma + i)) * js::get(col, js::ii(t)))))); }, v)); })));  // arima.ts:917
-    bool gaps = ((js::length(delta) > 0.0) && (js::length(complete) < n));  // arima.ts:920
+    js::Array<double> response = (mask.slice(narma).every([](const auto& __v) { return js::truthy(__v); }) ? x : js::cast<js::Array<double>>(x.map([&](double v, double t) -> double { return js::cast<double>(xreg.reduce([&](double z, js::Array<double> col, double i) -> double { return ((js::truthy(js::get_opt(mask, (narma + i))) ? z : (z - (js::get(fixed, (narma + i)) * js::get(col, js::ii(t)))))); }, v)); })));  // arima.ts:939
+    bool gaps = ((js::length(delta) > 0.0) && (js::length(complete) < n));  // arima.ts:942
     auto differences = [&](js::Array<js::Array<double>> columns) -> js::Obj<::rs::_anon::arimaFit_differencesRet> {
   if (!gaps) {
-    return [&]() { auto __o54 = js::make<::rs::_anon::arimaFit_differencesRet>(); __o54->values = js::cast<js::Array<js::Array<double>>>(columns.map([&](js::Array<double> col) -> js::Array<double> { return ::rs::timeseries::arima::differenced(col, delta); })); __o54->rows = js::cast<js::Array<double>>(complete.slice(js::length(delta)).map([&](double t) -> double { return (t - js::length(delta)); })); return __o54; }();  // arima.ts:922
-  }  // arima.ts:922
-  js::Set<double> isComplete = js::Set<double>(complete);  // arima.ts:923
-  js::Array<js::Obj<::rs::timeseries::arima::FilterResult>> f = js::cast<js::Array<js::Obj<::rs::timeseries::arima::FilterResult>>>(js::deref(js::fn_of(withoutLevels, "withoutLevels")(columns), "columns")->columns.map([&](js::Array<double> col) -> js::Obj<::rs::timeseries::arima::FilterResult> { return ::rs::timeseries::arima::kalman(js::arg_copy(js::cast<js::Array<double>>(col.map([&](double v, double t) -> double { return ((isComplete.has(t) ? v : js::NaN)); }))), js::arg_copy(js::Array<double>{}), js::arg_copy(js::Array<double>{}), delta, kappa, js::cast<js::Opt<bool>>(false), diffuse); }));  // arima.ts:924
-  return [&]() { auto __o55 = js::make<::rs::_anon::arimaFit_differencesRet>(); __o55->values = js::cast<js::Array<js::Array<double>>>(f.map([&](js::Obj<::rs::timeseries::arima::FilterResult> r) -> js::Array<double> { return js::deref(r, "resid")->resid; })); __o55->rows = js::deref(js::get(f, js::ii(0.0)), "counted")->counted; return __o55; }();  // arima.ts:925
-};  // arima.ts:921
+    return [&]() { auto __o59 = js::make<::rs::_anon::arimaFit_differencesRet>(); __o59->values = js::cast<js::Array<js::Array<double>>>(columns.map([&](js::Array<double> col) -> js::Array<double> { return ::rs::timeseries::arima::differenced(col, delta); })); __o59->rows = js::cast<js::Array<double>>(complete.slice(js::length(delta)).map([&](double t) -> double { return (t - js::length(delta)); })); return __o59; }();  // arima.ts:944
+  }  // arima.ts:944
+  js::Set<double> isComplete = js::Set<double>(complete);  // arima.ts:945
+  js::Array<js::Obj<::rs::timeseries::arima::FilterResult>> f = js::cast<js::Array<js::Obj<::rs::timeseries::arima::FilterResult>>>(js::deref(js::fn_of(withoutLevels, "withoutLevels")(columns), "columns")->columns.map([&](js::Array<double> col) -> js::Obj<::rs::timeseries::arima::FilterResult> { return ::rs::timeseries::arima::kalman(js::arg_copy(js::cast<js::Array<double>>(col.map([&](double v, double t) -> double { return ((isComplete.has(t) ? v : js::NaN)); }))), js::arg_copy(js::Array<double>{}), js::arg_copy(js::Array<double>{}), delta, kappa, js::cast<js::Opt<bool>>(false), diffuse); }));  // arima.ts:946
+  return [&]() { auto __o60 = js::make<::rs::_anon::arimaFit_differencesRet>(); __o60->values = js::cast<js::Array<js::Array<double>>>(f.map([&](js::Obj<::rs::timeseries::arima::FilterResult> r) -> js::Array<double> { return js::deref(r, "resid")->resid; })); __o60->rows = js::deref(js::get(f, js::ii(0.0)), "counted")->counted; return __o60; }();  // arima.ts:947
+};  // arima.ts:943
     if ((((method == std::string_view("CSS", 3)) && ::rs::timeseries::arima::regressorsIdentified(js::arg_copy(js::cast<js::Array<js::Array<double>>>(freeRegs.map([&](double i) -> js::Array<double> { return js::get(xreg, i); }))), complete, n, d, D, s)) && !::rs::timeseries::arima::identifiedInCss(js::arg_copy(js::cast<js::Array<js::Array<double>>>(freeRegs.map([&](double i) -> js::Array<double> { return js::get(xreg, i); }))), complete, delta, arLags, nCond))) {
-      throw js::RangeError(js::concat(js::String("the regressors are collinear in the "), (((d + D) > 0.0) ? js::String("differences") : js::String("values")), js::String(" that method \"CSS\" uses (those without a missing value, from 'nCond' on): their coefficients are not determined; method \"ML\" uses every value")));  // arima.ts:929
-    }  // arima.ts:927
-    auto __d56 = js::cast<js::Obj<::rs::_anon::arimaFit_Anon>>(js::fn_of(differences, "differences")(js::array_lit<js::Array<double>>{response, js::spread(js::cast<js::Array<js::Array<double>>>(freeRegs.map([&](double i) -> js::Array<double> { return js::get(xreg, i); })))}.a));  // arima.ts:931
-    auto __d57 = js::deref(__d56, "values")->values;
-    js::Array<double> yy = js::cast<js::Array<double>>(js::get(__d57, 0.0));
-    js::Array<js::Array<double>> XX = js::cast<js::Array<js::Array<double>>>(js::Array_from<js::Array<double>>(__d57)).slice(1);
-    js::Array<double> rows = js::deref(__d56, "rows")->rows;
-    auto __d58 = ::rs::timeseries::arima::orthogonalise(XX, rows);  // arima.ts:934
-    js::Array<double> norms = js::deref(__d58, "norms")->norms;
-    js::Array<bool> vanishes = js::cast<js::Array<bool>>(freeRegs.map([&](double i, double j) -> bool { return ((js::length(delta) > 0.0) && (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(rows.map([&](double t) -> double { return js::Math::abs(js::get(js::get_row(XX, js::ii(j)), t)); }))))) <= (((gaps ? 1e-11 : 1e-14)) * ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::get(xreg, i).map([&](double v) -> double { return ((js::Number::isNaN(v) ? 0.0 : js::Math::abs(v))); })))))))); }));  // arima.ts:936
-    bool deficient = norms.some([&](double v, double i) -> bool { return (!((v > ::rs::timeseries::arima::COLLINEAR)) || js::get(vanishes, i)); });  // arima.ts:937
+      throw js::RangeError(js::concat(js::String("the regressors are collinear in the "), (((d + D) > 0.0) ? js::String("differences") : js::String("values")), js::String(" that method \"CSS\" uses (those without a missing value, from 'nCond' on): their coefficients are not determined; method \"ML\" uses every value")));  // arima.ts:951
+    }  // arima.ts:949
+    auto __d61 = js::cast<js::Obj<::rs::_anon::arimaFit_Anon>>(js::fn_of(differences, "differences")(js::array_lit<js::Array<double>>{response, js::spread(js::cast<js::Array<js::Array<double>>>(freeRegs.map([&](double i) -> js::Array<double> { return js::get(xreg, i); })))}.a));  // arima.ts:953
+    auto __d62 = js::deref(__d61, "values")->values;
+    js::Array<double> yy = js::cast<js::Array<double>>(js::get(__d62, 0.0));
+    js::Array<js::Array<double>> XX = js::cast<js::Array<js::Array<double>>>(js::Array_from<js::Array<double>>(__d62)).slice(1);
+    js::Array<double> rows = js::deref(__d61, "rows")->rows;
+    auto __d63 = ::rs::timeseries::arima::orthogonalise(XX, rows);  // arima.ts:956
+    js::Array<double> norms = js::deref(__d63, "norms")->norms;
+    js::Array<bool> vanishes = js::cast<js::Array<bool>>(freeRegs.map([&](double i, double j) -> bool { return ((js::length(delta) > 0.0) && (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(rows.map([&](double t) -> double { return js::Math::abs(js::get(js::get_row(XX, js::ii(j)), t)); }))))) <= (((gaps ? 1e-11 : 1e-14)) * ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::get(xreg, i).map([&](double v) -> double { return ((js::Number::isNaN(v) ? 0.0 : js::Math::abs(v))); })))))))); }));  // arima.ts:958
+    bool deficient = norms.some([&](double v, double i) -> bool { return (!((v > ::rs::timeseries::arima::COLLINEAR)) || js::get(vanishes, i)); });  // arima.ts:959
     if (deficient) {
       if (!::rs::timeseries::arima::regressorsIdentified(js::arg_copy(js::cast<js::Array<js::Array<double>>>(freeRegs.map([&](double i) -> js::Array<double> { return js::get(xreg, i); }))), complete, n, d, D, s)) {
-        throw js::RangeError(js::concat(js::String("the regressors are collinear"), (includeMean ? js::String(" (with the mean or with each other)") : (((d + D) > 0.0) ? js::String(" after the differencing") : js::String(""))), js::String(": their coefficients are not determined")));  // arima.ts:940
-      }  // arima.ts:939
-    }  // arima.ts:938
+        throw js::RangeError(js::concat(js::String("the regressors are collinear"), (includeMean ? js::String(" (with the mean or with each other)") : (((d + D) > 0.0) ? js::String(" after the differencing") : js::String(""))), js::String(": their coefficients are not determined")));  // arima.ts:962
+      }  // arima.ts:961
+    }  // arima.ts:960
     else {
       if (norms.some([&](double v) -> bool { return (v < ::rs::timeseries::arima::ILL_CONDITIONED); })) {
-        auto __d59 = ::rs::timeseries::arima::regressionBasis(js::arg_copy(js::cast<js::Array<js::Array<double>>>(freeRegs.map([&](double i) -> js::Array<double> { return js::get(xreg, i); }))), XX, rows);  // arima.ts:946
-        js::Array<js::Array<double>> columns = js::deref(__d59, "columns")->columns;
-        js::Array<js::Array<double>> map = js::deref(__d59, "map")->map;
-        js::Array<js::Array<double>> work = xreg.slice();  // arima.ts:947
+        auto __d64 = ::rs::timeseries::arima::regressionBasis(js::arg_copy(js::cast<js::Array<js::Array<double>>>(freeRegs.map([&](double i) -> js::Array<double> { return js::get(xreg, i); }))), XX, rows);  // arima.ts:968
+        js::Array<js::Array<double>> columns = js::deref(__d64, "columns")->columns;
+        js::Array<js::Array<double>> map = js::deref(__d64, "map")->map;
+        js::Array<js::Array<double>> work = xreg.slice();  // arima.ts:969
         freeRegs.forEach([&](double i, double j) -> void {
-  (js::ref(work, i) = js::get(columns, js::ii(j)));  // arima.ts:947
-});  // arima.ts:947
-        (xreg = work);  // arima.ts:948
-        (XX = js::deref(js::fn_of(differences, "differences")(js::array_lit<js::Array<double>>{response, js::spread(columns)}.a), "values")->values.slice(1.0));  // arima.ts:948
-        (toOriginal = js::cast<js::Opt<js::Array<js::Array<double>>>>(map));  // arima.ts:948
-      }  // arima.ts:942
+  (js::ref(work, i) = js::get(columns, js::ii(j)));  // arima.ts:969
+});  // arima.ts:969
+        (xreg = work);  // arima.ts:970
+        (XX = js::deref(js::fn_of(differences, "differences")(js::array_lit<js::Array<double>>{response, js::spread(columns)}.a), "values")->values.slice(1.0));  // arima.ts:970
+        (toOriginal = js::cast<js::Opt<js::Array<js::Array<double>>>>(map));  // arima.ts:970
+      }  // arima.ts:964
     }
-    double k = js::length(XX);  // arima.ts:950
-    js::Array<js::Array<double>> A = js::Array_from_length<js::Array<double>>(k, [&]() -> js::Array<double> { return js::Array<double>::of_length(k).fill(0.0); });  // arima.ts:950
-    js::Array<double> b = js::Array<double>::of_length(k).fill(0.0);  // arima.ts:950
+    double k = js::length(XX);  // arima.ts:972
+    js::Array<js::Array<double>> A = js::Array_from_length<js::Array<double>>(k, [&]() -> js::Array<double> { return js::Array<double>::of_length(k).fill(0.0); });  // arima.ts:972
+    js::Array<double> b = js::Array<double>::of_length(k).fill(0.0);  // arima.ts:972
     for (double i : js::arg_copy(rows)) {
       for (double a1 = 0.0; (a1 < k); a1++) {
-        (js::ref(b, js::ii(a1)) += (js::get(js::get_row(XX, js::ii(a1)), i) * js::get(yy, i)));  // arima.ts:951
+        (js::ref(b, js::ii(a1)) += (js::get(js::get_row(XX, js::ii(a1)), i) * js::get(yy, i)));  // arima.ts:973
         for (double a2 = 0.0; (a2 < k); a2++) {
-          (js::ref(js::ref_row(A, js::ii(a1)), js::ii(a2)) += (js::get(js::get_row(XX, js::ii(a1)), i) * js::get(js::get_row(XX, js::ii(a2)), i)));  // arima.ts:951
-        }  // arima.ts:951
-      }  // arima.ts:951
-    }  // arima.ts:951
-    js::Array<double> sol = js::cast<js::Array<double>>(::rs::timeseries::arima::solveSymmetric(js::arg_copy(js::cast<js::Array<js::Array<double>>>(A.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }))), b).map([&](double v) -> double { return ((js::Number::isFinite(v) ? v : 0.0)); }));  // arima.ts:952
-    double ssr = 0.0;  // arima.ts:953
+          (js::ref(js::ref_row(A, js::ii(a1)), js::ii(a2)) += (js::get(js::get_row(XX, js::ii(a1)), i) * js::get(js::get_row(XX, js::ii(a2)), i)));  // arima.ts:973
+        }  // arima.ts:973
+      }  // arima.ts:973
+    }  // arima.ts:973
+    js::Array<double> sol = js::cast<js::Array<double>>(::rs::timeseries::arima::solveSymmetric(js::arg_copy(js::cast<js::Array<js::Array<double>>>(A.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }))), b).map([&](double v) -> double { return ((js::Number::isFinite(v) ? v : 0.0)); }));  // arima.ts:974
+    double ssr = 0.0;  // arima.ts:975
     for (double i : js::arg_copy(rows)) {
-      double e = js::get(yy, i);  // arima.ts:954
+      double e = js::get(yy, i);  // arima.ts:976
       for (double a1 = 0.0; (a1 < k); a1++) {
-        (e -= (js::get(sol, js::ii(a1)) * js::get(js::get_row(XX, js::ii(a1)), i)));  // arima.ts:954
-      }  // arima.ts:954
-      (ssr += (e * e));  // arima.ts:954
-    }  // arima.ts:954
+        (e -= (js::get(sol, js::ii(a1)) * js::get(js::get_row(XX, js::ii(a1)), i)));  // arima.ts:976
+      }  // arima.ts:976
+      (ssr += (e * e));  // arima.ts:976
+    }  // arima.ts:976
     freeRegs.forEach([&](double i, double a1) -> void {
-  (js::ref(init, (narma + i)) = js::get(sol, js::ii(a1)));  // arima.ts:956
-  double sc = js::Math::sqrt((js::get(js::get_row(A, js::ii(a1)), js::ii(a1)) / (((ssr > 0.0) ? ssr : js::logical_or<double>(js::length(rows), [&]() { return 1.0; })))));  // arima.ts:957
-  (js::ref(regScales, i) = ((js::Number::isFinite(sc) && (sc > 0.0)) ? sc : 1.0));  // arima.ts:957
-});  // arima.ts:955
-  }  // arima.ts:915
+  (js::ref(init, (narma + i)) = js::get(sol, js::ii(a1)));  // arima.ts:978
+  double sc = js::Math::sqrt((js::get(js::get_row(A, js::ii(a1)), js::ii(a1)) / (((ssr > 0.0) ? ssr : js::logical_or<double>(js::length(rows), [&]() { return 1.0; })))));  // arima.ts:979
+  (js::ref(regScales, i) = ((js::Number::isFinite(sc) && (sc > 0.0)) ? sc : 1.0));  // arima.ts:979
+});  // arima.ts:977
+  }  // arima.ts:937
   if (js::truthy(js::deref(options, "init")->init)) {
-    js::Array<double> free = js::cast<js::Array<double>>(freeRegs.map([&](double i) -> double { return (narma + i); }));  // arima.ts:962
+    js::Array<double> free = js::cast<js::Array<double>>(freeRegs.map([&](double i) -> double { return (narma + i); }));  // arima.ts:984
     if (js::truthy(toOriginal)) {
       ::rs::timeseries::arima::mapBack(js::cast<js::Array<js::Array<double>>>(toOriginal), js::arg_copy(js::cast<js::Array<double>>(free.map([&](double i) -> double { return js::get(init, i); })))).forEach([&](double v, double j) -> void {
-  (js::ref(init, js::get(free, js::ii(j))) = v);  // arima.ts:963
-});  // arima.ts:963
-    }  // arima.ts:963
+  (js::ref(init, js::get(free, js::ii(j))) = v);  // arima.ts:985
+});  // arima.ts:985
+    }  // arima.ts:985
     js::cast<js::Array<double>>(js::deref(options, "init")->init).forEach([&](double v, double i) -> void {
   if (!js::Number::isNaN(js::to_number(v))) {
-    (js::ref(init, js::ii(i)) = js::to_number(v));  // arima.ts:964
-  }  // arima.ts:964
-});  // arima.ts:964
+    (js::ref(init, js::ii(i)) = js::to_number(v));  // arima.ts:986
+  }  // arima.ts:986
+});  // arima.ts:986
     if (js::truthy(toOriginal)) {
       ::rs::timeseries::arima::mapForward(js::cast<js::Array<js::Array<double>>>(toOriginal), js::arg_copy(js::cast<js::Array<double>>(free.map([&](double i) -> double { return js::get(init, i); })))).forEach([&](double v, double j) -> void {
-  (js::ref(init, js::get(free, js::ii(j))) = v);  // arima.ts:965
-});  // arima.ts:965
-    }  // arima.ts:965
-  }  // arima.ts:960
+  (js::ref(init, js::get(free, js::ii(j))) = v);  // arima.ts:987
+});  // arima.ts:987
+    }  // arima.ts:987
+  }  // arima.ts:982
   for (double i = 0.0; (i < ncoef); i++) {
     if (!js::truthy(js::get_opt(mask, i))) {
-      (js::ref(init, js::ii(i)) = js::get(fixed, js::ii(i)));  // arima.ts:967
-    }  // arima.ts:967
-  }  // arima.ts:967
-  js::Opt<js::Obj<::rs::_anon::arimaFit_withoutLevelsRet>> work = (levelFree ? js::cast<js::Opt<js::Obj<::rs::_anon::arimaFit_withoutLevelsRet>>>(js::fn_of(withoutLevels, "withoutLevels")(js::array_lit<js::Array<double>>{x, js::spread(xreg)}.a)) : js::cast<js::Opt<js::Obj<::rs::_anon::arimaFit_withoutLevelsRet>>>(js::undefined));  // arima.ts:969
+      (js::ref(init, js::ii(i)) = js::get(fixed, js::ii(i)));  // arima.ts:989
+    }  // arima.ts:989
+  }  // arima.ts:989
+  js::Opt<js::Obj<::rs::_anon::arimaFit_withoutLevelsRet>> work = (levelFree ? js::cast<js::Opt<js::Obj<::rs::_anon::arimaFit_withoutLevelsRet>>>(js::fn_of(withoutLevels, "withoutLevels")(js::array_lit<js::Array<double>>{x, js::spread(xreg)}.a)) : js::cast<js::Opt<js::Obj<::rs::_anon::arimaFit_withoutLevelsRet>>>(js::undefined));  // arima.ts:991
   auto combined = [=](js::Array<js::Array<double>> columns, js::Array<double> reg, double t) mutable -> double {
-  double z = js::get(js::get_row(columns, js::ii(0.0)), t);  // arima.ts:971
+  double z = js::get(js::get_row(columns, js::ii(0.0)), t);  // arima.ts:993
   for (double k = 0.0; (k < nreg); k++) {
-    (z -= (js::get(reg, js::ii(k)) * js::get(js::get_row(columns, js::ii((k + 1.0))), t)));  // arima.ts:971
-  }  // arima.ts:971
-  return z;  // arima.ts:971
-};  // arima.ts:970
-  js::Opt<js::Array<js::Array<double>>> differences = (js::truthy(js::logical_and<js::Opt<bool>>(work, [&]() { return js::cast<js::Opt<bool>>((js::length(complete) == n)); })) ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(js::deref(js::opt_ref(work), "columns")->columns.map([&](js::Array<double> col) -> js::Array<double> { return ::rs::timeseries::arima::differenced(col, delta); }))) : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined));  // arima.ts:976
-  js::Array<js::Array<double>> levels = (js::truthy(js::logical_and<js::Opt<bool>>(work, [&]() { return js::cast<js::Opt<bool>>(!js::truthy(differences)); })) ? js::deref(::rs::timeseries::arima::removedParts(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::array_lit<double>{js::spread(js::cast<js::Set<double>>(diffuse))}.a.map([&](double j) -> js::Array<double> { return js::cast<js::Array<double>>(x.map([&](double _u, double t) -> double { return (((t == j) ? 1.0 : 0.0)); })); }))), complete, n, delta), "parts")->parts : js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}));  // arima.ts:977
+    (z -= (js::get(reg, js::ii(k)) * js::get(js::get_row(columns, js::ii((k + 1.0))), t)));  // arima.ts:993
+  }  // arima.ts:993
+  return z;  // arima.ts:993
+};  // arima.ts:992
+  js::Opt<js::Array<js::Array<double>>> differences = (js::truthy(js::logical_and<js::Opt<bool>>(work, [&]() { return js::cast<js::Opt<bool>>((js::length(complete) == n)); })) ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(js::deref(js::opt_ref(work), "columns")->columns.map([&](js::Array<double> col) -> js::Array<double> { return ::rs::timeseries::arima::differenced(col, delta); }))) : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined));  // arima.ts:998
+  js::Array<js::Array<double>> levels = (js::truthy(js::logical_and<js::Opt<bool>>(work, [&]() { return js::cast<js::Opt<bool>>(!js::truthy(differences)); })) ? js::deref(::rs::timeseries::arima::removedParts(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::array_lit<double>{js::spread(js::cast<js::Set<double>>(diffuse))}.a.map([&](double j) -> js::Array<double> { return js::cast<js::Array<double>>(x.map([&](double _u, double t) -> double { return (((t == j) ? 1.0 : 0.0)); })); }))), complete, n, delta), "parts")->parts : js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}));  // arima.ts:999
   auto withoutPrior = [=](js::Array<double> reg, js::Array<double> phi, js::Array<double> theta) mutable -> js::Obj<::rs::_anon::likelihoodGivenLevels_Result> {
   if (js::truthy(differences)) {
-    auto __d60 = ::rs::timeseries::arima::kalman(js::arg_copy(js::cast<js::Array<double>>(js::get_elem<js::Array<double>>(differences, 0.0).map([&](double _u, double t) -> double { return js::fn_of(combined, "combined")(js::cast<js::Array<js::Array<double>>>(differences), reg, t); }))), phi, theta, js::arg_copy(js::Array<double>{}), 0.0, js::cast<js::Opt<bool>>(true), js::arg_copy(js::cast<js::Opt<js::Set<double>>>(js::Set<double>())));  // arima.ts:980
-    double ssq = js::deref(__d60, "ssq")->ssq;
-    double sumlog = js::deref(__d60, "sumlog")->sumlog;
-    double nu = js::deref(__d60, "nu")->nu;
-    return [&]() { auto __o61 = js::make<::rs::_anon::likelihoodGivenLevels_Result>(); __o61->ssq = ssq; __o61->sumlog = sumlog; __o61->nu = nu; return __o61; }();  // arima.ts:981
-  }  // arima.ts:979
-  return ::rs::timeseries::arima::likelihoodGivenLevels(js::arg_copy(js::cast<js::Array<double>>(x.map([&](double _u, double t) -> double { return js::fn_of(combined, "combined")(js::deref(js::cast<js::Obj<::rs::_anon::arimaFit_withoutLevelsRet>>(work), "columns")->columns, reg, t); }))), phi, theta, delta, levels);  // arima.ts:983
-};  // arima.ts:978
+    auto __d65 = ::rs::timeseries::arima::kalman(js::arg_copy(js::cast<js::Array<double>>(js::get_elem<js::Array<double>>(differences, 0.0).map([&](double _u, double t) -> double { return js::fn_of(combined, "combined")(js::cast<js::Array<js::Array<double>>>(differences), reg, t); }))), phi, theta, js::arg_copy(js::Array<double>{}), 0.0, js::cast<js::Opt<bool>>(true), js::arg_copy(js::cast<js::Opt<js::Set<double>>>(js::Set<double>())));  // arima.ts:1002
+    double ssq = js::deref(__d65, "ssq")->ssq;
+    double sumlog = js::deref(__d65, "sumlog")->sumlog;
+    double nu = js::deref(__d65, "nu")->nu;
+    return [&]() { auto __o66 = js::make<::rs::_anon::likelihoodGivenLevels_Result>(); __o66->ssq = ssq; __o66->sumlog = sumlog; __o66->nu = nu; return __o66; }();  // arima.ts:1003
+  }  // arima.ts:1001
+  return ::rs::timeseries::arima::likelihoodGivenLevels(js::arg_copy(js::cast<js::Array<double>>(x.map([&](double _u, double t) -> double { return js::fn_of(combined, "combined")(js::deref(js::cast<js::Obj<::rs::_anon::arimaFit_withoutLevelsRet>>(work), "columns")->columns, reg, t); }))), phi, theta, delta, levels);  // arima.ts:1005
+};  // arima.ts:1000
   auto residualsWithoutPrior = [&](js::Array<double> reg, js::Array<double> phi, js::Array<double> theta) -> js::Array<double> {
   if (!js::truthy(differences)) {
-    return ::rs::timeseries::arima::innovationsGivenLevels(js::arg_copy(js::cast<js::Array<double>>(x.map([&](double _u, double t) -> double { return js::fn_of(combined, "combined")(js::deref(js::cast<js::Obj<::rs::_anon::arimaFit_withoutLevelsRet>>(work), "columns")->columns, reg, t); }))), phi, theta, delta, levels, js::cast<js::Set<double>>(diffuse));  // arima.ts:986
-  }  // arima.ts:986
-  return js::array_lit<double>{js::spread(js::Array<double>::of_length(js::length(delta)).fill(0.0)), js::spread(js::deref(::rs::timeseries::arima::kalman(js::arg_copy(js::cast<js::Array<double>>(js::get_elem<js::Array<double>>(differences, 0.0).map([&](double _u, double t) -> double { return js::fn_of(combined, "combined")(js::cast<js::Array<js::Array<double>>>(differences), reg, t); }))), phi, theta, js::arg_copy(js::Array<double>{}), 0.0, js::cast<js::Opt<bool>>(false), js::arg_copy(js::cast<js::Opt<js::Set<double>>>(js::Set<double>()))), "resid")->resid)}.a;  // arima.ts:987
-};  // arima.ts:985
-  (*ownLevels__cell) = !js::truthy(work);  // arima.ts:989
+    return ::rs::timeseries::arima::innovationsGivenLevels(js::arg_copy(js::cast<js::Array<double>>(x.map([&](double _u, double t) -> double { return js::fn_of(combined, "combined")(js::deref(js::cast<js::Obj<::rs::_anon::arimaFit_withoutLevelsRet>>(work), "columns")->columns, reg, t); }))), phi, theta, delta, levels, js::cast<js::Set<double>>(diffuse));  // arima.ts:1008
+  }  // arima.ts:1008
+  return js::array_lit<double>{js::spread(js::Array<double>::of_length(js::length(delta)).fill(0.0)), js::spread(js::deref(::rs::timeseries::arima::kalman(js::arg_copy(js::cast<js::Array<double>>(js::get_elem<js::Array<double>>(differences, 0.0).map([&](double _u, double t) -> double { return js::fn_of(combined, "combined")(js::cast<js::Array<js::Array<double>>>(differences), reg, t); }))), phi, theta, js::arg_copy(js::Array<double>{}), 0.0, js::cast<js::Opt<bool>>(false), js::arg_copy(js::cast<js::Opt<js::Set<double>>>(js::Set<double>()))), "resid")->resid)}.a;  // arima.ts:1009
+};  // arima.ts:1007
+  (*ownLevels__cell) = !js::truthy(work);  // arima.ts:1011
   auto filtered = [=](js::Array<double> reg, js::Array<double> phi, js::Array<double> theta, js::Opt<bool> light__arg) mutable -> js::Obj<::rs::timeseries::arima::FilterResult> {
   bool light = js::defaulted<bool>(light__arg, [&]() { return false; });
   if ((!js::truthy(work) || (*ownLevels__cell))) {
-    return ::rs::timeseries::arima::kalman(js::arg_copy(js::fn_of((*residualSeries__cell), "residualSeries")(reg)), phi, theta, delta, kappa, js::cast<js::Opt<bool>>(light), diffuse);  // arima.ts:991
-  }  // arima.ts:991
-  js::Obj<::rs::_anon::likelihoodGivenLevels_Result> likelihood = js::fn_of(withoutPrior, "withoutPrior")(reg, phi, theta);  // arima.ts:992
+    return ::rs::timeseries::arima::kalman(js::arg_copy(js::fn_of((*residualSeries__cell), "residualSeries")(reg)), phi, theta, delta, kappa, js::cast<js::Opt<bool>>(light), diffuse);  // arima.ts:1013
+  }  // arima.ts:1013
+  js::Obj<::rs::_anon::likelihoodGivenLevels_Result> likelihood = js::fn_of(withoutPrior, "withoutPrior")(reg, phi, theta);  // arima.ts:1014
   if (light) {
-    return [&]() { auto __o62 = js::make<::rs::timeseries::arima::FilterResult>(); js::spread_fields(__o62, likelihood); __o62->resid = js::Array<double>{}; __o62->a = js::Array<double>{}; __o62->P = js::Array<js::Array<double>>{}; __o62->counted = js::Array<double>{}; return __o62; }();  // arima.ts:993
-  }  // arima.ts:993
-  js::Obj<::rs::timeseries::arima::FilterResult> f = ::rs::timeseries::arima::kalman(js::arg_copy(js::cast<js::Array<double>>(x.map([&](double _u, double t) -> double { return js::fn_of(combined, "combined")(js::deref(js::opt_ref(work), "columns")->columns, reg, t); }))), phi, theta, delta, kappa, js::cast<js::Opt<bool>>(false), diffuse);  // arima.ts:994
-  double lags = js::Math::max(js::length(phi), (js::length(theta) + 1.0));  // arima.ts:996
-  return [&]() { auto __o63 = js::make<::rs::timeseries::arima::FilterResult>(); js::spread_fields(__o63, f); js::spread_fields(__o63, likelihood); __o63->a = js::cast<js::Array<double>>(js::deref(f, "a")->a.map([&](double v, double i) -> double { return (((i >= lags) ? (v + js::fn_of(combined, "combined")(js::deref(js::opt_ref(work), "removed")->removed, reg, ((n - 2.0) - ((i - lags))))) : v)); })); return __o63; }();  // arima.ts:997
-};  // arima.ts:990
+    return [&]() { auto __o67 = js::make<::rs::timeseries::arima::FilterResult>(); js::spread_fields(__o67, likelihood); __o67->resid = js::Array<double>{}; __o67->a = js::Array<double>{}; __o67->P = js::Array<js::Array<double>>{}; __o67->counted = js::Array<double>{}; return __o67; }();  // arima.ts:1015
+  }  // arima.ts:1015
+  js::Obj<::rs::timeseries::arima::FilterResult> f = ::rs::timeseries::arima::kalman(js::arg_copy(js::cast<js::Array<double>>(x.map([&](double _u, double t) -> double { return js::fn_of(combined, "combined")(js::deref(js::opt_ref(work), "columns")->columns, reg, t); }))), phi, theta, delta, kappa, js::cast<js::Opt<bool>>(false), diffuse);  // arima.ts:1016
+  double lags = js::Math::max(js::length(phi), (js::length(theta) + 1.0));  // arima.ts:1018
+  return [&]() { auto __o68 = js::make<::rs::timeseries::arima::FilterResult>(); js::spread_fields(__o68, f); js::spread_fields(__o68, likelihood); __o68->a = js::cast<js::Array<double>>(js::deref(f, "a")->a.map([&](double v, double i) -> double { return (((i >= lags) ? (v + js::fn_of(combined, "combined")(js::deref(js::opt_ref(work), "removed")->removed, reg, ((n - 2.0) - ((i - lags))))) : v)); })); return __o68; }();  // arima.ts:1019
+};  // arima.ts:1012
   auto lastState = [&](js::Obj<::rs::timeseries::arima::FilterResult> f, js::Array<double> reg, js::Array<double> phi, js::Array<double> theta) -> js::Array<double> {
   if ((((!js::truthy(work) || !(*ownLevels__cell)) || !js::truthy(diffuse)) || (js::cast<js::Set<double>>(diffuse).size() == js::length(delta)))) {
-    return js::deref(f, "a")->a;  // arima.ts:1004
-  }  // arima.ts:1004
-  ((*ownLevels__cell) = false);  // arima.ts:1005
-  auto __d64 = js::fn_of(filtered, "filtered")(reg, phi, theta, js::hole<js::Opt<bool>>());  // arima.ts:1005
-  js::Array<double> a = js::deref(__d64, "a")->a;
-  ((*ownLevels__cell) = true);  // arima.ts:1005
-  return a;  // arima.ts:1006
-};  // arima.ts:1003
+    return js::deref(f, "a")->a;  // arima.ts:1026
+  }  // arima.ts:1026
+  ((*ownLevels__cell) = false);  // arima.ts:1027
+  auto __d69 = js::fn_of(filtered, "filtered")(reg, phi, theta, js::hole<js::Opt<bool>>());  // arima.ts:1027
+  js::Array<double> a = js::deref(__d69, "a")->a;
+  ((*ownLevels__cell) = true);  // arima.ts:1027
+  return a;  // arima.ts:1028
+};  // arima.ts:1025
   auto reportedResiduals = [&](js::Obj<::rs::timeseries::arima::FilterResult> f, js::Array<double> reg, js::Array<double> phi, js::Array<double> theta) -> js::Array<double> {
   if (!js::truthy(work)) {
-    return js::deref(f, "resid")->resid;  // arima.ts:1015
-  }  // arima.ts:1015
+    return js::deref(f, "resid")->resid;  // arima.ts:1037
+  }  // arima.ts:1037
   if ((*ownLevels__cell)) {
-    (f = ::rs::timeseries::arima::kalman(js::arg_copy(js::cast<js::Array<double>>(x.map([&](double _u, double t) -> double { return js::fn_of(combined, "combined")(js::deref(js::opt_ref(work), "columns")->columns, reg, t); }))), phi, theta, delta, kappa, js::cast<js::Opt<bool>>(false), diffuse));  // arima.ts:1016
-  }  // arima.ts:1016
-  auto squares = [&](js::Array<double> v) -> double { return js::cast<double>(v.reduce([&](double a, double e) -> double { return ((js::Number::isNaN(e) ? a : (a + (e * e)))); }, 0.0)); };  // arima.ts:1017
+    (f = ::rs::timeseries::arima::kalman(js::arg_copy(js::cast<js::Array<double>>(x.map([&](double _u, double t) -> double { return js::fn_of(combined, "combined")(js::deref(js::opt_ref(work), "columns")->columns, reg, t); }))), phi, theta, delta, kappa, js::cast<js::Opt<bool>>(false), diffuse));  // arima.ts:1038
+  }  // arima.ts:1038
+  auto squares = [&](js::Array<double> v) -> double { return js::cast<double>(v.reduce([&](double a, double e) -> double { return ((js::Number::isNaN(e) ? a : (a + (e * e)))); }, 0.0)); };  // arima.ts:1039
   if (!(*ownLevels__cell)) {
-    double counted = js::cast<double>(js::deref(f, "counted")->counted.reduce([&](double a, double t) -> double { return (a + js::pow(js::get(js::deref(f, "resid")->resid, t), 2.0)); }, 0.0));  // arima.ts:1019
+    double counted = js::cast<double>(js::deref(f, "counted")->counted.reduce([&](double a, double t) -> double { return (a + js::pow(js::get(js::deref(f, "resid")->resid, t), 2.0)); }, 0.0));  // arima.ts:1041
     if (!((js::Math::abs((counted - js::deref(f, "ssq")->ssq)) <= (::rs::timeseries::arima::PRIOR_SHARE * js::deref(f, "ssq")->ssq)))) {
-      return js::fn_of(residualsWithoutPrior, "residualsWithoutPrior")(reg, phi, theta);  // arima.ts:1020
-    }  // arima.ts:1020
-  }  // arima.ts:1018
-  js::Array<double> own = js::deref(::rs::timeseries::arima::kalman(js::arg_copy(js::fn_of((*residualSeries__cell), "residualSeries")(reg)), phi, theta, delta, kappa), "resid")->resid;  // arima.ts:1022
-  return (((js::fn_of(squares, "squares")(own) - js::fn_of(squares, "squares")(js::deref(f, "resid")->resid)) <= (::rs::timeseries::arima::LEVEL_SHARE * js::fn_of(squares, "squares")(js::deref(f, "resid")->resid))) ? own : js::deref(f, "resid")->resid);  // arima.ts:1023
-};  // arima.ts:1014
-  auto split = [=](js::Array<double> cf) mutable -> js::Obj<::rs::_anon::arimaFit_splitRet> { return ([&]() { auto __o65 = js::make<::rs::_anon::arimaFit_splitRet>(); __o65->ar = cf.slice(0.0, js::cast<js::Opt<double>>(p)); __o65->ma = cf.slice(p, js::cast<js::Opt<double>>((p + q))); __o65->sar = cf.slice((p + q), js::cast<js::Opt<double>>(((p + q) + P))); __o65->sma = cf.slice(((p + q) + P), js::cast<js::Opt<double>>(narma)); __o65->reg = cf.slice(narma); return __o65; }()); };  // arima.ts:1025
+      return js::fn_of(residualsWithoutPrior, "residualsWithoutPrior")(reg, phi, theta);  // arima.ts:1042
+    }  // arima.ts:1042
+  }  // arima.ts:1040
+  js::Array<double> own = js::deref(::rs::timeseries::arima::kalman(js::arg_copy(js::fn_of((*residualSeries__cell), "residualSeries")(reg)), phi, theta, delta, kappa), "resid")->resid;  // arima.ts:1044
+  return (((js::fn_of(squares, "squares")(own) - js::fn_of(squares, "squares")(js::deref(f, "resid")->resid)) <= (::rs::timeseries::arima::LEVEL_SHARE * js::fn_of(squares, "squares")(js::deref(f, "resid")->resid))) ? own : js::deref(f, "resid")->resid);  // arima.ts:1045
+};  // arima.ts:1036
+  auto split = [=](js::Array<double> cf) mutable -> js::Obj<::rs::_anon::arimaFit_splitRet> { return ([&]() { auto __o70 = js::make<::rs::_anon::arimaFit_splitRet>(); __o70->ar = cf.slice(0.0, js::cast<js::Opt<double>>(p)); __o70->ma = cf.slice(p, js::cast<js::Opt<double>>((p + q))); __o70->sar = cf.slice((p + q), js::cast<js::Opt<double>>(((p + q) + P))); __o70->sma = cf.slice(((p + q) + P), js::cast<js::Opt<double>>(narma)); __o70->reg = cf.slice(narma); return __o70; }()); };  // arima.ts:1047
   (*residualSeries__cell) = [=](js::Array<double> reg) mutable -> js::Array<double> { return js::cast<js::Array<double>>(x.map([&](double v, double t) -> double {
-  double z = v;  // arima.ts:1027
+  double z = v;  // arima.ts:1049
   for (double k = 0.0; (k < nreg); k++) {
-    (z -= (js::get(reg, js::ii(k)) * js::get(js::get_row(xreg, js::ii(k)), js::ii(t))));  // arima.ts:1027
-  }  // arima.ts:1027
-  return z;  // arima.ts:1027
-})); };  // arima.ts:1027
+    (z -= (js::get(reg, js::ii(k)) * js::get(js::get_row(xreg, js::ii(k)), js::ii(t))));  // arima.ts:1049
+  }  // arima.ts:1049
+  return z;  // arima.ts:1049
+})); };  // arima.ts:1049
   auto toNatural = [=](js::Array<double> u) mutable -> js::Array<double> {
   if (!transformPars) {
-    return u.slice();  // arima.ts:1030
-  }  // arima.ts:1030
-  js::Array<double> out = u.slice();  // arima.ts:1031
+    return u.slice();  // arima.ts:1052
+  }  // arima.ts:1052
+  js::Array<double> out = u.slice();  // arima.ts:1053
   if ((p > 0.0)) {
-    js::Array<double> a = ::rs::timeseries::arima::pacfToAr(js::arg_copy(js::cast<js::Array<double>>(u.slice(0.0, js::cast<js::Opt<double>>(p)).map(std::function<double(double)>([](double v) { return js::Math::tanh(v); })))));  // arima.ts:1032
+    js::Array<double> a = ::rs::timeseries::arima::pacfToAr(js::arg_copy(js::cast<js::Array<double>>(u.slice(0.0, js::cast<js::Opt<double>>(p)).map(std::function<double(double)>([](double v) { return js::Math::tanh(v); })))));  // arima.ts:1054
     for (double i = 0.0; (i < p); i++) {
-      (js::ref(out, js::ii(i)) = js::get(a, js::ii(i)));  // arima.ts:1032
-    }  // arima.ts:1032
-  }  // arima.ts:1032
+      (js::ref(out, js::ii(i)) = js::get(a, js::ii(i)));  // arima.ts:1054
+    }  // arima.ts:1054
+  }  // arima.ts:1054
   if ((P > 0.0)) {
-    js::Array<double> a = ::rs::timeseries::arima::pacfToAr(js::arg_copy(js::cast<js::Array<double>>(u.slice((p + q), js::cast<js::Opt<double>>(((p + q) + P))).map(std::function<double(double)>([](double v) { return js::Math::tanh(v); })))));  // arima.ts:1033
+    js::Array<double> a = ::rs::timeseries::arima::pacfToAr(js::arg_copy(js::cast<js::Array<double>>(u.slice((p + q), js::cast<js::Opt<double>>(((p + q) + P))).map(std::function<double(double)>([](double v) { return js::Math::tanh(v); })))));  // arima.ts:1055
     for (double i = 0.0; (i < P); i++) {
-      (js::ref(out, ((p + q) + i)) = js::get(a, js::ii(i)));  // arima.ts:1033
-    }  // arima.ts:1033
-  }  // arima.ts:1033
-  return out;  // arima.ts:1034
-};  // arima.ts:1029
+      (js::ref(out, ((p + q) + i)) = js::get(a, js::ii(i)));  // arima.ts:1055
+    }  // arima.ts:1055
+  }  // arima.ts:1055
+  return out;  // arima.ts:1056
+};  // arima.ts:1051
   auto toTransformed = [&](js::Array<double> c) -> js::Array<double> {
   if (!transformPars) {
-    return c.slice();  // arima.ts:1037
-  }  // arima.ts:1037
-  js::Array<double> out = c.slice();  // arima.ts:1038
+    return c.slice();  // arima.ts:1059
+  }  // arima.ts:1059
+  js::Array<double> out = c.slice();  // arima.ts:1060
   if ((p > 0.0)) {
-    js::Array<double> r = ::rs::timeseries::arima::arToPacf(js::arg_copy(c.slice(0.0, js::cast<js::Opt<double>>(p))));  // arima.ts:1039
+    js::Array<double> r = ::rs::timeseries::arima::arToPacf(js::arg_copy(c.slice(0.0, js::cast<js::Opt<double>>(p))));  // arima.ts:1061
     for (double i = 0.0; (i < p); i++) {
-      (js::ref(out, js::ii(i)) = js::Math::atanh(js::get(r, js::ii(i))));  // arima.ts:1039
-    }  // arima.ts:1039
-  }  // arima.ts:1039
+      (js::ref(out, js::ii(i)) = js::Math::atanh(js::get(r, js::ii(i))));  // arima.ts:1061
+    }  // arima.ts:1061
+  }  // arima.ts:1061
   if ((P > 0.0)) {
-    js::Array<double> r = ::rs::timeseries::arima::arToPacf(js::arg_copy(c.slice((p + q), js::cast<js::Opt<double>>(((p + q) + P)))));  // arima.ts:1040
+    js::Array<double> r = ::rs::timeseries::arima::arToPacf(js::arg_copy(c.slice((p + q), js::cast<js::Opt<double>>(((p + q) + P)))));  // arima.ts:1062
     for (double i = 0.0; (i < P); i++) {
-      (js::ref(out, ((p + q) + i)) = js::Math::atanh(js::get(r, js::ii(i))));  // arima.ts:1040
-    }  // arima.ts:1040
-  }  // arima.ts:1040
-  return out;  // arima.ts:1041
-};  // arima.ts:1036
-  js::Array<double> regScale = regScales;  // arima.ts:1046
+      (js::ref(out, ((p + q) + i)) = js::Math::atanh(js::get(r, js::ii(i))));  // arima.ts:1062
+    }  // arima.ts:1062
+  }  // arima.ts:1062
+  return out;  // arima.ts:1063
+};  // arima.ts:1058
+  js::Array<double> regScale = regScales;  // arima.ts:1068
   auto full = [=](js::Array<double> free) mutable -> js::Array<double> {
-  js::Array<double> out = fixed.slice();  // arima.ts:1047
-  double j = 0.0;  // arima.ts:1047
+  js::Array<double> out = fixed.slice();  // arima.ts:1069
+  double j = 0.0;  // arima.ts:1069
   for (double i = 0.0; (i < ncoef); i++) {
     if (js::truthy(js::get_opt(mask, i))) {
-      (js::ref(out, js::ii(i)) = ((i >= narma) ? (js::get(free, js::ii(j++)) / js::get(regScale, (i - narma))) : js::get(free, js::ii(j++))));  // arima.ts:1047
-    }  // arima.ts:1047
-  }  // arima.ts:1047
-  return out;  // arima.ts:1047
-};  // arima.ts:1047
-  auto freeOf = [&](js::Array<double> all) -> js::Array<double> { return js::cast<js::Array<double>>(all.map([&](double v, double i) -> double { return (((i >= narma) ? (v * js::get(regScale, (i - narma))) : v)); })).filter([&](double _u, double i) -> js::Opt<bool> { return js::get_opt(mask, i); }); };  // arima.ts:1048
+      (js::ref(out, js::ii(i)) = ((i >= narma) ? (js::get(free, js::ii(j++)) / js::get(regScale, (i - narma))) : js::get(free, js::ii(j++))));  // arima.ts:1069
+    }  // arima.ts:1069
+  }  // arima.ts:1069
+  return out;  // arima.ts:1069
+};  // arima.ts:1069
+  auto freeOf = [&](js::Array<double> all) -> js::Array<double> { return js::cast<js::Array<double>>(all.map([&](double v, double i) -> double { return (((i >= narma) ? (v * js::get(regScale, (i - narma))) : v)); })).filter([&](double _u, double i) -> js::Opt<bool> { return js::get_opt(mask, i); }); };  // arima.ts:1070
   auto cssObjective = [=](js::Array<double> cfNat) mutable -> double {
-  auto __d66 = js::fn_of(split, "split")(cfNat);  // arima.ts:1051
-  js::Array<double> ar = js::deref(__d66, "ar")->ar;
-  js::Array<double> ma = js::deref(__d66, "ma")->ma;
-  js::Array<double> sar = js::deref(__d66, "sar")->sar;
-  js::Array<double> sma = js::deref(__d66, "sma")->sma;
-  js::Array<double> reg = js::deref(__d66, "reg")->reg;
-  auto __d67 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // arima.ts:1051
-  js::Array<double> phi = js::deref(__d67, "phi")->phi;
-  js::Array<double> theta = js::deref(__d67, "theta")->theta;
-  js::Obj<::rs::_anon::cssResiduals_Result> r = ::rs::timeseries::arima::cssResiduals(js::arg_copy(js::fn_of((*residualSeries__cell), "residualSeries")(reg)), phi, theta, delta, nCond, arLags);  // arima.ts:1052
-  return ((js::deref(r, "nu")->nu > 0.0) ? (0.5 * js::Math::log((js::deref(r, "ssq")->ssq / js::deref(r, "nu")->nu))) : js::Infinity);  // arima.ts:1053
-};  // arima.ts:1050
+  auto __d71 = js::fn_of(split, "split")(cfNat);  // arima.ts:1073
+  js::Array<double> ar = js::deref(__d71, "ar")->ar;
+  js::Array<double> ma = js::deref(__d71, "ma")->ma;
+  js::Array<double> sar = js::deref(__d71, "sar")->sar;
+  js::Array<double> sma = js::deref(__d71, "sma")->sma;
+  js::Array<double> reg = js::deref(__d71, "reg")->reg;
+  auto __d72 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // arima.ts:1073
+  js::Array<double> phi = js::deref(__d72, "phi")->phi;
+  js::Array<double> theta = js::deref(__d72, "theta")->theta;
+  js::Obj<::rs::_anon::cssResiduals_Result> r = ::rs::timeseries::arima::cssResiduals(js::arg_copy(js::fn_of((*residualSeries__cell), "residualSeries")(reg)), phi, theta, delta, nCond, arLags);  // arima.ts:1074
+  return ((js::deref(r, "nu")->nu > 0.0) ? (0.5 * js::Math::log((js::deref(r, "ssq")->ssq / js::deref(r, "nu")->nu))) : js::Infinity);  // arima.ts:1075
+};  // arima.ts:1072
   auto mlObjectiveNat = [=](js::Array<double> cfNat) mutable -> double {
-  auto __d68 = js::fn_of(split, "split")(cfNat);  // arima.ts:1056
-  js::Array<double> ar = js::deref(__d68, "ar")->ar;
-  js::Array<double> ma = js::deref(__d68, "ma")->ma;
-  js::Array<double> sar = js::deref(__d68, "sar")->sar;
-  js::Array<double> sma = js::deref(__d68, "sma")->sma;
-  js::Array<double> reg = js::deref(__d68, "reg")->reg;
-  auto __d69 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // arima.ts:1056
-  js::Array<double> phi = js::deref(__d69, "phi")->phi;
-  js::Array<double> theta = js::deref(__d69, "theta")->theta;
+  auto __d73 = js::fn_of(split, "split")(cfNat);  // arima.ts:1078
+  js::Array<double> ar = js::deref(__d73, "ar")->ar;
+  js::Array<double> ma = js::deref(__d73, "ma")->ma;
+  js::Array<double> sar = js::deref(__d73, "sar")->sar;
+  js::Array<double> sma = js::deref(__d73, "sma")->sma;
+  js::Array<double> reg = js::deref(__d73, "reg")->reg;
+  auto __d74 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // arima.ts:1078
+  js::Array<double> phi = js::deref(__d74, "phi")->phi;
+  js::Array<double> theta = js::deref(__d74, "theta")->theta;
   if (js::truthy(js::logical_and<std::variant<bool, double>>(js::length(phi), [&]() { return js::cast<std::variant<bool, double>>((::rs::timeseries::arima::minRootModulus(js::cast<js::Array<double>>(phi.map([&](double v) -> double { return (-v); }))) <= 1.0)); }))) {
-    return js::Infinity;  // arima.ts:1057
-  }  // arima.ts:1057
-  js::Obj<::rs::timeseries::arima::FilterResult> f = js::fn_of(filtered, "filtered")(reg, phi, theta, js::cast<js::Opt<bool>>(true));  // arima.ts:1058
-  return ((js::deref(f, "nu")->nu > 0.0) ? ((0.5 * js::Math::log((js::deref(f, "ssq")->ssq / js::deref(f, "nu")->nu))) + (((0.5 * js::deref(f, "sumlog")->sumlog)) / js::deref(f, "nu")->nu)) : js::Infinity);  // arima.ts:1059
-};  // arima.ts:1055
+    return js::Infinity;  // arima.ts:1079
+  }  // arima.ts:1079
+  js::Obj<::rs::timeseries::arima::FilterResult> f = js::fn_of(filtered, "filtered")(reg, phi, theta, js::cast<js::Opt<bool>>(true));  // arima.ts:1080
+  return ((js::deref(f, "nu")->nu > 0.0) ? ((0.5 * js::Math::log((js::deref(f, "ssq")->ssq / js::deref(f, "nu")->nu))) + (((0.5 * js::deref(f, "sumlog")->sumlog)) / js::deref(f, "nu")->nu)) : js::Infinity);  // arima.ts:1081
+};  // arima.ts:1077
   auto tightBfgs = [&](std::function<double(js::Array<double>)> objective, js::Array<double> start) -> js::Obj<::rs::_anon::arimaFit_tightBfgsRet> {
-  std::function<double(js::Array<double>)> fn = ::rs::internal::memoize::memoizeVector<double>(objective);  // arima.ts:1063
+  std::function<double(js::Array<double>)> fn = ::rs::internal::memoize::memoizeVector<double>(objective);  // arima.ts:1085
   if ((js::length(start) == 0.0)) {
-    return [&]() { auto __o70 = js::make<::rs::_anon::arimaFit_tightBfgsRet>(); __o70->par = js::Array<double>{}; __o70->code = 0.0; __o70->curved = true; return __o70; }();  // arima.ts:1064
-  }  // arima.ts:1064
-  bool curved = true;  // arima.ts:1065
-  js::Array<double> cur = start.slice();  // arima.ts:1065
-  double code = 0.0;  // arima.ts:1065
-  double last = js::fn_of(fn, "fn")(cur);  // arima.ts:1065
+    return [&]() { auto __o75 = js::make<::rs::_anon::arimaFit_tightBfgsRet>(); __o75->par = js::Array<double>{}; __o75->code = 0.0; __o75->curved = true; return __o75; }();  // arima.ts:1086
+  }  // arima.ts:1086
+  bool curved = true;  // arima.ts:1087
+  js::Array<double> cur = start.slice();  // arima.ts:1087
+  double code = 0.0;  // arima.ts:1087
+  double last = js::fn_of(fn, "fn")(cur);  // arima.ts:1087
   for (double round = 0.0; (round < 2.0); round++) {
     js::Obj<::rs::optim::optim::OptimResult> r = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(cur, [=](js::Array<double> v) mutable -> double {
-  double f = js::fn_of(fn, "fn")(v);  // arima.ts:1068
-  return (js::Number::isFinite(f) ? f : 1e+300);  // arima.ts:1068
-}, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o71 = js::make<::rs::optim::optim::OptimOptions>(); __o71->method = js::cast<js::Opt<js::String>>(js::String("BFGS")); __o71->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o72 = js::make<::rs::optim::optim::OptimControl>(); __o72->reltol = js::cast<js::Opt<double>>(1e-12); __o72->maxit = js::cast<js::Opt<double>>(500.0); return __o72; }()); return __o71; }())); });  // arima.ts:1068
-    (code = js::deref(r, "convergence")->convergence);  // arima.ts:1069
-    double improved = (last - js::deref(r, "value")->value);  // arima.ts:1069
-    (cur = js::deref(r, "par")->par);  // arima.ts:1069
-    (last = js::deref(r, "value")->value);  // arima.ts:1069
+  double f = js::fn_of(fn, "fn")(v);  // arima.ts:1090
+  return (js::Number::isFinite(f) ? f : 1e+300);  // arima.ts:1090
+}, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o76 = js::make<::rs::optim::optim::OptimOptions>(); __o76->method = js::cast<js::Opt<js::String>>(js::String("BFGS")); __o76->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o77 = js::make<::rs::optim::optim::OptimControl>(); __o77->reltol = js::cast<js::Opt<double>>(1e-12); __o77->maxit = js::cast<js::Opt<double>>(500.0); return __o77; }()); return __o76; }())); });  // arima.ts:1090
+    (code = js::deref(r, "convergence")->convergence);  // arima.ts:1091
+    double improved = (last - js::deref(r, "value")->value);  // arima.ts:1091
+    (cur = js::deref(r, "par")->par);  // arima.ts:1091
+    (last = js::deref(r, "value")->value);  // arima.ts:1091
     if (!((improved > (1e-15 * js::Math::max(1.0, js::Math::abs(last)))))) {
       break;
-    }  // arima.ts:1070
-  }  // arima.ts:1067
-  double damped = 0.0;  // arima.ts:1074
-  double slow = 0.0;  // arima.ts:1074
-  double lastGain = js::Infinity;  // arima.ts:1074
+    }  // arima.ts:1092
+  }  // arima.ts:1089
+  double damped = 0.0;  // arima.ts:1096
+  double slow = 0.0;  // arima.ts:1096
+  double lastGain = js::Infinity;  // arima.ts:1096
   for (double it = 0.0; (it < 30.0); it++) {
-    js::Array<double> g = ::rs::timeseries::arima::convergedGradient(fn, cur);  // arima.ts:1076
-    js::Array<js::Array<double>> H = ::rs::timeseries::arima::convergedHessian(fn, cur);  // arima.ts:1076
-    (curved = ::rs::timeseries::arima::positiveDefinite(H));  // arima.ts:1079
+    js::Array<double> g = ::rs::timeseries::arima::convergedGradient(fn, cur);  // arima.ts:1098
+    js::Array<js::Array<double>> H = ::rs::timeseries::arima::convergedHessian(fn, cur);  // arima.ts:1098
+    (curved = ::rs::timeseries::arima::positiveDefinite(H));  // arima.ts:1101
     if (!curved) {
       break;
-    }  // arima.ts:1080
-    js::Array<double> step = [&]() -> js::Array<double> { auto __arg73 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(H.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }))); auto __arg74 = js::arg_copy(js::cast<js::Array<double>>(g.map([&](double v) -> double { return (-v); }))); return ::rs::timeseries::arima::solveSymmetric(__arg73, __arg74); }();  // arima.ts:1081
+    }  // arima.ts:1102
+    js::Array<double> step = [&]() -> js::Array<double> { auto __arg78 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(H.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }))); auto __arg79 = js::arg_copy(js::cast<js::Array<double>>(g.map([&](double v) -> double { return (-v); }))); return ::rs::timeseries::arima::solveSymmetric(__arg78, __arg79); }();  // arima.ts:1103
     if (step.some([&](double v) -> bool { return !js::Number::isFinite(v); })) {
       break;
-    }  // arima.ts:1082
-    double t = 1.0;  // arima.ts:1083
-    bool accepted = false;  // arima.ts:1083
+    }  // arima.ts:1104
+    double t = 1.0;  // arima.ts:1105
+    bool accepted = false;  // arima.ts:1105
     while ((t > 0.000001)) {
-      js::Array<double> cand = js::cast<js::Array<double>>(cur.map([&](double v, double i) -> double { return (v + (t * js::get(step, js::ii(i)))); }));  // arima.ts:1085
-      double fc = js::fn_of(fn, "fn")(cand);  // arima.ts:1085
+      js::Array<double> cand = js::cast<js::Array<double>>(cur.map([&](double v, double i) -> double { return (v + (t * js::get(step, js::ii(i)))); }));  // arima.ts:1107
+      double fc = js::fn_of(fn, "fn")(cand);  // arima.ts:1107
       if ((js::Number::isFinite(fc) && (fc <= last))) {
-        double gain = (last - fc);  // arima.ts:1087
-        (cur = cand);  // arima.ts:1087
-        (last = fc);  // arima.ts:1087
-        (accepted = true);  // arima.ts:1087
+        double gain = (last - fc);  // arima.ts:1109
+        (cur = cand);  // arima.ts:1109
+        (last = fc);  // arima.ts:1109
+        (accepted = true);  // arima.ts:1109
         if ((gain <= (1e-16 * js::Math::max(1.0, js::Math::abs(fc))))) {
-          (it = 1000000000.0);  // arima.ts:1088
-        }  // arima.ts:1088
-        (slow = ((gain > (0.25 * lastGain)) ? (slow + 1.0) : 0.0));  // arima.ts:1090
-        (lastGain = gain);  // arima.ts:1090
+          (it = 1000000000.0);  // arima.ts:1110
+        }  // arima.ts:1110
+        (slow = ((gain > (0.25 * lastGain)) ? (slow + 1.0) : 0.0));  // arima.ts:1112
+        (lastGain = gain);  // arima.ts:1112
         break;
-      }  // arima.ts:1086
-      (t /= 2.0);  // arima.ts:1093
-    }  // arima.ts:1084
+      }  // arima.ts:1108
+      (t /= 2.0);  // arima.ts:1115
+    }  // arima.ts:1106
     if ((!accepted || (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(step.map(std::function<double(double)>([](double v) { return js::Math::abs(v); })))))) < 1e-12))) {
       break;
-    }  // arima.ts:1095
-    (damped = ((t < 1.0) ? (damped + 1.0) : 0.0));  // arima.ts:1098
+    }  // arima.ts:1117
+    (damped = ((t < 1.0) ? (damped + 1.0) : 0.0));  // arima.ts:1120
     if (((damped >= 2.0) || (slow >= 2.0))) {
       break;
-    }  // arima.ts:1099
-  }  // arima.ts:1075
-  return [&]() { auto __o75 = js::make<::rs::_anon::arimaFit_tightBfgsRet>(); __o75->par = cur; __o75->code = code; __o75->curved = curved; return __o75; }();  // arima.ts:1101
-};  // arima.ts:1062
-  js::Array<double> coefNat = init.slice();  // arima.ts:1104
-  double code = 0.0;  // arima.ts:1104
+    }  // arima.ts:1121
+  }  // arima.ts:1097
+  return [&]() { auto __o80 = js::make<::rs::_anon::arimaFit_tightBfgsRet>(); __o80->par = cur; __o80->code = code; __o80->curved = curved; return __o80; }();  // arima.ts:1123
+};  // arima.ts:1084
+  auto arModulus = [&](js::Array<double> c) -> double {
+  auto __d81 = js::fn_of(split, "split")(c);  // arima.ts:1127
+  js::Array<double> ar = js::deref(__d81, "ar")->ar;
+  js::Array<double> sar = js::deref(__d81, "sar")->sar;
+  return js::Math::min(::rs::timeseries::arima::minRootModulus(js::cast<js::Array<double>>(ar.map([&](double v) -> double { return (-v); }))), ::rs::timeseries::arima::minRootModulus(js::cast<js::Array<double>>(sar.map([&](double v) -> double { return (-v); }))));  // arima.ts:1127
+};  // arima.ts:1127
+  auto inside = [&](js::Array<double> c, double modulus) -> js::Array<double> {
+  auto __d82 = js::fn_of(split, "split")(c);  // arima.ts:1130
+  js::Array<double> ar = js::deref(__d82, "ar")->ar;
+  js::Array<double> sar = js::deref(__d82, "sar")->sar;
+  js::Array<double> out = c.slice();  // arima.ts:1130
+  for (std::tuple<double, js::Array<double>> __e83 : js::arg_copy(js::Array_from<std::tuple<double, js::Array<double>>>(std::array<std::tuple<double, js::Array<double>>, 2>{std::tuple<double, js::Array<double>>{0.0, ar}, std::tuple<double, js::Array<double>>{(p + q), sar}}))) {
+    double at = std::get<0>(__e83);
+    js::Array<double> block = std::get<1>(__e83);
+    double by = js::Math::min(1.0, (::rs::timeseries::arima::minRootModulus(js::cast<js::Array<double>>(block.map([&](double v) -> double { return (-v); }))) / modulus));  // arima.ts:1132
+    block.forEach([&](double v, double i) -> void {
+  if (js::truthy(js::get_opt(mask, (at + i)))) {
+    (js::ref(out, (at + i)) = (v * js::pow(by, ((i + 1.0)))));  // arima.ts:1133
+  }  // arima.ts:1133
+});  // arima.ts:1133
+  }  // arima.ts:1131
+  return out;  // arima.ts:1135
+};  // arima.ts:1129
+  js::Array<double> coefNat = init.slice();  // arima.ts:1137
+  double code = 0.0;  // arima.ts:1137
   if (((method == std::string_view("CSS", 3)) || (method == std::string_view("CSS-ML", 6)))) {
-    js::Obj<::rs::_anon::arimaFit_tightBfgsRet> res = js::fn_of(tightBfgs, "tightBfgs")([=](js::Array<double> u) mutable -> double { return js::fn_of(cssObjective, "cssObjective")(js::fn_of(full, "full")(u)); }, js::fn_of(freeOf, "freeOf")(coefNat));  // arima.ts:1106
-    (coefNat = js::fn_of(full, "full")(js::deref(res, "par")->par));  // arima.ts:1107
-    (code = js::deref(res, "code")->code);  // arima.ts:1107
+    js::Obj<::rs::_anon::arimaFit_tightBfgsRet> res = js::fn_of(tightBfgs, "tightBfgs")([=](js::Array<double> u) mutable -> double { return js::fn_of(cssObjective, "cssObjective")(js::fn_of(full, "full")(u)); }, js::fn_of(freeOf, "freeOf")(coefNat));  // arima.ts:1139
+    (coefNat = js::fn_of(full, "full")(js::deref(res, "par")->par));  // arima.ts:1140
+    (code = js::deref(res, "code")->code);  // arima.ts:1140
     if ((method == std::string_view("CSS-ML", 6))) {
-      auto __d76 = js::fn_of(split, "split")(coefNat);  // arima.ts:1109
-      js::Array<double> ar = js::deref(__d76, "ar")->ar;
-      js::Array<double> sar = js::deref(__d76, "sar")->sar;
-      if (((((p > 0.0) && (::rs::timeseries::arima::minRootModulus(js::cast<js::Array<double>>(ar.map([&](double v) -> double { return (-v); }))) <= 1.0))) || (((P > 0.0) && (::rs::timeseries::arima::minRootModulus(js::cast<js::Array<double>>(sar.map([&](double v) -> double { return (-v); }))) <= 1.0))))) {
-        throw js::Error(js::String("non-stationary AR part from CSS"));  // arima.ts:1111
-      }  // arima.ts:1110
-    }  // arima.ts:1108
-  }  // arima.ts:1105
+      if ((js::fn_of(arModulus, "arModulus")(coefNat) <= 1.0)) {
+        (coefNat = js::fn_of(inside, "inside")(coefNat, 1.02));  // arima.ts:1145
+        (js::deref(cssStarting, "moved")->moved = true);  // arima.ts:1146
+        if ((js::fn_of(arModulus, "arModulus")(coefNat) <= 1.0)) {
+          throw js::Error(js::String("non-stationary AR part from CSS"));  // arima.ts:1147
+        }  // arima.ts:1147
+      }  // arima.ts:1144
+    }  // arima.ts:1141
+  }  // arima.ts:1138
   auto isSaddle = [&]() -> bool { return (!curved && js::fn_of(([&]() -> bool {
-  auto __d77 = js::fn_of(split, "split")(coefNat);  // arima.ts:1116
-  js::Array<double> ma = js::deref(__d77, "ma")->ma;
-  js::Array<double> sma = js::deref(__d77, "sma")->sma;
-  return (js::Math::min(::rs::timeseries::arima::minRootModulus(ma), ::rs::timeseries::arima::minRootModulus(sma)) > ::rs::timeseries::arima::NEAR_UNIT_ROOT);  // arima.ts:1116
-}), "((): boolean => { const { ma, sma } = split(coefNat); return")()); };  // arima.ts:1116
-  curved = true;  // arima.ts:1118
+  auto __d84 = js::fn_of(split, "split")(coefNat);  // arima.ts:1153
+  js::Array<double> ma = js::deref(__d84, "ma")->ma;
+  js::Array<double> sma = js::deref(__d84, "sma")->sma;
+  return (js::Math::min(::rs::timeseries::arima::minRootModulus(ma), ::rs::timeseries::arima::minRootModulus(sma)) > ::rs::timeseries::arima::NEAR_UNIT_ROOT);  // arima.ts:1153
+}), "((): boolean => { const { ma, sma } = split(coefNat); return")()); };  // arima.ts:1153
+  curved = true;  // arima.ts:1155
   auto maximise = [&]() -> void {
-  js::Array<double> startU = js::fn_of(toTransformed, "toTransformed")(coefNat);  // arima.ts:1120
-  js::Obj<::rs::_anon::arimaFit_tightBfgsRet> res = js::fn_of(tightBfgs, "tightBfgs")([=](js::Array<double> u) mutable -> double { return js::fn_of(mlObjectiveNat, "mlObjectiveNat")(js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(u))); }, js::fn_of(freeOf, "freeOf")(startU));  // arima.ts:1121
-  (coefNat = js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(js::deref(res, "par")->par)));  // arima.ts:1122
-  ([&]() { auto __d78 = res; code = js::deref(__d78, "code")->code; curved = js::deref(__d78, "curved")->curved; }());  // arima.ts:1122
+  js::Array<double> startU = js::fn_of(toTransformed, "toTransformed")(coefNat);  // arima.ts:1157
+  js::Obj<::rs::_anon::arimaFit_tightBfgsRet> res = js::fn_of(tightBfgs, "tightBfgs")([=](js::Array<double> u) mutable -> double { return js::fn_of(mlObjectiveNat, "mlObjectiveNat")(js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(u))); }, js::fn_of(freeOf, "freeOf")(startU));  // arima.ts:1158
+  (coefNat = js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(js::deref(res, "par")->par)));  // arima.ts:1159
+  ([&]() { auto __d85 = res; code = js::deref(__d85, "code")->code; curved = js::deref(__d85, "curved")->curved; }());  // arima.ts:1159
   if (transformPars) {
     auto invertible = [=](js::Array<double> c) mutable -> bool {
-  auto __d79 = js::fn_of(split, "split")(c);  // arima.ts:1124
-  js::Array<double> ma = js::deref(__d79, "ma")->ma;
-  js::Array<double> sma = js::deref(__d79, "sma")->sma;
-  return ((((q == 0.0) || (::rs::timeseries::arima::minRootModulus(ma) > 1.0))) && (((Q == 0.0) || (::rs::timeseries::arima::minRootModulus(sma) > 1.0))));  // arima.ts:1125
-};  // arima.ts:1124
+  auto __d86 = js::fn_of(split, "split")(c);  // arima.ts:1161
+  js::Array<double> ma = js::deref(__d86, "ma")->ma;
+  js::Array<double> sma = js::deref(__d86, "sma")->sma;
+  return ((((q == 0.0) || (::rs::timeseries::arima::minRootModulus(ma) > 1.0))) && (((Q == 0.0) || (::rs::timeseries::arima::minRootModulus(sma) > 1.0))));  // arima.ts:1162
+};  // arima.ts:1161
     if (!js::fn_of(invertible, "invertible")(coefNat)) {
-      auto __d80 = js::fn_of(split, "split")(coefNat);  // arima.ts:1127
-      js::Array<double> ma = js::deref(__d80, "ma")->ma;
-      js::Array<double> sma = js::deref(__d80, "sma")->sma;
+      auto __d87 = js::fn_of(split, "split")(coefNat);  // arima.ts:1164
+      js::Array<double> ma = js::deref(__d87, "ma")->ma;
+      js::Array<double> sma = js::deref(__d87, "sma")->sma;
       if (((q > 0.0) && mask.slice(p, js::cast<js::Opt<double>>((p + q))).every([](const auto& __v) { return js::truthy(__v); }))) {
-        js::Array<double> m2 = ::rs::timeseries::arima::maInvert(ma);  // arima.ts:1128
+        js::Array<double> m2 = ::rs::timeseries::arima::maInvert(ma);  // arima.ts:1165
         for (double i = 0.0; (i < q); i++) {
-          (js::ref(coefNat, (p + i)) = js::get(m2, js::ii(i)));  // arima.ts:1128
-        }  // arima.ts:1128
-      }  // arima.ts:1128
+          (js::ref(coefNat, (p + i)) = js::get(m2, js::ii(i)));  // arima.ts:1165
+        }  // arima.ts:1165
+      }  // arima.ts:1165
       if (((Q > 0.0) && mask.slice(((p + q) + P), js::cast<js::Opt<double>>(narma)).every([](const auto& __v) { return js::truthy(__v); }))) {
-        js::Array<double> m2 = ::rs::timeseries::arima::maInvert(sma);  // arima.ts:1130
+        js::Array<double> m2 = ::rs::timeseries::arima::maInvert(sma);  // arima.ts:1167
         for (double i = 0.0; (i < Q); i++) {
-          (js::ref(coefNat, (((p + q) + P) + i)) = js::get(m2, js::ii(i)));  // arima.ts:1130
-        }  // arima.ts:1130
-      }  // arima.ts:1129
+          (js::ref(coefNat, (((p + q) + P) + i)) = js::get(m2, js::ii(i)));  // arima.ts:1167
+        }  // arima.ts:1167
+      }  // arima.ts:1166
       if (js::fn_of(invertible, "invertible")(coefNat)) {
         auto inside = [=](js::Array<double> u) mutable -> double {
-  js::Array<double> c = js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(u));  // arima.ts:1136
-  return (js::fn_of(invertible, "invertible")(c) ? js::fn_of(mlObjectiveNat, "mlObjectiveNat")(c) : js::Infinity);  // arima.ts:1136
-};  // arima.ts:1136
-        js::Array<double> start = js::fn_of(freeOf, "freeOf")(js::fn_of(toTransformed, "toTransformed")(coefNat));  // arima.ts:1137
+  js::Array<double> c = js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(u));  // arima.ts:1173
+  return (js::fn_of(invertible, "invertible")(c) ? js::fn_of(mlObjectiveNat, "mlObjectiveNat")(c) : js::Infinity);  // arima.ts:1173
+};  // arima.ts:1173
+        js::Array<double> start = js::fn_of(freeOf, "freeOf")(js::fn_of(toTransformed, "toTransformed")(coefNat));  // arima.ts:1174
         try {
-          js::Obj<::rs::_anon::arimaFit_tightBfgsRet> res2 = js::fn_of(tightBfgs, "tightBfgs")(inside, start);  // arima.ts:1139
-          (coefNat = js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(js::deref(res2, "par")->par)));  // arima.ts:1140
-          ([&]() { auto __d81 = res2; code = js::deref(__d81, "code")->code; curved = js::deref(__d81, "curved")->curved; }());  // arima.ts:1140
+          js::Obj<::rs::_anon::arimaFit_tightBfgsRet> res2 = js::fn_of(tightBfgs, "tightBfgs")(inside, start);  // arima.ts:1176
+          (coefNat = js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(js::deref(res2, "par")->par)));  // arima.ts:1177
+          ([&]() { auto __d88 = res2; code = js::deref(__d88, "code")->code; curved = js::deref(__d88, "curved")->curved; }());  // arima.ts:1177
         }
         catch (...) {
           js::Caught e = js::Caught::current();
           if (!((js::is_error(e, "Error") && (e.message == std::string_view("non-finite value supplied by optim", 34))))) {
-            js::rethrow(e);  // arima.ts:1145
-          }  // arima.ts:1145
-          js::Array<js::Obj<::rs::_anon::arimaFit_blocksItem>> blocks = js::cast<js::Array<js::Obj<::rs::_anon::arimaFit_blocksItem>>>(js::Array<js::Obj<::rs::_anon::arimaFit_blocksItem>>{[&]() { auto __o82 = js::make<::rs::_anon::arimaFit_blocksItem>(); __o82->at = p; __o82->size = q; return __o82; }(), [&]() { auto __o83 = js::make<::rs::_anon::arimaFit_blocksItem>(); __o83->at = ((p + q) + P); __o83->size = Q; return __o83; }()}.filter([&](js::Obj<::rs::_anon::arimaFit_blocksItem> __p84) -> bool { double at = js::deref(__p84, "at")->at; double size = js::deref(__p84, "size")->size; return ((size > 0.0) && mask.slice(at, js::cast<js::Opt<double>>((at + size))).every([](const auto& __v) { return js::truthy(__v); })); }).map([&](js::Obj<::rs::_anon::arimaFit_blocksItem> __p85) -> js::Obj<::rs::_anon::arimaFit_blocksItem> { double at = js::deref(__p85, "at")->at; double size = js::deref(__p85, "size")->size; return ([&]() { auto __o86 = js::make<::rs::_anon::arimaFit_blocksItem>(); __o86->at = js::length(mask.slice(0.0, js::cast<js::Opt<double>>(at)).filter([](const auto& __v) { return js::truthy(__v); })); __o86->size = size; return __o86; }()); }));  // arima.ts:1146
+            js::rethrow(e);  // arima.ts:1182
+          }  // arima.ts:1182
+          js::Array<js::Obj<::rs::_anon::arimaFit_blocksItem>> blocks = js::cast<js::Array<js::Obj<::rs::_anon::arimaFit_blocksItem>>>(js::Array<js::Obj<::rs::_anon::arimaFit_blocksItem>>{[&]() { auto __o89 = js::make<::rs::_anon::arimaFit_blocksItem>(); __o89->at = p; __o89->size = q; return __o89; }(), [&]() { auto __o90 = js::make<::rs::_anon::arimaFit_blocksItem>(); __o90->at = ((p + q) + P); __o90->size = Q; return __o90; }()}.filter([&](js::Obj<::rs::_anon::arimaFit_blocksItem> __p91) -> bool { double at = js::deref(__p91, "at")->at; double size = js::deref(__p91, "size")->size; return ((size > 0.0) && mask.slice(at, js::cast<js::Opt<double>>((at + size))).every([](const auto& __v) { return js::truthy(__v); })); }).map([&](js::Obj<::rs::_anon::arimaFit_blocksItem> __p92) -> js::Obj<::rs::_anon::arimaFit_blocksItem> { double at = js::deref(__p92, "at")->at; double size = js::deref(__p92, "size")->size; return ([&]() { auto __o93 = js::make<::rs::_anon::arimaFit_blocksItem>(); __o93->at = js::length(mask.slice(0.0, js::cast<js::Opt<double>>(at)).filter([](const auto& __v) { return js::truthy(__v); })); __o93->size = size; return __o93; }()); }));  // arima.ts:1183
           auto natural = [=](js::Array<double> v) mutable -> js::Array<double> {
-  js::Array<double> u = v.slice();  // arima.ts:1150
-  for (js::Obj<::rs::_anon::arimaFit_blocksItem> __e87 : js::arg_copy(blocks)) {
-    double at = js::deref(__e87, "at")->at;
-    double size = js::deref(__e87, "size")->size;
+  js::Array<double> u = v.slice();  // arima.ts:1187
+  for (js::Obj<::rs::_anon::arimaFit_blocksItem> __e94 : js::arg_copy(blocks)) {
+    double at = js::deref(__e94, "at")->at;
+    double size = js::deref(__e94, "size")->size;
     ::rs::timeseries::arima::pacfToAr(js::arg_copy(js::cast<js::Array<double>>(v.slice(at, js::cast<js::Opt<double>>((at + size))).map(std::function<double(double)>([](double v) { return js::Math::tanh(v); }))))).forEach([&](double a, double i) -> void {
-  (js::ref(u, (at + i)) = (-a));  // arima.ts:1151
-});  // arima.ts:1151
-  }  // arima.ts:1151
-  return u;  // arima.ts:1152
-};  // arima.ts:1149
-          js::Array<double> from = start.slice();  // arima.ts:1154
-          for (js::Obj<::rs::_anon::arimaFit_blocksItem> __e88 : js::arg_copy(blocks)) {
-            double at = js::deref(__e88, "at")->at;
-            double size = js::deref(__e88, "size")->size;
+  (js::ref(u, (at + i)) = (-a));  // arima.ts:1188
+});  // arima.ts:1188
+  }  // arima.ts:1188
+  return u;  // arima.ts:1189
+};  // arima.ts:1186
+          js::Array<double> from = start.slice();  // arima.ts:1191
+          for (js::Obj<::rs::_anon::arimaFit_blocksItem> __e95 : js::arg_copy(blocks)) {
+            double at = js::deref(__e95, "at")->at;
+            double size = js::deref(__e95, "size")->size;
             ::rs::timeseries::arima::arToPacf(js::arg_copy(js::cast<js::Array<double>>(start.slice(at, js::cast<js::Opt<double>>((at + size))).map([&](double m) -> double { return (-m); })))).forEach([&](double r, double i) -> void {
-  (js::ref(from, (at + i)) = js::Math::atanh(r));  // arima.ts:1155
-});  // arima.ts:1155
-          }  // arima.ts:1155
-          js::Obj<::rs::_anon::arimaFit_tightBfgsRet> res2 = js::fn_of(tightBfgs, "tightBfgs")([=](js::Array<double> v) mutable -> double { return js::fn_of(inside, "inside")(js::fn_of(natural, "natural")(v)); }, from);  // arima.ts:1156
-          (coefNat = js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(js::fn_of(natural, "natural")(js::deref(res2, "par")->par))));  // arima.ts:1157
-          ([&]() { auto __d89 = res2; code = js::deref(__d89, "code")->code; curved = js::deref(__d89, "curved")->curved; }());  // arima.ts:1157
+  (js::ref(from, (at + i)) = js::Math::atanh(r));  // arima.ts:1192
+});  // arima.ts:1192
+          }  // arima.ts:1192
+          js::Obj<::rs::_anon::arimaFit_tightBfgsRet> res2 = js::fn_of(tightBfgs, "tightBfgs")([=](js::Array<double> v) mutable -> double { return js::fn_of(inside, "inside")(js::fn_of(natural, "natural")(v)); }, from);  // arima.ts:1193
+          (coefNat = js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(js::fn_of(natural, "natural")(js::deref(res2, "par")->par))));  // arima.ts:1194
+          ([&]() { auto __d96 = res2; code = js::deref(__d96, "code")->code; curved = js::deref(__d96, "curved")->curved; }());  // arima.ts:1194
         }
-      }  // arima.ts:1135
-    }  // arima.ts:1126
-  }  // arima.ts:1123
-};  // arima.ts:1119
+      }  // arima.ts:1172
+    }  // arima.ts:1163
+  }  // arima.ts:1160
+};  // arima.ts:1156
   auto loglikAt = [&](js::Array<double> cf) -> double {
-  auto __d90 = js::fn_of(split, "split")(cf);  // arima.ts:1164
-  js::Array<double> ar = js::deref(__d90, "ar")->ar;
-  js::Array<double> ma = js::deref(__d90, "ma")->ma;
-  js::Array<double> sar = js::deref(__d90, "sar")->sar;
-  js::Array<double> sma = js::deref(__d90, "sma")->sma;
-  js::Array<double> reg = js::deref(__d90, "reg")->reg;
-  auto __d91 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // arima.ts:1164
-  js::Array<double> phi = js::deref(__d91, "phi")->phi;
-  js::Array<double> theta = js::deref(__d91, "theta")->theta;
-  js::Obj<::rs::timeseries::arima::FilterResult> f = js::fn_of(filtered, "filtered")(reg, phi, theta, js::cast<js::Opt<bool>>(true));  // arima.ts:1165
-  return ((-0.5) * (((js::deref(f, "nu")->nu * js::Math::log((js::deref(f, "ssq")->ssq / js::deref(f, "nu")->nu))) + js::deref(f, "sumlog")->sumlog)));  // arima.ts:1166
-};  // arima.ts:1163
+  auto __d97 = js::fn_of(split, "split")(cf);  // arima.ts:1201
+  js::Array<double> ar = js::deref(__d97, "ar")->ar;
+  js::Array<double> ma = js::deref(__d97, "ma")->ma;
+  js::Array<double> sar = js::deref(__d97, "sar")->sar;
+  js::Array<double> sma = js::deref(__d97, "sma")->sma;
+  js::Array<double> reg = js::deref(__d97, "reg")->reg;
+  auto __d98 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // arima.ts:1201
+  js::Array<double> phi = js::deref(__d98, "phi")->phi;
+  js::Array<double> theta = js::deref(__d98, "theta")->theta;
+  js::Obj<::rs::timeseries::arima::FilterResult> f = js::fn_of(filtered, "filtered")(reg, phi, theta, js::cast<js::Opt<bool>>(true));  // arima.ts:1202
+  return ((-0.5) * (((js::deref(f, "nu")->nu * js::Math::log((js::deref(f, "ssq")->ssq / js::deref(f, "nu")->nu))) + js::deref(f, "sumlog")->sumlog)));  // arima.ts:1203
+};  // arima.ts:1200
   auto roughMaximum = [&](js::Array<double> from) -> js::Obj<::rs::timeseries::arima::Candidate> {
   auto objective = [=](js::Array<double> u) mutable -> double {
-  double f = js::fn_of(mlObjectiveNat, "mlObjectiveNat")(js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(u)));  // arima.ts:1171
-  return (js::Number::isFinite(f) ? f : 1e+300);  // arima.ts:1171
-};  // arima.ts:1171
-  auto __d92 = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(js::fn_of(freeOf, "freeOf")(js::fn_of(toTransformed, "toTransformed")(from)), objective, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o93 = js::make<::rs::optim::optim::OptimOptions>(); __o93->method = js::cast<js::Opt<js::String>>(js::String("BFGS")); __o93->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o94 = js::make<::rs::optim::optim::OptimControl>(); __o94->reltol = js::cast<js::Opt<double>>(1e-7); __o94->maxit = js::cast<js::Opt<double>>(100.0); return __o94; }()); return __o93; }())); });  // arima.ts:1172
-  js::Array<double> par = js::deref(__d92, "par")->par;
-  js::Array<double> coef = js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(par));  // arima.ts:1173
-  return [&]() { auto __o95 = js::make<::rs::timeseries::arima::Candidate>(); __o95->coef = coef; __o95->loglik = js::fn_of(loglikAt, "loglikAt")(coef); return __o95; }();  // arima.ts:1174
-};  // arima.ts:1170
-  auto arModulus = [&](js::Array<double> c) -> double {
-  auto __d96 = js::fn_of(split, "split")(c);  // arima.ts:1177
-  js::Array<double> ar = js::deref(__d96, "ar")->ar;
-  js::Array<double> sar = js::deref(__d96, "sar")->sar;
-  return js::Math::min(::rs::timeseries::arima::minRootModulus(js::cast<js::Array<double>>(ar.map([&](double v) -> double { return (-v); }))), ::rs::timeseries::arima::minRootModulus(js::cast<js::Array<double>>(sar.map([&](double v) -> double { return (-v); }))));  // arima.ts:1177
-};  // arima.ts:1177
-  auto inside = [&](js::Array<double> c, double modulus) -> js::Array<double> {
-  auto __d97 = js::fn_of(split, "split")(c);  // arima.ts:1180
-  js::Array<double> ar = js::deref(__d97, "ar")->ar;
-  js::Array<double> sar = js::deref(__d97, "sar")->sar;
-  js::Array<double> out = c.slice();  // arima.ts:1180
-  for (std::tuple<double, js::Array<double>> __e98 : js::arg_copy(js::Array_from<std::tuple<double, js::Array<double>>>(std::array<std::tuple<double, js::Array<double>>, 2>{std::tuple<double, js::Array<double>>{0.0, ar}, std::tuple<double, js::Array<double>>{(p + q), sar}}))) {
-    double at = std::get<0>(__e98);
-    js::Array<double> block = std::get<1>(__e98);
-    double by = js::Math::min(1.0, (::rs::timeseries::arima::minRootModulus(js::cast<js::Array<double>>(block.map([&](double v) -> double { return (-v); }))) / modulus));  // arima.ts:1182
-    block.forEach([&](double v, double i) -> void {
-  if (js::truthy(js::get_opt(mask, (at + i)))) {
-    (js::ref(out, (at + i)) = (v * js::pow(by, ((i + 1.0)))));  // arima.ts:1183
-  }  // arima.ts:1183
-});  // arima.ts:1183
-  }  // arima.ts:1181
-  return out;  // arima.ts:1185
-};  // arima.ts:1179
-  auto highestOf = [&](js::Array<std::function<js::Array<double>()>> starts) -> js::Opt<js::Obj<::rs::timeseries::arima::Candidate>> {
-  js::Array<js::Array<double>> ends = js::hole<js::Array<js::Array<double>>>();
-  js::Opt<js::Obj<::rs::timeseries::arima::Candidate>> best = js::hole<js::Opt<js::Obj<::rs::timeseries::arima::Candidate>>>();  // arima.ts:1193
-  auto search = [&](std::function<js::Array<double>()> from) -> void {
-  js::Obj<::rs::timeseries::arima::Candidate> found = js::hole<js::Obj<::rs::timeseries::arima::Candidate>>();  // arima.ts:1195
-  try {
-    (found = js::fn_of(roughMaximum, "roughMaximum")(js::fn_of(from, "from")()));  // arima.ts:1196
-  }
-  catch (...) {
-    return;  // arima.ts:1196
-  }
-  if ((!js::truthy((js::logical_and<js::Opt<bool>>(best, [&]() { return js::cast<js::Opt<bool>>(!((js::deref(found, "loglik")->loglik > js::deref(js::opt_ref(best), "loglik")->loglik))); }))) && js::Number::isFinite(js::deref(found, "loglik")->loglik))) {
-    (best = js::cast<js::Opt<js::Obj<::rs::timeseries::arima::Candidate>>>(found));  // arima.ts:1197
-  }  // arima.ts:1197
-  if ((js::fn_of(arModulus, "arModulus")(js::deref(found, "coef")->coef) < ::rs::timeseries::arima::NEAR_UNIT_ROOT)) {
-    ends.push(js::deref(found, "coef")->coef);  // arima.ts:1198
-  }  // arima.ts:1198
-};  // arima.ts:1194
-  ends = js::Array<js::Array<double>>{};  // arima.ts:1200
-  starts.forEach(search);  // arima.ts:1201
-  js::Opt<js::Array<double>> end = js::get_opt(ends, js::ii(0.0));  // arima.ts:1202
-  if (js::truthy(end)) {
-    for (double modulus : js::arg_copy(js::Array<double>{1.1, 2.0})) {
-      js::fn_of(search, "search")([&]() -> js::Array<double> { return js::fn_of(inside, "inside")(js::cast<js::Array<double>>(end), modulus); });  // arima.ts:1203
-    }  // arima.ts:1203
-  }  // arima.ts:1203
-  return best;  // arima.ts:1204
-};  // arima.ts:1192
-  auto cssStart = [&](js::Array<double> from) -> js::Array<double> {
-  auto objective = [=](js::Array<double> u) mutable -> double {
-  double f = js::fn_of(cssObjective, "cssObjective")(js::fn_of(full, "full")(u));  // arima.ts:1208
+  double f = js::fn_of(mlObjectiveNat, "mlObjectiveNat")(js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(u)));  // arima.ts:1208
   return (js::Number::isFinite(f) ? f : 1e+300);  // arima.ts:1208
 };  // arima.ts:1208
-  auto __d99 = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(js::fn_of(freeOf, "freeOf")(from), objective, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o100 = js::make<::rs::optim::optim::OptimOptions>(); __o100->method = js::cast<js::Opt<js::String>>(js::String("BFGS")); __o100->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o101 = js::make<::rs::optim::optim::OptimControl>(); __o101->reltol = js::cast<js::Opt<double>>(1e-7); __o101->maxit = js::cast<js::Opt<double>>(100.0); return __o101; }()); return __o100; }())); });  // arima.ts:1209
+  auto __d99 = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(js::fn_of(freeOf, "freeOf")(js::fn_of(toTransformed, "toTransformed")(from)), objective, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o100 = js::make<::rs::optim::optim::OptimOptions>(); __o100->method = js::cast<js::Opt<js::String>>(js::String("BFGS")); __o100->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o101 = js::make<::rs::optim::optim::OptimControl>(); __o101->reltol = js::cast<js::Opt<double>>(1e-7); __o101->maxit = js::cast<js::Opt<double>>(100.0); return __o101; }()); return __o100; }())); });  // arima.ts:1209
   js::Array<double> par = js::deref(__d99, "par")->par;
-  return js::fn_of(inside, "inside")(js::fn_of(full, "full")(par), 1.02);  // arima.ts:1210
+  js::Array<double> coef = js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(par));  // arima.ts:1210
+  return [&]() { auto __o102 = js::make<::rs::timeseries::arima::Candidate>(); __o102->coef = coef; __o102->loglik = js::fn_of(loglikAt, "loglikAt")(coef); return __o102; }();  // arima.ts:1211
 };  // arima.ts:1207
-  auto improve = [&](js::Opt<js::Obj<::rs::timeseries::arima::Candidate>> best) -> void {
-  double here = js::fn_of(loglikAt, "loglikAt")(coefNat);  // arima.ts:1214
-  if ((!js::truthy(best) || (here >= (js::deref(js::opt_ref(best), "loglik")->loglik - ((js::fn_of(isSaddle, "isSaddle")() ? ::rs::timeseries::arima::ABOVE_SADDLE : ::rs::timeseries::arima::LEVEL_LOGLIK)))))) {
-    return;  // arima.ts:1215
-  }  // arima.ts:1215
-  js::Obj<::rs::_anon::arimaFit_kept> kept = [&]() { auto __o102 = js::make<::rs::_anon::arimaFit_kept>(); __o102->coefNat = coefNat; __o102->code = code; __o102->curved = curved; return __o102; }();  // arima.ts:1216
-  (coefNat = js::deref(js::opt_ref(best), "coef")->coef.slice());  // arima.ts:1217
+  auto highestOf = [&](js::Array<std::function<js::Array<double>()>> starts) -> js::Opt<js::Obj<::rs::timeseries::arima::Candidate>> {
+  js::Array<js::Array<double>> ends = js::hole<js::Array<js::Array<double>>>();
+  js::Opt<js::Obj<::rs::timeseries::arima::Candidate>> best = js::hole<js::Opt<js::Obj<::rs::timeseries::arima::Candidate>>>();  // arima.ts:1219
+  auto search = [&](std::function<js::Array<double>()> from) -> void {
+  js::Obj<::rs::timeseries::arima::Candidate> found = js::hole<js::Obj<::rs::timeseries::arima::Candidate>>();  // arima.ts:1221
   try {
-    js::fn_of(maximise, "maximise")();  // arima.ts:1218
+    (found = js::fn_of(roughMaximum, "roughMaximum")(js::fn_of(from, "from")()));  // arima.ts:1222
   }
   catch (...) {
-    ([&]() { auto __d103 = kept; coefNat = js::deref(__d103, "coefNat")->coefNat; code = js::deref(__d103, "code")->code; curved = js::deref(__d103, "curved")->curved; }());  // arima.ts:1218
-    return;  // arima.ts:1218
+    return;  // arima.ts:1222
+  }
+  if ((!js::truthy((js::logical_and<js::Opt<bool>>(best, [&]() { return js::cast<js::Opt<bool>>(!((js::deref(found, "loglik")->loglik > js::deref(js::opt_ref(best), "loglik")->loglik))); }))) && js::Number::isFinite(js::deref(found, "loglik")->loglik))) {
+    (best = js::cast<js::Opt<js::Obj<::rs::timeseries::arima::Candidate>>>(found));  // arima.ts:1223
+  }  // arima.ts:1223
+  if ((js::fn_of(arModulus, "arModulus")(js::deref(found, "coef")->coef) < ::rs::timeseries::arima::NEAR_UNIT_ROOT)) {
+    ends.push(js::deref(found, "coef")->coef);  // arima.ts:1224
+  }  // arima.ts:1224
+};  // arima.ts:1220
+  ends = js::Array<js::Array<double>>{};  // arima.ts:1226
+  starts.forEach(search);  // arima.ts:1227
+  js::Opt<js::Array<double>> end = js::get_opt(ends, js::ii(0.0));  // arima.ts:1228
+  if (js::truthy(end)) {
+    for (double modulus : js::arg_copy(js::Array<double>{1.1, 2.0})) {
+      js::fn_of(search, "search")([&]() -> js::Array<double> { return js::fn_of(inside, "inside")(js::cast<js::Array<double>>(end), modulus); });  // arima.ts:1229
+    }  // arima.ts:1229
+  }  // arima.ts:1229
+  return best;  // arima.ts:1230
+};  // arima.ts:1218
+  auto cssStart = [&](js::Array<double> from) -> js::Array<double> {
+  auto objective = [=](js::Array<double> u) mutable -> double {
+  double f = js::fn_of(cssObjective, "cssObjective")(js::fn_of(full, "full")(u));  // arima.ts:1234
+  return (js::Number::isFinite(f) ? f : 1e+300);  // arima.ts:1234
+};  // arima.ts:1234
+  auto __d103 = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(js::fn_of(freeOf, "freeOf")(from), objective, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o104 = js::make<::rs::optim::optim::OptimOptions>(); __o104->method = js::cast<js::Opt<js::String>>(js::String("BFGS")); __o104->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o105 = js::make<::rs::optim::optim::OptimControl>(); __o105->reltol = js::cast<js::Opt<double>>(1e-7); __o105->maxit = js::cast<js::Opt<double>>(100.0); return __o105; }()); return __o104; }())); });  // arima.ts:1235
+  js::Array<double> par = js::deref(__d103, "par")->par;
+  return js::fn_of(inside, "inside")(js::fn_of(full, "full")(par), 1.02);  // arima.ts:1236
+};  // arima.ts:1233
+  auto improve = [&](js::Opt<js::Obj<::rs::timeseries::arima::Candidate>> best) -> void {
+  double here = js::fn_of(loglikAt, "loglikAt")(coefNat);  // arima.ts:1240
+  if ((!js::truthy(best) || (here >= (js::deref(js::opt_ref(best), "loglik")->loglik - ((js::fn_of(isSaddle, "isSaddle")() ? ::rs::timeseries::arima::ABOVE_SADDLE : ::rs::timeseries::arima::LEVEL_LOGLIK)))))) {
+    return;  // arima.ts:1241
+  }  // arima.ts:1241
+  js::Obj<::rs::_anon::arimaFit_kept> kept = [&]() { auto __o106 = js::make<::rs::_anon::arimaFit_kept>(); __o106->coefNat = coefNat; __o106->code = code; __o106->curved = curved; return __o106; }();  // arima.ts:1242
+  (coefNat = js::deref(js::opt_ref(best), "coef")->coef.slice());  // arima.ts:1243
+  try {
+    js::fn_of(maximise, "maximise")();  // arima.ts:1244
+  }
+  catch (...) {
+    ([&]() { auto __d107 = kept; coefNat = js::deref(__d107, "coefNat")->coefNat; code = js::deref(__d107, "code")->code; curved = js::deref(__d107, "curved")->curved; }());  // arima.ts:1244
+    return;  // arima.ts:1244
   }
   if (!((js::fn_of(loglikAt, "loglikAt")(coefNat) > here))) {
-    ([&]() { auto __d104 = kept; coefNat = js::deref(__d104, "coefNat")->coefNat; code = js::deref(__d104, "code")->code; curved = js::deref(__d104, "curved")->curved; }());  // arima.ts:1219
-  }  // arima.ts:1219
-};  // arima.ts:1213
+    ([&]() { auto __d108 = kept; coefNat = js::deref(__d108, "coefNat")->coefNat; code = js::deref(__d108, "code")->code; curved = js::deref(__d108, "curved")->curved; }());  // arima.ts:1245
+  }  // arima.ts:1245
+};  // arima.ts:1239
   auto closeToOwn = [&]() -> bool {
-  js::Array<js::Array<double>> points = js::array_lit<js::Array<double>>{coefNat, js::spread(js::cast<js::Array<js::Array<double>>>(freeRegs.flatMap([&](double k) -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(js::Array<double>{(-3.0), 3.0}.map([&](double by) -> js::Array<double> { return js::cast<js::Array<double>>(coefNat.map([&](double v, double i) -> double { return (((i == (narma + k)) ? (v + (by / ((js::get(regScales, k) * js::Math::sqrt(js::length(complete)))))) : v)); })); })); })))}.a;  // arima.ts:1227
-  js::Array<double> free = js::cast<js::Array<double>>(points.map(loglikAt));  // arima.ts:1228
-  ((*ownLevels__cell) = true);  // arima.ts:1228
-  js::Array<double> own = js::cast<js::Array<double>>(points.map(loglikAt));  // arima.ts:1229
-  ((*ownLevels__cell) = false);  // arima.ts:1229
+  js::Array<js::Array<double>> points = js::array_lit<js::Array<double>>{coefNat, js::spread(js::cast<js::Array<js::Array<double>>>(freeRegs.flatMap([&](double k) -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(js::Array<double>{(-3.0), 3.0}.map([&](double by) -> js::Array<double> { return js::cast<js::Array<double>>(coefNat.map([&](double v, double i) -> double { return (((i == (narma + k)) ? (v + (by / ((js::get(regScales, k) * js::Math::sqrt(js::length(complete)))))) : v)); })); })); })))}.a;  // arima.ts:1253
+  js::Array<double> free = js::cast<js::Array<double>>(points.map(loglikAt));  // arima.ts:1254
+  ((*ownLevels__cell) = true);  // arima.ts:1254
+  js::Array<double> own = js::cast<js::Array<double>>(points.map(loglikAt));  // arima.ts:1255
+  ((*ownLevels__cell) = false);  // arima.ts:1255
   if (free.some([&](double v, double i) -> bool { return (js::Math::abs((v - js::get(own, js::ii(i)))) > ::rs::timeseries::arima::LEVEL_LOGLIK); })) {
-    return false;  // arima.ts:1230
-  }  // arima.ts:1230
-  auto __d105 = js::fn_of(split, "split")(coefNat);  // arima.ts:1231
-  js::Array<double> reg = js::deref(__d105, "reg")->reg;
-  js::Array<double> z = js::fn_of((*residualSeries__cell), "residualSeries")(reg);  // arima.ts:1231
-  double first = js::Math::abs(js::nullish<double>(z.find([&](double v) -> bool { return !js::Number::isNaN(v); }), [&]() { return 0.0; }));  // arima.ts:1231
-  js::Array<double> size = ::rs::timeseries::arima::differenced(z, delta).filter([&](double v) -> bool { return !js::Number::isNaN(v); });  // arima.ts:1232
-  return !((first > (::rs::timeseries::arima::LEVEL_RATIO * js::Math::sqrt((js::cast<double>(size.reduce([&](double a, double v) -> double { return (a + (v * v)); }, 0.0)) / js::length(size))))));  // arima.ts:1233
-};  // arima.ts:1224
-  double sigma2 = js::NaN;  // arima.ts:1235
-  double loglik = js::NaN;  // arima.ts:1235
-  js::Array<double> resid = js::hole<js::Array<double>>();  // arima.ts:1235
-  double nobs = js::NaN;  // arima.ts:1235
-  js::Obj<::rs::timeseries::arima::ArimaStateModel> model = js::hole<js::Obj<::rs::timeseries::arima::ArimaStateModel>>();  // arima.ts:1235
-  if ((method == std::string_view("CSS", 3))) {
-    auto __d106 = js::fn_of(split, "split")(coefNat);  // arima.ts:1237
-    js::Array<double> ar = js::deref(__d106, "ar")->ar;
-    js::Array<double> ma = js::deref(__d106, "ma")->ma;
-    js::Array<double> sar = js::deref(__d106, "sar")->sar;
-    js::Array<double> sma = js::deref(__d106, "sma")->sma;
-    js::Array<double> reg = js::deref(__d106, "reg")->reg;
-    auto __d107 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // arima.ts:1237
-    js::Array<double> phi = js::deref(__d107, "phi")->phi;
-    js::Array<double> theta = js::deref(__d107, "theta")->theta;
-    js::Obj<::rs::_anon::cssResiduals_Result> r = ::rs::timeseries::arima::cssResiduals(js::arg_copy(js::fn_of((*residualSeries__cell), "residualSeries")(reg)), phi, theta, delta, nCond, arLags);  // arima.ts:1238
-    (sigma2 = (js::deref(r, "ssq")->ssq / js::deref(r, "nu")->nu));  // arima.ts:1239
-    (nobs = (js::length(x.filter([&](double v) -> bool { return !js::Number::isNaN(v); })) - js::length(delta)));  // arima.ts:1240
-    (loglik = (((-0.5) * nobs) * ((js::Math::log(((2.0 * js::Math::PI) * sigma2)) + 1.0))));  // arima.ts:1241
-    (resid = js::deref(r, "resid")->resid);  // arima.ts:1242
-    if (js::truthy(work)) {
-      ((*ownLevels__cell) = js::fn_of(closeToOwn, "closeToOwn")());  // arima.ts:1243
-    }  // arima.ts:1243
-    js::Obj<::rs::timeseries::arima::FilterResult> f = js::fn_of(filtered, "filtered")(reg, phi, theta, js::hole<js::Opt<bool>>());  // arima.ts:1244
-    (model = [&]() { auto __o108 = js::make<::rs::timeseries::arima::ArimaStateModel>(); __o108->phi = phi; __o108->theta = theta; __o108->delta = delta; __o108->a = js::fn_of(lastState, "lastState")(f, reg, phi, theta); __o108->P = js::deref(f, "P")->P; return __o108; }());  // arima.ts:1245
-  }  // arima.ts:1236
-  else {
-    js::Array<double> start = coefNat.slice();  // arima.ts:1247
-    bool isExact = (!js::is_undefined(work) && js::fn_of(([&]() -> bool {
-  auto __d109 = js::fn_of(split, "split")(start);  // arima.ts:1251
-  js::Array<double> ar = js::deref(__d109, "ar")->ar;
-  js::Array<double> ma = js::deref(__d109, "ma")->ma;
-  js::Array<double> sar = js::deref(__d109, "sar")->sar;
-  js::Array<double> sma = js::deref(__d109, "sma")->sma;
+    return false;  // arima.ts:1256
+  }  // arima.ts:1256
+  auto __d109 = js::fn_of(split, "split")(coefNat);  // arima.ts:1257
   js::Array<double> reg = js::deref(__d109, "reg")->reg;
-  auto __d110 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // arima.ts:1251
-  js::Array<double> phi = js::deref(__d110, "phi")->phi;
-  js::Array<double> theta = js::deref(__d110, "theta")->theta;
-  js::Obj<::rs::timeseries::arima::FilterResult> f = js::fn_of(filtered, "filtered")(reg, phi, theta, js::cast<js::Opt<bool>>(true));  // arima.ts:1252
-  return !((js::Math::sqrt((js::deref(f, "ssq")->ssq / js::deref(f, "nu")->nu)) > (1e-13 * ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(x.map([&](double v) -> double { return ((js::Number::isNaN(v) ? 0.0 : js::Math::abs(v))); }))))))));  // arima.ts:1253
-}), "(() => { const { ar, ma, sar, sma, reg } = split(start); con")());  // arima.ts:1250
-    js::Opt<std::variant<js::Null, js::Obj<::rs::timeseries::arima::Candidate>>> best = js::cast<js::Opt<std::variant<js::Null, js::Obj<::rs::timeseries::arima::Candidate>>>>(js::Null{});  // arima.ts:1261
+  js::Array<double> z = js::fn_of((*residualSeries__cell), "residualSeries")(reg);  // arima.ts:1257
+  double first = js::Math::abs(js::nullish<double>(z.find([&](double v) -> bool { return !js::Number::isNaN(v); }), [&]() { return 0.0; }));  // arima.ts:1257
+  js::Array<double> size = ::rs::timeseries::arima::differenced(z, delta).filter([&](double v) -> bool { return !js::Number::isNaN(v); });  // arima.ts:1258
+  return !((first > (::rs::timeseries::arima::LEVEL_RATIO * js::Math::sqrt((js::cast<double>(size.reduce([&](double a, double v) -> double { return (a + (v * v)); }, 0.0)) / js::length(size))))));  // arima.ts:1259
+};  // arima.ts:1250
+  double sigma2 = js::NaN;  // arima.ts:1261
+  double loglik = js::NaN;  // arima.ts:1261
+  js::Array<double> resid = js::hole<js::Array<double>>();  // arima.ts:1261
+  double nobs = js::NaN;  // arima.ts:1261
+  js::Obj<::rs::timeseries::arima::ArimaStateModel> model = js::hole<js::Obj<::rs::timeseries::arima::ArimaStateModel>>();  // arima.ts:1261
+  if ((method == std::string_view("CSS", 3))) {
+    auto __d110 = js::fn_of(split, "split")(coefNat);  // arima.ts:1263
+    js::Array<double> ar = js::deref(__d110, "ar")->ar;
+    js::Array<double> ma = js::deref(__d110, "ma")->ma;
+    js::Array<double> sar = js::deref(__d110, "sar")->sar;
+    js::Array<double> sma = js::deref(__d110, "sma")->sma;
+    js::Array<double> reg = js::deref(__d110, "reg")->reg;
+    auto __d111 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // arima.ts:1263
+    js::Array<double> phi = js::deref(__d111, "phi")->phi;
+    js::Array<double> theta = js::deref(__d111, "theta")->theta;
+    js::Obj<::rs::_anon::cssResiduals_Result> r = ::rs::timeseries::arima::cssResiduals(js::arg_copy(js::fn_of((*residualSeries__cell), "residualSeries")(reg)), phi, theta, delta, nCond, arLags);  // arima.ts:1264
+    (sigma2 = (js::deref(r, "ssq")->ssq / js::deref(r, "nu")->nu));  // arima.ts:1265
+    (nobs = (js::length(x.filter([&](double v) -> bool { return !js::Number::isNaN(v); })) - js::length(delta)));  // arima.ts:1266
+    (loglik = (((-0.5) * nobs) * ((js::Math::log(((2.0 * js::Math::PI) * sigma2)) + 1.0))));  // arima.ts:1267
+    (resid = js::deref(r, "resid")->resid);  // arima.ts:1268
+    if (js::truthy(work)) {
+      ((*ownLevels__cell) = js::fn_of(closeToOwn, "closeToOwn")());  // arima.ts:1269
+    }  // arima.ts:1269
+    js::Obj<::rs::timeseries::arima::FilterResult> f = js::fn_of(filtered, "filtered")(reg, phi, theta, js::hole<js::Opt<bool>>());  // arima.ts:1270
+    (model = [&]() { auto __o112 = js::make<::rs::timeseries::arima::ArimaStateModel>(); __o112->phi = phi; __o112->theta = theta; __o112->delta = delta; __o112->a = js::fn_of(lastState, "lastState")(f, reg, phi, theta); __o112->P = js::deref(f, "P")->P; return __o112; }());  // arima.ts:1271
+  }  // arima.ts:1262
+  else {
+    js::Array<double> start = coefNat.slice();  // arima.ts:1273
+    bool isExact = (!js::is_undefined(work) && js::fn_of(([&]() -> bool {
+  auto __d113 = js::fn_of(split, "split")(start);  // arima.ts:1277
+  js::Array<double> ar = js::deref(__d113, "ar")->ar;
+  js::Array<double> ma = js::deref(__d113, "ma")->ma;
+  js::Array<double> sar = js::deref(__d113, "sar")->sar;
+  js::Array<double> sma = js::deref(__d113, "sma")->sma;
+  js::Array<double> reg = js::deref(__d113, "reg")->reg;
+  auto __d114 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // arima.ts:1277
+  js::Array<double> phi = js::deref(__d114, "phi")->phi;
+  js::Array<double> theta = js::deref(__d114, "theta")->theta;
+  js::Obj<::rs::timeseries::arima::FilterResult> f = js::fn_of(filtered, "filtered")(reg, phi, theta, js::cast<js::Opt<bool>>(true));  // arima.ts:1278
+  return !((js::Math::sqrt((js::deref(f, "ssq")->ssq / js::deref(f, "nu")->nu)) > (1e-13 * ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(x.map([&](double v) -> double { return ((js::Number::isNaN(v) ? 0.0 : js::Math::abs(v))); }))))))));  // arima.ts:1279
+}), "(() => { const { ar, ma, sar, sma, reg } = split(start); con")());  // arima.ts:1276
+    js::Opt<std::variant<js::Null, js::Obj<::rs::timeseries::arima::Candidate>>> best = js::cast<js::Opt<std::variant<js::Null, js::Obj<::rs::timeseries::arima::Candidate>>>>(js::Null{});  // arima.ts:1287
     auto highest = [&]() -> js::Opt<js::Obj<::rs::timeseries::arima::Candidate>> {
   if (js::is_null(best)) {
-    (best = js::cast<js::Opt<std::variant<js::Null, js::Obj<::rs::timeseries::arima::Candidate>>>>(js::fn_of(highestOf, "highestOf")(js::array_lit<std::function<js::Array<double>()>>{[&]() -> js::Array<double> { return start; }, js::spread(((((method == std::string_view("ML", 2)) && mask.slice(0.0, js::cast<js::Opt<double>>(narma)).some([](const auto& __v) { return js::truthy(__v); })) ? js::Array<std::function<js::Array<double>()>>{[&]() -> js::Array<double> { return js::fn_of(cssStart, "cssStart")(start); }} : js::cast<js::Array<std::function<js::Array<double>()>>>(js::Array<js::Undefined>{}))))}.a)));  // arima.ts:1263
-  }  // arima.ts:1263
-  return js::cast<js::Opt<js::Obj<::rs::timeseries::arima::Candidate>>>(best);  // arima.ts:1264
-};  // arima.ts:1262
-    js::Opt<std::variant<js::Null, js::Obj<::rs::timeseries::arima::Candidate>>> besideSaddle = js::cast<js::Opt<std::variant<js::Null, js::Obj<::rs::timeseries::arima::Candidate>>>>(js::Null{});  // arima.ts:1268
+    (best = js::cast<js::Opt<std::variant<js::Null, js::Obj<::rs::timeseries::arima::Candidate>>>>(js::fn_of(highestOf, "highestOf")(js::array_lit<std::function<js::Array<double>()>>{[&]() -> js::Array<double> { return start; }, js::spread(((((method == std::string_view("ML", 2)) && mask.slice(0.0, js::cast<js::Opt<double>>(narma)).some([](const auto& __v) { return js::truthy(__v); })) ? js::Array<std::function<js::Array<double>()>>{[&]() -> js::Array<double> { return js::fn_of(cssStart, "cssStart")(start); }} : js::cast<js::Array<std::function<js::Array<double>()>>>(js::Array<js::Undefined>{}))))}.a)));  // arima.ts:1289
+  }  // arima.ts:1289
+  return js::cast<js::Opt<js::Obj<::rs::timeseries::arima::Candidate>>>(best);  // arima.ts:1290
+};  // arima.ts:1288
+    js::Opt<std::variant<js::Null, js::Obj<::rs::timeseries::arima::Candidate>>> besideSaddle = js::cast<js::Opt<std::variant<js::Null, js::Obj<::rs::timeseries::arima::Candidate>>>>(js::Null{});  // arima.ts:1294
     auto fromSaddle = [&]() -> js::Opt<js::Obj<::rs::timeseries::arima::Candidate>> {
   if (js::is_null(besideSaddle)) {
-    js::Array<double> firsts = js::cast<js::Array<double>>(js::Array<js::Array<double>>{js::Array<double>{0.0, p}, js::Array<double>{p, q}, js::Array<double>{(p + q), P}, js::Array<double>{((p + q) + P), Q}}.flatMap([&](js::Array<double> __p111) -> js::Array<double> {
-  js::Opt<double> at = js::cast<js::Opt<double>>(js::get(__p111, 0.0));
-  js::Opt<double> size = js::cast<js::Opt<double>>(js::get(__p111, 1.0));
-  double i = mask.slice(js::cast<double>(at), js::cast<js::Opt<double>>((js::cast<double>(at) + js::cast<double>(size)))).indexOf(true);  // arima.ts:1271
-  return ((i < 0.0) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{(js::cast<double>(at) + i)});  // arima.ts:1271
-}));  // arima.ts:1271
-    (besideSaddle = js::cast<js::Opt<std::variant<js::Null, js::Obj<::rs::timeseries::arima::Candidate>>>>(js::fn_of(highestOf, "highestOf")(js::cast<js::Array<std::function<js::Array<double>()>>>(firsts.flatMap([&](double i) -> js::Array<std::function<js::Array<double>()>> { return js::cast<js::Array<std::function<js::Array<double>()>>>(((((i < p) || (((i >= (p + q)) && (i < ((p + q) + P))))) ? js::Array<double>{0.5, (-0.5), 0.9} : js::Array<double>{0.5, (-0.5)})).map([&](double v) -> std::function<js::Array<double>()> { return [=]() mutable -> js::Array<double> { return js::cast<js::Array<double>>(start.map([&](double w, double j) -> double { return (((j == i) ? v : w)); })); }; })); })))));  // arima.ts:1272
-  }  // arima.ts:1270
-  return js::cast<js::Opt<js::Obj<::rs::timeseries::arima::Candidate>>>(besideSaddle);  // arima.ts:1274
-};  // arima.ts:1269
-    js::Array<js::Obj<::rs::timeseries::arima::Candidate>> found = js::Array<js::Obj<::rs::timeseries::arima::Candidate>>{};  // arima.ts:1276
+    js::Array<double> firsts = js::cast<js::Array<double>>(js::Array<js::Array<double>>{js::Array<double>{0.0, p}, js::Array<double>{p, q}, js::Array<double>{(p + q), P}, js::Array<double>{((p + q) + P), Q}}.flatMap([&](js::Array<double> __p115) -> js::Array<double> {
+  js::Opt<double> at = js::cast<js::Opt<double>>(js::get(__p115, 0.0));
+  js::Opt<double> size = js::cast<js::Opt<double>>(js::get(__p115, 1.0));
+  double i = mask.slice(js::cast<double>(at), js::cast<js::Opt<double>>((js::cast<double>(at) + js::cast<double>(size)))).indexOf(true);  // arima.ts:1297
+  return ((i < 0.0) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{(js::cast<double>(at) + i)});  // arima.ts:1297
+}));  // arima.ts:1297
+    (besideSaddle = js::cast<js::Opt<std::variant<js::Null, js::Obj<::rs::timeseries::arima::Candidate>>>>(js::fn_of(highestOf, "highestOf")(js::cast<js::Array<std::function<js::Array<double>()>>>(firsts.flatMap([&](double i) -> js::Array<std::function<js::Array<double>()>> { return js::cast<js::Array<std::function<js::Array<double>()>>>(((((i < p) || (((i >= (p + q)) && (i < ((p + q) + P))))) ? js::Array<double>{0.5, (-0.5), 0.9} : js::Array<double>{0.5, (-0.5)})).map([&](double v) -> std::function<js::Array<double>()> { return [=]() mutable -> js::Array<double> { return js::cast<js::Array<double>>(start.map([&](double w, double j) -> double { return (((j == i) ? v : w)); })); }; })); })))));  // arima.ts:1298
+  }  // arima.ts:1296
+  return js::cast<js::Opt<js::Obj<::rs::timeseries::arima::Candidate>>>(besideSaddle);  // arima.ts:1300
+};  // arima.ts:1295
+    js::Array<js::Obj<::rs::timeseries::arima::Candidate>> found = js::Array<js::Obj<::rs::timeseries::arima::Candidate>>{};  // arima.ts:1302
     auto isOwnFit = [&]() -> bool {
-  ((*ownLevels__cell) = true);  // arima.ts:1278
-  js::fn_of(maximise, "maximise")();  // arima.ts:1278
-  ((*ownLevels__cell) = false);  // arima.ts:1278
+  ((*ownLevels__cell) = true);  // arima.ts:1304
+  js::fn_of(maximise, "maximise")();  // arima.ts:1304
+  ((*ownLevels__cell) = false);  // arima.ts:1304
   if (!js::fn_of(closeToOwn, "closeToOwn")()) {
-    return false;  // arima.ts:1279
-  }  // arima.ts:1279
-  js::Obj<::rs::_anon::arimaFit_kept> own = [&]() { auto __o112 = js::make<::rs::_anon::arimaFit_kept>(); __o112->coefNat = coefNat; __o112->code = code; __o112->curved = curved; return __o112; }();  // arima.ts:1280
-  double atOwn = js::fn_of(loglikAt, "loglikAt")(coefNat);  // arima.ts:1280
-  found.push([&]() { auto __o113 = js::make<::rs::timeseries::arima::Candidate>(); __o113->coef = coefNat; __o113->loglik = atOwn; return __o113; }());  // arima.ts:1280
+    return false;  // arima.ts:1305
+  }  // arima.ts:1305
+  js::Obj<::rs::_anon::arimaFit_kept> own = [&]() { auto __o116 = js::make<::rs::_anon::arimaFit_kept>(); __o116->coefNat = coefNat; __o116->code = code; __o116->curved = curved; return __o116; }();  // arima.ts:1306
+  double atOwn = js::fn_of(loglikAt, "loglikAt")(coefNat);  // arima.ts:1306
+  found.push([&]() { auto __o117 = js::make<::rs::timeseries::arima::Candidate>(); __o117->coef = coefNat; __o117->loglik = atOwn; return __o117; }());  // arima.ts:1306
   if (mask.some([](const auto& __v) { return js::truthy(__v); })) {
-    js::fn_of(maximise, "maximise")();  // arima.ts:1281
-  }  // arima.ts:1281
-  bool close = js::fn_of(closeToOwn, "closeToOwn")();  // arima.ts:1282
-  double here = js::fn_of(loglikAt, "loglikAt")(coefNat);  // arima.ts:1282
-  ([&]() { auto __d114 = own; coefNat = js::deref(__d114, "coefNat")->coefNat; code = js::deref(__d114, "code")->code; curved = js::deref(__d114, "curved")->curved; }());  // arima.ts:1283
-  if (((js::fn_of(isSaddle, "isSaddle")() && mask.some([](const auto& __v) { return js::truthy(__v); })) && ((js::nullish<double>([&]() -> js::Opt<double> { auto __o115 = js::fn_of(fromSaddle, "fromSaddle")(); if (js::is_nullish(__o115)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::timeseries::arima::Candidate>>(__o115), "loglik")->loglik); }(), [&]() { return (-js::Infinity); })) > (atOwn + ::rs::timeseries::arima::ABOVE_SADDLE)))) {
-    return false;  // arima.ts:1284
-  }  // arima.ts:1284
-  return ((close && (atOwn >= (here - ::rs::timeseries::arima::LEVEL_LOGLIK))) && !((mask.some([](const auto& __v) { return js::truthy(__v); }) && ((js::nullish<double>([&]() -> js::Opt<double> { auto __o116 = js::fn_of(highest, "highest")(); if (js::is_nullish(__o116)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::timeseries::arima::Candidate>>(__o116), "loglik")->loglik); }(), [&]() { return (-js::Infinity); })) > (atOwn + ::rs::timeseries::arima::LEVEL_LOGLIK)))));  // arima.ts:1285
-};  // arima.ts:1277
+    js::fn_of(maximise, "maximise")();  // arima.ts:1307
+  }  // arima.ts:1307
+  bool close = js::fn_of(closeToOwn, "closeToOwn")();  // arima.ts:1308
+  double here = js::fn_of(loglikAt, "loglikAt")(coefNat);  // arima.ts:1308
+  ([&]() { auto __d118 = own; coefNat = js::deref(__d118, "coefNat")->coefNat; code = js::deref(__d118, "code")->code; curved = js::deref(__d118, "curved")->curved; }());  // arima.ts:1309
+  if (((js::fn_of(isSaddle, "isSaddle")() && mask.some([](const auto& __v) { return js::truthy(__v); })) && ((js::nullish<double>([&]() -> js::Opt<double> { auto __o119 = js::fn_of(fromSaddle, "fromSaddle")(); if (js::is_nullish(__o119)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::timeseries::arima::Candidate>>(__o119), "loglik")->loglik); }(), [&]() { return (-js::Infinity); })) > (atOwn + ::rs::timeseries::arima::ABOVE_SADDLE)))) {
+    return false;  // arima.ts:1310
+  }  // arima.ts:1310
+  return ((close && (atOwn >= (here - ::rs::timeseries::arima::LEVEL_LOGLIK))) && !((mask.some([](const auto& __v) { return js::truthy(__v); }) && ((js::nullish<double>([&]() -> js::Opt<double> { auto __o120 = js::fn_of(highest, "highest")(); if (js::is_nullish(__o120)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::timeseries::arima::Candidate>>(__o120), "loglik")->loglik); }(), [&]() { return (-js::Infinity); })) > (atOwn + ::rs::timeseries::arima::LEVEL_LOGLIK)))));  // arima.ts:1311
+};  // arima.ts:1303
     if (!js::truthy(work)) {
-      js::fn_of(maximise, "maximise")();  // arima.ts:1288
+      js::fn_of(maximise, "maximise")();  // arima.ts:1314
       if ((((js::length(delta) > 0.0) && mask.some([](const auto& __v) { return js::truthy(__v); })) && (js::fn_of(arModulus, "arModulus")(coefNat) < ::rs::timeseries::arima::NEAR_UNIT_ROOT))) {
-        js::fn_of(improve, "improve")(js::fn_of(highestOf, "highestOf")(js::Array<std::function<js::Array<double>()>>{[&]() -> js::Array<double> { return coefNat; }}));  // arima.ts:1290
-      }  // arima.ts:1290
-    }  // arima.ts:1287
+        js::fn_of(improve, "improve")(js::fn_of(highestOf, "highestOf")(js::Array<std::function<js::Array<double>()>>{[&]() -> js::Array<double> { return coefNat; }}));  // arima.ts:1316
+      }  // arima.ts:1316
+    }  // arima.ts:1313
     else {
       if (isExact) {
-        ((*ownLevels__cell) = true);  // arima.ts:1292
-        js::fn_of(maximise, "maximise")();  // arima.ts:1292
-      }  // arima.ts:1292
+        ((*ownLevels__cell) = true);  // arima.ts:1318
+        js::fn_of(maximise, "maximise")();  // arima.ts:1318
+      }  // arima.ts:1318
       else {
-        bool own = false;  // arima.ts:1294
-        bool failed = false;  // arima.ts:1294
+        bool own = false;  // arima.ts:1320
+        bool failed = false;  // arima.ts:1320
         try {
-          (own = js::fn_of(isOwnFit, "isOwnFit")());  // arima.ts:1295
+          (own = js::fn_of(isOwnFit, "isOwnFit")());  // arima.ts:1321
         }
         catch (...) {
-          (failed = true);  // arima.ts:1295
+          (failed = true);  // arima.ts:1321
         }
-        ((*ownLevels__cell) = own);  // arima.ts:1296
+        ((*ownLevels__cell) = own);  // arima.ts:1322
         if (!own) {
-          (coefNat = start.slice());  // arima.ts:1298
-          js::fn_of(maximise, "maximise")();  // arima.ts:1298
+          (coefNat = start.slice());  // arima.ts:1324
+          js::fn_of(maximise, "maximise")();  // arima.ts:1324
           if (mask.some([](const auto& __v) { return js::truthy(__v); })) {
             for (js::Opt<js::Obj<::rs::timeseries::arima::Candidate>> best : js::arg_copy(js::array_lit<js::Opt<js::Obj<::rs::timeseries::arima::Candidate>>>{js::fn_of(highest, "highest")(), js::spread(found)}.a)) {
-              js::fn_of(improve, "improve")(best);  // arima.ts:1299
-            }  // arima.ts:1299
-          }  // arima.ts:1299
+              js::fn_of(improve, "improve")(best);  // arima.ts:1325
+            }  // arima.ts:1325
+          }  // arima.ts:1325
           if ((js::fn_of(isSaddle, "isSaddle")() && mask.some([](const auto& __v) { return js::truthy(__v); }))) {
-            js::fn_of(improve, "improve")(js::fn_of(fromSaddle, "fromSaddle")());  // arima.ts:1300
-          }  // arima.ts:1300
+            js::fn_of(improve, "improve")(js::fn_of(fromSaddle, "fromSaddle")());  // arima.ts:1326
+          }  // arima.ts:1326
           if ((failed && js::fn_of(closeToOwn, "closeToOwn")())) {
-            js::Obj<::rs::_anon::arimaFit_free> free = [&]() { auto __o117 = js::make<::rs::_anon::arimaFit_free>(); __o117->coefNat = coefNat.slice(); __o117->code = code; return __o117; }();  // arima.ts:1303
-            double there = js::fn_of(loglikAt, "loglikAt")(coefNat);  // arima.ts:1303
-            ((*ownLevels__cell) = true);  // arima.ts:1303
-            bool kept = false;  // arima.ts:1304
+            js::Obj<::rs::_anon::arimaFit_free> free = [&]() { auto __o121 = js::make<::rs::_anon::arimaFit_free>(); __o121->coefNat = coefNat.slice(); __o121->code = code; return __o121; }();  // arima.ts:1329
+            double there = js::fn_of(loglikAt, "loglikAt")(coefNat);  // arima.ts:1329
+            ((*ownLevels__cell) = true);  // arima.ts:1329
+            bool kept = false;  // arima.ts:1330
             try {
-              js::fn_of(maximise, "maximise")();  // arima.ts:1305
-              ((*ownLevels__cell) = false);  // arima.ts:1305
-              (kept = ((js::fn_of(loglikAt, "loglikAt")(coefNat) >= (there - ::rs::timeseries::arima::LEVEL_LOGLIK)) && js::fn_of(closeToOwn, "closeToOwn")()));  // arima.ts:1305
+              js::fn_of(maximise, "maximise")();  // arima.ts:1331
+              ((*ownLevels__cell) = false);  // arima.ts:1331
+              (kept = ((js::fn_of(loglikAt, "loglikAt")(coefNat) >= (there - ::rs::timeseries::arima::LEVEL_LOGLIK)) && js::fn_of(closeToOwn, "closeToOwn")()));  // arima.ts:1331
             }
             catch (...) {
 
             }
             if (!kept) {
-              ([&]() { auto __d118 = free; coefNat = js::deref(__d118, "coefNat")->coefNat; code = js::deref(__d118, "code")->code; }());  // arima.ts:1306
-            }  // arima.ts:1306
-            ((*ownLevels__cell) = kept);  // arima.ts:1307
-          }  // arima.ts:1302
-        }  // arima.ts:1297
+              ([&]() { auto __d122 = free; coefNat = js::deref(__d122, "coefNat")->coefNat; code = js::deref(__d122, "code")->code; }());  // arima.ts:1332
+            }  // arima.ts:1332
+            ((*ownLevels__cell) = kept);  // arima.ts:1333
+          }  // arima.ts:1328
+        }  // arima.ts:1323
       }
     }
-    auto __d119 = js::fn_of(split, "split")(coefNat);  // arima.ts:1311
-    js::Array<double> ar = js::deref(__d119, "ar")->ar;
-    js::Array<double> ma = js::deref(__d119, "ma")->ma;
-    js::Array<double> sar = js::deref(__d119, "sar")->sar;
-    js::Array<double> sma = js::deref(__d119, "sma")->sma;
-    js::Array<double> reg = js::deref(__d119, "reg")->reg;
-    auto __d120 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // arima.ts:1311
-    js::Array<double> phi = js::deref(__d120, "phi")->phi;
-    js::Array<double> theta = js::deref(__d120, "theta")->theta;
-    js::Obj<::rs::timeseries::arima::FilterResult> f = js::fn_of(filtered, "filtered")(reg, phi, theta, js::hole<js::Opt<bool>>());  // arima.ts:1312
-    (sigma2 = (js::deref(f, "ssq")->ssq / js::deref(f, "nu")->nu));  // arima.ts:1313
-    (nobs = js::deref(f, "nu")->nu);  // arima.ts:1313
-    (loglik = ((-0.5) * ((((js::deref(f, "nu")->nu * js::Math::log(((2.0 * js::Math::PI) * sigma2))) + js::deref(f, "sumlog")->sumlog) + js::deref(f, "nu")->nu))));  // arima.ts:1314
-    (resid = js::fn_of(reportedResiduals, "reportedResiduals")(f, reg, phi, theta));  // arima.ts:1315
-    (model = [&]() { auto __o121 = js::make<::rs::timeseries::arima::ArimaStateModel>(); __o121->phi = phi; __o121->theta = theta; __o121->delta = delta; __o121->a = js::fn_of(lastState, "lastState")(f, reg, phi, theta); __o121->P = js::deref(f, "P")->P; return __o121; }());  // arima.ts:1316
+    auto __d123 = js::fn_of(split, "split")(coefNat);  // arima.ts:1337
+    js::Array<double> ar = js::deref(__d123, "ar")->ar;
+    js::Array<double> ma = js::deref(__d123, "ma")->ma;
+    js::Array<double> sar = js::deref(__d123, "sar")->sar;
+    js::Array<double> sma = js::deref(__d123, "sma")->sma;
+    js::Array<double> reg = js::deref(__d123, "reg")->reg;
+    auto __d124 = ::rs::timeseries::arima::expandArma(ar, ma, sar, sma, s);  // arima.ts:1337
+    js::Array<double> phi = js::deref(__d124, "phi")->phi;
+    js::Array<double> theta = js::deref(__d124, "theta")->theta;
+    js::Obj<::rs::timeseries::arima::FilterResult> f = js::fn_of(filtered, "filtered")(reg, phi, theta, js::hole<js::Opt<bool>>());  // arima.ts:1338
+    (sigma2 = (js::deref(f, "ssq")->ssq / js::deref(f, "nu")->nu));  // arima.ts:1339
+    (nobs = js::deref(f, "nu")->nu);  // arima.ts:1339
+    (loglik = ((-0.5) * ((((js::deref(f, "nu")->nu * js::Math::log(((2.0 * js::Math::PI) * sigma2))) + js::deref(f, "sumlog")->sumlog) + js::deref(f, "nu")->nu))));  // arima.ts:1340
+    (resid = js::fn_of(reportedResiduals, "reportedResiduals")(f, reg, phi, theta));  // arima.ts:1341
+    (model = [&]() { auto __o125 = js::make<::rs::timeseries::arima::ArimaStateModel>(); __o125->phi = phi; __o125->theta = theta; __o125->delta = delta; __o125->a = js::fn_of(lastState, "lastState")(f, reg, phi, theta); __o125->P = js::deref(f, "P")->P; return __o125; }());  // arima.ts:1342
   }
-  double nFree = js::length(mask.filter([](const auto& __v) { return js::truthy(__v); }));  // arima.ts:1320
-  js::Array<js::Array<double>> varCoef = js::Array<js::Array<double>>{};  // arima.ts:1321
+  double nFree = js::length(mask.filter([](const auto& __v) { return js::truthy(__v); }));  // arima.ts:1346
+  js::Array<js::Array<double>> varCoef = js::Array<js::Array<double>>{};  // arima.ts:1347
   if ((nFree > 0.0)) {
-    std::function<double(js::Array<double>)> objective = ((method == std::string_view("CSS", 3)) ? std::function<double(js::Array<double>)>([=](js::Array<double> c) mutable -> double { return js::fn_of(cssObjective, "cssObjective")(c); }) : std::function<double(js::Array<double>)>([=](js::Array<double> c) mutable -> double { return js::fn_of(mlObjectiveNat, "mlObjectiveNat")(c); }));  // arima.ts:1323
-    double scale = nobs;  // arima.ts:1325
-    bool useTrans = (transformPars && (method != std::string_view("CSS", 3)));  // arima.ts:1326
-    js::Array<double> u0 = js::fn_of(freeOf, "freeOf")((useTrans ? js::fn_of(toTransformed, "toTransformed")(coefNat) : coefNat));  // arima.ts:1327
-    auto g = [=](js::Array<double> u) mutable -> double { return (scale * js::fn_of(objective, "objective")((useTrans ? js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(u)) : js::fn_of(full, "full")(u)))); };  // arima.ts:1328
-    js::Array<js::Array<double>> H = js::hole<js::Array<js::Array<double>>>();  // arima.ts:1329
+    std::function<double(js::Array<double>)> objective = ((method == std::string_view("CSS", 3)) ? std::function<double(js::Array<double>)>([=](js::Array<double> c) mutable -> double { return js::fn_of(cssObjective, "cssObjective")(c); }) : std::function<double(js::Array<double>)>([=](js::Array<double> c) mutable -> double { return js::fn_of(mlObjectiveNat, "mlObjectiveNat")(c); }));  // arima.ts:1349
+    double scale = nobs;  // arima.ts:1351
+    bool useTrans = (transformPars && (method != std::string_view("CSS", 3)));  // arima.ts:1352
+    js::Array<double> u0 = js::fn_of(freeOf, "freeOf")((useTrans ? js::fn_of(toTransformed, "toTransformed")(coefNat) : coefNat));  // arima.ts:1353
+    auto g = [=](js::Array<double> u) mutable -> double { return (scale * js::fn_of(objective, "objective")((useTrans ? js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(u)) : js::fn_of(full, "full")(u)))); };  // arima.ts:1354
+    js::Array<js::Array<double>> H = js::hole<js::Array<js::Array<double>>>();  // arima.ts:1355
     if (((js::nullish<js::String>(js::deref(options, "hessian")->hessian, [&]() { return js::String("R"); })) == std::string_view("R", 1))) {
-      (H = ::rs::internal::warnings::unreported<js::Array<js::Array<double>>>([&]() -> js::Array<js::Array<double>> { return ::rs::optim::optim::optimHess(u0, g); }));  // arima.ts:1330
-    }  // arima.ts:1330
+      (H = ::rs::internal::warnings::unreported<js::Array<js::Array<double>>>([&]() -> js::Array<js::Array<double>> { return ::rs::optim::optim::optimHess(u0, g); }));  // arima.ts:1356
+    }  // arima.ts:1356
     else {
-      (H = ::rs::timeseries::arima::convergedHessian(g, u0));  // arima.ts:1331
+      (H = ::rs::timeseries::arima::convergedHessian(g, u0));  // arima.ts:1357
     }
-    js::Array<js::Array<double>> Hinv = ::rs::timeseries::arima::invertSymmetric(H);  // arima.ts:1332
+    js::Array<js::Array<double>> Hinv = ::rs::timeseries::arima::invertSymmetric(H);  // arima.ts:1358
     if (useTrans) {
-      js::Array<js::Array<double>> J = js::Array_from_length<js::Array<double>>(nFree, [&]() -> js::Array<double> { return js::Array<double>::of_length(nFree).fill(0.0); });  // arima.ts:1334
-      js::Array<double> base = js::fn_of(freeOf, "freeOf")(js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(u0)));  // arima.ts:1335
+      js::Array<js::Array<double>> J = js::Array_from_length<js::Array<double>>(nFree, [&]() -> js::Array<double> { return js::Array<double>::of_length(nFree).fill(0.0); });  // arima.ts:1360
+      js::Array<double> base = js::fn_of(freeOf, "freeOf")(js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(u0)));  // arima.ts:1361
       for (double j = 0.0; (j < nFree); j++) {
-        js::Array<double> uj = u0.slice();  // arima.ts:1337
-        (js::ref(uj, js::ii(j)) += 0.001);  // arima.ts:1337
-        js::Array<double> nat = js::fn_of(freeOf, "freeOf")(js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(uj)));  // arima.ts:1337
+        js::Array<double> uj = u0.slice();  // arima.ts:1363
+        (js::ref(uj, js::ii(j)) += 0.001);  // arima.ts:1363
+        js::Array<double> nat = js::fn_of(freeOf, "freeOf")(js::fn_of(toNatural, "toNatural")(js::fn_of(full, "full")(uj)));  // arima.ts:1363
         for (double i = 0.0; (i < nFree); i++) {
-          (js::ref(js::ref_row(J, js::ii(i)), js::ii(j)) = (((js::get(nat, js::ii(i)) - js::get(base, js::ii(i)))) / 0.001));  // arima.ts:1338
-        }  // arima.ts:1338
-      }  // arima.ts:1336
-      (varCoef = js::cast<js::Array<js::Array<double>>>(J.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(J.map([&](js::Array<double> row2) -> double { return js::cast<double>(row.reduce([&](double acc, double v, double a2) -> double { return (acc + (v * js::cast<double>(js::get(Hinv, js::ii(a2)).reduce([&](double acc2, double h, double b2) -> double { return (acc2 + (h * js::get(row2, js::ii(b2)))); }, 0.0)))); }, 0.0)); })); })));  // arima.ts:1340
-    }  // arima.ts:1333
+          (js::ref(js::ref_row(J, js::ii(i)), js::ii(j)) = (((js::get(nat, js::ii(i)) - js::get(base, js::ii(i)))) / 0.001));  // arima.ts:1364
+        }  // arima.ts:1364
+      }  // arima.ts:1362
+      (varCoef = js::cast<js::Array<js::Array<double>>>(J.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(J.map([&](js::Array<double> row2) -> double { return js::cast<double>(row.reduce([&](double acc, double v, double a2) -> double { return (acc + (v * js::cast<double>(js::get(Hinv, js::ii(a2)).reduce([&](double acc2, double h, double b2) -> double { return (acc2 + (h * js::get(row2, js::ii(b2)))); }, 0.0)))); }, 0.0)); })); })));  // arima.ts:1366
+    }  // arima.ts:1359
     else {
-      (varCoef = Hinv);  // arima.ts:1341
+      (varCoef = Hinv);  // arima.ts:1367
     }
-  }  // arima.ts:1322
+  }  // arima.ts:1348
   if ((nFree > 0.0)) {
-    js::Array<double> freeIdx = js::cast<js::Array<double>>(mask.map([&](bool m, double i) -> double { return ((m ? i : (-1.0))); })).filter([&](double i) -> bool { return (i >= 0.0); });  // arima.ts:1345
-    js::Array<double> sc = js::cast<js::Array<double>>(freeIdx.map([&](double i) -> double { return (((i >= narma) ? js::get(regScale, (i - narma)) : 1.0)); }));  // arima.ts:1346
-    (varCoef = js::cast<js::Array<js::Array<double>>>(varCoef.map([&](js::Array<double> row, double a) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double b) -> double { return (v / ((js::get(sc, js::ii(a)) * js::get(sc, js::ii(b))))); })); })));  // arima.ts:1347
+    js::Array<double> freeIdx = js::cast<js::Array<double>>(mask.map([&](bool m, double i) -> double { return ((m ? i : (-1.0))); })).filter([&](double i) -> bool { return (i >= 0.0); });  // arima.ts:1371
+    js::Array<double> sc = js::cast<js::Array<double>>(freeIdx.map([&](double i) -> double { return (((i >= narma) ? js::get(regScale, (i - narma)) : 1.0)); }));  // arima.ts:1372
+    (varCoef = js::cast<js::Array<js::Array<double>>>(varCoef.map([&](js::Array<double> row, double a) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double b) -> double { return (v / ((js::get(sc, js::ii(a)) * js::get(sc, js::ii(b))))); })); })));  // arima.ts:1373
     if (js::truthy(toOriginal)) {
-      js::Array<js::Array<double>> map = js::cast<js::Array<js::Array<double>>>(toOriginal);  // arima.ts:1349
-      js::Array<double> freeRegs = freeIdx.filter([&](double i) -> bool { return (i >= narma); });  // arima.ts:1349
-      double first = (js::length(freeIdx) - js::length(freeRegs));  // arima.ts:1349
+      js::Array<js::Array<double>> map = js::cast<js::Array<js::Array<double>>>(toOriginal);  // arima.ts:1375
+      js::Array<double> freeRegs = freeIdx.filter([&](double i) -> bool { return (i >= narma); });  // arima.ts:1375
+      double first = (js::length(freeIdx) - js::length(freeRegs));  // arima.ts:1375
       ::rs::timeseries::arima::mapBack(map, js::arg_copy(js::cast<js::Array<double>>(freeRegs.map([&](double i) -> double { return js::get(coefNat, i); })))).forEach([&](double v, double j) -> void {
-  (js::ref(coefNat, js::get(freeRegs, js::ii(j))) = v);  // arima.ts:1350
-});  // arima.ts:1350
-      js::Array<js::Array<double>> M = js::cast<js::Array<js::Array<double>>>(freeIdx.map([&](double _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(freeIdx.map([&](double _u, double j) -> double { return ((((i >= first) && (j >= first)) ? js::get(js::get_row(map, js::ii((i - first))), js::ii((j - first))) : ((i == j) ? 1.0 : 0.0))); })); }));  // arima.ts:1351
-      js::Array<js::Array<double>> MV = js::cast<js::Array<js::Array<double>>>(M.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(freeIdx.map([&](double _u, double j) -> double { return js::cast<double>(row.reduce([&](double s, double m, double k) -> double { return (s + (m * js::get(js::get_row(varCoef, js::ii(k)), js::ii(j)))); }, 0.0)); })); }));  // arima.ts:1352
-      (varCoef = js::cast<js::Array<js::Array<double>>>(MV.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(M.map([&](js::Array<double> other) -> double { return js::cast<double>(row.reduce([&](double s, double v, double k) -> double { return (s + (v * js::get(other, js::ii(k)))); }, 0.0)); })); })));  // arima.ts:1353
-    }  // arima.ts:1348
-  }  // arima.ts:1344
-  double npar = (nFree + 1.0);  // arima.ts:1356
-  double aic = ((method == std::string_view("CSS", 3)) ? js::NaN : (((-2.0) * loglik) + (2.0 * npar)));  // arima.ts:1357
-  js::Array<js::String> freeNames = coefNames.filter([&](js::String _u, double i) -> bool { return js::get(mask, i); });  // arima.ts:1358
-  js::Array<js::String> noSe = freeNames.filter([&](js::String _u, double i) -> bool { return !((js::get(js::get_row(varCoef, js::ii(i)), js::ii(i)) >= 0.0)); });  // arima.ts:1358
-  bool exact = !((sigma2 > js::pow(((1e-13 * ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(x.map([&](double v) -> double { return ((js::Number::isNaN(v) ? 0.0 : js::Math::abs(v))); }))))))), 2.0)));  // arima.ts:1360
+  (js::ref(coefNat, js::get(freeRegs, js::ii(j))) = v);  // arima.ts:1376
+});  // arima.ts:1376
+      js::Array<js::Array<double>> M = js::cast<js::Array<js::Array<double>>>(freeIdx.map([&](double _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(freeIdx.map([&](double _u, double j) -> double { return ((((i >= first) && (j >= first)) ? js::get(js::get_row(map, js::ii((i - first))), js::ii((j - first))) : ((i == j) ? 1.0 : 0.0))); })); }));  // arima.ts:1377
+      js::Array<js::Array<double>> MV = js::cast<js::Array<js::Array<double>>>(M.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(freeIdx.map([&](double _u, double j) -> double { return js::cast<double>(row.reduce([&](double s, double m, double k) -> double { return (s + (m * js::get(js::get_row(varCoef, js::ii(k)), js::ii(j)))); }, 0.0)); })); }));  // arima.ts:1378
+      (varCoef = js::cast<js::Array<js::Array<double>>>(MV.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(M.map([&](js::Array<double> other) -> double { return js::cast<double>(row.reduce([&](double s, double v, double k) -> double { return (s + (v * js::get(other, js::ii(k)))); }, 0.0)); })); })));  // arima.ts:1379
+    }  // arima.ts:1374
+  }  // arima.ts:1370
+  double npar = (nFree + 1.0);  // arima.ts:1382
+  double aic = ((method == std::string_view("CSS", 3)) ? js::NaN : (((-2.0) * loglik) + (2.0 * npar)));  // arima.ts:1383
+  js::Array<js::String> freeNames = coefNames.filter([&](js::String _u, double i) -> bool { return js::get(mask, i); });  // arima.ts:1384
+  js::Array<js::String> noSe = freeNames.filter([&](js::String _u, double i) -> bool { return !((js::get(js::get_row(varCoef, js::ii(i)), js::ii(i)) >= 0.0)); });  // arima.ts:1384
+  bool exact = !((sigma2 > js::pow(((1e-13 * ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(x.map([&](double v) -> double { return ((js::Number::isNaN(v) ? 0.0 : js::Math::abs(v))); }))))))), 2.0)));  // arima.ts:1386
   if (((js::length(noSe) > 0.0) && !exact)) {
-    warnings.push(js::concat(js::String("no standard error for "), noSe.join(js::String(", ")), js::String(": the likelihood is not curved downwards at the estimates")));  // arima.ts:1361
-  }  // arima.ts:1361
+    warnings.push(js::concat(js::String("no standard error for "), noSe.join(js::String(", ")), js::String(": the likelihood is not curved downwards at the estimates")));  // arima.ts:1387
+  }  // arima.ts:1387
   if ((((((method != std::string_view("CSS", 3)) && (js::length(delta) > 0.0)) && !exact) && mask.slice(0.0, js::cast<js::Opt<double>>(p)).concat(mask.slice((p + q), js::cast<js::Opt<double>>(((p + q) + P)))).some([](const auto& __v) { return js::truthy(__v); })) && (js::fn_of(arModulus, "arModulus")(coefNat) < ::rs::timeseries::arima::UNIT_ROOT))) {
-    warnings.push(js::String("the likelihood is highest beside a unit root of the AR part (the edge of stationarity): the estimates and standard errors there are not reliable"));  // arima.ts:1365
-  }  // arima.ts:1364
+    warnings.push(js::String("the likelihood is highest beside a unit root of the AR part (the edge of stationarity): the estimates and standard errors there are not reliable"));  // arima.ts:1391
+  }  // arima.ts:1390
   if ((code != 0.0)) {
-    warnings.push(js::concat(js::String("possible convergence problem: optim gave code = "), code));  // arima.ts:1367
-  }  // arima.ts:1367
-  return [&]() { auto __o122 = js::make<::rs::timeseries::arima::ArimaResult>(); __o122->coef = coefNat; __o122->coefNames = coefNames; __o122->sigma2 = sigma2; __o122->varCoef = varCoef; __o122->loglik = loglik; __o122->aic = aic; __o122->arma = std::array<double, 7>{p, q, P, Q, js::Math::trunc(s), d, D}; __o122->residuals = resid; __o122->method = method; __o122->nCond = ((method == std::string_view("CSS", 3)) ? nCond : 0.0); __o122->nobs = nobs; __o122->code = code; __o122->mask = mask; __o122->model = model; __o122->x = x; __o122->xreg = xreg0; __o122->includeMean = includeMean; __o122->warnings = warnings; return __o122; }();  // arima.ts:1368
+    warnings.push(js::concat(js::String("possible convergence problem: optim gave code = "), code));  // arima.ts:1393
+  }  // arima.ts:1393
+  return [&]() { auto __o126 = js::make<::rs::timeseries::arima::ArimaResult>(); __o126->coef = coefNat; __o126->coefNames = coefNames; __o126->sigma2 = sigma2; __o126->varCoef = varCoef; __o126->loglik = loglik; __o126->aic = aic; __o126->arma = std::array<double, 7>{p, q, P, Q, js::Math::trunc(s), d, D}; __o126->residuals = resid; __o126->method = method; __o126->nCond = ((method == std::string_view("CSS", 3)) ? nCond : 0.0); __o126->nobs = nobs; __o126->code = code; __o126->mask = mask; __o126->model = model; __o126->x = x; __o126->xreg = xreg0; __o126->includeMean = includeMean; __o126->warnings = warnings; return __o126; }();  // arima.ts:1394
 }
 
-double ILL_CONDITIONED = js::module_init<double>([]() -> double { return 0.01; }, "arima.ts:1373");  // arima.ts:1373
-// arima.ts:1379
+double ILL_CONDITIONED = js::module_init<double>([]() -> double { return 0.01; }, "arima.ts:1399");  // arima.ts:1399
+// arima.ts:1405
 js::Obj<::rs::_anon::regressionBasis_Result> regressionBasis(const js::Array<js::Array<double>>& columns, const js::Array<js::Array<double>>& diffs, const js::Array<double>& rows) {
-  double k = js::length(columns);  // arima.ts:1380
-  js::Array<js::Array<double>> level = js::Array<js::Array<double>>{};  // arima.ts:1380
-  js::Array<js::Array<double>> diff = js::Array<js::Array<double>>{};  // arima.ts:1380
-  js::Array<js::Array<double>> map = js::cast<js::Array<js::Array<double>>>(columns.map([&](js::Array<double> _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(columns.map([&](js::Array<double> _u, double j) -> double { return (((i == j) ? 1.0 : 0.0)); })); }));  // arima.ts:1381
+  double k = js::length(columns);  // arima.ts:1406
+  js::Array<js::Array<double>> level = js::Array<js::Array<double>>{};  // arima.ts:1406
+  js::Array<js::Array<double>> diff = js::Array<js::Array<double>>{};  // arima.ts:1406
+  js::Array<js::Array<double>> map = js::cast<js::Array<js::Array<double>>>(columns.map([&](js::Array<double> _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(columns.map([&](js::Array<double> _u, double j) -> double { return (((i == j) ? 1.0 : 0.0)); })); }));  // arima.ts:1407
   for (double j = 0.0; (j < k); j++) {
-    js::Array<double> v = js::get(columns, js::ii(j)).slice();  // arima.ts:1383
-    js::Array<double> w = js::get(diffs, js::ii(j)).slice();  // arima.ts:1383
+    js::Array<double> v = js::get(columns, js::ii(j)).slice();  // arima.ts:1409
+    js::Array<double> w = js::get(diffs, js::ii(j)).slice();  // arima.ts:1409
     for (double pass = 0.0; (pass < 2.0); pass++) {
       for (double i = 0.0; (i < j); i++) {
-        js::Array<double> q = js::get(diff, js::ii(i));  // arima.ts:1385
-        double qq = 0.0;  // arima.ts:1385
-        double qw = 0.0;  // arima.ts:1385
+        js::Array<double> q = js::get(diff, js::ii(i));  // arima.ts:1411
+        double qq = 0.0;  // arima.ts:1411
+        double qw = 0.0;  // arima.ts:1411
         for (double t : js::arg_copy(rows)) {
-          (qq += js::pow(js::get(q, t), 2.0));  // arima.ts:1386
-          (qw += (js::get(q, t) * js::get(w, t)));  // arima.ts:1386
-        }  // arima.ts:1386
-        double c = (qw / qq);  // arima.ts:1387
-        (v = js::cast<js::Array<double>>(v.map([&](double e, double t) -> double { return (e - (c * js::get(js::get_row(level, js::ii(i)), js::ii(t)))); })));  // arima.ts:1388
-        (w = js::cast<js::Array<double>>(w.map([&](double e, double t) -> double { return (e - (c * js::get(q, js::ii(t)))); })));  // arima.ts:1388
+          (qq += js::pow(js::get(q, t), 2.0));  // arima.ts:1412
+          (qw += (js::get(q, t) * js::get(w, t)));  // arima.ts:1412
+        }  // arima.ts:1412
+        double c = (qw / qq);  // arima.ts:1413
+        (v = js::cast<js::Array<double>>(v.map([&](double e, double t) -> double { return (e - (c * js::get(js::get_row(level, js::ii(i)), js::ii(t)))); })));  // arima.ts:1414
+        (w = js::cast<js::Array<double>>(w.map([&](double e, double t) -> double { return (e - (c * js::get(q, js::ii(t)))); })));  // arima.ts:1414
         for (double a = 0.0; (a <= i); a++) {
-          (js::ref(js::ref_row(map, js::ii(a)), js::ii(j)) -= (c * js::get(js::get_row(map, js::ii(a)), js::ii(i))));  // arima.ts:1389
-        }  // arima.ts:1389
-      }  // arima.ts:1384
-    }  // arima.ts:1384
-    level.push(v);  // arima.ts:1391
-    diff.push(w);  // arima.ts:1391
-  }  // arima.ts:1382
-  return [&]() { auto __o123 = js::make<::rs::_anon::regressionBasis_Result>(); __o123->columns = level; __o123->map = map; return __o123; }();  // arima.ts:1393
+          (js::ref(js::ref_row(map, js::ii(a)), js::ii(j)) -= (c * js::get(js::get_row(map, js::ii(a)), js::ii(i))));  // arima.ts:1415
+        }  // arima.ts:1415
+      }  // arima.ts:1410
+    }  // arima.ts:1410
+    level.push(v);  // arima.ts:1417
+    diff.push(w);  // arima.ts:1417
+  }  // arima.ts:1408
+  return [&]() { auto __o127 = js::make<::rs::_anon::regressionBasis_Result>(); __o127->columns = level; __o127->map = map; return __o127; }();  // arima.ts:1419
 }
 
-// arima.ts:1397
+// arima.ts:1423
 js::Array<double> mapBack(const js::Array<js::Array<double>>& map, const js::Array<double>& b) {
-  return js::cast<js::Array<double>>(map.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double s, double m, double j) -> double { return (s + (m * js::get(b, js::ii(j)))); }, 0.0)); }));  // arima.ts:1397
+  return js::cast<js::Array<double>>(map.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double s, double m, double j) -> double { return (s + (m * js::get(b, js::ii(j)))); }, 0.0)); }));  // arima.ts:1423
 }
 
-// arima.ts:1400
+// arima.ts:1426
 js::Array<double> mapForward(const js::Array<js::Array<double>>& map, const js::Array<double>& b) {
-  js::Array<double> out = b.slice();  // arima.ts:1401
+  js::Array<double> out = b.slice();  // arima.ts:1427
   for (double i = (js::length(out) - 1.0); (i >= 0.0); i--) {
     for (double j = (i + 1.0); (j < js::length(out)); j++) {
-      (js::ref(out, js::ii(i)) -= (js::get(js::get_row(map, js::ii(i)), js::ii(j)) * js::get(out, js::ii(j))));  // arima.ts:1402
-    }  // arima.ts:1402
-  }  // arima.ts:1402
-  return out;  // arima.ts:1403
+      (js::ref(out, js::ii(i)) -= (js::get(js::get_row(map, js::ii(i)), js::ii(j)) * js::get(out, js::ii(j))));  // arima.ts:1428
+    }  // arima.ts:1428
+  }  // arima.ts:1428
+  return out;  // arima.ts:1429
 }
 
-// arima.ts:1406
+// arima.ts:1432
 js::Array<double> solveSymmetric(const js::Array<js::Array<double>>& A, const js::Array<double>& b) {
-  double n = js::length(b);  // arima.ts:1407
-  js::Array<js::Array<double>> M = js::cast<js::Array<js::Array<double>>>(A.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::array_lit<double>{js::spread(row), js::get(b, js::ii(i))}.a; }));  // arima.ts:1407
+  double n = js::length(b);  // arima.ts:1433
+  js::Array<js::Array<double>> M = js::cast<js::Array<js::Array<double>>>(A.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::array_lit<double>{js::spread(row), js::get(b, js::ii(i))}.a; }));  // arima.ts:1433
   for (double c = 0.0; (c < n); c++) {
-    double piv = c;  // arima.ts:1409
+    double piv = c;  // arima.ts:1435
     for (double r = (c + 1.0); (r < n); r++) {
       if ((js::Math::abs(js::get(js::get_row(M, js::ii(r)), js::ii(c))) > js::Math::abs(js::get(js::get_row(M, js::ii(piv)), js::ii(c))))) {
-        (piv = r);  // arima.ts:1409
-      }  // arima.ts:1409
-    }  // arima.ts:1409
-    [&]() { auto __d124 = std::make_tuple(js::get(M, js::ii(piv)), js::get(M, js::ii(c))); js::ref(M, js::ii(c)) = js::cast<js::Array<double>>(std::get<0>(__d124)); js::ref(M, js::ii(piv)) = js::cast<js::Array<double>>(std::get<1>(__d124)); }();  // arima.ts:1410
-    double d = js::get(js::get_row(M, js::ii(c)), js::ii(c));  // arima.ts:1411
+        (piv = r);  // arima.ts:1435
+      }  // arima.ts:1435
+    }  // arima.ts:1435
+    [&]() { auto __d128 = std::make_tuple(js::get(M, js::ii(piv)), js::get(M, js::ii(c))); js::ref(M, js::ii(c)) = js::cast<js::Array<double>>(std::get<0>(__d128)); js::ref(M, js::ii(piv)) = js::cast<js::Array<double>>(std::get<1>(__d128)); }();  // arima.ts:1436
+    double d = js::get(js::get_row(M, js::ii(c)), js::ii(c));  // arima.ts:1437
     if ((d == 0.0)) {
       continue;
-    }  // arima.ts:1411
+    }  // arima.ts:1437
     for (double r = 0.0; (r < n); r++) {
       if ((r == c)) {
         continue;
-      }  // arima.ts:1412
-      double f = (js::get(js::get_row(M, js::ii(r)), js::ii(c)) / d);  // arima.ts:1412
+      }  // arima.ts:1438
+      double f = (js::get(js::get_row(M, js::ii(r)), js::ii(c)) / d);  // arima.ts:1438
       for (double k = c; (k <= n); k++) {
-        (js::ref(js::ref_row(M, js::ii(r)), js::ii(k)) -= (f * js::get(js::get_row(M, js::ii(c)), js::ii(k))));  // arima.ts:1412
-      }  // arima.ts:1412
-    }  // arima.ts:1412
-  }  // arima.ts:1408
-  return js::cast<js::Array<double>>(M.map([&](js::Array<double> row, double i) -> double { return (js::get(row, js::ii(n)) / js::get(row, js::ii(i))); }));  // arima.ts:1414
+        (js::ref(js::ref_row(M, js::ii(r)), js::ii(k)) -= (f * js::get(js::get_row(M, js::ii(c)), js::ii(k))));  // arima.ts:1438
+      }  // arima.ts:1438
+    }  // arima.ts:1438
+  }  // arima.ts:1434
+  return js::cast<js::Array<double>>(M.map([&](js::Array<double> row, double i) -> double { return (js::get(row, js::ii(n)) / js::get(row, js::ii(i))); }));  // arima.ts:1440
 }
 
-// arima.ts:1417
+// arima.ts:1443
 js::Array<js::Array<double>> invertSymmetric(const js::Array<js::Array<double>>& A) {
-  double n = js::length(A);  // arima.ts:1418
-  return js::cast<js::Array<js::Array<double>>>(js::Array_from_length<js::Array<double>>(n, [&](js::Value _u, double j) -> js::Array<double> { return [&]() -> js::Array<double> { auto __arg125 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(A.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }))); auto __arg126 = js::arg_copy(js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return (((i == j) ? 1.0 : 0.0)); })); return ::rs::timeseries::arima::solveSymmetric(__arg125, __arg126); }(); }).reduce([&](js::Array<js::Array<double>> acc, js::Array<double> col, double j) -> js::Array<js::Array<double>> {
+  double n = js::length(A);  // arima.ts:1444
+  return js::cast<js::Array<js::Array<double>>>(js::Array_from_length<js::Array<double>>(n, [&](js::Value _u, double j) -> js::Array<double> { return [&]() -> js::Array<double> { auto __arg129 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(A.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }))); auto __arg130 = js::arg_copy(js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return (((i == j) ? 1.0 : 0.0)); })); return ::rs::timeseries::arima::solveSymmetric(__arg129, __arg130); }(); }).reduce([&](js::Array<js::Array<double>> acc, js::Array<double> col, double j) -> js::Array<js::Array<double>> {
   col.forEach([&](double v, double i) -> void {
-  (js::ref(js::ref_row(acc, js::ii(i)), js::ii(j)) = v);  // arima.ts:1420
-});  // arima.ts:1420
-  return acc;  // arima.ts:1420
-}, js::Array_from_length<js::Array<double>>(n, [&]() -> js::Array<double> { return js::Array<double>::of_length(n).fill(0.0); })));  // arima.ts:1419
+  (js::ref(js::ref_row(acc, js::ii(i)), js::ii(j)) = v);  // arima.ts:1446
+});  // arima.ts:1446
+  return acc;  // arima.ts:1446
+}, js::Array_from_length<js::Array<double>>(n, [&]() -> js::Array<double> { return js::Array<double>::of_length(n).fill(0.0); })));  // arima.ts:1445
 }
 
-// arima.ts:1424
+// arima.ts:1450
 js::Array<js::Array<double>> convergedHessian(std::function<double(js::Array<double>)> f, const js::Array<double>& u0) {
-  double k = js::length(u0);  // arima.ts:1425
+  double k = js::length(u0);  // arima.ts:1451
   auto at = [&](double h) -> js::Array<js::Array<double>> { return js::Array_from_length<js::Array<double>>(k, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(k, [&](js::Value _u, double j) -> double {
   auto e = [&](double a, double b) -> double {
-  js::Array<double> v = u0.slice();  // arima.ts:1427
-  (js::ref(v, js::ii(i)) += a);  // arima.ts:1427
-  (js::ref(v, js::ii(j)) += b);  // arima.ts:1427
-  return js::fn_of(f, "f")(v);  // arima.ts:1427
-};  // arima.ts:1427
-  return (((((js::fn_of(e, "e")(h, h) - js::fn_of(e, "e")(h, (-h))) - js::fn_of(e, "e")((-h), h)) + js::fn_of(e, "e")((-h), (-h)))) / (((4.0 * h) * h)));  // arima.ts:1428
-}); }); };  // arima.ts:1426
-  js::Array<js::Array<double>> h1 = js::fn_of(at, "at")(0.001);  // arima.ts:1430
-  js::Array<js::Array<double>> h2 = js::fn_of(at, "at")(0.0005);  // arima.ts:1430
-  return js::cast<js::Array<js::Array<double>>>(h1.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return ((((4.0 * js::get(js::get_row(h2, js::ii(i)), js::ii(j))) - v)) / 3.0); })); }));  // arima.ts:1431
+  js::Array<double> v = u0.slice();  // arima.ts:1453
+  (js::ref(v, js::ii(i)) += a);  // arima.ts:1453
+  (js::ref(v, js::ii(j)) += b);  // arima.ts:1453
+  return js::fn_of(f, "f")(v);  // arima.ts:1453
+};  // arima.ts:1453
+  return (((((js::fn_of(e, "e")(h, h) - js::fn_of(e, "e")(h, (-h))) - js::fn_of(e, "e")((-h), h)) + js::fn_of(e, "e")((-h), (-h)))) / (((4.0 * h) * h)));  // arima.ts:1454
+}); }); };  // arima.ts:1452
+  js::Array<js::Array<double>> h1 = js::fn_of(at, "at")(0.001);  // arima.ts:1456
+  js::Array<js::Array<double>> h2 = js::fn_of(at, "at")(0.0005);  // arima.ts:1456
+  return js::cast<js::Array<js::Array<double>>>(h1.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return ((((4.0 * js::get(js::get_row(h2, js::ii(i)), js::ii(j))) - v)) / 3.0); })); }));  // arima.ts:1457
 }
 
-// arima.ts:1435
+// arima.ts:1461
 js::Array<double> convergedGradient(std::function<double(js::Array<double>)> f, const js::Array<double>& u0) {
   return js::cast<js::Array<double>>(u0.map([&](double _u, double i) -> double {
   auto d = [&](double h) -> double {
-  js::Array<double> a = u0.slice();  // arima.ts:1437
-  js::Array<double> b = u0.slice();  // arima.ts:1437
-  (js::ref(a, js::ii(i)) += h);  // arima.ts:1437
-  (js::ref(b, js::ii(i)) -= h);  // arima.ts:1437
-  return (((js::fn_of(f, "f")(a) - js::fn_of(f, "f")(b))) / ((2.0 * h)));  // arima.ts:1437
-};  // arima.ts:1437
-  double h = (0.0001 * js::Math::max(1.0, js::Math::abs(js::get(u0, js::ii(i)))));  // arima.ts:1438
-  return ((((4.0 * js::fn_of(d, "d")((h / 2.0))) - js::fn_of(d, "d")(h))) / 3.0);  // arima.ts:1439
-}));  // arima.ts:1436
+  js::Array<double> a = u0.slice();  // arima.ts:1463
+  js::Array<double> b = u0.slice();  // arima.ts:1463
+  (js::ref(a, js::ii(i)) += h);  // arima.ts:1463
+  (js::ref(b, js::ii(i)) -= h);  // arima.ts:1463
+  return (((js::fn_of(f, "f")(a) - js::fn_of(f, "f")(b))) / ((2.0 * h)));  // arima.ts:1463
+};  // arima.ts:1463
+  double h = (0.0001 * js::Math::max(1.0, js::Math::abs(js::get(u0, js::ii(i)))));  // arima.ts:1464
+  return ((((4.0 * js::fn_of(d, "d")((h / 2.0))) - js::fn_of(d, "d")(h))) / 3.0);  // arima.ts:1465
+}));  // arima.ts:1462
 }
 
-// arima.ts:1469
+// arima.ts:1495
 js::Obj<::rs::timeseries::arima::PredictArimaResult> predictArima(const js::Obj<::rs::timeseries::arima::ArimaResult>& fit, js::Opt<double> nAhead__arg, const js::Opt<js::Obj<::rs::_anon::predictArima_options>>& options__arg) {
   double nAhead = js::defaulted<double>(nAhead__arg, [&]() { return 1.0; });
-  js::Obj<::rs::_anon::predictArima_options> options = js::defaulted<js::Obj<::rs::_anon::predictArima_options>>(options__arg, [&]() { return [&]() { auto __o128 = js::make<::rs::_anon::predictArima_options>();  return __o128; }(); });
-  if (!js::options_known(options, ::rs::timeseries::arima::PREDICT_ARIMA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::arima::PREDICT_ARIMA_KEYS), js::arg_copy(js::String("predictArima"))); }  // arima.ts:1471
-  (nAhead = ::rs::internal::missing::naNumber<double>(nAhead));  // arima.ts:1472
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::predictArima_options>>(options, js::arg_copy(js::Array<js::String>{js::String("newxreg")})));  // arima.ts:1473
+  js::Obj<::rs::_anon::predictArima_options> options = js::defaulted<js::Obj<::rs::_anon::predictArima_options>>(options__arg, [&]() { return [&]() { auto __o132 = js::make<::rs::_anon::predictArima_options>();  return __o132; }(); });
+  if (!js::options_known(options, ::rs::timeseries::arima::PREDICT_ARIMA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::arima::PREDICT_ARIMA_KEYS), js::arg_copy(js::String("predictArima"))); }  // arima.ts:1497
+  (nAhead = ::rs::internal::missing::naNumber<double>(nAhead));  // arima.ts:1498
+  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::predictArima_options>>(options, js::arg_copy(js::Array<js::String>{js::String("newxreg")})));  // arima.ts:1499
   if (js::Number::isNaN(nAhead)) {
-    throw js::RangeError(js::String("'n.ahead' is NA"));  // arima.ts:1475
-  }  // arima.ts:1475
-  ::rs::internal::integer::checkSteps(js::cast<js::Value>(nAhead), js::arg_copy(js::String("nAhead")));  // arima.ts:1476
-  js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>> sc = ::rs::timeseries::arima::scaledArima(fit);  // arima.ts:1478
+    throw js::RangeError(js::String("'n.ahead' is NA"));  // arima.ts:1501
+  }  // arima.ts:1501
+  ::rs::internal::integer::checkSteps(js::cast<js::Value>(nAhead), js::arg_copy(js::String("nAhead")));  // arima.ts:1502
+  js::Opt<js::Obj<::rs::timeseries::arima::ArimaScaledFit>> sc = ::rs::timeseries::arima::scaledArima(fit);  // arima.ts:1504
   if (js::truthy(sc)) {
-    js::Obj<::rs::timeseries::arima::PredictArimaResult> r = ::rs::timeseries::arima::predictArima(js::arg_copy(js::deref(js::opt_ref(sc), "fit")->fit), js::cast<js::Opt<double>>(nAhead), js::cast<js::Opt<js::Obj<::rs::_anon::predictArima_options>>>([&]() { auto __o129 = js::make<::rs::_anon::predictArima_options>(); js::spread_fields(__o129, options); if (!js::is_undefined(js::deref(options, "sigma2")->sigma2)) { __o129->sigma2 = js::cast<js::Opt<double>>(((js::cast<double>(js::deref(options, "sigma2")->sigma2) / js::deref(js::opt_ref(sc), "c")->c) / js::deref(js::opt_ref(sc), "c")->c)); } return __o129; }()));  // arima.ts:1480
-    return [&]() { auto __o130 = js::make<::rs::timeseries::arima::PredictArimaResult>(); __o130->pred = js::cast<js::Array<double>>(js::deref(r, "pred")->pred.map([&](double v) -> double { return (v * js::deref(js::opt_ref(sc), "c")->c); })); __o130->se = js::cast<js::Array<double>>(js::deref(r, "se")->se.map([&](double v) -> double { return (v * js::deref(js::opt_ref(sc), "c")->c); })); __o130->warnings = js::array_lit<js::String>{js::spread(js::deref(fit, "warnings")->warnings), js::spread(js::deref(r, "warnings")->warnings.filter([&](js::String w) -> bool { return (w == std::string_view("NaNs produced", 13)); }))}.a; return __o130; }();  // arima.ts:1481
-  }  // arima.ts:1479
-  auto __d131 = js::deref(fit, "model")->model;  // arima.ts:1483
-  js::Array<double> phi = js::deref(__d131, "phi")->phi;
-  js::Array<double> theta = js::deref(__d131, "theta")->theta;
-  js::Array<double> delta = js::deref(__d131, "delta")->delta;
-  js::Array<double> a = js::deref(js::deref(fit, "model")->model, "a")->a.slice();  // arima.ts:1483
-  js::Array<js::Array<double>> P = js::cast<js::Array<js::Array<double>>>(js::deref(js::deref(fit, "model")->model, "P")->P.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }));  // arima.ts:1483
-  double p = js::length(phi);  // arima.ts:1484
-  double q = js::length(theta);  // arima.ts:1484
-  double r = js::Math::max(p, (q + 1.0));  // arima.ts:1484
-  double nd = js::length(delta);  // arima.ts:1484
-  double rd = (r + nd);  // arima.ts:1484
-  js::Array<double> Rv = js::array_lit<double>{1.0, js::spread(js::Array_from_length<double>((r - 1.0), [&](js::Value _u, double i) -> double { return js::nullish<double>(js::get_opt(theta, js::ii(i)), [&]() { return 0.0; }); }))}.a;  // arima.ts:1485
-  js::Array<double> Z = js::Array<double>::of_length(rd).fill(0.0);  // arima.ts:1486
-  (js::ref(Z, js::ii(0.0)) = 1.0);  // arima.ts:1486
+    js::Obj<::rs::timeseries::arima::PredictArimaResult> r = ::rs::timeseries::arima::predictArima(js::arg_copy(js::deref(js::opt_ref(sc), "fit")->fit), js::cast<js::Opt<double>>(nAhead), js::cast<js::Opt<js::Obj<::rs::_anon::predictArima_options>>>([&]() { auto __o133 = js::make<::rs::_anon::predictArima_options>(); js::spread_fields(__o133, options); if (!js::is_undefined(js::deref(options, "sigma2")->sigma2)) { __o133->sigma2 = js::cast<js::Opt<double>>(((js::cast<double>(js::deref(options, "sigma2")->sigma2) / js::deref(js::opt_ref(sc), "c")->c) / js::deref(js::opt_ref(sc), "c")->c)); } return __o133; }()));  // arima.ts:1506
+    return [&]() { auto __o134 = js::make<::rs::timeseries::arima::PredictArimaResult>(); __o134->pred = js::cast<js::Array<double>>(js::deref(r, "pred")->pred.map([&](double v) -> double { return (v * js::deref(js::opt_ref(sc), "c")->c); })); __o134->se = js::cast<js::Array<double>>(js::deref(r, "se")->se.map([&](double v) -> double { return (v * js::deref(js::opt_ref(sc), "c")->c); })); __o134->warnings = js::array_lit<js::String>{js::spread(js::deref(fit, "warnings")->warnings), js::spread(js::deref(r, "warnings")->warnings.filter([&](js::String w) -> bool { return (w == std::string_view("NaNs produced", 13)); }))}.a; return __o134; }();  // arima.ts:1507
+  }  // arima.ts:1505
+  auto __d135 = js::deref(fit, "model")->model;  // arima.ts:1509
+  js::Array<double> phi = js::deref(__d135, "phi")->phi;
+  js::Array<double> theta = js::deref(__d135, "theta")->theta;
+  js::Array<double> delta = js::deref(__d135, "delta")->delta;
+  js::Array<double> a = js::deref(js::deref(fit, "model")->model, "a")->a.slice();  // arima.ts:1509
+  js::Array<js::Array<double>> P = js::cast<js::Array<js::Array<double>>>(js::deref(js::deref(fit, "model")->model, "P")->P.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }));  // arima.ts:1509
+  double p = js::length(phi);  // arima.ts:1510
+  double q = js::length(theta);  // arima.ts:1510
+  double r = js::Math::max(p, (q + 1.0));  // arima.ts:1510
+  double nd = js::length(delta);  // arima.ts:1510
+  double rd = (r + nd);  // arima.ts:1510
+  js::Array<double> Rv = js::array_lit<double>{1.0, js::spread(js::Array_from_length<double>((r - 1.0), [&](js::Value _u, double i) -> double { return js::nullish<double>(js::get_opt(theta, js::ii(i)), [&]() { return 0.0; }); }))}.a;  // arima.ts:1511
+  js::Array<double> Z = js::Array<double>::of_length(rd).fill(0.0);  // arima.ts:1512
+  (js::ref(Z, js::ii(0.0)) = 1.0);  // arima.ts:1512
   for (double k = 0.0; (k < nd); k++) {
-    (js::ref(Z, js::ii((r + k))) = js::get(delta, js::ii(k)));  // arima.ts:1486
-  }  // arima.ts:1486
+    (js::ref(Z, js::ii((r + k))) = js::get(delta, js::ii(k)));  // arima.ts:1512
+  }  // arima.ts:1512
   auto transition = [&](js::Array<double> x) -> js::Array<double> {
-  js::Array<double> out = js::Array<double>::of_length(rd).fill(0.0);  // arima.ts:1488
+  js::Array<double> out = js::Array<double>::of_length(rd).fill(0.0);  // arima.ts:1514
   for (double i = 0.0; (i < r); i++) {
-    (js::ref(out, js::ii(i)) = (((js::nullish<double>(js::get_opt(phi, js::ii(i)), [&]() { return 0.0; })) * js::get(x, js::ii(0.0))) + ((((i + 1.0) < r) ? js::get(x, js::ii((i + 1.0))) : 0.0))));  // arima.ts:1489
-  }  // arima.ts:1489
+    (js::ref(out, js::ii(i)) = (((js::nullish<double>(js::get_opt(phi, js::ii(i)), [&]() { return 0.0; })) * js::get(x, js::ii(0.0))) + ((((i + 1.0) < r) ? js::get(x, js::ii((i + 1.0))) : 0.0))));  // arima.ts:1515
+  }  // arima.ts:1515
   if ((nd > 0.0)) {
-    double z = 0.0;  // arima.ts:1490
+    double z = 0.0;  // arima.ts:1516
     for (double k = 0.0; (k < rd); k++) {
-      (z += (js::get(Z, js::ii(k)) * js::get(x, js::ii(k))));  // arima.ts:1490
-    }  // arima.ts:1490
-    (js::ref(out, js::ii(r)) = z);  // arima.ts:1490
+      (z += (js::get(Z, js::ii(k)) * js::get(x, js::ii(k))));  // arima.ts:1516
+    }  // arima.ts:1516
+    (js::ref(out, js::ii(r)) = z);  // arima.ts:1516
     for (double k = 1.0; (k < nd); k++) {
-      (js::ref(out, js::ii((r + k))) = js::get(x, js::ii(((r + k) - 1.0))));  // arima.ts:1490
-    }  // arima.ts:1490
-  }  // arima.ts:1490
-  return out;  // arima.ts:1491
-};  // arima.ts:1487
-  double narma = (((js::deref(fit, "arma")->arma[0] + js::deref(fit, "arma")->arma[1]) + js::deref(fit, "arma")->arma[2]) + js::deref(fit, "arma")->arma[3]);  // arima.ts:1493
-  js::Array<double> reg = js::deref(fit, "coef")->coef.slice(narma);  // arima.ts:1494
-  js::Array<js::Array<double>> newx = ::rs::internal::missing::naCells<js::Array<js::Array<double>>>(js::nullish<js::Array<js::Array<double>>>(js::deref(options, "newxreg")->newxreg, [&]() { return js::Array<js::Array<double>>{}; }));  // arima.ts:1495
+      (js::ref(out, js::ii((r + k))) = js::get(x, js::ii(((r + k) - 1.0))));  // arima.ts:1516
+    }  // arima.ts:1516
+  }  // arima.ts:1516
+  return out;  // arima.ts:1517
+};  // arima.ts:1513
+  double narma = (((js::deref(fit, "arma")->arma[0] + js::deref(fit, "arma")->arma[1]) + js::deref(fit, "arma")->arma[2]) + js::deref(fit, "arma")->arma[3]);  // arima.ts:1519
+  js::Array<double> reg = js::deref(fit, "coef")->coef.slice(narma);  // arima.ts:1520
+  js::Array<js::Array<double>> newx = ::rs::internal::missing::naCells<js::Array<js::Array<double>>>(js::nullish<js::Array<js::Array<double>>>(js::deref(options, "newxreg")->newxreg, [&]() { return js::Array<js::Array<double>>{}; }));  // arima.ts:1521
   if ((js::length(newx) != js::length(js::deref(fit, "xreg")->xreg))) {
-    throw js::RangeError(js::String("'xreg' and 'newxreg' have different numbers of columns"));  // arima.ts:1496
-  }  // arima.ts:1496
+    throw js::RangeError(js::String("'xreg' and 'newxreg' have different numbers of columns"));  // arima.ts:1522
+  }  // arima.ts:1522
   if (newx.some([&](js::Array<double> col) -> bool { return (js::length(col) < nAhead); })) {
-    throw js::RangeError(js::String("'newxreg' must have a value for each of the n.ahead horizons"));  // arima.ts:1497
-  }  // arima.ts:1497
-  double sigma2 = js::nullish<double>(js::deref(options, "sigma2")->sigma2, [&]() { return js::deref(fit, "sigma2")->sigma2; });  // arima.ts:1498
-  js::Array<double> pred = js::Array<double>{};  // arima.ts:1499
-  js::Array<double> se = js::Array<double>{};  // arima.ts:1499
+    throw js::RangeError(js::String("'newxreg' must have a value for each of the n.ahead horizons"));  // arima.ts:1523
+  }  // arima.ts:1523
+  double sigma2 = js::nullish<double>(js::deref(options, "sigma2")->sigma2, [&]() { return js::deref(fit, "sigma2")->sigma2; });  // arima.ts:1524
+  js::Array<double> pred = js::Array<double>{};  // arima.ts:1525
+  js::Array<double> se = js::Array<double>{};  // arima.ts:1525
   for (double h = 0.0; (h < nAhead); h++) {
-    (a = js::fn_of(transition, "transition")(a));  // arima.ts:1501
-    js::Array<js::Array<double>> TP = js::cast<js::Array<js::Array<double>>>(P.map([&](js::Array<double> _u, double j) -> js::Array<double> { return js::fn_of(transition, "transition")(js::cast<js::Array<double>>(P.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(j)); }))); }));  // arima.ts:1502
-    js::Array<js::Array<double>> TPT = js::Array_from_length<js::Array<double>>(rd, [&](js::Value _u, double i) -> js::Array<double> { return js::fn_of(transition, "transition")(js::cast<js::Array<double>>(TP.map([&](js::Array<double> col) -> double { return js::get(col, js::ii(i)); }))); });  // arima.ts:1503
-    (P = js::cast<js::Array<js::Array<double>>>(TPT.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v + ((((i < r) && (j < r)) ? (js::get(Rv, js::ii(i)) * js::get(Rv, js::ii(j))) : 0.0))); })); })));  // arima.ts:1504
-    double fc = 0.0;  // arima.ts:1505
+    (a = js::fn_of(transition, "transition")(a));  // arima.ts:1527
+    js::Array<js::Array<double>> TP = js::cast<js::Array<js::Array<double>>>(P.map([&](js::Array<double> _u, double j) -> js::Array<double> { return js::fn_of(transition, "transition")(js::cast<js::Array<double>>(P.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(j)); }))); }));  // arima.ts:1528
+    js::Array<js::Array<double>> TPT = js::Array_from_length<js::Array<double>>(rd, [&](js::Value _u, double i) -> js::Array<double> { return js::fn_of(transition, "transition")(js::cast<js::Array<double>>(TP.map([&](js::Array<double> col) -> double { return js::get(col, js::ii(i)); }))); });  // arima.ts:1529
+    (P = js::cast<js::Array<js::Array<double>>>(TPT.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v + ((((i < r) && (j < r)) ? (js::get(Rv, js::ii(i)) * js::get(Rv, js::ii(j))) : 0.0))); })); })));  // arima.ts:1530
+    double fc = 0.0;  // arima.ts:1531
     for (double k = 0.0; (k < rd); k++) {
-      (fc += (js::get(Z, js::ii(k)) * js::get(a, js::ii(k))));  // arima.ts:1505
-    }  // arima.ts:1505
-    double F = js::cast<double>(P.reduce([&](double s, js::Array<double> row, double i) -> double { return (s + (js::get(Z, js::ii(i)) * js::cast<double>(row.reduce([&](double s2, double v, double j) -> double { return (s2 + (v * js::get(Z, js::ii(j)))); }, 0.0)))); }, 0.0));  // arima.ts:1506
-    double m = fc;  // arima.ts:1507
-    double k = 0.0;  // arima.ts:1507
+      (fc += (js::get(Z, js::ii(k)) * js::get(a, js::ii(k))));  // arima.ts:1531
+    }  // arima.ts:1531
+    double F = js::cast<double>(P.reduce([&](double s, js::Array<double> row, double i) -> double { return (s + (js::get(Z, js::ii(i)) * js::cast<double>(row.reduce([&](double s2, double v, double j) -> double { return (s2 + (v * js::get(Z, js::ii(j)))); }, 0.0)))); }, 0.0));  // arima.ts:1532
+    double m = fc;  // arima.ts:1533
+    double k = 0.0;  // arima.ts:1533
     if (js::deref(fit, "includeMean")->includeMean) {
-      (m += js::get(reg, js::ii(k++)));  // arima.ts:1508
-    }  // arima.ts:1508
+      (m += js::get(reg, js::ii(k++)));  // arima.ts:1534
+    }  // arima.ts:1534
     for (double c = 0.0; (c < js::length(newx)); c++) {
-      (m += (js::get(reg, js::ii(k++)) * js::to_number(js::get(js::get_row(newx, js::ii(c)), js::ii(h)))));  // arima.ts:1509
-    }  // arima.ts:1509
-    pred.push(m);  // arima.ts:1510
-    se.push(js::Math::sqrt((sigma2 * F)));  // arima.ts:1510
-  }  // arima.ts:1500
-  js::Array<js::String> nanWarning = (se.some([&](double v, double i) -> bool { return (js::Number::isNaN(v) && !js::Number::isNaN(js::get(pred, js::ii(i)))); }) ? js::Array<js::String>{js::String("NaNs produced")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}));  // arima.ts:1513
-  return [&]() { auto __o132 = js::make<::rs::timeseries::arima::PredictArimaResult>(); __o132->pred = pred; __o132->se = se; __o132->warnings = js::array_lit<js::String>{js::spread(js::deref(fit, "warnings")->warnings), js::spread(nanWarning)}.a; return __o132; }();  // arima.ts:1514
+      (m += (js::get(reg, js::ii(k++)) * js::to_number(js::get(js::get_row(newx, js::ii(c)), js::ii(h)))));  // arima.ts:1535
+    }  // arima.ts:1535
+    pred.push(m);  // arima.ts:1536
+    se.push(js::Math::sqrt((sigma2 * F)));  // arima.ts:1536
+  }  // arima.ts:1526
+  js::Array<js::String> nanWarning = (se.some([&](double v, double i) -> bool { return (js::Number::isNaN(v) && !js::Number::isNaN(js::get(pred, js::ii(i)))); }) ? js::Array<js::String>{js::String("NaNs produced")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}));  // arima.ts:1539
+  return [&]() { auto __o136 = js::make<::rs::timeseries::arima::PredictArimaResult>(); __o136->pred = pred; __o136->se = se; __o136->warnings = js::array_lit<js::String>{js::spread(js::deref(fit, "warnings")->warnings), js::spread(nanWarning)}.a; return __o136; }();  // arima.ts:1540
 }
 
 }  // namespace rs::timeseries::arima

@@ -694,535 +694,716 @@ js::Obj<::rs::htest::timeROC::TimeROCConfintResult> timeROCConfint(const std::va
   return js::cast<js::Obj<::rs::htest::timeROC::TimeROCConfintResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::timeROCConfint_Anon2>>([&]() { auto __o56 = js::make<::rs::_anon::timeROCConfint_Anon2>(); __o56->times = js::deref(js::alt<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>>(fit), "times")->times; __o56->level = level; __o56->auc1 = auc1; __o56->auc2 = auc2; __o56->warnings = js::array_lit<js::String>{js::spread(js::deref(js::alt<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>>(fit), "warnings")->warnings)}.a; return __o56; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>>{js::alt<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>>(fit)}))));  // timeROC.ts:881
 }
 
-// timeROC.ts:926
+// timeROC.ts:929
 js::Obj<::rs::htest::timeROC::TimeROCComparison> comparison(const js::Obj<::rs::_anon::comparison_x>& x, const js::Obj<::rs::_anon::comparison_x>& y, bool adjusted) {
-  double T = js::length(js::deref(x, "auc")->auc);  // timeROC.ts:927
-  js::Array<js::Array<double>> d = js::cast<js::Array<js::Array<double>>>(js::deref(x, "iid")->iid.map([&](js::Array<double> col, double j) -> js::Array<double> { return js::cast<js::Array<double>>(col.map([&](double v, double i) -> double { return (v - js::get(js::get_row(js::deref(y, "iid")->iid, js::ii(j)), js::ii(i))); })); }));  // timeROC.ts:928
-  js::Array<double> se = js::cast<js::Array<double>>(d.map(std::function<double(js::Array<double>)>(::rs::htest::timeROC::sdOver)));  // timeROC.ts:929
-  js::Array<double> z = js::cast<js::Array<double>>(js::deref(x, "auc")->auc.map([&](double a, double j) -> double { return (((a - js::get(js::deref(y, "auc")->auc, js::ii(j)))) / js::get(se, js::ii(j))); }));  // timeROC.ts:930
-  js::Array<double> pValues = js::cast<js::Array<double>>(z.map([&](double v) -> double { return (2.0 * (js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(v)))))))); }));  // timeROC.ts:931
+  double T = js::length(js::deref(x, "auc")->auc);  // timeROC.ts:930
+  js::Array<js::Array<double>> d = js::cast<js::Array<js::Array<double>>>(js::deref(x, "iid")->iid.map([&](js::Array<double> col, double j) -> js::Array<double> { return js::cast<js::Array<double>>(col.map([&](double v, double i) -> double { return (v - js::get(js::get_row(js::deref(y, "iid")->iid, js::ii(j)), js::ii(i))); })); }));  // timeROC.ts:931
+  js::Array<double> se = js::cast<js::Array<double>>(d.map(std::function<double(js::Array<double>)>(::rs::htest::timeROC::sdOver)));  // timeROC.ts:932
+  js::Array<double> z = js::cast<js::Array<double>>(js::deref(x, "auc")->auc.map([&](double a, double j) -> double { return (((a - js::get(js::deref(y, "auc")->auc, js::ii(j)))) / js::get(se, js::ii(j))); }));  // timeROC.ts:933
+  js::Array<double> pValues = js::cast<js::Array<double>>(z.map([&](double v) -> double { return (2.0 * (js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(v)))))))); }));  // timeROC.ts:934
   if (!adjusted) {
-    return [&]() { auto __o57 = js::make<::rs::htest::timeROC::TimeROCComparison>(); __o57->pValues = pValues; return __o57; }();  // timeROC.ts:932
-  }  // timeROC.ts:932
-  double n = js::length(js::get(d, js::ii(0.0)));  // timeROC.ts:933
-  js::Array<double> sdv = js::cast<js::Array<double>>(se.map([&](double s) -> double { return (s * js::Math::sqrt(n)); }));  // timeROC.ts:934
-  js::Array<double> means = js::cast<js::Array<double>>(d.map([&](js::Array<double> col) -> double { return (js::cast<double>(col.reduce([&](double s, double v) -> double { return (s + v); }, 0.0)) / n); }));  // timeROC.ts:935
+    return [&]() { auto __o57 = js::make<::rs::htest::timeROC::TimeROCComparison>(); __o57->pValues = pValues; return __o57; }();  // timeROC.ts:935
+  }  // timeROC.ts:935
+  double n = js::length(js::get(d, js::ii(0.0)));  // timeROC.ts:936
+  js::Array<double> sdv = js::cast<js::Array<double>>(se.map([&](double s) -> double { return (s * js::Math::sqrt(n)); }));  // timeROC.ts:937
+  js::Array<double> means = js::cast<js::Array<double>>(d.map([&](js::Array<double> col) -> double { return (js::cast<double>(col.reduce([&](double s, double v) -> double { return (s + v); }, 0.0)) / n); }));  // timeROC.ts:938
   js::Array<js::Array<double>> cor = js::Array_from_length<js::Array<double>>(T, [&](js::Value _u, double a) -> js::Array<double> { return js::Array_from_length<double>(T, [&](js::Value _u, double b) -> double {
-  double s = 0.0;  // timeROC.ts:938
+  double s = 0.0;  // timeROC.ts:941
   for (double i = 0.0; (i < n); i++) {
-    (s += (((js::get(js::get_row(d, js::ii(a)), js::ii(i)) - js::get(means, js::ii(a)))) * ((js::get(js::get_row(d, js::ii(b)), js::ii(i)) - js::get(means, js::ii(b))))));  // timeROC.ts:939
-  }  // timeROC.ts:939
-  return ((s / ((n - 1.0))) / ((js::get(sdv, js::ii(a)) * js::get(sdv, js::ii(b)))));  // timeROC.ts:940
-}); });  // timeROC.ts:936
-  js::Array<double> known = js::cast<js::Array<double>>(z.map([&](double v, double j) -> double { return ((js::Number::isNaN(v) ? (-1.0) : j)); })).filter([&](double j) -> bool { return (j >= 0.0); });  // timeROC.ts:944
-  js::Array<js::Array<double>> sub = js::cast<js::Array<js::Array<double>>>(known.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(known.map([&](double j) -> double { return js::get(js::get_row(cor, i), j); })); }));  // timeROC.ts:945
+    (s += (((js::get(js::get_row(d, js::ii(a)), js::ii(i)) - js::get(means, js::ii(a)))) * ((js::get(js::get_row(d, js::ii(b)), js::ii(i)) - js::get(means, js::ii(b))))));  // timeROC.ts:942
+  }  // timeROC.ts:942
+  return ((s / ((n - 1.0))) / ((js::get(sdv, js::ii(a)) * js::get(sdv, js::ii(b)))));  // timeROC.ts:943
+}); });  // timeROC.ts:939
+  js::Array<double> known = js::cast<js::Array<double>>(z.map([&](double v, double j) -> double { return ((js::Number::isNaN(v) ? (-1.0) : j)); })).filter([&](double j) -> bool { return (j >= 0.0); });  // timeROC.ts:947
+  js::Array<js::Array<double>> sub = js::cast<js::Array<js::Array<double>>>(known.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(known.map([&](double j) -> double { return js::get(js::get_row(cor, i), j); })); }));  // timeROC.ts:948
   js::Array<double> adj = js::cast<js::Array<double>>(z.map([&](double v) -> double {
-  double b = js::Math::abs(v);  // timeROC.ts:947
+  double b = js::Math::abs(v);  // timeROC.ts:950
   if (js::Number::isNaN(b)) {
-    return js::NaN;  // timeROC.ts:948
-  }  // timeROC.ts:948
-  return ::rs::htest::timeROC::pmaxAbsExceed(b, sub);  // timeROC.ts:949
-}));  // timeROC.ts:946
-  return [&]() { auto __o58 = js::make<::rs::htest::timeROC::TimeROCComparison>(); __o58->pValues = pValues; __o58->adjusted = js::cast<js::Opt<js::Array<double>>>(adj); __o58->cor = js::cast<js::Opt<js::Array<js::Array<double>>>>(cor); return __o58; }();  // timeROC.ts:951
+    return js::NaN;  // timeROC.ts:951
+  }  // timeROC.ts:951
+  return ::rs::htest::timeROC::pmaxAbsExceed(b, sub);  // timeROC.ts:952
+}));  // timeROC.ts:949
+  return [&]() { auto __o58 = js::make<::rs::htest::timeROC::TimeROCComparison>(); __o58->pValues = pValues; __o58->adjusted = js::cast<js::Opt<js::Array<double>>>(adj); __o58->cor = js::cast<js::Opt<js::Array<js::Array<double>>>>(cor); return __o58; }();  // timeROC.ts:954
 }
 
-// timeROC.ts:969
+// timeROC.ts:972
 js::Obj<::rs::htest::timeROC::TimeROCCompareResult> timeROCCompare(const std::variant<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>, js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>& x, const std::variant<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>, js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>& y, const js::Opt<js::Obj<::rs::htest::timeROC::TimeROCCompareOptions>>& options__arg) {
   js::Obj<::rs::htest::timeROC::TimeROCCompareOptions> options = js::defaulted<js::Obj<::rs::htest::timeROC::TimeROCCompareOptions>>(options__arg, [&]() { return [&]() { auto __o60 = js::make<::rs::htest::timeROC::TimeROCCompareOptions>();  return __o60; }(); });
-  if (!js::options_known(options, ::rs::htest::timeROC::TIME_ROCCOMPARE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::TIME_ROCCOMPARE_KEYS), js::arg_copy(js::String("timeROCCompare"))); }  // timeROC.ts:971
-  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("adjusted")}));  // timeROC.ts:973
-  bool adjusted = js::nullish<bool>(js::deref(options, "adjusted")->adjusted, [&]() { return false; });  // timeROC.ts:974
-  js::Opt<js::Obj<::rs::_anon::TimeROCCommon_timeRocData>> dx = ::rs::htest::timeROC::fitData(x);  // timeROC.ts:975
-  js::Opt<js::Obj<::rs::_anon::TimeROCCommon_timeRocData>> dy = ::rs::htest::timeROC::fitData(y);  // timeROC.ts:976
-  ::rs::htest::timeROC::iidOf(x, 1.0);  // timeROC.ts:977
-  ::rs::htest::timeROC::iidOf(y, 1.0);  // timeROC.ts:978
+  if (!js::options_known(options, ::rs::htest::timeROC::TIME_ROCCOMPARE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::TIME_ROCCOMPARE_KEYS), js::arg_copy(js::String("timeROCCompare"))); }  // timeROC.ts:974
+  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("adjusted")}));  // timeROC.ts:976
+  bool adjusted = js::nullish<bool>(js::deref(options, "adjusted")->adjusted, [&]() { return false; });  // timeROC.ts:977
+  js::Opt<js::Obj<::rs::_anon::TimeROCCommon_timeRocData>> dx = ::rs::htest::timeROC::fitData(x);  // timeROC.ts:978
+  js::Opt<js::Obj<::rs::_anon::TimeROCCommon_timeRocData>> dy = ::rs::htest::timeROC::fitData(y);  // timeROC.ts:979
+  ::rs::htest::timeROC::iidOf(x, 1.0);  // timeROC.ts:980
+  ::rs::htest::timeROC::iidOf(y, 1.0);  // timeROC.ts:981
   if (js::truthy(js::logical_or<js::Opt<bool>>(((((js::visit_ref<double>(x, [&](const auto& __v61) -> const double& { return __v61->n; }) != js::visit_ref<double>(y, [&](const auto& __v62) -> const double& { return __v62->n; })) || (js::length(js::visit_ref<js::Array<double>>(x, [&](const auto& __v63) -> const js::Array<double>& { return __v63->times; })) != js::length(js::visit_ref<js::Array<double>>(y, [&](const auto& __v64) -> const js::Array<double>& { return __v64->times; })))) || js::visit_ref<js::Array<double>>(x, [&](const auto& __v65) -> const js::Array<double>& { return __v65->times; }).some([&](double t, double j) -> bool { return !js::seq(t, js::get_opt(js::visit_ref<js::Array<double>>(y, [&](const auto& __v66) -> const js::Array<double>& { return __v66->times; }), js::ii(j))); })) || (js::visit_ref<bool>(x, [&](const auto& __v67) -> const bool& { return __v67->competingRisks; }) != js::visit_ref<bool>(y, [&](const auto& __v68) -> const bool& { return __v68->competingRisks; }))), [&]() { return (js::logical_and<js::Opt<bool>>(js::logical_and<js::Opt<js::Obj<::rs::_anon::TimeROCCommon_timeRocData>>>(dx, [&]() { return dy; }), [&]() { return js::cast<js::Opt<bool>>(((js::deref(js::opt_ref(dx), "time")->time.some([&](double t, double i) -> bool { return !js::seq(t, js::get_opt(js::deref(js::opt_ref(dy), "time")->time, js::ii(i))); }) || js::deref(js::opt_ref(dx), "delta")->delta.some([&](double t, double i) -> bool { return !js::seq(t, js::get_opt(js::deref(js::opt_ref(dy), "delta")->delta, js::ii(i))); })))); })); }))) {
-    throw js::RangeError(js::String("the two fits must come from the same subjects and times"));  // timeROC.ts:981
-  }  // timeROC.ts:979
+    throw js::RangeError(js::String("the two fits must come from the same subjects and times"));  // timeROC.ts:984
+  }  // timeROC.ts:982
   if (js::truthy(js::logical_and<js::Opt<bool>>(js::logical_and<js::Opt<js::Array<double>>>([&]() -> js::Opt<js::Array<double>> { auto __o69 = dx; if (js::is_nullish(__o69)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::TimeROCCommon_timeRocData>>(__o69), "kept")->kept; }(), [&]() { return [&]() -> js::Opt<js::Array<double>> { auto __o70 = dy; if (js::is_nullish(__o70)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::TimeROCCommon_timeRocData>>(__o70), "kept")->kept; }(); }), [&]() { return js::cast<js::Opt<bool>>((((js::length(js::cast<js::Array<double>>(js::deref(js::opt_ref(dx), "kept")->kept)) != js::length(js::cast<js::Array<double>>(js::deref(js::opt_ref(dy), "kept")->kept))) || js::cast<js::Array<double>>(js::deref(js::opt_ref(dx), "kept")->kept).some([&](double k, double i) -> bool { return !js::seq(k, js::get_opt(js::cast<js::Array<double>>(js::deref(js::opt_ref(dy), "kept")->kept), js::ii(i))); })))); }))) {
-    throw js::RangeError(js::String("the two fits dropped different subjects with missing values: fit both on the subjects with both markers"));  // timeROC.ts:985
-  }  // timeROC.ts:984
+    throw js::RangeError(js::String("the two fits dropped different subjects with missing values: fit both on the subjects with both markers"));  // timeROC.ts:988
+  }  // timeROC.ts:987
   if (!js::visit_ref<bool>(x, [&](const auto& __v71) -> const bool& { return __v71->competingRisks; })) {
-    return js::cast<js::Obj<::rs::htest::timeROC::TimeROCCompareResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::timeROCCompare_Anon>>([&]() { auto __o72 = js::make<::rs::_anon::timeROCCompare_Anon>(); __o72->times = js::deref(js::alt<js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>(x), "times")->times; __o72->auc = ::rs::htest::timeROC::comparison(js::arg_copy(js::cast<js::Obj<::rs::_anon::comparison_x>>(::rs::htest::timeROC::iidOf(x, 1.0))), js::arg_copy(js::cast<js::Obj<::rs::_anon::comparison_x>>(::rs::htest::timeROC::iidOf(y, 1.0))), adjusted); __o72->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(js::array_lit<js::String>{js::spread(js::deref(js::alt<js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>(x), "warnings")->warnings), js::spread(js::visit_ref<js::Array<js::String>>(y, [&](const auto& __v73) -> const js::Array<js::String>& { return __v73->warnings; }))}.a))}.a; return __o72; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<std::variant<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>, js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>>{x, y}))));  // timeROC.ts:986
-  }  // timeROC.ts:986
-  return js::cast<js::Obj<::rs::htest::timeROC::TimeROCCompareResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::timeROCCompare_Anon2>>([&]() { auto __o74 = js::make<::rs::_anon::timeROCCompare_Anon2>(); __o74->times = js::deref(js::alt<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>>(x), "times")->times; __o74->auc1 = ::rs::htest::timeROC::comparison(js::arg_copy(js::cast<js::Obj<::rs::_anon::comparison_x>>(::rs::htest::timeROC::iidOf(x, 1.0))), js::arg_copy(js::cast<js::Obj<::rs::_anon::comparison_x>>(::rs::htest::timeROC::iidOf(y, 1.0))), adjusted); __o74->auc2 = ::rs::htest::timeROC::comparison(js::arg_copy(js::cast<js::Obj<::rs::_anon::comparison_x>>(::rs::htest::timeROC::iidOf(x, 2.0))), js::arg_copy(js::cast<js::Obj<::rs::_anon::comparison_x>>(::rs::htest::timeROC::iidOf(y, 2.0))), adjusted); __o74->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(js::array_lit<js::String>{js::spread(js::deref(js::alt<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>>(x), "warnings")->warnings), js::spread(js::visit_ref<js::Array<js::String>>(y, [&](const auto& __v75) -> const js::Array<js::String>& { return __v75->warnings; }))}.a))}.a; return __o74; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<std::variant<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>, js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>>{x, y}))));  // timeROC.ts:987
+    return js::cast<js::Obj<::rs::htest::timeROC::TimeROCCompareResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::timeROCCompare_Anon>>([&]() { auto __o72 = js::make<::rs::_anon::timeROCCompare_Anon>(); __o72->times = js::deref(js::alt<js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>(x), "times")->times; __o72->auc = ::rs::htest::timeROC::comparison(js::arg_copy(js::cast<js::Obj<::rs::_anon::comparison_x>>(::rs::htest::timeROC::iidOf(x, 1.0))), js::arg_copy(js::cast<js::Obj<::rs::_anon::comparison_x>>(::rs::htest::timeROC::iidOf(y, 1.0))), adjusted); __o72->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(js::array_lit<js::String>{js::spread(js::deref(js::alt<js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>(x), "warnings")->warnings), js::spread(js::visit_ref<js::Array<js::String>>(y, [&](const auto& __v73) -> const js::Array<js::String>& { return __v73->warnings; }))}.a))}.a; return __o72; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<std::variant<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>, js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>>{x, y}))));  // timeROC.ts:989
+  }  // timeROC.ts:989
+  return js::cast<js::Obj<::rs::htest::timeROC::TimeROCCompareResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::timeROCCompare_Anon2>>([&]() { auto __o74 = js::make<::rs::_anon::timeROCCompare_Anon2>(); __o74->times = js::deref(js::alt<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>>(x), "times")->times; __o74->auc1 = ::rs::htest::timeROC::comparison(js::arg_copy(js::cast<js::Obj<::rs::_anon::comparison_x>>(::rs::htest::timeROC::iidOf(x, 1.0))), js::arg_copy(js::cast<js::Obj<::rs::_anon::comparison_x>>(::rs::htest::timeROC::iidOf(y, 1.0))), adjusted); __o74->auc2 = ::rs::htest::timeROC::comparison(js::arg_copy(js::cast<js::Obj<::rs::_anon::comparison_x>>(::rs::htest::timeROC::iidOf(x, 2.0))), js::arg_copy(js::cast<js::Obj<::rs::_anon::comparison_x>>(::rs::htest::timeROC::iidOf(y, 2.0))), adjusted); __o74->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(js::array_lit<js::String>{js::spread(js::deref(js::alt<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>>(x), "warnings")->warnings), js::spread(js::visit_ref<js::Array<js::String>>(y, [&](const auto& __v75) -> const js::Array<js::String>& { return __v75->warnings; }))}.a))}.a; return __o74; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<std::variant<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>, js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>>{x, y}))));  // timeROC.ts:990
 }
 
-// timeROC.ts:1006
+// timeROC.ts:1012
 double pmaxAbsExceed(double b, const js::Array<js::Array<double>>& cor) {
-  double d = js::length(cor);  // timeROC.ts:1007
+  double d = js::length(cor);  // timeROC.ts:1013
   if (js::Number::isNaN(b)) {
-    return js::NaN;  // timeROC.ts:1008
-  }  // timeROC.ts:1008
+    return js::NaN;  // timeROC.ts:1014
+  }  // timeROC.ts:1014
   if ((b == js::Infinity)) {
-    return 0.0;  // timeROC.ts:1009
-  }  // timeROC.ts:1009
+    return 0.0;  // timeROC.ts:1015
+  }  // timeROC.ts:1015
   if (!((b > 0.0))) {
-    return 1.0;  // timeROC.ts:1010
-  }  // timeROC.ts:1010
-  double q = 0.0;  // timeROC.ts:1011
-  for (double i = 1.0; (i <= d); i++) {
-    (q += ::rs::htest::timeROC::firstExceedance(b, cor, i));  // timeROC.ts:1012
-  }  // timeROC.ts:1012
-  return js::Math::min(1.0, (2.0 * q));  // timeROC.ts:1013
+    return 1.0;  // timeROC.ts:1016
+  }  // timeROC.ts:1016
+  js::Array<double> keep = js::Array<double>{};  // timeROC.ts:1018
+  for (double i = 0.0; (i < d); i++) {
+    if (!keep.some([&](double j) -> bool { return (js::Math::abs(js::get(js::get_row(cor, js::ii(i)), j)) >= (1.0 - 1e-12)); })) {
+      keep.push(i);  // timeROC.ts:1019
+    }  // timeROC.ts:1019
+  }  // timeROC.ts:1019
+  js::Array<js::Array<double>> C = ((js::length(keep) == d) ? cor : js::cast<js::Array<js::Array<double>>>(keep.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(keep.map([&](double j) -> double { return js::get(js::get_row(cor, i), j); })); })));  // timeROC.ts:1020
+  double q = 0.0;  // timeROC.ts:1021
+  for (double i = 1.0; (i <= js::length(keep)); i++) {
+    (q += ((i <= 3.0) ? ::rs::htest::timeROC::firstExceedance(b, C, i) : ::rs::htest::timeROC::exceedanceTerm(b, C, i, q)));  // timeROC.ts:1022
+  }  // timeROC.ts:1022
+  return js::Math::min(1.0, (2.0 * q));  // timeROC.ts:1023
 }
 
-// timeROC.ts:1017
+// timeROC.ts:1027
 double pmvnormSymmetric(double b, const js::Array<js::Array<double>>& cor) {
-  return (1.0 - ::rs::htest::timeROC::pmaxAbsExceed(b, cor));  // timeROC.ts:1018
+  return (1.0 - ::rs::htest::timeROC::pmaxAbsExceed(b, cor));  // timeROC.ts:1028
 }
 
-// timeROC.ts:1022
+// timeROC.ts:1032
 double firstExceedance(double b, const js::Array<js::Array<double>>& cor, double i) {
   if ((i == 1.0)) {
-    return ::rs::distributions::normal::pnorm1((-b), 0.0, 1.0, true, false);  // timeROC.ts:1023
-  }  // timeROC.ts:1023
-  auto r = [&](double a, double c) -> double { return js::Math::max((-1.0), js::Math::min(1.0, js::get(js::get_row(cor, a), c))); };  // timeROC.ts:1024
+    return ::rs::distributions::normal::pnorm1((-b), 0.0, 1.0, true, false);  // timeROC.ts:1033
+  }  // timeROC.ts:1033
+  auto r = [&](double a, double c) -> double { return js::Math::max((-1.0), js::Math::min(1.0, js::get(js::get_row(cor, a), c))); };  // timeROC.ts:1034
   if ((i == 2.0)) {
-    return ::rs::distributions::bvnorm::pbvnorm(js::Array<double>{(-b), b}, js::Array<double>{b, js::Infinity}, js::fn_of(r, "r")(0.0, 1.0));  // timeROC.ts:1025
-  }  // timeROC.ts:1025
+    return ::rs::distributions::bvnorm::pbvnorm(js::Array<double>{(-b), b}, js::Array<double>{b, js::Infinity}, js::fn_of(r, "r")(0.0, 1.0));  // timeROC.ts:1035
+  }  // timeROC.ts:1035
   if ((i == 3.0)) {
-    double r13 = js::fn_of(r, "r")(0.0, 2.0);  // timeROC.ts:1027
-    double r23 = js::fn_of(r, "r")(1.0, 2.0);  // timeROC.ts:1028
+    double r13 = js::fn_of(r, "r")(0.0, 2.0);  // timeROC.ts:1037
+    double r23 = js::fn_of(r, "r")(1.0, 2.0);  // timeROC.ts:1038
     if (((js::Math::abs(r13) < (1.0 - 1e-9)) && (js::Math::abs(r23) < (1.0 - 1e-9)))) {
-      double s1 = js::Math::sqrt((1.0 - (r13 * r13)));  // timeROC.ts:1030
-      double s2 = js::Math::sqrt((1.0 - (r23 * r23)));  // timeROC.ts:1031
-      double rho = js::Math::max((-1.0), js::Math::min(1.0, (((js::fn_of(r, "r")(0.0, 1.0) - (r13 * r23))) / ((s1 * s2)))));  // timeROC.ts:1032
-      auto f = [&](double x) -> double { return (((js::Math::exp((((-x) * x) / 2.0)) / js::Math::sqrt((2.0 * js::Math::PI)))) * ::rs::distributions::bvnorm::pbvnorm(js::Array<double>{((((-b) - (r13 * x))) / s1), ((((-b) - (r23 * x))) / s2)}, js::Array<double>{(((b - (r13 * x))) / s1), (((b - (r23 * x))) / s2)}, rho)); };  // timeROC.ts:1033
-      return ::rs::htest::timeROC::adaptiveGL(f, b, (b + 40.0));  // timeROC.ts:1035
-    }  // timeROC.ts:1029
-  }  // timeROC.ts:1026
-  js::Array<double> order = js::array_lit<double>{(i - 1.0), js::spread(js::Array_from_length<double>((i - 1.0), [&](js::Value _u, double j) -> double { return j; }))}.a;  // timeROC.ts:1040
-  js::Array<double> lower = js::cast<js::Array<double>>(order.map([&](double j) -> double { return (((j == (i - 1.0)) ? b : (-b))); }));  // timeROC.ts:1041
-  js::Array<double> upper = js::cast<js::Array<double>>(order.map([&](double j) -> double { return (((j == (i - 1.0)) ? js::Infinity : b)); }));  // timeROC.ts:1042
-  return ::rs::htest::timeROC::genzLattice(lower, upper, js::arg_copy(js::cast<js::Array<js::Array<double>>>(order.map([&](double a) -> js::Array<double> { return js::cast<js::Array<double>>(order.map([&](double c) -> double { return js::get(js::get_row(cor, a), c); })); }))));  // timeROC.ts:1043
+      double s1 = js::Math::sqrt((1.0 - (r13 * r13)));  // timeROC.ts:1040
+      double s2 = js::Math::sqrt((1.0 - (r23 * r23)));  // timeROC.ts:1041
+      double rho = js::Math::max((-1.0), js::Math::min(1.0, (((js::fn_of(r, "r")(0.0, 1.0) - (r13 * r23))) / ((s1 * s2)))));  // timeROC.ts:1042
+      auto f = [&](double x) -> double { return (((js::Math::exp((((-x) * x) / 2.0)) / js::Math::sqrt((2.0 * js::Math::PI)))) * ::rs::distributions::bvnorm::pbvnorm(js::Array<double>{((((-b) - (r13 * x))) / s1), ((((-b) - (r23 * x))) / s2)}, js::Array<double>{(((b - (r13 * x))) / s1), (((b - (r23 * x))) / s2)}, rho)); };  // timeROC.ts:1043
+      return ::rs::htest::timeROC::adaptiveGL(f, b, (b + 40.0));  // timeROC.ts:1045
+    }  // timeROC.ts:1039
+  }  // timeROC.ts:1036
+  js::Array<double> order = js::array_lit<double>{(i - 1.0), js::spread(js::Array_from_length<double>((i - 1.0), [&](js::Value _u, double j) -> double { return j; }))}.a;  // timeROC.ts:1050
+  js::Array<double> lower = js::cast<js::Array<double>>(order.map([&](double j) -> double { return (((j == (i - 1.0)) ? b : (-b))); }));  // timeROC.ts:1051
+  js::Array<double> upper = js::cast<js::Array<double>>(order.map([&](double j) -> double { return (((j == (i - 1.0)) ? js::Infinity : b)); }));  // timeROC.ts:1052
+  return ::rs::htest::timeROC::genzLattice(lower, upper, js::arg_copy(js::cast<js::Array<js::Array<double>>>(order.map([&](double a) -> js::Array<double> { return js::cast<js::Array<double>>(order.map([&](double c) -> double { return js::get(js::get_row(cor, a), c); })); }))));  // timeROC.ts:1053
 }
 
-js::Array<double> GL_X = js::module_init<js::Array<double>>([]() -> js::Array<double> { return js::Array<double>{(-0.9739065285171717), (-0.8650633666889845), (-0.6794095682990244), (-0.4333953941292472), (-0.1488743389816312), 0.1488743389816312, 0.4333953941292472, 0.6794095682990244, 0.8650633666889845, 0.9739065285171717}; }, "timeROC.ts:1047");  // timeROC.ts:1047
-js::Array<double> GL_W = js::module_init<js::Array<double>>([]() -> js::Array<double> { return js::Array<double>{0.0666713443086881, 0.1494513491505806, 0.219086362515982, 0.2692667193099963, 0.2955242247147529, 0.2955242247147529, 0.2692667193099963, 0.219086362515982, 0.1494513491505806, 0.0666713443086881}; }, "timeROC.ts:1049");  // timeROC.ts:1049
-// timeROC.ts:1053
+js::Array<double> GL_ORDERS = js::module_init<js::Array<double>>([]() -> js::Array<double> { return js::Array<double>{6.0, 8.0, 11.0, 15.0, 20.0, 28.0, 40.0, 56.0, 80.0, 112.0, 160.0, 224.0, 320.0, 448.0, 640.0, 900.0}; }, "timeROC.ts:1057");  // timeROC.ts:1057
+double GL_MAX_POINTS = js::module_init<double>([]() -> double { return 2000000.0; }, "timeROC.ts:1059");  // timeROC.ts:1059
+double LATTICE_ROUNDS = js::module_init<double>([]() -> double { return 7.0; }, "timeROC.ts:1061");  // timeROC.ts:1061
+// timeROC.ts:1067
+double exceedanceTerm(double b, const js::Array<js::Array<double>>& cor, double i, double before) {
+  js::Array<double> order = js::array_lit<double>{(i - 1.0), js::spread(js::Array_from_length<double>((i - 1.0), [&](js::Value _u, double j) -> double { return j; }))}.a;  // timeROC.ts:1069
+  js::Array<js::Array<double>> C = js::cast<js::Array<js::Array<double>>>(order.map([&](double a) -> js::Array<double> { return js::cast<js::Array<double>>(order.map([&](double c) -> double { return js::get(js::get_row(cor, a), c); })); }));  // timeROC.ts:1070
+  js::Array<js::Array<double>> L = ::rs::htest::timeROC::choleskySemi(C);  // timeROC.ts:1071
+  double m = (i - 2.0);  // timeROC.ts:1072
+  js::Array<double> lp = js::get(L, m);  // timeROC.ts:1073
+  js::Array<double> lq = js::get(L, (m + 1.0));  // timeROC.ts:1074
+  double sp = js::get(lp, m);  // timeROC.ts:1075
+  double sq = js::Math::hypot(js::get(lq, m), js::get(lq, (m + 1.0)));  // timeROC.ts:1076
+  if ((!((sq > 0.000001)) || L.some([&](js::Array<double> row, double k) -> bool { return ((k <= m) && !((js::get(row, js::ii(k)) > 0.000001))); }))) {
+    return [&]() -> double { auto __arg76 = js::arg_copy(js::cast<js::Array<double>>(order.map([&](double j) -> double { return (((j == (i - 1.0)) ? b : (-b))); }))); auto __arg77 = js::arg_copy(js::cast<js::Array<double>>(order.map([&](double j) -> double { return (((j == (i - 1.0)) ? js::Infinity : b)); }))); auto __arg78 = C; auto __arg79 = js::cast<js::Opt<double>>(::rs::htest::timeROC::LATTICE_ROUNDS); return ::rs::htest::timeROC::genzLattice(__arg76, __arg77, __arg78, __arg79); }();  // timeROC.ts:1079
+  }  // timeROC.ts:1078
+  std::function<double(double, double, double, double)> box = ::rs::htest::timeROC::bivariateBox(js::Math::max((-1.0), js::Math::min(1.0, (js::get(lq, m) / sq))));  // timeROC.ts:1081
+  js::Array<double> y = js::Array<double>::of_length(m).fill(0.0);  // timeROC.ts:1082
+  auto last = [&]() -> double {
+  double mp = 0.0;  // timeROC.ts:1085
+  double mq = 0.0;  // timeROC.ts:1086
+  for (double k = 0.0; (k < m); k++) {
+    (mp += (js::get(lp, js::ii(k)) * js::get(y, js::ii(k))));  // timeROC.ts:1088
+    (mq += (js::get(lq, js::ii(k)) * js::get(y, js::ii(k))));  // timeROC.ts:1089
+  }  // timeROC.ts:1087
+  return js::fn_of(box, "box")(((((-b) - mp)) / sp), (((b - mp)) / sp), ((((-b) - mq)) / sq), (((b - mq)) / sq));  // timeROC.ts:1091
+};  // timeROC.ts:1084
+  double far_ = 6.0;  // timeROC.ts:1094
+  double top = js::Math::sqrt(((b * b) + (far_ * far_)));  // timeROC.ts:1095
+  std::function<double(double, js::Array<double>, js::Array<double>)> integrate = [&](double j, js::Array<double> x, js::Array<double> w) -> double {
+  if ((j == m)) {
+    return js::fn_of(last, "last")();  // timeROC.ts:1097
+  }  // timeROC.ts:1097
+  js::Array<double> row = js::get(L, j);  // timeROC.ts:1098
+  double mean = 0.0;  // timeROC.ts:1099
+  for (double k = 0.0; (k < j); k++) {
+    (mean += (js::get(row, js::ii(k)) * js::get(y, js::ii(k))));  // timeROC.ts:1100
+  }  // timeROC.ts:1100
+  double lo = ((j == 0.0) ? b : js::Math::max((-far_), ((((-b) - mean)) / js::get(row, j))));  // timeROC.ts:1101
+  double hi = ((j == 0.0) ? top : js::Math::min(far_, (((b - mean)) / js::get(row, j))));  // timeROC.ts:1102
+  if (!((lo < hi))) {
+    return 0.0;  // timeROC.ts:1103
+  }  // timeROC.ts:1103
+  double h = (((hi - lo)) / 2.0);  // timeROC.ts:1104
+  double c = (((hi + lo)) / 2.0);  // timeROC.ts:1105
+  double s = 0.0;  // timeROC.ts:1106
+  for (double k = 0.0; (k < js::length(x)); k++) {
+    double z = (c + (h * js::get(x, js::ii(k))));  // timeROC.ts:1108
+    (js::ref(y, j) = z);  // timeROC.ts:1109
+    (s += ((js::get(w, js::ii(k)) * js::Math::exp((((-z) * z) / 2.0))) * js::fn_of(integrate, "integrate")((j + 1.0), x, w)));  // timeROC.ts:1110
+  }  // timeROC.ts:1107
+  return ((s * h) / js::Math::sqrt((2.0 * js::Math::PI)));  // timeROC.ts:1112
+};  // timeROC.ts:1096
+  double tol = ((m >= 6.0) ? 0.00001 : 0.000001);  // timeROC.ts:1114
+  if ((js::pow(js::get(::rs::htest::timeROC::GL_ORDERS, js::ii(1.0)), m) <= ::rs::htest::timeROC::GL_MAX_POINTS)) {
+    double narrowest = js::Math_min_of(js::array_lit<double>{sq, js::spread(js::cast<js::Array<double>>(L.slice(0.0, js::cast<js::Opt<double>>((m + 1.0))).map([&](js::Array<double> row, double k) -> double { return js::get(row, js::ii(k)); })))}.a);  // timeROC.ts:1117
+    double prev = js::NaN;  // timeROC.ts:1118
+    for (double n : js::arg_copy(::rs::htest::timeROC::GL_ORDERS)) {
+      if ((js::pow(n, m) > ::rs::htest::timeROC::GL_MAX_POINTS)) {
+        break;
+      }  // timeROC.ts:1120
+      auto __d80 = ::rs::htest::timeROC::legendreRule(n);  // timeROC.ts:1121
+      js::Array<double> x = js::deref(__d80, "x")->x;
+      js::Array<double> w = js::deref(__d80, "w")->w;
+      double v = js::fn_of(integrate, "integrate")(0.0, x, w);  // timeROC.ts:1122
+      if ((((n * narrowest) >= 2.5) && (js::Math::abs((v - prev)) <= ((10.0 * tol) * ((before + v)))))) {
+        return v;  // timeROC.ts:1124
+      }  // timeROC.ts:1124
+      (prev = v);  // timeROC.ts:1125
+    }  // timeROC.ts:1119
+  }  // timeROC.ts:1115
+  return ::rs::htest::timeROC::richtmyer(m, [&](js::Array<double> u) -> double {
+  double f = 1.0;  // timeROC.ts:1129
+  for (double j = 0.0; (j < m); j++) {
+    js::Array<double> row = js::get(L, js::ii(j));  // timeROC.ts:1131
+    double mean = 0.0;  // timeROC.ts:1132
+    for (double k = 0.0; (k < j); k++) {
+      (mean += (js::get(row, js::ii(k)) * js::get(y, js::ii(k))));  // timeROC.ts:1133
+    }  // timeROC.ts:1133
+    js::Obj<::rs::_anon::exceedanceTerm_draw> draw = ::rs::htest::timeROC::truncatedDraw(((((((j == 0.0) ? b : (-b))) - mean)) / js::get(row, js::ii(j))), ((j == 0.0) ? js::Infinity : (((b - mean)) / js::get(row, js::ii(j)))), js::get(u, js::ii(j)));  // timeROC.ts:1134
+    (f *= js::deref(draw, "width")->width);  // timeROC.ts:1135
+    if (!((f > 0.0))) {
+      return 0.0;  // timeROC.ts:1136
+    }  // timeROC.ts:1136
+    (js::ref(y, js::ii(j)) = js::deref(draw, "value")->value);  // timeROC.ts:1137
+  }  // timeROC.ts:1130
+  return (f * js::fn_of(last, "last")());  // timeROC.ts:1139
+}, ::rs::htest::timeROC::LATTICE_ROUNDS, js::cast<js::Opt<double>>(tol), js::cast<js::Opt<double>>(before));  // timeROC.ts:1128
+}
+
+// timeROC.ts:1147
+std::function<double(double, double, double, double)> bivariateBox(double rho) {
+  if ((js::Math::abs(rho) >= 0.925)) {
+    return [=](double a1, double b1, double a2, double b2) mutable -> double { return ::rs::distributions::bvnorm::pbvnorm(js::Array<double>{a1, a2}, js::Array<double>{b1, b2}, rho); };  // timeROC.ts:1148
+  }  // timeROC.ts:1148
+  auto __d81 = ::rs::htest::timeROC::legendreRule(((js::Math::abs(rho) < 0.3) ? 6.0 : ((js::Math::abs(rho) < 0.75) ? 12.0 : 20.0)));  // timeROC.ts:1150
+  js::Array<double> x = js::deref(__d81, "x")->x;
+  js::Array<double> w = js::deref(__d81, "w")->w;
+  double asr = js::Math::asin(rho);  // timeROC.ts:1151
+  js::Array<double> sn = js::cast<js::Array<double>>(x.map([&](double v) -> double { return js::Math::sin((((asr * ((1.0 + v)))) / 2.0)); }));  // timeROC.ts:1152
+  js::Array<double> inv = js::cast<js::Array<double>>(sn.map([&](double v) -> double { return (1.0 / ((1.0 - (v * v)))); }));  // timeROC.ts:1153
+  js::Array<double> wt = js::cast<js::Array<double>>(w.map([&](double v) -> double { return (((v * asr)) / ((4.0 * js::Math::PI))); }));  // timeROC.ts:1154
+  return [=](double a1, double b1, double a2, double b2) mutable -> double {
+  double pp = ((((a1 * a1) + (a2 * a2))) / 2.0);  // timeROC.ts:1156
+  double pq = ((((a1 * a1) + (b2 * b2))) / 2.0);  // timeROC.ts:1157
+  double qp = ((((b1 * b1) + (a2 * a2))) / 2.0);  // timeROC.ts:1158
+  double qq = ((((b1 * b1) + (b2 * b2))) / 2.0);  // timeROC.ts:1159
+  double s = 0.0;  // timeROC.ts:1160
+  for (double k = 0.0; (k < js::length(sn)); k++) {
+    double t = js::get(sn, js::ii(k));  // timeROC.ts:1162
+    double c = js::get(inv, js::ii(k));  // timeROC.ts:1163
+    (s += (js::get(wt, js::ii(k)) * ((((js::Math::exp((((((t * a1) * a2) - pp)) * c)) - js::Math::exp((((((t * a1) * b2) - pq)) * c))) - js::Math::exp((((((t * b1) * a2) - qp)) * c))) + js::Math::exp((((((t * b1) * b2) - qq)) * c))))));  // timeROC.ts:1164
+  }  // timeROC.ts:1161
+  return js::Math::max(0.0, (s + (::rs::htest::timeROC::intervalProb(a1, b1) * ::rs::htest::timeROC::intervalProb(a2, b2))));  // timeROC.ts:1167
+};  // timeROC.ts:1155
+}
+
+// timeROC.ts:1172
+double intervalProb(double a, double c) {
+  return ((a > 0.0) ? (::rs::distributions::normal::pnorm1(a, 0.0, 1.0, false, false) - ::rs::distributions::normal::pnorm1(c, 0.0, 1.0, false, false)) : (::rs::distributions::normal::pnorm1(c, 0.0, 1.0, true, false) - ::rs::distributions::normal::pnorm1(a, 0.0, 1.0, true, false)));  // timeROC.ts:1173
+}
+
+js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>> legendreRules = js::module_init<js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>>>([]() -> js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>> { return js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>>(); }, "timeROC.ts:1176");  // timeROC.ts:1176
+// timeROC.ts:1178
+js::Obj<::rs::_anon::gaussLegendre_Result> legendreRule(double n) {
+  js::Opt<js::Obj<::rs::_anon::gaussLegendre_Result>> known = js::cast<js::Opt<js::Obj<::rs::_anon::gaussLegendre_Result>>>(::rs::htest::timeROC::legendreRules.get(n));  // timeROC.ts:1179
+  if (js::truthy(known)) {
+    return js::cast<js::Obj<::rs::_anon::gaussLegendre_Result>>(known);  // timeROC.ts:1180
+  }  // timeROC.ts:1180
+  js::Array<double> x = js::Array<double>{};  // timeROC.ts:1181
+  js::Array<double> w = js::Array<double>{};  // timeROC.ts:1182
+  for (double i = 0.0; (i < n); i++) {
+    double z = js::Math::cos((((js::Math::PI * ((i + 0.75)))) / ((n + 0.5))));  // timeROC.ts:1184
+    double dp = 0.0;  // timeROC.ts:1185
+    for (double it = 0.0; (it < 100.0); it++) {
+      double p0 = 1.0;  // timeROC.ts:1187
+      double p1 = z;  // timeROC.ts:1188
+      for (double k = 2.0; (k <= n); k++) {
+        [&]() { auto __d82 = std::make_tuple(p1, ((((((((2.0 * k) - 1.0)) * z) * p1) - (((k - 1.0)) * p0))) / k)); p0 = js::cast<double>(std::get<0>(__d82)); p1 = js::cast<double>(std::get<1>(__d82)); }();  // timeROC.ts:1189
+      }  // timeROC.ts:1189
+      (dp = (((n * (((z * p1) - p0)))) / (((z * z) - 1.0))));  // timeROC.ts:1190
+      double dz = (p1 / dp);  // timeROC.ts:1191
+      (z -= dz);  // timeROC.ts:1192
+      if ((js::Math::abs(dz) <= 1e-15)) {
+        break;
+      }  // timeROC.ts:1193
+    }  // timeROC.ts:1186
+    x.push(z);  // timeROC.ts:1195
+    w.push((2.0 / (((((1.0 - (z * z))) * dp) * dp))));  // timeROC.ts:1196
+  }  // timeROC.ts:1183
+  js::Obj<::rs::_anon::gaussLegendre_Result> rule = [&]() { auto __o83 = js::make<::rs::_anon::gaussLegendre_Result>(); __o83->x = x; __o83->w = w; return __o83; }();  // timeROC.ts:1198
+  js::cast<js::Map<double, js::Obj<::rs::_anon::gaussLegendre_Result>>>(::rs::htest::timeROC::legendreRules.set(n, rule));  // timeROC.ts:1199
+  return rule;  // timeROC.ts:1200
+}
+
+js::Array<double> GL_X = js::module_init<js::Array<double>>([]() -> js::Array<double> { return js::Array<double>{(-0.9739065285171717), (-0.8650633666889845), (-0.6794095682990244), (-0.4333953941292472), (-0.1488743389816312), 0.1488743389816312, 0.4333953941292472, 0.6794095682990244, 0.8650633666889845, 0.9739065285171717}; }, "timeROC.ts:1204");  // timeROC.ts:1204
+js::Array<double> GL_W = js::module_init<js::Array<double>>([]() -> js::Array<double> { return js::Array<double>{0.0666713443086881, 0.1494513491505806, 0.219086362515982, 0.2692667193099963, 0.2955242247147529, 0.2955242247147529, 0.2692667193099963, 0.219086362515982, 0.1494513491505806, 0.0666713443086881}; }, "timeROC.ts:1206");  // timeROC.ts:1206
+// timeROC.ts:1210
 double adaptiveGL(std::function<double(double)> f, double a, double c) {
   auto gl = [&](double lo, double hi) -> double {
-  double m = (((lo + hi)) / 2.0);  // timeROC.ts:1055
-  double h = (((hi - lo)) / 2.0);  // timeROC.ts:1056
-  double s = 0.0;  // timeROC.ts:1057
+  double m = (((lo + hi)) / 2.0);  // timeROC.ts:1212
+  double h = (((hi - lo)) / 2.0);  // timeROC.ts:1213
+  double s = 0.0;  // timeROC.ts:1214
   for (double k = 0.0; (k < 10.0); k++) {
-    (s += (js::get(::rs::htest::timeROC::GL_W, js::ii(k)) * js::fn_of(f, "f")((m + (h * js::get(::rs::htest::timeROC::GL_X, js::ii(k)))))));  // timeROC.ts:1058
-  }  // timeROC.ts:1058
-  return (s * h);  // timeROC.ts:1059
-};  // timeROC.ts:1054
-  js::Array<double> edges = js::Array<double>{a};  // timeROC.ts:1062
+    (s += (js::get(::rs::htest::timeROC::GL_W, js::ii(k)) * js::fn_of(f, "f")((m + (h * js::get(::rs::htest::timeROC::GL_X, js::ii(k)))))));  // timeROC.ts:1215
+  }  // timeROC.ts:1215
+  return (s * h);  // timeROC.ts:1216
+};  // timeROC.ts:1211
+  js::Array<double> edges = js::Array<double>{a};  // timeROC.ts:1219
   for (double w = (1.0 / 64.0); (js::get(edges, js::ii((js::length(edges) - 1.0))) < c); (w *= 2.0)) {
-    edges.push(js::Math::min(c, (js::get(edges, js::ii((js::length(edges) - 1.0))) + w)));  // timeROC.ts:1063
-  }  // timeROC.ts:1063
-  js::Array<js::Obj<::rs::_anon::adaptiveGL_panelsItem>> panels = js::cast<js::Array<js::Obj<::rs::_anon::adaptiveGL_panelsItem>>>(edges.slice(1.0).map([&](double hi, double k) -> js::Obj<::rs::_anon::adaptiveGL_panelsItem> { return ([&]() { auto __o76 = js::make<::rs::_anon::adaptiveGL_panelsItem>(); __o76->lo = js::get(edges, js::ii(k)); __o76->hi = hi; __o76->v = js::fn_of(gl, "gl")(js::get(edges, js::ii(k)), hi); return __o76; }()); }));  // timeROC.ts:1064
-  double scale = js::Math::abs(js::cast<double>(panels.reduce([&](double s, js::Obj<::rs::_anon::adaptiveGL_panelsItem> p) -> double { return (s + js::deref(p, "v")->v); }, 0.0)));  // timeROC.ts:1065
-  double total = 0.0;  // timeROC.ts:1066
-  js::Array<js::Obj<::rs::_anon::adaptiveGL_stackItem>> stack = js::cast<js::Array<js::Obj<::rs::_anon::adaptiveGL_stackItem>>>(panels.map([&](js::Obj<::rs::_anon::adaptiveGL_panelsItem> p) -> js::Obj<::rs::_anon::adaptiveGL_stackItem> { return ([&]() { auto __o77 = js::make<::rs::_anon::adaptiveGL_stackItem>(); js::spread_fields(__o77, p); __o77->depth = 0.0; return __o77; }()); }));  // timeROC.ts:1067
+    edges.push(js::Math::min(c, (js::get(edges, js::ii((js::length(edges) - 1.0))) + w)));  // timeROC.ts:1220
+  }  // timeROC.ts:1220
+  js::Array<js::Obj<::rs::_anon::adaptiveGL_panelsItem>> panels = js::cast<js::Array<js::Obj<::rs::_anon::adaptiveGL_panelsItem>>>(edges.slice(1.0).map([&](double hi, double k) -> js::Obj<::rs::_anon::adaptiveGL_panelsItem> { return ([&]() { auto __o84 = js::make<::rs::_anon::adaptiveGL_panelsItem>(); __o84->lo = js::get(edges, js::ii(k)); __o84->hi = hi; __o84->v = js::fn_of(gl, "gl")(js::get(edges, js::ii(k)), hi); return __o84; }()); }));  // timeROC.ts:1221
+  double scale = js::Math::abs(js::cast<double>(panels.reduce([&](double s, js::Obj<::rs::_anon::adaptiveGL_panelsItem> p) -> double { return (s + js::deref(p, "v")->v); }, 0.0)));  // timeROC.ts:1222
+  double total = 0.0;  // timeROC.ts:1223
+  js::Array<js::Obj<::rs::_anon::adaptiveGL_stackItem>> stack = js::cast<js::Array<js::Obj<::rs::_anon::adaptiveGL_stackItem>>>(panels.map([&](js::Obj<::rs::_anon::adaptiveGL_panelsItem> p) -> js::Obj<::rs::_anon::adaptiveGL_stackItem> { return ([&]() { auto __o85 = js::make<::rs::_anon::adaptiveGL_stackItem>(); js::spread_fields(__o85, p); __o85->depth = 0.0; return __o85; }()); }));  // timeROC.ts:1224
   while (js::truthy(js::length(stack))) {
-    js::Obj<::rs::_anon::adaptiveGL_stackItem> p = js::cast<js::Obj<::rs::_anon::adaptiveGL_stackItem>>(stack.pop());  // timeROC.ts:1069
-    double m = (((js::deref(p, "lo")->lo + js::deref(p, "hi")->hi)) / 2.0);  // timeROC.ts:1070
-    double left = js::fn_of(gl, "gl")(js::deref(p, "lo")->lo, m);  // timeROC.ts:1071
-    double right = js::fn_of(gl, "gl")(m, js::deref(p, "hi")->hi);  // timeROC.ts:1072
+    js::Obj<::rs::_anon::adaptiveGL_stackItem> p = js::cast<js::Obj<::rs::_anon::adaptiveGL_stackItem>>(stack.pop());  // timeROC.ts:1226
+    double m = (((js::deref(p, "lo")->lo + js::deref(p, "hi")->hi)) / 2.0);  // timeROC.ts:1227
+    double left = js::fn_of(gl, "gl")(js::deref(p, "lo")->lo, m);  // timeROC.ts:1228
+    double right = js::fn_of(gl, "gl")(m, js::deref(p, "hi")->hi);  // timeROC.ts:1229
     if (((js::Math::abs(((left + right) - js::deref(p, "v")->v)) <= (1e-13 * scale)) || (js::deref(p, "depth")->depth >= 40.0))) {
-      (total += (left + right));  // timeROC.ts:1073
-    }  // timeROC.ts:1073
+      (total += (left + right));  // timeROC.ts:1230
+    }  // timeROC.ts:1230
     else {
-      stack.push([&]() { auto __o78 = js::make<::rs::_anon::adaptiveGL_stackItem>(); __o78->lo = js::deref(p, "lo")->lo; __o78->hi = m; __o78->v = left; __o78->depth = (js::deref(p, "depth")->depth + 1.0); return __o78; }(), [&]() { auto __o79 = js::make<::rs::_anon::adaptiveGL_stackItem>(); __o79->lo = m; __o79->hi = js::deref(p, "hi")->hi; __o79->v = right; __o79->depth = (js::deref(p, "depth")->depth + 1.0); return __o79; }());  // timeROC.ts:1074
+      stack.push([&]() { auto __o86 = js::make<::rs::_anon::adaptiveGL_stackItem>(); __o86->lo = js::deref(p, "lo")->lo; __o86->hi = m; __o86->v = left; __o86->depth = (js::deref(p, "depth")->depth + 1.0); return __o86; }(), [&]() { auto __o87 = js::make<::rs::_anon::adaptiveGL_stackItem>(); __o87->lo = m; __o87->hi = js::deref(p, "hi")->hi; __o87->v = right; __o87->depth = (js::deref(p, "depth")->depth + 1.0); return __o87; }());  // timeROC.ts:1231
     }
-  }  // timeROC.ts:1068
-  return total;  // timeROC.ts:1076
+  }  // timeROC.ts:1225
+  return total;  // timeROC.ts:1233
 }
 
-// timeROC.ts:1083
-double genzLattice(const js::Array<double>& lower, const js::Array<double>& upper, const js::Array<js::Array<double>>& cor) {
-  double d = js::length(cor);  // timeROC.ts:1084
-  js::Array<js::Array<double>> L = js::Array_from_length<js::Array<double>>(d, [&]() -> js::Array<double> { return js::Array<double>::of_length(d).fill(0.0); });  // timeROC.ts:1086
-  for (double i = 0.0; (i < d); i++) {
-    for (double j = 0.0; (j <= i); j++) {
-      double s = js::get(js::get_row(cor, js::ii(i)), js::ii(j));  // timeROC.ts:1089
-      for (double k = 0.0; (k < j); k++) {
-        (s -= (js::get(js::get_row(L, js::ii(i)), js::ii(k)) * js::get(js::get_row(L, js::ii(j)), js::ii(k))));  // timeROC.ts:1090
-      }  // timeROC.ts:1090
-      if ((i == j)) {
-        (js::ref(js::ref_row(L, js::ii(i)), js::ii(i)) = ((s > 1e-12) ? js::Math::sqrt(s) : 0.0));  // timeROC.ts:1091
-      }  // timeROC.ts:1091
-      else {
-        (js::ref(js::ref_row(L, js::ii(i)), js::ii(j)) = ((js::get(js::get_row(L, js::ii(j)), js::ii(j)) > 0.0) ? (s / js::get(js::get_row(L, js::ii(j)), js::ii(j))) : 0.0));  // timeROC.ts:1092
-      }
-    }  // timeROC.ts:1088
-  }  // timeROC.ts:1087
-  js::Array<double> primes = js::Array<double>{2.0, 3.0, 5.0, 7.0, 11.0, 13.0, 17.0, 19.0, 23.0, 29.0, 31.0, 37.0, 41.0, 43.0, 47.0, 53.0, 59.0, 61.0, 67.0, 71.0, 73.0, 79.0, 83.0, 89.0, 97.0};  // timeROC.ts:1095
-  js::Array<double> gen = js::Array_from_length<double>(js::Math::max(1.0, (d - 1.0)), [&](js::Value _u, double j) -> double {
-  double s = js::Math::sqrt((js::get(primes, js::mod(j, js::length(primes))) + (100.0 * js::Math::floor((j / js::length(primes))))));  // timeROC.ts:1097
-  return (s - js::Math::floor(s));  // timeROC.ts:1098
-});  // timeROC.ts:1096
-  double seed = 625341585.0;  // timeROC.ts:1100
-  auto rand = [&]() -> double {
-  (seed = js::cast<double>(js::bxor(js::cast<double>(seed), js::shl(seed, 13.0))));  // timeROC.ts:1102
-  (seed = js::cast<double>(js::bxor(js::cast<double>(seed), js::shr(seed, 17.0))));  // timeROC.ts:1103
-  (seed = js::cast<double>(js::bxor(js::cast<double>(seed), js::shl(seed, 5.0))));  // timeROC.ts:1104
-  return ((js::shr(seed, 0.0)) / 4294967296.0);  // timeROC.ts:1105
-};  // timeROC.ts:1101
-  auto lowerTail = [&](double x) -> double { return (((x == (-js::Infinity)) ? 0.0 : ((x == js::Infinity) ? 1.0 : ::rs::distributions::normal::pnorm1(x, 0.0, 1.0, true, false)))); };  // timeROC.ts:1109
-  auto upperTail = [&](double x) -> double { return (((x == (-js::Infinity)) ? 1.0 : ((x == js::Infinity) ? 0.0 : ::rs::distributions::normal::pnorm1(x, 0.0, 1.0, false, false)))); };  // timeROC.ts:1110
-  js::Array<double> y = js::Array<double>::of_length(d);  // timeROC.ts:1111
+// timeROC.ts:1240
+double genzLattice(const js::Array<double>& lower, const js::Array<double>& upper, const js::Array<js::Array<double>>& cor, js::Opt<double> rounds__arg) {
+  double rounds = js::defaulted<double>(rounds__arg, [&]() { return 10.0; });
+  double d = js::length(cor);  // timeROC.ts:1241
+  js::Array<js::Array<double>> L = ::rs::htest::timeROC::choleskySemi(cor);  // timeROC.ts:1242
+  js::Array<double> y = js::Array<double>::of_length(d);  // timeROC.ts:1243
   auto point = [&](js::Array<double> w) -> double {
-  double f = 1.0;  // timeROC.ts:1113
+  double f = 1.0;  // timeROC.ts:1245
   for (double i = 0.0; (i < d); i++) {
-    double s = 0.0;  // timeROC.ts:1115
+    double s = 0.0;  // timeROC.ts:1247
     for (double k = 0.0; (k < i); k++) {
-      (s += (js::get(js::get_row(L, js::ii(i)), js::ii(k)) * js::get(y, js::ii(k))));  // timeROC.ts:1116
-    }  // timeROC.ts:1116
-    double l = js::get(js::get_row(L, js::ii(i)), js::ii(i));  // timeROC.ts:1117
+      (s += (js::get(js::get_row(L, js::ii(i)), js::ii(k)) * js::get(y, js::ii(k))));  // timeROC.ts:1248
+    }  // timeROC.ts:1248
+    double l = js::get(js::get_row(L, js::ii(i)), js::ii(i));  // timeROC.ts:1249
     if ((l == 0.0)) {
       if (!(((s >= js::get(lower, js::ii(i))) && (s <= js::get(upper, js::ii(i)))))) {
-        return 0.0;  // timeROC.ts:1119
-      }  // timeROC.ts:1119
+        return 0.0;  // timeROC.ts:1251
+      }  // timeROC.ts:1251
       if ((i < (d - 1.0))) {
-        (js::ref(y, js::ii(i)) = 0.0);  // timeROC.ts:1120
-      }  // timeROC.ts:1120
+        (js::ref(y, js::ii(i)) = 0.0);  // timeROC.ts:1252
+      }  // timeROC.ts:1252
       continue;
-    }  // timeROC.ts:1118
-    double a = (((js::get(lower, js::ii(i)) - s)) / l);  // timeROC.ts:1123
-    double c = (((js::get(upper, js::ii(i)) - s)) / l);  // timeROC.ts:1124
-    bool upperSide = (a > 0.0);  // timeROC.ts:1125
-    double ta = (upperSide ? js::fn_of(upperTail, "upperTail")(a) : js::fn_of(lowerTail, "lowerTail")(a));  // timeROC.ts:1126
-    double tc = (upperSide ? js::fn_of(upperTail, "upperTail")(c) : js::fn_of(lowerTail, "lowerTail")(c));  // timeROC.ts:1127
-    double width = (upperSide ? (ta - tc) : (tc - ta));  // timeROC.ts:1128
-    (f *= width);  // timeROC.ts:1129
+    }  // timeROC.ts:1250
+    double a = (((js::get(lower, js::ii(i)) - s)) / l);  // timeROC.ts:1255
+    double c = (((js::get(upper, js::ii(i)) - s)) / l);  // timeROC.ts:1256
+    auto __d88 = ::rs::htest::timeROC::truncatedDraw(a, c, js::nullish<double>(js::get_opt(w, js::ii(i)), [&]() { return 0.0; }));  // timeROC.ts:1257
+    double width = js::deref(__d88, "width")->width;
+    double value = js::deref(__d88, "value")->value;
+    (f *= width);  // timeROC.ts:1258
     if (!((f > 0.0))) {
-      return 0.0;  // timeROC.ts:1130
-    }  // timeROC.ts:1130
-    if ((i < (d - 1.0))) {
-      double u = js::Math::max((upperSide ? (ta - (js::get(w, js::ii(i)) * width)) : (ta + (js::get(w, js::ii(i)) * width))), 1e-300);  // timeROC.ts:1132
-      (js::ref(y, js::ii(i)) = (upperSide ? (-::rs::distributions::normal::qnorm1(u, 0.0, 1.0, true, false)) : ::rs::distributions::normal::qnorm1(js::Math::min(u, (1.0 - 1e-16)), 0.0, 1.0, true, false)));  // timeROC.ts:1133
-    }  // timeROC.ts:1131
-  }  // timeROC.ts:1114
-  return f;  // timeROC.ts:1136
-};  // timeROC.ts:1112
-  double shifts = 10.0;  // timeROC.ts:1138
-  double N = 1009.0;  // timeROC.ts:1139
-  double est = js::NaN;  // timeROC.ts:1140
-  js::Array<double> w = js::Array<double>::of_length((d - 1.0));  // timeROC.ts:1141
-  for (double round = 0.0; (round < 10.0); round++) {
-    js::Array<double> vals = js::Array<double>{};  // timeROC.ts:1143
+      return 0.0;  // timeROC.ts:1259
+    }  // timeROC.ts:1259
+    (js::ref(y, js::ii(i)) = value);  // timeROC.ts:1260
+  }  // timeROC.ts:1246
+  return f;  // timeROC.ts:1262
+};  // timeROC.ts:1244
+  return ::rs::htest::timeROC::richtmyer(js::Math::max(1.0, (d - 1.0)), point, rounds);  // timeROC.ts:1264
+}
+
+// timeROC.ts:1268
+js::Array<js::Array<double>> choleskySemi(const js::Array<js::Array<double>>& cor) {
+  double d = js::length(cor);  // timeROC.ts:1269
+  js::Array<js::Array<double>> L = js::Array_from_length<js::Array<double>>(d, [&]() -> js::Array<double> { return js::Array<double>::of_length(d).fill(0.0); });  // timeROC.ts:1270
+  for (double i = 0.0; (i < d); i++) {
+    for (double j = 0.0; (j <= i); j++) {
+      double s = js::get(js::get_row(cor, js::ii(i)), js::ii(j));  // timeROC.ts:1273
+      for (double k = 0.0; (k < j); k++) {
+        (s -= (js::get(js::get_row(L, js::ii(i)), js::ii(k)) * js::get(js::get_row(L, js::ii(j)), js::ii(k))));  // timeROC.ts:1274
+      }  // timeROC.ts:1274
+      if ((i == j)) {
+        (js::ref(js::ref_row(L, js::ii(i)), js::ii(i)) = ((s > 1e-12) ? js::Math::sqrt(s) : 0.0));  // timeROC.ts:1275
+      }  // timeROC.ts:1275
+      else {
+        (js::ref(js::ref_row(L, js::ii(i)), js::ii(j)) = ((js::get(js::get_row(L, js::ii(j)), js::ii(j)) > 0.0) ? (s / js::get(js::get_row(L, js::ii(j)), js::ii(j))) : 0.0));  // timeROC.ts:1276
+      }
+    }  // timeROC.ts:1272
+  }  // timeROC.ts:1271
+  return L;  // timeROC.ts:1279
+}
+
+// timeROC.ts:1283
+js::Obj<::rs::_anon::exceedanceTerm_draw> truncatedDraw(double a, double c, double u) {
+  bool upperSide = (a > 0.0);  // timeROC.ts:1286
+  double ta = ::rs::distributions::normal::pnorm1(a, 0.0, 1.0, !upperSide, false);  // timeROC.ts:1287
+  double tc = ::rs::distributions::normal::pnorm1(c, 0.0, 1.0, !upperSide, false);  // timeROC.ts:1288
+  double width = (upperSide ? (ta - tc) : (tc - ta));  // timeROC.ts:1289
+  double t = js::Math::max((upperSide ? (ta - (u * width)) : (ta + (u * width))), 1e-300);  // timeROC.ts:1290
+  return [&]() { auto __o89 = js::make<::rs::_anon::exceedanceTerm_draw>(); __o89->width = width; __o89->value = (upperSide ? (-::rs::distributions::normal::qnorm1(t, 0.0, 1.0, true, false)) : ::rs::distributions::normal::qnorm1(js::Math::min(t, (1.0 - 1e-16)), 0.0, 1.0, true, false)); return __o89; }();  // timeROC.ts:1291
+}
+
+// timeROC.ts:1298
+double richtmyer(double dim, std::function<double(js::Array<double>)> point, double rounds, js::Opt<double> tol__arg, js::Opt<double> before__arg) {
+  double tol = js::defaulted<double>(tol__arg, [&]() { return 0.000001; });
+  double before = js::defaulted<double>(before__arg, [&]() { return 0.0; });
+  js::Array<double> primes = js::Array<double>{2.0, 3.0, 5.0, 7.0, 11.0, 13.0, 17.0, 19.0, 23.0, 29.0, 31.0, 37.0, 41.0, 43.0, 47.0, 53.0, 59.0, 61.0, 67.0, 71.0, 73.0, 79.0, 83.0, 89.0, 97.0};  // timeROC.ts:1299
+  js::Array<double> gen = js::Array_from_length<double>(dim, [&](js::Value _u, double j) -> double {
+  double s = js::Math::sqrt((js::get(primes, js::mod(j, js::length(primes))) + (100.0 * js::Math::floor((j / js::length(primes))))));  // timeROC.ts:1301
+  return (s - js::Math::floor(s));  // timeROC.ts:1302
+});  // timeROC.ts:1300
+  double seed = 625341585.0;  // timeROC.ts:1304
+  auto rand = [&]() -> double {
+  (seed = js::cast<double>(js::bxor(js::cast<double>(seed), js::shl(seed, 13.0))));  // timeROC.ts:1306
+  (seed = js::cast<double>(js::bxor(js::cast<double>(seed), js::shr(seed, 17.0))));  // timeROC.ts:1307
+  (seed = js::cast<double>(js::bxor(js::cast<double>(seed), js::shl(seed, 5.0))));  // timeROC.ts:1308
+  return ((js::shr(seed, 0.0)) / 4294967296.0);  // timeROC.ts:1309
+};  // timeROC.ts:1305
+  double shifts = 10.0;  // timeROC.ts:1311
+  double N = 1009.0;  // timeROC.ts:1312
+  double est = js::NaN;  // timeROC.ts:1313
+  js::Array<double> w = js::Array<double>::of_length(dim);  // timeROC.ts:1314
+  for (double round = 0.0; (round < rounds); round++) {
+    js::Array<double> vals = js::Array<double>{};  // timeROC.ts:1316
     for (double s = 0.0; (s < shifts); s++) {
-      js::Array<double> shift = js::cast<js::Array<double>>(gen.map([&]() -> double { return js::fn_of(rand, "rand")(); }));  // timeROC.ts:1145
-      double acc = 0.0;  // timeROC.ts:1146
+      js::Array<double> shift = js::cast<js::Array<double>>(gen.map([&]() -> double { return js::fn_of(rand, "rand")(); }));  // timeROC.ts:1318
+      double acc = 0.0;  // timeROC.ts:1319
       for (double k = 1.0; (k <= N); k++) {
-        for (double j = 0.0; (j < (d - 1.0)); j++) {
-          double x = js::mod((((k * js::get(gen, js::ii(j))) + js::get(shift, js::ii(j)))), 1.0);  // timeROC.ts:1149
-          (js::ref(w, js::ii(j)) = js::Math::abs(((2.0 * x) - 1.0)));  // timeROC.ts:1150
-        }  // timeROC.ts:1148
-        (acc += js::fn_of(point, "point")(w));  // timeROC.ts:1152
-      }  // timeROC.ts:1147
-      vals.push((acc / N));  // timeROC.ts:1154
-    }  // timeROC.ts:1144
-    double m = (js::cast<double>(vals.reduce([&](double s, double v) -> double { return (s + v); }, 0.0)) / shifts);  // timeROC.ts:1156
-    double se = js::Math::sqrt(((js::cast<double>(vals.reduce([&](double s, double v) -> double { return (s + js::pow(((v - m)), 2.0)); }, 0.0)) / ((shifts - 1.0))) / shifts));  // timeROC.ts:1157
-    (est = m);  // timeROC.ts:1158
-    if ((((2.0 * se) <= (0.000001 * m)) || (m == 0.0))) {
+        for (double j = 0.0; (j < dim); j++) {
+          double x = js::mod((((k * js::get(gen, js::ii(j))) + js::get(shift, js::ii(j)))), 1.0);  // timeROC.ts:1322
+          (js::ref(w, js::ii(j)) = js::Math::abs(((2.0 * x) - 1.0)));  // timeROC.ts:1323
+        }  // timeROC.ts:1321
+        (acc += js::fn_of(point, "point")(w));  // timeROC.ts:1325
+      }  // timeROC.ts:1320
+      vals.push((acc / N));  // timeROC.ts:1327
+    }  // timeROC.ts:1317
+    double m = (js::cast<double>(vals.reduce([&](double s, double v) -> double { return (s + v); }, 0.0)) / shifts);  // timeROC.ts:1329
+    double se = js::Math::sqrt(((js::cast<double>(vals.reduce([&](double s, double v) -> double { return (s + js::pow(((v - m)), 2.0)); }, 0.0)) / ((shifts - 1.0))) / shifts));  // timeROC.ts:1330
+    (est = m);  // timeROC.ts:1331
+    if ((((2.0 * se) <= (tol * ((before + m)))) || (m == 0.0))) {
       break;
-    }  // timeROC.ts:1159
-    (N *= 2.0);  // timeROC.ts:1160
-  }  // timeROC.ts:1142
-  return est;  // timeROC.ts:1162
+    }  // timeROC.ts:1332
+    (N *= 2.0);  // timeROC.ts:1333
+  }  // timeROC.ts:1315
+  return est;  // timeROC.ts:1335
 }
 
-// timeROC.ts:1282
+// timeROC.ts:1455
 js::Obj<::rs::htest::timeROC::SeSpPPVNPVResult> seSpPPVNPV(double cutpoint, js::Array<double> time, js::Array<double> delta, js::Array<double> marker, js::Obj<::rs::htest::timeROC::SeSpPPVNPVOptions> options) {
-  if (!js::options_known(options, ::rs::htest::timeROC::SE_SP_PPVNPV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::SE_SP_PPVNPV_KEYS), js::arg_copy(js::String("seSpPPVNPV"))); }  // timeROC.ts:1284
-  (cutpoint = ::rs::internal::missing::naNumber<double>(cutpoint));  // timeROC.ts:1285
-  (time = ::rs::internal::missing::naNumbers<js::Array<double>>(time));  // timeROC.ts:1286
-  (delta = ::rs::internal::missing::naNumbers<js::Array<double>>(delta));  // timeROC.ts:1287
-  (marker = ::rs::internal::missing::naNumbers<js::Array<double>>(marker));  // timeROC.ts:1288
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::timeROC::SeSpPPVNPVOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("times"), js::String("otherMarkers")})));  // timeROC.ts:1289
+  if (!js::options_known(options, ::rs::htest::timeROC::SE_SP_PPVNPV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::SE_SP_PPVNPV_KEYS), js::arg_copy(js::String("seSpPPVNPV"))); }  // timeROC.ts:1457
+  (cutpoint = ::rs::internal::missing::naNumber<double>(cutpoint));  // timeROC.ts:1458
+  (time = ::rs::internal::missing::naNumbers<js::Array<double>>(time));  // timeROC.ts:1459
+  (delta = ::rs::internal::missing::naNumbers<js::Array<double>>(delta));  // timeROC.ts:1460
+  (marker = ::rs::internal::missing::naNumbers<js::Array<double>>(marker));  // timeROC.ts:1461
+  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::timeROC::SeSpPPVNPVOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("times"), js::String("otherMarkers")})));  // timeROC.ts:1462
   if ((!js::is_number(cutpoint) || js::Number::isNaN(cutpoint))) {
-    throw js::RangeError(js::String("'cutpoint' must be a number"));  // timeROC.ts:1290
-  }  // timeROC.ts:1290
-  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("iid")}));  // timeROC.ts:1292
-  js::Obj<::rs::htest::timeROC::Prepared> p = ::rs::htest::timeROC::prepareFit(time, delta, marker, js::cast<js::Obj<::rs::_anon::prepareFit_options>>(options), js::arg_copy(js::String("seSpPPVNPV")));  // timeROC.ts:1293
-  bool iid = js::nullish<bool>(js::deref(options, "iid")->iid, [&]() { return false; });  // timeROC.ts:1294
+    throw js::RangeError(js::String("'cutpoint' must be a number"));  // timeROC.ts:1463
+  }  // timeROC.ts:1463
+  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("iid")}));  // timeROC.ts:1465
+  js::Obj<::rs::htest::timeROC::Prepared> p = ::rs::htest::timeROC::prepareFit(time, delta, marker, js::cast<js::Obj<::rs::_anon::prepareFit_options>>(options), js::arg_copy(js::String("seSpPPVNPV")));  // timeROC.ts:1466
+  bool iid = js::nullish<bool>(js::deref(options, "iid")->iid, [&]() { return false; });  // timeROC.ts:1467
   if ((iid && (js::deref(p, "weighting")->weighting != std::string_view("marginal", 8)))) {
-    throw js::RangeError(js::String("weighting must be marginal for computing the iid representation (as R)"));  // timeROC.ts:1295
-  }  // timeROC.ts:1295
-  auto __d80 = p;  // timeROC.ts:1296
-  js::Obj<::rs::htest::timeROC::Data> data = js::deref(__d80, "data")->data;
-  bool competing = js::deref(__d80, "competing")->competing;
-  js::Array<double> pos = js::cast<js::Array<double>>(js::deref(data, "marker")->marker.map([&](double m) -> double { return (((m > cutpoint) ? 1.0 : 0.0)); }));  // timeROC.ts:1297
-  js::Array<js::Obj<::rs::htest::timeROC::AtTime>> ats = ::rs::htest::timeROC::atTimes(p);  // timeROC.ts:1298
+    throw js::RangeError(js::String("weighting must be marginal for computing the iid representation (as R)"));  // timeROC.ts:1468
+  }  // timeROC.ts:1468
+  auto __d90 = p;  // timeROC.ts:1469
+  js::Obj<::rs::htest::timeROC::Data> data = js::deref(__d90, "data")->data;
+  bool competing = js::deref(__d90, "competing")->competing;
+  js::Array<double> pos = js::cast<js::Array<double>>(js::deref(data, "marker")->marker.map([&](double m) -> double { return (((m > cutpoint) ? 1.0 : 0.0)); }));  // timeROC.ts:1470
+  js::Array<js::Obj<::rs::htest::timeROC::AtTime>> ats = ::rs::htest::timeROC::atTimes(p);  // timeROC.ts:1471
   js::Array<js::Obj<::rs::_anon::seSpPPVNPV_resItem>> res = js::cast<js::Array<js::Obj<::rs::_anon::seSpPPVNPV_resItem>>>(ats.map([&](js::Obj<::rs::htest::timeROC::AtTime> at) -> js::Obj<::rs::_anon::seSpPPVNPV_resItem> {
-  auto sel = [&](std::function<bool(double, double)> pred) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(at, "role")->role.map([&](double r, double i) -> double { return ((js::fn_of(pred, "pred")(r, i) ? 1.0 : 0.0)); })); };  // timeROC.ts:1300
-  auto isC1 = [&](double r) -> bool { return (r == 2.0); };  // timeROC.ts:1301
-  auto isC2 = [&](double r) -> bool { return ((r == 2.0) || (r == 3.0)); };  // timeROC.ts:1302
-  auto T = [&](js::Array<double> f) -> js::Obj<::rs::htest::timeROC::Total> { return ::rs::htest::timeROC::total(data, js::arg_copy(at), f); };  // timeROC.ts:1303
-  js::Obj<::rs::htest::timeROC::Total> aP = js::fn_of(T, "T")(js::fn_of(sel, "sel")([&](double r, double i) -> bool { return ((r == 1.0) && js::seq(js::get_opt(pos, i), 1.0)); }));  // timeROC.ts:1304
-  js::Obj<::rs::htest::timeROC::Total> a = js::fn_of(T, "T")(js::fn_of(sel, "sel")(js::cast<std::function<bool(double, double)>>([&](double r) -> bool { return (r == 1.0); })));  // timeROC.ts:1305
-  js::Obj<::rs::htest::timeROC::Total> aN = js::fn_of(T, "T")(js::fn_of(sel, "sel")([&](double r, double i) -> bool { return ((r == 1.0) && js::seq(js::get_opt(pos, i), 0.0)); }));  // timeROC.ts:1306
-  js::Obj<::rs::htest::timeROC::Total> c1P = js::fn_of(T, "T")(js::fn_of(sel, "sel")([&](double r, double i) -> bool { return (js::fn_of(isC1, "isC1")(r) && js::seq(js::get_opt(pos, i), 1.0)); }));  // timeROC.ts:1307
-  js::Obj<::rs::htest::timeROC::Total> c1 = js::fn_of(T, "T")(js::fn_of(sel, "sel")(js::cast<std::function<bool(double, double)>>(isC1)));  // timeROC.ts:1308
-  js::Obj<::rs::htest::timeROC::Total> c1N = js::fn_of(T, "T")(js::fn_of(sel, "sel")([&](double r, double i) -> bool { return (js::fn_of(isC1, "isC1")(r) && js::seq(js::get_opt(pos, i), 0.0)); }));  // timeROC.ts:1309
-  js::Obj<::rs::htest::timeROC::Total> c2P = js::fn_of(T, "T")(js::fn_of(sel, "sel")([&](double r, double i) -> bool { return (js::fn_of(isC2, "isC2")(r) && js::seq(js::get_opt(pos, i), 1.0)); }));  // timeROC.ts:1310
-  js::Obj<::rs::htest::timeROC::Total> c2 = js::fn_of(T, "T")(js::fn_of(sel, "sel")(js::cast<std::function<bool(double, double)>>(isC2)));  // timeROC.ts:1311
-  js::Obj<::rs::htest::timeROC::Total> c2N = js::fn_of(T, "T")(js::fn_of(sel, "sel")([&](double r, double i) -> bool { return (js::fn_of(isC2, "isC2")(r) && js::seq(js::get_opt(pos, i), 0.0)); }));  // timeROC.ts:1312
-  auto sum = [&](js::Obj<::rs::htest::timeROC::Total> x, js::Obj<::rs::htest::timeROC::Total> y) -> js::Obj<::rs::htest::timeROC::Total> { return ([&]() { auto __o81 = js::make<::rs::htest::timeROC::Total>(); __o81->value = (js::deref(x, "value")->value + js::deref(y, "value")->value); __o81->inf = js::cast<js::Array<double>>(js::deref(x, "inf")->inf.map([&](double v, double k) -> double { return (v + js::get(js::deref(y, "inf")->inf, js::ii(k))); })); return __o81; }()); };  // timeROC.ts:1313
-  js::Obj<::rs::htest::timeROC::Total> se = [&]() { auto __o82 = js::make<::rs::htest::timeROC::Total>(); __o82->value = (js::deref(aP, "value")->value / js::deref(a, "value")->value); __o82->inf = ::rs::htest::timeROC::ratioInf(aP, a); return __o82; }();  // timeROC.ts:1314
-  double fp1 = (js::deref(c1P, "value")->value / js::deref(c1, "value")->value);  // timeROC.ts:1315
-  double fp2 = (js::deref(c2P, "value")->value / js::deref(c2, "value")->value);  // timeROC.ts:1316
-  js::Array<double> sp1 = js::cast<js::Array<double>>(::rs::htest::timeROC::ratioInf(c1P, c1).map([&](double v) -> double { return (-v); }));  // timeROC.ts:1317
-  js::Array<double> sp2 = js::cast<js::Array<double>>(::rs::htest::timeROC::ratioInf(c2P, c2).map([&](double v) -> double { return (-v); }));  // timeROC.ts:1318
-  js::Obj<::rs::htest::timeROC::Total> ppvD = js::fn_of(sum, "sum")(aP, c2P);  // timeROC.ts:1319
-  js::Obj<::rs::htest::timeROC::Total> negD = js::fn_of(sum, "sum")(c2N, aN);  // timeROC.ts:1320
-  return [&]() { auto __o83 = js::make<::rs::_anon::seSpPPVNPV_resItem>(); __o83->tp = js::deref(se, "value")->value; __o83->fp1 = fp1; __o83->fp2 = fp2; __o83->ppv = (js::deref(aP, "value")->value / js::deref(ppvD, "value")->value); __o83->npv1 = (js::deref(c1N, "value")->value / js::deref(negD, "value")->value); __o83->npv2 = (js::deref(c2N, "value")->value / js::deref(negD, "value")->value); __o83->inf = [&]() { auto __o84 = js::make<::rs::_anon::SeSpPPVNPVInference_se>(); __o84->se = js::deref(se, "inf")->inf; __o84->sp1 = sp1; __o84->sp2 = sp2; __o84->ppv = ::rs::htest::timeROC::ratioInf(aP, ppvD); __o84->npv1 = ::rs::htest::timeROC::ratioInf(c1N, negD); __o84->npv2 = ::rs::htest::timeROC::ratioInf(c2N, negD); return __o84; }(); __o83->stats = [&]() { auto __o85 = js::make<::rs::_anon::seSpPPVNPV_resItem_stats>(); js::spread_fields(__o85, ::rs::htest::timeROC::statsOf(at, competing)); __o85->positive = js::cast<double>(pos.reduce([&](double s, double v) -> double { return (s + v); }, 0.0)); __o85->negative = (js::length(pos) - js::cast<double>(pos.reduce([&](double s, double v) -> double { return (s + v); }, 0.0))); return __o85; }(); return __o83; }();  // timeROC.ts:1321
-}));  // timeROC.ts:1299
-  std::array<js::String, 6> keys = std::array<js::String, 6>{js::String("se"), js::String("sp1"), js::String("sp2"), js::String("ppv"), js::String("npv1"), js::String("npv2")};  // timeROC.ts:1328
-  js::Opt<js::Obj<::rs::htest::timeROC::SeSpPPVNPVInference>> inference = (iid ? js::cast<js::Opt<js::Obj<::rs::htest::timeROC::SeSpPPVNPVInference>>>([&]() { auto __o86 = js::make<::rs::htest::timeROC::SeSpPPVNPVInference>(); __o86->se = js::cast<js::Obj<::rs::_anon::SeSpPPVNPVInference_se>>(js::Object_fromEntries<js::Dict<js::Array<double>>>(js::cast<js::Array<std::tuple<js::String, js::Array<double>>>>(js::cast<js::Array<js::String>>(keys).map([&](js::String k) -> std::tuple<js::String, js::Array<double>> { return std::tuple<js::String, js::Array<double>>{k, js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return ::rs::htest::timeROC::sdOver(js::arg_copy(js::field_get<js::Array<double>>(js::deref(r, "inf")->inf, k))); }))}; })))); __o86->iid = js::cast<js::Obj<::rs::_anon::SeSpPPVNPVInference_iid>>(js::Object_fromEntries<js::Dict<js::Array<js::Array<double>>>>(js::cast<js::Array<std::tuple<js::String, js::Array<js::Array<double>>>>>(js::cast<js::Array<js::String>>(keys).map([&](js::String k) -> std::tuple<js::String, js::Array<js::Array<double>>> { return std::tuple<js::String, js::Array<js::Array<double>>>{k, js::cast<js::Array<js::Array<double>>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> js::Array<double> { return ::rs::htest::timeROC::sorted(data, js::arg_copy(js::field_get<js::Array<double>>(js::deref(r, "inf")->inf, k))); }))}; })))); return __o86; }()) : js::cast<js::Opt<js::Obj<::rs::htest::timeROC::SeSpPPVNPVInference>>>(js::undefined));  // timeROC.ts:1329
-  std::variant<js::Obj<::rs::_anon::TimeROCCommon_weights2>, js::Obj<::rs::_anon::TimeROCCommon_weights>> weights = ((js::is_null(js::deref(p, "cond")->cond) ? js::cast<std::variant<js::Obj<::rs::_anon::TimeROCCommon_weights2>, js::Obj<::rs::_anon::TimeROCCommon_weights>>>([&]() { auto __o89 = js::make<::rs::_anon::TimeROCCommon_weights>(); __o89->method = js::String("marginal"); __o89->ipcwTimes = js::cast<js::Array<double>>(js::deref(p, "times")->times.map([&](double t) -> double { return js::deref(::rs::htest::timeROC::marginalG(data, t), "Gt")->Gt; })); __o89->ipcwSubjectTimes = ::rs::htest::timeROC::sorted(data, js::arg_copy(js::cast<js::Array<double>>(js::deref(data, "ti")->ti.map([&](double k) -> double { return (((k > 0.0) ? js::get(js::deref(data, "G")->G, (k - 1.0)) : 1.0)); })))); return __o89; }()) : js::cast<std::variant<js::Obj<::rs::_anon::TimeROCCommon_weights2>, js::Obj<::rs::_anon::TimeROCCommon_weights>>>([&]() { auto __o90 = js::make<::rs::_anon::TimeROCCommon_weights2>(); __o90->method = js::deref(p, "weighting")->weighting; __o90->ipcwTimes = js::cast<js::Array<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::htest::timeROC::Conditional>>(js::deref(p, "cond")->cond), "at")->at.map([&](js::Array<double> g) -> js::Array<double> { return ::rs::htest::timeROC::sorted(data, g); })); __o90->ipcwSubjectTimes = ::rs::htest::timeROC::sorted(data, js::arg_copy(js::deref(js::cast<js::Obj<::rs::htest::timeROC::Conditional>>(js::deref(p, "cond")->cond), "left")->left)); return __o90; }())));  // timeROC.ts:1335
-  return js::cast<js::Obj<::rs::htest::timeROC::SeSpPPVNPVResult>>(::rs::internal::warnings::reported<std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon2>, js::Obj<::rs::_anon::seSpPPVNPV_Anon3>, js::Obj<::rs::_anon::seSpPPVNPV_Anon4>, js::Obj<::rs::_anon::seSpPPVNPV_Anon>>>(js::arg_copy(js::String("seSpPPVNPV")), [&]() -> std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon2>, js::Obj<::rs::_anon::seSpPPVNPV_Anon3>, js::Obj<::rs::_anon::seSpPPVNPV_Anon4>, js::Obj<::rs::_anon::seSpPPVNPV_Anon>> { auto __arg98 = js::cast<std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon2>, js::Obj<::rs::_anon::seSpPPVNPV_Anon3>, js::Obj<::rs::_anon::seSpPPVNPV_Anon4>, js::Obj<::rs::_anon::seSpPPVNPV_Anon>>>([&]() { js::Dict<js::Value> __o91; js::ref(__o91, "cutpoint") = js::to_value(cutpoint); js::ref(__o91, "times") = js::to_value(js::deref(p, "times")->times); js::ref(__o91, "n") = js::to_value(js::deref(data, "n")->n); js::ref(__o91, "competingRisks") = js::to_value(competing); js::ref(__o91, "tp") = js::to_value(js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "tp")->tp; }))); js::spread_fields(__o91, ((competing ? js::cast<std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon5>, js::Obj<::rs::_anon::seSpPPVNPV_Anon6>>>([&]() { auto __o92 = js::make<::rs::_anon::seSpPPVNPV_Anon5>(); __o92->fp1 = js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "fp1")->fp1; })); __o92->fp2 = js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "fp2")->fp2; })); return __o92; }()) : js::cast<std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon5>, js::Obj<::rs::_anon::seSpPPVNPV_Anon6>>>([&]() { auto __o93 = js::make<::rs::_anon::seSpPPVNPV_Anon6>(); __o93->fp = js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "fp1")->fp1; })); return __o93; }())))); js::ref(__o91, "ppv") = js::to_value(js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "ppv")->ppv; }))); js::spread_fields(__o91, ((competing ? js::cast<std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon7>, js::Obj<::rs::_anon::seSpPPVNPV_Anon8>>>([&]() { auto __o94 = js::make<::rs::_anon::seSpPPVNPV_Anon7>(); __o94->npv1 = js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "npv1")->npv1; })); __o94->npv2 = js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "npv2")->npv2; })); return __o94; }()) : js::cast<std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon7>, js::Obj<::rs::_anon::seSpPPVNPV_Anon8>>>([&]() { auto __o95 = js::make<::rs::_anon::seSpPPVNPV_Anon8>(); __o95->npv = js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "npv1")->npv1; })); return __o95; }())))); js::ref(__o91, "stats") = js::to_value(js::cast<js::Array<js::Obj<::rs::_anon::seSpPPVNPV_resItem_stats>>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> js::Obj<::rs::_anon::seSpPPVNPV_resItem_stats> { return js::deref(r, "stats")->stats; }))); js::ref(__o91, "weights") = js::to_value(weights); js::spread_fields(__o91, ((js::truthy(inference) ? js::cast<js::Value>([&]() { auto __o96 = js::make<::rs::_anon::seSpPPVNPV_Anon9>(); __o96->inference = js::cast<js::Obj<::rs::htest::timeROC::SeSpPPVNPVInference>>(inference); return __o96; }()) : js::cast<js::Value>(js::Dict<js::Value>())))); js::ref(__o91, "warnings") = js::to_value(((iid && (((js::length(js::deref(p, "times")->times) == 1.0) || js::deref(p, "times")->times.some([&](double t) -> bool { return !((js::get(js::deref(data, "u")->u, js::ii(0.0)) <= t)); })))) ? js::Array<js::String>{js::String("no non-missing arguments to max; returning -Inf"), js::String("NAs introduced by coercion to integer range")} : js::Array<js::String>{})); return js::Value(__o91); }()); auto __arg99 = js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::columnsUsage(js::length(time), js::arg_copy([&]() { js::Dict<js::Value> __o97; js::ref(__o97, "time") = js::cast<js::Value>(time); js::ref(__o97, "delta") = js::cast<js::Value>(delta); js::ref(__o97, "marker") = js::cast<js::Value>(marker); js::ref(__o97, "otherMarkers") = js::cast<js::Value>(js::deref(options, "otherMarkers")->otherMarkers); return __o97; }())))); return ::rs::internal::dataUsage::attachUsage<std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon2>, js::Obj<::rs::_anon::seSpPPVNPV_Anon3>, js::Obj<::rs::_anon::seSpPPVNPV_Anon4>, js::Obj<::rs::_anon::seSpPPVNPV_Anon>>>(__arg98, __arg99); }(), js::Array<js::Value>{}));  // timeROC.ts:1338
+  auto sel = [&](std::function<bool(double, double)> pred) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(at, "role")->role.map([&](double r, double i) -> double { return ((js::fn_of(pred, "pred")(r, i) ? 1.0 : 0.0)); })); };  // timeROC.ts:1473
+  auto isC1 = [&](double r) -> bool { return (r == 2.0); };  // timeROC.ts:1474
+  auto isC2 = [&](double r) -> bool { return ((r == 2.0) || (r == 3.0)); };  // timeROC.ts:1475
+  auto T = [&](js::Array<double> f) -> js::Obj<::rs::htest::timeROC::Total> { return ::rs::htest::timeROC::total(data, js::arg_copy(at), f); };  // timeROC.ts:1476
+  js::Obj<::rs::htest::timeROC::Total> aP = js::fn_of(T, "T")(js::fn_of(sel, "sel")([&](double r, double i) -> bool { return ((r == 1.0) && js::seq(js::get_opt(pos, i), 1.0)); }));  // timeROC.ts:1477
+  js::Obj<::rs::htest::timeROC::Total> a = js::fn_of(T, "T")(js::fn_of(sel, "sel")(js::cast<std::function<bool(double, double)>>([&](double r) -> bool { return (r == 1.0); })));  // timeROC.ts:1478
+  js::Obj<::rs::htest::timeROC::Total> aN = js::fn_of(T, "T")(js::fn_of(sel, "sel")([&](double r, double i) -> bool { return ((r == 1.0) && js::seq(js::get_opt(pos, i), 0.0)); }));  // timeROC.ts:1479
+  js::Obj<::rs::htest::timeROC::Total> c1P = js::fn_of(T, "T")(js::fn_of(sel, "sel")([&](double r, double i) -> bool { return (js::fn_of(isC1, "isC1")(r) && js::seq(js::get_opt(pos, i), 1.0)); }));  // timeROC.ts:1480
+  js::Obj<::rs::htest::timeROC::Total> c1 = js::fn_of(T, "T")(js::fn_of(sel, "sel")(js::cast<std::function<bool(double, double)>>(isC1)));  // timeROC.ts:1481
+  js::Obj<::rs::htest::timeROC::Total> c1N = js::fn_of(T, "T")(js::fn_of(sel, "sel")([&](double r, double i) -> bool { return (js::fn_of(isC1, "isC1")(r) && js::seq(js::get_opt(pos, i), 0.0)); }));  // timeROC.ts:1482
+  js::Obj<::rs::htest::timeROC::Total> c2P = js::fn_of(T, "T")(js::fn_of(sel, "sel")([&](double r, double i) -> bool { return (js::fn_of(isC2, "isC2")(r) && js::seq(js::get_opt(pos, i), 1.0)); }));  // timeROC.ts:1483
+  js::Obj<::rs::htest::timeROC::Total> c2 = js::fn_of(T, "T")(js::fn_of(sel, "sel")(js::cast<std::function<bool(double, double)>>(isC2)));  // timeROC.ts:1484
+  js::Obj<::rs::htest::timeROC::Total> c2N = js::fn_of(T, "T")(js::fn_of(sel, "sel")([&](double r, double i) -> bool { return (js::fn_of(isC2, "isC2")(r) && js::seq(js::get_opt(pos, i), 0.0)); }));  // timeROC.ts:1485
+  auto sum = [&](js::Obj<::rs::htest::timeROC::Total> x, js::Obj<::rs::htest::timeROC::Total> y) -> js::Obj<::rs::htest::timeROC::Total> { return ([&]() { auto __o91 = js::make<::rs::htest::timeROC::Total>(); __o91->value = (js::deref(x, "value")->value + js::deref(y, "value")->value); __o91->inf = js::cast<js::Array<double>>(js::deref(x, "inf")->inf.map([&](double v, double k) -> double { return (v + js::get(js::deref(y, "inf")->inf, js::ii(k))); })); return __o91; }()); };  // timeROC.ts:1486
+  js::Obj<::rs::htest::timeROC::Total> se = [&]() { auto __o92 = js::make<::rs::htest::timeROC::Total>(); __o92->value = (js::deref(aP, "value")->value / js::deref(a, "value")->value); __o92->inf = ::rs::htest::timeROC::ratioInf(aP, a); return __o92; }();  // timeROC.ts:1487
+  double fp1 = (js::deref(c1P, "value")->value / js::deref(c1, "value")->value);  // timeROC.ts:1488
+  double fp2 = (js::deref(c2P, "value")->value / js::deref(c2, "value")->value);  // timeROC.ts:1489
+  js::Array<double> sp1 = js::cast<js::Array<double>>(::rs::htest::timeROC::ratioInf(c1P, c1).map([&](double v) -> double { return (-v); }));  // timeROC.ts:1490
+  js::Array<double> sp2 = js::cast<js::Array<double>>(::rs::htest::timeROC::ratioInf(c2P, c2).map([&](double v) -> double { return (-v); }));  // timeROC.ts:1491
+  js::Obj<::rs::htest::timeROC::Total> ppvD = js::fn_of(sum, "sum")(aP, c2P);  // timeROC.ts:1492
+  js::Obj<::rs::htest::timeROC::Total> negD = js::fn_of(sum, "sum")(c2N, aN);  // timeROC.ts:1493
+  return [&]() { auto __o93 = js::make<::rs::_anon::seSpPPVNPV_resItem>(); __o93->tp = js::deref(se, "value")->value; __o93->fp1 = fp1; __o93->fp2 = fp2; __o93->ppv = (js::deref(aP, "value")->value / js::deref(ppvD, "value")->value); __o93->npv1 = (js::deref(c1N, "value")->value / js::deref(negD, "value")->value); __o93->npv2 = (js::deref(c2N, "value")->value / js::deref(negD, "value")->value); __o93->inf = [&]() { auto __o94 = js::make<::rs::_anon::SeSpPPVNPVInference_se>(); __o94->se = js::deref(se, "inf")->inf; __o94->sp1 = sp1; __o94->sp2 = sp2; __o94->ppv = ::rs::htest::timeROC::ratioInf(aP, ppvD); __o94->npv1 = ::rs::htest::timeROC::ratioInf(c1N, negD); __o94->npv2 = ::rs::htest::timeROC::ratioInf(c2N, negD); return __o94; }(); __o93->stats = [&]() { auto __o95 = js::make<::rs::_anon::seSpPPVNPV_resItem_stats>(); js::spread_fields(__o95, ::rs::htest::timeROC::statsOf(at, competing)); __o95->positive = js::cast<double>(pos.reduce([&](double s, double v) -> double { return (s + v); }, 0.0)); __o95->negative = (js::length(pos) - js::cast<double>(pos.reduce([&](double s, double v) -> double { return (s + v); }, 0.0))); return __o95; }(); return __o93; }();  // timeROC.ts:1494
+}));  // timeROC.ts:1472
+  std::array<js::String, 6> keys = std::array<js::String, 6>{js::String("se"), js::String("sp1"), js::String("sp2"), js::String("ppv"), js::String("npv1"), js::String("npv2")};  // timeROC.ts:1501
+  js::Opt<js::Obj<::rs::htest::timeROC::SeSpPPVNPVInference>> inference = (iid ? js::cast<js::Opt<js::Obj<::rs::htest::timeROC::SeSpPPVNPVInference>>>([&]() { auto __o96 = js::make<::rs::htest::timeROC::SeSpPPVNPVInference>(); __o96->se = js::cast<js::Obj<::rs::_anon::SeSpPPVNPVInference_se>>(js::Object_fromEntries<js::Dict<js::Array<double>>>(js::cast<js::Array<std::tuple<js::String, js::Array<double>>>>(js::cast<js::Array<js::String>>(keys).map([&](js::String k) -> std::tuple<js::String, js::Array<double>> { return std::tuple<js::String, js::Array<double>>{k, js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return ::rs::htest::timeROC::sdOver(js::arg_copy(js::field_get<js::Array<double>>(js::deref(r, "inf")->inf, k))); }))}; })))); __o96->iid = js::cast<js::Obj<::rs::_anon::SeSpPPVNPVInference_iid>>(js::Object_fromEntries<js::Dict<js::Array<js::Array<double>>>>(js::cast<js::Array<std::tuple<js::String, js::Array<js::Array<double>>>>>(js::cast<js::Array<js::String>>(keys).map([&](js::String k) -> std::tuple<js::String, js::Array<js::Array<double>>> { return std::tuple<js::String, js::Array<js::Array<double>>>{k, js::cast<js::Array<js::Array<double>>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> js::Array<double> { return ::rs::htest::timeROC::sorted(data, js::arg_copy(js::field_get<js::Array<double>>(js::deref(r, "inf")->inf, k))); }))}; })))); return __o96; }()) : js::cast<js::Opt<js::Obj<::rs::htest::timeROC::SeSpPPVNPVInference>>>(js::undefined));  // timeROC.ts:1502
+  std::variant<js::Obj<::rs::_anon::TimeROCCommon_weights2>, js::Obj<::rs::_anon::TimeROCCommon_weights>> weights = ((js::is_null(js::deref(p, "cond")->cond) ? js::cast<std::variant<js::Obj<::rs::_anon::TimeROCCommon_weights2>, js::Obj<::rs::_anon::TimeROCCommon_weights>>>([&]() { auto __o99 = js::make<::rs::_anon::TimeROCCommon_weights>(); __o99->method = js::String("marginal"); __o99->ipcwTimes = js::cast<js::Array<double>>(js::deref(p, "times")->times.map([&](double t) -> double { return js::deref(::rs::htest::timeROC::marginalG(data, t), "Gt")->Gt; })); __o99->ipcwSubjectTimes = ::rs::htest::timeROC::sorted(data, js::arg_copy(js::cast<js::Array<double>>(js::deref(data, "ti")->ti.map([&](double k) -> double { return (((k > 0.0) ? js::get(js::deref(data, "G")->G, (k - 1.0)) : 1.0)); })))); return __o99; }()) : js::cast<std::variant<js::Obj<::rs::_anon::TimeROCCommon_weights2>, js::Obj<::rs::_anon::TimeROCCommon_weights>>>([&]() { auto __o100 = js::make<::rs::_anon::TimeROCCommon_weights2>(); __o100->method = js::deref(p, "weighting")->weighting; __o100->ipcwTimes = js::cast<js::Array<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::htest::timeROC::Conditional>>(js::deref(p, "cond")->cond), "at")->at.map([&](js::Array<double> g) -> js::Array<double> { return ::rs::htest::timeROC::sorted(data, g); })); __o100->ipcwSubjectTimes = ::rs::htest::timeROC::sorted(data, js::arg_copy(js::deref(js::cast<js::Obj<::rs::htest::timeROC::Conditional>>(js::deref(p, "cond")->cond), "left")->left)); return __o100; }())));  // timeROC.ts:1508
+  return js::cast<js::Obj<::rs::htest::timeROC::SeSpPPVNPVResult>>(::rs::internal::warnings::reported<std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon2>, js::Obj<::rs::_anon::seSpPPVNPV_Anon3>, js::Obj<::rs::_anon::seSpPPVNPV_Anon4>, js::Obj<::rs::_anon::seSpPPVNPV_Anon>>>(js::arg_copy(js::String("seSpPPVNPV")), [&]() -> std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon2>, js::Obj<::rs::_anon::seSpPPVNPV_Anon3>, js::Obj<::rs::_anon::seSpPPVNPV_Anon4>, js::Obj<::rs::_anon::seSpPPVNPV_Anon>> { auto __arg108 = js::cast<std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon2>, js::Obj<::rs::_anon::seSpPPVNPV_Anon3>, js::Obj<::rs::_anon::seSpPPVNPV_Anon4>, js::Obj<::rs::_anon::seSpPPVNPV_Anon>>>([&]() { js::Dict<js::Value> __o101; js::ref(__o101, "cutpoint") = js::to_value(cutpoint); js::ref(__o101, "times") = js::to_value(js::deref(p, "times")->times); js::ref(__o101, "n") = js::to_value(js::deref(data, "n")->n); js::ref(__o101, "competingRisks") = js::to_value(competing); js::ref(__o101, "tp") = js::to_value(js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "tp")->tp; }))); js::spread_fields(__o101, ((competing ? js::cast<std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon5>, js::Obj<::rs::_anon::seSpPPVNPV_Anon6>>>([&]() { auto __o102 = js::make<::rs::_anon::seSpPPVNPV_Anon5>(); __o102->fp1 = js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "fp1")->fp1; })); __o102->fp2 = js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "fp2")->fp2; })); return __o102; }()) : js::cast<std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon5>, js::Obj<::rs::_anon::seSpPPVNPV_Anon6>>>([&]() { auto __o103 = js::make<::rs::_anon::seSpPPVNPV_Anon6>(); __o103->fp = js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "fp1")->fp1; })); return __o103; }())))); js::ref(__o101, "ppv") = js::to_value(js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "ppv")->ppv; }))); js::spread_fields(__o101, ((competing ? js::cast<std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon7>, js::Obj<::rs::_anon::seSpPPVNPV_Anon8>>>([&]() { auto __o104 = js::make<::rs::_anon::seSpPPVNPV_Anon7>(); __o104->npv1 = js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "npv1")->npv1; })); __o104->npv2 = js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "npv2")->npv2; })); return __o104; }()) : js::cast<std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon7>, js::Obj<::rs::_anon::seSpPPVNPV_Anon8>>>([&]() { auto __o105 = js::make<::rs::_anon::seSpPPVNPV_Anon8>(); __o105->npv = js::cast<js::Array<double>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> double { return js::deref(r, "npv1")->npv1; })); return __o105; }())))); js::ref(__o101, "stats") = js::to_value(js::cast<js::Array<js::Obj<::rs::_anon::seSpPPVNPV_resItem_stats>>>(res.map([&](js::Obj<::rs::_anon::seSpPPVNPV_resItem> r) -> js::Obj<::rs::_anon::seSpPPVNPV_resItem_stats> { return js::deref(r, "stats")->stats; }))); js::ref(__o101, "weights") = js::to_value(weights); js::spread_fields(__o101, ((js::truthy(inference) ? js::cast<js::Value>([&]() { auto __o106 = js::make<::rs::_anon::seSpPPVNPV_Anon9>(); __o106->inference = js::cast<js::Obj<::rs::htest::timeROC::SeSpPPVNPVInference>>(inference); return __o106; }()) : js::cast<js::Value>(js::Dict<js::Value>())))); js::ref(__o101, "warnings") = js::to_value(((iid && (((js::length(js::deref(p, "times")->times) == 1.0) || js::deref(p, "times")->times.some([&](double t) -> bool { return !((js::get(js::deref(data, "u")->u, js::ii(0.0)) <= t)); })))) ? js::Array<js::String>{js::String("no non-missing arguments to max; returning -Inf"), js::String("NAs introduced by coercion to integer range")} : js::Array<js::String>{})); return js::Value(__o101); }()); auto __arg109 = js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::columnsUsage(js::length(time), js::arg_copy([&]() { js::Dict<js::Value> __o107; js::ref(__o107, "time") = js::cast<js::Value>(time); js::ref(__o107, "delta") = js::cast<js::Value>(delta); js::ref(__o107, "marker") = js::cast<js::Value>(marker); js::ref(__o107, "otherMarkers") = js::cast<js::Value>(js::deref(options, "otherMarkers")->otherMarkers); return __o107; }())))); return ::rs::internal::dataUsage::attachUsage<std::variant<js::Obj<::rs::_anon::seSpPPVNPV_Anon2>, js::Obj<::rs::_anon::seSpPPVNPV_Anon3>, js::Obj<::rs::_anon::seSpPPVNPV_Anon4>, js::Obj<::rs::_anon::seSpPPVNPV_Anon>>>(__arg108, __arg109); }(), js::Array<js::Value>{}));  // timeROC.ts:1511
 }
 
-// timeROC.ts:1404
+// timeROC.ts:1577
 js::Obj<::rs::htest::timeROC::TimeROCAucCurveResult> timeROCAucCurve(const std::variant<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>, js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>& fit, const js::Opt<js::Obj<::rs::htest::timeROC::TimeROCAucCurveOptions>>& options__arg) {
-  js::Obj<::rs::htest::timeROC::TimeROCAucCurveOptions> options = js::defaulted<js::Obj<::rs::htest::timeROC::TimeROCAucCurveOptions>>(options__arg, [&]() { return [&]() { auto __o101 = js::make<::rs::htest::timeROC::TimeROCAucCurveOptions>();  return __o101; }(); });
-  if (!js::options_known(options, ::rs::htest::timeROC::TIME_ROCAUC_CURVE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::TIME_ROCAUC_CURVE_KEYS), js::arg_copy(js::String("timeROCAucCurve"))); }  // timeROC.ts:1406
-  double which = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "fp")->fp), [&]() { return 2.0; });  // timeROC.ts:1408
+  js::Obj<::rs::htest::timeROC::TimeROCAucCurveOptions> options = js::defaulted<js::Obj<::rs::htest::timeROC::TimeROCAucCurveOptions>>(options__arg, [&]() { return [&]() { auto __o111 = js::make<::rs::htest::timeROC::TimeROCAucCurveOptions>();  return __o111; }(); });
+  if (!js::options_known(options, ::rs::htest::timeROC::TIME_ROCAUC_CURVE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::TIME_ROCAUC_CURVE_KEYS), js::arg_copy(js::String("timeROCAucCurve"))); }  // timeROC.ts:1579
+  double which = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "fp")->fp), [&]() { return 2.0; });  // timeROC.ts:1581
   if (((which != 1.0) && (which != 2.0))) {
-    throw js::RangeError(js::String("'fp' must be 1 or 2"));  // timeROC.ts:1409
-  }  // timeROC.ts:1409
-  double level = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "level")->level), [&]() { return 0.95; });  // timeROC.ts:1410
+    throw js::RangeError(js::String("'fp' must be 1 or 2"));  // timeROC.ts:1582
+  }  // timeROC.ts:1582
+  double level = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "level")->level), [&]() { return 0.95; });  // timeROC.ts:1583
   if (!(((level > 0.0) && (level < 1.0)))) {
-    throw js::RangeError(js::String("'level' must be in (0, 1)"));  // timeROC.ts:1411
-  }  // timeROC.ts:1411
-  double nSim = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "nSim")->nSim), [&]() { return 2000.0; });  // timeROC.ts:1412
+    throw js::RangeError(js::String("'level' must be in (0, 1)"));  // timeROC.ts:1584
+  }  // timeROC.ts:1584
+  double nSim = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "nSim")->nSim), [&]() { return 2000.0; });  // timeROC.ts:1585
   if ((!js::Number::isInteger(nSim) || (nSim < 1.0))) {
-    throw js::RangeError(js::String("'nSim' must be a positive integer"));  // timeROC.ts:1413
-  }  // timeROC.ts:1413
-  js::Obj<::rs::_anon::iidOf_Result> a = ::rs::htest::timeROC::iidOf(fit, which);  // timeROC.ts:1414
-  js::Obj<::rs::htest::timeROC::TimeROCInterval> iv = js::get(::rs::htest::timeROC::intervals(js::arg_copy(js::Array<js::Obj<::rs::_anon::iidOf_Result>>{a}), level, nSim), js::ii(0.0));  // timeROC.ts:1415
-  return js::cast<js::Obj<::rs::htest::timeROC::TimeROCAucCurveResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::timeROCAucCurve_Anon>>([&]() { auto __o102 = js::make<::rs::_anon::timeROCAucCurve_Anon>(); __o102->times = js::visit_ref<js::Array<double>>(fit, [&](const auto& __v103) -> const js::Array<double>& { return __v103->times; }); __o102->auc = js::deref(a, "auc")->auc; __o102->lower = js::cast<js::Array<double>>(js::deref(iv, "ci")->ci.map([&](std::array<double, 2> c) -> double { return (c[0] / 100.0); })); __o102->upper = js::cast<js::Array<double>>(js::deref(iv, "ci")->ci.map([&](std::array<double, 2> c) -> double { return (c[1] / 100.0); })); __o102->bandLower = js::cast<js::Array<double>>(js::deref(iv, "band")->band.map([&](std::array<double, 2> c) -> double { return (c[0] / 100.0); })); __o102->bandUpper = js::cast<js::Array<double>>(js::deref(iv, "band")->band.map([&](std::array<double, 2> c) -> double { return (c[1] / 100.0); })); __o102->warnings = js::array_lit<js::String>{js::spread(js::visit_ref<js::Array<js::String>>(fit, [&](const auto& __v104) -> const js::Array<js::String>& { return __v104->warnings; }))}.a; return __o102; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<std::variant<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>, js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>>{fit}))));  // timeROC.ts:1416
+    throw js::RangeError(js::String("'nSim' must be a positive integer"));  // timeROC.ts:1586
+  }  // timeROC.ts:1586
+  js::Obj<::rs::_anon::iidOf_Result> a = ::rs::htest::timeROC::iidOf(fit, which);  // timeROC.ts:1587
+  js::Obj<::rs::htest::timeROC::TimeROCInterval> iv = js::get(::rs::htest::timeROC::intervals(js::arg_copy(js::Array<js::Obj<::rs::_anon::iidOf_Result>>{a}), level, nSim), js::ii(0.0));  // timeROC.ts:1588
+  return js::cast<js::Obj<::rs::htest::timeROC::TimeROCAucCurveResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::timeROCAucCurve_Anon>>([&]() { auto __o112 = js::make<::rs::_anon::timeROCAucCurve_Anon>(); __o112->times = js::visit_ref<js::Array<double>>(fit, [&](const auto& __v113) -> const js::Array<double>& { return __v113->times; }); __o112->auc = js::deref(a, "auc")->auc; __o112->lower = js::cast<js::Array<double>>(js::deref(iv, "ci")->ci.map([&](std::array<double, 2> c) -> double { return (c[0] / 100.0); })); __o112->upper = js::cast<js::Array<double>>(js::deref(iv, "ci")->ci.map([&](std::array<double, 2> c) -> double { return (c[1] / 100.0); })); __o112->bandLower = js::cast<js::Array<double>>(js::deref(iv, "band")->band.map([&](std::array<double, 2> c) -> double { return (c[0] / 100.0); })); __o112->bandUpper = js::cast<js::Array<double>>(js::deref(iv, "band")->band.map([&](std::array<double, 2> c) -> double { return (c[1] / 100.0); })); __o112->warnings = js::array_lit<js::String>{js::spread(js::visit_ref<js::Array<js::String>>(fit, [&](const auto& __v114) -> const js::Array<js::String>& { return __v114->warnings; }))}.a; return __o112; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<std::variant<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>, js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>>{fit}))));  // timeROC.ts:1589
 }
 
-// timeROC.ts:1453
+// timeROC.ts:1626
 js::Obj<::rs::htest::timeROC::TimeROCAucDiffResult> timeROCAucDiff(const std::variant<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>, js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>& x, const std::variant<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>, js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>& y, const js::Opt<js::Obj<::rs::_anon::timeROCAucDiff_options>>& options__arg) {
-  js::Obj<::rs::_anon::timeROCAucDiff_options> options = js::defaulted<js::Obj<::rs::_anon::timeROCAucDiff_options>>(options__arg, [&]() { return [&]() { auto __o106 = js::make<::rs::_anon::timeROCAucDiff_options>();  return __o106; }(); });
-  if (!js::options_known(options, ::rs::htest::timeROC::TIME_ROCAUC_DIFF_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::TIME_ROCAUC_DIFF_KEYS), js::arg_copy(js::String("timeROCAucDiff"))); }  // timeROC.ts:1455
-  double which = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "fp")->fp), [&]() { return 2.0; });  // timeROC.ts:1457
+  js::Obj<::rs::_anon::timeROCAucDiff_options> options = js::defaulted<js::Obj<::rs::_anon::timeROCAucDiff_options>>(options__arg, [&]() { return [&]() { auto __o116 = js::make<::rs::_anon::timeROCAucDiff_options>();  return __o116; }(); });
+  if (!js::options_known(options, ::rs::htest::timeROC::TIME_ROCAUC_DIFF_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::TIME_ROCAUC_DIFF_KEYS), js::arg_copy(js::String("timeROCAucDiff"))); }  // timeROC.ts:1628
+  double which = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "fp")->fp), [&]() { return 2.0; });  // timeROC.ts:1630
   if (((which != 1.0) && (which != 2.0))) {
-    throw js::RangeError(js::String("'fp' must be 1 or 2"));  // timeROC.ts:1458
-  }  // timeROC.ts:1458
-  double level = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "level")->level), [&]() { return 0.95; });  // timeROC.ts:1459
+    throw js::RangeError(js::String("'fp' must be 1 or 2"));  // timeROC.ts:1631
+  }  // timeROC.ts:1631
+  double level = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "level")->level), [&]() { return 0.95; });  // timeROC.ts:1632
   if (!(((level > 0.0) && (level < 1.0)))) {
-    throw js::RangeError(js::String("'level' must be in (0, 1)"));  // timeROC.ts:1460
-  }  // timeROC.ts:1460
-  ::rs::htest::timeROC::timeROCCompare(x, y);  // timeROC.ts:1461
-  js::Obj<::rs::_anon::iidOf_Result> a = ::rs::htest::timeROC::iidOf(x, which);  // timeROC.ts:1462
-  js::Obj<::rs::_anon::iidOf_Result> b = ::rs::htest::timeROC::iidOf(y, which);  // timeROC.ts:1463
-  double z = js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + level)) / 2.0)))));  // timeROC.ts:1464
-  js::Array<double> diff = js::cast<js::Array<double>>(js::deref(a, "auc")->auc.map([&](double v, double j) -> double { return (v - js::get(js::deref(b, "auc")->auc, js::ii(j))); }));  // timeROC.ts:1465
-  js::Array<double> se = js::cast<js::Array<double>>(js::deref(a, "iid")->iid.map([&](js::Array<double> col, double j) -> double { return ::rs::htest::timeROC::sdOver(js::arg_copy(js::cast<js::Array<double>>(col.map([&](double v, double i) -> double { return (v - js::get(js::get_row(js::deref(b, "iid")->iid, js::ii(j)), js::ii(i))); })))); }));  // timeROC.ts:1466
-  return js::cast<js::Obj<::rs::htest::timeROC::TimeROCAucDiffResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::timeROCAucDiff_Anon>>([&]() { auto __o107 = js::make<::rs::_anon::timeROCAucDiff_Anon>(); __o107->times = js::visit_ref<js::Array<double>>(x, [&](const auto& __v108) -> const js::Array<double>& { return __v108->times; }); __o107->diff = diff; __o107->lower = js::cast<js::Array<double>>(diff.map([&](double v, double j) -> double { return (v - (z * js::get(se, js::ii(j)))); })); __o107->upper = js::cast<js::Array<double>>(diff.map([&](double v, double j) -> double { return (v + (z * js::get(se, js::ii(j)))); })); __o107->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(js::array_lit<js::String>{js::spread(js::visit_ref<js::Array<js::String>>(x, [&](const auto& __v109) -> const js::Array<js::String>& { return __v109->warnings; })), js::spread(js::visit_ref<js::Array<js::String>>(y, [&](const auto& __v110) -> const js::Array<js::String>& { return __v110->warnings; }))}.a))}.a; return __o107; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<std::variant<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>, js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>>{x, y}))));  // timeROC.ts:1467
+    throw js::RangeError(js::String("'level' must be in (0, 1)"));  // timeROC.ts:1633
+  }  // timeROC.ts:1633
+  ::rs::htest::timeROC::timeROCCompare(x, y);  // timeROC.ts:1634
+  js::Obj<::rs::_anon::iidOf_Result> a = ::rs::htest::timeROC::iidOf(x, which);  // timeROC.ts:1635
+  js::Obj<::rs::_anon::iidOf_Result> b = ::rs::htest::timeROC::iidOf(y, which);  // timeROC.ts:1636
+  double z = js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + level)) / 2.0)))));  // timeROC.ts:1637
+  js::Array<double> diff = js::cast<js::Array<double>>(js::deref(a, "auc")->auc.map([&](double v, double j) -> double { return (v - js::get(js::deref(b, "auc")->auc, js::ii(j))); }));  // timeROC.ts:1638
+  js::Array<double> se = js::cast<js::Array<double>>(js::deref(a, "iid")->iid.map([&](js::Array<double> col, double j) -> double { return ::rs::htest::timeROC::sdOver(js::arg_copy(js::cast<js::Array<double>>(col.map([&](double v, double i) -> double { return (v - js::get(js::get_row(js::deref(b, "iid")->iid, js::ii(j)), js::ii(i))); })))); }));  // timeROC.ts:1639
+  return js::cast<js::Obj<::rs::htest::timeROC::TimeROCAucDiffResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::timeROCAucDiff_Anon>>([&]() { auto __o117 = js::make<::rs::_anon::timeROCAucDiff_Anon>(); __o117->times = js::visit_ref<js::Array<double>>(x, [&](const auto& __v118) -> const js::Array<double>& { return __v118->times; }); __o117->diff = diff; __o117->lower = js::cast<js::Array<double>>(diff.map([&](double v, double j) -> double { return (v - (z * js::get(se, js::ii(j)))); })); __o117->upper = js::cast<js::Array<double>>(diff.map([&](double v, double j) -> double { return (v + (z * js::get(se, js::ii(j)))); })); __o117->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(js::array_lit<js::String>{js::spread(js::visit_ref<js::Array<js::String>>(x, [&](const auto& __v119) -> const js::Array<js::String>& { return __v119->warnings; })), js::spread(js::visit_ref<js::Array<js::String>>(y, [&](const auto& __v120) -> const js::Array<js::String>& { return __v120->warnings; }))}.a))}.a; return __o117; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<std::variant<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>, js::Obj<::rs::htest::timeROC::TimeROCSingleResult>>>{x, y}))));  // timeROC.ts:1640
 }
 
-// timeROC.ts:1531
+// timeROC.ts:1704
 double kmOf(const js::Array<double>& time, const js::Array<double>& status, const js::Array<double>& byTime, std::function<bool(double)> sel, double t) {
-  double atRisk = 0.0;  // timeROC.ts:1532
+  double atRisk = 0.0;  // timeROC.ts:1705
   for (double i : js::arg_copy(byTime)) {
     if (js::fn_of(sel, "sel")(i)) {
-      atRisk++;  // timeROC.ts:1533
-    }  // timeROC.ts:1533
-  }  // timeROC.ts:1533
-  double surv = 1.0;  // timeROC.ts:1534
-  double k = 0.0;  // timeROC.ts:1535
+      atRisk++;  // timeROC.ts:1706
+    }  // timeROC.ts:1706
+  }  // timeROC.ts:1706
+  double surv = 1.0;  // timeROC.ts:1707
+  double k = 0.0;  // timeROC.ts:1708
   while (((k < js::length(byTime)) && (js::get(time, js::get(byTime, js::ii(k))) <= t))) {
-    double u = js::get(time, js::get(byTime, js::ii(k)));  // timeROC.ts:1537
-    double ev = 0.0;  // timeROC.ts:1538
-    double all = 0.0;  // timeROC.ts:1539
+    double u = js::get(time, js::get(byTime, js::ii(k)));  // timeROC.ts:1710
+    double ev = 0.0;  // timeROC.ts:1711
+    double all = 0.0;  // timeROC.ts:1712
     for (; ((k < js::length(byTime)) && (js::get(time, js::get(byTime, js::ii(k))) == u)); k++) {
-      double i = js::get(byTime, js::ii(k));  // timeROC.ts:1541
+      double i = js::get(byTime, js::ii(k));  // timeROC.ts:1714
       if (!js::fn_of(sel, "sel")(i)) {
         continue;
-      }  // timeROC.ts:1542
+      }  // timeROC.ts:1715
       if (js::seq(js::get_opt(status, i), 1.0)) {
-        ev++;  // timeROC.ts:1543
-      }  // timeROC.ts:1543
-      all++;  // timeROC.ts:1544
-    }  // timeROC.ts:1540
+        ev++;  // timeROC.ts:1716
+      }  // timeROC.ts:1716
+      all++;  // timeROC.ts:1717
+    }  // timeROC.ts:1713
     if (((atRisk > 0.0) && (ev > 0.0))) {
-      (surv *= (1.0 - (ev / atRisk)));  // timeROC.ts:1546
-    }  // timeROC.ts:1546
-    (atRisk -= all);  // timeROC.ts:1547
-  }  // timeROC.ts:1536
-  return surv;  // timeROC.ts:1549
+      (surv *= (1.0 - (ev / atRisk)));  // timeROC.ts:1719
+    }  // timeROC.ts:1719
+    (atRisk -= all);  // timeROC.ts:1720
+  }  // timeROC.ts:1709
+  return surv;  // timeROC.ts:1722
 }
 
-// timeROC.ts:1556
+// timeROC.ts:1729
 js::Array<double> nneSurvivals(const js::Array<double>& time, const js::Array<double>& status, const js::Array<double>& marker, const js::Array<double>& byTime, double t, const js::Obj<::rs::htest::timeROC::SurvivalROCOptions>& options) {
-  double n = js::length(marker);  // timeROC.ts:1558
-  js::Array<double> byMarker = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; }).sort([&](double a, double b) -> double { return (js::get(marker, a) - js::get(marker, b)); });  // timeROC.ts:1559
-  js::Array<double> sorted = js::cast<js::Array<double>>(byMarker.map([&](double i) -> double { return js::get(marker, i); }));  // timeROC.ts:1560
-  js::Int32Array position = js::Int32Array(n);  // timeROC.ts:1561
-  for (std::array<double, 2> __e111 : js::arg_copy(js::cast<js::Iter<std::array<double, 2>>>(byMarker.entries()))) {
-    double k = __e111[0];
-    double i = __e111[1];
-    (js::ref(position, i) = k);  // timeROC.ts:1562
-  }  // timeROC.ts:1562
-  js::Int32Array timePos = js::Int32Array(js::Array_from<double>(byTime, [&](double i) -> double { return js::get(position, i); }));  // timeROC.ts:1564
-  js::Float64Array timeOf = js::Float64Array(js::Array_from<double>(byTime, [&](double i) -> double { return js::get(time, i); }));  // timeROC.ts:1565
-  js::Uint8Array eventOf = js::Uint8Array(js::Array_from<double>(byTime, [&](double i) -> double { return ((js::seq(js::get_opt(status, i), 1.0) ? 1.0 : 0.0)); }));  // timeROC.ts:1566
-  auto __d112 = options;  // timeROC.ts:1567
-  js::Opt<double> span = js::deref(__d112, "span")->span;
-  js::Opt<double> lambda = js::deref(__d112, "lambda")->lambda;
-  bool asymmetric = js::seq(js::deref(options, "window")->window, js::String("asymmetric"));  // timeROC.ts:1568
-  double h = (js::is_undefined(span) ? 0.0 : js::Math::floor((asymmetric ? (n * js::cast<double>(span)) : ((n * js::cast<double>(span)) + 0.5))));  // timeROC.ts:1571
+  double n = js::length(marker);  // timeROC.ts:1731
+  js::Array<double> byMarker = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; }).sort([&](double a, double b) -> double { return (js::get(marker, a) - js::get(marker, b)); });  // timeROC.ts:1732
+  js::Array<double> sorted = js::cast<js::Array<double>>(byMarker.map([&](double i) -> double { return js::get(marker, i); }));  // timeROC.ts:1733
+  js::Int32Array position = js::Int32Array(n);  // timeROC.ts:1734
+  for (std::array<double, 2> __e121 : js::arg_copy(js::cast<js::Iter<std::array<double, 2>>>(byMarker.entries()))) {
+    double k = __e121[0];
+    double i = __e121[1];
+    (js::ref(position, i) = k);  // timeROC.ts:1735
+  }  // timeROC.ts:1735
+  js::Int32Array timePos = js::Int32Array(js::Array_from<double>(byTime, [&](double i) -> double { return js::get(position, i); }));  // timeROC.ts:1737
+  js::Float64Array timeOf = js::Float64Array(js::Array_from<double>(byTime, [&](double i) -> double { return js::get(time, i); }));  // timeROC.ts:1738
+  js::Uint8Array eventOf = js::Uint8Array(js::Array_from<double>(byTime, [&](double i) -> double { return ((js::seq(js::get_opt(status, i), 1.0) ? 1.0 : 0.0)); }));  // timeROC.ts:1739
+  auto __d122 = options;  // timeROC.ts:1740
+  js::Opt<double> span = js::deref(__d122, "span")->span;
+  js::Opt<double> lambda = js::deref(__d122, "lambda")->lambda;
+  bool asymmetric = js::seq(js::deref(options, "window")->window, js::String("asymmetric"));  // timeROC.ts:1741
+  double h = (js::is_undefined(span) ? 0.0 : js::Math::floor((asymmetric ? (n * js::cast<double>(span)) : ((n * js::cast<double>(span)) + 0.5))));  // timeROC.ts:1744
   auto lowest = [&](double from, std::function<bool(double)> inside) -> double {
-  double k = from;  // timeROC.ts:1573
+  double k = from;  // timeROC.ts:1746
   while (((k > 0.0) && js::fn_of(inside, "inside")(js::get(sorted, (k - 1.0))))) {
-    k--;  // timeROC.ts:1573
-  }  // timeROC.ts:1573
-  return k;  // timeROC.ts:1573
-};  // timeROC.ts:1573
+    k--;  // timeROC.ts:1746
+  }  // timeROC.ts:1746
+  return k;  // timeROC.ts:1746
+};  // timeROC.ts:1746
   auto highest = [&](double from, std::function<bool(double)> inside) -> double {
-  double k = from;  // timeROC.ts:1574
+  double k = from;  // timeROC.ts:1747
   while (((k < (n - 1.0)) && js::fn_of(inside, "inside")(js::get(sorted, (k + 1.0))))) {
-    k++;  // timeROC.ts:1574
-  }  // timeROC.ts:1574
-  return k;  // timeROC.ts:1574
-};  // timeROC.ts:1574
-  js::Map<double, double> byValue = js::Map<double, double>();  // timeROC.ts:1575
+    k++;  // timeROC.ts:1747
+  }  // timeROC.ts:1747
+  return k;  // timeROC.ts:1747
+};  // timeROC.ts:1747
+  js::Map<double, double> byValue = js::Map<double, double>();  // timeROC.ts:1748
   for (double first = 0.0; (first < n); first++) {
-    double x = js::get(sorted, js::ii(first));  // timeROC.ts:1578
+    double x = js::get(sorted, js::ii(first));  // timeROC.ts:1751
     if (((first > 0.0) && js::seq(js::get_opt(sorted, js::ii((first - 1.0))), x))) {
       continue;
-    }  // timeROC.ts:1579
-    double last = first;  // timeROC.ts:1580
+    }  // timeROC.ts:1752
+    double last = first;  // timeROC.ts:1753
     while (((last < (n - 1.0)) && js::seq(js::get_opt(sorted, js::ii((last + 1.0))), x))) {
-      last++;  // timeROC.ts:1581
-    }  // timeROC.ts:1581
-    double lo = js::NaN;  // timeROC.ts:1582
-    double hi = js::NaN;  // timeROC.ts:1582
+      last++;  // timeROC.ts:1754
+    }  // timeROC.ts:1754
+    double lo = js::NaN;  // timeROC.ts:1755
+    double hi = js::NaN;  // timeROC.ts:1755
     if (js::is_undefined(span)) {
-      double lam = js::cast<double>(lambda);  // timeROC.ts:1584
-      auto inside = [&](double y) -> bool { return (js::Math::exp((-(js::pow(((((y - x)) / lam)), 2.0)))) > 0.0); };  // timeROC.ts:1585
-      (lo = js::fn_of(lowest, "lowest")(first, inside));  // timeROC.ts:1586
-      (hi = js::fn_of(highest, "highest")(last, inside));  // timeROC.ts:1587
-    }  // timeROC.ts:1583
+      double lam = js::cast<double>(lambda);  // timeROC.ts:1757
+      auto inside = [&](double y) -> bool { return (js::Math::exp((-(js::pow(((((y - x)) / lam)), 2.0)))) > 0.0); };  // timeROC.ts:1758
+      (lo = js::fn_of(lowest, "lowest")(first, inside));  // timeROC.ts:1759
+      (hi = js::fn_of(highest, "highest")(last, inside));  // timeROC.ts:1760
+    }  // timeROC.ts:1756
     else {
-      double U = js::get(sorted, js::Math::min((first + h), (n - 1.0)));  // timeROC.ts:1589
-      (hi = js::fn_of(highest, "highest")(js::Math::min((first + h), (n - 1.0)), [&](double y) -> bool { return (y <= U); }));  // timeROC.ts:1590
-      (lo = (asymmetric ? first : js::fn_of(lowest, "lowest")(first, [&](double y) -> bool { return ((x - y) <= (U - x)); })));  // timeROC.ts:1592
+      double U = js::get(sorted, js::Math::min((first + h), (n - 1.0)));  // timeROC.ts:1762
+      (hi = js::fn_of(highest, "highest")(js::Math::min((first + h), (n - 1.0)), [&](double y) -> bool { return (y <= U); }));  // timeROC.ts:1763
+      (lo = (asymmetric ? first : js::fn_of(lowest, "lowest")(first, [&](double y) -> bool { return ((x - y) <= (U - x)); })));  // timeROC.ts:1765
     }
-    double atRisk = ((hi - lo) + 1.0);  // timeROC.ts:1595
-    double surv = 1.0;  // timeROC.ts:1596
-    double k = 0.0;  // timeROC.ts:1597
+    double atRisk = ((hi - lo) + 1.0);  // timeROC.ts:1768
+    double surv = 1.0;  // timeROC.ts:1769
+    double k = 0.0;  // timeROC.ts:1770
     while (((k < n) && (js::get(timeOf, js::ii(k)) <= t))) {
-      double u = js::get(timeOf, js::ii(k));  // timeROC.ts:1599
-      double ev = 0.0;  // timeROC.ts:1600
-      double all = 0.0;  // timeROC.ts:1601
+      double u = js::get(timeOf, js::ii(k));  // timeROC.ts:1772
+      double ev = 0.0;  // timeROC.ts:1773
+      double all = 0.0;  // timeROC.ts:1774
       for (; ((k < n) && js::seq(js::get_opt(timeOf, js::ii(k)), u)); k++) {
-        double p = js::get(timePos, js::ii(k));  // timeROC.ts:1603
+        double p = js::get(timePos, js::ii(k));  // timeROC.ts:1776
         if (((p < lo) || (p > hi))) {
           continue;
-        }  // timeROC.ts:1604
-        (ev += js::get(eventOf, js::ii(k)));  // timeROC.ts:1605
-        all++;  // timeROC.ts:1606
-      }  // timeROC.ts:1602
+        }  // timeROC.ts:1777
+        (ev += js::get(eventOf, js::ii(k)));  // timeROC.ts:1778
+        all++;  // timeROC.ts:1779
+      }  // timeROC.ts:1775
       if (((atRisk > 0.0) && (ev > 0.0))) {
-        (surv *= (1.0 - (ev / atRisk)));  // timeROC.ts:1608
-      }  // timeROC.ts:1608
-      (atRisk -= all);  // timeROC.ts:1609
-    }  // timeROC.ts:1598
-    js::cast<js::Map<double, double>>(byValue.set(x, surv));  // timeROC.ts:1611
-  }  // timeROC.ts:1576
-  return js::cast<js::Array<double>>(marker.map([&](double x) -> double { return js::cast<double>(js::cast<js::Opt<double>>(byValue.get(x))); }));  // timeROC.ts:1613
+        (surv *= (1.0 - (ev / atRisk)));  // timeROC.ts:1781
+      }  // timeROC.ts:1781
+      (atRisk -= all);  // timeROC.ts:1782
+    }  // timeROC.ts:1771
+    js::cast<js::Map<double, double>>(byValue.set(x, surv));  // timeROC.ts:1784
+  }  // timeROC.ts:1749
+  return js::cast<js::Array<double>>(marker.map([&](double x) -> double { return js::cast<double>(js::cast<js::Opt<double>>(byValue.get(x))); }));  // timeROC.ts:1786
 }
 
-// timeROC.ts:1656
+// timeROC.ts:1829
 js::Obj<::rs::htest::timeROC::SurvivalROCResult> survivalROC(js::Array<double> time, js::Array<js::Opt<std::variant<bool, double, js::String>>> status, js::Array<double> marker, js::Obj<::rs::htest::timeROC::SurvivalROCOptions> options) {
-  if (!js::options_known(options, ::rs::htest::timeROC::SURVIVAL_ROC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::SURVIVAL_ROC_KEYS), js::arg_copy(js::String("survivalROC"))); }  // timeROC.ts:1658
-  if (js::Value __c113 = js::string_option(options, js::String("window")); !js::is_undefined(__c113)) { ::rs::internal::checkOptions::checkOptionChoice(__c113, js::arg_copy(js::String("window")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::SURVIVAL_ROC_WINDOW_VALUES), js::arg_copy(js::String("survivalROC"))); }  // timeROC.ts:1659
-  (time = ::rs::internal::missing::naNumbers<js::Array<double>>(time));  // timeROC.ts:1660
-  (status = ::rs::internal::missing::naNumbers<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(status));  // timeROC.ts:1661
-  (marker = ::rs::internal::missing::naNumbers<js::Array<double>>(marker));  // timeROC.ts:1662
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::timeROC::SurvivalROCOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("cutValues")})));  // timeROC.ts:1663
-  (status = ::rs::internal::missing::naLabels<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(status));  // timeROC.ts:1664
+  if (!js::options_known(options, ::rs::htest::timeROC::SURVIVAL_ROC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::SURVIVAL_ROC_KEYS), js::arg_copy(js::String("survivalROC"))); }  // timeROC.ts:1831
+  if (js::Value __c123 = js::string_option(options, js::String("window")); !js::is_undefined(__c123)) { ::rs::internal::checkOptions::checkOptionChoice(__c123, js::arg_copy(js::String("window")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::SURVIVAL_ROC_WINDOW_VALUES), js::arg_copy(js::String("survivalROC"))); }  // timeROC.ts:1832
+  (time = ::rs::internal::missing::naNumbers<js::Array<double>>(time));  // timeROC.ts:1833
+  (status = ::rs::internal::missing::naNumbers<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(status));  // timeROC.ts:1834
+  (marker = ::rs::internal::missing::naNumbers<js::Array<double>>(marker));  // timeROC.ts:1835
+  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::timeROC::SurvivalROCOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("cutValues")})));  // timeROC.ts:1836
+  (status = ::rs::internal::missing::naLabels<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(status));  // timeROC.ts:1837
   if ((js::is_null_value(options) || !js::is_object(options))) {
-    throw js::TypeError(js::String("survivalROC: 'options' with 'predictTime' is required"));  // timeROC.ts:1665
-  }  // timeROC.ts:1665
-  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("method")}));  // timeROC.ts:1667
-  js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return (((!js::is_undefined(js::deref(options, "span")->span) || !js::is_undefined(js::deref(options, "lambda")->lambda)) ? js::String("NNE") : js::String("KM"))); });  // timeROC.ts:1668
+    throw js::TypeError(js::String("survivalROC: 'options' with 'predictTime' is required"));  // timeROC.ts:1838
+  }  // timeROC.ts:1838
+  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("method")}));  // timeROC.ts:1840
+  js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return (((!js::is_undefined(js::deref(options, "span")->span) || !js::is_undefined(js::deref(options, "lambda")->lambda)) ? js::String("NNE") : js::String("KM"))); });  // timeROC.ts:1841
   if (((method != std::string_view("KM", 2)) && (method != std::string_view("NNE", 3)))) {
-    throw js::RangeError(js::String("'method' must be \"KM\" or \"NNE\""));  // timeROC.ts:1669
-  }  // timeROC.ts:1669
+    throw js::RangeError(js::String("'method' must be \"KM\" or \"NNE\""));  // timeROC.ts:1842
+  }  // timeROC.ts:1842
   if ((method == std::string_view("NNE", 3))) {
     if ((js::is_undefined(js::deref(options, "span")->span) && js::is_undefined(js::deref(options, "lambda")->lambda))) {
-      throw js::RangeError(js::String("method \"NNE\" requires 'span' or 'lambda'"));  // timeROC.ts:1672
-    }  // timeROC.ts:1672
+      throw js::RangeError(js::String("method \"NNE\" requires 'span' or 'lambda'"));  // timeROC.ts:1845
+    }  // timeROC.ts:1845
     if ((!js::is_undefined(js::deref(options, "span")->span) && (((!js::is_number(js::deref(options, "span")->span) || !js::Number_isFinite_value(js::deref(options, "span")->span)) || (js::cast<double>(js::deref(options, "span")->span) < 0.0))))) {
-      throw js::RangeError(js::String("'span' must be a finite number at least 0"));  // timeROC.ts:1673
-    }  // timeROC.ts:1673
+      throw js::RangeError(js::String("'span' must be a finite number at least 0"));  // timeROC.ts:1846
+    }  // timeROC.ts:1846
     if ((js::is_undefined(js::deref(options, "span")->span) && (((!js::is_number(js::deref(options, "lambda")->lambda) || !js::Number_isFinite_value(js::deref(options, "lambda")->lambda)) || (js::cast<double>(js::deref(options, "lambda")->lambda) <= 0.0))))) {
-      throw js::RangeError(js::String("'lambda' must be a positive finite number"));  // timeROC.ts:1674
-    }  // timeROC.ts:1674
+      throw js::RangeError(js::String("'lambda' must be a positive finite number"));  // timeROC.ts:1847
+    }  // timeROC.ts:1847
     if (((!js::is_undefined(js::deref(options, "window")->window) && (js::cast<js::String>(js::deref(options, "window")->window) != js::String("symmetric"))) && (js::cast<js::String>(js::deref(options, "window")->window) != js::String("asymmetric")))) {
-      throw js::RangeError(js::String("'window' must be \"symmetric\" or \"asymmetric\""));  // timeROC.ts:1675
-    }  // timeROC.ts:1675
-  }  // timeROC.ts:1670
-  ::rs::internal::levels::checkLevelsKeys(js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::Array<js::String>{js::String("status")}), js::arg_copy(js::String("survivalROC")));  // timeROC.ts:1679
-  js::Array<double> events = ::rs::internal::eventCode::eventStatusLevels(js::cast<js::Array<js::Value>>(status), js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::String("survivalROC")));  // timeROC.ts:1680
-  js::Array<double> keep = ::rs::htest::timeROC::completeCases(time, events, marker);  // timeROC.ts:1681
-  js::Array<double> t = js::cast<js::Array<double>>(keep.map([&](double i) -> double { return js::get(time, i); }));  // timeROC.ts:1682
-  js::Array<double> st = js::cast<js::Array<double>>(keep.map([&](double i) -> double { return js::get(events, i); }));  // timeROC.ts:1683
-  js::Array<double> m = js::cast<js::Array<double>>(keep.map([&](double i) -> double { return js::get(marker, i); }));  // timeROC.ts:1684
-  double n = js::length(t);  // timeROC.ts:1685
+      throw js::RangeError(js::String("'window' must be \"symmetric\" or \"asymmetric\""));  // timeROC.ts:1848
+    }  // timeROC.ts:1848
+  }  // timeROC.ts:1843
+  ::rs::internal::levels::checkLevelsKeys(js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::Array<js::String>{js::String("status")}), js::arg_copy(js::String("survivalROC")));  // timeROC.ts:1852
+  js::Array<double> events = ::rs::internal::eventCode::eventStatusLevels(js::cast<js::Array<js::Value>>(status), js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::String("survivalROC")));  // timeROC.ts:1853
+  js::Array<double> keep = ::rs::htest::timeROC::completeCases(time, events, marker);  // timeROC.ts:1854
+  js::Array<double> t = js::cast<js::Array<double>>(keep.map([&](double i) -> double { return js::get(time, i); }));  // timeROC.ts:1855
+  js::Array<double> st = js::cast<js::Array<double>>(keep.map([&](double i) -> double { return js::get(events, i); }));  // timeROC.ts:1856
+  js::Array<double> m = js::cast<js::Array<double>>(keep.map([&](double i) -> double { return js::get(marker, i); }));  // timeROC.ts:1857
+  double n = js::length(t);  // timeROC.ts:1858
   if ((n == 0.0)) {
-    throw js::RangeError(js::String("no subjects (without NA)"));  // timeROC.ts:1686
-  }  // timeROC.ts:1686
-  double pt = js::deref(options, "predictTime")->predictTime;  // timeROC.ts:1687
+    throw js::RangeError(js::String("no subjects (without NA)"));  // timeROC.ts:1859
+  }  // timeROC.ts:1859
+  double pt = js::deref(options, "predictTime")->predictTime;  // timeROC.ts:1860
   if ((!js::is_number(pt) || !js::Number::isFinite(pt))) {
-    throw js::RangeError(js::String("'predictTime' must be a finite number"));  // timeROC.ts:1688
-  }  // timeROC.ts:1688
-  js::Array<double> cuts = (js::is_undefined(js::deref(options, "cutValues")->cutValues) ? js::array_lit<double>{js::spread(js::Set<double>(m))}.a.sort([&](double a, double b) -> double { return (a - b); }) : ::rs::htest::timeROC::checkVector(js::arg_copy(js::cast<js::Array<double>>(js::deref(options, "cutValues")->cutValues)), js::arg_copy(js::String("cutValues"))).sort([&](double a, double b) -> double { return (a - b); }));  // timeROC.ts:1691
-  js::Array<double> byTime = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; }).sort([&](double a, double b) -> double { return (js::get(t, a) - js::get(t, b)); });  // timeROC.ts:1692
-  double St = ::rs::htest::timeROC::kmOf(t, st, byTime, js::cast<std::function<bool(double)>>([&]() -> bool { return true; }), pt);  // timeROC.ts:1693
-  js::Opt<js::Array<double>> Si = ((method == std::string_view("NNE", 3)) ? js::cast<js::Opt<js::Array<double>>>(::rs::htest::timeROC::nneSurvivals(t, st, m, byTime, pt, options)) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // timeROC.ts:1695
-  double Snne = (js::is_undefined(Si) ? js::NaN : (js::cast<double>(js::cast<js::Array<double>>(Si).reduce([&](double a, double b) -> double { return (a + b); }, 0.0)) / n));  // timeROC.ts:1696
-  js::Array<double> cutValues = js::array_lit<double>{(-js::Infinity), js::spread(cuts)}.a;  // timeROC.ts:1697
-  js::Array<double> tp = js::Array<double>{};  // timeROC.ts:1698
-  js::Array<double> fp = js::Array<double>{};  // timeROC.ts:1699
-  for (std::array<double, 2> __e114 : js::arg_copy(js::cast<js::Iter<std::array<double, 2>>>(cutValues.entries()))) {
-    double k = __e114[0];
-    double c = __e114[1];
+    throw js::RangeError(js::String("'predictTime' must be a finite number"));  // timeROC.ts:1861
+  }  // timeROC.ts:1861
+  js::Array<double> cuts = (js::is_undefined(js::deref(options, "cutValues")->cutValues) ? js::array_lit<double>{js::spread(js::Set<double>(m))}.a.sort([&](double a, double b) -> double { return (a - b); }) : ::rs::htest::timeROC::checkVector(js::arg_copy(js::cast<js::Array<double>>(js::deref(options, "cutValues")->cutValues)), js::arg_copy(js::String("cutValues"))).sort([&](double a, double b) -> double { return (a - b); }));  // timeROC.ts:1864
+  js::Array<double> byTime = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; }).sort([&](double a, double b) -> double { return (js::get(t, a) - js::get(t, b)); });  // timeROC.ts:1865
+  double St = ::rs::htest::timeROC::kmOf(t, st, byTime, js::cast<std::function<bool(double)>>([&]() -> bool { return true; }), pt);  // timeROC.ts:1866
+  js::Opt<js::Array<double>> Si = ((method == std::string_view("NNE", 3)) ? js::cast<js::Opt<js::Array<double>>>(::rs::htest::timeROC::nneSurvivals(t, st, m, byTime, pt, options)) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // timeROC.ts:1868
+  double Snne = (js::is_undefined(Si) ? js::NaN : (js::cast<double>(js::cast<js::Array<double>>(Si).reduce([&](double a, double b) -> double { return (a + b); }, 0.0)) / n));  // timeROC.ts:1869
+  js::Array<double> cutValues = js::array_lit<double>{(-js::Infinity), js::spread(cuts)}.a;  // timeROC.ts:1870
+  js::Array<double> tp = js::Array<double>{};  // timeROC.ts:1871
+  js::Array<double> fp = js::Array<double>{};  // timeROC.ts:1872
+  for (std::array<double, 2> __e124 : js::arg_copy(js::cast<js::Iter<std::array<double, 2>>>(cutValues.entries()))) {
+    double k = __e124[0];
+    double c = __e124[1];
     if (((k == (js::length(cutValues) - 1.0)) && (js::length(cutValues) > 2.0))) {
-      tp.push(0.0);  // timeROC.ts:1702
-      fp.push(0.0);  // timeROC.ts:1703
+      tp.push(0.0);  // timeROC.ts:1875
+      fp.push(0.0);  // timeROC.ts:1876
       break;
-    }  // timeROC.ts:1701
-    double count = js::cast<double>(m.reduce([&](double acc, double v) -> double { return (acc + (((v > c) ? 1.0 : 0.0))); }, 0.0));  // timeROC.ts:1706
-    double pc = (count / n);  // timeROC.ts:1707
+    }  // timeROC.ts:1874
+    double count = js::cast<double>(m.reduce([&](double acc, double v) -> double { return (acc + (((v > c) ? 1.0 : 0.0))); }, 0.0));  // timeROC.ts:1879
+    double pc = (count / n);  // timeROC.ts:1880
     if (!js::is_undefined(Si)) {
-      double sum = 0.0;  // timeROC.ts:1709
+      double sum = 0.0;  // timeROC.ts:1882
       for (double i = 0.0; (i < n); i++) {
         if ((js::get(m, js::ii(i)) > c)) {
-          (sum += js::get_elem<double>(Si, i));  // timeROC.ts:1710
-        }  // timeROC.ts:1710
-      }  // timeROC.ts:1710
-      double Sc = (sum / n);  // timeROC.ts:1711
-      tp.push((((pc - Sc)) / ((1.0 - Snne))));  // timeROC.ts:1712
-      fp.push((Sc / Snne));  // timeROC.ts:1713
+          (sum += js::get_elem<double>(Si, i));  // timeROC.ts:1883
+        }  // timeROC.ts:1883
+      }  // timeROC.ts:1883
+      double Sc = (sum / n);  // timeROC.ts:1884
+      tp.push((((pc - Sc)) / ((1.0 - Snne))));  // timeROC.ts:1885
+      fp.push((Sc / Snne));  // timeROC.ts:1886
       continue;
-    }  // timeROC.ts:1708
-    auto above = [&](double i) -> bool { return (js::get(m, i) > c); };  // timeROC.ts:1716
-    double Sc = ((count > 0.0) ? (::rs::htest::timeROC::kmOf(t, st, byTime, above, pt) * pc) : 0.0);  // timeROC.ts:1717
-    tp.push((((pc - Sc)) / ((1.0 - St))));  // timeROC.ts:1718
-    fp.push((Sc / St));  // timeROC.ts:1719
-  }  // timeROC.ts:1700
-  double auc = 0.0;  // timeROC.ts:1721
+    }  // timeROC.ts:1881
+    auto above = [&](double i) -> bool { return (js::get(m, i) > c); };  // timeROC.ts:1889
+    double Sc = ((count > 0.0) ? (::rs::htest::timeROC::kmOf(t, st, byTime, above, pt) * pc) : 0.0);  // timeROC.ts:1890
+    tp.push((((pc - Sc)) / ((1.0 - St))));  // timeROC.ts:1891
+    fp.push((Sc / St));  // timeROC.ts:1892
+  }  // timeROC.ts:1873
+  double auc = 0.0;  // timeROC.ts:1894
   for (double k = 0.0; ((k + 1.0) < js::length(fp)); k++) {
-    (auc += ((((js::get(fp, js::ii(k)) - js::get(fp, js::ii((k + 1.0))))) * ((js::get(tp, js::ii(k)) + js::get(tp, js::ii((k + 1.0)))))) / 2.0));  // timeROC.ts:1722
-  }  // timeROC.ts:1722
-  return js::cast<js::Obj<::rs::htest::timeROC::SurvivalROCResult>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::survivalROC_Anon>>([&]() { auto __o115 = js::make<::rs::_anon::survivalROC_Anon>(); __o115->cutValues = cutValues; __o115->tp = tp; __o115->fp = fp; __o115->predictTime = pt; __o115->survival = St; __o115->auc = auc; __o115->warnings = js::Array<js::Undefined>{}; return __o115; }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::columnsUsage(js::length(time), js::arg_copy([&]() { js::Dict<js::Value> __o116; js::ref(__o116, "time") = js::cast<js::Value>(time); js::ref(__o116, "status") = js::cast<js::Value>(events); js::ref(__o116, "marker") = js::cast<js::Value>(marker); return __o116; }()))))));  // timeROC.ts:1723
+    (auc += ((((js::get(fp, js::ii(k)) - js::get(fp, js::ii((k + 1.0))))) * ((js::get(tp, js::ii(k)) + js::get(tp, js::ii((k + 1.0)))))) / 2.0));  // timeROC.ts:1895
+  }  // timeROC.ts:1895
+  return js::cast<js::Obj<::rs::htest::timeROC::SurvivalROCResult>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::survivalROC_Anon>>([&]() { auto __o125 = js::make<::rs::_anon::survivalROC_Anon>(); __o125->cutValues = cutValues; __o125->tp = tp; __o125->fp = fp; __o125->predictTime = pt; __o125->survival = St; __o125->auc = auc; __o125->warnings = js::Array<js::Undefined>{}; return __o125; }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::columnsUsage(js::length(time), js::arg_copy([&]() { js::Dict<js::Value> __o126; js::ref(__o126, "time") = js::cast<js::Value>(time); js::ref(__o126, "status") = js::cast<js::Value>(events); js::ref(__o126, "marker") = js::cast<js::Value>(marker); return __o126; }()))))));  // timeROC.ts:1896
 }
 
-js::Obj<::rs::_anon::timeROCInternals_T> timeROCInternals = js::module_init<js::Obj<::rs::_anon::timeROCInternals_T>>([]() -> js::Obj<::rs::_anon::timeROCInternals_T> { return []() { auto __o117 = js::make<::rs::_anon::timeROCInternals_T>(); __o117->prepare = std::function<js::Obj<::rs::htest::timeROC::Data>(js::Array<double>, js::Array<double>, js::Array<double>)>(::rs::htest::timeROC::prepare); __o117->weightsAt = std::function<js::Obj<::rs::htest::timeROC::AtTime>(js::Obj<::rs::htest::timeROC::Data>, double, double, std::function<double(double)>, std::function<double(double)>)>(::rs::htest::timeROC::weightsAt); __o117->marginalG = std::function<js::Obj<::rs::_anon::marginalG_Result>(js::Obj<::rs::htest::timeROC::Data>, double)>(::rs::htest::timeROC::marginalG); __o117->total = js::cast<std::function<js::Obj<::rs::htest::timeROC::Total>(js::Obj<::rs::htest::timeROC::Data>, js::Obj<::rs::htest::timeROC::AtTime>, js::Array<double>, bool)>>(std::function<js::Obj<::rs::htest::timeROC::Total>(js::Obj<::rs::htest::timeROC::Data>, js::Obj<::rs::htest::timeROC::AtTime>, js::Array<double>, js::Opt<bool>)>(::rs::htest::timeROC::total)); __o117->aucInfluence = js::cast<std::function<js::Obj<::rs::_anon::aucInfluence_Result>(js::Obj<::rs::htest::timeROC::Data>, js::Obj<::rs::htest::timeROC::AtTime>, js::String, bool)>>(std::function<js::Obj<::rs::_anon::aucInfluence_Result>(js::Obj<::rs::htest::timeROC::Data>, js::Obj<::rs::htest::timeROC::AtTime>, js::String, js::Opt<bool>)>(::rs::htest::timeROC::aucInfluence)); return __o117; }(); }, "timeROC.ts:1727");  // timeROC.ts:1727
+js::Obj<::rs::_anon::timeROCInternals_T> timeROCInternals = js::module_init<js::Obj<::rs::_anon::timeROCInternals_T>>([]() -> js::Obj<::rs::_anon::timeROCInternals_T> { return []() { auto __o127 = js::make<::rs::_anon::timeROCInternals_T>(); __o127->prepare = std::function<js::Obj<::rs::htest::timeROC::Data>(js::Array<double>, js::Array<double>, js::Array<double>)>(::rs::htest::timeROC::prepare); __o127->weightsAt = std::function<js::Obj<::rs::htest::timeROC::AtTime>(js::Obj<::rs::htest::timeROC::Data>, double, double, std::function<double(double)>, std::function<double(double)>)>(::rs::htest::timeROC::weightsAt); __o127->marginalG = std::function<js::Obj<::rs::_anon::marginalG_Result>(js::Obj<::rs::htest::timeROC::Data>, double)>(::rs::htest::timeROC::marginalG); __o127->total = js::cast<std::function<js::Obj<::rs::htest::timeROC::Total>(js::Obj<::rs::htest::timeROC::Data>, js::Obj<::rs::htest::timeROC::AtTime>, js::Array<double>, bool)>>(std::function<js::Obj<::rs::htest::timeROC::Total>(js::Obj<::rs::htest::timeROC::Data>, js::Obj<::rs::htest::timeROC::AtTime>, js::Array<double>, js::Opt<bool>)>(::rs::htest::timeROC::total)); __o127->aucInfluence = js::cast<std::function<js::Obj<::rs::_anon::aucInfluence_Result>(js::Obj<::rs::htest::timeROC::Data>, js::Obj<::rs::htest::timeROC::AtTime>, js::String, bool)>>(std::function<js::Obj<::rs::_anon::aucInfluence_Result>(js::Obj<::rs::htest::timeROC::Data>, js::Obj<::rs::htest::timeROC::AtTime>, js::String, js::Opt<bool>)>(::rs::htest::timeROC::aucInfluence)); return __o127; }(); }, "timeROC.ts:1900");  // timeROC.ts:1900
 }  // namespace rs::htest::timeROC
