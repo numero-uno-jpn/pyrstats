@@ -6,8 +6,11 @@ English | [日本語](README.ja.md)
 meta-analysis (`rma`), survival analysis (`coxph`, `survfit`), multiple comparisons and some 900 other functions, with the
 formulas and the numbers of R.
 
-> **Status: in preparation, version 0.1.** Not on PyPI yet, so `pip install pyrstats` does not work: [build it](CONTRIBUTING.md#building)
-> for now. Names and arguments may still change.
+```sh
+pip install pyrstats
+```
+
+> **Version 0.1, the first one.** Names and arguments may still change.
 
 ```python
 import pandas as pd

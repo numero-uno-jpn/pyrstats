@@ -5,8 +5,11 @@
 **R の統計手法を、R なしで Python から使えます。** 混合モデル (`lmer`、`glmer`)、推定周辺平均 (`emmeans`)、メタ分析 (`rma`)、
 生存時間解析 (`coxph`、`survfit`)、多重比較など約 900 の関数があり、式の書き方も数値も R に合わせています。
 
-> **準備中 (版 0.1) です。** まだ PyPI にないので、`pip install pyrstats` は使えません。今は[ビルド](CONTRIBUTING.md#building)が必要です。
-> 名前や引数は変わることがあります。
+```sh
+pip install pyrstats
+```
+
+> **最初の版 (0.1) です。** 名前や引数は変わることがあります。
 
 ```python
 import pandas as pd
