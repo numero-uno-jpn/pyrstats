@@ -25,7 +25,7 @@ up to 3 GB of memory.
 python -m pip install numpy pandas pytest setuptools
 PYTHON_JOBS=3 node tools/python/build.mjs    # PYTHON names another interpreter, CXX another compiler
 python -m pytest
-node tools/python/wheel.mjs                  # the wheel, in build/python/dist
+node tools/python/wheel.mjs                  # the wheel; it prints where
 ```
 
 ## Checks

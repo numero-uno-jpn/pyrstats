@@ -269,7 +269,7 @@ def test_random_numbers_differ_between_processes():
 
 def test_names_agree_with_the_generator():
     # (tools/python/names.mjs made the options' names, port/python/py_node.hpp finds fields by them)
-    names = next((p for p in (HERE.parents[i] / "build/python/names.json" for i in (0, 1)) if p.exists()), None)
+    names = next((p for p in (HERE.parents[i] / "build/python" / d / "names.json" for i in (0, 1) for d in ("", "win-arm64")) if p.exists()), None)
     if names is None:
         pytest.skip("not built here")
     for f in json.loads(names.read_text(encoding="utf-8")).values():
