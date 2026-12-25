@@ -66,7 +66,12 @@ jobs:
           fi
           PYTHON_JOBS=$jobs node tools/python/build.mjs
       - name: Tests
-        run: '"$PYTHON" -m pytest -q'
+        # (the module for Windows ARM64 is built in a folder of its own: beside the sources for the tests only)
+        run: |
+          arm=build/python/win-arm64/_core.pyd
+          if [ -f $arm ]; then cp $arm src/pyrstats/; fi
+          "$PYTHON" -m pytest -q
+          if [ -f $arm ]; then rm src/pyrstats/_core.pyd; fi
       - name: Wheel, tested in a new environment
         # (the one for Windows ARM64 is made in a folder of its own)
         run: |

@@ -70,7 +70,7 @@ double encode(double node, double n) {
 js::Obj<::rs::multivariate::hclust::HclustFit> hclust(const js::Obj<::rs::multivariate::dist::DistResult>& d, const js::Opt<js::Obj<::rs::multivariate::hclust::HclustOptions>>& options__arg) {
   js::Obj<::rs::multivariate::hclust::HclustOptions> options = js::defaulted<js::Obj<::rs::multivariate::hclust::HclustOptions>>(options__arg, [&]() { return [&]() { auto __o5 = js::make<::rs::multivariate::hclust::HclustOptions>();  return __o5; }(); });
   if (!js::options_known(options, ::rs::multivariate::hclust::HCLUST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::hclust::HCLUST_KEYS), js::arg_copy(js::String("hclust"))); }  // hclust.ts:104
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::hclust::HclustOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("members")})));  // hclust.ts:105
+  (options = js::na_options(options, {"members"}, [&]() -> js::Obj<::rs::multivariate::hclust::HclustOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::hclust::HclustOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("members")})); }));  // hclust.ts:105
   if ((((!js::truthy(d) || !js::is_object(d)) || !js::Array_isArray(js::deref(d, "values")->values)) || !js::Number::isInteger(js::deref(d, "size")->size))) {
     throw js::TypeError(js::String("d must be a dist object; use asDist() for a square matrix"));  // hclust.ts:107
   }  // hclust.ts:106
@@ -237,7 +237,7 @@ js::Obj<::rs::multivariate::hclust::HclustFit> hclust(const js::Obj<::rs::multiv
 js::Obj<::rs::multivariate::hclust::CutreeResult> cutree(const js::Obj<::rs::multivariate::hclust::HclustFit>& tree, const js::Opt<js::Obj<::rs::multivariate::hclust::CutreeOptions>>& options__arg) {
   js::Obj<::rs::multivariate::hclust::CutreeOptions> options = js::defaulted<js::Obj<::rs::multivariate::hclust::CutreeOptions>>(options__arg, [&]() { return [&]() { auto __o10 = js::make<::rs::multivariate::hclust::CutreeOptions>();  return __o10; }(); });
   if (!js::options_known(options, ::rs::multivariate::hclust::CUTREE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::hclust::CUTREE_KEYS), js::arg_copy(js::String("cutree"))); }  // hclust.ts:230
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::hclust::CutreeOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("k"), js::String("h")})));  // hclust.ts:231
+  (options = js::na_options(options, {"k", "h"}, [&]() -> js::Obj<::rs::multivariate::hclust::CutreeOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::hclust::CutreeOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("k"), js::String("h")})); }));  // hclust.ts:231
   double n = js::length(js::deref(tree, "order")->order);  // hclust.ts:232
   if ((js::is_undefined(js::deref(options, "k")->k) && js::is_undefined(js::deref(options, "h")->h))) {
     throw js::RangeError(js::String("either 'k' or 'h' must be specified"));  // hclust.ts:233

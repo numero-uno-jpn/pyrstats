@@ -148,7 +148,7 @@ js::Array<double> drawIndices(double n) {
 js::Obj<::rs::htest::rocTest::CiAucResult> ciAuc(const js::Obj<::rs::htest::roc::RocResult>& curve, const js::Opt<js::Obj<::rs::htest::rocTest::CiAucOptions>>& options__arg) {
   js::Obj<::rs::htest::rocTest::CiAucOptions> options = js::defaulted<js::Obj<::rs::htest::rocTest::CiAucOptions>>(options__arg, [&]() { return [&]() { auto __o11 = js::make<::rs::htest::rocTest::CiAucOptions>();  return __o11; }(); });
   if (!js::options_known(options, ::rs::htest::rocTest::CI_AUC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rocTest::CI_AUC_KEYS), js::arg_copy(js::String("ciAuc"))); }  // rocTest.ts:246
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::rocTest::CiAucOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("partialAuc")})));  // rocTest.ts:247
+  (options = js::na_options(options, {"partialAuc"}, [&]() -> js::Obj<::rs::htest::rocTest::CiAucOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::rocTest::CiAucOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("partialAuc")})); }));  // rocTest.ts:247
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("bootStratified")}));  // rocTest.ts:250
   double confLevel = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "confLevel")->confLevel), [&]() { return 0.95; });  // rocTest.ts:251
   ::rs::htest::types::checkConfLevel(confLevel);  // rocTest.ts:252

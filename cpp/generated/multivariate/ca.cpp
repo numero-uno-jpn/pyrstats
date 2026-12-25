@@ -184,7 +184,7 @@ js::Obj<::rs::multivariate::ca::CaFit> ca(std::variant<js::Array<js::Array<doubl
   js::Obj<::rs::multivariate::ca::CaOptions> options = js::defaulted<js::Obj<::rs::multivariate::ca::CaOptions>>(options__arg, [&]() { return [&]() { auto __o19 = js::make<::rs::multivariate::ca::CaOptions>();  return __o19; }(); });
   if (!js::options_known(options, ::rs::multivariate::ca::CA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::ca::CA_KEYS), js::arg_copy(js::String("ca"))); }  // ca.ts:330
   (input = ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::ca::CaInputTable>>>(input));  // ca.ts:331
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::ca::CaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("suprow"), js::String("supcol")})));  // ca.ts:332
+  (options = js::na_options(options, {"suprow", "supcol"}, [&]() -> js::Obj<::rs::multivariate::ca::CaOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::ca::CaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("suprow"), js::String("supcol")})); }));  // ca.ts:332
   return ::rs::internal::warnings::reported<js::Obj<::rs::multivariate::ca::CaFit>>(js::arg_copy(js::String("ca")), ::rs::multivariate::ca::fit(input, js::cast<js::Opt<js::Obj<::rs::multivariate::ca::CaOptions>>>(options)), js::Array<js::Value>{});  // ca.ts:334
 }
 
@@ -239,7 +239,7 @@ js::Obj<::rs::multivariate::ca::CaSummary> caSummary(const js::Obj<::rs::multiva
 std::variant<js::Obj<::rs::multivariate::ca::CaCoordMaps>, js::Obj<::rs::multivariate::ca::CaMatrix>> caCoord(const js::Obj<::rs::multivariate::ca::CaFit>& result, const js::Opt<js::Obj<::rs::multivariate::ca::CaCoordOptions>>& options__arg) {
   js::Obj<::rs::multivariate::ca::CaCoordOptions> options = js::defaulted<js::Obj<::rs::multivariate::ca::CaCoordOptions>>(options__arg, [&]() { return [&]() { auto __o26 = js::make<::rs::multivariate::ca::CaCoordOptions>();  return __o26; }(); });
   if (!js::options_known(options, ::rs::multivariate::ca::CA_COORD_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::ca::CA_COORD_KEYS), js::arg_copy(js::String("caCoord"))); }  // ca.ts:465
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::ca::CaCoordOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("dim")})));  // ca.ts:466
+  (options = js::na_options(options, {"dim"}, [&]() -> js::Obj<::rs::multivariate::ca::CaCoordOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::ca::CaCoordOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("dim")})); }));  // ca.ts:466
   js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("standard"); });  // ca.ts:467
   js::Array<js::String> allowed = js::Array<js::String>{js::String("standard"), js::String("principal"), js::String("symmetric"), js::String("rowprincipal"), js::String("colprincipal"), js::String("symbiplot"), js::String("rowgab"), js::String("colgab"), js::String("rowgreen"), js::String("colgreen")};  // ca.ts:468
   if (!allowed.includes(type)) {

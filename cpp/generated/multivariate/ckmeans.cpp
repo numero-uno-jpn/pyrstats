@@ -80,7 +80,7 @@ js::Obj<::rs::multivariate::ckmeans::CkmeansFit> ckmeans(js::Array<double> x, co
   if (!js::options_known(options, ::rs::multivariate::ckmeans::CKMEANS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::ckmeans::CKMEANS_KEYS), js::arg_copy(js::String("ckmeans"))); }  // ckmeans.ts:161
   (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // ckmeans.ts:162
   (k = ::rs::internal::missing::naVectorized<std::variant<double, std::array<double, 2>>>(k));  // ckmeans.ts:163
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::ckmeans::CkmeansOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("y")})));  // ckmeans.ts:164
+  (options = js::na_options(options, {"y"}, [&]() -> js::Obj<::rs::multivariate::ckmeans::CkmeansOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::ckmeans::CkmeansOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("y")})); }));  // ckmeans.ts:164
   if ((!js::Array_isArray(x) && !js::is_typed_array(x))) {
     throw js::TypeError(js::String("x must be an array of numbers"));  // ckmeans.ts:165
   }  // ckmeans.ts:165

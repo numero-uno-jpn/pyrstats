@@ -370,7 +370,7 @@ js::Obj<::rs::htest::tTOST::TTOSTResult> tTOST(std::variant<js::Array<double>, j
   if (!js::options_known(options, ::rs::htest::tTOST::T_TOST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tTOST::T_TOST_KEYS), js::arg_copy(js::String("tTOST"))); }  // tTOST.ts:593
   (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // tTOST.ts:594
   (y = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(y));  // tTOST.ts:595
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::tTOST::TTOSTOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("eqb")})));  // tTOST.ts:596
+  (options = js::na_options(options, {"eqb"}, [&]() -> js::Obj<::rs::htest::tTOST::TTOSTOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::tTOST::TTOSTOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("eqb")})); }));  // tTOST.ts:596
   js::Obj<::rs::_anon::settingsOf_Result> s = ::rs::htest::tTOST::settingsOf(options);  // tTOST.ts:597
   std::array<double, 2> given = ::rs::htest::tTOST::boundsOf(options);  // tTOST.ts:598
   auto __d32 = s;  // tTOST.ts:599
@@ -450,7 +450,7 @@ js::Obj<::rs::htest::tTOST::TTOSTResult> tsumTOST(const js::Obj<::rs::htest::tTO
   js::Obj<::rs::htest::tTOST::TTOSTOptions> options = js::defaulted<js::Obj<::rs::htest::tTOST::TTOSTOptions>>(options__arg, [&]() { return [&]() { auto __o48 = js::make<::rs::htest::tTOST::TTOSTOptions>();  return __o48; }(); });
   if (!js::options_known(stats, ::rs::htest::tTOST::TSUM_TOST_KEYS_0)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(stats), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tTOST::TSUM_TOST_KEYS_0), js::arg_copy(js::String("tsumTOST"))); }  // tTOST.ts:685
   if (!js::options_known(options, ::rs::htest::tTOST::TSUM_TOST_KEYS_1)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tTOST::TSUM_TOST_KEYS_1), js::arg_copy(js::String("tsumTOST"))); }  // tTOST.ts:687
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::tTOST::TTOSTOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("eqb")})));  // tTOST.ts:688
+  (options = js::na_options(options, {"eqb"}, [&]() -> js::Obj<::rs::htest::tTOST::TTOSTOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::tTOST::TTOSTOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("eqb")})); }));  // tTOST.ts:688
   js::Obj<::rs::_anon::settingsOf_Result> s = ::rs::htest::tTOST::settingsOf(options);  // tTOST.ts:689
   std::array<double, 2> given = ::rs::htest::tTOST::boundsOf(options);  // tTOST.ts:690
   auto __d49 = stats;  // tTOST.ts:691

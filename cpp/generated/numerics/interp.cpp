@@ -188,7 +188,7 @@ js::Obj<::rs::_anon::twoGroupData_Result> approx(std::variant<js::Array<double>,
   if (!js::options_known(options, ::rs::numerics::interp::APPROX_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::numerics::interp::APPROX_KEYS), js::arg_copy(js::String("approx"))); }  // interp.ts:269
   (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // interp.ts:270
   (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // interp.ts:271
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::numerics::interp::ApproxOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xout"), js::String("rule")})));  // interp.ts:272
+  (options = js::na_options(options, {"xout", "rule"}, [&]() -> js::Obj<::rs::numerics::interp::ApproxOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::numerics::interp::ApproxOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xout"), js::String("rule")})); }));  // interp.ts:272
   (options = ::rs::internal::missing::naCellOptions<js::Obj<::rs::numerics::interp::ApproxOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xout")})));  // interp.ts:273
   auto __d21 = options;  // interp.ts:274
   double n = js::defaulted<double>(js::deref(__d21, "n")->n, [&]() { return 50.0; });
@@ -592,7 +592,7 @@ js::Obj<::rs::_anon::twoGroupData_Result> spline(std::variant<js::Array<double>,
   if (!js::options_known(options, ::rs::numerics::interp::SPLINE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::numerics::interp::SPLINE_KEYS), js::arg_copy(js::String("spline"))); }  // interp.ts:689
   (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // interp.ts:690
   (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // interp.ts:691
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::numerics::interp::SplineOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xout")})));  // interp.ts:692
+  (options = js::na_options(options, {"xout"}, [&]() -> js::Obj<::rs::numerics::interp::SplineOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::numerics::interp::SplineOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xout")})); }));  // interp.ts:692
   (options = ::rs::internal::missing::naCellOptions<js::Obj<::rs::numerics::interp::SplineOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xout")})));  // interp.ts:693
   js::String method = ::rs::numerics::interp::splineMethod(js::arg_copy(js::cast<js::Value>(js::deref(options, "method")->method)), js::arg_copy(js::Array<js::String>{js::String("fmm"), js::String("periodic"), js::String("natural"), js::String("hyman")}));  // interp.ts:695
   std::variant<js::String, std::function<double(js::Array<double>)>> ties = js::nullish<std::variant<js::String, std::function<double(js::Array<double>)>>>(js::deref(options, "ties")->ties, [&]() { return js::cast<std::variant<js::String, std::function<double(js::Array<double>)>>>(js::String("mean")); });  // interp.ts:696

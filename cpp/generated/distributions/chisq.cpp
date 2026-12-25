@@ -16,7 +16,7 @@ std::variant<double, js::Array<double>, js::Float64Array> dchisqScalar(std::vari
   js::Obj<::rs::_anon::dbetaScalar_options> options = js::defaulted<js::Obj<::rs::_anon::dbetaScalar_options>>(options__arg, [&]() { return [&]() { auto __o4 = js::make<::rs::_anon::dbetaScalar_options>();  return __o4; }(); });
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // chisq.ts:59
   (df = ::rs::internal::missing::naNumber<double>(df));  // chisq.ts:60
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dbetaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})));  // chisq.ts:61
+  (options = js::na_options(options, {"ncp"}, [&]() -> js::Obj<::rs::_anon::dbetaScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dbetaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})); }));  // chisq.ts:61
   auto __d5 = options;  // chisq.ts:62
   bool log = js::defaulted<bool>(js::deref(__d5, "log")->log, [&]() { return false; });
   js::Opt<double> ncp = js::deref(__d5, "ncp")->ncp;
@@ -39,7 +39,7 @@ std::variant<double, js::Array<double>, js::Float64Array> pchisqScalar(std::vari
   js::Obj<::rs::_anon::pbetaScalar_options> options = js::defaulted<js::Obj<::rs::_anon::pbetaScalar_options>>(options__arg, [&]() { return [&]() { auto __o9 = js::make<::rs::_anon::pbetaScalar_options>();  return __o9; }(); });
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // chisq.ts:103
   (df = ::rs::internal::missing::naNumber<double>(df));  // chisq.ts:104
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pbetaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})));  // chisq.ts:105
+  (options = js::na_options(options, {"ncp"}, [&]() -> js::Obj<::rs::_anon::pbetaScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pbetaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})); }));  // chisq.ts:105
   auto __d10 = options;  // chisq.ts:106
   bool lowerTail = js::defaulted<bool>(js::deref(__d10, "lowerTail")->lowerTail, [&]() { return true; });
   bool logP = js::defaulted<bool>(js::deref(__d10, "logP")->logP, [&]() { return false; });
@@ -63,7 +63,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qchisqScalar(std::vari
   js::Obj<::rs::_anon::pbetaScalar_options> options = js::defaulted<js::Obj<::rs::_anon::pbetaScalar_options>>(options__arg, [&]() { return [&]() { auto __o14 = js::make<::rs::_anon::pbetaScalar_options>();  return __o14; }(); });
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // chisq.ts:146
   (df = ::rs::internal::missing::naNumber<double>(df));  // chisq.ts:147
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pbetaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})));  // chisq.ts:148
+  (options = js::na_options(options, {"ncp"}, [&]() -> js::Obj<::rs::_anon::pbetaScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pbetaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})); }));  // chisq.ts:148
   auto __d15 = options;  // chisq.ts:149
   bool lowerTail = js::defaulted<bool>(js::deref(__d15, "lowerTail")->lowerTail, [&]() { return true; });
   bool logP = js::defaulted<bool>(js::deref(__d15, "logP")->logP, [&]() { return false; });

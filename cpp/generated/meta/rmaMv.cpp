@@ -2813,7 +2813,7 @@ js::Obj<::rs::meta::rmaMv::RmaMvResult> rmaMv(js::Array<double> yi, std::variant
   if (js::Value __c155 = js::string_option(options, js::String("dfs")); !js::is_undefined(__c155)) { ::rs::internal::checkOptions::checkOptionChoice(__c155, js::arg_copy(js::String("dfs")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_DFS_VALUES), js::arg_copy(js::String("rmaMv")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rmaMv.ts:2024
   (yi = ::rs::internal::missing::naNumbers<js::Array<double>>(yi));  // rmaMv.ts:2025
   (V = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(V));  // rmaMv.ts:2026
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::meta::rmaMv::RmaMvOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("mods"), js::String("dfs"), js::String("btt")})));  // rmaMv.ts:2027
+  (options = js::na_options(options, {"mods", "dfs", "btt"}, [&]() -> js::Obj<::rs::meta::rmaMv::RmaMvOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::meta::rmaMv::RmaMvOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("mods"), js::String("dfs"), js::String("btt")})); }));  // rmaMv.ts:2027
   js::Value dist = js::deref((js::cast<js::Obj<::rs::_anon::rmaMv_Anon>>(options)), "dist")->dist;  // rmaMv.ts:2029
   if ((js::is_string(dist) && !js::Array<js::String>{js::String("euclidean"), js::String("maximum"), js::String("manhattan"), js::String("gcd")}.includes(js::cast<js::String>(dist)))) {
     throw js::RangeError(js::String("Argument 'dist' must be one of 'euclidean', 'maximum', 'manhattan' or 'gcd', or a distance matrix."));  // rmaMv.ts:2030

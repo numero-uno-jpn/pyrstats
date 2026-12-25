@@ -396,7 +396,7 @@ js::Obj<::rs::_anon::twoGroupData_Result> supsmu(js::Array<double> x, js::Array<
   if (!js::options_known(options, ::rs::timeseries::stl::SUPSMU_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::stl::SUPSMU_KEYS), js::arg_copy(js::String("supsmu"))); }  // stl.ts:357
   (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // stl.ts:358
   (y = ::rs::internal::missing::naNumbers<js::Array<double>>(y));  // stl.ts:359
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::stl::SupsmuOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("wt")})));  // stl.ts:360
+  (options = js::na_options(options, {"wt"}, [&]() -> js::Obj<::rs::timeseries::stl::SupsmuOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::stl::SupsmuOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("wt")})); }));  // stl.ts:360
   std::variant<double, js::String> span0 = js::nullish<std::variant<double, js::String>>(js::deref(options, "span")->span, [&]() { return js::cast<std::variant<double, js::String>>(js::String("cv")); });  // stl.ts:361
   if ((!js::seq(span0, js::String("cv")) && !(((js::is_number(span0) && (js::cast<double>(span0) >= 0.0)) && (js::cast<double>(span0) <= 1.0))))) {
     throw js::RangeError(js::String("'span' must be between 0 and 1."));  // stl.ts:362

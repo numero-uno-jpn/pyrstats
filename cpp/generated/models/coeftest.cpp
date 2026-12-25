@@ -123,7 +123,7 @@ double nobsOf(const std::variant<js::Obj<::rs::models::glm::GlmResult>, js::Obj<
 js::Obj<::rs::models::coeftest::CoeftestResult> coeftest(const std::variant<js::Obj<::rs::models::glm::GlmResult>, js::Obj<::rs::models::lm::LmResult>>& fit, const js::Opt<js::Obj<::rs::models::coeftest::CoeftestOptions>>& options__arg) {
   js::Obj<::rs::models::coeftest::CoeftestOptions> options = js::defaulted<js::Obj<::rs::models::coeftest::CoeftestOptions>>(options__arg, [&]() { return [&]() { auto __o9 = js::make<::rs::models::coeftest::CoeftestOptions>();  return __o9; }(); });
   if (!js::options_known(options, ::rs::models::coeftest::COEFTEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::coeftest::COEFTEST_KEYS), js::arg_copy(js::String("coeftest"))); }  // coeftest.ts:243
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::coeftest::CoeftestOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("vcov")})));  // coeftest.ts:244
+  (options = js::na_options(options, {"vcov"}, [&]() -> js::Obj<::rs::models::coeftest::CoeftestOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::coeftest::CoeftestOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("vcov")})); }));  // coeftest.ts:244
   auto __d10 = ::rs::models::coeftest::coefficientTable(fit, js::arg_copy(js::deref(options, "vcov")->vcov));  // coeftest.ts:245
   js::Array<double> est = js::deref(__d10, "est")->est;
   js::Array<double> se = js::deref(__d10, "se")->se;
@@ -156,7 +156,7 @@ std::array<js::String, 2> percentNames(double a) {
 js::Obj<::rs::models::coeftest::CoefciResult> coefci(const std::variant<js::Obj<::rs::models::glm::GlmResult>, js::Obj<::rs::models::lm::LmResult>>& fit, const js::Opt<js::Obj<::rs::models::coeftest::CoefciOptions>>& options__arg) {
   js::Obj<::rs::models::coeftest::CoefciOptions> options = js::defaulted<js::Obj<::rs::models::coeftest::CoefciOptions>>(options__arg, [&]() { return [&]() { auto __o13 = js::make<::rs::models::coeftest::CoefciOptions>();  return __o13; }(); });
   if (!js::options_known(options, ::rs::models::coeftest::COEFCI_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::coeftest::COEFCI_KEYS), js::arg_copy(js::String("coefci"))); }  // coeftest.ts:311
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::coeftest::CoefciOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("vcov")})));  // coeftest.ts:312
+  (options = js::na_options(options, {"vcov"}, [&]() -> js::Obj<::rs::models::coeftest::CoefciOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::coeftest::CoefciOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("vcov")})); }));  // coeftest.ts:312
   double level = js::nullish<double>(js::deref(options, "level")->level, [&]() { return 0.95; });  // coeftest.ts:313
   if (!js::is_number(level)) {
     throw js::TypeError(js::String("'level' must be a number"));  // coeftest.ts:314

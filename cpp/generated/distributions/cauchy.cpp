@@ -214,7 +214,7 @@ std::variant<double, js::Array<double>, js::Float64Array> dcauchy(const std::var
 std::variant<double, js::Array<double>, js::Float64Array> dcauchyScalar(std::variant<double, js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::_anon::dcauchyScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::dcauchyScalar_options> options = js::defaulted<js::Obj<::rs::_anon::dcauchyScalar_options>>(options__arg, [&]() { return [&]() { auto __o6 = js::make<::rs::_anon::dcauchyScalar_options>();  return __o6; }(); });
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // cauchy.ts:214
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dcauchyScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("location"), js::String("scale")})));  // cauchy.ts:215
+  (options = js::na_options(options, {"location", "scale"}, [&]() -> js::Obj<::rs::_anon::dcauchyScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dcauchyScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("location"), js::String("scale")})); }));  // cauchy.ts:215
   auto __d7 = options;  // cauchy.ts:216
   double location = js::defaulted<double>(js::deref(__d7, "location")->location, [&]() { return 0.0; });
   double scale = js::defaulted<double>(js::deref(__d7, "scale")->scale, [&]() { return 1.0; });
@@ -233,7 +233,7 @@ std::variant<double, js::Array<double>, js::Float64Array> pcauchy(const std::var
 std::variant<double, js::Array<double>, js::Float64Array> pcauchyScalar(std::variant<double, js::Array<double>, js::Float64Array> q, const js::Opt<js::Obj<::rs::_anon::pcauchyScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::pcauchyScalar_options> options = js::defaulted<js::Obj<::rs::_anon::pcauchyScalar_options>>(options__arg, [&]() { return [&]() { auto __o11 = js::make<::rs::_anon::pcauchyScalar_options>();  return __o11; }(); });
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // cauchy.ts:247
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pcauchyScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("location"), js::String("scale")})));  // cauchy.ts:248
+  (options = js::na_options(options, {"location", "scale"}, [&]() -> js::Obj<::rs::_anon::pcauchyScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pcauchyScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("location"), js::String("scale")})); }));  // cauchy.ts:248
   auto __d12 = options;  // cauchy.ts:249
   double location = js::defaulted<double>(js::deref(__d12, "location")->location, [&]() { return 0.0; });
   double scale = js::defaulted<double>(js::deref(__d12, "scale")->scale, [&]() { return 1.0; });
@@ -253,7 +253,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qcauchy(const std::var
 std::variant<double, js::Array<double>, js::Float64Array> qcauchyScalar(std::variant<double, js::Array<double>, js::Float64Array> p, const js::Opt<js::Obj<::rs::_anon::pcauchyScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::pcauchyScalar_options> options = js::defaulted<js::Obj<::rs::_anon::pcauchyScalar_options>>(options__arg, [&]() { return [&]() { auto __o16 = js::make<::rs::_anon::pcauchyScalar_options>();  return __o16; }(); });
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // cauchy.ts:280
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pcauchyScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("location"), js::String("scale")})));  // cauchy.ts:281
+  (options = js::na_options(options, {"location", "scale"}, [&]() -> js::Obj<::rs::_anon::pcauchyScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pcauchyScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("location"), js::String("scale")})); }));  // cauchy.ts:281
   auto __d17 = options;  // cauchy.ts:282
   double location = js::defaulted<double>(js::deref(__d17, "location")->location, [&]() { return 0.0; });
   double scale = js::defaulted<double>(js::deref(__d17, "scale")->scale, [&]() { return 1.0; });

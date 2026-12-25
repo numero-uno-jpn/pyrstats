@@ -8,7 +8,7 @@ js::Obj<::rs::meta::ranktest::RanktestResult> ranktest(std::variant<js::Array<do
   if (!js::options_known(options, ::rs::meta::ranktest::RANKTEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::ranktest::RANKTEST_KEYS), js::arg_copy(js::String("ranktest"))); }  // ranktest.ts:60
   ::rs::models::fitKind::requireKind(js::arg_copy(js::String("ranktest")), js::cast<js::Value>(x), js::Array<js::String>{js::String("rma")});  // ranktest.ts:61
   (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Obj<::rs::models::metaAnalysis::RmaResult>>>(x));  // ranktest.ts:62
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::meta::ranktest::RanktestOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("vi"), js::String("sei")})));  // ranktest.ts:63
+  (options = js::na_options(options, {"vi", "sei"}, [&]() -> js::Obj<::rs::meta::ranktest::RanktestOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::meta::ranktest::RanktestOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("vi"), js::String("sei")})); }));  // ranktest.ts:63
   js::Array<double> y = js::hole<js::Array<double>>();  // ranktest.ts:64
   js::Array<double> v = js::hole<js::Array<double>>();  // ranktest.ts:64
   if (js::Array_isArray(x)) {

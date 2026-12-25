@@ -145,7 +145,7 @@ js::Array<double> rbeta(double n, std::variant<double, js::Array<double>, js::Fl
   (n = ::rs::internal::missing::naNumber<double>(n));  // beta.ts:154
   (shape1 = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(shape1));  // beta.ts:155
   (shape2 = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(shape2));  // beta.ts:156
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::rchisq_options>>(options, js::arg_copy(js::Array<js::String>{js::String("ncp")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})));  // beta.ts:157
+  (options = js::na_options(options, {"ncp", "ncp"}, [&]() -> js::Obj<::rs::_anon::rchisq_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::rchisq_options>>(options, js::arg_copy(js::Array<js::String>{js::String("ncp")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})); }));  // beta.ts:157
   auto __d6 = options;  // beta.ts:158
   js::Opt<std::variant<double, js::Array<double>, js::Float64Array>> ncp = js::deref(__d6, "ncp")->ncp;
   if (((!js::is_number(shape1) || !js::is_number(shape2)) || js::is_object(ncp))) {

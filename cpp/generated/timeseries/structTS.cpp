@@ -97,7 +97,7 @@ js::Obj<::rs::timeseries::structTS::StructTSResult> structTS(js::Array<double> x
   if (!js::options_known(options, ::rs::timeseries::structTS::STRUCT_TS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::structTS::STRUCT_TS_KEYS), js::arg_copy(js::String("structTS"))); }  // structTS.ts:156
   ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("optimControl")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::structTS::STRUCT_TS_OPTIM_CONTROL_KEYS), js::arg_copy(js::String("structTS")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("optimControl"))));  // structTS.ts:157
   (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // structTS.ts:158
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::structTS::StructTSOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("init"), js::String("fixed")})));  // structTS.ts:159
+  (options = js::na_options(options, {"init", "fixed"}, [&]() -> js::Obj<::rs::timeseries::structTS::StructTSOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::structTS::StructTSOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("init"), js::String("fixed")})); }));  // structTS.ts:159
   js::Array<double> y = js::Array_from<double>(x);  // structTS.ts:160
   double n = js::length(y);  // structTS.ts:161
   double f = js::nullish<double>(js::deref(options, "frequency")->frequency, [&]() { return 1.0; });  // structTS.ts:162

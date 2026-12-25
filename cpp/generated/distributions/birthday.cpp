@@ -164,7 +164,7 @@ double pbirthday(double n, const js::Opt<js::Obj<::rs::distributions::birthday::
   js::Obj<::rs::distributions::birthday::BirthdayOptions> options = js::defaulted<js::Obj<::rs::distributions::birthday::BirthdayOptions>>(options__arg, [&]() { return [&]() { auto __o6 = js::make<::rs::distributions::birthday::BirthdayOptions>();  return __o6; }(); });
   if (!js::options_known(options, ::rs::distributions::birthday::PBIRTHDAY_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::distributions::birthday::PBIRTHDAY_KEYS), js::arg_copy(js::String("pbirthday"))); }  // birthday.ts:171
   (n = ::rs::internal::missing::naNumber<double>(n));  // birthday.ts:172
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::birthday::BirthdayOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("classes"), js::String("coincident")})));  // birthday.ts:173
+  (options = js::na_options(options, {"classes", "coincident"}, [&]() -> js::Obj<::rs::distributions::birthday::BirthdayOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::birthday::BirthdayOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("classes"), js::String("coincident")})); }));  // birthday.ts:173
   auto __d7 = ::rs::distributions::birthday::check(options, js::arg_copy(js::String("pbirthday")));  // birthday.ts:174
   double c = js::deref(__d7, "c")->c;
   double k = js::deref(__d7, "k")->k;
@@ -178,7 +178,7 @@ double qbirthday(js::Opt<double> prob__arg, const js::Opt<js::Obj<::rs::distribu
   js::Obj<::rs::distributions::birthday::BirthdayOptions> options = js::defaulted<js::Obj<::rs::distributions::birthday::BirthdayOptions>>(options__arg, [&]() { return [&]() { auto __o9 = js::make<::rs::distributions::birthday::BirthdayOptions>();  return __o9; }(); });
   if (!js::options_known(options, ::rs::distributions::birthday::QBIRTHDAY_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::distributions::birthday::QBIRTHDAY_KEYS), js::arg_copy(js::String("qbirthday"))); }  // birthday.ts:195
   (prob = ::rs::internal::missing::naNumber<double>(prob));  // birthday.ts:196
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::birthday::BirthdayOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("classes"), js::String("coincident")})));  // birthday.ts:197
+  (options = js::na_options(options, {"classes", "coincident"}, [&]() -> js::Obj<::rs::distributions::birthday::BirthdayOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::birthday::BirthdayOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("classes"), js::String("coincident")})); }));  // birthday.ts:197
   auto __d10 = ::rs::distributions::birthday::check(options, js::arg_copy(js::String("qbirthday")));  // birthday.ts:198
   double c = js::deref(__d10, "c")->c;
   double k = js::deref(__d10, "k")->k;

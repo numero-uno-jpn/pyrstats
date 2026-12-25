@@ -41750,7 +41750,7 @@ struct userWeightedFit_Obj {
 // tauEstimate_Anon
 struct tauEstimate_Anon {
   static constexpr bool js_struct = true;
-  js::Opt<bool> ___LAST_ITERATE_123156_{};
+  js::Opt<bool> ___LAST_ITERATE_123160_{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -41758,9 +41758,9 @@ struct tauEstimate_Anon {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("@@symbol:local:lastIterate", ___LAST_ITERATE_123156_); }
+  void js_fields(__V&& __visit) { __visit("@@symbol:local:lastIterate", ___LAST_ITERATE_123160_); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("@@symbol:local:lastIterate", ___LAST_ITERATE_123156_); }
+  void js_fields(__V&& __visit) const { __visit("@@symbol:local:lastIterate", ___LAST_ITERATE_123160_); }
 };
 
 // roundingOnly_columnsItem
@@ -46082,8 +46082,8 @@ struct refitAt_ctl {
   js::Opt<js::Array<double>> rhoInit{};
   js::Opt<js::Array<double>> gamma2Init{};
   js::Opt<js::Array<double>> phiInit{};
-  js::Opt<bool> ___SEARCH_ALL_131714_{};
-  js::Opt<js::Array<js::Array<double>>> ___FOLLOW_131715_{};
+  js::Opt<bool> ___SEARCH_ALL_131718_{};
+  js::Opt<js::Array<js::Array<double>>> ___FOLLOW_131719_{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -46091,9 +46091,9 @@ struct refitAt_ctl {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("maxiter", maxiter); __visit("sigma2Init", sigma2Init); __visit("tau2Init", tau2Init); __visit("rhoInit", rhoInit); __visit("gamma2Init", gamma2Init); __visit("phiInit", phiInit); __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131714_); __visit("@@symbol:local:follow", ___FOLLOW_131715_); }
+  void js_fields(__V&& __visit) { __visit("maxiter", maxiter); __visit("sigma2Init", sigma2Init); __visit("tau2Init", tau2Init); __visit("rhoInit", rhoInit); __visit("gamma2Init", gamma2Init); __visit("phiInit", phiInit); __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131718_); __visit("@@symbol:local:follow", ___FOLLOW_131719_); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("maxiter", maxiter); __visit("sigma2Init", sigma2Init); __visit("tau2Init", tau2Init); __visit("rhoInit", rhoInit); __visit("gamma2Init", gamma2Init); __visit("phiInit", phiInit); __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131714_); __visit("@@symbol:local:follow", ___FOLLOW_131715_); }
+  void js_fields(__V&& __visit) const { __visit("maxiter", maxiter); __visit("sigma2Init", sigma2Init); __visit("tau2Init", tau2Init); __visit("rhoInit", rhoInit); __visit("gamma2Init", gamma2Init); __visit("phiInit", phiInit); __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131718_); __visit("@@symbol:local:follow", ___FOLLOW_131719_); }
 };
 
 // curveOf_Result
@@ -84892,8 +84892,8 @@ struct Found {
 // meta/rmaMv.ts RefitControl
 struct RefitControl {
   static constexpr bool js_struct = true;
-  js::Opt<bool> ___SEARCH_ALL_131714_{};
-  js::Opt<js::Array<js::Array<double>>> ___FOLLOW_131715_{};
+  js::Opt<bool> ___SEARCH_ALL_131718_{};
+  js::Opt<js::Array<js::Array<double>>> ___FOLLOW_131719_{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -84901,9 +84901,9 @@ struct RefitControl {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131714_); __visit("@@symbol:local:follow", ___FOLLOW_131715_); }
+  void js_fields(__V&& __visit) { __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131718_); __visit("@@symbol:local:follow", ___FOLLOW_131719_); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131714_); __visit("@@symbol:local:follow", ___FOLLOW_131715_); }
+  void js_fields(__V&& __visit) const { __visit("@@symbol:local:searchAll", ___SEARCH_ALL_131718_); __visit("@@symbol:local:follow", ___FOLLOW_131719_); }
 };
 
 }  // namespace rs::meta::rmaMv

@@ -269,7 +269,7 @@ std::variant<double, js::Array<double>, js::Float64Array> dgammaScalar(std::vari
   js::Obj<::rs::_anon::dgammaScalar_options> options = js::defaulted<js::Obj<::rs::_anon::dgammaScalar_options>>(options__arg, [&]() { return [&]() { auto __o9 = js::make<::rs::_anon::dgammaScalar_options>();  return __o9; }(); });
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // gamma.ts:326
   (shape = ::rs::internal::missing::naNumber<double>(shape));  // gamma.ts:327
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dgammaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("rate"), js::String("scale")})));  // gamma.ts:328
+  (options = js::na_options(options, {"rate", "scale"}, [&]() -> js::Obj<::rs::_anon::dgammaScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dgammaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("rate"), js::String("scale")})); }));  // gamma.ts:328
   double scale = ::rs::distributions::gamma::gammaScale(js::cast<js::Obj<::rs::distributions::gamma::GammaParams>>(options));  // gamma.ts:329
   bool log = js::nullish<bool>(js::deref(options, "log")->log, [&]() { return false; });  // gamma.ts:330
   return ::rs::internal::vectorize::vectorize(x, [&](double v) -> double { return ::rs::distributions::gamma::dgamma1(v, shape, scale, log); });  // gamma.ts:331
@@ -287,7 +287,7 @@ std::variant<double, js::Array<double>, js::Float64Array> pgammaScalar(std::vari
   js::Obj<::rs::_anon::pgammaScalar_options> options = js::defaulted<js::Obj<::rs::_anon::pgammaScalar_options>>(options__arg, [&]() { return [&]() { auto __o13 = js::make<::rs::_anon::pgammaScalar_options>();  return __o13; }(); });
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // gamma.ts:369
   (shape = ::rs::internal::missing::naNumber<double>(shape));  // gamma.ts:370
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pgammaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("rate"), js::String("scale")})));  // gamma.ts:371
+  (options = js::na_options(options, {"rate", "scale"}, [&]() -> js::Obj<::rs::_anon::pgammaScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pgammaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("rate"), js::String("scale")})); }));  // gamma.ts:371
   double scale = ::rs::distributions::gamma::gammaScale(js::cast<js::Obj<::rs::distributions::gamma::GammaParams>>(options));  // gamma.ts:372
   auto __d14 = options;  // gamma.ts:373
   bool lowerTail = js::defaulted<bool>(js::deref(__d14, "lowerTail")->lowerTail, [&]() { return true; });
@@ -307,7 +307,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qgammaScalar(std::vari
   js::Obj<::rs::_anon::pgammaScalar_options> options = js::defaulted<js::Obj<::rs::_anon::pgammaScalar_options>>(options__arg, [&]() { return [&]() { auto __o18 = js::make<::rs::_anon::pgammaScalar_options>();  return __o18; }(); });
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // gamma.ts:411
   (shape = ::rs::internal::missing::naNumber<double>(shape));  // gamma.ts:412
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pgammaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("rate"), js::String("scale")})));  // gamma.ts:413
+  (options = js::na_options(options, {"rate", "scale"}, [&]() -> js::Obj<::rs::_anon::pgammaScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pgammaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("rate"), js::String("scale")})); }));  // gamma.ts:413
   double scale = ::rs::distributions::gamma::gammaScale(js::cast<js::Obj<::rs::distributions::gamma::GammaParams>>(options));  // gamma.ts:414
   auto __d19 = options;  // gamma.ts:415
   bool lowerTail = js::defaulted<bool>(js::deref(__d19, "lowerTail")->lowerTail, [&]() { return true; });

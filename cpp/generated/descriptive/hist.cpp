@@ -210,7 +210,7 @@ js::Obj<::rs::descriptive::hist::HistResult> hist(std::variant<js::Array<double>
   js::Obj<::rs::descriptive::hist::HistOptions> options = js::defaulted<js::Obj<::rs::descriptive::hist::HistOptions>>(options__arg, [&]() { return [&]() { auto __o5 = js::make<::rs::descriptive::hist::HistOptions>();  return __o5; }(); });
   if (!js::options_known(options, ::rs::descriptive::hist::HIST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::hist::HIST_KEYS), js::arg_copy(js::String("hist"))); }  // hist.ts:283
   (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // hist.ts:284
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::hist::HistOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("breaks")})));  // hist.ts:285
+  (options = js::na_options(options, {"breaks"}, [&]() -> js::Obj<::rs::descriptive::hist::HistOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::hist::HistOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("breaks")})); }));  // hist.ts:285
   bool right = js::nullish<bool>(js::deref(options, "right")->right, [&]() { return true; });  // hist.ts:286
   bool includeLowest = js::nullish<bool>(js::deref(options, "includeLowest")->includeLowest, [&]() { return true; });  // hist.ts:287
   js::Array<double> xs = js::Array_from<double>(x).filter([&](double v) -> bool { return js::Number::isFinite(v); });  // hist.ts:288

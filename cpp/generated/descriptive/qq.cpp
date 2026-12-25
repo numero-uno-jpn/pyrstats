@@ -39,7 +39,7 @@ js::Obj<::rs::_anon::parts_line> qqline(std::variant<js::Array<double>, js::Floa
   js::Obj<::rs::descriptive::qq::QqlineOptions> options = js::defaulted<js::Obj<::rs::descriptive::qq::QqlineOptions>>(options__arg, [&]() { return [&]() { auto __o6 = js::make<::rs::descriptive::qq::QqlineOptions>();  return __o6; }(); });
   if (!js::options_known(options, ::rs::descriptive::qq::QQLINE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::qq::QQLINE_KEYS), js::arg_copy(js::String("qqline"))); }  // qq.ts:136
   (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // qq.ts:137
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::qq::QqlineOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("probs")})));  // qq.ts:138
+  (options = js::na_options(options, {"probs"}, [&]() -> js::Obj<::rs::descriptive::qq::QqlineOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::qq::QqlineOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("probs")})); }));  // qq.ts:138
   js::Array<double> v = js::Array_from<double>(y).filter([&](double t) -> bool { return !js::Number::isNaN(t); });  // qq.ts:139
   if ((js::length(v) == 0.0)) {
     throw js::RangeError(js::String("y is empty or has only NAs"));  // qq.ts:140

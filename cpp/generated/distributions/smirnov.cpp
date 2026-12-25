@@ -55,7 +55,7 @@ std::variant<double, js::Array<double>> psmirnov(std::variant<double, js::Array<
   if (!js::options_known(options, ::rs::distributions::smirnov::PSMIRNOV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::distributions::smirnov::PSMIRNOV_KEYS), js::arg_copy(js::String("psmirnov"))); }  // smirnov.ts:118
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>>>(q));  // smirnov.ts:119
   (sizes = ::rs::internal::missing::naNumbers<js::Array<double>>(sizes));  // smirnov.ts:120
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::smirnov::PsmirnovOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("z")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("B")})));  // smirnov.ts:121
+  (options = js::na_options(options, {"z", "B"}, [&]() -> js::Obj<::rs::distributions::smirnov::PsmirnovOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::smirnov::PsmirnovOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("z")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("B")})); }));  // smirnov.ts:121
   auto __d4 = ::rs::distributions::smirnov::checkSizes(sizes, js::arg_copy(js::String("psmirnov")));  // smirnov.ts:122
   double m = __d4[0];
   double n = __d4[1];
@@ -116,7 +116,7 @@ std::variant<double, js::Array<double>> qsmirnov(std::variant<double, js::Array<
   if (!js::options_known(options, ::rs::distributions::smirnov::QSMIRNOV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::distributions::smirnov::QSMIRNOV_KEYS), js::arg_copy(js::String("qsmirnov"))); }  // smirnov.ts:215
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>>>(p));  // smirnov.ts:216
   (sizes = ::rs::internal::missing::naNumbers<js::Array<double>>(sizes));  // smirnov.ts:217
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::smirnov::QsmirnovOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("z")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("B")})));  // smirnov.ts:218
+  (options = js::na_options(options, {"z", "B"}, [&]() -> js::Obj<::rs::distributions::smirnov::QsmirnovOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::smirnov::QsmirnovOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("z")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("B")})); }));  // smirnov.ts:218
   auto __d14 = ::rs::distributions::smirnov::checkSizes(sizes, js::arg_copy(js::String("qsmirnov")));  // smirnov.ts:219
   double m = __d14[0];
   double n = __d14[1];
@@ -195,7 +195,7 @@ js::Array<double> rsmirnov(double n, js::Array<double> sizes, const js::Opt<js::
   if (!js::options_known(options, ::rs::distributions::smirnov::RSMIRNOV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::distributions::smirnov::RSMIRNOV_KEYS), js::arg_copy(js::String("rsmirnov"))); }  // smirnov.ts:309
   (n = ::rs::internal::missing::naNumber<double>(n));  // smirnov.ts:310
   (sizes = ::rs::internal::missing::naNumbers<js::Array<double>>(sizes));  // smirnov.ts:311
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::smirnov::RsmirnovOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("z")})));  // smirnov.ts:312
+  (options = js::na_options(options, {"z"}, [&]() -> js::Obj<::rs::distributions::smirnov::RsmirnovOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::smirnov::RsmirnovOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("z")})); }));  // smirnov.ts:312
   auto __d25 = ::rs::distributions::smirnov::checkSizes(sizes, js::arg_copy(js::String("rsmirnov")));  // smirnov.ts:313
   double m = __d25[0];
   double k = __d25[1];

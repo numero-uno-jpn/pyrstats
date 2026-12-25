@@ -75,7 +75,7 @@ js::Array<js::Array<double>> splineDesign(js::Array<double> knots, js::Array<dou
   if (!js::options_known(options, ::rs::models::splines::SPLINE_DESIGN_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::splines::SPLINE_DESIGN_KEYS), js::arg_copy(js::String("splineDesign"))); }  // splines.ts:116
   (knots = ::rs::internal::missing::naNumbers<js::Array<double>>(knots));  // splines.ts:117
   (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // splines.ts:118
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::splines::SplineDesignOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("derivs")})));  // splines.ts:119
+  (options = js::na_options(options, {"derivs"}, [&]() -> js::Obj<::rs::models::splines::SplineDesignOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::splines::SplineDesignOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("derivs")})); }));  // splines.ts:119
   (x = ::rs::internal::missing::naCells<js::Array<double>>(x));  // splines.ts:120
   double ord = js::nullish<double>(js::deref(options, "ord")->ord, [&]() { return 4.0; });  // splines.ts:121
   js::Array<double> t = js::array_lit<double>{js::spread(knots)}.a.sort([&](double a, double b) -> double { return (a - b); });  // splines.ts:122
@@ -209,7 +209,7 @@ js::Obj<::rs::models::splines::SplineBasis> bs(js::Array<double> x, const js::Op
   js::Obj<::rs::models::splines::SplineBasisOptions> options = js::defaulted<js::Obj<::rs::models::splines::SplineBasisOptions>>(options__arg, [&]() { return [&]() { auto __o8 = js::make<::rs::models::splines::SplineBasisOptions>();  return __o8; }(); });
   if (!js::options_known(options, ::rs::models::splines::BS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::splines::BS_KEYS), js::arg_copy(js::String("bs"))); }  // splines.ts:272
   (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // splines.ts:273
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::splines::SplineBasisOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("knots"), js::String("boundaryKnots")})));  // splines.ts:274
+  (options = js::na_options(options, {"knots", "boundaryKnots"}, [&]() -> js::Obj<::rs::models::splines::SplineBasisOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::splines::SplineBasisOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("knots"), js::String("boundaryKnots")})); }));  // splines.ts:274
   return ::rs::internal::warnings::reported<js::Obj<::rs::models::splines::SplineBasis>>(js::arg_copy(js::String("bs")), ::rs::models::splines::makeBasis(js::arg_copy(js::String("bs")), x, options), js::Array<js::Value>{});  // splines.ts:275
 }
 
@@ -218,7 +218,7 @@ js::Obj<::rs::models::splines::SplineBasis> ns(js::Array<double> x, const js::Op
   js::Obj<::rs::_anon::ns_options> options = js::defaulted<js::Obj<::rs::_anon::ns_options>>(options__arg, [&]() { return [&]() { auto __o10 = js::make<::rs::_anon::ns_options>();  return __o10; }(); });
   if (!js::options_known(options, ::rs::models::splines::NS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::splines::NS_KEYS), js::arg_copy(js::String("ns"))); }  // splines.ts:294
   (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // splines.ts:295
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::ns_options>>(options, js::arg_copy(js::Array<js::String>{js::String("knots"), js::String("boundaryKnots")})));  // splines.ts:296
+  (options = js::na_options(options, {"knots", "boundaryKnots"}, [&]() -> js::Obj<::rs::_anon::ns_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::ns_options>>(options, js::arg_copy(js::Array<js::String>{js::String("knots"), js::String("boundaryKnots")})); }));  // splines.ts:296
   return ::rs::internal::warnings::reported<js::Obj<::rs::models::splines::SplineBasis>>(js::arg_copy(js::String("ns")), ::rs::models::splines::makeBasis(js::arg_copy(js::String("ns")), x, js::cast<js::Obj<::rs::models::splines::SplineBasisOptions>>(options)), js::Array<js::Value>{});  // splines.ts:297
 }
 

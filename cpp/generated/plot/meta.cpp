@@ -122,7 +122,7 @@ js::Obj<::rs::_anon::forestPlotData_Result> forestPlotData(const std::variant<js
 js::Obj<::rs::_anon::funnelPlotData_Result> funnelPlotData(const std::variant<js::Obj<::rs::meta::metagen::MetaResult>, js::Obj<::rs::models::metaAnalysis::RmaResult>>& fit, const js::Opt<js::Obj<::rs::plot::meta::FunnelPlotDataOptions>>& options__arg) {
   js::Obj<::rs::plot::meta::FunnelPlotDataOptions> options = js::defaulted<js::Obj<::rs::plot::meta::FunnelPlotDataOptions>>(options__arg, [&]() { return [&]() { auto __o18 = js::make<::rs::plot::meta::FunnelPlotDataOptions>();  return __o18; }(); });
   if (!js::options_known(options, ::rs::plot::meta::FUNNEL_PLOT_DATA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::plot::meta::FUNNEL_PLOT_DATA_KEYS), js::arg_copy(js::String("funnelPlotData"))); }  // meta.ts:302
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::plot::meta::FunnelPlotDataOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("contours")})));  // meta.ts:303
+  (options = js::na_options(options, {"contours"}, [&]() -> js::Obj<::rs::plot::meta::FunnelPlotDataOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::plot::meta::FunnelPlotDataOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("contours")})); }));  // meta.ts:303
   ::rs::models::fitKind::requireKind(js::arg_copy(js::String("funnelPlotData")), js::cast<js::Value>(fit), js::Array<js::String>{js::String("rma"), js::String("meta")});  // meta.ts:304
   double zq = ::rs::plot::meta::z(js::nullish<double>(js::deref(options, "level")->level, [&]() { return ::rs::plot::meta::studyLevel(js::cast<js::Value>(fit)); }));  // meta.ts:305
   bool rma = ::rs::plot::meta::isRma(fit);  // meta.ts:306
@@ -190,7 +190,7 @@ js::Obj<::rs::_anon::netgraphData_Result> netgraphData(const js::Obj<::rs::plot:
 js::Obj<::rs::_anon::labbePlotData_Result> labbePlotData(const js::Obj<::rs::meta::rmaMh::RmaMhResult>& fit, const js::Opt<js::Obj<::rs::plot::meta::LabbePlotDataOptions>>& options__arg) {
   js::Obj<::rs::plot::meta::LabbePlotDataOptions> options = js::defaulted<js::Obj<::rs::plot::meta::LabbePlotDataOptions>>(options__arg, [&]() { return [&]() { auto __o36 = js::make<::rs::plot::meta::LabbePlotDataOptions>();  return __o36; }(); });
   if (!js::options_known(options, ::rs::plot::meta::LABBE_PLOT_DATA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::plot::meta::LABBE_PLOT_DATA_KEYS), js::arg_copy(js::String("labbePlotData"))); }  // meta.ts:516
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::plot::meta::LabbePlotDataOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("plim")})));  // meta.ts:517
+  (options = js::na_options(options, {"plim"}, [&]() -> js::Obj<::rs::plot::meta::LabbePlotDataOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::plot::meta::LabbePlotDataOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("plim")})); }));  // meta.ts:517
   js::Opt<js::Obj<::rs::meta::rmaMh::RmaTables>> t = ::rs::meta::rmaMh::rmaTablesOf(fit);  // meta.ts:518
   if (js::is_undefined(t)) {
     throw js::TypeError(js::String("labbePlotData: the fit must come from rmaMh or rmaPeto"));  // meta.ts:519

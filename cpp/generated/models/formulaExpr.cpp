@@ -17,15 +17,16 @@ js::Caught invalid(const js::String& why) {
 js::Array<js::String> OPS = js::module_init<js::Array<js::String>>([]() -> js::Array<js::String> { return js::Array<js::String>{js::String("%/%"), js::String("%%"), js::String("%in%"), js::String("=="), js::String("!="), js::String("<="), js::String(">="), js::String("&&"), js::String("||"), js::String("<"), js::String(">"), js::String("&"), js::String("|"), js::String("!"), js::String("+"), js::String("-"), js::String("*"), js::String("/"), js::String("^"), js::String("("), js::String(")"), js::String(","), js::String("=")}; }, "formulaExpr.ts:44");  // formulaExpr.ts:44
 // formulaExpr.ts:46
 js::Array<std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>>> lex(const js::String& src) {
+  const js::TextAt src__at(src);
   js::Array<std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>>> out = js::Array<std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>>>{};  // formulaExpr.ts:47
   double i = 0.0;  // formulaExpr.ts:48
   while ((i < js::length(src))) {
-    js::String c = js::get(src, i);  // formulaExpr.ts:50
+    js::String c = js::get(src__at, i);  // formulaExpr.ts:50
     if (js::RegExp("\\s", "").test(c)) {
       i++;  // formulaExpr.ts:52
       continue;
     }  // formulaExpr.ts:51
-    if ((js::RegExp("[0-9]", "").test(c) || (((c == std::string_view(".", 1)) && js::RegExp("[0-9]", "").test(js::nullish<js::String>(js::get_opt(src, (i + 1.0)), [&]() { return js::String(""); })))))) {
+    if ((js::RegExp("[0-9]", "").test(c) || (((c == std::string_view(".", 1)) && js::RegExp("[0-9]", "").test(js::nullish<js::String>(js::get_opt(src__at, (i + 1.0)), [&]() { return js::String(""); })))))) {
       js::Value m = js::RegExp("^(?:0[xX][0-9a-fA-F]+|(?:[0-9]+\\.?[0-9]*|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)L?", "").exec(js::s_slice(src, i));  // formulaExpr.ts:56
       js::String text = js::s_replace(js::cast<js::String>(js::prop(m, 0.0)), js::RegExp("L$", ""), js::String(""));  // formulaExpr.ts:57
       out.push(js::cast<std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>>>([&]() { auto __o1 = js::make<::rs::_anon::lex_ResultItem>(); __o1->k = js::String("num"); __o1->s = js::cast<js::String>(js::prop(m, 0.0)); __o1->v = js::cast<js::Opt<double>>(js::to_number(text)); return __o1; }()));  // formulaExpr.ts:58
@@ -35,14 +36,14 @@ js::Array<std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_ano
     if (((c == std::string_view("\"", 1)) || (c == std::string_view("'", 1)))) {
       double j = (i + 1.0);  // formulaExpr.ts:63
       js::String s = js::String("");  // formulaExpr.ts:64
-      while (((j < js::length(src)) && !js::seq(js::get_opt(src, j), c))) {
-        if (js::seq(js::get_opt(src, j), js::String("\\"))) {
-          js::String e = js::nullish<js::String>(js::get_opt(src, (j + 1.0)), [&]() { return js::String(""); });  // formulaExpr.ts:67
+      while (((j < js::length(src)) && !js::seq(js::get_opt(src__at, j), c))) {
+        if (js::seq(js::get_opt(src__at, j), js::String("\\"))) {
+          js::String e = js::nullish<js::String>(js::get_opt(src__at, (j + 1.0)), [&]() { return js::String(""); });  // formulaExpr.ts:67
           (s += js::to_string(((e == std::string_view("n", 1)) ? js::String("\n") : ((e == std::string_view("t", 1)) ? js::String("\t") : e))));  // formulaExpr.ts:68
           (j += 2.0);  // formulaExpr.ts:69
         }  // formulaExpr.ts:66
         else {
-          (s += js::to_string(js::get_opt(src, j++)));  // formulaExpr.ts:70
+          (s += js::to_string(js::get_opt(src__at, j++)));  // formulaExpr.ts:70
         }
       }  // formulaExpr.ts:65
       if ((j >= js::length(src))) {

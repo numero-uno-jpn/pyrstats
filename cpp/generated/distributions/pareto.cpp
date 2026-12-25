@@ -90,7 +90,7 @@ std::variant<double, js::Array<double>, js::Float64Array> dpareto(const std::var
 std::variant<double, js::Array<double>, js::Float64Array> dparetoScalar(std::variant<double, js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::_anon::darcsineScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::darcsineScalar_options> options = js::defaulted<js::Obj<::rs::_anon::darcsineScalar_options>>(options__arg, [&]() { return [&]() { auto __o6 = js::make<::rs::_anon::darcsineScalar_options>();  return __o6; }(); });
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // pareto.ts:111
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::darcsineScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b")})));  // pareto.ts:112
+  (options = js::na_options(options, {"a", "b"}, [&]() -> js::Obj<::rs::_anon::darcsineScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::darcsineScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b")})); }));  // pareto.ts:112
   auto __d7 = options;  // pareto.ts:113
   double a = js::defaulted<double>(js::deref(__d7, "a")->a, [&]() { return 1.0; });
   double b = js::defaulted<double>(js::deref(__d7, "b")->b, [&]() { return 1.0; });
@@ -109,7 +109,7 @@ std::variant<double, js::Array<double>, js::Float64Array> ppareto(const std::var
 std::variant<double, js::Array<double>, js::Float64Array> pparetoScalar(std::variant<double, js::Array<double>, js::Float64Array> q, const js::Opt<js::Obj<::rs::_anon::parcsineScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::parcsineScalar_options> options = js::defaulted<js::Obj<::rs::_anon::parcsineScalar_options>>(options__arg, [&]() { return [&]() { auto __o11 = js::make<::rs::_anon::parcsineScalar_options>();  return __o11; }(); });
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // pareto.ts:142
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::parcsineScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b")})));  // pareto.ts:143
+  (options = js::na_options(options, {"a", "b"}, [&]() -> js::Obj<::rs::_anon::parcsineScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::parcsineScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b")})); }));  // pareto.ts:143
   auto __d12 = options;  // pareto.ts:144
   double a = js::defaulted<double>(js::deref(__d12, "a")->a, [&]() { return 1.0; });
   double b = js::defaulted<double>(js::deref(__d12, "b")->b, [&]() { return 1.0; });
@@ -129,7 +129,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qpareto(const std::var
 std::variant<double, js::Array<double>, js::Float64Array> qparetoScalar(std::variant<double, js::Array<double>, js::Float64Array> p, const js::Opt<js::Obj<::rs::_anon::parcsineScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::parcsineScalar_options> options = js::defaulted<js::Obj<::rs::_anon::parcsineScalar_options>>(options__arg, [&]() { return [&]() { auto __o16 = js::make<::rs::_anon::parcsineScalar_options>();  return __o16; }(); });
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // pareto.ts:173
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::parcsineScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b")})));  // pareto.ts:174
+  (options = js::na_options(options, {"a", "b"}, [&]() -> js::Obj<::rs::_anon::parcsineScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::parcsineScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b")})); }));  // pareto.ts:174
   auto __d17 = options;  // pareto.ts:175
   double a = js::defaulted<double>(js::deref(__d17, "a")->a, [&]() { return 1.0; });
   double b = js::defaulted<double>(js::deref(__d17, "b")->b, [&]() { return 1.0; });

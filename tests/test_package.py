@@ -9,6 +9,7 @@ import math
 import os
 import subprocess
 import sys
+import time
 import warnings
 from pathlib import Path
 
@@ -524,3 +525,18 @@ def test_mixed_models_of_data_with_a_missing_value():
     assert len(rs.lmer_anova([small, full]).p_value) == 2
     step = rs.lmer_step(full, reduce_random=False)
     assert (step.model.data_usage.n_input, step.model.data_usage.n_used) == (n, n - 1)
+
+
+@pytest.mark.parametrize("cell", ["12.345", "\u6771\u4eac"])
+def test_reading_a_table_takes_time_in_proportion_to_its_rows(cell):
+    # (each character was looked for from the start of the text: ten times the rows took 80 times as long)
+    def seconds(rows):
+        text = "a,b\n" + f"{cell},{cell}\n" * rows
+        best = math.inf
+        for _ in range(3):
+            start = time.perf_counter()
+            assert len(rs.read_csv(text).data["a"]) == rows
+            best = min(best, time.perf_counter() - start)
+        return best
+
+    assert seconds(10000) < 30 * seconds(1000)

@@ -517,7 +517,7 @@ std::variant<js::Array<double>, js::Array<js::Array<double>>> qrFitted(const js:
 js::Array<js::Array<double>> qrQ(const js::Obj<::rs::linalg::qr::QR>& q, const js::Opt<js::Obj<::rs::linalg::qr::QRQOptions>>& options__arg) {
   js::Obj<::rs::linalg::qr::QRQOptions> options = js::defaulted<js::Obj<::rs::linalg::qr::QRQOptions>>(options__arg, [&]() { return [&]() { auto __o20 = js::make<::rs::linalg::qr::QRQOptions>();  return __o20; }(); });
   if (!js::options_known(options, ::rs::linalg::qr::QR_Q_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::qr::QR_Q_KEYS), js::arg_copy(js::String("qrQ"))); }  // qr.ts:727
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::linalg::qr::QRQOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("dvec")})));  // qr.ts:728
+  (options = js::na_options(options, {"dvec"}, [&]() -> js::Obj<::rs::linalg::qr::QRQOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::linalg::qr::QRQOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("dvec")})); }));  // qr.ts:728
   js::Obj<::rs::linalg::qr::Decomp> d = ::rs::linalg::qr::decomp(q);  // qr.ts:729
   double n = js::deref(js::deref(d, "a")->a, "nrow")->nrow;  // qr.ts:730
   double nc = (js::truthy(js::deref(options, "complete")->complete) ? n : js::Math::min(n, js::deref(js::deref(d, "a")->a, "ncol")->ncol));  // qr.ts:731

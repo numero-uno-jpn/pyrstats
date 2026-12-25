@@ -187,7 +187,7 @@ js::Array<double> profileAt(const js::Obj<::rs::meta::rmaMv::RmaMvResult>& fit, 
 js::Obj<::rs::meta::rmaMvProfile::ProfileRmaMvResult> profileRmaMv(const js::Obj<::rs::meta::rmaMv::RmaMvResult>& fit, js::Obj<::rs::meta::rmaMvProfile::ProfileRmaMvOptions> options) {
   if (!js::options_known(options, ::rs::meta::rmaMvProfile::PROFILE_RMA_MV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMvProfile::PROFILE_RMA_MV_KEYS), js::arg_copy(js::String("profileRmaMv"))); }  // rmaMvProfile.ts:219
   ::rs::models::fitKind::requireKind(js::arg_copy(js::String("profileRmaMv")), js::cast<js::Value>(fit), js::Array<js::String>{js::String("rma.mv")});  // rmaMvProfile.ts:220
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::meta::rmaMvProfile::ProfileRmaMvOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xlim"), js::String("steps")})));  // rmaMvProfile.ts:221
+  (options = js::na_options(options, {"xlim", "steps"}, [&]() -> js::Obj<::rs::meta::rmaMvProfile::ProfileRmaMvOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::meta::rmaMvProfile::ProfileRmaMvOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xlim"), js::String("steps")})); }));  // rmaMvProfile.ts:221
   auto __d11 = ::rs::meta::rmaMvProfile::pick(fit, js::cast<js::Obj<::rs::meta::rmaMvProfile::RmaMvComponent>>(options));  // rmaMvProfile.ts:222
   js::String group = std::get<0>(__d11);
   double index = std::get<1>(__d11);

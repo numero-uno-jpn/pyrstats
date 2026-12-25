@@ -317,7 +317,7 @@ double residualSigma(const js::Obj<::rs::models::lm::LmFormulaResult>& fit) {
 std::variant<double, js::Array<double>> seContrast(const std::variant<js::Obj<::rs::models::aovStrata::AovStrataFit>, js::Obj<::rs::models::lm::LmFormulaResult>>& fit, const std::variant<js::Array<js::Array<bool>>, js::Array<js::Array<double>>>& contrast, const js::Opt<js::Obj<::rs::models::aovTables::SeContrastOptions>>& options__arg) {
   js::Obj<::rs::models::aovTables::SeContrastOptions> options = js::defaulted<js::Obj<::rs::models::aovTables::SeContrastOptions>>(options__arg, [&]() { return [&]() { auto __o44 = js::make<::rs::models::aovTables::SeContrastOptions>();  return __o44; }(); });
   if (!js::options_known(options, ::rs::models::aovTables::SE_CONTRAST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::aovTables::SE_CONTRAST_KEYS), js::arg_copy(js::String("seContrast"))); }  // aovTables.ts:433
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::aovTables::SeContrastOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("coef")})));  // aovTables.ts:434
+  (options = js::na_options(options, {"coef"}, [&]() -> js::Obj<::rs::models::aovTables::SeContrastOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::aovTables::SeContrastOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("coef")})); }));  // aovTables.ts:434
   if ((js::length(contrast) == 0.0)) {
     throw js::RangeError(js::String("'contrast' must not be empty"));  // aovTables.ts:435
   }  // aovTables.ts:435

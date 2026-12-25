@@ -160,6 +160,7 @@ Value to_value(const T& x, std::source_location loc) {
     if constexpr (std::is_same_v<X, Array<Value>>) return Value(x);
     else {
       Array<Value> out;
+      out.vec().reserve(x.vec().size());
       // (an empty optional element is null: in JS an array holds null for a missing value, undefined only in a hole)
       for (const auto& e : x.vec()) {
         if constexpr (is_optional_v<typename X::value_type>) out.vec().push_back(e ? to_value(*e, loc) : Value(Null{}));
@@ -1050,6 +1051,7 @@ T from_value(const Value& v, std::source_location loc) {
     if constexpr (std::is_same_v<T, Array<Value>>) return v.as<Array<Value>>();
     using E = typename T::value_type;
     std::vector<E> out;
+    out.reserve(v.as<Array<Value>>().vec().size());
     for (const auto& e : v.as<Array<Value>>().vec()) {
       if constexpr (!is_optional_v<E> && !std::is_same_v<E, Value> && !std::is_same_v<E, Undefined>) {
         if (e.is<Undefined>()) {
@@ -1326,6 +1328,12 @@ inline String get(const String& s, double i) {
   U16Pos p = u16_locate(s, k);
   return p.byte < s.size() ? u16_unit_string(s, p) : String();
 }
+inline String get(const TextAt& t, double i) {
+  std::size_t k = index_of_number(i);
+  if (k == npos) return String();
+  U16Pos p = t.locate(k);
+  return p.byte < t.str().size() ? u16_unit_string(t.str(), p) : String();
+}
 template <class T>
 T get(const Dict<T>& d, const String& k) {
   return d.get(k);
@@ -1356,6 +1364,13 @@ inline Opt<String> get_opt(const String& s, double i) {
   if (k == npos) return std::nullopt;
   U16Pos p = u16_locate(s, k);
   if (p.byte < s.size()) return u16_unit_string(s, p);
+  return std::nullopt;
+}
+inline Opt<String> get_opt(const TextAt& t, double i) {
+  std::size_t k = index_of_number(i);
+  if (k == npos) return std::nullopt;
+  U16Pos p = t.locate(k);
+  if (p.byte < t.str().size()) return u16_unit_string(t.str(), p);
   return std::nullopt;
 }
 template <class T>
@@ -1532,6 +1547,7 @@ std::vector<E> elements_of(const S& src, std::source_location loc) {
     }
   } else if constexpr (is_array_v<X>) {
     using XE = bare_t<typename X::value_type>;
+    out.reserve(src.vec().size());
     for (const auto& e : src.vec()) {
       if constexpr (!is_optional_v<E> && !std::is_same_v<E, Value> && !std::is_same_v<E, Undefined>) {
         // (a hole of `new Array(n)`, or an element of `[]` typed by its use: the hole of E, as reading it gives in JS)
@@ -1564,7 +1580,9 @@ std::vector<E> elements_of(const S& src, std::source_location loc) {
       out.push_back(cast<E>(e, loc));
     }
   } else if constexpr (is_typed_array_v<X>) {
-    for (double e : src.to_doubles()) out.push_back(cast<E>(e, loc));
+    const auto all = src.to_doubles();
+    out.reserve(all.size());
+    for (double e : all) out.push_back(cast<E>(e, loc));
   } else if constexpr (is_map_v<X>) {
     for (const auto& e : src.entries()) out.push_back(cast<E>(e, loc));
   } else if constexpr (is_set_v<X>) {
@@ -3437,6 +3455,49 @@ A alt_or_null(const std::variant<Ts...>& v, std::source_location loc = std::sour
   } catch (const TypeError&) {
     return A();
   }
+}
+
+// ---- naOptions(options, keys, numberKeys) (internal/missing.ts) of an options struct in which it has nothing to
+// replace: the options as they are. The converted function made a Dict of the struct at every call of every function
+// with number options: four fifths of a call of pnorm, which ptukey's integration makes up to 480,000 times.
+template <class M>
+bool na_nothing(const M& m) {
+  using T = bare_t<M>;
+  if constexpr (std::is_same_v<T, bool> || std::is_same_v<T, String> || std::is_same_v<T, Undefined>) return true;
+  else if constexpr (std::is_same_v<T, double>) return !is_null_nan(m) && !Array<double>::is_elem_hole(m);
+  else if constexpr (is_optional_v<T>) return !m || na_nothing(*m);
+  else if constexpr (is_variant_v<T>) return std::visit([](const auto& a) { return na_nothing(a); }, m);
+  else if constexpr (std::is_same_v<T, Array<double>>)
+    return std::all_of(m.vec().begin(), m.vec().end(), [](double e) { return !is_null_nan(e) && !Array<double>::is_elem_hole(e); });
+  else return false;  // (a typed array becomes an array; the others are left to the function)
+}
+template <class S>
+bool na_options_as_is(const Obj<S>& o, std::initializer_list<const char*> keys) {
+  if constexpr (!is_struct_v<S>) return false;
+  else {
+    if (!o || !o->js_extra_keys.empty()) return false;
+    if constexpr (has_extra<S>::value) {
+      if (o->js_extra.keys().size() > 0) return false;
+    }
+    if constexpr (has_hidden<S>::value) {
+      if (!o->js_hidden.empty()) return false;
+    }
+    if constexpr (has_origin<S>::value) {
+      if (o->js_origin_type) return false;
+    }
+    bool ok = true;
+    o->js_fields([&](const char* name, const auto& m) {
+      if (ok && std::any_of(keys.begin(), keys.end(), [&](const char* k) { return std::strcmp(k, name) == 0; })) ok = na_nothing(m);
+    });
+    return ok;
+  }
+}
+template <class T, class Slow>
+T na_options(const T& options, std::initializer_list<const char*> keys, const Slow& slow) {
+  if constexpr (is_obj_v<T>) {
+    if (na_options_as_is(options, keys)) return options;
+  }
+  return slow();
 }
 
 // ---- recycleDpq (internal/recycle.ts) of a call without a vector parameter: the function of one set of parameters

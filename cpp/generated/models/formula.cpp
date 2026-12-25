@@ -9,13 +9,14 @@ js::Caught invalid(const js::String& why) {
 js::RegExp NAME = js::module_init<js::RegExp>([]() -> js::RegExp { return ::rs::models::formulaExpr::NAME; }, "formula.ts:66");  // formula.ts:66
 // formula.ts:69
 double matchParen(const js::String& s, double open) {
+  const js::TextAt s__at(s);
   double depth = 0.0;  // formula.ts:70
   for (double i = open; (i < js::length(s)); i++) {
-    js::String c = js::get(s, i);  // formula.ts:72
+    js::String c = js::get(s__at, i);  // formula.ts:72
     if (((c == std::string_view("\"", 1)) || (c == std::string_view("'", 1)))) {
       double j = (i + 1.0);  // formula.ts:74
-      while (((j < js::length(s)) && !js::seq(js::get_opt(s, j), c))) {
-        (j += (js::seq(js::get_opt(s, j), js::String("\\")) ? 2.0 : 1.0));  // formula.ts:75
+      while (((j < js::length(s)) && !js::seq(js::get_opt(s__at, j), c))) {
+        (j += (js::seq(js::get_opt(s__at, j), js::String("\\")) ? 2.0 : 1.0));  // formula.ts:75
       }  // formula.ts:75
       (i = j);  // formula.ts:76
       continue;
@@ -34,13 +35,14 @@ double matchParen(const js::String& s, double open) {
 
 // formula.ts:86
 double tildeIndex(const js::String& s) {
+  const js::TextAt s__at(s);
   double depth = 0.0;  // formula.ts:87
   for (double i = 0.0; (i < js::length(s)); i++) {
-    js::String c = js::get(s, i);  // formula.ts:89
+    js::String c = js::get(s__at, i);  // formula.ts:89
     if (((c == std::string_view("\"", 1)) || (c == std::string_view("'", 1)))) {
       double j = (i + 1.0);  // formula.ts:91
-      while (((j < js::length(s)) && !js::seq(js::get_opt(s, j), c))) {
-        (j += (js::seq(js::get_opt(s, j), js::String("\\")) ? 2.0 : 1.0));  // formula.ts:92
+      while (((j < js::length(s)) && !js::seq(js::get_opt(s__at, j), c))) {
+        (j += (js::seq(js::get_opt(s__at, j), js::String("\\")) ? 2.0 : 1.0));  // formula.ts:92
       }  // formula.ts:92
       (i = j);  // formula.ts:93
       continue;
@@ -66,15 +68,16 @@ double tildeIndex(const js::String& s) {
 js::Array<std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>>> tokenize(const js::String& s, bool allowBars, js::Opt<bool> allowComma__arg, js::Opt<bool> allowError__arg) {
   bool allowComma = js::defaulted<bool>(allowComma__arg, [&]() { return false; });
   bool allowError = js::defaulted<bool>(allowError__arg, [&]() { return false; });
+  const js::TextAt s__at(s);
   js::Array<std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>>> out = js::Array<std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>>>{};  // formula.ts:104
   double i = 0.0;  // formula.ts:105
   while ((i < js::length(s))) {
-    js::String c = js::get(s, i);  // formula.ts:107
+    js::String c = js::get(s__at, i);  // formula.ts:107
     if (js::RegExp("\\s", "").test(c)) {
       i++;  // formula.ts:109
       continue;
     }  // formula.ts:108
-    if ((js::RegExp("[0-9]", "").test(c) || (((c == std::string_view(".", 1)) && js::RegExp("[0-9]", "").test(js::nullish<js::String>(js::get_opt(s, (i + 1.0)), [&]() { return js::String(""); })))))) {
+    if ((js::RegExp("[0-9]", "").test(c) || (((c == std::string_view(".", 1)) && js::RegExp("[0-9]", "").test(js::nullish<js::String>(js::get_opt(s__at, (i + 1.0)), [&]() { return js::String(""); })))))) {
       js::Value m = js::RegExp("^(?:[0-9]+\\.?[0-9]*|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?", "").exec(js::s_slice(s, i));  // formula.ts:113
       out.push(js::cast<std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>>>([&]() { auto __o1 = js::make<::rs::_anon::tokenize_ResultItem3>(); __o1->kind = js::String("num"); __o1->text = js::cast<js::String>(js::prop(m, 0.0)); return __o1; }()));  // formula.ts:114
       (i += js::length(js::cast<js::String>(js::prop(m, 0.0))));  // formula.ts:115
@@ -83,7 +86,7 @@ js::Array<std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs:
     js::Value name = ::rs::models::formula::NAME.exec(js::s_slice(s, i));  // formula.ts:118
     if (!js::is_null(name)) {
       double after = ((js::length(js::cast<js::String>(js::prop(js::RegExp("^\\s*", "").exec(js::s_slice(s, (i + js::length(js::cast<js::String>(js::prop(name, 0.0)))))), 0.0))) + i) + js::length(js::cast<js::String>(js::prop(name, 0.0))));  // formula.ts:120
-      if ((js::seq(js::get_opt(s, after), js::String("(")) && !((allowError && js::seq(js::prop(name, 0.0), js::String("Error")))))) {
+      if ((js::seq(js::get_opt(s__at, after), js::String("(")) && !((allowError && js::seq(js::prop(name, 0.0), js::String("Error")))))) {
         if (js::seq(js::prop(name, 0.0), js::String("Error"))) {
           js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("Error() terms are only allowed in aov"))));  // formula.ts:123
         }  // formula.ts:123
@@ -105,7 +108,7 @@ js::Array<std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs:
       continue;
     }  // formula.ts:136
     if ((allowBars && (c == std::string_view("|", 1)))) {
-      js::String text = (js::seq(js::get_opt(s, (i + 1.0)), js::String("|")) ? js::String("||") : js::String("|"));  // formula.ts:142
+      js::String text = (js::seq(js::get_opt(s__at, (i + 1.0)), js::String("|")) ? js::String("||") : js::String("|"));  // formula.ts:142
       out.push(js::cast<std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>>>([&]() { auto __o5 = js::make<::rs::_anon::tokenize_ResultItem3>(); __o5->kind = js::String("op"); __o5->text = text; return __o5; }()));  // formula.ts:143
       (i += js::length(text));  // formula.ts:144
       continue;

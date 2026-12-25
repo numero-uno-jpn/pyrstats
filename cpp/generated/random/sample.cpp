@@ -8,7 +8,7 @@ js::Array<double> sampleInt(double n, const js::Opt<js::Obj<::rs::random::sample
   js::Obj<::rs::random::sample::SampleOptions> options = js::defaulted<js::Obj<::rs::random::sample::SampleOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::random::sample::SampleOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::random::sample::SAMPLE_INT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::random::sample::SAMPLE_INT_KEYS), js::arg_copy(js::String("sampleInt"))); }  // sample.ts:58
   (n = ::rs::internal::missing::naNumber<double>(n));  // sample.ts:59
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::random::sample::SampleOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("prob")})));  // sample.ts:60
+  (options = js::na_options(options, {"prob"}, [&]() -> js::Obj<::rs::random::sample::SampleOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::random::sample::SampleOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("prob")})); }));  // sample.ts:60
   return js::cast<js::Array<double>>(::rs::random::sample::sampleInt1(n, options).map([&](double v) -> double { return (v - 1.0); }));  // sample.ts:61
 }
 
@@ -130,7 +130,7 @@ template <class T>
 js::Array<T> sample(const js::Array<T>& x, const js::Opt<js::Obj<::rs::random::sample::SampleOptions>>& options__arg) {
   js::Obj<::rs::random::sample::SampleOptions> options = js::defaulted<js::Obj<::rs::random::sample::SampleOptions>>(options__arg, [&]() { return [&]() { auto __o5 = js::make<::rs::random::sample::SampleOptions>();  return __o5; }(); });
   if (!js::options_known(options, ::rs::random::sample::SAMPLE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<js::uvariant<js::Array<js::String>, js::Set<js::String>>>(::rs::random::sample::SAMPLE_KEYS), js::arg_copy(js::String("sample"))); }  // sample.ts:171
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::random::sample::SampleOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("prob")})));  // sample.ts:172
+  (options = js::na_options(options, {"prob"}, [&]() -> js::Obj<::rs::random::sample::SampleOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::random::sample::SampleOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("prob")})); }));  // sample.ts:172
   return js::cast<js::Array<T>>(js::cast<js::Array<js::Value>>(::rs::random::sample::sampleInt1(js::length(x), options).map([&](double i) -> js::Value { return js::cast<js::Value>(js::get(x, (i - 1.0))); })));  // sample.ts:173
 }
 

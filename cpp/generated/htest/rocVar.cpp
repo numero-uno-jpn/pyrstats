@@ -139,7 +139,7 @@ js::Obj<::rs::_anon::binormalFg_Result> fgOf(const js::Obj<::rs::_anon::binormal
 js::Obj<::rs::htest::rocVar::VarRocResult> varRoc(const js::Obj<::rs::htest::roc::RocResult>& curve, const js::Opt<js::Obj<::rs::htest::rocVar::VarRocOptions>>& options__arg) {
   js::Obj<::rs::htest::rocVar::VarRocOptions> options = js::defaulted<js::Obj<::rs::htest::rocVar::VarRocOptions>>(options__arg, [&]() { return [&]() { auto __o13 = js::make<::rs::htest::rocVar::VarRocOptions>();  return __o13; }(); });
   if (!js::options_known(options, ::rs::htest::rocVar::VAR_ROC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rocVar::VAR_ROC_KEYS), js::arg_copy(js::String("varRoc"))); }  // rocVar.ts:242
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::rocVar::VarRocOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("partialAuc")})));  // rocVar.ts:243
+  (options = js::na_options(options, {"partialAuc"}, [&]() -> js::Obj<::rs::htest::rocVar::VarRocOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::rocVar::VarRocOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("partialAuc")})); }));  // rocVar.ts:243
   js::Opt<js::Obj<::rs::htest::roc::AucSpec>> spec = ::rs::htest::roc::aucSpecOf(js::cast<js::Obj<::rs::htest::roc::AucOptions>>(options));  // rocVar.ts:244
   js::String method = ::rs::htest::rocVar::methodOf(options, spec);  // rocVar.ts:245
   js::Obj<::rs::internal::warnings::Warnings> w = js::make<::rs::internal::warnings::Warnings>();  // rocVar.ts:246
@@ -174,7 +174,7 @@ js::Obj<::rs::htest::rocVar::VarRocResult> varRoc(const js::Obj<::rs::htest::roc
 js::Obj<::rs::htest::rocVar::VarRocResult> covRoc(const js::Obj<::rs::htest::roc::RocResult>& roc1, const js::Obj<::rs::htest::roc::RocResult>& roc2, const js::Opt<js::Obj<::rs::htest::rocVar::VarRocOptions>>& options__arg) {
   js::Obj<::rs::htest::rocVar::VarRocOptions> options = js::defaulted<js::Obj<::rs::htest::rocVar::VarRocOptions>>(options__arg, [&]() { return [&]() { auto __o23 = js::make<::rs::htest::rocVar::VarRocOptions>();  return __o23; }(); });
   if (!js::options_known(options, ::rs::htest::rocVar::COV_ROC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rocVar::COV_ROC_KEYS), js::arg_copy(js::String("covRoc"))); }  // rocVar.ts:288
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::rocVar::VarRocOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("partialAuc")})));  // rocVar.ts:289
+  (options = js::na_options(options, {"partialAuc"}, [&]() -> js::Obj<::rs::htest::rocVar::VarRocOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::rocVar::VarRocOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("partialAuc")})); }));  // rocVar.ts:289
   if ((!::rs::htest::rocTest::isCurve(js::cast<js::Value>(roc1)) || !::rs::htest::rocTest::isCurve(js::cast<js::Value>(roc2)))) {
     throw js::TypeError(js::String("roc1 and roc2 must be curves from roc()"));  // rocVar.ts:290
   }  // rocVar.ts:290

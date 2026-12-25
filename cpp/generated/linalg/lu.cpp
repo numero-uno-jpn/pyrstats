@@ -84,7 +84,7 @@ js::Obj<::rs::linalg::lu::PrcompResult> prcomp(js::Array<std::variant<js::Array<
   if (!js::options_known(options, ::rs::linalg::lu::PRCOMP_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::lu::PRCOMP_KEYS), js::arg_copy(js::String("prcomp"))); }  // lu.ts:162
   (x = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // lu.ts:163
   (x = ::rs::internal::typed::matrixValues<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // lu.ts:164
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::linalg::lu::PrcompOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("center"), js::String("scale")})));  // lu.ts:165
+  (options = js::na_options(options, {"center", "scale"}, [&]() -> js::Obj<::rs::linalg::lu::PrcompOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::linalg::lu::PrcompOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("center"), js::String("scale")})); }));  // lu.ts:165
   double n = js::length(x);  // lu.ts:166
   double p = ((n == 0.0) ? 0.0 : js::length(js::get(x, js::ii(0.0))));  // lu.ts:167
   if (!js::is_undefined(js::deref(options, "rank")->rank)) {

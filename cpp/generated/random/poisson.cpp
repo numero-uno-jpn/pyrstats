@@ -229,7 +229,7 @@ js::Array<double> rnbinom(double n, std::variant<double, js::Array<double>, js::
   if (!js::options_known(options, ::rs::random::poisson::RNBINOM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::random::poisson::RNBINOM_KEYS), js::arg_copy(js::String("rnbinom"))); }  // poisson.ts:248
   (n = ::rs::internal::missing::naNumber<double>(n));  // poisson.ts:249
   (size = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(size));  // poisson.ts:250
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::rnbinom_options>>(options, js::arg_copy(js::Array<js::String>{js::String("prob"), js::String("mu")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("prob"), js::String("mu")})));  // poisson.ts:251
+  (options = js::na_options(options, {"prob", "mu", "prob", "mu"}, [&]() -> js::Obj<::rs::_anon::rnbinom_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::rnbinom_options>>(options, js::arg_copy(js::Array<js::String>{js::String("prob"), js::String("mu")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("prob"), js::String("mu")})); }));  // poisson.ts:251
   auto __d3 = options;  // poisson.ts:252
   js::Opt<std::variant<double, js::Array<double>, js::Float64Array>> prob = js::deref(__d3, "prob")->prob;
   js::Opt<std::variant<double, js::Array<double>, js::Float64Array>> mu = js::deref(__d3, "mu")->mu;

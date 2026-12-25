@@ -181,7 +181,7 @@ std::variant<double, js::Array<double>, js::Float64Array> dtriang(const std::var
 std::variant<double, js::Array<double>, js::Float64Array> dtriangScalar(std::variant<double, js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::_anon::dtriangScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::dtriangScalar_options> options = js::defaulted<js::Obj<::rs::_anon::dtriangScalar_options>>(options__arg, [&]() { return [&]() { auto __o7 = js::make<::rs::_anon::dtriangScalar_options>();  return __o7; }(); });
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // triangular.ts:194
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dtriangScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b"), js::String("c")})));  // triangular.ts:195
+  (options = js::na_options(options, {"a", "b", "c"}, [&]() -> js::Obj<::rs::_anon::dtriangScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dtriangScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b"), js::String("c")})); }));  // triangular.ts:195
   auto __d8 = options;  // triangular.ts:196
   double a = js::defaulted<double>(js::deref(__d8, "a")->a, [&]() { return (-1.0); });
   double b = js::defaulted<double>(js::deref(__d8, "b")->b, [&]() { return 1.0; });
@@ -201,7 +201,7 @@ std::variant<double, js::Array<double>, js::Float64Array> ptriang(const std::var
 std::variant<double, js::Array<double>, js::Float64Array> ptriangScalar(std::variant<double, js::Array<double>, js::Float64Array> q, const js::Opt<js::Obj<::rs::_anon::ptriangScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::ptriangScalar_options> options = js::defaulted<js::Obj<::rs::_anon::ptriangScalar_options>>(options__arg, [&]() { return [&]() { auto __o12 = js::make<::rs::_anon::ptriangScalar_options>();  return __o12; }(); });
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // triangular.ts:226
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::ptriangScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b"), js::String("c")})));  // triangular.ts:227
+  (options = js::na_options(options, {"a", "b", "c"}, [&]() -> js::Obj<::rs::_anon::ptriangScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::ptriangScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b"), js::String("c")})); }));  // triangular.ts:227
   auto __d13 = options;  // triangular.ts:228
   double a = js::defaulted<double>(js::deref(__d13, "a")->a, [&]() { return (-1.0); });
   double b = js::defaulted<double>(js::deref(__d13, "b")->b, [&]() { return 1.0; });
@@ -222,7 +222,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qtriang(const std::var
 std::variant<double, js::Array<double>, js::Float64Array> qtriangScalar(std::variant<double, js::Array<double>, js::Float64Array> p, const js::Opt<js::Obj<::rs::_anon::ptriangScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::ptriangScalar_options> options = js::defaulted<js::Obj<::rs::_anon::ptriangScalar_options>>(options__arg, [&]() { return [&]() { auto __o17 = js::make<::rs::_anon::ptriangScalar_options>();  return __o17; }(); });
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // triangular.ts:258
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::ptriangScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b"), js::String("c")})));  // triangular.ts:259
+  (options = js::na_options(options, {"a", "b", "c"}, [&]() -> js::Obj<::rs::_anon::ptriangScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::ptriangScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b"), js::String("c")})); }));  // triangular.ts:259
   auto __d18 = options;  // triangular.ts:260
   double a = js::defaulted<double>(js::deref(__d18, "a")->a, [&]() { return (-1.0); });
   double b = js::defaulted<double>(js::deref(__d18, "b")->b, [&]() { return 1.0; });

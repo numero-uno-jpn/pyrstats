@@ -113,7 +113,7 @@ js::Obj<::rs::descriptive::density::KernelDensityResult> density(std::variant<js
   js::Obj<::rs::descriptive::density::KernelDensityOptions> options = js::defaulted<js::Obj<::rs::descriptive::density::KernelDensityOptions>>(options__arg, [&]() { return [&]() { auto __o4 = js::make<::rs::descriptive::density::KernelDensityOptions>();  return __o4; }(); });
   if (!js::options_known(options, ::rs::descriptive::density::DENSITY_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::density::DENSITY_KEYS), js::arg_copy(js::String("density"))); }  // density.ts:214
   (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // density.ts:215
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::density::KernelDensityOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights")})));  // density.ts:216
+  (options = js::na_options(options, {"weights"}, [&]() -> js::Obj<::rs::descriptive::density::KernelDensityOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::density::KernelDensityOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights")})); }));  // density.ts:216
   js::Array<js::String> warnings = js::Array<js::String>{};  // density.ts:217
   js::String kernel = ::rs::descriptive::density::matchKernel(js::arg_copy(js::cast<js::Value>(js::deref(options, "kernel")->kernel)));  // density.ts:218
   js::Array<double> all = js::Array_from<double>(x);  // density.ts:219

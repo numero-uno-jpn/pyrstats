@@ -372,7 +372,7 @@ std::variant<double, js::Array<double>, js::Float64Array> dfScalar(std::variant<
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // f.ts:420
   (df1 = ::rs::internal::missing::naNumber<double>(df1));  // f.ts:421
   (df2 = ::rs::internal::missing::naNumber<double>(df2));  // f.ts:422
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dbetaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})));  // f.ts:423
+  (options = js::na_options(options, {"ncp"}, [&]() -> js::Obj<::rs::_anon::dbetaScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dbetaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})); }));  // f.ts:423
   auto __d18 = options;  // f.ts:424
   bool log = js::defaulted<bool>(js::deref(__d18, "log")->log, [&]() { return false; });
   js::Opt<double> ncp = js::deref(__d18, "ncp")->ncp;
@@ -395,7 +395,7 @@ std::variant<double, js::Array<double>, js::Float64Array> pfScalar(std::variant<
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // f.ts:464
   (df1 = ::rs::internal::missing::naNumber<double>(df1));  // f.ts:465
   (df2 = ::rs::internal::missing::naNumber<double>(df2));  // f.ts:466
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pbetaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})));  // f.ts:467
+  (options = js::na_options(options, {"ncp"}, [&]() -> js::Obj<::rs::_anon::pbetaScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pbetaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})); }));  // f.ts:467
   auto __d23 = options;  // f.ts:468
   bool lowerTail = js::defaulted<bool>(js::deref(__d23, "lowerTail")->lowerTail, [&]() { return true; });
   bool logP = js::defaulted<bool>(js::deref(__d23, "logP")->logP, [&]() { return false; });
@@ -419,7 +419,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qfScalar(std::variant<
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // f.ts:509
   (df1 = ::rs::internal::missing::naNumber<double>(df1));  // f.ts:510
   (df2 = ::rs::internal::missing::naNumber<double>(df2));  // f.ts:511
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pbetaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})));  // f.ts:512
+  (options = js::na_options(options, {"ncp"}, [&]() -> js::Obj<::rs::_anon::pbetaScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pbetaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})); }));  // f.ts:512
   auto __d28 = options;  // f.ts:513
   bool lowerTail = js::defaulted<bool>(js::deref(__d28, "lowerTail")->lowerTail, [&]() { return true; });
   bool logP = js::defaulted<bool>(js::deref(__d28, "logP")->logP, [&]() { return false; });

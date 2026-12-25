@@ -42,7 +42,7 @@ js::Obj<::rs::timeseries::kernel::Kernel> kernel(std::variant<js::Array<double>,
   js::Obj<::rs::timeseries::kernel::KernelOptions> options = js::defaulted<js::Obj<::rs::timeseries::kernel::KernelOptions>>(options__arg, [&]() { return [&]() { auto __o3 = js::make<::rs::timeseries::kernel::KernelOptions>();  return __o3; }(); });
   if (!js::options_known(options, ::rs::timeseries::kernel::KERNEL_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::kernel::KERNEL_KEYS), js::arg_copy(js::String("kernel"))); }  // kernel.ts:89
   (coef = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::String>>(coef));  // kernel.ts:90
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::kernel::KernelOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("m")})));  // kernel.ts:91
+  (options = js::na_options(options, {"m"}, [&]() -> js::Obj<::rs::timeseries::kernel::KernelOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::kernel::KernelOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("m")})); }));  // kernel.ts:91
   if (!js::is_string(coef)) {
     if ((js::length(js::cast<js::Array<double>>(coef)) == 0.0)) {
       throw js::RangeError(js::String("'coef' does not have the correct length"));  // kernel.ts:93

@@ -61,7 +61,7 @@ js::Obj<::rs::multivariate::cancor::CancorResult> cancor(std::variant<js::Array<
   if (!js::options_known(options, ::rs::multivariate::cancor::CANCOR_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::cancor::CANCOR_KEYS), js::arg_copy(js::String("cancor"))); }  // cancor.ts:103
   (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x));  // cancor.ts:104
   (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y));  // cancor.ts:105
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::cancor::CancorOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xcenter"), js::String("ycenter")})));  // cancor.ts:106
+  (options = js::na_options(options, {"xcenter", "ycenter"}, [&]() -> js::Obj<::rs::multivariate::cancor::CancorOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::cancor::CancorOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xcenter"), js::String("ycenter")})); }));  // cancor.ts:106
   js::Array<js::Array<double>> xm = ::rs::linalg::matrix::fromMat(js::arg_copy(::rs::linalg::matrix::toMatOrColumn(x)));  // cancor.ts:107
   js::Array<js::Array<double>> ym = ::rs::linalg::matrix::fromMat(js::arg_copy(::rs::linalg::matrix::toMatOrColumn(y)));  // cancor.ts:107
   if ((js::length(xm) != js::length(ym))) {

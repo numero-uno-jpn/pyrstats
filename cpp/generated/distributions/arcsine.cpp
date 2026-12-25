@@ -129,7 +129,7 @@ std::variant<double, js::Array<double>, js::Float64Array> darcsine(const std::va
 std::variant<double, js::Array<double>, js::Float64Array> darcsineScalar(std::variant<double, js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::_anon::darcsineScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::darcsineScalar_options> options = js::defaulted<js::Obj<::rs::_anon::darcsineScalar_options>>(options__arg, [&]() { return [&]() { auto __o8 = js::make<::rs::_anon::darcsineScalar_options>();  return __o8; }(); });
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // arcsine.ts:155
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::darcsineScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b")})));  // arcsine.ts:156
+  (options = js::na_options(options, {"a", "b"}, [&]() -> js::Obj<::rs::_anon::darcsineScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::darcsineScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b")})); }));  // arcsine.ts:156
   auto __d9 = options;  // arcsine.ts:157
   double a = js::defaulted<double>(js::deref(__d9, "a")->a, [&]() { return 0.0; });
   double b = js::defaulted<double>(js::deref(__d9, "b")->b, [&]() { return 1.0; });
@@ -148,7 +148,7 @@ std::variant<double, js::Array<double>, js::Float64Array> parcsine(const std::va
 std::variant<double, js::Array<double>, js::Float64Array> parcsineScalar(std::variant<double, js::Array<double>, js::Float64Array> q, const js::Opt<js::Obj<::rs::_anon::parcsineScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::parcsineScalar_options> options = js::defaulted<js::Obj<::rs::_anon::parcsineScalar_options>>(options__arg, [&]() { return [&]() { auto __o13 = js::make<::rs::_anon::parcsineScalar_options>();  return __o13; }(); });
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // arcsine.ts:187
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::parcsineScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b")})));  // arcsine.ts:188
+  (options = js::na_options(options, {"a", "b"}, [&]() -> js::Obj<::rs::_anon::parcsineScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::parcsineScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b")})); }));  // arcsine.ts:188
   auto __d14 = options;  // arcsine.ts:189
   double a = js::defaulted<double>(js::deref(__d14, "a")->a, [&]() { return 0.0; });
   double b = js::defaulted<double>(js::deref(__d14, "b")->b, [&]() { return 1.0; });
@@ -168,7 +168,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qarcsine(const std::va
 std::variant<double, js::Array<double>, js::Float64Array> qarcsineScalar(std::variant<double, js::Array<double>, js::Float64Array> p, const js::Opt<js::Obj<::rs::_anon::parcsineScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::parcsineScalar_options> options = js::defaulted<js::Obj<::rs::_anon::parcsineScalar_options>>(options__arg, [&]() { return [&]() { auto __o18 = js::make<::rs::_anon::parcsineScalar_options>();  return __o18; }(); });
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // arcsine.ts:219
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::parcsineScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b")})));  // arcsine.ts:220
+  (options = js::na_options(options, {"a", "b"}, [&]() -> js::Obj<::rs::_anon::parcsineScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::parcsineScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("a"), js::String("b")})); }));  // arcsine.ts:220
   auto __d19 = options;  // arcsine.ts:221
   double a = js::defaulted<double>(js::deref(__d19, "a")->a, [&]() { return 0.0; });
   double b = js::defaulted<double>(js::deref(__d19, "b")->b, [&]() { return 1.0; });

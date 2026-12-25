@@ -117,7 +117,7 @@ std::variant<double, js::Array<double>, js::Float64Array> dlaplace(const std::va
 std::variant<double, js::Array<double>, js::Float64Array> dlaplaceScalar(std::variant<double, js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::_anon::dlaplaceScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::dlaplaceScalar_options> options = js::defaulted<js::Obj<::rs::_anon::dlaplaceScalar_options>>(options__arg, [&]() { return [&]() { auto __o5 = js::make<::rs::_anon::dlaplaceScalar_options>();  return __o5; }(); });
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // laplace.ts:135
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dlaplaceScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("mu"), js::String("sigma")})));  // laplace.ts:136
+  (options = js::na_options(options, {"mu", "sigma"}, [&]() -> js::Obj<::rs::_anon::dlaplaceScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dlaplaceScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("mu"), js::String("sigma")})); }));  // laplace.ts:136
   auto __d6 = options;  // laplace.ts:137
   double mu = js::defaulted<double>(js::deref(__d6, "mu")->mu, [&]() { return 0.0; });
   double sigma = js::defaulted<double>(js::deref(__d6, "sigma")->sigma, [&]() { return 1.0; });
@@ -136,7 +136,7 @@ std::variant<double, js::Array<double>, js::Float64Array> plaplace(const std::va
 std::variant<double, js::Array<double>, js::Float64Array> plaplaceScalar(std::variant<double, js::Array<double>, js::Float64Array> q, const js::Opt<js::Obj<::rs::_anon::plaplaceScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::plaplaceScalar_options> options = js::defaulted<js::Obj<::rs::_anon::plaplaceScalar_options>>(options__arg, [&]() { return [&]() { auto __o10 = js::make<::rs::_anon::plaplaceScalar_options>();  return __o10; }(); });
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // laplace.ts:166
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::plaplaceScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("mu"), js::String("sigma")})));  // laplace.ts:167
+  (options = js::na_options(options, {"mu", "sigma"}, [&]() -> js::Obj<::rs::_anon::plaplaceScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::plaplaceScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("mu"), js::String("sigma")})); }));  // laplace.ts:167
   auto __d11 = options;  // laplace.ts:168
   double mu = js::defaulted<double>(js::deref(__d11, "mu")->mu, [&]() { return 0.0; });
   double sigma = js::defaulted<double>(js::deref(__d11, "sigma")->sigma, [&]() { return 1.0; });
@@ -156,7 +156,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qlaplace(const std::va
 std::variant<double, js::Array<double>, js::Float64Array> qlaplaceScalar(std::variant<double, js::Array<double>, js::Float64Array> p, const js::Opt<js::Obj<::rs::_anon::plaplaceScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::plaplaceScalar_options> options = js::defaulted<js::Obj<::rs::_anon::plaplaceScalar_options>>(options__arg, [&]() { return [&]() { auto __o15 = js::make<::rs::_anon::plaplaceScalar_options>();  return __o15; }(); });
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // laplace.ts:197
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::plaplaceScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("mu"), js::String("sigma")})));  // laplace.ts:198
+  (options = js::na_options(options, {"mu", "sigma"}, [&]() -> js::Obj<::rs::_anon::plaplaceScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::plaplaceScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("mu"), js::String("sigma")})); }));  // laplace.ts:198
   auto __d16 = options;  // laplace.ts:199
   double mu = js::defaulted<double>(js::deref(__d16, "mu")->mu, [&]() { return 0.0; });
   double sigma = js::defaulted<double>(js::deref(__d16, "sigma")->sigma, [&]() { return 1.0; });

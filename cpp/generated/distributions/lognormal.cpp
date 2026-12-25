@@ -180,7 +180,7 @@ std::variant<double, js::Array<double>, js::Float64Array> dlnorm(const std::vari
 std::variant<double, js::Array<double>, js::Float64Array> dlnormScalar(std::variant<double, js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::_anon::dlnormScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::dlnormScalar_options> options = js::defaulted<js::Obj<::rs::_anon::dlnormScalar_options>>(options__arg, [&]() { return [&]() { auto __o11 = js::make<::rs::_anon::dlnormScalar_options>();  return __o11; }(); });
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // lognormal.ts:219
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dlnormScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("meanlog"), js::String("sdlog")})));  // lognormal.ts:220
+  (options = js::na_options(options, {"meanlog", "sdlog"}, [&]() -> js::Obj<::rs::_anon::dlnormScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dlnormScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("meanlog"), js::String("sdlog")})); }));  // lognormal.ts:220
   auto __d12 = options;  // lognormal.ts:221
   double meanlog = js::defaulted<double>(js::deref(__d12, "meanlog")->meanlog, [&]() { return 0.0; });
   double sdlog = js::defaulted<double>(js::deref(__d12, "sdlog")->sdlog, [&]() { return 1.0; });
@@ -199,7 +199,7 @@ std::variant<double, js::Array<double>, js::Float64Array> plnorm(const std::vari
 std::variant<double, js::Array<double>, js::Float64Array> plnormScalar(std::variant<double, js::Array<double>, js::Float64Array> q, const js::Opt<js::Obj<::rs::_anon::plnormScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::plnormScalar_options> options = js::defaulted<js::Obj<::rs::_anon::plnormScalar_options>>(options__arg, [&]() { return [&]() { auto __o16 = js::make<::rs::_anon::plnormScalar_options>();  return __o16; }(); });
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // lognormal.ts:252
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::plnormScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("meanlog"), js::String("sdlog")})));  // lognormal.ts:253
+  (options = js::na_options(options, {"meanlog", "sdlog"}, [&]() -> js::Obj<::rs::_anon::plnormScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::plnormScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("meanlog"), js::String("sdlog")})); }));  // lognormal.ts:253
   auto __d17 = options;  // lognormal.ts:254
   double meanlog = js::defaulted<double>(js::deref(__d17, "meanlog")->meanlog, [&]() { return 0.0; });
   double sdlog = js::defaulted<double>(js::deref(__d17, "sdlog")->sdlog, [&]() { return 1.0; });
@@ -219,7 +219,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qlnorm(const std::vari
 std::variant<double, js::Array<double>, js::Float64Array> qlnormScalar(std::variant<double, js::Array<double>, js::Float64Array> p, const js::Opt<js::Obj<::rs::_anon::plnormScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::plnormScalar_options> options = js::defaulted<js::Obj<::rs::_anon::plnormScalar_options>>(options__arg, [&]() { return [&]() { auto __o21 = js::make<::rs::_anon::plnormScalar_options>();  return __o21; }(); });
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // lognormal.ts:285
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::plnormScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("meanlog"), js::String("sdlog")})));  // lognormal.ts:286
+  (options = js::na_options(options, {"meanlog", "sdlog"}, [&]() -> js::Obj<::rs::_anon::plnormScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::plnormScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("meanlog"), js::String("sdlog")})); }));  // lognormal.ts:286
   auto __d22 = options;  // lognormal.ts:287
   double meanlog = js::defaulted<double>(js::deref(__d22, "meanlog")->meanlog, [&]() { return 0.0; });
   double sdlog = js::defaulted<double>(js::deref(__d22, "sdlog")->sdlog, [&]() { return 1.0; });

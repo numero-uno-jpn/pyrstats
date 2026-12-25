@@ -5,10 +5,11 @@ js::Dict<double> FUNCTIONS = js::module_init<js::Dict<double>>([]() -> js::Dict<
 js::Dict<js::Obj<::rs::_anon::SELF_START_TValue>> SELF_START = js::module_init<js::Dict<js::Obj<::rs::_anon::SELF_START_TValue>>>([]() -> js::Dict<js::Obj<::rs::_anon::SELF_START_TValue>> { return []() { js::Dict<js::Obj<::rs::_anon::SELF_START_TValue>> __o4; js::ref(__o4, "SSmicmen") = []() { auto __o5 = js::make<::rs::_anon::SELF_START_TValue>(); __o5->args = 3.0; __o5->expression = js::String("p1*p0/(p2+p0)"); return __o5; }(); js::ref(__o4, "SSlogis") = []() { auto __o6 = js::make<::rs::_anon::SELF_START_TValue>(); __o6->args = 4.0; __o6->expression = js::String("p1/(1+exp((p2-p0)/p3))"); return __o6; }(); js::ref(__o4, "SSasymp") = []() { auto __o7 = js::make<::rs::_anon::SELF_START_TValue>(); __o7->args = 4.0; __o7->expression = js::String("p1+(p2-p1)*exp(-exp(p3)*p0)"); return __o7; }(); js::ref(__o4, "SSasympOff") = []() { auto __o8 = js::make<::rs::_anon::SELF_START_TValue>(); __o8->args = 4.0; __o8->expression = js::String("p1*(1-exp(-exp(p2)*(p0-p3)))"); return __o8; }(); js::ref(__o4, "SSasympOrig") = []() { auto __o9 = js::make<::rs::_anon::SELF_START_TValue>(); __o9->args = 3.0; __o9->expression = js::String("p1*(1-exp(-exp(p2)*p0))"); return __o9; }(); js::ref(__o4, "SSbiexp") = []() { auto __o10 = js::make<::rs::_anon::SELF_START_TValue>(); __o10->args = 5.0; __o10->expression = js::String("p1*exp(-exp(p2)*p0)+p3*exp(-exp(p4)*p0)"); return __o10; }(); js::ref(__o4, "SSfol") = []() { auto __o11 = js::make<::rs::_anon::SELF_START_TValue>(); __o11->args = 5.0; __o11->expression = js::String("p0*exp(p2)*exp(p3)/(exp(p4)*(exp(p3)-exp(p2)))*(exp(-exp(p2)*p1)-exp(-exp(p3)*p1))"); return __o11; }(); js::ref(__o4, "SSfpl") = []() { auto __o12 = js::make<::rs::_anon::SELF_START_TValue>(); __o12->args = 5.0; __o12->expression = js::String("p1+(p2-p1)/(1+exp((p3-p0)/p4))"); return __o12; }(); js::ref(__o4, "SSgompertz") = []() { auto __o13 = js::make<::rs::_anon::SELF_START_TValue>(); __o13->args = 4.0; __o13->expression = js::String("p1*exp(-p2*p3^p0)"); return __o13; }(); js::ref(__o4, "SSweibull") = []() { auto __o14 = js::make<::rs::_anon::SELF_START_TValue>(); __o14->args = 5.0; __o14->expression = js::String("p1-p2*exp(-exp(p3)*p0^p4)"); return __o14; }(); return __o4; }(); }, "nlsFormula.ts:24");  // nlsFormula.ts:24
 // nlsFormula.ts:37
 js::Array<js::Obj<::rs::models::nlsFormula::Token>> tokenize(const js::String& source) {
+  const js::TextAt source__at(source);
   js::Array<js::Obj<::rs::models::nlsFormula::Token>> out = js::Array<js::Obj<::rs::models::nlsFormula::Token>>{};  // nlsFormula.ts:38
   double i = 0.0;  // nlsFormula.ts:39
   while ((i < js::length(source))) {
-    js::String c = js::get(source, i);  // nlsFormula.ts:41
+    js::String c = js::get(source__at, i);  // nlsFormula.ts:41
     if (js::RegExp("\\s", "").test(c)) {
       i++;  // nlsFormula.ts:42
       continue;
@@ -127,13 +128,14 @@ std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj
 
 // nlsFormula.ts:113
 js::Obj<::rs::models::nlsFormula::ParsedNlsFormula> parseNlsFormula(const js::String& formula) {
+  const js::TextAt formula__at(formula);
   if (!js::is_string(formula)) {
     throw js::TypeError(js::String("formula must be a string"));  // nlsFormula.ts:114
   }  // nlsFormula.ts:114
   double depth = 0.0;  // nlsFormula.ts:115
   double split = (-1.0);  // nlsFormula.ts:115
   for (double i = 0.0; (i < js::length(formula)); i++) {
-    js::String c = js::get(formula, i);  // nlsFormula.ts:117
+    js::String c = js::get(formula__at, i);  // nlsFormula.ts:117
     if ((c == std::string_view("(", 1))) {
       depth++;  // nlsFormula.ts:118
     }  // nlsFormula.ts:118

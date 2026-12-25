@@ -240,7 +240,7 @@ std::variant<js::Obj<::rs::multivariate::lda::LdaCVResult>, js::Obj<::rs::multiv
   js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>> ldaUsage = js::hole<js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>();  // lda.ts:374
   js::Array<js::Value> groupingAsGiven = js::array_or_none(grouping);  // lda.ts:376
   (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(x));  // lda.ts:377
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::lda::LdaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("prior")})));  // lda.ts:378
+  (options = js::na_options(options, {"prior"}, [&]() -> js::Obj<::rs::multivariate::lda::LdaOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::lda::LdaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("prior")})); }));  // lda.ts:378
   (grouping = ::rs::internal::missing::naLabels<std::variant<js::Array<js::Opt<std::variant<double, js::String>>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>(grouping));  // lda.ts:379
   if ((!js::is_undefined(js::deref(options, "method")->method) && (js::cast<js::String>(js::deref(options, "method")->method) != js::String("moment")))) {
     throw js::RangeError(js::String("only method = 'moment' is supported"));  // lda.ts:380
@@ -397,7 +397,7 @@ std::variant<js::Obj<::rs::multivariate::lda::LdaCVResult>, js::Obj<::rs::multiv
 js::Obj<::rs::multivariate::lda::LdaPrediction> ldaPredict(const js::Obj<::rs::multivariate::lda::LdaFit>& fit, const js::Opt<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>& options__arg) {
   js::Obj<::rs::multivariate::lda::LdaPredictionOptions> options = js::defaulted<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>(options__arg, [&]() { return [&]() { auto __o74 = js::make<::rs::multivariate::lda::LdaPredictionOptions>();  return __o74; }(); });
   if (!js::options_known(options, ::rs::multivariate::lda::LDA_PREDICT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::lda::LDA_PREDICT_KEYS), js::arg_copy(js::String("ldaPredict"))); }  // lda.ts:530
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("newdata"), js::String("prior")})));  // lda.ts:531
+  (options = js::na_options(options, {"newdata", "prior"}, [&]() -> js::Obj<::rs::multivariate::lda::LdaPredictionOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("newdata"), js::String("prior")})); }));  // lda.ts:531
   (options = ::rs::internal::missing::naCellOptions<js::Obj<::rs::multivariate::lda::LdaPredictionOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("newdata")})));  // lda.ts:532
   if ((!js::is_undefined(js::deref(options, "method")->method) && (js::cast<js::String>(js::deref(options, "method")->method) != js::String("plug-in")))) {
     throw js::RangeError(js::String("only method = 'plug-in' is supported"));  // lda.ts:533

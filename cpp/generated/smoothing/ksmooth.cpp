@@ -9,7 +9,7 @@ js::Obj<::rs::_anon::twoGroupData_Result> ksmooth(js::Array<double> x, js::Array
   if (!js::options_known(options, ::rs::smoothing::ksmooth::KSMOOTH_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::ksmooth::KSMOOTH_KEYS), js::arg_copy(js::String("ksmooth"))); }  // ksmooth.ts:65
   (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // ksmooth.ts:66
   (y = ::rs::internal::missing::naNumbers<js::Array<double>>(y));  // ksmooth.ts:67
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::smoothing::ksmooth::KsmoothOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("rangeX"), js::String("xPoints")})));  // ksmooth.ts:68
+  (options = js::na_options(options, {"rangeX", "xPoints"}, [&]() -> js::Obj<::rs::smoothing::ksmooth::KsmoothOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::smoothing::ksmooth::KsmoothOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("rangeX"), js::String("xPoints")})); }));  // ksmooth.ts:68
   (options = ::rs::internal::missing::naCellOptions<js::Obj<::rs::smoothing::ksmooth::KsmoothOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xPoints")})));  // ksmooth.ts:69
   if ((js::length(x) != js::length(y))) {
     throw js::RangeError(js::String("'x' and 'y' lengths differ"));  // ksmooth.ts:70

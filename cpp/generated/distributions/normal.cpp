@@ -174,7 +174,7 @@ std::variant<double, js::Array<double>, js::Float64Array> dnorm(const std::varia
 std::variant<double, js::Array<double>, js::Float64Array> dnormScalar(std::variant<double, js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::_anon::dnormScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::dnormScalar_options> options = js::defaulted<js::Obj<::rs::_anon::dnormScalar_options>>(options__arg, [&]() { return [&]() { auto __o4 = js::make<::rs::_anon::dnormScalar_options>();  return __o4; }(); });
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // normal.ts:208
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dnormScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("mean"), js::String("sd")})));  // normal.ts:209
+  (options = js::na_options(options, {"mean", "sd"}, [&]() -> js::Obj<::rs::_anon::dnormScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dnormScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("mean"), js::String("sd")})); }));  // normal.ts:209
   auto __d5 = options;  // normal.ts:210
   double mean = js::defaulted<double>(js::deref(__d5, "mean")->mean, [&]() { return 0.0; });
   double sd = js::defaulted<double>(js::deref(__d5, "sd")->sd, [&]() { return 1.0; });
@@ -193,7 +193,7 @@ std::variant<double, js::Array<double>, js::Float64Array> pnorm(const std::varia
 std::variant<double, js::Array<double>, js::Float64Array> pnormScalar(std::variant<double, js::Array<double>, js::Float64Array> q, const js::Opt<js::Obj<::rs::distributions::normal::NormalOptions>>& options__arg) {
   js::Obj<::rs::distributions::normal::NormalOptions> options = js::defaulted<js::Obj<::rs::distributions::normal::NormalOptions>>(options__arg, [&]() { return [&]() { auto __o9 = js::make<::rs::distributions::normal::NormalOptions>();  return __o9; }(); });
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // normal.ts:244
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::normal::NormalOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("mean"), js::String("sd")})));  // normal.ts:245
+  (options = js::na_options(options, {"mean", "sd"}, [&]() -> js::Obj<::rs::distributions::normal::NormalOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::normal::NormalOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("mean"), js::String("sd")})); }));  // normal.ts:245
   auto __d10 = options;  // normal.ts:246
   double mean = js::defaulted<double>(js::deref(__d10, "mean")->mean, [&]() { return 0.0; });
   double sd = js::defaulted<double>(js::deref(__d10, "sd")->sd, [&]() { return 1.0; });
@@ -213,7 +213,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qnorm(const std::varia
 std::variant<double, js::Array<double>, js::Float64Array> qnormScalar(std::variant<double, js::Array<double>, js::Float64Array> p, const js::Opt<js::Obj<::rs::distributions::normal::NormalOptions>>& options__arg) {
   js::Obj<::rs::distributions::normal::NormalOptions> options = js::defaulted<js::Obj<::rs::distributions::normal::NormalOptions>>(options__arg, [&]() { return [&]() { auto __o14 = js::make<::rs::distributions::normal::NormalOptions>();  return __o14; }(); });
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // normal.ts:278
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::normal::NormalOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("mean"), js::String("sd")})));  // normal.ts:279
+  (options = js::na_options(options, {"mean", "sd"}, [&]() -> js::Obj<::rs::distributions::normal::NormalOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::normal::NormalOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("mean"), js::String("sd")})); }));  // normal.ts:279
   auto __d15 = options;  // normal.ts:280
   double mean = js::defaulted<double>(js::deref(__d15, "mean")->mean, [&]() { return 0.0; });
   double sd = js::defaulted<double>(js::deref(__d15, "sd")->sd, [&]() { return 1.0; });

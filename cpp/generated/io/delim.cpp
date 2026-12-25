@@ -101,10 +101,11 @@ js::Obj<::rs::_anon::textOf_Result> textOf(const js::Value& input, const js::Opt
 
 // delim.ts:232
 double lineAt(const js::String& text, double offset) {
+  const js::TextAt text__at(text);
   double n = 1.0;  // delim.ts:233
   for (double i = 0.0; (i < offset); i++) {
-    js::Opt<js::String> c = js::get_opt(text, i);  // delim.ts:235
-    if ((js::seq(c, js::String("\n")) || ((js::seq(c, js::String("\r")) && !js::seq(js::get_opt(text, (i + 1.0)), js::String("\n")))))) {
+    js::Opt<js::String> c = js::get_opt(text__at, i);  // delim.ts:235
+    if ((js::seq(c, js::String("\n")) || ((js::seq(c, js::String("\r")) && !js::seq(js::get_opt(text__at, (i + 1.0)), js::String("\n")))))) {
       n++;  // delim.ts:236
     }  // delim.ts:236
   }  // delim.ts:234
@@ -131,12 +132,13 @@ js::String lineList(const js::Array<double>& lines) {
 
 // delim.ts:259
 js::String trimBlanks(const js::String& t) {
+  const js::TextAt t__at(t);
   double a = 0.0;  // delim.ts:260
   double b = js::length(t);  // delim.ts:261
-  while (((a < b) && ((js::seq(js::get_opt(t, a), js::String(" ")) || js::seq(js::get_opt(t, a), js::String("\t")))))) {
+  while (((a < b) && ((js::seq(js::get_opt(t__at, a), js::String(" ")) || js::seq(js::get_opt(t__at, a), js::String("\t")))))) {
     a++;  // delim.ts:262
   }  // delim.ts:262
-  while (((b > a) && ((js::seq(js::get_opt(t, (b - 1.0)), js::String(" ")) || js::seq(js::get_opt(t, (b - 1.0)), js::String("\t")))))) {
+  while (((b > a) && ((js::seq(js::get_opt(t__at, (b - 1.0)), js::String(" ")) || js::seq(js::get_opt(t__at, (b - 1.0)), js::String("\t")))))) {
     b--;  // delim.ts:263
   }  // delim.ts:263
   return (((a == 0.0) && (b == js::length(t))) ? t : js::s_slice(t, a, b));  // delim.ts:264
@@ -154,6 +156,7 @@ std::tuple<js::String, double> escapeAt(const js::String& text, double at) {
 
 // delim.ts:284
 js::Obj<::rs::io::delim::Tokens> tokenize(const js::String& text, const js::Obj<::rs::_anon::tokenize_o>& o) {
+  const js::TextAt text__at(text);
   js::Array<js::Array<js::Obj<::rs::io::delim::Field>>> records = js::Array<js::Array<js::Obj<::rs::io::delim::Field>>>{};  // delim.ts:285
   js::Array<double> lines = js::Array<double>{};  // delim.ts:287
   double line = 1.0;  // delim.ts:288
@@ -202,15 +205,15 @@ js::Obj<::rs::io::delim::Tokens> tokenize(const js::String& text, const js::Obj<
 };  // delim.ts:314
   double n = js::length(text);  // delim.ts:325
   for (double i = 0.0; (i < n); i++) {
-    js::String ch = js::get(text, i);  // delim.ts:327
-    if (((ch == std::string_view("\n", 1)) || (((ch == std::string_view("\r", 1)) && !js::seq(js::get_opt(text, (i + 1.0)), js::String("\n")))))) {
+    js::String ch = js::get(text__at, i);  // delim.ts:327
+    if (((ch == std::string_view("\n", 1)) || (((ch == std::string_view("\r", 1)) && !js::seq(js::get_opt(text__at, (i + 1.0)), js::String("\n")))))) {
       line++;  // delim.ts:328
     }  // delim.ts:328
     if ((q != std::string_view("", 0))) {
       if ((ch == std::string_view("\r", 1))) {
         (cur += js::to_string(js::String("\n")));  // delim.ts:332
         (raw += js::to_string(js::String("\n")));  // delim.ts:333
-        if (js::seq(js::get_opt(text, (i + 1.0)), js::String("\n"))) {
+        if (js::seq(js::get_opt(text__at, (i + 1.0)), js::String("\n"))) {
           i++;  // delim.ts:335
           line++;  // delim.ts:336
         }  // delim.ts:334
@@ -226,7 +229,7 @@ js::Obj<::rs::io::delim::Tokens> tokenize(const js::String& text, const js::Obj<
       }  // delim.ts:341
       else {
         if ((ch == q)) {
-          if ((!ws && js::seq(js::get_opt(text, (i + 1.0)), q))) {
+          if ((!ws && js::seq(js::get_opt(text__at, (i + 1.0)), q))) {
             (cur += js::to_string(q));  // delim.ts:347
             (raw += js::to_string(q));  // delim.ts:348
             i++;  // delim.ts:349
@@ -246,7 +249,7 @@ js::Obj<::rs::io::delim::Tokens> tokenize(const js::String& text, const js::Obj<
       continue;
     }  // delim.ts:329
     if ((ch == std::string_view("\r", 1))) {
-      if (js::seq(js::get_opt(text, (i + 1.0)), js::String("\n"))) {
+      if (js::seq(js::get_opt(text__at, (i + 1.0)), js::String("\n"))) {
         i++;  // delim.ts:363
         line++;  // delim.ts:364
       }  // delim.ts:362
@@ -258,7 +261,7 @@ js::Obj<::rs::io::delim::Tokens> tokenize(const js::String& text, const js::Obj<
       continue;
     }  // delim.ts:369
     if (((js::deref(o, "comment")->comment != std::string_view("", 0)) && (ch == js::deref(o, "comment")->comment))) {
-      while (((((i + 1.0) < n) && !js::seq(js::get_opt(text, (i + 1.0)), js::String("\n"))) && !js::seq(js::get_opt(text, (i + 1.0)), js::String("\r")))) {
+      while (((((i + 1.0) < n) && !js::seq(js::get_opt(text__at, (i + 1.0)), js::String("\n"))) && !js::seq(js::get_opt(text__at, (i + 1.0)), js::String("\r")))) {
         i++;  // delim.ts:374
       }  // delim.ts:374
       continue;
@@ -302,7 +305,7 @@ js::Obj<::rs::io::delim::Tokens> tokenize(const js::String& text, const js::Obj<
   if ((q != std::string_view("", 0))) {
     (eofInQuote = true);  // delim.ts:406
   }  // delim.ts:406
-  js::Opt<js::String> last = js::get_opt(text, (n - 1.0));  // delim.ts:407
+  js::Opt<js::String> last = js::get_opt(text__at, (n - 1.0));  // delim.ts:407
   bool finalNewline = (((n == 0.0) || js::seq(last, js::String("\n"))) || js::seq(last, js::String("\r")));  // delim.ts:408
   if (((((!finalNewline || (js::length(fields) > 0.0)) || (cur != std::string_view("", 0))) || started) || quoted)) {
     js::fn_of(endRecord, "endRecord")();  // delim.ts:409

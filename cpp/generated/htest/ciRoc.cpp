@@ -139,7 +139,7 @@ js::Obj<::rs::htest::ciRoc::CiThresholdsResult> ciThresholds(const js::Obj<::rs:
   if (!js::options_known(options, ::rs::htest::ciRoc::CI_THRESHOLDS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::ciRoc::CI_THRESHOLDS_KEYS), js::arg_copy(js::String("ciThresholds"))); }  // ciRoc.ts:273
   if (js::Value __c15 = js::string_option(options, js::String("bestMethod")); !js::is_undefined(__c15)) { ::rs::internal::checkOptions::checkOptionChoice(__c15, js::arg_copy(js::String("bestMethod")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::ciRoc::CI_THRESHOLDS_BEST_METHOD_VALUES), js::arg_copy(js::String("ciThresholds"))); }  // ciRoc.ts:274
   (thresholds = ::rs::internal::missing::naNumbers<std::variant<double, js::Array<double>, js::String>>(thresholds));  // ciRoc.ts:275
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::ciRoc::CiThresholdsOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("bestWeights")})));  // ciRoc.ts:276
+  (options = js::na_options(options, {"bestWeights"}, [&]() -> js::Obj<::rs::htest::ciRoc::CiThresholdsOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::ciRoc::CiThresholdsOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("bestWeights")})); }));  // ciRoc.ts:276
   auto __d16 = ::rs::htest::ciRoc::commonOptions(js::cast<js::Obj<::rs::htest::ciRoc::CiRocOptions>>(options));  // ciRoc.ts:277
   double confLevel = js::deref(__d16, "confLevel")->confLevel;
   double bootN = js::deref(__d16, "bootN")->bootN;

@@ -101,7 +101,7 @@ std::variant<double, js::Array<double>, js::Float64Array> dexp(const std::varian
 std::variant<double, js::Array<double>, js::Float64Array> dexpScalar(std::variant<double, js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::_anon::dexpScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::dexpScalar_options> options = js::defaulted<js::Obj<::rs::_anon::dexpScalar_options>>(options__arg, [&]() { return [&]() { auto __o4 = js::make<::rs::_anon::dexpScalar_options>();  return __o4; }(); });
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // exponential.ts:121
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dexpScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("rate")})));  // exponential.ts:122
+  (options = js::na_options(options, {"rate"}, [&]() -> js::Obj<::rs::_anon::dexpScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dexpScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("rate")})); }));  // exponential.ts:122
   auto __d5 = options;  // exponential.ts:123
   double rate = js::defaulted<double>(js::deref(__d5, "rate")->rate, [&]() { return 1.0; });
   bool log = js::defaulted<bool>(js::deref(__d5, "log")->log, [&]() { return false; });
@@ -119,7 +119,7 @@ std::variant<double, js::Array<double>, js::Float64Array> pexp(const std::varian
 std::variant<double, js::Array<double>, js::Float64Array> pexpScalar(std::variant<double, js::Array<double>, js::Float64Array> q, const js::Opt<js::Obj<::rs::_anon::pexpScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::pexpScalar_options> options = js::defaulted<js::Obj<::rs::_anon::pexpScalar_options>>(options__arg, [&]() { return [&]() { auto __o9 = js::make<::rs::_anon::pexpScalar_options>();  return __o9; }(); });
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // exponential.ts:154
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pexpScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("rate")})));  // exponential.ts:155
+  (options = js::na_options(options, {"rate"}, [&]() -> js::Obj<::rs::_anon::pexpScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pexpScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("rate")})); }));  // exponential.ts:155
   auto __d10 = options;  // exponential.ts:156
   double rate = js::defaulted<double>(js::deref(__d10, "rate")->rate, [&]() { return 1.0; });
   bool lowerTail = js::defaulted<bool>(js::deref(__d10, "lowerTail")->lowerTail, [&]() { return true; });
@@ -138,7 +138,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qexp(const std::varian
 std::variant<double, js::Array<double>, js::Float64Array> qexpScalar(std::variant<double, js::Array<double>, js::Float64Array> p, const js::Opt<js::Obj<::rs::_anon::pexpScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::pexpScalar_options> options = js::defaulted<js::Obj<::rs::_anon::pexpScalar_options>>(options__arg, [&]() { return [&]() { auto __o14 = js::make<::rs::_anon::pexpScalar_options>();  return __o14; }(); });
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // exponential.ts:187
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pexpScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("rate")})));  // exponential.ts:188
+  (options = js::na_options(options, {"rate"}, [&]() -> js::Obj<::rs::_anon::pexpScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pexpScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("rate")})); }));  // exponential.ts:188
   auto __d15 = options;  // exponential.ts:189
   double rate = js::defaulted<double>(js::deref(__d15, "rate")->rate, [&]() { return 1.0; });
   bool lowerTail = js::defaulted<bool>(js::deref(__d15, "lowerTail")->lowerTail, [&]() { return true; });

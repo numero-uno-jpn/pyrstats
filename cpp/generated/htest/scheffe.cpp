@@ -28,7 +28,7 @@ js::Obj<::rs::htest::scheffe::ScheffePostHocResult> scheffePostHoc(std::variant<
   js::Obj<::rs::htest::scheffe::ScheffePostHocOptions> options = js::defaulted<js::Obj<::rs::htest::scheffe::ScheffePostHocOptions>>(options__arg, [&]() { return [&]() { auto __o7 = js::make<::rs::htest::scheffe::ScheffePostHocOptions>();  return __o7; }(); });
   if (!js::options_known(options, ::rs::htest::scheffe::SCHEFFE_POST_HOC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::scheffe::SCHEFFE_POST_HOC_KEYS), js::arg_copy(js::String("scheffePostHoc"))); }  // scheffe.ts:126
   (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // scheffe.ts:127
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::scheffe::ScheffePostHocOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("contrasts")})));  // scheffe.ts:128
+  (options = js::na_options(options, {"contrasts"}, [&]() -> js::Obj<::rs::htest::scheffe::ScheffePostHocOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::scheffe::ScheffePostHocOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("contrasts")})); }));  // scheffe.ts:128
   (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // scheffe.ts:129
   js::Opt<double> confLevel = (js::is_undefined(js::deref(options, "confLevel")->confLevel) ? js::cast<js::Opt<double>>(0.95) : js::cast<js::Opt<double>>(js::deref(options, "confLevel")->confLevel));  // scheffe.ts:130
   if (!js::is_null(confLevel)) {

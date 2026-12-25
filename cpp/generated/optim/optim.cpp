@@ -604,7 +604,7 @@ js::Obj<::rs::optim::optim::OptimResult> optim(js::Array<double> par, std::funct
   if (!js::options_known(options, ::rs::optim::optim::OPTIM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::optim::optim::OPTIM_KEYS), js::arg_copy(js::String("optim"))); }  // optim.ts:723
   ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("control")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::optim::optim::OPTIM_CONTROL_KEYS), js::arg_copy(js::String("optim")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("control"))));  // optim.ts:724
   (par = ::rs::internal::missing::naNumbers<js::Array<double>>(par));  // optim.ts:725
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::optim::optim::OptimOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("lower"), js::String("upper")})));  // optim.ts:726
+  (options = js::na_options(options, {"lower", "upper"}, [&]() -> js::Obj<::rs::optim::optim::OptimOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::optim::optim::OptimOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("lower"), js::String("upper")})); }));  // optim.ts:726
   double n = js::length(par);  // optim.ts:727
   js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return js::String("Nelder-Mead"); });  // optim.ts:728
   if (!::rs::optim::optim::METHODS.includes(method)) {

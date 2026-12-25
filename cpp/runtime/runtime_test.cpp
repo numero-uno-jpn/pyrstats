@@ -837,6 +837,46 @@ int main() {
     CHECK(same_value(Value(String("a")), text) && !same_value(Value(NaN), text) && !same_value(Value(NaN), Opt<double>()));
     CHECK(!same_value(Value(Null{}), Cell(NaN)) && !same_value(Value(true), Cell(1.0)) && same_value(Value(1.0), Cell(1.0)));
   }
+  // A string read by index through js::TextAt: in every order what js::get gives (1-, 2-, 3- and 4-byte characters)
+  {
+    const String text = "ab,\"c\t\xc3\xa9\xe6\x97\xa5\xf0\x9f\x98\x80 0123456789 ghijklmnop\xc3\xa9\xf0\x9f\x98\x80z";
+    const TextAt at(text);
+    const int n = static_cast<int>(length(text));
+    int bad = 0;
+    auto check = [&](double i) {
+      if (get(at, i) != get(text, i) || get_opt(at, i) != get_opt(text, i)) ++bad;
+    };
+    for (int i = -1; i <= n + 9; ++i) {
+      check(i);
+      check(i + 1);
+    }
+    for (int i = n + 1; i >= 0; --i) check(i);
+    for (int step : {3, 7, 11, 17}) {
+      for (int i = 0; i < 200; ++i) check((i * step) % (n + 2));
+    }
+    check(0.5);
+    check(NaN);
+    const String none;
+    const TextAt empty(none);
+    CHECK(bad == 0 && n > 30 && !get_opt(empty, 0.0) && get(empty, 0.0) == "");
+  }
+  // naOptions leaves options without a missing value as they are, and only those
+  {
+    auto clean = [](const auto& m) { return na_nothing(m); };
+    CHECK(clean(1.0) && clean(NaN) && clean(true) && clean(String("")) && clean(Opt<double>()) && clean(Opt<double>(2.0)) && clean(Array<double>{1.0, NaN}));
+    CHECK(!clean(null_nan()) && !clean(Opt<double>(null_nan())) && !clean(Array<double>{1.0, null_nan()}) && !clean(Array<double>::of_length(2)));
+    CHECK(!clean(Float64Array(2.0)) && !clean(Null{}) && !clean(Value(1.0)) && !clean(std::variant<double, Array<double>>(null_nan())));
+    Obj<Opts> o = make<Opts>();
+    int slow = 0;
+    auto f = [&](const Obj<Opts>& x) {
+      return na_options(x, {"a"}, [&]() -> Obj<Opts> { ++slow; return x; });
+    };
+    CHECK(f(o) == o && slow == 0);
+    o->js_extra.ref("other") = Value(1.0);
+    f(o);
+    f(Obj<Opts>());
+    CHECK(slow == 2);
+  }
   // Errors
   try {
     Array<double>::of_length(-1);

@@ -175,7 +175,7 @@ std::variant<double, js::Array<double>, js::Float64Array> dweibullScalar(std::va
   js::Obj<::rs::_anon::dweibullScalar_options> options = js::defaulted<js::Obj<::rs::_anon::dweibullScalar_options>>(options__arg, [&]() { return [&]() { auto __o4 = js::make<::rs::_anon::dweibullScalar_options>();  return __o4; }(); });
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // weibull.ts:195
   (shape = ::rs::internal::missing::naNumber<double>(shape));  // weibull.ts:196
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dweibullScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("scale")})));  // weibull.ts:197
+  (options = js::na_options(options, {"scale"}, [&]() -> js::Obj<::rs::_anon::dweibullScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dweibullScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("scale")})); }));  // weibull.ts:197
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("log")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}));  // weibull.ts:199
   auto __d5 = options;  // weibull.ts:200
   double scale = js::defaulted<double>(js::deref(__d5, "scale")->scale, [&]() { return 1.0; });
@@ -195,7 +195,7 @@ std::variant<double, js::Array<double>, js::Float64Array> pweibullScalar(std::va
   js::Obj<::rs::_anon::pweibullScalar_options> options = js::defaulted<js::Obj<::rs::_anon::pweibullScalar_options>>(options__arg, [&]() { return [&]() { auto __o9 = js::make<::rs::_anon::pweibullScalar_options>();  return __o9; }(); });
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // weibull.ts:236
   (shape = ::rs::internal::missing::naNumber<double>(shape));  // weibull.ts:237
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pweibullScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("scale")})));  // weibull.ts:238
+  (options = js::na_options(options, {"scale"}, [&]() -> js::Obj<::rs::_anon::pweibullScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pweibullScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("scale")})); }));  // weibull.ts:238
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("lowerTail"), js::String("logP")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}));  // weibull.ts:240
   auto __d10 = options;  // weibull.ts:241
   double scale = js::defaulted<double>(js::deref(__d10, "scale")->scale, [&]() { return 1.0; });
@@ -216,7 +216,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qweibullScalar(std::va
   js::Obj<::rs::_anon::pweibullScalar_options> options = js::defaulted<js::Obj<::rs::_anon::pweibullScalar_options>>(options__arg, [&]() { return [&]() { auto __o14 = js::make<::rs::_anon::pweibullScalar_options>();  return __o14; }(); });
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // weibull.ts:277
   (shape = ::rs::internal::missing::naNumber<double>(shape));  // weibull.ts:278
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pweibullScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("scale")})));  // weibull.ts:279
+  (options = js::na_options(options, {"scale"}, [&]() -> js::Obj<::rs::_anon::pweibullScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pweibullScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("scale")})); }));  // weibull.ts:279
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("lowerTail"), js::String("logP")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}));  // weibull.ts:281
   auto __d15 = options;  // weibull.ts:282
   double scale = js::defaulted<double>(js::deref(__d15, "scale")->scale, [&]() { return 1.0; });

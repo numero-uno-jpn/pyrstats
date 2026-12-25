@@ -179,7 +179,7 @@ js::Obj<::rs::multivariate::sammon::SammonResult> sammon(std::variant<js::Array<
   js::Obj<::rs::multivariate::sammon::SammonOptions> options = js::defaulted<js::Obj<::rs::multivariate::sammon::SammonOptions>>(options__arg, [&]() { return [&]() { auto __o5 = js::make<::rs::multivariate::sammon::SammonOptions>();  return __o5; }(); });
   if (!js::options_known(options, ::rs::multivariate::sammon::SAMMON_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::sammon::SAMMON_KEYS), js::arg_copy(js::String("sammon"))); }  // sammon.ts:215
   (input = ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::dist::DistResult>, js::Obj<::rs::multivariate::sammon::SammonInputTable>>>(input));  // sammon.ts:216
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::sammon::SammonOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("y")})));  // sammon.ts:217
+  (options = js::na_options(options, {"y"}, [&]() -> js::Obj<::rs::multivariate::sammon::SammonOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::sammon::SammonOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("y")})); }));  // sammon.ts:217
   js::Obj<::rs::multivariate::sammon::ParsedD> parsed = ::rs::multivariate::sammon::parseD(input);  // sammon.ts:218
   double n = js::length(js::deref(parsed, "values")->values);  // sammon.ts:219
   double k = js::nullish<double>(js::deref(options, "k")->k, [&]() { return 2.0; });  // sammon.ts:220

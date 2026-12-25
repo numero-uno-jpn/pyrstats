@@ -8,7 +8,7 @@ double dmultinom(js::Array<double> x, js::Array<double> prob, const js::Opt<js::
   if (!js::options_known(options, ::rs::distributions::multinomial::DMULTINOM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::distributions::multinomial::DMULTINOM_KEYS), js::arg_copy(js::String("dmultinom"))); }  // multinomial.ts:53
   (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // multinomial.ts:54
   (prob = ::rs::internal::missing::naNumbers<js::Array<double>>(prob));  // multinomial.ts:55
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::multinomial::MultinomialOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("size")})));  // multinomial.ts:56
+  (options = js::na_options(options, {"size"}, [&]() -> js::Obj<::rs::distributions::multinomial::MultinomialOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::multinomial::MultinomialOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("size")})); }));  // multinomial.ts:56
   bool log = js::nullish<bool>(js::deref(options, "log")->log, [&]() { return false; });  // multinomial.ts:57
   double K = js::length(prob);  // multinomial.ts:58
   if ((js::length(x) != K)) {

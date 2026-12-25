@@ -31,7 +31,7 @@ js::Obj<::rs::_anon::curvesOf_Result> curvesOf(const std::variant<js::Obj<::rs::
 js::Obj<::rs::_anon::survPlotData_Result> survPlotData(const std::variant<js::Obj<::rs::models::survfitCoxph::SurvfitCoxphResult>, js::Obj<::rs::models::survival::SurvfitResult>>& fit, const js::Opt<js::Obj<::rs::plot::survival::SurvPlotDataOptions>>& options__arg) {
   js::Obj<::rs::plot::survival::SurvPlotDataOptions> options = js::defaulted<js::Obj<::rs::plot::survival::SurvPlotDataOptions>>(options__arg, [&]() { return [&]() { auto __o7 = js::make<::rs::plot::survival::SurvPlotDataOptions>();  return __o7; }(); });
   if (!js::options_known(options, ::rs::plot::survival::SURV_PLOT_DATA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::plot::survival::SURV_PLOT_DATA_KEYS), js::arg_copy(js::String("survPlotData"))); }  // survival.ts:104
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::plot::survival::SurvPlotDataOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("riskTimes")})));  // survival.ts:105
+  (options = js::na_options(options, {"riskTimes"}, [&]() -> js::Obj<::rs::plot::survival::SurvPlotDataOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::plot::survival::SurvPlotDataOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("riskTimes")})); }));  // survival.ts:105
   js::String fun = js::nullish<js::String>(js::deref(options, "fun")->fun, [&]() { return js::String("surv"); });  // survival.ts:106
   if (!js::Array<js::String>{js::String("surv"), js::String("event"), js::String("cumhaz"), js::String("cloglog")}.includes(fun)) {
     throw js::RangeError(js::concat(js::String("unknown 'fun': "), fun));  // survival.ts:107
@@ -103,7 +103,7 @@ js::Obj<::rs::_anon::rocPlotData_Result> rocPlotData(const js::Obj<::rs::htest::
 js::Obj<::rs::_anon::survTableData_Result> survTableData(const std::variant<js::Obj<::rs::models::survfitCoxph::SurvfitCoxphResult>, js::Obj<::rs::models::survival::SurvfitResult>>& fit, const js::Opt<js::Obj<::rs::plot::survival::SurvTableDataOptions>>& options__arg) {
   js::Obj<::rs::plot::survival::SurvTableDataOptions> options = js::defaulted<js::Obj<::rs::plot::survival::SurvTableDataOptions>>(options__arg, [&]() { return [&]() { auto __o31 = js::make<::rs::plot::survival::SurvTableDataOptions>();  return __o31; }(); });
   if (!js::options_known(options, ::rs::plot::survival::SURV_TABLE_DATA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::plot::survival::SURV_TABLE_DATA_KEYS), js::arg_copy(js::String("survTableData"))); }  // survival.ts:320
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::plot::survival::SurvTableDataOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("times")})));  // survival.ts:321
+  (options = js::na_options(options, {"times"}, [&]() -> js::Obj<::rs::plot::survival::SurvTableDataOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::plot::survival::SurvTableDataOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("times")})); }));  // survival.ts:321
   if ((!js::is_object(options) || js::is_null_value(options))) {
     throw js::TypeError(js::String("options must be an object"));  // survival.ts:322
   }  // survival.ts:322

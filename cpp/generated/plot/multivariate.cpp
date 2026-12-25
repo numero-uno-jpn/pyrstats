@@ -51,7 +51,7 @@ js::Obj<::rs::_anon::dendrogramData_Result> dendrogramData(const js::Obj<::rs::m
 js::Obj<::rs::_anon::biplotData_Result> biplotData(const js::Obj<::rs::linalg::lu::PrcompResult>& fit, const js::Opt<js::Obj<::rs::_anon::biplotData_options>>& options__arg) {
   js::Obj<::rs::_anon::biplotData_options> options = js::defaulted<js::Obj<::rs::_anon::biplotData_options>>(options__arg, [&]() { return [&]() { auto __o13 = js::make<::rs::_anon::biplotData_options>();  return __o13; }(); });
   if (!js::options_known(options, ::rs::plot::multivariate::BIPLOT_DATA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::plot::multivariate::BIPLOT_DATA_KEYS), js::arg_copy(js::String("biplotData"))); }  // multivariate.ts:165
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::biplotData_options>>(options, js::arg_copy(js::Array<js::String>{js::String("choices")})));  // multivariate.ts:166
+  (options = js::na_options(options, {"choices"}, [&]() -> js::Obj<::rs::_anon::biplotData_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::biplotData_options>>(options, js::arg_copy(js::Array<js::String>{js::String("choices")})); }));  // multivariate.ts:166
   auto __d14 = js::nullish<std::array<double, 2>>(js::deref(options, "choices")->choices, [&]() { return std::array<double, 2>{1.0, 2.0}; });  // multivariate.ts:167
   double c1 = __d14[0];
   double c2 = __d14[1];

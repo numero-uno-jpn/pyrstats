@@ -6,7 +6,7 @@ js::Set<js::String> VCALC_KEYS = js::module_init<js::Set<js::String>>([]() -> js
 js::Obj<::rs::meta::vcalc::VcalcResult> vcalc(js::Array<double> vi, js::Obj<::rs::meta::vcalc::VcalcOptions> options) {
   if (!js::options_known(options, ::rs::meta::vcalc::VCALC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::vcalc::VCALC_KEYS), js::arg_copy(js::String("vcalc"))); }  // vcalc.ts:90
   (vi = ::rs::internal::missing::naNumbers<js::Array<double>>(vi));  // vcalc.ts:91
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::meta::vcalc::VcalcOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("time1"), js::String("time2"), js::String("w1"), js::String("w2"), js::String("rho")})));  // vcalc.ts:92
+  (options = js::na_options(options, {"time1", "time2", "w1", "w2", "rho"}, [&]() -> js::Obj<::rs::meta::vcalc::VcalcOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::meta::vcalc::VcalcOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("time1"), js::String("time2"), js::String("w1"), js::String("w2"), js::String("rho")})); }));  // vcalc.ts:92
   (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::meta::vcalc::VcalcOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("cluster"), js::String("subgroup"), js::String("obs"), js::String("type"), js::String("grp1"), js::String("grp2")})));  // vcalc.ts:93
   double k = js::length(vi);  // vcalc.ts:94
   auto txt = [&](js::Opt<js::Array<std::variant<double, js::String>>> x, js::String name) -> js::Opt<js::Array<js::String>> {

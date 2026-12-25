@@ -119,7 +119,7 @@ double scoreStatistic(const js::Array<js::Array<double>>& x, const js::Array<dou
 js::Obj<::rs::_anon::confint_Result> glmConfint(const js::Obj<::rs::models::glm::GlmResult>& given, const js::Opt<js::Obj<::rs::models::glmConfint::GlmConfintOptions>>& options__arg) {
   js::Obj<::rs::models::glmConfint::GlmConfintOptions> options = js::defaulted<js::Obj<::rs::models::glmConfint::GlmConfintOptions>>(options__arg, [&]() { return [&]() { auto __o6 = js::make<::rs::models::glmConfint::GlmConfintOptions>();  return __o6; }(); });
   if (!js::options_known(options, ::rs::models::glmConfint::GLM_CONFINT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmConfint::GLM_CONFINT_KEYS), js::arg_copy(js::String("glmConfint"))); }  // glmConfint.ts:198
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::glmConfint::GlmConfintOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("parm")})));  // glmConfint.ts:199
+  (options = js::na_options(options, {"parm"}, [&]() -> js::Obj<::rs::models::glmConfint::GlmConfintOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::glmConfint::GlmConfintOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("parm")})); }));  // glmConfint.ts:199
   auto __d7 = ::rs::models::glm::scaledView(given);  // glmConfint.ts:201
   js::Obj<::rs::models::glm::GlmResult> fit = js::deref(__d7, "fit")->fit;
   double k = js::deref(__d7, "k")->k;

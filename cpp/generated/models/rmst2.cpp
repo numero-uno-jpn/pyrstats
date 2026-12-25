@@ -169,7 +169,7 @@ js::Obj<::rs::models::rmst2::Rmst2Result> rmst2(js::Array<double> time, js::Arra
   if (!js::options_known(options, ::rs::models::rmst2::RMST2_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rmst2::RMST2_KEYS), js::arg_copy(js::String("rmst2"))); }  // rmst2.ts:370
   (time = ::rs::internal::missing::naNumbers<js::Array<double>>(time));  // rmst2.ts:371
   (status = ::rs::internal::missing::naNumbers<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(status));  // rmst2.ts:372
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::rmst2::Rmst2Options>>(options, js::arg_copy(js::Array<js::String>{js::String("covariates")})));  // rmst2.ts:373
+  (options = js::na_options(options, {"covariates"}, [&]() -> js::Obj<::rs::models::rmst2::Rmst2Options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::rmst2::Rmst2Options>>(options, js::arg_copy(js::Array<js::String>{js::String("covariates")})); }));  // rmst2.ts:373
   (status = ::rs::internal::missing::naLabels<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(status));  // rmst2.ts:374
   (arm = ::rs::internal::missing::naLabels<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(arm));  // rmst2.ts:375
   if (((js::length(time) != js::length(status)) || (js::length(time) != js::length(arm)))) {

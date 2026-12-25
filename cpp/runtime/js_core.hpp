@@ -95,8 +95,9 @@ struct U16Pos {
   std::size_t byte;
   bool second;
 };
-inline U16Pos u16_locate(const String& s, std::size_t k) {
-  std::size_t i = 0, u = 0, n = s.size();
+// (from byte i, the start of code unit u)
+inline U16Pos u16_locate(const String& s, std::size_t k, std::size_t& i, std::size_t& u) {
+  const std::size_t n = s.size();
   // (ASCII 8 bytes at a time, one unit each, while all 8 units are before k)
   while (i + 8 <= n && u + 8 <= k) {
     std::uint64_t w;
@@ -114,6 +115,37 @@ inline U16Pos u16_locate(const String& s, std::size_t k) {
   }
   return {n, false};
 }
+inline U16Pos u16_locate(const String& s, std::size_t k) {
+  std::size_t i = 0, u = 0;
+  return u16_locate(s, k, i, u);
+}
+// A string that a function only reads, read by index in a loop (`text[i]` of a parameter never assigned; emit.mjs
+// textCursors): the walk goes on from the last two places read instead of from the start. A file of n characters took
+// n walks of up to n (readCsv of 10,000 rows: 5 s, where JS takes 0.06 s).
+class TextAt {
+ public:
+  explicit TextAt(const String& s) : s_(s) {}
+  TextAt(const TextAt&) = delete;
+  TextAt& operator=(const TextAt&) = delete;
+  const String& str() const { return s_; }
+  U16Pos locate(std::size_t k) const {
+    const Place from = last_.unit <= k ? last_ : before_.unit <= k ? before_ : Place{};
+    Place p = from;
+    const U16Pos r = u16_locate(s_, k, p.byte, p.unit);
+    if (p.unit != last_.unit) {
+      before_ = last_;
+      last_ = p;
+    }
+    return r;
+  }
+
+ private:
+  struct Place {
+    std::size_t byte = 0, unit = 0;
+  };
+  const String& s_;
+  mutable Place last_, before_;
+};
 // The byte offset of code unit k (clamped to the end; the second unit of a character counts as its end)
 inline std::size_t u16_to_byte(const String& s, std::size_t k) {
   U16Pos p = u16_locate(s, k);

@@ -213,7 +213,7 @@ js::Obj<::rs::multivariate::isoMDS::IsoMDSResult> isoMDS(std::variant<js::Array<
   js::Obj<::rs::multivariate::isoMDS::IsoMDSOptions> options = js::defaulted<js::Obj<::rs::multivariate::isoMDS::IsoMDSOptions>>(options__arg, [&]() { return [&]() { auto __o8 = js::make<::rs::multivariate::isoMDS::IsoMDSOptions>();  return __o8; }(); });
   if (!js::options_known(options, ::rs::multivariate::isoMDS::ISO_MDS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::isoMDS::ISO_MDS_KEYS), js::arg_copy(js::String("isoMDS"))); }  // isoMDS.ts:218
   (input = ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::dist::DistResult>>>(input));  // isoMDS.ts:219
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::isoMDS::IsoMDSOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("y")})));  // isoMDS.ts:220
+  (options = js::na_options(options, {"y"}, [&]() -> js::Obj<::rs::multivariate::isoMDS::IsoMDSOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::isoMDS::IsoMDSOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("y")})); }));  // isoMDS.ts:220
   js::Obj<::rs::_anon::readD_Result> parsed = ::rs::multivariate::isoMDS::readD(js::arg_copy(::rs::internal::typed::matrixValues<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::dist::DistResult>>>(input)));  // isoMDS.ts:221
   double n = js::length(js::deref(parsed, "d")->d);  // isoMDS.ts:222
   double k = js::nullish<double>(js::deref(options, "k")->k, [&]() { return 2.0; });  // isoMDS.ts:223

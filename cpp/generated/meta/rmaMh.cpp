@@ -244,7 +244,7 @@ js::Obj<::rs::meta::rmaMh::RmaMhResult> finish(const js::Obj<::rs::_anon::finish
 // rmaMh.ts:354
 js::Obj<::rs::meta::rmaMh::RmaMhResult> rmaMh(js::Obj<::rs::meta::rmaMh::RmaMhOptions> options) {
   if (!js::options_known(options, ::rs::meta::rmaMh::RMA_MH_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMh::RMA_MH_KEYS), js::arg_copy(js::String("rmaMh"))); }  // rmaMh.ts:356
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::meta::rmaMh::RmaMhOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("x1i"), js::String("t1i"), js::String("x2i"), js::String("t2i"), js::String("ai"), js::String("bi"), js::String("ci"), js::String("di"), js::String("n1i"), js::String("n2i"), js::String("add")})));  // rmaMh.ts:357
+  (options = js::na_options(options, {"x1i", "t1i", "x2i", "t2i", "ai", "bi", "ci", "di", "n1i", "n2i", "add"}, [&]() -> js::Obj<::rs::meta::rmaMh::RmaMhOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::meta::rmaMh::RmaMhOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("x1i"), js::String("t1i"), js::String("x2i"), js::String("t2i"), js::String("ai"), js::String("bi"), js::String("ci"), js::String("di"), js::String("n1i"), js::String("n2i"), js::String("add")})); }));  // rmaMh.ts:357
   js::String measure = js::nullish<js::String>(js::deref(options, "measure")->measure, [&]() { return js::String("OR"); });  // rmaMh.ts:358
   if (!js::Array<js::String>{js::String("OR"), js::String("RR"), js::String("RD"), js::String("IRR"), js::String("IRD")}.includes(measure)) {
     throw js::RangeError(js::String("Mantel-Haenszel method can only be used with measures OR, RR, RD, IRR, and IRD."));  // rmaMh.ts:359
@@ -370,7 +370,7 @@ js::Obj<::rs::meta::rmaMh::RmaMhResult> rmaMh(js::Obj<::rs::meta::rmaMh::RmaMhOp
 // rmaMh.ts:467
 js::Obj<::rs::meta::rmaMh::RmaMhResult> rmaPeto(js::Obj<::rs::meta::rmaMh::RmaTableOptions> options) {
   if (!js::options_known(options, ::rs::meta::rmaMh::RMA_PETO_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMh::RMA_PETO_KEYS), js::arg_copy(js::String("rmaPeto"))); }  // rmaMh.ts:469
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::meta::rmaMh::RmaTableOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("ai"), js::String("bi"), js::String("ci"), js::String("di"), js::String("n1i"), js::String("n2i"), js::String("add")})));  // rmaMh.ts:470
+  (options = js::na_options(options, {"ai", "bi", "ci", "di", "n1i", "n2i", "add"}, [&]() -> js::Obj<::rs::meta::rmaMh::RmaTableOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::meta::rmaMh::RmaTableOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("ai"), js::String("bi"), js::String("ci"), js::String("di"), js::String("n1i"), js::String("n2i"), js::String("add")})); }));  // rmaMh.ts:470
   js::Obj<::rs::_anon::prepare_Result3> p = ::rs::meta::rmaMh::prepare(js::arg_copy(js::String("PETO")), js::cast<js::Obj<::rs::meta::rmaMh::RmaMhOptions>>(options));  // rmaMh.ts:471
   auto __d21 = p;  // rmaMh.ts:472
   js::Array<double> A = js::deref(__d21, "A")->A;
@@ -473,7 +473,7 @@ js::Obj<::rs::meta::rmaMh::RmaMhStepsResult> leave1outRmaMh(const js::Obj<::rs::
 js::Obj<::rs::meta::rmaMh::RmaMhStepsResult> cumulRmaMh(const js::Obj<::rs::meta::rmaMh::RmaMhResult>& fit, const js::Opt<js::Obj<::rs::meta::rmaMh::CumulRmaMhOptions>>& options__arg) {
   js::Obj<::rs::meta::rmaMh::CumulRmaMhOptions> options = js::defaulted<js::Obj<::rs::meta::rmaMh::CumulRmaMhOptions>>(options__arg, [&]() { return [&]() { auto __o28 = js::make<::rs::meta::rmaMh::CumulRmaMhOptions>();  return __o28; }(); });
   if (!js::options_known(options, ::rs::meta::rmaMh::CUMUL_RMA_MH_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMh::CUMUL_RMA_MH_KEYS), js::arg_copy(js::String("cumulRmaMh"))); }  // rmaMh.ts:622
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::meta::rmaMh::CumulRmaMhOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("order")})));  // rmaMh.ts:623
+  (options = js::na_options(options, {"order"}, [&]() -> js::Obj<::rs::meta::rmaMh::CumulRmaMhOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::meta::rmaMh::CumulRmaMhOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("order")})); }));  // rmaMh.ts:623
   ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::arg_copy(js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(std::array<js::String, 1>{js::String("order")})), js::arg_copy(js::String("cumulRmaMh")));  // rmaMh.ts:624
   js::Array<double> all = ::rs::meta::rmaMh::usableStudies(fit);  // rmaMh.ts:625
   if ((!js::is_undefined(js::deref(options, "order")->order) && (js::length(js::cast<js::Array<double>>(js::deref(options, "order")->order)) != js::length(all)))) {

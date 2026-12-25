@@ -863,7 +863,7 @@ js::Obj<::rs::smoothing::loess::LoessResult> loess(std::variant<js::Array<double
   if (js::Value __c31 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c31)) { ::rs::internal::checkOptions::checkOptionChoice(__c31, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::loess::LOESS_NA_ACTION_VALUES), js::arg_copy(js::String("loess")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // loess.ts:874
   (xIn = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::String>>(xIn));  // loess.ts:875
   (yIn = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<js::Array<js::Opt<double>>>>>(yIn));  // loess.ts:876
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::smoothing::loess::LoessOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("parametric"), js::String("dropSquare"), js::String("weights")})));  // loess.ts:877
+  (options = js::na_options(options, {"parametric", "dropSquare", "weights"}, [&]() -> js::Obj<::rs::smoothing::loess::LoessOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::smoothing::loess::LoessOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("parametric"), js::String("dropSquare"), js::String("weights")})); }));  // loess.ts:877
   js::Array<js::Array<double>> X = js::hole<js::Array<js::Array<double>>>();  // loess.ts:878
   js::Array<double> Y = js::hole<js::Array<double>>();  // loess.ts:878
   js::Opt<js::Array<double>> wIn = js::deref(options, "weights")->weights;  // loess.ts:881

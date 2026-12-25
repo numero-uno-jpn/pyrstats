@@ -178,7 +178,7 @@ std::variant<double, js::Array<double>, js::Float64Array> dinvgammaScalar(std::v
   js::Obj<::rs::_anon::dinvgammaScalar_options> options = js::defaulted<js::Obj<::rs::_anon::dinvgammaScalar_options>>(options__arg, [&]() { return [&]() { auto __o7 = js::make<::rs::_anon::dinvgammaScalar_options>();  return __o7; }(); });
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // invgamma.ts:219
   (alpha = ::rs::internal::missing::naNumber<double>(alpha));  // invgamma.ts:220
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dinvgammaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("beta")})));  // invgamma.ts:221
+  (options = js::na_options(options, {"beta"}, [&]() -> js::Obj<::rs::_anon::dinvgammaScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dinvgammaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("beta")})); }));  // invgamma.ts:221
   auto __d8 = options;  // invgamma.ts:222
   double beta = js::defaulted<double>(js::deref(__d8, "beta")->beta, [&]() { return 1.0; });
   bool log = js::defaulted<bool>(js::deref(__d8, "log")->log, [&]() { return false; });
@@ -197,7 +197,7 @@ std::variant<double, js::Array<double>, js::Float64Array> pinvgammaScalar(std::v
   js::Obj<::rs::_anon::pinvgammaScalar_options> options = js::defaulted<js::Obj<::rs::_anon::pinvgammaScalar_options>>(options__arg, [&]() { return [&]() { auto __o12 = js::make<::rs::_anon::pinvgammaScalar_options>();  return __o12; }(); });
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // invgamma.ts:253
   (alpha = ::rs::internal::missing::naNumber<double>(alpha));  // invgamma.ts:254
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pinvgammaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("beta")})));  // invgamma.ts:255
+  (options = js::na_options(options, {"beta"}, [&]() -> js::Obj<::rs::_anon::pinvgammaScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pinvgammaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("beta")})); }));  // invgamma.ts:255
   auto __d13 = options;  // invgamma.ts:256
   double beta = js::defaulted<double>(js::deref(__d13, "beta")->beta, [&]() { return 1.0; });
   bool lowerTail = js::defaulted<bool>(js::deref(__d13, "lowerTail")->lowerTail, [&]() { return true; });
@@ -217,7 +217,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qinvgammaScalar(std::v
   js::Obj<::rs::_anon::pinvgammaScalar_options> options = js::defaulted<js::Obj<::rs::_anon::pinvgammaScalar_options>>(options__arg, [&]() { return [&]() { auto __o17 = js::make<::rs::_anon::pinvgammaScalar_options>();  return __o17; }(); });
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // invgamma.ts:287
   (alpha = ::rs::internal::missing::naNumber<double>(alpha));  // invgamma.ts:288
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pinvgammaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("beta")})));  // invgamma.ts:289
+  (options = js::na_options(options, {"beta"}, [&]() -> js::Obj<::rs::_anon::pinvgammaScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pinvgammaScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("beta")})); }));  // invgamma.ts:289
   auto __d18 = options;  // invgamma.ts:290
   double beta = js::defaulted<double>(js::deref(__d18, "beta")->beta, [&]() { return 1.0; });
   bool lowerTail = js::defaulted<bool>(js::deref(__d18, "lowerTail")->lowerTail, [&]() { return true; });

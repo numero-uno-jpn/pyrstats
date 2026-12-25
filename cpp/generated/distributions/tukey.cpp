@@ -1036,7 +1036,7 @@ std::variant<double, js::Array<double>, js::Float64Array> ptukeyScalar(std::vari
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // tukey.ts:1071
   (nmeans = ::rs::internal::missing::naNumber<double>(nmeans));  // tukey.ts:1072
   (df = ::rs::internal::missing::naNumber<double>(df));  // tukey.ts:1073
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::tukey::TukeyOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("nranges")})));  // tukey.ts:1074
+  (options = js::na_options(options, {"nranges"}, [&]() -> js::Obj<::rs::distributions::tukey::TukeyOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::tukey::TukeyOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("nranges")})); }));  // tukey.ts:1074
   auto __d33 = options;  // tukey.ts:1075
   double nranges = js::defaulted<double>(js::deref(__d33, "nranges")->nranges, [&]() { return 1.0; });
   bool lowerTail = js::defaulted<bool>(js::deref(__d33, "lowerTail")->lowerTail, [&]() { return true; });
@@ -1057,7 +1057,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qtukeyScalar(std::vari
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // tukey.ts:1115
   (nmeans = ::rs::internal::missing::naNumber<double>(nmeans));  // tukey.ts:1116
   (df = ::rs::internal::missing::naNumber<double>(df));  // tukey.ts:1117
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::tukey::TukeyOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("nranges")})));  // tukey.ts:1118
+  (options = js::na_options(options, {"nranges"}, [&]() -> js::Obj<::rs::distributions::tukey::TukeyOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::tukey::TukeyOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("nranges")})); }));  // tukey.ts:1118
   auto __d38 = options;  // tukey.ts:1119
   double nranges = js::defaulted<double>(js::deref(__d38, "nranges")->nranges, [&]() { return 1.0; });
   bool lowerTail = js::defaulted<bool>(js::deref(__d38, "lowerTail")->lowerTail, [&]() { return true; });

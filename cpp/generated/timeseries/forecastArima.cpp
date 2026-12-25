@@ -27,7 +27,7 @@ js::Array<double> invBoxCox(js::Array<double> z, double lambda, const js::Opt<js
   if (!js::options_known(options, ::rs::timeseries::forecastArima::INV_BOX_COX_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::forecastArima::INV_BOX_COX_KEYS), js::arg_copy(js::String("invBoxCox"))); }  // forecastArima.ts:70
   (z = ::rs::internal::missing::naNumbers<js::Array<double>>(z));  // forecastArima.ts:71
   (lambda = ::rs::internal::missing::naNumber<double>(lambda));  // forecastArima.ts:72
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::forecastArima::InvBoxCoxOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("fvar")})));  // forecastArima.ts:73
+  (options = js::na_options(options, {"fvar"}, [&]() -> js::Obj<::rs::timeseries::forecastArima::InvBoxCoxOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::forecastArima::InvBoxCoxOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("fvar")})); }));  // forecastArima.ts:73
   if (js::truthy(js::logical_and<js::Opt<bool>>(js::deref(options, "biasadj")->biasadj, [&]() { return js::cast<js::Opt<bool>>(js::is_undefined(js::deref(options, "fvar")->fvar)); }))) {
     throw js::RangeError(js::String("`fvar` must be provided when `biasadj = TRUE`."));  // forecastArima.ts:75
   }  // forecastArima.ts:75
@@ -136,7 +136,7 @@ js::Obj<::rs::timeseries::forecastArima::ForecastArimaResult> forecastArima(js::
   js::Obj<::rs::timeseries::forecastArima::ForecastArimaOptions> options = js::defaulted<js::Obj<::rs::timeseries::forecastArima::ForecastArimaOptions>>(options__arg, [&]() { return [&]() { auto __o10 = js::make<::rs::timeseries::forecastArima::ForecastArimaOptions>();  return __o10; }(); });
   if (!js::options_known(options, ::rs::timeseries::forecastArima::FORECAST_ARIMA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::forecastArima::FORECAST_ARIMA_KEYS), js::arg_copy(js::String("forecastArima"))); }  // forecastArima.ts:262
   (y = ::rs::internal::missing::naNumbers<js::Array<double>>(y));  // forecastArima.ts:263
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::forecastArima::ForecastArimaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("order"), js::String("seasonal"), js::String("xreg")})));  // forecastArima.ts:264
+  (options = js::na_options(options, {"order", "seasonal", "xreg"}, [&]() -> js::Obj<::rs::timeseries::forecastArima::ForecastArimaOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::forecastArima::ForecastArimaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("order"), js::String("seasonal"), js::String("xreg")})); }));  // forecastArima.ts:264
   return ::rs::internal::warnings::reported<js::Obj<::rs::timeseries::forecastArima::ForecastArimaResult>>(js::arg_copy(js::String("forecastArima")), ::rs::timeseries::forecastArima::forecastArimaCore(y, options), js::Array<js::Value>{});  // forecastArima.ts:266
 }
 
@@ -239,7 +239,7 @@ js::Obj<::rs::timeseries::forecastArima::ForecastInput> asForecastInput(const st
 js::Obj<::rs::timeseries::forecastArima::ForecastResult> forecastFromArima(const std::variant<js::Obj<::rs::timeseries::arima::ArimaResult>, js::Obj<::rs::timeseries::forecastArima::ForecastArimaResult>>& fit, const js::Opt<js::Obj<::rs::timeseries::forecastArima::ForecastFromArimaOptions>>& options__arg) {
   js::Obj<::rs::timeseries::forecastArima::ForecastFromArimaOptions> options = js::defaulted<js::Obj<::rs::timeseries::forecastArima::ForecastFromArimaOptions>>(options__arg, [&]() { return [&]() { auto __o22 = js::make<::rs::timeseries::forecastArima::ForecastFromArimaOptions>();  return __o22; }(); });
   if (!js::options_known(options, ::rs::timeseries::forecastArima::FORECAST_FROM_ARIMA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::forecastArima::FORECAST_FROM_ARIMA_KEYS), js::arg_copy(js::String("forecastFromArima"))); }  // forecastArima.ts:407
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::forecastArima::ForecastFromArimaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("level"), js::String("xreg")})));  // forecastArima.ts:408
+  (options = js::na_options(options, {"level", "xreg"}, [&]() -> js::Obj<::rs::timeseries::forecastArima::ForecastFromArimaOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::forecastArima::ForecastFromArimaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("level"), js::String("xreg")})); }));  // forecastArima.ts:408
   js::Obj<::rs::timeseries::forecastArima::ForecastInput> input = ::rs::timeseries::forecastArima::asForecastInput(fit);  // forecastArima.ts:409
   ::rs::timeseries::forecastArima::validateForecastInput(input);  // forecastArima.ts:410
   double h0 = js::nullish<double>(js::deref(options, "h")->h, [&]() { return (((js::deref(input, "arma")->arma[4] > 1.0) ? (2.0 * js::deref(input, "arma")->arma[4]) : 10.0)); });  // forecastArima.ts:412

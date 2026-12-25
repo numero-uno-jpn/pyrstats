@@ -33,10 +33,11 @@ js::Map<js::String, double> backMap() {
 
 // encoding.ts:56
 js::Opt<js::Uint8Array> bytesOf(const js::String& s) {
+  const js::TextAt s__at(s);
   js::Map<js::String, double> m = ::rs::io::encoding::backMap();  // encoding.ts:57
   js::Uint8Array out = js::Uint8Array(js::length(s));  // encoding.ts:58
   for (double i = 0.0; (i < js::length(s)); i++) {
-    js::String ch = js::get(s, i);  // encoding.ts:60
+    js::String ch = js::get(s__at, i);  // encoding.ts:60
     js::Opt<double> b = js::nullish<js::Opt<double>>(js::cast<js::Opt<double>>(m.get(ch)), [&]() { return (((js::s_charCodeAt(ch, 0.0) < 256.0) ? js::cast<js::Opt<double>>(js::s_charCodeAt(ch, 0.0)) : js::cast<js::Opt<double>>(js::undefined))); });  // encoding.ts:61
     if (js::is_undefined(b)) {
       return js::cast<js::Opt<js::Uint8Array>>(js::Null{});  // encoding.ts:62

@@ -30,7 +30,7 @@ js::Opt<js::String> simpleName(const std::variant<js::Obj<::rs::_anon::parseExpr
 // survSplit.ts:109
 js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> survSplit(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, js::Obj<::rs::models::survSplit::SurvSplitOptions> options) {
   if (!js::options_known(options, ::rs::models::survSplit::SURV_SPLIT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::survSplit::SURV_SPLIT_KEYS), js::arg_copy(js::String("survSplit"))); }  // survSplit.ts:111
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::survSplit::SurvSplitOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("cut")})));  // survSplit.ts:112
+  (options = js::na_options(options, {"cut"}, [&]() -> js::Obj<::rs::models::survSplit::SurvSplitOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::survSplit::SurvSplitOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("cut")})); }));  // survSplit.ts:112
   if ((!js::is_object(data) || js::is_null_value(data))) {
     throw js::TypeError(js::String("data must be an object of columns"));  // survSplit.ts:113
   }  // survSplit.ts:113

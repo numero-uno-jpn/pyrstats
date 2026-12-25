@@ -13,7 +13,7 @@ js::Array<double> tsFilter(js::Array<double> x, js::Array<double> f, const js::O
   if (!js::options_known(options, ::rs::timeseries::statsTs::TS_FILTER_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::statsTs::TS_FILTER_KEYS), js::arg_copy(js::String("tsFilter"))); }  // statsTs.ts:58
   (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // statsTs.ts:59
   (f = ::rs::internal::missing::naNumbers<js::Array<double>>(f));  // statsTs.ts:60
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::statsTs::TsFilterOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("init")})));  // statsTs.ts:61
+  (options = js::na_options(options, {"init"}, [&]() -> js::Obj<::rs::timeseries::statsTs::TsFilterOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::statsTs::TsFilterOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("init")})); }));  // statsTs.ts:61
   double n = js::length(x);  // statsTs.ts:62
   double p = js::length(f);  // statsTs.ts:62
   js::String method = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "method")->method)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 2>>(js::Array<js::String>{js::String("convolution"), js::String("recursive")}))), js::cast<js::Opt<js::String>>(js::String("method")));  // statsTs.ts:62
@@ -101,7 +101,7 @@ js::Array<double> diffinv(js::Array<double> x, const js::Opt<js::Obj<::rs::times
   js::Obj<::rs::timeseries::statsTs::DiffInvOptions> options = js::defaulted<js::Obj<::rs::timeseries::statsTs::DiffInvOptions>>(options__arg, [&]() { return [&]() { auto __o11 = js::make<::rs::timeseries::statsTs::DiffInvOptions>();  return __o11; }(); });
   if (!js::options_known(options, ::rs::timeseries::statsTs::DIFFINV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::statsTs::DIFFINV_KEYS), js::arg_copy(js::String("diffinv"))); }  // statsTs.ts:195
   (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // statsTs.ts:196
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::statsTs::DiffInvOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xi")})));  // statsTs.ts:197
+  (options = js::na_options(options, {"xi"}, [&]() -> js::Obj<::rs::timeseries::statsTs::DiffInvOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::statsTs::DiffInvOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xi")})); }));  // statsTs.ts:197
   double lag = js::Math::trunc(js::nullish<double>(js::deref(options, "lag")->lag, [&]() { return 1.0; }));  // statsTs.ts:200
   double d = js::Math::trunc(js::nullish<double>(js::deref(options, "differences")->differences, [&]() { return 1.0; }));  // statsTs.ts:200
   if ((!(((lag >= 1.0) && js::Number::isFinite(lag))) || !(((d >= 1.0) && js::Number::isFinite(d))))) {
@@ -127,7 +127,7 @@ js::Array<double> diffinv(js::Array<double> x, const js::Opt<js::Obj<::rs::times
 js::Obj<::rs::timeseries::statsTs::DecomposeResult> decompose(js::Array<double> x, js::Obj<::rs::timeseries::statsTs::DecomposeOptions> options) {
   if (!js::options_known(options, ::rs::timeseries::statsTs::DECOMPOSE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::statsTs::DECOMPOSE_KEYS), js::arg_copy(js::String("decompose"))); }  // statsTs.ts:254
   (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // statsTs.ts:255
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::statsTs::DecomposeOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("filter")})));  // statsTs.ts:256
+  (options = js::na_options(options, {"filter"}, [&]() -> js::Obj<::rs::timeseries::statsTs::DecomposeOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::statsTs::DecomposeOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("filter")})); }));  // statsTs.ts:256
   double f = js::deref(options, "frequency")->frequency;  // statsTs.ts:257
   js::String type = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "type")->type)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 2>>(js::Array<js::String>{js::String("additive"), js::String("multiplicative")}))), js::cast<js::Opt<js::String>>(js::String("type")));  // statsTs.ts:257
   double n = js::length(x);  // statsTs.ts:257
@@ -489,7 +489,7 @@ js::Obj<::rs::timeseries::arima::ArimaResult> arima0(js::Array<double> x, const 
   js::Obj<::rs::timeseries::statsTs::Arima0Options> options = js::defaulted<js::Obj<::rs::timeseries::statsTs::Arima0Options>>(options__arg, [&]() { return [&]() { auto __o35 = js::make<::rs::timeseries::statsTs::Arima0Options>();  return __o35; }(); });
   if (!js::options_known(options, ::rs::timeseries::statsTs::ARIMA0_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::statsTs::ARIMA0_KEYS), js::arg_copy(js::String("arima0"))); }  // statsTs.ts:562
   (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // statsTs.ts:563
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::statsTs::Arima0Options>>(options, js::arg_copy(js::Array<js::String>{js::String("order"), js::String("seasonal")})));  // statsTs.ts:564
+  (options = js::na_options(options, {"order", "seasonal"}, [&]() -> js::Obj<::rs::timeseries::statsTs::Arima0Options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::statsTs::Arima0Options>>(options, js::arg_copy(js::Array<js::String>{js::String("order"), js::String("seasonal")})); }));  // statsTs.ts:564
   std::array<double, 3> order = js::nullish<std::array<double, 3>>(js::deref(options, "order")->order, [&]() { return std::array<double, 3>{0.0, 0.0, 0.0}; });  // statsTs.ts:565
   std::array<double, 3> seasonal = js::nullish<std::array<double, 3>>(js::deref(options, "seasonal")->seasonal, [&]() { return std::array<double, 3>{0.0, 0.0, 0.0}; });  // statsTs.ts:565
   double frequency = js::nullish<double>(js::deref(options, "frequency")->frequency, [&]() { return 1.0; });  // statsTs.ts:565

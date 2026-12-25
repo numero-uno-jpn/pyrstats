@@ -557,7 +557,7 @@ js::Obj<::rs::htest::free1way::Free1wayResult> free1way(js::Array<double> yIn, j
   js::Obj<::rs::htest::free1way::Free1wayOptions> options = js::defaulted<js::Obj<::rs::htest::free1way::Free1wayOptions>>(options__arg, [&]() { return [&]() { auto __o34 = js::make<::rs::htest::free1way::Free1wayOptions>();  return __o34; }(); });
   if (!js::options_known(options, ::rs::htest::free1way::FREE1WAY_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::free1way::FREE1WAY_KEYS), js::arg_copy(js::String("free1way"))); }  // free1way.ts:613
   (yIn = ::rs::internal::missing::naNumbers<js::Array<double>>(yIn));  // free1way.ts:614
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::free1way::Free1wayOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights"), js::String("mu")})));  // free1way.ts:615
+  (options = js::na_options(options, {"weights", "mu"}, [&]() -> js::Obj<::rs::htest::free1way::Free1wayOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::free1way::Free1wayOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights"), js::String("mu")})); }));  // free1way.ts:615
   (groups = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(groups));  // free1way.ts:616
   (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::htest::free1way::Free1wayOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("blocks")})));  // free1way.ts:617
   js::Array<double> y = yIn;  // free1way.ts:618
@@ -1392,7 +1392,7 @@ js::Obj<::rs::_anon::rfree1way_Result> rfree1way(double n, const js::Opt<js::Obj
   js::Obj<::rs::htest::free1way::Free1wayDesign> options = js::defaulted<js::Obj<::rs::htest::free1way::Free1wayDesign>>(options__arg, [&]() { return [&]() { auto __o97 = js::make<::rs::htest::free1way::Free1wayDesign>();  return __o97; }(); });
   if (!js::options_known(options, ::rs::htest::free1way::RFREE1WAY_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::free1way::RFREE1WAY_KEYS), js::arg_copy(js::String("rfree1way"))); }  // free1way.ts:1402
   (n = ::rs::internal::missing::naNumber<double>(n));  // free1way.ts:1403
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::free1way::Free1wayDesign>>(options, js::arg_copy(js::Array<js::String>{js::String("prob"), js::String("allocRatio"), js::String("strataRatio"), js::String("delta")})));  // free1way.ts:1404
+  (options = js::na_options(options, {"prob", "allocRatio", "strataRatio", "delta"}, [&]() -> js::Obj<::rs::htest::free1way::Free1wayDesign> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::free1way::Free1wayDesign>>(options, js::arg_copy(js::Array<js::String>{js::String("prob"), js::String("allocRatio"), js::String("strataRatio"), js::String("delta")})); }));  // free1way.ts:1404
   auto __d98 = ::rs::htest::free1way::designOf(n, options, js::arg_copy(js::String("rfree1way")), js::cast<js::Opt<bool>>(true));  // free1way.ts:1405
   double K = js::deref(__d98, "K")->K;
   js::Obj<::rs::htest::free1way::LinkFns> L = js::deref(__d98, "L")->L;
@@ -1440,7 +1440,7 @@ js::Obj<::rs::_anon::powerFree1wayTest_Result> powerFree1wayTest(js::Opt<double>
   if ((!js::is_null(n) && !((js::Number_isSafeInteger_value(n) && (js::cast<double>(n) >= 1.0))))) {
     throw js::RangeError(js::String("powerFree1wayTest: 'n' must be a positive integer"));  // free1way.ts:1486
   }  // free1way.ts:1486
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::free1way::PowerFree1wayOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("mu"), js::String("prob"), js::String("allocRatio"), js::String("strataRatio"), js::String("delta")})));  // free1way.ts:1487
+  (options = js::na_options(options, {"mu", "prob", "allocRatio", "strataRatio", "delta"}, [&]() -> js::Obj<::rs::htest::free1way::PowerFree1wayOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::free1way::PowerFree1wayOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("mu"), js::String("prob"), js::String("allocRatio"), js::String("strataRatio"), js::String("delta")})); }));  // free1way.ts:1487
   double alpha = js::nullish<double>(js::deref(options, "sigLevel")->sigLevel, [&]() { return 0.05; });  // free1way.ts:1488
   if (!(((alpha > 0.0) && (alpha < 1.0)))) {
     throw js::RangeError(js::String("'sig.level' must be in (0, 1)"));  // free1way.ts:1489

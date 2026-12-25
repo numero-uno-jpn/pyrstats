@@ -88,7 +88,7 @@ js::Obj<::rs::htest::poissonTest::PoissonTestResult> poissonTest(std::variant<do
   js::Obj<::rs::htest::poissonTest::PoissonTestOptions> options = js::defaulted<js::Obj<::rs::htest::poissonTest::PoissonTestOptions>>(options__arg, [&]() { return [&]() { auto __o6 = js::make<::rs::htest::poissonTest::PoissonTestOptions>();  return __o6; }(); });
   if (!js::options_known(options, ::rs::htest::poissonTest::POISSON_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::poissonTest::POISSON_TEST_KEYS), js::arg_copy(js::String("poissonTest"))); }  // poissonTest.ts:158
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>>>(x));  // poissonTest.ts:159
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::poissonTest::PoissonTestOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("T")})));  // poissonTest.ts:160
+  (options = js::na_options(options, {"T"}, [&]() -> js::Obj<::rs::htest::poissonTest::PoissonTestOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::poissonTest::PoissonTestOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("T")})); }));  // poissonTest.ts:160
   js::Array<double> xs = (js::is_number(x) ? js::Array<double>{js::cast<double>(x)} : js::Array_from<double>(js::cast<js::Array<double>>(x)));  // poissonTest.ts:161
   if (((js::length(xs) < 1.0) || (js::length(xs) > 2.0))) {
     throw js::RangeError(js::String("incorrect length of 'x'"));  // poissonTest.ts:162

@@ -289,7 +289,7 @@ js::Obj<::rs::_anon::oblimin_Result> oblimin(const js::Array<js::Array<double>>&
 js::Obj<::rs::descriptive::omega::OmegaResult> omega(const js::Opt<js::Array<js::Array<double>>>& x, const js::Opt<js::Obj<::rs::descriptive::omega::OmegaOptions>>& options__arg) {
   js::Obj<::rs::descriptive::omega::OmegaOptions> options = js::defaulted<js::Obj<::rs::descriptive::omega::OmegaOptions>>(options__arg, [&]() { return [&]() { auto __o16 = js::make<::rs::descriptive::omega::OmegaOptions>();  return __o16; }(); });
   if (!js::options_known(options, ::rs::descriptive::omega::OMEGA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::omega::OMEGA_KEYS), js::arg_copy(js::String("omega"))); }  // omega.ts:324
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::omega::OmegaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("covmat")})));  // omega.ts:325
+  (options = js::na_options(options, {"covmat"}, [&]() -> js::Obj<::rs::descriptive::omega::OmegaOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::omega::OmegaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("covmat")})); }));  // omega.ts:325
   double q = js::nullish<double>(js::deref(options, "nfactors")->nfactors, [&]() { return 3.0; });  // omega.ts:326
   if ((!js::Number::isInteger(q) || (q < 1.0))) {
     throw js::RangeError(js::String("'nfactors' must be a positive integer"));  // omega.ts:327

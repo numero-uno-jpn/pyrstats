@@ -49,7 +49,7 @@ js::Obj<::rs::smoothing::ppr::PprResult> ppr(std::variant<js::Array<js::Array<do
   if (!js::options_known(options, ::rs::smoothing::ppr::PPR_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::ppr::PPR_KEYS), js::arg_copy(js::String("ppr"))); }  // ppr.ts:157
   (xIn = ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::String>>(xIn));  // ppr.ts:158
   (yIn = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>(yIn));  // ppr.ts:159
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::smoothing::ppr::PprOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights")})));  // ppr.ts:160
+  (options = js::na_options(options, {"weights"}, [&]() -> js::Obj<::rs::smoothing::ppr::PprOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::smoothing::ppr::PprOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights")})); }));  // ppr.ts:160
   js::Array<js::Array<double>> X = js::hole<js::Array<js::Array<double>>>();  // ppr.ts:161
   js::Array<double> y = js::hole<js::Array<double>>();  // ppr.ts:161
   js::Array<js::String> xNames = js::hole<js::Array<js::String>>();  // ppr.ts:161

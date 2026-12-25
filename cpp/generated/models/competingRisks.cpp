@@ -341,7 +341,7 @@ js::Obj<::rs::models::competingRisks::CrrResult> crr(js::Array<double> time, js:
   if (!js::options_known(options, ::rs::models::competingRisks::CRR_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::competingRisks::CRR_KEYS), js::arg_copy(js::String("crr"))); }  // competingRisks.ts:603
   (time = ::rs::internal::missing::naNumbers<js::Array<double>>(time));  // competingRisks.ts:604
   (cov1 = ::rs::internal::missing::naNumbers<js::Opt<js::Array<js::Array<double>>>>(cov1));  // competingRisks.ts:605
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::competingRisks::CrrOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("cov2"), js::String("init")})));  // competingRisks.ts:606
+  (options = js::na_options(options, {"cov2", "init"}, [&]() -> js::Obj<::rs::models::competingRisks::CrrOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::competingRisks::CrrOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("cov2"), js::String("init")})); }));  // competingRisks.ts:606
   (status = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(status));  // competingRisks.ts:607
   (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::models::competingRisks::CrrOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("cengroup")})));  // competingRisks.ts:608
   auto __d29 = options;  // competingRisks.ts:609

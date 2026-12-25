@@ -73,7 +73,7 @@ js::Obj<::rs::htest::tableTests::GTestResult> gTest(std::variant<js::Array<doubl
   js::Obj<::rs::htest::tableTests::GTestOptions> options = js::defaulted<js::Obj<::rs::htest::tableTests::GTestOptions>>(options__arg, [&]() { return [&]() { auto __o3 = js::make<::rs::htest::tableTests::GTestOptions>();  return __o3; }(); });
   if (!js::options_known(options, ::rs::htest::tableTests::G_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tableTests::G_TEST_KEYS), js::arg_copy(js::String("gTest"))); }  // tableTests.ts:194
   (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x));  // tableTests.ts:195
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::tableTests::GTestOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("p")})));  // tableTests.ts:196
+  (options = js::na_options(options, {"p"}, [&]() -> js::Obj<::rs::htest::tableTests::GTestOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::tableTests::GTestOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("p")})); }));  // tableTests.ts:196
   js::String correct = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "correct")->correct)), ::rs::htest::tableTests::G_CORRECTIONS);  // tableTests.ts:197
   if (((!js::is_object(x) || js::is_null_value(x)) || !js::is_number(js::length(x)))) {
     throw js::TypeError(js::String("'x' must be an array of counts or of rows"));  // tableTests.ts:198
@@ -450,7 +450,7 @@ js::Obj<::rs::htest::types::HTest> lblTest(js::Array<std::variant<js::Array<doub
   js::Obj<::rs::htest::tableTests::LblTestOptions> options = js::defaulted<js::Obj<::rs::htest::tableTests::LblTestOptions>>(options__arg, [&]() { return [&]() { auto __o21 = js::make<::rs::htest::tableTests::LblTestOptions>();  return __o21; }(); });
   if (!js::options_known(options, ::rs::htest::tableTests::LBL_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tableTests::LBL_TEST_KEYS), js::arg_copy(js::String("lblTest"))); }  // tableTests.ts:713
   (table = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(table));  // tableTests.ts:714
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::htest::tableTests::LblTestOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("rowScores"), js::String("colScores")})));  // tableTests.ts:715
+  (options = js::na_options(options, {"rowScores", "colScores"}, [&]() -> js::Obj<::rs::htest::tableTests::LblTestOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::tableTests::LblTestOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("rowScores"), js::String("colScores")})); }));  // tableTests.ts:715
   js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // tableTests.ts:716
   js::Array<js::Array<double>> t = ::rs::htest::tableTests::countTable(table);  // tableTests.ts:717
   double nr = js::length(t);  // tableTests.ts:718

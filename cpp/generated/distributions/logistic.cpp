@@ -91,7 +91,7 @@ std::variant<double, js::Array<double>, js::Float64Array> dlogis(const std::vari
 std::variant<double, js::Array<double>, js::Float64Array> dlogisScalar(std::variant<double, js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::_anon::dcauchyScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::dcauchyScalar_options> options = js::defaulted<js::Obj<::rs::_anon::dcauchyScalar_options>>(options__arg, [&]() { return [&]() { auto __o4 = js::make<::rs::_anon::dcauchyScalar_options>();  return __o4; }(); });
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // logistic.ts:116
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dcauchyScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("location"), js::String("scale")})));  // logistic.ts:117
+  (options = js::na_options(options, {"location", "scale"}, [&]() -> js::Obj<::rs::_anon::dcauchyScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dcauchyScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("location"), js::String("scale")})); }));  // logistic.ts:117
   auto __d5 = options;  // logistic.ts:118
   double location = js::defaulted<double>(js::deref(__d5, "location")->location, [&]() { return 0.0; });
   double scale = js::defaulted<double>(js::deref(__d5, "scale")->scale, [&]() { return 1.0; });
@@ -110,7 +110,7 @@ std::variant<double, js::Array<double>, js::Float64Array> plogis(const std::vari
 std::variant<double, js::Array<double>, js::Float64Array> plogisScalar(std::variant<double, js::Array<double>, js::Float64Array> q, const js::Opt<js::Obj<::rs::_anon::pcauchyScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::pcauchyScalar_options> options = js::defaulted<js::Obj<::rs::_anon::pcauchyScalar_options>>(options__arg, [&]() { return [&]() { auto __o9 = js::make<::rs::_anon::pcauchyScalar_options>();  return __o9; }(); });
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // logistic.ts:149
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pcauchyScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("location"), js::String("scale")})));  // logistic.ts:150
+  (options = js::na_options(options, {"location", "scale"}, [&]() -> js::Obj<::rs::_anon::pcauchyScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pcauchyScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("location"), js::String("scale")})); }));  // logistic.ts:150
   auto __d10 = options;  // logistic.ts:151
   double location = js::defaulted<double>(js::deref(__d10, "location")->location, [&]() { return 0.0; });
   double scale = js::defaulted<double>(js::deref(__d10, "scale")->scale, [&]() { return 1.0; });
@@ -130,7 +130,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qlogis(const std::vari
 std::variant<double, js::Array<double>, js::Float64Array> qlogisScalar(std::variant<double, js::Array<double>, js::Float64Array> p, const js::Opt<js::Obj<::rs::_anon::pcauchyScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::pcauchyScalar_options> options = js::defaulted<js::Obj<::rs::_anon::pcauchyScalar_options>>(options__arg, [&]() { return [&]() { auto __o14 = js::make<::rs::_anon::pcauchyScalar_options>();  return __o14; }(); });
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // logistic.ts:182
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pcauchyScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("location"), js::String("scale")})));  // logistic.ts:183
+  (options = js::na_options(options, {"location", "scale"}, [&]() -> js::Obj<::rs::_anon::pcauchyScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pcauchyScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("location"), js::String("scale")})); }));  // logistic.ts:183
   auto __d15 = options;  // logistic.ts:184
   double location = js::defaulted<double>(js::deref(__d15, "location")->location, [&]() { return 0.0; });
   double scale = js::defaulted<double>(js::deref(__d15, "scale")->scale, [&]() { return 1.0; });

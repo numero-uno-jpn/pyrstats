@@ -310,9 +310,10 @@ js::Array<js::Array<double>> blockDiagonal(const js::Array<js::Array<double>>& a
 
 // betareg.ts:374
 std::tuple<js::String, js::Opt<js::String>> splitBar(const js::String& formula) {
+  const js::TextAt formula__at(formula);
   double depth = 0.0;  // betareg.ts:375
   for (double i = 0.0; (i < js::length(formula)); i++) {
-    js::Opt<js::String> ch = js::get_opt(formula, i);  // betareg.ts:377
+    js::Opt<js::String> ch = js::get_opt(formula__at, i);  // betareg.ts:377
     if (js::seq(ch, js::String("("))) {
       depth++;  // betareg.ts:378
     }  // betareg.ts:378
@@ -334,7 +335,7 @@ std::tuple<js::String, js::Opt<js::String>> splitBar(const js::String& formula) 
 js::Obj<::rs::models::betareg::BetaregResult> betareg(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Opt<js::Obj<::rs::models::betareg::BetaregOptions>>& options__arg) {
   js::Obj<::rs::models::betareg::BetaregOptions> options = js::defaulted<js::Obj<::rs::models::betareg::BetaregOptions>>(options__arg, [&]() { return [&]() { auto __o20 = js::make<::rs::models::betareg::BetaregOptions>();  return __o20; }(); });
   if (!js::options_known(options, ::rs::models::betareg::BETAREG_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::betareg::BETAREG_KEYS), js::arg_copy(js::String("betareg"))); }  // betareg.ts:405
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::betareg::BetaregOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights")})));  // betareg.ts:406
+  (options = js::na_options(options, {"weights"}, [&]() -> js::Obj<::rs::models::betareg::BetaregOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::betareg::BetaregOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights")})); }));  // betareg.ts:406
   return ::rs::models::naAction::withNaAction<js::Obj<::rs::models::betareg::BetaregResult>>(js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::betareg::BetaregResult>, std::function<js::Obj<::rs::models::betareg::BetaregResult>()>>>([=]() mutable -> js::Obj<::rs::models::betareg::BetaregResult> { return ::rs::models::betareg::betaregFit(js::arg_copy(formula), js::arg_copy(data), js::cast<js::Opt<js::Obj<::rs::models::betareg::BetaregOptions>>>(::rs::models::naAction::withoutNaAction(js::arg_copy(js::cast<js::Value>(options))))); })), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::cast<js::Value>(data), js::arg_copy(js::String("betareg")), js::arg_copy(js::cast<js::Opt<std::variant<js::Array<double>, std::function<js::Opt<js::Array<double>>()>>>>(js::undefined)), js::cast<js::Opt<std::function<void(js::Obj<::rs::internal::dataUsage::Usage>)>>>([&](js::Obj<::rs::internal::dataUsage::Usage> u) -> js::Obj<::rs::internal::dataUsage::Usage> { return ::rs::models::naFail::formulaMissing(js::arg_copy(formula), js::arg_copy(js::cast<js::Value>(data)), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(u), js::arg_copy(js::cast<js::Value>(js::deref(options, "weights")->weights))); }));  // betareg.ts:407
 }
 
@@ -625,7 +626,7 @@ js::Obj<::rs::models::betareg::BetaregConfintResult> betaregConfint(const js::Ob
 std::variant<js::Array<double>, js::Array<js::Array<double>>> betaregPredict(const js::Obj<::rs::models::betareg::BetaregResult>& fit, const js::Opt<js::Obj<::rs::models::betareg::BetaregPredictOptions>>& options__arg) {
   js::Obj<::rs::models::betareg::BetaregPredictOptions> options = js::defaulted<js::Obj<::rs::models::betareg::BetaregPredictOptions>>(options__arg, [&]() { return [&]() { auto __o55 = js::make<::rs::models::betareg::BetaregPredictOptions>();  return __o55; }(); });
   if (!js::options_known(options, ::rs::models::betareg::BETAREG_PREDICT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::betareg::BETAREG_PREDICT_KEYS), js::arg_copy(js::String("betaregPredict"))); }  // betareg.ts:719
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::models::betareg::BetaregPredictOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("at")})));  // betareg.ts:720
+  (options = js::na_options(options, {"at"}, [&]() -> js::Obj<::rs::models::betareg::BetaregPredictOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::betareg::BetaregPredictOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("at")})); }));  // betareg.ts:720
   std::variant<js::Array<double>, js::Array<js::Array<double>>> out = ::rs::models::betareg::betaregPredictRows(fit, js::cast<js::Opt<js::Obj<::rs::models::betareg::BetaregPredictOptions>>>(options));  // betareg.ts:721
   return (js::is_undefined([&]() -> js::Value { auto __o56 = (js::cast<js::Opt<js::Obj<::rs::_anon::lmerPredict_Anon>>>(options)); if (js::is_nullish(__o56)) return js::cast<js::Value>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::lmerPredict_Anon>>(__o56), "newdata")->newdata; }()) ? ::rs::models::naAction::padOut<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Value>(fit), out) : out);  // betareg.ts:722
 }

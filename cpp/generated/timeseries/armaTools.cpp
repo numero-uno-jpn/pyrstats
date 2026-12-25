@@ -172,7 +172,7 @@ js::Array<double> arimaSim(const js::Obj<::rs::timeseries::armaTools::ArimaSimMo
   js::Obj<::rs::timeseries::armaTools::ArimaSimOptions> options = js::defaulted<js::Obj<::rs::timeseries::armaTools::ArimaSimOptions>>(options__arg, [&]() { return [&]() { auto __o8 = js::make<::rs::timeseries::armaTools::ArimaSimOptions>();  return __o8; }(); });
   if (!js::options_known(options, ::rs::timeseries::armaTools::ARIMA_SIM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::armaTools::ARIMA_SIM_KEYS), js::arg_copy(js::String("arimaSim"))); }  // armaTools.ts:243
   (n = ::rs::internal::missing::naNumber<double>(n));  // armaTools.ts:244
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::armaTools::ArimaSimOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("innov"), js::String("startInnov")})));  // armaTools.ts:245
+  (options = js::na_options(options, {"innov", "startInnov"}, [&]() -> js::Obj<::rs::timeseries::armaTools::ArimaSimOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::armaTools::ArimaSimOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("innov"), js::String("startInnov")})); }));  // armaTools.ts:245
   if (((js::is_null_value(model) || !js::is_object(model)) || js::Array_isArray(model))) {
     throw js::RangeError(js::String("'model' must be list"));  // armaTools.ts:246
   }  // armaTools.ts:246

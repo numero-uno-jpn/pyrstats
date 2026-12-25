@@ -146,7 +146,7 @@ js::Array<double> rgamma(double n, std::variant<double, js::Array<double>, js::F
   if (!js::options_known(options, ::rs::random::gamma::RGAMMA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::random::gamma::RGAMMA_KEYS), js::arg_copy(js::String("rgamma"))); }  // gamma.ts:160
   (n = ::rs::internal::missing::naNumber<double>(n));  // gamma.ts:161
   (shape = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(shape));  // gamma.ts:162
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::rgamma_options>>(options, js::arg_copy(js::Array<js::String>{js::String("rate"), js::String("scale")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("rate"), js::String("scale")})));  // gamma.ts:163
+  (options = js::na_options(options, {"rate", "scale", "rate", "scale"}, [&]() -> js::Obj<::rs::_anon::rgamma_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::rgamma_options>>(options, js::arg_copy(js::Array<js::String>{js::String("rate"), js::String("scale")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("rate"), js::String("scale")})); }));  // gamma.ts:163
   if (((!js::is_number(shape) || js::is_object(js::deref(options, "rate")->rate)) || js::is_object(js::deref(options, "scale")->scale))) {
     return ::rs::random::common::recycleDraws(n, js::arg_copy(js::Array<js::Opt<std::variant<double, js::Array<double>, js::Float64Array>>>{js::cast<js::Opt<std::variant<double, js::Array<double>, js::Float64Array>>>(shape), js::deref(options, "rate")->rate, js::deref(options, "scale")->scale}), js::cast<std::function<double(js::Array<js::Opt<double>>)>>([&](js::Opt<double> a, js::Opt<double> b, js::Opt<double> c) -> double { return js::get(::rs::random::gamma::rgamma(1.0, js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::cast<double>(a)), js::cast<js::Opt<js::Obj<::rs::_anon::rgamma_options>>>(::rs::random::common::defined<js::Obj<::rs::_anon::rgamma_Anon>>([&]() { auto __o3 = js::make<::rs::_anon::rgamma_Anon>(); __o3->rate = b; __o3->scale = c; return __o3; }()))), js::ii(0.0)); }));  // gamma.ts:165
   }  // gamma.ts:164
@@ -186,7 +186,7 @@ js::Array<double> rchisq(double n, std::variant<double, js::Array<double>, js::F
   if (!js::options_known(options, ::rs::random::gamma::RCHISQ_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::random::gamma::RCHISQ_KEYS), js::arg_copy(js::String("rchisq"))); }  // gamma.ts:211
   (n = ::rs::internal::missing::naNumber<double>(n));  // gamma.ts:212
   (df = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(df));  // gamma.ts:213
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::rchisq_options>>(options, js::arg_copy(js::Array<js::String>{js::String("ncp")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})));  // gamma.ts:214
+  (options = js::na_options(options, {"ncp", "ncp"}, [&]() -> js::Obj<::rs::_anon::rchisq_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::rchisq_options>>(options, js::arg_copy(js::Array<js::String>{js::String("ncp")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})); }));  // gamma.ts:214
   auto __d6 = options;  // gamma.ts:215
   js::Opt<std::variant<double, js::Array<double>, js::Float64Array>> ncp = js::deref(__d6, "ncp")->ncp;
   if ((!js::is_number(df) || js::is_object(ncp))) {
@@ -204,7 +204,7 @@ js::Array<double> rt(double n, std::variant<double, js::Array<double>, js::Float
   if (!js::options_known(options, ::rs::random::gamma::RT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::random::gamma::RT_KEYS), js::arg_copy(js::String("rt"))); }  // gamma.ts:242
   (n = ::rs::internal::missing::naNumber<double>(n));  // gamma.ts:243
   (df = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(df));  // gamma.ts:244
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::rchisq_options>>(options, js::arg_copy(js::Array<js::String>{js::String("ncp")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})));  // gamma.ts:245
+  (options = js::na_options(options, {"ncp", "ncp"}, [&]() -> js::Obj<::rs::_anon::rchisq_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::rchisq_options>>(options, js::arg_copy(js::Array<js::String>{js::String("ncp")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})); }));  // gamma.ts:245
   auto __d10 = options;  // gamma.ts:246
   js::Opt<std::variant<double, js::Array<double>, js::Float64Array>> ncp = js::deref(__d10, "ncp")->ncp;
   if ((!js::is_number(df) || js::is_object(ncp))) {
@@ -240,7 +240,7 @@ js::Array<double> rf(double n, std::variant<double, js::Array<double>, js::Float
   (n = ::rs::internal::missing::naNumber<double>(n));  // gamma.ts:289
   (df1 = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(df1));  // gamma.ts:290
   (df2 = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(df2));  // gamma.ts:291
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::rchisq_options>>(options, js::arg_copy(js::Array<js::String>{js::String("ncp")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})));  // gamma.ts:292
+  (options = js::na_options(options, {"ncp", "ncp"}, [&]() -> js::Obj<::rs::_anon::rchisq_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::rchisq_options>>(options, js::arg_copy(js::Array<js::String>{js::String("ncp")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("ncp")})); }));  // gamma.ts:292
   auto __d13 = options;  // gamma.ts:293
   js::Opt<std::variant<double, js::Array<double>, js::Float64Array>> ncp = js::deref(__d13, "ncp")->ncp;
   if (((!js::is_number(df1) || !js::is_number(df2)) || js::is_object(ncp))) {

@@ -408,7 +408,7 @@ std::variant<double, js::Array<double>, js::Float64Array> dnbinom(const std::var
 std::variant<double, js::Array<double>, js::Float64Array> dnbinomScalar(std::variant<double, js::Array<double>, js::Float64Array> x, double size, js::Obj<::rs::_anon::dnbinomScalar_options> options) {
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // negbinomial.ts:457
   (size = ::rs::internal::missing::naNumber<double>(size));  // negbinomial.ts:458
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dnbinomScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("prob"), js::String("mu")})));  // negbinomial.ts:459
+  (options = js::na_options(options, {"prob", "mu"}, [&]() -> js::Obj<::rs::_anon::dnbinomScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dnbinomScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("prob"), js::String("mu")})); }));  // negbinomial.ts:459
   bool log = js::nullish<bool>(js::deref(options, "log")->log, [&]() { return false; });  // negbinomial.ts:460
   std::variant<js::Obj<::rs::_anon::which_Result2>, js::Obj<::rs::_anon::which_Result>> w = ::rs::distributions::negbinomial::which(js::cast<js::Obj<::rs::distributions::negbinomial::NegBinomialParams>>(options));  // negbinomial.ts:461
   return ((js::visit_ref<js::String>(w, [&](const auto& __v21) -> const js::String& { return __v21->kind; }) == std::string_view("prob", 4)) ? ::rs::internal::vectorize::vectorize(x, [&](double v) -> double { return ::rs::distributions::negbinomial::dnbinom1(v, size, js::deref(js::alt<js::Obj<::rs::_anon::which_Result>>(w), "v")->v, log); }) : ::rs::internal::vectorize::vectorize(x, [&](double v) -> double { return ::rs::distributions::negbinomial::dnbinomMu1(v, size, js::deref(js::alt<js::Obj<::rs::_anon::which_Result2>>(w), "v")->v, log); }));  // negbinomial.ts:462
@@ -424,7 +424,7 @@ std::variant<double, js::Array<double>, js::Float64Array> pnbinom(const std::var
 std::variant<double, js::Array<double>, js::Float64Array> pnbinomScalar(std::variant<double, js::Array<double>, js::Float64Array> q, double size, js::Obj<::rs::_anon::pnbinomScalar_options> options) {
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // negbinomial.ts:503
   (size = ::rs::internal::missing::naNumber<double>(size));  // negbinomial.ts:504
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pnbinomScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("prob"), js::String("mu")})));  // negbinomial.ts:505
+  (options = js::na_options(options, {"prob", "mu"}, [&]() -> js::Obj<::rs::_anon::pnbinomScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pnbinomScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("prob"), js::String("mu")})); }));  // negbinomial.ts:505
   auto __d22 = options;  // negbinomial.ts:506
   bool lowerTail = js::defaulted<bool>(js::deref(__d22, "lowerTail")->lowerTail, [&]() { return true; });
   bool logP = js::defaulted<bool>(js::deref(__d22, "logP")->logP, [&]() { return false; });
@@ -442,7 +442,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qnbinom(const std::var
 std::variant<double, js::Array<double>, js::Float64Array> qnbinomScalar(std::variant<double, js::Array<double>, js::Float64Array> p, double size, js::Obj<::rs::_anon::pnbinomScalar_options> options) {
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // negbinomial.ts:549
   (size = ::rs::internal::missing::naNumber<double>(size));  // negbinomial.ts:550
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pnbinomScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("prob"), js::String("mu")})));  // negbinomial.ts:551
+  (options = js::na_options(options, {"prob", "mu"}, [&]() -> js::Obj<::rs::_anon::pnbinomScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::pnbinomScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("prob"), js::String("mu")})); }));  // negbinomial.ts:551
   auto __d24 = options;  // negbinomial.ts:552
   bool lowerTail = js::defaulted<bool>(js::deref(__d24, "lowerTail")->lowerTail, [&]() { return true; });
   bool logP = js::defaulted<bool>(js::deref(__d24, "logP")->logP, [&]() { return false; });

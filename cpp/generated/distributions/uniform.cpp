@@ -86,7 +86,7 @@ std::variant<double, js::Array<double>, js::Float64Array> dunif(const std::varia
 std::variant<double, js::Array<double>, js::Float64Array> dunifScalar(std::variant<double, js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::_anon::dunifScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::dunifScalar_options> options = js::defaulted<js::Obj<::rs::_anon::dunifScalar_options>>(options__arg, [&]() { return [&]() { auto __o4 = js::make<::rs::_anon::dunifScalar_options>();  return __o4; }(); });
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(x));  // uniform.ts:109
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dunifScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("min"), js::String("max")})));  // uniform.ts:110
+  (options = js::na_options(options, {"min", "max"}, [&]() -> js::Obj<::rs::_anon::dunifScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::dunifScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("min"), js::String("max")})); }));  // uniform.ts:110
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("log")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}));  // uniform.ts:112
   auto __d5 = options;  // uniform.ts:113
   double min_ = js::defaulted<double>(js::deref(__d5, "min")->min_, [&]() { return 0.0; });
@@ -106,7 +106,7 @@ std::variant<double, js::Array<double>, js::Float64Array> punif(const std::varia
 std::variant<double, js::Array<double>, js::Float64Array> punifScalar(std::variant<double, js::Array<double>, js::Float64Array> q, const js::Opt<js::Obj<::rs::_anon::punifScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::punifScalar_options> options = js::defaulted<js::Obj<::rs::_anon::punifScalar_options>>(options__arg, [&]() { return [&]() { auto __o9 = js::make<::rs::_anon::punifScalar_options>();  return __o9; }(); });
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // uniform.ts:144
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::punifScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("min"), js::String("max")})));  // uniform.ts:145
+  (options = js::na_options(options, {"min", "max"}, [&]() -> js::Obj<::rs::_anon::punifScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::punifScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("min"), js::String("max")})); }));  // uniform.ts:145
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("lowerTail"), js::String("logP")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}));  // uniform.ts:147
   auto __d10 = options;  // uniform.ts:148
   double min_ = js::defaulted<double>(js::deref(__d10, "min")->min_, [&]() { return 0.0; });
@@ -127,7 +127,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qunif(const std::varia
 std::variant<double, js::Array<double>, js::Float64Array> qunifScalar(std::variant<double, js::Array<double>, js::Float64Array> p, const js::Opt<js::Obj<::rs::_anon::punifScalar_options>>& options__arg) {
   js::Obj<::rs::_anon::punifScalar_options> options = js::defaulted<js::Obj<::rs::_anon::punifScalar_options>>(options__arg, [&]() { return [&]() { auto __o14 = js::make<::rs::_anon::punifScalar_options>();  return __o14; }(); });
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // uniform.ts:179
-  (options = ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::punifScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("min"), js::String("max")})));  // uniform.ts:180
+  (options = js::na_options(options, {"min", "max"}, [&]() -> js::Obj<::rs::_anon::punifScalar_options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::_anon::punifScalar_options>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("min"), js::String("max")})); }));  // uniform.ts:180
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("lowerTail"), js::String("logP")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}));  // uniform.ts:182
   auto __d15 = options;  // uniform.ts:183
   double min_ = js::defaulted<double>(js::deref(__d15, "min")->min_, [&]() { return 0.0; });
