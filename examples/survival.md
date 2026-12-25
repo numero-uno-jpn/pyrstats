@@ -13,7 +13,7 @@ s = pd.read_csv("examples/data/survival.csv")
 
 ```python
 km = rs.survfit("Surv(follow_up_time, event) ~ treatment", s)
-print(rs.format(km))
+rs.print(km)
 ```
 
 ```text
@@ -21,6 +21,7 @@ print(rs.format(km))
 treatment=0      400    400      400     292             14.3      1.106   8.435    7.292    10.15
 treatment=1      400    400      400     251            22.17       1.51   14.27    12.45    16.97
 n = 800 (none left out)
+Not shown: time, n_risk, n_event, n_censor, surv, std_err, std_error, lower, upper, cumhaz, std_chaz, logse, n, records, n_max, n_id, n_start, events, rmean, se_rmean, median (full=True shows them)
 ```
 
 ```r
@@ -59,7 +60,7 @@ chi-squared = 26.28 on 1 df, p = 3e-07
 
 ```python
 cox = rs.coxph("Surv(follow_up_time, event) ~ treatment + age_years + biomarker_z", s)
-print(rs.format(cox))
+rs.print(cox)
 ```
 
 ```text
@@ -77,6 +78,7 @@ R-squared
 R-squared          0.1508
 maximum R-squared  0.9996
 n = 800 (none left out)
+Not shown: used_robust, term_labels, assign, rows, conf_level (full=True shows them)
 ```
 
 ```python

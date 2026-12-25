@@ -14,7 +14,7 @@ d["treatment"] = d["treatment"].map({0: "control", 1: "active"})
 
 ```python
 m = rs.lmer("outcome ~ treatment * time + baseline_z + (1 + time | subject_id)", d)
-print(rs.format(m))
+rs.print(m)
 ```
 
 ```text
@@ -38,6 +38,7 @@ treatmentcontrol:time    -0.451         0.08778   -5.137
 observations  539
 singular      no
 n = 539 (none left out)
+Not shown: rows, theta, vcov, ranef, fitted, residuals (full=True shows them)
 ```
 
 In R:
@@ -57,7 +58,7 @@ As lme4, `lmer` itself gives no p-values. `lmer_summary` adds them with Satterth
 `summary()` of lmerTest; `ddf="Kenward-Roger"` is the other choice.
 
 ```python
-print(rs.format(rs.lmer_summary(m)))
+rs.print(rs.lmer_summary(m))
 ```
 
 ```text
@@ -73,7 +74,7 @@ n = 539 (none left out)
 ```
 
 ```python
-print(rs.format(rs.lmer_anova(m)))
+rs.print(rs.lmer_anova(m))
 ```
 
 ```text
@@ -127,7 +128,7 @@ treatmentcontrol:time    -0.451  0.088
 ```python
 d["high"] = (d["outcome"] > 13).astype(int)
 g = rs.glmer("high ~ treatment + time + baseline_z + (1 | subject_id)", d, family="binomial")
-print(rs.format(rs.glmer_summary(g)))
+rs.print(rs.glmer_summary(g))
 ```
 
 ```text

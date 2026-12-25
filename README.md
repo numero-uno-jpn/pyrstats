@@ -17,7 +17,7 @@ d = pd.read_csv("examples/data/longitudinal.csv")
 d["treatment"] = d["treatment"].map({0: "control", 1: "active"})
 
 m = rs.lmer("outcome ~ treatment * time + baseline_z + (1 + time | subject_id)", d)
-print(rs.format(rs.lmer_summary(m)))
+rs.print(rs.lmer_summary(m))
 ```
 
 ```text
@@ -36,13 +36,16 @@ Compare the groups at the start and at the last visit, adjusted for the rest of 
 
 ```python
 emm = rs.emmeans(m, "pairwise ~ treatment | time", at={"time": [0, 4]})
-print(pd.DataFrame(rs.emm_summary(emm.contrasts, infer=[True, True]).data).round(3).to_string(index=False))
+rs.print(emm.contrasts)
 ```
 
 ```text
-        contrast  time  estimate    SE      df  lower.CL  upper.CL  t.ratio  p.value
-active - control   0.0     1.040 0.373 116.941     0.302     1.777    2.790    0.006
-active - control   4.0     2.844 0.413 116.650     2.027     3.661    6.893    0.000
+        contrast  time  estimate      SE     df  t ratio   p-value
+active - control     0      1.04  0.3726  116.9     2.79  0.006147
+active - control     4     2.844  0.4125  116.7    6.893  < 0.0001
+n = 539 (none left out)
+messages
+  - Degrees-of-freedom method: kenward-roger
 ```
 
 ## Examples
@@ -69,13 +72,14 @@ All functions by their names in R: [R functions in pyrstats](docs/r-functions.md
 - **Data**: pandas data frames, dicts of columns, numpy arrays and lists. A column of strings is a factor with its levels in
   alphabetical order.
 - **Missing values**: `None`, `NaN` and pandas' `NA`. Rows left out are reported in the result.
-- **Results** are objects with fields: `r.p_value`, `r.to_dict()` for everything, `print(rs.format(r))` for a table to read.
+- **Results** are objects with fields: `r.p_value`, `r.to_dict()` for everything. Shown at the prompt or in a notebook,
+  or with `rs.print(r)`, they are tables to read; `rs.format(r)` gives the text.
 - **Warnings** of R come through `warnings` as `pyrstats.RStatsWarning`.
 - **Names** are R's or rStats.js's in Python's form: `t.test` is `t_test`, `cox.zph` is `cox_zph`. Use
   `import pyrstats as rs`, not `from pyrstats import *`: `rs.sum` and `rs.format` are not Python's.
 - **Threads**: calls run one at a time.
-- `help(rs.lmer)` shows the arguments. Some descriptions still show the syntax of JavaScript, `{ varEqual: true }` for
-  `var_equal=True`.
+- `help(rs.lmer)` shows the arguments. The descriptions come from rStats.js: some still name its types, and error
+  messages use its names (`varEqual` for `var_equal`).
 
 ## Requirements
 

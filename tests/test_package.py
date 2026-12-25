@@ -191,6 +191,34 @@ def test_fields():
     assert d["p_value"] == r.p_value and isinstance(d["data_usage"], dict)
 
 
+def test_print_goes_to_stdout(capsys):
+    r = rs.lm("y ~ x", DATA)
+    rs.print(r)
+    out, err = capsys.readouterr()
+    assert out.startswith(rs.format(r)) and err == ""
+    assert "{" not in out  # (hints in the syntax of JavaScript)
+
+
+def test_grids_are_shown_with_intervals_and_tests():
+    e = rs.emmeans(rs.lm("y ~ g", DATA), "pairwise ~ g")
+    means, contrasts = rs.format(e).split("contrasts")
+    assert "lower CL" in means and "p-value" in contrasts
+    assert "p-value" in rs.format(e.contrasts) and "p-value" in repr(e.contrasts)
+    assert "| p-value |" in rs.format(e.contrasts, as_="markdown")
+
+
+def test_repr():
+    r = rs.lm("y ~ x", DATA)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        text = repr(r)
+    assert text.startswith(rs.format(r).rstrip()) and "Fields: " in text and "coef_table" in text
+    # (inside a function that C++ calls)
+    seen = []
+    rs.optim([0.0, 0.0], lambda q: (seen.append(repr(r)), (q[0] - 1) ** 2 + q[1] ** 2)[1])
+    assert set(seen) == {text}
+
+
 def test_arrays_are_the_callers_own():
     r = rs.t_test(X, Y)
     first = r.conf_int
@@ -279,10 +307,12 @@ def test_names_agree_with_the_generator():
 
 def test_every_function_is_documented_and_bound():
     ids = set(rs._core.function_ids())
+    assert {rs._display.FORMAT, rs._display.BLOCKS, rs._display.EMM_SUMMARY} <= ids
     for name in rs._functions.__all__:
         f = getattr(rs, name)
         assert inspect.getdoc(f)
-        assert any(c in ids for c in f.__code__.co_consts if isinstance(c, str)), name
+        # (those two go through _display.py)
+        assert name in ("format", "print") or any(c in ids for c in f.__code__.co_consts if isinstance(c, str)), name
 
 
 def test_memory_does_not_grow():

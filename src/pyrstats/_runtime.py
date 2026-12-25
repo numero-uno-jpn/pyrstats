@@ -195,6 +195,15 @@ def _brief(x: Any) -> str:
 
 
 def _repr(result: Result) -> str:
+    from . import _display  # (which needs this module)
+
+    try:
+        return _display.result_repr(result)
+    except Exception:  # (a repr must not fail: the fields with their values)
+        return _repr_fields(result)
+
+
+def _repr_fields(result: Result) -> str:
     fields = [(_core.snake(k), _brief(result._get(k))) for k in result._fields()]
     width = max((len(k) for k, _ in fields), default=0)
     return "\n".join([result._type_name(), *(f"  {k:<{width}}  {v}" for k, v in fields)])

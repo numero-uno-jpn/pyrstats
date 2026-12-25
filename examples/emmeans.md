@@ -9,27 +9,29 @@ import pyrstats as rs
 penguins = pd.read_csv("examples/data/penguins.csv")
 fit = rs.lm("body_mass_g ~ species + sex", penguins)
 grid = rs.emmeans(fit, "pairwise ~ species")
-print(rs.format(grid))
+rs.print(grid)
 ```
 
 ```text
 emmeans
 
-  species  emmean     SE
-   Adelie    3706   26.2
-Chinstrap    3733  38.39
-   Gentoo    5084  29.03
+  species  emmean     SE   df  lower CL  upper CL
+   Adelie    3706   26.2  329      3655      3758
+Chinstrap    3733  38.39  329      3658      3809
+   Gentoo    5084  29.03  329      5027      5141
 messages
   - Results are averaged over the levels of: sex
+  - Confidence level used: 0.95
 contrasts
 
-          contrast  estimate     SE
-Adelie - Chinstrap    -26.92  46.48
-   Adelie - Gentoo     -1378   39.1
-Chinstrap - Gentoo     -1351  48.13
+          contrast  estimate     SE   df  t ratio   p-value
+Adelie - Chinstrap    -26.92  46.48  329  -0.5792    0.8313
+   Adelie - Gentoo     -1378   39.1  329   -35.24  < 0.0001
+Chinstrap - Gentoo     -1351  48.13  329   -28.07  < 0.0001
 n = 333 (11 rows left out for missing values: 2 rows in body_mass_g and sex, 9 rows in sex)
 messages
   - Results are averaged over the levels of: sex
+  - P value adjustment: tukey method for comparing a family of 3 estimates
 ```
 
 ```r
@@ -38,20 +40,12 @@ fit <- lm(body_mass_g ~ species + sex, penguins)
 emmeans(fit, pairwise ~ species)
 ```
 
-`format` shows the estimates and standard errors. For confidence intervals, tests and p-values use `emm_summary`. Its
-`data` are columns, ready for a data frame:
+As in R, the means have confidence intervals and the contrasts have tests, adjusted by Tukey's method.
 
-```python
-means = pd.DataFrame(rs.emm_summary(grid.emmeans).data)
-print(means.round(2).to_string(index=False))
-```
+## As a data frame
 
-```text
-  species  emmean    SE    df  lower.CL  upper.CL
-   Adelie 3706.16 26.20 329.0   3654.62   3757.71
-Chinstrap 3733.09 38.39 329.0   3657.56   3808.62
-   Gentoo 5084.02 29.03 329.0   5026.92   5141.12
-```
+The `data` of `emm_summary` are columns. `infer=[True, True]` asks for both the confidence intervals and the tests;
+`adjust="holm"` and other adjustments can be given.
 
 ```python
 pairs = pd.DataFrame(rs.emm_summary(grid.contrasts, infer=[True, True]).data)
@@ -65,9 +59,6 @@ Adelie - Chinstrap   -26.9239 46.4834 329.0  -136.3630    82.5153  -0.5792   0.8
 Chinstrap - Gentoo -1350.9342 48.1319 329.0 -1464.2544 -1237.6139 -28.0673   0.0000
 ```
 
-`infer=[True, True]` asks for the confidence intervals and the tests. The p-values and the intervals are adjusted by
-Tukey's method, as in R; `adjust="holm"` and others can be given.
-
 ## Means at chosen values of a covariate, after a mixed model
 
 ```python
@@ -76,13 +67,28 @@ d["treatment"] = d["treatment"].map({0: "control", 1: "active"})
 m = rs.lmer("outcome ~ treatment * time + baseline_z + (1 + time | subject_id)", d)
 
 by_time = rs.emmeans(m, "pairwise ~ treatment | time", at={"time": [0, 4]})
-print(pd.DataFrame(rs.emm_summary(by_time.contrasts, infer=[True, True]).data).round(4).to_string(index=False))
+rs.print(by_time)
 ```
 
 ```text
-        contrast  time  estimate     SE       df  lower.CL  upper.CL  t.ratio  p.value
-active - control   0.0    1.0396 0.3726 116.9405    0.3018    1.7775   2.7905   0.0061
-active - control   4.0    2.8436 0.4125 116.6501    2.0266    3.6607   6.8929   0.0000
+emmeans
+
+treatment  time  emmean      SE     df  lower CL  upper CL
+   active     0    11.2  0.2637  117.4     10.68     11.72
+  control     0   10.16  0.2631  116.5     9.641     10.68
+   active     4   16.05  0.2922  117.4     15.48     16.63
+  control     4   13.21  0.2912  115.8     12.63     13.79
+messages
+  - Degrees-of-freedom method: kenward-roger
+  - Confidence level used: 0.95
+contrasts
+
+        contrast  time  estimate      SE     df  t ratio   p-value
+active - control     0      1.04  0.3726  116.9     2.79  0.006147
+active - control     4     2.844  0.4125  116.7    6.893  < 0.0001
+n = 539 (none left out)
+messages
+  - Degrees-of-freedom method: kenward-roger
 ```
 
 ```r
@@ -95,11 +101,23 @@ The degrees of freedom are Kenward-Roger's, the default of emmeans for `lmer`.
 
 ```python
 slopes = rs.emtrends(m, "pairwise ~ treatment", var="time")
-print(pd.DataFrame(rs.emm_summary(slopes.emtrends).data).round(4).to_string(index=False))
+rs.print(slopes)
 ```
 
 ```text
-treatment  time.trend     SE       df  lower.CL  upper.CL
-   active      1.2132 0.0623 116.7848    1.0899    1.3365
-  control      0.7622 0.0619 114.7963    0.6395    0.8849
+emtrends
+
+treatment  time.trend       SE     df  lower CL  upper CL
+   active       1.213  0.06225  116.8      1.09     1.336
+  control      0.7622  0.06195  114.8    0.6395    0.8849
+messages
+  - Degrees-of-freedom method: kenward-roger
+  - Confidence level used: 0.95
+contrasts
+
+        contrast  estimate       SE     df  t ratio   p-value
+active - control     0.451  0.08782  115.8    5.135  < 0.0001
+n = 539 (none left out)
+messages
+  - Degrees-of-freedom method: kenward-roger
 ```

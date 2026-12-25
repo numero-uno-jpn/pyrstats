@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
+from ._display import format_result, print_result
 from ._runtime import UNSET, ArrayLike, call, file
 
 __all__ = [
@@ -1256,7 +1257,7 @@ def ansari_test(x: Any, y: Any, *, alternative: Any = None, exact: bool | None =
         make the test throw "missing values in object" (`"fail"`). R's `na.action = na.omit` and `na.fail`. Not used
         with vectors.
     levels
-        Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's
+        Formula form: the order of the grouping column's levels, `{"g": [<x level>, <y level>]}` keyed by the column's
         name, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `"1"` are one value; the
         empty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,
         its row dropped, as in R. Not with the array form.
@@ -1294,9 +1295,9 @@ def aov(x: Any, g: Any = None, *, weights: Any = None, contrasts: Any = None, le
         variable of the formula gives the warning `variable 'B' is absent, its contrast will be ignored`; a numeric
         variable (the response too) is an error.
     levels
-        The order of the levels of a factor (`{ A: ["c", "a", "b"] }`), as `factor(x, levels = ...)` in R: values not
+        The order of the levels of a factor (`{"A": ["c", "a", "b"]}`), as `factor(x, levels = ...)` in R: values not
         among them are missing (their rows dropped). Values are matched by their text as R's `as.character` writes them,
-        so numbers and booleans may be given (`{ dose: [10, 1, 5] }`, `{ smoker: [true, false] }`); the empty string is
+        so numbers and booleans may be given (`{"dose": [10, 1, 5]}`, `{"smoker": [True, False]}`); the empty string is
         missing and cannot be a level.
     na_action
         The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `"omit"` (default)
@@ -1349,8 +1350,8 @@ def aov_summary(fit: Any) -> Any:
     """The table of an analysis of variance fitted by `aov`. Equivalent to R's `summary()`. As R's
     `summary(aov(formula, data))` for a fit without `Error()`: the rows of `anova`'s
     sequential table, except that without residual degrees of freedom there is no `Residuals` row and no `F value` and
-    `Pr(>F)` columns. For a fit with an `Error()` term, the tables of the strata (`{ strata: [{ stratum: "Error: id",
-    colNames, rowNames, table }, ...] }`), without the intercept stratum. As R 4.6, `warnings` has "essentially perfect
+    `Pr(>F)` columns. For a fit with an `Error()` term, the tables of the strata (`{"strata": [{ stratum: "Error: id",
+    colNames, rowNames, table }, ...]}`), without the intercept stratum. As R 4.6, `warnings` has "essentially perfect
     fit for ‘1’: summary may be unreliable" where the residual variance of the fit (or of a stratum) is below 1e-30
     times the mean square of its fitted values.
     The ANOVA table for a formula-based fit without error strata.
@@ -1459,9 +1460,9 @@ def arima(x_in: ArrayLike, *, order: Any = None, seasonal: Any = None, frequency
     xreg_names
         Names of the regressors, one per column of `xreg` (an error otherwise). Default "xreg1", "xreg2", ... (or "xreg" for one).
     include_mean
-        Include a mean (ignored when differenced). Default true.
+        Include a mean (ignored when differenced). Default True.
     transform_pars
-        Transform the AR parameters to stationarity during the ML optimisation. Default true.
+        Transform the AR parameters to stationarity during the ML optimisation. Default True.
     fixed
         Fixed values (NaN for the free ones), in the order of the coefficients.
     init
@@ -1822,7 +1823,7 @@ def bal_tab(tr: Any, covariates: Any, *, match: Any = None, weightit: Any = None
         `weightit`, else the pooled SD of the two groups (cobalt's `s.d.denom = "pooled"`, as for `"ATE"`).
     levels
         The order of the levels of string covariates (R's factor levels), keyed by the covariate's name; default
-        code-point order. The key `tr` (1.46.0) is the treatment instead, `{ tr: [<control value>, <treated value>] }`
+        code-point order. The key `tr` (1.46.0) is the treatment instead, `{"tr": [<control value>, <treated value>]}`
         (values matched by their text, the empty string missing; any value not listed is an error).
     binary
         Binary covariates: `"raw"` difference in proportions (default, as cobalt) or `"std"` standardised.
@@ -1940,7 +1941,7 @@ def bessel_i(x: float, nu: float, *, expon_scaled: bool | None = None) -> Any:
     -------
     I_nu(x), or `exp(-x) I_nu(x)` when `expon_scaled`.
 
-    For orders above 1000, results far out of the range of doubles are returned at once (`Infinity` or 0, decided by
+    For orders above 1000, results far out of the range of doubles are returned at once (`inf` or 0, decided by
     bounds on their log); otherwise the time grows with the order (a recurrence of about `nu` steps): several seconds at
     `nu = 1e8`. Beyond 2^28 steps, and for `bessel_i` where its continued fraction does not converge (`x` above about
     5e10), Debye's uniform expansion is used; a RangeError is thrown only where its exponent `nu eta - x` is formed from
@@ -1995,7 +1996,7 @@ def bessel_k(x: float, nu: float, *, expon_scaled: bool | None = None) -> Any:
     -------
     K_nu(x), or `exp(x) K_nu(x)` when `expon_scaled`.
 
-    For orders above 1000, results far out of the range of doubles are returned at once (`Infinity` or 0, decided by
+    For orders above 1000, results far out of the range of doubles are returned at once (`inf` or 0, decided by
     bounds on their log); otherwise the time grows with the order (a recurrence of about `nu` steps): several seconds at
     `nu = 1e8`. Beyond 2^28 steps, and for `bessel_i` where its continued fraction does not converge (`x` above about
     5e10), Debye's uniform expansion is used; a RangeError is thrown only where its exponent `nu eta - x` is formed from
@@ -2021,9 +2022,9 @@ def bessel_y(x: float, nu: float) -> Any:
     -------
     Y_nu(x).
 
-    For orders above 1000, results far out of the range of doubles are returned at once (`Infinity` or 0, decided by
-    bounds on their log: `besselY(0.9e8, 1e8)` is `-Infinity` at once); otherwise the time grows with the order (a
-    recurrence of about `nu` steps): about 2 s for `besselY(0.9997e8, 1e8)`. Beyond 2^28 steps, or 2^25 terms of the continued fraction for `x` above `nu` (as for
+    For orders above 1000, results far out of the range of doubles are returned at once (`inf` or 0, decided by
+    bounds on their log: `bessel_y(0.9e8, 1e8)` is `-Infinity` at once); otherwise the time grows with the order (a
+    recurrence of about `nu` steps): about 2 s for `bessel_y(0.9997e8, 1e8)`. Beyond 2^28 steps, or 2^25 terms of the continued fraction for `x` above `nu` (as for
     `bessel_j`), a RangeError is thrown before the computation, and likewise for a phase correction `nu^2 / (2x)`
     beyond 2^26 in the asymptotic expansion for large `x`.
 
@@ -2250,7 +2251,7 @@ def binom_diff_equivalence_test(x1: float, n1: float, x2: float, n2: float, *, m
     maximum likelihood estimate of (p1, p2) under p1 - p2 = delta0 (Farrington and Manning 1990, `"mee"`), the same times
     N/(N - 1) (Miettinen and Nurminen 1985, `"mn"`, the default), or at the observed proportions (`"wald"`). The
     p-values are normal tails. The test is dual to `binom_diff_ci` with the same method at the level 1 - 2 alpha:
-    equivalence is shown exactly when that interval, returned as `confInt`, lies inside (-margin, margin).
+    equivalence is shown exactly when that interval, returned as `conf_int`, lies inside (-margin, margin).
 
     The Wald variance is 0 when both proportions are 0 or 1: the statistics are then infinite and the p-values 0 or 1,
     as binomDiffCI's Wald interval is a point there.
@@ -2717,7 +2718,7 @@ def boschloo_test(table: Any, *, alternative: Any = None, tsmethod: Any = None) 
     over 100 points refined by `optimise` and rounds to 12 digits (about 1e-9 relative off), and its two-sided
     `"square"` region can contain tables that do not belong there (docs/differences-from-r.md). `statistic` is the
     observed Fisher p-value (one-sided in the direction tested, or two-sided for `"square"`), `estimate` the difference
-    of the proportions x1/n1 - x2/n2, and `nuisanceParameter` the pi at which the supremum is attained.
+    of the proportions x1/n1 - x2/n2, and `nuisance_parameter` the pi at which the supremum is attained.
 
     A table with more than 2^24 possible outcomes ((n1 + 1)(n2 + 1)) is a RangeError, as is one whose grid would take
     more than about 10 seconds.
@@ -2814,8 +2815,8 @@ def boxplot_data(groups: Any, *, coef: float | None = None, do_conf: bool | None
     object of named samples (one box each, in the object's order).
     Not an R function. R's plots draw these values without returning them.
 
-    Layers: `boxes` (`group`, `lower` whisker, `q1`, `median`, `q3`, `upper` whisker, `n`, `notchLower`,
-    `notchUpper`); `outliers` (`group`, `y`).
+    Layers: `boxes` (`group`, `lower` whisker, `q1`, `median`, `q3`, `upper` whisker, `n`, `notch_lower`,
+    `notch_upper`); `outliers` (`group`, `y`).
 
     Parameters
     ----------
@@ -2857,7 +2858,7 @@ def brunner_munzel_test(x: ArrayLike, y: ArrayLike, *, alternative: Any = None, 
     """Brunner-Munzel test that two samples have the relative effect P(X < Y) + P(X = Y)/2 = 1/2, without assuming equal
     variances or shapes. Equivalent to `lawstat::brunner.munzel.test()` in R. `NaN` values are dropped.
 
-    `estimate` is the estimated relative effect and `confInt` its two-sided interval (not clipped to [0, 1]). Each
+    `estimate` is the estimated relative effect and `conf_int` its two-sided interval (not clipped to [0, 1]). Each
     sample needs at least 2 values (lawstat returns NaN for a sample of one). When the variance estimates are 0 (for
     example completely separated samples), the statistic, degrees of freedom and p-value are `NaN` or ±Infinity, as in
     lawstat.
@@ -2953,8 +2954,8 @@ def btm(contests: Any, *, outcome: Any, player1: str, player2: str, formula: str
         Player covariates: one row per player, in the order of `levels`.
     levels
         The players in order (default: the sorted distinct players of both columns; players are matched by their text, so
-        numbers may be given). As an object (1.46.0), `{ players: [...], outcome: [<value when player1 lost>, <value when
-        player1 won>] }`, either key optional: `outcome` codes a one-column outcome of labels 0/1 (values matched by their
+        numbers may be given). As an object (1.46.0), `{"players": [...], "outcome": [<value when player1 lost>, <value when
+        player1 won>]}`, either key optional: `outcome` codes a one-column outcome of labels 0/1 (values matched by their
         text, the empty string missing; any value not listed and not missing is an error), as BTm with the outcome
         recoded to 0/1.
     contest_covariates
@@ -3068,9 +3069,9 @@ def cancor(x: Any, y: Any, *, xcenter: Any = None, ycenter: Any = None, tol: flo
     y
         Second data matrix or vector.
     xcenter
-        Center the columns of x by their means, leave them uncentered, or supply explicit centers. Default true.
+        Center the columns of x by their means, leave them uncentered, or supply explicit centers. Default True.
     ycenter
-        Center the columns of y by their means, leave them uncentered, or supply explicit centers. Default true.
+        Center the columns of y by their means, leave them uncentered, or supply explicit centers. Default True.
     tol
         Numerical tolerance used to determine the ranks of x and y. Default 1e-7.
     x_names
@@ -3183,14 +3184,14 @@ def chisq_test(x: Any, y_or_options: Any = None, *, correct: bool | None = None,
 
     With `simulate_p_value=True` the p-value is computed from `b` simulated samples (multinomial for goodness of fit,
     random tables with the observed margins otherwise), drawn from the random stream of `set_seed` exactly as in
-    R, so `setSeed(s)` before the call gives R's p-value after `set.seed(s)`.
+    R, so `set_seed(s)` before the call gives R's p-value after `set.seed(s)`.
 
     Given two factor vectors (arrays of labels of the same length), tests independence in their contingency table, as
     R's `chisq.test(x, y)`; pairs with a missing label are dropped and the levels are sorted by code point.
 
     With `n_minus1=True` (not in R) the statistic is Campbell's (2007) 'N - 1' chi-squared, Pearson's statistic without
     continuity correction times `(N - 1) / N`, for 2 x 2 and larger tables with a total N above 1. The result also has
-    the Freeman-Tukey deviates `ftResiduals` (not in R).
+    the Freeman-Tukey deviates `ft_residuals` (not in R).
 
     As R, `warnings` has "Chi-squared approximation may be incorrect" where an expected count is below 5 (unless the
     p-value is simulated), and "cannot compute simulated p-value with zero marginals" where `simulate_p_value` is asked for
@@ -3204,7 +3205,7 @@ def chisq_test(x: Any, y_or_options: Any = None, *, correct: bool | None = None,
     correct
         Apply Yates' continuity correction (2 x 2 tables only). Default `True`.
     levels
-        The factor form (x, y): the order of the rows and columns, `{ x: [...], y: [...] }`, as R's
+        The factor form (x, y): the order of the rows and columns, `{"x": [...], "y": [...]}`, as R's
         `table(factor(x, levels = ...), factor(y, levels = ...))` (values matched by their text; the empty string is
         missing). Every value must be listed (any other is an error); a listed level without data is a row or column of
         zeros, as in R. Without it, the levels are sorted.
@@ -3225,7 +3226,7 @@ def chisq_test(x: Any, y_or_options: Any = None, *, correct: bool | None = None,
 
     Returns
     -------
-    The test result, with `statisticName` `"X-squared"`; see `ChisqTestResult`.
+    The test result, with `statistic_name` `"X-squared"`; see `ChisqTestResult`.
 
     rStats.js: chisqTest
     """
@@ -3297,8 +3298,8 @@ def choose(n: float, k: float, *, r_compatible: bool | None = None) -> Any:
     returns the mathematical value instead):
     - `n` within 1e-9 max(1, |n|) of an integer is treated as that integer, so `choose(1e-10, 2)` is 0
       (mathematically -5e-11); for `n < 0` and `k >= 30` the tolerance is relative to `k - 1 - n`;
-    - `choose(n, Infinity)` is 0 for `n >= 0` (otherwise `NaN`);
-    - `choose(±Infinity, k)` is `NaN` for `k >= 30` (`±Infinity` below).
+    - `choose(n, inf)` is 0 for `n >= 0` (otherwise `NaN`);
+    - `choose(±inf, k)` is `NaN` for `k >= 30` (`±Infinity` below).
 
     Parameters
     ----------
@@ -3549,9 +3550,9 @@ def class_intervals(x: Any, n: float | None = None, *, style: Any = None, interv
     samp_prop
         The share of the distinct values in that sample (classInt's `samp_prop`). Default 0.1
     warn_large_n
-        false: no sampling (and no warning) for large inputs (classInt's `warn_large_n`). Default true
+        false: no sampling (and no warning) for large inputs (classInt's `warn_large_n`). Default True
     warn_small_n
-        false: no warnings when n reaches the number of distinct values (classInt's `warn_small_n`). Default true
+        false: no warnings when n reaches the number of distinct values (classInt's `warn_small_n`). Default True
     level
         style "dpih": the levels of the plug-in (KernSmooth's `level`, 0 to 5). Default 2
     scalest
@@ -3737,9 +3738,9 @@ def clm_predict(fit: Any, *, newdata: Any = None, type: Literal["prob", "class",
     type
         `"prob"` (default), `"class"`, `"cum.prob"` or `"linear.predictor"`.
     se_fit
-        Standard errors (delta method). Default false.
+        Standard errors (delta method). Default False.
     interval
-        Confidence intervals. Default false.
+        Confidence intervals. Default False.
     level
         Confidence level. Default 0.95.
 
@@ -3789,7 +3790,7 @@ def clm_slice(fit: Any, *, parm: Any = None, lambda_: float | None = None, grid:
     grid
         The number of points of each slice. Default 100.
     quad_approx
-        Add the quadratic approximation of the slice. Default true.
+        Add the quadratic approximation of the slice. Default True.
 
     rStats.js: clmSlice
     """
@@ -3919,7 +3920,7 @@ def clmm_predict(fit: Any, *, newdata: Any = None, type: Literal["prob", "class"
     type
         `"prob"` (default), `"class"`, `"cum.prob"` or `"linear.predictor"`.
     conditional
-        Include the conditional modes of the random effects (levels not in the fit get 0; the grouping factors must be in `newdata`). Default false: the population predictions (random effects 0).
+        Include the conditional modes of the random effects (levels not in the fit get 0; the grouping factors must be in `newdata`). Default False: the population predictions (random effects 0).
 
     Returns
     -------
@@ -3973,7 +3974,7 @@ def clogit(y: Any, x: Any, strata: Any, *, method: Literal["exact", "breslow", "
     each observation (for matched pairs from `match`, the pair number). Sets with only cases or only controls
     carry no information. `"exact"` (R's default) uses the exact conditional likelihood, summing over the subsets of each
     set with as many members as it has cases; `"approximate"` is Breslow's approximation, the same as `coxph`
-    with equal times, `ties: "breslow"` and these strata. Rows with a missing response, covariate (NaN) or set (`None`
+    with equal times, `ties="breslow"` and these strata. Rows with a missing response, covariate (NaN) or set (`None`
     or NaN) are dropped, as R's. The tests' degrees of freedom are the number of coefficients not aliased.
 
     Parameters
@@ -3989,7 +3990,7 @@ def clogit(y: Any, x: Any, strata: Any, *, method: Literal["exact", "breslow", "
     method
         The likelihood: `"exact"` (default, R's), or `"approximate"` / `"breslow"` (the Cox likelihood with Breslow's ties).
     levels
-        The values of `y` in order, `{ y: [<control value>, <case value>] }`, as R's `factor(x, levels = ...)` (values
+        The values of `y` in order, `{"y": [<control value>, <case value>]}`, as R's `factor(x, levels = ...)` (values
         matched by their text, so `1` and `"1"` are one value; the empty string is missing): R's `clogit(y == <case value>
         ~ ...)`. Any value not listed and not missing is then an error. Without it, Surv()'s codings apply.
     conf_level
@@ -4032,7 +4033,7 @@ def cochran_q_test(y: Any, *, levels: Any = None) -> Any:
         Blocks as rows, treatments as columns, values 0 or 1 (any two labels with `levels.y`). Rows with a missing
         value are dropped.
     levels
-        The values of the responses in order, `{ y: [<0 value>, <1 value>] }`, as R's `factor(x, levels = ...)` (values
+        The values of the responses in order, `{"y": [<0 value>, <1 value>]}`, as R's `factor(x, levels = ...)` (values
         matched by their text, so `1` and `"1"` are one value; the empty string is missing): the test of the responses
         recoded to 0/1 (any two labels). Any value not listed and not missing is an error.
 
@@ -4093,7 +4094,7 @@ def coeftest(fit: Any, *, vcov: Any = None, df: float | None = None) -> Any:
 
     Each coefficient's estimate divided by its standard error (the square root of the covariance's diagonal), with a t
     test on `df` degrees of freedom or a z test. The default `df` is the residual degrees of freedom of an lm and
-    `Infinity` (z tests) for a glm of every family, as lmtest (unlike `glm_summary`, which uses t tests where the
+    `inf` (z tests) for a glm of every family, as lmtest (unlike `glm_summary`, which uses t tests where the
     dispersion is estimated). A covariance whose diagonal has a negative, NaN or infinite variance is an error (R gives
     NaN); only the diagonal is used (the matrix is not checked for symmetry, as R's). For a result of `vcov_hc` or
     `vcov_cl` (or the fit's own covariance) the standard errors come from the covariance in units of powers of 2,
@@ -4108,7 +4109,7 @@ def coeftest(fit: Any, *, vcov: Any = None, df: float | None = None) -> Any:
     vcov
         The covariance of the coefficients. Default: the fit's own (R's `vcov(fit)`), with NaN for aliased coefficients.
     df
-        Degrees of freedom of the t tests. Default: the residual degrees of freedom for an lm fit and `Infinity` (z tests)
+        Degrees of freedom of the t tests. Default: the residual degrees of freedom for an lm fit and `inf` (z tests)
         for a glm fit, of every family (lmtest's default; `glm_summary` uses t tests for the families with an estimated
         dispersion). A value that is not positive and finite gives z tests.
 
@@ -4120,7 +4121,7 @@ def coeftest(fit: Any, *, vcov: Any = None, df: float | None = None) -> Any:
 def cohen_es(test: Any = None, *args: Any) -> Any:
     """Cohen's conventional effect sizes. Equivalent to `pwr::cohen.ES(test, size)` in R. The size is the second argument
     or the option `size` (giving both is a RangeError).
-    Cohen's conventional effect sizes, with the size in the options: `cohenES("anov", { size: "medium" })`.
+    Cohen's conventional effect sizes, with the size in the options: `cohen_es("anov", size="medium")`.
 
     Parameters
     ----------
@@ -4231,8 +4232,8 @@ def confint(fit: Any, *, level: float | None = None) -> Any:
 def confint_glmer(fit: Any, *, level: float | None = None, method: Literal["boot", "profile", "Wald"] | None = None, parm: Any = None, signames: Any = None, nsim: float | None = None, boot_type: Any = None, seed: float | None = UNSET) -> Any:
     """Confidence intervals for a generalized linear mixed-model fit. Equivalent to R's `lme4::confint.merMod()`.
 
-    The profile intervals are those of the deviance the fit minimised: the Laplace approximation (`nAGQ = 1`) or the
-    adaptive Gauss-Hermite quadrature (`nAGQ > 1`); a fit with `nAGQ = 0` has none. With `method="boot"` they are
+    The profile intervals are those of the deviance the fit minimised: the Laplace approximation (`n_agq = 1`) or the
+    adaptive Gauss-Hermite quadrature (`n_agq > 1`); a fit with `n_agq = 0` has none. With `method="boot"` they are
     those of the parametric bootstrap (as `boot_mer_glmer`). A point of a profile is the fit with that parameter fixed
     (a fixed effect as an offset), looked for as `glmer` looks for the estimate.
 
@@ -4448,7 +4449,7 @@ def contrast(grid: Any, method: Any = None, *, by: Any = UNSET, adjust: str | No
 def convolve(x: ArrayLike, y: ArrayLike, *, conj: bool | None = None, type: Literal["filter", "open", "circular"] | None = None) -> Any:
     """R's convolve: with the default conj, the correlation r[k] = sum_j x[(j + k) mod n] y[j] ("circular"), of the
     zero-padded sequences ("open": x preceded by m - 1 zeros, y followed by n - 1), or its middle part ("filter", a
-    weighted running sum without reversing y). The usual convolution is `convolve(x, [...y].reverse(), { type: "open" })`
+    weighted running sum without reversing y). The usual convolution is `convolve(x, [...y].reverse(), type="open")`
     (or conj false for "circular"). Equivalent to R's `convolve()`. The sums are direct (exact zeros stay zero; R's values
     come through fft, with errors about 1e-15) and for long inputs through fft. Unlike R, "filter" returns the middle
     n - m + 1 values also for m = 1 and n = m (R drops values there) and is an error when y is longer than x (R returns an
@@ -4508,7 +4509,7 @@ def cor(x: Any, y: Any = None, *, method: Any = None, use: Any = None) -> Any:
     """Correlation of two vectors, or correlation matrix of the columns of a matrix (or between the columns of `x` and
     `y`). Equivalent to R's `cor()`. Pearson correlations are computed in double-double, so they can be slightly more
     accurate than R's (exactly 1 for perfectly correlated data). Given a data frame (an object of columns; 1.48.0), the
-    result is a named matrix (`rowNames`, `colNames`, `values`) whose names are the columns', as R's `cor(d)` with its
+    result is a named matrix (`row_names`, `col_names`, `values`) whose names are the columns', as R's `cor(d)` with its
     dimnames; with a second data frame `y`, the rows are the columns of `x` and the columns those of `y`. In a data
     frame, `None` (and NaN) is a missing value, booleans count as 1 and 0, and a column with a string is an error (R's
     "'x' must be numeric"). A data frame with a vector or a matrix is not supported (a TypeError).
@@ -4600,7 +4601,7 @@ def counts_to_binomial(table: Any, levels: Any) -> Any:
 def cov(x: Any, y: Any = None, *, method: Any = None, use: Any = None) -> Any:
     """Covariance of two vectors, or covariance matrix of the columns of a matrix (or between the columns of `x` and `y`).
     Equivalent to R's `cov()`. Given a data frame (an object of columns; 1.48.0), the result is a named matrix
-    (`rowNames`, `colNames`, `values`) whose names are the columns', as R's `cov(d)` with its dimnames; with a second data
+    (`row_names`, `col_names`, `values`) whose names are the columns', as R's `cov(d)` with its dimnames; with a second data
     frame `y`, the rows are the columns of `x` and the columns those of `y`. In a data frame, `None` (and NaN) is a
     missing value, booleans count as 1 and 0, and a column with a string is an error (R's "is.numeric(x) ||
     is.logical(x) is not TRUE"). A data frame with a vector or a matrix is not supported (a TypeError).
@@ -4623,7 +4624,7 @@ def cov2cor(v: Any) -> Any:
     """The correlation matrix of a covariance matrix: V_ij / sqrt(V_ii V_jj), with exact 1 on the diagonal. Equivalent to
     R's `cov2cor()`. Where a diagonal entry is not positive (or NaN), R's warning "diag(V) had non-positive or NA
     entries; the non-finite result may be dubious" goes to the warning handler (`set_warning_handler`). A named matrix
-    (`rowNames`, `colNames`, `values`: `cov` or `cov_wt` of a data frame; 1.48.0) gives a named matrix with the
+    (`row_names`, `col_names`, `values`: `cov` or `cov_wt` of a data frame; 1.48.0) gives a named matrix with the
     same names, as R keeps the dimnames.
 
     Parameters
@@ -4671,7 +4672,7 @@ def cov_roc(roc1: Any, roc2: Any, *, method: Literal["bootstrap", "delong", "obu
 def cov_wt(x: Any, *, wt: ArrayLike | None = None, cor: bool | None = None, center: Any = None, method: Literal["ML", "unbiased"] | None = None) -> Any:
     """Weighted covariance (and correlation) matrix of the rows of `x`. Equivalent to R's `cov.wt()`. The weights are
     scaled to sum 1; the unbiased estimate divides the weighted cross-products by 1 - sum(w^2). Given a data frame (an
-    object of columns; 1.48.0), `cov` and `cor` are named matrices (`rowNames`, `colNames`, `values`) whose names are the
+    object of columns; 1.48.0), `cov` and `cor` are named matrices (`row_names`, `col_names`, `values`) whose names are the
     columns', as R's `cov.wt(d)`; booleans count as 1 and 0, and a missing value (`None`) or a column with a string is
     R's error "'x' must contain finite values only".
 
@@ -4803,9 +4804,9 @@ def cox_zph(fit: Any, *, transform: Any = None, terms: Any = None, collapse_term
     terms
         Zero-based column groups defining formula terms; false makes each column its own term. A multi-column group is collapsed by default.
     collapse_terms
-        Keep grouped columns separate in y, var and the test table. Default true.
+        Keep grouped columns separate in y, var and the test table. Default True.
     global_
-        Include the global test row. Default true.
+        Include the global test row. Default True.
 
     rStats.js: coxZph
     """
@@ -4843,7 +4844,7 @@ def coxme(formula: str, data: Any, *, ties: Literal["efron", "breslow"] | None =
         value>]` (exactly two, R's `Surv(time, status == <event value>)`; a value not listed is missing, its row dropped,
         as in R), a factor of the fixed part the order of its levels (the first the reference).
     vfixed
-        Fixed variances, one entry per random term in the order of `varCorr` (`None` to estimate a term): a number for a
+        Fixed variances, one entry per random term in the order of `var_corr` (`None` to estimate a term): a number for a
         term with one variance, or for a correlated term the lower triangle by column of the matrix with the variances on
         the diagonal and the correlations below it, as R's `vfixed = list(...)`: `[v1, r21, v2]` for two variables,
         `[v1, r21, r31, v2, r32, v3]` for three.
@@ -4909,15 +4910,15 @@ def coxph(time: Any, status: Any, x: Any = None, *, start: ArrayLike | None = No
     With `robust` (by default when `cluster` is given, an `id` has more than one event among the rows used, or a case
     weight is not an integer) the variance is the robust (Lin-Wei sandwich) one, summed over the clusters (each
     observation its own cluster without `cluster` or `id`), as R:
-    `var` is the robust variance and `naiveVar` the model-based one; `se` (and `stdError`) stay the model-based standard
+    `var` is the robust variance and `naive_var` the model-based one; `se` (and `std_error`) stay the model-based standard
     errors (R's `se(coef)`), while `z`, `p`, the intervals `lower`/`upper`, `wald` and `waldtest` use the robust ones
-    (`robustSe`); `robscore` is the robust score test at `init`. The likelihood ratio and score tests and the R^2 ignore
+    (`robust_se`); `robscore` is the robust score test at `init`. The likelihood ratio and score tests and the R^2 ignore
     the clustering.
 
     Rows with a missing time, status, covariate, weight, stratum, cluster or id are dropped. With `start`, the time is
     the stop time and the risk set is `start < t <= stop`; start and stop times are merged together unless
     `control.timefix` is false. Counting-process means are unweighted; right-censored means are weighted. With `id`,
-    `nId` reports distinct subjects; `rsq` still uses the number of rows. R's warnings are returned in `warnings`.
+    `n_id` reports distinct subjects; `rsq` still uses the number of rows. R's warnings are returned in `warnings`.
     Fit a Cox proportional hazards model from a formula. The call followed is `coxph(Surv(time, status) ~ ..., data)`:
     the response `Surv(time, status)` (status 0/1, 1/2 or logical, or an expression such as `status == 2`) or
     `Surv(start, stop, status)`; on the right, any terms of a model formula (calls such as `log(x)`, `poly(x, 2)`,
@@ -4945,7 +4946,7 @@ def coxph(time: Any, status: Any, x: Any = None, *, start: ArrayLike | None = No
         listed is missing, its row dropped, as in R), a factor or `strata()` column the order of its levels (the first
         the reference). Without it, the status is read by Surv()'s codings and factor levels are sorted.
     id
-        Subject identifiers (R's `id`), one per observation; missing identifiers drop their rows. `nId` is the number of
+        Subject identifiers (R's `id`), one per observation; missing identifiers drop their rows. `n_id` is the number of
         distinct identifiers among the rows used. When an identifier has more than one event among the rows used, the
         variance is the robust one by default (see `robust`), and the robust variance is clustered by identifier unless
         `cluster` is given, with or without `start` (as R; before 1.46.0 only with `start`).
@@ -4991,7 +4992,7 @@ def coxph_forest_data(fit: Any) -> Any:
     Not an R function. ggforest draws these values without returning them.
 
     Layer `rows`: `term`, `level` (`""` for a numeric covariate), `coef` (the coefficient's name, `""` for a reference),
-    `n`, `estimate` (the hazard ratio), `lower`, `upper`, `pValue`, `reference`.
+    `n`, `estimate` (the hazard ratio), `lower`, `upper`, `p_value`, `reference`.
 
     Parameters
     ----------
@@ -5009,7 +5010,7 @@ def coxph_residuals(fit: Any, *, type: Any, weighted: bool | None = None, collap
     per coefficient: `"score"` each observation's contribution to the score vector at the estimates (with Efron's or
     Breslow's handling of ties, within strata, on the (start, stop] risk sets of counting-process data); `"dfbeta"` the
     approximate change in the coefficients when the observation is left out, the score residual times the case weight
-    times the model-based variance (`naiveVar` of a robust fit, else `var`); `"dfbetas"` the dfbeta residuals divided
+    times the model-based variance (`naive_var` of a robust fit, else `var`); `"dfbetas"` the dfbeta residuals divided
     by the model-based standard errors. An aliased (NaN) coefficient has a dfbeta of 0 and a dfbetas of NaN, as R.
     With `collapse` the rows are summed over groups: summed over the fit's clusters, the dfbeta residuals give the robust
     variance (`var` = their cross-product).
@@ -5164,7 +5165,7 @@ def crr(time: ArrayLike, status: Any, cov1: Any, *, cov2: Any = None, tf: Any = 
     init
         Initial coefficient vector. Default all zero.
     variance
-        Whether to compute the sandwich variance and residuals. Default true.
+        Whether to compute the sandwich variance and residuals. Default True.
     conf_level
         Confidence level for exponentiated coefficient intervals. Default 0.95.
     names
@@ -5302,7 +5303,7 @@ def cumul_rma_mh(fit: Any, *, order: ArrayLike | None = None) -> Any:
     order
         The order the studies are added in, as metafor's `order`: a key for each study (the year of publication, say) by
         which the studies are sorted, ascending, ties in the order given (not the indices of the studies). A study whose
-        key is missing (NaN or null) is left out, as in metafor (`dataUsage` records it). Default: as given.
+        key is missing (NaN or null) is left out, as in metafor (`data_usage` records it). Default: as given.
 
     Returns
     -------
@@ -5446,8 +5447,8 @@ def cv_glmnet(x: Any, y: Any, *, foldid: ArrayLike, type_measure: Literal["auc",
         Response distribution used for the penalized fit.
     levels
         The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and
-        `"1"` are one value; the empty string is missing, an error as any missing `y`): binomial `{ y: [<0 value>, <1
-        value>] }` (exactly two), multinomial `{ y: [...] }` the order of the classes (that of `classes`, the
+        `"1"` are one value; the empty string is missing, an error as any missing `y`): binomial `{"y": [<0 value>, <1
+        value>]}` (exactly two), multinomial `{"y": [...]}` the order of the classes (that of `classes`, the
         coefficients and the predictions). Any value not listed is an error. Without it, the classes are sorted (numbers
         in numeric order).
     type_multinomial
@@ -5470,7 +5471,7 @@ def cv_glmnet(x: Any, y: Any, *, foldid: ArrayLike, type_measure: Literal["auc",
     offset
         Known contribution to the linear predictor.
     penalty_factor
-        Nonnegative coefficient-specific penalty multipliers (`Infinity` excludes the variable: its coefficient is 0, as R).
+        Nonnegative coefficient-specific penalty multipliers (`inf` excludes the variable: its coefficient is 0, as R).
     lower_limits
         Lower bounds imposed on coefficient values (each at most 0: R's error "Lower limits should be non-positive").
     upper_limits
@@ -6025,7 +6026,7 @@ def diagnostic_tests(table: Any, *, method: Literal["exact", "wilson", "jeffreys
     conf_level
         Confidence level, in (0, 1). Default `0.95`.
     prevalence
-        A prevalence in (0, 1) at which to give the predictive values as well (`ppvAtPrevalence`, `npvAtPrevalence`).
+        A prevalence in (0, 1) at which to give the predictive values as well (`ppv_at_prevalence`, `npv_at_prevalence`).
 
     rStats.js: diagnosticTests
     """
@@ -6345,7 +6346,7 @@ def dmultinom(x: ArrayLike, prob: ArrayLike, *, size: float | None = None, log: 
 def dnbinom(x: Any, size: Any, *, prob: Any = None, mu: Any = None, log: bool | None = None) -> Any:
     """Probability mass function of the negative binomial distribution (number of failures before the `size`-th success). Equivalent to R's `dnbinom(x, size, prob, mu, log = FALSE)`.
 
-    The distribution is parameterized by `size` and exactly one of `prob` or `mu`. With `mu`, `size = Infinity` gives the Poisson distribution.
+    The distribution is parameterized by `size` and exactly one of `prob` or `mu`. With `mu`, `size = inf` gives the Poisson distribution.
 
     Parameters
     ----------
@@ -6483,7 +6484,7 @@ def dscf_all_pairs_test(x: ArrayLike, g: Any, *, levels: Any = None) -> Any:
     g
         Group label for each response value.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -6633,7 +6634,7 @@ def dunn_test(x: ArrayLike, g: Any, *, method: Any = None, altp: bool | None = N
     altp
         Report two-sided p-values (twice the upper tail of |Z|) instead of one-sided ones. Default `False`.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -6658,7 +6659,7 @@ def dunnett_test(x: ArrayLike, g: Any, *, alternative: Any = None, levels: Any =
     alternative
         Alternative hypothesis for each group against the control. Default `"two.sided"`.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -6736,7 +6737,7 @@ def easter(*, start_year: float, start_period: float | None = None, n: float, fr
     frequency
         Calendar frequency: 12 (monthly, default) or 4 (quarterly).
     easter_mon
-        Include Easter Monday in addition to Good Friday through Easter Sunday. Default false.
+        Include Easter Monday in addition to Good Friday through Easter Sunday. Default False.
 
     rStats.js: easter
     """
@@ -6793,8 +6794,8 @@ def eigen(x: Any, *, symmetric: bool | None = None, only_values: bool | None = N
     Symmetric matrices use tridiagonalization and the implicit QL method; other matrices use Hessenberg reduction
     and the Francis double-shift QR method, after balancing the matrix as LAPACK's `dgebal` does. R uses LAPACK, so eigenvalues agree up to rounding, but
     eigenvector signs may differ from R (both are correct); for repeated eigenvalues the basis may differ.
-    Complex eigenvalues and eigenvectors are returned as separate real and imaginary parts (`valuesIm`,
-    `vectorsIm`). Each complex eigenvector is scaled to unit length with its largest component real and positive.
+    Complex eigenvalues and eigenvectors are returned as separate real and imaginary parts (`values_im`,
+    `vectors_im`). Each complex eigenvector is scaled to unit length with its largest component real and positive.
     Throws on `NaN` or infinite values.
 
     Parameters
@@ -6817,7 +6818,7 @@ def eigen(x: Any, *, symmetric: bool | None = None, only_values: bool | None = N
 
 
 def emm_confint(grid: Any, *, adjust: str | None = None, by: Any = UNSET, df: float | None = None, sigma: ArrayLike | None = None, delta: float | None = None, type: Literal["link", "response"] | None = None, null: ArrayLike | None = None, level: float | None = None, side: Any = None, bias_adjust: bool | None = None, cross_adjust: str | None = None) -> Any:
-    """The intervals of a grid: `emm_summary` with `infer: [true, false]`, as R's `confint(emm)`. Equivalent to `emmeans::confint.emmGrid()` in R.
+    """The intervals of a grid: `emm_summary` with `infer=[True, False]`, as R's `confint(emm)`. Equivalent to `emmeans::confint.emmGrid()` in R.
 
     Parameters
     ----------
@@ -6886,7 +6887,7 @@ def emm_plot_data(grid: Any, *, level: float | None = None, type: Literal["link"
         The interval adjustment (as `emm_confint`; R's `int.adjust`). Default none.
     comparisons
         Add the comparison arrows (R's `comparisons = TRUE`): the columns `lcmpl` and `rcmpl`, the ends of each mean's
-        left and right arrow. Default false.
+        left and right arrow. Default False.
     comparison_adjust
         The adjustment of the pairwise comparisons the arrows show (R's `adjust` of `plot()`; as `emm_confint`).
         Default tukey.
@@ -6949,7 +6950,7 @@ def emm_summary(grid: Any, *, infer: Any = None, level: float | None = None, adj
 
 
 def emm_test(grid: Any, *, joint: bool | None = None, adjust: str | None = None, by: Any = UNSET, df: float | None = None, sigma: ArrayLike | None = None, delta: float | None = None, type: Literal["link", "response"] | None = None, null: ArrayLike | None = None, level: float | None = None, side: Any = None, bias_adjust: bool | None = None, cross_adjust: str | None = None) -> Any:
-    """Tests of a grid's rows (as `emm_summary` with `infer: [false, true]`), or with `joint=True` the joint Wald
+    """Tests of a grid's rows (as `emm_summary` with `infer=[False, True]`), or with `joint=True` the joint Wald
     test of each `by` group (linearly dependent rows reduced), as R's `test(emm, joint = TRUE)`: F with df2 (the
     residual df; for lmer the smallest df of an orthonormal basis of the rows, as emmeans), or chi-square when the df
     are infinite. Equivalent to `emmeans::test.emmGrid()` in R.
@@ -7060,7 +7061,7 @@ def emmeans(object: Any, specs: Any, *, by: Any = None, weights: Any = None, adj
         Ordinal fits, mode `"latent"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].
     nesting
         Nested factors (R's `nesting`): "B %in% A", "C %in% (A*B)" (several separated by commas, or an array), a record
-        `{ B: "A", C: ["A", "B"] }`, or null for none. Default: detected from the data (a factor whose every level occurs
+        `{"B": "A", "C": ["A", "B"]}`, or null for none. Default: detected from the data (a factor whose every level occurs
         with a single level of another) and from the terms (in an interaction, a factor without a main effect is nested
         in the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as
         R: `y ~ A + A:x` with x at two values has x %in% A).
@@ -7101,14 +7102,14 @@ def emmip_data(object: Any, formula: str, *, cis: bool | None = None, level: flo
     formula
         "trace ~ x" or "trace ~ x | by" (several variables joined by `*`); "~ x" for no trace.
     cis
-        Add the confidence limits `LCL` and `UCL`. Default false.
+        Add the confidence limits `LCL` and `UCL`. Default False.
     level
         The confidence level. Default 0.95.
     at
         Values of variables: factor levels or covariate values (R's `at`).
     nesting
         Nested factors (R's `nesting`): "B %in% A", "C %in% (A*B)" (several separated by commas, or an array), a record
-        `{ B: "A", C: ["A", "B"] }`, or null for none. Default: detected from the data (a factor whose every level occurs
+        `{"B": "A", "C": ["A", "B"]}`, or null for none. Default: detected from the data (a factor whose every level occurs
         with a single level of another) and from the terms (in an interaction, a factor without a main effect is nested
         in the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as
         R: `y ~ A + A:x` with x at two values has x %in% A).
@@ -7256,7 +7257,7 @@ def emtrends(fit: Any, specs: Any, *, var: str, delta_var: float | None = None, 
         Ordinal fits, mode `"latent"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].
     nesting
         Nested factors (R's `nesting`): "B %in% A", "C %in% (A*B)" (several separated by commas, or an array), a record
-        `{ B: "A", C: ["A", "B"] }`, or null for none. Default: detected from the data (a factor whose every level occurs
+        `{"B": "A", "C": ["A", "B"]}`, or null for none. Default: detected from the data (a factor whose every level occurs
         with a single level of another) and from the terms (in an interaction, a factor without a main effect is nested
         in the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as
         R: `y ~ A + A:x` with x at two values has x %in% A).
@@ -7459,7 +7460,7 @@ def epi_sssimpleestb(py: float, epsilon: float, *, n: float | None = None, error
     sp
         The specificity of the test. Default 1.
     nfractional
-        Return the fractional sample size instead of rounding up. Default false.
+        Return the fractional sample size instead of rounding up. Default False.
     conf_level
         The confidence level. Default 0.95.
 
@@ -7490,7 +7491,7 @@ def epi_sssimpleestc(xbar: float, sigma: float, epsilon: float, *, n: float | No
     error
         `"relative"` (default: the error is `epsilon` times `xbar`) or `"absolute"`.
     nfractional
-        Return the fractional sample size instead of rounding up. Default false.
+        Return the fractional sample size instead of rounding up. Default False.
     conf_level
         The confidence level. Default 0.95.
 
@@ -7766,7 +7767,7 @@ def escalc(measure: Any, *, ai: ArrayLike | None = None, bi: ArrayLike | None = 
     to
         When `add` is added: to the tables with a zero cell, to all, to all if any has one, or never (default "only0").
     drop00
-        Drop the tables with no events (or only events) in both groups (default false, as metafor).
+        Drop the tables with no events (or only events) in both groups (default False, as metafor).
 
     Returns
     -------
@@ -8040,7 +8041,7 @@ def factorial(x: float) -> Any:
 
     Returns
     -------
-    x! = Gamma(x + 1) (`NaN` at negative integers, `Infinity` on overflow).
+    x! = Gamma(x + 1) (`NaN` at negative integers, `inf` on overflow).
 
     rStats.js: factorial
     """
@@ -8195,7 +8196,7 @@ def fligner_test(x: Any, g: Any = None, *, na_action: Literal["omit", "fail"] | 
     g
         Group labels, parallel to `x`.
 
-        There is also a formula form, `flignerTest("y ~ g", data)` (next overload).
+        There is also a formula form, `fligner_test("y ~ g", data)` (next overload).
     na_action
         With a formula: the rows with a missing value in a variable of the formula are left out (`"omit"`, default) or
         make the test throw "missing values in object" (`"fail"`). R's `na.action = na.omit` and `na.fail`. Not used
@@ -8413,7 +8414,7 @@ def format(x: Any, *, locale: Any = None, as_: Literal["text", "markdown"] | Non
     x
         Statistical result or other value to render as readable text.
     locale
-        The words to use: English by default, `localeJa()`, or a locale of your own.
+        The words to use: English by default, `locale_ja()`, or a locale of your own.
     as_
         `"text"` (default, for a console or a `<pre>`) or `"markdown"`.
     digits
@@ -8432,7 +8433,7 @@ def format(x: Any, *, locale: Any = None, as_: Literal["text", "markdown"] | Non
 
     rStats.js: format
     """
-    return call("format/index/format", (x,), {"locale": locale, "as": as_, "digits": digits, "full": full, "explain": explain, "exponentiate": exponentiate, "backtransf": backtransf}, 1)
+    return format_result(x, {"locale": locale, "as": as_, "digits": digits, "full": full, "explain": explain, "exponentiate": exponentiate, "backtransf": backtransf})
 
 
 def forwardsolve(l: Any, x: Any, *, k: float | None = None, upper_tri: bool | None = None, transpose: bool | None = None) -> Any:
@@ -8509,7 +8510,7 @@ def frd_all_pairs_conover_test(y: Any, a: Any = None, b: Any = None, *, p_adjust
         `"single-step"` (the default: the studentized range for all pairs, the multivariate t or normal for many-to-one)
         or a `p_adjust` method applied to the t-distribution p-values.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -8558,7 +8559,7 @@ def frd_many_one_nemenyi_test(y: Any, a: Any = None, b: Any = None, *, alternati
     alternative
         Alternative hypothesis of each group against the control. Default `"two.sided"`.
     levels
-        The long form (y, groups, blocks): the order of the groups, `{ groups: [...] }`, as R's `factor(groups, levels =
+        The long form (y, groups, blocks): the order of the groups, `{"groups": [...]}`, as R's `factor(groups, levels =
         ...)` (values matched by their text; the empty string is missing): the first is the control group (otherwise the
         first sorted label). Every label must be listed.
 
@@ -8582,7 +8583,7 @@ def free1way(y_in: ArrayLike, groups: Any, *, levels: Any = None, blocks: Any = 
     groups
         Group label for each response value.
     levels
-        The order of the groups, `{ groups: [...] }`, as R's `factor(groups, levels = ...)` (values matched by their text,
+        The order of the groups, `{"groups": [...]}`, as R's `factor(groups, levels = ...)` (values matched by their text,
         so `1` and `"1"` are one value; the empty string is missing): the first is the reference (control) group of the
         effects. Every label must be listed. Without it, the groups are sorted (numbers in numeric order).
     blocks
@@ -8603,7 +8604,7 @@ def free1way(y_in: ArrayLike, groups: Any, *, levels: Any = None, blocks: Any = 
         probabilities k / (nbins + 1), repeated values once, the classes closed on the right; empty classes drop out (a large nbins keeps every distinct value). As R's, 0 (the default)
         coarsens nothing, a fraction counts as the next integer (1.5 as 2), and a response with `event` is not coarsened.
     mpl_jeffreys
-        Penalise the likelihood by Jeffreys's prior (as R's `mpl_jeffreys`): maximise l + 0.5 c log det I, I the observed
+        Penalise the likelihood by Jeffreys's prior (as R's `MPL_Jeffreys`): maximise l + 0.5 c log det I, I the observed
         information of all the parameters (the shifts and every block's steps), c = 1 for `True` or the number given. The
         covariance is then the inverse profile information at the penalised estimate, and only the Wald test is available.
         Where a class has few observations the penalised likelihood can be flat or unbounded as two steps meet (c >= 1): R's
@@ -8686,7 +8687,7 @@ def friedman_test(y: Any, data: Any = None, *, na_action: Literal["omit", "fail"
     y
         Blocks as rows, treatments as columns. Rows with a missing value are dropped.
 
-        There is also a formula form, `friedmanTest("y ~ w | b", data)` (next overload).
+        There is also a formula form, `friedman_test("y ~ w | b", data)` (next overload).
     data
         The data frame: an object of columns (`None` or `NaN` for a missing value).
     na_action
@@ -8701,8 +8702,8 @@ def friedman_test(y: Any, data: Any = None, *, na_action: Literal["omit", "fail"
 
 def from_rows(rows: Any, *, columns: Any = None) -> Any:
     """A data frame (an object of columns) from an array of row objects, the usual shape of JSON and of parsed CSV:
-    `[{ age: 30, score: 5 }, { age: 41, score: 7 }]` becomes `{ age: [30, 41], score: [5, 7] }`. A key that a row
-    lacks, and `undefined`, become `None` (a missing value). Values must be numbers, strings, booleans or `None`, and
+    `[{"age": 30, "score": 5}, {"age": 41, "score": 7}]` becomes `{"age": [30, 41], "score": [5, 7]}`. A key that a row
+    lacks, and `None`, become `None` (a missing value). Values must be numbers, strings, booleans or `None`, and
     one column may not mix numbers, strings and booleans. Not an R function. R reads data as data frames directly.
 
     Parameters
@@ -8755,8 +8756,7 @@ def funnel_plot_data(fit: Any, *, level: float | None = None, reference: Any = N
     reference
         The centre of the region: `"common"` (default, as meta's funnel), `"random"`, or a number.
     contours
-        Levels of a contour-enhanced funnel plot (Peters et al. 2008), around `contour_centre`, such as `[0.9, 0.95,
-        0.99]`. Default none.
+        Levels of a contour-enhanced funnel plot (Peters et al. 2008), around `contour_centre`, such as `[0.9, 0.95, 0.99]`. Default none.
     contour_centre
         The centre of the contours (the null effect). Default `0`.
     n
@@ -8783,7 +8783,7 @@ def g_test(x: Any, *, correct: Any = None, p: ArrayLike | None = None, rescale_p
 
     The p-value is the upper tail of chi-squared (DescTools computes `1 - pchisq` for a table, which is 0 below about
     1e-16). G is summed as a deviance, without the cancellation of the plain sum. The result also has the Freeman-Tukey
-    deviates `ftResiduals`.
+    deviates `ft_residuals`.
 
     Parameters
     ----------
@@ -8799,7 +8799,7 @@ def g_test(x: Any, *, correct: Any = None, p: ArrayLike | None = None, rescale_p
 
     Returns
     -------
-    The test result, with `statisticName` `"G"`; see `GTestResult`.
+    The test result, with `statistic_name` `"G"`; see `GTestResult`.
 
     rStats.js: gTest
     """
@@ -8817,7 +8817,7 @@ def games_howell_test(x: ArrayLike, g: Any, *, levels: Any = None) -> Any:
     g
         Group label for each response value.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -8837,7 +8837,7 @@ def gamma(x: float) -> Any:
 
     Returns
     -------
-    Gamma(x). `NaN` at zero and negative integers; `Infinity` on overflow.
+    Gamma(x). `NaN` at zero and negative integers; `inf` on overflow.
 
     rStats.js: gamma
     """
@@ -8848,8 +8848,8 @@ def gammainc(x: float, a: float) -> Any:
     """The non-regularized incomplete gamma functions gamma(a, x) and Gamma(a, x) and their logs.
     Equivalent to `pracma::gammainc()` in R. `pracma::gammainc(x, a)` returns them as `lowinc` and `uppinc`;
     in base R they are `pgamma(x, a) * gamma(a)` and `pgamma(x, a, lower.tail = FALSE) * gamma(a)`.
-    All four are `NaN` for `x < 0` and for `a <= 0`. For `a = Infinity` they are the limits: `lower` 0 for `x <= 1` and
-    `Infinity` above, `upper` `Infinity` (0 at `x = Infinity`).
+    All four are `NaN` for `x < 0` and for `a <= 0`. For `a = inf` they are the limits: `lower` 0 for `x <= 1` and
+    `inf` above, `upper` `inf` (0 at `x = inf`).
 
     Parameters
     ----------
@@ -9018,7 +9018,7 @@ def geeglm(formula: str, data: Any, *, id: Any, waves: Any = None, family: Any =
     levels
         The values of columns in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `"1"`
         are one value; the empty string is missing; a value not listed is missing, its row dropped, as in R): the
-        response of a binomial model `{ y: [<0 value>, <1 value>] }` (exactly two, R's `geeglm(factor(y, levels = ...) ~
+        response of a binomial model `{"y": [<0 value>, <1 value>]}` (exactly two, R's `geeglm(factor(y, levels = ...) ~
         ...)`), a factor of the mean model the order of its levels (the first the reference).
     link
         Link function for the response mean.
@@ -9115,7 +9115,7 @@ def get_random_seed() -> Any:
     Returns
     -------
     The same integers as R's `.Random.seed`: the kind code (`10403` for R's default,
-    `403` with `sampleKind: "Rounding"`, `10407` for L'Ecuyer-CMRG), followed by 625 integers
+    `403` with `sample_kind="Rounding"`, `10407` for L'Ecuyer-CMRG), followed by 625 integers
     for Mersenne-Twister or 6 for L'Ecuyer-CMRG (unsigned seeds of 2^31 or more appear as
     negative numbers, as in R). Pass it to `set_random_seed` to restore the state.
 
@@ -9160,7 +9160,7 @@ def glht_dunnett(x: ArrayLike, g: Any, *, alternative: Any = None, levels: Any =
     alternative
         Alternative hypothesis for each group against the control. Default `"two.sided"`.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -9197,12 +9197,12 @@ def glm(x: Any, y: Any, *, family: Any = None, levels: Any = None, link: Any = N
         `"Gamma"`, `"inverse.gaussian"`, `"quasi"`) or an object with the link and, for `quasi`, the variance function,
         as R's `quasi(link = "log", variance = "mu^2")`.
     levels
-        Matrix form: the values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as R's
+        Matrix form: the values of a binomial response in order, `{"y": [<failure value>, <success value>]}`, as R's
         `glm(factor(y, levels = ...) ~ x, family = binomial)` (values matched by their text, so `1` and `"1"` are one
         value; the empty string is missing); `y` may then hold strings or booleans. Any value not listed and not missing
         is an error. The binomial and quasibinomial families only. Formula form: see `GlmFormulaOptions`.
     link
-        The link (overrides the family object's): a name such as `"logit"` or `{ power: lambda }` (the quasi and
+        The link (overrides the family object's): a name such as `"logit"` or `power=lambda` (the quasi and
         negative.binomial families only). As in R, any named link may be used with any family except `quasi`, which takes
         only its own list.
     weights
@@ -9400,7 +9400,7 @@ def glm_nb(x: Any, y: Any, *, link: Any = None, levels: Any = None, weights: Arr
     """Fit a negative binomial regression, the shape theta estimated by maximum likelihood, from a formula and a data
     frame. Equivalent to R's `MASS::glm.nb(formula, data, weights, link = , init.theta = )`.
     The coefficients (a `glm` of the family `negative.binomial(theta)`) and theta (as `theta_ml`) are fitted in
-    turn until neither moves. The result is that `glm` fit with `theta`, `seTheta` and `twoLogLik`, and the functions on
+    turn until neither moves. The result is that `glm` fit with `theta`, `se_theta` and `two_log_lik`, and the functions on
     a `glm` fit take it, the dispersion held at 1 as R's summary of a `negbin` fit does: `glm_summary` (z tests),
     `glm_confint` (profile likelihood, theta held), `glm_predict`, `glm_residuals`, `glm_anova` (sequential, theta held; with
     R's warning), `emmeans`, `drop1`, `add1`, `step`. Compare fits with `glm_nb_anova`.
@@ -9422,11 +9422,11 @@ def glm_nb(x: Any, y: Any, *, link: Any = None, levels: Any = None, weights: Arr
     y
         The counts.
     link
-        The link (overrides the family object's): a name such as `"logit"` or `{ power: lambda }` (the quasi and
+        The link (overrides the family object's): a name such as `"logit"` or `power=lambda` (the quasi and
         negative.binomial families only). As in R, any named link may be used with any family except `quasi`, which takes
         only its own list.
     levels
-        Matrix form: the values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as R's
+        Matrix form: the values of a binomial response in order, `{"y": [<failure value>, <success value>]}`, as R's
         `glm(factor(y, levels = ...) ~ x, family = binomial)` (values matched by their text, so `1` and `"1"` are one
         value; the empty string is missing); `y` may then hold strings or booleans. Any value not listed and not missing
         is an error. The binomial and quasibinomial families only. Formula form: see `GlmFormulaOptions`.
@@ -9503,7 +9503,7 @@ def glm_predict(given: Any, *, newdata: Any = None, newoffset: ArrayLike | None 
 def glm_residuals(fit: Any, *args: Any) -> Any:
     """Residuals of a generalized linear model, one per row, for a `glm` fit (default `"deviance"`). Equivalent to R's
     `residuals(fit, type)`. The kind is the second argument or the option `type` (giving both is a RangeError).
-    Residuals of a generalized linear model, with the kind in the options: `glmResiduals(fit, { type: "pearson" })`.
+    Residuals of a generalized linear model, with the kind in the options: `glm_residuals(fit, type="pearson")`.
 
     Parameters
     ----------
@@ -9567,8 +9567,8 @@ def glm_summary(given: Any, *, dispersion: float | None = None) -> Any:
 
 
 def glmer(formula: str, data: Any, *, family: Any = None, link: Any = None, weights: Any = None, offset: Any = None, n_agq: float | None = None, start: Any = None, contrasts: Any = None, levels: Any = None, subset: Any = None, control: Any = None, mustart: Any = None, etastart: Any = None, na_action: Any = None) -> Any:
-    """Fit a generalized linear mixed model by the Laplace approximation (`nAGQ = 1`, default), by adaptive Gauss-Hermite
-    quadrature (`n_agq` from 2 to 100) or with the fixed effects from the penalised IRLS (`nAGQ = 0`). Equivalent to `lme4::glmer()` in R. With the quantities of its methods:
+    """Fit a generalized linear mixed model by the Laplace approximation (`n_agq = 1`, default), by adaptive Gauss-Hermite
+    quadrature (`n_agq` from 2 to 100) or with the fixed effects from the penalised IRLS (`n_agq = 0`). Equivalent to `lme4::glmer()` in R. With the quantities of its methods:
     `fixef()`, `coef(summary())` (without p-values), `vcov()`, `sigma()`, `VarCorr()`, `ranef()`, `fitted()`,
     `predict()`, `residuals()` of the four types, `deviance()`, `logLik()`, `AIC()`, `BIC()` and `isSingular()`.
 
@@ -9595,10 +9595,10 @@ def glmer(formula: str, data: Any, *, family: Any = None, link: Any = None, weig
     Gamma fits are not limited by the scale of the response (its criterion is invariant; with the log link a tiny
     response is rescaled).
 
-    Adaptive Gauss-Hermite quadrature (`nAGQ > 1`) needs a single scalar random-effects term such as `(1 | g)`, with
+    Adaptive Gauss-Hermite quadrature (`n_agq > 1`) needs a single scalar random-effects term such as `(1 | g)`, with
     R's errors otherwise. It is offered for binomial and poisson only: for Gamma, inverse.gaussian and gaussian it is a
     RangeError, since lme4 holds the dispersion at 1 there, so that its estimates would not be maximum likelihood. Its
-    `logLik`, `AIC` and `BIC` are those of the log-likelihood, unlike R's, which leave out the constant of the
+    `log_lik`, `AIC` and `BIC` are those of the log-likelihood, unlike R's, which leave out the constant of the
     saturated model (`aic − Σ` deviance residuals) for nAGQ > 1: they differ from R's by that constant and are
     comparable with the Laplace fit's.
 
@@ -9640,7 +9640,7 @@ def glmer(formula: str, data: Any, *, family: Any = None, link: Any = None, weig
         A contrast per factor of the fixed-effects part, as in `lmer` (see `LmerContrastName`); the
         random-effects terms always use treatment contrasts.
     levels
-        The order of the levels of a factor (`{ A: ["c", "a", "b"] }`), as `factor(x, levels = ...)` in R. For a binomial
+        The order of the levels of a factor (`{"A": ["c", "a", "b"]}`), as `factor(x, levels = ...)` in R. For a binomial
         response given as strings, the first level is failure and the others success.
     subset
         The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see `MixedSubset`).
@@ -9684,7 +9684,7 @@ def glmer_anova(fit: Any, *, refit: bool | None = None, names: Any = None) -> An
     are sorted by their number of parameters, and each is compared with the one before by the likelihood-ratio test
     where that one is nested in it: the same family, link and offset (an lmer fit is gaussian with the identity link),
     its fixed-effects columns in the column space of the larger fit's and its random-effects terms within the larger
-    fit's. Unlike R's, the log-likelihood of a glmer fit with `nAGQ > 1` includes the saturated model's constant (see
+    fit's. Unlike R's, the log-likelihood of a glmer fit with `n_agq > 1` includes the saturated model's constant (see
     `glmer`), so that it can be compared with the Laplace fit and with glm.
     Compare a set of generalized or linear mixed-model fits by likelihood-ratio tests.
 
@@ -9723,7 +9723,7 @@ def glmer_predict(fit: Any, *, newdata: Any = None, re_form: Any = UNSET, allow_
         The rows to predict: a data frame with the columns of the fit's data that the prediction uses (the variables of
         the fixed-effects part and of the selected random-effects terms; not the response). Default: the rows of the fit.
     re_form
-        Which random-effects terms to include (R's `re.form`): `undefined` or `None` all of them (default); `False`,
+        Which random-effects terms to include (R's `re.form`): `None` all of them (default); `False`,
         `"~0"` or `"~ 0"` none (the population-level prediction); a one-sided formula such as `"~ (1 | g)"` those written
         in it (its fixed part is ignored). Its grouping factors must be the fit's and its columns among the fit's columns
         for that factor; a term may have fewer columns than the fit's.
@@ -9755,7 +9755,7 @@ def glmer_summary(fit: Any) -> Any:
     The p-values are from the normal distribution for every family, as lme4's (whose third column is named `t value`
     for the families with a dispersion, although its p-values are normal ones). The values are those of the fit at the
     exact optimum (see `glmer`), so they typically differ from lme4's in the 4th to 6th significant digit. For
-    `nAGQ > 1`, `logLik`, `AIC`, `BIC` and `minus2LogLik` are those of the log-likelihood, as the fit's.
+    `n_agq > 1`, `log_lik`, `AIC`, `BIC` and `minus2_log_lik` are those of the log-likelihood, as the fit's.
 
     Parameters
     ----------
@@ -9782,8 +9782,8 @@ def glmnet(x: Any, y: Any, *, family: Any = None, levels: Any = None, type_multi
         Response distribution used for the penalized fit.
     levels
         The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and
-        `"1"` are one value; the empty string is missing, an error as any missing `y`): binomial `{ y: [<0 value>, <1
-        value>] }` (exactly two), multinomial `{ y: [...] }` the order of the classes (that of `classes`, the
+        `"1"` are one value; the empty string is missing, an error as any missing `y`): binomial `{"y": [<0 value>, <1
+        value>]}` (exactly two), multinomial `{"y": [...]}` the order of the classes (that of `classes`, the
         coefficients and the predictions). Any value not listed is an error. Without it, the classes are sorted (numbers
         in numeric order).
     type_multinomial
@@ -9806,7 +9806,7 @@ def glmnet(x: Any, y: Any, *, family: Any = None, levels: Any = None, type_multi
     offset
         Known contribution to the linear predictor.
     penalty_factor
-        Nonnegative coefficient-specific penalty multipliers (`Infinity` excludes the variable: its coefficient is 0, as R).
+        Nonnegative coefficient-specific penalty multipliers (`inf` excludes the variable: its coefficient is 0, as R).
     lower_limits
         Lower bounds imposed on coefficient values (each at most 0: R's error "Lower limits should be non-positive").
     upper_limits
@@ -9888,7 +9888,7 @@ def goodman_kruskal_gamma(table: Any, *, conf_level: float | None = None) -> Any
     table
         A table of counts (nonnegative, finite) as an array of rows; rows and columns in their order.
     conf_level
-        Confidence level of `confInt`, in (0, 1). Default `0.95`.
+        Confidence level of `conf_int`, in (0, 1). Default `0.95`.
 
     Returns
     -------
@@ -9942,9 +9942,9 @@ def grubbs_test(x: ArrayLike, *, type: Any = None, opposite: bool | None = None,
         Grubbs test type. Only 10 is supported (11 and 20 are a RangeError). Default 10.
     opposite
         Test the value at the other end of the sample from the one farthest from the mean (the lowest when the highest is
-        farther). Default false.
+        farther). Default False.
     two_sided
-        Use a two-sided p-value: twice the one-sided p-value, at most 1. Default false. (outliers' `grubbs.test` reflects a
+        Use a two-sided p-value: twice the one-sided p-value, at most 1. Default False. (outliers' `grubbs.test` reflects a
         doubled p-value above 1 to 2 minus it, so a sample without outliers gets a two-sided p near 0; rStats.js does not,
         from 1.48.0.)
 
@@ -10405,7 +10405,7 @@ def inv_box_cox(z: ArrayLike, lambda_: float, *, biasadj: bool | None = None, fv
     lambda_
         Box-Cox transformation parameter.
     biasadj
-        Apply forecast bias adjustment. Default false; requires fvar when true.
+        Apply forecast bias adjustment. Default False; requires fvar when true.
     fvar
         Forecast variance on the transformed scale, as one value or one per observation.
 
@@ -10564,7 +10564,7 @@ def joint_tests(fit: Any, *, by: Any = None, showconf: bool | None = None, at: A
         or group a nested variable.
     showconf
         Add the row "(confounded)" where the terms' tests do not account for every estimable contrast of the grid (empty
-        cells): the joint test of the rest (R's `showconf`). Default true.
+        cells): the joint test of the rest (R's `showconf`). Default True.
     at
         Values of variables: factor levels or covariate values (R's `at`).
     cov_reduce
@@ -10597,7 +10597,7 @@ def joint_tests(fit: Any, *, by: Any = None, showconf: bool | None = None, at: A
         Ordinal fits, mode `"latent"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].
     nesting
         Nested factors (R's `nesting`): "B %in% A", "C %in% (A*B)" (several separated by commas, or an array), a record
-        `{ B: "A", C: ["A", "B"] }`, or null for none. Default: detected from the data (a factor whose every level occurs
+        `{"B": "A", "C": ["A", "B"]}`, or null for none. Default: detected from the data (a factor whose every level occurs
         with a single level of another) and from the terms (in an interaction, a factor without a main effect is nested
         in the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as
         R: `y ~ A + A:x` with x at two values has x %in% A).
@@ -10734,7 +10734,7 @@ def kappa(z: Any, *, exact: bool | None = None, norm: Any = None, method: Litera
 
     By default (as in R) this is the LINPACK estimate of the one-norm condition number, computed on the
     triangular factor `R` of the QR decomposition. With `exact=True` and the default `norm="2"`, it is the ratio
-    of the largest to the smallest singular value (computed with `svd`); `Infinity` if the matrix is singular.
+    of the largest to the smallest singular value (computed with `svd`); `inf` if the matrix is singular.
 
     Parameters
     ----------
@@ -10790,7 +10790,7 @@ def kappa2(ratings: Any, *, weight: Any = None, levels: Any = None) -> Any:
         `"unweighted"` (default): only identical ratings agree. `"equal"`: weights `1 − d/(c − 1)` for levels `d` apart
         (of `c` levels); `"squared"`: `1 − d²/(c − 1)²`. Unambiguous abbreviations are accepted.
     levels
-        The order of the rating categories, `{ ratings: [...] }` (values matched by their text, so `1` and `"1"` are one
+        The order of the rating categories, `{"ratings": [...]}` (values matched by their text, so `1` and `"1"` are one
         value; the empty string is missing): the order and the number of the categories of the weights, every listed
         category counted even without ratings; the ratings may then be labels (strings). Any value not listed is an error.
         Without it, the categories are the ratings present sorted as text, as irr's (which ignores the levels of a factor:
@@ -10837,7 +10837,7 @@ def kendall_w(ratings: Any, *, correct: bool | None = None) -> Any:
 
 
 def kenward_roger(fit: Any) -> Any:
-    """The Kenward-Roger approximation of an lmer fit: the adjusted covariance of the fixed effects (`vcovAdj`), the
+    """The Kenward-Roger approximation of an lmer fit: the adjusted covariance of the fixed effects (`vcov_adj`), the
     covariance of the variance parameters (`W`) and the denominator df of a hypothesis L β = 0 (`ddf(L)`), which
     emmeans uses for lmer fits by default. An ML fit is refitted by REML for the variance parameters, its own
     covariance kept in the df (as pbkrtest). V is n × n: the cost grows as n² times the number of random effects.
@@ -10996,7 +10996,7 @@ def kpss_test(x: ArrayLike, *, null: Literal["Trend", "Level"] | None = None, ls
     null
         Null hypothesis: level stationarity (default) or trend stationarity.
     lshort
-        Use the short truncation-lag rule. Default true.
+        Use the short truncation-lag rule. Default True.
 
     rStats.js: kpssTest
     """
@@ -11032,7 +11032,7 @@ def kruskal_test(x: Any, g: Any = None, *, na_action: Literal["omit", "fail"] | 
     g
         Group labels, parallel to `x`.
 
-        There is also a formula form, `kruskalTest("y ~ g", data)` (next overload).
+        There is also a formula form, `kruskal_test("y ~ g", data)` (next overload).
     na_action
         With a formula: the rows with a missing value in a variable of the formula are left out (`"omit"`, default) or
         make the test throw "missing values in object" (`"fail"`). R's `na.action = na.omit` and `na.fail`. Not used
@@ -11073,7 +11073,7 @@ def ks_test(x: Any, y: Any, *, alternative: Any = None, exact: bool | None = Non
         make the test throw "missing values in object" (`"fail"`). R's `na.action = na.omit` and `na.fail`. Not used
         with vectors.
     levels
-        Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's
+        Formula form: the order of the grouping column's levels, `{"g": [<x level>, <y level>]}` keyed by the column's
         name, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `"1"` are one value; the
         empty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,
         its row dropped, as in R. Not with the array form.
@@ -11113,7 +11113,7 @@ def ksmooth(x: ArrayLike, y: ArrayLike, *, kernel: Literal["normal", "box"] | No
 
 
 def kurtosis(x: ArrayLike, *, type: Any = None) -> Any:
-    """Sample excess kurtosis. Equivalent to `e1071::kurtosis()` in R. Missing values are dropped; `{ type: 1 }` is
+    """Sample excess kurtosis. Equivalent to `e1071::kurtosis()` in R. Missing values are dropped; `type=1` is
     jStat's kurtosis.
 
     Parameters
@@ -11144,7 +11144,7 @@ def kw_all_pairs_conover_test(x: ArrayLike, g: Any, *, p_adjust_method: Any = No
         `"single-step"` (the default: the studentized range for all pairs, the multivariate t or normal for many-to-one)
         or a `p_adjust` method applied to the t-distribution p-values.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -11166,7 +11166,7 @@ def kw_all_pairs_dunn_test(x: ArrayLike, g: Any, *, p_adjust_method: Any = None,
     p_adjust_method
         p-value adjustment (see `p_adjust`). Default `"holm"`.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -11192,7 +11192,7 @@ def kw_all_pairs_nemenyi_test(x: ArrayLike, g: Any, *, dist: Literal["Tukey", "C
     dist
         `"Tukey"` (default: the studentized range) or `"Chisquare"` (k − 1 df, corrected for ties).
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -11220,7 +11220,7 @@ def kw_many_one_conover_test(x: ArrayLike, g: Any, *, alternative: Any = None, p
         `"single-step"` (the default: the studentized range for all pairs, the multivariate t or normal for many-to-one)
         or a `p_adjust` method applied to the t-distribution p-values.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -11246,7 +11246,7 @@ def kw_many_one_dunn_test(x: ArrayLike, g: Any, *, p_adjust_method: Any = None, 
     alternative
         Alternative hypothesis for each group against the control. Default `"two.sided"`.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -11273,7 +11273,7 @@ def labbe_plot_data(fit: Any, *, flip: bool | None = None, plim: Any = None) -> 
     fit
         The Mantel-Haenszel or Peto meta-analysis fit whose two-group outcomes are plotted.
     flip
-        Put group 1 on the x axis and group 2 on the y axis (default false: group 2, the control, on the x axis).
+        Put group 1 on the x axis and group 2 on the y axis (default False: group 2, the control, on the x axis).
     plim
         The smallest and the largest point size (default [0.5, 3.5], as metafor's plim).
 
@@ -11330,7 +11330,7 @@ def lbl_test(table: Any, *, alternative: Any = None, row_scores: ArrayLike | Non
 
     Returns
     -------
-    The test result, with `statisticName` `"Z"`; see `LblTestResult`.
+    The test result, with `statistic_name` `"Z"`; see `LblTestResult`.
 
     rStats.js: lblTest
     """
@@ -11343,8 +11343,8 @@ def lchoose(n: float, k: float, *, r_compatible: bool | None = None) -> Any:
 
     Edge cases where R differs from the mathematical value, followed by default (`r_compatible=False`
     returns the mathematical value instead): `n` within 1e-9 max(1, |n|) of an integer is treated as that
-    integer (for `k >= 2`; for `n < 0` the tolerance is relative to `k - 1 - n`); `lchoose(n, Infinity)` is `-Infinity` for `n >= 0` (otherwise `NaN`); `lchoose(±Infinity, k)`
-    is `NaN` for `k >= 2` (`Infinity` for `k = 1`).
+    integer (for `k >= 2`; for `n < 0` the tolerance is relative to `k - 1 - n`); `lchoose(n, inf)` is `-Infinity` for `n >= 0` (otherwise `NaN`); `lchoose(±inf, k)`
+    is `NaN` for `k >= 2` (`inf` for `k = 1`).
 
     Parameters
     ----------
@@ -11388,7 +11388,7 @@ def lda(x: Any, grouping: Any, *, method: str | None = None, prior: ArrayLike | 
         always). As MASS's lda,
         the linear combinations of unit-variance variables whose within-groups variance is below tol^2 are rejected.
     cv
-        Return leave-one-out cross-validation predictions instead of a fitted model. Default false.
+        Return leave-one-out cross-validation predictions instead of a fitted model. Default False.
     x_names
         Names for predictor columns in matrix input.
     group_levels
@@ -11398,7 +11398,7 @@ def lda(x: Any, grouping: Any, *, method: str | None = None, prior: ArrayLike | 
         prefer `levels`.
     levels
         The values in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `"1"` are one
-        value; the empty string is missing). Matrix form: `{ grouping: [...] }`, the order of the classes (that of `lev`,
+        value; the empty string is missing). Matrix form: `{"grouping": [...]}`, the order of the classes (that of `lev`,
         the means and the posterior probabilities); every class must be listed (any other is an error), an unused one
         remains in `lev` with a warning. Formula form: keyed by columns, the response's the order of the classes (a value
         not listed is missing, its row dropped, as in R) and the factors' the order of their levels.
@@ -11484,7 +11484,7 @@ def lfactorial(x: float) -> Any:
 
     Returns
     -------
-    log|x!| = log|Gamma(x + 1)| (`Infinity` at negative integers).
+    log|x!| = log|Gamma(x + 1)| (`inf` at negative integers).
 
     rStats.js: lfactorial
     """
@@ -11523,7 +11523,7 @@ def lgamma1p(x: float) -> Any:
 
     Returns
     -------
-    log|Gamma(1 + x)|; `Infinity` at the poles (x a negative integer) and at x = Infinity, `NaN` for
+    log|Gamma(1 + x)|; `inf` at the poles (x a negative integer) and at x = Infinity, `NaN` for
     x = -Infinity.
 
     rStats.js: lgamma1p
@@ -11595,9 +11595,9 @@ def lm(x: Any, y: Any, *, intercept: bool | None = None, weights: ArrayLike | No
         variable of the formula gives the warning `variable 'B' is absent, its contrast will be ignored`; a numeric
         variable (the response too) is an error.
     levels
-        The order of the levels of a factor (`{ A: ["c", "a", "b"] }`), as `factor(x, levels = ...)` in R: values not
+        The order of the levels of a factor (`{"A": ["c", "a", "b"]}`), as `factor(x, levels = ...)` in R: values not
         among them are missing (their rows dropped). Values are matched by their text as R's `as.character` writes them,
-        so numbers and booleans may be given (`{ dose: [10, 1, 5] }`, `{ smoker: [true, false] }`); the empty string is
+        so numbers and booleans may be given (`{"dose": [10, 1, 5]}`, `{"smoker": [True, False]}`); the empty string is
         missing and cannot be a level.
 
     rStats.js: lm
@@ -11684,10 +11684,10 @@ def lm_diagnostics_data(fit: Any, *, id_n: float | None = None, cook_levels: Arr
     Not an R function. R's plots draw these values without returning them.
 
     Layers (`index` is the row of the fit, `extreme` flags the `id_n` most extreme points as R labels them):
-    `residualsFitted` (`x` = fitted, `y` = residual) and its `residualsFittedSmooth`; `qq` (`x` = theoretical
-    quantile, `y` = standardized residual); `scaleLocation` (`x` = fitted, `y` = sqrt |standardized residual|) and
-    `scaleLocationSmooth`; `leverage` (`x` = leverage, `y` = standardized residual, `cooks`) and `leverageSmooth`;
-    `cookContours` (`level`, `side` +1 or -1, `x`, `y`: the curves where Cook's distance equals each level). Rows of
+    `residuals_fitted` (`x` = fitted, `y` = residual) and its `residuals_fitted_smooth`; `qq` (`x` = theoretical
+    quantile, `y` = standardized residual); `scale_location` (`x` = fitted, `y` = sqrt |standardized residual|) and
+    `scale_location_smooth`; `leverage` (`x` = leverage, `y` = standardized residual, `cooks`) and `leverage_smooth`;
+    `cook_contours` (`level`, `side` +1 or -1, `x`, `y`: the curves where Cook's distance equals each level). Rows of
     leverage 1 are left out of the panels that need standardized residuals (R does the same, with a warning).
 
     Parameters
@@ -11832,7 +11832,7 @@ def lmer(formula: str, data: Any, *, reml: bool | None = None, contrasts: Any = 
         is not a variable of the fixed-effects part (a grouping variable alone included) gives the warning
         `variable 'B' is absent, its contrast will be ignored`.
     levels
-        The order of the levels of a factor (`{ A: ["c", "a", "b"] }`), as `factor(x, levels = ...)` in R.
+        The order of the levels of a factor (`{"A": ["c", "a", "b"]}`), as `factor(x, levels = ...)` in R.
     weights
         Prior weights, as lme4's `weights`: the residual variance of row i is σ² / w_i. One number per row of `data`
         (`None` or NaN is missing: the row is dropped), or the name of a numeric column. Weights must be finite and at
@@ -11850,7 +11850,7 @@ def lmer(formula: str, data: Any, *, reml: bool | None = None, contrasts: Any = 
         singular-fit check change what the fit stops on, warns or tells about; the options of lme4's optimiser are
         accepted and change nothing (the estimate is the exact optimum).
     start
-        The starting θ, as lme4's `start` (`{ theta: [...] }` or the vector itself): one value per element of θ (the
+        The starting θ, as lme4's `start` (`{"theta": [...]}` or the vector itself): one value per element of θ (the
         result's `theta` has the layout). The minimisation starts there; the estimate is the same unless the criterion has
         several local minima.
     na_action
@@ -11956,7 +11956,7 @@ def lmer_predict(fit: Any, *, newdata: Any = None, re_form: Any = UNSET, allow_n
         The rows to predict: a data frame with the columns of the fit's data that the prediction uses (the variables of
         the fixed-effects part and of the selected random-effects terms; not the response). Default: the rows of the fit.
     re_form
-        Which random-effects terms to include (R's `re.form`): `undefined` or `None` all of them (default); `False`,
+        Which random-effects terms to include (R's `re.form`): `None` all of them (default); `False`,
         `"~0"` or `"~ 0"` none (the population-level prediction); a one-sided formula such as `"~ (1 | g)"` those written
         in it (its fixed part is ignored). Its grouping factors must be the fit's and its columns among the fit's columns
         for that factor; a term may have fewer columns than the fit's.
@@ -12022,8 +12022,8 @@ def lmer_summary(fit: Any, *, ddf: Literal["Satterthwaite", "Kenward-Roger", "lm
     deviance). The derivatives are computed analytically at the exact optimum (lmerTest differentiates numerically at
     lme4's optimum, so its degrees of freedom typically differ in the 5th to 8th significant digit). With
     `ddf="Kenward-Roger"` the standard errors are those of Kenward and Roger's adjusted covariance of the fixed effects
-    and the degrees of freedom theirs (pbkrtest's `vcovAdj` and `get_Lb_ddf`; REML fits only). With
-    `ddf="lme4"` the table is lme4's (as `coefTable` of the fit), without degrees of freedom and p-values.
+    and the degrees of freedom theirs (pbkrtest's `vcov_adj` and `get_Lb_ddf`; REML fits only). With
+    `ddf="lme4"` the table is lme4's (as `coef_table` of the fit), without degrees of freedom and p-values.
 
     Parameters
     ----------
@@ -12040,7 +12040,7 @@ def lmer_summary(fit: Any, *, ddf: Literal["Satterthwaite", "Kenward-Roger", "lm
 
 
 def locale_de() -> Any:
-    """The German words of `format` and `print`: pass `{ locale: localeDe() }`. Machine-translated and
+    """The German words of `format` and `print`: pass `locale=locale_de()`. Machine-translated and
     checked against jamovi's translation; a word it lacks is taken from English.
     Not an R function.
 
@@ -12060,7 +12060,7 @@ def locale_en() -> Any:
 
 
 def locale_es() -> Any:
-    """The Spanish words of `format` and `print`: pass `{ locale: localeEs() }`. Machine-translated and
+    """The Spanish words of `format` and `print`: pass `locale=locale_es()`. Machine-translated and
     checked against jamovi's translation; a word it lacks is taken from English.
     Not an R function.
 
@@ -12070,7 +12070,7 @@ def locale_es() -> Any:
 
 
 def locale_fr() -> Any:
-    """The French words of `format` and `print`: pass `{ locale: localeFr() }`. Machine-translated and
+    """The French words of `format` and `print`: pass `locale=locale_fr()`. Machine-translated and
     checked against jamovi's translation; a word it lacks is taken from English.
     Not an R function.
 
@@ -12080,7 +12080,7 @@ def locale_fr() -> Any:
 
 
 def locale_ja() -> Any:
-    """The Japanese words of `format` and `print`: pass `{ locale: localeJa() }`.
+    """The Japanese words of `format` and `print`: pass `locale=locale_ja()`.
     Not an R function.
 
     rStats.js: localeJa
@@ -12089,7 +12089,7 @@ def locale_ja() -> Any:
 
 
 def locale_ko() -> Any:
-    """The Korean words of `format` and `print`: pass `{ locale: localeKo() }`. Machine-translated and
+    """The Korean words of `format` and `print`: pass `locale=locale_ko()`. Machine-translated and
     checked against jamovi's translation; a word it lacks is taken from English.
     Not an R function.
 
@@ -12099,7 +12099,7 @@ def locale_ko() -> Any:
 
 
 def locale_pt() -> Any:
-    """The Portuguese (Brazil) words of `format` and `print`: pass `{ locale: localePt() }`. Machine-translated and
+    """The Portuguese (Brazil) words of `format` and `print`: pass `locale=locale_pt()`. Machine-translated and
     checked against jamovi's translation; a word it lacks is taken from English.
     Not an R function.
 
@@ -12109,7 +12109,7 @@ def locale_pt() -> Any:
 
 
 def locale_zh() -> Any:
-    """The Chinese (Simplified) words of `format` and `print`: pass `{ locale: localeZh() }`. Machine-translated and
+    """The Chinese (Simplified) words of `format` and `print`: pass `locale=locale_zh()`. Machine-translated and
     checked against jamovi's translation; a word it lacks is taken from English.
     Not an R function.
 
@@ -12239,7 +12239,7 @@ def log1pexp(x: float) -> Any:
 
     Returns
     -------
-    log(1 + exp(x)); 0 at x = -Infinity, `Infinity` at x = Infinity.
+    log(1 + exp(x)); 0 at x = -Infinity, `inf` at x = Infinity.
 
     rStats.js: log1pexp
     """
@@ -12564,7 +12564,7 @@ def manova(formula: str, data: Any, *, tol: float | None = None, singular_residu
     singular_residuals
         Fit although the residuals are not of full rank (fewer residual degrees of freedom than responses), as R's
         `lm(cbind(...) ~ ...)` does, for the estimated marginal means of the fit; the tests of the fit
-        (`summary.manova`) are not defined then. Default false (R's `manova` stops: "residuals have rank r < p").
+        (`summary.manova`) are not defined then. Default False (R's `manova` stops: "residuals have rank r < p").
     na_action
         The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `"omit"` (default)
         leaves them out, `"exclude"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted
@@ -12586,7 +12586,7 @@ def manova_summary(fit: Any, *, tol: float | None = None, intercept: bool | None
     tol
         Numerical tolerance used when recomputing the generalized roots. Default 1e-7.
     intercept
-        Include the sequential intercept row when the fitted model has one. Default false.
+        Include the sequential intercept row when the fitted model has one. Default False.
 
     rStats.js: manovaSummary
     """
@@ -12635,7 +12635,7 @@ def many_one_u_test(x: ArrayLike, g: Any, *, p_adjust_method: Any = None, altern
     alternative
         Alternative hypothesis for each group against the control. Default `"two.sided"`.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -12708,7 +12708,7 @@ def match(tr: Any, x: ArrayLike, *, estimand: Any = None, levels: Any = None, m:
     estimand
         The estimand (default `"ATT"`): the treated units are matched (ATT), the controls (ATC), or both (ATE).
     levels
-        The values of the treatment in order, `{ tr: [<control value>, <treated value>] }`, as R's `factor(tr, levels =
+        The values of the treatment in order, `{"tr": [<control value>, <treated value>]}`, as R's `factor(tr, levels =
         ...)` (values matched by their text, so `1` and `"1"` are one value; the empty string is missing): `tr` may then
         hold any two labels (strings, numbers, booleans), coded 0/1 by them. Any value not listed is an error.
     m
@@ -12831,7 +12831,7 @@ def mcnemar_test(x: Any, y: Any = None, *, correct: bool | None = None, levels: 
     correct
         Apply the continuity correction (2 x 2 tables only). Default `True`.
     levels
-        The form of two samples: the order of the categories, `{ x: [...], y: [...] }` (Bowker's test matches the rows
+        The form of two samples: the order of the categories, `{"x": [...], "y": [...]}` (Bowker's test matches the rows
         and columns by position, so give both the same order), as R's `mcnemar.test(factor(x, levels = ...),
         factor(y, levels = ...))` (values matched by their text; the empty string is missing). Every value must be listed
         (any other is an error); a listed level without data is a row or column of zeros, as in R.
@@ -13059,7 +13059,7 @@ def mediate(model_m: Any, model_y: Any, data: Any, *, treat: str, mediator: str,
     the symmetric square root of their covariance, then the mediator for every simulation and observation (normal errors
     with the residual standard error for a linear mediator, binomial draws for a binary one).
 
-    Quasi-Bayesian estimates are the means of the draws (the proportions mediated: their medians; `nAvg` the average of
+    Quasi-Bayesian estimates are the means of the draws (the proportions mediated: their medians; `n_avg` the average of
     the two medians); bootstrap estimates come from a final draw on the original data, after the replicates, as in R.
     Intervals are quantiles of type 7 of the draws (with `boot_ci_type="bca"`: the bias-corrected and accelerated levels,
     the bias measured against the draws' mean and the acceleration from their skewness, as R).
@@ -13267,7 +13267,7 @@ def metabin(e1: ArrayLike, n1: ArrayLike, e2: ArrayLike, n2: ArrayLike, *, sm: L
     the standard error sqrt(1/n1 - 1/(n1 + incr) + 1/n2 - 1/(n2 + incr))).
     `metacum` and `metainf` pool the steps of a fit by Mantel-Haenszel or Peto with that method, as meta.
     A study with a missing count (NaN) is left out of the pooled values and of k, as in meta (its TE and seTE NaN,
-    `dataUsage` records it as missing; before 1.47.0 an error); the Mantel-Haenszel estimate is that of the other
+    `data_usage` records it as missing; before 1.47.0 an error); the Mantel-Haenszel estimate is that of the other
     studies (meta's counts such a study in one of its two sums, D1425).
     Equivalent to `meta::metabin()` in R.
 
@@ -13290,11 +13290,11 @@ def metabin(e1: ArrayLike, n1: ArrayLike, e2: ArrayLike, n2: ArrayLike, *, sm: L
     method_incr
         Which studies get it: "only0" (studies with a zero cell, default), "all", "if0all" (all when any has a zero).
     allstudies
-        Keep studies with no or all events in both groups (default false; RD keeps them anyway).
+        Keep studies with no or all events in both groups (default False; RD keeps them anyway).
     m_hexact
-        The MH estimate without any increment (default false).
+        The MH estimate without any increment (default False).
     q_cochrane
-        With methodTau "DL", Q about the MH estimate (default true).
+        With methodTau "DL", Q about the MH estimate (default True).
     studlab
         Optional study labels, one non-empty string per input study. Duplicate labels are allowed.
     method_tau
@@ -13326,7 +13326,7 @@ def metacont(n1: ArrayLike, m1: ArrayLike, sd1: ArrayLike, n2: ArrayLike, m2: Ar
     for sd.e or sd.c get no weight in meta-analysis." is returned in `warnings` (before 1.34.0 its standard error was
     formed from the other group's sd and the study was pooled). With "ROM", a study whose means have opposite signs
     has TE and seTE NaN (R's NA, with R's warning "NaNs produced"; before 1.34.0 its seTE was a number) and no weight.
-    A study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as
+    A study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`data_usage` records it as
     missing; before 1.47.0 an error); with every study missing the pooled values are NaN and k is 0 (R's NA).
     Equivalent to `meta::metacont()` in R.
 
@@ -13373,7 +13373,7 @@ def metacor(cor: ArrayLike, n: ArrayLike, *, studlab: Any = None, method_tau: An
     """Meta-analysis of correlations (meta's `metacor()`): sm "ZCOR" (Fisher's z, variance 1/(n - 3), default) or "COR"
     (variance (1 - r^2)^2 / (n - 1)). With "ZCOR" a correlation of 1 or -1 is a RangeError: its Fisher z is infinite
     (R pools it to an infinite estimate).
-    A study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as
+    A study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`data_usage` records it as
     missing; before 1.47.0 an error); with every study missing the pooled values are NaN and k is 0 (R's NA).
     Equivalent to `meta::metacor()` in R.
 
@@ -13448,7 +13448,7 @@ def metagen(te: ArrayLike, se_te: ArrayLike, *, sm: str | None = None, studlab: 
     intervals. A study with a seTE of 0 gets no weight, as in meta: its seTE is NaN (R's NA), it is left out of the
     pooled values and of k, and R's warning "Zero values in seTE replaced by NAs." is returned in `warnings` (before
     1.34.0 a seTE of 0 was an error). A study with a missing TE or seTE (NaN) is left out of the pooled values and of k
-    likewise, as in meta (`dataUsage` records it as missing; before 1.47.0 an error); with every study missing the pooled
+    likewise, as in meta (`data_usage` records it as missing; before 1.47.0 an error); with every study missing the pooled
     values are NaN and k is 0 (R's NA).
     Equivalent to `meta::metagen()` in R.
 
@@ -13489,7 +13489,7 @@ def metainc(e1: ArrayLike, t1: ArrayLike, e2: ArrayLike, t2: ArrayLike, *, sm: L
     "IRD"; method "MH" (default; Greenland and Robins 1985, no increments) or "Inverse". Studies with a zero get 0.5 added
     to the events for the study values (log 67). `metacum` and `metainf` pool the steps of an MH fit with MH,
     as meta.
-    A study with a missing count or time (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as
+    A study with a missing count or time (NaN) is left out of the pooled values and of k, as in meta (`data_usage` records it as
     missing; before 1.47.0 an error); with every study missing the pooled values are NaN and k is 0 (R's NA).
     The Mantel-Haenszel estimate is then that of the other studies (meta's counts such a study in one of its two sums,
     D1425).
@@ -13574,7 +13574,7 @@ def metamean(n: ArrayLike, mean: ArrayLike, sd: ArrayLike, *, studlab: Any = Non
     variance sd^2 / (n mean^2)). A study with a standard deviation of 0 gets no weight, as in meta: its seTE is NaN
     (R's NA; before 1.34.0 it was 0), it is left out of the pooled values and of k, and R's note "Studies with
     non-positive standard deviation get no weight in meta-analysis." is returned in `warnings`. A study with a missing n,
-    mean or sd (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as missing; in 1.46.0 a
+    mean or sd (NaN) is left out of the pooled values and of k, as in meta (`data_usage` records it as missing; in 1.46.0 a
     missing mean was an error, before it the study was left out without a word); with every study missing the pooled
     values are NaN and k is 0 (R's NA). An infinite mean is an error.
     Equivalent to `meta::metamean()` in R.
@@ -13620,7 +13620,7 @@ def metaprop(event: ArrayLike, n: ArrayLike, *, studlab: Any = None, method_tau:
     """Meta-analysis of single proportions by the inverse variance (meta's `metaprop(method = "Inverse")`): sm "PLOGIT"
     (default; (x + 0.5)/(n + 1) for 0 or n events), "PFT" (Freeman-Tukey), "PAS" (arcsine), "PRAW" or "PLN"
     (log((x + 0.5)/(n + 0.5)) for 0; for n events the variance 1/x - 1/(n + 0.5)). The default method of meta, the GLMM, is `metaprop_glmm`.
-    A study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as
+    A study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`data_usage` records it as
     missing; before 1.47.0 an error); with every study missing the pooled values are NaN and k is 0 (R's NA).
     (meta stops on a missing n: "'n' must be a positive integer >= 'x'", D1425.)
     Equivalent to `meta::metaprop()` in R.
@@ -13699,7 +13699,7 @@ def metaprop_glmm(event: ArrayLike, n: ArrayLike, *, level: float | None = None,
 def metarate(event: ArrayLike, time: ArrayLike, *, studlab: Any = None, method_tau: Any = None, method_random_ci: Literal["classic", "HK"] | None = None, method_tau_ci: Literal["J", "QP", "BJ"] | None = None, level: float | None = None, level_ma: float | None = None, level_predict: float | None = None, level_hetstat: float | None = None, null_effect: float | None = None, sm: Literal["IR", "IRLN", "IRS", "IRFT"] | None = None, incr: float | None = None) -> Any:
     """Meta-analysis of single incidence rates (meta's `metarate()`): sm "IRLN" (log rate, default), "IR", "IRS" (square
     root) or "IRFT" (Freeman-Tukey); 0.5 added to zero counts for IR and IRLN.
-    A study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as
+    A study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`data_usage` records it as
     missing; before 1.47.0 an error); with every study missing the pooled values are NaN and k is 0 (R's NA).
     Equivalent to `meta::metarate()` in R.
 
@@ -13909,9 +13909,9 @@ def model_matrix(formula: str, data: Any, *, contrasts: Any = None, levels: Any 
         variable of the formula gives the warning `variable 'B' is absent, its contrast will be ignored`; a numeric
         variable (the response too) is an error.
     levels
-        The order of the levels of a factor (`{ A: ["c", "a", "b"] }`), as `factor(x, levels = ...)` in R: values not
+        The order of the levels of a factor (`{"A": ["c", "a", "b"]}`), as `factor(x, levels = ...)` in R: values not
         among them are missing (their rows dropped). Values are matched by their text as R's `as.character` writes them,
-        so numbers and booleans may be given (`{ dose: [10, 1, 5] }`, `{ smoker: [true, false] }`); the empty string is
+        so numbers and booleans may be given (`{"dose": [10, 1, 5]}`, `{"smoker": [True, False]}`); the empty string is
         missing and cannot be a level.
 
     rStats.js: modelMatrix
@@ -14044,7 +14044,7 @@ def mood_test(x: Any, y: Any, *, alternative: Any = None, na_action: Literal["om
     """Mood's two-sample test of scale. Equivalent to R's `mood.test()`. `NaN` values are dropped; ties get the average
     of the scores of their positions.
 
-    There is also a formula form, `moodTest("y ~ g", data, options)` (next overload).
+    There is also a formula form, `mood_test("y ~ g", data, options)` (next overload).
     Mood's test from a formula and a data frame. As R's `mood.test(formula, data)`: `"y ~ g"` compares the
     two levels of `g` (the first level is `x`). Only the variables of the formula count: the rows where one of them is
     missing are dropped.
@@ -14062,7 +14062,7 @@ def mood_test(x: Any, y: Any, *, alternative: Any = None, na_action: Literal["om
         make the test throw "missing values in object" (`"fail"`). R's `na.action = na.omit` and `na.fail`. Not used
         with vectors.
     levels
-        Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's
+        Formula form: the order of the grouping column's levels, `{"g": [<x level>, <y level>]}` keyed by the column's
         name, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `"1"` are one value; the
         empty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,
         its row dropped, as in R. Not with the array form.
@@ -14090,7 +14090,7 @@ def mqcc(data: Any, *, type: Literal["T2", "T2.single"] | None = None, center: A
     cov
         The covariance matrix of the variables (default estimated).
     pred_limits
-        Compute the prediction (phase II) limits too (default false).
+        Compute the prediction (phase II) limits too (default False).
     newdata
         Further groups (rows) charted with the phase I center and covariance.
     confidence_level
@@ -14117,7 +14117,7 @@ def mstl(x: ArrayLike, *, frequency: float | None = None, s_window: Any = None, 
     s_window
         Seasonal LOESS window, or "periodic" for a fixed seasonal pattern.
     robust
-        Use robust STL fitting. Default false.
+        Use robust STL fitting. Default False.
 
     rStats.js: mstl
     """
@@ -14408,14 +14408,14 @@ def na_omit(x: Any) -> Any:
 
 def na_resid(fit: Any, values: Any) -> Any:
     """Pads a per-row output of a fit with missing values at the input rows that the fit left out, when the fit was made
-    with `naAction: "exclude"`; otherwise returns the values as they are (a copy). A vector gets NaN, an array of rows
+    with `na_action="exclude"`; otherwise returns the values as they are (a copy). A vector gets NaN, an array of rows
     a row of NaN (of the width of the first row), an array of strings or labels `None`. Values whose length is not the
     number of rows used are returned unchanged. Equivalent to R's `naresid()`.
 
     Parameters
     ----------
     fit
-        A fitted model (its field `naAction`).
+        A fitted model (its field `na_action`).
     values
         One value (or one row) per row used in the fit.
 
@@ -14452,7 +14452,7 @@ def naive_bayes(a: Any, b: Any, *, laplace: float | None = None, levels: Any = N
     `naive_bayes_predict` for the classes or posterior probabilities of new rows. Equivalent to `e1071::naiveBayes()`
     in R.
     A naive Bayes classifier from the predictors (columns of a data frame, or a matrix whose columns are named by
-    `names`) and the classes, as e1071's `naiveBayes(x, y)`.
+    `names`) and the classes, as e1071's `naive_bayes(x, y)`.
 
     Parameters
     ----------
@@ -14463,7 +14463,7 @@ def naive_bayes(a: Any, b: Any, *, laplace: float | None = None, levels: Any = N
     levels
         The levels of categorical columns (and of the class), in order; otherwise their sorted distinct values. Values
         are matched by their text (numbers and booleans may be given). The class of the form (x, y) is `y`
-        (`{ y: [...] }`, the order of `levels` and the posterior probabilities): every class must then be listed (any
+        (`{"y": [...]}`, the order of `levels` and the posterior probabilities): every class must then be listed (any
         other value is an error, 1.46.0; the empty string is missing).
     na_action
         The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `"omit"` (default)
@@ -14534,10 +14534,10 @@ def negative_binomial(theta: float, link: Any = None) -> Any:
     Parameters
     ----------
     theta
-        The shape (positive; `Infinity` is the Poisson limit).
+        The shape (positive; `inf` is the Poisson limit).
     link
         The link: `"log"` (default), `"sqrt"`, `"identity"`, another named link or a power link
-        `{ power: lambda }` (R's `power(lambda)`).
+        `power=lambda` (R's `power(lambda)`).
 
     Returns
     -------
@@ -14753,7 +14753,7 @@ def next_rng_stream(state: Any) -> Any:
     ----------
     state
         A 7-integer state as returned by `get_random_seed` after
-        `RNGkind({ kind: "L'Ecuyer-CMRG" })`, or copied from R's `.Random.seed`.
+        `rng_kind(kind="L'Ecuyer-CMRG")`, or copied from R's `.Random.seed`.
 
     Returns
     -------
@@ -14880,7 +14880,7 @@ def nlminb(start: ArrayLike, objective: Any, *, gradient: Any = None, hessian: A
     lower
         Lower bounds (recycled). Default `-Infinity`.
     upper
-        Upper bounds (recycled). Default `Infinity`.
+        Upper bounds (recycled). Default `inf`.
 
     rStats.js: nlminb
     """
@@ -15099,7 +15099,7 @@ def nsdiffs(x: ArrayLike, *, frequency: float, test: Literal["seas", "ocsb"] | N
 def num_d_epi(a: Any, b: float, c: float, d: Any = None, *, alpha: float | None = None) -> Any:
     """Schoenfeld/Latouche required event count. Equivalent to `powerSurvEpi::numDEpi.default()` and `powerSurvEpi::numDEpi()` in R.
     Schoenfeld/Latouche required event count with p and rho² estimated from a pilot data set (as `power_epi`
-    with a pilot data set; `failureFlag` is not used, as R, whose numDEpi has no such argument).
+    with a pilot data set; `failure_flag` is not used, as R, whose numDEpi has no such argument).
 
     The pilot-data form of powerSurvEpi's numDEpi (R's counterparts are named on the other form).
 
@@ -15207,7 +15207,7 @@ def odds_ratio(table: Any, *, method: Any = None, conf_level: float | None = Non
     0.1%). With a zero cell the mid-p estimate and limits follow the conventions of exact2x2: 0 or Infinity at the end
     of the support.
 
-    `pValue` has epitools' three p-values: the two-sided mid-p (twice the smaller one-sided mid-p value), Fisher's
+    `p_value` has epitools' three p-values: the two-sided mid-p (twice the smaller one-sided mid-p value), Fisher's
     exact test and Pearson's chi-squared without continuity correction (with R's warning "Chi-squared approximation may
     be incorrect" where an expected count is below 5).
 
@@ -15348,7 +15348,7 @@ def optim(par: ArrayLike, fn: Any, *, gr: Any = None, method: Any = None, lower:
     lower
         Lower bounds (L-BFGS-B and Brent), recycled. Default `-Infinity`.
     upper
-        Upper bounds (L-BFGS-B and Brent), recycled. Default `Infinity`.
+        Upper bounds (L-BFGS-B and Brent), recycled. Default `inf`.
     hessian
         Also return the numerically differentiated Hessian at the solution. Default `False`.
     control
@@ -15475,7 +15475,7 @@ def outer(x: ArrayLike, y: ArrayLike, *args: Any) -> Any:
     """Outer product of two vectors: the matrix of `fun(x[i], y[j])`. Equivalent to R's `outer()`. `fun` is `"*"`
     (default), `"+"`, `"-"`, `"/"`, `"^"` or a function of two numbers, given as the third argument or as the option
     `fun` (giving both is a RangeError).
-    Outer product of two vectors, with the operation in the options: `outer(x, y, { fun: "+" })`.
+    Outer product of two vectors, with the operation in the options: `outer(x, y, fun="+")`.
 
     Parameters
     ----------
@@ -15577,7 +15577,7 @@ def page_test(y: Any, groups_or_options: Any = None, blocks: Any = None, *, alte
     alternative
         Alternative hypothesis. Abbreviations are accepted. Default "two.sided".
     levels
-        The long form (x, groups, blocks): the hypothesised order of the treatments, `{ groups: [...] }`, as R's
+        The long form (x, groups, blocks): the hypothesised order of the treatments, `{"groups": [...]}`, as R's
         `factor(groups, levels = ...)` (values matched by their text; the empty string is missing). Every label must be
         listed. Without it, the treatments are in sorted order.
     na_action
@@ -15690,7 +15690,7 @@ def pairwise_t_test(x: ArrayLike, g: Any, *, pool_sd: bool | None = None, paired
     alternative
         Alternative hypothesis for each comparison of row group against column group. Default `"two.sided"`.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -15715,7 +15715,7 @@ def pairwise_wilcox_test(x: ArrayLike, g: Any, *, p_adjust_method: Any = None, a
     alternative
         Alternative hypothesis for each comparison of row group against column group. Default `"two.sided"`.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -15754,7 +15754,7 @@ def pairwise_wilcox_test(x: ArrayLike, g: Any, *, p_adjust_method: Any = None, a
 
         Without it, differences (`x - y`, `x - mu`) that differ only by floating-point rounding are ties, and a difference
         that is 0 up to rounding is 0: the result does not depend on the unit of the data (36.5 − 36.3 ties with
-        36.8 − 36.6, as 365 − 363 with 368 − 366). `Infinity` ranks the computed differences as they are, as R does by
+        36.8 − 36.6, as 365 − 363 with 368 − 366). `inf` ranks the computed differences as they are, as R does by
         default.
 
     rStats.js: pairwiseWilcoxTest
@@ -16512,7 +16512,7 @@ def pmvt(lower: ArrayLike, upper: ArrayLike, df: float, *, corr: Any = None, sig
 def pnbinom(q: Any, size: Any, *, prob: Any = None, mu: Any = None, lower_tail: bool | None = None, log_p: bool | None = None) -> Any:
     """Distribution function of the negative binomial distribution (number of failures before the `size`-th success). Equivalent to R's `pnbinom(q, size, prob, mu, lower.tail = TRUE, log.p = FALSE)`.
 
-    The distribution is parameterized by `size` and exactly one of `prob` or `mu`. With `mu`, `size = Infinity` gives the Poisson distribution.
+    The distribution is parameterized by `size` and exactly one of `prob` or `mu`. With `mu`, `size = inf` gives the Poisson distribution.
 
     Parameters
     ----------
@@ -16578,9 +16578,9 @@ def po_test(x: Any, *, demean: bool | None = None, lshort: bool | None = None) -
     x
         Multivariate time series as a matrix of observations by variables (2 to 6 columns).
     demean
-        Include an intercept when regressing the first series on the remaining series. Default true.
+        Include an intercept when regressing the first series on the remaining series. Default True.
     lshort
-        Use the short lag-truncation rule (division by 100); false uses division by 30. Default true.
+        Use the short lag-truncation rule (division by 100); false uses division by 30. Default True.
 
     rStats.js: poTest
     """
@@ -17200,7 +17200,7 @@ def power_transform(x: ArrayLike, *, family: Literal["bcPower", "yjPower"] | Non
 
     The values are a sample: their order plays no part, and lambda is continuous. For Box-Cox the estimate does not
     depend on the unit of `x`; a Yeo-Johnson estimate does (it transforms 1 + |x|). The estimate is the maximum of the
-    likelihood to full precision; car's optimiser stops at about 1e-6, and on some samples without converging. `logLik`
+    likelihood to full precision; car's optimiser stops at about 1e-6, and on some samples without converging. `log_lik`
     includes the constants of the normal density (car's `value` is -logLik - n/2 (log(2 pi) + 1)). With only 2 different
     values a transformation cannot change the shape of the sample; lambda is then returned with a warning. For a time
     series with a trend or seasons see `box_cox_lambda`.
@@ -17238,7 +17238,7 @@ def pp_test(x: ArrayLike, *, alternative: Literal["stationary", "explosive"] | N
     type
         Phillips-Perron statistic: Z(alpha) (default) or Z(t_alpha).
     lshort
-        Use the short truncation-lag rule. Default true.
+        Use the short truncation-lag rule. Default True.
 
     rStats.js: ppTest
     """
@@ -17493,7 +17493,7 @@ def predict_holt_winters(fit: Any, *, n_ahead: float | None = None, prediction_i
     n_ahead
         Number of future observations to predict. Default 1.
     prediction_interval
-        Include prediction intervals. Default false.
+        Include prediction intervals. Default False.
     level
         Confidence level of the prediction intervals. Default 0.95.
 
@@ -17627,7 +17627,7 @@ def prediction_band_data(fit: Any, newdata: Any, *, level: float | None = None) 
     new observation), from `predict`, over the given new predictor values.
     Not an R function. R's plots draw these values without returning them.
 
-    Layer `band`: `x` (the first predictor's value; the level of a factor), `fit`, `confLower`, `confUpper`, `predLower`, `predUpper`.
+    Layer `band`: `x` (the first predictor's value; the level of a factor), `fit`, `conf_lower`, `conf_upper`, `pred_lower`, `pred_upper`.
 
     Parameters
     ----------
@@ -17731,7 +17731,7 @@ def print(x: Any, *, locale: Any = None, as_: Literal["text", "markdown"] | None
     x
         Statistical result or other value to print.
     locale
-        The words to use: English by default, `localeJa()`, or a locale of your own.
+        The words to use: English by default, `locale_ja()`, or a locale of your own.
     as_
         `"text"` (default, for a console or a `<pre>`) or `"markdown"`.
     digits
@@ -17750,7 +17750,7 @@ def print(x: Any, *, locale: Any = None, as_: Literal["text", "markdown"] | None
 
     rStats.js: print
     """
-    return call("format/index/print", (x,), {"locale": locale, "as": as_, "digits": digits, "full": full, "explain": explain, "exponentiate": exponentiate, "backtransf": backtransf}, 1)
+    return print_result(x, {"locale": locale, "as": as_, "digits": digits, "full": full, "explain": explain, "exponentiate": exponentiate, "backtransf": backtransf})
 
 
 def process_capability(chart: Any, spec_limits: Any, *, target: float | None = None, std_dev: float | None = None, nsigmas: float | None = None, confidence_level: float | None = None) -> Any:
@@ -17922,7 +17922,7 @@ def prop_trend_test(x: ArrayLike, n: ArrayLike, *args: Any) -> Any:
     """Chi-squared test for trend in proportions. Equivalent to R's `prop.trend.test(x, n, score)`. The scores are the
     third argument or the option `score` (giving both is a RangeError).
     Chi-squared test for trend in proportions, with the scores in the options:
-    `propTrendTest(x, n, { score: [0, 1, 2, 4] })`.
+    `prop_trend_test(x, n, {"score": [0, 1, 2, 4]})`.
 
     Parameters
     ----------
@@ -18008,7 +18008,7 @@ def psigamma(x: float, deriv: float | None = None, *, r_compatible: bool | None 
     """Polygamma function, the derivative of order `deriv` of `digamma`. Equivalent to R's
     `psigamma()`. Takes a single number.
 
-    `psigamma(-Infinity, deriv)` is `Infinity` for odd `deriv` as in R, which treats it like the poles
+    `psigamma(-inf, deriv)` is `inf` for odd `deriv` as in R, which treats it like the poles
     (`NaN` with `r_compatible=False`). Unlike R, which returns `NaN` for `x < 0` with `deriv >= 6` and
     where the result overflows, the value is computed there.
 
@@ -18024,7 +18024,7 @@ def psigamma(x: float, deriv: float | None = None, *, r_compatible: bool | None 
 
     Returns
     -------
-    psi^(deriv)(x). At zero and the negative integers, `Infinity` for odd `deriv` and `NaN` for even.
+    psi^(deriv)(x). At zero and the negative integers, `inf` for odd `deriv` and `NaN` for even.
     `NaN` if `deriv` is outside 0 to 100.
 
     rStats.js: psigamma
@@ -18721,7 +18721,7 @@ def qcc(data: Any, *, type: Any = None, sizes: ArrayLike | None = None, center: 
 
 def qcc_groups(data: ArrayLike, sample: Any) -> Any:
     """Groups data by a sample indicator into one row per sample, for `qcc`. A missing sample identifier (`None`,
-    `undefined` or NaN) leaves its observation out, as R's NA (1.46.0: a NaN identifier was a group of its own, as R's
+    `None` or NaN) leaves its observation out, as R's NA (1.46.0: a NaN identifier was a group of its own, as R's
     NaN, while `None` was left out; D1494).
 
     Equivalent to `qcc::qcc.groups()` in R.
@@ -19119,7 +19119,7 @@ def qmvt(p: float, df: float, *, tail: Literal["both.tails", "lower.tail", "uppe
     `tail`), as mvtnorm's `qmvt(p, tail, df, corr)` (df 0 or Infinity: the normal; a negative df: NaN; as mvtnorm).
     With `sigma` instead of `corr`, c is common to the coordinates on their own scales (the limits ±c of every
     coordinate of T with scale matrix `sigma`), as mvtnorm's
-    `qmvt(p, tail, df, sigma = )` (before 1.34.0 the standard deviations were ignored). Deterministic, see
+    `qmvt(p, tail, df, sigma =)` (before 1.34.0 the standard deviations were ignored). Deterministic, see
     `pmvt`; the probabilities are computed to `abseps` (default 1e-5 here, R's 1e-3), which puts c within about
     1e-4. Equivalent to `mvtnorm::qmvt()` in R.
 
@@ -19151,7 +19151,7 @@ def qmvt(p: float, df: float, *, tail: Literal["both.tails", "lower.tail", "uppe
 def qnbinom(p: Any, size: Any, *, prob: Any = None, mu: Any = None, lower_tail: bool | None = None, log_p: bool | None = None) -> Any:
     """Quantile function of the negative binomial distribution (number of failures before the `size`-th success). Equivalent to R's `qnbinom(p, size, prob, mu, lower.tail = TRUE, log.p = FALSE)`.
 
-    The distribution is parameterized by `size` and exactly one of `prob` or `mu`. With `mu`, `size = Infinity` gives the Poisson distribution.
+    The distribution is parameterized by `size` and exactly one of `prob` or `mu`. With `mu`, `size = inf` gives the Poisson distribution.
 
     Parameters
     ----------
@@ -19342,7 +19342,7 @@ def qr_coef(q: Any, y: Any) -> Any:
 
     Coefficients are returned in the original column order. Coefficients of columns that were not used
     (those after position `rank` in `pivot`) are `NaN` (R's `NA`). For a decomposition computed with
-    `lapack: true`, the first `min(nrow, ncol)` pivoted columns are used.
+    `lapack=True`, the first `min(nrow, ncol)` pivoted columns are used.
     Least-squares coefficients for each column of a matrix response.
     Least-squares coefficients.
 
@@ -19368,7 +19368,7 @@ def qr_fitted(q: Any, y: Any, *, k: float | None = None) -> Any:
     """Least-squares fitted values for a vector response: the projection of `y` onto the space spanned by the
     first `k` pivoted columns. Equivalent to R's `qr.fitted()`.
 
-    Not supported for a decomposition computed with `lapack: true` (throws).
+    Not supported for a decomposition computed with `lapack=True` (throws).
     Least-squares fitted values for each column of a matrix response.
     Least-squares fitted values.
 
@@ -19482,7 +19482,7 @@ def qr_resid(q: Any, y: Any) -> Any:
     """Least-squares residuals for a vector response: `y` minus its projection onto the space spanned by the
     first `rank` pivoted columns. Equivalent to R's `qr.resid()`.
 
-    Not supported for a decomposition computed with `lapack: true` (throws).
+    Not supported for a decomposition computed with `lapack=True` (throws).
     Least-squares residuals for each column of a matrix response.
     Least-squares residuals.
 
@@ -19510,7 +19510,7 @@ def qr_solve(a: Any, b: Any = None, *, tol: float | None = None) -> Any:
     Throws if the rank is less than `min(nrow, ncol)`. When `b` is omitted, returns the inverse of `a` (square
     matrices only). For a wide matrix, coefficients of unused columns are set to 0 (as in R).
 
-    A LAPACK decomposition (`qr(a, { lapack: true })`) has no rank, so it throws instead if some `|R[k][k]|` is at most
+    A LAPACK decomposition (`qr(a, lapack=True)`) has no rank, so it throws instead if some `|R[k][k]|` is at most
     `tol * |R[0][0]|` (`tol` from `options`, default `1e-7`), which R's `qr.solve()` does not detect.
 
     Parameters
@@ -19706,7 +19706,7 @@ def quade_test(y: Any, data: Any = None, *, na_action: Literal["omit", "fail"] |
     y
         Blocks as rows, treatments as columns. Rows with a missing value are dropped.
 
-        There is also a formula form, `quadeTest("y ~ w | b", data)` (next overload).
+        There is also a formula form, `quade_test("y ~ w | b", data)` (next overload).
     data
         The data frame: an object of columns (`None` or `NaN` for a missing value).
     na_action
@@ -19882,7 +19882,7 @@ def r_wishart(n: float, df: float, sigma: Any) -> Any:
 
 def range(x: ArrayLike, *, na_rm: bool | None = None) -> Any:
     """`[min, max]` of the values. Equivalent to R's `range()`. `[NaN, NaN]` with a missing value unless `na_rm`;
-    `[Infinity, -Infinity]` for an empty vector.
+    `[inf, -inf]` for an empty vector.
 
     Parameters
     ----------
@@ -20124,7 +20124,7 @@ def read_csv(input: Any, *, header: bool | None = None, sep: str | None = None, 
         the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)
         In Python: a path (a string without a line break is one), bytes, or an open file.
     header
-        The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true
+        The first line holds the names (R's `header`); readTable's default False, readCsv's and readDelim's true
     sep
         The separator (R's `sep`): one character, or "" for runs of white space (readTable's default)
     quote
@@ -20141,35 +20141,35 @@ def read_csv(input: Any, *, header: bool | None = None, sep: str | None = None, 
     na_strings
         The texts that are missing values (R's `na.strings`); default ["NA"]
     col_classes
-        The class of every column, or one per column, or by column name (R's `col_classes`); default by the values
+        The class of every column, or one per column, or by column name (R's `colClasses`); default by the values
     nrows
         The most rows to read (R's `nrows`); a negative number reads all
     skip
         The lines to skip before reading (R's `skip`)
     check_names
-        Repair the names as make.names does, unique (R's `check.names`); default true
+        Repair the names as make.names does, unique (R's `check.names`); default True
     fill
-        Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true
+        Fill short rows with missing values (R's `fill`); readTable's default False, readCsv's and readDelim's true
     strip_white
-        Drop the blanks around unquoted fields (R's `strip.white`); default false
+        Drop the blanks around unquoted fields (R's `strip.white`); default False
     blank_lines_skip
-        Skip blank lines (R's `blank.lines.skip`); default true
+        Skip blank lines (R's `blank.lines.skip`); default True
     comment_char
         The comment character (R's `comment.char`): readTable's default "#", readCsv's and readDelim's ""; "" for none
     allow_escapes
-        Read C-style escapes such as \\t and \\n in the fields (R's `allow_escapes`); default false
+        Read C-style escapes such as \\t and \\n in the fields (R's `allowEscapes`); default False
     flush
-        Ignore the fields after the last column (R's `flush`); default false
+        Ignore the fields after the last column (R's `flush`); default False
     strings_as_factors
-        Text columns as factors (R's `strings_as_factors`); default false
+        Text columns as factors (R's `stringsAsFactors`); default False
     try_logical
-        "TRUE"/"FALSE"/"T"/"F" columns as logical (R's `try_logical`, R 4.3); default true
+        "TRUE"/"FALSE"/"T"/"F" columns as logical (R's `tryLogical`, R 4.3); default True
     encoding
         The encoding of bytes given (R's `fileEncoding`): R's and iconv's names ("UTF-8", "CP932", "SJIS", "EUC-JP",
         "latin1") or TextDecoder's, or "auto" (the default): UTF-8, Shift_JIS or EUC-JP, the one the bytes fit (a few
         broken bytes are read as U+FFFD, with a warning); windows-1252 when none fits. Not used for a string
     strict
-        Read broken text as R does (default false). By default, beyond R, broken text is read as far as it goes, with a
+        Read broken text as R does (default False). By default, beyond R, broken text is read as far as it goes, with a
         warning naming the lines: a quote that is never closed is a character (R loses the data after it), a short line
         is filled (R stops without `fill`), a longer line or a longer first line adds columns named V and their position (R
         wraps it into the next row, or stops), a value not of its column's `col_classes` is missing, and missing or
@@ -20190,7 +20190,7 @@ def read_csv2(input: Any, *, header: bool | None = None, sep: str | None = None,
         the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)
         In Python: a path (a string without a line break is one), bytes, or an open file.
     header
-        The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true
+        The first line holds the names (R's `header`); readTable's default False, readCsv's and readDelim's true
     sep
         The separator (R's `sep`): one character, or "" for runs of white space (readTable's default)
     quote
@@ -20207,35 +20207,35 @@ def read_csv2(input: Any, *, header: bool | None = None, sep: str | None = None,
     na_strings
         The texts that are missing values (R's `na.strings`); default ["NA"]
     col_classes
-        The class of every column, or one per column, or by column name (R's `col_classes`); default by the values
+        The class of every column, or one per column, or by column name (R's `colClasses`); default by the values
     nrows
         The most rows to read (R's `nrows`); a negative number reads all
     skip
         The lines to skip before reading (R's `skip`)
     check_names
-        Repair the names as make.names does, unique (R's `check.names`); default true
+        Repair the names as make.names does, unique (R's `check.names`); default True
     fill
-        Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true
+        Fill short rows with missing values (R's `fill`); readTable's default False, readCsv's and readDelim's true
     strip_white
-        Drop the blanks around unquoted fields (R's `strip.white`); default false
+        Drop the blanks around unquoted fields (R's `strip.white`); default False
     blank_lines_skip
-        Skip blank lines (R's `blank.lines.skip`); default true
+        Skip blank lines (R's `blank.lines.skip`); default True
     comment_char
         The comment character (R's `comment.char`): readTable's default "#", readCsv's and readDelim's ""; "" for none
     allow_escapes
-        Read C-style escapes such as \\t and \\n in the fields (R's `allow_escapes`); default false
+        Read C-style escapes such as \\t and \\n in the fields (R's `allowEscapes`); default False
     flush
-        Ignore the fields after the last column (R's `flush`); default false
+        Ignore the fields after the last column (R's `flush`); default False
     strings_as_factors
-        Text columns as factors (R's `strings_as_factors`); default false
+        Text columns as factors (R's `stringsAsFactors`); default False
     try_logical
-        "TRUE"/"FALSE"/"T"/"F" columns as logical (R's `try_logical`, R 4.3); default true
+        "TRUE"/"FALSE"/"T"/"F" columns as logical (R's `tryLogical`, R 4.3); default True
     encoding
         The encoding of bytes given (R's `fileEncoding`): R's and iconv's names ("UTF-8", "CP932", "SJIS", "EUC-JP",
         "latin1") or TextDecoder's, or "auto" (the default): UTF-8, Shift_JIS or EUC-JP, the one the bytes fit (a few
         broken bytes are read as U+FFFD, with a warning); windows-1252 when none fits. Not used for a string
     strict
-        Read broken text as R does (default false). By default, beyond R, broken text is read as far as it goes, with a
+        Read broken text as R does (default False). By default, beyond R, broken text is read as far as it goes, with a
         warning naming the lines: a quote that is never closed is a character (R loses the data after it), a short line
         is filled (R stops without `fill`), a longer line or a longer first line adds columns named V and their position (R
         wraps it into the next row, or stops), a value not of its column's `col_classes` is missing, and missing or
@@ -20256,7 +20256,7 @@ def read_delim(input: Any, *, header: bool | None = None, sep: str | None = None
         the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)
         In Python: a path (a string without a line break is one), bytes, or an open file.
     header
-        The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true
+        The first line holds the names (R's `header`); readTable's default False, readCsv's and readDelim's true
     sep
         The separator (R's `sep`): one character, or "" for runs of white space (readTable's default)
     quote
@@ -20273,35 +20273,35 @@ def read_delim(input: Any, *, header: bool | None = None, sep: str | None = None
     na_strings
         The texts that are missing values (R's `na.strings`); default ["NA"]
     col_classes
-        The class of every column, or one per column, or by column name (R's `col_classes`); default by the values
+        The class of every column, or one per column, or by column name (R's `colClasses`); default by the values
     nrows
         The most rows to read (R's `nrows`); a negative number reads all
     skip
         The lines to skip before reading (R's `skip`)
     check_names
-        Repair the names as make.names does, unique (R's `check.names`); default true
+        Repair the names as make.names does, unique (R's `check.names`); default True
     fill
-        Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true
+        Fill short rows with missing values (R's `fill`); readTable's default False, readCsv's and readDelim's true
     strip_white
-        Drop the blanks around unquoted fields (R's `strip.white`); default false
+        Drop the blanks around unquoted fields (R's `strip.white`); default False
     blank_lines_skip
-        Skip blank lines (R's `blank.lines.skip`); default true
+        Skip blank lines (R's `blank.lines.skip`); default True
     comment_char
         The comment character (R's `comment.char`): readTable's default "#", readCsv's and readDelim's ""; "" for none
     allow_escapes
-        Read C-style escapes such as \\t and \\n in the fields (R's `allow_escapes`); default false
+        Read C-style escapes such as \\t and \\n in the fields (R's `allowEscapes`); default False
     flush
-        Ignore the fields after the last column (R's `flush`); default false
+        Ignore the fields after the last column (R's `flush`); default False
     strings_as_factors
-        Text columns as factors (R's `strings_as_factors`); default false
+        Text columns as factors (R's `stringsAsFactors`); default False
     try_logical
-        "TRUE"/"FALSE"/"T"/"F" columns as logical (R's `try_logical`, R 4.3); default true
+        "TRUE"/"FALSE"/"T"/"F" columns as logical (R's `tryLogical`, R 4.3); default True
     encoding
         The encoding of bytes given (R's `fileEncoding`): R's and iconv's names ("UTF-8", "CP932", "SJIS", "EUC-JP",
         "latin1") or TextDecoder's, or "auto" (the default): UTF-8, Shift_JIS or EUC-JP, the one the bytes fit (a few
         broken bytes are read as U+FFFD, with a warning); windows-1252 when none fits. Not used for a string
     strict
-        Read broken text as R does (default false). By default, beyond R, broken text is read as far as it goes, with a
+        Read broken text as R does (default False). By default, beyond R, broken text is read as far as it goes, with a
         warning naming the lines: a quote that is never closed is a character (R loses the data after it), a short line
         is filled (R stops without `fill`), a longer line or a longer first line adds columns named V and their position (R
         wraps it into the next row, or stops), a value not of its column's `col_classes` is missing, and missing or
@@ -20322,7 +20322,7 @@ def read_delim2(input: Any, *, header: bool | None = None, sep: str | None = Non
         the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)
         In Python: a path (a string without a line break is one), bytes, or an open file.
     header
-        The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true
+        The first line holds the names (R's `header`); readTable's default False, readCsv's and readDelim's true
     sep
         The separator (R's `sep`): one character, or "" for runs of white space (readTable's default)
     quote
@@ -20339,35 +20339,35 @@ def read_delim2(input: Any, *, header: bool | None = None, sep: str | None = Non
     na_strings
         The texts that are missing values (R's `na.strings`); default ["NA"]
     col_classes
-        The class of every column, or one per column, or by column name (R's `col_classes`); default by the values
+        The class of every column, or one per column, or by column name (R's `colClasses`); default by the values
     nrows
         The most rows to read (R's `nrows`); a negative number reads all
     skip
         The lines to skip before reading (R's `skip`)
     check_names
-        Repair the names as make.names does, unique (R's `check.names`); default true
+        Repair the names as make.names does, unique (R's `check.names`); default True
     fill
-        Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true
+        Fill short rows with missing values (R's `fill`); readTable's default False, readCsv's and readDelim's true
     strip_white
-        Drop the blanks around unquoted fields (R's `strip.white`); default false
+        Drop the blanks around unquoted fields (R's `strip.white`); default False
     blank_lines_skip
-        Skip blank lines (R's `blank.lines.skip`); default true
+        Skip blank lines (R's `blank.lines.skip`); default True
     comment_char
         The comment character (R's `comment.char`): readTable's default "#", readCsv's and readDelim's ""; "" for none
     allow_escapes
-        Read C-style escapes such as \\t and \\n in the fields (R's `allow_escapes`); default false
+        Read C-style escapes such as \\t and \\n in the fields (R's `allowEscapes`); default False
     flush
-        Ignore the fields after the last column (R's `flush`); default false
+        Ignore the fields after the last column (R's `flush`); default False
     strings_as_factors
-        Text columns as factors (R's `strings_as_factors`); default false
+        Text columns as factors (R's `stringsAsFactors`); default False
     try_logical
-        "TRUE"/"FALSE"/"T"/"F" columns as logical (R's `try_logical`, R 4.3); default true
+        "TRUE"/"FALSE"/"T"/"F" columns as logical (R's `tryLogical`, R 4.3); default True
     encoding
         The encoding of bytes given (R's `fileEncoding`): R's and iconv's names ("UTF-8", "CP932", "SJIS", "EUC-JP",
         "latin1") or TextDecoder's, or "auto" (the default): UTF-8, Shift_JIS or EUC-JP, the one the bytes fit (a few
         broken bytes are read as U+FFFD, with a warning); windows-1252 when none fits. Not used for a string
     strict
-        Read broken text as R does (default false). By default, beyond R, broken text is read as far as it goes, with a
+        Read broken text as R does (default False). By default, beyond R, broken text is read as far as it goes, with a
         warning naming the lines: a quote that is never closed is a character (R loses the data after it), a short line
         is filled (R stops without `fill`), a longer line or a longer first line adds columns named V and their position (R
         wraps it into the next row, or stops), a value not of its column's `col_classes` is missing, and missing or
@@ -20383,7 +20383,7 @@ def read_dta(bytes: Any, *, encoding: str | None = None, col_select: Any = None,
     """Reads a Stata data file (`.dta`, the formats of Stata 4 to Stata 19: 104 to 121), as haven's `read_dta` does: the
     data, the variable labels, the value labels (in the file's order), the display formats; dates (%td) as days since
     1970-01-01, date-times (%tc, and %tC with its leap seconds taken out) as seconds since 1970 UTC. Stata's
-    extended missing values `.a` to `.z` are null in the data, their letters in the column's `missingTags` (haven's
+    extended missing values `.a` to `.z` are null in the data, their letters in the column's `missing_tags` (haven's
     `tagged_na`); their labels are kept with the others, and `as_factor` turns them into levels as haven does.
     Long strings (strL) are read; strings keep their trailing blanks, which Stata keeps (haven drops them; the labels
     lose theirs, as in haven).
@@ -20434,7 +20434,7 @@ def read_por(bytes: Any, *, user_na: bool | None = None, col_select: Any = None,
         In Python: a path (a string without a line break is one), bytes, or an open file.
     user_na
         Keep the values that are user-defined missing values (haven's `user_na = TRUE`); by default (`False`) they are
-        null, as in haven. Either way the missing values are listed in the column's `userMissing`.
+        null, as in haven. Either way the missing values are listed in the column's `user_missing`.
     col_select
         The columns to read, by name (haven's `col_select` with names). The columns come in the file's order, as haven
         gives them. An unknown name is an error.
@@ -20513,7 +20513,7 @@ def read_sav(bytes: Any, *, encoding: str | None = None, user_na: bool | None = 
         R writes Shift_JIS strings) is read as `"auto"` too, with a warning. Not in R: the automatic choice.
     user_na
         Keep the values that are user-defined missing values (haven's `user_na = TRUE`); by default (`False`) they are
-        null, as in haven. Either way the missing values are listed in the column's `userMissing`.
+        null, as in haven. Either way the missing values are listed in the column's `user_missing`.
     col_select
         The columns to read, by name (haven's `col_select` with names). The columns come in the file's order, as haven
         gives them. An unknown name is an error.
@@ -20550,7 +20550,7 @@ def read_table(input: Any, *, header: bool | None = None, sep: str | None = None
         the text, or the bytes of a file
         In Python: a path (a string without a line break is one), bytes, or an open file.
     header
-        The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true
+        The first line holds the names (R's `header`); readTable's default False, readCsv's and readDelim's true
     sep
         The separator (R's `sep`): one character, or "" for runs of white space (readTable's default)
     quote
@@ -20567,35 +20567,35 @@ def read_table(input: Any, *, header: bool | None = None, sep: str | None = None
     na_strings
         The texts that are missing values (R's `na.strings`); default ["NA"]
     col_classes
-        The class of every column, or one per column, or by column name (R's `col_classes`); default by the values
+        The class of every column, or one per column, or by column name (R's `colClasses`); default by the values
     nrows
         The most rows to read (R's `nrows`); a negative number reads all
     skip
         The lines to skip before reading (R's `skip`)
     check_names
-        Repair the names as make.names does, unique (R's `check.names`); default true
+        Repair the names as make.names does, unique (R's `check.names`); default True
     fill
-        Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true
+        Fill short rows with missing values (R's `fill`); readTable's default False, readCsv's and readDelim's true
     strip_white
-        Drop the blanks around unquoted fields (R's `strip.white`); default false
+        Drop the blanks around unquoted fields (R's `strip.white`); default False
     blank_lines_skip
-        Skip blank lines (R's `blank.lines.skip`); default true
+        Skip blank lines (R's `blank.lines.skip`); default True
     comment_char
         The comment character (R's `comment.char`): readTable's default "#", readCsv's and readDelim's ""; "" for none
     allow_escapes
-        Read C-style escapes such as \\t and \\n in the fields (R's `allow_escapes`); default false
+        Read C-style escapes such as \\t and \\n in the fields (R's `allowEscapes`); default False
     flush
-        Ignore the fields after the last column (R's `flush`); default false
+        Ignore the fields after the last column (R's `flush`); default False
     strings_as_factors
-        Text columns as factors (R's `strings_as_factors`); default false
+        Text columns as factors (R's `stringsAsFactors`); default False
     try_logical
-        "TRUE"/"FALSE"/"T"/"F" columns as logical (R's `try_logical`, R 4.3); default true
+        "TRUE"/"FALSE"/"T"/"F" columns as logical (R's `tryLogical`, R 4.3); default True
     encoding
         The encoding of bytes given (R's `fileEncoding`): R's and iconv's names ("UTF-8", "CP932", "SJIS", "EUC-JP",
         "latin1") or TextDecoder's, or "auto" (the default): UTF-8, Shift_JIS or EUC-JP, the one the bytes fit (a few
         broken bytes are read as U+FFFD, with a warning); windows-1252 when none fits. Not used for a string
     strict
-        Read broken text as R does (default false). By default, beyond R, broken text is read as far as it goes, with a
+        Read broken text as R does (default False). By default, beyond R, broken text is read as far as it goes, with a
         warning naming the lines: a quote that is never closed is a character (R loses the data after it), a short line
         is filled (R stops without `fill`), a longer line or a longer first line adds columns named V and their position (R
         wraps it into the next row, or stops), a value not of its column's `col_classes` is missing, and missing or
@@ -20637,7 +20637,7 @@ def read_xlsx(bytes: Any, *, sheet: Any = None, range: str | None = None, col_na
     na
         The texts that are missing values (readxl's `na`), compared with the cell's text as stored. Default [""]
     trim_ws
-        Drop the blanks around texts and names (readxl's `trim_ws`). Default true
+        Drop the blanks around texts and names (readxl's `trim_ws`). Default True
     skip
         The rows to skip before the names (readxl's `skip`); empty rows after them are skipped too. Default 0
     n_max
@@ -20731,7 +20731,7 @@ def ref_grid(fit: Any, *, at: Any = None, cov_reduce: Any = None, cov_keep: Any 
         Ordinal fits, mode `"latent"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].
     nesting
         Nested factors (R's `nesting`): "B %in% A", "C %in% (A*B)" (several separated by commas, or an array), a record
-        `{ B: "A", C: ["A", "B"] }`, or null for none. Default: detected from the data (a factor whose every level occurs
+        `{"B": "A", "C": ["A", "B"]}`, or null for none. Default: detected from the data (a factor whose every level occurs
         with a single level of another) and from the terms (in an interaction, a factor without a main effect is nested
         in the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as
         R: `y ~ A + A:x` with x at two values has x %in% A).
@@ -20763,7 +20763,7 @@ def regrid(grid: Any, *, transform: Any = None, bias_adjust: bool | None = None,
     """A grid re-expressed on a new scale, as R's `regrid(emm, transform)`: the estimates are back-transformed (the link
     and the response transformation) and become the new linear scale, their covariance by the delta method, so that
     later means and contrasts are of the back-transformed values (differences of probabilities, for instance).
-    `transform="log"` puts them on the log scale (then ratios with `type: "response"`), "logit" on the logit scale. Equivalent to `emmeans::regrid()` in R.
+    `transform="log"` puts them on the log scale (then ratios with `type="response"`), "logit" on the logit scale. Equivalent to `emmeans::regrid()` in R.
 
     Parameters
     ----------
@@ -20773,7 +20773,7 @@ def regrid(grid: Any, *, transform: Any = None, bias_adjust: bool | None = None,
         The new scale: "response" (default), "log", "logit", "probit", "cloglog", "sqrt" or "identity".
     bias_adjust
         Bias-adjust the back-transformed estimates (R's `bias.adjust`): h(η) + h''(η) σ²/2 and its derivative, before any
-        new scale. Default false.
+        new scale. Default False.
     sigma
         The error SD σ of the bias adjustment (default the grid's), one value or one per row.
 
@@ -20881,7 +20881,7 @@ def resolve_text(text: Any, locale: Any = None) -> Any:
     text
         A text of a block (a string, `{ label }`, `{ term }`, `{ msg, params }`, `{ join, sep }` or `{ explain, family }`).
     locale
-        The words: `localeJa()`, a locale of `/locales` or one's own. Default English (`locale_en`).
+        The words: `locale_ja()`, a locale of `/locales` or one's own. Default English (`locale_en`).
 
     Returns
     -------
@@ -21234,7 +21234,7 @@ def rma(yi: Any, vi_or_options: Any = None, *, method: Any = None, mods: Any = N
     data
         The data frame that the formula of `mods` refers to.
     intercept
-        Whether the model has an intercept (default true; without moderators it has one whatever this says, as metafor). An
+        Whether the model has an intercept (default True; without moderators it has one whatever this says, as metafor). An
         own column of 1 among the moderators is the intercept and becomes the first coefficient, as in metafor.
     test
         The tests and intervals of the coefficients: "z", "t" or "knha" (default "z").
@@ -21300,7 +21300,7 @@ def rma_glmm(*, measure: Any, ai: ArrayLike | None = None, bi: ArrayLike | None 
     data
         The data frame that the formula of `mods` refers to.
     intercept
-        Whether the model has an intercept (default true; without moderators it has one whatever this says, as metafor).
+        Whether the model has an intercept (default True; without moderators it has one whatever this says, as metafor).
     model
         The model type for OR and IRR (default "UM.FS").
     method
@@ -21308,7 +21308,7 @@ def rma_glmm(*, measure: Any, ai: ArrayLike | None = None, bi: ArrayLike | None 
     coding
         The coding of the group in the random part of UM.FS and UM.RS: 1/2 (default: +-1/2), 1 or 0 (other values are an error, as metafor).
     cor
-        UM.RS: correlated random study and group effects (default false).
+        UM.RS: correlated random study and group effects (default False).
     test
         The tests and intervals of the coefficients: "z" (normal) or "t" (default "z").
     level
@@ -21322,7 +21322,7 @@ def rma_glmm(*, measure: Any, ai: ArrayLike | None = None, bi: ArrayLike | None 
     to
         When `add` is added to the cells (default "only0").
     drop00
-        Drop the tables with no events (or only events) in both groups (OR, IRR; default true).
+        Drop the tables with no events (or only events) in both groups (OR, IRR; default True).
 
     Returns
     -------
@@ -21353,7 +21353,7 @@ def rma_mh(*, measure: Any = None, x1i: ArrayLike | None = None, t1i: ArrayLike 
     t2i
         The person-times of group 2 (IRR, IRD).
     correct
-        The continuity correction of the Cochran-Mantel-Haenszel test (OR) and of the Mantel-Haenszel test (IRR). Default true.
+        The continuity correction of the Cochran-Mantel-Haenszel test (OR) and of the Mantel-Haenszel test (IRR). Default True.
     ai
         The 2x2 tables: events of group 1 (with bi, ci, di; or with ci, n1i, n2i).
     bi
@@ -21371,7 +21371,7 @@ def rma_mh(*, measure: Any = None, x1i: ArrayLike | None = None, t1i: ArrayLike 
     to
         When `add` is added, one value or two as `add`. Default "only0".
     drop00
-        Drop the tables with no events (or only events) in both groups, one value or two as `add`. Default true.
+        Drop the tables with no events (or only events) in both groups, one value or two as `add`. Default True.
     level
         Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.
     slab
@@ -21421,7 +21421,7 @@ def rma_mv(yi: ArrayLike, v: Any, *, mods: Any = None, data: Any = None, interce
     data
         The data of the formulas (mods and random).
     intercept
-        Add an intercept to the moderators given as numbers (default true; a formula decides for itself; without moderators the intercept is fitted, as metafor).
+        Add an intercept to the moderators given as numbers (default True; a formula decides for itself; without moderators the intercept is fitted, as metafor).
     random
         The random effects: one formula or a list, `"~ 1 | id"`, `"~ 1 | a/b"`, `"~ inner | outer"` (at most two of these).
     struct
@@ -21440,7 +21440,7 @@ def rma_mv(yi: ArrayLike, v: Any, *, mods: Any = None, data: Any = None, interce
     cvvc
         Whether to give the variance-covariance matrix of the estimated variance and correlation components (metafor's
         `cvvc`): the inverse of the Hessian of the log-likelihood (the restricted one for REML) at the estimates, in the
-        components' own scale, as the field `vvc` with the names in `vvcNames`. Not offered: metafor's `"varcov"`. Default false.
+        components' own scale, as the field `vvc` with the names in `vvc_names`. Not offered: metafor's `"varcov"`. Default False.
     r
         Known correlation matrices of `~ 1 | id` terms, by the name of the term (`{ species: { names, values } }`): the
         random effects of different levels correlated as the matrix says (a phylogenetic or genetic correlation).
@@ -21514,7 +21514,7 @@ def rma_peto(*, ai: ArrayLike | None = None, bi: ArrayLike | None = None, ci: Ar
     to
         When `add` is added, one value or two as `add`. Default "only0".
     drop00
-        Drop the tables with no events (or only events) in both groups, one value or two as `add`. Default true.
+        Drop the tables with no events (or only events) in both groups, one value or two as `add`. Default True.
     level
         Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.
     slab
@@ -21718,12 +21718,12 @@ def robust_rma(fit: Any, cluster: Any, *, adjust: bool | None = None, club_sandw
     cluster
         The cluster of each estimate (of the estimates the fit used).
     adjust
-        Multiply the sandwich by n / (n - p), n the number of clusters (CR1; default true). Ignored with clubSandwich.
+        Multiply the sandwich by n / (n - p), n the number of clusters (CR1; default True). Ignored with clubSandwich.
     club_sandwich
         The CR2 estimator (Bell and McCaffrey's bias-reduced linearization in Pustejovsky and Tipton's 2018 form, the
         working model the fit's marginal covariance) with Satterthwaite degrees of freedom for the t tests and the HTZ
         test (Tipton and Pustejovsky 2015) for the coefficients in btt, as metafor's `clubSandwich = TRUE` (computed by
-        rStats.js, not by the clubSandwich package; default false).
+        rStats.js, not by the clubSandwich package; default False).
 
     Returns
     -------
@@ -21739,7 +21739,7 @@ def roc(x: Any, y: Any = None, *, levels: Any = None, direction: Any = None, na_
 
     The first level of the response is the control, the second the case (with more than two levels the first two are
     used, with pROC's warning). The thresholds are the midpoints between consecutive distinct values, with `-Infinity`
-    and `Infinity` at the ends, and the points are stored as pROC stores them, by increasing specificity. The AUC is
+    and `inf` at the ends, and the points are stored as pROC stores them, by increasing specificity. The AUC is
     computed from the counts as U/(mn) and rounded once. Infinite predictor values are an error (pROC returns NaN with
     a warning), as are an empty class and, with `na_rm=False`, missing values (pROC returns NA).
     The ROC curve from a formula `response ~ predictor` and a data frame; the rows where either is missing are dropped.
@@ -21805,7 +21805,7 @@ def roc_test(a: Any, b: Any, c: Any = None, *, method: Literal["bootstrap", "sen
     cases in each curve, as does the stratified bootstrap. The method is DeLong's unless given (pROC switches to the
     bootstrap silently for curves of different directions; here DeLong's test gives pROC's warning).
 
-    `dataUsage` of two curves given as fits: the counts of each curve are its part (`parts["1"]` and `parts["2"]`, each
+    `data_usage` of two curves given as fits: the counts of each curve are its part (`parts["1"]` and `parts["2"]`, each
     with its own `controls` and `cases`), as for every comparison of fits; the top level repeats the first curve's
     counts, so that its `dropped` indices are those of the first curve's observations.
     Tests the difference of the areas under the ROC curves of two predictors of the same response (paired);
@@ -21987,8 +21987,8 @@ def rq_summary(fit: Any, *, se: Literal["rank", "boot", "nid", "ker"] | None = N
     se
         Standard-error or interval method used for the summary.
     r
-        Number of bootstrap replicates for `se="boot"` (R's `r`, default 200). The resampling draws from the package's random
-        stream, so `setSeed(s)` before the call gives R's result after `set.seed(s)`.
+        Number of bootstrap replicates for `se="boot"` (R's `R`, default 200). The resampling draws from the package's random
+        stream, so `set_seed(s)` before the call gives R's result after `set.seed(s)`.
     bsmethod
         Bootstrap method for `se="boot"`. Only `"xy"` (the pairs bootstrap, R's default) is supported.
     covariance
@@ -22059,7 +22059,7 @@ def rt(n: float, df: Any, *, ncp: Any = None) -> Any:
     n
         Number of values to generate (fractions are truncated, as in R).
     df
-        Degrees of freedom (may be `Infinity`).
+        Degrees of freedom (may be `inf`).
     ncp
 
     Returns
@@ -22183,7 +22183,7 @@ def rwf(y: ArrayLike, *, h: float | None = None, drift: bool | None = None, leve
     h
         Number of future observations to forecast. Default 10.
     drift
-        Include a drift estimated from the observed steps. Default false.
+        Include a drift estimated from the observed steps. Default False.
     level
         Prediction-interval confidence levels in percent (levels all inside (0, 1) are read as fractions, as forecast does; below 0 or above 99.99 is an error). Default [80, 95].
     lag
@@ -22353,7 +22353,7 @@ def scheffe_test(x: ArrayLike, g: Any, *, levels: Any = None) -> Any:
     g
         Group labels, parallel to `x` (groups in the order of the sorted labels, or of `levels.g`).
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -22444,7 +22444,7 @@ def se_sp_ppv_npv(cutpoint: float, time: ArrayLike, delta: ArrayLike, marker: Ar
     marker
         the marker
     iid
-        Compute the iid representation and the standard errors (marginal weights only). Default false.
+        Compute the iid representation and the standard errors (marginal weights only). Default False.
     cause
         The event of interest among the values of `delta`. Default 1.
     weighting
@@ -22544,7 +22544,7 @@ def selection_design(*, p: float, d: float, k: float, n: float | None = None, pr
 
 def seq(from_: float | None = None, to: float | None = None, *, by: float | None = None, length_out: float | None = None) -> Any:
     """Regular sequences. Equivalent to R's `seq()`. `seq(from, to)` steps by ±1; `by` steps by the increment, up to
-    `to`; `length_out` gives that many values, both ends exact. `from_` or `to` may be omitted (`undefined`) when the
+    `to`; `length_out` gives that many values, both ends exact. `from_` or `to` may be omitted (`None`) when the
     other two are given; `seq(n)` alone is `1, 2, ..., n`.
 
     Parameters
@@ -22603,10 +22603,10 @@ def set_random_seed(state: Any) -> Any:
 def set_seed(seed: float) -> Any:
     """Seeds the random number generator. Equivalent to R's `set.seed()`.
 
-    Seeds the current generator, R's default `RNGkind("Mersenne-Twister", "Inversion", "Rejection")`
+    Seeds the current generator, R's default `rng_kind("Mersenne-Twister", "Inversion", "Rejection")`
     unless `rng_kind` chose another, so every `r*` function and `sample`/`sample_int` produce the
     same numbers as in R after the same seed. R's `set.seed(seed, kind, sample.kind = ...)` is
-    `RNGkind({ kind, sampleKind })` followed by `setSeed(seed)` (R itself does the same). As in R
+    `RNGkind({ kind, sampleKind })` followed by `set_seed(seed)` (R itself does the same). As in R
     there is a single global stream shared by all functions; if no seed is set, one is chosen from
     the clock or `crypto.getRandomValues`.
 
@@ -22699,7 +22699,7 @@ def shirley_williams_test(x: ArrayLike, g: Any, *, alternative: Any = None, meth
     nperm
         Number of permutations of `"boot"`. Default `10000`. Use `set_seed` for R's values.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -22790,7 +22790,7 @@ def simulate_glm(fit: Any, *, nsim: float | None = None, seed: float | None = UN
     nsim
         Number of simulated responses. Default `1`.
     seed
-        A seed: `setSeed(seed)` before the draws, and the generator's state before the call restored afterwards, as R's
+        A seed: `set_seed(seed)` before the draws, and the generator's state before the call restored afterwards, as R's
         `simulate(seed = )`. Default: the current stream.
 
     Returns
@@ -22830,7 +22830,7 @@ def simulate_glmer(fit: Any, *, nsim: float | None = None, seed: float | None = 
         (sigma: none). A conditioned term keeps the fit's spherical conditional modes u, so its effects are Λ(θ) u.
     allow_new_levels
         Allow levels of the grouping factors that the fit does not have, and missing grouping values, in newdata (R's
-        `allow.new.levels`; default false, R's error otherwise): a conditioned term adds 0 for them, an unconditioned term
+        `allow.new.levels`; default False, R's error otherwise): a conditioned term adds 0 for them, an unconditioned term
         draws new effects for a new level.
 
     rStats.js: simulateGlmer
@@ -22849,7 +22849,7 @@ def simulate_lm(fit: Any, *, nsim: float | None = None, seed: float | None = UNS
     nsim
         Number of simulated responses. Default `1`.
     seed
-        A seed: `setSeed(seed)` before the draws, and the generator's state before the call restored afterwards, as R's
+        A seed: `set_seed(seed)` before the draws, and the generator's state before the call restored afterwards, as R's
         `simulate(seed = )`. Default: the current stream.
 
     Returns
@@ -22889,7 +22889,7 @@ def simulate_lmer(fit: Any, *, nsim: float | None = None, seed: float | None = U
         (sigma: none). A conditioned term keeps the fit's spherical conditional modes u, so its effects are Λ(θ) u.
     allow_new_levels
         Allow levels of the grouping factors that the fit does not have, and missing grouping values, in newdata (R's
-        `allow.new.levels`; default false, R's error otherwise): a conditioned term adds 0 for them, an unconditioned term
+        `allow.new.levels`; default False, R's error otherwise): a conditioned term adds 0 for them, an unconditioned term
         draws new effects for a new level.
 
     rStats.js: simulateLmer
@@ -22898,7 +22898,7 @@ def simulate_lmer(fit: Any, *, nsim: float | None = None, seed: float | None = U
 
 
 def skewness(x: ArrayLike, *, type: Any = None) -> Any:
-    """Sample skewness. Equivalent to `e1071::skewness()` in R. Missing values are dropped; `{ type: 1 }` is jStat's
+    """Sample skewness. Equivalent to `e1071::skewness()` in R. Missing values are dropped; `type=1` is jStat's
     skewness.
 
     Parameters
@@ -23085,7 +23085,7 @@ def solve(a: Any, b: Any = None, *, tol: float | None = None) -> Any:
     a
         A square matrix (array of rows).
     b
-        Omit (or pass `undefined`) to compute the inverse.
+        Omit (or pass `None`) to compute the inverse.
     tol
         Tolerance for detecting singularity: throws if the estimated reciprocal condition number (one norm) is
         smaller than this. A value of 0 or less disables the check. Default: `Number.EPSILON`.
@@ -23357,7 +23357,7 @@ def split(x: Any, f: Any, *, drop: bool | None = None, levels: Any = None, sep: 
     drop
         With several factors, leave out the combinations without a row. Default `False`.
     levels
-        The levels of the grouping factor in order, `{ f: [...] }` (with several factors `"f[0]"`, `"f[1]"`, ...), as R's
+        The levels of the grouping factor in order, `{"f": [...]}` (with several factors `"f[0]"`, `"f[1]"`, ...), as R's
         `split(x, factor(f, levels = ...))` (values matched by their text; the empty string is missing): the groups in
         this order, a listed level without rows an empty group (unless `drop`), as in R. Every label must be listed (any
         other is an error).
@@ -23653,7 +23653,7 @@ def ssize_paired2x2(pb: float, pc: float, power: float, *, nmax: float | None = 
     1, 2, ... until the power is at least the target. The exact power is not monotone in n (it saw-tooths with the
     discreteness of the test), so a larger n can fall below the target again (with pb 0.3 and pc 0.6 the powers at n = 7
     and 8 are 0.0607 and 0.0523; at practical powers the mixture over the number of discordant pairs smooths it out).
-    exact2x2 has no sample-size function; the powers are those of R's `power_paired2x2` with the same options.
+    exact2x2 has no sample-size function; the powers are those of R's `powerPaired2x2` with the same options.
 
     Not an R function.
 
@@ -23920,7 +23920,7 @@ def stuart_maxwell_test(table: Any) -> Any:
 
     Returns
     -------
-    The test result, with `statisticName` `"chi-squared"`; see `StuartMaxwellTestResult`.
+    The test result, with `statistic_name` `"chi-squared"`; see `StuartMaxwellTestResult`.
 
     rStats.js: stuartMaxwellTest
     """
@@ -24010,7 +24010,7 @@ def surv_plot_data(fit: Any, *, fun: Literal["cloglog", "surv", "event", "cumhaz
     Not an R function. R's plots draw these values without returning them.
 
     Layers: `steps` (`x`, `y`, `ymin`, `ymax`, `group`); `censor` (`x`, `y`, `group`, `n`: the number censored);
-    `riskTable` (`x`, `group`, `nRisk`). Of a `survfit_coxph` result: one curve per `newdata` row (and stratum), the
+    `risk_table` (`x`, `group`, `n_risk`). Of a `survfit_coxph` result: one curve per `newdata` row (and stratum), the
     groups named "curve 2" or "stratum, 2" where there is more than one.
 
     Parameters
@@ -24068,7 +24068,7 @@ def surv_split(formula: str, data: Any, *, cut: ArrayLike, start: str | None = N
     zero
         The start of the first interval of `Surv(time, status)` data. Default 0.
     levels
-        The values of the status column in order, keyed by its name: `{ status: [<censored value>, <event value>] }`
+        The values of the status column in order, keyed by its name: `{"status": [<censored value>, <event value>]}`
         (exactly two, values matched by their text, the empty string missing) writes the event as 0/1 by them, as R's
         `Surv(time, status == <event value>)`; a value not listed is missing (NaN on the last piece), as a value of
         `factor(status, levels = ...)` not among the levels. Only for a status given as a column name.
@@ -24081,13 +24081,13 @@ def surv_split(formula: str, data: Any, *, cut: ArrayLike, start: str | None = N
 def surv_table_data(fit: Any, *, times: ArrayLike | None = None) -> Any:
     """The tables under a survival plot (survminer's risk table, cumulative events and cumulative censored, read off the
     fit as R's `summary(fit, times, extend = TRUE)`): per stratum and time, the number at risk at the time, the events
-    and censored in the interval since the time before (`nEvent`, `nCensor`, as summary.survfit's) and their running
+    and censored in the interval since the time before (`n_event`, `n_censor`, as summary.survfit's) and their running
     totals (`cumEvent`, `cumCensor`, survminer's cumulative tables), the share of the stratum's start at risk, and the
     survival, its limits and the cumulative hazard at the time.
     Not an R function. survminer draws these tables without returning them.
 
-    Layer `rows`: `x` (time), `group`, `nRisk`, `pctRisk` (percent of the stratum's number at the start), `nEvent`,
-    `nCensor`, `cumEvent`, `cumCensor`, `surv`, `lower`, `upper`, `cumhaz`.
+    Layer `rows`: `x` (time), `group`, `n_risk`, `pctRisk` (percent of the stratum's number at the start), `n_event`,
+    `n_censor`, `cumEvent`, `cumCensor`, `surv`, `lower`, `upper`, `cumhaz`.
 
     Parameters
     ----------
@@ -24185,7 +24185,7 @@ def survfit(time: Any, status: Any = None, *, group: Any = None, levels: Any = N
         Confidence level. Default 0.95.
     scale
         Divide the times of the result by this positive number (R's `scale` of `summary.survfit` and `print.survfit`, e.g.
-        365.25 for days to years): `time`, `rmean`, `seRmean`, `median` and the table's rmean, se(rmean), median and
+        365.25 for days to years): `time`, `rmean`, `se_rmean`, `median` and the table's rmean, se(rmean), median and
         limits. A numeric `rmean` stays in the units of `time`. Default 1.
     na_action
         The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `"omit"` (default)
@@ -24310,7 +24310,7 @@ def survival_roc(time: ArrayLike, status: Any, marker: ArrayLike, *, predict_tim
     predict_time
         The time of the prediction (required).
     levels
-        The values of `status` in order, `{ status: [<censored value>, <event value>] }`, as R's `factor(x, levels = ...)`
+        The values of `status` in order, `{"status": [<censored value>, <event value>]}`, as R's `factor(x, levels = ...)`
         (values matched by their text, so `1` and `"1"` are one value; the empty string is missing): survivalROC with the
         status recoded to 0/1. Any value not listed and not missing is then an error. Without it, Surv()'s codings apply.
     cut_values
@@ -24387,7 +24387,7 @@ def survreg(time: Any, event: Any = None, x: Any = None, *, type: Any = None, le
         Iteration controls.
     robust
         The robust (sandwich) variance (R's `robust`): `var` becomes the sum over the observations (or over the `cluster`s)
-        of the weighted dfbeta residuals' cross-product (the model-based one is kept as `naiveVar`) and the table's
+        of the weighted dfbeta residuals' cross-product (the model-based one is kept as `naive_var`) and the table's
         standard errors, z and p follow it. Default `False`, or `True` with a `cluster`.
     cluster
         The cluster of each observation (R's `cluster()`); with it the variance is the robust one summed over the clusters.
@@ -24473,9 +24473,9 @@ def svd(x: Any, *, nu: float | None = None, nv: float | None = None) -> Any:
     x
         A matrix (array of rows).
     nu
-        Number of left singular vectors to compute. Default: `min(nrow, ncol)`. A fraction is truncated toward zero, and values above the number of rows (`Infinity` included) are reduced to it. Negative values and `NaN` are errors.
+        Number of left singular vectors to compute. Default: `min(nrow, ncol)`. A fraction is truncated toward zero, and values above the number of rows (`inf` included) are reduced to it. Negative values and `NaN` are errors.
     nv
-        Number of right singular vectors to compute. Default: `min(nrow, ncol)`. A fraction is truncated toward zero, and values above the number of columns (`Infinity` included) are reduced to it. Negative values and `NaN` are errors.
+        Number of right singular vectors to compute. Default: `min(nrow, ncol)`. A fraction is truncated toward zero, and values above the number of columns (`inf` included) are reduced to it. Negative values and `NaN` are errors.
 
     Returns
     -------
@@ -24494,7 +24494,7 @@ def svyglm(x: Any, y: Any, *, weights: ArrayLike, family: Any = None, levels: An
     The coefficients are those of `glm(y ~ ..., weights = w)`; the variance is the HC0 sandwich of that fit times
     n / (n − 1), and the tests are t tests on n − p degrees of freedom. binomial and quasibinomial give the same table
     (binomial warns about the non-integer successes, as R). AIC is not given (R gives NA). The negative binomial family
-    (`negativeBinomial(theta)`) and the quasi family (`quasi(link, variance)`) are taken since 1.48.0.
+    (`negative_binomial(theta)`) and the quasi family (`quasi(link, variance)`) are taken since 1.48.0.
 
     The rows must be complete, and n is their number. survey's design keeps rows with a missing value in its n
     (svyglm then fits the complete ones), so with m of N rows missing survey's standard errors are
@@ -24513,7 +24513,7 @@ def svyglm(x: Any, y: Any, *, weights: ArrayLike, family: Any = None, levels: An
     family
         The family, as `glm` (default `"gaussian"`).
     levels
-        The values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as `glm`'s
+        The values of a binomial response in order, `{"y": [<failure value>, <success value>]}`, as `glm`'s
         (R's `svyglm(factor(y, levels = ...) ~ x, family = quasibinomial())`); `y` may then hold strings or booleans.
     link
         The link, as `glm`.
@@ -24548,7 +24548,7 @@ def t_test(x: Any, y: Any = None, *, alternative: Any = None, mu: float | None =
     observations, except that with `var_equal=True` a two-sample test needs 1 in each and 3 in all; an
     error is also thrown if the data are essentially constant.
     Student's t-test from a formula and a data frame. As R's `t.test(formula, data)`: `"y ~ g"` compares
-    the two levels of `g` (the first level is `x`; `estimateNames` and `nullValueName` name the levels, as in R),
+    the two levels of `g` (the first level is `x`; `estimate_names` and `null_value_name` name the levels, as in R),
     `"y ~ 1"` is the one-sample test and `"Pair(a, b) ~ 1"` the paired test of `a` and `b` (the option `paired` is not
     allowed). Only the variables of the formula count: the rows where one of them is missing are dropped.
 
@@ -24558,7 +24558,7 @@ def t_test(x: Any, y: Any = None, *, alternative: Any = None, mu: float | None =
         Sample.
     y
         Second sample for a two-sample or paired test. May be omitted, and the options
-        passed in its place: `tTest(x, { mu: 1 })`.
+        passed in its place: `t_test(x, mu=1)`.
     alternative
         Alternative hypothesis: `"two.sided"`, `"less"` or `"greater"`. Default `"two.sided"`.
         Unambiguous abbreviations such as `"two"`, `"l"` and `"g"` are accepted, as in R.
@@ -24575,14 +24575,14 @@ def t_test(x: Any, y: Any = None, *, alternative: Any = None, mu: float | None =
         make the test throw "missing values in object" (`"fail"`). R's `na.action = na.omit` and `na.fail`. Not used
         with vectors.
     levels
-        Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's
+        Formula form: the order of the grouping column's levels, `{"g": [<x level>, <y level>]}` keyed by the column's
         name, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `"1"` are one value; the
         empty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,
         its row dropped, as in R. Not with the array form.
 
     Returns
     -------
-    The test result, with `statisticName` `"t"`; see `TTestResult`.
+    The test result, with `statistic_name` `"t"`; see `TTestResult`.
 
     rStats.js: tTest
     """
@@ -24698,9 +24698,9 @@ def table_one_smd(x: Any, group: Any, *, factor: bool | None = None, levels: Any
     group
         the two group labels, one per observation.
     factor
-        Treat `x` as categorical (tableone's `factorVars`): numbers or strings as levels. Default false.
+        Treat `x` as categorical (tableone's `factor_vars`): numbers or strings as levels. Default False.
     levels
-        The two groups in order, `{ group: [<first>, <second>] }`, as R's `factor(group, levels = ...)` (values matched by
+        The two groups in order, `{"group": [<first>, <second>]}`, as R's `factor(group, levels = ...)` (values matched by
         their text; the empty string is missing): any other value is an error. (The SMD is the same in either order.)
 
     rStats.js: tableOneSmd
@@ -24713,7 +24713,7 @@ def tabulate(bin: ArrayLike, *args: Any) -> Any:
     beyond the integer range of R are not counted).
     Equivalent to R's `tabulate()`. `nbins` defaults to max(1, bin) and is truncated towards 0, as R does; it is the
     second argument or the option `nbins` (giving both is a RangeError).
-    Counts of the integers 1..nbins in `bin`, with the number of bins in the options: `tabulate(bin, { nbins: 3 })`.
+    Counts of the integers 1..nbins in `bin`, with the number of bins in the options: `tabulate(bin, nbins=3)`.
 
     Parameters
     ----------
@@ -24738,9 +24738,9 @@ def tamhane_t2_test(x: Any, g: Any = None, *, welch: bool | None = None, levels:
     g
         Group labels parallel to x; omit for a list of samples.
     welch
-        Use Welch–Satterthwaite degrees of freedom (T2); false uses n_i + n_j − 2 (T2'). Default true.
+        Use Welch–Satterthwaite degrees of freedom (T2); false uses n_i + n_j − 2 (T2'). Default True.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -24765,7 +24765,7 @@ def tapply(x: Any, index: Any, fun: Any, *, levels: Any = None) -> Any:
     fun
         Function applied to the values in each non-empty group.
     levels
-        The levels of the grouping factor in order, `{ index: [...] }` (with several factors `"index[0]"`, `"index[1]"`,
+        The levels of the grouping factor in order, `{"index": [...]}` (with several factors `"index[0]"`, `"index[1]"`,
         ...), as R's `factor(g, levels = ...)` (values matched by their text, so `1` and `"1"` are one value; the empty
         string is missing): every level is a cell (a level without rows gets no value, as R's NA), in this order. Every
         label must be listed (any other is an error).
@@ -24812,7 +24812,7 @@ def terasvirta_test(x: ArrayLike, *, lag: float | None = None, type: Literal["F"
     type
         Reference distribution for the test statistic: chi-squared (default) or F.
     scale
-        Center and scale the series before constructing lag products. Default true.
+        Center and scale the series before constructing lag products. Default True.
 
     rStats.js: terasvirtaTest
     """
@@ -24823,7 +24823,7 @@ def theta_md(first: Any, mu: ArrayLike | None = None, dfr: float | None = None, 
     """The estimate of theta that makes the deviance equal to the residual degrees of freedom. Equivalent to R's
     `MASS::theta.md(y, mu, dfr, weights = )`. A fitted `glm` in place of the data is `theta.md(fit)`, with the fit's prior weights (R's takes the weights as 1 there).
     The deviance increases with theta up to the Poisson deviance: when that does not exceed `dfr` there is no root, and
-    the estimate is `Infinity` with a warning (R returns 0 with "estimate truncated at zero").
+    the estimate is `inf` with a warning (R returns 0 with "estimate truncated at zero").
     Estimate theta by matching the deviance to the residual degrees of freedom.
 
     Parameters
@@ -24846,7 +24846,7 @@ def theta_ml(first: Any, mu: ArrayLike | None = None, *, weights: ArrayLike | No
     error. Equivalent to R's `MASS::theta.ml(y, mu, weights = )`. A fitted `glm` in place of the data is `theta.ml(fit)`, with the fit's prior weights (R's takes the weights as 1 there).
     The root of the score is found to the last digits (R's iteration stops within its `eps`, and its standard error is
     one step behind). Where the data show no overdispersion the likelihood increases to the Poisson limit: the estimate
-    is `Infinity`, with a warning (R returns where its iteration limit stopped). With means that differ widely the
+    is `inf`, with a warning (R returns where its iteration limit stopped). With means that differ widely the
     likelihood can have more than one local maximum, or one beside the Poisson limit: every one is found, and the one
     of the largest likelihood is returned (R returns the one its iteration reaches from its start).
     Estimate theta by maximum likelihood from counts and their fitted means.
@@ -24867,7 +24867,7 @@ def theta_ml(first: Any, mu: ArrayLike | None = None, *, weights: ArrayLike | No
 def theta_mm(first: Any, mu: ArrayLike | None = None, dfr: float | None = None, *, weights: ArrayLike | None = None) -> Any:
     """The moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the
     variance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`
-    in place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `Infinity` when the Poisson statistic does not exceed `dfr`, as R.
+    in place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `inf` when the Poisson statistic does not exceed `dfr`, as R.
     Estimate theta by matching the Pearson statistic to the residual degrees of freedom.
 
     Parameters
@@ -24944,9 +24944,9 @@ def time_roc(time: ArrayLike, delta: ArrayLike, marker: ArrayLike, *, times: Arr
     other_markers
         Further covariates of the censoring model (one row per subject), for `"cox"` and `"aalen"`.
     iid
-        Compute the iid representation and the standard errors (marginal weights only). Default false.
+        Compute the iid representation and the standard errors (marginal weights only). Default False.
     roc
-        Return the TP and FP curves. Default true.
+        Return the TP and FP curves. Default True.
 
     rStats.js: timeROC
     """
@@ -24962,7 +24962,7 @@ def time_roc_auc_curve(fit: Any, *, fp: Any = None, level: float | None = None, 
     Parameters
     ----------
     fit
-        a result of `time_roc` with `iid: true`
+        a result of `time_roc` with `iid=True`
     fp
         With competing risks, the definition of the controls: 1 or 2 (default, as R's `plotAUCcurve` and `plotAUCcurveDiff`;
         1 until 1.35.0).
@@ -24986,7 +24986,7 @@ def time_roc_auc_diff(x: Any, y: Any, *, level: float | None = None, fp: Any = N
     Parameters
     ----------
     x
-        a result of `time_roc` with `iid: true`
+        a result of `time_roc` with `iid=True`
     y
         another, on the same subjects and times
     level
@@ -25013,11 +25013,11 @@ def time_roc_compare(x: Any, y: Any, *, adjusted: bool | None = None) -> Any:
     Parameters
     ----------
     x
-        a result of `time_roc` with `iid: true`
+        a result of `time_roc` with `iid=True`
     y
         another, on the same subjects and times
     adjusted
-        Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false.
+        Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default False.
 
     rStats.js: timeROCCompare
     """
@@ -25035,7 +25035,7 @@ def time_roc_confint(fit: Any, *, level: float | None = None, n_sim: float | Non
     Parameters
     ----------
     fit
-        a result of `time_roc` with `iid: true`
+        a result of `time_roc` with `iid=True`
     level
         Confidence level. Default 0.95.
     n_sim
@@ -25100,7 +25100,7 @@ def tmerge(data1: Any, data2: Any, *, id: str, ops: Any = None, tstart: str | No
     delay
         A tdc's change is delayed by this much (not one at or before the subject's start): a number >= 0. Default 0.
     na_rm
-        Whether a missing tdc value is dropped (the last value carried forward). Default true.
+        Whether a missing tdc value is dropped (the last value carried forward). Default True.
     tdcstart
         The value of tdc and cumtdc before the first time (default NaN); a cumtdc's sum starts from it (0 when NaN).
 
@@ -25134,7 +25134,7 @@ def to_blocks(x: Any, *, locale: Any = None, as_: Literal["text", "markdown"] | 
     x
         Statistical result or other value to convert into structured output blocks.
     locale
-        The words to use: English by default, `localeJa()`, or a locale of your own.
+        The words to use: English by default, `locale_ja()`, or a locale of your own.
     as_
         `"text"` (default, for a console or a `<pre>`) or `"markdown"`.
     digits
@@ -25157,8 +25157,7 @@ def to_blocks(x: Any, *, locale: Any = None, as_: Literal["text", "markdown"] | 
 
 
 def to_rows(data: Any) -> Any:
-    """The rows of a data frame as an array of objects, the inverse of `from_rows`: `{ age: [30, 41], score: [5, 7]
-    }` becomes `[{ age: 30, score: 5 }, { age: 41, score: 7 }]`. Missing values stay as they are (`None`, or `NaN` in a
+    """The rows of a data frame as an array of objects, the inverse of `from_rows`: `{"age": [30, 41], "score": [5, 7]}` becomes `[{"age": 30, "score": 5}, {"age": 41, "score": 7}]`. Missing values stay as they are (`None`, or `NaN` in a
     numeric column). Not an R function. R keeps data in data frames and has no need for row objects.
 
     Parameters
@@ -25177,7 +25176,7 @@ def tobit(formula: str, data: Any, *, left: float | None = None, right: float | 
 
     A response at or below `left` is left censored at `left`, at or above `right` right censored at `right`. The
     classical tobit model is the default (left censoring at 0, gaussian errors). `loglik` holds the log-likelihoods of
-    the intercept-only model and of the model (McFadden's R² is `1 - loglik[1] / loglik[0]`), and `chi`, `chiDf`, `chiP`
+    the intercept-only model and of the model (McFadden's R² is `1 - loglik[1] / loglik[0]`), and `chi`, `chi_df`, `chi_p`
     their likelihood-ratio test.
 
     Parameters
@@ -25189,7 +25188,7 @@ def tobit(formula: str, data: Any, *, left: float | None = None, right: float | 
     left
         Left limit: responses at or below it are left censored at it (default 0; `-Infinity` for none).
     right
-        Right limit: responses at or above it are right censored at it (default `Infinity`, none).
+        Right limit: responses at or above it are right censored at it (default `inf`, none).
     dist
         The error distribution (survreg's): `"gaussian"` (default, the classical tobit model), `"logistic"`, `"t"`,
         `"extreme"`, or one for positive responses (`"weibull"`, `"exponential"`, `"rayleigh"`, `"lognormal"` /
@@ -25233,7 +25232,7 @@ def tost(x: ArrayLike, y: ArrayLike, *, epsilon: float | None = None, paired: bo
     """Two one-sided t tests (TOST) of equivalence of two means. Equivalent to `equivalence::tost()` in R.
 
     Equivalence, |mean(x) - mean(y)| < epsilon, is shown at level alpha = 1 - confLevel when both one-sided t tests of
-    H01: d <= -epsilon and H02: d >= epsilon reject; the p-value is the larger of their p-values and `confInt` the dual
+    H01: d <= -epsilon and H02: d >= epsilon reject; the p-value is the larger of their p-values and `conf_int` the dual
     1 - 2 alpha interval (90% for the default `conf_level` 0.95). The difference, standard error and degrees of freedom are
     those of `t_test` (Welch's by default, pooled with `var_equal`, paired with `paired`), with tTest's checks and
     errors. Used on 0/1 data it compares two proportions with a t approximation; for counts
@@ -25306,7 +25305,7 @@ def trendcycle(dec: Any) -> Any:
 def trigamma(x: float, *, r_compatible: bool | None = None) -> Any:
     """Trigamma function, the second derivative of `lgamma`. Equivalent to R's `trigamma()`. Takes a single number.
 
-    `trigamma(-Infinity)` is `Infinity` as in R (`NaN` with `r_compatible=False`).
+    `trigamma(-inf)` is `inf` as in R (`NaN` with `r_compatible=False`).
 
     Parameters
     ----------
@@ -25318,7 +25317,7 @@ def trigamma(x: float, *, r_compatible: bool | None = None) -> Any:
 
     Returns
     -------
-    psi'(x) (`Infinity` at zero and the negative integers).
+    psi'(x) (`inf` at zero and the negative integers).
 
     rStats.js: trigamma
     """
@@ -25343,12 +25342,12 @@ def trim_weights(w: Any, *, at: float, lower: bool | None = None, treat: Any = N
         read as 1 − `at`, as R); 1 or more: the number of largest weights set to the next largest (above half the units it
         is read as the number of units less `at`; as many as the units or more: no trimming, with R's warning).
     lower
-        Also raise the weights below the quantile 1 − `at` (or the `at` smallest) to it. Default false.
+        Also raise the weights below the quantile 1 − `at` (or the `at` smallest) to it. Default False.
     treat
         For a plain vector of weights: the treatment, 0/1 or booleans as weightit's `tr` (only informative with a focal
         group, which a vector has not).
     levels
-        The values of `treat` in order, `{ treat: [<control value>, <treated value>] }`, as weightit's `levels.tr`.
+        The values of `treat` in order, `{"treat": [<control value>, <treated value>]}`, as weightit's `levels.tr`.
 
     rStats.js: trimWeights
     """
@@ -25462,7 +25461,7 @@ def tsclean(x: ArrayLike, *, frequency: float | None = None, replace_missing: bo
     frequency
         Seasonal period used for outlier detection and interpolation. Default 1.
     replace_missing
-        Interpolate remaining missing values after replacing outliers. Default true.
+        Interpolate remaining missing values after replacing outliers. Default True.
     iterate
         Number of outlier-detection iterations.
 
@@ -25501,9 +25500,9 @@ def tslm(y: ArrayLike, *, frequency: float | None = None, trend: bool | None = N
     frequency
         Seasonal period. Default 1.
     trend
-        Include a linear time trend. Default true.
+        Include a linear time trend. Default True.
     season
-        Include seasonal indicator variables when frequency exceeds 1. Default true for seasonal data.
+        Include seasonal indicator variables when frequency exceeds 1. Default True for seasonal data.
 
     rStats.js: tslm
     """
@@ -25593,7 +25592,7 @@ def tukey_hsd(x: Any, g: Any = None, *, conf_level: float | None = None, levels:
     conf_level
         Family-wise confidence level in [0, 1] (a RangeError otherwise). Default `0.95`.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -25636,7 +25635,7 @@ def tukey_test(x: ArrayLike, g: Any, *, levels: Any = None) -> Any:
     g
         Group label for each response value.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.
@@ -26075,7 +26074,7 @@ def var_test(x: Any, y: Any, *, ratio: float | None = None, alternative: Any = N
         make the test throw "missing values in object" (`"fail"`). R's `na.action = na.omit` and `na.fail`. Not used
         with vectors.
     levels
-        Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's
+        Formula form: the order of the grouping column's levels, `{"g": [<x level>, <y level>]}` keyed by the column's
         name, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `"1"` are one value; the
         empty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,
         its row dropped, as in R. Not with the array form.
@@ -26155,7 +26154,7 @@ def vcalc(vi: ArrayLike, *, cluster: Any, subgroup: Any = None, obs: Any = None,
     phi
         The autocorrelation for one unit of time.
     checkpd
-        Check that the blocks are positive definite (warning otherwise; default true).
+        Check that the blocks are positive definite (warning otherwise; default True).
     rvars
         The correlation matrices of the clusters given row by row, as R's `rvars`: an array of columns (each of length k,
         NaN or null where not used), as many as the rows of the largest cluster. The a-th row of a cluster holds in its
@@ -26313,7 +26312,7 @@ def weightit(tr: Any, covariates: Any, *, method: Any = None, levels: Any = None
     method
         How the weights are estimated (default `"glm"`): see `weightit`.
     levels
-        The values of the treatment in order, `{ tr: [<control value>, <treated value>] }`, as R's `factor(tr, levels =
+        The values of the treatment in order, `{"tr": [<control value>, <treated value>]}`, as R's `factor(tr, levels =
         ...)` (values matched by their text, so `1` and `"1"` are one value; the empty string is missing): `tr` may then
         hold any two labels (strings, numbers, booleans), coded 0/1 by them. Any value not listed is an error.
     link
@@ -26323,7 +26322,7 @@ def weightit(tr: Any, covariates: Any, *, method: Any = None, levels: Any = None
         The estimand (default `"ATE"`). ipt and ebal do not allow `"ATO"`.
     stabilize
         Multiply the weights by the share of the unit's group in the sample (glm with ATE only; ignored with a warning
-        by the other methods, an error with another estimand, as R). Default false.
+        by the other methods, an error with another estimand, as R). Default False.
 
     rStats.js: weightit
     """
@@ -26374,7 +26373,7 @@ def wilcox_test(x: Any, y: Any = None, *, alternative: Any = None, mu: float | N
     normal approximation with ties the estimate can be any point of a range whose points are equally good: which one, unlike the
     interval, can depend on the unit of the data, as in R. Where R 4.6.2 is wrong, see also small
     two-sided normal p-values, docs/differences-from-r.md. Differences equal up to floating-point rounding are ties
-    (R ranks them as computed: give `digitsRank: Infinity` for its values).
+    (R ranks them as computed: give `digits_rank=inf` for its values).
     Wilcoxon tests from a formula and a data frame. As R's `wilcox.test(formula, data)`: `"y ~ g"` is the
     rank sum test of the two levels of `g` (the first level is `x`), `"y ~ 1"` the signed rank test and
     `"Pair(a, b) ~ 1"` the paired test of `a` and `b` (the option `paired` is not allowed). Only the variables of the
@@ -26386,7 +26385,7 @@ def wilcox_test(x: Any, y: Any = None, *, alternative: Any = None, mu: float | N
         Sample.
     y
         Second sample for a two-sample or paired test. May be omitted, and the options
-        passed in its place: `wilcoxTest(x, { mu: 1 })`.
+        passed in its place: `wilcox_test(x, mu=1)`.
     alternative
         Alternative hypothesis: `"two.sided"`, `"less"` or `"greater"`. Default `"two.sided"`.
         Unambiguous abbreviations such as `"two"`, `"l"` and `"g"` are accepted, as in R.
@@ -26427,14 +26426,14 @@ def wilcox_test(x: Any, y: Any = None, *, alternative: Any = None, mu: float | N
 
         Without it, differences (`x - y`, `x - mu`) that differ only by floating-point rounding are ties, and a difference
         that is 0 up to rounding is 0: the result does not depend on the unit of the data (36.5 − 36.3 ties with
-        36.8 − 36.6, as 365 − 363 with 368 − 366). `Infinity` ranks the computed differences as they are, as R does by
+        36.8 − 36.6, as 365 − 363 with 368 − 366). `inf` ranks the computed differences as they are, as R does by
         default.
     na_action
         With a formula: the rows with a missing value in a variable of the formula are left out (`"omit"`, default) or
         make the test throw "missing values in object" (`"fail"`). R's `na.action = na.omit` and `na.fail`. Not used
         with vectors.
     levels
-        Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's
+        Formula form: the order of the grouping column's levels, `{"g": [<x level>, <y level>]}` keyed by the column's
         name, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `"1"` are one value; the
         empty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,
         its row dropped, as in R. Not with the array form.
@@ -26467,7 +26466,7 @@ def wilcox_tost(x: ArrayLike, y: ArrayLike | None = None, *, eqb: ArrayLike | No
     themselves and reports the location itself); the signed-rank effect sizes are positive where x exceeds y (or `mu`),
     as for two samples (TOSTER takes y - x - mu for paired samples and -x for one sample: the opposite sign, and `mu`
     with the wrong sign or not at all); differences equal up to floating-point rounding are ties (TOSTER ranks them as
-    computed: give `digitsRank: Infinity` for its values); `"logodds"` is offered (TOSTER fails); TOSTER's notes are warnings; alpha must
+    computed: give `digits_rank=inf` for its values); `"logodds"` is offered (TOSTER fails); TOSTER's notes are warnings; alpha must
     be in (0, 0.5).
 
     Parameters
@@ -26497,7 +26496,7 @@ def wilcox_tost(x: ArrayLike, y: ArrayLike | None = None, *, eqb: ArrayLike | No
         wilcoxTest's `digits_rank`, for the tests, the location's interval and the effect size: the significant digits to
         which the differences are rounded before they are ranked. Without it, differences that differ only by
         floating-point rounding are ties and one that is 0 (or equal to a bound) up to rounding is 0, so that the result
-        does not depend on the unit of the data; `Infinity` ranks them as computed, as R does.
+        does not depend on the unit of the data; `inf` ranks them as computed, as R does.
 
     Returns
     -------
@@ -26528,7 +26527,7 @@ def williams_test(x: ArrayLike, g: Any, *, alternative: Literal["l", "greater", 
     alternative
         `"greater"` (default: an increasing trend) or `"less"`.
     levels
-        The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+        The order of the groups, `{"g": [...]}`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
         `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
         (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
         label must be listed (any other is an error); a listed label without observations has no group.

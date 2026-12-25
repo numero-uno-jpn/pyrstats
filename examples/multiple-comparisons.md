@@ -36,7 +36,7 @@ Gentoo-Chinstrap  1342.928  1178.4810  1507.3750  0.0000
 ## Games-Howell
 
 ```python
-print(rs.format(rs.games_howell_test(p.body_mass_g, p.species)))
+rs.print(rs.games_howell_test(p.body_mass_g, p.species))
 ```
 
 ```text
@@ -58,7 +58,7 @@ n = 342 (2 rows left out for missing values: x)
 The first level is the control: `levels` gives the order.
 
 ```python
-print(rs.format(rs.dunnett_test(p.body_mass_g, p.species, levels={"g": ["Gentoo", "Adelie", "Chinstrap"]})))
+rs.print(rs.dunnett_test(p.body_mass_g, p.species, levels={"g": ["Gentoo", "Adelie", "Chinstrap"]}))
 ```
 
 ```text
@@ -81,7 +81,7 @@ n = 342 (2 rows left out for missing values: x)
 This warns, as in R, that the statistic is corrected for ties.
 
 ```python
-print(rs.format(rs.kw_all_pairs_dunn_test(p.body_mass_g, p.species, p_adjust_method="holm")))
+rs.print(rs.kw_all_pairs_dunn_test(p.body_mass_g, p.species, p_adjust_method="holm"))
 ```
 
 ```text

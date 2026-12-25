@@ -16,7 +16,7 @@ d = pd.read_csv("examples/data/longitudinal.csv")
 d["treatment"] = d["treatment"].map({0: "control", 1: "active"})
 
 m = rs.lmer("outcome ~ treatment * time + baseline_z + (1 + time | subject_id)", d)
-print(rs.format(rs.lmer_summary(m)))
+rs.print(rs.lmer_summary(m))
 ```
 
 ```text
@@ -35,13 +35,16 @@ n = 539 (none left out)
 
 ```python
 emm = rs.emmeans(m, "pairwise ~ treatment | time", at={"time": [0, 4]})
-print(pd.DataFrame(rs.emm_summary(emm.contrasts, infer=[True, True]).data).round(3).to_string(index=False))
+rs.print(emm.contrasts)
 ```
 
 ```text
-        contrast  time  estimate    SE      df  lower.CL  upper.CL  t.ratio  p.value
-active - control   0.0     1.040 0.373 116.941     0.302     1.777    2.790    0.006
-active - control   4.0     2.844 0.413 116.650     2.027     3.661    6.893    0.000
+        contrast  time  estimate      SE     df  t ratio   p-value
+active - control     0      1.04  0.3726  116.9     2.79  0.006147
+active - control     4     2.844  0.4125  116.7    6.893  < 0.0001
+n = 539 (none left out)
+messages
+  - Degrees-of-freedom method: kenward-roger
 ```
 
 ## 使用例 (英語)
@@ -66,13 +69,15 @@ R の関数名から探すには、[R の関数との対応表](docs/r-functions
 
 - **データ**: pandas のデータフレーム、列の dict、numpy の配列、リストを渡せます。文字列の列は因子になり、水準はアルファベット順です。
 - **欠測**: `None`、`NaN`、pandas の `NA` です。除いた行は結果に書かれます。
-- **結果**は項目を持つオブジェクトです。`r.p_value` のように取り出し、`r.to_dict()` で全体を、`print(rs.format(r))` で表を得ます。日本語で
-  表示するには `rs.format(r, locale=rs.locale_ja())` とします。
+- **結果**は項目を持つオブジェクトです。`r.p_value` のように取り出し、`r.to_dict()` で全体を得ます。対話画面や
+  ノートブックでそのまま表示するか、`rs.print(r)` とすると、見やすい表になります。日本語で表示するには
+  `rs.print(r, locale=rs.locale_ja())` とします。
 - **警告**は `warnings` に `pyrstats.RStatsWarning` として出ます。
 - **名前**は、R や rStats.js の名前を Python の形にしたものです (`t.test` は `t_test`)。`from pyrstats import *` ではなく
   `import pyrstats as rs` を使ってください。`rs.sum` や `rs.format` は Python のものとは別です。
 - **スレッド**: 呼び出しは 1 つずつ実行されます。
-- `help(rs.lmer)` で引数を見られます。説明には JavaScript の書き方が残っています (`{ varEqual: true }` は `var_equal=True`)。
+- `help(rs.lmer)` で引数を見られます。説明は rStats.js から作ったもので、型の名前が一部残り、エラー文では
+  rStats.js の名前が使われます (`var_equal` は `varEqual`)。
 
 ## 動く環境
 

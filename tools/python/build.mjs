@@ -132,13 +132,64 @@ function annotation(type, optional) {
 }
 
 const allNames = new Map(api.functions.map((f) => [f.name, functionName(f.name)]));
-// (the documentation is rStats.js's: links and the names it quotes are turned into Python's)
+const allOptions = new Map(api.functions.flatMap((f) => f.params.at(-1)?.options?.map((o) => [o.name, pyName(o.name)]) ?? []));
+// (the fields of the results)
+const allFields = new Set([...fs.readFileSync(path.join(generated, '_types.hpp'), 'utf8').matchAll(/__visit\("([a-z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*)"/g)].map((m) => m[1]));
+
+// The code that the documentation quotes, in Python's form; null for what stays as it is
+const LITERALS = { true: 'True', false: 'False', null: 'None', undefined: 'None', Infinity: 'inf' };
+const word = (s) => s.replace(/"[^"]*"|(?<![\w.])[A-Za-z_]\w*(?!\w)/g, (w) => LITERALS[w] ?? (/^locale[A-Z]/.test(w) ? allNames.get(w) ?? w : w));
+// (at the commas outside brackets and strings)
+function split(s) {
+  const out = [''];
+  let depth = 0;
+  for (const [c] of s.matchAll(/"[^"]*"|[^]/g)) {
+    if (/^[([{]$/.test(c)) depth++;
+    else if (/^[)\]}]$/.test(c)) depth--;
+    if (c === ',' && depth === 0) out.push('');
+    else out[out.length - 1] += c;
+  }
+  return out.map((x) => x.trim());
+}
+const value = (s) => (/^\[[^]*\]$/.test(s) ? `[${split(s.slice(1, -1)).map(value).join(', ')}]` : /^\{[^]*:[^]*\}$/.test(s) ? object(s, new Map(), false) ?? s : word(s));
+// ({ mu: 1 }: the options of a function, mu=1; { g: ["b", "a"] }: a value, a dict)
+function object(code, options, inCall) {
+  const entries = split(code.slice(1, -1)).map((e) => /^([A-Za-z_]\w*|"[^"]*"):\s*([^]+)$/.exec(e));
+  if (entries.some((e) => !e || /=>|\.\.\.\w|^\{[^:]*\}$/.test(e[2]))) return null;
+  // (a list outside a call: the order of the levels of a variable)
+  const known = ([, k, v]) => (inCall || !v.startsWith('[') ? options.get(k) ?? allOptions.get(k) : undefined);
+  if (entries.every(known)) return entries.map((e) => `${known(e)}=${value(e[2])}`).join(', ');
+  return `{${entries.map(([, k, v]) => `${k.startsWith('"') ? k : `"${k}"`}: ${value(v)}`).join(', ')}}`;
+}
+function inPython(code, names, before) {
+  const options = names.options;
+  // (code of R, and of JavaScript itself)
+  if (/\b(TRUE|FALSE)\b|^\w+\([^"]*~|\w\.\w+\(|\);/.test(code) || /\bR's\s+$/.test(before) || ['structuredClone', 'postMessage'].includes(code)) return null;
+  if (/^[A-Za-z]\w*\(\)$/.test(code) && !/^locale[A-Z]/.test(code)) return null;
+  if (/^\[[^]*[{,][^]*\]$/.test(code)) return value(code);
+  if (/^\{[^]*\}$/.test(code)) return object(code, options, false);
+  let m = /^([A-Za-z]\w*)\(([^]*)\)$/.exec(code);
+  if (m && allNames.has(m[1])) {
+    const args = split(m[2]).map((a) => (/^\{[^]*\}$/.test(a) ? object(a, options, true) : a === '...' ? a : value(a)));
+    return args.includes(null) ? null : `${allNames.get(m[1])}(${args.join(', ')})`;
+  }
+  m = /^([A-Za-z]\w*): (true|false|null|undefined|Infinity|"[^"]*"|[\d.]+|\[(?:true|false|, )+\])$/.exec(code);
+  if (m && (options.has(m[1]) || allOptions.has(m[1]))) return `${options.get(m[1]) ?? allOptions.get(m[1])}=${value(m[2])}`;
+  m = /^([A-Za-z]\w*)( (?:[=<>]|<=|>=) [\w."]+)$/.exec(code);
+  if (m && (names.has(m[1]) || allOptions.has(m[1]))) return `${names.get(m[1]) ?? allOptions.get(m[1])}${value(m[2])}`;
+  if (/^[A-Za-z]\w*$/.test(code)) return LITERALS[code] ?? names.get(code) ?? allNames.get(code) ?? (/[a-z][A-Z]/.test(code) ? allOptions.get(code) : undefined) ?? (allFields.has(code) ? pyName(code) : null);
+  return null;
+}
+// (the documentation is rStats.js's: links and the code it quotes are turned into Python's)
 function text(s, names) {
   return s
     .replace(/\{@link\s+([^}|\s]+)(?:[|\s]+([^}]*))?\}/g, (_, n, label) => label || `\`${allNames.get(n) ?? n}\``)
-    .replace(/`([A-Za-z_]\w*): (true|false|null|"[^"`]*"|[\d.]+)`/g, (m, n, v) => (names.has(n) ? `\`${names.get(n)}=${{ true: 'True', false: 'False', null: 'None' }[v] ?? v}\`` : m))
-    .replace(/`(true|false|null)`/g, (_, v) => `\`${{ true: 'True', false: 'False', null: 'None' }[v]}\``)
-    .replace(/`([A-Za-z_][\w.]*)`/g, (m, n) => (names.has(n) ? `\`${names.get(n)}\`` : allNames.has(n) ? `\`${allNames.get(n)}\`` : m))
+    .replace(/`([^`]+)`/g, (m, code, at, whole) => {
+      const ours = inPython(code, names, whole.slice(0, at));
+      return ours === null ? m : `\`${ours}\``;
+    })
+    .replaceAll('`None` or `None`', '`None`')
+    .replace(/\b([Dd]efault:?) (true|false|null)\b/g, (_, d, v) => `${d} ${LITERALS[v]}`)
     .replaceAll('\r\n', '\n')
     .trim();
 }
@@ -149,7 +200,9 @@ const escape = (s) => s.replaceAll('\\', '\\\\').replaceAll('"""', '\\"\\"\\"').
 function pythonNames(f) {
   const js = f.params.flatMap((p) => p.options?.map((o) => o.name) ?? [p.name]);
   const clash = new Set(js.filter((n, i) => js.some((m, k) => k !== i && pyName(m) === pyName(n))));
-  return new Map(js.map((n) => [n, clash.has(n) ? n : pyName(n)]));
+  const names = new Map(js.map((n) => [n, clash.has(n) ? n : pyName(n)]));
+  names.options = new Map((f.params.at(-1)?.options ?? []).map((o) => [o.name, names.get(o.name)]));
+  return names;
 }
 
 // (the contents of a file: Python gives its path)
@@ -179,6 +232,11 @@ function pythonFunction(f) {
   if (js.length) about.push(`Parameters\n----------\n${[...positional, ...options].map(describe).join('\n')}`);
   if (f.returns) about.push(`Returns\n-------\n${text(f.returns, names)}`);
   about.push(`rStats.js: ${f.name}`);
+  const define = `def ${functionName(f.name)}(${sig.join(', ')}) -> Any:\n${indent(`"""${escape(about.filter(Boolean).join('\n\n'))}\n"""`, '    ')}\n`;
+
+  // (shown by the package itself: _display.py)
+  const shown = { format: 'format_result', print: 'print_result' }[f.name];
+  if (shown) return `${define}    return ${shown}(${name('x')}, {${options.map((o) => `"${o.name}": ${name(o.name)}`).join(', ')}})\n`;
 
   const args = positional.map((p) => (p.rest ? `*${name(p.name)}` : isFile(p) ? `file(${name(p.name)})` : name(p.name)));
   const call = [`"${f.id}"`, `(${args.join(', ')}${args.length === 1 ? ',' : ''})`];
@@ -186,13 +244,13 @@ function pythonFunction(f) {
   const nullable = options.filter((o) => o.nullable).map((o) => `"${o.name}"`);
   if (nullable.length) call.push(`frozenset({${nullable.join(', ')}})`);
   if (options.length && !last.optional) call.push('required=True');
-  return `def ${functionName(f.name)}(${sig.join(', ')}) -> Any:\n${indent(`"""${escape(about.filter(Boolean).join('\n\n'))}\n"""`, '    ')}\n    return call(${call.join(', ')})\n`;
+  return `${define}    return call(${call.join(', ')})\n`;
 }
 
 const head = '# Generated by tools/python/build.mjs from the documentation and types of rStats.js. Do not edit.\n';
 writeIfChanged(
   path.join(pkg, '_functions.py'),
-  `${head}from __future__ import annotations\n\nfrom typing import Any, Literal\n\nfrom ._runtime import UNSET, ArrayLike, call, file\n\n` +
+  `${head}from __future__ import annotations\n\nfrom typing import Any, Literal\n\nfrom ._display import format_result, print_result\nfrom ._runtime import UNSET, ArrayLike, call, file\n\n` +
     `__all__ = [\n${functions.map((f) => `    "${functionName(f.name)}",\n`).join('')}]\n\n\n${functions.map(pythonFunction).join('\n\n')}`,
 );
 const entries = {};

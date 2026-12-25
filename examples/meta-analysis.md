@@ -9,7 +9,7 @@ import pyrstats as rs
 trials = pd.read_csv("examples/data/meta.csv")
 es = rs.escalc("OR", ai=trials.events_treatment, n1i=trials.n_treatment, ci=trials.events_control, n2i=trials.n_control)
 res = rs.rma(es.yi, es.vi)
-print(rs.format(res))
+rs.print(res)
 ```
 
 ```text
@@ -24,6 +24,7 @@ Model results:
          estimate  standard error  z value   p-value  CI lower  CI upper
 intrcpt    0.1999         0.03842    5.204  < 0.0001    0.1246    0.2752
 n = 40 studies (none left out)
+Not shown: yi, vi, mods, intercept, covariance, tau2_null (full=True shows them)
 ```
 
 ```r
@@ -66,7 +67,7 @@ odds ratio 1.221, 95% CI 1.133 to 1.317
 ## Funnel plot asymmetry
 
 ```python
-print(rs.format(rs.regtest(res)))
+rs.print(rs.regtest(res))
 ```
 
 ```text
