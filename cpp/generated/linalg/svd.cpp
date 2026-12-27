@@ -6,7 +6,7 @@ std::array<js::String, 2> SVD_KEYS = js::module_init<std::array<js::String, 2>>(
 js::Obj<::rs::linalg::svd::SvdResult> svd(js::Array<std::variant<js::Array<double>, js::Float64Array>> x, const js::Opt<js::Obj<::rs::linalg::svd::SvdOptions>>& options__arg) {
   js::Obj<::rs::linalg::svd::SvdOptions> options = js::defaulted<js::Obj<::rs::linalg::svd::SvdOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::linalg::svd::SvdOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::linalg::svd::SVD_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::svd::SVD_KEYS), js::arg_copy(js::String("svd"))); }  // svd.ts:71
-  (x = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // svd.ts:72
+  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // svd.ts:72
   auto __d3 = ::rs::linalg::svd::svdScaled(x, js::cast<js::Opt<js::Obj<::rs::linalg::svd::SvdOptions>>>(options));  // svd.ts:73
   double s = js::deref(__d3, "s")->s;
   js::Obj<::rs::_anon::svd_r> r = js::rest_of<js::Obj<::rs::_anon::svd_r>>(__d3, {"s"});

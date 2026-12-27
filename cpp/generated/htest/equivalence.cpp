@@ -14,8 +14,8 @@ void checkAlpha(double alpha, const js::String& name) {
 js::Obj<::rs::htest::equivalence::TostResult> tost(std::variant<js::Array<double>, js::Float64Array> x, std::variant<js::Array<double>, js::Float64Array> y, const js::Opt<js::Obj<::rs::htest::equivalence::TostOptions>>& options__arg) {
   js::Obj<::rs::htest::equivalence::TostOptions> options = js::defaulted<js::Obj<::rs::htest::equivalence::TostOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::htest::equivalence::TostOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::htest::equivalence::TOST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::equivalence::TOST_KEYS), js::arg_copy(js::String("tost"))); }  // equivalence.ts:127
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // equivalence.ts:128
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // equivalence.ts:129
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // equivalence.ts:128
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y); }));  // equivalence.ts:129
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("paired"), js::String("varEqual")}));  // equivalence.ts:131
   double epsilon = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "epsilon")->epsilon), [&]() { return 1.0; });  // equivalence.ts:132
   if (!(((js::is_number(epsilon) && (epsilon > 0.0)) && (epsilon < js::Infinity)))) {

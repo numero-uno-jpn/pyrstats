@@ -40,7 +40,7 @@ js::Array<double> sampleInt1(double n, const js::Obj<::rs::random::sample::Sampl
     if ((n >= js::pow(2.0, 31.0))) {
       throw js::RangeError(js::String("n must be less than 2^31 with prob"));  // sample.ts:81
     }  // sample.ts:81
-    if ((js::length(js::cast<js::Array<double>>(prob)) != n)) {
+    if ((js::length_as<js::Array<double>>(prob) != n)) {
       throw js::TypeError(js::String("prob must have length n"));  // sample.ts:82
     }  // sample.ts:82
     js::Float64Array p = ::rs::random::sample::fixupProb(js::cast<js::Array<double>>(prob), k, replace);  // sample.ts:83

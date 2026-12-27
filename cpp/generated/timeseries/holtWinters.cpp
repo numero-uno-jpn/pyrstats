@@ -7,7 +7,7 @@ std::array<js::String, 3> PREDICT_HOLT_WINTERS_KEYS = js::module_init<std::array
 js::Obj<::rs::timeseries::holtWinters::HoltWintersResult> holtWinters(js::Array<double> x, const js::Opt<js::Obj<::rs::timeseries::holtWinters::HoltWintersOptions>>& options__arg) {
   js::Obj<::rs::timeseries::holtWinters::HoltWintersOptions> options = js::defaulted<js::Obj<::rs::timeseries::holtWinters::HoltWintersOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::timeseries::holtWinters::HoltWintersOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::timeseries::holtWinters::HOLT_WINTERS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::holtWinters::HOLT_WINTERS_KEYS), js::arg_copy(js::String("holtWinters"))); }  // holtWinters.ts:94
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // holtWinters.ts:95
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // holtWinters.ts:95
   (options = js::na_options(options, {"sStart"}, [&]() -> js::Obj<::rs::timeseries::holtWinters::HoltWintersOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::holtWinters::HoltWintersOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("sStart")})); }));  // holtWinters.ts:96
   js::Array<double> xs = ::rs::timeseries::input::tsInput(x, js::arg_copy(js::String("holtWinters")));  // holtWinters.ts:99
   js::String seasonalKind = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "seasonal")->seasonal)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 2>>(js::Array<js::String>{js::String("additive"), js::String("multiplicative")}))), js::cast<js::Opt<js::String>>(js::String("seasonal")));  // holtWinters.ts:101
@@ -41,7 +41,7 @@ js::Obj<::rs::timeseries::holtWinters::HoltWintersResult> holtWintersScaled(cons
   js::String seasonal = js::nullish<js::String>(js::deref(options, "seasonal")->seasonal, [&]() { return js::String("additive"); });  // holtWinters.ts:128
   bool useGamma = (!js::seq(js::deref(options, "gamma")->gamma, false) && (f > 1.0));  // holtWinters.ts:129
   bool useBeta = !js::seq(js::deref(options, "beta")->beta, false);  // holtWinters.ts:129
-  if (js::truthy(js::logical_and<js::Opt<bool>>(js::logical_and<js::Opt<std::variant<bool, js::Array<double>>>>(useGamma, [&]() { return js::cast<js::Opt<std::variant<bool, js::Array<double>>>>(js::deref(options, "sStart")->sStart); }), [&]() { return js::cast<js::Opt<bool>>((js::length(js::cast<js::Array<double>>(js::deref(options, "sStart")->sStart)) != f)); }))) {
+  if (js::truthy(js::logical_and<js::Opt<bool>>(js::logical_and<js::Opt<std::variant<bool, js::Array<double>>>>(useGamma, [&]() { return js::cast<js::Opt<std::variant<bool, js::Array<double>>>>(js::deref(options, "sStart")->sStart); }), [&]() { return js::cast<js::Opt<bool>>((js::length_as<js::Array<double>>(js::deref(options, "sStart")->sStart) != f)); }))) {
     throw js::RangeError(js::String("holtWinters: 'sStart' must have one value per position in the period"));  // holtWinters.ts:131
   }  // holtWinters.ts:131
   double l0 = js::NaN;  // holtWinters.ts:132
@@ -180,79 +180,84 @@ js::Obj<::rs::timeseries::holtWinters::HoltWintersResult> holtWintersScaled(cons
   return std::array<double, 3>{a2, b2, g2};  // holtWinters.ts:170
 };  // holtWinters.ts:170
       double sse0 = js::deref([&]() -> js::Obj<::rs::_anon::holtWintersScaled_runRet> { auto __s11 = js::fn_of(set, "set")(start); return js::fn_of(run, "run")(js::element_as<double>(__s11, 0), js::element_as<double>(__s11, 1), js::element_as<double>(__s11, 2)); }(), "sse")->sse;  // holtWinters.ts:174
-      double fnscale = (((sse0 > 0.0) && (sse0 < 1.0)) ? js::pow(2.0, js::Math::round(js::Math::log2(sse0))) : 1.0);  // holtWinters.ts:175
-      js::Obj<::rs::optim::optim::OptimResult> r = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(start, [=](js::Array<double> u) mutable -> double { return js::deref([&]() -> js::Obj<::rs::_anon::holtWintersScaled_runRet> { auto __s12 = js::fn_of(set, "set")(u); return js::fn_of(run, "run")(js::element_as<double>(__s12, 0), js::element_as<double>(__s12, 1), js::element_as<double>(__s12, 2)); }(), "sse")->sse; }, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o13 = js::make<::rs::optim::optim::OptimOptions>(); __o13->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o13->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(0.0); __o13->upper = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(1.0); __o13->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o14 = js::make<::rs::optim::optim::OptimControl>(); __o14->fnscale = js::cast<js::Opt<double>>(fnscale); return __o14; }()); return __o13; }())); });  // holtWinters.ts:176
+      auto sseAt = [=](js::Array<double> u) mutable -> double {
+  auto __d12 = [&]() -> js::Obj<::rs::_anon::holtWintersScaled_runRet> { auto __s13 = js::fn_of(set, "set")(u); return js::fn_of(run, "run")(js::element_as<double>(__s13, 0), js::element_as<double>(__s13, 1), js::element_as<double>(__s13, 2)); }();  // holtWinters.ts:178
+  double sse = js::deref(__d12, "sse")->sse;
+  return ((js::Number::isFinite(sse) || !js::Number::isFinite(sse0)) ? sse : (1024.0 * sse0));  // holtWinters.ts:179
+};  // holtWinters.ts:177
+      double fnscale = (((sse0 > 0.0) && (sse0 < 1.0)) ? js::pow(2.0, js::Math::round(js::Math::log2(sse0))) : 1.0);  // holtWinters.ts:181
+      js::Obj<::rs::optim::optim::OptimResult> r = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(start, sseAt, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o14 = js::make<::rs::optim::optim::OptimOptions>(); __o14->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o14->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(0.0); __o14->upper = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(1.0); __o14->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o15 = js::make<::rs::optim::optim::OptimControl>(); __o15->fnscale = js::cast<js::Opt<double>>(fnscale); return __o15; }()); return __o14; }())); });  // holtWinters.ts:182
       for (double k = 0.0; (k < 5.0); k++) {
-        js::Obj<::rs::optim::optim::OptimResult> r2 = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(js::deref(r, "par")->par, [=](js::Array<double> u) mutable -> double { return js::deref([&]() -> js::Obj<::rs::_anon::holtWintersScaled_runRet> { auto __s15 = js::fn_of(set, "set")(u); return js::fn_of(run, "run")(js::element_as<double>(__s15, 0), js::element_as<double>(__s15, 1), js::element_as<double>(__s15, 2)); }(), "sse")->sse; }, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o16 = js::make<::rs::optim::optim::OptimOptions>(); __o16->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o16->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(0.0); __o16->upper = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(1.0); __o16->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o17 = js::make<::rs::optim::optim::OptimControl>(); __o17->factr = js::cast<js::Opt<double>>(1.0); __o17->fnscale = js::cast<js::Opt<double>>(fnscale); return __o17; }()); return __o16; }())); });  // holtWinters.ts:177
-        bool better = (js::deref(r2, "value")->value < js::deref(r, "value")->value);  // holtWinters.ts:177
-        (r = (better ? r2 : r));  // holtWinters.ts:177
+        js::Obj<::rs::optim::optim::OptimResult> r2 = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(js::deref(r, "par")->par, sseAt, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o16 = js::make<::rs::optim::optim::OptimOptions>(); __o16->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o16->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(0.0); __o16->upper = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(1.0); __o16->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o17 = js::make<::rs::optim::optim::OptimControl>(); __o17->factr = js::cast<js::Opt<double>>(1.0); __o17->fnscale = js::cast<js::Opt<double>>(fnscale); return __o17; }()); return __o16; }())); });  // holtWinters.ts:183
+        bool better = (js::deref(r2, "value")->value < js::deref(r, "value")->value);  // holtWinters.ts:183
+        (r = (better ? r2 : r));  // holtWinters.ts:183
         if (!better) {
           break;
-        }  // holtWinters.ts:177
-      }  // holtWinters.ts:177
-      [&]() { auto __d18 = js::fn_of(set, "set")(js::deref(r, "par")->par); (*al__cell) = __d18[0]; (*be__cell) = __d18[1]; (*ga__cell) = __d18[2]; }();  // holtWinters.ts:178
+        }  // holtWinters.ts:183
+      }  // holtWinters.ts:183
+      [&]() { auto __d18 = js::fn_of(set, "set")(js::deref(r, "par")->par); (*al__cell) = __d18[0]; (*be__cell) = __d18[1]; (*ga__cell) = __d18[2]; }();  // holtWinters.ts:184
     }  // holtWinters.ts:168
   }
-  js::Obj<::rs::_anon::holtWintersScaled_runRet> fin = js::fn_of(run, "run")((*al__cell), (*be__cell), (*ga__cell));  // holtWinters.ts:180
-  double nextIdx = js::mod(((n - startT)), f);  // holtWinters.ts:182
-  js::Array<double> seasonOut = (useGamma ? js::Array_from_length<double>(f, [&](js::Value _u, double i) -> double { return js::get(js::deref(fin, "season")->season, js::mod(((nextIdx + i)), f)); }) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}));  // holtWinters.ts:183
-  js::Array<double> coefficients = js::array_lit<double>{js::deref(fin, "level")->level, js::spread(((useBeta ? js::Array<double>{js::deref(fin, "trend")->trend} : js::cast<js::Array<double>>(js::Array<js::Undefined>{})))), js::spread(seasonOut)}.a;  // holtWinters.ts:184
-  js::Array<js::String> coefficientNames = js::array_lit<js::String>{js::String("a"), js::spread(((useBeta ? js::Array<js::String>{js::String("b")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{})))), js::spread(js::cast<js::Array<js::String>>(seasonOut.map([&](double _u, double i) -> js::String { return js::concat(js::String("s"), (i + 1.0)); })))}.a;  // holtWinters.ts:185
-  return [&]() { auto __o19 = js::make<::rs::timeseries::holtWinters::HoltWintersResult>(); __o19->alpha = (*al__cell); __o19->beta = (useBeta ? js::cast<std::variant<bool, double>>((*be__cell)) : js::cast<std::variant<bool, double>>(false)); __o19->gamma = (useGamma ? js::cast<std::variant<bool, double>>((*ga__cell)) : js::cast<std::variant<bool, double>>(false)); __o19->coefficients = coefficients; __o19->coefficientNames = coefficientNames; __o19->SSE = js::deref(fin, "sse")->sse; __o19->fitted = js::deref(fin, "fitted")->fitted; __o19->start = startT; __o19->seasonal = seasonal; __o19->frequency = f; __o19->x = xs.slice(); __o19->warnings = js::Array<js::String>{}; return __o19; }();  // holtWinters.ts:186
+  js::Obj<::rs::_anon::holtWintersScaled_runRet> fin = js::fn_of(run, "run")((*al__cell), (*be__cell), (*ga__cell));  // holtWinters.ts:186
+  double nextIdx = js::mod(((n - startT)), f);  // holtWinters.ts:188
+  js::Array<double> seasonOut = (useGamma ? js::Array_from_length<double>(f, [&](js::Value _u, double i) -> double { return js::get(js::deref(fin, "season")->season, js::mod(((nextIdx + i)), f)); }) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}));  // holtWinters.ts:189
+  js::Array<double> coefficients = js::array_lit<double>{js::deref(fin, "level")->level, js::spread(((useBeta ? js::Array<double>{js::deref(fin, "trend")->trend} : js::cast<js::Array<double>>(js::Array<js::Undefined>{})))), js::spread(seasonOut)}.a;  // holtWinters.ts:190
+  js::Array<js::String> coefficientNames = js::array_lit<js::String>{js::String("a"), js::spread(((useBeta ? js::Array<js::String>{js::String("b")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{})))), js::spread(js::cast<js::Array<js::String>>(seasonOut.map([&](double _u, double i) -> js::String { return js::concat(js::String("s"), (i + 1.0)); })))}.a;  // holtWinters.ts:191
+  return [&]() { auto __o19 = js::make<::rs::timeseries::holtWinters::HoltWintersResult>(); __o19->alpha = (*al__cell); __o19->beta = (useBeta ? js::cast<std::variant<bool, double>>((*be__cell)) : js::cast<std::variant<bool, double>>(false)); __o19->gamma = (useGamma ? js::cast<std::variant<bool, double>>((*ga__cell)) : js::cast<std::variant<bool, double>>(false)); __o19->coefficients = coefficients; __o19->coefficientNames = coefficientNames; __o19->SSE = js::deref(fin, "sse")->sse; __o19->fitted = js::deref(fin, "fitted")->fitted; __o19->start = startT; __o19->seasonal = seasonal; __o19->frequency = f; __o19->x = xs.slice(); __o19->warnings = js::Array<js::String>{}; return __o19; }();  // holtWinters.ts:192
 }
 
-// holtWinters.ts:215
+// holtWinters.ts:221
 js::Obj<::rs::_anon::predictHoltWinters_Result> predictHoltWinters(const js::Obj<::rs::timeseries::holtWinters::HoltWintersResult>& fit, const js::Opt<js::Obj<::rs::timeseries::holtWinters::PredictHoltWintersOptions>>& options__arg) {
   js::Obj<::rs::timeseries::holtWinters::PredictHoltWintersOptions> options = js::defaulted<js::Obj<::rs::timeseries::holtWinters::PredictHoltWintersOptions>>(options__arg, [&]() { return [&]() { auto __o21 = js::make<::rs::timeseries::holtWinters::PredictHoltWintersOptions>();  return __o21; }(); });
-  if (!js::options_known(options, ::rs::timeseries::holtWinters::PREDICT_HOLT_WINTERS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::holtWinters::PREDICT_HOLT_WINTERS_KEYS), js::arg_copy(js::String("predictHoltWinters"))); }  // holtWinters.ts:224
-  double h = js::nullish<double>(js::deref(options, "nAhead")->nAhead, [&]() { return 1.0; });  // holtWinters.ts:225
-  double f = js::deref(fit, "frequency")->frequency;  // holtWinters.ts:225
+  if (!js::options_known(options, ::rs::timeseries::holtWinters::PREDICT_HOLT_WINTERS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::holtWinters::PREDICT_HOLT_WINTERS_KEYS), js::arg_copy(js::String("predictHoltWinters"))); }  // holtWinters.ts:230
+  double h = js::nullish<double>(js::deref(options, "nAhead")->nAhead, [&]() { return 1.0; });  // holtWinters.ts:231
+  double f = js::deref(fit, "frequency")->frequency;  // holtWinters.ts:231
   if (!((h >= 1.0))) {
-    throw js::RangeError(js::String("'n.ahead' must be at least 1"));  // holtWinters.ts:227
-  }  // holtWinters.ts:227
-  ::rs::internal::integer::checkSteps(js::cast<js::Value>(h), js::arg_copy(js::String("nAhead")));  // holtWinters.ts:228
-  bool hasB = !js::seq(js::deref(fit, "beta")->beta, false);  // holtWinters.ts:229
-  bool hasS = !js::seq(js::deref(fit, "gamma")->gamma, false);  // holtWinters.ts:229
-  double a = js::get(js::deref(fit, "coefficients")->coefficients, js::ii(0.0));  // holtWinters.ts:230
-  double b = (hasB ? js::get(js::deref(fit, "coefficients")->coefficients, js::ii(1.0)) : 0.0);  // holtWinters.ts:230
-  js::Array<double> s = (hasS ? js::deref(fit, "coefficients")->coefficients.slice((hasB ? 2.0 : 1.0)) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}));  // holtWinters.ts:230
-  auto sAt = [&](double k) -> double { return js::get(s, js::mod(((k - 1.0)), f)); };  // holtWinters.ts:231
+    throw js::RangeError(js::String("'n.ahead' must be at least 1"));  // holtWinters.ts:233
+  }  // holtWinters.ts:233
+  ::rs::internal::integer::checkSteps(js::cast<js::Value>(h), js::arg_copy(js::String("nAhead")));  // holtWinters.ts:234
+  bool hasB = !js::seq(js::deref(fit, "beta")->beta, false);  // holtWinters.ts:235
+  bool hasS = !js::seq(js::deref(fit, "gamma")->gamma, false);  // holtWinters.ts:235
+  double a = js::get(js::deref(fit, "coefficients")->coefficients, js::ii(0.0));  // holtWinters.ts:236
+  double b = (hasB ? js::get(js::deref(fit, "coefficients")->coefficients, js::ii(1.0)) : 0.0);  // holtWinters.ts:236
+  js::Array<double> s = (hasS ? js::deref(fit, "coefficients")->coefficients.slice((hasB ? 2.0 : 1.0)) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}));  // holtWinters.ts:236
+  auto sAt = [&](double k) -> double { return js::get(s, js::mod(((k - 1.0)), f)); };  // holtWinters.ts:237
   js::Array<double> pred = js::Array_from_length<double>(h, [&](js::Value _u, double i) -> double {
-  double k = (i + 1.0);  // holtWinters.ts:233
-  double base = (a + (k * b));  // holtWinters.ts:233
-  return (!hasS ? base : ((js::deref(fit, "seasonal")->seasonal == std::string_view("additive", 8)) ? (base + js::fn_of(sAt, "sAt")(k)) : (base * js::fn_of(sAt, "sAt")(k))));  // holtWinters.ts:234
-});  // holtWinters.ts:232
+  double k = (i + 1.0);  // holtWinters.ts:239
+  double base = (a + (k * b));  // holtWinters.ts:239
+  return (!hasS ? base : ((js::deref(fit, "seasonal")->seasonal == std::string_view("additive", 8)) ? (base + js::fn_of(sAt, "sAt")(k)) : (base * js::fn_of(sAt, "sAt")(k))));  // holtWinters.ts:240
+});  // holtWinters.ts:238
   if (!js::truthy(js::deref(options, "predictionInterval")->predictionInterval)) {
-    return [&]() { auto __o22 = js::make<::rs::_anon::predictHoltWinters_Result>(); __o22->fit = pred; return __o22; }();  // holtWinters.ts:236
-  }  // holtWinters.ts:236
-  js::Array<double> res = js::cast<js::Array<double>>(js::deref(fit, "x")->x.slice(js::deref(fit, "start")->start).map([&](double v, double i) -> double { return (v - js::get(js::deref(fit, "fitted")->fitted, js::ii(i))); }));  // holtWinters.ts:237
-  double mean = (js::cast<double>(res.reduce([&](double p, double q) -> double { return (p + q); }, 0.0)) / js::length(res));  // holtWinters.ts:238
-  double v = (js::cast<double>(res.reduce([&](double p, double q) -> double { return (p + js::pow(((q - mean)), 2.0)); }, 0.0)) / ((js::length(res) - 1.0)));  // holtWinters.ts:238
-  double al = js::deref(fit, "alpha")->alpha;  // holtWinters.ts:239
-  double be = (hasB ? (js::cast<double>(js::deref(fit, "beta")->beta)) : 0.0);  // holtWinters.ts:239
-  double ga = (hasS ? (js::cast<double>(js::deref(fit, "gamma")->gamma)) : 0.0);  // holtWinters.ts:239
-  auto psi = [&](double j) -> double { return ((j == 0.0) ? 1.0 : ((al * ((1.0 + (j * be)))) + (((hasS && (js::mod(j, f) == 0.0)) ? (ga * ((1.0 - al))) : 0.0)))); };  // holtWinters.ts:242
-  double level = js::nullish<double>(js::deref(options, "level")->level, [&]() { return 0.95; });  // holtWinters.ts:244
+    return [&]() { auto __o22 = js::make<::rs::_anon::predictHoltWinters_Result>(); __o22->fit = pred; return __o22; }();  // holtWinters.ts:242
+  }  // holtWinters.ts:242
+  js::Array<double> res = js::cast<js::Array<double>>(js::deref(fit, "x")->x.slice(js::deref(fit, "start")->start).map([&](double v, double i) -> double { return (v - js::get(js::deref(fit, "fitted")->fitted, js::ii(i))); }));  // holtWinters.ts:243
+  double mean = (js::cast<double>(res.reduce([&](double p, double q) -> double { return (p + q); }, 0.0)) / js::length(res));  // holtWinters.ts:244
+  double v = (js::cast<double>(res.reduce([&](double p, double q) -> double { return (p + js::pow(((q - mean)), 2.0)); }, 0.0)) / ((js::length(res) - 1.0)));  // holtWinters.ts:244
+  double al = js::deref(fit, "alpha")->alpha;  // holtWinters.ts:245
+  double be = (hasB ? (js::cast<double>(js::deref(fit, "beta")->beta)) : 0.0);  // holtWinters.ts:245
+  double ga = (hasS ? (js::cast<double>(js::deref(fit, "gamma")->gamma)) : 0.0);  // holtWinters.ts:245
+  auto psi = [&](double j) -> double { return ((j == 0.0) ? 1.0 : ((al * ((1.0 + (j * be)))) + (((hasS && (js::mod(j, f) == 0.0)) ? (ga * ((1.0 - al))) : 0.0)))); };  // holtWinters.ts:248
+  double level = js::nullish<double>(js::deref(options, "level")->level, [&]() { return 0.95; });  // holtWinters.ts:250
   if ((js::truthy(js::deref(options, "predictionInterval")->predictionInterval) && !(((level >= 0.0) && (level <= 1.0))))) {
-    throw js::RangeError(js::String("predictHoltWinters: 'level' must be between 0 and 1"));  // holtWinters.ts:245
-  }  // holtWinters.ts:245
-  double q = js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((0.5 + (level / 2.0))))));  // holtWinters.ts:246
+    throw js::RangeError(js::String("predictHoltWinters: 'level' must be between 0 and 1"));  // holtWinters.ts:251
+  }  // holtWinters.ts:251
+  double q = js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((0.5 + (level / 2.0))))));  // holtWinters.ts:252
   js::Array<double> half = js::cast<js::Array<double>>(pred.map([&](double _u, double i) -> double {
-  double k = (i + 1.0);  // holtWinters.ts:248
+  double k = (i + 1.0);  // holtWinters.ts:254
   if ((!hasS || (js::deref(fit, "seasonal")->seasonal == std::string_view("additive", 8)))) {
-    double acc = 1.0;  // holtWinters.ts:249
+    double acc = 1.0;  // holtWinters.ts:255
     for (double j = 1.0; (j < k); j++) {
-      (acc += js::pow(js::fn_of(psi, "psi")(j), 2.0));  // holtWinters.ts:249
-    }  // holtWinters.ts:249
-    return (q * js::Math::sqrt((v * acc)));  // holtWinters.ts:249
-  }  // holtWinters.ts:249
-  double acc = 0.0;  // holtWinters.ts:250
+      (acc += js::pow(js::fn_of(psi, "psi")(j), 2.0));  // holtWinters.ts:255
+    }  // holtWinters.ts:255
+    return (q * js::Math::sqrt((v * acc)));  // holtWinters.ts:255
+  }  // holtWinters.ts:255
+  double acc = 0.0;  // holtWinters.ts:256
   for (double j = 0.0; (j < k); j++) {
-    (acc += js::pow(((((js::fn_of(psi, "psi")(j) * js::fn_of(sAt, "sAt")(k))) / js::fn_of(sAt, "sAt")((((k - j) == 0.0) ? f : (k - j))))), 2.0));  // holtWinters.ts:250
-  }  // holtWinters.ts:250
-  return (q * js::Math::sqrt((v * acc)));  // holtWinters.ts:251
-}));  // holtWinters.ts:247
-  return [&]() { auto __o23 = js::make<::rs::_anon::predictHoltWinters_Result>(); __o23->fit = pred; __o23->upr = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(pred.map([&](double p, double i) -> double { return (p + js::get(half, js::ii(i))); }))); __o23->lwr = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(pred.map([&](double p, double i) -> double { return (p - js::get(half, js::ii(i))); }))); return __o23; }();  // holtWinters.ts:253
+    (acc += js::pow(((((js::fn_of(psi, "psi")(j) * js::fn_of(sAt, "sAt")(k))) / js::fn_of(sAt, "sAt")((((k - j) == 0.0) ? f : (k - j))))), 2.0));  // holtWinters.ts:256
+  }  // holtWinters.ts:256
+  return (q * js::Math::sqrt((v * acc)));  // holtWinters.ts:257
+}));  // holtWinters.ts:253
+  return [&]() { auto __o23 = js::make<::rs::_anon::predictHoltWinters_Result>(); __o23->fit = pred; __o23->upr = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(pred.map([&](double p, double i) -> double { return (p + js::get(half, js::ii(i))); }))); __o23->lwr = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(pred.map([&](double p, double i) -> double { return (p - js::get(half, js::ii(i))); }))); return __o23; }();  // holtWinters.ts:259
 }
 
 }  // namespace rs::timeseries::holtWinters

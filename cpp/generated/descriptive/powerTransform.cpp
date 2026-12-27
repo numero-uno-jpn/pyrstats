@@ -194,7 +194,7 @@ js::Obj<::rs::descriptive::powerTransform::Point> maximise(std::function<js::Obj
 js::Obj<::rs::descriptive::powerTransform::PowerTransformResult> powerTransform(js::Array<double> x, const js::Opt<js::Obj<::rs::descriptive::powerTransform::PowerTransformOptions>>& options__arg) {
   js::Obj<::rs::descriptive::powerTransform::PowerTransformOptions> options = js::defaulted<js::Obj<::rs::descriptive::powerTransform::PowerTransformOptions>>(options__arg, [&]() { return [&]() { auto __o7 = js::make<::rs::descriptive::powerTransform::PowerTransformOptions>();  return __o7; }(); });
   if (!js::options_known(options, ::rs::descriptive::powerTransform::POWER_TRANSFORM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::powerTransform::POWER_TRANSFORM_KEYS), js::arg_copy(js::String("powerTransform"))); }  // powerTransform.ts:247
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // powerTransform.ts:248
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // powerTransform.ts:248
   js::String family = js::nullish<js::String>(js::deref(options, "family")->family, [&]() { return js::String("bcPower"); });  // powerTransform.ts:249
   if (((family != std::string_view("bcPower", 7)) && (family != std::string_view("yjPower", 7)))) {
     throw js::RangeError(js::String("powerTransform: 'family' should be one of \"bcPower\", \"yjPower\""));  // powerTransform.ts:250
@@ -287,7 +287,7 @@ js::Obj<::rs::descriptive::powerTransform::PowerTransformResult> powerTransform(
 
 // powerTransform.ts:334
 js::Array<double> yjPower(js::Array<double> x, double lambda) {
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // powerTransform.ts:335
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // powerTransform.ts:335
   (lambda = ::rs::internal::missing::naNumber<double>(lambda));  // powerTransform.ts:336
   auto g = [&](double a, double p) -> double {
   if ((p == 0.0)) {

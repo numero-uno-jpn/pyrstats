@@ -81,7 +81,7 @@ std::variant<double, js::Array<double>> quantile(std::variant<js::Array<double>,
   std::variant<double, js::Array<double>> probs = js::defaulted<std::variant<double, js::Array<double>>>(probs__arg, [&]() { return js::cast<std::variant<double, js::Array<double>>>(js::Array<double>{0.0, 0.25, 0.5, 0.75, 1.0}); });
   js::Obj<::rs::descriptive::quantile::QuantileOptions> options = js::defaulted<js::Obj<::rs::descriptive::quantile::QuantileOptions>>(options__arg, [&]() { return [&]() { auto __o5 = js::make<::rs::descriptive::quantile::QuantileOptions>();  return __o5; }(); });
   if (!js::options_known(options, ::rs::descriptive::quantile::QUANTILE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::quantile::QUANTILE_KEYS), js::arg_copy(js::String("quantile"))); }  // quantile.ts:126
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // quantile.ts:127
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // quantile.ts:127
   (probs = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>>>(probs));  // quantile.ts:128
   double type = js::nullish<double>(js::deref(options, "type")->type, [&]() { return 7.0; });  // quantile.ts:129
   if (((!js::Number::isInteger(type) || (type < 1.0)) || (type > 9.0))) {
@@ -100,7 +100,7 @@ std::variant<double, js::Array<double>> quantile(std::variant<js::Array<double>,
     }  // quantile.ts:138
     (js::ref(ps, js::ii(i)) = js::Math::min(1.0, js::Math::max(0.0, p)));  // quantile.ts:139
   }  // quantile.ts:136
-  double n = js::length(js::cast<js::Array<double>>(v));  // quantile.ts:141
+  double n = js::length_as<js::Array<double>>(v);  // quantile.ts:141
   js::Opt<js::Array<double>> s = ((js::length(ps) > ::rs::descriptive::quantile::FEW) ? js::cast<js::Opt<js::Array<double>>>(::rs::internal::sortNumbers::sortNumbers(js::cast<js::Array<double>>(v))) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // quantile.ts:143
   std::function<js::Opt<double>(double)> at = (js::is_undefined(s) ? ::rs::internal::sortNumbers::orderStatistics(js::cast<js::Array<double>>(v)) : std::function<js::Opt<double>(double)>([&](double i) -> js::Opt<double> { return js::get_opt(js::cast<js::Array<double>>(s), i); }));  // quantile.ts:144
   js::Array<double> out = js::cast<js::Array<double>>(ps.map([&](double p) -> double { return (((js::Number::isNaN(p) || (n == 0.0)) ? js::NaN : ::rs::descriptive::quantile::quantileOfOrdered(at, n, p, type))); }));  // quantile.ts:145
@@ -111,14 +111,14 @@ std::variant<double, js::Array<double>> quantile(std::variant<js::Array<double>,
 double IQR(std::variant<js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::descriptive::quantile::QuantileOptions>>& options__arg) {
   js::Obj<::rs::descriptive::quantile::QuantileOptions> options = js::defaulted<js::Obj<::rs::descriptive::quantile::QuantileOptions>>(options__arg, [&]() { return [&]() { auto __o7 = js::make<::rs::descriptive::quantile::QuantileOptions>();  return __o7; }(); });
   if (!js::options_known(options, ::rs::descriptive::quantile::IQR_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::quantile::IQR_KEYS), js::arg_copy(js::String("IQR"))); }  // quantile.ts:164
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // quantile.ts:165
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // quantile.ts:165
   js::Array<double> q = js::cast<js::Array<double>>(::rs::descriptive::quantile::quantile(x, js::cast<js::Opt<std::variant<double, js::Array<double>>>>(js::Array<double>{0.25, 0.75}), js::cast<js::Opt<js::Obj<::rs::descriptive::quantile::QuantileOptions>>>(options)));  // quantile.ts:166
   return (js::get(q, js::ii(1.0)) - js::get(q, js::ii(0.0)));  // quantile.ts:167
 }
 
 // quantile.ts:182
 std::array<double, 5> fivenum(std::variant<js::Array<double>, js::Float64Array> x) {
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // quantile.ts:184
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // quantile.ts:184
   js::Array<double> s = js::Array_from<double>(x).filter([&](double v) -> bool { return !js::Number::isNaN(v); }).sort([&](double a, double b) -> double { return (a - b); });  // quantile.ts:185
   double n = js::length(s);  // quantile.ts:188
   if ((n == 0.0)) {
@@ -133,7 +133,7 @@ std::array<double, 5> fivenum(std::variant<js::Array<double>, js::Float64Array> 
 double mad(std::variant<js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::descriptive::quantile::MadOptions>>& options__arg) {
   js::Obj<::rs::descriptive::quantile::MadOptions> options = js::defaulted<js::Obj<::rs::descriptive::quantile::MadOptions>>(options__arg, [&]() { return [&]() { auto __o11 = js::make<::rs::descriptive::quantile::MadOptions>();  return __o11; }(); });
   if (!js::options_known(options, ::rs::descriptive::quantile::MAD_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::quantile::MAD_KEYS), js::arg_copy(js::String("mad"))); }  // quantile.ts:233
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // quantile.ts:234
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // quantile.ts:234
   bool naRm = js::nullish<bool>(js::deref(options, "naRm")->naRm, [&]() { return false; });  // quantile.ts:235
   double constant = (js::is_null_value(js::deref(options, "constant")->constant) ? js::NaN : (js::nullish<double>(js::deref(options, "constant")->constant, [&]() { return 1.4826; })));  // quantile.ts:237
   bool low = js::nullish<bool>(js::deref(options, "low")->low, [&]() { return false; });  // quantile.ts:238

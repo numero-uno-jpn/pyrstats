@@ -11,6 +11,10 @@ extern std::array<js::String, 1> PREDICT_SMOOTH_SPLINE_KEYS;
 extern double KAPPA;
 double nknotsSmspl(double n);
 js::Opt<js::Array<js::Array<double>>> cholesky(const js::Array<js::Array<double>>& A);
+extern double NEARLY_ALL;
+js::Array<double> eliminate(const js::Array<js::Array<double>>& A, const js::Array<double>& b);
+js::Opt<js::Obj<::rs::_anon::exactParts_Result>> exactParts(const js::Array<double>& x, const js::Array<double>& w, const js::Array<double>& z);
+double leastSlope(const js::Array<double>& x, const js::Array<double>& w);
 js::Obj<::rs::smoothing::smoothSpline::SmoothSplineResult> smoothSpline(js::Array<double> x, js::Array<double> y, const js::Opt<js::Obj<::rs::smoothing::smoothSpline::SmoothSplineOptions>>& options__arg = {});
 js::Array<double> predictSmoothSpline(const js::Obj<::rs::smoothing::smoothSpline::SmoothSplineResult>& fit, js::Array<double> x, const js::Opt<js::Obj<::rs::smoothing::smoothSpline::PredictSmoothSplineOptions>>& options__arg = {});
 

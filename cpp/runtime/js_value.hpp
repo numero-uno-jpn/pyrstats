@@ -1451,6 +1451,15 @@ double length(const X& x) {
   } else return x.length();
 }
 
+// The length of x asserted to be another kind of array (A), without converting its elements
+template <class A, class X>
+double length_as(const X& x) {
+  using T = bare_t<X>;
+  if constexpr (is_array_v<T> || is_typed_array_v<T>) return x.length();
+  else if constexpr (is_variant_v<T>) return std::visit([](const auto& a) { return length_as<A>(a); }, x);
+  else return length(cast<A>(x));
+}
+
 // A receiver of an array method that may be a tuple (an alternative of a union): tuples become arrays
 template <class X>
 decltype(auto) as_array(const X& x) {
@@ -1478,40 +1487,54 @@ const R& visit_ref(const V& v, F&& f) {
 // ---------------------------------------------------------------------------------------------------------------
 // typeof
 
+enum class Kind : unsigned char { undefined_, object, boolean, number, string, bigint, function };
 template <class T>
-String typeof_(const T& x) {
+Kind kind_of(const T& x) {
   using X = bare_t<T>;
-  if constexpr (std::is_same_v<X, bool>) return "boolean";
-  else if constexpr (std::is_same_v<X, double>) return is_null_nan(x) ? "object" : "number";  // (a null carried as NaN)
-  else if constexpr (std::is_arithmetic_v<X>) return "number";
-  else if constexpr (std::is_same_v<X, String>) return "string";
-  else if constexpr (std::is_same_v<X, BigInt>) return "bigint";
-  else if constexpr (std::is_same_v<X, Undefined>) return "undefined";
-  else if constexpr (is_optional_v<X>) return x ? typeof_(*x) : String("undefined");
-  else if constexpr (is_variant_v<X>) return std::visit([](const auto& a) { return typeof_(a); }, x);
-  else if constexpr (std::is_same_v<X, Value>) return std::visit([](const auto& a) { return typeof_(a); }, x.v);
-  else if constexpr (is_function_v<X> || std::is_same_v<X, Opaque>) return "function";
-  else return "object";  // null, arrays, objects
+  if constexpr (std::is_same_v<X, bool>) return Kind::boolean;
+  else if constexpr (std::is_same_v<X, double>) return is_null_nan(x) ? Kind::object : Kind::number;  // (a null carried as NaN)
+  else if constexpr (std::is_arithmetic_v<X>) return Kind::number;
+  else if constexpr (std::is_same_v<X, String>) return Kind::string;
+  else if constexpr (std::is_same_v<X, BigInt>) return Kind::bigint;
+  else if constexpr (std::is_same_v<X, Undefined>) return Kind::undefined_;
+  else if constexpr (is_optional_v<X>) return x ? kind_of(*x) : Kind::undefined_;
+  else if constexpr (is_variant_v<X>) return std::visit([](const auto& a) { return kind_of(a); }, x);
+  else if constexpr (std::is_same_v<X, Value>) return std::visit([](const auto& a) { return kind_of(a); }, x.v);
+  else if constexpr (is_function_v<X> || std::is_same_v<X, Opaque>) return Kind::function;
+  else return Kind::object;  // null, arrays, objects
 }
 template <class T>
+String typeof_(const T& x) {
+  switch (kind_of(x)) {
+    case Kind::undefined_: return "undefined";
+    case Kind::boolean: return "boolean";
+    case Kind::number: return "number";
+    case Kind::string: return "string";
+    case Kind::bigint: return "bigint";
+    case Kind::function: return "function";
+    default: return "object";
+  }
+}
+// (without the string of typeof_: made and compared per element, it took most of the time of a loop over the values)
+template <class T>
 bool is_number(const T& x) {
-  return typeof_(x) == "number";
+  return kind_of(x) == Kind::number;
 }
 template <class T>
 bool is_string(const T& x) {
-  return typeof_(x) == "string";
+  return kind_of(x) == Kind::string;
 }
 template <class T>
 bool is_boolean(const T& x) {
-  return typeof_(x) == "boolean";
+  return kind_of(x) == Kind::boolean;
 }
 template <class T>
 bool is_function_value(const T& x) {
-  return typeof_(x) == "function";
+  return kind_of(x) == Kind::function;
 }
 template <class T>
 bool is_object(const T& x) {
-  return typeof_(x) == "object";
+  return kind_of(x) == Kind::object;
 }
 template <class T>
 bool is_float64array(const T& x) {
@@ -1704,6 +1727,14 @@ template <class X>
 struct Spread {
   const X& x;
 };
+// concat(...xs): each element of xs as an argument of its own
+template <class T, class X>
+void append_spread(std::vector<T>& out, const Spread<X>& s) {
+  for (const auto& e : elements_of<typename bare_t<X>::value_type>(s.x)) {
+    if constexpr (is_array_v<bare_t<decltype(e)>>) for (const auto& v : e.vec()) out.push_back(cast<T>(v));
+    else out.push_back(cast<T>(e));
+  }
+}
 template <class X>
 Spread<X> spread(const X& x) {
   return Spread<X>{x};
@@ -2647,6 +2678,11 @@ bool same_value(const A& a, const B& b) {
     // (two numbers that a dynamic value, a union or an optional holds: lmerAnova's sameFrame, a missing value of the data)
     if constexpr (!std::is_same_v<bare_t<A>, String> && !std::is_same_v<bare_t<B>, String>) {
       const Value x = cast<Value>(a), y = cast<Value>(b);
+      // (a null may be carried as a NaN of its own bits: a missing label of the data)
+      // (an empty optional stands for null and for undefined: it reads as the one or the other)
+      const auto empty = [](const auto& v) { if constexpr (is_optional_v<bare_t<decltype(v)>>) return !v.has_value(); else return false; };
+      if (empty(a) || empty(b)) return is_nullish(x) && is_nullish(y);
+      if (is_null(x) || is_null(y)) return is_null(x) && is_null(y);
       if (x.template is<double>() && y.template is<double>()) return same_value(x.template as<double>(), y.template as<double>());
     }
     return seq(a, b);
@@ -3157,18 +3193,17 @@ void attach_state(const O& target, const String& key, const T& value) {
 template <class T, class O>
 Opt<T> state_of(const O& target, const String& key) {
   if (!target) throw TypeError("Cannot read properties of null (reading '" + key + "')");
-  if (target->js_extra.has(key)) {
-    Value v = target->js_extra.get(key);
-    if constexpr (std::is_same_v<T, Value>) return v;
-    else if (v.is<Opaque>()) {
-      const Opaque& o = v.as<Opaque>();
-      if (o.type && *o.type == typeid(T)) return *js::static_pointer_cast<T>(o.p);
-      return std::nullopt;
-    }
-    return cast<Opt<T>>(v);
+  // (a fit seen as another type, `fit as GlmResult` of emmeans, keeps its state on its origin, as an Opaque too)
+  const bool own = target->js_extra.has(key);
+  if (!own && !target->js_origin_type) return std::nullopt;
+  const Value v = own ? target->js_extra.get(key) : prop(to_value(target), key);
+  if constexpr (std::is_same_v<T, Value>) return v;
+  else if (v.template is<Opaque>()) {
+    const Opaque& o = v.template as<Opaque>();
+    if (o.type && *o.type == typeid(T)) return *js::static_pointer_cast<T>(o.p);
+    return std::nullopt;
   }
-  if (target->js_origin_type) return cast<Opt<T>>(prop(to_value(target), key));
-  return std::nullopt;
+  return cast<Opt<T>>(v);
 }
 
 // Object.defineProperty(o, key, { value }): the property is set (enumerability is not modelled)
@@ -3469,6 +3504,8 @@ bool na_nothing(const M& m) {
   else if constexpr (is_variant_v<T>) return std::visit([](const auto& a) { return na_nothing(a); }, m);
   else if constexpr (std::is_same_v<T, Array<double>>)
     return std::all_of(m.vec().begin(), m.vec().end(), [](double e) { return !is_null_nan(e) && !Array<double>::is_elem_hole(e); });
+  else if constexpr (std::is_same_v<T, Array<Array<double>>>)
+    return std::all_of(m.vec().begin(), m.vec().end(), [](const Array<double>& e) { return !e.is_array_hole() && na_nothing(e); });
   else return false;  // (a typed array becomes an array; the others are left to the function)
 }
 template <class S>
@@ -3498,6 +3535,19 @@ T na_options(const T& options, std::initializer_list<const char*> keys, const Sl
     if (na_options_as_is(options, keys)) return options;
   }
   return slow();
+}
+
+// naNumbers(x) (internal/missing.ts): x itself when it has nothing to replace
+template <class T, class Slow>
+T na_numbers(const T& x, const Slow& slow) {
+  return na_nothing(x) ? x : slow();
+}
+// checkSample(x) (internal/sampleForm.ts) passes whatever the values are: an array of numbers by its type
+template <class T>
+bool is_sample(const T& x) {
+  if constexpr (is_optional_v<T>) return x && is_sample(*x);
+  else if constexpr (is_variant_v<T>) return std::visit([](const auto& a) { return is_sample(a); }, x);
+  else return std::is_same_v<T, Array<double>> || is_typed_array_v<T>;
 }
 
 // ---- recycleDpq (internal/recycle.ts) of a call without a vector parameter: the function of one set of parameters

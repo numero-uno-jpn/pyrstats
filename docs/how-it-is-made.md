@@ -23,7 +23,7 @@ An error in a method is therefore usually repaired in rStats.js and arrives here
 | What | Against | Result |
 |---|---|---|
 | The areas of the examples | R itself, on the same data | [validation/RESULTS.md](../validation/RESULTS.md) |
-| All functions, with the calls recorded from the tests of rStats.js 1.49.3 | the results of rStats.js | 140,251 calls compared, 99.55 % equal (to the last digits). The others: random numbers, inputs of types that Python cannot pass, and calls that depend on an earlier one |
+| All functions, with the calls recorded from the tests of rStats.js 1.50.0 | the results of rStats.js | 140,385 calls compared, 99.58 % equal (to the last digits). The others: random numbers, inputs of types that Python cannot pass, and calls that depend on an earlier one |
 | rStats.js | R 4.6.2, on 848 functions | its [reliability report](https://github.com/numero-uno-jpn/rStats.js/blob/main/docs/reliability.md) |
 
 ## What has not been checked

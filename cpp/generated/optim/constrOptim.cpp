@@ -8,9 +8,9 @@ js::Obj<::rs::optim::constrOptim::ConstrOptimResult> constrOptim(js::Array<doubl
   js::Obj<::rs::optim::constrOptim::ConstrOptimOptions> options = js::defaulted<js::Obj<::rs::optim::constrOptim::ConstrOptimOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::optim::constrOptim::ConstrOptimOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::optim::constrOptim::CONSTR_OPTIM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::optim::constrOptim::CONSTR_OPTIM_KEYS), js::arg_copy(js::String("constrOptim"))); }  // constrOptim.ts:85
   ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("control")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::optim::constrOptim::CONSTR_OPTIM_CONTROL_KEYS), js::arg_copy(js::String("constrOptim")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("control"))));  // constrOptim.ts:86
-  (theta = ::rs::internal::missing::naNumbers<js::Array<double>>(theta));  // constrOptim.ts:87
-  (ui = ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(ui));  // constrOptim.ts:88
-  (ci = ::rs::internal::missing::naNumbers<js::Array<double>>(ci));  // constrOptim.ts:89
+  (theta = js::na_numbers(theta, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(theta); }));  // constrOptim.ts:87
+  (ui = js::na_numbers(ui, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(ui); }));  // constrOptim.ts:88
+  (ci = js::na_numbers(ci, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(ci); }));  // constrOptim.ts:89
   double p = js::length(theta);  // constrOptim.ts:90
   double m = js::length(ui);  // constrOptim.ts:90
   if (ui.some([&](js::Array<double> r) -> bool { return (js::length(r) != p); })) {

@@ -14,13 +14,13 @@ js::Array<js::Array<double>> ddHi(const js::Array<js::Array<std::array<double, 2
 
 // ddMatrix.ts:17
 js::Array<js::Array<std::array<double, 2>>> ddTranspose(const js::Array<js::Array<std::array<double, 2>>>& a) {
-  double nc = js::nullish<double>([&]() -> js::Opt<double> { auto __o1 = js::get_opt(a, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<std::array<double, 2>>>(__o1))); }(), [&]() { return 0.0; });  // ddMatrix.ts:18
+  double nc = js::nullish<double>([&]() -> js::Opt<double> { auto __o1 = js::get_opt(a, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<std::array<double, 2>>>(__o1)); }(), [&]() { return 0.0; });  // ddMatrix.ts:18
   return js::Array_from_length<js::Array<std::array<double, 2>>>(nc, [&](js::Value _u, double j) -> js::Array<std::array<double, 2>> { return js::cast<js::Array<std::array<double, 2>>>(a.map([&](js::Array<std::array<double, 2>> r) -> std::array<double, 2> { return js::get(r, js::ii(j)); })); });  // ddMatrix.ts:19
 }
 
 // ddMatrix.ts:22
 js::Array<js::Array<std::array<double, 2>>> ddMatMul(const js::Array<js::Array<std::array<double, 2>>>& a, const js::Array<js::Array<std::array<double, 2>>>& b) {
-  double m = js::nullish<double>([&]() -> js::Opt<double> { auto __o2 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o2)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<std::array<double, 2>>>(__o2))); }(), [&]() { return 0.0; });  // ddMatrix.ts:23
+  double m = js::nullish<double>([&]() -> js::Opt<double> { auto __o2 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o2)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<std::array<double, 2>>>(__o2)); }(), [&]() { return 0.0; });  // ddMatrix.ts:23
   return js::cast<js::Array<js::Array<std::array<double, 2>>>>(a.map([&](js::Array<std::array<double, 2>> r) -> js::Array<std::array<double, 2>> {
   js::Array<std::array<double, 2>> out = js::Array<std::array<double, 2>>::of_length(m).fill(::rs::models::ddMatrix::ZERO);  // ddMatrix.ts:25
   r.forEach([&](std::array<double, 2> v, double k) -> void {

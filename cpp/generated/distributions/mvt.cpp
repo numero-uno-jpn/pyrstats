@@ -536,8 +536,8 @@ js::Obj<::rs::_anon::mvtProbabilityN_Result> mvtProbabilityN(const js::Obj<::rs:
 js::Obj<::rs::distributions::mvt::MvtProbability> pmvt(js::Array<double> lower, js::Array<double> upper, double df, const js::Opt<js::Obj<::rs::distributions::mvt::MvtOptions>>& options__arg) {
   js::Obj<::rs::distributions::mvt::MvtOptions> options = js::defaulted<js::Obj<::rs::distributions::mvt::MvtOptions>>(options__arg, [&]() { return [&]() { auto __o27 = js::make<::rs::distributions::mvt::MvtOptions>();  return __o27; }(); });
   if (!js::options_known(options, ::rs::distributions::mvt::PMVT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::distributions::mvt::PMVT_KEYS), js::arg_copy(js::String("pmvt"))); }  // mvt.ts:586
-  (lower = ::rs::internal::missing::naNumbers<js::Array<double>>(lower));  // mvt.ts:587
-  (upper = ::rs::internal::missing::naNumbers<js::Array<double>>(upper));  // mvt.ts:588
+  (lower = js::na_numbers(lower, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(lower); }));  // mvt.ts:587
+  (upper = js::na_numbers(upper, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(upper); }));  // mvt.ts:588
   (df = ::rs::internal::missing::naNumber<double>(df));  // mvt.ts:589
   (options = js::na_options(options, {"corr", "sigma"}, [&]() -> js::Obj<::rs::distributions::mvt::MvtOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::mvt::MvtOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("corr"), js::String("sigma")})); }));  // mvt.ts:590
   if (!((df >= 0.0))) {
@@ -551,8 +551,8 @@ js::Obj<::rs::distributions::mvt::MvtProbability> pmvt(js::Array<double> lower, 
 js::Obj<::rs::distributions::mvt::MvtProbability> pmvnorm(js::Array<double> lower, js::Array<double> upper, const js::Opt<js::Obj<::rs::distributions::mvt::MvtOptions>>& options__arg) {
   js::Obj<::rs::distributions::mvt::MvtOptions> options = js::defaulted<js::Obj<::rs::distributions::mvt::MvtOptions>>(options__arg, [&]() { return [&]() { auto __o29 = js::make<::rs::distributions::mvt::MvtOptions>();  return __o29; }(); });
   if (!js::options_known(options, ::rs::distributions::mvt::PMVNORM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::distributions::mvt::PMVNORM_KEYS), js::arg_copy(js::String("pmvnorm"))); }  // mvt.ts:613
-  (lower = ::rs::internal::missing::naNumbers<js::Array<double>>(lower));  // mvt.ts:614
-  (upper = ::rs::internal::missing::naNumbers<js::Array<double>>(upper));  // mvt.ts:615
+  (lower = js::na_numbers(lower, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(lower); }));  // mvt.ts:614
+  (upper = js::na_numbers(upper, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(upper); }));  // mvt.ts:615
   (options = js::na_options(options, {"corr", "sigma"}, [&]() -> js::Obj<::rs::distributions::mvt::MvtOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::mvt::MvtOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("corr"), js::String("sigma")})); }));  // mvt.ts:616
   js::Obj<::rs::distributions::mvt::Problem> p = ::rs::distributions::mvt::standardise(js::arg_copy(js::String("pmvnorm")), lower, upper, options);  // mvt.ts:617
   return ::rs::distributions::mvt::mvtProbability(p, js::Infinity, js::deref(options, "abseps")->abseps, js::deref(options, "maxpts")->maxpts);  // mvt.ts:618
@@ -727,7 +727,7 @@ double qmvnorm(double p, const js::Opt<js::Obj<::rs::distributions::mvt::QmvtOpt
   if (js::is_undefined(m)) {
     throw js::RangeError(js::String("qmvnorm: give 'corr' or 'sigma'"));  // mvt.ts:818
   }  // mvt.ts:818
-  js::Obj<::rs::distributions::mvt::Problem> prob = [&]() -> js::Obj<::rs::distributions::mvt::Problem> { auto __arg44 = js::arg_copy(js::String("qmvnorm")); auto __arg45 = js::arg_copy(js::Array<double>::of_length(js::length(js::cast<js::Array<js::Array<double>>>(m))).fill((-1.0))); auto __arg46 = js::arg_copy(js::Array<double>::of_length(js::length(js::cast<js::Array<js::Array<double>>>(m))).fill(1.0)); auto __arg47 = js::cast<js::Obj<::rs::distributions::mvt::MvtOptions>>(options); return ::rs::distributions::mvt::standardise(__arg44, __arg45, __arg46, __arg47); }();  // mvt.ts:819
+  js::Obj<::rs::distributions::mvt::Problem> prob = [&]() -> js::Obj<::rs::distributions::mvt::Problem> { auto __arg44 = js::arg_copy(js::String("qmvnorm")); auto __arg45 = js::arg_copy(js::Array<double>::of_length(js::length_as<js::Array<js::Array<double>>>(m)).fill((-1.0))); auto __arg46 = js::arg_copy(js::Array<double>::of_length(js::length_as<js::Array<js::Array<double>>>(m)).fill(1.0)); auto __arg47 = js::cast<js::Obj<::rs::distributions::mvt::MvtOptions>>(options); return ::rs::distributions::mvt::standardise(__arg44, __arg45, __arg46, __arg47); }();  // mvt.ts:819
   return ::rs::distributions::mvt::mvtQuantile(js::arg_copy(js::String("qmvnorm")), p, js::Infinity, js::arg_copy(js::deref(prob, "corr")->corr), js::arg_copy(js::deref(options, "tail")->tail), js::deref(options, "abseps")->abseps, js::deref(options, "maxpts")->maxpts, js::cast<js::Opt<std::array<double, 2>>>(js::undefined), js::arg_copy(::rs::distributions::mvt::sdsOf(js::cast<js::Obj<::rs::distributions::mvt::MvtOptions>>(options))));  // mvt.ts:820
 }
 

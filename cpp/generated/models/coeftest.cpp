@@ -51,7 +51,7 @@ js::Obj<::rs::_anon::coefficientTable_Result> coefficientTable(const std::varian
     if (::rs::models::coeftest::isVcovResult(js::cast<js::Value>(v))) {
       (V = ::rs::models::coeftest::checkMatrix(js::arg_copy(js::cast<js::Value>(js::deref(js::alt<js::Obj<::rs::models::sandwich::VcovResult>>(v), "vcov")->vcov))));  // coeftest.ts:163
       (vNames = js::cast<js::Opt<js::Array<js::String>>>(js::deref(js::alt<js::Obj<::rs::models::sandwich::VcovResult>>(v), "names")->names.slice()));  // coeftest.ts:164
-      if ((js::length(js::cast<js::Array<js::String>>(vNames)) != js::length(V))) {
+      if ((js::length_as<js::Array<js::String>>(vNames) != js::length(V))) {
         throw js::RangeError(js::String("'vcov' must have one name per row"));  // coeftest.ts:165
       }  // coeftest.ts:165
       (warnings = js::array_lit<js::String>{js::spread((js::nullish<js::Array<js::String>>(js::deref(js::alt<js::Obj<::rs::models::sandwich::VcovResult>>(v), "warnings")->warnings, [&]() { return js::Array<js::String>{}; })))}.a);  // coeftest.ts:166

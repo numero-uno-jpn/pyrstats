@@ -577,17 +577,11 @@ js::Array<js::Obj<::rs::distributions::tukey::ChebSegment>> buildCurve(std::func
     }  // tukey.ts:592
     js::Float64Array coef = ::rs::distributions::tukey::chebCoefficients(v, ::rs::distributions::tukey::CHEB_N);  // tukey.ts:596
     double tail = 0.0;  // tukey.ts:597
-    {
-      const double __start15 = (::rs::distributions::tukey::CHEB_N - 3.0);  // tukey.ts:598
-      if (js::Number::isInteger(__start15)) for (double m = __start15; (m <= ::rs::distributions::tukey::CHEB_N); m++) {
-        (tail = js::Math::max(tail, js::Math::abs(js::get(coef, js::ii(m)))));  // tukey.ts:598
-      }
-      else for (double m = __start15; (m <= ::rs::distributions::tukey::CHEB_N); m++) {
-        (tail = js::Math::max(tail, js::Math::abs(js::get(coef, m))));  // tukey.ts:598
-      }
-    }
+    for (double m = (::rs::distributions::tukey::CHEB_N - 3.0); (m <= ::rs::distributions::tukey::CHEB_N); m++) {
+      (tail = js::Math::max(tail, js::Math::abs(js::get(coef, js::ii(m)))));  // tukey.ts:598
+    }  // tukey.ts:598
     if ((((tail <= (::rs::distributions::tukey::CHEB_TOL * vref)) || (depth >= 14.0)) || !v.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })))) {
-      out.push([&]() { auto __o16 = js::make<::rs::distributions::tukey::ChebSegment>(); __o16->a = a; __o16->b = b; __o16->coef = coef; return __o16; }());  // tukey.ts:599
+      out.push([&]() { auto __o15 = js::make<::rs::distributions::tukey::ChebSegment>(); __o15->a = a; __o15->b = b; __o15->coef = coef; return __o15; }());  // tukey.ts:599
     }  // tukey.ts:599
     else {
       todo.push(std::array<double, 3>{c, b, (depth + 1.0)}, std::array<double, 3>{a, c, (depth + 1.0)});  // tukey.ts:600
@@ -609,26 +603,18 @@ double evalCurve(const js::Array<js::Obj<::rs::distributions::tukey::ChebSegment
       (hi = (mid - 1.0));  // tukey.ts:612
     }
   }  // tukey.ts:609
-  auto __d17 = js::get(segs, js::ii(lo));  // tukey.ts:614
-  double a = js::deref(__d17, "a")->a;
-  double b = js::deref(__d17, "b")->b;
-  js::Float64Array coef = js::deref(__d17, "coef")->coef;
+  auto __d16 = js::get(segs, js::ii(lo));  // tukey.ts:614
+  double a = js::deref(__d16, "a")->a;
+  double b = js::deref(__d16, "b")->b;
+  js::Float64Array coef = js::deref(__d16, "coef")->coef;
   double t = (((((2.0 * x) - a) - b)) / ((b - a)));  // tukey.ts:615
   double b1 = 0.0;  // tukey.ts:617
   double b2 = 0.0;  // tukey.ts:618
-  {
-    const double __start18 = ::rs::distributions::tukey::CHEB_N;  // tukey.ts:619
-    if (js::Number::isInteger(__start18)) for (double m = __start18; (m >= 1.0); m--) {
-      double b0 = ((((2.0 * t) * b1) - b2) + js::get(coef, js::ii(m)));  // tukey.ts:620
-      (b2 = b1);  // tukey.ts:621
-      (b1 = b0);  // tukey.ts:622
-    }
-    else for (double m = __start18; (m >= 1.0); m--) {
-      double b0 = ((((2.0 * t) * b1) - b2) + js::get(coef, m));  // tukey.ts:620
-      (b2 = b1);  // tukey.ts:621
-      (b1 = b0);  // tukey.ts:622
-    }
-  }
+  for (double m = ::rs::distributions::tukey::CHEB_N; (m >= 1.0); m--) {
+    double b0 = ((((2.0 * t) * b1) - b2) + js::get(coef, js::ii(m)));  // tukey.ts:620
+    (b2 = b1);  // tukey.ts:621
+    (b1 = b0);  // tukey.ts:622
+  }  // tukey.ts:619
   return (((t * b1) - b2) + js::get(coef, js::ii(0.0)));  // tukey.ts:624
 }
 
@@ -649,7 +635,7 @@ js::Obj<::rs::distributions::tukey::RangeCurves> rangeCurves(double k) {
   double w = js::Math::exp(x);  // tukey.ts:651
   return (::rs::distributions::tukey::rangeCdfC(w, k) * ::rs::distributions::tukey::expQuarterSq(w));  // tukey.ts:652
 };  // tukey.ts:650
-  (c = js::cast<js::Opt<js::Obj<::rs::distributions::tukey::RangeCurves>>>([&]() { auto __o19 = js::make<::rs::distributions::tukey::RangeCurves>(); __o19->logW = ::rs::distributions::tukey::buildCurve([&](double x) -> double { return js::fn_of(logWDirect, "logWDirect")(js::Math::exp(x)); }, ::rs::distributions::tukey::X_LO, ::rs::distributions::tukey::X_HI_W); __o19->scaledWc = ::rs::distributions::tukey::buildCurve(scaledWc, ::rs::distributions::tukey::X_LO, ::rs::distributions::tukey::X_HI_WC); __o19->smallW = ::rs::distributions::tukey::buildCurve([&](double x) -> double { return (js::fn_of(logWDirect, "logWDirect")(js::Math::exp(x)) - (((k - 1.0)) * x)); }, ::rs::distributions::tukey::X_TINY, ::rs::distributions::tukey::X_LO); return __o19; }()));  // tukey.ts:654
+  (c = js::cast<js::Opt<js::Obj<::rs::distributions::tukey::RangeCurves>>>([&]() { auto __o17 = js::make<::rs::distributions::tukey::RangeCurves>(); __o17->logW = ::rs::distributions::tukey::buildCurve([&](double x) -> double { return js::fn_of(logWDirect, "logWDirect")(js::Math::exp(x)); }, ::rs::distributions::tukey::X_LO, ::rs::distributions::tukey::X_HI_W); __o17->scaledWc = ::rs::distributions::tukey::buildCurve(scaledWc, ::rs::distributions::tukey::X_LO, ::rs::distributions::tukey::X_HI_WC); __o17->smallW = ::rs::distributions::tukey::buildCurve([&](double x) -> double { return (js::fn_of(logWDirect, "logWDirect")(js::Math::exp(x)) - (((k - 1.0)) * x)); }, ::rs::distributions::tukey::X_TINY, ::rs::distributions::tukey::X_LO); return __o17; }()));  // tukey.ts:654
   if ((::rs::distributions::tukey::curveCache.size() >= ::rs::distributions::tukey::CURVE_CACHE_SIZE)) {
     ::rs::distributions::tukey::curveCache.delete_(js::cast<double>(js::prop(js::cast<js::Iter<double>>(::rs::distributions::tukey::curveCache.keys()).next(), "value")));  // tukey.ts:659
   }  // tukey.ts:659
@@ -795,12 +781,12 @@ js::Array<double> outerEdges(double q, double k, double df, double r, bool upper
     (center = js::Math::log1p((((((k - 1.0)) * r)) / ((2.0 * a)))));  // tukey.ts:815
   }
   auto range = [&](double c, double sh) -> std::array<double, 2> { return std::array<double, 2>{((c - (9.0 / js::Math::sqrt(sh))) - (41.0 / sh)), ((c + (9.0 / js::Math::sqrt(sh))) + js::Math::log1p((41.0 / sh)))}; };  // tukey.ts:818
-  auto __d20 = js::fn_of(range, "range")(0.0, a);  // tukey.ts:822
-  double lo1 = __d20[0];
-  double hi1 = __d20[1];
-  auto __d21 = js::fn_of(range, "range")(center, shape);  // tukey.ts:823
-  double lo2 = __d21[0];
-  double hi2 = __d21[1];
+  auto __d18 = js::fn_of(range, "range")(0.0, a);  // tukey.ts:822
+  double lo1 = __d18[0];
+  double hi1 = __d18[1];
+  auto __d19 = js::fn_of(range, "range")(center, shape);  // tukey.ts:823
+  double lo2 = __d19[0];
+  double hi2 = __d19[1];
   double lo = (deep ? js::Math::min(lo1, lo2) : js::Math::max(js::Math::min(lo1, lo2), ((-740.0) - js::Math::log(a))));  // tukey.ts:826
   double hi = js::Math::max(hi1, hi2);  // tukey.ts:827
   double sd1 = (1.0 / js::Math::sqrt(a));  // tukey.ts:829
@@ -829,7 +815,7 @@ double ptukeyRaw(double q, double k, double df, double r, bool lowerTail, bool l
   }  // tukey.ts:863
   else {
     (t = ::rs::distributions::tukey::smallTail(q, k, df, r, !lowerTail));  // tukey.ts:865
-    (::rs::distributions::tukey::memo = js::cast<js::Opt<js::Obj<::rs::_anon::ptukeyRaw_Anon>>>([&]() { auto __o22 = js::make<::rs::_anon::ptukeyRaw_Anon>(); __o22->q = q; __o22->k = k; __o22->df = df; __o22->r = r; __o22->tail = t; return __o22; }()));  // tukey.ts:866
+    (::rs::distributions::tukey::memo = js::cast<js::Opt<js::Obj<::rs::_anon::ptukeyRaw_Anon>>>([&]() { auto __o20 = js::make<::rs::_anon::ptukeyRaw_Anon>(); __o20->q = q; __o20->k = k; __o20->df = df; __o20->r = r; __o20->tail = t; return __o20; }()));  // tukey.ts:866
   }
   if ((js::deref(t, "upper")->upper == !lowerTail)) {
     return (logP ? js::deref(t, "log")->log : js::deref(t, "value")->value);  // tukey.ts:868
@@ -855,9 +841,9 @@ js::Obj<::rs::distributions::tukey::SmallTail> smallTail(double q, double k, dou
   }  // tukey.ts:886
   if ((v < 1e-290)) {
     double lv = ::rs::distributions::tukey::logTukeyIntegral(q, k, df, r, upper);  // tukey.ts:894
-    return [&]() { auto __o23 = js::make<::rs::distributions::tukey::SmallTail>(); __o23->upper = upper; __o23->value = js::Math::exp(lv); __o23->log = lv; return __o23; }();  // tukey.ts:895
+    return [&]() { auto __o21 = js::make<::rs::distributions::tukey::SmallTail>(); __o21->upper = upper; __o21->value = js::Math::exp(lv); __o21->log = lv; return __o21; }();  // tukey.ts:895
   }  // tukey.ts:893
-  return [&]() { auto __o24 = js::make<::rs::distributions::tukey::SmallTail>(); __o24->upper = upper; __o24->value = v; __o24->log = js::Math::log(v); return __o24; }();  // tukey.ts:897
+  return [&]() { auto __o22 = js::make<::rs::distributions::tukey::SmallTail>(); __o22->upper = upper; __o22->value = v; __o22->log = js::Math::log(v); return __o22; }();  // tukey.ts:897
 }
 
 // tukey.ts:900
@@ -889,10 +875,10 @@ double qtukey1(double p, double k, double df, double r, bool lowerTail, bool log
   if (!js::is_undefined(b)) {
     return js::cast<double>(b);  // tukey.ts:916
   }  // tukey.ts:916
-  auto __d25 = ::rs::internal::dpq::smallerTail(p, lowerTail, logP);  // tukey.ts:917
-  bool lower = js::deref(__d25, "lower")->lower;
-  double logTarget = js::deref(__d25, "logTarget")->logTarget;
-  js::Opt<double> linearTarget = js::deref(__d25, "linearTarget")->linearTarget;
+  auto __d23 = ::rs::internal::dpq::smallerTail(p, lowerTail, logP);  // tukey.ts:917
+  bool lower = js::deref(__d23, "lower")->lower;
+  double logTarget = js::deref(__d23, "logTarget")->logTarget;
+  js::Opt<double> linearTarget = js::deref(__d23, "linearTarget")->linearTarget;
   auto residual = [&](double d) -> std::function<double(double)> { return [=](double y) mutable -> double {
   double x = js::Math::exp(y);  // tukey.ts:919
   if ((!js::is_undefined(linearTarget) && (js::cast<double>(linearTarget) > 1e-290))) {
@@ -904,7 +890,7 @@ double qtukey1(double p, double k, double df, double r, bool lowerTail, bool log
   double lv = ((d == js::Infinity) ? ::rs::distributions::tukey::logTail(x, k, r, lower) : ::rs::distributions::tukey::ptukeyRaw(x, k, d, r, lower, true));  // tukey.ts:924
   return (lv - logTarget);  // tukey.ts:925
 }; };  // tukey.ts:918
-  double y0 = [&]() -> double { auto __arg26 = js::fn_of(residual, "residual")(js::Infinity); auto __arg27 = js::Math::log(3.0); auto __arg28 = lower; return ::rs::distributions::tukey::solveMonotone(__arg26, __arg27, __arg28); }();  // tukey.ts:927
+  double y0 = [&]() -> double { auto __arg24 = js::fn_of(residual, "residual")(js::Infinity); auto __arg25 = js::Math::log(3.0); auto __arg26 = lower; return ::rs::distributions::tukey::solveMonotone(__arg24, __arg25, __arg26); }();  // tukey.ts:927
   if ((df == js::Infinity)) {
     return js::Math::exp(y0);  // tukey.ts:928
   }  // tukey.ts:928
@@ -1025,43 +1011,43 @@ double brent(std::function<double(double)> f, double a, double b, double fa, dou
 
 // tukey.ts:1059
 std::variant<double, js::Array<double>, js::Float64Array> ptukey(const std::variant<double, js::Array<double>, js::Float64Array>& q, const std::variant<double, js::Array<double>, js::Float64Array>& nmeans, const std::variant<double, js::Array<double>, js::Float64Array>& df, const js::Opt<js::Obj<::rs::internal::recycle::Recycled_TukeyOptions>>& options__arg) {
-  js::Obj<::rs::internal::recycle::Recycled_TukeyOptions> options = js::defaulted<js::Obj<::rs::internal::recycle::Recycled_TukeyOptions>>(options__arg, [&]() { return [&]() { auto __o30 = js::make<::rs::internal::recycle::Recycled_TukeyOptions>();  return __o30; }(); });
+  js::Obj<::rs::internal::recycle::Recycled_TukeyOptions> options = js::defaulted<js::Obj<::rs::internal::recycle::Recycled_TukeyOptions>>(options__arg, [&]() { return [&]() { auto __o28 = js::make<::rs::internal::recycle::Recycled_TukeyOptions>();  return __o28; }(); });
   if (!js::options_known(options, ::rs::distributions::tukey::PTUKEY_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::distributions::tukey::PTUKEY_KEYS), js::arg_copy(js::String("ptukey"))); }  // tukey.ts:1061
   return js::recycle_dpq(::rs::distributions::tukey::ptukeyScalar, q, options, [&]() -> std::variant<double, js::Array<double>, js::Float64Array> { return ::rs::internal::recycle::recycleDpq(js::cast<std::function<js::Value(js::Array<js::Value>)>>(std::function<std::variant<double, js::Array<double>, js::Float64Array>(std::variant<double, js::Array<double>, js::Float64Array>, double, double, js::Opt<js::Obj<::rs::distributions::tukey::TukeyOptions>>)>(::rs::distributions::tukey::ptukeyScalar)), js::cast<js::Value>(q), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<std::variant<double, js::Array<double>, js::Float64Array>>{nmeans, df})), js::cast<js::Value>(options)); }, nmeans, df);  // tukey.ts:1062
 }
 
 // tukey.ts:1065
 std::variant<double, js::Array<double>, js::Float64Array> ptukeyScalar(std::variant<double, js::Array<double>, js::Float64Array> q, double nmeans, double df, const js::Opt<js::Obj<::rs::distributions::tukey::TukeyOptions>>& options__arg) {
-  js::Obj<::rs::distributions::tukey::TukeyOptions> options = js::defaulted<js::Obj<::rs::distributions::tukey::TukeyOptions>>(options__arg, [&]() { return [&]() { auto __o32 = js::make<::rs::distributions::tukey::TukeyOptions>();  return __o32; }(); });
+  js::Obj<::rs::distributions::tukey::TukeyOptions> options = js::defaulted<js::Obj<::rs::distributions::tukey::TukeyOptions>>(options__arg, [&]() { return [&]() { auto __o30 = js::make<::rs::distributions::tukey::TukeyOptions>();  return __o30; }(); });
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(q));  // tukey.ts:1071
   (nmeans = ::rs::internal::missing::naNumber<double>(nmeans));  // tukey.ts:1072
   (df = ::rs::internal::missing::naNumber<double>(df));  // tukey.ts:1073
   (options = js::na_options(options, {"nranges"}, [&]() -> js::Obj<::rs::distributions::tukey::TukeyOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::tukey::TukeyOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("nranges")})); }));  // tukey.ts:1074
-  auto __d33 = options;  // tukey.ts:1075
-  double nranges = js::defaulted<double>(js::deref(__d33, "nranges")->nranges, [&]() { return 1.0; });
-  bool lowerTail = js::defaulted<bool>(js::deref(__d33, "lowerTail")->lowerTail, [&]() { return true; });
-  bool logP = js::defaulted<bool>(js::deref(__d33, "logP")->logP, [&]() { return false; });
+  auto __d31 = options;  // tukey.ts:1075
+  double nranges = js::defaulted<double>(js::deref(__d31, "nranges")->nranges, [&]() { return 1.0; });
+  bool lowerTail = js::defaulted<bool>(js::deref(__d31, "lowerTail")->lowerTail, [&]() { return true; });
+  bool logP = js::defaulted<bool>(js::deref(__d31, "logP")->logP, [&]() { return false; });
   return ::rs::internal::vectorize::vectorize(q, [&](double v) -> double { return ::rs::distributions::tukey::ptukey1(v, nmeans, df, nranges, lowerTail, logP); });  // tukey.ts:1076
 }
 
 // tukey.ts:1103
 std::variant<double, js::Array<double>, js::Float64Array> qtukey(const std::variant<double, js::Array<double>, js::Float64Array>& p, const std::variant<double, js::Array<double>, js::Float64Array>& nmeans, const std::variant<double, js::Array<double>, js::Float64Array>& df, const js::Opt<js::Obj<::rs::internal::recycle::Recycled_TukeyOptions>>& options__arg) {
-  js::Obj<::rs::internal::recycle::Recycled_TukeyOptions> options = js::defaulted<js::Obj<::rs::internal::recycle::Recycled_TukeyOptions>>(options__arg, [&]() { return [&]() { auto __o35 = js::make<::rs::internal::recycle::Recycled_TukeyOptions>();  return __o35; }(); });
+  js::Obj<::rs::internal::recycle::Recycled_TukeyOptions> options = js::defaulted<js::Obj<::rs::internal::recycle::Recycled_TukeyOptions>>(options__arg, [&]() { return [&]() { auto __o33 = js::make<::rs::internal::recycle::Recycled_TukeyOptions>();  return __o33; }(); });
   if (!js::options_known(options, ::rs::distributions::tukey::QTUKEY_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::distributions::tukey::QTUKEY_KEYS), js::arg_copy(js::String("qtukey"))); }  // tukey.ts:1105
   return js::recycle_dpq(::rs::distributions::tukey::qtukeyScalar, p, options, [&]() -> std::variant<double, js::Array<double>, js::Float64Array> { return ::rs::internal::recycle::recycleDpq(js::cast<std::function<js::Value(js::Array<js::Value>)>>(std::function<std::variant<double, js::Array<double>, js::Float64Array>(std::variant<double, js::Array<double>, js::Float64Array>, double, double, js::Opt<js::Obj<::rs::distributions::tukey::TukeyOptions>>)>(::rs::distributions::tukey::qtukeyScalar)), js::cast<js::Value>(p), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<std::variant<double, js::Array<double>, js::Float64Array>>{nmeans, df})), js::cast<js::Value>(options)); }, nmeans, df);  // tukey.ts:1106
 }
 
 // tukey.ts:1109
 std::variant<double, js::Array<double>, js::Float64Array> qtukeyScalar(std::variant<double, js::Array<double>, js::Float64Array> p, double nmeans, double df, const js::Opt<js::Obj<::rs::distributions::tukey::TukeyOptions>>& options__arg) {
-  js::Obj<::rs::distributions::tukey::TukeyOptions> options = js::defaulted<js::Obj<::rs::distributions::tukey::TukeyOptions>>(options__arg, [&]() { return [&]() { auto __o37 = js::make<::rs::distributions::tukey::TukeyOptions>();  return __o37; }(); });
+  js::Obj<::rs::distributions::tukey::TukeyOptions> options = js::defaulted<js::Obj<::rs::distributions::tukey::TukeyOptions>>(options__arg, [&]() { return [&]() { auto __o35 = js::make<::rs::distributions::tukey::TukeyOptions>();  return __o35; }(); });
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(p));  // tukey.ts:1115
   (nmeans = ::rs::internal::missing::naNumber<double>(nmeans));  // tukey.ts:1116
   (df = ::rs::internal::missing::naNumber<double>(df));  // tukey.ts:1117
   (options = js::na_options(options, {"nranges"}, [&]() -> js::Obj<::rs::distributions::tukey::TukeyOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::tukey::TukeyOptions>>(options, js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("nranges")})); }));  // tukey.ts:1118
-  auto __d38 = options;  // tukey.ts:1119
-  double nranges = js::defaulted<double>(js::deref(__d38, "nranges")->nranges, [&]() { return 1.0; });
-  bool lowerTail = js::defaulted<bool>(js::deref(__d38, "lowerTail")->lowerTail, [&]() { return true; });
-  bool logP = js::defaulted<bool>(js::deref(__d38, "logP")->logP, [&]() { return false; });
+  auto __d36 = options;  // tukey.ts:1119
+  double nranges = js::defaulted<double>(js::deref(__d36, "nranges")->nranges, [&]() { return 1.0; });
+  bool lowerTail = js::defaulted<bool>(js::deref(__d36, "lowerTail")->lowerTail, [&]() { return true; });
+  bool logP = js::defaulted<bool>(js::deref(__d36, "logP")->logP, [&]() { return false; });
   return ::rs::internal::vectorize::vectorize(p, [&](double v) -> double { return ::rs::distributions::tukey::qtukey1(v, nmeans, df, nranges, lowerTail, logP); });  // tukey.ts:1120
 }
 

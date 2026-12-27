@@ -198,9 +198,9 @@ js::Obj<::rs::io::readxl::ReadXlsxResult> readXlsx(const js::Value& bytes, const
       js::Array<js::String> given = js::cast<js::Array<js::String>>(colNames);  // readxl.ts:284
       if ((js::length(given) != ncol)) {
         js::Opt<std::variant<js::Array<js::String>, js::String>> types = js::deref(options, "colTypes")->colTypes;  // readxl.ts:287
-        js::Array<double> kept = ((js::Array_isArray(types) && (js::length(js::cast<js::Array<js::Value>>(types)) == ncol)) ? js::cast<js::Array<double>>(js::cast<js::Array<js::Value>>(types).flatMap([&](js::Value t, double j) -> js::Array<double> { return ((js::seq(t, js::String("skip")) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{j})); })) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}));  // readxl.ts:288
+        js::Array<double> kept = ((js::Array_isArray(types) && (js::length_as<js::Array<js::Value>>(types) == ncol)) ? js::cast<js::Array<double>>(js::cast<js::Array<js::Value>>(types).flatMap([&](js::Value t, double j) -> js::Array<double> { return ((js::seq(t, js::String("skip")) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{j})); })) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}));  // readxl.ts:288
         if (((js::length(given) != js::length(kept)) || (js::length(given) == 0.0))) {
-          throw js::RangeError(js::concat(js::String("colNames: the sheet has "), ncol, js::String(" columns, but colNames has "), js::length(js::cast<js::Array<js::Value>>(colNames)), js::String(" names")));  // readxl.ts:290
+          throw js::RangeError(js::concat(js::String("colNames: the sheet has "), ncol, js::String(" columns, but colNames has "), js::length_as<js::Array<js::Value>>(colNames), js::String(" names")));  // readxl.ts:290
         }  // readxl.ts:289
         js::Array<js::String> all = js::Array<js::String>::of_length(ncol).fill(js::String(""));  // readxl.ts:292
         kept.forEach([&](double j, double i) -> js::Value { return js::cast<js::Value>(((js::ref(all, j) = js::cast<js::String>(js::get_elem<js::Value>(colNames, i))))); });  // readxl.ts:293

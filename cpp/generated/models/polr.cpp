@@ -186,7 +186,7 @@ double linkDensityDerivative(double t, const js::String& method) {
 
 // polr.ts:393
 js::Obj<::rs::models::polr::PolrDerivatives> polrDerivatives(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, const js::Array<double>& offset, double levels, const js::String& method, const js::Array<double>& theta) {
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o2 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o2)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o2))); }(), [&]() { return 0.0; });  // polr.ts:397
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o2 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o2)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o2)); }(), [&]() { return 0.0; });  // polr.ts:397
   double n = ((p + levels) - 1.0);  // polr.ts:398
   js::Array<double> beta = theta.slice(0.0, js::cast<js::Opt<double>>(p));  // polr.ts:399
   js::Array<double> cuts = ::rs::models::polr::cutpointsFrom(theta, p, levels);  // polr.ts:400
@@ -414,7 +414,7 @@ double euclidean(const js::Array<double>& v) {
 // polr.ts:583
 js::Array<double> estimableColumns(const js::Array<js::Array<double>>& x) {
   double n = js::length(x);  // polr.ts:584
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o8 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o8)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o8))); }(), [&]() { return 0.0; });  // polr.ts:584
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o8 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o8)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o8)); }(), [&]() { return 0.0; });  // polr.ts:584
   js::Array<js::Array<double>> basis = ((n > 0.0) ? js::Array<js::Array<double>>{js::Array<double>::of_length(n).fill((1.0 / js::Math::sqrt(n)))} : js::Array<js::Array<double>>{});  // polr.ts:585
   js::Array<double> kept = js::Array<double>{};  // polr.ts:586
   for (double j = 0.0; (j < p); j++) {
@@ -1052,7 +1052,7 @@ double profileEndpoint(const js::Obj<::rs::models::polr::PolrResult>& fit, doubl
   double centre = (-js::deref(fit, "logLik")->logLik);  // polr.ts:1275
   js::Array<double> warmTheta = js::Array_from<double>(js::deref(js::deref(fit, "model")->model, "theta")->theta);  // polr.ts:1276
   js::Array<js::Array<double>> columns = ::rs::models::polr::centredModelX(js::arg_copy(js::deref(fit, "model")->model));  // polr.ts:1277
-  bool collinear = (((js::nullish<double>([&]() -> js::Opt<double> { auto __o88 = js::get_opt(columns, js::ii(0.0)); if (js::is_nullish(__o88)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o88))); }(), [&]() { return 0.0; })) > 1.0) && (js::deref(::rs::models::ordinalBasis::triangularBasis(columns), "share")->share < ::rs::models::polr::POLR_BASIS_SHARE));  // polr.ts:1277
+  bool collinear = (((js::nullish<double>([&]() -> js::Opt<double> { auto __o88 = js::get_opt(columns, js::ii(0.0)); if (js::is_nullish(__o88)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o88)); }(), [&]() { return 0.0; })) > 1.0) && (js::deref(::rs::models::ordinalBasis::triangularBasis(columns), "share")->share < ::rs::models::polr::POLR_BASIS_SHARE));  // polr.ts:1277
   js::Opt<js::Obj<::rs::models::ordinalBasis::TriangularBasis>> others = (collinear ? js::cast<js::Opt<js::Obj<::rs::models::ordinalBasis::TriangularBasis>>>(::rs::models::ordinalBasis::triangularBasis(js::arg_copy(js::cast<js::Array<js::Array<double>>>(columns.map([&](js::Array<double> row) -> js::Array<double> { return row.filter([&](double _u, double j) -> bool { return (j != parameterIndex); }); }))))) : js::cast<js::Opt<js::Obj<::rs::models::ordinalBasis::TriangularBasis>>>(js::undefined));  // polr.ts:1278
   auto evaluate = [&](double value) -> js::Opt<js::Obj<::rs::_anon::profileEndpoint_evaluateRet>> {
   js::Obj<::rs::models::polr::ProfilePoint> point = ::rs::models::polr::profileConstrainedFit(js::arg_copy(fit), parameterIndex, value, js::arg_copy(warmTheta), others);  // polr.ts:1280

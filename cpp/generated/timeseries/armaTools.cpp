@@ -74,8 +74,8 @@ js::Array<double> armaAcf(const js::Opt<js::Array<double>>& ar__arg, const js::O
   js::Array<double> ma = js::defaulted<js::Array<double>>(ma__arg, [&]() { return js::Array<double>{}; });
   js::Obj<::rs::timeseries::armaTools::ArmaAcfOptions> options = js::defaulted<js::Obj<::rs::timeseries::armaTools::ArmaAcfOptions>>(options__arg, [&]() { return [&]() { auto __o4 = js::make<::rs::timeseries::armaTools::ArmaAcfOptions>();  return __o4; }(); });
   if (!js::options_known(options, ::rs::timeseries::armaTools::ARMA_ACF_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::armaTools::ARMA_ACF_KEYS), js::arg_copy(js::String("armaAcf"))); }  // armaTools.ts:104
-  (ar = ::rs::internal::missing::naNumbers<js::Array<double>>(ar));  // armaTools.ts:105
-  (ma = ::rs::internal::missing::naNumbers<js::Array<double>>(ma));  // armaTools.ts:106
+  (ar = js::na_numbers(ar, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(ar); }));  // armaTools.ts:105
+  (ma = js::na_numbers(ma, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(ma); }));  // armaTools.ts:106
   double p = js::length(ar);  // armaTools.ts:107
   double q = js::length(ma);  // armaTools.ts:107
   if (((p + q) == 0.0)) {
@@ -134,8 +134,8 @@ js::Array<double> armaAcf(const js::Opt<js::Array<double>>& ar__arg, const js::O
 js::Array<double> armaToMa(const js::Opt<js::Array<double>>& ar__arg, const js::Opt<js::Array<double>>& ma__arg, double lagMax) {
   js::Array<double> ar = js::defaulted<js::Array<double>>(ar__arg, [&]() { return js::Array<double>{}; });
   js::Array<double> ma = js::defaulted<js::Array<double>>(ma__arg, [&]() { return js::Array<double>{}; });
-  (ar = ::rs::internal::missing::naNumbers<js::Array<double>>(ar));  // armaTools.ts:155
-  (ma = ::rs::internal::missing::naNumbers<js::Array<double>>(ma));  // armaTools.ts:156
+  (ar = js::na_numbers(ar, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(ar); }));  // armaTools.ts:155
+  (ma = js::na_numbers(ma, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(ma); }));  // armaTools.ts:156
   (lagMax = ::rs::internal::missing::naNumber<double>(lagMax));  // armaTools.ts:157
   double L = js::Math::floor(lagMax);  // armaTools.ts:158
   if (!((L >= 1.0))) {
@@ -146,7 +146,7 @@ js::Array<double> armaToMa(const js::Opt<js::Array<double>>& ar__arg, const js::
 
 // armaTools.ts:178
 js::Array<js::Array<double>> acf2Ar(js::Array<double> acf) {
-  (acf = ::rs::internal::missing::naNumbers<js::Array<double>>(acf));  // armaTools.ts:179
+  (acf = js::na_numbers(acf, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(acf); }));  // armaTools.ts:179
   double n = js::length(acf);  // armaTools.ts:180
   if ((n < 2.0)) {
     throw js::RangeError(js::String("'acf' must be of length two or more"));  // armaTools.ts:181
@@ -188,7 +188,7 @@ js::Array<double> arimaSim(const js::Obj<::rs::timeseries::armaTools::ArimaSimMo
   js::Array<double> ma = js::Array_from<double>(js::nullish<js::Array<double>>(js::deref(model, "ma")->ma, [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); }));  // armaTools.ts:249
   double d = 0.0;  // armaTools.ts:250
   if (!js::is_undefined(js::deref(model, "order")->order)) {
-    if ((js::length(js::cast<js::Array<double>>(js::deref(model, "order")->order)) != 3.0)) {
+    if ((js::length_as<js::Array<double>>(js::deref(model, "order")->order) != 3.0)) {
       throw js::RangeError(js::String("'model$order' must be of length 3"));  // armaTools.ts:252
     }  // armaTools.ts:252
     auto __d9 = js::cast<std::array<double, 3>>(js::deref(model, "order")->order);  // armaTools.ts:253

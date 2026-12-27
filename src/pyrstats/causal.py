@@ -3,7 +3,10 @@
 
 from ._functions import (
     bal_tab,
+    coxph_weightit,
+    glm_weightit,
     johnson_neyman,
+    lm_weightit,
     match,
     match_weights,
     mediate,
@@ -19,7 +22,10 @@ from ._functions import (
 
 __all__ = [
     "bal_tab",
+    "coxph_weightit",
+    "glm_weightit",
     "johnson_neyman",
+    "lm_weightit",
     "match",
     "match_weights",
     "mediate",

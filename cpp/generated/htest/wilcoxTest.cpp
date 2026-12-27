@@ -14,8 +14,8 @@ js::Obj<::rs::htest::wilcoxTest::WilcoxTestResult> wilcoxTest(std::variant<js::A
   }  // wilcoxTest.ts:204
   if (!js::options_known(options, ::rs::htest::wilcoxTest::WILCOX_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::wilcoxTest::WILCOX_TEST_KEYS), js::arg_copy(js::String("wilcoxTest"))); }  // wilcoxTest.ts:206
   if (js::Value __c3 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c3)) { ::rs::internal::checkOptions::checkOptionChoice(__c3, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::wilcoxTest::WILCOX_TEST_NA_ACTION_VALUES), js::arg_copy(js::String("wilcoxTest")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // wilcoxTest.ts:207
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::String>>(x));  // wilcoxTest.ts:208
-  (y = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::htest::wilcoxTest::WilcoxTestOptions>>>>(y));  // wilcoxTest.ts:209
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array, js::String> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::String>>(x); }));  // wilcoxTest.ts:208
+  (y = js::na_numbers(y, [&]() -> js::Opt<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::htest::wilcoxTest::WilcoxTestOptions>>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::htest::wilcoxTest::WilcoxTestOptions>>>>(y); }));  // wilcoxTest.ts:209
   if (js::is_string(y)) {
     throw js::TypeError(js::String("'y' must be a numeric sample, not a string"));  // wilcoxTest.ts:212
   }  // wilcoxTest.ts:212
@@ -43,9 +43,9 @@ js::Obj<::rs::htest::wilcoxTest::WilcoxTestResult> wilcoxTest(std::variant<js::A
   else {
     (ys = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(y));  // wilcoxTest.ts:228
   }
-  ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("wilcoxTest(x) or wilcoxTest(x, y) take samples, or wilcoxTest(\"y ~ g\", data)")));  // wilcoxTest.ts:229
+  (js::is_sample(x) ? void() : ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("wilcoxTest(x) or wilcoxTest(x, y) take samples, or wilcoxTest(\"y ~ g\", data)"))));  // wilcoxTest.ts:229
   if (!js::is_undefined(ys)) {
-    ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(ys), js::arg_copy(js::String("y")), js::arg_copy(js::String("wilcoxTest(x) or wilcoxTest(x, y) take samples, or wilcoxTest(\"y ~ g\", data)")));  // wilcoxTest.ts:230
+    (js::is_sample(ys) ? void() : ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(ys), js::arg_copy(js::String("y")), js::arg_copy(js::String("wilcoxTest(x) or wilcoxTest(x, y) take samples, or wilcoxTest(\"y ~ g\", data)"))));  // wilcoxTest.ts:230
   }  // wilcoxTest.ts:230
   js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // wilcoxTest.ts:231
   double mu = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "mu")->mu), [&]() { return 0.0; });  // wilcoxTest.ts:234
@@ -93,13 +93,13 @@ js::Obj<::rs::htest::wilcoxTest::WilcoxTestResult> wilcoxTest(std::variant<js::A
   if ((js::length(xs) < 1.0)) {
     throw js::Error(js::String("not enough (non-missing) 'x' observations"));  // wilcoxTest.ts:273
   }  // wilcoxTest.ts:273
-  if ((!js::is_undefined(yv) && (js::length(js::cast<js::Array<double>>(yv)) < 1.0))) {
+  if ((!js::is_undefined(yv) && (js::length_as<js::Array<double>>(yv) < 1.0))) {
     throw js::Error(js::String("not enough (non-missing) 'y' observations"));  // wilcoxTest.ts:275
   }  // wilcoxTest.ts:274
   js::Obj<::rs::htest::wilcoxTest::Context> ctx = [&]() { auto __o20 = js::make<::rs::htest::wilcoxTest::Context>(); __o20->alternative = alternative; __o20->mu = mu; __o20->errors = (!js::is_undefined(js::deref(options, "digitsRank")->digitsRank) ? js::cast<js::Opt<js::Obj<::rs::htest::wilcoxTest::Errors>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::htest::wilcoxTest::Errors>>>([&]() { auto __o21 = js::make<::rs::htest::wilcoxTest::Errors>(); __o21->x = js::nullish<js::Array<double>>(differenceErrors, [&]() { return js::cast<js::Array<double>>(xs.map(std::function<double(double)>(::rs::internal::roundingTies::dataError))); }); __o21->y = [&]() -> js::Opt<js::Array<double>> { auto __o22 = yv; if (js::is_nullish(__o22)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(__o22).map(std::function<double(double)>(::rs::internal::roundingTies::dataError))); }(); __o21->mu = js::nullish<double>(::rs::htest::wilcoxTest::muError, [&]() { return ::rs::internal::roundingTies::dataError(mu); }); __o21->computed = paired; return __o21; }())); __o20->correct = correct; __o20->confInt = confInt; __o20->confLevel = confLevel; __o20->tolRoot = tolRoot; __o20->warnings = js::make<::rs::internal::warnings::Warnings>(); return __o20; }();  // wilcoxTest.ts:277
   double savedDigits = ::rs::htest::wilcoxTest::digitsRank;  // wilcoxTest.ts:293
   double digits = ::rs::htest::wilcoxTest::rankDigits(js::deref(options, "digitsRank")->digitsRank);  // wilcoxTest.ts:294
-  if ((((digits != js::Infinity) && confInt) && ((js::nullish<bool>(exact, [&]() { return ((js::is_undefined(yv) ? (js::length(xs) < 50.0) : ((js::length(xs) < 50.0) && (js::length(js::cast<js::Array<double>>(yv)) < 50.0)))); })) != false))) {
+  if ((((digits != js::Infinity) && confInt) && ((js::nullish<bool>(exact, [&]() { return ((js::is_undefined(yv) ? (js::length(xs) < 50.0) : ((js::length(xs) < 50.0) && (js::length_as<js::Array<double>>(yv) < 50.0)))); })) != false))) {
     throw js::RangeError(js::String("digitsRank with confInt needs exact: false (the exact interval of rounded ranks is not supported)"));  // wilcoxTest.ts:298
   }  // wilcoxTest.ts:297
   (::rs::htest::wilcoxTest::digitsRank = digits);  // wilcoxTest.ts:300

@@ -7,8 +7,8 @@ double NORMAL_SD = js::module_init<double>([]() -> double { return 0.3706506; },
 js::Obj<::rs::_anon::twoGroupData_Result> ksmooth(js::Array<double> x, js::Array<double> y, const js::Opt<js::Obj<::rs::smoothing::ksmooth::KsmoothOptions>>& options__arg) {
   js::Obj<::rs::smoothing::ksmooth::KsmoothOptions> options = js::defaulted<js::Obj<::rs::smoothing::ksmooth::KsmoothOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::smoothing::ksmooth::KsmoothOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::smoothing::ksmooth::KSMOOTH_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::ksmooth::KSMOOTH_KEYS), js::arg_copy(js::String("ksmooth"))); }  // ksmooth.ts:65
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // ksmooth.ts:66
-  (y = ::rs::internal::missing::naNumbers<js::Array<double>>(y));  // ksmooth.ts:67
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // ksmooth.ts:66
+  (y = js::na_numbers(y, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(y); }));  // ksmooth.ts:67
   (options = js::na_options(options, {"rangeX", "xPoints"}, [&]() -> js::Obj<::rs::smoothing::ksmooth::KsmoothOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::smoothing::ksmooth::KsmoothOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("rangeX"), js::String("xPoints")})); }));  // ksmooth.ts:68
   (options = ::rs::internal::missing::naCellOptions<js::Obj<::rs::smoothing::ksmooth::KsmoothOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xPoints")})));  // ksmooth.ts:69
   if ((js::length(x) != js::length(y))) {
@@ -82,8 +82,8 @@ js::Obj<::rs::_anon::twoGroupData_Result> ksmooth(js::Array<double> x, js::Array
 
 // ksmooth.ts:156
 js::Obj<::rs::smoothing::ksmooth::IsoregResult> isoreg(js::Array<double> x, js::Opt<js::Array<double>> y) {
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // ksmooth.ts:157
-  (y = ::rs::internal::missing::naNumbers<js::Opt<js::Array<double>>>(y));  // ksmooth.ts:158
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // ksmooth.ts:157
+  (y = js::na_numbers(y, [&]() -> js::Opt<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Opt<js::Array<double>>>(y); }));  // ksmooth.ts:158
   js::Array<double> ys = (js::is_undefined(y) ? js::Array_from<double>(x) : js::Array_from<double>(js::cast<js::Array<double>>(y)));  // ksmooth.ts:161
   js::Array<double> xs = (js::is_undefined(y) ? js::cast<js::Array<double>>(ys.map([&](double _u, double i) -> double { return (i + 1.0); })) : js::Array_from<double>(x));  // ksmooth.ts:162
   if ((js::length(xs) != js::length(ys))) {

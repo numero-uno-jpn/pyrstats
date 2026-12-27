@@ -7,9 +7,9 @@ js::Array<js::Array<double>> ode(js::Array<double> y, js::Array<double> times, s
   js::Array<double> parms = js::defaulted<js::Array<double>>(parms__arg, [&]() { return js::Array<double>{}; });
   js::Obj<::rs::numerics::ode::OdeOptions> options = js::defaulted<js::Obj<::rs::numerics::ode::OdeOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::numerics::ode::OdeOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::numerics::ode::ODE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::numerics::ode::ODE_KEYS), js::arg_copy(js::String("ode"))); }  // ode.ts:55
-  (y = ::rs::internal::missing::naNumbers<js::Array<double>>(y));  // ode.ts:56
-  (times = ::rs::internal::missing::naNumbers<js::Array<double>>(times));  // ode.ts:57
-  (parms = ::rs::internal::missing::naNumbers<js::Array<double>>(parms));  // ode.ts:58
+  (y = js::na_numbers(y, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(y); }));  // ode.ts:56
+  (times = js::na_numbers(times, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(times); }));  // ode.ts:57
+  (parms = js::na_numbers(parms, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(parms); }));  // ode.ts:58
   if (js::is_null_value(js::deref(options, "method")->method)) {
     throw js::RangeError(js::String("'arg' should be one of \"euler\", \"rk2\", \"rk4\""));  // ode.ts:60
   }  // ode.ts:60

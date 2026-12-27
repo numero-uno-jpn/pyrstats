@@ -3,532 +3,537 @@ namespace rs::causal::weightit {
 
 std::array<js::String, 5> WEIGHTIT_KEYS = js::module_init<std::array<js::String, 5>>([]() -> std::array<js::String, 5> { return std::array<js::String, 5>{js::String("method"), js::String("levels"), js::String("link"), js::String("estimand"), js::String("stabilize")}; }, "weightit.ts:26");  // weightit.ts:26
 std::array<js::String, 4> TRIM_WEIGHTS_KEYS = js::module_init<std::array<js::String, 4>>([]() -> std::array<js::String, 4> { return std::array<js::String, 4>{js::String("at"), js::String("lower"), js::String("treat"), js::String("levels")}; }, "weightit.ts:27");  // weightit.ts:27
-double EPS = js::module_init<double>([]() -> double { return js::Number::EPSILON; }, "weightit.ts:97");  // weightit.ts:97
-// weightit.ts:99
+double EPS = js::module_init<double>([]() -> double { return js::Number::EPSILON; }, "weightit.ts:119");  // weightit.ts:119
+// weightit.ts:121
 js::Array<double> treatment(const js::Array<js::Opt<std::variant<bool, double, js::String>>>& tr, const js::Opt<js::String>& name__arg) {
   js::String name = js::defaulted<js::String>(name__arg, [&]() { return js::String("tr"); });
   return js::cast<js::Array<double>>(tr.map([&](js::Opt<std::variant<bool, double, js::String>> t, double i) -> double {
   if ((js::seq(t, true) || js::seq(t, 1.0))) {
-    return 1.0;  // weightit.ts:101
-  }  // weightit.ts:101
+    return 1.0;  // weightit.ts:123
+  }  // weightit.ts:123
   if ((js::seq(t, false) || js::seq(t, 0.0))) {
-    return 0.0;  // weightit.ts:102
-  }  // weightit.ts:102
-  throw js::RangeError(js::concat(js::String("'"), name, js::String("' must be 0 or 1 (element "), (i + 1.0), js::String(")")));  // weightit.ts:103
-}));  // weightit.ts:100
+    return 0.0;  // weightit.ts:124
+  }  // weightit.ts:124
+  throw js::RangeError(js::concat(js::String("'"), name, js::String("' must be 0 or 1 (element "), (i + 1.0), js::String(")")));  // weightit.ts:125
+}));  // weightit.ts:122
 }
 
-// weightit.ts:108
+// weightit.ts:130
 js::Obj<::rs::_anon::covariateColumns_Result> covariateColumns(const js::Dict<std::variant<js::Array<double>, js::Array<js::String>>>& covariates, double n) {
-  js::Array<js::String> names = js::Array<js::String>{};  // weightit.ts:110
-  js::Array<js::Array<double>> columns = js::Array<js::Array<double>>{};  // weightit.ts:110
-  js::Dict<js::Array<js::String>> factors = [&]() { js::Dict<js::Array<js::String>> __o2;  return __o2; }();  // weightit.ts:110
+  js::Array<js::String> names = js::Array<js::String>{};  // weightit.ts:132
+  js::Array<js::Array<double>> columns = js::Array<js::Array<double>>{};  // weightit.ts:132
+  js::Dict<js::Array<js::String>> factors = [&]() { js::Dict<js::Array<js::String>> __o2;  return __o2; }();  // weightit.ts:132
   for (std::tuple<js::String, std::variant<js::Array<double>, js::Array<js::String>>> __e3 : js::arg_copy(::rs::internal::typed::plainColumns<js::Dict<std::variant<js::Array<double>, js::Array<js::String>>>>(covariates).entries())) {
     js::String name = std::get<0>(__e3);
     std::variant<js::Array<double>, js::Array<js::String>> col = std::get<1>(__e3);
     if ((js::length(col) != n)) {
-      throw js::RangeError(js::concat(js::String("covariate '"), name, js::String("' must have the length of 'tr'")));  // weightit.ts:112
-    }  // weightit.ts:112
+      throw js::RangeError(js::concat(js::String("covariate '"), name, js::String("' must have the length of 'tr'")));  // weightit.ts:134
+    }  // weightit.ts:134
     if (js::visit_as<bool>(col, [&](const auto& __v4) { return js::as_array(__v4).every([&](std::variant<double, js::String> v) -> bool { return js::is_number(v); }); })) {
-      js::Array<double> v = js::cast<js::Array<double>>(col);  // weightit.ts:114
+      js::Array<double> v = js::cast<js::Array<double>>(col);  // weightit.ts:136
       if (v.some([&](double x) -> bool { return !js::Number::isFinite(x); })) {
-        throw js::RangeError(js::concat(js::String("covariate '"), name, js::String("' has missing or infinite values")));  // weightit.ts:115
-      }  // weightit.ts:115
-      names.push(name);  // weightit.ts:116
-      columns.push(v.slice());  // weightit.ts:116
+        throw js::RangeError(js::concat(js::String("covariate '"), name, js::String("' has missing or infinite values")));  // weightit.ts:137
+      }  // weightit.ts:137
+      names.push(name);  // weightit.ts:138
+      columns.push(v.slice());  // weightit.ts:138
       continue;
-    }  // weightit.ts:113
+    }  // weightit.ts:135
     if (!js::cast<js::Array<js::String>>(col).every([&](js::String v) -> bool { return js::is_string(v); })) {
-      throw js::TypeError(js::concat(js::String("covariate '"), name, js::String("' must be all numbers or all strings")));  // weightit.ts:119
-    }  // weightit.ts:119
-    js::Array<js::String> v = js::cast<js::Array<js::String>>(col);  // weightit.ts:120
-    js::Array<js::String> levels = js::array_lit<js::String>{js::spread(js::Set<js::String>(v))}.a.sort(js::cast<js::Opt<std::function<double(js::String, js::String)>>>(std::function<double(js::String, js::String)>(::rs::models::modelFrame::compareCodePoints)));  // weightit.ts:121
-    (js::ref(factors, name) = levels);  // weightit.ts:122
+      throw js::TypeError(js::concat(js::String("covariate '"), name, js::String("' must be all numbers or all strings")));  // weightit.ts:141
+    }  // weightit.ts:141
+    js::Array<js::String> v = js::cast<js::Array<js::String>>(col);  // weightit.ts:142
+    js::Array<js::String> levels = js::array_lit<js::String>{js::spread(js::Set<js::String>(v))}.a.sort(js::cast<js::Opt<std::function<double(js::String, js::String)>>>(std::function<double(js::String, js::String)>(::rs::models::modelFrame::compareCodePoints)));  // weightit.ts:143
+    (js::ref(factors, name) = levels);  // weightit.ts:144
     for (js::String lv : js::arg_copy(levels.slice(1.0))) {
-      names.push(js::concat(name, lv));  // weightit.ts:123
-      columns.push(js::cast<js::Array<double>>(v.map([&](js::String s) -> double { return (((s == lv) ? 1.0 : 0.0)); })));  // weightit.ts:123
-    }  // weightit.ts:123
-  }  // weightit.ts:111
-  return [&]() { auto __o5 = js::make<::rs::_anon::covariateColumns_Result>(); __o5->names = names; __o5->columns = columns; __o5->factors = factors; return __o5; }();  // weightit.ts:125
+      names.push(js::concat(name, lv));  // weightit.ts:145
+      columns.push(js::cast<js::Array<double>>(v.map([&](js::String s) -> double { return (((s == lv) ? 1.0 : 0.0)); })));  // weightit.ts:145
+    }  // weightit.ts:145
+  }  // weightit.ts:133
+  return [&]() { auto __o5 = js::make<::rs::_anon::covariateColumns_Result>(); __o5->names = names; __o5->columns = columns; __o5->factors = factors; return __o5; }();  // weightit.ts:147
 }
 
-// weightit.ts:130
+// weightit.ts:152
 js::Array<js::Array<double>> standardised(const js::Array<js::Array<double>>& columns) {
   return js::cast<js::Array<js::Array<double>>>(columns.map([&](js::Array<double> c) -> js::Array<double> {
-  double m = (js::cast<double>(c.reduce([&](double a, double v) -> double { return (a + v); }, 0.0)) / js::length(c));  // weightit.ts:132
-  double s = js::cast<double>(c.reduce([&](double a, double v) -> double { return js::Math::max(a, js::Math::abs((v - m))); }, 0.0));  // weightit.ts:133
-  return js::cast<js::Array<double>>(c.map([&](double v) -> double { return (((s > 0.0) ? (((v - m)) / s) : 0.0)); }));  // weightit.ts:134
-}));  // weightit.ts:131
+  double m = (js::cast<double>(c.reduce([&](double a, double v) -> double { return (a + v); }, 0.0)) / js::length(c));  // weightit.ts:154
+  double s = js::cast<double>(c.reduce([&](double a, double v) -> double { return js::Math::max(a, js::Math::abs((v - m))); }, 0.0));  // weightit.ts:155
+  return js::cast<js::Array<double>>(c.map([&](double v) -> double { return (((s > 0.0) ? (((v - m)) / s) : 0.0)); }));  // weightit.ts:156
+}));  // weightit.ts:153
 }
 
-// weightit.ts:142
+// weightit.ts:164
 js::Array<js::Array<double>> independent(const js::Array<js::Array<double>>& columns) {
-  double n = js::nullish<double>([&]() -> js::Opt<double> { auto __o6 = js::get_opt(columns, js::ii(0.0)); if (js::is_nullish(__o6)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o6))); }(), [&]() { return 0.0; });  // weightit.ts:143
-  js::Array<js::Array<double>> basis = js::Array<js::Array<double>>{js::Array<double>::of_length(n).fill((1.0 / js::Math::sqrt(n)))};  // weightit.ts:144
-  js::Array<js::Array<double>> kept = js::Array<js::Array<double>>{};  // weightit.ts:145
+  double n = js::nullish<double>([&]() -> js::Opt<double> { auto __o6 = js::get_opt(columns, js::ii(0.0)); if (js::is_nullish(__o6)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o6)); }(), [&]() { return 0.0; });  // weightit.ts:165
+  js::Array<js::Array<double>> basis = js::Array<js::Array<double>>{js::Array<double>::of_length(n).fill((1.0 / js::Math::sqrt(n)))};  // weightit.ts:166
+  js::Array<js::Array<double>> kept = js::Array<js::Array<double>>{};  // weightit.ts:167
   for (js::Array<double> c : js::arg_copy(columns)) {
-    double norm0 = js::Math::sqrt(js::cast<double>(c.reduce([&](double a, double v) -> double { return (a + (v * v)); }, 0.0)));  // weightit.ts:147
-    js::Array<double> r = c.slice();  // weightit.ts:148
+    double norm0 = js::Math::sqrt(js::cast<double>(c.reduce([&](double a, double v) -> double { return (a + (v * v)); }, 0.0)));  // weightit.ts:169
+    js::Array<double> r = c.slice();  // weightit.ts:170
     for (double pass = 0.0; (pass < 2.0); pass++) {
       for (js::Array<double> q : js::arg_copy(basis)) {
-        double dot = js::cast<double>(r.reduce([&](double a, double v, double i) -> double { return (a + (v * js::get(q, js::ii(i)))); }, 0.0));  // weightit.ts:150
+        double dot = js::cast<double>(r.reduce([&](double a, double v, double i) -> double { return (a + (v * js::get(q, js::ii(i)))); }, 0.0));  // weightit.ts:172
         for (double i = 0.0; (i < n); i++) {
-          (js::ref(r, js::ii(i)) -= (dot * js::get(q, js::ii(i))));  // weightit.ts:151
-        }  // weightit.ts:151
-      }  // weightit.ts:149
-    }  // weightit.ts:149
-    double norm = js::Math::sqrt(js::cast<double>(r.reduce([&](double a, double v) -> double { return (a + (v * v)); }, 0.0)));  // weightit.ts:153
+          (js::ref(r, js::ii(i)) -= (dot * js::get(q, js::ii(i))));  // weightit.ts:173
+        }  // weightit.ts:173
+      }  // weightit.ts:171
+    }  // weightit.ts:171
+    double norm = js::Math::sqrt(js::cast<double>(r.reduce([&](double a, double v) -> double { return (a + (v * v)); }, 0.0)));  // weightit.ts:175
     if (!((norm > (1e-7 * norm0)))) {
       continue;
-    }  // weightit.ts:154
-    basis.push(js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v / norm); })));  // weightit.ts:155
-    kept.push(c);  // weightit.ts:156
-  }  // weightit.ts:146
-  return kept;  // weightit.ts:158
+    }  // weightit.ts:176
+    basis.push(js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v / norm); })));  // weightit.ts:177
+    kept.push(c);  // weightit.ts:178
+  }  // weightit.ts:168
+  return kept;  // weightit.ts:180
 }
 
-// weightit.ts:162
+// weightit.ts:184
 js::Opt<js::Array<double>> solve(const js::Array<js::Array<double>>& A, const js::Array<double>& b) {
-  double p = js::length(b);  // weightit.ts:163
-  js::Array<js::Array<double>> M = js::cast<js::Array<js::Array<double>>>(A.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::array_lit<double>{js::spread(r), js::get(b, js::ii(i))}.a; }));  // weightit.ts:164
-  double scale = 0.0;  // weightit.ts:165
+  double p = js::length(b);  // weightit.ts:185
+  js::Array<js::Array<double>> M = js::cast<js::Array<js::Array<double>>>(A.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::array_lit<double>{js::spread(r), js::get(b, js::ii(i))}.a; }));  // weightit.ts:186
+  double scale = 0.0;  // weightit.ts:187
   for (const js::Array<double>& r : js::elements_ref(A)) {
     for (double v : js::arg_copy(r)) {
-      (scale = js::Math::max(scale, js::Math::abs(v)));  // weightit.ts:166
-    }  // weightit.ts:166
-  }  // weightit.ts:166
+      (scale = js::Math::max(scale, js::Math::abs(v)));  // weightit.ts:188
+    }  // weightit.ts:188
+  }  // weightit.ts:188
   for (double k = 0.0; (k < p); k++) {
-    double piv = k;  // weightit.ts:168
+    double piv = k;  // weightit.ts:190
     for (double i = (k + 1.0); (i < p); i++) {
       if ((js::Math::abs(js::get(js::get_row(M, js::ii(i)), js::ii(k))) > js::Math::abs(js::get(js::get_row(M, js::ii(piv)), js::ii(k))))) {
-        (piv = i);  // weightit.ts:169
-      }  // weightit.ts:169
-    }  // weightit.ts:169
+        (piv = i);  // weightit.ts:191
+      }  // weightit.ts:191
+    }  // weightit.ts:191
     if (!((js::Math::abs(js::get(js::get_row(M, js::ii(piv)), js::ii(k))) > (1e-13 * scale)))) {
-      return js::cast<js::Opt<js::Array<double>>>(js::Null{});  // weightit.ts:170
-    }  // weightit.ts:170
-    [&]() { auto __d7 = std::make_tuple(js::get(M, js::ii(piv)), js::get(M, js::ii(k))); js::ref(M, js::ii(k)) = js::cast<js::Array<double>>(std::get<0>(__d7)); js::ref(M, js::ii(piv)) = js::cast<js::Array<double>>(std::get<1>(__d7)); }();  // weightit.ts:171
+      return js::cast<js::Opt<js::Array<double>>>(js::Null{});  // weightit.ts:192
+    }  // weightit.ts:192
+    [&]() { auto __d7 = std::make_tuple(js::get(M, js::ii(piv)), js::get(M, js::ii(k))); js::ref(M, js::ii(k)) = js::cast<js::Array<double>>(std::get<0>(__d7)); js::ref(M, js::ii(piv)) = js::cast<js::Array<double>>(std::get<1>(__d7)); }();  // weightit.ts:193
     for (double i = (k + 1.0); (i < p); i++) {
-      double f = (js::get(js::get_row(M, js::ii(i)), js::ii(k)) / js::get(js::get_row(M, js::ii(k)), js::ii(k)));  // weightit.ts:173
+      double f = (js::get(js::get_row(M, js::ii(i)), js::ii(k)) / js::get(js::get_row(M, js::ii(k)), js::ii(k)));  // weightit.ts:195
       if ((f != 0.0)) {
         for (double j = k; (j <= p); j++) {
-          (js::ref(js::ref_row(M, js::ii(i)), js::ii(j)) -= (f * js::get(js::get_row(M, js::ii(k)), js::ii(j))));  // weightit.ts:174
-        }  // weightit.ts:174
-      }  // weightit.ts:174
-    }  // weightit.ts:172
-  }  // weightit.ts:167
-  js::Array<double> x = js::Array<double>::of_length(p).fill(0.0);  // weightit.ts:177
+          (js::ref(js::ref_row(M, js::ii(i)), js::ii(j)) -= (f * js::get(js::get_row(M, js::ii(k)), js::ii(j))));  // weightit.ts:196
+        }  // weightit.ts:196
+      }  // weightit.ts:196
+    }  // weightit.ts:194
+  }  // weightit.ts:189
+  js::Array<double> x = js::Array<double>::of_length(p).fill(0.0);  // weightit.ts:199
   for (double i = (p - 1.0); (i >= 0.0); i--) {
-    double s = js::get(js::get_row(M, js::ii(i)), js::ii(p));  // weightit.ts:179
+    double s = js::get(js::get_row(M, js::ii(i)), js::ii(p));  // weightit.ts:201
     for (double j = (i + 1.0); (j < p); j++) {
-      (s -= (js::get(js::get_row(M, js::ii(i)), js::ii(j)) * js::get(x, js::ii(j))));  // weightit.ts:180
-    }  // weightit.ts:180
-    (js::ref(x, js::ii(i)) = (s / js::get(js::get_row(M, js::ii(i)), js::ii(i))));  // weightit.ts:181
-  }  // weightit.ts:178
-  return js::cast<js::Opt<js::Array<double>>>(x);  // weightit.ts:183
+      (s -= (js::get(js::get_row(M, js::ii(i)), js::ii(j)) * js::get(x, js::ii(j))));  // weightit.ts:202
+    }  // weightit.ts:202
+    (js::ref(x, js::ii(i)) = (s / js::get(js::get_row(M, js::ii(i)), js::ii(i))));  // weightit.ts:203
+  }  // weightit.ts:200
+  return js::cast<js::Opt<js::Array<double>>>(x);  // weightit.ts:205
 }
 
-// weightit.ts:187
+// weightit.ts:209
 js::Array<js::Array<double>> design(const js::Array<js::Array<double>>& z, double n) {
-  return js::Array_from_length<js::Array<double>>(n, [&](js::Value _u, double i) -> js::Array<double> { return js::array_lit<double>{1.0, js::spread(js::cast<js::Array<double>>(z.map([&](js::Array<double> c) -> double { return js::get(c, js::ii(i)); })))}.a; });  // weightit.ts:188
+  return js::Array_from_length<js::Array<double>>(n, [&](js::Value _u, double i) -> js::Array<double> { return js::array_lit<double>{1.0, js::spread(js::cast<js::Array<double>>(z.map([&](js::Array<double> c) -> double { return js::get(c, js::ii(i)); })))}.a; });  // weightit.ts:210
 }
 
-// weightit.ts:195
+// weightit.ts:217
 js::Obj<::rs::_anon::tilt_Result> tilt(const js::Array<js::Array<double>>& X, const js::Array<double>& rows, const js::Array<double>& target) {
-  double p = js::length(target);  // weightit.ts:196
-  js::Array<double> beta = js::Array<double>::of_length(p).fill(0.0);  // weightit.ts:197
-  (js::ref(beta, js::ii(0.0)) = js::Math::log((js::get(target, js::ii(0.0)) / js::length(rows))));  // weightit.ts:198
+  double p = js::length(target);  // weightit.ts:218
+  js::Array<double> beta = js::Array<double>::of_length(p).fill(0.0);  // weightit.ts:219
+  (js::ref(beta, js::ii(0.0)) = js::Math::log((js::get(target, js::ii(0.0)) / js::length(rows))));  // weightit.ts:220
   auto objective = [&](js::Array<double> b) -> double {
-  double s = 0.0;  // weightit.ts:200
+  double s = 0.0;  // weightit.ts:222
   for (double i : js::arg_copy(rows)) {
-    (s += js::Math::exp(js::cast<double>(js::get(X, i).reduce([&](double a, double v, double j) -> double { return (a + (v * js::get(b, js::ii(j)))); }, 0.0))));  // weightit.ts:201
-  }  // weightit.ts:201
-  return (s - js::cast<double>(target.reduce([&](double a, double t, double j) -> double { return (a + (t * js::get(b, js::ii(j)))); }, 0.0)));  // weightit.ts:202
-};  // weightit.ts:199
-  double f = js::fn_of(objective, "objective")(beta);  // weightit.ts:204
-  bool converged = false;  // weightit.ts:205
-  double tol = (1e-13 * js::Math::max(1.0, js::Math::abs(js::get(target, js::ii(0.0)))));  // weightit.ts:206
+    (s += js::Math::exp(js::cast<double>(js::get(X, i).reduce([&](double a, double v, double j) -> double { return (a + (v * js::get(b, js::ii(j)))); }, 0.0))));  // weightit.ts:223
+  }  // weightit.ts:223
+  return (s - js::cast<double>(target.reduce([&](double a, double t, double j) -> double { return (a + (t * js::get(b, js::ii(j)))); }, 0.0)));  // weightit.ts:224
+};  // weightit.ts:221
+  double f = js::fn_of(objective, "objective")(beta);  // weightit.ts:226
+  bool converged = false;  // weightit.ts:227
+  double tol = (1e-13 * js::Math::max(1.0, js::Math::abs(js::get(target, js::ii(0.0)))));  // weightit.ts:228
   for (double it = 0.0; (it < 200.0); it++) {
-    js::Array<double> g = js::cast<js::Array<double>>(target.map([&](double t) -> double { return (-t); }));  // weightit.ts:208
-    js::Array<js::Array<double>> H = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // weightit.ts:209
+    js::Array<double> g = js::cast<js::Array<double>>(target.map([&](double t) -> double { return (-t); }));  // weightit.ts:230
+    js::Array<js::Array<double>> H = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // weightit.ts:231
     for (double i : js::arg_copy(rows)) {
-      js::Array<double> x = js::get(X, i);  // weightit.ts:211
-      double e = js::Math::exp(js::cast<double>(x.reduce([&](double a, double v, double j) -> double { return (a + (v * js::get(beta, js::ii(j)))); }, 0.0)));  // weightit.ts:212
+      js::Array<double> x = js::get(X, i);  // weightit.ts:233
+      double e = js::Math::exp(js::cast<double>(x.reduce([&](double a, double v, double j) -> double { return (a + (v * js::get(beta, js::ii(j)))); }, 0.0)));  // weightit.ts:234
       for (double j = 0.0; (j < p); j++) {
-        (js::ref(g, js::ii(j)) += (e * js::get(x, js::ii(j))));  // weightit.ts:213
+        (js::ref(g, js::ii(j)) += (e * js::get(x, js::ii(j))));  // weightit.ts:235
         for (double k = 0.0; (k <= j); k++) {
-          (js::ref(js::ref_row(H, js::ii(j)), js::ii(k)) += ((e * js::get(x, js::ii(j))) * js::get(x, js::ii(k))));  // weightit.ts:213
-        }  // weightit.ts:213
-      }  // weightit.ts:213
-    }  // weightit.ts:210
+          (js::ref(js::ref_row(H, js::ii(j)), js::ii(k)) += ((e * js::get(x, js::ii(j))) * js::get(x, js::ii(k))));  // weightit.ts:235
+        }  // weightit.ts:235
+      }  // weightit.ts:235
+    }  // weightit.ts:232
     for (double j = 0.0; (j < p); j++) {
       for (double k = (j + 1.0); (k < p); k++) {
-        (js::ref(js::ref_row(H, js::ii(j)), js::ii(k)) = js::get(js::get_row(H, js::ii(k)), js::ii(j)));  // weightit.ts:215
-      }  // weightit.ts:215
-    }  // weightit.ts:215
-    double gmax = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(g.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))))));  // weightit.ts:216
+        (js::ref(js::ref_row(H, js::ii(j)), js::ii(k)) = js::get(js::get_row(H, js::ii(k)), js::ii(j)));  // weightit.ts:237
+      }  // weightit.ts:237
+    }  // weightit.ts:237
+    double gmax = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(g.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))))));  // weightit.ts:238
     if ((gmax <= tol)) {
-      (converged = true);  // weightit.ts:217
+      (converged = true);  // weightit.ts:239
       break;
-    }  // weightit.ts:217
-    js::Opt<js::Array<double>> step = ::rs::causal::weightit::solve(H, js::arg_copy(js::cast<js::Array<double>>(g.map([&](double v) -> double { return (-v); }))));  // weightit.ts:218
+    }  // weightit.ts:239
+    js::Opt<js::Array<double>> step = ::rs::causal::weightit::solve(H, js::arg_copy(js::cast<js::Array<double>>(g.map([&](double v) -> double { return (-v); }))));  // weightit.ts:240
     if ((js::is_null(step) || js::cast<js::Array<double>>(step).some([&](double v) -> bool { return !js::Number::isFinite(v); }))) {
       break;
-    }  // weightit.ts:219
-    double slack = (1e-12 * ((js::Math::abs(f) + 1.0)));  // weightit.ts:222
-    double t = 1.0;  // weightit.ts:223
-    js::Array<double> next = js::cast<js::Array<double>>(beta.map([&](double b, double j) -> double { return (b + js::get_elem<double>(step, j)); }));  // weightit.ts:223
-    double fn = js::fn_of(objective, "objective")(next);  // weightit.ts:223
+    }  // weightit.ts:241
+    double slack = (1e-12 * ((js::Math::abs(f) + 1.0)));  // weightit.ts:244
+    double t = 1.0;  // weightit.ts:245
+    js::Array<double> next = js::cast<js::Array<double>>(beta.map([&](double b, double j) -> double { return (b + js::get_elem<double>(step, j)); }));  // weightit.ts:245
+    double fn = js::fn_of(objective, "objective")(next);  // weightit.ts:245
     while ((!((fn <= (f + slack))) && (t > 1e-10))) {
-      (t /= 2.0);  // weightit.ts:224
-      (next = js::cast<js::Array<double>>(beta.map([&](double b, double j) -> double { return (b + (t * js::get_elem<double>(step, j))); })));  // weightit.ts:224
-      (fn = js::fn_of(objective, "objective")(next));  // weightit.ts:224
-    }  // weightit.ts:224
+      (t /= 2.0);  // weightit.ts:246
+      (next = js::cast<js::Array<double>>(beta.map([&](double b, double j) -> double { return (b + (t * js::get_elem<double>(step, j))); })));  // weightit.ts:246
+      (fn = js::fn_of(objective, "objective")(next));  // weightit.ts:246
+    }  // weightit.ts:246
     if (!((fn <= (f + slack)))) {
       break;
-    }  // weightit.ts:225
-    bool moved = js::cast<js::Array<double>>(step).some([&](double v, double j) -> bool { return (js::Math::abs((t * v)) > (1e-15 * js::Math::max(1.0, js::Math::abs(js::get(beta, js::ii(j)))))); });  // weightit.ts:226
-    beta.splice(0.0, js::cast<js::Opt<double>>(p), js::spread(next));  // weightit.ts:227
-    (f = fn);  // weightit.ts:227
+    }  // weightit.ts:247
+    bool moved = js::cast<js::Array<double>>(step).some([&](double v, double j) -> bool { return (js::Math::abs((t * v)) > (1e-15 * js::Math::max(1.0, js::Math::abs(js::get(beta, js::ii(j)))))); });  // weightit.ts:248
+    beta.splice(0.0, js::cast<js::Opt<double>>(p), js::spread(next));  // weightit.ts:249
+    (f = fn);  // weightit.ts:249
     if (!moved) {
-      (converged = (gmax <= (1e-9 * js::Math::max(1.0, js::Math::abs(js::get(target, js::ii(0.0)))))));  // weightit.ts:228
+      (converged = (gmax <= (1e-9 * js::Math::max(1.0, js::Math::abs(js::get(target, js::ii(0.0)))))));  // weightit.ts:250
       break;
-    }  // weightit.ts:228
-  }  // weightit.ts:207
-  return [&]() { auto __o8 = js::make<::rs::_anon::tilt_Result>(); __o8->eta = js::cast<js::Array<double>>(X.map([&](js::Array<double> x) -> double { return js::cast<double>(x.reduce([&](double a, double v, double j) -> double { return (a + (v * js::get(beta, js::ii(j)))); }, 0.0)); })); __o8->converged = converged; return __o8; }();  // weightit.ts:230
+    }  // weightit.ts:250
+  }  // weightit.ts:229
+  return [&]() { auto __o8 = js::make<::rs::_anon::tilt_Result>(); __o8->eta = js::cast<js::Array<double>>(X.map([&](js::Array<double> x) -> double { return js::cast<double>(x.reduce([&](double a, double v, double j) -> double { return (a + (v * js::get(beta, js::ii(j)))); }, 0.0)); })); __o8->beta = beta; __o8->converged = converged; return __o8; }();  // weightit.ts:252
 }
 
-js::Obj<::rs::_anon::LINKS_T> LINKS = js::module_init<js::Obj<::rs::_anon::LINKS_T>>([]() -> js::Obj<::rs::_anon::LINKS_T> { return []() { auto __o9 = js::make<::rs::_anon::LINKS_T>(); __o9->logit = []() { auto __o10 = js::make<::rs::causal::weightit::LinkFns>(); __o10->p = [](double e) mutable -> double { return js::cast<double>(::rs::distributions::logistic::plogis(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(e))); }; __o10->q = [](double e) mutable -> double { return js::cast<double>(::rs::distributions::logistic::plogis(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-e))))); }; __o10->d = [](double e) mutable -> double { return (js::cast<double>(::rs::distributions::logistic::plogis(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(e))) * js::cast<double>(::rs::distributions::logistic::plogis(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-e)))))); }; return __o10; }(); __o9->probit = []() { auto __o11 = js::make<::rs::causal::weightit::LinkFns>(); __o11->p = [](double e) mutable -> double { return js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(e))); }; __o11->q = [](double e) mutable -> double { return js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-e))))); }; __o11->d = [](double e) mutable -> double { return js::cast<double>(::rs::distributions::normal::dnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(e))); }; return __o11; }(); __o9->cauchit = []() { auto __o12 = js::make<::rs::causal::weightit::LinkFns>(); __o12->p = [](double e) mutable -> double { return (((e >= 0.0) ? (1.0 - (js::Math::atan((1.0 / e)) / js::Math::PI)) : (js::Math::atan(((-1.0) / e)) / js::Math::PI))); }; __o12->q = [](double e) mutable -> double { return (((e >= 0.0) ? (js::Math::atan((1.0 / e)) / js::Math::PI) : (1.0 - (js::Math::atan(((-1.0) / e)) / js::Math::PI)))); }; __o12->d = [](double e) mutable -> double { return (1.0 / ((js::Math::PI * ((1.0 + (e * e)))))); }; return __o12; }(); __o9->cloglog = []() { auto __o13 = js::make<::rs::causal::weightit::LinkFns>(); __o13->p = [](double e) mutable -> double { return (-js::Math::expm1((-js::Math::exp(e)))); }; __o13->q = [](double e) mutable -> double { return js::Math::exp((-js::Math::exp(e))); }; __o13->d = [](double e) mutable -> double { return js::Math::exp((e - js::Math::exp(e))); }; return __o13; }(); return __o9; }(); }, "weightit.ts:234");  // weightit.ts:234
-// weightit.ts:244
+js::Obj<::rs::_anon::LINKS_T> LINKS = js::module_init<js::Obj<::rs::_anon::LINKS_T>>([]() -> js::Obj<::rs::_anon::LINKS_T> { return []() { auto __o9 = js::make<::rs::_anon::LINKS_T>(); __o9->logit = []() { auto __o10 = js::make<::rs::causal::weightit::LinkFns>(); __o10->p = [](double e) mutable -> double { return js::cast<double>(::rs::distributions::logistic::plogis(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(e))); }; __o10->q = [](double e) mutable -> double { return js::cast<double>(::rs::distributions::logistic::plogis(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-e))))); }; __o10->d = [](double e) mutable -> double { return (js::cast<double>(::rs::distributions::logistic::plogis(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(e))) * js::cast<double>(::rs::distributions::logistic::plogis(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-e)))))); }; return __o10; }(); __o9->probit = []() { auto __o11 = js::make<::rs::causal::weightit::LinkFns>(); __o11->p = [](double e) mutable -> double { return js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(e))); }; __o11->q = [](double e) mutable -> double { return js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-e))))); }; __o11->d = [](double e) mutable -> double { return js::cast<double>(::rs::distributions::normal::dnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(e))); }; return __o11; }(); __o9->cauchit = []() { auto __o12 = js::make<::rs::causal::weightit::LinkFns>(); __o12->p = [](double e) mutable -> double { return (((e >= 0.0) ? (1.0 - (js::Math::atan((1.0 / e)) / js::Math::PI)) : (js::Math::atan(((-1.0) / e)) / js::Math::PI))); }; __o12->q = [](double e) mutable -> double { return (((e >= 0.0) ? (js::Math::atan((1.0 / e)) / js::Math::PI) : (1.0 - (js::Math::atan(((-1.0) / e)) / js::Math::PI)))); }; __o12->d = [](double e) mutable -> double { return (1.0 / ((js::Math::PI * ((1.0 + (e * e)))))); }; return __o12; }(); __o9->cloglog = []() { auto __o13 = js::make<::rs::causal::weightit::LinkFns>(); __o13->p = [](double e) mutable -> double { return (-js::Math::expm1((-js::Math::exp(e)))); }; __o13->q = [](double e) mutable -> double { return js::Math::exp((-js::Math::exp(e))); }; __o13->d = [](double e) mutable -> double { return js::Math::exp((e - js::Math::exp(e))); }; return __o13; }(); return __o9; }(); }, "weightit.ts:256");  // weightit.ts:256
+// weightit.ts:266
 js::Obj<::rs::_anon::tilt_Result> cbps(const js::Array<js::Array<double>>& X, const js::Array<double>& tr, const js::String& estimand, const js::Obj<::rs::causal::weightit::LinkFns>& link, const js::Array<double>& start) {
-  double n = js::length(tr);  // weightit.ts:246
-  double p = js::length(start);  // weightit.ts:246
-  js::Array<double> beta = start.slice();  // weightit.ts:247
+  double n = js::length(tr);  // weightit.ts:268
+  double p = js::length(start);  // weightit.ts:268
+  js::Array<double> beta = start.slice();  // weightit.ts:269
   auto parts = [&](js::Array<double> b) -> js::Obj<::rs::_anon::cbps_partsRet> {
-  js::Array<double> g = js::Array<double>::of_length(p).fill(0.0);  // weightit.ts:249
-  js::Array<js::Array<double>> J = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // weightit.ts:250
+  js::Array<double> g = js::Array<double>::of_length(p).fill(0.0);  // weightit.ts:271
+  js::Array<js::Array<double>> J = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // weightit.ts:272
   for (double i = 0.0; (i < n); i++) {
-    js::Array<double> x = js::get(X, js::ii(i));  // weightit.ts:252
-    double eta = js::cast<double>(x.reduce([&](double a, double v, double j) -> double { return (a + (v * js::get(b, js::ii(j)))); }, 0.0));  // weightit.ts:252
-    double P = js::deref(link, "p")->p(eta);  // weightit.ts:253
-    double Q = js::deref(link, "q")->q(eta);  // weightit.ts:253
-    double D = js::deref(link, "d")->d(eta);  // weightit.ts:253
-    double t = js::get(tr, js::ii(i));  // weightit.ts:253
-    double c = js::NaN;  // weightit.ts:254
-    double dc = js::NaN;  // weightit.ts:254
+    js::Array<double> x = js::get(X, js::ii(i));  // weightit.ts:274
+    double eta = js::cast<double>(x.reduce([&](double a, double v, double j) -> double { return (a + (v * js::get(b, js::ii(j)))); }, 0.0));  // weightit.ts:274
+    double P = js::deref(link, "p")->p(eta);  // weightit.ts:275
+    double Q = js::deref(link, "q")->q(eta);  // weightit.ts:275
+    double D = js::deref(link, "d")->d(eta);  // weightit.ts:275
+    double t = js::get(tr, js::ii(i));  // weightit.ts:275
+    double c = js::NaN;  // weightit.ts:276
+    double dc = js::NaN;  // weightit.ts:276
     if ((estimand == std::string_view("ATE", 3))) {
-      (c = (js::truthy(t) ? (1.0 / P) : ((-1.0) / Q)));  // weightit.ts:255
-      (dc = (js::truthy(t) ? ((-D) / ((P * P))) : ((-D) / ((Q * Q)))));  // weightit.ts:255
-    }  // weightit.ts:255
+      (c = (js::truthy(t) ? (1.0 / P) : ((-1.0) / Q)));  // weightit.ts:277
+      (dc = (js::truthy(t) ? ((-D) / ((P * P))) : ((-D) / ((Q * Q)))));  // weightit.ts:277
+    }  // weightit.ts:277
     else {
       if ((estimand == std::string_view("ATT", 3))) {
-        (c = (js::truthy(t) ? 1.0 : ((-P) / Q)));  // weightit.ts:256
-        (dc = (js::truthy(t) ? 0.0 : ((-D) / ((Q * Q)))));  // weightit.ts:256
-      }  // weightit.ts:256
+        (c = (js::truthy(t) ? 1.0 : ((-P) / Q)));  // weightit.ts:278
+        (dc = (js::truthy(t) ? 0.0 : ((-D) / ((Q * Q)))));  // weightit.ts:278
+      }  // weightit.ts:278
       else {
         if ((estimand == std::string_view("ATC", 3))) {
-          (c = (js::truthy(t) ? (Q / P) : (-1.0)));  // weightit.ts:257
-          (dc = (js::truthy(t) ? ((-D) / ((P * P))) : 0.0));  // weightit.ts:257
-        }  // weightit.ts:257
+          (c = (js::truthy(t) ? (Q / P) : (-1.0)));  // weightit.ts:279
+          (dc = (js::truthy(t) ? ((-D) / ((P * P))) : 0.0));  // weightit.ts:279
+        }  // weightit.ts:279
         else {
-          (c = (js::truthy(t) ? Q : (-P)));  // weightit.ts:258
-          (dc = (-D));  // weightit.ts:258
+          (c = (js::truthy(t) ? Q : (-P)));  // weightit.ts:280
+          (dc = (-D));  // weightit.ts:280
         }
       }
     }
     for (double j = 0.0; (j < p); j++) {
-      (js::ref(g, js::ii(j)) += (c * js::get(x, js::ii(j))));  // weightit.ts:259
+      (js::ref(g, js::ii(j)) += (c * js::get(x, js::ii(j))));  // weightit.ts:281
       for (double k = 0.0; (k < p); k++) {
-        (js::ref(js::ref_row(J, js::ii(j)), js::ii(k)) += ((dc * js::get(x, js::ii(j))) * js::get(x, js::ii(k))));  // weightit.ts:259
-      }  // weightit.ts:259
-    }  // weightit.ts:259
-  }  // weightit.ts:251
-  return [&]() { auto __o14 = js::make<::rs::_anon::cbps_partsRet>(); __o14->g = g; __o14->J = js::cast<js::Opt<js::Array<js::Array<double>>>>(J); return __o14; }();  // weightit.ts:261
-};  // weightit.ts:248
-  auto norm = [&](js::Array<double> g) -> double { return js::cast<double>(g.reduce([&](double a, double v) -> double { return (a + (v * v)); }, 0.0)); };  // weightit.ts:263
-  auto __d15 = js::fn_of(parts, "parts")(beta);  // weightit.ts:264
+        (js::ref(js::ref_row(J, js::ii(j)), js::ii(k)) += ((dc * js::get(x, js::ii(j))) * js::get(x, js::ii(k))));  // weightit.ts:281
+      }  // weightit.ts:281
+    }  // weightit.ts:281
+  }  // weightit.ts:273
+  return [&]() { auto __o14 = js::make<::rs::_anon::cbps_partsRet>(); __o14->g = g; __o14->J = js::cast<js::Opt<js::Array<js::Array<double>>>>(J); return __o14; }();  // weightit.ts:283
+};  // weightit.ts:270
+  auto norm = [&](js::Array<double> g) -> double { return js::cast<double>(g.reduce([&](double a, double v) -> double { return (a + (v * v)); }, 0.0)); };  // weightit.ts:285
+  auto __d15 = js::fn_of(parts, "parts")(beta);  // weightit.ts:286
   js::Array<double> g = js::deref(__d15, "g")->g;
   js::Opt<js::Array<js::Array<double>>> J = js::deref(__d15, "J")->J;
-  double f = js::fn_of(norm, "norm")(g);  // weightit.ts:265
-  bool converged = false;  // weightit.ts:265
-  double tol = (1e-12 * n);  // weightit.ts:266
+  double f = js::fn_of(norm, "norm")(g);  // weightit.ts:287
+  bool converged = false;  // weightit.ts:287
+  double tol = (1e-12 * n);  // weightit.ts:288
   for (double it = 0.0; (it < 200.0); it++) {
     if ((::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(g.map(std::function<double(double)>([](double v) { return js::Math::abs(v); })))))) <= tol)) {
-      (converged = true);  // weightit.ts:268
+      (converged = true);  // weightit.ts:290
       break;
-    }  // weightit.ts:268
-    js::Opt<js::Array<double>> step = ::rs::causal::weightit::solve(js::cast<js::Array<js::Array<double>>>(J), js::arg_copy(js::cast<js::Array<double>>(g.map([&](double v) -> double { return (-v); }))));  // weightit.ts:269
+    }  // weightit.ts:290
+    js::Opt<js::Array<double>> step = ::rs::causal::weightit::solve(js::cast<js::Array<js::Array<double>>>(J), js::arg_copy(js::cast<js::Array<double>>(g.map([&](double v) -> double { return (-v); }))));  // weightit.ts:291
     if ((js::is_null(step) || js::cast<js::Array<double>>(step).some([&](double v) -> bool { return !js::Number::isFinite(v); }))) {
       break;
-    }  // weightit.ts:270
-    double t = 1.0;  // weightit.ts:271
-    js::Array<double> next = js::cast<js::Array<double>>(beta.map([&](double b, double j) -> double { return (b + js::get_elem<double>(step, j)); }));  // weightit.ts:271
-    js::Obj<::rs::_anon::cbps_partsRet> pn = js::fn_of(parts, "parts")(next);  // weightit.ts:271
-    double fn = js::fn_of(norm, "norm")(js::deref(pn, "g")->g);  // weightit.ts:271
+    }  // weightit.ts:292
+    double t = 1.0;  // weightit.ts:293
+    js::Array<double> next = js::cast<js::Array<double>>(beta.map([&](double b, double j) -> double { return (b + js::get_elem<double>(step, j)); }));  // weightit.ts:293
+    js::Obj<::rs::_anon::cbps_partsRet> pn = js::fn_of(parts, "parts")(next);  // weightit.ts:293
+    double fn = js::fn_of(norm, "norm")(js::deref(pn, "g")->g);  // weightit.ts:293
     while ((!((fn < f)) && (t > 1e-10))) {
-      (t /= 2.0);  // weightit.ts:272
-      (next = js::cast<js::Array<double>>(beta.map([&](double b, double j) -> double { return (b + (t * js::get_elem<double>(step, j))); })));  // weightit.ts:272
-      (pn = js::fn_of(parts, "parts")(next));  // weightit.ts:272
-      (fn = js::fn_of(norm, "norm")(js::deref(pn, "g")->g));  // weightit.ts:272
-    }  // weightit.ts:272
+      (t /= 2.0);  // weightit.ts:294
+      (next = js::cast<js::Array<double>>(beta.map([&](double b, double j) -> double { return (b + (t * js::get_elem<double>(step, j))); })));  // weightit.ts:294
+      (pn = js::fn_of(parts, "parts")(next));  // weightit.ts:294
+      (fn = js::fn_of(norm, "norm")(js::deref(pn, "g")->g));  // weightit.ts:294
+    }  // weightit.ts:294
     if (!((fn < f))) {
-      (converged = (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(g.map(std::function<double(double)>([](double v) { return js::Math::abs(v); })))))) <= (1e-8 * n)));  // weightit.ts:273
+      (converged = (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(g.map(std::function<double(double)>([](double v) { return js::Math::abs(v); })))))) <= (1e-8 * n)));  // weightit.ts:295
       break;
-    }  // weightit.ts:273
-    (beta = next);  // weightit.ts:274
-    (g = js::deref(pn, "g")->g);  // weightit.ts:274
-    (J = js::deref(pn, "J")->J);  // weightit.ts:274
-    (f = fn);  // weightit.ts:274
-  }  // weightit.ts:267
-  return [&]() { auto __o16 = js::make<::rs::_anon::tilt_Result>(); __o16->eta = js::cast<js::Array<double>>(X.map([&](js::Array<double> x) -> double { return js::cast<double>(x.reduce([&](double a, double v, double j) -> double { return (a + (v * js::get(beta, js::ii(j)))); }, 0.0)); })); __o16->converged = converged; return __o16; }();  // weightit.ts:276
+    }  // weightit.ts:295
+    (beta = next);  // weightit.ts:296
+    (g = js::deref(pn, "g")->g);  // weightit.ts:296
+    (J = js::deref(pn, "J")->J);  // weightit.ts:296
+    (f = fn);  // weightit.ts:296
+  }  // weightit.ts:289
+  return [&]() { auto __o16 = js::make<::rs::_anon::tilt_Result>(); __o16->eta = js::cast<js::Array<double>>(X.map([&](js::Array<double> x) -> double { return js::cast<double>(x.reduce([&](double a, double v, double j) -> double { return (a + (v * js::get(beta, js::ii(j)))); }, 0.0)); })); __o16->beta = beta; __o16->converged = converged; return __o16; }();  // weightit.ts:298
 }
 
-// weightit.ts:280
+// weightit.ts:302
 double psWeight(const js::String& estimand, double t, double p, double q) {
   {
     int __case18 = [&](const auto& __s17) -> int { int __case18 = -1; if (__s17 == std::string_view("ATE", 3)) __case18 = 0; else if (__s17 == std::string_view("ATT", 3)) __case18 = 1; else if (__s17 == std::string_view("ATC", 3)) __case18 = 2; return __case18; }(estimand);
     if (__case18 == -1) __case18 = 3;
     switch (__case18) {
       case 0: {
-        return (js::truthy(t) ? (1.0 / p) : (1.0 / q));  // weightit.ts:282
+        return (js::truthy(t) ? (1.0 / p) : (1.0 / q));  // weightit.ts:304
       }
       case 1: {
-        return (js::truthy(t) ? 1.0 : (p / q));  // weightit.ts:283
+        return (js::truthy(t) ? 1.0 : (p / q));  // weightit.ts:305
       }
       case 2: {
-        return (js::truthy(t) ? (q / p) : 1.0);  // weightit.ts:284
+        return (js::truthy(t) ? (q / p) : 1.0);  // weightit.ts:306
       }
       case 3: {
-        return (js::truthy(t) ? q : p);  // weightit.ts:285
+        return (js::truthy(t) ? q : p);  // weightit.ts:307
       }
     }
   }
   return js::cast<double>(js::undefined);  // (the end of the function)
 }
 
-js::Obj<::rs::_anon::NOT_CONVERGED_T> NOT_CONVERGED = js::module_init<js::Obj<::rs::_anon::NOT_CONVERGED_T>>([]() -> js::Obj<::rs::_anon::NOT_CONVERGED_T> { return []() { auto __o19 = js::make<::rs::_anon::NOT_CONVERGED_T>(); __o19->glm = js::String("(from `glm()`): glm.fit: algorithm did not converge."); __o19->cbps = js::String("The covariate balancing conditions could not be solved, so the covariates will not be exactly balanced."); __o19->ipt = js::String("The optimization failed to converge; consider using fewer covariates or a different link function."); __o19->ebal = js::concat(js::String("The estimated weights do not balance the covariates, indicating the optimization arrived at a degenerate "), js::String("solution. Try decreasing the number of variables supplied to the optimization.")); return __o19; }(); }, "weightit.ts:290");  // weightit.ts:290
-js::Obj<::rs::_anon::METHOD_NAME_T> METHOD_NAME = js::module_init<js::Obj<::rs::_anon::METHOD_NAME_T>>([]() -> js::Obj<::rs::_anon::METHOD_NAME_T> { return []() { auto __o20 = js::make<::rs::_anon::METHOD_NAME_T>(); __o20->cbps = js::String("covariate balancing propensity score weighting"); __o20->ipt = js::String("inverse probability tilting"); __o20->ebal = js::String("entropy balancing"); return __o20; }(); }, "weightit.ts:299");  // weightit.ts:299
-// weightit.ts:331
+js::Obj<::rs::_anon::NOT_CONVERGED_T> NOT_CONVERGED = js::module_init<js::Obj<::rs::_anon::NOT_CONVERGED_T>>([]() -> js::Obj<::rs::_anon::NOT_CONVERGED_T> { return []() { auto __o19 = js::make<::rs::_anon::NOT_CONVERGED_T>(); __o19->glm = js::String("(from `glm()`): glm.fit: algorithm did not converge."); __o19->cbps = js::String("The covariate balancing conditions could not be solved, so the covariates will not be exactly balanced."); __o19->ipt = js::String("The optimization failed to converge; consider using fewer covariates or a different link function."); __o19->ebal = js::concat(js::String("The estimated weights do not balance the covariates, indicating the optimization arrived at a degenerate "), js::String("solution. Try decreasing the number of variables supplied to the optimization.")); return __o19; }(); }, "weightit.ts:312");  // weightit.ts:312
+js::Obj<::rs::_anon::METHOD_NAME_T> METHOD_NAME = js::module_init<js::Obj<::rs::_anon::METHOD_NAME_T>>([]() -> js::Obj<::rs::_anon::METHOD_NAME_T> { return []() { auto __o20 = js::make<::rs::_anon::METHOD_NAME_T>(); __o20->cbps = js::String("covariate balancing propensity score weighting"); __o20->ipt = js::String("inverse probability tilting"); __o20->ebal = js::String("entropy balancing"); return __o20; }(); }, "weightit.ts:321");  // weightit.ts:321
+// weightit.ts:353
 js::Obj<::rs::causal::weightit::WeightitResult> weightit(js::Array<js::Opt<std::variant<bool, double, js::String>>> tr, const js::Dict<std::variant<js::Array<double>, js::Array<js::String>>>& covariates, const js::Opt<js::Obj<::rs::causal::weightit::WeightitOptions>>& options__arg) {
   js::Obj<::rs::causal::weightit::WeightitOptions> options = js::defaulted<js::Obj<::rs::causal::weightit::WeightitOptions>>(options__arg, [&]() { return [&]() { auto __o22 = js::make<::rs::causal::weightit::WeightitOptions>();  return __o22; }(); });
-  if (!js::options_known(options, ::rs::causal::weightit::WEIGHTIT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::causal::weightit::WEIGHTIT_KEYS), js::arg_copy(js::String("weightit"))); }  // weightit.ts:334
-  (tr = ::rs::internal::missing::naLabels<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(tr));  // weightit.ts:335
-  auto __d23 = options;  // weightit.ts:336
+  if (!js::options_known(options, ::rs::causal::weightit::WEIGHTIT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::causal::weightit::WEIGHTIT_KEYS), js::arg_copy(js::String("weightit"))); }  // weightit.ts:356
+  (tr = ::rs::internal::missing::naLabels<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(tr));  // weightit.ts:357
+  auto __d23 = options;  // weightit.ts:358
   js::String given = js::defaulted<js::String>(js::deref(__d23, "method")->method, [&]() { return js::String("glm"); });
   js::String estimand = js::defaulted<js::String>(js::deref(__d23, "estimand")->estimand, [&]() { return js::String("ATE"); });
   bool stabilize = js::defaulted<bool>(js::deref(__d23, "stabilize")->stabilize, [&]() { return false; });
-  (tr = ::rs::internal::typed::plainArrays<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(tr));  // weightit.ts:337
-  js::String method = ((given == std::string_view("ps", 2)) ? js::String("glm") : given);  // weightit.ts:338
+  (tr = ::rs::internal::typed::plainArrays<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(tr));  // weightit.ts:359
+  js::String method = ((given == std::string_view("ps", 2)) ? js::String("glm") : given);  // weightit.ts:360
   if (!js::Array<js::String>{js::String("glm"), js::String("cbps"), js::String("ipt"), js::String("ebal")}.includes(method)) {
-    throw js::RangeError(js::concat(js::String("unknown method '"), js::to_string(given), js::String("'")));  // weightit.ts:339
-  }  // weightit.ts:339
+    throw js::RangeError(js::concat(js::String("unknown method '"), js::to_string(given), js::String("'")));  // weightit.ts:361
+  }  // weightit.ts:361
   if (!js::Array<js::String>{js::String("ATE"), js::String("ATT"), js::String("ATC"), js::String("ATO")}.includes(estimand)) {
-    throw js::RangeError(js::concat(js::String("unknown estimand '"), js::to_string(estimand), js::String("'")));  // weightit.ts:340
-  }  // weightit.ts:340
-  js::Opt<js::String> link = ((method == std::string_view("ebal", 4)) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>(js::nullish<js::String>(js::deref(options, "link")->link, [&]() { return js::String("logit"); })));  // weightit.ts:341
-  js::Dict<js::Array<js::String>> allowed = [&]() { js::Dict<js::Array<js::String>> __o25; js::ref(__o25, "glm") = js::Array<js::String>{js::String("logit"), js::String("probit"), js::String("cauchit"), js::String("cloglog")}; js::ref(__o25, "cbps") = js::Array<js::String>{js::String("logit"), js::String("probit"), js::String("cauchit"), js::String("cloglog")}; js::ref(__o25, "ipt") = js::Array<js::String>{js::String("logit")}; return __o25; }();  // weightit.ts:342
+    throw js::RangeError(js::concat(js::String("unknown estimand '"), js::to_string(estimand), js::String("'")));  // weightit.ts:362
+  }  // weightit.ts:362
+  js::Opt<js::String> link = ((method == std::string_view("ebal", 4)) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>(js::nullish<js::String>(js::deref(options, "link")->link, [&]() { return js::String("logit"); })));  // weightit.ts:363
+  js::Dict<js::Array<js::String>> allowed = [&]() { js::Dict<js::Array<js::String>> __o25; js::ref(__o25, "glm") = js::Array<js::String>{js::String("logit"), js::String("probit"), js::String("cauchit"), js::String("cloglog")}; js::ref(__o25, "cbps") = js::Array<js::String>{js::String("logit"), js::String("probit"), js::String("cauchit"), js::String("cloglog")}; js::ref(__o25, "ipt") = js::Array<js::String>{js::String("logit")}; return __o25; }();  // weightit.ts:364
   if ((!js::is_null(link) && !js::get(allowed, method).includes(js::cast<js::String>(link)))) {
-    throw js::RangeError(js::concat(js::String("link '"), link, js::String("' is not available for method '"), method, js::String("'")));  // weightit.ts:344
-  }  // weightit.ts:344
+    throw js::RangeError(js::concat(js::String("link '"), link, js::String("' is not available for method '"), method, js::String("'")));  // weightit.ts:366
+  }  // weightit.ts:366
   if (((((method == std::string_view("ipt", 3)) || (method == std::string_view("ebal", 4)))) && (estimand == std::string_view("ATO", 3)))) {
-    throw js::RangeError(js::concat(js::concat(js::String("\"ATO\" is not an allowable estimand for "), js::field_get<js::String>(::rs::causal::weightit::METHOD_NAME, method), js::String(" with a binary treatment. ")), js::String("Only \"ATE\", \"ATT\", and \"ATC\" are allowed.")));  // weightit.ts:346
-  }  // weightit.ts:345
-  js::Array<js::String> warnings = js::Array<js::String>{};  // weightit.ts:349
+    throw js::RangeError(js::concat(js::concat(js::String("\"ATO\" is not an allowable estimand for "), js::field_get<js::String>(::rs::causal::weightit::METHOD_NAME, method), js::String(" with a binary treatment. ")), js::String("Only \"ATE\", \"ATT\", and \"ATC\" are allowed.")));  // weightit.ts:368
+  }  // weightit.ts:367
+  js::Array<js::String> warnings = js::Array<js::String>{};  // weightit.ts:371
   if (((stabilize && (method == std::string_view("glm", 3))) && (estimand != std::string_view("ATE", 3)))) {
-    throw js::RangeError(js::String("`stabilize` can only be supplied when `estimand = \"ATE\"`."));  // weightit.ts:350
-  }  // weightit.ts:350
+    throw js::RangeError(js::String("`stabilize` can only be supplied when `estimand = \"ATE\"`."));  // weightit.ts:372
+  }  // weightit.ts:372
   if ((stabilize && (method != std::string_view("glm", 3)))) {
-    warnings.push(js::concat(js::String("`stabilize` cannot be used with "), js::field_get<js::String>(::rs::causal::weightit::METHOD_NAME, method), js::String(" and will be ignored.")));  // weightit.ts:351
-  }  // weightit.ts:351
-  ::rs::internal::levels::checkLevelsKeys(js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::Array<js::String>{js::String("tr")}), js::arg_copy(js::String("weightit")));  // weightit.ts:353
-  js::Array<double> t = ::rs::causal::weightit::treatment(js::arg_copy(js::nullish<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(::rs::internal::levels::binaryLevels(js::cast<js::Array<js::Value>>(tr), js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy([&]() { auto __o26 = js::make<::rs::_anon::binaryLevels_call>(); __o26->fn = js::String("weightit"); __o26->name = js::String("tr"); return __o26; }())), [&]() { return tr; })));  // weightit.ts:354
-  double n = js::length(t);  // weightit.ts:355
+    warnings.push(js::concat(js::String("`stabilize` cannot be used with "), js::field_get<js::String>(::rs::causal::weightit::METHOD_NAME, method), js::String(" and will be ignored.")));  // weightit.ts:373
+  }  // weightit.ts:373
+  ::rs::internal::levels::checkLevelsKeys(js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::Array<js::String>{js::String("tr")}), js::arg_copy(js::String("weightit")));  // weightit.ts:375
+  js::Array<double> t = ::rs::causal::weightit::treatment(js::arg_copy(js::nullish<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(::rs::internal::levels::binaryLevels(js::cast<js::Array<js::Value>>(tr), js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy([&]() { auto __o26 = js::make<::rs::_anon::binaryLevels_call>(); __o26->fn = js::String("weightit"); __o26->name = js::String("tr"); return __o26; }())), [&]() { return tr; })));  // weightit.ts:376
+  double n = js::length(t);  // weightit.ts:377
   if ((!t.includes(0.0) || !t.includes(1.0))) {
-    throw js::RangeError(js::String("The treatment must have at least two unique values."));  // weightit.ts:356
-  }  // weightit.ts:356
-  auto __d27 = ::rs::causal::weightit::covariateColumns(covariates, n);  // weightit.ts:357
+    throw js::RangeError(js::String("The treatment must have at least two unique values."));  // weightit.ts:378
+  }  // weightit.ts:378
+  auto __d27 = ::rs::causal::weightit::covariateColumns(covariates, n);  // weightit.ts:379
   js::Array<js::String> names = js::deref(__d27, "names")->names;
   js::Array<js::Array<double>> raw = js::deref(__d27, "columns")->columns;
   if ((js::length(raw) == 0.0)) {
-    throw js::RangeError(js::String("'covariates' must have at least one column"));  // weightit.ts:358
-  }  // weightit.ts:358
-  js::Array<js::Array<double>> columns = ::rs::causal::weightit::independent(js::arg_copy(js::cast<js::Array<js::Array<double>>>(raw.map([&](js::Array<double> c) -> js::Array<double> { return js::deref(::rs::causal::scale::rescaled(c), "values")->values; }))));  // weightit.ts:362
-  js::Array<double> treated = js::cast<js::Array<double>>(t.flatMap([&](double v, double i) -> js::Array<double> { return ((js::truthy(v) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // weightit.ts:363
-  js::Array<double> control = js::cast<js::Array<double>>(t.flatMap([&](double v, double i) -> js::Array<double> { return ((js::truthy(v) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{i})); }));  // weightit.ts:363
-  js::Array<double> all = js::cast<js::Array<double>>(t.map([&](double _u, double i) -> double { return i; }));  // weightit.ts:364
-  js::Opt<double> focal = ((estimand == std::string_view("ATT", 3)) ? js::cast<js::Opt<double>>(1.0) : ((estimand == std::string_view("ATC", 3)) ? js::cast<js::Opt<double>>(0.0) : js::cast<js::Opt<double>>(js::Null{})));  // weightit.ts:365
-  js::Opt<js::Array<double>> ps = js::cast<js::Opt<js::Array<double>>>(js::Null{});  // weightit.ts:366
-  js::Array<double> weights = js::hole<js::Array<double>>();  // weightit.ts:366
-  bool converged = true;  // weightit.ts:366
+    throw js::RangeError(js::String("'covariates' must have at least one column"));  // weightit.ts:380
+  }  // weightit.ts:380
+  js::Array<js::Array<double>> columns = ::rs::causal::weightit::independent(js::arg_copy(js::cast<js::Array<js::Array<double>>>(raw.map([&](js::Array<double> c) -> js::Array<double> { return js::deref(::rs::causal::scale::rescaled(c), "values")->values; }))));  // weightit.ts:384
+  js::Array<double> treated = js::cast<js::Array<double>>(t.flatMap([&](double v, double i) -> js::Array<double> { return ((js::truthy(v) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // weightit.ts:385
+  js::Array<double> control = js::cast<js::Array<double>>(t.flatMap([&](double v, double i) -> js::Array<double> { return ((js::truthy(v) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{i})); }));  // weightit.ts:385
+  js::Array<double> all = js::cast<js::Array<double>>(t.map([&](double _u, double i) -> double { return i; }));  // weightit.ts:386
+  js::Opt<double> focal = ((estimand == std::string_view("ATT", 3)) ? js::cast<js::Opt<double>>(1.0) : ((estimand == std::string_view("ATC", 3)) ? js::cast<js::Opt<double>>(0.0) : js::cast<js::Opt<double>>(js::Null{})));  // weightit.ts:387
+  js::Opt<js::Array<double>> ps = js::cast<js::Opt<js::Array<double>>>(js::Null{});  // weightit.ts:388
+  js::Array<double> weights = js::hole<js::Array<double>>();  // weightit.ts:388
+  bool converged = true;  // weightit.ts:388
+  js::Obj<::rs::causal::weightit::WeightitEstimation> estimation = js::hole<js::Obj<::rs::causal::weightit::WeightitEstimation>>();  // weightit.ts:389
   if ((method == std::string_view("glm", 3))) {
-    js::Obj<::rs::models::glm::GlmResult> fit = ::rs::internal::warnings::unreported<js::Obj<::rs::models::glm::GlmResult>>([&]() -> js::Obj<::rs::models::glm::GlmResult> { return js::alt<js::Obj<::rs::models::glm::GlmResult>>(::rs::models::glm::glm(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(js::cast<js::Array<js::Array<double>>>(::rs::causal::weightit::design(columns, n).map([&](js::Array<double> r) -> js::Array<double> { return r.slice(1.0); }))), js::cast<std::variant<js::Array<double>, js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(t), js::cast<js::Opt<std::variant<js::Obj<::rs::models::glm::GlmFormulaOptions>, js::Obj<::rs::models::glm::GlmOptions>>>>([&]() { auto __o28 = js::make<::rs::models::glm::GlmOptions>(); __o28->family = js::cast<js::Opt<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>>(js::String("binomial")); __o28->link = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::GlmFamilySpec_link>, js::String>>>(js::cast<js::String>(link)); return __o28; }()))); });  // weightit.ts:369
-    (converged = js::deref(fit, "converged")->converged);  // weightit.ts:370
-    (ps = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::deref(fit, "fittedValues")->fittedValues.map([&](double p, double i) -> double { return (((js::seq(link, js::String("logit")) && (js::Math::abs(js::get(js::deref(fit, "linearPredictors")->linearPredictors, js::ii(i))) > 30.0)) ? (((js::get(js::deref(fit, "linearPredictors")->linearPredictors, js::ii(i)) > 0.0) ? (1.0 - ::rs::causal::weightit::EPS) : ::rs::causal::weightit::EPS)) : js::Math::min(js::Math::max(p, ::rs::causal::weightit::EPS), (1.0 - ::rs::causal::weightit::EPS)))); }))));  // weightit.ts:373
-    (weights = js::cast<js::Array<double>>(t.map([&](double v, double i) -> double { return ::rs::causal::weightit::psWeight(estimand, v, js::get_elem<double>(ps, i), (1.0 - js::get_elem<double>(ps, i))); })));  // weightit.ts:376
+    js::Array<js::Array<double>> X = ::rs::causal::weightit::design(columns, n);  // weightit.ts:392
+    js::Obj<::rs::models::glm::GlmResult> fit = ::rs::internal::warnings::unreported<js::Obj<::rs::models::glm::GlmResult>>([&]() -> js::Obj<::rs::models::glm::GlmResult> { return js::alt<js::Obj<::rs::models::glm::GlmResult>>(::rs::models::glm::glm(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(1.0); }))), js::cast<std::variant<js::Array<double>, js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(t), js::cast<js::Opt<std::variant<js::Obj<::rs::models::glm::GlmFormulaOptions>, js::Obj<::rs::models::glm::GlmOptions>>>>([&]() { auto __o28 = js::make<::rs::models::glm::GlmOptions>(); __o28->family = js::cast<js::Opt<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>>(js::String("binomial")); __o28->link = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::GlmFamilySpec_link>, js::String>>>(js::cast<js::String>(link)); return __o28; }()))); });  // weightit.ts:393
+    (converged = js::deref(fit, "converged")->converged);  // weightit.ts:394
+    (estimation = [&]() { auto __o29 = js::make<::rs::causal::weightit::WeightitEstimation>(); __o29->design = X; __o29->score = js::cast<js::Opt<js::Array<double>>>(js::deref(fit, "coefficients")->coefficients.slice()); __o29->control = js::cast<js::Opt<js::Array<double>>>(js::Null{}); __o29->treated = js::cast<js::Opt<js::Array<double>>>(js::Null{}); return __o29; }());  // weightit.ts:395
+    (ps = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::deref(fit, "fittedValues")->fittedValues.map([&](double p, double i) -> double { return (((js::seq(link, js::String("logit")) && (js::Math::abs(js::get(js::deref(fit, "linearPredictors")->linearPredictors, js::ii(i))) > 30.0)) ? (((js::get(js::deref(fit, "linearPredictors")->linearPredictors, js::ii(i)) > 0.0) ? (1.0 - ::rs::causal::weightit::EPS) : ::rs::causal::weightit::EPS)) : js::Math::min(js::Math::max(p, ::rs::causal::weightit::EPS), (1.0 - ::rs::causal::weightit::EPS)))); }))));  // weightit.ts:398
+    (weights = js::cast<js::Array<double>>(t.map([&](double v, double i) -> double { return ::rs::causal::weightit::psWeight(estimand, v, js::get_elem<double>(ps, i), (1.0 - js::get_elem<double>(ps, i))); })));  // weightit.ts:401
     if (js::cast<js::Array<double>>(ps).some([&](double p) -> bool { return ((p <= (10.0 * ::rs::causal::weightit::EPS)) || (p >= (1.0 - (10.0 * ::rs::causal::weightit::EPS)))); })) {
-      warnings.push(js::concat(js::String("Propensity scores numerically equal to 0 or 1 were estimated, indicating perfect separation. These "), js::String("may yield problems with inference. See `?method_glm` (`?WeightIt::method_glm()`) for details.")));  // weightit.ts:378
-    }  // weightit.ts:377
-  }  // weightit.ts:368
+      warnings.push(js::concat(js::String("Propensity scores numerically equal to 0 or 1 were estimated, indicating perfect separation. These "), js::String("may yield problems with inference. See `?method_glm` (`?WeightIt::method_glm()`) for details.")));  // weightit.ts:403
+    }  // weightit.ts:402
+  }  // weightit.ts:391
   else {
     if ((method == std::string_view("cbps", 4))) {
-      js::Array<js::Array<double>> z = ::rs::causal::weightit::standardised(columns);  // weightit.ts:382
-      js::Array<js::Array<double>> X = ::rs::causal::weightit::design(z, n);  // weightit.ts:383
-      js::Array<double> start = js::cast<js::Array<double>>(js::deref(::rs::internal::warnings::unreported<js::Obj<::rs::models::glm::GlmResult>>([&]() -> js::Obj<::rs::models::glm::GlmResult> { return js::alt<js::Obj<::rs::models::glm::GlmResult>>(::rs::models::glm::glm(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(1.0); }))), js::cast<std::variant<js::Array<double>, js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(t), js::cast<js::Opt<std::variant<js::Obj<::rs::models::glm::GlmFormulaOptions>, js::Obj<::rs::models::glm::GlmOptions>>>>([&]() { auto __o29 = js::make<::rs::models::glm::GlmOptions>(); __o29->family = js::cast<js::Opt<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>>(js::String("binomial")); __o29->link = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::GlmFamilySpec_link>, js::String>>>(js::cast<js::String>(link)); return __o29; }()))); }), "coefficients")->coefficients.map([&](double b) -> double { return ((js::Number::isFinite(b) ? b : 0.0)); }));  // weightit.ts:385
-      js::Obj<::rs::causal::weightit::LinkFns> fn = js::field_get<js::Obj<::rs::causal::weightit::LinkFns>>(::rs::causal::weightit::LINKS, js::cast<js::String>(link));  // weightit.ts:387
-      js::Obj<::rs::_anon::tilt_Result> r = ::rs::causal::weightit::cbps(X, t, estimand, fn, start);  // weightit.ts:388
-      (converged = js::deref(r, "converged")->converged);  // weightit.ts:389
-      auto bounded = [&](double x) -> double { return js::Math::min(js::Math::max(x, ::rs::causal::weightit::EPS), (1.0 - ::rs::causal::weightit::EPS)); };  // weightit.ts:391
-      (ps = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::deref(r, "eta")->eta.map([&](double e) -> double { return js::fn_of(bounded, "bounded")(js::deref(fn, "p")->p(e)); }))));  // weightit.ts:392
-      (weights = js::cast<js::Array<double>>(t.map([&](double v, double i) -> double { return ::rs::causal::weightit::psWeight(estimand, v, js::get_elem<double>(ps, i), js::fn_of(bounded, "bounded")(js::deref(fn, "q")->q(js::get(js::deref(r, "eta")->eta, js::ii(i))))); })));  // weightit.ts:393
-    }  // weightit.ts:381
+      js::Array<js::Array<double>> z = ::rs::causal::weightit::standardised(columns);  // weightit.ts:407
+      js::Array<js::Array<double>> X = ::rs::causal::weightit::design(z, n);  // weightit.ts:408
+      js::Array<double> start = js::cast<js::Array<double>>(js::deref(::rs::internal::warnings::unreported<js::Obj<::rs::models::glm::GlmResult>>([&]() -> js::Obj<::rs::models::glm::GlmResult> { return js::alt<js::Obj<::rs::models::glm::GlmResult>>(::rs::models::glm::glm(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(1.0); }))), js::cast<std::variant<js::Array<double>, js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(t), js::cast<js::Opt<std::variant<js::Obj<::rs::models::glm::GlmFormulaOptions>, js::Obj<::rs::models::glm::GlmOptions>>>>([&]() { auto __o30 = js::make<::rs::models::glm::GlmOptions>(); __o30->family = js::cast<js::Opt<std::variant<js::Obj<::rs::models::glmFamily::GlmFamilySpec>, js::String>>>(js::String("binomial")); __o30->link = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::GlmFamilySpec_link>, js::String>>>(js::cast<js::String>(link)); return __o30; }()))); }), "coefficients")->coefficients.map([&](double b) -> double { return ((js::Number::isFinite(b) ? b : 0.0)); }));  // weightit.ts:410
+      js::Obj<::rs::causal::weightit::LinkFns> fn = js::field_get<js::Obj<::rs::causal::weightit::LinkFns>>(::rs::causal::weightit::LINKS, js::cast<js::String>(link));  // weightit.ts:412
+      js::Obj<::rs::_anon::tilt_Result> r = ::rs::causal::weightit::cbps(X, t, estimand, fn, start);  // weightit.ts:413
+      (converged = js::deref(r, "converged")->converged);  // weightit.ts:414
+      (estimation = [&]() { auto __o31 = js::make<::rs::causal::weightit::WeightitEstimation>(); __o31->design = X; __o31->score = js::cast<js::Opt<js::Array<double>>>(js::deref(r, "beta")->beta); __o31->control = js::cast<js::Opt<js::Array<double>>>(js::Null{}); __o31->treated = js::cast<js::Opt<js::Array<double>>>(js::Null{}); return __o31; }());  // weightit.ts:415
+      auto bounded = [&](double x) -> double { return js::Math::min(js::Math::max(x, ::rs::causal::weightit::EPS), (1.0 - ::rs::causal::weightit::EPS)); };  // weightit.ts:417
+      (ps = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::deref(r, "eta")->eta.map([&](double e) -> double { return js::fn_of(bounded, "bounded")(js::deref(fn, "p")->p(e)); }))));  // weightit.ts:418
+      (weights = js::cast<js::Array<double>>(t.map([&](double v, double i) -> double { return ::rs::causal::weightit::psWeight(estimand, v, js::get_elem<double>(ps, i), js::fn_of(bounded, "bounded")(js::deref(fn, "q")->q(js::get(js::deref(r, "eta")->eta, js::ii(i))))); })));  // weightit.ts:419
+    }  // weightit.ts:406
     else {
-      js::Array<js::Array<double>> z = ::rs::causal::weightit::standardised(columns);  // weightit.ts:397
-      js::Array<js::Array<double>> X = ::rs::causal::weightit::design(z, n);  // weightit.ts:398
-      auto sums = [&](js::Array<double> rows) -> js::Array<double> { return js::cast<js::Array<double>>(js::get(X, js::ii(0.0)).map([&](double _u, double j) -> double { return js::cast<double>(rows.reduce([&](double s, double i) -> double { return (s + js::get(js::get_row(X, i), js::ii(j))); }, 0.0)); })); };  // weightit.ts:399
-      js::Obj<::rs::_anon::weightit_need> need = [&]() { auto __o30 = js::make<::rs::_anon::weightit_need>(); __o30->C = (estimand != std::string_view("ATC", 3)); __o30->T = (estimand != std::string_view("ATT", 3)); return __o30; }();  // weightit.ts:400
-      js::Obj<::rs::_anon::weightit_target> target = (((method == std::string_view("ebal", 4)) && (estimand == std::string_view("ATE", 3))) ? [&]() { auto __o31 = js::make<::rs::_anon::weightit_target>(); __o31->C = js::fn_of(sums, "sums")(all); __o31->T = js::fn_of(sums, "sums")(all); return __o31; }() : [&]() { auto __o32 = js::make<::rs::_anon::weightit_target>(); __o32->C = js::fn_of(sums, "sums")(treated); __o32->T = js::fn_of(sums, "sums")(control); return __o32; }());  // weightit.ts:401
-      js::Opt<js::Obj<::rs::_anon::tilt_Result>> C = (js::deref(need, "C")->C ? js::cast<js::Opt<js::Obj<::rs::_anon::tilt_Result>>>(::rs::causal::weightit::tilt(X, control, js::arg_copy(js::deref(target, "C")->C))) : js::cast<js::Opt<js::Obj<::rs::_anon::tilt_Result>>>(js::Null{}));  // weightit.ts:403
-      js::Opt<js::Obj<::rs::_anon::tilt_Result>> T = (js::deref(need, "T")->T ? js::cast<js::Opt<js::Obj<::rs::_anon::tilt_Result>>>(::rs::causal::weightit::tilt(X, treated, js::arg_copy(js::deref(target, "T")->T))) : js::cast<js::Opt<js::Obj<::rs::_anon::tilt_Result>>>(js::Null{}));  // weightit.ts:403
-      (converged = ((js::nullish<bool>([&]() -> js::Opt<bool> { auto __o33 = C; if (js::is_nullish(__o33)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::deref(js::cast<js::Obj<::rs::_anon::tilt_Result>>(__o33), "converged")->converged); }(), [&]() { return true; })) && (js::nullish<bool>([&]() -> js::Opt<bool> { auto __o34 = T; if (js::is_nullish(__o34)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::deref(js::cast<js::Obj<::rs::_anon::tilt_Result>>(__o34), "converged")->converged); }(), [&]() { return true; }))));  // weightit.ts:404
+      js::Array<js::Array<double>> z = ::rs::causal::weightit::standardised(columns);  // weightit.ts:423
+      js::Array<js::Array<double>> X = ::rs::causal::weightit::design(z, n);  // weightit.ts:424
+      auto sums = [&](js::Array<double> rows) -> js::Array<double> { return js::cast<js::Array<double>>(js::get(X, js::ii(0.0)).map([&](double _u, double j) -> double { return js::cast<double>(rows.reduce([&](double s, double i) -> double { return (s + js::get(js::get_row(X, i), js::ii(j))); }, 0.0)); })); };  // weightit.ts:425
+      js::Obj<::rs::_anon::weightit_need> need = [&]() { auto __o32 = js::make<::rs::_anon::weightit_need>(); __o32->C = (estimand != std::string_view("ATC", 3)); __o32->T = (estimand != std::string_view("ATT", 3)); return __o32; }();  // weightit.ts:426
+      js::Obj<::rs::_anon::weightit_target> target = (((method == std::string_view("ebal", 4)) && (estimand == std::string_view("ATE", 3))) ? [&]() { auto __o33 = js::make<::rs::_anon::weightit_target>(); __o33->C = js::fn_of(sums, "sums")(all); __o33->T = js::fn_of(sums, "sums")(all); return __o33; }() : [&]() { auto __o34 = js::make<::rs::_anon::weightit_target>(); __o34->C = js::fn_of(sums, "sums")(treated); __o34->T = js::fn_of(sums, "sums")(control); return __o34; }());  // weightit.ts:427
+      js::Opt<js::Obj<::rs::_anon::tilt_Result>> C = (js::deref(need, "C")->C ? js::cast<js::Opt<js::Obj<::rs::_anon::tilt_Result>>>(::rs::causal::weightit::tilt(X, control, js::arg_copy(js::deref(target, "C")->C))) : js::cast<js::Opt<js::Obj<::rs::_anon::tilt_Result>>>(js::Null{}));  // weightit.ts:429
+      js::Opt<js::Obj<::rs::_anon::tilt_Result>> T = (js::deref(need, "T")->T ? js::cast<js::Opt<js::Obj<::rs::_anon::tilt_Result>>>(::rs::causal::weightit::tilt(X, treated, js::arg_copy(js::deref(target, "T")->T))) : js::cast<js::Opt<js::Obj<::rs::_anon::tilt_Result>>>(js::Null{}));  // weightit.ts:429
+      (converged = ((js::nullish<bool>([&]() -> js::Opt<bool> { auto __o35 = C; if (js::is_nullish(__o35)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::deref(js::cast<js::Obj<::rs::_anon::tilt_Result>>(__o35), "converged")->converged); }(), [&]() { return true; })) && (js::nullish<bool>([&]() -> js::Opt<bool> { auto __o36 = T; if (js::is_nullish(__o36)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::deref(js::cast<js::Obj<::rs::_anon::tilt_Result>>(__o36), "converged")->converged); }(), [&]() { return true; }))));  // weightit.ts:430
+      (estimation = [&]() { auto __o37 = js::make<::rs::causal::weightit::WeightitEstimation>(); __o37->design = X; __o37->score = js::cast<js::Opt<js::Array<double>>>(js::Null{}); __o37->control = js::nullish<js::Opt<js::Array<double>>>([&]() -> js::Opt<js::Array<double>> { auto __o38 = C; if (js::is_nullish(__o38)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::_anon::tilt_Result>>(__o38), "beta")->beta); }(), [&]() { return js::cast<js::Opt<js::Array<double>>>(js::Null{}); }); __o37->treated = js::nullish<js::Opt<js::Array<double>>>([&]() -> js::Opt<js::Array<double>> { auto __o39 = T; if (js::is_nullish(__o39)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::_anon::tilt_Result>>(__o39), "beta")->beta); }(), [&]() { return js::cast<js::Opt<js::Array<double>>>(js::Null{}); }); return __o37; }());  // weightit.ts:431
       if ((method == std::string_view("ebal", 4))) {
-        (weights = js::cast<js::Array<double>>(t.map([&](double v, double i) -> double { return ((js::truthy(v) ? ((js::truthy(T) ? js::Math::exp(js::get(js::deref(js::opt_ref(T), "eta")->eta, js::ii(i))) : 1.0)) : ((js::truthy(C) ? js::Math::exp(js::get(js::deref(js::opt_ref(C), "eta")->eta, js::ii(i))) : 1.0)))); })));  // weightit.ts:406
-      }  // weightit.ts:405
+        (weights = js::cast<js::Array<double>>(t.map([&](double v, double i) -> double { return ((js::truthy(v) ? ((js::truthy(T) ? js::Math::exp(js::get(js::deref(js::opt_ref(T), "eta")->eta, js::ii(i))) : 1.0)) : ((js::truthy(C) ? js::Math::exp(js::get(js::deref(js::opt_ref(C), "eta")->eta, js::ii(i))) : 1.0)))); })));  // weightit.ts:433
+      }  // weightit.ts:432
       else {
-        double add = ((estimand == std::string_view("ATE", 3)) ? 1.0 : 0.0);  // weightit.ts:410
-        (weights = js::cast<js::Array<double>>(t.map([&](double v, double i) -> double { return ((js::truthy(v) ? ((js::truthy(T) ? (add + js::Math::exp(js::get(js::deref(js::opt_ref(T), "eta")->eta, js::ii(i)))) : 1.0)) : ((js::truthy(C) ? (add + js::Math::exp(js::get(js::deref(js::opt_ref(C), "eta")->eta, js::ii(i)))) : 1.0)))); })));  // weightit.ts:411
-        (ps = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(t.map([&](double v, double i) -> double { return js::cast<double>((((estimand == std::string_view("ATT", 3)) ? ::rs::distributions::logistic::plogis(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::get(js::deref(js::cast<js::Obj<::rs::_anon::tilt_Result>>(C), "eta")->eta, js::ii(i))))) : ((estimand == std::string_view("ATC", 3)) ? ::rs::distributions::logistic::plogis(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::get(js::deref(js::cast<js::Obj<::rs::_anon::tilt_Result>>(T), "eta")->eta, js::ii(i)))))) : (js::truthy(v) ? ::rs::distributions::logistic::plogis(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::get(js::deref(js::cast<js::Obj<::rs::_anon::tilt_Result>>(T), "eta")->eta, js::ii(i)))))) : ::rs::distributions::logistic::plogis(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::get(js::deref(js::cast<js::Obj<::rs::_anon::tilt_Result>>(C), "eta")->eta, js::ii(i)))))))))); }))));  // weightit.ts:412
+        double add = ((estimand == std::string_view("ATE", 3)) ? 1.0 : 0.0);  // weightit.ts:437
+        (weights = js::cast<js::Array<double>>(t.map([&](double v, double i) -> double { return ((js::truthy(v) ? ((js::truthy(T) ? (add + js::Math::exp(js::get(js::deref(js::opt_ref(T), "eta")->eta, js::ii(i)))) : 1.0)) : ((js::truthy(C) ? (add + js::Math::exp(js::get(js::deref(js::opt_ref(C), "eta")->eta, js::ii(i)))) : 1.0)))); })));  // weightit.ts:438
+        (ps = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(t.map([&](double v, double i) -> double { return js::cast<double>((((estimand == std::string_view("ATT", 3)) ? ::rs::distributions::logistic::plogis(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::get(js::deref(js::cast<js::Obj<::rs::_anon::tilt_Result>>(C), "eta")->eta, js::ii(i))))) : ((estimand == std::string_view("ATC", 3)) ? ::rs::distributions::logistic::plogis(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::get(js::deref(js::cast<js::Obj<::rs::_anon::tilt_Result>>(T), "eta")->eta, js::ii(i)))))) : (js::truthy(v) ? ::rs::distributions::logistic::plogis(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::get(js::deref(js::cast<js::Obj<::rs::_anon::tilt_Result>>(T), "eta")->eta, js::ii(i)))))) : ::rs::distributions::logistic::plogis(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::get(js::deref(js::cast<js::Obj<::rs::_anon::tilt_Result>>(C), "eta")->eta, js::ii(i)))))))))); }))));  // weightit.ts:439
       }
     }
   }
   if (!converged) {
-    warnings.push(js::field_get<js::String>(::rs::causal::weightit::NOT_CONVERGED, method));  // weightit.ts:416
-  }  // weightit.ts:416
+    warnings.push(js::field_get<js::String>(::rs::causal::weightit::NOT_CONVERGED, method));  // weightit.ts:443
+  }  // weightit.ts:443
   if ((stabilize && (method == std::string_view("glm", 3)))) {
-    js::Array<double> share = js::Array<double>{(js::length(control) / n), (js::length(treated) / n)};  // weightit.ts:418
-    (weights = js::cast<js::Array<double>>(weights.map([&](double w, double i) -> double { return (w * js::get(share, js::get(t, js::ii(i)))); })));  // weightit.ts:419
-  }  // weightit.ts:417
+    js::Array<double> share = js::Array<double>{(js::length(control) / n), (js::length(treated) / n)};  // weightit.ts:445
+    (weights = js::cast<js::Array<double>>(weights.map([&](double w, double i) -> double { return (w * js::get(share, js::get(t, js::ii(i)))); })));  // weightit.ts:446
+  }  // weightit.ts:444
   if (((::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(weights)) - ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(weights))) < 1e-8)) {
-    warnings.push(js::concat(js::String("All weights are "), ::rs::htest::core::simulate::formatDigits(js::get(weights, js::ii(0.0)), js::cast<js::Opt<double>>(15.0)), js::String(", possibly indicating an estimation failure.")));  // weightit.ts:424
-  }  // weightit.ts:423
-  return js::cast<js::Obj<::rs::causal::weightit::WeightitResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::weightit_Anon>>(js::arg_copy(js::String("weightit")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::weightit_Anon>>([&]() { auto __o35 = js::make<::rs::_anon::weightit_Anon>(); __o35->weights = weights; __o35->ps = ps; __o35->treat = t; __o35->estimand = estimand; __o35->method = method; __o35->link = link; __o35->stabilized = (stabilize && (method == std::string_view("glm", 3))); __o35->focal = focal; __o35->columnNames = names; __o35->converged = converged; __o35->warnings = warnings; return __o35; }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(js::length(tr)))), js::Array<js::Value>{}));  // weightit.ts:426
+    warnings.push(js::concat(js::String("All weights are "), ::rs::htest::core::simulate::formatDigits(js::get(weights, js::ii(0.0)), js::cast<js::Opt<double>>(15.0)), js::String(", possibly indicating an estimation failure.")));  // weightit.ts:451
+  }  // weightit.ts:450
+  return js::cast<js::Obj<::rs::causal::weightit::WeightitResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::weightit_Anon3>>(js::arg_copy(js::String("weightit")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::weightit_Anon3>>([&]() { auto __o40 = js::make<::rs::_anon::weightit_Anon3>(); __o40->weights = weights; __o40->ps = ps; __o40->treat = t; __o40->estimand = estimand; __o40->method = method; __o40->link = link; __o40->stabilized = (stabilize && (method == std::string_view("glm", 3))); __o40->focal = focal; __o40->columnNames = names; __o40->converged = converged; __o40->estimation = estimation; __o40->warnings = warnings; return __o40; }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(js::length(tr)))), js::Array<js::Value>{}));  // weightit.ts:453
 }
 
-// weightit.ts:453
+// weightit.ts:480
 js::Opt<js::Array<double>> trimmed(const js::Array<double>& w, const js::Array<double>& rows, double at, bool lower) {
-  js::Array<double> out = w.slice();  // weightit.ts:454
+  js::Array<double> out = w.slice();  // weightit.ts:481
   if ((js::length(rows) == 0.0)) {
-    return js::cast<js::Opt<js::Array<double>>>(out);  // weightit.ts:455
-  }  // weightit.ts:455
-  js::Array<double> v = js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(w, i); }));  // weightit.ts:456
-  double hi = js::NaN;  // weightit.ts:457
-  double lo = js::NaN;  // weightit.ts:457
+    return js::cast<js::Opt<js::Array<double>>>(out);  // weightit.ts:482
+  }  // weightit.ts:482
+  js::Array<double> v = js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(w, i); }));  // weightit.ts:483
+  double hi = js::NaN;  // weightit.ts:484
+  double lo = js::NaN;  // weightit.ts:484
   if ((at < 1.0)) {
-    double q = ((at < 0.5) ? (1.0 - at) : at);  // weightit.ts:460
-    (hi = js::cast<double>(::rs::descriptive::quantile::quantile(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v), js::cast<js::Opt<std::variant<double, js::Array<double>>>>(q), js::cast<js::Opt<js::Obj<::rs::descriptive::quantile::QuantileOptions>>>([&]() { auto __o36 = js::make<::rs::descriptive::quantile::QuantileOptions>(); __o36->type = js::cast<js::Opt<double>>(3.0); return __o36; }()))));  // weightit.ts:461
-    (lo = js::cast<double>(::rs::descriptive::quantile::quantile(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v), js::cast<js::Opt<std::variant<double, js::Array<double>>>>((1.0 - q)), js::cast<js::Opt<js::Obj<::rs::descriptive::quantile::QuantileOptions>>>([&]() { auto __o37 = js::make<::rs::descriptive::quantile::QuantileOptions>(); __o37->type = js::cast<js::Opt<double>>(3.0); return __o37; }()))));  // weightit.ts:462
-  }  // weightit.ts:458
+    double q = ((at < 0.5) ? (1.0 - at) : at);  // weightit.ts:487
+    (hi = js::cast<double>(::rs::descriptive::quantile::quantile(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v), js::cast<js::Opt<std::variant<double, js::Array<double>>>>(q), js::cast<js::Opt<js::Obj<::rs::descriptive::quantile::QuantileOptions>>>([&]() { auto __o41 = js::make<::rs::descriptive::quantile::QuantileOptions>(); __o41->type = js::cast<js::Opt<double>>(3.0); return __o41; }()))));  // weightit.ts:488
+    (lo = js::cast<double>(::rs::descriptive::quantile::quantile(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v), js::cast<js::Opt<std::variant<double, js::Array<double>>>>((1.0 - q)), js::cast<js::Opt<js::Obj<::rs::descriptive::quantile::QuantileOptions>>>([&]() { auto __o42 = js::make<::rs::descriptive::quantile::QuantileOptions>(); __o42->type = js::cast<js::Opt<double>>(3.0); return __o42; }()))));  // weightit.ts:489
+  }  // weightit.ts:485
   else {
     if (!js::Number::isInteger(at)) {
-      throw js::RangeError(js::String("'at' must be below 1 or a whole number"));  // weightit.ts:464
-    }  // weightit.ts:464
+      throw js::RangeError(js::String("'at' must be below 1 or a whole number"));  // weightit.ts:491
+    }  // weightit.ts:491
     if ((at >= js::length(v))) {
-      return js::cast<js::Opt<js::Array<double>>>(js::Null{});  // weightit.ts:465
-    }  // weightit.ts:465
-    double k = ((at > (js::length(v) / 2.0)) ? (js::length(v) - at) : at);  // weightit.ts:467
-    js::Array<double> s = v.filter([&](double x) -> bool { return !js::Number::isNaN(x); }).sort([&](double a, double b) -> double { return (a - b); });  // weightit.ts:471
-    (hi = js::nullish<double>(js::get_opt(s, ((js::length(v) - 1.0) - k)), [&]() { return js::NaN; }));  // weightit.ts:472
-    (lo = js::nullish<double>(js::get_opt(s, k), [&]() { return js::NaN; }));  // weightit.ts:473
+      return js::cast<js::Opt<js::Array<double>>>(js::Null{});  // weightit.ts:492
+    }  // weightit.ts:492
+    double k = ((at > (js::length(v) / 2.0)) ? (js::length(v) - at) : at);  // weightit.ts:494
+    js::Array<double> s = v.filter([&](double x) -> bool { return !js::Number::isNaN(x); }).sort([&](double a, double b) -> double { return (a - b); });  // weightit.ts:498
+    (hi = js::nullish<double>(js::get_opt(s, ((js::length(v) - 1.0) - k)), [&]() { return js::NaN; }));  // weightit.ts:499
+    (lo = js::nullish<double>(js::get_opt(s, k), [&]() { return js::NaN; }));  // weightit.ts:500
   }
   for (double i : js::arg_copy(rows)) {
     if ((js::get(w, i) > hi)) {
-      (js::ref(out, i) = hi);  // weightit.ts:476
-    }  // weightit.ts:476
+      (js::ref(out, i) = hi);  // weightit.ts:503
+    }  // weightit.ts:503
     if ((lower && (js::get(w, i) < lo))) {
-      (js::ref(out, i) = lo);  // weightit.ts:477
-    }  // weightit.ts:477
-  }  // weightit.ts:475
-  return js::cast<js::Opt<js::Array<double>>>(out);  // weightit.ts:479
+      (js::ref(out, i) = lo);  // weightit.ts:504
+    }  // weightit.ts:504
+  }  // weightit.ts:502
+  return js::cast<js::Opt<js::Array<double>>>(out);  // weightit.ts:506
 }
 
-// weightit.ts:483
+// weightit.ts:510
 js::String tooMany(double n) {
-  return js::concat(js::String("`at` must be less than "), n, js::String(", the number of units. Weights will not be trimmed."));  // weightit.ts:483
+  return js::concat(js::String("`at` must be less than "), n, js::String(", the number of units. Weights will not be trimmed."));  // weightit.ts:510
 }
 
-js::String ALL_SAME = js::module_init<js::String>([]() -> js::String { return js::String("Weights are all the same and will not be trimmed."); }, "weightit.ts:485");  // weightit.ts:485
-js::String ALL_SAME_GROUPS = js::module_init<js::String>([]() -> js::String { return js::String("Weights are all the same in each treatment group and will not be trimmed."); }, "weightit.ts:487");  // weightit.ts:487
-// weightit.ts:503
+js::String ALL_SAME = js::module_init<js::String>([]() -> js::String { return js::String("Weights are all the same and will not be trimmed."); }, "weightit.ts:512");  // weightit.ts:512
+js::String ALL_SAME_GROUPS = js::module_init<js::String>([]() -> js::String { return js::String("Weights are all the same in each treatment group and will not be trimmed."); }, "weightit.ts:514");  // weightit.ts:514
+// weightit.ts:530
 std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>> trimWeights(std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>> w, js::Obj<::rs::causal::weightit::TrimWeightsOptions> options) {
-  if (!js::options_known(options, ::rs::causal::weightit::TRIM_WEIGHTS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::causal::weightit::TRIM_WEIGHTS_KEYS), js::arg_copy(js::String("trimWeights"))); }  // weightit.ts:505
-  (w = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(w));  // weightit.ts:506
-  (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::causal::weightit::TrimWeightsOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("treat")})));  // weightit.ts:507
-  auto __d38 = options;  // weightit.ts:508
-  double at = js::deref(__d38, "at")->at;
-  bool lower = js::defaulted<bool>(js::deref(__d38, "lower")->lower, [&]() { return false; });
+  if (!js::options_known(options, ::rs::causal::weightit::TRIM_WEIGHTS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::causal::weightit::TRIM_WEIGHTS_KEYS), js::arg_copy(js::String("trimWeights"))); }  // weightit.ts:532
+  (w = js::na_numbers(w, [&]() -> std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(w); }));  // weightit.ts:533
+  (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::causal::weightit::TrimWeightsOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("treat")})));  // weightit.ts:534
+  auto __d43 = options;  // weightit.ts:535
+  double at = js::deref(__d43, "at")->at;
+  bool lower = js::defaulted<bool>(js::deref(__d43, "lower")->lower, [&]() { return false; });
   if ((!((at > 0.0)) || !js::Number::isFinite(at))) {
-    throw js::RangeError(js::String("'at' must be a positive number"));  // weightit.ts:509
-  }  // weightit.ts:509
+    throw js::RangeError(js::String("'at' must be a positive number"));  // weightit.ts:536
+  }  // weightit.ts:536
   if ((js::Array_isArray(w) || js::is_typed_array(w))) {
-    js::Array<double> v = js::Array_from<double>(js::cast<js::Array<double>>(w));  // weightit.ts:511
-    if ((!js::is_undefined(js::deref(options, "treat")->treat) && (js::length(js::cast<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(js::deref(options, "treat")->treat)) != js::length(v)))) {
-      throw js::RangeError(js::String("'treat' must have the length of 'w'"));  // weightit.ts:512
-    }  // weightit.ts:512
-    ::rs::internal::levels::checkLevelsKeys(js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::Array<js::String>{js::String("treat")}), js::arg_copy(js::String("trimWeights")));  // weightit.ts:514
-    js::Opt<js::Array<double>> treated = (js::is_undefined(js::deref(options, "treat")->treat) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(::rs::causal::weightit::treatment(js::arg_copy(js::nullish<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(::rs::internal::levels::binaryLevels(js::arg_copy(js::cast<js::Array<js::Value>>(js::deref(options, "treat")->treat)), js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy([&]() { auto __o39 = js::make<::rs::_anon::binaryLevels_call>(); __o39->fn = js::String("trimWeights"); __o39->name = js::String("treat"); return __o39; }())), [&]() { return js::cast<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(js::deref(options, "treat")->treat); })), js::cast<js::Opt<js::String>>(js::String("treat")))));  // weightit.ts:515
-    js::Array<js::Array<double>> groups = (js::is_undefined(js::deref(options, "treat")->treat) ? js::Array<js::Array<double>>{js::cast<js::Array<double>>(v.map([&](double _u, double i) -> double { return i; }))} : js::cast<js::Array<js::Array<double>>>(js::Array<double>{1.0, 0.0}.map([&](double g) -> js::Array<double> { return js::cast<js::Array<double>>(v.flatMap([&](double _u, double i) -> js::Array<double> { return ((js::seq(js::get_opt(js::cast<js::Array<double>>(treated), js::ii(i)), g) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); })); })));  // weightit.ts:519
+    js::Array<double> v = js::Array_from<double>(js::cast<js::Array<double>>(w));  // weightit.ts:538
+    if ((!js::is_undefined(js::deref(options, "treat")->treat) && (js::length_as<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(js::deref(options, "treat")->treat) != js::length(v)))) {
+      throw js::RangeError(js::String("'treat' must have the length of 'w'"));  // weightit.ts:539
+    }  // weightit.ts:539
+    ::rs::internal::levels::checkLevelsKeys(js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::Array<js::String>{js::String("treat")}), js::arg_copy(js::String("trimWeights")));  // weightit.ts:541
+    js::Opt<js::Array<double>> treated = (js::is_undefined(js::deref(options, "treat")->treat) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(::rs::causal::weightit::treatment(js::arg_copy(js::nullish<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(::rs::internal::levels::binaryLevels(js::arg_copy(js::cast<js::Array<js::Value>>(js::deref(options, "treat")->treat)), js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy([&]() { auto __o44 = js::make<::rs::_anon::binaryLevels_call>(); __o44->fn = js::String("trimWeights"); __o44->name = js::String("treat"); return __o44; }())), [&]() { return js::cast<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(js::deref(options, "treat")->treat); })), js::cast<js::Opt<js::String>>(js::String("treat")))));  // weightit.ts:542
+    js::Array<js::Array<double>> groups = (js::is_undefined(js::deref(options, "treat")->treat) ? js::Array<js::Array<double>>{js::cast<js::Array<double>>(v.map([&](double _u, double i) -> double { return i; }))} : js::cast<js::Array<js::Array<double>>>(js::Array<double>{1.0, 0.0}.map([&](double g) -> js::Array<double> { return js::cast<js::Array<double>>(v.flatMap([&](double _u, double i) -> js::Array<double> { return ((js::seq(js::get_opt(js::cast<js::Array<double>>(treated), js::ii(i)), g) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); })); })));  // weightit.ts:546
     if (((js::length(v) > 0.0) && groups.every([&](js::Array<double> rows) -> bool { return rows.every([&](double i) -> bool { return js::seq(js::get_opt(v, i), js::get_opt(v, js::get(rows, js::ii(0.0)))); }); }))) {
-      ::rs::internal::warnings::reportWarnings(js::arg_copy(js::String("trimWeights")), js::arg_copy(js::Array<js::String>{(js::is_undefined(js::deref(options, "treat")->treat) ? ::rs::causal::weightit::ALL_SAME : ::rs::causal::weightit::ALL_SAME_GROUPS)}));  // weightit.ts:522
-      return js::cast<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(v);  // weightit.ts:523
-    }  // weightit.ts:521
-    js::Opt<js::Array<double>> out = ::rs::causal::weightit::trimmed(v, js::arg_copy(js::cast<js::Array<double>>(v.map([&](double _u, double i) -> double { return i; }))), at, lower);  // weightit.ts:525
+      ::rs::internal::warnings::reportWarnings(js::arg_copy(js::String("trimWeights")), js::arg_copy(js::Array<js::String>{(js::is_undefined(js::deref(options, "treat")->treat) ? ::rs::causal::weightit::ALL_SAME : ::rs::causal::weightit::ALL_SAME_GROUPS)}));  // weightit.ts:549
+      return js::cast<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(v);  // weightit.ts:550
+    }  // weightit.ts:548
+    js::Opt<js::Array<double>> out = ::rs::causal::weightit::trimmed(v, js::arg_copy(js::cast<js::Array<double>>(v.map([&](double _u, double i) -> double { return i; }))), at, lower);  // weightit.ts:552
     if (js::is_null(out)) {
-      ::rs::internal::warnings::reportWarnings(js::arg_copy(js::String("trimWeights")), js::arg_copy(js::Array<js::String>{::rs::causal::weightit::tooMany(js::length(v))}));  // weightit.ts:526
-      return js::cast<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(v);  // weightit.ts:526
-    }  // weightit.ts:526
-    return js::cast<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(out);  // weightit.ts:527
-  }  // weightit.ts:510
-  js::Obj<::rs::causal::weightit::WeightitResult> fit = js::alt_or_null<js::Obj<::rs::causal::weightit::WeightitResult>>(w);  // weightit.ts:529
-  js::Array<double> rows = js::cast<js::Array<double>>(js::deref(fit, "treat")->treat.flatMap([&](double t, double i) -> js::Array<double> { return (((js::is_null(js::deref(fit, "focal")->focal) || (t != js::cast<double>(js::deref(fit, "focal")->focal))) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // weightit.ts:530
+      ::rs::internal::warnings::reportWarnings(js::arg_copy(js::String("trimWeights")), js::arg_copy(js::Array<js::String>{::rs::causal::weightit::tooMany(js::length(v))}));  // weightit.ts:553
+      return js::cast<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(v);  // weightit.ts:553
+    }  // weightit.ts:553
+    return js::cast<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(out);  // weightit.ts:554
+  }  // weightit.ts:537
+  js::Obj<::rs::causal::weightit::WeightitResult> fit = js::alt_or_null<js::Obj<::rs::causal::weightit::WeightitResult>>(w);  // weightit.ts:556
+  js::Array<double> rows = js::cast<js::Array<double>>(js::deref(fit, "treat")->treat.flatMap([&](double t, double i) -> js::Array<double> { return (((js::is_null(js::deref(fit, "focal")->focal) || (t != js::cast<double>(js::deref(fit, "focal")->focal))) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // weightit.ts:557
   if (((at >= 1.0) && (at >= js::length(rows)))) {
-    js::String text = (js::is_null(js::deref(fit, "focal")->focal) ? ::rs::causal::weightit::tooMany(js::length(rows)) : js::concat(js::String("`at` must be less than "), js::length(rows), js::String(", the number of units for which treat is not "), js::deref(fit, "focal")->focal, js::String(". Weights will not be trimmed.")));  // weightit.ts:534
-    return js::cast<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::causal::weightit::WeightitResult>>(js::arg_copy(js::String("trimWeights")), [&]() { auto __o40 = js::make<::rs::causal::weightit::WeightitResult>(); js::spread_fields(__o40, fit); __o40->weights = js::deref(fit, "weights")->weights.slice(); __o40->warnings = js::Array<js::String>{text}; return __o40; }(), js::Array<js::Value>{}));  // weightit.ts:536
-  }  // weightit.ts:533
+    js::String text = (js::is_null(js::deref(fit, "focal")->focal) ? ::rs::causal::weightit::tooMany(js::length(rows)) : js::concat(js::String("`at` must be less than "), js::length(rows), js::String(", the number of units for which treat is not "), js::deref(fit, "focal")->focal, js::String(". Weights will not be trimmed.")));  // weightit.ts:561
+    return js::cast<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::causal::weightit::WeightitResult>>(js::arg_copy(js::String("trimWeights")), [&]() { auto __o45 = js::make<::rs::causal::weightit::WeightitResult>(); js::spread_fields(__o45, fit); __o45->weights = js::deref(fit, "weights")->weights.slice(); __o45->warnings = js::Array<js::String>{text}; return __o45; }(), js::Array<js::Value>{}));  // weightit.ts:563
+  }  // weightit.ts:560
   if (((js::length(rows) > 0.0) && rows.every([&](double i) -> bool { return js::seq(js::get_opt(js::deref(fit, "weights")->weights, i), js::get_opt(js::deref(fit, "weights")->weights, js::get(rows, js::ii(0.0)))); }))) {
-    return js::cast<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::causal::weightit::WeightitResult>>(js::arg_copy(js::String("trimWeights")), [&]() { auto __o41 = js::make<::rs::causal::weightit::WeightitResult>(); js::spread_fields(__o41, fit); __o41->weights = js::deref(fit, "weights")->weights.slice(); __o41->warnings = js::Array<js::String>{::rs::causal::weightit::ALL_SAME}; return __o41; }(), js::Array<js::Value>{}));  // weightit.ts:539
-  }  // weightit.ts:538
-  js::Opt<js::Array<double>> out = ::rs::causal::weightit::trimmed(js::arg_copy(js::deref(fit, "weights")->weights), rows, at, lower);  // weightit.ts:541
+    return js::cast<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::causal::weightit::WeightitResult>>(js::arg_copy(js::String("trimWeights")), [&]() { auto __o46 = js::make<::rs::causal::weightit::WeightitResult>(); js::spread_fields(__o46, fit); __o46->weights = js::deref(fit, "weights")->weights.slice(); __o46->warnings = js::Array<js::String>{::rs::causal::weightit::ALL_SAME}; return __o46; }(), js::Array<js::Value>{}));  // weightit.ts:566
+  }  // weightit.ts:565
+  js::Opt<js::Array<double>> out = ::rs::causal::weightit::trimmed(js::arg_copy(js::deref(fit, "weights")->weights), rows, at, lower);  // weightit.ts:568
   if (js::is_null(out)) {
-    return js::cast<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::causal::weightit::WeightitResult>>(js::arg_copy(js::String("trimWeights")), [&]() { auto __o42 = js::make<::rs::causal::weightit::WeightitResult>(); js::spread_fields(__o42, fit); __o42->weights = js::deref(fit, "weights")->weights.slice(); __o42->warnings = js::Array<js::String>{::rs::causal::weightit::tooMany(js::length(rows))}; return __o42; }(), js::Array<js::Value>{}));  // weightit.ts:542
-  }  // weightit.ts:542
-  return js::cast<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>([&]() { auto __o43 = js::make<::rs::causal::weightit::WeightitResult>(); js::spread_fields(__o43, fit); __o43->weights = js::cast<js::Array<double>>(out); __o43->warnings = js::deref(fit, "warnings")->warnings.slice(); return __o43; }());  // weightit.ts:543
+    return js::cast<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::causal::weightit::WeightitResult>>(js::arg_copy(js::String("trimWeights")), [&]() { auto __o47 = js::make<::rs::causal::weightit::WeightitResult>(); js::spread_fields(__o47, fit); __o47->weights = js::deref(fit, "weights")->weights.slice(); __o47->warnings = js::Array<js::String>{::rs::causal::weightit::tooMany(js::length(rows))}; return __o47; }(), js::Array<js::Value>{}));  // weightit.ts:569
+  }  // weightit.ts:569
+  return js::cast<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>([&]() { auto __o48 = js::make<::rs::causal::weightit::WeightitResult>(); js::spread_fields(__o48, fit); __o48->weights = js::cast<js::Array<double>>(out); __o48->estimation = js::cast<js::Opt<std::variant<js::Null, js::Obj<::rs::causal::weightit::WeightitEstimation>>>>(js::Null{}); __o48->warnings = js::deref(fit, "warnings")->warnings.slice(); return __o48; }());  // weightit.ts:571
 }
 
-// weightit.ts:589
+// weightit.ts:617
 js::Obj<::rs::causal::weightit::WeightSummaryGroup> groupSummary(const js::Array<double>& w, const js::Array<double>& index) {
-  js::Array<double> v = js::cast<js::Array<double>>(index.map([&](double i) -> double { return js::get(w, i); }));  // weightit.ts:590
-  double n = js::length(v);  // weightit.ts:591
-  double top = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(v.map([&](double x) -> double { return js::Math::abs(x); })))));  // weightit.ts:594
-  double unit = (((top > 0.0) && (top < js::Infinity)) ? js::pow(2.0, js::Math::floor(js::Math::log2(top))) : 1.0);  // weightit.ts:595
-  js::Array<double> u = js::cast<js::Array<double>>(v.map([&](double x) -> double { return (x / unit); }));  // weightit.ts:596
-  double sum = 0.0;  // weightit.ts:597
-  double sum2 = 0.0;  // weightit.ts:597
+  js::Array<double> v = js::cast<js::Array<double>>(index.map([&](double i) -> double { return js::get(w, i); }));  // weightit.ts:618
+  double n = js::length(v);  // weightit.ts:619
+  double top = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(v.map([&](double x) -> double { return js::Math::abs(x); })))));  // weightit.ts:622
+  double unit = (((top > 0.0) && (top < js::Infinity)) ? js::pow(2.0, js::Math::floor(js::Math::log2(top))) : 1.0);  // weightit.ts:623
+  js::Array<double> u = js::cast<js::Array<double>>(v.map([&](double x) -> double { return (x / unit); }));  // weightit.ts:624
+  double sum = 0.0;  // weightit.ts:625
+  double sum2 = 0.0;  // weightit.ts:625
   for (double x : js::arg_copy(u)) {
-    (sum += x);  // weightit.ts:598
-    (sum2 += (x * x));  // weightit.ts:598
-  }  // weightit.ts:598
-  double uMean = (sum / n);  // weightit.ts:599
-  double mean = (uMean * unit);  // weightit.ts:599
-  double ss = js::cast<double>(u.reduce([&](double a, double x) -> double { return (a + (((x - uMean)) * ((x - uMean)))); }, 0.0));  // weightit.ts:600
-  js::Array<double> r = js::cast<js::Array<double>>(v.map([&](double x) -> double { return (((mean > 0.0) ? (x / mean) : js::NaN)); }));  // weightit.ts:602
-  js::Array<double> order = js::cast<js::Array<double>>(v.map([&](double _u, double k) -> double { return k; })).sort([&](double a, double b) -> double { return js::logical_or<double>((js::get(v, b) - js::get(v, a)), [&]() { return (a - b); }); }).slice(0.0, js::cast<js::Opt<double>>(5.0)).reverse();  // weightit.ts:603
-  return [&]() { auto __o44 = js::make<::rs::causal::weightit::WeightSummaryGroup>(); __o44->range = std::array<double, 2>{::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v)), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v))}; __o44->top = [&]() { auto __o45 = js::make<::rs::_anon::WeightSummaryGroup_top>(); __o45->index = js::cast<js::Array<double>>(order.map([&](double k) -> double { return (js::get(index, k) + 1.0); })); __o45->weights = js::cast<js::Array<double>>(order.map([&](double k) -> double { return js::get(v, k); })); return __o45; }(); __o44->mean = mean; __o44->coefOfVar = (js::Math::sqrt((ss / ((n - 1.0)))) / uMean); __o44->scaledMad = (js::cast<double>(r.reduce([&](double a, double x) -> double { return (a + js::Math::abs((x - 1.0))); }, 0.0)) / n); __o44->negativeEntropy = (js::cast<double>(r.reduce([&](double a, double x) -> double { return (a + ((js::Number::isNaN(x) ? js::NaN : ((x > 0.0) ? (x * js::Math::log(x)) : 0.0)))); }, 0.0)) / n); __o44->numZeros = js::length(v.filter([&](double x) -> bool { return (js::Math::abs(x) < 1e-10); })); __o44->n = n; __o44->ess = (((sum * sum)) / sum2); return __o44; }();  // weightit.ts:604
+    (sum += x);  // weightit.ts:626
+    (sum2 += (x * x));  // weightit.ts:626
+  }  // weightit.ts:626
+  double uMean = (sum / n);  // weightit.ts:627
+  double mean = (uMean * unit);  // weightit.ts:627
+  double ss = js::cast<double>(u.reduce([&](double a, double x) -> double { return (a + (((x - uMean)) * ((x - uMean)))); }, 0.0));  // weightit.ts:628
+  js::Array<double> r = js::cast<js::Array<double>>(v.map([&](double x) -> double { return (((mean > 0.0) ? (x / mean) : js::NaN)); }));  // weightit.ts:630
+  js::Array<double> order = js::cast<js::Array<double>>(v.map([&](double _u, double k) -> double { return k; })).sort([&](double a, double b) -> double { return js::logical_or<double>((js::get(v, b) - js::get(v, a)), [&]() { return (a - b); }); }).slice(0.0, js::cast<js::Opt<double>>(5.0)).reverse();  // weightit.ts:631
+  return [&]() { auto __o49 = js::make<::rs::causal::weightit::WeightSummaryGroup>(); __o49->range = std::array<double, 2>{::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v)), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v))}; __o49->top = [&]() { auto __o50 = js::make<::rs::_anon::WeightSummaryGroup_top>(); __o50->index = js::cast<js::Array<double>>(order.map([&](double k) -> double { return (js::get(index, k) + 1.0); })); __o50->weights = js::cast<js::Array<double>>(order.map([&](double k) -> double { return js::get(v, k); })); return __o50; }(); __o49->mean = mean; __o49->coefOfVar = (js::Math::sqrt((ss / ((n - 1.0)))) / uMean); __o49->scaledMad = (js::cast<double>(r.reduce([&](double a, double x) -> double { return (a + js::Math::abs((x - 1.0))); }, 0.0)) / n); __o49->negativeEntropy = (js::cast<double>(r.reduce([&](double a, double x) -> double { return (a + ((js::Number::isNaN(x) ? js::NaN : ((x > 0.0) ? (x * js::Math::log(x)) : 0.0)))); }, 0.0)) / n); __o49->numZeros = js::length(v.filter([&](double x) -> bool { return (js::Math::abs(x) < 1e-10); })); __o49->n = n; __o49->ess = (((sum * sum)) / sum2); return __o49; }();  // weightit.ts:632
 }
 
-// weightit.ts:620
+// weightit.ts:648
 js::Obj<::rs::causal::weightit::WeightSummaryResult> weightSummary(const js::Obj<::rs::causal::weightit::WeightitResult>& w) {
-  js::Array<double> treated = js::cast<js::Array<double>>(js::deref(w, "treat")->treat.flatMap([&](double t, double i) -> js::Array<double> { return ((js::truthy(t) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // weightit.ts:621
-  js::Array<double> control = js::cast<js::Array<double>>(js::deref(w, "treat")->treat.flatMap([&](double t, double i) -> js::Array<double> { return ((js::truthy(t) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{i})); }));  // weightit.ts:621
-  return js::cast<js::Obj<::rs::causal::weightit::WeightSummaryResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::weightSummary_Anon>>(js::arg_copy(js::String("weightSummary")), ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::weightSummary_Anon>>([&]() { auto __o46 = js::make<::rs::_anon::weightSummary_Anon>(); __o46->treated = ::rs::causal::weightit::groupSummary(js::arg_copy(js::deref(w, "weights")->weights), treated); __o46->control = ::rs::causal::weightit::groupSummary(js::arg_copy(js::deref(w, "weights")->weights), control); __o46->stabilized = js::deref(w, "stabilized")->stabilized; __o46->warnings = js::nullish<js::Array<js::String>>([&]() -> js::Array<js::String> { auto __o47 = js::deref(w, "warnings")->warnings; if (js::is_nullish(__o47)) return js::cast<js::Array<js::String>>(js::undefined); return js::cast<js::Array<js::String>>(__o47).slice(); }(), [&]() { return js::Array<js::String>{}; }); return __o46; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::causal::weightit::WeightitResult>>{w}))), js::Array<js::Value>{js::cast<js::Value>(w)}));  // weightit.ts:623
+  js::Array<double> treated = js::cast<js::Array<double>>(js::deref(w, "treat")->treat.flatMap([&](double t, double i) -> js::Array<double> { return ((js::truthy(t) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // weightit.ts:649
+  js::Array<double> control = js::cast<js::Array<double>>(js::deref(w, "treat")->treat.flatMap([&](double t, double i) -> js::Array<double> { return ((js::truthy(t) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{i})); }));  // weightit.ts:649
+  return js::cast<js::Obj<::rs::causal::weightit::WeightSummaryResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::weightSummary_Anon>>(js::arg_copy(js::String("weightSummary")), ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::weightSummary_Anon>>([&]() { auto __o51 = js::make<::rs::_anon::weightSummary_Anon>(); __o51->treated = ::rs::causal::weightit::groupSummary(js::arg_copy(js::deref(w, "weights")->weights), treated); __o51->control = ::rs::causal::weightit::groupSummary(js::arg_copy(js::deref(w, "weights")->weights), control); __o51->stabilized = js::deref(w, "stabilized")->stabilized; __o51->warnings = js::nullish<js::Array<js::String>>([&]() -> js::Array<js::String> { auto __o52 = js::deref(w, "warnings")->warnings; if (js::is_nullish(__o52)) return js::cast<js::Array<js::String>>(js::undefined); return js::cast<js::Array<js::String>>(__o52).slice(); }(), [&]() { return js::Array<js::String>{}; }); return __o51; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::causal::weightit::WeightitResult>>{w}))), js::Array<js::Value>{js::cast<js::Value>(w)}));  // weightit.ts:651
 }
 
 }  // namespace rs::causal::weightit

@@ -380,7 +380,7 @@ js::Array<js::Array<double>> sandwichOf(const js::Array<js::Array<double>>& A, c
 
 // sandwich.ts:603
 js::Array<js::Array<double>> weightedCrossprod(const js::Array<js::Array<double>>& X, const js::Array<double>& omega, double n) {
-  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o64 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o64)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o64))); }(), [&]() { return 0.0; });  // sandwich.ts:604
+  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o64 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o64)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o64)); }(), [&]() { return 0.0; });  // sandwich.ts:604
   js::Array<js::Array<double>> M = js::Array_from_length<js::Array<double>>(k, [&]() -> js::Array<double> { return js::Array<double>::of_length(k).fill(0.0); });  // sandwich.ts:605
   X.forEach([&](js::Array<double> x, double i) -> void {
   double o = js::get(omega, js::ii(i));  // sandwich.ts:607

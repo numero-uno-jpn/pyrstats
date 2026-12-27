@@ -7,7 +7,7 @@ double ROUNDING = js::module_init<double>([]() -> double { return 2e-14; }, "des
 js::Obj<::rs::models::designBasis::DesignBasis> designBasis(const js::Array<js::Array<double>>& x, const js::Opt<js::Set<double>>& without__arg, const js::Opt<js::Array<double>>& sizes) {
   js::Set<double> without = js::defaulted<js::Set<double>>(without__arg, [&]() { return js::Set<double>(); });
   double n = js::length(x);  // designBasis.ts:35
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o1 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o1))); }(), [&]() { return 0.0; });  // designBasis.ts:36
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o1 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o1)); }(), [&]() { return 0.0; });  // designBasis.ts:36
   js::Array<js::Array<double>> r = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // designBasis.ts:37
   js::Array<js::Array<double>> columns = js::Array<js::Array<double>>{};  // designBasis.ts:38
   js::Array<js::Array<double>> back = js::Array<js::Array<double>>{};  // designBasis.ts:40
@@ -96,7 +96,7 @@ double COLLINEAR = js::module_init<double>([]() -> double { return 0.0001; }, "d
 // designBasis.ts:132
 js::Opt<js::Obj<::rs::models::designBasis::DesignCoordinates>> designCoordinates(const js::Array<js::Array<double>>& X) {
   double n = js::length(X);  // designBasis.ts:133
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o4 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o4)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o4))); }(), [&]() { return 0.0; });  // designBasis.ts:133
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o4 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o4)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o4)); }(), [&]() { return 0.0; });  // designBasis.ts:133
   if ((((p < 2.0) || (n < p)) || !X.every([&](js::Array<double> r) -> bool { return r.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })); }))) {
     return js::cast<js::Opt<js::Obj<::rs::models::designBasis::DesignCoordinates>>>(js::undefined);  // designBasis.ts:134
   }  // designBasis.ts:134

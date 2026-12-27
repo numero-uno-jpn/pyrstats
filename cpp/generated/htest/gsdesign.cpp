@@ -270,7 +270,7 @@ js::Obj<::rs::_anon::strip_Result> strip(const js::Obj<::rs::_anon::design_Resul
 js::Obj<::rs::htest::gsdesign::GsdesignResult> gsdesignNormal(js::Array<double> ifrac, double delta, const js::Opt<js::Obj<::rs::htest::gsdesign::GsdesignNormalOptions>>& options__arg) {
   js::Obj<::rs::htest::gsdesign::GsdesignNormalOptions> options = js::defaulted<js::Obj<::rs::htest::gsdesign::GsdesignNormalOptions>>(options__arg, [&]() { return [&]() { auto __o17 = js::make<::rs::htest::gsdesign::GsdesignNormalOptions>();  return __o17; }(); });
   if (!js::options_known(options, ::rs::htest::gsdesign::GSDESIGN_NORMAL_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::gsdesign::GSDESIGN_NORMAL_KEYS), js::arg_copy(js::String("gsdesignNormal"))); }  // gsdesign.ts:416
-  (ifrac = ::rs::internal::missing::naNumbers<js::Array<double>>(ifrac));  // gsdesign.ts:417
+  (ifrac = js::na_numbers(ifrac, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(ifrac); }));  // gsdesign.ts:417
   (delta = ::rs::internal::missing::naNumber<double>(delta));  // gsdesign.ts:418
   double sd = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "sd")->sd), [&]() { return 1.0; });  // gsdesign.ts:420
   if (!(((js::is_number(delta) && js::Number::isFinite(delta)) && (delta != 0.0)))) {
@@ -291,7 +291,7 @@ js::Obj<::rs::htest::gsdesign::GsdesignResult> gsdesignNormal(js::Array<double> 
 js::Obj<::rs::htest::gsdesign::GsdesignResult> gsdesignBinomial(js::Array<double> ifrac, double pC, double pE, const js::Opt<js::Obj<::rs::htest::gsdesign::GsdesignBinomialOptions>>& options__arg) {
   js::Obj<::rs::htest::gsdesign::GsdesignBinomialOptions> options = js::defaulted<js::Obj<::rs::htest::gsdesign::GsdesignBinomialOptions>>(options__arg, [&]() { return [&]() { auto __o21 = js::make<::rs::htest::gsdesign::GsdesignBinomialOptions>();  return __o21; }(); });
   if (!js::options_known(options, ::rs::htest::gsdesign::GSDESIGN_BINOMIAL_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::gsdesign::GSDESIGN_BINOMIAL_KEYS), js::arg_copy(js::String("gsdesignBinomial"))); }  // gsdesign.ts:454
-  (ifrac = ::rs::internal::missing::naNumbers<js::Array<double>>(ifrac));  // gsdesign.ts:455
+  (ifrac = js::na_numbers(ifrac, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(ifrac); }));  // gsdesign.ts:455
   (pC = ::rs::internal::missing::naNumber<double>(pC));  // gsdesign.ts:456
   (pE = ::rs::internal::missing::naNumber<double>(pE));  // gsdesign.ts:457
   auto prob = [&](js::Value v, js::String nm) -> double {
@@ -324,7 +324,7 @@ js::Obj<::rs::htest::gsdesign::GsdesignResult> gsdesignBinomial(js::Array<double
 js::Obj<::rs::htest::gsdesign::GsdesignResult> gsdesignSurvival(js::Array<double> ifrac, double hazRatio, const js::Opt<js::Obj<::rs::htest::gsdesign::GsdesignOptions>>& options__arg) {
   js::Obj<::rs::htest::gsdesign::GsdesignOptions> options = js::defaulted<js::Obj<::rs::htest::gsdesign::GsdesignOptions>>(options__arg, [&]() { return [&]() { auto __o25 = js::make<::rs::htest::gsdesign::GsdesignOptions>();  return __o25; }(); });
   if (!js::options_known(options, ::rs::htest::gsdesign::GSDESIGN_SURVIVAL_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::gsdesign::GSDESIGN_SURVIVAL_KEYS), js::arg_copy(js::String("gsdesignSurvival"))); }  // gsdesign.ts:497
-  (ifrac = ::rs::internal::missing::naNumbers<js::Array<double>>(ifrac));  // gsdesign.ts:498
+  (ifrac = js::na_numbers(ifrac, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(ifrac); }));  // gsdesign.ts:498
   (hazRatio = ::rs::internal::missing::naNumber<double>(hazRatio));  // gsdesign.ts:499
   if (!((((js::is_number(hazRatio) && (hazRatio > 0.0)) && (hazRatio < js::Infinity)) && (hazRatio != 1.0)))) {
     throw js::RangeError(js::String("gsdesignSurvival: 'hazRatio' must be positive and not 1"));  // gsdesign.ts:501

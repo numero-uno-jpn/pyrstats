@@ -8,7 +8,7 @@ js::Array<double> ppoints(std::variant<double, js::Array<double>, js::Float64Arr
   js::Obj<::rs::descriptive::qq::PpointsOptions> options = js::defaulted<js::Obj<::rs::descriptive::qq::PpointsOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::descriptive::qq::PpointsOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::descriptive::qq::PPOINTS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::qq::PPOINTS_KEYS), js::arg_copy(js::String("ppoints"))); }  // qq.ts:45
   (n = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Float64Array>>(n));  // qq.ts:46
-  double count = (js::is_number(n) ? js::cast<double>(n) : ((js::length(js::cast<std::variant<js::Array<double>, js::Float64Array>>(n)) == 1.0) ? js::cast<double>(js::visit_as<js::Opt<double>>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(n), [&](const auto& __v3) { return js::get(__v3, 0.0); })) : js::length(js::cast<std::variant<js::Array<double>, js::Float64Array>>(n))));  // qq.ts:48
+  double count = (js::is_number(n) ? js::cast<double>(n) : ((js::length(js::cast<std::variant<js::Array<double>, js::Float64Array>>(n)) == 1.0) ? js::visit_as<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(n), [&](const auto& __v3) { return js::get(__v3, js::ii(0.0)); }) : js::length(js::cast<std::variant<js::Array<double>, js::Float64Array>>(n))));  // qq.ts:48
   if ((!js::Number::isFinite(count) || (count < 0.0))) {
     throw js::RangeError(js::String("'n' must be a non-negative number"));  // qq.ts:49
   }  // qq.ts:49
@@ -19,7 +19,7 @@ js::Array<double> ppoints(std::variant<double, js::Array<double>, js::Float64Arr
 
 // qq.ts:83
 js::Obj<::rs::descriptive::qq::QqnormResult> qqnorm(std::variant<js::Array<double>, js::Float64Array> y) {
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // qq.ts:84
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y); }));  // qq.ts:84
   js::Array<double> v = js::Array_from<double>(y);  // qq.ts:85
   js::Array<double> idx = js::cast<js::Array<double>>(v.flatMap([&](double t, double i) -> js::Array<double> { return ((js::Number::isNaN(t) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{i})); }));  // qq.ts:86
   if ((js::length(idx) == 0.0)) {
@@ -38,7 +38,7 @@ js::Obj<::rs::descriptive::qq::QqnormResult> qqnorm(std::variant<js::Array<doubl
 js::Obj<::rs::_anon::parts_line> qqline(std::variant<js::Array<double>, js::Float64Array> y, const js::Opt<js::Obj<::rs::descriptive::qq::QqlineOptions>>& options__arg) {
   js::Obj<::rs::descriptive::qq::QqlineOptions> options = js::defaulted<js::Obj<::rs::descriptive::qq::QqlineOptions>>(options__arg, [&]() { return [&]() { auto __o6 = js::make<::rs::descriptive::qq::QqlineOptions>();  return __o6; }(); });
   if (!js::options_known(options, ::rs::descriptive::qq::QQLINE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::qq::QQLINE_KEYS), js::arg_copy(js::String("qqline"))); }  // qq.ts:136
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // qq.ts:137
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y); }));  // qq.ts:137
   (options = js::na_options(options, {"probs"}, [&]() -> js::Obj<::rs::descriptive::qq::QqlineOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::qq::QqlineOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("probs")})); }));  // qq.ts:138
   js::Array<double> v = js::Array_from<double>(y).filter([&](double t) -> bool { return !js::Number::isNaN(t); });  // qq.ts:139
   if ((js::length(v) == 0.0)) {

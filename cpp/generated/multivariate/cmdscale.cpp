@@ -5,7 +5,7 @@ std::array<js::String, 3> CMDSCALE_KEYS = js::module_init<std::array<js::String,
 // cmdscale.ts:49
 js::Obj<::rs::multivariate::cmdscale::DistanceInput> readDistances(const std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::cmdscale::CmdscaleInputTable>, js::Obj<::rs::multivariate::dist::DistResult>>& input) {
   if (js::Array_isArray(input)) {
-    double n = js::length(js::cast<js::Array<js::Value>>(input));  // cmdscale.ts:51
+    double n = js::length_as<js::Array<js::Value>>(input);  // cmdscale.ts:51
     if (((n == 0.0) || js::cast<js::Array<js::Value>>(input).some([&](js::Value r) -> bool { return (js::length(r) != n); }))) {
       throw js::RangeError(js::String("distance matrix must be square"));  // cmdscale.ts:52
     }  // cmdscale.ts:52
@@ -147,7 +147,7 @@ void orient(const js::Array<js::Array<double>>& points) {
 js::Obj<::rs::multivariate::cmdscale::CmdscaleResult> cmdscale(std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::cmdscale::CmdscaleInputTable>, js::Obj<::rs::multivariate::dist::DistResult>> input, const js::Opt<js::Obj<::rs::multivariate::cmdscale::CmdscaleOptions>>& options__arg) {
   js::Obj<::rs::multivariate::cmdscale::CmdscaleOptions> options = js::defaulted<js::Obj<::rs::multivariate::cmdscale::CmdscaleOptions>>(options__arg, [&]() { return [&]() { auto __o8 = js::make<::rs::multivariate::cmdscale::CmdscaleOptions>();  return __o8; }(); });
   if (!js::options_known(options, ::rs::multivariate::cmdscale::CMDSCALE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::cmdscale::CMDSCALE_KEYS), js::arg_copy(js::String("cmdscale"))); }  // cmdscale.ts:164
-  (input = ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::cmdscale::CmdscaleInputTable>, js::Obj<::rs::multivariate::dist::DistResult>>>(input));  // cmdscale.ts:165
+  (input = js::na_numbers(input, [&]() -> std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::cmdscale::CmdscaleInputTable>, js::Obj<::rs::multivariate::dist::DistResult>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::cmdscale::CmdscaleInputTable>, js::Obj<::rs::multivariate::dist::DistResult>>>(input); }));  // cmdscale.ts:165
   js::Obj<::rs::multivariate::cmdscale::DistanceInput> parsed = ::rs::multivariate::cmdscale::readDistances(input);  // cmdscale.ts:166
   double n = js::length(js::deref(parsed, "matrix")->matrix);  // cmdscale.ts:167
   if ((n < 2.0)) {

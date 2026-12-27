@@ -16,7 +16,7 @@ js::Obj<::rs::io::errors::BinaryFormatSyntaxError> syntax(const js::Obj<::rs::io
 js::Int32Array buildTable(const std::variant<js::Array<double>, js::Float64Array>& lengths, double count, const js::Obj<::rs::io::inflate::InflateContext>& ctx) {
   js::Int32Array blCount = js::Int32Array((::rs::io::inflate::MAX_BITS + 1.0));  // inflate.ts:55
   for (double i = 0.0; (i < count); i++) {
-    js::ref(blCount, js::cast<double>(js::visit_as<js::Opt<double>>(lengths, [&](const auto& __v2) { return js::get(__v2, i); })))++;  // inflate.ts:56
+    js::ref(blCount, js::visit_as<double>(lengths, [&](const auto& __v2) { return js::get(__v2, js::ii(i)); }))++;  // inflate.ts:56
   }  // inflate.ts:56
   (js::ref(blCount, js::ii(0.0)) = 0.0);  // inflate.ts:57
   double left = 1.0;  // inflate.ts:58
@@ -34,7 +34,7 @@ js::Int32Array buildTable(const std::variant<js::Array<double>, js::Float64Array
   }  // inflate.ts:65
   js::Int32Array table = js::Int32Array(js::shl(1.0, ::rs::io::inflate::MAX_BITS));  // inflate.ts:69
   for (double sym = 0.0; (sym < count); sym++) {
-    double len = js::cast<double>(js::visit_as<js::Opt<double>>(lengths, [&](const auto& __v3) { return js::get(__v3, sym); }));  // inflate.ts:71
+    double len = js::visit_as<double>(lengths, [&](const auto& __v3) { return js::get(__v3, js::ii(sym)); });  // inflate.ts:71
     if ((len == 0.0)) {
       continue;
     }  // inflate.ts:72

@@ -9,12 +9,12 @@ js::Array<double> series(const std::variant<js::Array<double>, js::Array<js::Arr
   if (!js::Array_isArray(input)) {
     throw js::TypeError(js::String("'x' must be numeric"));  // acf.ts:98
   }  // acf.ts:98
-  if ((js::length(js::cast<js::Array<js::Value>>(input)) == 0.0)) {
+  if ((js::length_as<js::Array<js::Value>>(input) == 0.0)) {
     throw js::RangeError(js::String("'ts' object must have one or more observations"));  // acf.ts:99
   }  // acf.ts:99
   if (js::Array_isArray(js::get_elem<js::Value>(input, 0.0))) {
     js::Array<js::Array<double>> matrix = js::cast<js::Array<js::Array<double>>>(input);  // acf.ts:101
-    if (matrix.some([&](js::Array<double> row) -> bool { return (!js::Array_isArray(row) || (js::length(js::cast<js::Array<js::Value>>(row)) != 1.0)); })) {
+    if (matrix.some([&](js::Array<double> row) -> bool { return (!js::Array_isArray(row) || (js::length_as<js::Array<js::Value>>(row) != 1.0)); })) {
       throw js::RangeError(js::String("multivariate time series are not supported"));  // acf.ts:103
     }  // acf.ts:102
     if (matrix.some([&](js::Array<double> row) -> bool { return !js::is_number(js::get_opt(row, js::ii(0.0))); })) {
@@ -363,7 +363,7 @@ js::Obj<::rs::timeseries::acf::AcfResult> build(const js::Array<double>& x, cons
 js::Obj<::rs::timeseries::acf::AcfResult> acf(std::variant<js::Array<double>, js::Array<js::Array<double>>> input, const js::Opt<js::Obj<::rs::timeseries::acf::AcfOptions>>& options__arg) {
   js::Obj<::rs::timeseries::acf::AcfOptions> options = js::defaulted<js::Obj<::rs::timeseries::acf::AcfOptions>>(options__arg, [&]() { return [&]() { auto __o5 = js::make<::rs::timeseries::acf::AcfOptions>();  return __o5; }(); });
   if (!js::options_known(options, ::rs::timeseries::acf::ACF_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::acf::ACF_KEYS), js::arg_copy(js::String("acf"))); }  // acf.ts:320
-  (input = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(input));  // acf.ts:321
+  (input = js::na_numbers(input, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(input); }));  // acf.ts:321
   js::Array<double> x = ((js::nullish<bool>(js::deref(options, "demean")->demean, [&]() { return true; })) ? ::rs::timeseries::scale::centred(js::arg_copy(::rs::timeseries::acf::series(input))) : ::rs::timeseries::acf::series(input));  // acf.ts:323
   js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("correlation"); });  // acf.ts:324
   if ((((type != std::string_view("correlation", 11)) && (type != std::string_view("covariance", 10))) && (type != std::string_view("partial", 7)))) {
@@ -376,7 +376,7 @@ js::Obj<::rs::timeseries::acf::AcfResult> acf(std::variant<js::Array<double>, js
 js::Obj<::rs::timeseries::acf::AcfResult> pacf(std::variant<js::Array<double>, js::Array<js::Array<double>>> input, const js::Opt<js::Obj<::rs::timeseries::acf::PacfOptions>>& options__arg) {
   js::Obj<::rs::timeseries::acf::PacfOptions> options = js::defaulted<js::Obj<::rs::timeseries::acf::PacfOptions>>(options__arg, [&]() { return [&]() { auto __o8 = js::make<::rs::timeseries::acf::PacfOptions>();  return __o8; }(); });
   if (!js::options_known(options, ::rs::timeseries::acf::PACF_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::acf::PACF_KEYS), js::arg_copy(js::String("pacf"))); }  // acf.ts:338
-  (input = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(input));  // acf.ts:339
+  (input = js::na_numbers(input, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(input); }));  // acf.ts:339
   return ::rs::internal::warnings::reported<js::Obj<::rs::timeseries::acf::AcfResult>>(js::arg_copy(js::String("pacf")), ::rs::internal::warnings::unreported<js::Obj<::rs::timeseries::acf::AcfResult>>([&]() -> js::Obj<::rs::timeseries::acf::AcfResult> { return ::rs::timeseries::acf::acf(input, js::cast<js::Opt<js::Obj<::rs::timeseries::acf::AcfOptions>>>([&]() { auto __o9 = js::make<::rs::timeseries::acf::AcfOptions>(); js::spread_fields(__o9, options); __o9->type = js::cast<js::Opt<js::String>>(js::String("partial")); return __o9; }())); }), js::Array<js::Value>{});  // acf.ts:340
 }
 
@@ -384,8 +384,8 @@ js::Obj<::rs::timeseries::acf::AcfResult> pacf(std::variant<js::Array<double>, j
 js::Obj<::rs::timeseries::acf::AcfResult> ccf(std::variant<js::Array<double>, js::Array<js::Array<double>>> xInput, std::variant<js::Array<double>, js::Array<js::Array<double>>> yInput, const js::Opt<js::Obj<::rs::timeseries::acf::CcfOptions>>& options__arg) {
   js::Obj<::rs::timeseries::acf::CcfOptions> options = js::defaulted<js::Obj<::rs::timeseries::acf::CcfOptions>>(options__arg, [&]() { return [&]() { auto __o11 = js::make<::rs::timeseries::acf::CcfOptions>();  return __o11; }(); });
   if (!js::options_known(options, ::rs::timeseries::acf::CCF_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::acf::CCF_KEYS), js::arg_copy(js::String("ccf"))); }  // acf.ts:353
-  (xInput = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(xInput));  // acf.ts:354
-  (yInput = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(yInput));  // acf.ts:355
+  (xInput = js::na_numbers(xInput, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(xInput); }));  // acf.ts:354
+  (yInput = js::na_numbers(yInput, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(yInput); }));  // acf.ts:355
   bool dm = js::nullish<bool>(js::deref(options, "demean")->demean, [&]() { return true; });  // acf.ts:356
   js::Array<double> x = (dm ? ::rs::timeseries::scale::centred(js::arg_copy(::rs::timeseries::acf::series(xInput))) : ::rs::timeseries::acf::series(xInput));  // acf.ts:357
   js::Array<double> y = (dm ? ::rs::timeseries::scale::centred(js::arg_copy(::rs::timeseries::acf::series(yInput))) : ::rs::timeseries::acf::series(yInput));  // acf.ts:357

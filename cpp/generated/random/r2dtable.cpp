@@ -116,8 +116,8 @@ js::Array<double> margins(const js::Array<double>& v, const js::String& name) {
 // r2dtable.ts:145
 js::Array<js::Array<js::Array<double>>> r2dtable(double n, js::Array<double> r, js::Array<double> c) {
   (n = ::rs::internal::missing::naNumber<double>(n));  // r2dtable.ts:146
-  (r = ::rs::internal::missing::naNumbers<js::Array<double>>(r));  // r2dtable.ts:147
-  (c = ::rs::internal::missing::naNumbers<js::Array<double>>(c));  // r2dtable.ts:148
+  (r = js::na_numbers(r, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(r); }));  // r2dtable.ts:147
+  (c = js::na_numbers(c, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(c); }));  // r2dtable.ts:148
   if (!(((js::Number::isFinite(n) && (n > (-1.0))) && (n < js::pow(2.0, 31.0))))) {
     throw js::RangeError(js::String("invalid argument 'n'"));  // r2dtable.ts:151
   }  // r2dtable.ts:151

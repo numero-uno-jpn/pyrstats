@@ -6,7 +6,7 @@ std::array<js::String, 2> EIGEN_KEYS = js::module_init<std::array<js::String, 2>
 js::Obj<::rs::linalg::eigen::EigenResult> eigen(js::Array<std::variant<js::Array<double>, js::Float64Array>> x, const js::Opt<js::Obj<::rs::linalg::eigen::EigenOptions>>& options__arg) {
   js::Obj<::rs::linalg::eigen::EigenOptions> options = js::defaulted<js::Obj<::rs::linalg::eigen::EigenOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::linalg::eigen::EigenOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::linalg::eigen::EIGEN_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::eigen::EIGEN_KEYS), js::arg_copy(js::String("eigen"))); }  // eigen.ts:97
-  (x = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // eigen.ts:98
+  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // eigen.ts:98
   js::Obj<::rs::linalg::matrix::Mat> a = ::rs::linalg::matrix::toMat(x);  // eigen.ts:99
   ::rs::linalg::matrix::requireSquare(a);  // eigen.ts:100
   if ((js::deref(a, "nrow")->nrow == 0.0)) {
@@ -654,276 +654,287 @@ void hqr2(const js::Obj<::rs::linalg::matrix::Mat>& Hm, const js::Obj<::rs::lina
           (wf = (-0.4375));  // eigen.ts:626
           (wa = (wb = s));  // eigen.ts:627
         }  // eigen.ts:620
-        if ((iter == 30.0)) {
-          (s = (((y - x)) / 2.0));  // eigen.ts:631
-          (s = ((s * s) + w));  // eigen.ts:632
-          if ((s > 0.0)) {
-            (s = js::Math::sqrt(s));  // eigen.ts:634
-            if ((y < x)) {
-              (s = (-s));  // eigen.ts:635
-            }  // eigen.ts:635
-            (s = (x - (w / (((((y - x)) / 2.0) + s)))));  // eigen.ts:636
-            for (double i = low; (i <= n); i++) {
-              (js::ref(H, js::fn_of(at, "at")(i, i)) -= s);  // eigen.ts:637
-            }  // eigen.ts:637
-            (exshift += s);  // eigen.ts:638
-            (x = (y = (w = 0.964)));  // eigen.ts:639
-            (wf = 0.964);  // eigen.ts:640
-            (wa = (wb = 1.0));  // eigen.ts:641
+        if (((iter > 30.0) && (js::mod(iter, 10.0) == 0.0))) {
+          (exshift += x);  // eigen.ts:632
+          for (double i = low; (i <= n); i++) {
+            (js::ref(H, js::fn_of(at, "at")(i, i)) -= x);  // eigen.ts:633
           }  // eigen.ts:633
-        }  // eigen.ts:630
-        iter++;  // eigen.ts:644
+          (s = (js::Math::abs(js::get(H, js::fn_of(at, "at")(n, (n - 1.0)))) + ((((n - 2.0) >= l) ? js::Math::abs(js::get(H, js::fn_of(at, "at")((n - 1.0), (n - 2.0)))) : 0.0))));  // eigen.ts:634
+          (x = (y = (0.75 * s)));  // eigen.ts:635
+          (w = (((-0.4375) * s) * s));  // eigen.ts:636
+          (wf = (-0.4375));  // eigen.ts:637
+          (wa = (wb = s));  // eigen.ts:638
+        }  // eigen.ts:631
+        if ((iter == 30.0)) {
+          (s = (((y - x)) / 2.0));  // eigen.ts:642
+          (s = ((s * s) + w));  // eigen.ts:643
+          if ((s > 0.0)) {
+            (s = js::Math::sqrt(s));  // eigen.ts:645
+            if ((y < x)) {
+              (s = (-s));  // eigen.ts:646
+            }  // eigen.ts:646
+            (s = (x - (w / (((((y - x)) / 2.0) + s)))));  // eigen.ts:647
+            for (double i = low; (i <= n); i++) {
+              (js::ref(H, js::fn_of(at, "at")(i, i)) -= s);  // eigen.ts:648
+            }  // eigen.ts:648
+            (exshift += s);  // eigen.ts:649
+            (x = (y = (w = 0.964)));  // eigen.ts:650
+            (wf = 0.964);  // eigen.ts:651
+            (wa = (wb = 1.0));  // eigen.ts:652
+          }  // eigen.ts:644
+        }  // eigen.ts:641
+        iter++;  // eigen.ts:655
         if ((++total > (100.0 * nn))) {
-          throw js::Error(js::String("the eigendecomposition did not converge"));  // eigen.ts:645
-        }  // eigen.ts:645
-        double m = (n - 2.0);  // eigen.ts:647
+          throw js::Error(js::String("the eigendecomposition did not converge"));  // eigen.ts:656
+        }  // eigen.ts:656
+        double m = (n - 2.0);  // eigen.ts:658
         while ((m >= l)) {
-          (z = js::get(H, js::fn_of(at, "at")(m, m)));  // eigen.ts:649
-          double sc = ::rs::linalg::eigen::tinyScale(js::Math::max(js::Math::abs(x), js::Math::abs(y), js::Math::abs(z), js::Math::abs(js::get(H, js::fn_of(at, "at")((m + 1.0), m))), js::Math::abs(wa), js::Math::abs(wb)));  // eigen.ts:652
-          (r = ((x * sc) - (z * sc)));  // eigen.ts:653
-          (s = ((y * sc) - (z * sc)));  // eigen.ts:654
-          (p = (((((r * s) - (((sc == 1.0) ? w : ((wf * ((wa * sc))) * ((wb * sc))))))) / ((js::get(H, js::fn_of(at, "at")((m + 1.0), m)) * sc))) + (js::get(H, js::fn_of(at, "at")(m, (m + 1.0))) * sc)));  // eigen.ts:655
-          (q = ((((js::get(H, js::fn_of(at, "at")((m + 1.0), (m + 1.0))) * sc) - (z * sc)) - r) - s));  // eigen.ts:656
-          (r = (js::get(H, js::fn_of(at, "at")((m + 2.0), (m + 1.0))) * sc));  // eigen.ts:657
-          (s = ((js::Math::abs(p) + js::Math::abs(q)) + js::Math::abs(r)));  // eigen.ts:658
-          (p /= s);  // eigen.ts:659
-          (q /= s);  // eigen.ts:660
-          (r /= s);  // eigen.ts:661
+          (z = js::get(H, js::fn_of(at, "at")(m, m)));  // eigen.ts:660
+          double sc = ::rs::linalg::eigen::tinyScale(js::Math::max(js::Math::abs(x), js::Math::abs(y), js::Math::abs(z), js::Math::abs(js::get(H, js::fn_of(at, "at")((m + 1.0), m))), js::Math::abs(wa), js::Math::abs(wb)));  // eigen.ts:663
+          (r = ((x * sc) - (z * sc)));  // eigen.ts:664
+          (s = ((y * sc) - (z * sc)));  // eigen.ts:665
+          (p = (((((r * s) - (((sc == 1.0) ? w : ((wf * ((wa * sc))) * ((wb * sc))))))) / ((js::get(H, js::fn_of(at, "at")((m + 1.0), m)) * sc))) + (js::get(H, js::fn_of(at, "at")(m, (m + 1.0))) * sc)));  // eigen.ts:666
+          (q = ((((js::get(H, js::fn_of(at, "at")((m + 1.0), (m + 1.0))) * sc) - (z * sc)) - r) - s));  // eigen.ts:667
+          (r = (js::get(H, js::fn_of(at, "at")((m + 2.0), (m + 1.0))) * sc));  // eigen.ts:668
+          (s = ((js::Math::abs(p) + js::Math::abs(q)) + js::Math::abs(r)));  // eigen.ts:669
+          (p /= s);  // eigen.ts:670
+          (q /= s);  // eigen.ts:671
+          (r /= s);  // eigen.ts:672
           if ((m == l)) {
             break;
-          }  // eigen.ts:662
+          }  // eigen.ts:673
           if (((js::Math::abs(js::get(H, js::fn_of(at, "at")(m, (m - 1.0)))) * ((js::Math::abs(q) + js::Math::abs(r)))) < (eps * ((js::Math::abs(p) * (((js::Math::abs(js::get(H, js::fn_of(at, "at")((m - 1.0), (m - 1.0)))) + js::Math::abs(z)) + js::Math::abs(js::get(H, js::fn_of(at, "at")((m + 1.0), (m + 1.0))))))))))) {
             break;
-          }  // eigen.ts:663
-          m--;  // eigen.ts:669
-        }  // eigen.ts:648
+          }  // eigen.ts:674
+          m--;  // eigen.ts:680
+        }  // eigen.ts:659
         {
-          const double __start19 = (m + 2.0);  // eigen.ts:671
+          const double __start19 = (m + 2.0);  // eigen.ts:682
           if (js::Number::isInteger(__start19)) for (double i = __start19; (i <= n); i++) {
-            (js::ref(H, js::fn_of(at, "at")(i, (i - 2.0))) = 0.0);  // eigen.ts:672
+            (js::ref(H, js::fn_of(at, "at")(i, (i - 2.0))) = 0.0);  // eigen.ts:683
             if ((i > (m + 2.0))) {
-              (js::ref(H, js::fn_of(at, "at")(i, (i - 3.0))) = 0.0);  // eigen.ts:673
-            }  // eigen.ts:673
+              (js::ref(H, js::fn_of(at, "at")(i, (i - 3.0))) = 0.0);  // eigen.ts:684
+            }  // eigen.ts:684
           }
           else for (double i = __start19; (i <= n); i++) {
-            (js::ref(H, js::fn_of(at, "at")(i, (i - 2.0))) = 0.0);  // eigen.ts:672
+            (js::ref(H, js::fn_of(at, "at")(i, (i - 2.0))) = 0.0);  // eigen.ts:683
             if ((i > (m + 2.0))) {
-              (js::ref(H, js::fn_of(at, "at")(i, (i - 3.0))) = 0.0);  // eigen.ts:673
-            }  // eigen.ts:673
+              (js::ref(H, js::fn_of(at, "at")(i, (i - 3.0))) = 0.0);  // eigen.ts:684
+            }  // eigen.ts:684
           }
         }
         for (double k = m; (k <= (n - 1.0)); k++) {
-          bool notlast = (k != (n - 1.0));  // eigen.ts:677
+          bool notlast = (k != (n - 1.0));  // eigen.ts:688
           if ((k != m)) {
-            (p = js::get(H, js::fn_of(at, "at")(k, (k - 1.0))));  // eigen.ts:679
-            (q = js::get(H, js::fn_of(at, "at")((k + 1.0), (k - 1.0))));  // eigen.ts:680
-            (r = (notlast ? js::get(H, js::fn_of(at, "at")((k + 2.0), (k - 1.0))) : 0.0));  // eigen.ts:681
-            (x = ((js::Math::abs(p) + js::Math::abs(q)) + js::Math::abs(r)));  // eigen.ts:682
+            (p = js::get(H, js::fn_of(at, "at")(k, (k - 1.0))));  // eigen.ts:690
+            (q = js::get(H, js::fn_of(at, "at")((k + 1.0), (k - 1.0))));  // eigen.ts:691
+            (r = (notlast ? js::get(H, js::fn_of(at, "at")((k + 2.0), (k - 1.0))) : 0.0));  // eigen.ts:692
+            (x = ((js::Math::abs(p) + js::Math::abs(q)) + js::Math::abs(r)));  // eigen.ts:693
             if ((x == 0.0)) {
               continue;
-            }  // eigen.ts:683
-            (p /= x);  // eigen.ts:684
-            (q /= x);  // eigen.ts:685
-            (r /= x);  // eigen.ts:686
-          }  // eigen.ts:678
-          (s = js::Math::sqrt((((p * p) + (q * q)) + (r * r))));  // eigen.ts:688
-          if ((p < 0.0)) {
-            (s = (-s));  // eigen.ts:689
+            }  // eigen.ts:694
+            (p /= x);  // eigen.ts:695
+            (q /= x);  // eigen.ts:696
+            (r /= x);  // eigen.ts:697
           }  // eigen.ts:689
+          (s = js::Math::sqrt((((p * p) + (q * q)) + (r * r))));  // eigen.ts:699
+          if ((p < 0.0)) {
+            (s = (-s));  // eigen.ts:700
+          }  // eigen.ts:700
           if ((s != 0.0)) {
             if ((k != m)) {
-              (js::ref(H, js::fn_of(at, "at")(k, (k - 1.0))) = ((-s) * x));  // eigen.ts:691
-            }  // eigen.ts:691
+              (js::ref(H, js::fn_of(at, "at")(k, (k - 1.0))) = ((-s) * x));  // eigen.ts:702
+            }  // eigen.ts:702
             else {
               if ((l != m)) {
-                (js::ref(H, js::fn_of(at, "at")(k, (k - 1.0))) = (-js::get(H, js::fn_of(at, "at")(k, (k - 1.0)))));  // eigen.ts:692
-              }  // eigen.ts:692
+                (js::ref(H, js::fn_of(at, "at")(k, (k - 1.0))) = (-js::get(H, js::fn_of(at, "at")(k, (k - 1.0)))));  // eigen.ts:703
+              }  // eigen.ts:703
             }
-            (p += s);  // eigen.ts:693
-            (x = (p / s));  // eigen.ts:694
-            (y = (q / s));  // eigen.ts:695
-            (z = (r / s));  // eigen.ts:696
-            (q /= p);  // eigen.ts:697
-            (r /= p);  // eigen.ts:698
+            (p += s);  // eigen.ts:704
+            (x = (p / s));  // eigen.ts:705
+            (y = (q / s));  // eigen.ts:706
+            (z = (r / s));  // eigen.ts:707
+            (q /= p);  // eigen.ts:708
+            (r /= p);  // eigen.ts:709
             {
-              const double __start20 = k;  // eigen.ts:699
+              const double __start20 = k;  // eigen.ts:710
               if (js::Number::isInteger(__start20)) for (double j = __start20; (j < nn); j++) {
-                (p = (js::get(H, js::fn_of(at, "at")(k, j)) + (q * js::get(H, js::fn_of(at, "at")((k + 1.0), j)))));  // eigen.ts:700
+                (p = (js::get(H, js::fn_of(at, "at")(k, j)) + (q * js::get(H, js::fn_of(at, "at")((k + 1.0), j)))));  // eigen.ts:711
                 if (notlast) {
-                  (p += (r * js::get(H, js::fn_of(at, "at")((k + 2.0), j))));  // eigen.ts:702
-                  (js::ref(H, js::fn_of(at, "at")((k + 2.0), j)) = (js::get(H, js::fn_of(at, "at")((k + 2.0), j)) - (p * z)));  // eigen.ts:703
-                }  // eigen.ts:701
-                (js::ref(H, js::fn_of(at, "at")(k, j)) = (js::get(H, js::fn_of(at, "at")(k, j)) - (p * x)));  // eigen.ts:705
-                (js::ref(H, js::fn_of(at, "at")((k + 1.0), j)) = (js::get(H, js::fn_of(at, "at")((k + 1.0), j)) - (p * y)));  // eigen.ts:706
+                  (p += (r * js::get(H, js::fn_of(at, "at")((k + 2.0), j))));  // eigen.ts:713
+                  (js::ref(H, js::fn_of(at, "at")((k + 2.0), j)) = (js::get(H, js::fn_of(at, "at")((k + 2.0), j)) - (p * z)));  // eigen.ts:714
+                }  // eigen.ts:712
+                (js::ref(H, js::fn_of(at, "at")(k, j)) = (js::get(H, js::fn_of(at, "at")(k, j)) - (p * x)));  // eigen.ts:716
+                (js::ref(H, js::fn_of(at, "at")((k + 1.0), j)) = (js::get(H, js::fn_of(at, "at")((k + 1.0), j)) - (p * y)));  // eigen.ts:717
               }
               else for (double j = __start20; (j < nn); j++) {
-                (p = (js::get(H, js::fn_of(at, "at")(k, j)) + (q * js::get(H, js::fn_of(at, "at")((k + 1.0), j)))));  // eigen.ts:700
+                (p = (js::get(H, js::fn_of(at, "at")(k, j)) + (q * js::get(H, js::fn_of(at, "at")((k + 1.0), j)))));  // eigen.ts:711
                 if (notlast) {
-                  (p += (r * js::get(H, js::fn_of(at, "at")((k + 2.0), j))));  // eigen.ts:702
-                  (js::ref(H, js::fn_of(at, "at")((k + 2.0), j)) = (js::get(H, js::fn_of(at, "at")((k + 2.0), j)) - (p * z)));  // eigen.ts:703
-                }  // eigen.ts:701
-                (js::ref(H, js::fn_of(at, "at")(k, j)) = (js::get(H, js::fn_of(at, "at")(k, j)) - (p * x)));  // eigen.ts:705
-                (js::ref(H, js::fn_of(at, "at")((k + 1.0), j)) = (js::get(H, js::fn_of(at, "at")((k + 1.0), j)) - (p * y)));  // eigen.ts:706
+                  (p += (r * js::get(H, js::fn_of(at, "at")((k + 2.0), j))));  // eigen.ts:713
+                  (js::ref(H, js::fn_of(at, "at")((k + 2.0), j)) = (js::get(H, js::fn_of(at, "at")((k + 2.0), j)) - (p * z)));  // eigen.ts:714
+                }  // eigen.ts:712
+                (js::ref(H, js::fn_of(at, "at")(k, j)) = (js::get(H, js::fn_of(at, "at")(k, j)) - (p * x)));  // eigen.ts:716
+                (js::ref(H, js::fn_of(at, "at")((k + 1.0), j)) = (js::get(H, js::fn_of(at, "at")((k + 1.0), j)) - (p * y)));  // eigen.ts:717
               }
             }
             for (double i = 0.0; (i <= js::Math::min(n, (k + 3.0))); i++) {
-              (p = ((x * js::get(H, js::fn_of(at, "at")(i, k))) + (y * js::get(H, js::fn_of(at, "at")(i, (k + 1.0))))));  // eigen.ts:709
+              (p = ((x * js::get(H, js::fn_of(at, "at")(i, k))) + (y * js::get(H, js::fn_of(at, "at")(i, (k + 1.0))))));  // eigen.ts:720
               if (notlast) {
-                (p += (z * js::get(H, js::fn_of(at, "at")(i, (k + 2.0)))));  // eigen.ts:711
-                (js::ref(H, js::fn_of(at, "at")(i, (k + 2.0))) = (js::get(H, js::fn_of(at, "at")(i, (k + 2.0))) - (p * r)));  // eigen.ts:712
-              }  // eigen.ts:710
-              (js::ref(H, js::fn_of(at, "at")(i, k)) = (js::get(H, js::fn_of(at, "at")(i, k)) - p));  // eigen.ts:714
-              (js::ref(H, js::fn_of(at, "at")(i, (k + 1.0))) = (js::get(H, js::fn_of(at, "at")(i, (k + 1.0))) - (p * q)));  // eigen.ts:715
-            }  // eigen.ts:708
+                (p += (z * js::get(H, js::fn_of(at, "at")(i, (k + 2.0)))));  // eigen.ts:722
+                (js::ref(H, js::fn_of(at, "at")(i, (k + 2.0))) = (js::get(H, js::fn_of(at, "at")(i, (k + 2.0))) - (p * r)));  // eigen.ts:723
+              }  // eigen.ts:721
+              (js::ref(H, js::fn_of(at, "at")(i, k)) = (js::get(H, js::fn_of(at, "at")(i, k)) - p));  // eigen.ts:725
+              (js::ref(H, js::fn_of(at, "at")(i, (k + 1.0))) = (js::get(H, js::fn_of(at, "at")(i, (k + 1.0))) - (p * q)));  // eigen.ts:726
+            }  // eigen.ts:719
             for (double i = low; (i <= high); i++) {
-              (p = ((x * js::get(V, js::fn_of(at, "at")(i, k))) + (y * js::get(V, js::fn_of(at, "at")(i, (k + 1.0))))));  // eigen.ts:718
+              (p = ((x * js::get(V, js::fn_of(at, "at")(i, k))) + (y * js::get(V, js::fn_of(at, "at")(i, (k + 1.0))))));  // eigen.ts:729
               if (notlast) {
-                (p += (z * js::get(V, js::fn_of(at, "at")(i, (k + 2.0)))));  // eigen.ts:720
-                (js::ref(V, js::fn_of(at, "at")(i, (k + 2.0))) = (js::get(V, js::fn_of(at, "at")(i, (k + 2.0))) - (p * r)));  // eigen.ts:721
-              }  // eigen.ts:719
-              (js::ref(V, js::fn_of(at, "at")(i, k)) = (js::get(V, js::fn_of(at, "at")(i, k)) - p));  // eigen.ts:723
-              (js::ref(V, js::fn_of(at, "at")(i, (k + 1.0))) = (js::get(V, js::fn_of(at, "at")(i, (k + 1.0))) - (p * q)));  // eigen.ts:724
-            }  // eigen.ts:717
-          }  // eigen.ts:690
-        }  // eigen.ts:676
+                (p += (z * js::get(V, js::fn_of(at, "at")(i, (k + 2.0)))));  // eigen.ts:731
+                (js::ref(V, js::fn_of(at, "at")(i, (k + 2.0))) = (js::get(V, js::fn_of(at, "at")(i, (k + 2.0))) - (p * r)));  // eigen.ts:732
+              }  // eigen.ts:730
+              (js::ref(V, js::fn_of(at, "at")(i, k)) = (js::get(V, js::fn_of(at, "at")(i, k)) - p));  // eigen.ts:734
+              (js::ref(V, js::fn_of(at, "at")(i, (k + 1.0))) = (js::get(V, js::fn_of(at, "at")(i, (k + 1.0))) - (p * q)));  // eigen.ts:735
+            }  // eigen.ts:728
+          }  // eigen.ts:701
+        }  // eigen.ts:687
       }
     }
   }  // eigen.ts:537
   if (((norm == 0.0) || schurOnly)) {
-    return;  // eigen.ts:731
-  }  // eigen.ts:731
+    return;  // eigen.ts:742
+  }  // eigen.ts:742
   for ((n = (nn - 1.0)); (n >= 0.0); n--) {
-    (p = js::get(d, n));  // eigen.ts:733
-    (q = js::get(e, n));  // eigen.ts:734
+    (p = js::get(d, n));  // eigen.ts:744
+    (q = js::get(e, n));  // eigen.ts:745
     if ((q == 0.0)) {
-      double l = n;  // eigen.ts:737
-      (js::ref(H, js::fn_of(at, "at")(n, n)) = 1.0);  // eigen.ts:738
+      double l = n;  // eigen.ts:748
+      (js::ref(H, js::fn_of(at, "at")(n, n)) = 1.0);  // eigen.ts:749
       for (double i = (n - 1.0); (i >= 0.0); i--) {
-        (w = (js::get(H, js::fn_of(at, "at")(i, i)) - p));  // eigen.ts:740
-        (r = 0.0);  // eigen.ts:741
+        (w = (js::get(H, js::fn_of(at, "at")(i, i)) - p));  // eigen.ts:751
+        (r = 0.0);  // eigen.ts:752
         {
-          const double __start21 = l;  // eigen.ts:742
+          const double __start21 = l;  // eigen.ts:753
           if (js::Number::isInteger(__start21)) for (double j = __start21; (j <= n); j++) {
-            (r += (js::get(H, js::fn_of(at, "at")(i, j)) * js::get(H, js::fn_of(at, "at")(j, n))));  // eigen.ts:742
+            (r += (js::get(H, js::fn_of(at, "at")(i, j)) * js::get(H, js::fn_of(at, "at")(j, n))));  // eigen.ts:753
           }
           else for (double j = __start21; (j <= n); j++) {
-            (r += (js::get(H, js::fn_of(at, "at")(i, j)) * js::get(H, js::fn_of(at, "at")(j, n))));  // eigen.ts:742
+            (r += (js::get(H, js::fn_of(at, "at")(i, j)) * js::get(H, js::fn_of(at, "at")(j, n))));  // eigen.ts:753
           }
         }
         if ((js::get(e, i) < 0.0)) {
-          (z = w);  // eigen.ts:744
-          (s = r);  // eigen.ts:745
-        }  // eigen.ts:743
+          (z = w);  // eigen.ts:755
+          (s = r);  // eigen.ts:756
+        }  // eigen.ts:754
         else {
-          (l = i);  // eigen.ts:747
+          (l = i);  // eigen.ts:758
           if (js::seq(js::get_opt(e, i), 0.0)) {
-            (js::ref(H, js::fn_of(at, "at")(i, n)) = ((w != 0.0) ? ((-r) / w) : ((-r) / ((eps * norm)))));  // eigen.ts:749
-          }  // eigen.ts:748
+            (js::ref(H, js::fn_of(at, "at")(i, n)) = ((w != 0.0) ? ((-r) / w) : ((-r) / ((eps * norm)))));  // eigen.ts:760
+          }  // eigen.ts:759
           else {
-            (x = js::get(H, js::fn_of(at, "at")(i, (i + 1.0))));  // eigen.ts:751
-            (y = js::get(H, js::fn_of(at, "at")((i + 1.0), i)));  // eigen.ts:752
-            (q = ((((js::get(d, i) - p)) * ((js::get(d, i) - p))) + (js::get(e, i) * js::get(e, i))));  // eigen.ts:753
-            (t = ((((x * s) - (z * r))) / q));  // eigen.ts:754
-            (js::ref(H, js::fn_of(at, "at")(i, n)) = t);  // eigen.ts:755
-            (js::ref(H, js::fn_of(at, "at")((i + 1.0), n)) = ((js::Math::abs(x) > js::Math::abs(z)) ? ((((-r) - (w * t))) / x) : ((((-s) - (y * t))) / z)));  // eigen.ts:756
+            (x = js::get(H, js::fn_of(at, "at")(i, (i + 1.0))));  // eigen.ts:762
+            (y = js::get(H, js::fn_of(at, "at")((i + 1.0), i)));  // eigen.ts:763
+            (q = ((((js::get(d, i) - p)) * ((js::get(d, i) - p))) + (js::get(e, i) * js::get(e, i))));  // eigen.ts:764
+            (t = ((((x * s) - (z * r))) / q));  // eigen.ts:765
+            (js::ref(H, js::fn_of(at, "at")(i, n)) = t);  // eigen.ts:766
+            (js::ref(H, js::fn_of(at, "at")((i + 1.0), n)) = ((js::Math::abs(x) > js::Math::abs(z)) ? ((((-r) - (w * t))) / x) : ((((-s) - (y * t))) / z)));  // eigen.ts:767
           }
-          (t = js::Math::abs(js::get(H, js::fn_of(at, "at")(i, n))));  // eigen.ts:759
+          (t = js::Math::abs(js::get(H, js::fn_of(at, "at")(i, n))));  // eigen.ts:770
           if ((((eps * t) * t) > 1.0)) {
             {
-              const double __start22 = i;  // eigen.ts:760
+              const double __start22 = i;  // eigen.ts:771
               if (js::Number::isInteger(__start22)) for (double j = __start22; (j <= n); j++) {
-                (js::ref(H, js::fn_of(at, "at")(j, n)) = (js::get(H, js::fn_of(at, "at")(j, n)) / t));  // eigen.ts:760
+                (js::ref(H, js::fn_of(at, "at")(j, n)) = (js::get(H, js::fn_of(at, "at")(j, n)) / t));  // eigen.ts:771
               }
               else for (double j = __start22; (j <= n); j++) {
-                (js::ref(H, js::fn_of(at, "at")(j, n)) = (js::get(H, js::fn_of(at, "at")(j, n)) / t));  // eigen.ts:760
+                (js::ref(H, js::fn_of(at, "at")(j, n)) = (js::get(H, js::fn_of(at, "at")(j, n)) / t));  // eigen.ts:771
               }
             }
-          }  // eigen.ts:760
+          }  // eigen.ts:771
         }
-      }  // eigen.ts:739
-    }  // eigen.ts:735
+      }  // eigen.ts:750
+    }  // eigen.ts:746
     else {
       if ((q < 0.0)) {
-        double l = (n - 1.0);  // eigen.ts:765
+        double l = (n - 1.0);  // eigen.ts:776
         if ((js::Math::abs(js::get(H, js::fn_of(at, "at")(n, (n - 1.0)))) > js::Math::abs(js::get(H, js::fn_of(at, "at")((n - 1.0), n))))) {
-          (js::ref(H, js::fn_of(at, "at")((n - 1.0), (n - 1.0))) = (q / js::get(H, js::fn_of(at, "at")(n, (n - 1.0)))));  // eigen.ts:767
-          (js::ref(H, js::fn_of(at, "at")((n - 1.0), n)) = ((-((js::get(H, js::fn_of(at, "at")(n, n)) - p))) / js::get(H, js::fn_of(at, "at")(n, (n - 1.0)))));  // eigen.ts:768
-        }  // eigen.ts:766
+          (js::ref(H, js::fn_of(at, "at")((n - 1.0), (n - 1.0))) = (q / js::get(H, js::fn_of(at, "at")(n, (n - 1.0)))));  // eigen.ts:778
+          (js::ref(H, js::fn_of(at, "at")((n - 1.0), n)) = ((-((js::get(H, js::fn_of(at, "at")(n, n)) - p))) / js::get(H, js::fn_of(at, "at")(n, (n - 1.0)))));  // eigen.ts:779
+        }  // eigen.ts:777
         else {
-          [&]() { auto __d23 = [&]() -> std::array<double, 2> { auto __arg24 = 0.0; auto __arg25 = (-js::get(H, js::fn_of(at, "at")((n - 1.0), n))); auto __arg26 = (js::get(H, js::fn_of(at, "at")((n - 1.0), (n - 1.0))) - p); auto __arg27 = q; return ::rs::linalg::eigen::cdiv(__arg24, __arg25, __arg26, __arg27); }(); js::ref(H, js::fn_of(at, "at")((n - 1.0), (n - 1.0))) = __d23[0]; js::ref(H, js::fn_of(at, "at")((n - 1.0), n)) = __d23[1]; }();  // eigen.ts:770
+          [&]() { auto __d23 = [&]() -> std::array<double, 2> { auto __arg24 = 0.0; auto __arg25 = (-js::get(H, js::fn_of(at, "at")((n - 1.0), n))); auto __arg26 = (js::get(H, js::fn_of(at, "at")((n - 1.0), (n - 1.0))) - p); auto __arg27 = q; return ::rs::linalg::eigen::cdiv(__arg24, __arg25, __arg26, __arg27); }(); js::ref(H, js::fn_of(at, "at")((n - 1.0), (n - 1.0))) = __d23[0]; js::ref(H, js::fn_of(at, "at")((n - 1.0), n)) = __d23[1]; }();  // eigen.ts:781
         }
-        (js::ref(H, js::fn_of(at, "at")(n, (n - 1.0))) = 0.0);  // eigen.ts:772
-        (js::ref(H, js::fn_of(at, "at")(n, n)) = 1.0);  // eigen.ts:773
+        (js::ref(H, js::fn_of(at, "at")(n, (n - 1.0))) = 0.0);  // eigen.ts:783
+        (js::ref(H, js::fn_of(at, "at")(n, n)) = 1.0);  // eigen.ts:784
         for (double i = (n - 2.0); (i >= 0.0); i--) {
-          double ra = 0.0;  // eigen.ts:775
-          double sa = 0.0;  // eigen.ts:776
+          double ra = 0.0;  // eigen.ts:786
+          double sa = 0.0;  // eigen.ts:787
           {
-            const double __start28 = l;  // eigen.ts:777
+            const double __start28 = l;  // eigen.ts:788
             if (js::Number::isInteger(__start28)) for (double j = __start28; (j <= n); j++) {
-              (ra += (js::get(H, js::fn_of(at, "at")(i, j)) * js::get(H, js::fn_of(at, "at")(j, (n - 1.0)))));  // eigen.ts:778
-              (sa += (js::get(H, js::fn_of(at, "at")(i, j)) * js::get(H, js::fn_of(at, "at")(j, n))));  // eigen.ts:779
+              (ra += (js::get(H, js::fn_of(at, "at")(i, j)) * js::get(H, js::fn_of(at, "at")(j, (n - 1.0)))));  // eigen.ts:789
+              (sa += (js::get(H, js::fn_of(at, "at")(i, j)) * js::get(H, js::fn_of(at, "at")(j, n))));  // eigen.ts:790
             }
             else for (double j = __start28; (j <= n); j++) {
-              (ra += (js::get(H, js::fn_of(at, "at")(i, j)) * js::get(H, js::fn_of(at, "at")(j, (n - 1.0)))));  // eigen.ts:778
-              (sa += (js::get(H, js::fn_of(at, "at")(i, j)) * js::get(H, js::fn_of(at, "at")(j, n))));  // eigen.ts:779
+              (ra += (js::get(H, js::fn_of(at, "at")(i, j)) * js::get(H, js::fn_of(at, "at")(j, (n - 1.0)))));  // eigen.ts:789
+              (sa += (js::get(H, js::fn_of(at, "at")(i, j)) * js::get(H, js::fn_of(at, "at")(j, n))));  // eigen.ts:790
             }
           }
-          (w = (js::get(H, js::fn_of(at, "at")(i, i)) - p));  // eigen.ts:781
+          (w = (js::get(H, js::fn_of(at, "at")(i, i)) - p));  // eigen.ts:792
           if ((js::get(e, i) < 0.0)) {
-            (z = w);  // eigen.ts:783
-            (r = ra);  // eigen.ts:784
-            (s = sa);  // eigen.ts:785
-          }  // eigen.ts:782
+            (z = w);  // eigen.ts:794
+            (r = ra);  // eigen.ts:795
+            (s = sa);  // eigen.ts:796
+          }  // eigen.ts:793
           else {
-            (l = i);  // eigen.ts:787
+            (l = i);  // eigen.ts:798
             if (js::seq(js::get_opt(e, i), 0.0)) {
-              [&]() { auto __d29 = ::rs::linalg::eigen::cdiv((-ra), (-sa), w, q); js::ref(H, js::fn_of(at, "at")(i, (n - 1.0))) = __d29[0]; js::ref(H, js::fn_of(at, "at")(i, n)) = __d29[1]; }();  // eigen.ts:789
-            }  // eigen.ts:788
+              [&]() { auto __d29 = ::rs::linalg::eigen::cdiv((-ra), (-sa), w, q); js::ref(H, js::fn_of(at, "at")(i, (n - 1.0))) = __d29[0]; js::ref(H, js::fn_of(at, "at")(i, n)) = __d29[1]; }();  // eigen.ts:800
+            }  // eigen.ts:799
             else {
-              (x = js::get(H, js::fn_of(at, "at")(i, (i + 1.0))));  // eigen.ts:791
-              (y = js::get(H, js::fn_of(at, "at")((i + 1.0), i)));  // eigen.ts:792
-              double vr = (((((js::get(d, i) - p)) * ((js::get(d, i) - p))) + (js::get(e, i) * js::get(e, i))) - (q * q));  // eigen.ts:793
-              double vi = ((((js::get(d, i) - p)) * 2.0) * q);  // eigen.ts:794
+              (x = js::get(H, js::fn_of(at, "at")(i, (i + 1.0))));  // eigen.ts:802
+              (y = js::get(H, js::fn_of(at, "at")((i + 1.0), i)));  // eigen.ts:803
+              double vr = (((((js::get(d, i) - p)) * ((js::get(d, i) - p))) + (js::get(e, i) * js::get(e, i))) - (q * q));  // eigen.ts:804
+              double vi = ((((js::get(d, i) - p)) * 2.0) * q);  // eigen.ts:805
               if (((vr == 0.0) && (vi == 0.0))) {
-                (vr = ((eps * norm) * (((((js::Math::abs(w) + js::Math::abs(q)) + js::Math::abs(x)) + js::Math::abs(y)) + js::Math::abs(z)))));  // eigen.ts:795
-              }  // eigen.ts:795
-              [&]() { auto __d30 = ::rs::linalg::eigen::cdiv((((x * r) - (z * ra)) + (q * sa)), (((x * s) - (z * sa)) - (q * ra)), vr, vi); js::ref(H, js::fn_of(at, "at")(i, (n - 1.0))) = __d30[0]; js::ref(H, js::fn_of(at, "at")(i, n)) = __d30[1]; }();  // eigen.ts:796
+                (vr = ((eps * norm) * (((((js::Math::abs(w) + js::Math::abs(q)) + js::Math::abs(x)) + js::Math::abs(y)) + js::Math::abs(z)))));  // eigen.ts:806
+              }  // eigen.ts:806
+              [&]() { auto __d30 = ::rs::linalg::eigen::cdiv((((x * r) - (z * ra)) + (q * sa)), (((x * s) - (z * sa)) - (q * ra)), vr, vi); js::ref(H, js::fn_of(at, "at")(i, (n - 1.0))) = __d30[0]; js::ref(H, js::fn_of(at, "at")(i, n)) = __d30[1]; }();  // eigen.ts:807
               if ((js::Math::abs(x) > (js::Math::abs(z) + js::Math::abs(q)))) {
-                (js::ref(H, js::fn_of(at, "at")((i + 1.0), (n - 1.0))) = (((((-ra) - (w * js::get(H, js::fn_of(at, "at")(i, (n - 1.0))))) + (q * js::get(H, js::fn_of(at, "at")(i, n))))) / x));  // eigen.ts:798
-                (js::ref(H, js::fn_of(at, "at")((i + 1.0), n)) = (((((-sa) - (w * js::get(H, js::fn_of(at, "at")(i, n)))) - (q * js::get(H, js::fn_of(at, "at")(i, (n - 1.0)))))) / x));  // eigen.ts:799
-              }  // eigen.ts:797
+                (js::ref(H, js::fn_of(at, "at")((i + 1.0), (n - 1.0))) = (((((-ra) - (w * js::get(H, js::fn_of(at, "at")(i, (n - 1.0))))) + (q * js::get(H, js::fn_of(at, "at")(i, n))))) / x));  // eigen.ts:809
+                (js::ref(H, js::fn_of(at, "at")((i + 1.0), n)) = (((((-sa) - (w * js::get(H, js::fn_of(at, "at")(i, n)))) - (q * js::get(H, js::fn_of(at, "at")(i, (n - 1.0)))))) / x));  // eigen.ts:810
+              }  // eigen.ts:808
               else {
-                [&]() { auto __d31 = [&]() -> std::array<double, 2> { auto __arg32 = ((-r) - (y * js::get(H, js::fn_of(at, "at")(i, (n - 1.0))))); auto __arg33 = ((-s) - (y * js::get(H, js::fn_of(at, "at")(i, n)))); auto __arg34 = z; auto __arg35 = q; return ::rs::linalg::eigen::cdiv(__arg32, __arg33, __arg34, __arg35); }(); js::ref(H, js::fn_of(at, "at")((i + 1.0), (n - 1.0))) = __d31[0]; js::ref(H, js::fn_of(at, "at")((i + 1.0), n)) = __d31[1]; }();  // eigen.ts:801
+                [&]() { auto __d31 = [&]() -> std::array<double, 2> { auto __arg32 = ((-r) - (y * js::get(H, js::fn_of(at, "at")(i, (n - 1.0))))); auto __arg33 = ((-s) - (y * js::get(H, js::fn_of(at, "at")(i, n)))); auto __arg34 = z; auto __arg35 = q; return ::rs::linalg::eigen::cdiv(__arg32, __arg33, __arg34, __arg35); }(); js::ref(H, js::fn_of(at, "at")((i + 1.0), (n - 1.0))) = __d31[0]; js::ref(H, js::fn_of(at, "at")((i + 1.0), n)) = __d31[1]; }();  // eigen.ts:812
               }
             }
-            (t = js::Math::max(js::Math::abs(js::get(H, js::fn_of(at, "at")(i, (n - 1.0)))), js::Math::abs(js::get(H, js::fn_of(at, "at")(i, n)))));  // eigen.ts:805
+            (t = js::Math::max(js::Math::abs(js::get(H, js::fn_of(at, "at")(i, (n - 1.0)))), js::Math::abs(js::get(H, js::fn_of(at, "at")(i, n)))));  // eigen.ts:816
             if ((((eps * t) * t) > 1.0)) {
               {
-                const double __start36 = i;  // eigen.ts:807
+                const double __start36 = i;  // eigen.ts:818
                 if (js::Number::isInteger(__start36)) for (double j = __start36; (j <= n); j++) {
-                  (js::ref(H, js::fn_of(at, "at")(j, (n - 1.0))) = (js::get(H, js::fn_of(at, "at")(j, (n - 1.0))) / t));  // eigen.ts:808
-                  (js::ref(H, js::fn_of(at, "at")(j, n)) = (js::get(H, js::fn_of(at, "at")(j, n)) / t));  // eigen.ts:809
+                  (js::ref(H, js::fn_of(at, "at")(j, (n - 1.0))) = (js::get(H, js::fn_of(at, "at")(j, (n - 1.0))) / t));  // eigen.ts:819
+                  (js::ref(H, js::fn_of(at, "at")(j, n)) = (js::get(H, js::fn_of(at, "at")(j, n)) / t));  // eigen.ts:820
                 }
                 else for (double j = __start36; (j <= n); j++) {
-                  (js::ref(H, js::fn_of(at, "at")(j, (n - 1.0))) = (js::get(H, js::fn_of(at, "at")(j, (n - 1.0))) / t));  // eigen.ts:808
-                  (js::ref(H, js::fn_of(at, "at")(j, n)) = (js::get(H, js::fn_of(at, "at")(j, n)) / t));  // eigen.ts:809
+                  (js::ref(H, js::fn_of(at, "at")(j, (n - 1.0))) = (js::get(H, js::fn_of(at, "at")(j, (n - 1.0))) / t));  // eigen.ts:819
+                  (js::ref(H, js::fn_of(at, "at")(j, n)) = (js::get(H, js::fn_of(at, "at")(j, n)) / t));  // eigen.ts:820
                 }
               }
-            }  // eigen.ts:806
+            }  // eigen.ts:817
           }
-        }  // eigen.ts:774
-      }  // eigen.ts:763
+        }  // eigen.ts:785
+      }  // eigen.ts:774
     }
-  }  // eigen.ts:732
+  }  // eigen.ts:743
   for (double j = (nn - 1.0); (j >= low); j--) {
     for (double i = low; (i <= high); i++) {
-      (z = 0.0);  // eigen.ts:819
+      (z = 0.0);  // eigen.ts:830
       for (double k = low; (k <= js::Math::min(j, high)); k++) {
-        (z += (js::get(V, js::fn_of(at, "at")(i, k)) * js::get(H, js::fn_of(at, "at")(k, j))));  // eigen.ts:820
-      }  // eigen.ts:820
-      (js::ref(V, js::fn_of(at, "at")(i, j)) = z);  // eigen.ts:821
-    }  // eigen.ts:818
-  }  // eigen.ts:817
+        (z += (js::get(V, js::fn_of(at, "at")(i, k)) * js::get(H, js::fn_of(at, "at")(k, j))));  // eigen.ts:831
+      }  // eigen.ts:831
+      (js::ref(V, js::fn_of(at, "at")(i, j)) = z);  // eigen.ts:832
+    }  // eigen.ts:829
+  }  // eigen.ts:828
 }
 
 }  // namespace rs::linalg::eigen

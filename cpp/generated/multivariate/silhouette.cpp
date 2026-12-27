@@ -3,7 +3,7 @@ namespace rs::multivariate::silhouette {
 
 // silhouette.ts:59
 js::Opt<js::Obj<::rs::multivariate::silhouette::SilhouetteResult>> silhouette(js::Array<double> clusters, const js::Obj<::rs::multivariate::dist::DistResult>& d) {
-  (clusters = ::rs::internal::missing::naNumbers<js::Array<double>>(clusters));  // silhouette.ts:60
+  (clusters = js::na_numbers(clusters, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(clusters); }));  // silhouette.ts:60
   if ((!js::Array_isArray(clusters) && !js::is_typed_array(clusters))) {
     throw js::TypeError(js::String("clusters must be an array of integer codes"));  // silhouette.ts:61
   }  // silhouette.ts:61

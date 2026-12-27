@@ -373,7 +373,7 @@ js::Array<js::Array<double>> contrastRows(const std::variant<js::Array<double>, 
   if (!js::Array_isArray(L)) {
     throw js::TypeError(js::String("L must be an array of numbers or an array of rows"));  // lmerTest.ts:640
   }  // lmerTest.ts:640
-  js::Array<js::Array<double>> rows = (((js::length(js::cast<js::Array<js::Value>>(L)) > 0.0) && js::Array_isArray(js::get_elem<js::Value>(L, 0.0))) ? js::cast<js::Array<js::Array<double>>>((js::cast<js::Array<js::Array<double>>>(L)).map([&](js::Array<double> r) -> js::Array<double> { return js::array_lit<double>{js::spread(r)}.a; })) : js::Array<js::Array<double>>{js::array_lit<double>{js::spread((js::cast<js::Array<double>>(L)))}.a});  // lmerTest.ts:641
+  js::Array<js::Array<double>> rows = (((js::length_as<js::Array<js::Value>>(L) > 0.0) && js::Array_isArray(js::get_elem<js::Value>(L, 0.0))) ? js::cast<js::Array<js::Array<double>>>((js::cast<js::Array<js::Array<double>>>(L)).map([&](js::Array<double> r) -> js::Array<double> { return js::array_lit<double>{js::spread(r)}.a; })) : js::Array<js::Array<double>>{js::array_lit<double>{js::spread((js::cast<js::Array<double>>(L)))}.a});  // lmerTest.ts:641
   for (js::Array<double> row : js::arg_copy(rows)) {
     if ((!js::Array_isArray(row) || row.some([&](double v) -> bool { return !js::is_number(v); }))) {
       throw js::TypeError(js::String("L must be an array of numbers or an array of rows"));  // lmerTest.ts:643
@@ -392,7 +392,7 @@ js::Array<js::Array<double>> contrastRows(const std::variant<js::Array<double>, 
 std::variant<js::Obj<::rs::models::lmerTest::LmerContestF>, js::Obj<::rs::models::lmerTest::LmerContestT>> lmerContest(const js::Obj<::rs::models::lmer::LmerResult>& fit, std::variant<js::Array<double>, js::Array<js::Array<double>>> L, js::Opt<js::Obj<::rs::models::lmerTest::LmerContestOptions>> options) {
   ::rs::models::lmer::checkLmerOptions(js::arg_copy(js::String("lmerContest")), js::cast<js::Value>(options), ::rs::models::lmerTest::CONTEST_UNSUPPORTED);  // lmerTest.ts:699
   if (!js::options_known(options, ::rs::models::lmerTest::LMER_CONTEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::lmerTest::LMER_CONTEST_KEYS), js::arg_copy(js::String("lmerContest"))); }  // lmerTest.ts:701
-  (L = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(L));  // lmerTest.ts:702
+  (L = js::na_numbers(L, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(L); }));  // lmerTest.ts:702
   (options = ::rs::internal::missing::naOptions<js::Opt<js::Obj<::rs::models::lmerTest::LmerContestOptions>>>(options, js::arg_copy(js::Array<js::String>{js::String("rhs")})));  // lmerTest.ts:703
   (js::is_unset(options) ? (options = js::cast<js::Opt<js::Obj<::rs::models::lmerTest::LmerContestOptions>>>([&]() { auto __o42 = js::make<::rs::models::lmerTest::LmerContestOptions>();  return __o42; }())) : options);  // lmerTest.ts:704
   bool joint = ::rs::models::lmer::logicalOption(js::arg_copy(js::cast<js::Value>(js::deref(js::opt_ref(options), "joint")->joint)), true);  // lmerTest.ts:705

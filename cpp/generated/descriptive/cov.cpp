@@ -59,7 +59,7 @@ js::Obj<::rs::_anon::frameColumns_Result> frameColumns(const js::Dict<std::varia
   if ((!js::Array_isArray(c) && !js::is_typed_array(c))) {
     throw js::TypeError(notNumeric);  // cov.ts:104
   }  // cov.ts:104
-  return js::Array_from<double>(js::cast<js::Array<js::Value>>(::rs::internal::missing::naNumbers<js::Value>(c)), [&](js::Value v) -> double {
+  return js::Array_from<double>(js::cast<js::Array<js::Value>>(js::na_numbers(c, [&]() -> js::Value { return ::rs::internal::missing::naNumbers<js::Value>(c); })), [&](js::Value v) -> double {
   if (js::is_number(v)) {
     return js::cast<double>(v);  // cov.ts:107
   }  // cov.ts:107
@@ -72,7 +72,7 @@ js::Obj<::rs::_anon::frameColumns_Result> frameColumns(const js::Dict<std::varia
   throw js::TypeError(notNumeric);  // cov.ts:110
 });  // cov.ts:106
 }));  // cov.ts:102
-  double n = js::nullish<double>([&]() -> js::Opt<double> { auto __o2 = js::get_opt(cols, js::ii(0.0)); if (js::is_nullish(__o2)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o2))); }(), [&]() { return 0.0; });  // cov.ts:113
+  double n = js::nullish<double>([&]() -> js::Opt<double> { auto __o2 = js::get_opt(cols, js::ii(0.0)); if (js::is_nullish(__o2)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o2)); }(), [&]() { return 0.0; });  // cov.ts:113
   if (cols.some([&](js::Array<double> c) -> bool { return (js::length(c) != n); })) {
     throw js::RangeError(js::String("all columns of a data frame must have the same length"));  // cov.ts:114
   }  // cov.ts:114
@@ -97,7 +97,7 @@ std::variant<double, js::Array<js::Array<double>>> compute(const std::variant<js
   js::Array<js::Array<double>> xc = ::rs::descriptive::cov::columns(x);  // cov.ts:132
   js::Opt<js::Array<js::Array<double>>> yc = (js::is_undefined(y) ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined) : js::cast<js::Opt<js::Array<js::Array<double>>>>(::rs::descriptive::cov::columns(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(y))));  // cov.ts:133
   double n = ((js::length(xc) > 0.0) ? js::length(js::get(xc, js::ii(0.0))) : js::length(x));  // cov.ts:135
-  double ny = (js::is_undefined(yc) ? n : ((js::length(js::cast<js::Array<js::Array<double>>>(yc)) > 0.0) ? js::length(js::get_elem<js::Array<double>>(yc, 0.0)) : js::length(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(y))));  // cov.ts:136
+  double ny = (js::is_undefined(yc) ? n : ((js::length_as<js::Array<js::Array<double>>>(yc) > 0.0) ? js::length(js::get_elem<js::Array<double>>(yc, 0.0)) : js::length(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(y))));  // cov.ts:136
   js::Array<js::Array<double>> m = ::rs::descriptive::cov::matrixOf(xc, yc, n, ny, options, correlation);  // cov.ts:137
   return (((!js::is_undefined(y) && !::rs::descriptive::cov::isMatrix(x)) && !::rs::descriptive::cov::isMatrix(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(y))) ? js::cast<std::variant<double, js::Array<js::Array<double>>>>(js::get(js::get_row(m, js::ii(0.0)), js::ii(0.0))) : js::cast<std::variant<double, js::Array<js::Array<double>>>>(m));  // cov.ts:138
 }
@@ -122,7 +122,7 @@ js::Array<js::Array<double>> matrixOf(const js::Array<js::Array<double>>& xc, co
   }  // cov.ts:153
   js::Array<js::Array<double>> yc = js::nullish<js::Array<js::Array<double>>>(yc0, [&]() { return xc; });  // cov.ts:154
   js::Array<js::Array<double>> all = js::array_lit<js::Array<double>>{js::spread(xc), js::spread((js::nullish<js::Array<js::Array<double>>>(yc0, [&]() { return js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}); })))}.a;  // cov.ts:155
-  bool anyMissing = all.some([&](js::Array<double> c) -> bool { return c.some([&](double v) -> bool { return js::Number::isNaN(v); }); });  // cov.ts:156
+  bool anyMissing = all.some(std::function<bool(std::variant<js::Array<double>, js::Float64Array>)>(::rs::internal::summary::hasNaN));  // cov.ts:156
   if (((use == std::string_view("all.obs", 7)) && anyMissing)) {
     throw js::RangeError(js::String("missing observations in cov/cor"));  // cov.ts:157
   }  // cov.ts:157
@@ -134,7 +134,7 @@ js::Array<js::Array<double>> matrixOf(const js::Array<js::Array<double>>& xc, co
         js::cast<js::Array<double>>(rows).push(i);  // cov.ts:161
       }  // cov.ts:161
     }  // cov.ts:161
-    if (((js::length(js::cast<js::Array<double>>(rows)) == 0.0) && (use == std::string_view("complete.obs", 12)))) {
+    if (((js::length_as<js::Array<double>>(rows) == 0.0) && (use == std::string_view("complete.obs", 12)))) {
       throw js::RangeError(js::String("no complete element pairs"));  // cov.ts:162
     }  // cov.ts:162
   }  // cov.ts:159
@@ -148,7 +148,7 @@ js::Array<js::Array<double>> matrixOf(const js::Array<js::Array<double>>& xc, co
     (b = b.filter([&](double _u, double i) -> js::Opt<bool> { return js::get_opt(keep, i); }));  // cov.ts:172
   }  // cov.ts:169
   else {
-    if ((a.some([&](double v) -> bool { return js::Number::isNaN(v); }) || b.some([&](double v) -> bool { return js::Number::isNaN(v); }))) {
+    if ((::rs::internal::summary::hasNaN(js::cast<std::variant<js::Array<double>, js::Float64Array>>(a)) || ::rs::internal::summary::hasNaN(js::cast<std::variant<js::Array<double>, js::Float64Array>>(b)))) {
       return js::NaN;  // cov.ts:173
     }  // cov.ts:173
   }
@@ -171,74 +171,94 @@ js::Array<js::Array<double>> matrixOf(const js::Array<js::Array<double>>& xc, co
   if (((method == std::string_view("kendall", 7)) || (((use == std::string_view("pairwise.complete.obs", 21)) && anyMissing)))) {
     return js::cast<js::Array<js::Array<double>>>(xc.map([&](js::Array<double> a) -> js::Array<double> { return js::cast<js::Array<double>>(yc.map([&](js::Array<double> b) -> double { return js::fn_of(entry, "entry")(a, b); })); }));  // cov.ts:186
   }  // cov.ts:186
-  auto prepare = [&](js::Array<double> c) -> js::Opt<js::Obj<::rs::internal::summary::Center>> {
-  js::Array<double> v = js::fn_of(pick, "pick")(c);  // cov.ts:190
-  if (((js::length(v) < 2.0) || v.some([&](double t) -> bool { return js::Number::isNaN(t); }))) {
-    return js::cast<js::Opt<js::Obj<::rs::internal::summary::Center>>>(js::undefined);  // cov.ts:191
-  }  // cov.ts:191
-  return ::rs::internal::summary::center(js::arg_copy(((method == std::string_view("spearman", 8)) ? ::rs::descriptive::rank::rank(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v)) : v)));  // cov.ts:192
-};  // cov.ts:189
-  js::Array<js::Opt<js::Obj<::rs::internal::summary::Center>>> xs = js::cast<js::Array<js::Opt<js::Obj<::rs::internal::summary::Center>>>>(xc.map(prepare));  // cov.ts:194
-  js::Array<js::Opt<js::Obj<::rs::internal::summary::Center>>> ys = (js::is_undefined(yc0) ? xs : js::cast<js::Array<js::Opt<js::Obj<::rs::internal::summary::Center>>>>(js::cast<js::Array<js::Array<double>>>(yc0).map(prepare)));  // cov.ts:195
-  auto of = [&](js::Opt<js::Obj<::rs::internal::summary::Center>> a, js::Opt<js::Obj<::rs::internal::summary::Center>> b) -> double { return (((js::is_undefined(a) || js::is_undefined(b)) ? js::NaN : (correlation ? ::rs::htest::cor::pearsonOf(js::cast<js::Obj<::rs::internal::summary::Center>>(a), js::cast<js::Obj<::rs::internal::summary::Center>>(b))[0] : ::rs::internal::summary::covarianceOf(js::cast<js::Obj<::rs::internal::summary::Center>>(a), js::cast<js::Obj<::rs::internal::summary::Center>>(b))))); };  // cov.ts:196
-  js::Array<js::Array<double>> out = js::Array<js::Array<double>>{};  // cov.ts:197
-  xs.forEach([&](js::Opt<js::Obj<::rs::internal::summary::Center>> a, double i) -> double { return out.push(js::cast<js::Array<double>>(ys.map([&](js::Opt<js::Obj<::rs::internal::summary::Center>> b, double j) -> double { return (((js::is_undefined(yc0) && (j < i)) ? js::get(js::get_row(out, js::ii(j)), js::ii(i)) : js::fn_of(of, "of")(a, b))); }))); });  // cov.ts:198
-  return out;  // cov.ts:199
+  auto prepare = [&](js::Array<double> c) -> js::Opt<js::Obj<::rs::descriptive::cov::Prepared>> {
+  auto own__cell = js::make_rc<js::Opt<js::Obj<::rs::_anon::matrixOf_own>>>(js::hole<js::Opt<js::Obj<::rs::_anon::matrixOf_own>>>());
+  js::Array<double> v = js::fn_of(pick, "pick")(c);  // cov.ts:192
+  if (((js::length(v) < 2.0) || ::rs::internal::summary::hasNaN(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v)))) {
+    return js::cast<js::Opt<js::Obj<::rs::descriptive::cov::Prepared>>>(js::undefined);  // cov.ts:193
+  }  // cov.ts:193
+  js::Array<double> values = ((method == std::string_view("spearman", 8)) ? ::rs::descriptive::rank::rank(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v)) : v);  // cov.ts:194
+  return js::cast<js::Opt<js::Obj<::rs::descriptive::cov::Prepared>>>([&]() { auto __o9 = js::make<::rs::descriptive::cov::Prepared>(); __o9->quick = ::rs::internal::summary::quickMoments(js::cast<std::variant<js::Array<double>, js::Float64Array>>(values)); __o9->center = [=]() mutable -> js::Opt<js::Obj<::rs::internal::summary::Center>> { return js::deref(js::cast<js::Obj<::rs::_anon::matrixOf_own>>(((js::is_unset((*own__cell)) ? ((*own__cell) = js::cast<js::Opt<js::Obj<::rs::_anon::matrixOf_own>>>([&]() { auto __o10 = js::make<::rs::_anon::matrixOf_own>(); __o10->c = ::rs::internal::summary::center(values); return __o10; }())) : (*own__cell)))), "c")->c; }; return __o9; }());  // cov.ts:196
+};  // cov.ts:191
+  js::Array<js::Opt<js::Obj<::rs::descriptive::cov::Prepared>>> xs = js::cast<js::Array<js::Opt<js::Obj<::rs::descriptive::cov::Prepared>>>>(xc.map(prepare));  // cov.ts:198
+  js::Array<js::Opt<js::Obj<::rs::descriptive::cov::Prepared>>> ys = (js::is_undefined(yc0) ? xs : js::cast<js::Array<js::Opt<js::Obj<::rs::descriptive::cov::Prepared>>>>(js::cast<js::Array<js::Array<double>>>(yc0).map(prepare)));  // cov.ts:199
+  auto of = [&](js::Opt<js::Obj<::rs::descriptive::cov::Prepared>> p, js::Opt<js::Obj<::rs::descriptive::cov::Prepared>> q) -> double {
+  if ((js::is_undefined(p) || js::is_undefined(q))) {
+    return js::NaN;  // cov.ts:201
+  }  // cov.ts:201
+  js::Opt<double> quick = js::logical_and<js::Opt<double>>(js::logical_and<js::Opt<js::Obj<::rs::internal::summary::QuickMoments>>>(js::deref(js::opt_ref(p), "quick")->quick, [&]() { return js::deref(js::opt_ref(q), "quick")->quick; }), [&]() { return js::fn_of(((correlation ? std::function<js::Opt<double>(js::Obj<::rs::internal::summary::QuickMoments>, js::Obj<::rs::internal::summary::QuickMoments>)>(::rs::htest::cor::quickPearson) : std::function<js::Opt<double>(js::Obj<::rs::internal::summary::QuickMoments>, js::Obj<::rs::internal::summary::QuickMoments>)>(::rs::internal::summary::quickCovariance))), "(correlation ? quickPearson : quickCovariance)")(js::cast<js::Obj<::rs::internal::summary::QuickMoments>>(js::deref(js::opt_ref(p), "quick")->quick), js::cast<js::Obj<::rs::internal::summary::QuickMoments>>(js::deref(js::opt_ref(q), "quick")->quick)); });  // cov.ts:202
+  if (!js::is_undefined(quick)) {
+    return js::cast<double>(quick);  // cov.ts:203
+  }  // cov.ts:203
+  js::Opt<js::Obj<::rs::internal::summary::Center>> a = js::deref(js::cast<js::Obj<::rs::descriptive::cov::Prepared>>(p), "center")->center();  // cov.ts:204
+  js::Opt<js::Obj<::rs::internal::summary::Center>> b = js::deref(js::cast<js::Obj<::rs::descriptive::cov::Prepared>>(q), "center")->center();  // cov.ts:205
+  return ((js::is_undefined(a) || js::is_undefined(b)) ? js::NaN : (correlation ? ::rs::htest::cor::pearsonOf(js::cast<js::Obj<::rs::internal::summary::Center>>(a), js::cast<js::Obj<::rs::internal::summary::Center>>(b))[0] : ::rs::internal::summary::covarianceOf(js::cast<js::Obj<::rs::internal::summary::Center>>(a), js::cast<js::Obj<::rs::internal::summary::Center>>(b))));  // cov.ts:206
+};  // cov.ts:200
+  js::Array<js::Array<double>> out = js::Array<js::Array<double>>{};  // cov.ts:208
+  xs.forEach([&](js::Opt<js::Obj<::rs::descriptive::cov::Prepared>> a, double i) -> double { return out.push(js::cast<js::Array<double>>(ys.map([&](js::Opt<js::Obj<::rs::descriptive::cov::Prepared>> b, double j) -> double { return (((js::is_undefined(yc0) && (j < i)) ? js::get(js::get_row(out, js::ii(j)), js::ii(i)) : js::fn_of(of, "of")(a, b))); }))); });  // cov.ts:209
+  return out;  // cov.ts:210
 }
 
-// cov.ts:203
+// cov.ts:214
 std::variant<double, js::Array<js::Array<double>>, js::Obj<::rs::models::aovTables::NamedMatrix>> dispatch(const std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>& x, const js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>>& y, const js::Obj<::rs::descriptive::cov::CovOptions>& options, bool correlation) {
-  bool yFrame = ::rs::descriptive::cov::isFrameArg(js::cast<js::Value>(y));  // cov.ts:204
-  bool yOptions = (!yFrame && ::rs::internal::optionalArgs::isOptionsObject__t(y));  // cov.ts:205
-  js::Obj<::rs::descriptive::cov::CovOptions> opts = (yOptions ? (js::cast<js::Obj<::rs::descriptive::cov::CovOptions>>(y)) : options);  // cov.ts:206
-  js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>> second = (yOptions ? js::cast<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>>(js::undefined) : (js::cast<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>>(y)));  // cov.ts:207
+  bool yFrame = ::rs::descriptive::cov::isFrameArg(js::cast<js::Value>(y));  // cov.ts:215
+  bool yOptions = (!yFrame && ::rs::internal::optionalArgs::isOptionsObject__t(y));  // cov.ts:216
+  js::Obj<::rs::descriptive::cov::CovOptions> opts = (yOptions ? (js::cast<js::Obj<::rs::descriptive::cov::CovOptions>>(y)) : options);  // cov.ts:217
+  js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>> second = (yOptions ? js::cast<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>>(js::undefined) : (js::cast<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>>(y)));  // cov.ts:218
   if ((::rs::descriptive::cov::isFrameX__t(x) || yFrame)) {
     if ((!::rs::descriptive::cov::isFrameX__t(x) || ((!js::is_undefined(second) && !yFrame)))) {
-      throw js::TypeError(js::String("give 'x' and 'y' both as data frames, or neither: a data frame with a vector or a matrix is not supported"));  // cov.ts:211
-    }  // cov.ts:211
-    return js::cast<std::variant<double, js::Array<js::Array<double>>, js::Obj<::rs::models::aovTables::NamedMatrix>>>(::rs::descriptive::cov::computeFrames(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(x), js::cast<js::Opt<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>(second), opts, correlation));  // cov.ts:212
-  }  // cov.ts:208
-  return js::cast<std::variant<double, js::Array<js::Array<double>>, js::Obj<::rs::models::aovTables::NamedMatrix>>>(::rs::descriptive::cov::compute(js::arg_copy(::rs::descriptive::cov::numericVector(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(x), js::arg_copy(js::String("x")))), js::arg_copy((js::is_undefined(second) ? js::cast<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>>(js::undefined) : js::cast<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>>(::rs::descriptive::cov::numericVector(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(second), js::arg_copy(js::String("y")))))), opts, correlation));  // cov.ts:214
+      throw js::TypeError(js::String("give 'x' and 'y' both as data frames, or neither: a data frame with a vector or a matrix is not supported"));  // cov.ts:222
+    }  // cov.ts:222
+    return js::cast<std::variant<double, js::Array<js::Array<double>>, js::Obj<::rs::models::aovTables::NamedMatrix>>>(::rs::descriptive::cov::computeFrames(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(x), js::cast<js::Opt<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>(second), opts, correlation));  // cov.ts:223
+  }  // cov.ts:219
+  return js::cast<std::variant<double, js::Array<js::Array<double>>, js::Obj<::rs::models::aovTables::NamedMatrix>>>(::rs::descriptive::cov::compute(js::arg_copy(::rs::descriptive::cov::numericVector(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(x), js::arg_copy(js::String("x")))), js::arg_copy((js::is_undefined(second) ? js::cast<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>>(js::undefined) : js::cast<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>>(::rs::descriptive::cov::numericVector(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(second), js::arg_copy(js::String("y")))))), opts, correlation));  // cov.ts:225
 }
 
-// cov.ts:218
+// cov.ts:229
 std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array> numericVector(const std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>& x, const js::String& name) {
   if (!js::Array_isArray(x)) {
-    return x;  // cov.ts:219
-  }  // cov.ts:219
-  js::Array<js::Value> values = js::cast<js::Array<js::Value>>(x);  // cov.ts:220
-  js::Value other = js::cast<js::Value>(values.find([&](js::Value v) -> bool { return ((((!js::is_number(v) && !js::Array_isArray(v)) && !js::is_typed_array(v)) && !js::is_null(v)) && !js::is_undefined(v)); }));  // cov.ts:220
+    return x;  // cov.ts:230
+  }  // cov.ts:230
+  double i = 0.0;  // cov.ts:231
+  while (((i < js::length_as<js::Array<js::Value>>(x)) && js::is_number(js::get_elem<js::Value>(x, i)))) {
+    i++;  // cov.ts:232
+  }  // cov.ts:232
+  if ((i == js::length_as<js::Array<js::Value>>(x))) {
+    return x;  // cov.ts:233
+  }  // cov.ts:233
+  js::Array<js::Value> values = js::cast<js::Array<js::Value>>(x);  // cov.ts:234
+  js::Value other = js::cast<js::Value>(values.find([&](js::Value v) -> bool { return ((((!js::is_number(v) && !js::Array_isArray(v)) && !js::is_typed_array(v)) && !js::is_null(v)) && !js::is_undefined(v)); }));  // cov.ts:234
   if (js::is_undefined(other)) {
-    return x;  // cov.ts:221
-  }  // cov.ts:221
+    return x;  // cov.ts:235
+  }  // cov.ts:235
   if ((js::is_boolean(other) && values.every([&](js::Value v) -> bool { return (js::is_boolean(v) || js::is_number(v)); }))) {
-    return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(js::cast<js::Array<double>>(js::cast<js::Array<std::variant<bool, double>>>(values).map([](const auto& __v) { return js::to_number(__v); })));  // cov.ts:222
-  }  // cov.ts:222
-  throw js::TypeError(js::concat(js::String("'"), name, js::String("' must be numeric")));  // cov.ts:223
+    return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(js::cast<js::Array<double>>(js::cast<js::Array<std::variant<bool, double>>>(values).map([](const auto& __v) { return js::to_number(__v); })));  // cov.ts:236
+  }  // cov.ts:236
+  throw js::TypeError(js::concat(js::String("'"), name, js::String("' must be numeric")));  // cov.ts:237
 }
 
-// cov.ts:247
+// cov.ts:261
 std::variant<double, js::Array<js::Array<double>>, js::Obj<::rs::models::aovTables::NamedMatrix>> cov(std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array> x, js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>> y, const js::Opt<js::Obj<::rs::descriptive::cov::CovOptions>>& options__arg) {
-  js::Obj<::rs::descriptive::cov::CovOptions> options = js::defaulted<js::Obj<::rs::descriptive::cov::CovOptions>>(options__arg, [&]() { return [&]() { auto __o10 = js::make<::rs::descriptive::cov::CovOptions>();  return __o10; }(); });
-  if ((::rs::internal::optionalArgs::isOptionsObject__t(y) && !::rs::descriptive::cov::isFrameArg(js::cast<js::Value>(y)))) {
-    ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(y), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::cov::COV_KEYS), js::arg_copy(js::String("cov")));  // cov.ts:250
-  }  // cov.ts:250
-  if (!js::options_known(options, ::rs::descriptive::cov::COV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::cov::COV_KEYS), js::arg_copy(js::String("cov"))); }  // cov.ts:252
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(x));  // cov.ts:253
-  (y = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>>>(y));  // cov.ts:254
-  return ::rs::descriptive::cov::dispatch(js::arg_copy(::rs::internal::typed::matrixValues<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(x)), js::arg_copy(::rs::internal::typed::matrixValues<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>>>(y)), options, false);  // cov.ts:255
-}
-
-// cov.ts:280
-std::variant<double, js::Array<js::Array<double>>, js::Obj<::rs::models::aovTables::NamedMatrix>> cor(std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array> x, js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>> y, const js::Opt<js::Obj<::rs::descriptive::cov::CovOptions>>& options__arg) {
   js::Obj<::rs::descriptive::cov::CovOptions> options = js::defaulted<js::Obj<::rs::descriptive::cov::CovOptions>>(options__arg, [&]() { return [&]() { auto __o12 = js::make<::rs::descriptive::cov::CovOptions>();  return __o12; }(); });
   if ((::rs::internal::optionalArgs::isOptionsObject__t(y) && !::rs::descriptive::cov::isFrameArg(js::cast<js::Value>(y)))) {
-    ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(y), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::cov::COR_KEYS), js::arg_copy(js::String("cor")));  // cov.ts:283
-  }  // cov.ts:283
-  if (!js::options_known(options, ::rs::descriptive::cov::COR_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::cov::COR_KEYS), js::arg_copy(js::String("cor"))); }  // cov.ts:285
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(x));  // cov.ts:286
-  (y = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>>>(y));  // cov.ts:287
-  return ::rs::descriptive::cov::dispatch(js::arg_copy(::rs::internal::typed::matrixValues<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(x)), js::arg_copy(::rs::internal::typed::matrixValues<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>>>(y)), options, true);  // cov.ts:288
+    ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(y), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::cov::COV_KEYS), js::arg_copy(js::String("cov")));  // cov.ts:264
+  }  // cov.ts:264
+  if (!js::options_known(options, ::rs::descriptive::cov::COV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::cov::COV_KEYS), js::arg_copy(js::String("cov"))); }  // cov.ts:266
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(x); }));  // cov.ts:267
+  (y = js::na_numbers(y, [&]() -> js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>>>(y); }));  // cov.ts:268
+  return ::rs::descriptive::cov::dispatch(js::arg_copy(::rs::internal::typed::matrixValues<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(x)), js::arg_copy(::rs::internal::typed::matrixValues<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>>>(y)), options, false);  // cov.ts:269
+}
+
+// cov.ts:294
+std::variant<double, js::Array<js::Array<double>>, js::Obj<::rs::models::aovTables::NamedMatrix>> cor(std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array> x, js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>> y, const js::Opt<js::Obj<::rs::descriptive::cov::CovOptions>>& options__arg) {
+  js::Obj<::rs::descriptive::cov::CovOptions> options = js::defaulted<js::Obj<::rs::descriptive::cov::CovOptions>>(options__arg, [&]() { return [&]() { auto __o14 = js::make<::rs::descriptive::cov::CovOptions>();  return __o14; }(); });
+  if ((::rs::internal::optionalArgs::isOptionsObject__t(y) && !::rs::descriptive::cov::isFrameArg(js::cast<js::Value>(y)))) {
+    ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(y), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::cov::COR_KEYS), js::arg_copy(js::String("cor")));  // cov.ts:297
+  }  // cov.ts:297
+  if (!js::options_known(options, ::rs::descriptive::cov::COR_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::cov::COR_KEYS), js::arg_copy(js::String("cor"))); }  // cov.ts:299
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(x); }));  // cov.ts:300
+  (y = js::na_numbers(y, [&]() -> js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>>>(y); }));  // cov.ts:301
+  return ::rs::descriptive::cov::dispatch(js::arg_copy(::rs::internal::typed::matrixValues<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(x)), js::arg_copy(::rs::internal::typed::matrixValues<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>>>(y)), options, true);  // cov.ts:302
 }
 
 }  // namespace rs::descriptive::cov

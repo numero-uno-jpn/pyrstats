@@ -6,7 +6,7 @@ std::array<js::String, 2> MULTICLASS_ROC_KEYS = js::module_init<std::array<js::S
 js::Obj<::rs::htest::multiclassRoc::MulticlassRocResult> multiclassRoc(std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array> response, std::variant<js::Array<double>, js::Dict<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> predictor, const js::Opt<js::Obj<::rs::htest::multiclassRoc::MulticlassRocOptions>>& options__arg) {
   js::Obj<::rs::htest::multiclassRoc::MulticlassRocOptions> options = js::defaulted<js::Obj<::rs::htest::multiclassRoc::MulticlassRocOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::htest::multiclassRoc::MulticlassRocOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::htest::multiclassRoc::MULTICLASS_ROC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multiclassRoc::MULTICLASS_ROC_KEYS), js::arg_copy(js::String("multiclassRoc"))); }  // multiclassRoc.ts:107
-  (predictor = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(predictor));  // multiclassRoc.ts:108
+  (predictor = js::na_numbers(predictor, [&]() -> std::variant<js::Array<double>, js::Dict<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(predictor); }));  // multiclassRoc.ts:108
   (response = ::rs::internal::missing::naLabels<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(response));  // multiclassRoc.ts:109
   js::Obj<::rs::internal::warnings::Warnings> w = js::make<::rs::internal::warnings::Warnings>();  // multiclassRoc.ts:110
   js::Array<js::Opt<std::variant<bool, double, js::String>>> resp = js::Array_from<js::Opt<std::variant<bool, double, js::String>>>(js::cast<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(response));  // multiclassRoc.ts:111
@@ -15,7 +15,7 @@ js::Obj<::rs::htest::multiclassRoc::MulticlassRocResult> multiclassRoc(std::vari
   js::Opt<js::Dict<std::variant<js::Array<double>, js::Float64Array>>> columns = (multivariate ? js::cast<js::Opt<js::Dict<std::variant<js::Array<double>, js::Float64Array>>>>((js::cast<js::Dict<std::variant<js::Array<double>, js::Float64Array>>>(predictor))) : js::cast<js::Opt<js::Dict<std::variant<js::Array<double>, js::Float64Array>>>>(js::undefined));  // multiclassRoc.ts:114
   js::Opt<js::Array<double>> single = (multivariate ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::Array_from<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(predictor))));  // multiclassRoc.ts:115
   double n = js::length(labels);  // multiclassRoc.ts:116
-  if ((!js::is_undefined(single) && (js::length(js::cast<js::Array<double>>(single)) != n))) {
+  if ((!js::is_undefined(single) && (js::length_as<js::Array<double>>(single) != n))) {
     throw js::TypeError(js::String("Response and predictor must be vectors of the same length."));  // multiclassRoc.ts:117
   }  // multiclassRoc.ts:117
   if (!js::is_undefined(columns)) {

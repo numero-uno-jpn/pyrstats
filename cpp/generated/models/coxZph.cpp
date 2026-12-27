@@ -82,7 +82,7 @@ js::Array<double> transformTimes(const js::Obj<::rs::models::coxph::CoxphZphData
   js::Array<double> values = js::hole<js::Array<double>>();  // coxZph.ts:145
   if (js::is_function_value(transform)) {
     js::Array<double> returned = js::fn_of(js::cast<std::function<js::Array<double>(js::Array<double>)>>(transform), "transform")(js::deref(data, "time")->time.slice());  // coxZph.ts:147
-    if ((!js::Array_isArray(returned) || (js::length(js::cast<js::Array<js::Value>>(returned)) != js::length(js::deref(data, "time")->time)))) {
+    if ((!js::Array_isArray(returned) || (js::length_as<js::Array<js::Value>>(returned) != js::length(js::deref(data, "time")->time)))) {
       throw js::RangeError(js::String("transform function must return one value per observation"));  // coxZph.ts:149
     }  // coxZph.ts:148
     (values = js::cast<js::Array<double>>(js::Array_from<js::Value>(js::cast<js::Array<js::Value>>(returned))));  // coxZph.ts:151
@@ -374,7 +374,7 @@ js::Obj<::rs::models::coxZph::CoxZphResult> coxZph(const js::Obj<::rs::models::c
   js::Array<js::Array<double>> groups = js::Array<js::Array<double>>{};  // coxZph.ts:389
   js::Array<double> groupSourceIndex = js::Array<double>{};  // coxZph.ts:390
   sourceGroups.forEach([&](js::Array<double> group, double gi) -> void {
-  if ((!js::Array_isArray(group) || (js::length(js::cast<js::Array<js::Value>>(group)) == 0.0))) {
+  if ((!js::Array_isArray(group) || (js::length_as<js::Array<js::Value>>(group) == 0.0))) {
     throw js::RangeError(js::String("each terms group must be a non-empty array"));  // coxZph.ts:392
   }  // coxZph.ts:392
   js::Array<double> kept = js::Array<double>{};  // coxZph.ts:393

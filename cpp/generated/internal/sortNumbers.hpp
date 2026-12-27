@@ -6,6 +6,13 @@
 namespace rs::internal::sortNumbers {
 
 extern double SHORT;
+extern double BUCKETS;
+extern double CROWDED;
+extern js::Float64Array wide;
+extern js::Uint32Array words;
+extern double TOP;
+js::Opt<js::Obj<::rs::internal::sortNumbers::Buckets>> bucketsOf(const std::variant<js::Array<double>, js::Float64Array>& x);
+js::Float64Array sortedCopy(const std::variant<js::Array<double>, js::Float64Array>& x, const js::Opt<js::Obj<::rs::internal::sortNumbers::Buckets>>& buckets__arg = {});
 js::Array<double> sortNumbers(const js::Array<double>& x);
 std::function<js::Opt<double>(double)> orderStatistics(const js::Array<double>& x);
 js::Obj<::rs::internal::sortNumbers::Runs> runsOf(const js::Array<double>& x);

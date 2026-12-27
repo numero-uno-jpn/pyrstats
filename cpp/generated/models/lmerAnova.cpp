@@ -149,10 +149,10 @@ js::Obj<::rs::models::lmerAnova::LmerCompareTable> compareModels(const js::Strin
   js::Array<js::String> messages = js::Array<js::String>{};  // lmerAnova.ts:307
   js::Array<js::String> names = js::cast<js::Array<js::String>>(models.map([&](js::Obj<::rs::models::lmerAnova::ComparedModel> _u, double i) -> js::String { return js::concat(js::String("MODEL"), (i + 1.0)); }));  // lmerAnova.ts:308
   if (!js::is_undefined(js::deref(options, "names")->names)) {
-    if (((js::length(js::cast<js::Array<js::String>>(js::deref(options, "names")->names)) != js::length(models)) || js::cast<js::Array<js::String>>(js::deref(options, "names")->names).some([&](js::String n) -> bool { return !js::is_string(n); }))) {
+    if (((js::length_as<js::Array<js::String>>(js::deref(options, "names")->names) != js::length(models)) || js::cast<js::Array<js::String>>(js::deref(options, "names")->names).some([&](js::String n) -> bool { return !js::is_string(n); }))) {
       throw js::TypeError(js::concat(js::String("names must be "), js::length(models), js::String(" strings, one per fit")));  // lmerAnova.ts:311
     }  // lmerAnova.ts:310
-    if ((js::Set<js::String>(js::cast<js::Array<js::String>>(js::deref(options, "names")->names)).size() == js::length(js::cast<js::Array<js::String>>(js::deref(options, "names")->names)))) {
+    if ((js::Set<js::String>(js::cast<js::Array<js::String>>(js::deref(options, "names")->names)).size() == js::length_as<js::Array<js::String>>(js::deref(options, "names")->names))) {
       (names = js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(js::deref(options, "names")->names))}.a);  // lmerAnova.ts:313
     }  // lmerAnova.ts:313
     else {

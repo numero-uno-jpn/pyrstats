@@ -67,7 +67,7 @@ js::Array<double> rank(std::variant<js::Array<double>, js::Float64Array> x, cons
   js::Obj<::rs::descriptive::rank::RankOptions> options = js::defaulted<js::Obj<::rs::descriptive::rank::RankOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::descriptive::rank::RankOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::descriptive::rank::RANK_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::rank::RANK_KEYS), js::arg_copy(js::String("rank"))); }  // rank.ts:99
   if (js::Value __c3 = js::string_option(options, js::String("naLast")); !js::is_undefined(__c3)) { ::rs::internal::checkOptions::checkOptionChoice(__c3, js::arg_copy(js::String("naLast")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::rank::RANK_NA_LAST_VALUES), js::arg_copy(js::String("rank")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rank.ts:100
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // rank.ts:101
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // rank.ts:101
   js::Opt<js::String> givenMethod = js::deref(options, "tiesMethod")->tiesMethod;  // rank.ts:103
   if (js::is_null_value(givenMethod)) {
     throw js::RangeError(js::String("'arg' must be NULL or a character vector"));  // rank.ts:104
@@ -84,9 +84,9 @@ js::Array<double> rank(std::variant<js::Array<double>, js::Float64Array> x, cons
   js::Array<double> present = js::Array<double>{};  // rank.ts:113
   js::Array<double> missing = js::Array<double>{};  // rank.ts:114
   for (double i = 0.0; (i < js::length(x)); i++) {
-    ((js::Number_isNaN_value(js::visit_as<js::Opt<double>>(x, [&](const auto& __v4) { return js::get(__v4, i); })) ? missing : present)).push(i);  // rank.ts:115
+    ((js::Number::isNaN(js::visit_as<double>(x, [&](const auto& __v4) { return js::get(__v4, js::ii(i)); })) ? missing : present)).push(i);  // rank.ts:115
   }  // rank.ts:115
-  js::Array<double> r = ::rs::descriptive::rank::rankValues(js::arg_copy(js::cast<js::Array<double>>(present.map([&](double i) -> double { return js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v5) { return js::get(__v5, i); })); }))), method);  // rank.ts:116
+  js::Array<double> r = ::rs::descriptive::rank::rankValues(js::arg_copy(js::cast<js::Array<double>>(present.map([&](double i) -> double { return js::visit_as<double>(x, [&](const auto& __v5) { return js::get(__v5, i); }); }))), method);  // rank.ts:116
   if ((naLast == std::string_view("remove", 6))) {
     return r;  // rank.ts:121
   }  // rank.ts:121

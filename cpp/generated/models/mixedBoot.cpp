@@ -71,7 +71,7 @@ js::Obj<::rs::_anon::withResponse_Result> withResponse(const js::Dict<std::varia
 
 // mixedBoot.ts:145
 js::Array<double> standIn(const js::Array<double>& y, const js::Opt<std::variant<js::Array<double>, js::Float64Array>>& weights, const js::Array<double>& fitted) {
-  return (js::is_undefined(weights) ? y : js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (((js::seq(js::visit_as<js::Opt<double>>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(weights), [&](const auto& __v8) { return js::get(__v8, i); }), 0.0) && !js::Number::isFinite(v)) ? js::get(fitted, js::ii(i)) : v)); })));  // mixedBoot.ts:146
+  return (js::is_undefined(weights) ? y : js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (((js::seq(js::visit_as<js::Opt<double>>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(weights), [&](const auto& __v8) { return js::get_opt(__v8, js::ii(i)); }), 0.0) && !js::Number::isFinite(v)) ? js::get(fitted, js::ii(i)) : v)); })));  // mixedBoot.ts:146
 }
 
 // mixedBoot.ts:150

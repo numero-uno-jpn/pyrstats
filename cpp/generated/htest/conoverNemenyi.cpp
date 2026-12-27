@@ -68,7 +68,7 @@ js::Obj<::rs::_anon::oneWayRanks_Result> oneWayRanks(const js::Obj<::rs::htest::
 js::Obj<::rs::htest::multipleComparisons::PMCMRResult> kwAllPairsConoverTest(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::conoverNemenyi::ConoverTestOptions>>& options__arg) {
   js::Obj<::rs::htest::conoverNemenyi::ConoverTestOptions> options = js::defaulted<js::Obj<::rs::htest::conoverNemenyi::ConoverTestOptions>>(options__arg, [&]() { return [&]() { auto __o7 = js::make<::rs::htest::conoverNemenyi::ConoverTestOptions>();  return __o7; }(); });
   if (!js::options_known(options, ::rs::htest::conoverNemenyi::KW_ALL_PAIRS_CONOVER_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::conoverNemenyi::KW_ALL_PAIRS_CONOVER_TEST_KEYS), js::arg_copy(js::String("kwAllPairsConoverTest"))); }  // conoverNemenyi.ts:158
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // conoverNemenyi.ts:159
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // conoverNemenyi.ts:159
   (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // conoverNemenyi.ts:160
   js::String adjust = ::rs::htest::conoverNemenyi::adjustMethod(options);  // conoverNemenyi.ts:161
   js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("kwAllPairsConoverTest")));  // conoverNemenyi.ts:162
@@ -93,7 +93,7 @@ js::Obj<::rs::htest::multipleComparisons::PMCMRResult> kwAllPairsConoverTest(std
 js::Obj<::rs::htest::multipleComparisons::PMCMRResult> kwManyOneConoverTest(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::conoverNemenyi::KwManyOneConoverTestOptions>>& options__arg) {
   js::Obj<::rs::htest::conoverNemenyi::KwManyOneConoverTestOptions> options = js::defaulted<js::Obj<::rs::htest::conoverNemenyi::KwManyOneConoverTestOptions>>(options__arg, [&]() { return [&]() { auto __o12 = js::make<::rs::htest::conoverNemenyi::KwManyOneConoverTestOptions>();  return __o12; }(); });
   if (!js::options_known(options, ::rs::htest::conoverNemenyi::KW_MANY_ONE_CONOVER_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::conoverNemenyi::KW_MANY_ONE_CONOVER_TEST_KEYS), js::arg_copy(js::String("kwManyOneConoverTest"))); }  // conoverNemenyi.ts:198
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // conoverNemenyi.ts:199
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // conoverNemenyi.ts:199
   (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // conoverNemenyi.ts:200
   js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // conoverNemenyi.ts:201
   js::String adjust = ::rs::htest::conoverNemenyi::adjustMethod(js::cast<js::Obj<::rs::htest::conoverNemenyi::ConoverTestOptions>>(options));  // conoverNemenyi.ts:202
@@ -133,7 +133,7 @@ double manyOneUpper(double v, const js::Array<double>& lambda, double df, const 
 js::Obj<::rs::htest::multipleComparisons::PMCMRResult> kwAllPairsNemenyiTest(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::conoverNemenyi::KwAllPairsNemenyiTestOptions>>& options__arg) {
   js::Obj<::rs::htest::conoverNemenyi::KwAllPairsNemenyiTestOptions> options = js::defaulted<js::Obj<::rs::htest::conoverNemenyi::KwAllPairsNemenyiTestOptions>>(options__arg, [&]() { return [&]() { auto __o16 = js::make<::rs::htest::conoverNemenyi::KwAllPairsNemenyiTestOptions>();  return __o16; }(); });
   if (!js::options_known(options, ::rs::htest::conoverNemenyi::KW_ALL_PAIRS_NEMENYI_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::conoverNemenyi::KW_ALL_PAIRS_NEMENYI_TEST_KEYS), js::arg_copy(js::String("kwAllPairsNemenyiTest"))); }  // conoverNemenyi.ts:251
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // conoverNemenyi.ts:252
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // conoverNemenyi.ts:252
   (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // conoverNemenyi.ts:253
   js::String dist = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "dist")->dist)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 2>>(js::Array<js::String>{js::String("Tukey"), js::String("Chisquare")}))));  // conoverNemenyi.ts:254
   js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("kwAllPairsNemenyiTest")));  // conoverNemenyi.ts:255
@@ -162,7 +162,7 @@ js::Obj<::rs::htest::conoverNemenyi::Blocks> blocksOf(const std::variant<js::Arr
   js::Array<js::String> labels = js::hole<js::Array<js::String>>();  // conoverNemenyi.ts:287
   if (js::is_undefined(groups)) {
     js::Array<js::Array<double>> rows = js::cast<js::Array<js::Array<double>>>(y);  // conoverNemenyi.ts:289
-    double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o21 = js::get_opt(rows, js::ii(0.0)); if (js::is_nullish(__o21)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o21))); }(), [&]() { return 0.0; });  // conoverNemenyi.ts:290
+    double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o21 = js::get_opt(rows, js::ii(0.0)); if (js::is_nullish(__o21)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o21)); }(), [&]() { return 0.0; });  // conoverNemenyi.ts:290
     if (rows.some([&](js::Array<double> r) -> bool { return (!js::Array_isArray(r) && !js::is_typed_array(r)); })) {
       throw js::TypeError(js::String("'y' must be a matrix (an array of rows) when groups and blocks are not given"));  // conoverNemenyi.ts:291
     }  // conoverNemenyi.ts:291
@@ -177,7 +177,7 @@ js::Obj<::rs::htest::conoverNemenyi::Blocks> blocksOf(const std::variant<js::Arr
       throw js::TypeError(js::String("'blocks' is required with 'groups'"));  // conoverNemenyi.ts:296
     }  // conoverNemenyi.ts:296
     js::Array<double> x = js::Array_from<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y));  // conoverNemenyi.ts:297
-    if (((js::length(x) != js::length(js::cast<js::Array<std::variant<double, js::String>>>(groups))) || (js::length(x) != js::length(js::cast<js::Array<std::variant<double, js::String>>>(blocks))))) {
+    if (((js::length(x) != js::length_as<js::Array<std::variant<double, js::String>>>(groups)) || (js::length(x) != js::length_as<js::Array<std::variant<double, js::String>>>(blocks)))) {
       throw js::RangeError(js::String("'y', 'groups' and 'blocks' must have the same length"));  // conoverNemenyi.ts:298
     }  // conoverNemenyi.ts:298
     js::Array<std::variant<double, js::String>> gl = ::rs::htest::groups::factorLabels(js::cast<js::Array<std::variant<double, js::String>>>(groups));  // conoverNemenyi.ts:299
@@ -246,7 +246,7 @@ js::Obj<::rs::htest::multipleComparisons::PMCMRResult> frdAllPairsConoverTest(st
   }  // conoverNemenyi.ts:384
   if (!js::options_known(c, ::rs::htest::conoverNemenyi::FRD_ALL_PAIRS_CONOVER_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(c), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::conoverNemenyi::FRD_ALL_PAIRS_CONOVER_TEST_KEYS), js::arg_copy(js::String("frdAllPairsConoverTest"))); }  // conoverNemenyi.ts:386
   if (js::Value __c25 = js::string_option(c, js::String("pAdjustMethod")); !js::is_undefined(__c25)) { ::rs::internal::checkOptions::checkOptionChoice(__c25, js::arg_copy(js::String("pAdjustMethod")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::conoverNemenyi::FRD_ALL_PAIRS_CONOVER_TEST_P_ADJUST_METHOD_VALUES), js::arg_copy(js::String("frdAllPairsConoverTest"))); }  // conoverNemenyi.ts:387
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(y));  // conoverNemenyi.ts:388
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(y); }));  // conoverNemenyi.ts:388
   (a = ::rs::internal::missing::naLabels<js::Opt<std::variant<js::Array<std::variant<double, js::String>>, js::Obj<::rs::htest::conoverNemenyi::ConoverTestOptions>>>>(a));  // conoverNemenyi.ts:389
   (b = ::rs::internal::missing::naLabels<js::Opt<js::Array<std::variant<double, js::String>>>>(b));  // conoverNemenyi.ts:390
   bool long_ = (js::Array_isArray(a) || js::is_typed_array(a));  // conoverNemenyi.ts:391
@@ -283,7 +283,7 @@ js::Obj<::rs::htest::multipleComparisons::PMCMRResult> frdAllPairsConoverTest(st
 
 // conoverNemenyi.ts:443
 js::Obj<::rs::htest::multipleComparisons::PMCMRResult> frdAllPairsNemenyiTest(std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array> y, js::Opt<js::Array<std::variant<double, js::String>>> groups, js::Opt<js::Array<std::variant<double, js::String>>> blocks) {
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(y));  // conoverNemenyi.ts:444
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(y); }));  // conoverNemenyi.ts:444
   (groups = ::rs::internal::missing::naLabels<js::Opt<js::Array<std::variant<double, js::String>>>>(groups));  // conoverNemenyi.ts:445
   (blocks = ::rs::internal::missing::naLabels<js::Opt<js::Array<std::variant<double, js::String>>>>(blocks));  // conoverNemenyi.ts:446
   js::Obj<::rs::htest::conoverNemenyi::Blocks> B = ::rs::htest::conoverNemenyi::blocksOf(y, groups, blocks);  // conoverNemenyi.ts:447
@@ -308,7 +308,7 @@ js::Obj<::rs::htest::multipleComparisons::PMCMRResult> frdManyOneNemenyiTest(std
   }  // conoverNemenyi.ts:495
   if (!js::options_known(c, ::rs::htest::conoverNemenyi::FRD_MANY_ONE_NEMENYI_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(c), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::conoverNemenyi::FRD_MANY_ONE_NEMENYI_TEST_KEYS), js::arg_copy(js::String("frdManyOneNemenyiTest"))); }  // conoverNemenyi.ts:497
   if (js::Value __c34 = js::string_option(c, js::String("alternative")); !js::is_undefined(__c34)) { ::rs::internal::checkOptions::checkOptionChoice(__c34, js::arg_copy(js::String("alternative")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::conoverNemenyi::FRD_MANY_ONE_NEMENYI_TEST_ALTERNATIVE_VALUES), js::arg_copy(js::String("frdManyOneNemenyiTest"))); }  // conoverNemenyi.ts:498
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(y));  // conoverNemenyi.ts:499
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(y); }));  // conoverNemenyi.ts:499
   (a = ::rs::internal::missing::naLabels<js::Opt<std::variant<js::Array<std::variant<double, js::String>>, js::Obj<::rs::htest::conoverNemenyi::FrdManyOneNemenyiTestOptions>>>>(a));  // conoverNemenyi.ts:500
   (b = ::rs::internal::missing::naLabels<js::Opt<js::Array<std::variant<double, js::String>>>>(b));  // conoverNemenyi.ts:501
   bool long_ = (js::Array_isArray(a) || js::is_typed_array(a));  // conoverNemenyi.ts:502

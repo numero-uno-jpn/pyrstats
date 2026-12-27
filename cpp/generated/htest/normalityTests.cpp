@@ -26,7 +26,7 @@ js::Array<double> standardized(const js::Array<double>& xs) {
 
 // normalityTests.ts:74
 js::Obj<::rs::htest::normalityTests::NormalityTestResult> adTest(std::variant<js::Array<double>, js::Float64Array> x) {
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // normalityTests.ts:75
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // normalityTests.ts:75
   js::Array<double> xs = ::rs::htest::normalityTests::sorted(x);  // normalityTests.ts:76
   double n = js::length(xs);  // normalityTests.ts:77
   if ((n < 8.0)) {
@@ -66,7 +66,7 @@ js::Obj<::rs::htest::normalityTests::NormalityTestResult> adTest(std::variant<js
 
 // normalityTests.ts:108
 js::Obj<::rs::htest::normalityTests::CvmTestResult> cvmTest(std::variant<js::Array<double>, js::Float64Array> x) {
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // normalityTests.ts:109
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // normalityTests.ts:109
   js::Array<double> xs = ::rs::htest::normalityTests::sorted(x);  // normalityTests.ts:110
   double n = js::length(xs);  // normalityTests.ts:111
   if ((n < 8.0)) {
@@ -107,7 +107,7 @@ js::Obj<::rs::htest::normalityTests::CvmTestResult> cvmTest(std::variant<js::Arr
 
 // normalityTests.ts:145
 js::Obj<::rs::htest::normalityTests::NormalityTestResult> lillieTest(std::variant<js::Array<double>, js::Float64Array> x) {
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // normalityTests.ts:146
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // normalityTests.ts:146
   js::Array<double> xs = ::rs::htest::normalityTests::sorted(x);  // normalityTests.ts:147
   double n = js::length(xs);  // normalityTests.ts:148
   if ((n < 5.0)) {
@@ -153,7 +153,7 @@ js::Obj<::rs::htest::normalityTests::NormalityTestResult> lillieTest(std::varian
 
 // normalityTests.ts:187
 js::Obj<::rs::htest::normalityTests::NormalityTestResult> sfTest(std::variant<js::Array<double>, js::Float64Array> x) {
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // normalityTests.ts:188
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // normalityTests.ts:188
   js::Array<double> xs = ::rs::htest::normalityTests::sorted(x);  // normalityTests.ts:189
   double n = js::length(xs);  // normalityTests.ts:190
   if (((n < 5.0) || (n > 5000.0))) {
@@ -181,7 +181,7 @@ js::Obj<::rs::htest::normalityTests::NormalityTestResult> sfTest(std::variant<js
 js::Obj<::rs::htest::normalityTests::NormalityTestResult> pearsonTest(std::variant<js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::htest::normalityTests::PearsonTestOptions>>& options__arg) {
   js::Obj<::rs::htest::normalityTests::PearsonTestOptions> options = js::defaulted<js::Obj<::rs::htest::normalityTests::PearsonTestOptions>>(options__arg, [&]() { return [&]() { auto __o10 = js::make<::rs::htest::normalityTests::PearsonTestOptions>();  return __o10; }(); });
   if (!js::options_known(options, ::rs::htest::normalityTests::PEARSON_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::normalityTests::PEARSON_TEST_KEYS), js::arg_copy(js::String("pearsonTest"))); }  // normalityTests.ts:237
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // normalityTests.ts:238
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // normalityTests.ts:238
   js::Array<double> xs = ::rs::htest::normalityTests::sorted(x);  // normalityTests.ts:239
   double n = js::length(xs);  // normalityTests.ts:240
   double k = js::nullish<double>(js::deref(options, "nClasses")->nClasses, [&]() { return js::Math::ceil((2.0 * js::pow(n, ((2.0 / 5.0))))); });  // normalityTests.ts:241

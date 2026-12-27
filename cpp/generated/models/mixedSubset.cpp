@@ -15,8 +15,8 @@ js::Array<double> subsetRows(const js::Value& subset, double n, const js::String
   }  // mixedSubset.ts:33
   bool logical = js::cast<js::Array<js::Value>>(subset).every([&](js::Value v) -> bool { return ((js::is_boolean(v) || js::is_null(v)) || js::is_undefined(v)); });  // mixedSubset.ts:34
   if ((logical && js::cast<js::Array<js::Value>>(subset).some([&](js::Value v) -> bool { return js::is_boolean(v); }))) {
-    if ((js::length(js::cast<js::Array<js::Value>>(subset)) != n)) {
-      throw js::RangeError(js::concat(fn, js::String(": a logical subset must have one value per row of the data ("), n, js::String("), not "), js::length(js::cast<js::Array<js::Value>>(subset))));  // mixedSubset.ts:36
+    if ((js::length_as<js::Array<js::Value>>(subset) != n)) {
+      throw js::RangeError(js::concat(fn, js::String(": a logical subset must have one value per row of the data ("), n, js::String("), not "), js::length_as<js::Array<js::Value>>(subset)));  // mixedSubset.ts:36
     }  // mixedSubset.ts:36
     return js::cast<js::Array<double>>(js::cast<js::Array<js::Value>>(subset).flatMap([&](js::Value v, double i) -> js::Array<double> { return ((js::seq(v, true) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // mixedSubset.ts:38
   }  // mixedSubset.ts:35

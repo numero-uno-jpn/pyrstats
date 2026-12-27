@@ -221,7 +221,7 @@ js::Obj<::rs::models::anovaSequential::AnovaTable> anova(const js::Obj<::rs::mod
   if (all.some([&](js::Obj<::rs::models::lm::LmFormulaResult> f) -> bool { return (js::length(js::deref(f, "rows")->rows) != js::length(js::deref(fit, "rows")->rows)); })) {
     throw js::Error(js::String("models were not all fitted to the same size of dataset"));  // anovaSequential.ts:293
   }  // anovaSequential.ts:293
-  auto sameValues = [&](js::Opt<js::Array<double>> a, js::Opt<js::Array<double>> b) -> bool { return (js::seq(a, b) || ((((!js::is_undefined(a) && !js::is_undefined(b)) && (js::length(js::cast<js::Array<double>>(a)) == js::length(js::cast<js::Array<double>>(b)))) && js::cast<js::Array<double>>(a).every([&](double v, double i) -> bool { return js::same_value(v, js::get_opt(js::cast<js::Array<double>>(b), js::ii(i))); })))); };  // anovaSequential.ts:296
+  auto sameValues = [&](js::Opt<js::Array<double>> a, js::Opt<js::Array<double>> b) -> bool { return (js::seq(a, b) || ((((!js::is_undefined(a) && !js::is_undefined(b)) && (js::length_as<js::Array<double>>(a) == js::length_as<js::Array<double>>(b))) && js::cast<js::Array<double>>(a).every([&](double v, double i) -> bool { return js::same_value(v, js::get_opt(js::cast<js::Array<double>>(b), js::ii(i))); })))); };  // anovaSequential.ts:296
   if (all.some([&](js::Obj<::rs::models::lm::LmFormulaResult> f) -> bool { return !js::fn_of(sameValues, "sameValues")(js::cast<js::Opt<js::Array<double>>>(js::deref(f, "rows")->rows), js::cast<js::Opt<js::Array<double>>>(js::deref(fit, "rows")->rows)); })) {
     throw js::Error(js::String("models were not all fitted to the same rows of the data"));  // anovaSequential.ts:298
   }  // anovaSequential.ts:298

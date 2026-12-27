@@ -9,7 +9,7 @@ js::Array<js::Array<double>> identity(double n) {
 // emmLinalg.ts:15
 js::Array<js::Array<double>> transpose(const js::Array<js::Array<double>>& a, js::Opt<double> ncol) {
   double r = js::length(a);  // emmLinalg.ts:16
-  double c = js::nullish<double>(js::nullish<js::Opt<double>>(ncol, [&]() { return [&]() -> js::Opt<double> { auto __o1 = js::get_opt(a, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o1))); }(); }), [&]() { return 0.0; });  // emmLinalg.ts:17
+  double c = js::nullish<double>(js::nullish<js::Opt<double>>(ncol, [&]() { return [&]() -> js::Opt<double> { auto __o1 = js::get_opt(a, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o1)); }(); }), [&]() { return 0.0; });  // emmLinalg.ts:17
   js::Array<js::Array<double>> out = ::rs::internal::denseHelpers::zeros(c, js::cast<js::Opt<double>>(r));  // emmLinalg.ts:18
   for (double i = 0.0; (i < r); i++) {
     for (double j = 0.0; (j < c); j++) {
@@ -23,7 +23,7 @@ js::Array<js::Array<double>> transpose(const js::Array<js::Array<double>>& a, js
 js::Array<js::Array<double>> mul(const js::Array<js::Array<double>>& a, const js::Array<js::Array<double>>& b) {
   double r = js::length(a);  // emmLinalg.ts:24
   double k = js::length(b);  // emmLinalg.ts:25
-  double c = js::nullish<double>([&]() -> js::Opt<double> { auto __o2 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o2)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o2))); }(), [&]() { return 0.0; });  // emmLinalg.ts:26
+  double c = js::nullish<double>([&]() -> js::Opt<double> { auto __o2 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o2)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o2)); }(), [&]() { return 0.0; });  // emmLinalg.ts:26
   js::Array<js::Array<double>> out = ::rs::internal::denseHelpers::zeros(r, js::cast<js::Opt<double>>(c));  // emmLinalg.ts:27
   for (double i = 0.0; (i < r); i++) {
     js::Array<double> ai = js::get(a, js::ii(i));  // emmLinalg.ts:29
@@ -45,8 +45,8 @@ js::Array<js::Array<double>> mul(const js::Array<js::Array<double>>& a, const js
 // emmLinalg.ts:42
 js::Array<js::Array<double>> crossMul(const js::Array<js::Array<double>>& a, const js::Array<js::Array<double>>& b) {
   double n = js::length(a);  // emmLinalg.ts:43
-  double r = js::nullish<double>([&]() -> js::Opt<double> { auto __o3 = js::get_opt(a, js::ii(0.0)); if (js::is_nullish(__o3)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o3))); }(), [&]() { return 0.0; });  // emmLinalg.ts:44
-  double c = js::nullish<double>([&]() -> js::Opt<double> { auto __o4 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o4)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o4))); }(), [&]() { return 0.0; });  // emmLinalg.ts:45
+  double r = js::nullish<double>([&]() -> js::Opt<double> { auto __o3 = js::get_opt(a, js::ii(0.0)); if (js::is_nullish(__o3)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o3)); }(), [&]() { return 0.0; });  // emmLinalg.ts:44
+  double c = js::nullish<double>([&]() -> js::Opt<double> { auto __o4 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o4)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o4)); }(), [&]() { return 0.0; });  // emmLinalg.ts:45
   js::Array<js::Array<double>> out = ::rs::internal::denseHelpers::zeros(r, js::cast<js::Opt<double>>(c));  // emmLinalg.ts:46
   for (double l = 0.0; (l < n); l++) {
     js::Array<double> al = js::get(a, js::ii(l));  // emmLinalg.ts:48
@@ -185,7 +185,7 @@ js::Obj<::rs::_anon::rowBasis_Result> rowBasis(const js::Array<js::Array<double>
 js::Array<js::Array<double>> householderComplement(const js::Array<js::Array<double>>& m, js::Opt<double> tol__arg) {
   double tol = js::defaulted<double>(tol__arg, [&]() { return 1e-7; });
   double n = js::length(m);  // emmLinalg.ts:163
-  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o6 = js::get_opt(m, js::ii(0.0)); if (js::is_nullish(__o6)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o6))); }(), [&]() { return 0.0; });  // emmLinalg.ts:164
+  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o6 = js::get_opt(m, js::ii(0.0)); if (js::is_nullish(__o6)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o6)); }(), [&]() { return 0.0; });  // emmLinalg.ts:164
   js::Array<js::Array<double>> x = js::cast<js::Array<js::Array<double>>>(m.map([&](js::Array<double> r) -> js::Array<double> { return js::array_lit<double>{js::spread(r)}.a; }));  // emmLinalg.ts:165
   js::Array<js::Obj<::rs::_anon::householderComplement_reflItem>> refl = js::Array<js::Obj<::rs::_anon::householderComplement_reflItem>>{};  // emmLinalg.ts:167
   for (double c = 0.0; ((c < k) && (js::length(refl) < n)); c++) {

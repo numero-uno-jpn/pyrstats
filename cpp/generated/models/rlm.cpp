@@ -216,11 +216,11 @@ js::Array<double> weightedLeastSquares(const js::Array<js::Array<double>>& x, co
     rows.push(js::cast<js::Array<double>>(js::get(x, js::ii(i)).map([&](double v) -> double { return (v * sw); })));  // rlm.ts:445
     response.push((js::get(y, js::ii(i)) * sw));  // rlm.ts:446
   }  // rlm.ts:441
-  if (((js::length(rows) == 0.0) || ((js::is_undefined(alias) && (js::length(rows) < (js::nullish<double>([&]() -> js::Opt<double> { auto __o17 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o17)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o17))); }(), [&]() { return 0.0; }))))))) {
+  if (((js::length(rows) == 0.0) || ((js::is_undefined(alias) && (js::length(rows) < (js::nullish<double>([&]() -> js::Opt<double> { auto __o17 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o17)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o17)); }(), [&]() { return 0.0; }))))))) {
     throw js::Error(js::String("'x' is singular: singular fits are not implemented in 'rlm'"));  // rlm.ts:448
   }  // rlm.ts:448
   auto pow2 = [&](double m) -> double { return ((((m > 0.0) && js::Number::isFinite(m)) ? js::pow(2.0, js::Math::min(1023.0, js::Math::round(js::Math::log2(m)))) : 1.0)); };  // rlm.ts:454
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o18 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o18)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o18))); }(), [&]() { return 0.0; });  // rlm.ts:455
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o18 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o18)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o18)); }(), [&]() { return 0.0; });  // rlm.ts:455
   js::Array<double> scales = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return js::fn_of(pow2, "pow2")(js::cast<double>(rows.reduce([&](double m, js::Array<double> row) -> double { return js::Math::max(m, js::Math::abs(js::get(row, js::ii(j)))); }, 0.0))); });  // rlm.ts:456
   double ys = js::fn_of(pow2, "pow2")(js::cast<double>(response.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)));  // rlm.ts:457
   js::Obj<::rs::linalg::qr::QR> decomposition = ::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(rows.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v / js::get(scales, js::ii(j))); })); }))), js::cast<js::Opt<js::Obj<::rs::linalg::qr::QROptions>>>([&]() { auto __o19 = js::make<::rs::linalg::qr::QROptions>(); __o19->tol = js::cast<js::Opt<double>>(1e-12); return __o19; }()));  // rlm.ts:458
@@ -236,7 +236,7 @@ js::Array<double> weightedLeastSquares(const js::Array<js::Array<double>>& x, co
 
 // rlm.ts:467
 js::Array<js::Array<double>> crossProduct(const js::Array<js::Array<double>>& x, const js::Array<double>& weights) {
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o20 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o20)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o20))); }(), [&]() { return 0.0; });  // rlm.ts:468
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o20 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o20)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o20)); }(), [&]() { return 0.0; });  // rlm.ts:468
   js::Array<js::Array<double>> out = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // rlm.ts:469
   for (double i = 0.0; (i < js::length(x)); i++) {
     double w = js::get(weights, js::ii(i));  // rlm.ts:471
@@ -259,7 +259,7 @@ js::Array<js::Array<double>> crossProduct(const js::Array<js::Array<double>>& x,
 
 // rlm.ts:488
 js::Obj<::rs::models::rlm::UnscaledCovariance> unscaledCovariance(const js::Array<js::Array<double>>& x, const js::Array<double>& weights) {
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o21 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o21)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o21))); }(), [&]() { return 0.0; });  // rlm.ts:489
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o21 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o21)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o21)); }(), [&]() { return 0.0; });  // rlm.ts:489
   js::Array<double> scales = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double {
   double m = 0.0;  // rlm.ts:491
   for (double i = 0.0; (i < js::length(x)); i++) {
@@ -393,7 +393,7 @@ js::Obj<::rs::models::rlm::RobustStart> ltsStart(const js::Array<js::Array<doubl
     throw js::RangeError(js::String("deterministic LTS initialization does not support case weights"));  // rlm.ts:615
   }  // rlm.ts:614
   double n = js::length(y);  // rlm.ts:617
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o26 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o26)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o26))); }(), [&]() { return 0.0; });  // rlm.ts:617
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o26 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o26)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o26)); }(), [&]() { return 0.0; });  // rlm.ts:617
   double h = (js::Math::floor((n / 2.0)) + js::Math::floor((((p + 1.0)) / 2.0)));  // rlm.ts:618
   if ((h < p)) {
     throw js::RangeError(js::String("not enough observations for a high-breakdown LTS start"));  // rlm.ts:619
@@ -508,7 +508,7 @@ js::Obj<::rs::models::rlm::RobustStart> sStart(const js::Array<js::Array<double>
     throw js::RangeError(js::String("MM estimation does not support case weights"));  // rlm.ts:716
   }  // rlm.ts:715
   double n = js::length(y);  // rlm.ts:718
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o37 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o37)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o37))); }(), [&]() { return 0.0; });  // rlm.ts:718
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o37 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o37)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o37)); }(), [&]() { return 0.0; });  // rlm.ts:718
   if ((n <= p)) {
     throw js::RangeError(js::String("not enough observations for a high-breakdown S start"));  // rlm.ts:719
   }  // rlm.ts:719
@@ -665,7 +665,7 @@ js::Obj<::rs::models::rlm::RlmResult> rlmFit(const js::String& formula, const js
   js::Array<js::Array<double>> x = (zeroRows ? allX.filter(positive) : allX);  // rlm.ts:849
   js::Array<double> y = (zeroRows ? allY.filter(positive) : allY);  // rlm.ts:850
   js::Array<double> observationWeights = (zeroRows ? allWeights.filter(positive) : allWeights);  // rlm.ts:851
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o50 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o50)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o50))); }(), [&]() { return 0.0; });  // rlm.ts:852
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o50 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o50)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o50)); }(), [&]() { return 0.0; });  // rlm.ts:852
   if ((p == 0.0)) {
     throw js::Error(js::String("model has no coefficients"));  // rlm.ts:853
   }  // rlm.ts:853

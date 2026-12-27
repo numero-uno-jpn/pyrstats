@@ -142,7 +142,7 @@ js::Obj<::rs::internal::dataUsage::Usage> formulaMissing(const js::String& formu
         js::deref(u, "drop")->drop(i, js::String("missing"), js::cast<js::Opt<js::String>>(k));  // naFail.ts:115
       }  // naFail.ts:115
     }  // naFail.ts:115
-    if (((js::deref(u, "has")->has(i) || js::is_undefined(w)) || (js::length(js::cast<js::Array<js::Value>>(w)) != n))) {
+    if (((js::deref(u, "has")->has(i) || js::is_undefined(w)) || (js::length_as<js::Array<js::Value>>(w) != n))) {
       continue;
     }  // naFail.ts:116
     if (js::fn_of(miss, "miss")(js::get_elem<js::Value>(w, i))) {

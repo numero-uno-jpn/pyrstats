@@ -3,7 +3,7 @@ namespace rs::linalg::schur {
 
 // schur.ts:56
 js::Obj<::rs::linalg::schur::SchurResult> schur(js::Array<std::variant<js::Array<double>, js::Float64Array>> x) {
-  (x = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // schur.ts:57
+  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // schur.ts:57
   js::Obj<::rs::linalg::matrix::Mat> A = ::rs::linalg::matrix::toMat(x);  // schur.ts:58
   ::rs::linalg::matrix::requireSquare(A);  // schur.ts:59
   double n = js::deref(A, "nrow")->nrow;  // schur.ts:60

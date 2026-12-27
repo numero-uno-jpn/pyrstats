@@ -7,6 +7,7 @@
   "internal/roundingTies",
   "internal/sortNumbers",
   "special/dd",
+  "internal/lanes",
   "linalg/dot",
   "internal/summary",
   "internal/nullableOptions",
@@ -114,6 +115,20 @@
   "causal/mediationProcedures",
   "causal/moderation",
   "causal/weightit",
+  "internal/eventCode",
+  "distributions/chisq",
+  "models/tiedTimes",
+  "models/riskSets",
+  "models/designBasis",
+  "htest/groups",
+  "models/survivalFormula",
+  "models/penalizedCox",
+  "models/frailty",
+  "models/naFail",
+  "models/coxph",
+  "models/coxphResidualsMore",
+  "models/coxphResiduals",
+  "causal/weightitModels",
   "internal/dataMark",
   "descriptive/dataFrames",
   "data/grouping",
@@ -122,7 +137,6 @@
   "internal/frameLengths",
   "htest/testFormula",
   "htest/types",
-  "models/naFail",
   "htest/cor",
   "descriptive/rank",
   "descriptive/cov",
@@ -132,7 +146,6 @@
   "internal/fft",
   "descriptive/density",
   "internal/covmat",
-  "distributions/chisq",
   "optim/lbfgsb",
   "optim/optim",
   "descriptive/factanal",
@@ -183,7 +196,6 @@
   "format/rows",
   "format/generic",
   "htest/pAdjust",
-  "models/designBasis",
   "models/mixedDeviance",
   "models/glmerGradient",
   "models/glmerDeviance",
@@ -247,7 +259,6 @@
   "models/scaledTables",
   "models/anovaSequential",
   "models/aovStrata",
-  "htest/groups",
   "htest/aov",
   "htest/binomCI",
   "htest/binomTest",
@@ -299,16 +310,10 @@
   "htest/pwr",
   "htest/smoothRoc",
   "htest/rocVar",
-  "models/tiedTimes",
   "htest/sampleSize",
   "htest/sampleSizeExtra",
   "htest/scheffe",
   "htest/selectionDesign",
-  "internal/eventCode",
-  "models/survivalFormula",
-  "models/penalizedCox",
-  "models/frailty",
-  "models/coxph",
   "models/survival",
   "models/survfitCoxph",
   "htest/timeROC",
@@ -382,8 +387,6 @@
   "models/competingRisks",
   "models/concordance",
   "models/coxme",
-  "models/coxphResidualsMore",
-  "models/coxphResiduals",
   "models/coxZph",
   "models/emmRma",
   "models/gee",
@@ -496,12 +499,16 @@
   "internal/roundingTies": [],
   "internal/sortNumbers": [],
   "special/dd": [],
+  "internal/lanes": [
+   "special/dd"
+  ],
   "linalg/dot": [],
   "internal/summary": [
    "internal/roundingTies",
    "internal/sortNumbers",
    "special/dd",
    "special/dd",
+   "internal/lanes",
    "linalg/dot"
   ],
   "internal/nullableOptions": [],
@@ -1218,6 +1225,118 @@
    "internal/dataUsage",
    "internal/checkOptions"
   ],
+  "internal/eventCode": [
+   "internal/levels"
+  ],
+  "distributions/chisq": [
+   "internal/missing",
+   "internal/vectorize",
+   "internal/recycle",
+   "distributions/gamma",
+   "distributions/nchisq",
+   "internal/checkOptions"
+  ],
+  "models/tiedTimes": [
+   "internal/summary"
+  ],
+  "models/riskSets": [],
+  "models/designBasis": [
+   "models/mixedBasis"
+  ],
+  "htest/groups": [
+   "internal/levels",
+   "models/modelFrame",
+   "internal/extremes",
+   "internal/summary",
+   "internal/dataUsage"
+  ],
+  "models/survivalFormula": [
+   "htest/core/simulate",
+   "htest/groups",
+   "internal/missing",
+   "internal/levels",
+   "internal/dataUsage",
+   "internal/eventCode",
+   "models/formula",
+   "models/formulaExpr",
+   "models/modelMatrix",
+   "models/formulaPredict"
+  ],
+  "models/penalizedCox": [],
+  "models/frailty": [
+   "internal/denseHelpers",
+   "models/coxph",
+   "models/designBasis",
+   "models/mixedBasis",
+   "distributions/chisq",
+   "distributions/normal",
+   "special/gamma",
+   "optim/localmin",
+   "numerics/integrate",
+   "models/penalizedCox",
+   "models/tiedTimes"
+  ],
+  "models/naFail": [
+   "models/formula",
+   "models/formulaExpr",
+   "models/naAction",
+   "internal/dataUsage"
+  ],
+  "models/coxph": [
+   "internal/missing",
+   "internal/denseHelpers",
+   "distributions/chisq",
+   "distributions/normal",
+   "internal/levels",
+   "internal/summary",
+   "models/tiedTimes",
+   "models/riskSets",
+   "models/designBasis",
+   "models/mixedBasis",
+   "internal/warnings",
+   "internal/extremes",
+   "models/survivalFormula",
+   "models/frailty",
+   "models/naAction",
+   "models/naFail",
+   "models/naAction",
+   "internal/eventCode",
+   "internal/dataUsage",
+   "internal/checkOptions",
+   "internal/optionalArgs"
+  ],
+  "models/coxphResidualsMore": [
+   "models/survivalFormula",
+   "internal/summary",
+   "internal/denseHelpers",
+   "models/designBasis",
+   "models/mixedBasis"
+  ],
+  "models/coxphResiduals": [
+   "internal/missing",
+   "internal/levels",
+   "models/coxph",
+   "models/naAction",
+   "models/coxphResidualsMore",
+   "internal/checkOptions"
+  ],
+  "causal/weightitModels": [
+   "internal/missing",
+   "distributions/logistic",
+   "distributions/normal",
+   "internal/eventCode",
+   "internal/dataUsage",
+   "internal/levels",
+   "internal/extremes",
+   "internal/summary",
+   "internal/warnings",
+   "models/coxph",
+   "models/coxphResiduals",
+   "models/designBasis",
+   "models/glm",
+   "models/naAction",
+   "internal/checkOptions"
+  ],
   "internal/dataMark": [],
   "descriptive/dataFrames": [
    "models/modelFrame",
@@ -1261,12 +1380,6 @@
    "htest/core/simulate"
   ],
   "htest/types": [],
-  "models/naFail": [
-   "models/formula",
-   "models/formulaExpr",
-   "models/naAction",
-   "internal/dataUsage"
-  ],
   "htest/cor": [
    "internal/sampleForm",
    "internal/sortNumbers",
@@ -1334,14 +1447,6 @@
   "internal/covmat": [
    "linalg/eigen",
    "linalg/matrix"
-  ],
-  "distributions/chisq": [
-   "internal/missing",
-   "internal/vectorize",
-   "internal/recycle",
-   "distributions/gamma",
-   "distributions/nchisq",
-   "internal/checkOptions"
   ],
   "optim/lbfgsb": [],
   "optim/optim": [
@@ -1743,9 +1848,6 @@
    "internal/missing",
    "internal/summary",
    "internal/checkOptions"
-  ],
-  "models/designBasis": [
-   "models/mixedBasis"
   ],
   "models/mixedDeviance": [
    "linalg/chol",
@@ -2217,12 +2319,6 @@
    "models/formula",
    "models/modelMatrix",
    "models/anovaSequential"
-  ],
-  "htest/groups": [
-   "internal/levels",
-   "models/modelFrame",
-   "internal/extremes",
-   "internal/dataUsage"
   ],
   "htest/aov": [
    "internal/typed",
@@ -2871,9 +2967,6 @@
    "internal/dataUsage",
    "internal/checkOptions"
   ],
-  "models/tiedTimes": [
-   "internal/summary"
-  ],
   "htest/sampleSize": [
    "internal/typed",
    "internal/missing",
@@ -2913,57 +3006,6 @@
    "distributions/binomial",
    "internal/checkOptions"
   ],
-  "internal/eventCode": [
-   "internal/levels"
-  ],
-  "models/survivalFormula": [
-   "htest/core/simulate",
-   "htest/groups",
-   "internal/missing",
-   "internal/levels",
-   "internal/dataUsage",
-   "internal/eventCode",
-   "models/formula",
-   "models/formulaExpr",
-   "models/modelMatrix",
-   "models/formulaPredict"
-  ],
-  "models/penalizedCox": [],
-  "models/frailty": [
-   "internal/denseHelpers",
-   "models/coxph",
-   "models/designBasis",
-   "models/mixedBasis",
-   "distributions/chisq",
-   "distributions/normal",
-   "special/gamma",
-   "optim/localmin",
-   "numerics/integrate",
-   "models/penalizedCox",
-   "models/tiedTimes"
-  ],
-  "models/coxph": [
-   "internal/missing",
-   "internal/denseHelpers",
-   "distributions/chisq",
-   "distributions/normal",
-   "internal/levels",
-   "internal/summary",
-   "models/tiedTimes",
-   "models/designBasis",
-   "models/mixedBasis",
-   "internal/warnings",
-   "internal/extremes",
-   "models/survivalFormula",
-   "models/frailty",
-   "models/naAction",
-   "models/naFail",
-   "models/naAction",
-   "internal/eventCode",
-   "internal/dataUsage",
-   "internal/checkOptions",
-   "internal/optionalArgs"
-  ],
   "models/survival": [
    "internal/frameLengths",
    "internal/missing",
@@ -2976,6 +3018,7 @@
    "models/tiedTimes",
    "internal/warnings",
    "internal/summary",
+   "special/dd",
    "models/survivalFormula",
    "models/offsets",
    "models/survfitCoxph",
@@ -3640,6 +3683,7 @@
   ],
   "models/coxme": [
    "models/offsets",
+   "models/riskSets",
    "internal/extremes",
    "internal/missing",
    "internal/summary",
@@ -3658,21 +3702,6 @@
    "models/naFail",
    "models/naAction",
    "internal/dataUsage",
-   "internal/checkOptions"
-  ],
-  "models/coxphResidualsMore": [
-   "models/survivalFormula",
-   "internal/summary",
-   "internal/denseHelpers",
-   "models/designBasis",
-   "models/mixedBasis"
-  ],
-  "models/coxphResiduals": [
-   "internal/missing",
-   "internal/levels",
-   "models/coxph",
-   "models/naAction",
-   "models/coxphResidualsMore",
    "internal/checkOptions"
   ],
   "models/coxZph": [
@@ -4226,6 +4255,7 @@
    "models/modelMatrix",
    "models/formula",
    "models/formulaPredict",
+   "internal/summary",
    "internal/warnings",
    "models/naAction",
    "models/naFail",
@@ -4248,6 +4278,7 @@
    "internal/checkOptions"
   ],
   "multivariate/princomp": [
+   "internal/summary",
    "internal/missing",
    "internal/missing",
    "internal/warnings",
@@ -4443,6 +4474,7 @@
    "internal/checkOptions"
   ],
   "timeseries/statsTs": [
+   "internal/summary",
    "internal/integer",
    "internal/missing",
    "distributions/chisq",
@@ -4489,6 +4521,7 @@
   "smoothing/smoothSpline": [
    "internal/missing",
    "internal/denseHelpers",
+   "internal/summary",
    "models/formulaExpr",
    "optim/localmin",
    "descriptive/quantile",
@@ -4579,6 +4612,7 @@
   "timeseries/ets": [
    "internal/memoize",
    "internal/missing",
+   "internal/denseHelpers",
    "optim/optim",
    "internal/warnings",
    "distributions/normal",
@@ -4745,6 +4779,16 @@
    "  {\"special/dd\", \"ddDivNum\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::array<double, 2>>(a, 0); auto a1 = js::replay::arg<double>(a, 1); js::replay::call_start(); auto r = ::rs::special::dd::ddDivNum(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"special/dd\", \"ddLog\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::array<double, 2>>(a, 0); js::replay::call_start(); auto r = ::rs::special::dd::ddLog(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},"
   ],
+  "internal/lanes": [
+   "  {\"internal/lanes\", \"laneSum\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::lanes::laneSum(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/lanes\", \"laneDeviations\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<double>(a, 1); auto a2 = js::replay::arg<double>(a, 2); auto a3 = js::replay::arg<double>(a, 3); js::replay::call_start(); auto r = ::rs::internal::lanes::laneDeviations(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/lanes\", \"laneSquares\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::internal::lanes::Terms>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::lanes::laneSquares(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/lanes\", \"laneProducts\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::internal::lanes::Terms>>(a, 0); auto a1 = js::replay::arg<js::Obj<::rs::internal::lanes::Terms>>(a, 1); js::replay::call_start(); auto r = ::rs::internal::lanes::laneProducts(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/lanes\", \"splitSum\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::lanes::splitSum(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/lanes\", \"cutOf\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::lanes::cutOf(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/lanes\", \"splitSquares\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::internal::lanes::Cut>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::lanes::splitSquares(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/lanes\", \"splitProducts\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::internal::lanes::Cut>>(a, 0); auto a1 = js::replay::arg<js::Obj<::rs::internal::lanes::Cut>>(a, 1); auto a2 = js::replay::arg<js::Obj<::rs::internal::lanes::Bounded>>(a, 2); auto a3 = js::replay::arg<js::Obj<::rs::internal::lanes::Bounded>>(a, 3); auto a4 = js::replay::arg<double>(a, 4); auto a5 = js::replay::arg<double>(a, 5); js::replay::call_start(); auto r = ::rs::internal::lanes::splitProducts(std::move(a0), std::move(a1), std::move(a2), std::move(a3), std::move(a4), std::move(a5)); js::replay::call_end(); return js::replay::to_json(r); }},"
+  ],
   "linalg/dot": [
    "  {\"linalg/dot\", \"splitDouble\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<double>(a, 0); js::replay::call_start(); auto r = ::rs::linalg::dot::splitDouble(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"linalg/dot\", \"rescaledDot\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); auto a2 = js::replay::arg<double>(a, 2); js::replay::call_start(); auto r = ::rs::linalg::dot::rescaledDot(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
@@ -4753,12 +4797,18 @@
    "  {\"linalg/dot\", \"checkedDot\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); auto a2 = js::replay::arg<double>(a, 2); js::replay::call_start(); auto r = ::rs::linalg::dot::checkedDot(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},"
   ],
   "internal/summary": [
+   "  {\"internal/summary\", \"allFinite\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::allFinite(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"wideSum\", [](const js::replay::json& a) -> js::replay::json {  js::replay::call_start(); auto r = ::rs::internal::summary::wideSum(); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"wideSumAdd\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::internal::summary::WideSum>>(a, 0); auto a1 = js::replay::arg<double>(a, 1); auto a2 = js::replay::arg<double>(a, 2); js::replay::call_start(); ::rs::internal::summary::wideSumAdd(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::undefined_json(); }},",
    "  {\"internal/summary\", \"wideSumValue\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::internal::summary::WideSum>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::wideSumValue(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"ldexp\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<double>(a, 0); auto a1 = js::replay::arg<double>(a, 1); js::replay::call_start(); auto r = ::rs::internal::summary::ldexp(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"ldexpAll\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<double>(a, 1); js::replay::call_start(); auto r = ::rs::internal::summary::ldexpAll(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"ldexpWide\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<double>(a, 0); auto a1 = js::replay::arg<double>(a, 1); js::replay::call_start(); auto r = ::rs::internal::summary::ldexpWide(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/summary\", \"settled\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::internal::lanes::Bounded>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::settled(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/summary\", \"quickMoments\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::quickMoments(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/summary\", \"quickVariance\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::quickVariance(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/summary\", \"quickCovariance\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::internal::summary::QuickMoments>>(a, 0); auto a1 = js::replay::arg<js::Obj<::rs::internal::summary::QuickMoments>>(a, 1); js::replay::call_start(); auto r = ::rs::internal::summary::quickCovariance(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/summary\", \"quickMean\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::quickMean(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"meanDD\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::meanDD(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"mean\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::mean(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"variance\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::variance(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
@@ -4766,6 +4816,7 @@
    "  {\"internal/summary\", \"standardDeviation\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::standardDeviation(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"covariance\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); js::replay::call_start(); auto r = ::rs::internal::summary::covariance(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"covarianceOf\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::internal::summary::Center>>(a, 0); auto a1 = js::replay::arg<js::Obj<::rs::internal::summary::Center>>(a, 1); js::replay::call_start(); auto r = ::rs::internal::summary::covarianceOf(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/summary\", \"unitExponent\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::unitExponent(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"centered\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::centered(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"center\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::center(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"centeredParts\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::centeredParts(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
@@ -4773,6 +4824,9 @@
    "  {\"internal/summary\", \"sumProducts3\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::internal::summary::Center>>(a, 0); auto a1 = js::replay::arg<js::Obj<::rs::internal::summary::Center>>(a, 1); js::replay::call_start(); auto r = ::rs::internal::summary::sumProducts3(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"crossSums3\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::internal::summary::Deviations>>(a, 0); auto a1 = js::replay::arg<js::Obj<::rs::internal::summary::Deviations>>(a, 1); js::replay::call_start(); auto r = ::rs::internal::summary::crossSums3(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"standardize\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::standardize(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/summary\", \"farOrigin\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::farOrigin(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/summary\", \"meanDifference\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); auto a2 = js::replay::arg<double>(a, 2); auto a3 = js::replay::arg<double>(a, 3); js::replay::call_start(); auto r = ::rs::internal::summary::meanDifference(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/summary\", \"meanLess\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<double>(a, 1); auto a2 = js::replay::arg<double>(a, 2); js::replay::call_start(); auto r = ::rs::internal::summary::meanLess(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"groupMoments\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::groupMoments(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"pairedDifferences\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); js::replay::call_start(); auto r = ::rs::internal::summary::pairedDifferences(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"satterthwaiteDf\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); js::replay::call_start(); auto r = ::rs::internal::summary::satterthwaiteDf(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
@@ -4782,6 +4836,7 @@
    "  {\"internal/summary\", \"rank\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::rank(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"tieCounts\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::tieCounts(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"dropNaN\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::String>>(a, 2); js::replay::call_start(); auto r = ::rs::internal::summary::dropNaN(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/summary\", \"hasNaN\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 0); js::replay::call_start(); auto r = ::rs::internal::summary::hasNaN(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"completePairs\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(a, 2); auto a3 = js::replay::arg<js::Opt<js::String>>(a, 3); auto a4 = js::replay::arg<js::Opt<std::array<js::String, 2>>>(a, 4); js::replay::call_start(); auto r = ::rs::internal::summary::completePairs(std::move(a0), std::move(a1), std::move(a2), std::move(a3), std::move(a4)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"squareOver\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<double>(a, 0); auto a1 = js::replay::arg<double>(a, 1); js::replay::call_start(); auto r = ::rs::internal::summary::squareOver(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"internal/summary\", \"productOver\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<double>(a, 0); auto a1 = js::replay::arg<double>(a, 1); auto a2 = js::replay::arg<double>(a, 2); js::replay::call_start(); auto r = ::rs::internal::summary::productOver(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
@@ -5500,6 +5555,92 @@
    "  {\"causal/weightit\", \"trimWeights\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(a, 0); auto a1 = js::replay::arg<js::Obj<::rs::causal::weightit::TrimWeightsOptions>>(a, 1); js::replay::call_start(); auto r = ::rs::causal::weightit::trimWeights(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"causal/weightit\", \"weightSummary\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::causal::weightit::WeightitResult>>(a, 0); js::replay::call_start(); auto r = ::rs::causal::weightit::weightSummary(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},"
   ],
+  "internal/eventCode": [
+   "  {\"internal/eventCode\", \"foundValues\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Value>>(a, 0); auto a1 = js::replay::arg<js::Opt<double>>(a, 1); js::replay::call_start(); auto r = ::rs::internal::eventCode::foundValues(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/eventCode\", \"readEvent\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Value>>(a, 0); auto a1 = js::replay::arg<js::String>(a, 1); js::replay::call_start(); auto r = ::rs::internal::eventCode::readEvent(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/eventCode\", \"eventStatus\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Value>>(a, 0); auto a1 = js::replay::arg<js::String>(a, 1); auto a2 = js::replay::arg<js::Opt<js::String>>(a, 2); js::replay::call_start(); auto r = ::rs::internal::eventCode::eventStatus(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"internal/eventCode\", \"eventStatusLevels\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Value>>(a, 0); auto a1 = js::replay::arg<js::Value>(a, 1); auto a2 = js::replay::arg<js::String>(a, 2); auto a3 = js::replay::arg<js::Opt<js::String>>(a, 3); auto a4 = js::replay::arg<js::Opt<js::String>>(a, 4); auto a5 = js::replay::arg<js::Opt<bool>>(a, 5); js::replay::call_start(); auto r = ::rs::internal::eventCode::eventStatusLevels(std::move(a0), std::move(a1), std::move(a2), std::move(a3), std::move(a4), std::move(a5)); js::replay::call_end(); return js::replay::to_json(r); }},"
+  ],
+  "distributions/chisq": [
+   "  {\"distributions/chisq\", \"dchisq\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<double, js::Array<double>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<std::variant<double, js::Array<double>, js::Float64Array>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::internal::recycle::Recycled_DensityOptions_NoncentralOption>>>(a, 2); js::replay::call_start(); auto r = ::rs::distributions::chisq::dchisq(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"distributions/chisq\", \"pchisq\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<double, js::Array<double>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<std::variant<double, js::Array<double>, js::Float64Array>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>(a, 2); js::replay::call_start(); auto r = ::rs::distributions::chisq::pchisq(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"distributions/chisq\", \"qchisq\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<double, js::Array<double>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<std::variant<double, js::Array<double>, js::Float64Array>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>(a, 2); js::replay::call_start(); auto r = ::rs::distributions::chisq::qchisq(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},"
+  ],
+  "models/tiedTimes": [
+   "  {\"models/tiedTimes\", \"mergeTiedTimes\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); js::replay::call_start(); auto r = ::rs::models::tiedTimes::mergeTiedTimes(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},"
+  ],
+  "models/riskSets": [
+   "  {\"models/riskSets\", \"constantInRiskSets\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Array<double>>>(a, 2); auto a3 = js::replay::arg<js::Array<bool>>(a, 3); auto a4 = js::replay::arg<js::Array<double>>(a, 4); js::replay::call_start(); auto r = ::rs::models::riskSets::constantInRiskSets(std::move(a0), std::move(a1), std::move(a2), std::move(a3), std::move(a4)); js::replay::call_end(); return js::replay::to_json(r); }},"
+  ],
+  "models/designBasis": [
+   "  {\"models/designBasis\", \"designBasis\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); auto a1 = js::replay::arg<js::Opt<js::Set<double>>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Array<double>>>(a, 2); js::replay::call_start(); auto r = ::rs::models::designBasis::designBasis(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/designBasis\", \"toBasis\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); js::replay::call_start(); auto r = ::rs::models::designBasis::toBasis(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/designBasis\", \"rowOnBasis\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); js::replay::call_start(); auto r = ::rs::models::designBasis::rowOnBasis(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/designBasis\", \"covarianceOfDesign\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); auto a1 = js::replay::arg<js::Array<js::Array<double>>>(a, 1); js::replay::call_start(); auto r = ::rs::models::designBasis::covarianceOfDesign(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/designBasis\", \"designCoordinates\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); js::replay::call_start(); auto r = ::rs::models::designBasis::designCoordinates(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},"
+  ],
+  "htest/groups": [
+   "  {\"htest/groups\", \"factorLabels\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<std::variant<double, js::String>>>(a, 0); js::replay::call_start(); auto r = ::rs::htest::groups::factorLabels(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"htest/groups\", \"missingLabels\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<std::variant<double, js::String>>>(a, 0); js::replay::call_start(); auto r = ::rs::htest::groups::missingLabels(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"htest/groups\", \"compareLabels\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<double, js::String>>(a, 0); auto a1 = js::replay::arg<std::variant<double, js::String>>(a, 1); js::replay::call_start(); auto r = ::rs::htest::groups::compareLabels(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"htest/groups\", \"groupLevels\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<std::variant<double, js::String>>>(a, 0); auto a1 = js::replay::arg<js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>>>(a, 1); auto a2 = js::replay::arg<js::String>(a, 2); auto a3 = js::replay::arg<js::Opt<js::String>>(a, 3); auto a4 = js::replay::arg<js::Opt<js::Array<js::String>>>(a, 4); js::replay::call_start(); auto r = ::rs::htest::groups::groupLevels(std::move(a0), std::move(a1), std::move(a2), std::move(a3), std::move(a4)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"htest/groups\", \"labelledGroups\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<js::Opt<js::Array<std::variant<double, js::String>>>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::String>>(a, 2); auto a3 = js::replay::arg<js::Opt<js::Array<js::String>>>(a, 3); js::replay::call_start(); auto r = ::rs::htest::groups::labelledGroups(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"htest/groups\", \"toGroups\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<js::Opt<js::Array<std::variant<double, js::String>>>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::String>>(a, 2); js::replay::call_start(); auto r = ::rs::htest::groups::toGroups(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"htest/groups\", \"median\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); js::replay::call_start(); auto r = ::rs::htest::groups::median(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"htest/groups\", \"completeRows\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); auto a1 = js::replay::arg<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(a, 1); js::replay::call_start(); auto r = ::rs::htest::groups::completeRows(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},"
+  ],
+  "models/survivalFormula": [
+   "  {\"models/survivalFormula\", \"levelsOf\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>(a, 0); js::replay::call_start(); auto r = ::rs::models::survivalFormula::levelsOf(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/survivalFormula\", \"crossLabels\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Obj<::rs::_anon::crossLabels_partsItem>>>(a, 0); auto a1 = js::replay::arg<double>(a, 1); js::replay::call_start(); auto r = ::rs::models::survivalFormula::crossLabels(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/survivalFormula\", \"survFrame\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::String>(a, 0); auto a1 = js::replay::arg<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::models::survivalFormula::SurvFrameOptions>>>(a, 2); js::replay::call_start(); auto r = ::rs::models::survivalFormula::survFrame(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/survivalFormula\", \"survfitGroups\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::String>(a, 0); auto a1 = js::replay::arg<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>>>(a, 2); js::replay::call_start(); auto r = ::rs::models::survivalFormula::survfitGroups(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/survivalFormula\", \"strataNamesOf\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::survivalFormula::SurvFormulaInfo>>(a, 0); auto a1 = js::replay::arg<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(a, 1); js::replay::call_start(); auto r = ::rs::models::survivalFormula::strataNamesOf(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/survivalFormula\", \"survInfoOf\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Value>(a, 0); js::replay::call_start(); auto r = ::rs::models::survivalFormula::survInfoOf(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},"
+  ],
+  "models/penalizedCox": [
+   "  {\"models/penalizedCox\", \"structuredZeros\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<double>(a, 0); auto a1 = js::replay::arg<js::Array<bool>>(a, 1); js::replay::call_start(); auto r = ::rs::models::penalizedCox::structuredZeros(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/penalizedCox\", \"dropSparse\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::StructuredMatrix>>(a, 0); auto a1 = js::replay::arg<js::Array<bool>>(a, 1); js::replay::call_start(); auto r = ::rs::models::penalizedCox::dropSparse(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/penalizedCox\", \"structuredGet\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::StructuredMatrix>>(a, 0); auto a1 = js::replay::arg<double>(a, 1); auto a2 = js::replay::arg<double>(a, 2); js::replay::call_start(); auto r = ::rs::models::penalizedCox::structuredGet(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/penalizedCox\", \"linearPredictors\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::PenalizedCoxData>>(a, 0); auto a1 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 1); js::replay::call_start(); auto r = ::rs::models::penalizedCox::linearPredictors(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/penalizedCox\", \"evaluatePenalizedCox\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::PenalizedCoxData>>(a, 0); auto a1 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 1); auto a2 = js::replay::arg<bool>(a, 2); auto a3 = js::replay::arg<js::Opt<js::Array<bool>>>(a, 3); js::replay::call_start(); auto r = ::rs::models::penalizedCox::evaluatePenalizedCox(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/penalizedCox\", \"factorStructured\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::StructuredMatrix>>(a, 0); auto a1 = js::replay::arg<js::Opt<double>>(a, 1); js::replay::call_start(); auto r = ::rs::models::penalizedCox::factorStructured(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/penalizedCox\", \"solveStructured\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::StructuredFactor>>(a, 0); auto a1 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 1); js::replay::call_start(); auto r = ::rs::models::penalizedCox::solveStructured(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/penalizedCox\", \"inverseDiagonal\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::StructuredFactor>>(a, 0); js::replay::call_start(); auto r = ::rs::models::penalizedCox::inverseDiagonal(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/penalizedCox\", \"inverseBlock\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::StructuredFactor>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); js::replay::call_start(); auto r = ::rs::models::penalizedCox::inverseBlock(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},"
+  ],
+  "models/frailty": [
+   "  {\"models/frailty\", \"frailtySpec\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::_anon::parseExpr_Result5>>(a, 0); auto a1 = js::replay::arg<js::String>(a, 1); js::replay::call_start(); auto r = ::rs::models::frailty::frailtySpec(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/frailty\", \"fitFrailty\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); auto a2 = js::replay::arg<js::Array<js::Array<double>>>(a, 2); auto a3 = js::replay::arg<js::Array<double>>(a, 3); auto a4 = js::replay::arg<js::Array<js::String>>(a, 4); auto a5 = js::replay::arg<js::Obj<::rs::models::frailty::FrailtySpec>>(a, 5); auto a6 = js::replay::arg<js::Opt<js::Obj<::rs::_anon::fitFrailty_options>>>(a, 6); js::replay::call_start(); auto r = ::rs::models::frailty::fitFrailty(std::move(a0), std::move(a1), std::move(a2), std::move(a3), std::move(a4), std::move(a5), std::move(a6)); js::replay::call_end(); return js::replay::to_json(r); }},"
+  ],
+  "models/naFail": [
+   "  {\"models/naFail\", \"testNaFail\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::String>(a, 0); auto a1 = js::replay::arg<js::Value>(a, 1); auto a2 = js::replay::arg<js::Value>(a, 2); auto a3 = js::replay::arg<js::String>(a, 3); js::replay::call_start(); ::rs::models::naFail::testNaFail(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::undefined_json(); }},",
+   "  {\"models/naFail\", \"failBeforeFit\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::String>(a, 0); auto a1 = js::replay::arg<js::Value>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(a, 2); auto a3 = js::replay::arg<js::String>(a, 3); js::replay::call_start(); ::rs::models::naFail::failBeforeFit(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::undefined_json(); }},",
+   "  {\"models/naFail\", \"formulaMissing\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::String>(a, 0); auto a1 = js::replay::arg<js::Value>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(a, 2); auto a3 = js::replay::arg<js::Value>(a, 3); js::replay::call_start(); auto r = ::rs::models::naFail::formulaMissing(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/naFail\", \"asPairs\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::internal::dataUsage::Usage>>(a, 0); js::replay::call_start(); auto r = ::rs::models::naFail::asPairs(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},"
+  ],
+  "models/coxph": [
+   "  {\"models/coxph\", \"cholFactor\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); auto a1 = js::replay::arg<double>(a, 1); js::replay::call_start(); auto r = ::rs::models::coxph::cholFactor(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/coxph\", \"cholInverse\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); js::replay::call_start(); auto r = ::rs::models::coxph::cholInverse(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/coxph\", \"hasFarColumn\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); js::replay::call_start(); auto r = ::rs::models::coxph::hasFarColumn(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/coxph\", \"stratumBasis\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::_anon::stratumBasis_data>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); js::replay::call_start(); auto r = ::rs::models::coxph::stratumBasis(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/coxph\", \"coxph\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::String>>(a, 0); auto a1 = js::replay::arg<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>(a, 1); auto a2 = js::replay::arg<js::Opt<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::models::coxph::CoxphFormulaOptions>>>>(a, 2); auto a3 = js::replay::arg<js::Opt<js::Obj<::rs::models::coxph::CoxphOptions>>>(a, 3); js::replay::call_start(); auto r = ::rs::models::coxph::coxph(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/coxph\", \"coxphFrameOf\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Value>(a, 0); js::replay::call_start(); auto r = ::rs::models::coxph::coxphFrameOf(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/coxph\", \"fitCoxph\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); auto a2 = js::replay::arg<js::Array<js::Array<double>>>(a, 2); auto a3 = js::replay::arg<js::Opt<js::Obj<::rs::models::coxph::CoxphOptions>>>(a, 3); auto a4 = js::replay::arg<js::Opt<bool>>(a, 4); auto a5 = js::replay::arg<js::Opt<js::Array<double>>>(a, 5); js::replay::call_start(); auto r = ::rs::models::coxph::fitCoxph(std::move(a0), std::move(a1), std::move(a2), std::move(a3), std::move(a4), std::move(a5)); js::replay::call_end(); return js::replay::to_json(r); }},"
+  ],
+  "models/coxphResidualsMore": [
+   "  {\"models/coxphResidualsMore\", \"coxphMoreRows\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::coxph::CoxphResult>>(a, 0); auto a1 = js::replay::arg<js::String>(a, 1); auto a2 = js::replay::arg<bool>(a, 2); js::replay::call_start(); auto r = ::rs::models::coxphResidualsMore::coxphMoreRows(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/coxphResidualsMore\", \"timesModelVariance\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::coxph::CoxphResult>>(a, 0); js::replay::call_start(); auto r = ::rs::models::coxphResidualsMore::timesModelVariance(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/coxphResidualsMore\", \"varianceOutOfRange\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::coxph::CoxphResult>>(a, 0); js::replay::call_start(); auto r = ::rs::models::coxphResidualsMore::varianceOutOfRange(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},"
+  ],
+  "models/coxphResiduals": [
+   "  {\"models/coxphResiduals\", \"coxphResiduals\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::coxph::CoxphResult>>(a, 0); auto a1 = js::replay::arg<js::Obj<::rs::models::coxphResiduals::CoxphResidualsOptions>>(a, 1); js::replay::call_start(); auto r = ::rs::models::coxphResiduals::coxphResiduals(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"models/coxphResiduals\", \"coxphResidualsRows\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::coxph::CoxphResult>>(a, 0); auto a1 = js::replay::arg<js::Obj<::rs::models::coxphResiduals::CoxphResidualsOptions>>(a, 1); js::replay::call_start(); auto r = ::rs::models::coxphResiduals::coxphResidualsRows(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},"
+  ],
+  "causal/weightitModels": [
+   "  {\"causal/weightitModels\", \"lmWeightit\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 1); auto a2 = js::replay::arg<js::Obj<::rs::causal::weightitModels::LmWeightitOptions>>(a, 2); js::replay::call_start(); auto r = ::rs::causal::weightitModels::lmWeightit(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"causal/weightitModels\", \"glmWeightit\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<std::variant<js::Array<double>, js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(a, 1); auto a2 = js::replay::arg<js::Obj<::rs::causal::weightitModels::GlmWeightitOptions>>(a, 2); js::replay::call_start(); auto r = ::rs::causal::weightitModels::glmWeightit(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"causal/weightitModels\", \"coxphWeightit\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(a, 1); auto a2 = js::replay::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(a, 2); auto a3 = js::replay::arg<js::Obj<::rs::causal::weightitModels::CoxphWeightitOptions>>(a, 3); js::replay::call_start(); auto r = ::rs::causal::weightitModels::coxphWeightit(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::to_json(r); }},"
+  ],
   "internal/dataMark": [
    "  {\"internal/dataMark\", \"isMarkedData\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Value>(a, 0); js::replay::call_start(); auto r = ::rs::internal::dataMark::isMarkedData(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},"
   ],
@@ -5547,15 +5688,10 @@
    "  {\"htest/types\", \"checkNotCharacter\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Value>(a, 0); auto a1 = js::replay::arg<js::Opt<js::String>>(a, 1); js::replay::call_start(); ::rs::htest::types::checkNotCharacter(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::undefined_json(); }},",
    "  {\"htest/types\", \"checkConfLevelOpen\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<double>(a, 0); js::replay::call_start(); ::rs::htest::types::checkConfLevelOpen(std::move(a0)); js::replay::call_end(); return js::replay::undefined_json(); }},"
   ],
-  "models/naFail": [
-   "  {\"models/naFail\", \"testNaFail\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::String>(a, 0); auto a1 = js::replay::arg<js::Value>(a, 1); auto a2 = js::replay::arg<js::Value>(a, 2); auto a3 = js::replay::arg<js::String>(a, 3); js::replay::call_start(); ::rs::models::naFail::testNaFail(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::undefined_json(); }},",
-   "  {\"models/naFail\", \"failBeforeFit\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::String>(a, 0); auto a1 = js::replay::arg<js::Value>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(a, 2); auto a3 = js::replay::arg<js::String>(a, 3); js::replay::call_start(); ::rs::models::naFail::failBeforeFit(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::undefined_json(); }},",
-   "  {\"models/naFail\", \"formulaMissing\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::String>(a, 0); auto a1 = js::replay::arg<js::Value>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(a, 2); auto a3 = js::replay::arg<js::Value>(a, 3); js::replay::call_start(); auto r = ::rs::models::naFail::formulaMissing(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/naFail\", \"asPairs\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::internal::dataUsage::Usage>>(a, 0); js::replay::call_start(); auto r = ::rs::models::naFail::asPairs(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},"
-  ],
   "htest/cor": [
    "  {\"htest/cor\", \"cor\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::htest::cor::CorOptions>>>(a, 2); js::replay::call_start(); auto r = ::rs::htest::cor::cor(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"htest/cor\", \"pearsonDD\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); js::replay::call_start(); auto r = ::rs::htest::cor::pearsonDD(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
+   "  {\"htest/cor\", \"quickPearson\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::internal::summary::QuickMoments>>(a, 0); auto a1 = js::replay::arg<js::Obj<::rs::internal::summary::QuickMoments>>(a, 1); js::replay::call_start(); auto r = ::rs::htest::cor::quickPearson(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"htest/cor\", \"pearsonOf\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::internal::summary::Center>>(a, 0); auto a1 = js::replay::arg<js::Obj<::rs::internal::summary::Center>>(a, 1); js::replay::call_start(); auto r = ::rs::htest::cor::pearsonOf(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"htest/cor\", \"kendall\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); js::replay::call_start(); auto r = ::rs::htest::cor::kendall(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"htest/cor\", \"corTest\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array, js::String>>(a, 0); auto a1 = js::replay::arg<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::htest::cor::CorTestOptions>>>(a, 2); js::replay::call_start(); auto r = ::rs::htest::cor::corTest(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},"
@@ -5595,11 +5731,6 @@
   ],
   "internal/covmat": [
    "  {\"internal/covmat\", \"checkCovmat\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); js::replay::call_start(); ::rs::internal::covmat::checkCovmat(std::move(a0)); js::replay::call_end(); return js::replay::undefined_json(); }},"
-  ],
-  "distributions/chisq": [
-   "  {\"distributions/chisq\", \"dchisq\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<double, js::Array<double>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<std::variant<double, js::Array<double>, js::Float64Array>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::internal::recycle::Recycled_DensityOptions_NoncentralOption>>>(a, 2); js::replay::call_start(); auto r = ::rs::distributions::chisq::dchisq(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"distributions/chisq\", \"pchisq\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<double, js::Array<double>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<std::variant<double, js::Array<double>, js::Float64Array>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>(a, 2); js::replay::call_start(); auto r = ::rs::distributions::chisq::pchisq(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"distributions/chisq\", \"qchisq\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<double, js::Array<double>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<std::variant<double, js::Array<double>, js::Float64Array>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>(a, 2); js::replay::call_start(); auto r = ::rs::distributions::chisq::qchisq(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},"
   ],
   "optim/lbfgsb": [
    "  {\"optim/lbfgsb\", \"lbfgsb\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<double>(a, 0); auto a1 = js::replay::arg<double>(a, 1); auto a2 = js::replay::arg<js::Array<double>>(a, 2); auto a3 = js::replay::arg<js::Array<double>>(a, 3); auto a4 = js::replay::arg<js::Array<double>>(a, 4); auto a5 = js::replay::arg<js::Array<double>>(a, 5); auto a6 = js::replay::arg<double>(a, 6); auto a7 = js::replay::arg<double>(a, 7); auto a8 = js::replay::arg<std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Array<double>)>>(a, 8); auto a9 = js::replay::arg<std::function<bool()>>(a, 9); js::replay::call_start(); auto r = ::rs::optim::lbfgsb::lbfgsb(std::move(a0), std::move(a1), std::move(a2), std::move(a3), std::move(a4), std::move(a5), std::move(a6), std::move(a7), std::move(a8), std::move(a9)); js::replay::call_end(); return js::replay::to_json(r); }},"
@@ -5910,13 +6041,6 @@
   "htest/pAdjust": [
    "  {\"htest/pAdjust\", \"matchMethod\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::String>(a, 0); js::replay::call_start(); auto r = ::rs::htest::pAdjust::matchMethod(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"htest/pAdjust\", \"pAdjust\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<js::Opt<std::variant<js::Obj<::rs::htest::pAdjust::PAdjustOptions>, js::String>>>(a, 1); js::replay::call_start(); auto r = ::rs::htest::pAdjust::pAdjust(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},"
-  ],
-  "models/designBasis": [
-   "  {\"models/designBasis\", \"designBasis\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); auto a1 = js::replay::arg<js::Opt<js::Set<double>>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Array<double>>>(a, 2); js::replay::call_start(); auto r = ::rs::models::designBasis::designBasis(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/designBasis\", \"toBasis\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); js::replay::call_start(); auto r = ::rs::models::designBasis::toBasis(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/designBasis\", \"rowOnBasis\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); js::replay::call_start(); auto r = ::rs::models::designBasis::rowOnBasis(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/designBasis\", \"covarianceOfDesign\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); auto a1 = js::replay::arg<js::Array<js::Array<double>>>(a, 1); js::replay::call_start(); auto r = ::rs::models::designBasis::covarianceOfDesign(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/designBasis\", \"designCoordinates\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); js::replay::call_start(); auto r = ::rs::models::designBasis::designCoordinates(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},"
   ],
   "models/mixedDeviance": [
    "  {\"models/mixedDeviance\", \"sparseSystemOf\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::mixedStructure::MixedModelStructure>>(a, 0); js::replay::call_start(); auto r = ::rs::models::mixedDeviance::sparseSystemOf(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
@@ -6270,16 +6394,6 @@
    "  {\"models/aovStrata\", \"strataColumnSquares\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); js::replay::call_start(); auto r = ::rs::models::aovStrata::strataColumnSquares(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"models/aovStrata\", \"aovStrataFit\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::String>(a, 0); auto a1 = js::replay::arg<js::Obj<::rs::models::formula::ParsedFormula>>(a, 1); auto a2 = js::replay::arg<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(a, 2); auto a3 = js::replay::arg<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(a, 3); auto a4 = js::replay::arg<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(a, 4); auto a5 = js::replay::arg<js::Obj<::rs::models::lm::LmFormulaOptions>>(a, 5); js::replay::call_start(); auto r = ::rs::models::aovStrata::aovStrataFit(std::move(a0), std::move(a1), std::move(a2), std::move(a3), std::move(a4), std::move(a5)); js::replay::call_end(); return js::replay::to_json(r); }},"
   ],
-  "htest/groups": [
-   "  {\"htest/groups\", \"factorLabels\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<std::variant<double, js::String>>>(a, 0); js::replay::call_start(); auto r = ::rs::htest::groups::factorLabels(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"htest/groups\", \"missingLabels\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<std::variant<double, js::String>>>(a, 0); js::replay::call_start(); auto r = ::rs::htest::groups::missingLabels(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"htest/groups\", \"compareLabels\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<double, js::String>>(a, 0); auto a1 = js::replay::arg<std::variant<double, js::String>>(a, 1); js::replay::call_start(); auto r = ::rs::htest::groups::compareLabels(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"htest/groups\", \"groupLevels\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<std::variant<double, js::String>>>(a, 0); auto a1 = js::replay::arg<js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>>>(a, 1); auto a2 = js::replay::arg<js::String>(a, 2); auto a3 = js::replay::arg<js::Opt<js::String>>(a, 3); auto a4 = js::replay::arg<js::Opt<js::Array<js::String>>>(a, 4); js::replay::call_start(); auto r = ::rs::htest::groups::groupLevels(std::move(a0), std::move(a1), std::move(a2), std::move(a3), std::move(a4)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"htest/groups\", \"labelledGroups\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<js::Opt<js::Array<std::variant<double, js::String>>>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::String>>(a, 2); auto a3 = js::replay::arg<js::Opt<js::Array<js::String>>>(a, 3); js::replay::call_start(); auto r = ::rs::htest::groups::labelledGroups(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"htest/groups\", \"toGroups\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(a, 0); auto a1 = js::replay::arg<js::Opt<js::Array<std::variant<double, js::String>>>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::String>>(a, 2); js::replay::call_start(); auto r = ::rs::htest::groups::toGroups(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"htest/groups\", \"median\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); js::replay::call_start(); auto r = ::rs::htest::groups::median(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"htest/groups\", \"completeRows\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); auto a1 = js::replay::arg<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(a, 1); js::replay::call_start(); auto r = ::rs::htest::groups::completeRows(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},"
-  ],
   "htest/aov": [
    "  {\"htest/aov\", \"aov\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(a, 0); auto a1 = js::replay::arg<js::Opt<std::variant<js::Array<std::variant<double, js::String>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::models::lm::LmFormulaOptions>>>(a, 2); js::replay::call_start(); auto r = ::rs::htest::aov::aov(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"htest/aov\", \"onewayTable\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); js::replay::call_start(); auto r = ::rs::htest::aov::onewayTable(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
@@ -6578,9 +6692,6 @@
    "  {\"htest/rocVar\", \"covRoc\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::htest::roc::RocResult>>(a, 0); auto a1 = js::replay::arg<js::Obj<::rs::htest::roc::RocResult>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::htest::rocVar::VarRocOptions>>>(a, 2); js::replay::call_start(); auto r = ::rs::htest::rocVar::covRoc(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"htest/rocVar\", \"powerRocTest\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Obj<::rs::htest::roc::RocResult>, js::Obj<::rs::htest::rocVar::BinormalPairParameters>, js::Obj<::rs::htest::rocVar::PowerRocTestOptions>>>(a, 0); auto a1 = js::replay::arg<js::Opt<std::variant<js::Obj<::rs::htest::roc::RocResult>, js::Obj<::rs::htest::rocVar::PowerRocTestOptions>>>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::htest::rocVar::PowerRocTestOptions>>>(a, 2); js::replay::call_start(); auto r = ::rs::htest::rocVar::powerRocTest(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},"
   ],
-  "models/tiedTimes": [
-   "  {\"models/tiedTimes\", \"mergeTiedTimes\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); js::replay::call_start(); auto r = ::rs::models::tiedTimes::mergeTiedTimes(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},"
-  ],
   "htest/sampleSize": [
    "  {\"htest/sampleSize\", \"epiSsequb\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<double>(a, 0); auto a1 = js::replay::arg<double>(a, 1); auto a2 = js::replay::arg<js::Opt<double>>(a, 2); auto a3 = js::replay::arg<js::Opt<js::Obj<::rs::htest::sampleSize::EpiOptions>>>(a, 3); js::replay::call_start(); auto r = ::rs::htest::sampleSize::epiSsequb(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"htest/sampleSize\", \"epiSsequc\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<double>(a, 0); auto a1 = js::replay::arg<double>(a, 1); auto a2 = js::replay::arg<double>(a, 2); auto a3 = js::replay::arg<js::Opt<double>>(a, 3); auto a4 = js::replay::arg<js::Opt<js::Obj<::rs::htest::sampleSize::EpiOptions>>>(a, 4); js::replay::call_start(); auto r = ::rs::htest::sampleSize::epiSsequc(std::move(a0), std::move(a1), std::move(a2), std::move(a3), std::move(a4)); js::replay::call_end(); return js::replay::to_json(r); }},",
@@ -6613,44 +6724,6 @@
   ],
   "htest/selectionDesign": [
    "  {\"htest/selectionDesign\", \"selectionDesign\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::htest::selectionDesign::SelectionDesignOptions>>(a, 0); js::replay::call_start(); auto r = ::rs::htest::selectionDesign::selectionDesign(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},"
-  ],
-  "internal/eventCode": [
-   "  {\"internal/eventCode\", \"foundValues\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Value>>(a, 0); auto a1 = js::replay::arg<js::Opt<double>>(a, 1); js::replay::call_start(); auto r = ::rs::internal::eventCode::foundValues(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"internal/eventCode\", \"readEvent\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Value>>(a, 0); auto a1 = js::replay::arg<js::String>(a, 1); js::replay::call_start(); auto r = ::rs::internal::eventCode::readEvent(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"internal/eventCode\", \"eventStatus\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Value>>(a, 0); auto a1 = js::replay::arg<js::String>(a, 1); auto a2 = js::replay::arg<js::Opt<js::String>>(a, 2); js::replay::call_start(); auto r = ::rs::internal::eventCode::eventStatus(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"internal/eventCode\", \"eventStatusLevels\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Value>>(a, 0); auto a1 = js::replay::arg<js::Value>(a, 1); auto a2 = js::replay::arg<js::String>(a, 2); auto a3 = js::replay::arg<js::Opt<js::String>>(a, 3); auto a4 = js::replay::arg<js::Opt<js::String>>(a, 4); auto a5 = js::replay::arg<js::Opt<bool>>(a, 5); js::replay::call_start(); auto r = ::rs::internal::eventCode::eventStatusLevels(std::move(a0), std::move(a1), std::move(a2), std::move(a3), std::move(a4), std::move(a5)); js::replay::call_end(); return js::replay::to_json(r); }},"
-  ],
-  "models/survivalFormula": [
-   "  {\"models/survivalFormula\", \"levelsOf\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>(a, 0); js::replay::call_start(); auto r = ::rs::models::survivalFormula::levelsOf(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/survivalFormula\", \"crossLabels\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Obj<::rs::_anon::crossLabels_partsItem>>>(a, 0); auto a1 = js::replay::arg<double>(a, 1); js::replay::call_start(); auto r = ::rs::models::survivalFormula::crossLabels(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/survivalFormula\", \"survFrame\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::String>(a, 0); auto a1 = js::replay::arg<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Obj<::rs::models::survivalFormula::SurvFrameOptions>>>(a, 2); js::replay::call_start(); auto r = ::rs::models::survivalFormula::survFrame(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/survivalFormula\", \"survfitGroups\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::String>(a, 0); auto a1 = js::replay::arg<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(a, 1); auto a2 = js::replay::arg<js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>>>(a, 2); js::replay::call_start(); auto r = ::rs::models::survivalFormula::survfitGroups(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/survivalFormula\", \"strataNamesOf\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::survivalFormula::SurvFormulaInfo>>(a, 0); auto a1 = js::replay::arg<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(a, 1); js::replay::call_start(); auto r = ::rs::models::survivalFormula::strataNamesOf(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/survivalFormula\", \"survInfoOf\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Value>(a, 0); js::replay::call_start(); auto r = ::rs::models::survivalFormula::survInfoOf(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},"
-  ],
-  "models/penalizedCox": [
-   "  {\"models/penalizedCox\", \"structuredZeros\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<double>(a, 0); auto a1 = js::replay::arg<js::Array<bool>>(a, 1); js::replay::call_start(); auto r = ::rs::models::penalizedCox::structuredZeros(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/penalizedCox\", \"dropSparse\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::StructuredMatrix>>(a, 0); auto a1 = js::replay::arg<js::Array<bool>>(a, 1); js::replay::call_start(); auto r = ::rs::models::penalizedCox::dropSparse(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/penalizedCox\", \"structuredGet\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::StructuredMatrix>>(a, 0); auto a1 = js::replay::arg<double>(a, 1); auto a2 = js::replay::arg<double>(a, 2); js::replay::call_start(); auto r = ::rs::models::penalizedCox::structuredGet(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/penalizedCox\", \"linearPredictors\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::PenalizedCoxData>>(a, 0); auto a1 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 1); js::replay::call_start(); auto r = ::rs::models::penalizedCox::linearPredictors(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/penalizedCox\", \"evaluatePenalizedCox\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::PenalizedCoxData>>(a, 0); auto a1 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 1); auto a2 = js::replay::arg<bool>(a, 2); auto a3 = js::replay::arg<js::Opt<js::Array<bool>>>(a, 3); js::replay::call_start(); auto r = ::rs::models::penalizedCox::evaluatePenalizedCox(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/penalizedCox\", \"factorStructured\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::StructuredMatrix>>(a, 0); auto a1 = js::replay::arg<js::Opt<double>>(a, 1); js::replay::call_start(); auto r = ::rs::models::penalizedCox::factorStructured(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/penalizedCox\", \"solveStructured\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::StructuredFactor>>(a, 0); auto a1 = js::replay::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 1); js::replay::call_start(); auto r = ::rs::models::penalizedCox::solveStructured(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/penalizedCox\", \"inverseDiagonal\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::StructuredFactor>>(a, 0); js::replay::call_start(); auto r = ::rs::models::penalizedCox::inverseDiagonal(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/penalizedCox\", \"inverseBlock\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::penalizedCox::StructuredFactor>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); js::replay::call_start(); auto r = ::rs::models::penalizedCox::inverseBlock(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},"
-  ],
-  "models/frailty": [
-   "  {\"models/frailty\", \"frailtySpec\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::_anon::parseExpr_Result5>>(a, 0); auto a1 = js::replay::arg<js::String>(a, 1); js::replay::call_start(); auto r = ::rs::models::frailty::frailtySpec(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/frailty\", \"fitFrailty\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); auto a2 = js::replay::arg<js::Array<js::Array<double>>>(a, 2); auto a3 = js::replay::arg<js::Array<double>>(a, 3); auto a4 = js::replay::arg<js::Array<js::String>>(a, 4); auto a5 = js::replay::arg<js::Obj<::rs::models::frailty::FrailtySpec>>(a, 5); auto a6 = js::replay::arg<js::Opt<js::Obj<::rs::_anon::fitFrailty_options>>>(a, 6); js::replay::call_start(); auto r = ::rs::models::frailty::fitFrailty(std::move(a0), std::move(a1), std::move(a2), std::move(a3), std::move(a4), std::move(a5), std::move(a6)); js::replay::call_end(); return js::replay::to_json(r); }},"
-  ],
-  "models/coxph": [
-   "  {\"models/coxph\", \"cholFactor\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); auto a1 = js::replay::arg<double>(a, 1); js::replay::call_start(); auto r = ::rs::models::coxph::cholFactor(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/coxph\", \"cholInverse\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); js::replay::call_start(); auto r = ::rs::models::coxph::cholInverse(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/coxph\", \"hasFarColumn\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<js::Array<double>>>(a, 0); js::replay::call_start(); auto r = ::rs::models::coxph::hasFarColumn(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/coxph\", \"stratumBasis\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::_anon::stratumBasis_data>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); js::replay::call_start(); auto r = ::rs::models::coxph::stratumBasis(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/coxph\", \"coxph\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<std::variant<js::Array<double>, js::String>>(a, 0); auto a1 = js::replay::arg<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>(a, 1); auto a2 = js::replay::arg<js::Opt<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::models::coxph::CoxphFormulaOptions>>>>(a, 2); auto a3 = js::replay::arg<js::Opt<js::Obj<::rs::models::coxph::CoxphOptions>>>(a, 3); js::replay::call_start(); auto r = ::rs::models::coxph::coxph(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/coxph\", \"coxphFrameOf\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Value>(a, 0); js::replay::call_start(); auto r = ::rs::models::coxph::coxphFrameOf(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/coxph\", \"fitCoxph\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<js::Array<double>>(a, 1); auto a2 = js::replay::arg<js::Array<js::Array<double>>>(a, 2); auto a3 = js::replay::arg<js::Opt<js::Obj<::rs::models::coxph::CoxphOptions>>>(a, 3); auto a4 = js::replay::arg<js::Opt<bool>>(a, 4); auto a5 = js::replay::arg<js::Opt<js::Array<double>>>(a, 5); js::replay::call_start(); auto r = ::rs::models::coxph::fitCoxph(std::move(a0), std::move(a1), std::move(a2), std::move(a3), std::move(a4), std::move(a5)); js::replay::call_end(); return js::replay::to_json(r); }},"
   ],
   "models/survival": [
    "  {\"models/survival\", \"survdiff\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Array<double>>(a, 0); auto a1 = js::replay::arg<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(a, 1); auto a2 = js::replay::arg<js::Array<js::Opt<std::variant<double, js::String>>>>(a, 2); auto a3 = js::replay::arg<js::Opt<js::Obj<::rs::models::survival::SurvdiffOptions>>>(a, 3); js::replay::call_start(); auto r = ::rs::models::survival::survdiff(std::move(a0), std::move(a1), std::move(a2), std::move(a3)); js::replay::call_end(); return js::replay::to_json(r); }},",
@@ -7037,15 +7110,6 @@
    "  {\"models/coxme\", \"coxmePredict\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::coxme::CoxmeResult>>(a, 0); auto a1 = js::replay::arg<js::Opt<js::String>>(a, 1); js::replay::call_start(); auto r = ::rs::models::coxme::coxmePredict(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"models/coxme\", \"coxmePredictRows\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::coxme::CoxmeResult>>(a, 0); auto a1 = js::replay::arg<js::Opt<js::String>>(a, 1); js::replay::call_start(); auto r = ::rs::models::coxme::coxmePredictRows(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
    "  {\"models/coxme\", \"coxmeAnova\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::rest<js::Array<std::variant<js::Obj<::rs::models::coxme::CoxmeResult>, js::Obj<::rs::models::coxph::CoxphFormulaResult>>>>(a, 0); js::replay::call_start(); auto r = ::rs::models::coxme::coxmeAnova(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},"
-  ],
-  "models/coxphResidualsMore": [
-   "  {\"models/coxphResidualsMore\", \"coxphMoreRows\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::coxph::CoxphResult>>(a, 0); auto a1 = js::replay::arg<js::String>(a, 1); auto a2 = js::replay::arg<bool>(a, 2); js::replay::call_start(); auto r = ::rs::models::coxphResidualsMore::coxphMoreRows(std::move(a0), std::move(a1), std::move(a2)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/coxphResidualsMore\", \"timesModelVariance\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::coxph::CoxphResult>>(a, 0); js::replay::call_start(); auto r = ::rs::models::coxphResidualsMore::timesModelVariance(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/coxphResidualsMore\", \"varianceOutOfRange\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::coxph::CoxphResult>>(a, 0); js::replay::call_start(); auto r = ::rs::models::coxphResidualsMore::varianceOutOfRange(std::move(a0)); js::replay::call_end(); return js::replay::to_json(r); }},"
-  ],
-  "models/coxphResiduals": [
-   "  {\"models/coxphResiduals\", \"coxphResiduals\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::coxph::CoxphResult>>(a, 0); auto a1 = js::replay::arg<js::Obj<::rs::models::coxphResiduals::CoxphResidualsOptions>>(a, 1); js::replay::call_start(); auto r = ::rs::models::coxphResiduals::coxphResiduals(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},",
-   "  {\"models/coxphResiduals\", \"coxphResidualsRows\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::coxph::CoxphResult>>(a, 0); auto a1 = js::replay::arg<js::Obj<::rs::models::coxphResiduals::CoxphResidualsOptions>>(a, 1); js::replay::call_start(); auto r = ::rs::models::coxphResiduals::coxphResidualsRows(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},"
   ],
   "models/coxZph": [
    "  {\"models/coxZph\", \"coxZph\", [](const js::replay::json& a) -> js::replay::json { auto a0 = js::replay::arg<js::Obj<::rs::models::coxph::CoxphResult>>(a, 0); auto a1 = js::replay::arg<js::Opt<js::Obj<::rs::models::coxZph::CoxZphOptions>>>(a, 1); js::replay::call_start(); auto r = ::rs::models::coxZph::coxZph(std::move(a0), std::move(a1)); js::replay::call_end(); return js::replay::to_json(r); }},"

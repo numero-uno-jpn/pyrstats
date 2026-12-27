@@ -7,7 +7,7 @@ std::array<js::String, 1> CHOL2INV_KEYS = js::module_init<std::array<js::String,
 std::variant<js::Array<js::Array<double>>, js::Obj<::rs::linalg::chol::CholPivotResult>> chol(js::Array<std::variant<js::Array<double>, js::Float64Array>> x, const js::Opt<js::Obj<::rs::linalg::chol::CholOptions>>& options__arg) {
   js::Obj<::rs::linalg::chol::CholOptions> options = js::defaulted<js::Obj<::rs::linalg::chol::CholOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::linalg::chol::CholOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::linalg::chol::CHOL_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::chol::CHOL_KEYS), js::arg_copy(js::String("chol"))); }  // chol.ts:104
-  (x = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // chol.ts:105
+  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // chol.ts:105
   js::Obj<::rs::linalg::matrix::Mat> a = ::rs::linalg::matrix::toMat(x);  // chol.ts:106
   ::rs::linalg::matrix::requireSquare(a);  // chol.ts:107
   if ((js::deref(a, "nrow")->nrow == 0.0)) {
@@ -166,7 +166,7 @@ js::Obj<::rs::_anon::pstf2_Result> pstf2(const js::Obj<::rs::linalg::matrix::Mat
 js::Array<js::Array<double>> chol2inv(std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> x, const js::Opt<js::Obj<::rs::linalg::chol::Chol2InvOptions>>& options__arg) {
   js::Obj<::rs::linalg::chol::Chol2InvOptions> options = js::defaulted<js::Obj<::rs::linalg::chol::Chol2InvOptions>>(options__arg, [&]() { return [&]() { auto __o12 = js::make<::rs::linalg::chol::Chol2InvOptions>();  return __o12; }(); });
   if (!js::options_known(options, ::rs::linalg::chol::CHOL2INV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::chol::CHOL2INV_KEYS), js::arg_copy(js::String("chol2inv"))); }  // chol.ts:249
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x));  // chol.ts:250
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x); }));  // chol.ts:250
   js::Obj<::rs::linalg::matrix::Mat> m = ::rs::linalg::matrix::toMatOrColumn(x);  // chol.ts:251
   double size = js::nullish<double>(js::deref(options, "size")->size, [&]() { return js::deref(m, "ncol")->ncol; });  // chol.ts:252
   if ((!js::Number::isInteger(size) || (size < 1.0))) {

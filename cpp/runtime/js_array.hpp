@@ -627,7 +627,8 @@ class Array {
     if constexpr (std::is_same_v<P, Array>) out.insert(out.end(), part.p_->begin(), part.p_->end());
     else if constexpr (is_array_v<P>) {
       for (const auto& e : part.vec()) out.push_back(cast<T>(e));
-    } else out.push_back(cast<T>(part));
+    } else if constexpr (requires { append_spread(out, part); }) append_spread(out, part);
+    else out.push_back(cast<T>(part));
   }
 };
 

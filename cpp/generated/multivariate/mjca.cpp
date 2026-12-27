@@ -39,7 +39,7 @@ js::Obj<::rs::_anon::read_Result> read(const js::Obj<::rs::multivariate::mjca::M
   }  // mjca.ts:150
   js::Array<js::Array<js::Opt<std::variant<double, js::String>>>> values = js::deref(input, "values")->values;  // mjca.ts:152
   double p = js::length(js::deref(input, "cols")->cols);  // mjca.ts:153
-  if (((p < 2.0) || values.some([&](js::Array<js::Opt<std::variant<double, js::String>>> r) -> bool { return (!js::Array_isArray(r) || (js::length(js::cast<js::Array<js::Value>>(r)) != p)); }))) {
+  if (((p < 2.0) || values.some([&](js::Array<js::Opt<std::variant<double, js::String>>> r) -> bool { return (!js::Array_isArray(r) || (js::length_as<js::Array<js::Value>>(r) != p)); }))) {
     throw js::RangeError(js::String("at least two categorical columns are required"));  // mjca.ts:155
   }  // mjca.ts:154
   js::Array<js::Array<js::String>> keep = js::Array<js::Array<js::String>>{};  // mjca.ts:156
@@ -62,7 +62,7 @@ js::Obj<::rs::_anon::read_Result> read(const js::Obj<::rs::multivariate::mjca::M
 
 // mjca.ts:171
 void orient(const js::Array<js::Array<double>>& rows, const js::Array<js::Array<double>>& cols) {
-  double d = js::nullish<double>([&]() -> js::Opt<double> { auto __o4 = js::get_opt(rows, js::ii(0.0)); if (js::is_nullish(__o4)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o4))); }(), [&]() { return 0.0; });  // mjca.ts:172
+  double d = js::nullish<double>([&]() -> js::Opt<double> { auto __o4 = js::get_opt(rows, js::ii(0.0)); if (js::is_nullish(__o4)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o4)); }(), [&]() { return 0.0; });  // mjca.ts:172
   for (double j = 0.0; (j < d); j++) {
     double at = 0.0;  // mjca.ts:174
     double best = (-1.0);  // mjca.ts:175

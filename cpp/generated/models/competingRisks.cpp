@@ -20,10 +20,10 @@ void validateVectorLengths(const js::Array<double>& time, const js::Array<std::v
   if ((js::length(time) != js::length(status))) {
     throw js::RangeError(js::String("'time' and 'status' must have the same length"));  // competingRisks.ts:161
   }  // competingRisks.ts:161
-  if ((!js::is_undefined(js::deref(options, "group")->group) && (js::length(js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(js::deref(options, "group")->group)) != js::length(time)))) {
+  if ((!js::is_undefined(js::deref(options, "group")->group) && (js::length_as<js::Array<js::Opt<std::variant<double, js::String>>>>(js::deref(options, "group")->group) != js::length(time)))) {
     throw js::RangeError(js::String("'group' must have the same length as 'time'"));  // competingRisks.ts:162
   }  // competingRisks.ts:162
-  if ((!js::is_undefined(js::deref(options, "strata")->strata) && (js::length(js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(js::deref(options, "strata")->strata)) != js::length(time)))) {
+  if ((!js::is_undefined(js::deref(options, "strata")->strata) && (js::length_as<js::Array<js::Opt<std::variant<double, js::String>>>>(js::deref(options, "strata")->strata) != js::length(time)))) {
     throw js::RangeError(js::String("'strata' must have the same length as 'time'"));  // competingRisks.ts:163
   }  // competingRisks.ts:163
 }
@@ -32,7 +32,7 @@ void validateVectorLengths(const js::Array<double>& time, const js::Array<std::v
 js::Obj<::rs::models::competingRisks::CumincResult> cuminc(js::Array<double> time, js::Array<std::variant<double, js::String>> status, const js::Opt<js::Obj<::rs::models::competingRisks::CumincOptions>>& options__arg) {
   js::Obj<::rs::models::competingRisks::CumincOptions> options = js::defaulted<js::Obj<::rs::models::competingRisks::CumincOptions>>(options__arg, [&]() { return [&]() { auto __o3 = js::make<::rs::models::competingRisks::CumincOptions>();  return __o3; }(); });
   if (!js::options_known(options, ::rs::models::competingRisks::CUMINC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::competingRisks::CUMINC_KEYS), js::arg_copy(js::String("cuminc"))); }  // competingRisks.ts:190
-  (time = ::rs::internal::missing::naNumbers<js::Array<double>>(time));  // competingRisks.ts:191
+  (time = js::na_numbers(time, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(time); }));  // competingRisks.ts:191
   (status = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(status));  // competingRisks.ts:192
   (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::models::competingRisks::CumincOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("group"), js::String("strata")})));  // competingRisks.ts:193
   ::rs::models::competingRisks::validateVectorLengths(time, status, js::cast<js::Obj<::rs::_anon::validateVectorLengths_options>>(options));  // competingRisks.ts:194
@@ -152,7 +152,7 @@ js::Obj<::rs::models::competingRisks::CumincResult> cuminc(js::Array<double> tim
     }  // competingRisks.ts:244
   }  // competingRisks.ts:242
   js::Opt<js::Array<js::Obj<::rs::models::competingRisks::CumincTest>>> tests = ((js::length(js::deref(gs, "labels")->labels) >= 2.0) ? js::cast<js::Opt<js::Array<js::Obj<::rs::models::competingRisks::CumincTest>>>>(::rs::models::competingRisks::grayTests(rows, js::arg_copy(js::deref(gs, "labels")->labels), causes, js::length(js::deref(ss, "labels")->labels), rho, cencodeValue)) : js::cast<js::Opt<js::Array<js::Obj<::rs::models::competingRisks::CumincTest>>>>(js::undefined));  // competingRisks.ts:298
-  js::Obj<::rs::internal::dataUsage::DataUsage> usage = ::rs::internal::dataUsage::keptUsage(js::length(time), keep, js::arg_copy(js::cast<js::Array<js::Obj<::rs::_anon::keptUsage_variablesItem>>>(js::Array<std::variant<js::Obj<::rs::_anon::coxph_AnonItem4>, js::Obj<::rs::_anon::cuminc_AnonItem>>>{js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem4>, js::Obj<::rs::_anon::cuminc_AnonItem>>>([&]() { auto __o17 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o17->name = js::String("time"); __o17->values = js::cast<js::Opt<js::Array<js::Value>>>(time); return __o17; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem4>, js::Obj<::rs::_anon::cuminc_AnonItem>>>([&]() { auto __o18 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o18->name = js::String("status"); __o18->values = js::cast<js::Opt<js::Array<js::Value>>>(status); __o18->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o18; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem4>, js::Obj<::rs::_anon::cuminc_AnonItem>>>([&]() { auto __o19 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o19->name = js::String("group"); __o19->values = js::cast<js::Opt<js::Array<js::Value>>>(group); __o19->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o19; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem4>, js::Obj<::rs::_anon::cuminc_AnonItem>>>([&]() { auto __o20 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o20->name = js::String("strata"); __o20->values = js::cast<js::Opt<js::Array<js::Value>>>(strata); __o20->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o20; }())})));  // competingRisks.ts:300
+  js::Obj<::rs::internal::dataUsage::DataUsage> usage = ::rs::internal::dataUsage::keptUsage(js::length(time), keep, js::arg_copy(js::cast<js::Array<js::Obj<::rs::_anon::keptUsage_variablesItem>>>(js::Array<std::variant<js::Obj<::rs::_anon::coxph_AnonItem4>, js::Obj<::rs::_anon::setUp_outcomeItem>>>{js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem4>, js::Obj<::rs::_anon::setUp_outcomeItem>>>([&]() { auto __o17 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o17->name = js::String("time"); __o17->values = js::cast<js::Opt<js::Array<js::Value>>>(time); return __o17; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem4>, js::Obj<::rs::_anon::setUp_outcomeItem>>>([&]() { auto __o18 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o18->name = js::String("status"); __o18->values = js::cast<js::Opt<js::Array<js::Value>>>(status); __o18->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o18; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem4>, js::Obj<::rs::_anon::setUp_outcomeItem>>>([&]() { auto __o19 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o19->name = js::String("group"); __o19->values = js::cast<js::Opt<js::Array<js::Value>>>(group); __o19->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o19; }()), js::cast<std::variant<js::Obj<::rs::_anon::coxph_AnonItem4>, js::Obj<::rs::_anon::setUp_outcomeItem>>>([&]() { auto __o20 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o20->name = js::String("strata"); __o20->values = js::cast<js::Opt<js::Array<js::Value>>>(strata); __o20->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o20; }())})));  // competingRisks.ts:300
   return js::cast<js::Obj<::rs::models::competingRisks::CumincResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::cuminc_Anon>>(js::arg_copy(js::String("cuminc")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::cuminc_Anon>>([&]() { auto __o21 = js::make<::rs::_anon::cuminc_Anon>(); __o21->curves = curves; if (js::is_undefined(tests)) {  } else { __o21->tests = tests; } __o21->warnings = js::deref(warnings, "list")->list; return __o21; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)), js::Array<js::Value>{}));  // competingRisks.ts:301
 }
 
@@ -287,7 +287,7 @@ js::Array<js::Obj<::rs::models::competingRisks::CumincTest>> grayTests(const js:
 
 // competingRisks.ts:432
 js::Obj<::rs::models::competingRisks::TimepointsResult> timepoints(const js::Obj<::rs::models::competingRisks::CumincResult>& fit, js::Array<double> times) {
-  (times = ::rs::internal::missing::naNumbers<js::Array<double>>(times));  // competingRisks.ts:433
+  (times = js::na_numbers(times, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(times); }));  // competingRisks.ts:433
   js::Array<double> ts = js::Array_from<double>(js::Set<double>(times.filter([&](double t) -> bool { return !js::Number::isNaN(t); }))).sort([&](double a, double b) -> double { return (a - b); });  // competingRisks.ts:434
   js::Array<js::Array<double>> est = js::Array<js::Array<double>>{};  // competingRisks.ts:435
   js::Array<js::Array<double>> variance = js::Array<js::Array<double>>{};  // competingRisks.ts:435
@@ -339,8 +339,8 @@ bool finiteMatrix(const js::Array<js::Array<double>>& x) {
 js::Obj<::rs::models::competingRisks::CrrResult> crr(js::Array<double> time, js::Array<std::variant<double, js::String>> status, js::Opt<js::Array<js::Array<double>>> cov1, const js::Opt<js::Obj<::rs::models::competingRisks::CrrOptions>>& options__arg) {
   js::Obj<::rs::models::competingRisks::CrrOptions> options = js::defaulted<js::Obj<::rs::models::competingRisks::CrrOptions>>(options__arg, [&]() { return [&]() { auto __o28 = js::make<::rs::models::competingRisks::CrrOptions>();  return __o28; }(); });
   if (!js::options_known(options, ::rs::models::competingRisks::CRR_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::competingRisks::CRR_KEYS), js::arg_copy(js::String("crr"))); }  // competingRisks.ts:603
-  (time = ::rs::internal::missing::naNumbers<js::Array<double>>(time));  // competingRisks.ts:604
-  (cov1 = ::rs::internal::missing::naNumbers<js::Opt<js::Array<js::Array<double>>>>(cov1));  // competingRisks.ts:605
+  (time = js::na_numbers(time, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(time); }));  // competingRisks.ts:604
+  (cov1 = js::na_numbers(cov1, [&]() -> js::Opt<js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<js::Opt<js::Array<js::Array<double>>>>(cov1); }));  // competingRisks.ts:605
   (options = js::na_options(options, {"cov2", "init"}, [&]() -> js::Obj<::rs::models::competingRisks::CrrOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::competingRisks::CrrOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("cov2"), js::String("init")})); }));  // competingRisks.ts:606
   (status = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(status));  // competingRisks.ts:607
   (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::models::competingRisks::CrrOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("cengroup")})));  // competingRisks.ts:608
@@ -356,16 +356,16 @@ js::Obj<::rs::models::competingRisks::CrrResult> crr(js::Array<double> time, js:
   double confLevel = js::defaulted<double>(js::deref(__d29, "confLevel")->confLevel, [&]() { return 0.95; });
   js::Opt<js::Array<js::String>> names = js::deref(__d29, "names")->names;
   js::Opt<js::Array<std::variant<double, js::String>>> cengroup = js::deref(__d29, "cengroup")->cengroup;
-  if ((!js::is_undefined(cengroup) && ((!js::Array_isArray(cengroup) || (js::length(js::cast<js::Array<js::Value>>(cengroup)) != js::length(time)))))) {
+  if ((!js::is_undefined(cengroup) && ((!js::Array_isArray(cengroup) || (js::length_as<js::Array<js::Value>>(cengroup) != js::length(time)))))) {
     throw js::RangeError(js::String("'cengroup' must have one label per observation"));  // competingRisks.ts:612
   }  // competingRisks.ts:611
   if ((js::length(time) != js::length(status))) {
     throw js::RangeError(js::String("'time' and 'status' must have the same length"));  // competingRisks.ts:614
   }  // competingRisks.ts:614
-  if ((!js::is_undefined(cov1) && (js::length(js::cast<js::Array<js::Array<double>>>(cov1)) != js::length(time)))) {
+  if ((!js::is_undefined(cov1) && (js::length_as<js::Array<js::Array<double>>>(cov1) != js::length(time)))) {
     throw js::RangeError(js::String("'cov1' must have one row per observation"));  // competingRisks.ts:615
   }  // competingRisks.ts:615
-  if ((!js::is_undefined(cov2) && (js::length(js::cast<js::Array<js::Array<double>>>(cov2)) != js::length(time)))) {
+  if ((!js::is_undefined(cov2) && (js::length_as<js::Array<js::Array<double>>>(cov2) != js::length(time)))) {
     throw js::RangeError(js::String("'cov2' must have one row per observation"));  // competingRisks.ts:616
   }  // competingRisks.ts:616
   if ((!js::is_undefined(cov2) && js::is_undefined(tf))) {
@@ -383,8 +383,8 @@ js::Obj<::rs::models::competingRisks::CrrResult> crr(js::Array<double> time, js:
   if (!(((confLevel > 0.0) && (confLevel < 1.0)))) {
     throw js::RangeError(js::String("'confLevel' must be between 0 and 1"));  // competingRisks.ts:622
   }  // competingRisks.ts:622
-  double p1 = js::nullish<double>([&]() -> js::Opt<double> { auto __o31 = [&]() -> js::Opt<js::Array<double>> { auto __o30 = cov1; if (js::is_nullish(__o30)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::get_opt(js::cast<js::Array<js::Array<double>>>(__o30), js::ii(0.0)); }(); if (js::is_nullish(__o31)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o31))); }(), [&]() { return 0.0; });  // competingRisks.ts:623
-  double p2 = js::nullish<double>([&]() -> js::Opt<double> { auto __o33 = [&]() -> js::Opt<js::Array<double>> { auto __o32 = cov2; if (js::is_nullish(__o32)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::get_opt(js::cast<js::Array<js::Array<double>>>(__o32), js::ii(0.0)); }(); if (js::is_nullish(__o33)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o33))); }(), [&]() { return 0.0; });  // competingRisks.ts:623
+  double p1 = js::nullish<double>([&]() -> js::Opt<double> { auto __o31 = [&]() -> js::Opt<js::Array<double>> { auto __o30 = cov1; if (js::is_nullish(__o30)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::get_opt(js::cast<js::Array<js::Array<double>>>(__o30), js::ii(0.0)); }(); if (js::is_nullish(__o31)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o31)); }(), [&]() { return 0.0; });  // competingRisks.ts:623
+  double p2 = js::nullish<double>([&]() -> js::Opt<double> { auto __o33 = [&]() -> js::Opt<js::Array<double>> { auto __o32 = cov2; if (js::is_nullish(__o32)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::get_opt(js::cast<js::Array<js::Array<double>>>(__o32), js::ii(0.0)); }(); if (js::is_nullish(__o33)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o33)); }(), [&]() { return 0.0; });  // competingRisks.ts:623
   double p = (p1 + p2);  // competingRisks.ts:623
   if ((p == 0.0)) {
     throw js::RangeError(js::String("at least one covariate is required"));  // competingRisks.ts:624
@@ -395,10 +395,10 @@ js::Obj<::rs::models::competingRisks::CrrResult> crr(js::Array<double> time, js:
   if ((!js::is_undefined(cov2) && js::cast<js::Array<js::Array<double>>>(cov2).some([&](js::Array<double> r) -> bool { return (js::length(r) != p2); }))) {
     throw js::RangeError(js::String("rows of 'cov2' must have equal length"));  // competingRisks.ts:626
   }  // competingRisks.ts:626
-  if ((!js::is_undefined(init) && (js::length(js::cast<js::Array<double>>(init)) != p))) {
+  if ((!js::is_undefined(init) && (js::length_as<js::Array<double>>(init) != p))) {
     throw js::RangeError(js::String("'init' must have one value per coefficient"));  // competingRisks.ts:627
   }  // competingRisks.ts:627
-  if ((!js::is_undefined(names) && (js::length(js::cast<js::Array<js::String>>(names)) != p))) {
+  if ((!js::is_undefined(names) && (js::length_as<js::Array<js::String>>(names) != p))) {
     throw js::RangeError(js::String("'names' must have one name per coefficient"));  // competingRisks.ts:628
   }  // competingRisks.ts:628
   js::Array<double> keep = js::Array<double>{};  // competingRisks.ts:629
@@ -512,288 +512,298 @@ js::Obj<::rs::models::competingRisks::CrrResult> crr(js::Array<double> time, js:
       }  // competingRisks.ts:736
     }  // competingRisks.ts:735
   }  // competingRisks.ts:734
-  js::Array<js::Array<double>> failures = js::cast<js::Array<js::Array<double>>>(uftime.map([&](double u) -> js::Array<double> { return js::cast<js::Array<double>>(t.map([&](double v, double i) -> double { return ((((v == u) && js::seq(js::get_opt(s, js::ii(i)), failcodeValue)) ? i : (-1.0))); })).filter([&](double i) -> bool { return (i >= 0.0); }); }));  // competingRisks.ts:740
+  for (double a = 0.0; (a < p); a++) {
+    bool silent = weights.every([&](js::Array<double> w, double j) -> bool {
+  double at = w.findIndex([&](double v) -> bool { return (v > 0.0); });  // competingRisks.ts:744
+  js::Array<js::Array<double>> rows = js::get(zByTime, js::ii(((p2 == 0.0) ? 0.0 : j)));  // competingRisks.ts:744
+  return w.every([&](double v, double i) -> bool { return (!((v > 0.0)) || js::seq(js::get_opt(js::get(rows, js::ii(i)), js::ii(a)), js::get_opt(js::get(rows, at), js::ii(a)))); });  // competingRisks.ts:745
+});  // competingRisks.ts:743
+    if (silent) {
+      throw js::Error(js::concat(js::String("the system is exactly singular: U["), (a + 1.0), js::String(", "), (a + 1.0), js::String("] = 0")));  // competingRisks.ts:747
+    }  // competingRisks.ts:747
+  }  // competingRisks.ts:742
+  js::Array<js::Array<double>> failures = js::cast<js::Array<js::Array<double>>>(uftime.map([&](double u) -> js::Array<double> { return js::cast<js::Array<double>>(t.map([&](double v, double i) -> double { return ((((v == u) && js::seq(js::get_opt(s, js::ii(i)), failcodeValue)) ? i : (-1.0))); })).filter([&](double i) -> bool { return (i >= 0.0); }); }));  // competingRisks.ts:750
   auto evaluate = [&](js::Array<double> beta) -> js::Obj<::rs::models::competingRisks::CrrState> {
-  js::Array<js::Array<double>> scoreTerms = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>{}; });  // competingRisks.ts:742
-  js::Array<js::Array<js::Array<double>>> infTerms = js::Array_from_length<js::Array<js::Array<double>>>(p, [&]() -> js::Array<js::Array<double>> { return js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>{}; }); });  // competingRisks.ts:743
-  js::Array<double> loglikTerms = js::Array<double>{};  // competingRisks.ts:744
-  js::Array<js::Array<double>> res = ::rs::internal::denseHelpers::zeros(js::length(uftime), js::cast<js::Opt<double>>(p));  // competingRisks.ts:745
-  js::Array<double> bfitj = js::Array<double>{};  // competingRisks.ts:745
-  js::Array<double> logBfitj = js::Array<double>{};  // competingRisks.ts:745
-  js::Array<js::Array<double>> means = js::Array<js::Array<double>>{};  // competingRisks.ts:745
-  js::Array<js::Array<double>> riskFactors = js::Array<js::Array<double>>{};  // competingRisks.ts:745
+  js::Array<js::Array<double>> scoreTerms = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>{}; });  // competingRisks.ts:752
+  js::Array<js::Array<js::Array<double>>> infTerms = js::Array_from_length<js::Array<js::Array<double>>>(p, [&]() -> js::Array<js::Array<double>> { return js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>{}; }); });  // competingRisks.ts:753
+  js::Array<double> loglikTerms = js::Array<double>{};  // competingRisks.ts:754
+  js::Array<js::Array<double>> res = ::rs::internal::denseHelpers::zeros(js::length(uftime), js::cast<js::Opt<double>>(p));  // competingRisks.ts:755
+  js::Array<double> bfitj = js::Array<double>{};  // competingRisks.ts:755
+  js::Array<double> logBfitj = js::Array<double>{};  // competingRisks.ts:755
+  js::Array<js::Array<double>> means = js::Array<js::Array<double>>{};  // competingRisks.ts:755
+  js::Array<js::Array<double>> riskFactors = js::Array<js::Array<double>>{};  // competingRisks.ts:755
   for (double j = 0.0; (j < js::length(uftime)); j++) {
-    double u = js::get(uftime, js::ii(j));  // competingRisks.ts:747
-    js::Array<double> dIndices = js::get(failures, js::ii(j));  // competingRisks.ts:748
-    double d = js::length(dIndices);  // competingRisks.ts:749
-    js::Array<js::Array<double>> zz = js::get(zFit, js::ii(j));  // competingRisks.ts:750
-    js::Array<double> lp = js::cast<js::Array<double>>(zz.map([&](js::Array<double> row) -> double { return ::rs::models::competingRisks::dot(js::arg_copy(beta), row); }));  // competingRisks.ts:751
-    js::Array<double> riskWeights = js::get(weights, js::ii(j)).slice();  // competingRisks.ts:754
+    double u = js::get(uftime, js::ii(j));  // competingRisks.ts:757
+    js::Array<double> dIndices = js::get(failures, js::ii(j));  // competingRisks.ts:758
+    double d = js::length(dIndices);  // competingRisks.ts:759
+    js::Array<js::Array<double>> zz = js::get(zFit, js::ii(j));  // competingRisks.ts:760
+    js::Array<double> lp = js::cast<js::Array<double>>(zz.map([&](js::Array<double> row) -> double { return ::rs::models::competingRisks::dot(js::arg_copy(beta), row); }));  // competingRisks.ts:761
+    js::Array<double> riskWeights = js::get(weights, js::ii(j)).slice();  // competingRisks.ts:764
     for (double i : js::arg_copy(dIndices)) {
-      (js::ref(riskWeights, i) = 1.0);  // competingRisks.ts:755
-    }  // competingRisks.ts:755
-    double maxLp = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(lp.map([&](double v, double i) -> double { return ((js::get(riskWeights, js::ii(i)) > 0.0) ? v : (-js::Infinity)); })))));  // competingRisks.ts:756
+      (js::ref(riskWeights, i) = 1.0);  // competingRisks.ts:765
+    }  // competingRisks.ts:765
+    double maxLp = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(lp.map([&](double v, double i) -> double { return ((js::get(riskWeights, js::ii(i)) > 0.0) ? v : (-js::Infinity)); })))));  // competingRisks.ts:766
     if ((maxLp == (-js::Infinity))) {
-      throw js::Error(js::String("empty Fine-Gray risk set"));  // competingRisks.ts:757
-    }  // competingRisks.ts:757
-    bool direct = ((maxLp < 500.0) && (maxLp > (-500.0)));  // competingRisks.ts:760
-    double shift = (direct ? 0.0 : maxLp);  // competingRisks.ts:763
-    js::Array<double> rf = js::cast<js::Array<double>>(lp.map([&](double v, double i) -> double { return (((js::get(riskWeights, js::ii(i)) > 0.0) ? (js::get(riskWeights, js::ii(i)) * js::Math::exp((v - shift))) : 0.0)); }));  // competingRisks.ts:764
-    double s0 = ::rs::internal::summary::sum(rf);  // competingRisks.ts:765
-    js::Array<double> s1 = js::Array_from_length<double>(p, [&](js::Value _u, double a) -> double { return ::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(rf.map([&](double w, double i) -> double { return (w * js::get(js::get_row(zz, js::ii(i)), js::ii(a))); })))); });  // competingRisks.ts:766
+      throw js::Error(js::String("empty Fine-Gray risk set"));  // competingRisks.ts:767
+    }  // competingRisks.ts:767
+    bool direct = ((maxLp < 500.0) && (maxLp > (-500.0)));  // competingRisks.ts:770
+    double shift = (direct ? 0.0 : maxLp);  // competingRisks.ts:773
+    js::Array<double> rf = js::cast<js::Array<double>>(lp.map([&](double v, double i) -> double { return (((js::get(riskWeights, js::ii(i)) > 0.0) ? (js::get(riskWeights, js::ii(i)) * js::Math::exp((v - shift))) : 0.0)); }));  // competingRisks.ts:774
+    double s0 = ::rs::internal::summary::sum(rf);  // competingRisks.ts:775
+    js::Array<double> s1 = js::Array_from_length<double>(p, [&](js::Value _u, double a) -> double { return ::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(rf.map([&](double w, double i) -> double { return (w * js::get(js::get_row(zz, js::ii(i)), js::ii(a))); })))); });  // competingRisks.ts:776
     if (!((s0 > 0.0))) {
-      throw js::Error(js::String("empty Fine-Gray risk set"));  // competingRisks.ts:768
-    }  // competingRisks.ts:768
-    js::Array<double> meanZ = js::cast<js::Array<double>>(s1.map([&](double v) -> double { return (v / s0); }));  // competingRisks.ts:769
+      throw js::Error(js::String("empty Fine-Gray risk set"));  // competingRisks.ts:778
+    }  // competingRisks.ts:778
+    js::Array<double> meanZ = js::cast<js::Array<double>>(s1.map([&](double v) -> double { return (v / s0); }));  // competingRisks.ts:779
     js::Array<bool> needsCentering = js::Array_from_length<bool>(p, [&](js::Value _u, double a) -> bool {
-  double anchor = js::get(js::get_row(zz, js::ii(0.0)), js::ii(a));  // competingRisks.ts:771
-  double spread = 0.0;  // competingRisks.ts:772
-  double magnitude = 0.0;  // competingRisks.ts:772
+  double anchor = js::get(js::get_row(zz, js::ii(0.0)), js::ii(a));  // competingRisks.ts:781
+  double spread = 0.0;  // competingRisks.ts:782
+  double magnitude = 0.0;  // competingRisks.ts:782
   for (const js::Array<double>& row : js::elements_ref(zz)) {
-    (spread = js::Math::max(spread, js::Math::abs((js::get(row, js::ii(a)) - anchor))));  // competingRisks.ts:774
-    (magnitude = js::Math::max(magnitude, js::Math::abs(js::get(row, js::ii(a)))));  // competingRisks.ts:775
-  }  // competingRisks.ts:773
-  return ((spread > 0.0) && ((magnitude / spread) > 1000000.0));  // competingRisks.ts:777
-});  // competingRisks.ts:770
-    bool useCentered = needsCentering.some([](const auto& __v) { return js::truthy(__v); });  // competingRisks.ts:779
-    js::Array<js::Array<double>> centered = (useCentered ? js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double a) -> js::Array<double> { return js::cast<js::Array<double>>(zz.map([&](js::Array<double> row) -> double { return (js::get(row, js::ii(a)) - js::get(js::get_row(zz, js::ii(0.0)), js::ii(a))); })); }) : js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}));  // competingRisks.ts:782
-    js::Array<double> centeredMean = (useCentered ? js::cast<js::Array<double>>(centered.map([&](js::Array<double> column) -> double { return (::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(column.map([&](double v, double i) -> double { return (js::get(rf, js::ii(i)) * v); })))) / s0); })) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}));  // competingRisks.ts:785
-    js::Opt<js::Array<js::Array<double>>> s2 = (useCentered ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined) : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double a) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double b) -> double { return ::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(rf.map([&](double w, double i) -> double { return ((w * js::get(js::get_row(zz, js::ii(i)), js::ii(a))) * js::get(js::get_row(zz, js::ii(i)), js::ii(b))); })))); }); })));  // competingRisks.ts:788
-    means.push(meanZ);  // competingRisks.ts:791
-    riskFactors.push(js::cast<js::Array<double>>(rf.map([&](double v) -> double { return (v / s0); })));  // competingRisks.ts:791
-    double b = (direct ? (d / s0) : (((d * js::Math::exp((-maxLp)))) / s0));  // competingRisks.ts:792
-    bfitj.push(b);  // competingRisks.ts:793
-    logBfitj.push((direct ? js::Math::log(b) : ((js::Math::log(d) - js::Math::log(s0)) - maxLp)));  // competingRisks.ts:794
-    loglikTerms.push((::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(dIndices.map([&](double i) -> double { return ::rs::models::competingRisks::dot(js::arg_copy(beta), js::arg_copy(js::get(zz, i))); })))) - (d * ((direct ? js::Math::log(s0) : (maxLp + js::Math::log(s0)))))));  // competingRisks.ts:795
+    (spread = js::Math::max(spread, js::Math::abs((js::get(row, js::ii(a)) - anchor))));  // competingRisks.ts:784
+    (magnitude = js::Math::max(magnitude, js::Math::abs(js::get(row, js::ii(a)))));  // competingRisks.ts:785
+  }  // competingRisks.ts:783
+  return ((spread > 0.0) && ((magnitude / spread) > 1000000.0));  // competingRisks.ts:787
+});  // competingRisks.ts:780
+    bool useCentered = needsCentering.some([](const auto& __v) { return js::truthy(__v); });  // competingRisks.ts:789
+    js::Array<js::Array<double>> centered = (useCentered ? js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double a) -> js::Array<double> { return js::cast<js::Array<double>>(zz.map([&](js::Array<double> row) -> double { return (js::get(row, js::ii(a)) - js::get(js::get_row(zz, js::ii(0.0)), js::ii(a))); })); }) : js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}));  // competingRisks.ts:792
+    js::Array<double> centeredMean = (useCentered ? js::cast<js::Array<double>>(centered.map([&](js::Array<double> column) -> double { return (::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(column.map([&](double v, double i) -> double { return (js::get(rf, js::ii(i)) * v); })))) / s0); })) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}));  // competingRisks.ts:795
+    js::Opt<js::Array<js::Array<double>>> s2 = (useCentered ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined) : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double a) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double b) -> double { return ::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(rf.map([&](double w, double i) -> double { return ((w * js::get(js::get_row(zz, js::ii(i)), js::ii(a))) * js::get(js::get_row(zz, js::ii(i)), js::ii(b))); })))); }); })));  // competingRisks.ts:798
+    means.push(meanZ);  // competingRisks.ts:801
+    riskFactors.push(js::cast<js::Array<double>>(rf.map([&](double v) -> double { return (v / s0); })));  // competingRisks.ts:801
+    double b = (direct ? (d / s0) : (((d * js::Math::exp((-maxLp)))) / s0));  // competingRisks.ts:802
+    bfitj.push(b);  // competingRisks.ts:803
+    logBfitj.push((direct ? js::Math::log(b) : ((js::Math::log(d) - js::Math::log(s0)) - maxLp)));  // competingRisks.ts:804
+    loglikTerms.push((::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(dIndices.map([&](double i) -> double { return ::rs::models::competingRisks::dot(js::arg_copy(beta), js::arg_copy(js::get(zz, i))); })))) - (d * ((direct ? js::Math::log(s0) : (maxLp + js::Math::log(s0)))))));  // competingRisks.ts:805
     for (double a = 0.0; (a < p); a++) {
-      double failureSum = ::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(dIndices.map([&](double i) -> double { return js::get(js::get_row(zz, i), js::ii(a)); }))));  // competingRisks.ts:799
-      double increment = (failureSum - (d * js::get(meanZ, js::ii(a))));  // competingRisks.ts:800
-      js::get(scoreTerms, js::ii(a)).push(increment);  // competingRisks.ts:801
-      (js::ref(js::ref_row(res, js::ii(j)), js::ii(a)) = increment);  // competingRisks.ts:802
-    }  // competingRisks.ts:796
+      double failureSum = ::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(dIndices.map([&](double i) -> double { return js::get(js::get_row(zz, i), js::ii(a)); }))));  // competingRisks.ts:809
+      double increment = (failureSum - (d * js::get(meanZ, js::ii(a))));  // competingRisks.ts:810
+      js::get(scoreTerms, js::ii(a)).push(increment);  // competingRisks.ts:811
+      (js::ref(js::ref_row(res, js::ii(j)), js::ii(a)) = increment);  // competingRisks.ts:812
+    }  // competingRisks.ts:806
     for (double a = 0.0; (a < p); a++) {
       for (double b0 = 0.0; (b0 < p); b0++) {
-        double covariance = (useCentered ? (::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(rf.map([&](double w, double i) -> double { return ((w * ((js::get(js::get_row(centered, js::ii(a)), js::ii(i)) - js::get(centeredMean, js::ii(a))))) * ((js::get(js::get_row(centered, js::ii(b0)), js::ii(i)) - js::get(centeredMean, js::ii(b0))))); })))) / s0) : ((js::get(js::get_elem<js::Array<double>>(s2, a), js::ii(b0)) / s0) - (js::get(meanZ, js::ii(a)) * js::get(meanZ, js::ii(b0)))));  // competingRisks.ts:805
-        js::get(js::get_row(infTerms, js::ii(a)), js::ii(b0)).push((d * covariance));  // competingRisks.ts:809
-      }  // competingRisks.ts:804
-    }  // competingRisks.ts:804
-  }  // competingRisks.ts:746
-  js::Array<js::Array<double>> eta = ::rs::internal::denseHelpers::zeros(js::length(t), js::cast<js::Opt<double>>(p));  // competingRisks.ts:812
+        double covariance = (useCentered ? (::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(rf.map([&](double w, double i) -> double { return ((w * ((js::get(js::get_row(centered, js::ii(a)), js::ii(i)) - js::get(centeredMean, js::ii(a))))) * ((js::get(js::get_row(centered, js::ii(b0)), js::ii(i)) - js::get(centeredMean, js::ii(b0))))); })))) / s0) : ((js::get(js::get_elem<js::Array<double>>(s2, a), js::ii(b0)) / s0) - (js::get(meanZ, js::ii(a)) * js::get(meanZ, js::ii(b0)))));  // competingRisks.ts:815
+        js::get(js::get_row(infTerms, js::ii(a)), js::ii(b0)).push((d * covariance));  // competingRisks.ts:819
+      }  // competingRisks.ts:814
+    }  // competingRisks.ts:814
+  }  // competingRisks.ts:756
+  js::Array<js::Array<double>> eta = ::rs::internal::denseHelpers::zeros(js::length(t), js::cast<js::Opt<double>>(p));  // competingRisks.ts:822
   for (double j = 0.0; (j < js::length(uftime)); j++) {
-    js::Array<js::Array<double>> zz = js::get(zFit, js::ii(j));  // competingRisks.ts:814
-    js::Array<double> rf = js::get(riskFactors, js::ii(j));  // competingRisks.ts:814
-    js::Array<double> meanZ = js::get(means, js::ii(j));  // competingRisks.ts:814
-    double u = js::get(uftime, js::ii(j));  // competingRisks.ts:815
+    js::Array<js::Array<double>> zz = js::get(zFit, js::ii(j));  // competingRisks.ts:824
+    js::Array<double> rf = js::get(riskFactors, js::ii(j));  // competingRisks.ts:824
+    js::Array<double> meanZ = js::get(means, js::ii(j));  // competingRisks.ts:824
+    double u = js::get(uftime, js::ii(j));  // competingRisks.ts:825
     for (double i = 0.0; (i < js::length(t)); i++) {
-      double isFail = ((js::seq(js::get_opt(t, js::ii(i)), u) && js::seq(js::get_opt(s, js::ii(i)), failcodeValue)) ? 1.0 : 0.0);  // competingRisks.ts:817
-      double d = js::length(js::get(failures, js::ii(j)));  // competingRisks.ts:818
-      double mult = (isFail - (js::get(rf, js::ii(i)) * d));  // competingRisks.ts:819
+      double isFail = ((js::seq(js::get_opt(t, js::ii(i)), u) && js::seq(js::get_opt(s, js::ii(i)), failcodeValue)) ? 1.0 : 0.0);  // competingRisks.ts:827
+      double d = js::length(js::get(failures, js::ii(j)));  // competingRisks.ts:828
+      double mult = (isFail - (js::get(rf, js::ii(i)) * d));  // competingRisks.ts:829
       for (double a = 0.0; (a < p); a++) {
-        (js::ref(js::ref_row(eta, js::ii(i)), js::ii(a)) += (((js::get(js::get_row(zz, js::ii(i)), js::ii(a)) - js::get(meanZ, js::ii(a)))) * mult));  // competingRisks.ts:820
-      }  // competingRisks.ts:820
-    }  // competingRisks.ts:816
-  }  // competingRisks.ts:813
-  js::Array<double> score = js::cast<js::Array<double>>(scoreTerms.map(std::function<double(js::Array<double>)>(::rs::internal::summary::sum)));  // competingRisks.ts:823
-  js::Array<js::Array<double>> inf = js::cast<js::Array<js::Array<double>>>(infTerms.map([&](js::Array<js::Array<double>> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map(std::function<double(js::Array<double>)>(::rs::internal::summary::sum))); }));  // competingRisks.ts:824
-  double loglik = ::rs::internal::summary::sum(loglikTerms);  // competingRisks.ts:825
-  return [&]() { auto __o36 = js::make<::rs::models::competingRisks::CrrState>(); __o36->loglik = loglik; __o36->score = score; __o36->inf = inf; __o36->bfitj = bfitj; __o36->logBfitj = logBfitj; __o36->res = res; __o36->eta = eta; __o36->means = means; __o36->riskFactors = riskFactors; __o36->zByTime = zFit; return __o36; }();  // competingRisks.ts:826
-};  // competingRisks.ts:741
-  js::Array<double> initial = (js::is_undefined(init) ? js::Array<double>::of_length(p).fill(0.0) : js::Array_from<double>(js::cast<js::Array<double>>(init)));  // competingRisks.ts:828
+        (js::ref(js::ref_row(eta, js::ii(i)), js::ii(a)) += (((js::get(js::get_row(zz, js::ii(i)), js::ii(a)) - js::get(meanZ, js::ii(a)))) * mult));  // competingRisks.ts:830
+      }  // competingRisks.ts:830
+    }  // competingRisks.ts:826
+  }  // competingRisks.ts:823
+  js::Array<double> score = js::cast<js::Array<double>>(scoreTerms.map(std::function<double(js::Array<double>)>(::rs::internal::summary::sum)));  // competingRisks.ts:833
+  js::Array<js::Array<double>> inf = js::cast<js::Array<js::Array<double>>>(infTerms.map([&](js::Array<js::Array<double>> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map(std::function<double(js::Array<double>)>(::rs::internal::summary::sum))); }));  // competingRisks.ts:834
+  double loglik = ::rs::internal::summary::sum(loglikTerms);  // competingRisks.ts:835
+  return [&]() { auto __o36 = js::make<::rs::models::competingRisks::CrrState>(); __o36->loglik = loglik; __o36->score = score; __o36->inf = inf; __o36->bfitj = bfitj; __o36->logBfitj = logBfitj; __o36->res = res; __o36->eta = eta; __o36->means = means; __o36->riskFactors = riskFactors; __o36->zByTime = zFit; return __o36; }();  // competingRisks.ts:836
+};  // competingRisks.ts:751
+  js::Array<double> initial = (js::is_undefined(init) ? js::Array<double>::of_length(p).fill(0.0) : js::Array_from<double>(js::cast<js::Array<double>>(init)));  // competingRisks.ts:838
   if (!initial.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))) {
-    throw js::RangeError(js::String("'init' must contain finite values"));  // competingRisks.ts:829
-  }  // competingRisks.ts:829
-  js::Array<double> start = js::cast<js::Array<double>>(initial.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexp(v, js::get(colExp, js::ii(j))); }));  // competingRisks.ts:831
-  js::Array<double> beta = (js::is_undefined(basis) ? start : ::rs::models::designBasis::toBasis(js::arg_copy(js::deref(js::opt_ref(basis), "r")->r), start));  // competingRisks.ts:832
-  js::Obj<::rs::models::competingRisks::CrrState> state = js::fn_of(evaluate, "evaluate")(beta);  // competingRisks.ts:832
-  bool converged = false;  // competingRisks.ts:832
-  double iterations = 0.0;  // competingRisks.ts:832
-  auto within = [&](js::Array<double> score, js::Array<double> b, js::Array<double> floor, double tolerance, double loglik) -> bool { return (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(score.map([&](double u, double j) -> double { return (js::Math::abs(u) * js::Math::max(js::Math::abs(js::get(b, js::ii(j))), js::get(floor, js::ii(j)))); }))))) < (tolerance * js::Math::max(js::Math::abs(loglik), 1.0))); };  // competingRisks.ts:835
-  bool givenUnits = (!js::is_undefined(basis) && js::deref(js::opt_ref(basis), "r")->r.every([&](js::Array<double> row, double j) -> bool { return (::rs::internal::summary::ldexp(js::get(row, js::ii(j)), js::get(colExp, js::ii(j))) >= 0.01); }));  // competingRisks.ts:841
+    throw js::RangeError(js::String("'init' must contain finite values"));  // competingRisks.ts:839
+  }  // competingRisks.ts:839
+  js::Array<double> start = js::cast<js::Array<double>>(initial.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexp(v, js::get(colExp, js::ii(j))); }));  // competingRisks.ts:841
+  js::Array<double> beta = (js::is_undefined(basis) ? start : ::rs::models::designBasis::toBasis(js::arg_copy(js::deref(js::opt_ref(basis), "r")->r), start));  // competingRisks.ts:842
+  js::Obj<::rs::models::competingRisks::CrrState> state = js::fn_of(evaluate, "evaluate")(beta);  // competingRisks.ts:842
+  bool converged = false;  // competingRisks.ts:842
+  double iterations = 0.0;  // competingRisks.ts:842
+  auto within = [&](js::Array<double> score, js::Array<double> b, js::Array<double> floor, double tolerance, double loglik) -> bool { return (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(score.map([&](double u, double j) -> double { return (js::Math::abs(u) * js::Math::max(js::Math::abs(js::get(b, js::ii(j))), js::get(floor, js::ii(j)))); }))))) < (tolerance * js::Math::max(js::Math::abs(loglik), 1.0))); };  // competingRisks.ts:845
+  bool givenUnits = (!js::is_undefined(basis) && js::deref(js::opt_ref(basis), "r")->r.every([&](js::Array<double> row, double j) -> bool { return (::rs::internal::summary::ldexp(js::get(row, js::ii(j)), js::get(colExp, js::ii(j))) >= 0.01); }));  // competingRisks.ts:851
   auto criterion = [&](js::Obj<::rs::models::competingRisks::CrrState> st, js::Array<double> b) -> bool {
   if (js::is_undefined(basis)) {
-    return js::fn_of(within, "within")(js::deref(st, "score")->score, b, testFloor, gtol, js::deref(st, "loglik")->loglik);  // competingRisks.ts:843
-  }  // competingRisks.ts:843
-  auto __d37 = js::cast<js::Obj<::rs::models::designBasis::DesignBasis>>(basis);  // competingRisks.ts:844
+    return js::fn_of(within, "within")(js::deref(st, "score")->score, b, testFloor, gtol, js::deref(st, "loglik")->loglik);  // competingRisks.ts:853
+  }  // competingRisks.ts:853
+  auto __d37 = js::cast<js::Obj<::rs::models::designBasis::DesignBasis>>(basis);  // competingRisks.ts:854
   js::Array<js::Array<double>> r = js::deref(__d37, "r")->r;
-  js::Array<double> given = js::cast<js::Array<double>>(r.map([&](js::Array<double> _u, double j) -> double { return ::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(r.map([&](js::Array<double> row, double i) -> double { return (((i > j) ? 0.0 : (js::get(row, js::ii(j)) * js::get(js::deref(st, "score")->score, js::ii(i))))); })))); }));  // competingRisks.ts:845
-  return (((givenUnits && js::fn_of(within, "within")(given, ::rs::models::mixedBasis::solveUpper(r, b), testFloor, gtol, js::deref(st, "loglik")->loglik))) || js::fn_of(within, "within")(js::deref(st, "score")->score, b, js::cast<js::Array<double>>(r.map([&]() -> double { return 1.0; })), js::Math::max((gtol * 0.0001), js::Math::min(gtol, 1e-12)), js::deref(st, "loglik")->loglik));  // competingRisks.ts:846
-};  // competingRisks.ts:842
+  js::Array<double> given = js::cast<js::Array<double>>(r.map([&](js::Array<double> _u, double j) -> double { return ::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(r.map([&](js::Array<double> row, double i) -> double { return (((i > j) ? 0.0 : (js::get(row, js::ii(j)) * js::get(js::deref(st, "score")->score, js::ii(i))))); })))); }));  // competingRisks.ts:855
+  return (((givenUnits && js::fn_of(within, "within")(given, ::rs::models::mixedBasis::solveUpper(r, b), testFloor, gtol, js::deref(st, "loglik")->loglik))) || js::fn_of(within, "within")(js::deref(st, "score")->score, b, js::cast<js::Array<double>>(r.map([&]() -> double { return 1.0; })), js::Math::max((gtol * 0.0001), js::Math::min(gtol, 1e-12)), js::deref(st, "loglik")->loglik));  // competingRisks.ts:856
+};  // competingRisks.ts:852
   for (; ; ) {
     if (js::fn_of(criterion, "criterion")(state, beta)) {
-      (converged = true);  // competingRisks.ts:850
+      (converged = true);  // competingRisks.ts:860
       break;
-    }  // competingRisks.ts:850
+    }  // competingRisks.ts:860
     if ((iterations >= maxiter)) {
       break;
-    }  // competingRisks.ts:851
-    js::Array<double> step = js::cast<js::Array<double>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::deref(state, "inf")->inf), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(js::deref(state, "score")->score), js::cast<js::Opt<js::Obj<::rs::linalg::solve::SolveOptions>>>([&]() { auto __o38 = js::make<::rs::linalg::solve::SolveOptions>(); __o38->tol = js::cast<js::Opt<double>>(0.0); return __o38; }())));  // competingRisks.ts:852
-    iterations++;  // competingRisks.ts:853
-    js::Opt<js::Obj<::rs::_anon::crr_next>> next = js::hole<js::Opt<js::Obj<::rs::_anon::crr_next>>>();  // competingRisks.ts:856
+    }  // competingRisks.ts:861
+    js::Array<double> step = js::cast<js::Array<double>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::deref(state, "inf")->inf), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(js::deref(state, "score")->score), js::cast<js::Opt<js::Obj<::rs::linalg::solve::SolveOptions>>>([&]() { auto __o38 = js::make<::rs::linalg::solve::SolveOptions>(); __o38->tol = js::cast<js::Opt<double>>(0.0); return __o38; }())));  // competingRisks.ts:862
+    iterations++;  // competingRisks.ts:863
+    js::Opt<js::Obj<::rs::_anon::crr_next>> next = js::hole<js::Opt<js::Obj<::rs::_anon::crr_next>>>();  // competingRisks.ts:866
     for (double half = 0.0, size = 1.0; ((half < 30.0) && js::is_undefined(next)); (half++, (size /= 2.0))) {
-      js::Array<double> candidate = js::cast<js::Array<double>>(beta.map([&](double v, double j) -> double { return (v + (size * js::get(step, js::ii(j)))); }));  // competingRisks.ts:858
+      js::Array<double> candidate = js::cast<js::Array<double>>(beta.map([&](double v, double j) -> double { return (v + (size * js::get(step, js::ii(j)))); }));  // competingRisks.ts:868
       try {
-        js::Obj<::rs::models::competingRisks::CrrState> trial = js::fn_of(evaluate, "evaluate")(candidate);  // competingRisks.ts:860
+        js::Obj<::rs::models::competingRisks::CrrState> trial = js::fn_of(evaluate, "evaluate")(candidate);  // competingRisks.ts:870
         if ((js::deref(trial, "loglik")->loglik >= (js::deref(state, "loglik")->loglik - (1e-10 * js::Math::abs(js::deref(state, "loglik")->loglik))))) {
-          (next = js::cast<js::Opt<js::Obj<::rs::_anon::crr_next>>>([&]() { auto __o39 = js::make<::rs::_anon::crr_next>(); __o39->beta = candidate; __o39->state = trial; return __o39; }()));  // competingRisks.ts:861
-        }  // competingRisks.ts:861
+          (next = js::cast<js::Opt<js::Obj<::rs::_anon::crr_next>>>([&]() { auto __o39 = js::make<::rs::_anon::crr_next>(); __o39->beta = candidate; __o39->state = trial; return __o39; }()));  // competingRisks.ts:871
+        }  // competingRisks.ts:871
       }
       catch (...) {
         js::Caught error = js::Caught::current();
         if ((half == 29.0)) {
-          js::rethrow(error);  // competingRisks.ts:864
-        }  // competingRisks.ts:864
+          js::rethrow(error);  // competingRisks.ts:874
+        }  // competingRisks.ts:874
       }
-    }  // competingRisks.ts:857
+    }  // competingRisks.ts:867
     if (js::is_undefined(next)) {
       break;
-    }  // competingRisks.ts:867
-    (beta = js::deref(js::opt_ref(next), "beta")->beta);  // competingRisks.ts:868
-    (state = js::deref(js::opt_ref(next), "state")->state);  // competingRisks.ts:869
-  }  // competingRisks.ts:849
-  js::Array<js::Array<double>> invinf = js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::deref(state, "inf")->inf)));  // competingRisks.ts:872
-  js::Array<js::Array<double>> varianceMatrix = ::rs::internal::denseHelpers::zeros(p);  // competingRisks.ts:873
+    }  // competingRisks.ts:877
+    (beta = js::deref(js::opt_ref(next), "beta")->beta);  // competingRisks.ts:878
+    (state = js::deref(js::opt_ref(next), "state")->state);  // competingRisks.ts:879
+  }  // competingRisks.ts:859
+  js::Array<js::Array<double>> invinf = js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::deref(state, "inf")->inf)));  // competingRisks.ts:882
+  js::Array<js::Array<double>> varianceMatrix = ::rs::internal::denseHelpers::zeros(p);  // competingRisks.ts:883
   if (variance) {
-    js::Array<js::Array<double>> meat = ::rs::internal::denseHelpers::zeros(p);  // competingRisks.ts:875
-    double n = js::length(t);  // competingRisks.ts:876
-    js::Array<double> times = js::Array_from<double>(js::Set<double>(t)).sort([&](double a, double b) -> double { return (a - b); });  // competingRisks.ts:877
+    js::Array<js::Array<double>> meat = ::rs::internal::denseHelpers::zeros(p);  // competingRisks.ts:885
+    double n = js::length(t);  // competingRisks.ts:886
+    js::Array<double> times = js::Array_from<double>(js::Set<double>(t)).sort([&](double a, double b) -> double { return (a - b); });  // competingRisks.ts:887
     js::Array<js::Array<double>> dLambda = js::cast<js::Array<js::Array<double>>>(members.map([&](js::Array<double> idx) -> js::Array<double> { return js::cast<js::Array<double>>(times.map([&](double v) -> double {
-  double risk = js::length(idx.filter([&](double i) -> bool { return (js::get(t, i) >= v); }));  // competingRisks.ts:884
-  double d = js::length(idx.filter([&](double i) -> bool { return (js::seq(js::get_opt(t, i), v) && js::seq(js::get_opt(s, i), cencodeValue)); }));  // competingRisks.ts:885
-  return ((risk == 0.0) ? 0.0 : (d / risk));  // competingRisks.ts:886
-})); }));  // competingRisks.ts:882
-    js::Array<js::Array<double>> psi = ::rs::internal::denseHelpers::zeros(n, js::cast<js::Opt<double>>(p));  // competingRisks.ts:889
+  double risk = js::length(idx.filter([&](double i) -> bool { return (js::get(t, i) >= v); }));  // competingRisks.ts:894
+  double d = js::length(idx.filter([&](double i) -> bool { return (js::seq(js::get_opt(t, i), v) && js::seq(js::get_opt(s, i), cencodeValue)); }));  // competingRisks.ts:895
+  return ((risk == 0.0) ? 0.0 : (d / risk));  // competingRisks.ts:896
+})); }));  // competingRisks.ts:892
+    js::Array<js::Array<double>> psi = ::rs::internal::denseHelpers::zeros(n, js::cast<js::Opt<double>>(p));  // competingRisks.ts:899
     for (double g = 0.0; (g < nGroups); g++) {
-      js::Array<double> idx = js::get(members, js::ii(g));  // competingRisks.ts:891
+      js::Array<double> idx = js::get(members, js::ii(g));  // competingRisks.ts:901
       for (double vi = 0.0; (vi < js::length(times)); vi++) {
-        double v = js::get(times, js::ii(vi));  // competingRisks.ts:893
-        js::Array<double> q = js::Array<double>::of_length(p).fill(0.0);  // competingRisks.ts:894
+        double v = js::get(times, js::ii(vi));  // competingRisks.ts:903
+        js::Array<double> q = js::Array<double>::of_length(p).fill(0.0);  // competingRisks.ts:904
         if (js::seq(js::get_opt(js::get(dLambda, js::ii(g)), js::ii(vi)), 0.0)) {
           continue;
-        }  // competingRisks.ts:896
+        }  // competingRisks.ts:906
         for (double i : js::arg_copy(idx)) {
           if (((!((js::get(t, i) < v)) || js::seq(js::get_opt(s, i), cencodeValue)) || js::seq(js::get_opt(s, i), failcodeValue))) {
             continue;
-          }  // competingRisks.ts:898
+          }  // competingRisks.ts:908
           for (double j = 0.0; (j < js::length(uftime)); j++) {
             if ((js::get(uftime, js::ii(j)) < v)) {
               continue;
-            }  // competingRisks.ts:900
-            double rf = js::get(js::get_row(js::deref(state, "riskFactors")->riskFactors, js::ii(j)), i);  // competingRisks.ts:901
-            double d = js::length(js::get(failures, js::ii(j)));  // competingRisks.ts:902
-            js::Array<double> zz = js::get(js::get_row(js::deref(state, "zByTime")->zByTime, js::ii(j)), i);  // competingRisks.ts:903
-            js::Array<double> meanZ = js::get(js::deref(state, "means")->means, js::ii(j));  // competingRisks.ts:904
+            }  // competingRisks.ts:910
+            double rf = js::get(js::get_row(js::deref(state, "riskFactors")->riskFactors, js::ii(j)), i);  // competingRisks.ts:911
+            double d = js::length(js::get(failures, js::ii(j)));  // competingRisks.ts:912
+            js::Array<double> zz = js::get(js::get_row(js::deref(state, "zByTime")->zByTime, js::ii(j)), i);  // competingRisks.ts:913
+            js::Array<double> meanZ = js::get(js::deref(state, "means")->means, js::ii(j));  // competingRisks.ts:914
             for (double a = 0.0; (a < p); a++) {
-              (js::ref(q, js::ii(a)) += ((((js::get(zz, js::ii(a)) - js::get(meanZ, js::ii(a)))) * rf) * d));  // competingRisks.ts:905
-            }  // competingRisks.ts:905
-          }  // competingRisks.ts:899
-        }  // competingRisks.ts:897
-        double risk = js::length(idx.filter([&](double i) -> bool { return (js::get(t, i) >= v); }));  // competingRisks.ts:908
+              (js::ref(q, js::ii(a)) += ((((js::get(zz, js::ii(a)) - js::get(meanZ, js::ii(a)))) * rf) * d));  // competingRisks.ts:915
+            }  // competingRisks.ts:915
+          }  // competingRisks.ts:909
+        }  // competingRisks.ts:907
+        double risk = js::length(idx.filter([&](double i) -> bool { return (js::get(t, i) >= v); }));  // competingRisks.ts:918
         if ((risk == 0.0)) {
           continue;
-        }  // competingRisks.ts:909
+        }  // competingRisks.ts:919
         for (double i : js::arg_copy(idx)) {
-          double indicator = ((js::seq(js::get_opt(t, i), v) && js::seq(js::get_opt(s, i), cencodeValue)) ? 1.0 : 0.0);  // competingRisks.ts:911
-          double compensator = ((js::get(t, i) >= v) ? js::get(js::get_row(dLambda, js::ii(g)), js::ii(vi)) : 0.0);  // competingRisks.ts:912
+          double indicator = ((js::seq(js::get_opt(t, i), v) && js::seq(js::get_opt(s, i), cencodeValue)) ? 1.0 : 0.0);  // competingRisks.ts:921
+          double compensator = ((js::get(t, i) >= v) ? js::get(js::get_row(dLambda, js::ii(g)), js::ii(vi)) : 0.0);  // competingRisks.ts:922
           for (double a = 0.0; (a < p); a++) {
-            (js::ref(js::ref_row(psi, i), js::ii(a)) += (((js::get(q, js::ii(a)) / risk)) * ((indicator - compensator))));  // competingRisks.ts:913
-          }  // competingRisks.ts:913
-        }  // competingRisks.ts:910
-      }  // competingRisks.ts:892
-    }  // competingRisks.ts:890
+            (js::ref(js::ref_row(psi, i), js::ii(a)) += (((js::get(q, js::ii(a)) / risk)) * ((indicator - compensator))));  // competingRisks.ts:923
+          }  // competingRisks.ts:923
+        }  // competingRisks.ts:920
+      }  // competingRisks.ts:902
+    }  // competingRisks.ts:900
     for (double i = 0.0; (i < n); i++) {
-      [&]() { auto __arg40 = meat; auto __arg41 = js::arg_copy(js::cast<js::Array<double>>(js::get(js::deref(state, "eta")->eta, js::ii(i)).map([&](double v, double a) -> double { return (v + js::get(js::get_row(psi, js::ii(i)), js::ii(a))); }))); auto __arg42 = js::arg_copy(js::cast<js::Array<double>>(js::get(js::deref(state, "eta")->eta, js::ii(i)).map([&](double v, double a) -> double { return (v + js::get(js::get_row(psi, js::ii(i)), js::ii(a))); }))); auto __arg43 = 1.0; ::rs::models::competingRisks::addOuter(__arg40, __arg41, __arg42, __arg43); }();  // competingRisks.ts:917
-    }  // competingRisks.ts:917
-    (varianceMatrix = ::rs::internal::denseHelpers::zeros(p));  // competingRisks.ts:918
-    js::Array<js::Array<double>> left = ::rs::models::competingRisks::multiply(invinf, meat);  // competingRisks.ts:919
-    (varianceMatrix = ::rs::models::competingRisks::multiply(left, invinf));  // competingRisks.ts:920
-  }  // competingRisks.ts:874
+      [&]() { auto __arg40 = meat; auto __arg41 = js::arg_copy(js::cast<js::Array<double>>(js::get(js::deref(state, "eta")->eta, js::ii(i)).map([&](double v, double a) -> double { return (v + js::get(js::get_row(psi, js::ii(i)), js::ii(a))); }))); auto __arg42 = js::arg_copy(js::cast<js::Array<double>>(js::get(js::deref(state, "eta")->eta, js::ii(i)).map([&](double v, double a) -> double { return (v + js::get(js::get_row(psi, js::ii(i)), js::ii(a))); }))); auto __arg43 = 1.0; ::rs::models::competingRisks::addOuter(__arg40, __arg41, __arg42, __arg43); }();  // competingRisks.ts:927
+    }  // competingRisks.ts:927
+    (varianceMatrix = ::rs::internal::denseHelpers::zeros(p));  // competingRisks.ts:928
+    js::Array<js::Array<double>> left = ::rs::models::competingRisks::multiply(invinf, meat);  // competingRisks.ts:929
+    (varianceMatrix = ::rs::models::competingRisks::multiply(left, invinf));  // competingRisks.ts:930
+  }  // competingRisks.ts:884
   else {
-    (varianceMatrix = js::cast<js::Array<js::Array<double>>>(::rs::internal::denseHelpers::zeros(p).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&]() -> double { return js::NaN; })); })));  // competingRisks.ts:922
+    (varianceMatrix = js::cast<js::Array<js::Array<double>>>(::rs::internal::denseHelpers::zeros(p).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&]() -> double { return js::NaN; })); })));  // competingRisks.ts:932
   }
   if (!js::is_undefined(basis)) {
-    auto __d44 = js::cast<js::Obj<::rs::models::designBasis::DesignBasis>>(basis);  // competingRisks.ts:926
+    auto __d44 = js::cast<js::Obj<::rs::models::designBasis::DesignBasis>>(basis);  // competingRisks.ts:936
     js::Array<js::Array<double>> r = js::deref(__d44, "r")->r;
-    js::Array<js::Array<double>> columns = js::cast<js::Array<js::Array<double>>>(r.map([&](js::Array<double> _u, double a) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(a)); })); }));  // competingRisks.ts:927
-    auto timesR = [&](js::Array<js::Array<double>> m) -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(m.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(columns.map([&](js::Array<double> c) -> double { return ::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(row.map([&](double v, double i) -> double { return (v * js::get(c, js::ii(i))); })))); })); })); };  // competingRisks.ts:928
-    (beta = ::rs::models::mixedBasis::solveUpper(r, beta));  // competingRisks.ts:929
-    (varianceMatrix = ::rs::models::designBasis::covarianceOfDesign(r, varianceMatrix));  // competingRisks.ts:930
-    (invinf = ::rs::models::designBasis::covarianceOfDesign(r, invinf));  // competingRisks.ts:931
-    js::Array<js::Array<double>> inf = js::fn_of(timesR, "timesR")(js::deref(state, "inf")->inf);  // competingRisks.ts:932
-    js::Array<double> logBfitj = js::cast<js::Array<double>>(js::deref(state, "logBfitj")->logBfitj.map([&](double v, double j) -> double { return (v - ::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(beta.map([&](double b, double a) -> double { return (b * js::get(js::get_elem<js::Array<double>>(centres, j), js::ii(a))); }))))); }));  // competingRisks.ts:934
-    (state = [&]() { auto __o45 = js::make<::rs::models::competingRisks::CrrState>(); js::spread_fields(__o45, state); __o45->score = js::get(js::fn_of(timesR, "timesR")(js::Array<js::Array<double>>{js::deref(state, "score")->score}), js::ii(0.0)); __o45->res = js::fn_of(timesR, "timesR")(js::deref(state, "res")->res); __o45->logBfitj = logBfitj; __o45->bfitj = js::cast<js::Array<double>>(logBfitj.map(std::function<double(double)>([](double v) { return js::Math::exp(v); }))); __o45->inf = js::cast<js::Array<js::Array<double>>>(columns.map([&](js::Array<double> c) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](js::Array<double> _u, double b) -> double { return ::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(inf.map([&](js::Array<double> row, double i) -> double { return (js::get(row, js::ii(b)) * js::get(c, js::ii(i))); })))); })); })); return __o45; }());  // competingRisks.ts:935
-  }  // competingRisks.ts:924
-  js::Opt<js::Array<double>> seScaled = (variance ? js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(varianceMatrix.map([&](js::Array<double> r, double i) -> double { return js::Math::sqrt(js::get(r, js::ii(i))); }))) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // competingRisks.ts:941
-  js::Opt<js::Array<double>> z = (js::is_undefined(seScaled) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(beta.map([&](double v, double i) -> double { return (v / js::get_elem<double>(seScaled, i)); }))));  // competingRisks.ts:942
-  auto back = [&](js::Array<js::Array<double>> m, double sign) -> js::Array<js::Array<double>> { return (scaledCols ? js::cast<js::Array<js::Array<double>>>(m.map([&](js::Array<double> r, double a) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double b) -> double { return ::rs::internal::summary::ldexp(v, (sign * ((js::get(colExp, js::ii(a)) + js::get(colExp, js::ii(b)))))); })); })) : js::cast<js::Array<js::Array<double>>>(m.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }))); };  // competingRisks.ts:943
-  js::Obj<::rs::models::competingRisks::CrrState> scaledState = state;  // competingRisks.ts:945
-  (beta = js::cast<js::Array<double>>(beta.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexp(v, (-js::get(colExp, js::ii(j)))); })));  // competingRisks.ts:946
-  (varianceMatrix = js::fn_of(back, "back")(varianceMatrix, (-1.0)));  // competingRisks.ts:947
-  js::Opt<js::Array<double>> se = [&]() -> js::Opt<js::Array<double>> { auto __o46 = seScaled; if (js::is_nullish(__o46)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(__o46).map([&](double v, double i) -> double { return ::rs::internal::summary::ldexp(v, (-js::get(colExp, i))); })); }();  // competingRisks.ts:948
-  js::Opt<js::Array<double>> pValue = (js::is_undefined(z) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(z).map([&](double v) -> double { return (2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(v))))))); }))));  // competingRisks.ts:949
-  js::Opt<double> q = (variance ? js::cast<js::Opt<double>>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + confLevel)) / 2.0))))) : js::cast<js::Opt<double>>(js::undefined));  // competingRisks.ts:950
-  js::Opt<js::Array<double>> lower = (js::is_undefined(q) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(beta.map([&](double v, double i) -> double { return js::Math::exp((v - (js::cast<double>(q) * js::get_elem<double>(se, i)))); }))));  // competingRisks.ts:951
-  js::Opt<js::Array<double>> upper = (js::is_undefined(q) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(beta.map([&](double v, double i) -> double { return js::Math::exp((v + (js::cast<double>(q) * js::get_elem<double>(se, i)))); }))));  // competingRisks.ts:952
-  js::Opt<js::Array<double>> expCoef = (variance ? js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(beta.map(std::function<double(double)>([](double v) { return js::Math::exp(v); })))) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // competingRisks.ts:953
-  js::Array<js::String> coefNames = (js::is_undefined(names) ? js::array_lit<js::String>{js::spread(js::Array_from_length<js::String>(p1, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("cov1"), (i + 1.0)); })), js::spread(js::Array_from_length<js::String>(p2, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("cov2"), (i + 1.0), js::String("*tf"), (i + 1.0)); }))}.a : js::Array_from<js::String>(js::cast<js::Array<js::String>>(names)));  // competingRisks.ts:954
-  return js::cast<js::Obj<::rs::models::competingRisks::CrrResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::crr_Anon>>(js::arg_copy(js::String("crr")), [&]() -> js::Obj<::rs::_anon::crr_Anon> { auto __arg54 = [&]() { auto __o47 = js::make<::rs::_anon::crr_Anon>(); __o47->coefficients = beta; __o47->names = coefNames; __o47->var = varianceMatrix; if (js::is_undefined(se)) {  } else { __o47->se = se; __o47->z = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(z)); __o47->pValue = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(pValue)); __o47->lower = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(lower)); __o47->upper = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(upper)); __o47->expCoef = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(expCoef)); } __o47->loglik = js::deref(state, "loglik")->loglik; __o47->loglikNull = js::deref(js::fn_of(evaluate, "evaluate")(js::Array<double>::of_length(p).fill(0.0)), "loglik")->loglik; __o47->logtest = [&]() { auto __o48 = js::make<::rs::_anon::CrrResult_logtest>(); __o48->statistic = (2.0 * ((js::deref(state, "loglik")->loglik - js::deref(js::fn_of(evaluate, "evaluate")(js::Array<double>::of_length(p).fill(0.0)), "loglik")->loglik))); __o48->df = p; return __o48; }(); __o47->score = js::cast<js::Array<double>>(js::deref(scaledState, "score")->score.map([&](double v, double a) -> double { return ::rs::internal::summary::ldexp(v, js::get(colExp, js::ii(a))); })); __o47->inf = (variance ? js::fn_of(back, "back")(js::deref(scaledState, "inf")->inf, 1.0) : js::cast<js::Array<js::Array<double>>>(::rs::internal::denseHelpers::zeros(p).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&]() -> double { return js::NaN; })); }))); __o47->invinf = (variance ? js::fn_of(back, "back")(invinf, (-1.0)) : js::cast<js::Array<js::Array<double>>>(::rs::internal::denseHelpers::zeros(p).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&]() -> double { return js::NaN; })); }))); __o47->converged = converged; __o47->iterations = iterations; __o47->n = js::length(keep); __o47->nMissing = nMissing; __o47->uftime = uftime; __o47->bfitj = js::deref(scaledState, "bfitj")->bfitj; if (js::deref(scaledState, "bfitj")->bfitj.every([&](double v) -> bool { return ((v > 1e-290) && (v < 1e+290)); })) {  } else { __o47->logBfitj = js::cast<js::Opt<js::Array<double>>>(js::deref(scaledState, "logBfitj")->logBfitj); } __o47->res = (variance ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(js::deref(scaledState, "res")->res.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double a) -> double { return ::rs::internal::summary::ldexp(v, js::get(colExp, js::ii(a))); })); }))) : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Null{})); __o47->tfs = tfs; __o47->warnings = js::Array<js::Undefined>{}; __o47->covariateDimensions = std::array<double, 2>{p1, p2}; return __o47; }(); auto __arg55 = js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::keptUsage(js::length(time), keep, js::arg_copy(js::cast<js::Array<js::Obj<::rs::_anon::keptUsage_variablesItem>>>(js::Array<std::variant<js::Obj<::rs::_anon::clogit_AnonItem>, js::Obj<::rs::_anon::crr_AnonItem2>, js::Obj<::rs::_anon::crr_AnonItem>, js::Obj<::rs::_anon::cuminc_AnonItem>>>{js::cast<std::variant<js::Obj<::rs::_anon::clogit_AnonItem>, js::Obj<::rs::_anon::crr_AnonItem2>, js::Obj<::rs::_anon::crr_AnonItem>, js::Obj<::rs::_anon::cuminc_AnonItem>>>([&]() { auto __o49 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o49->name = js::String("time"); __o49->values = js::cast<js::Opt<js::Array<js::Value>>>(time); return __o49; }()), js::cast<std::variant<js::Obj<::rs::_anon::clogit_AnonItem>, js::Obj<::rs::_anon::crr_AnonItem2>, js::Obj<::rs::_anon::crr_AnonItem>, js::Obj<::rs::_anon::cuminc_AnonItem>>>([&]() { auto __o50 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o50->name = js::String("status"); __o50->values = js::cast<js::Opt<js::Array<js::Value>>>(status); __o50->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o50; }()), js::cast<std::variant<js::Obj<::rs::_anon::clogit_AnonItem>, js::Obj<::rs::_anon::crr_AnonItem2>, js::Obj<::rs::_anon::crr_AnonItem>, js::Obj<::rs::_anon::cuminc_AnonItem>>>([&]() { auto __o51 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o51->name = js::String("cov1"); __o51->values = js::cast<js::Opt<js::Array<js::Value>>>(cov1); return __o51; }()), js::cast<std::variant<js::Obj<::rs::_anon::clogit_AnonItem>, js::Obj<::rs::_anon::crr_AnonItem2>, js::Obj<::rs::_anon::crr_AnonItem>, js::Obj<::rs::_anon::cuminc_AnonItem>>>([&]() { auto __o52 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o52->name = js::String("cov2"); __o52->values = js::cast<js::Opt<js::Array<js::Value>>>(cov2); return __o52; }()), js::cast<std::variant<js::Obj<::rs::_anon::clogit_AnonItem>, js::Obj<::rs::_anon::crr_AnonItem2>, js::Obj<::rs::_anon::crr_AnonItem>, js::Obj<::rs::_anon::cuminc_AnonItem>>>([&]() { auto __o53 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o53->name = js::String("cengroup"); __o53->values = js::cast<js::Opt<js::Array<js::Value>>>(cengroup); __o53->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o53; }())}))))); return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::crr_Anon>>(__arg54, __arg55); }(), js::Array<js::Value>{}));  // competingRisks.ts:958
+    js::Array<js::Array<double>> columns = js::cast<js::Array<js::Array<double>>>(r.map([&](js::Array<double> _u, double a) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(a)); })); }));  // competingRisks.ts:937
+    auto timesR = [&](js::Array<js::Array<double>> m) -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(m.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(columns.map([&](js::Array<double> c) -> double { return ::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(row.map([&](double v, double i) -> double { return (v * js::get(c, js::ii(i))); })))); })); })); };  // competingRisks.ts:938
+    (beta = ::rs::models::mixedBasis::solveUpper(r, beta));  // competingRisks.ts:939
+    (varianceMatrix = ::rs::models::designBasis::covarianceOfDesign(r, varianceMatrix));  // competingRisks.ts:940
+    (invinf = ::rs::models::designBasis::covarianceOfDesign(r, invinf));  // competingRisks.ts:941
+    js::Array<js::Array<double>> inf = js::fn_of(timesR, "timesR")(js::deref(state, "inf")->inf);  // competingRisks.ts:942
+    js::Array<double> logBfitj = js::cast<js::Array<double>>(js::deref(state, "logBfitj")->logBfitj.map([&](double v, double j) -> double { return (v - ::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(beta.map([&](double b, double a) -> double { return (b * js::get(js::get_elem<js::Array<double>>(centres, j), js::ii(a))); }))))); }));  // competingRisks.ts:944
+    (state = [&]() { auto __o45 = js::make<::rs::models::competingRisks::CrrState>(); js::spread_fields(__o45, state); __o45->score = js::get(js::fn_of(timesR, "timesR")(js::Array<js::Array<double>>{js::deref(state, "score")->score}), js::ii(0.0)); __o45->res = js::fn_of(timesR, "timesR")(js::deref(state, "res")->res); __o45->logBfitj = logBfitj; __o45->bfitj = js::cast<js::Array<double>>(logBfitj.map(std::function<double(double)>([](double v) { return js::Math::exp(v); }))); __o45->inf = js::cast<js::Array<js::Array<double>>>(columns.map([&](js::Array<double> c) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](js::Array<double> _u, double b) -> double { return ::rs::internal::summary::sum(js::arg_copy(js::cast<js::Array<double>>(inf.map([&](js::Array<double> row, double i) -> double { return (js::get(row, js::ii(b)) * js::get(c, js::ii(i))); })))); })); })); return __o45; }());  // competingRisks.ts:945
+  }  // competingRisks.ts:934
+  js::Opt<js::Array<double>> seScaled = (variance ? js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(varianceMatrix.map([&](js::Array<double> r, double i) -> double { return js::Math::sqrt(js::get(r, js::ii(i))); }))) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // competingRisks.ts:951
+  js::Opt<js::Array<double>> z = (js::is_undefined(seScaled) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(beta.map([&](double v, double i) -> double { return (v / js::get_elem<double>(seScaled, i)); }))));  // competingRisks.ts:952
+  auto back = [&](js::Array<js::Array<double>> m, double sign) -> js::Array<js::Array<double>> { return (scaledCols ? js::cast<js::Array<js::Array<double>>>(m.map([&](js::Array<double> r, double a) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double b) -> double { return ::rs::internal::summary::ldexp(v, (sign * ((js::get(colExp, js::ii(a)) + js::get(colExp, js::ii(b)))))); })); })) : js::cast<js::Array<js::Array<double>>>(m.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }))); };  // competingRisks.ts:953
+  js::Obj<::rs::models::competingRisks::CrrState> scaledState = state;  // competingRisks.ts:955
+  (beta = js::cast<js::Array<double>>(beta.map([&](double v, double j) -> double { return ::rs::internal::summary::ldexp(v, (-js::get(colExp, js::ii(j)))); })));  // competingRisks.ts:956
+  (varianceMatrix = js::fn_of(back, "back")(varianceMatrix, (-1.0)));  // competingRisks.ts:957
+  js::Opt<js::Array<double>> se = [&]() -> js::Opt<js::Array<double>> { auto __o46 = seScaled; if (js::is_nullish(__o46)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(__o46).map([&](double v, double i) -> double { return ::rs::internal::summary::ldexp(v, (-js::get(colExp, i))); })); }();  // competingRisks.ts:958
+  js::Opt<js::Array<double>> pValue = (js::is_undefined(z) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(z).map([&](double v) -> double { return (2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(v))))))); }))));  // competingRisks.ts:959
+  js::Opt<double> q = (variance ? js::cast<js::Opt<double>>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + confLevel)) / 2.0))))) : js::cast<js::Opt<double>>(js::undefined));  // competingRisks.ts:960
+  js::Opt<js::Array<double>> lower = (js::is_undefined(q) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(beta.map([&](double v, double i) -> double { return js::Math::exp((v - (js::cast<double>(q) * js::get_elem<double>(se, i)))); }))));  // competingRisks.ts:961
+  js::Opt<js::Array<double>> upper = (js::is_undefined(q) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(beta.map([&](double v, double i) -> double { return js::Math::exp((v + (js::cast<double>(q) * js::get_elem<double>(se, i)))); }))));  // competingRisks.ts:962
+  js::Opt<js::Array<double>> expCoef = (variance ? js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(beta.map(std::function<double(double)>([](double v) { return js::Math::exp(v); })))) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // competingRisks.ts:963
+  js::Array<js::String> coefNames = (js::is_undefined(names) ? js::array_lit<js::String>{js::spread(js::Array_from_length<js::String>(p1, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("cov1"), (i + 1.0)); })), js::spread(js::Array_from_length<js::String>(p2, [&](js::Value _u, double i) -> js::String { return js::concat(js::String("cov2"), (i + 1.0), js::String("*tf"), (i + 1.0)); }))}.a : js::Array_from<js::String>(js::cast<js::Array<js::String>>(names)));  // competingRisks.ts:964
+  return js::cast<js::Obj<::rs::models::competingRisks::CrrResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::crr_Anon>>(js::arg_copy(js::String("crr")), [&]() -> js::Obj<::rs::_anon::crr_Anon> { auto __arg54 = [&]() { auto __o47 = js::make<::rs::_anon::crr_Anon>(); __o47->coefficients = beta; __o47->names = coefNames; __o47->var = varianceMatrix; if (js::is_undefined(se)) {  } else { __o47->se = se; __o47->z = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(z)); __o47->pValue = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(pValue)); __o47->lower = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(lower)); __o47->upper = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(upper)); __o47->expCoef = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(expCoef)); } __o47->loglik = js::deref(state, "loglik")->loglik; __o47->loglikNull = js::deref(js::fn_of(evaluate, "evaluate")(js::Array<double>::of_length(p).fill(0.0)), "loglik")->loglik; __o47->logtest = [&]() { auto __o48 = js::make<::rs::_anon::CrrResult_logtest>(); __o48->statistic = (2.0 * ((js::deref(state, "loglik")->loglik - js::deref(js::fn_of(evaluate, "evaluate")(js::Array<double>::of_length(p).fill(0.0)), "loglik")->loglik))); __o48->df = p; return __o48; }(); __o47->score = js::cast<js::Array<double>>(js::deref(scaledState, "score")->score.map([&](double v, double a) -> double { return ::rs::internal::summary::ldexp(v, js::get(colExp, js::ii(a))); })); __o47->inf = (variance ? js::fn_of(back, "back")(js::deref(scaledState, "inf")->inf, 1.0) : js::cast<js::Array<js::Array<double>>>(::rs::internal::denseHelpers::zeros(p).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&]() -> double { return js::NaN; })); }))); __o47->invinf = (variance ? js::fn_of(back, "back")(invinf, (-1.0)) : js::cast<js::Array<js::Array<double>>>(::rs::internal::denseHelpers::zeros(p).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&]() -> double { return js::NaN; })); }))); __o47->converged = converged; __o47->iterations = iterations; __o47->n = js::length(keep); __o47->nMissing = nMissing; __o47->uftime = uftime; __o47->bfitj = js::deref(scaledState, "bfitj")->bfitj; if (js::deref(scaledState, "bfitj")->bfitj.every([&](double v) -> bool { return ((v > 1e-290) && (v < 1e+290)); })) {  } else { __o47->logBfitj = js::cast<js::Opt<js::Array<double>>>(js::deref(scaledState, "logBfitj")->logBfitj); } __o47->res = (variance ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(js::deref(scaledState, "res")->res.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double a) -> double { return ::rs::internal::summary::ldexp(v, js::get(colExp, js::ii(a))); })); }))) : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Null{})); __o47->tfs = tfs; __o47->warnings = js::Array<js::Undefined>{}; __o47->covariateDimensions = std::array<double, 2>{p1, p2}; return __o47; }(); auto __arg55 = js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::keptUsage(js::length(time), keep, js::arg_copy(js::cast<js::Array<js::Obj<::rs::_anon::keptUsage_variablesItem>>>(js::Array<std::variant<js::Obj<::rs::_anon::clogit_AnonItem>, js::Obj<::rs::_anon::crr_AnonItem2>, js::Obj<::rs::_anon::crr_AnonItem>, js::Obj<::rs::_anon::setUp_outcomeItem>>>{js::cast<std::variant<js::Obj<::rs::_anon::clogit_AnonItem>, js::Obj<::rs::_anon::crr_AnonItem2>, js::Obj<::rs::_anon::crr_AnonItem>, js::Obj<::rs::_anon::setUp_outcomeItem>>>([&]() { auto __o49 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o49->name = js::String("time"); __o49->values = js::cast<js::Opt<js::Array<js::Value>>>(time); return __o49; }()), js::cast<std::variant<js::Obj<::rs::_anon::clogit_AnonItem>, js::Obj<::rs::_anon::crr_AnonItem2>, js::Obj<::rs::_anon::crr_AnonItem>, js::Obj<::rs::_anon::setUp_outcomeItem>>>([&]() { auto __o50 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o50->name = js::String("status"); __o50->values = js::cast<js::Opt<js::Array<js::Value>>>(status); __o50->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o50; }()), js::cast<std::variant<js::Obj<::rs::_anon::clogit_AnonItem>, js::Obj<::rs::_anon::crr_AnonItem2>, js::Obj<::rs::_anon::crr_AnonItem>, js::Obj<::rs::_anon::setUp_outcomeItem>>>([&]() { auto __o51 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o51->name = js::String("cov1"); __o51->values = js::cast<js::Opt<js::Array<js::Value>>>(cov1); return __o51; }()), js::cast<std::variant<js::Obj<::rs::_anon::clogit_AnonItem>, js::Obj<::rs::_anon::crr_AnonItem2>, js::Obj<::rs::_anon::crr_AnonItem>, js::Obj<::rs::_anon::setUp_outcomeItem>>>([&]() { auto __o52 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o52->name = js::String("cov2"); __o52->values = js::cast<js::Opt<js::Array<js::Value>>>(cov2); return __o52; }()), js::cast<std::variant<js::Obj<::rs::_anon::clogit_AnonItem>, js::Obj<::rs::_anon::crr_AnonItem2>, js::Obj<::rs::_anon::crr_AnonItem>, js::Obj<::rs::_anon::setUp_outcomeItem>>>([&]() { auto __o53 = js::make<::rs::_anon::keptUsage_variablesItem>(); __o53->name = js::String("cengroup"); __o53->values = js::cast<js::Opt<js::Array<js::Value>>>(cengroup); __o53->reason = js::cast<js::Opt<js::String>>(js::String("missingLabel")); return __o53; }())}))))); return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::crr_Anon>>(__arg54, __arg55); }(), js::Array<js::Value>{}));  // competingRisks.ts:968
 }
 
-// competingRisks.ts:973
+// competingRisks.ts:983
 js::Array<js::Array<double>> multiply(const js::Array<js::Array<double>>& a, const js::Array<js::Array<double>>& b) {
-  js::Array<js::Array<double>> out = ::rs::internal::denseHelpers::zeros(js::length(a), js::cast<js::Opt<double>>(js::nullish<double>([&]() -> js::Opt<double> { auto __o56 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o56)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o56))); }(), [&]() { return 0.0; })));  // competingRisks.ts:974
+  js::Array<js::Array<double>> out = ::rs::internal::denseHelpers::zeros(js::length(a), js::cast<js::Opt<double>>(js::nullish<double>([&]() -> js::Opt<double> { auto __o56 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o56)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o56)); }(), [&]() { return 0.0; })));  // competingRisks.ts:984
   for (double i = 0.0; (i < js::length(a)); i++) {
-    for (double j = 0.0; (j < (js::nullish<double>([&]() -> js::Opt<double> { auto __o57 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o57)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o57))); }(), [&]() { return 0.0; }))); j++) {
+    for (double j = 0.0; (j < (js::nullish<double>([&]() -> js::Opt<double> { auto __o57 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o57)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o57)); }(), [&]() { return 0.0; }))); j++) {
       for (double k = 0.0; (k < js::length(b)); k++) {
-        (js::ref(js::ref_row(out, js::ii(i)), js::ii(j)) += (js::get(js::get_row(a, js::ii(i)), js::ii(k)) * js::get(js::get_row(b, js::ii(k)), js::ii(j))));  // competingRisks.ts:976
-      }  // competingRisks.ts:976
-    }  // competingRisks.ts:975
-  }  // competingRisks.ts:975
-  return out;  // competingRisks.ts:978
+        (js::ref(js::ref_row(out, js::ii(i)), js::ii(j)) += (js::get(js::get_row(a, js::ii(i)), js::ii(k)) * js::get(js::get_row(b, js::ii(k)), js::ii(j))));  // competingRisks.ts:986
+      }  // competingRisks.ts:986
+    }  // competingRisks.ts:985
+  }  // competingRisks.ts:985
+  return out;  // competingRisks.ts:988
 }
 
-// competingRisks.ts:997
+// competingRisks.ts:1007
 js::Array<js::Array<double>> predictCrr(const js::Obj<::rs::models::competingRisks::CrrResult>& fit, js::Opt<js::Array<js::Array<double>>> cov1, js::Opt<js::Array<js::Array<double>>> cov2) {
-  (cov1 = ::rs::internal::missing::naNumbers<js::Opt<js::Array<js::Array<double>>>>(cov1));  // competingRisks.ts:1002
-  (cov2 = ::rs::internal::missing::naNumbers<js::Opt<js::Array<js::Array<double>>>>(cov2));  // competingRisks.ts:1003
-  (cov1 = ::rs::internal::missing::naCells<js::Opt<js::Array<js::Array<double>>>>(cov1));  // competingRisks.ts:1004
-  (cov2 = ::rs::internal::missing::naCells<js::Opt<js::Array<js::Array<double>>>>(cov2));  // competingRisks.ts:1005
-  auto __d58 = js::deref(fit, "covariateDimensions")->covariateDimensions;  // competingRisks.ts:1006
+  (cov1 = js::na_numbers(cov1, [&]() -> js::Opt<js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<js::Opt<js::Array<js::Array<double>>>>(cov1); }));  // competingRisks.ts:1012
+  (cov2 = js::na_numbers(cov2, [&]() -> js::Opt<js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<js::Opt<js::Array<js::Array<double>>>>(cov2); }));  // competingRisks.ts:1013
+  (cov1 = ::rs::internal::missing::naCells<js::Opt<js::Array<js::Array<double>>>>(cov1));  // competingRisks.ts:1014
+  (cov2 = ::rs::internal::missing::naCells<js::Opt<js::Array<js::Array<double>>>>(cov2));  // competingRisks.ts:1015
+  auto __d58 = js::deref(fit, "covariateDimensions")->covariateDimensions;  // competingRisks.ts:1016
   double p1 = __d58[0];
   double p2 = __d58[1];
   if (((p1 > 0.0) && js::is_undefined(cov1))) {
-    throw js::TypeError(js::String("'cov1' is required by this fit"));  // competingRisks.ts:1007
-  }  // competingRisks.ts:1007
+    throw js::TypeError(js::String("'cov1' is required by this fit"));  // competingRisks.ts:1017
+  }  // competingRisks.ts:1017
   if (((p2 > 0.0) && js::is_undefined(cov2))) {
-    throw js::TypeError(js::String("'cov2' is required by this fit"));  // competingRisks.ts:1008
-  }  // competingRisks.ts:1008
+    throw js::TypeError(js::String("'cov2' is required by this fit"));  // competingRisks.ts:1018
+  }  // competingRisks.ts:1018
   if (((p1 > 0.0) && js::cast<js::Array<js::Array<double>>>(cov1).some([&](js::Array<double> r) -> bool { return (js::length(r) != p1); }))) {
-    throw js::RangeError(js::String("'cov1' has the wrong number of columns"));  // competingRisks.ts:1009
-  }  // competingRisks.ts:1009
+    throw js::RangeError(js::String("'cov1' has the wrong number of columns"));  // competingRisks.ts:1019
+  }  // competingRisks.ts:1019
   if (((p2 > 0.0) && js::cast<js::Array<js::Array<double>>>(cov2).some([&](js::Array<double> r) -> bool { return (js::length(r) != p2); }))) {
-    throw js::RangeError(js::String("'cov2' has the wrong number of columns"));  // competingRisks.ts:1010
-  }  // competingRisks.ts:1010
-  if ((((p1 > 0.0) && (p2 > 0.0)) && (js::length(js::cast<js::Array<js::Array<double>>>(cov1)) != js::length(js::cast<js::Array<js::Array<double>>>(cov2))))) {
-    throw js::RangeError(js::String("'cov1' and 'cov2' must have the same number of rows"));  // competingRisks.ts:1011
-  }  // competingRisks.ts:1011
-  double n = ((p1 > 0.0) ? js::length(js::cast<js::Array<js::Array<double>>>(cov1)) : js::length(js::cast<js::Array<js::Array<double>>>(cov2)));  // competingRisks.ts:1012
-  js::Array<js::Array<double>> tfs = ((p2 == 0.0) ? js::cast<js::Array<js::Array<double>>>(js::deref(fit, "uftime")->uftime.map([&]() -> js::Array<double> { return js::Array<double>{0.0}; })) : js::deref(fit, "tfs")->tfs);  // competingRisks.ts:1013
+    throw js::RangeError(js::String("'cov2' has the wrong number of columns"));  // competingRisks.ts:1020
+  }  // competingRisks.ts:1020
+  if ((((p1 > 0.0) && (p2 > 0.0)) && (js::length_as<js::Array<js::Array<double>>>(cov1) != js::length_as<js::Array<js::Array<double>>>(cov2)))) {
+    throw js::RangeError(js::String("'cov1' and 'cov2' must have the same number of rows"));  // competingRisks.ts:1021
+  }  // competingRisks.ts:1021
+  double n = ((p1 > 0.0) ? js::length_as<js::Array<js::Array<double>>>(cov1) : js::length_as<js::Array<js::Array<double>>>(cov2));  // competingRisks.ts:1022
+  js::Array<js::Array<double>> tfs = ((p2 == 0.0) ? js::cast<js::Array<js::Array<double>>>(js::deref(fit, "uftime")->uftime.map([&]() -> js::Array<double> { return js::Array<double>{0.0}; })) : js::deref(fit, "tfs")->tfs);  // competingRisks.ts:1023
   js::Array<js::Array<double>> out = js::cast<js::Array<js::Array<double>>>(js::deref(fit, "uftime")->uftime.map([&](double u, double j) -> js::Array<double> {
-  js::Array<double> row = js::Array<double>{u};  // competingRisks.ts:1015
+  js::Array<double> row = js::Array<double>{u};  // competingRisks.ts:1025
   for (double i = 0.0; (i < n); i++) {
-    double cumulative = 0.0;  // competingRisks.ts:1017
+    double cumulative = 0.0;  // competingRisks.ts:1027
     for (double k = 0.0; (k <= j); k++) {
-      js::Array<double> z = js::array_lit<double>{js::spread((((p1 == 0.0) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::get_elem<js::Array<double>>(cov1, i)))), js::spread((((p2 == 0.0) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::cast<js::Array<double>>(js::get_elem<js::Array<double>>(cov2, i).map([&](double v, double h) -> double { return (v * js::get(js::get_row(tfs, js::ii(k)), js::ii(h))); })))))}.a;  // competingRisks.ts:1019
-      double baseline = js::get(js::deref(fit, "bfitj")->bfitj, js::ii(k));  // competingRisks.ts:1020
-      double eta = ::rs::models::competingRisks::dot(js::arg_copy(js::deref(fit, "coefficients")->coefficients), z);  // competingRisks.ts:1021
-      double direct = (baseline * js::Math::exp(eta));  // competingRisks.ts:1022
-      double increment = (!js::is_undefined(js::deref(fit, "logBfitj")->logBfitj) ? js::Math::exp((js::get_elem<double>(js::deref(fit, "logBfitj")->logBfitj, k) + eta)) : ((js::Number::isFinite(direct) && (((direct != 0.0) || (baseline == 0.0)))) ? direct : ((baseline == 0.0) ? 0.0 : js::Math::exp((js::Math::log(baseline) + eta)))));  // competingRisks.ts:1023
-      (cumulative += increment);  // competingRisks.ts:1026
-    }  // competingRisks.ts:1018
-    row.push((-js::Math::expm1((-cumulative))));  // competingRisks.ts:1028
-  }  // competingRisks.ts:1016
-  return row;  // competingRisks.ts:1030
-}));  // competingRisks.ts:1014
-  return out;  // competingRisks.ts:1032
+      js::Array<double> z = js::array_lit<double>{js::spread((((p1 == 0.0) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::get_elem<js::Array<double>>(cov1, i)))), js::spread((((p2 == 0.0) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::cast<js::Array<double>>(js::get_elem<js::Array<double>>(cov2, i).map([&](double v, double h) -> double { return (v * js::get(js::get_row(tfs, js::ii(k)), js::ii(h))); })))))}.a;  // competingRisks.ts:1029
+      double baseline = js::get(js::deref(fit, "bfitj")->bfitj, js::ii(k));  // competingRisks.ts:1030
+      double eta = ::rs::models::competingRisks::dot(js::arg_copy(js::deref(fit, "coefficients")->coefficients), z);  // competingRisks.ts:1031
+      double direct = (baseline * js::Math::exp(eta));  // competingRisks.ts:1032
+      double increment = (!js::is_undefined(js::deref(fit, "logBfitj")->logBfitj) ? js::Math::exp((js::get_elem<double>(js::deref(fit, "logBfitj")->logBfitj, k) + eta)) : ((js::Number::isFinite(direct) && (((direct != 0.0) || (baseline == 0.0)))) ? direct : ((baseline == 0.0) ? 0.0 : js::Math::exp((js::Math::log(baseline) + eta)))));  // competingRisks.ts:1033
+      (cumulative += increment);  // competingRisks.ts:1036
+    }  // competingRisks.ts:1028
+    row.push((-js::Math::expm1((-cumulative))));  // competingRisks.ts:1038
+  }  // competingRisks.ts:1026
+  return row;  // competingRisks.ts:1040
+}));  // competingRisks.ts:1024
+  return out;  // competingRisks.ts:1042
 }
 
 }  // namespace rs::models::competingRisks

@@ -5,7 +5,7 @@ namespace rs::internal::extremes {
 double maxOf(const std::variant<js::Array<double>, js::Float64Array>& v) {
   double m = (-js::Infinity);  // extremes.ts:10
   for (double i = 0.0; (i < js::length(v)); i++) {
-    (m = js::Math::max(m, js::cast<double>(js::visit_as<js::Opt<double>>(v, [&](const auto& __v1) { return js::get(__v1, i); }))));  // extremes.ts:11
+    (m = js::Math::max(m, js::visit_as<double>(v, [&](const auto& __v1) { return js::get(__v1, js::ii(i)); })));  // extremes.ts:11
   }  // extremes.ts:11
   return m;  // extremes.ts:12
 }
@@ -20,7 +20,7 @@ double midpoint(double a, double b) {
 double minOf(const std::variant<js::Array<double>, js::Float64Array>& v) {
   double m = js::Infinity;  // extremes.ts:26
   for (double i = 0.0; (i < js::length(v)); i++) {
-    (m = js::Math::min(m, js::cast<double>(js::visit_as<js::Opt<double>>(v, [&](const auto& __v2) { return js::get(__v2, i); }))));  // extremes.ts:27
+    (m = js::Math::min(m, js::visit_as<double>(v, [&](const auto& __v2) { return js::get(__v2, js::ii(i)); })));  // extremes.ts:27
   }  // extremes.ts:27
   return m;  // extremes.ts:28
 }

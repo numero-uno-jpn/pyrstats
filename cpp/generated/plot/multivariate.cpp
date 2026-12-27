@@ -55,7 +55,7 @@ js::Obj<::rs::_anon::biplotData_Result> biplotData(const js::Obj<::rs::linalg::l
   auto __d14 = js::nullish<std::array<double, 2>>(js::deref(options, "choices")->choices, [&]() { return std::array<double, 2>{1.0, 2.0}; });  // multivariate.ts:167
   double c1 = __d14[0];
   double c2 = __d14[1];
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o15 = js::get_opt(js::deref(fit, "rotation")->rotation, js::ii(0.0)); if (js::is_nullish(__o15)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o15))); }(), [&]() { return 0.0; });  // multivariate.ts:169
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o15 = js::get_opt(js::deref(fit, "rotation")->rotation, js::ii(0.0)); if (js::is_nullish(__o15)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o15)); }(), [&]() { return 0.0; });  // multivariate.ts:169
   for (double c : js::arg_copy(js::Array<double>{c1, c2})) {
     if (!(((js::Number::isInteger(c) && (c >= 1.0)) && (c <= p)))) {
       throw js::RangeError(js::String("'choices' must be components of the fit"));  // multivariate.ts:170

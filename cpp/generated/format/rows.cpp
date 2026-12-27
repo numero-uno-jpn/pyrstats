@@ -27,7 +27,7 @@ js::Array<js::Obj<::rs::format::rows::RowSet>> rowSets(const js::Dict<js::Value>
 };  // rows.ts:118
   for (js::String k : js::arg_copy(::rs::format::rows::NAMES)) {
     js::Value names = js::get(x, k);  // rows.ts:125
-    if (((js::Array_isArray(names) && (js::length(js::cast<js::Array<js::Value>>(names)) == n)) && ((::rs::format::shape::isStrArray(names) || (k == std::string_view("strataLevels", 12)))))) {
+    if (((js::Array_isArray(names) && (js::length_as<js::Array<js::Value>>(names) == n)) && ((::rs::format::shape::isStrArray(names) || (k == std::string_view("strataLevels", 12)))))) {
       js::fn_of(take, "take")((((k == std::string_view("names", 5)) && left.includes(js::String("cluster"))) ? ::rs::format::rows::OBSERVATION_NAMES : js::get(::rs::format::rows::NAMED, k)), js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(js::cast<js::Array<js::Value>>(names).map([](const auto& __v) { return js::to_string(__v); }))));  // rows.ts:126
     }  // rows.ts:126
   }  // rows.ts:124
@@ -57,7 +57,7 @@ js::Set<js::String> COEFFICIENT_NAMES = js::module_init<js::Set<js::String>>([](
 js::Opt<js::Array<js::String>> matrixNames(const js::Dict<js::Value>& x, const js::String& k, double n, const js::String& side) {
   for (js::String key : js::arg_copy(::rs::format::shape::NAME_ARRAYS)) {
     js::Value names = js::get(x, key);  // rows.ts:151
-    if ((!::rs::format::shape::isStrArray(names) || (js::length(js::cast<js::Array<js::String>>(names)) != n))) {
+    if ((!::rs::format::shape::isStrArray(names) || (js::length_as<js::Array<js::String>>(names) != n))) {
       continue;
     }  // rows.ts:152
     if ((::rs::format::rows::SQUARE.has(k) || (((side == std::string_view("rows", 4)) ? js::seq([&]() -> js::Opt<bool> { auto __o7 = js::get_opt(::rs::format::rows::MATRIX_ROWS, key); if (js::is_nullish(__o7)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Set<js::String>>(__o7).has(k)); }(), true) : js::seq([&]() -> js::Opt<bool> { auto __o8 = (((key == std::string_view("levels", 6)) ? js::cast<js::Opt<js::Set<js::String>>>(::rs::format::rows::LEVEL_COLUMNS) : (::rs::format::rows::COEFFICIENT_NAMES.has(key) ? js::cast<js::Opt<js::Set<js::String>>>(::rs::format::rows::COEFFICIENT_COLUMNS) : js::cast<js::Opt<js::Set<js::String>>>(js::undefined)))); if (js::is_nullish(__o8)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Set<js::String>>(__o8).has(k)); }(), true))))) {

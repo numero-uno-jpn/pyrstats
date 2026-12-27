@@ -12,8 +12,8 @@ double times(double t, double s) {
 js::Obj<::rs::htest::blandAltman::BlandAltmanResult> blandAltman(std::variant<js::Array<double>, js::Float64Array> x, std::variant<js::Array<double>, js::Float64Array> y, const js::Opt<js::Obj<::rs::htest::blandAltman::BlandAltmanOptions>>& options__arg) {
   js::Obj<::rs::htest::blandAltman::BlandAltmanOptions> options = js::defaulted<js::Obj<::rs::htest::blandAltman::BlandAltmanOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::htest::blandAltman::BlandAltmanOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::htest::blandAltman::BLAND_ALTMAN_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::blandAltman::BLAND_ALTMAN_KEYS), js::arg_copy(js::String("blandAltman"))); }  // blandAltman.ts:143
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // blandAltman.ts:144
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // blandAltman.ts:145
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // blandAltman.ts:144
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y); }));  // blandAltman.ts:145
   if ((js::length(x) != js::length(y))) {
     throw js::TypeError(js::String("'x' and 'y' must have the same length"));  // blandAltman.ts:146
   }  // blandAltman.ts:146
@@ -31,8 +31,8 @@ js::Obj<::rs::htest::blandAltman::BlandAltmanResult> blandAltman(std::variant<js
   js::Array<double> a = js::Array<double>{};  // blandAltman.ts:156
   js::Array<double> b = js::Array<double>{};  // blandAltman.ts:157
   for (double i = 0.0; (i < js::length(x)); i++) {
-    double u = js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v3) { return js::get(__v3, i); }));  // blandAltman.ts:159
-    double v = js::cast<double>(js::visit_as<js::Opt<double>>(y, [&](const auto& __v4) { return js::get(__v4, i); }));  // blandAltman.ts:160
+    double u = js::visit_as<double>(x, [&](const auto& __v3) { return js::get(__v3, js::ii(i)); });  // blandAltman.ts:159
+    double v = js::visit_as<double>(y, [&](const auto& __v4) { return js::get(__v4, js::ii(i)); });  // blandAltman.ts:160
     if ((!js::is_number(u) || !js::is_number(v))) {
       throw js::TypeError(js::String("'x' and 'y' must be numeric"));  // blandAltman.ts:161
     }  // blandAltman.ts:161

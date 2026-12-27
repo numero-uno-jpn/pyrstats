@@ -85,7 +85,7 @@ js::Obj<::rs::causal::effectOf::EffectModel> effectModel(const js::Obj<::rs::mod
   js::Array<js::Array<js::Obj<::rs::models::modelMatrix::ColumnPart>>> parts = js::deref(__d44, "parts")->parts;
   std::function<js::Array<js::String>(js::String)> columnsOf = js::deref(__d44, "columnsOf")->columnsOf;
   js::Array<js::String> offsets = js::deref(__d44, "offsets")->offsets;
-  js::Array<double> kept = js::cast<js::Array<double>>(parts.map([&](js::Array<js::Obj<::rs::models::modelMatrix::ColumnPart>> _u, double j) -> double { return j; })).filter([&](double j) -> bool { return !js::Number_isNaN_value(js::visit_as<js::Opt<double>>(coefficients, [&](const auto& __v45) { return js::get(__v45, j); })); });  // effectOf.ts:85
+  js::Array<double> kept = js::cast<js::Array<double>>(parts.map([&](js::Array<js::Obj<::rs::models::modelMatrix::ColumnPart>> _u, double j) -> double { return j; })).filter([&](double j) -> bool { return !js::Number::isNaN(js::visit_as<double>(coefficients, [&](const auto& __v45) { return js::get(__v45, j); })); });  // effectOf.ts:85
   auto __d46 = info;  // effectOf.ts:86
   js::Opt<js::String> offsetColumn = js::deref(__d46, "offsetColumn")->offsetColumn;
   bool isOffset = ((js::length(offsets) > 0.0) || !js::is_undefined(offsetColumn));  // effectOf.ts:86
@@ -115,7 +115,7 @@ js::Array<js::Array<double>> matrixAt(const js::Obj<::rs::causal::effectOf::Effe
     return x;  // effectOf.ts:106
   }  // effectOf.ts:106
   js::Opt<std::variant<js::Array<double>, js::Float64Array>> more = (js::is_undefined(js::deref(js::deref(model, "info")->info, "offsetColumn")->offsetColumn) ? js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(js::undefined) : js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>((js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::get_opt(data, js::cast<js::String>(js::deref(js::deref(model, "info")->info, "offsetColumn")->offsetColumn))))));  // effectOf.ts:107
-  return js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::array_lit<double>{js::spread(r), (js::get(offset, js::ii(i)) + (js::nullish<double>([&]() -> js::Opt<double> { auto __o55 = more; if (js::is_nullish(__o55)) return js::cast<js::Opt<double>>(js::undefined); return js::visit_as<js::Opt<double>>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(__o55), [&](const auto& __v56) { return js::get(__v56, i); }); }(), [&]() { return 0.0; })))}.a; }));  // effectOf.ts:108
+  return js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::array_lit<double>{js::spread(r), (js::get(offset, js::ii(i)) + (js::nullish<double>([&]() -> js::Opt<double> { auto __o55 = more; if (js::is_nullish(__o55)) return js::cast<js::Opt<double>>(js::undefined); return js::visit_as<js::Opt<double>>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(__o55), [&](const auto& __v56) { return js::get_opt(__v56, js::ii(i)); }); }(), [&]() { return 0.0; })))}.a; }));  // effectOf.ts:108
 }
 
 // effectOf.ts:112

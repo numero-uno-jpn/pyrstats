@@ -326,282 +326,289 @@ js::Array<js::Obj<::rs::_anon::tiedStarts_ResultItem>> tiedStarts(const js::Obj<
   auto __d16 = problem;  // rqPolish.ts:309
   js::Array<js::Array<std::array<double, 2>>> q = js::deref(__d16, "q")->q;
   js::Array<double> y = js::deref(__d16, "y")->y;
-  double size = js::logical_or<double>(js::cast<double>(q.reduce([&](double m, js::Array<std::array<double, 2>> row, double i) -> double { return js::Math::max(m, js::Math::abs(::rs::special::dd::ddSub(std::array<double, 2>{js::get(y, js::ii(i)), 0.0}, ::rs::models::rqPolish::ddDot(row, js::arg_copy(js::deref(vertex, "g")->g)))[0])); }, 0.0)), [&]() { return 1.0; });  // rqPolish.ts:309
-  js::Array<js::Obj<::rs::_anon::tiedStarts_ResultItem>> starts = js::Array<js::Obj<::rs::_anon::tiedStarts_ResultItem>>{};  // rqPolish.ts:310
-  double state = 1.0;  // rqPolish.ts:312
+  double residuals = js::cast<double>(q.reduce([&](double m, js::Array<std::array<double, 2>> row, double i) -> double { return js::Math::max(m, js::Math::abs(::rs::special::dd::ddSub(std::array<double, 2>{js::get(y, js::ii(i)), 0.0}, ::rs::models::rqPolish::ddDot(row, js::arg_copy(js::deref(vertex, "g")->g)))[0])); }, 0.0));  // rqPolish.ts:309
+  double largest = js::cast<double>(y.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0));  // rqPolish.ts:312
+  bool exact = (residuals <= ((64.0 * js::Number::EPSILON) * largest));  // rqPolish.ts:312
+  double size = js::logical_or<double>(((exact ? largest : residuals)), [&]() { return 1.0; });  // rqPolish.ts:312
+  js::Array<js::Obj<::rs::_anon::tiedStarts_ResultItem>> starts = js::Array<js::Obj<::rs::_anon::tiedStarts_ResultItem>>{};  // rqPolish.ts:313
+  double state = 1.0;  // rqPolish.ts:315
   auto next = [&]() -> double {
-  (state = js::mod(((state * 48271.0)), 2147483647.0));  // rqPolish.ts:313
-  return ((state / 2147483647.0) - 0.5);  // rqPolish.ts:313
-};  // rqPolish.ts:313
+  (state = js::mod(((state * 48271.0)), 2147483647.0));  // rqPolish.ts:316
+  return ((state / 2147483647.0) - 0.5);  // rqPolish.ts:316
+};  // rqPolish.ts:316
   for (double m = 1.0; (m <= count); m++) {
     js::Array<double> v = js::cast<js::Array<double>>(y.map([&](double a) -> double {
-  double by = ((::rs::models::rqPolish::MOVE * size) * js::fn_of(next, "next")());  // rqPolish.ts:315
-  return ((a + by) - a);  // rqPolish.ts:315
-}));  // rqPolish.ts:315
-    js::Opt<js::Obj<::rs::models::rqPolish::RqVertex>> found = ::rs::models::rqPolish::walk(problem, js::arg_copy(js::deref(vertex, "basis")->basis), js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(y.map([&](double a, double i) -> double { return (a + js::get(v, js::ii(i))); }))));  // rqPolish.ts:316
+  double by = ((::rs::models::rqPolish::MOVE * size) * js::fn_of(next, "next")());  // rqPolish.ts:318
+  return ((a + by) - a);  // rqPolish.ts:318
+}));  // rqPolish.ts:318
+    js::Opt<js::Obj<::rs::models::rqPolish::RqVertex>> found = ::rs::models::rqPolish::walk(problem, js::arg_copy(js::deref(vertex, "basis")->basis), js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(y.map([&](double a, double i) -> double { return (a + js::get(v, js::ii(i))); }))));  // rqPolish.ts:319
     if (js::is_undefined(found)) {
       continue;
-    }  // rqPolish.ts:317
-    js::Opt<js::Array<js::Array<std::array<double, 2>>>> inverse = ::rs::models::rqPolish::invertRows(q, js::arg_copy(js::deref(js::opt_ref(found), "basis")->basis));  // rqPolish.ts:318
+    }  // rqPolish.ts:320
+    js::Opt<js::Array<js::Array<std::array<double, 2>>>> inverse = ::rs::models::rqPolish::invertRows(q, js::arg_copy(js::deref(js::opt_ref(found), "basis")->basis));  // rqPolish.ts:321
     if (js::is_undefined(inverse)) {
       continue;
-    }  // rqPolish.ts:319
-    auto solve = [&](js::Array<double> u) -> js::Array<std::array<double, 2>> { return js::cast<js::Array<std::array<double, 2>>>(js::cast<js::Array<js::Array<std::array<double, 2>>>>(inverse).map([&](js::Array<std::array<double, 2>> row) -> std::array<double, 2> { return js::cast<std::array<double, 2>>(row.reduce([&](std::array<double, 2> s, std::array<double, 2> a, double k) -> std::array<double, 2> { return ::rs::special::dd::ddAdd(s, ::rs::special::dd::ddMulNum(a, js::get(u, js::get(js::deref(js::opt_ref(found), "basis")->basis, js::ii(k))))); }, ::rs::models::rqPolish::ZERO)); })); };  // rqPolish.ts:320
-    auto less = [&](js::Array<double> u, js::Array<std::array<double, 2>> g) -> js::Array<double> { return js::cast<js::Array<double>>(u.map([&](double a, double i) -> double { return ((js::deref(js::opt_ref(found), "basis")->basis.includes(i) ? 0.0 : ::rs::special::dd::ddSub(std::array<double, 2>{a, 0.0}, ::rs::models::rqPolish::ddDot(js::arg_copy(js::get(q, js::ii(i))), js::arg_copy(g)))[0])); })); };  // rqPolish.ts:321
-    js::Array<std::array<double, 2>> g = js::fn_of(solve, "solve")(y);  // rqPolish.ts:322
-    js::Array<double> residual = js::fn_of(less, "less")(y, g);  // rqPolish.ts:323
-    js::Array<double> change = js::fn_of(less, "less")(v, js::fn_of(solve, "solve")(v));  // rqPolish.ts:323
-    starts.push([&]() { auto __o17 = js::make<::rs::_anon::tiedStarts_ResultItem>(); __o17->basis = js::deref(js::opt_ref(found), "basis")->basis; __o17->g = g; __o17->residual = residual; __o17->moved = js::cast<js::Array<double>>(residual.map([&](double r, double i) -> double { return (r + js::get(change, js::ii(i))); })); return __o17; }());  // rqPolish.ts:324
-  }  // rqPolish.ts:314
-  return starts;  // rqPolish.ts:326
+    }  // rqPolish.ts:322
+    auto solve = [&](js::Array<double> u) -> js::Array<std::array<double, 2>> { return js::cast<js::Array<std::array<double, 2>>>(js::cast<js::Array<js::Array<std::array<double, 2>>>>(inverse).map([&](js::Array<std::array<double, 2>> row) -> std::array<double, 2> { return js::cast<std::array<double, 2>>(row.reduce([&](std::array<double, 2> s, std::array<double, 2> a, double k) -> std::array<double, 2> { return ::rs::special::dd::ddAdd(s, ::rs::special::dd::ddMulNum(a, js::get(u, js::get(js::deref(js::opt_ref(found), "basis")->basis, js::ii(k))))); }, ::rs::models::rqPolish::ZERO)); })); };  // rqPolish.ts:323
+    auto less = [&](js::Array<double> u, js::Array<std::array<double, 2>> g) -> js::Array<double> { return js::cast<js::Array<double>>(u.map([&](double a, double i) -> double { return ((js::deref(js::opt_ref(found), "basis")->basis.includes(i) ? 0.0 : ::rs::special::dd::ddSub(std::array<double, 2>{a, 0.0}, ::rs::models::rqPolish::ddDot(js::arg_copy(js::get(q, js::ii(i))), js::arg_copy(g)))[0])); })); };  // rqPolish.ts:324
+    js::Array<std::array<double, 2>> g = js::fn_of(solve, "solve")(y);  // rqPolish.ts:325
+    js::Array<double> residual = (exact ? js::cast<js::Array<double>>(y.map([&]() -> double { return 0.0; })) : js::fn_of(less, "less")(y, g));  // rqPolish.ts:326
+    js::Array<double> change = js::fn_of(less, "less")(v, js::fn_of(solve, "solve")(v));  // rqPolish.ts:326
+    starts.push([&]() { auto __o17 = js::make<::rs::_anon::tiedStarts_ResultItem>(); __o17->basis = js::deref(js::opt_ref(found), "basis")->basis; __o17->g = g; __o17->residual = residual; __o17->moved = js::cast<js::Array<double>>(residual.map([&](double r, double i) -> double { return (r + js::get(change, js::ii(i))); })); return __o17; }());  // rqPolish.ts:327
+  }  // rqPolish.ts:317
+  return starts;  // rqPolish.ts:329
 }
 
-// rqPolish.ts:330
+// rqPolish.ts:333
 js::Obj<::rs::models::rqPolish::TiedRank> tiedRank(const js::Obj<::rs::models::rqPolish::CheckLoss>& problem, const js::Array<js::Obj<::rs::_anon::tiedStarts_ResultItem>>& starts, double j, double estimate) {
-  auto __d18 = problem;  // rqPolish.ts:331
+  auto __d18 = problem;  // rqPolish.ts:334
   js::Array<js::Array<std::array<double, 2>>> q = js::deref(__d18, "q")->q;
   double tau = js::deref(__d18, "tau")->tau;
   js::Array<double> w = js::deref(__d18, "w")->w;
-  js::Array<double> t = js::get(js::deref(problem, "t")->t, j);  // rqPolish.ts:331
-  double square = js::cast<double>(t.reduce([&](double s, double v) -> double { return (s + (v * v)); }, 0.0));  // rqPolish.ts:334
-  double norm = js::Math::sqrt(square);  // rqPolish.ts:334
-  js::Array<double> unit = js::cast<js::Array<double>>(t.map([&](double v) -> double { return (v / norm); }));  // rqPolish.ts:335
-  js::Array<double> h = unit.slice();  // rqPolish.ts:335
-  (js::ref(h, js::ii(0.0)) = (js::get(h, js::ii(0.0)) + (((js::get(h, js::ii(0.0)) < 0.0) ? (-1.0) : 1.0))));  // rqPolish.ts:336
-  double hh = js::cast<double>(h.reduce([&](double s, double v) -> double { return (s + (v * v)); }, 0.0));  // rqPolish.ts:337
-  js::Array<js::Array<double>> z = js::cast<js::Array<js::Array<double>>>(q.map([&](js::Array<std::array<double, 2>> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](std::array<double, 2> v) -> double { return (v[0] * js::get(w, js::ii(i))); })); }));  // rqPolish.ts:338
+  js::Array<double> t = js::get(js::deref(problem, "t")->t, j);  // rqPolish.ts:334
+  double square = js::cast<double>(t.reduce([&](double s, double v) -> double { return (s + (v * v)); }, 0.0));  // rqPolish.ts:337
+  double norm = js::Math::sqrt(square);  // rqPolish.ts:337
+  js::Array<double> unit = js::cast<js::Array<double>>(t.map([&](double v) -> double { return (v / norm); }));  // rqPolish.ts:338
+  js::Array<double> h = unit.slice();  // rqPolish.ts:338
+  (js::ref(h, js::ii(0.0)) = (js::get(h, js::ii(0.0)) + (((js::get(h, js::ii(0.0)) < 0.0) ? (-1.0) : 1.0))));  // rqPolish.ts:339
+  double hh = js::cast<double>(h.reduce([&](double s, double v) -> double { return (s + (v * v)); }, 0.0));  // rqPolish.ts:340
+  js::Array<js::Array<double>> z = js::cast<js::Array<js::Array<double>>>(q.map([&](js::Array<std::array<double, 2>> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](std::array<double, 2> v) -> double { return (v[0] * js::get(w, js::ii(i))); })); }));  // rqPolish.ts:341
   js::Array<js::Array<double>> others = js::cast<js::Array<js::Array<double>>>(z.map([&](js::Array<double> row) -> js::Array<double> {
-  double c = (((2.0 * js::cast<double>(row.reduce([&](double s, double v, double k) -> double { return (s + (v * js::get(h, js::ii(k)))); }, 0.0)))) / hh);  // rqPolish.ts:339
-  return js::cast<js::Array<double>>(row.map([&](double v, double k) -> double { return (v - (c * js::get(h, js::ii(k)))); })).slice(1.0);  // rqPolish.ts:339
-}));  // rqPolish.ts:339
-  js::Array<double> own = js::cast<js::Array<double>>(z.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double s, double v, double k) -> double { return (s + (v * js::get(unit, js::ii(k)))); }, 0.0)); }));  // rqPolish.ts:340
-  double up = 0.0;  // rqPolish.ts:341
-  double down = 0.0;  // rqPolish.ts:341
+  double c = (((2.0 * js::cast<double>(row.reduce([&](double s, double v, double k) -> double { return (s + (v * js::get(h, js::ii(k)))); }, 0.0)))) / hh);  // rqPolish.ts:342
+  return js::cast<js::Array<double>>(row.map([&](double v, double k) -> double { return (v - (c * js::get(h, js::ii(k)))); })).slice(1.0);  // rqPolish.ts:342
+}));  // rqPolish.ts:342
+  js::Array<double> own = js::cast<js::Array<double>>(z.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double s, double v, double k) -> double { return (s + (v * js::get(unit, js::ii(k)))); }, 0.0)); }));  // rqPolish.ts:343
+  double up = 0.0;  // rqPolish.ts:344
+  double down = 0.0;  // rqPolish.ts:344
   for (double v : js::arg_copy(own)) {
     if ((v > 0.0)) {
-      (up += (v * tau));  // rqPolish.ts:342
-      (down += (v * ((1.0 - tau))));  // rqPolish.ts:342
-    }  // rqPolish.ts:342
+      (up += (v * tau));  // rqPolish.ts:345
+      (down += (v * ((1.0 - tau))));  // rqPolish.ts:345
+    }  // rqPolish.ts:345
     else {
-      (up -= (v * ((1.0 - tau))));  // rqPolish.ts:342
-      (down -= (v * tau));  // rqPolish.ts:342
+      (up -= (v * ((1.0 - tau))));  // rqPolish.ts:345
+      (down -= (v * tau));  // rqPolish.ts:345
     }
-  }  // rqPolish.ts:342
-  auto at = [&](js::Array<std::array<double, 2>> g) -> double { return js::cast<std::array<double, 2>>(t.reduce([&](std::array<double, 2> s, double v, double k) -> std::array<double, 2> { return ::rs::special::dd::ddAdd(s, ::rs::special::dd::ddMulNum(js::get(g, js::ii(k)), v)); }, std::array<double, 2>{(-estimate), 0.0}))[0]; };  // rqPolish.ts:344
-  return [&]() { auto __o19 = js::make<::rs::models::rqPolish::TiedRank>(); __o19->others = others; __o19->own = own; __o19->up = up; __o19->down = down; __o19->scale = js::Math::sqrt(((tau * ((1.0 - tau))) * js::cast<double>(own.reduce([&](double s, double v) -> double { return (s + (v * v)); }, 0.0)))); __o19->estimate = estimate; __o19->starts = js::cast<js::Array<js::Obj<::rs::_anon::TiedRank_startsItem>>>(starts.map([&](js::Obj<::rs::_anon::tiedStarts_ResultItem> s) -> js::Obj<::rs::_anon::TiedRank_startsItem> { return ([&]() { auto __o20 = js::make<::rs::_anon::TiedRank_startsItem>(); __o20->basis = js::deref(s, "basis")->basis; __o20->residual = js::cast<js::Array<double>>(js::deref(s, "residual")->residual.map([&](double v, double i) -> double { return (v * js::get(w, js::ii(i))); })); __o20->moved = js::cast<js::Array<double>>(js::deref(s, "moved")->moved.map([&](double v, double i) -> double { return (v * js::get(w, js::ii(i))); })); __o20->at = js::fn_of(([&](double u) -> double { return (((js::Math::abs(u) <= (1e-13 * ((js::Math::abs(estimate) + js::cast<double>(t.reduce([&](double m, double v, double k) -> double { return (m + js::Math::abs((v * js::get(js::deref(s, "g")->g, js::ii(k))[0]))); }, 0.0)))))) ? 0.0 : (u / norm))); }), "((u) => (Math.abs(u) <= 1e-13 * (Math.abs(estimate) + t.redu")(js::fn_of(at, "at")(js::deref(s, "g")->g)); return __o20; }()); })); return __o19; }();  // rqPolish.ts:345
+  }  // rqPolish.ts:345
+  auto at = [&](js::Array<std::array<double, 2>> g) -> double { return js::cast<std::array<double, 2>>(t.reduce([&](std::array<double, 2> s, double v, double k) -> std::array<double, 2> { return ::rs::special::dd::ddAdd(s, ::rs::special::dd::ddMulNum(js::get(g, js::ii(k)), v)); }, std::array<double, 2>{(-estimate), 0.0}))[0]; };  // rqPolish.ts:347
+  return [&]() { auto __o19 = js::make<::rs::models::rqPolish::TiedRank>(); __o19->others = others; __o19->own = own; __o19->up = up; __o19->down = down; __o19->scale = js::Math::sqrt(((tau * ((1.0 - tau))) * js::cast<double>(own.reduce([&](double s, double v) -> double { return (s + (v * v)); }, 0.0)))); __o19->estimate = estimate; __o19->starts = js::cast<js::Array<js::Obj<::rs::_anon::TiedRank_startsItem>>>(starts.map([&](js::Obj<::rs::_anon::tiedStarts_ResultItem> s) -> js::Obj<::rs::_anon::TiedRank_startsItem> { return ([&]() { auto __o20 = js::make<::rs::_anon::TiedRank_startsItem>(); __o20->basis = js::deref(s, "basis")->basis; __o20->residual = js::cast<js::Array<double>>(js::deref(s, "residual")->residual.map([&](double v, double i) -> double { return (v * js::get(w, js::ii(i))); })); __o20->moved = js::cast<js::Array<double>>(js::deref(s, "moved")->moved.map([&](double v, double i) -> double { return (v * js::get(w, js::ii(i))); })); __o20->at = js::fn_of(([&](double u) -> double { return (((js::Math::abs(u) <= (1e-13 * ((js::Math::abs(estimate) + js::cast<double>(t.reduce([&](double m, double v, double k) -> double { return (m + js::Math::abs((v * js::get(js::deref(s, "g")->g, js::ii(k))[0]))); }, 0.0)))))) ? 0.0 : (u / norm))); }), "((u) => (Math.abs(u) <= 1e-13 * (Math.abs(estimate) + t.redu")(js::fn_of(at, "at")(js::deref(s, "g")->g)); return __o20; }()); })); return __o19; }();  // rqPolish.ts:348
 }
 
-double MOVE = js::module_init<double>([]() -> double { return 0.000001; }, "rqPolish.ts:350");  // rqPolish.ts:350
-double TIED = js::module_init<double>([]() -> double { return 1e-10; }, "rqPolish.ts:352");  // rqPolish.ts:352
-// rqPolish.ts:362
+double MOVE = js::module_init<double>([]() -> double { return 0.000001; }, "rqPolish.ts:353");  // rqPolish.ts:353
+double TIED = js::module_init<double>([]() -> double { return 1e-10; }, "rqPolish.ts:355");  // rqPolish.ts:355
+// rqPolish.ts:365
 js::Opt<double> tiedRankLimit(const js::Obj<::rs::models::rqPolish::TiedRank>& rank, double tau, double direction, double critical, double back, js::Opt<bool> upsideDown__arg) {
   bool upsideDown = js::defaulted<bool>(upsideDown__arg, [&]() { return false; });
   if ((((((direction < 0.0) ? js::deref(rank, "up")->up : js::deref(rank, "down")->down)) / js::deref(rank, "scale")->scale) < (critical * ((1.0 - 1e-12))))) {
-    return js::cast<js::Opt<double>>((direction * js::Infinity));  // rqPolish.ts:363
-  }  // rqPolish.ts:363
-  js::Array<double> found = js::Array<double>{};  // rqPolish.ts:364
-  js::Array<double> chosen = js::Array<double>{};  // rqPolish.ts:365
+    return js::cast<js::Opt<double>>((direction * js::Infinity));  // rqPolish.ts:366
+  }  // rqPolish.ts:366
+  js::Array<double> found = js::Array<double>{};  // rqPolish.ts:367
+  js::Array<double> chosen = js::Array<double>{};  // rqPolish.ts:368
   auto take = [&](double from, double to) -> void {
   for (js::Obj<::rs::_anon::TiedRank_startsItem> start : js::arg_copy(js::deref(rank, "starts")->starts.slice(from, js::cast<js::Opt<double>>(to)))) {
-    js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>> p = ::rs::models::rqPolish::tiedPath(rank, start, tau, direction, critical, upsideDown);  // rqPolish.ts:367
+    js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>> p = ::rs::models::rqPolish::tiedPath(rank, start, tau, direction, critical, upsideDown);  // rqPolish.ts:370
     if (!js::is_undefined(p)) {
-      ((js::deref(js::opt_ref(p), "choice")->choice ? chosen : found)).push(js::deref(js::opt_ref(p), "b")->b);  // rqPolish.ts:367
-    }  // rqPolish.ts:367
-  }  // rqPolish.ts:367
-};  // rqPolish.ts:366
-  js::fn_of(take, "take")(0.0, 3.0);  // rqPolish.ts:369
-  auto spread = [&]() -> double { return (js::Math_max_of(found) - js::Math_min_of(found)); };  // rqPolish.ts:370
+      ((js::deref(js::opt_ref(p), "choice")->choice ? chosen : found)).push(js::deref(js::opt_ref(p), "b")->b);  // rqPolish.ts:370
+    }  // rqPolish.ts:370
+  }  // rqPolish.ts:370
+};  // rqPolish.ts:369
+  js::fn_of(take, "take")(0.0, 3.0);  // rqPolish.ts:372
+  auto spread = [&]() -> double { return (js::Math_max_of(found) - js::Math_min_of(found)); };  // rqPolish.ts:373
   if (((js::length(found) < 3.0) || !((js::fn_of(spread, "spread")() <= (1e-9 * js::Math_max_of(js::cast<js::Array<double>>(found.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))))))))) {
-    js::fn_of(take, "take")(3.0, js::length(js::deref(rank, "starts")->starts));  // rqPolish.ts:371
-  }  // rqPolish.ts:371
-  if ((js::length(found) == 0.0)) {
-    (found = chosen);  // rqPolish.ts:373
-  }  // rqPolish.ts:373
-  if ((js::length(found) == 0.0)) {
-    return js::cast<js::Opt<double>>(js::undefined);  // rqPolish.ts:374
+    js::fn_of(take, "take")(3.0, js::length(js::deref(rank, "starts")->starts));  // rqPolish.ts:374
   }  // rqPolish.ts:374
-  double b = js::get(found.sort([&](double x, double y) -> double { return (x - y); }), js::ii(js::Math::floor((((js::length(found) - (((direction < 0.0) ? 0.0 : 1.0)))) / 2.0))));  // rqPolish.ts:376
-  return js::cast<js::Opt<double>>(((b == 0.0) ? js::deref(rank, "estimate")->estimate : (js::deref(rank, "estimate")->estimate + (b * back))));  // rqPolish.ts:377
+  if ((js::length(found) == 0.0)) {
+    (found = chosen);  // rqPolish.ts:376
+  }  // rqPolish.ts:376
+  if ((js::length(found) == 0.0)) {
+    return js::cast<js::Opt<double>>(js::undefined);  // rqPolish.ts:377
+  }  // rqPolish.ts:377
+  double b = js::get(found.sort([&](double x, double y) -> double { return (x - y); }), js::ii(js::Math::floor((((js::length(found) - (((direction < 0.0) ? 0.0 : 1.0)))) / 2.0))));  // rqPolish.ts:379
+  return js::cast<js::Opt<double>>(((b == 0.0) ? js::deref(rank, "estimate")->estimate : (js::deref(rank, "estimate")->estimate + (b * back))));  // rqPolish.ts:380
 }
 
-// rqPolish.ts:380
+// rqPolish.ts:383
 js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>> tiedPath(const js::Obj<::rs::models::rqPolish::TiedRank>& __param0, const js::Obj<::rs::_anon::TiedRank_startsItem>& start, double tau, double direction, double critical, bool upsideDown) {
   js::Array<js::Array<double>> others = js::deref(__param0, "others")->others;
   js::Array<double> own = js::deref(__param0, "own")->own;
   double scale = js::deref(__param0, "scale")->scale;
-  double n = js::length(own);  // rqPolish.ts:381
-  double q = js::length(js::get(others, js::ii(0.0)));  // rqPolish.ts:381
-  double size = js::logical_or<double>(js::cast<double>(js::deref(start, "residual")->residual.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)), [&]() { return 1.0; });  // rqPolish.ts:382
-  js::Array<double> c0 = js::cast<js::Array<double>>(js::deref(start, "residual")->residual.map([&](double v) -> double { return (v / size); }));  // rqPolish.ts:383
-  js::Array<double> c1 = js::cast<js::Array<double>>(js::deref(start, "moved")->moved.map([&](double v) -> double { return (v / size); }));  // rqPolish.ts:383
+  double n = js::length(own);  // rqPolish.ts:384
+  double q = js::length(js::get(others, js::ii(0.0)));  // rqPolish.ts:384
+  auto largest = [&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)); };  // rqPolish.ts:385
+  double size = js::logical_or<double>(js::logical_or<double>(js::fn_of(largest, "largest")(js::deref(start, "residual")->residual), [&]() { return js::fn_of(largest, "largest")(js::deref(start, "moved")->moved); }), [&]() { return 1.0; });  // rqPolish.ts:385
+  js::Array<double> c0 = js::cast<js::Array<double>>(js::deref(start, "residual")->residual.map([&](double v) -> double { return (v / size); }));  // rqPolish.ts:386
+  js::Array<double> c1 = js::cast<js::Array<double>>(js::deref(start, "moved")->moved.map([&](double v) -> double { return (v / size); }));  // rqPolish.ts:386
   auto lines = [&](js::Array<double> basis) -> js::Opt<js::Obj<::rs::_anon::tiedPath_linesRet>> {
-  js::Opt<js::Array<js::Array<double>>> inverse = ::rs::models::rqPolish::inverseOf(js::arg_copy(js::cast<js::Array<js::Array<double>>>(basis.map([&](double i) -> js::Array<double> { return js::get(others, i); }))));  // rqPolish.ts:386
+  js::Opt<js::Array<js::Array<double>>> inverse = ::rs::models::rqPolish::inverseOf(js::arg_copy(js::cast<js::Array<js::Array<double>>>(basis.map([&](double i) -> js::Array<double> { return js::get(others, i); }))));  // rqPolish.ts:389
   if (js::is_undefined(inverse)) {
-    return js::cast<js::Opt<js::Obj<::rs::_anon::tiedPath_linesRet>>>(js::undefined);  // rqPolish.ts:387
-  }  // rqPolish.ts:387
+    return js::cast<js::Opt<js::Obj<::rs::_anon::tiedPath_linesRet>>>(js::undefined);  // rqPolish.ts:390
+  }  // rqPolish.ts:390
   auto less = [&](js::Array<double> v) -> js::Array<double> {
-  js::Array<double> u = js::cast<js::Array<double>>(js::cast<js::Array<js::Array<double>>>(inverse).map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double s, double a, double k) -> double { return (s + (a * js::get(v, js::get(basis, js::ii(k))))); }, 0.0)); }));  // rqPolish.ts:389
-  return js::cast<js::Array<double>>(v.map([&](double a, double i) -> double { return ((basis.includes(i) ? 0.0 : js::cast<double>(js::get(others, js::ii(i)).reduce([&](double s, double x, double k) -> double { return (s - (x * js::get(u, js::ii(k)))); }, a)))); }));  // rqPolish.ts:390
+  js::Array<double> u = js::cast<js::Array<double>>(js::cast<js::Array<js::Array<double>>>(inverse).map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double s, double a, double k) -> double { return (s + (a * js::get(v, js::get(basis, js::ii(k))))); }, 0.0)); }));  // rqPolish.ts:392
+  return js::cast<js::Array<double>>(v.map([&](double a, double i) -> double { return ((basis.includes(i) ? 0.0 : js::cast<double>(js::get(others, js::ii(i)).reduce([&](double s, double x, double k) -> double { return (s - (x * js::get(u, js::ii(k)))); }, a)))); }));  // rqPolish.ts:393
+};  // rqPolish.ts:391
+  return js::cast<js::Opt<js::Obj<::rs::_anon::tiedPath_linesRet>>>([&]() { auto __o21 = js::make<::rs::_anon::tiedPath_linesRet>(); __o21->c = js::fn_of(less, "less")(c0); __o21->e = js::fn_of(less, "less")(c1); __o21->d = js::fn_of(less, "less")(own); return __o21; }());  // rqPolish.ts:395
 };  // rqPolish.ts:388
-  return js::cast<js::Opt<js::Obj<::rs::_anon::tiedPath_linesRet>>>([&]() { auto __o21 = js::make<::rs::_anon::tiedPath_linesRet>(); __o21->c = js::fn_of(less, "less")(c0); __o21->e = js::fn_of(less, "less")(c1); __o21->d = js::fn_of(less, "less")(own); return __o21; }());  // rqPolish.ts:392
-};  // rqPolish.ts:385
   auto dualOf = [&](js::Array<double> basis, js::Array<bool> positive) -> js::Opt<js::Array<double>> {
-  js::Opt<js::Array<js::Array<double>>> inverse = ::rs::models::rqPolish::inverseOf(js::arg_copy(js::cast<js::Array<js::Array<double>>>(basis.map([&](double i) -> js::Array<double> { return js::get(others, i); }))));  // rqPolish.ts:396
+  js::Opt<js::Array<js::Array<double>>> inverse = ::rs::models::rqPolish::inverseOf(js::arg_copy(js::cast<js::Array<js::Array<double>>>(basis.map([&](double i) -> js::Array<double> { return js::get(others, i); }))));  // rqPolish.ts:399
   if (js::is_undefined(inverse)) {
-    return js::cast<js::Opt<js::Array<double>>>(js::undefined);  // rqPolish.ts:397
-  }  // rqPolish.ts:397
-  js::Array<double> rhs = js::Array<double>::of_length(q).fill(0.0);  // rqPolish.ts:398
+    return js::cast<js::Opt<js::Array<double>>>(js::undefined);  // rqPolish.ts:400
+  }  // rqPolish.ts:400
+  js::Array<double> rhs = js::Array<double>::of_length(q).fill(0.0);  // rqPolish.ts:401
   for (double i = 0.0; (i < n); i++) {
-    double f = ((1.0 - tau) - ((js::truthy(js::logical_and<js::Opt<bool>>(js::get_opt(positive, i), [&]() { return js::cast<js::Opt<bool>>(!basis.includes(i)); })) ? 1.0 : 0.0)));  // rqPolish.ts:399
+    double f = ((1.0 - tau) - ((js::truthy(js::logical_and<js::Opt<bool>>(js::get_opt(positive, i), [&]() { return js::cast<js::Opt<bool>>(!basis.includes(i)); })) ? 1.0 : 0.0)));  // rqPolish.ts:402
     for (double k = 0.0; (k < q); k++) {
-      (js::ref(rhs, js::ii(k)) = (js::get(rhs, js::ii(k)) + (f * js::get(js::get_row(others, js::ii(i)), js::ii(k)))));  // rqPolish.ts:399
-    }  // rqPolish.ts:399
-  }  // rqPolish.ts:399
-  js::Array<double> a = js::cast<js::Array<double>>(basis.map([&](double _u, double m) -> double { return js::cast<double>(js::cast<js::Array<js::Array<double>>>(inverse).reduce([&](double s, js::Array<double> row, double k) -> double { return (s + (js::get(row, js::ii(m)) * js::get(rhs, js::ii(k)))); }, 0.0)); }));  // rqPolish.ts:400
-  return (a.every([&](double v) -> bool { return ((v > (-::rs::models::rqPolish::TIED)) && (v < (1.0 + ::rs::models::rqPolish::TIED))); }) ? js::cast<js::Opt<js::Array<double>>>(a) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // rqPolish.ts:401
-};  // rqPolish.ts:395
+      (js::ref(rhs, js::ii(k)) = (js::get(rhs, js::ii(k)) + (f * js::get(js::get_row(others, js::ii(i)), js::ii(k)))));  // rqPolish.ts:402
+    }  // rqPolish.ts:402
+  }  // rqPolish.ts:402
+  js::Array<double> a = js::cast<js::Array<double>>(basis.map([&](double _u, double m) -> double { return js::cast<double>(js::cast<js::Array<js::Array<double>>>(inverse).reduce([&](double s, js::Array<double> row, double k) -> double { return (s + (js::get(row, js::ii(m)) * js::get(rhs, js::ii(k)))); }, 0.0)); }));  // rqPolish.ts:403
+  return (a.every([&](double v) -> bool { return ((v > (-::rs::models::rqPolish::TIED)) && (v < (1.0 + ::rs::models::rqPolish::TIED))); }) ? js::cast<js::Opt<js::Array<double>>>(a) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // rqPolish.ts:404
+};  // rqPolish.ts:398
   auto score = [&](js::Array<double> basis, js::Array<bool> positive, js::Array<double> a) -> double { return (js::cast<double>(own.reduce([&](double s, double v, double i) -> double {
-  double k = basis.indexOf(i);  // rqPolish.ts:404
-  return (s + (v * (((((k < 0.0) ? ((js::truthy(js::get_opt(positive, i)) ? 1.0 : 0.0)) : js::get(a, k))) - ((1.0 - tau))))));  // rqPolish.ts:404
-}, 0.0)) / scale); };  // rqPolish.ts:403
-  js::Opt<js::Obj<::rs::_anon::tiedPath_state>> state = js::hole<js::Opt<js::Obj<::rs::_anon::tiedPath_state>>>();  // rqPolish.ts:407
-  bool leaving = false;  // rqPolish.ts:407
+  double k = basis.indexOf(i);  // rqPolish.ts:407
+  return (s + (v * (((((k < 0.0) ? ((js::truthy(js::get_opt(positive, i)) ? 1.0 : 0.0)) : js::get(a, k))) - ((1.0 - tau))))));  // rqPolish.ts:407
+}, 0.0)) / scale); };  // rqPolish.ts:406
+  js::Opt<js::Obj<::rs::_anon::tiedPath_state>> state = js::hole<js::Opt<js::Obj<::rs::_anon::tiedPath_state>>>();  // rqPolish.ts:410
+  bool leaving = false;  // rqPolish.ts:410
   for (double leave : js::arg_copy(js::deref(start, "basis")->basis)) {
-    js::Array<double> basis = js::deref(start, "basis")->basis.filter([&](double i) -> bool { return (i != leave); });  // rqPolish.ts:409
-    js::Opt<js::Obj<::rs::_anon::tiedPath_linesRet>> ln = js::fn_of(lines, "lines")(basis);  // rqPolish.ts:409
+    js::Array<double> basis = js::deref(start, "basis")->basis.filter([&](double i) -> bool { return (i != leave); });  // rqPolish.ts:412
+    js::Opt<js::Obj<::rs::_anon::tiedPath_linesRet>> ln = js::fn_of(lines, "lines")(basis);  // rqPolish.ts:412
     if (js::is_undefined(ln)) {
-      continue;
-    }  // rqPolish.ts:410
-    js::Array<bool> positive = js::cast<js::Array<bool>>(own.map([&](double _u, double i) -> bool { return (((i == leave) ? (((-direction) * js::get(js::deref(js::opt_ref(ln), "d")->d, js::ii(i))) > 0.0) : (js::get(c1, js::ii(i)) > 0.0))); }));  // rqPolish.ts:411
-    js::Opt<js::Array<double>> a = js::fn_of(dualOf, "dualOf")(basis, positive);  // rqPolish.ts:412
-    if (js::is_undefined(a)) {
       continue;
     }  // rqPolish.ts:413
-    double t = js::fn_of(score, "score")(basis, positive, js::cast<js::Array<double>>(a));  // rqPolish.ts:414
-    double better = (js::is_undefined(state) ? 1.0 : ((-direction) * ((t - js::deref(js::opt_ref(state), "t")->t))));  // rqPolish.ts:415
-    if (((better > ::rs::models::rqPolish::TIED) || ((((better > (-::rs::models::rqPolish::TIED)) && !js::seq(js::get_opt(positive, leave), upsideDown)) && !leaving)))) {
-      (state = js::cast<js::Opt<js::Obj<::rs::_anon::tiedPath_state>>>([&]() { auto __o22 = js::make<::rs::_anon::tiedPath_state>(); __o22->basis = basis; __o22->positive = positive; __o22->t = t; return __o22; }()));  // rqPolish.ts:416
-      (leaving = !js::seq(js::get_opt(positive, leave), upsideDown));  // rqPolish.ts:416
+    js::Array<bool> positive = js::cast<js::Array<bool>>(own.map([&](double _u, double i) -> bool { return (((i == leave) ? (((-direction) * js::get(js::deref(js::opt_ref(ln), "d")->d, js::ii(i))) > 0.0) : (js::get(c1, js::ii(i)) > 0.0))); }));  // rqPolish.ts:414
+    js::Opt<js::Array<double>> a = js::fn_of(dualOf, "dualOf")(basis, positive);  // rqPolish.ts:415
+    if (js::is_undefined(a)) {
+      continue;
     }  // rqPolish.ts:416
-  }  // rqPolish.ts:408
+    double t = js::fn_of(score, "score")(basis, positive, js::cast<js::Array<double>>(a));  // rqPolish.ts:417
+    double better = (js::is_undefined(state) ? 1.0 : ((-direction) * ((t - js::deref(js::opt_ref(state), "t")->t))));  // rqPolish.ts:418
+    if (((better > ::rs::models::rqPolish::TIED) || ((((better > (-::rs::models::rqPolish::TIED)) && !js::seq(js::get_opt(positive, leave), upsideDown)) && !leaving)))) {
+      (state = js::cast<js::Opt<js::Obj<::rs::_anon::tiedPath_state>>>([&]() { auto __o22 = js::make<::rs::_anon::tiedPath_state>(); __o22->basis = basis; __o22->positive = positive; __o22->t = t; return __o22; }()));  // rqPolish.ts:419
+      (leaving = !js::seq(js::get_opt(positive, leave), upsideDown));  // rqPolish.ts:419
+    }  // rqPolish.ts:419
+  }  // rqPolish.ts:411
   if (js::is_undefined(state)) {
-    return js::cast<js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>>>(js::undefined);  // rqPolish.ts:418
-  }  // rqPolish.ts:418
-  double target = ((direction < 0.0) ? critical : (-critical));  // rqPolish.ts:419
-  auto past = [&](double t) -> bool { return (((direction < 0.0) ? (t >= target) : (t <= target))); };  // rqPolish.ts:419
-  bool choice = false;  // rqPolish.ts:420
-  if (js::fn_of(past, "past")(js::deref(js::opt_ref(state), "t")->t)) {
-    return js::cast<js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>>>([&]() { auto __o23 = js::make<::rs::_anon::tiedRankLimit_p>(); __o23->b = js::deref(start, "at")->at; __o23->choice = choice; return __o23; }());  // rqPolish.ts:421
+    return js::cast<js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>>>(js::undefined);  // rqPolish.ts:421
   }  // rqPolish.ts:421
-  double b = 0.0;  // rqPolish.ts:422
-  double moved = 0.0;  // rqPolish.ts:422
+  double target = ((direction < 0.0) ? critical : (-critical));  // rqPolish.ts:422
+  auto past = [&](double t) -> bool { return (((direction < 0.0) ? (t >= target) : (t <= target))); };  // rqPolish.ts:422
+  bool choice = false;  // rqPolish.ts:423
+  if (js::fn_of(past, "past")(js::deref(js::opt_ref(state), "t")->t)) {
+    return js::cast<js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>>>([&]() { auto __o23 = js::make<::rs::_anon::tiedRankLimit_p>(); __o23->b = js::deref(start, "at")->at; __o23->choice = choice; return __o23; }());  // rqPolish.ts:424
+  }  // rqPolish.ts:424
+  double b = 0.0;  // rqPolish.ts:427
+  double moved = 0.0;  // rqPolish.ts:427
+  double left = (-1.0);  // rqPolish.ts:427
   for (double iteration = 0.0; (iteration < (100.0 * n)); iteration++) {
-    js::Opt<js::Obj<::rs::_anon::tiedPath_linesRet>> ln = js::fn_of(lines, "lines")(js::deref(js::opt_ref(state), "basis")->basis);  // rqPolish.ts:424
+    js::Opt<js::Obj<::rs::_anon::tiedPath_linesRet>> ln = js::fn_of(lines, "lines")(js::deref(js::opt_ref(state), "basis")->basis);  // rqPolish.ts:429
     if (js::is_undefined(ln)) {
-      return js::cast<js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>>>(js::undefined);  // rqPolish.ts:425
-    }  // rqPolish.ts:425
-    double k = (-1.0);  // rqPolish.ts:427
-    double next0 = 0.0;  // rqPolish.ts:427
+      return js::cast<js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>>>(js::undefined);  // rqPolish.ts:430
+    }  // rqPolish.ts:430
+    double k = (-1.0);  // rqPolish.ts:432
+    double next0 = 0.0;  // rqPolish.ts:432
     for (double i = 0.0; (i < n); i++) {
-      double d = js::get(js::deref(js::opt_ref(ln), "d")->d, js::ii(i));  // rqPolish.ts:429
-      if ((js::deref(js::opt_ref(state), "basis")->basis.includes(i) || (js::Math::abs(d) <= 1e-12))) {
+      double d = js::get(js::deref(js::opt_ref(ln), "d")->d, js::ii(i));  // rqPolish.ts:434
+      if ((((i == left) || js::deref(js::opt_ref(state), "basis")->basis.includes(i)) || (js::Math::abs(d) <= 1e-12))) {
         continue;
-      }  // rqPolish.ts:430
-      double root = (js::get(js::deref(js::opt_ref(ln), "e")->e, js::ii(i)) / d);  // rqPolish.ts:431
-      double ahead = (((root - moved)) * direction);  // rqPolish.ts:431
+      }  // rqPolish.ts:435
+      double root = (js::get(js::deref(js::opt_ref(ln), "e")->e, js::ii(i)) / d);  // rqPolish.ts:436
+      double ahead = (((root - moved)) * direction);  // rqPolish.ts:436
       if (((ahead > (1e-13 * ((1.0 + js::Math::abs(root))))) && (((k < 0.0) || ((((root - next0)) * direction) < 0.0))))) {
-        (k = i);  // rqPolish.ts:433
-        (next0 = root);  // rqPolish.ts:433
-      }  // rqPolish.ts:433
-    }  // rqPolish.ts:428
+        (k = i);  // rqPolish.ts:437
+        (next0 = root);  // rqPolish.ts:437
+      }  // rqPolish.ts:437
+    }  // rqPolish.ts:433
     if ((k < 0.0)) {
-      return js::cast<js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>>>([&]() { auto __o24 = js::make<::rs::_anon::tiedRankLimit_p>(); __o24->b = (direction * js::Infinity); __o24->choice = choice; return __o24; }());  // rqPolish.ts:435
-    }  // rqPolish.ts:435
-    double at = (js::get(js::deref(js::opt_ref(ln), "c")->c, js::ii(k)) / js::get(js::deref(js::opt_ref(ln), "d")->d, js::ii(k)));  // rqPolish.ts:436
-    js::Array<bool> flipped = js::cast<js::Array<bool>>(js::deref(js::opt_ref(state), "positive")->positive.map([&](bool v, double i) -> bool { return (((i == k) ? !v : v)); }));  // rqPolish.ts:437
-    js::Opt<js::Obj<::rs::_anon::tiedPath_next>> next = js::hole<js::Opt<js::Obj<::rs::_anon::tiedPath_next>>>();  // rqPolish.ts:438
-    js::Opt<js::Array<double>> kept = js::fn_of(dualOf, "dualOf")(js::deref(js::opt_ref(state), "basis")->basis, flipped);  // rqPolish.ts:439
+      return js::cast<js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>>>([&]() { auto __o24 = js::make<::rs::_anon::tiedRankLimit_p>(); __o24->b = (direction * js::Infinity); __o24->choice = choice; return __o24; }());  // rqPolish.ts:439
+    }  // rqPolish.ts:439
+    double at = (js::get(js::deref(js::opt_ref(ln), "c")->c, js::ii(k)) / js::get(js::deref(js::opt_ref(ln), "d")->d, js::ii(k)));  // rqPolish.ts:440
+    js::Array<bool> flipped = js::cast<js::Array<bool>>(js::deref(js::opt_ref(state), "positive")->positive.map([&](bool v, double i) -> bool { return (((i == k) ? !v : v)); }));  // rqPolish.ts:441
+    js::Opt<js::Obj<::rs::_anon::tiedPath_next>> next = js::hole<js::Opt<js::Obj<::rs::_anon::tiedPath_next>>>();  // rqPolish.ts:442
+    js::Opt<js::Array<double>> kept = js::fn_of(dualOf, "dualOf")(js::deref(js::opt_ref(state), "basis")->basis, flipped);  // rqPolish.ts:443
     if (!js::is_undefined(kept)) {
-      (next = js::cast<js::Opt<js::Obj<::rs::_anon::tiedPath_next>>>([&]() { auto __o25 = js::make<::rs::_anon::tiedPath_next>(); __o25->basis = js::deref(js::opt_ref(state), "basis")->basis; __o25->positive = flipped; __o25->a = js::cast<js::Array<double>>(kept); return __o25; }()));  // rqPolish.ts:440
-    }  // rqPolish.ts:440
+      (next = js::cast<js::Opt<js::Obj<::rs::_anon::tiedPath_next>>>([&]() { auto __o25 = js::make<::rs::_anon::tiedPath_next>(); __o25->basis = js::deref(js::opt_ref(state), "basis")->basis; __o25->positive = flipped; __o25->a = js::cast<js::Array<double>>(kept); return __o25; }()));  // rqPolish.ts:444
+    }  // rqPolish.ts:444
     else {
-      double least = js::Infinity;  // rqPolish.ts:443
-      bool alike = false;  // rqPolish.ts:443
+      double least = js::Infinity;  // rqPolish.ts:447
+      bool alike = false;  // rqPolish.ts:447
       for (double leave : js::arg_copy(js::deref(js::opt_ref(state), "basis")->basis)) {
-        js::Array<double> basis = js::cast<js::Array<double>>(js::deref(js::opt_ref(state), "basis")->basis.map([&](double i) -> double { return (((i == leave) ? k : i)); }));  // rqPolish.ts:445
-        js::Opt<js::Obj<::rs::_anon::tiedPath_linesRet>> after = js::fn_of(lines, "lines")(basis);  // rqPolish.ts:445
+        js::Array<double> basis = js::cast<js::Array<double>>(js::deref(js::opt_ref(state), "basis")->basis.map([&](double i) -> double { return (((i == leave) ? k : i)); }));  // rqPolish.ts:449
+        js::Opt<js::Obj<::rs::_anon::tiedPath_linesRet>> after = js::fn_of(lines, "lines")(basis);  // rqPolish.ts:449
         if (js::is_undefined(after)) {
           continue;
-        }  // rqPolish.ts:446
-        double rate = js::Math::abs(js::get(js::deref(js::opt_ref(after), "d")->d, leave));  // rqPolish.ts:447
-        js::Array<bool> positive = js::cast<js::Array<bool>>(flipped.map([&](bool v, double i) -> bool { return (((i == leave) ? (((-direction) * js::get(js::deref(js::opt_ref(after), "d")->d, js::ii(i))) > 0.0) : v)); }));  // rqPolish.ts:447
+        }  // rqPolish.ts:450
+        double rate = js::Math::abs(js::get(js::deref(js::opt_ref(after), "d")->d, leave));  // rqPolish.ts:451
+        js::Array<bool> positive = js::cast<js::Array<bool>>(flipped.map([&](bool v, double i) -> bool { return (((i == leave) ? (((-direction) * js::get(js::deref(js::opt_ref(after), "d")->d, js::ii(i))) > 0.0) : v)); }));  // rqPolish.ts:451
         if (!((rate <= (least * ((1.0 + 1e-9)))))) {
           continue;
-        }  // rqPolish.ts:448
-        js::Opt<js::Array<double>> a = js::fn_of(dualOf, "dualOf")(basis, positive);  // rqPolish.ts:449
+        }  // rqPolish.ts:452
+        js::Opt<js::Array<double>> a = js::fn_of(dualOf, "dualOf")(basis, positive);  // rqPolish.ts:453
         if (js::is_undefined(a)) {
           continue;
-        }  // rqPolish.ts:450
+        }  // rqPolish.ts:454
         if ((rate >= (least * ((1.0 - 1e-9))))) {
-          (alike = true);  // rqPolish.ts:451
-        }  // rqPolish.ts:451
+          (alike = true);  // rqPolish.ts:455
+        }  // rqPolish.ts:455
         else {
-          (least = rate);  // rqPolish.ts:452
-          (next = js::cast<js::Opt<js::Obj<::rs::_anon::tiedPath_next>>>([&]() { auto __o26 = js::make<::rs::_anon::tiedPath_next>(); __o26->basis = basis; __o26->positive = positive; __o26->a = js::cast<js::Array<double>>(a); return __o26; }()));  // rqPolish.ts:452
-          (alike = false);  // rqPolish.ts:452
+          (least = rate);  // rqPolish.ts:456
+          (next = js::cast<js::Opt<js::Obj<::rs::_anon::tiedPath_next>>>([&]() { auto __o26 = js::make<::rs::_anon::tiedPath_next>(); __o26->basis = basis; __o26->positive = positive; __o26->a = js::cast<js::Array<double>>(a); return __o26; }()));  // rqPolish.ts:456
+          (alike = false);  // rqPolish.ts:456
         }
-      }  // rqPolish.ts:444
-      (!js::truthy(choice) ? (choice = alike) : choice);  // rqPolish.ts:454
+      }  // rqPolish.ts:448
+      (!js::truthy(choice) ? (choice = alike) : choice);  // rqPolish.ts:458
     }
     if (js::is_undefined(next)) {
-      return js::cast<js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>>>(js::undefined);  // rqPolish.ts:456
-    }  // rqPolish.ts:456
-    double t = js::fn_of(score, "score")(js::deref(js::opt_ref(next), "basis")->basis, js::deref(js::opt_ref(next), "positive")->positive, js::deref(js::opt_ref(next), "a")->a);  // rqPolish.ts:457
+      return js::cast<js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>>>(js::undefined);  // rqPolish.ts:460
+    }  // rqPolish.ts:460
+    double t = js::fn_of(score, "score")(js::deref(js::opt_ref(next), "basis")->basis, js::deref(js::opt_ref(next), "positive")->positive, js::deref(js::opt_ref(next), "a")->a);  // rqPolish.ts:461
     if (js::fn_of(past, "past")(t)) {
-      return js::cast<js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>>>([&]() { auto __o27 = js::make<::rs::_anon::tiedRankLimit_p>(); __o27->b = ((((b + (((((at - b)) * ((target - js::deref(js::opt_ref(state), "t")->t)))) / ((t - js::deref(js::opt_ref(state), "t")->t))))) * size) + js::deref(start, "at")->at); __o27->choice = choice; return __o27; }());  // rqPolish.ts:458
-    }  // rqPolish.ts:458
-    (b = at);  // rqPolish.ts:459
-    (moved = next0);  // rqPolish.ts:459
-    (state = js::cast<js::Opt<js::Obj<::rs::_anon::tiedPath_state>>>([&]() { auto __o28 = js::make<::rs::_anon::tiedPath_state>(); __o28->basis = js::deref(js::opt_ref(next), "basis")->basis; __o28->positive = js::deref(js::opt_ref(next), "positive")->positive; __o28->t = t; return __o28; }()));  // rqPolish.ts:459
-  }  // rqPolish.ts:423
-  return js::cast<js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>>>(js::undefined);  // rqPolish.ts:461
+      return js::cast<js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>>>([&]() { auto __o27 = js::make<::rs::_anon::tiedRankLimit_p>(); __o27->b = ((((b + (((((at - b)) * ((target - js::deref(js::opt_ref(state), "t")->t)))) / ((t - js::deref(js::opt_ref(state), "t")->t))))) * size) + js::deref(start, "at")->at); __o27->choice = choice; return __o27; }());  // rqPolish.ts:462
+    }  // rqPolish.ts:462
+    js::Array<double> stays = js::deref(js::opt_ref(next), "basis")->basis;  // rqPolish.ts:463
+    (left = js::nullish<double>(js::deref(js::opt_ref(state), "basis")->basis.find([&](double i) -> bool { return !stays.includes(i); }), [&]() { return (-1.0); }));  // rqPolish.ts:464
+    (b = at);  // rqPolish.ts:465
+    (moved = next0);  // rqPolish.ts:465
+    (state = js::cast<js::Opt<js::Obj<::rs::_anon::tiedPath_state>>>([&]() { auto __o28 = js::make<::rs::_anon::tiedPath_state>(); __o28->basis = js::deref(js::opt_ref(next), "basis")->basis; __o28->positive = js::deref(js::opt_ref(next), "positive")->positive; __o28->t = t; return __o28; }()));  // rqPolish.ts:465
+  }  // rqPolish.ts:428
+  return js::cast<js::Opt<js::Obj<::rs::_anon::tiedRankLimit_p>>>(js::undefined);  // rqPolish.ts:467
 }
 
-// rqPolish.ts:465
+// rqPolish.ts:471
 js::Opt<js::Array<js::Array<double>>> inverseOf(const js::Array<js::Array<double>>& rows) {
-  double q = js::length(rows);  // rqPolish.ts:466
-  js::Array<js::Array<double>> m = js::cast<js::Array<js::Array<double>>>(rows.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::array_lit<double>{js::spread(row), js::spread(js::cast<js::Array<double>>(rows.map([&](js::Array<double> _u, double k) -> double { return (((i == k) ? 1.0 : 0.0)); })))}.a; }));  // rqPolish.ts:466
+  double q = js::length(rows);  // rqPolish.ts:472
+  js::Array<js::Array<double>> m = js::cast<js::Array<js::Array<double>>>(rows.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::array_lit<double>{js::spread(row), js::spread(js::cast<js::Array<double>>(rows.map([&](js::Array<double> _u, double k) -> double { return (((i == k) ? 1.0 : 0.0)); })))}.a; }));  // rqPolish.ts:472
   for (double k = 0.0; (k < q); k++) {
-    double pivot = k;  // rqPolish.ts:468
+    double pivot = k;  // rqPolish.ts:474
     for (double i = (k + 1.0); (i < q); i++) {
       if ((js::Math::abs(js::get(js::get_row(m, js::ii(i)), js::ii(k))) > js::Math::abs(js::get(js::get_row(m, js::ii(pivot)), js::ii(k))))) {
-        (pivot = i);  // rqPolish.ts:469
-      }  // rqPolish.ts:469
-    }  // rqPolish.ts:469
+        (pivot = i);  // rqPolish.ts:475
+      }  // rqPolish.ts:475
+    }  // rqPolish.ts:475
     if (!((js::Math::abs(js::get(js::get_row(m, js::ii(pivot)), js::ii(k))) > 1e-11))) {
-      return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined);  // rqPolish.ts:470
-    }  // rqPolish.ts:470
-    [&]() { auto __d29 = std::make_tuple(js::get(m, js::ii(pivot)), js::get(m, js::ii(k))); js::ref(m, js::ii(k)) = js::cast<js::Array<double>>(std::get<0>(__d29)); js::ref(m, js::ii(pivot)) = js::cast<js::Array<double>>(std::get<1>(__d29)); }();  // rqPolish.ts:471
-    double d = js::get(js::get_row(m, js::ii(k)), js::ii(k));  // rqPolish.ts:472
+      return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined);  // rqPolish.ts:476
+    }  // rqPolish.ts:476
+    [&]() { auto __d29 = std::make_tuple(js::get(m, js::ii(pivot)), js::get(m, js::ii(k))); js::ref(m, js::ii(k)) = js::cast<js::Array<double>>(std::get<0>(__d29)); js::ref(m, js::ii(pivot)) = js::cast<js::Array<double>>(std::get<1>(__d29)); }();  // rqPolish.ts:477
+    double d = js::get(js::get_row(m, js::ii(k)), js::ii(k));  // rqPolish.ts:478
     for (double c = k; (c < (2.0 * q)); c++) {
-      (js::ref(js::ref_row(m, js::ii(k)), js::ii(c)) = (js::get(js::get_row(m, js::ii(k)), js::ii(c)) / d));  // rqPolish.ts:473
-    }  // rqPolish.ts:473
+      (js::ref(js::ref_row(m, js::ii(k)), js::ii(c)) = (js::get(js::get_row(m, js::ii(k)), js::ii(c)) / d));  // rqPolish.ts:479
+    }  // rqPolish.ts:479
     for (double i = 0.0; (i < q); i++) {
-      double f = js::get(js::get_row(m, js::ii(i)), js::ii(k));  // rqPolish.ts:474
+      double f = js::get(js::get_row(m, js::ii(i)), js::ii(k));  // rqPolish.ts:480
       if (((i != k) && (f != 0.0))) {
         for (double c = k; (c < (2.0 * q)); c++) {
-          (js::ref(js::ref_row(m, js::ii(i)), js::ii(c)) = (js::get(js::get_row(m, js::ii(i)), js::ii(c)) - (f * js::get(js::get_row(m, js::ii(k)), js::ii(c)))));  // rqPolish.ts:474
-        }  // rqPolish.ts:474
-      }  // rqPolish.ts:474
-    }  // rqPolish.ts:474
-  }  // rqPolish.ts:467
-  return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(m.map([&](js::Array<double> row) -> js::Array<double> { return row.slice(q); })));  // rqPolish.ts:476
+          (js::ref(js::ref_row(m, js::ii(i)), js::ii(c)) = (js::get(js::get_row(m, js::ii(i)), js::ii(c)) - (f * js::get(js::get_row(m, js::ii(k)), js::ii(c)))));  // rqPolish.ts:480
+        }  // rqPolish.ts:480
+      }  // rqPolish.ts:480
+    }  // rqPolish.ts:480
+  }  // rqPolish.ts:473
+  return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(m.map([&](js::Array<double> row) -> js::Array<double> { return row.slice(q); })));  // rqPolish.ts:482
 }
 
-// rqPolish.ts:480
+// rqPolish.ts:486
 js::Opt<js::Obj<::rs::models::rqPolish::RqVertex>> rqVertex(const js::Obj<::rs::models::rqPolish::CheckLoss>& problem, const js::Array<js::Array<double>>& x, const js::Array<double>& beta) {
-  js::Opt<js::Array<double>> rows = ::rs::models::rqPolish::nearRows(problem, beta, x);  // rqPolish.ts:481
-  return (js::is_undefined(rows) ? js::cast<js::Opt<js::Obj<::rs::models::rqPolish::RqVertex>>>(js::undefined) : ::rs::models::rqPolish::minimum(problem, js::cast<js::Array<double>>(rows)));  // rqPolish.ts:482
+  js::Opt<js::Array<double>> rows = ::rs::models::rqPolish::nearRows(problem, beta, x);  // rqPolish.ts:487
+  return (js::is_undefined(rows) ? js::cast<js::Opt<js::Obj<::rs::models::rqPolish::RqVertex>>>(js::undefined) : ::rs::models::rqPolish::minimum(problem, js::cast<js::Array<double>>(rows)));  // rqPolish.ts:488
 }
 
 }  // namespace rs::models::rqPolish

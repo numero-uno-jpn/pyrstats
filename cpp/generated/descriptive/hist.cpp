@@ -7,7 +7,7 @@ std::array<js::String, 5> PRETTY_KEYS = js::module_init<std::array<js::String, 5
 js::Array<double> pretty(std::variant<js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::descriptive::hist::PrettyOptions>>& options__arg) {
   js::Obj<::rs::descriptive::hist::PrettyOptions> options = js::defaulted<js::Obj<::rs::descriptive::hist::PrettyOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::descriptive::hist::PrettyOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::descriptive::hist::PRETTY_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::hist::PRETTY_KEYS), js::arg_copy(js::String("pretty"))); }  // hist.ts:71
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // hist.ts:72
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // hist.ts:72
   double n0 = js::nullish<double>(js::deref(options, "n")->n, [&]() { return 5.0; });  // hist.ts:73
   js::Array<double> finite = js::Array_from<double>(x).filter([&](double v) -> bool { return js::Number::isFinite(v); });  // hist.ts:74
   if ((js::length(finite) == 0.0)) {
@@ -209,7 +209,7 @@ double fuzz(const js::Array<double>& br, double lo, double hi) {
 js::Obj<::rs::descriptive::hist::HistResult> hist(std::variant<js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::descriptive::hist::HistOptions>>& options__arg) {
   js::Obj<::rs::descriptive::hist::HistOptions> options = js::defaulted<js::Obj<::rs::descriptive::hist::HistOptions>>(options__arg, [&]() { return [&]() { auto __o5 = js::make<::rs::descriptive::hist::HistOptions>();  return __o5; }(); });
   if (!js::options_known(options, ::rs::descriptive::hist::HIST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::hist::HIST_KEYS), js::arg_copy(js::String("hist"))); }  // hist.ts:283
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // hist.ts:284
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // hist.ts:284
   (options = js::na_options(options, {"breaks"}, [&]() -> js::Obj<::rs::descriptive::hist::HistOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::hist::HistOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("breaks")})); }));  // hist.ts:285
   bool right = js::nullish<bool>(js::deref(options, "right")->right, [&]() { return true; });  // hist.ts:286
   bool includeLowest = js::nullish<bool>(js::deref(options, "includeLowest")->includeLowest, [&]() { return true; });  // hist.ts:287
@@ -218,7 +218,7 @@ js::Obj<::rs::descriptive::hist::HistResult> hist(std::variant<js::Array<double>
   std::variant<double, js::Array<double>, js::String> spec = js::nullish<std::variant<double, js::Array<double>, js::String>>(js::deref(options, "breaks")->breaks, [&]() { return js::cast<std::variant<double, js::Array<double>, js::String>>(js::String("Sturges")); });  // hist.ts:290
   js::Array<double> br = js::hole<js::Array<double>>();  // hist.ts:291
   if (js::Array_isArray(spec)) {
-    if ((js::length(js::cast<js::Array<js::Value>>(spec)) < 2.0)) {
+    if ((js::length_as<js::Array<js::Value>>(spec) < 2.0)) {
       throw js::RangeError(js::String("invalid number of 'breaks'"));  // hist.ts:293
     }  // hist.ts:293
     if (js::cast<js::Array<js::Value>>(spec).some([&](double v) -> bool { return !js::Number::isFinite(v); })) {
@@ -323,7 +323,7 @@ double cellOf(double v, const js::Array<double>& f, bool right, bool includeLowe
 
 // hist.ts:391
 std::function<double(double)> ecdf(std::variant<js::Array<double>, js::Float64Array> x) {
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // hist.ts:393
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // hist.ts:393
   js::Array<double> s = js::Array_from<double>(x).filter([&](double v) -> bool { return !js::Number::isNaN(v); }).sort([&](double a, double b) -> double { return (a - b); });  // hist.ts:394
   double n = js::length(s);  // hist.ts:397
   if ((n == 0.0)) {

@@ -267,7 +267,7 @@ js::Float64Array crossProductBlocks(const js::Obj<::rs::models::mixedStructure::
   double nPairs = (((nTerms * ((nTerms + 1.0)))) / 2.0);  // mixedDeviance.ts:402
   js::Float64Array zz = js::Float64Array(js::get(blockValueStart, js::ii((js::length(blockValueStart) - 1.0))));  // mixedDeviance.ts:403
   for (double i = 0.0; (i < n); i++) {
-    double wi = (js::is_undefined(w) ? 1.0 : js::cast<double>(js::visit_as<js::Opt<double>>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(w), [&](const auto& __v8) { return js::get(__v8, i); })));  // mixedDeviance.ts:405
+    double wi = (js::is_undefined(w) ? 1.0 : js::visit_as<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(w), [&](const auto& __v8) { return js::get(__v8, js::ii(i)); }));  // mixedDeviance.ts:405
     if ((wi == 0.0)) {
       continue;
     }  // mixedDeviance.ts:406
@@ -306,10 +306,10 @@ js::Float64Array zTimes(const js::Obj<::rs::models::mixedDeviance::SparseSystem>
     {
       const double __start9 = js::get(js::deref(sys, "rowStart")->rowStart, js::ii(i));  // mixedDeviance.ts:436
       if (js::Number::isInteger(__start9)) for (double c = __start9; (c < js::get(js::deref(sys, "rowStart")->rowStart, js::ii((i + 1.0)))); c++) {
-        (sum += (js::get(js::deref(sys, "rowValues")->rowValues, js::ii(c)) * js::cast<double>(js::visit_as<js::Opt<double>>(v, [&](const auto& __v10) { return js::get(__v10, js::get(js::deref(sys, "rowCols")->rowCols, js::ii(c))); }))));  // mixedDeviance.ts:436
+        (sum += (js::get(js::deref(sys, "rowValues")->rowValues, js::ii(c)) * js::visit_as<double>(v, [&](const auto& __v10) { return js::get(__v10, js::get(js::deref(sys, "rowCols")->rowCols, js::ii(c))); })));  // mixedDeviance.ts:436
       }
       else for (double c = __start9; (c < js::get(js::deref(sys, "rowStart")->rowStart, js::ii((i + 1.0)))); c++) {
-        (sum += (js::get(js::deref(sys, "rowValues")->rowValues, c) * js::cast<double>(js::visit_as<js::Opt<double>>(v, [&](const auto& __v11) { return js::get(__v11, js::get(js::deref(sys, "rowCols")->rowCols, c)); }))));  // mixedDeviance.ts:436
+        (sum += (js::get(js::deref(sys, "rowValues")->rowValues, c) * js::visit_as<double>(v, [&](const auto& __v11) { return js::get(__v11, js::get(js::deref(sys, "rowCols")->rowCols, c)); })));  // mixedDeviance.ts:436
       }
     }
     (js::ref(out, js::ii(i)) = sum);  // mixedDeviance.ts:437
@@ -321,7 +321,7 @@ js::Float64Array zTimes(const js::Obj<::rs::models::mixedDeviance::SparseSystem>
 js::Float64Array zTransposeTimes(const js::Obj<::rs::models::mixedDeviance::SparseSystem>& sys, const std::variant<js::Array<double>, js::Float64Array>& v) {
   js::Float64Array zv = js::Float64Array(js::deref(sys, "q")->q);  // mixedDeviance.ts:444
   for (double i = 0.0; (i < js::deref(sys, "n")->n); i++) {
-    double vi = js::cast<double>(js::visit_as<js::Opt<double>>(v, [&](const auto& __v12) { return js::get(__v12, i); }));  // mixedDeviance.ts:446
+    double vi = js::visit_as<double>(v, [&](const auto& __v12) { return js::get(__v12, js::ii(i)); });  // mixedDeviance.ts:446
     {
       const double __start13 = js::get(js::deref(sys, "rowStart")->rowStart, js::ii(i));  // mixedDeviance.ts:447
       if (js::Number::isInteger(__start13)) for (double c = __start13; (c < js::get(js::deref(sys, "rowStart")->rowStart, js::ii((i + 1.0)))); c++) {

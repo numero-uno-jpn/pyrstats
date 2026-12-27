@@ -135,8 +135,8 @@ js::Int32Array getRandomSeed() {
 
 // rng.ts:302
 void setRandomSeed(std::variant<js::Array<double>, js::Float64Array> state) {
-  (state = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(state));  // rng.ts:303
-  double code = js::cast<double>(js::visit_as<js::Opt<double>>(state, [&](const auto& __v16) { return js::get(__v16, 0.0); }));  // rng.ts:304
+  (state = js::na_numbers(state, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(state); }));  // rng.ts:303
+  double code = js::visit_as<double>(state, [&](const auto& __v16) { return js::get(__v16, js::ii(0.0)); });  // rng.ts:304
   double uniform = js::mod(code, 100.0);  // rng.ts:305
   double normal = js::mod(js::Math::floor((code / 100.0)), 100.0);  // rng.ts:306
   js::Opt<js::String> name = (js::Object_keys(::rs::random::rng::UNIFORM)).find([&](js::String k) -> bool { return (js::deref(js::field_get<js::Obj<::rs::_anon::UNIFORM_T_Mersenne_Twister>>(::rs::random::rng::UNIFORM, k), "code")->code == uniform); });  // rng.ts:307

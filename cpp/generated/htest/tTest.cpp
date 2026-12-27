@@ -19,8 +19,8 @@ js::Obj<::rs::htest::tTest::TTestResult> tTest(std::variant<js::Array<double>, j
   if (!js::options_known(options, ::rs::htest::tTest::T_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tTest::T_TEST_KEYS), js::arg_copy(js::String("tTest"))); }  // tTest.ts:132
   if (js::Value __c3 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c3)) { ::rs::internal::checkOptions::checkOptionChoice(__c3, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tTest::T_TEST_NA_ACTION_VALUES), js::arg_copy(js::String("tTest")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // tTest.ts:133
   if (js::Value __c4 = js::string_option(options, js::String("alternative")); !js::is_undefined(__c4)) { ::rs::internal::checkOptions::checkOptionChoice(__c4, js::arg_copy(js::String("alternative")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tTest::T_TEST_ALTERNATIVE_VALUES), js::arg_copy(js::String("tTest"))); }  // tTest.ts:134
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::String>>(x));  // tTest.ts:135
-  (y = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::htest::tTest::TTestOptions>>>>(y));  // tTest.ts:136
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array, js::String> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::String>>(x); }));  // tTest.ts:135
+  (y = js::na_numbers(y, [&]() -> js::Opt<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::htest::tTest::TTestOptions>>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::htest::tTest::TTestOptions>>>>(y); }));  // tTest.ts:136
   if (js::is_string(y)) {
     throw js::TypeError(js::String("'y' must be a numeric sample, not a string"));  // tTest.ts:139
   }  // tTest.ts:139
@@ -35,9 +35,9 @@ js::Obj<::rs::htest::tTest::TTestResult> tTest(std::variant<js::Array<double>, j
   else {
     (ys = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(y));  // tTest.ts:145
   }
-  ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("tTest(x) or tTest(x, y) take samples, or tTest(\"y ~ g\", data)")));  // tTest.ts:146
+  (js::is_sample(x) ? void() : ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("tTest(x) or tTest(x, y) take samples, or tTest(\"y ~ g\", data)"))));  // tTest.ts:146
   if (!js::is_undefined(ys)) {
-    ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(ys), js::arg_copy(js::String("y")), js::arg_copy(js::String("tTest(x) or tTest(x, y) take samples, or tTest(\"y ~ g\", data)")));  // tTest.ts:147
+    (js::is_sample(ys) ? void() : ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(ys), js::arg_copy(js::String("y")), js::arg_copy(js::String("tTest(x) or tTest(x, y) take samples, or tTest(\"y ~ g\", data)"))));  // tTest.ts:147
   }  // tTest.ts:147
   js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // tTest.ts:148
   double mu = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "mu")->mu), [&]() { return 0.0; });  // tTest.ts:150
@@ -71,6 +71,7 @@ js::Obj<::rs::htest::tTest::TTestResult> tTest(std::variant<js::Array<double>, j
   auto __d18 = ::rs::htest::tTest::tTestMoments(xs, yv, paired, varEqual);  // tTest.ts:177
   double mx = js::deref(__d18, "mx")->mx;
   js::Opt<double> my = js::deref(__d18, "my")->my;
+  js::Opt<double> delta = js::deref(__d18, "delta")->delta;
   double df = js::deref(__d18, "df")->df;
   double se = js::deref(__d18, "stdErr")->stdErr;
   js::String method = js::deref(__d18, "method")->method;
@@ -80,18 +81,18 @@ js::Obj<::rs::htest::tTest::TTestResult> tTest(std::variant<js::Array<double>, j
   std::variant<js::Array<js::String>, js::String> estimateNames = js::hole<std::variant<js::Array<js::String>, js::String>>();  // tTest.ts:181
   js::String nullValueName = js::hole<js::String>();  // tTest.ts:182
   if (js::is_undefined(my)) {
-    (tstat = (((mx - muS)) / stdErr));  // tTest.ts:184
+    (tstat = (::rs::internal::summary::meanLess(xs, muS, mx) / stdErr));  // tTest.ts:184
     (estimate = js::cast<std::variant<double, js::Array<double>>>(mx));  // tTest.ts:185
     (estimateNames = js::cast<std::variant<js::Array<js::String>, js::String>>((paired ? js::String("mean difference") : js::String("mean of x"))));  // tTest.ts:186
     (nullValueName = (paired ? js::String("mean difference") : js::String("mean")));  // tTest.ts:187
   }  // tTest.ts:183
   else {
-    (tstat = ((((mx - js::cast<double>(my)) - muS)) / stdErr));  // tTest.ts:189
+    (tstat = (((js::cast<double>(delta) - muS)) / stdErr));  // tTest.ts:189
     (estimate = js::cast<std::variant<double, js::Array<double>>>(js::Array<double>{mx, js::cast<double>(my)}));  // tTest.ts:190
     (estimateNames = js::cast<std::variant<js::Array<js::String>, js::String>>(js::Array<js::String>{js::String("mean of x"), js::String("mean of y")}));  // tTest.ts:191
     (nullValueName = js::String("difference in means"));  // tTest.ts:192
   }
-  double centre = (js::is_number(estimate) ? js::cast<double>(estimate) : (js::get_elem<double>(estimate, 0.0) - js::get_elem<double>(estimate, 1.0)));  // tTest.ts:199
+  double centre = (js::is_number(estimate) ? js::cast<double>(estimate) : js::cast<double>(delta));  // tTest.ts:199
   auto end = [&](double q, double sign) -> double {
   double r = (muS + (((tstat + (sign * q))) * stdErr));  // tTest.ts:201
   if ((js::Number::isFinite(r) && (js::Math::max(js::Math::abs(muS), js::Math::abs((tstat * stdErr))) <= (16.0 * ((js::Math::abs(centre) + (q * stdErr))))))) {
@@ -123,80 +124,80 @@ js::Obj<::rs::htest::tTest::TTestResult> tTest(std::variant<js::Array<double>, j
   return js::cast<js::Obj<::rs::htest::tTest::TTestResult>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::tTest_Anon>>([&]() { auto __o19 = js::make<::rs::_anon::tTest_Anon>(); __o19->method = method; __o19->alternative = alternative; __o19->statistic = tstat; __o19->statisticName = js::String("t"); __o19->parameter = df; __o19->parameterName = js::String("df"); __o19->pValue = pValue; __o19->confInt = confInt; __o19->confLevel = confLevel; __o19->estimate = estimate; __o19->estimateNames = estimateNames; __o19->nullValue = mu; __o19->nullValueName = nullValueName; __o19->stdErr = stdErr; __o19->stdError = stdErr; __o19->warnings = js::Array<js::Undefined>{}; return __o19; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)));  // tTest.ts:224
 }
 
-// tTest.ts:259
+// tTest.ts:261
 js::Obj<::rs::htest::tTest::TTestMoments> tTestMoments(const js::Array<double>& xs, const js::Opt<js::Array<double>>& yv, bool paired, bool varEqual) {
-  double nx = js::length(xs);  // tTest.ts:260
-  bool pooled = (!js::is_undefined(yv) && varEqual);  // tTest.ts:262
+  double nx = js::length(xs);  // tTest.ts:262
+  bool pooled = (!js::is_undefined(yv) && varEqual);  // tTest.ts:264
   if (((nx < 1.0) || ((!pooled && (nx < 2.0))))) {
-    throw js::Error(js::String("not enough 'x' observations"));  // tTest.ts:263
-  }  // tTest.ts:263
-  auto __d20 = ::rs::internal::summary::meanVariance(xs);  // tTest.ts:264
+    throw js::Error(js::String("not enough 'x' observations"));  // tTest.ts:265
+  }  // tTest.ts:265
+  auto __d20 = ::rs::internal::summary::meanVariance(xs);  // tTest.ts:266
   double mx = js::deref(__d20, "mean")->mean;
   double vx = js::deref(__d20, "variance")->variance;
   if (js::is_undefined(yv)) {
-    double stdErr = js::Math::sqrt((vx / nx));  // tTest.ts:266
+    double stdErr = js::Math::sqrt((vx / nx));  // tTest.ts:268
     if (((stdErr == 0.0) || (stdErr < ((10.0 * js::Number::EPSILON) * js::Math::abs(mx))))) {
-      throw js::Error(js::String("data are essentially constant"));  // tTest.ts:268
-    }  // tTest.ts:268
-    return [&]() { auto __o21 = js::make<::rs::htest::tTest::TTestMoments>(); __o21->mx = mx; __o21->vx = vx; __o21->df = (nx - 1.0); __o21->stdErr = stdErr; __o21->method = (paired ? js::String("Paired t-test") : js::String("One Sample t-test")); return __o21; }();  // tTest.ts:269
-  }  // tTest.ts:265
-  double ny = js::length(js::cast<js::Array<double>>(yv));  // tTest.ts:271
+      throw js::Error(js::String("data are essentially constant"));  // tTest.ts:270
+    }  // tTest.ts:270
+    return [&]() { auto __o21 = js::make<::rs::htest::tTest::TTestMoments>(); __o21->mx = mx; __o21->vx = vx; __o21->df = (nx - 1.0); __o21->stdErr = stdErr; __o21->method = (paired ? js::String("Paired t-test") : js::String("One Sample t-test")); return __o21; }();  // tTest.ts:271
+  }  // tTest.ts:267
+  double ny = js::length_as<js::Array<double>>(yv);  // tTest.ts:273
   if (((ny < 1.0) || ((!varEqual && (ny < 2.0))))) {
-    throw js::Error(js::String("not enough 'y' observations"));  // tTest.ts:272
-  }  // tTest.ts:272
+    throw js::Error(js::String("not enough 'y' observations"));  // tTest.ts:274
+  }  // tTest.ts:274
   if ((varEqual && ((nx + ny) < 3.0))) {
-    throw js::Error(js::String("not enough observations"));  // tTest.ts:273
-  }  // tTest.ts:273
-  auto __d22 = ::rs::internal::summary::meanVariance(js::cast<js::Array<double>>(yv));  // tTest.ts:274
+    throw js::Error(js::String("not enough observations"));  // tTest.ts:275
+  }  // tTest.ts:275
+  auto __d22 = ::rs::internal::summary::meanVariance(js::cast<js::Array<double>>(yv));  // tTest.ts:276
   double my = js::deref(__d22, "mean")->mean;
   double vy = js::deref(__d22, "variance")->variance;
-  double df = js::NaN;  // tTest.ts:275
-  double stdErr = js::NaN;  // tTest.ts:276
+  double df = js::NaN;  // tTest.ts:277
+  double stdErr = js::NaN;  // tTest.ts:278
   if (varEqual) {
-    (df = ((nx + ny) - 2.0));  // tTest.ts:278
-    double v = 0.0;  // tTest.ts:280
+    (df = ((nx + ny) - 2.0));  // tTest.ts:280
+    double v = 0.0;  // tTest.ts:282
     if ((nx > 1.0)) {
-      (v += (((nx - 1.0)) * vx));  // tTest.ts:281
-    }  // tTest.ts:281
+      (v += (((nx - 1.0)) * vx));  // tTest.ts:283
+    }  // tTest.ts:283
     if ((ny > 1.0)) {
-      (v += (((ny - 1.0)) * vy));  // tTest.ts:282
-    }  // tTest.ts:282
-    (v /= df);  // tTest.ts:283
-    (stdErr = js::Math::sqrt((v * (((1.0 / nx) + (1.0 / ny))))));  // tTest.ts:284
-  }  // tTest.ts:277
+      (v += (((ny - 1.0)) * vy));  // tTest.ts:284
+    }  // tTest.ts:284
+    (v /= df);  // tTest.ts:285
+    (stdErr = js::Math::sqrt((v * (((1.0 / nx) + (1.0 / ny))))));  // tTest.ts:286
+  }  // tTest.ts:279
   else {
-    double sx = (vx / nx);  // tTest.ts:286
-    double sy = (vy / ny);  // tTest.ts:287
-    (stdErr = js::Math::sqrt((js::pow(js::Math::sqrt(sx), 2.0) + js::pow(js::Math::sqrt(sy), 2.0))));  // tTest.ts:290
-    (df = ::rs::internal::summary::satterthwaiteDfSe(js::arg_copy(js::Array<double>{sx, sy}), js::arg_copy(js::Array<double>{(nx - 1.0), (ny - 1.0)})));  // tTest.ts:291
+    double sx = (vx / nx);  // tTest.ts:288
+    double sy = (vy / ny);  // tTest.ts:289
+    (stdErr = js::Math::sqrt((js::pow(js::Math::sqrt(sx), 2.0) + js::pow(js::Math::sqrt(sy), 2.0))));  // tTest.ts:292
+    (df = ::rs::internal::summary::satterthwaiteDfSe(js::arg_copy(js::Array<double>{sx, sy}), js::arg_copy(js::Array<double>{(nx - 1.0), (ny - 1.0)})));  // tTest.ts:293
   }
   if (((stdErr == 0.0) || (stdErr < ((10.0 * js::Number::EPSILON) * js::Math::max(js::Math::abs(mx), js::Math::abs(my)))))) {
-    throw js::Error(js::String("data are essentially constant"));  // tTest.ts:294
-  }  // tTest.ts:293
-  return [&]() { auto __o23 = js::make<::rs::htest::tTest::TTestMoments>(); __o23->mx = mx; __o23->vx = vx; __o23->my = js::cast<js::Opt<double>>(my); __o23->vy = js::cast<js::Opt<double>>(vy); __o23->df = df; __o23->stdErr = stdErr; __o23->method = js::concat((varEqual ? js::String("") : js::String("Welch")), js::String(" Two Sample t-test")); return __o23; }();  // tTest.ts:296
+    throw js::Error(js::String("data are essentially constant"));  // tTest.ts:296
+  }  // tTest.ts:295
+  return [&]() { auto __o23 = js::make<::rs::htest::tTest::TTestMoments>(); __o23->mx = mx; __o23->vx = vx; __o23->my = js::cast<js::Opt<double>>(my); __o23->vy = js::cast<js::Opt<double>>(vy); __o23->delta = js::cast<js::Opt<double>>(::rs::internal::summary::meanDifference(xs, js::cast<js::Array<double>>(yv), mx, my)); __o23->df = df; __o23->stdErr = stdErr; __o23->method = js::concat((varEqual ? js::String("") : js::String("Welch")), js::String(" Two Sample t-test")); return __o23; }();  // tTest.ts:298
 }
 
-// tTest.ts:300
+// tTest.ts:302
 js::Obj<::rs::htest::tTest::TTestResult> tTestFormula(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, js::Obj<::rs::htest::tTest::TTestOptions> options) {
   if (!js::is_undefined(js::deref(options, "paired")->paired)) {
-    throw js::Error(js::String("cannot use 'paired' in formula method"));  // tTest.ts:301
-  }  // tTest.ts:301
-  auto __d24 = js::cast<js::Obj<::rs::_anon::tTestFormula_Anon>>(::rs::models::naFail::testFormulaData<std::variant<js::Obj<::rs::_anon::twoSampleData_Result2>, js::Obj<::rs::_anon::twoSampleData_Result3>, js::Obj<::rs::_anon::twoSampleData_Result>>>(formula, js::cast<js::Value>(data), js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("tTest")), [&]() -> std::variant<js::Obj<::rs::_anon::twoSampleData_Result2>, js::Obj<::rs::_anon::twoSampleData_Result3>, js::Obj<::rs::_anon::twoSampleData_Result>> { return ::rs::htest::testFormula::twoSampleData(js::arg_copy(formula), js::arg_copy(data), true, js::arg_copy(js::deref(options, "levels")->levels)); }));  // tTest.ts:302
+    throw js::Error(js::String("cannot use 'paired' in formula method"));  // tTest.ts:303
+  }  // tTest.ts:303
+  auto __d24 = js::cast<js::Obj<::rs::_anon::tTestFormula_Anon>>(::rs::models::naFail::testFormulaData<std::variant<js::Obj<::rs::_anon::twoSampleData_Result2>, js::Obj<::rs::_anon::twoSampleData_Result3>, js::Obj<::rs::_anon::twoSampleData_Result>>>(formula, js::cast<js::Value>(data), js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("tTest")), [&]() -> std::variant<js::Obj<::rs::_anon::twoSampleData_Result2>, js::Obj<::rs::_anon::twoSampleData_Result3>, js::Obj<::rs::_anon::twoSampleData_Result>> { return ::rs::htest::testFormula::twoSampleData(js::arg_copy(formula), js::arg_copy(data), true, js::arg_copy(js::deref(options, "levels")->levels)); }));  // tTest.ts:304
   std::variant<js::Obj<::rs::_anon::twoSampleData_Result2>, js::Obj<::rs::_anon::twoSampleData_Result3>, js::Obj<::rs::_anon::twoSampleData_Result>> d = js::deref(__d24, "value")->value;
   js::Obj<::rs::internal::dataUsage::Usage> usage = js::deref(__d24, "usage")->usage;
-  js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> levelsGiven = js::deref(options, "levels")->levels;  // tTest.ts:303
-  (options = ::rs::htest::testFormula::withoutLevels<js::Obj<::rs::htest::tTest::TTestOptions>>(options, js::arg_copy(js::String("tTest")), true));  // tTest.ts:304
-  auto given = [&](js::Obj<::rs::htest::tTest::TTestResult> r) -> js::Obj<::rs::htest::tTest::TTestResult> { return js::cast<js::Obj<::rs::htest::tTest::TTestResult>>(::rs::htest::testFormula::withLevelsKeyWarnings(js::arg_copy(js::String("tTest")), js::arg_copy(js::cast<js::Obj<::rs::_anon::predict_Anon3>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::tTest::TTestResult>>(r, js::arg_copy(((js::visit_ref<js::String>(d, [&](const auto& __v25) -> const js::String& { return __v25->kind; }) == std::string_view("paired", 6)) ? js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::naFail::asPairs(usage)) : js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)))))), js::cast<js::Value>(levelsGiven), js::arg_copy(js::cast<js::Value>(data)))); };  // tTest.ts:306
+  js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> levelsGiven = js::deref(options, "levels")->levels;  // tTest.ts:305
+  (options = ::rs::htest::testFormula::withoutLevels<js::Obj<::rs::htest::tTest::TTestOptions>>(options, js::arg_copy(js::String("tTest")), true));  // tTest.ts:306
+  auto given = [&](js::Obj<::rs::htest::tTest::TTestResult> r) -> js::Obj<::rs::htest::tTest::TTestResult> { return js::cast<js::Obj<::rs::htest::tTest::TTestResult>>(::rs::htest::testFormula::withLevelsKeyWarnings(js::arg_copy(js::String("tTest")), js::arg_copy(js::cast<js::Obj<::rs::_anon::predict_Anon3>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::tTest::TTestResult>>(r, js::arg_copy(((js::visit_ref<js::String>(d, [&](const auto& __v25) -> const js::String& { return __v25->kind; }) == std::string_view("paired", 6)) ? js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::naFail::asPairs(usage)) : js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)))))), js::cast<js::Value>(levelsGiven), js::arg_copy(js::cast<js::Value>(data)))); };  // tTest.ts:308
   if ((js::visit_ref<js::String>(d, [&](const auto& __v26) -> const js::String& { return __v26->kind; }) == std::string_view("one", 3))) {
-    return js::fn_of(given, "given")(::rs::htest::tTest::tTest(js::cast<std::variant<js::Array<double>, js::Float64Array, js::String>>(js::deref(js::alt<js::Obj<::rs::_anon::twoSampleData_Result>>(d), "x")->x), js::cast<js::Opt<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::htest::tTest::TTestOptions>>>>(options)));  // tTest.ts:307
-  }  // tTest.ts:307
+    return js::fn_of(given, "given")(::rs::htest::tTest::tTest(js::cast<std::variant<js::Array<double>, js::Float64Array, js::String>>(js::deref(js::alt<js::Obj<::rs::_anon::twoSampleData_Result>>(d), "x")->x), js::cast<js::Opt<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::htest::tTest::TTestOptions>>>>(options)));  // tTest.ts:309
+  }  // tTest.ts:309
   if ((js::visit_ref<js::String>(d, [&](const auto& __v27) -> const js::String& { return __v27->kind; }) == std::string_view("paired", 6))) {
-    return js::fn_of(given, "given")(::rs::htest::tTest::tTest(js::cast<std::variant<js::Array<double>, js::Float64Array, js::String>>(js::deref(js::alt<js::Obj<::rs::_anon::twoSampleData_Result2>>(d), "x")->x), js::cast<js::Opt<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::htest::tTest::TTestOptions>>>>(js::deref(js::alt<js::Obj<::rs::_anon::twoSampleData_Result2>>(d), "y")->y), js::cast<js::Opt<js::Obj<::rs::htest::tTest::TTestOptions>>>([&]() { auto __o28 = js::make<::rs::htest::tTest::TTestOptions>(); js::spread_fields(__o28, options); __o28->paired = js::cast<js::Opt<bool>>(true); return __o28; }())));  // tTest.ts:308
-  }  // tTest.ts:308
-  auto __d29 = js::deref(js::alt<js::Obj<::rs::_anon::twoSampleData_Result3>>(d), "levels")->levels;  // tTest.ts:309
+    return js::fn_of(given, "given")(::rs::htest::tTest::tTest(js::cast<std::variant<js::Array<double>, js::Float64Array, js::String>>(js::deref(js::alt<js::Obj<::rs::_anon::twoSampleData_Result2>>(d), "x")->x), js::cast<js::Opt<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::htest::tTest::TTestOptions>>>>(js::deref(js::alt<js::Obj<::rs::_anon::twoSampleData_Result2>>(d), "y")->y), js::cast<js::Opt<js::Obj<::rs::htest::tTest::TTestOptions>>>([&]() { auto __o28 = js::make<::rs::htest::tTest::TTestOptions>(); js::spread_fields(__o28, options); __o28->paired = js::cast<js::Opt<bool>>(true); return __o28; }())));  // tTest.ts:310
+  }  // tTest.ts:310
+  auto __d29 = js::deref(js::alt<js::Obj<::rs::_anon::twoSampleData_Result3>>(d), "levels")->levels;  // tTest.ts:311
   js::String first = __d29[0];
   js::String second = __d29[1];
-  return js::fn_of(given, "given")([&]() { auto __o30 = js::make<::rs::htest::tTest::TTestResult>(); js::spread_fields(__o30, ::rs::htest::tTest::tTest(js::cast<std::variant<js::Array<double>, js::Float64Array, js::String>>(js::deref(js::alt<js::Obj<::rs::_anon::twoSampleData_Result3>>(d), "x")->x), js::cast<js::Opt<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::htest::tTest::TTestOptions>>>>(js::deref(js::alt<js::Obj<::rs::_anon::twoSampleData_Result3>>(d), "y")->y), js::cast<js::Opt<js::Obj<::rs::htest::tTest::TTestOptions>>>(options))); __o30->estimateNames = js::cast<js::Opt<std::variant<js::Array<js::String>, js::String>>>(js::Array<js::String>{js::concat(js::String("mean in group "), first), js::concat(js::String("mean in group "), second)}); __o30->nullValueName = js::cast<js::Opt<js::String>>(js::concat(js::String("difference in means between group "), first, js::String(" and group "), second)); return __o30; }());  // tTest.ts:310
+  return js::fn_of(given, "given")([&]() { auto __o30 = js::make<::rs::htest::tTest::TTestResult>(); js::spread_fields(__o30, ::rs::htest::tTest::tTest(js::cast<std::variant<js::Array<double>, js::Float64Array, js::String>>(js::deref(js::alt<js::Obj<::rs::_anon::twoSampleData_Result3>>(d), "x")->x), js::cast<js::Opt<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::htest::tTest::TTestOptions>>>>(js::deref(js::alt<js::Obj<::rs::_anon::twoSampleData_Result3>>(d), "y")->y), js::cast<js::Opt<js::Obj<::rs::htest::tTest::TTestOptions>>>(options))); __o30->estimateNames = js::cast<js::Opt<std::variant<js::Array<js::String>, js::String>>>(js::Array<js::String>{js::concat(js::String("mean in group "), first), js::concat(js::String("mean in group "), second)}); __o30->nullValueName = js::cast<js::Opt<js::String>>(js::concat(js::String("difference in means between group "), first, js::String(" and group "), second)); return __o30; }());  // tTest.ts:312
 }
 
 }  // namespace rs::htest::tTest

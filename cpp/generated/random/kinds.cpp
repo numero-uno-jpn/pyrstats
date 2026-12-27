@@ -34,7 +34,7 @@ js::Uint32Array check32(const std::variant<js::Array<double>, js::Float64Array>&
   }  // kinds.ts:43
   js::Uint32Array out = js::Uint32Array(n);  // kinds.ts:44
   for (double i = 0.0; (i < n); i++) {
-    double v = js::cast<double>(js::visit_as<js::Opt<double>>(seeds, [&](const auto& __v1) { return js::get(__v1, i); }));  // kinds.ts:46
+    double v = js::visit_as<double>(seeds, [&](const auto& __v1) { return js::get(__v1, js::ii(i)); });  // kinds.ts:46
     if (((!js::Number::isInteger(v) || (v < (-2147483648.0))) || (v > 4294967295.0))) {
       throw js::RangeError(js::String("the random seed state must hold 32-bit integers"));  // kinds.ts:47
     }  // kinds.ts:47
@@ -216,7 +216,7 @@ double KnuthTaocp2002::nextDouble() {
 js::Int32Array KnuthTaocp2002::getSeeds() {
   js::Int32Array out = js::Int32Array((::rs::random::kinds::KK + 1.0));  // kinds.ts:187
   out.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(this->x));  // kinds.ts:188
-  (js::ref(out, ::rs::random::kinds::KK) = this->pos);  // kinds.ts:189
+  (js::ref(out, js::ii(::rs::random::kinds::KK)) = this->pos);  // kinds.ts:189
   return out;  // kinds.ts:190
 }
 
@@ -224,12 +224,12 @@ void KnuthTaocp2002::setSeeds(std::variant<js::Array<double>, js::Float64Array> 
   if ((js::length(seeds) != (::rs::random::kinds::KK + 1.0))) {
     throw js::RangeError(js::String("the random seed state of Knuth-TAOCP must have 102 integers"));  // kinds.ts:193
   }  // kinds.ts:193
-  double pos = js::cast<double>(js::visit_as<js::Opt<double>>(seeds, [&](const auto& __v2) { return js::get(__v2, ::rs::random::kinds::KK); }));  // kinds.ts:194
+  double pos = js::visit_as<double>(seeds, [&](const auto& __v2) { return js::get(__v2, js::ii(::rs::random::kinds::KK)); });  // kinds.ts:194
   if (((!js::Number::isInteger(pos) || (pos < 0.0)) || (pos > ::rs::random::kinds::KK))) {
     throw js::RangeError(js::String("invalid Knuth-TAOCP state: the position must be from 0 to 100"));  // kinds.ts:195
   }  // kinds.ts:195
   for (double i = 0.0; (i < ::rs::random::kinds::KK); i++) {
-    double v = js::cast<double>(js::visit_as<js::Opt<double>>(seeds, [&](const auto& __v3) { return js::get(__v3, i); }));  // kinds.ts:197
+    double v = js::visit_as<double>(seeds, [&](const auto& __v3) { return js::get(__v3, js::ii(i)); });  // kinds.ts:197
     if (((!js::Number::isInteger(v) || (v < 0.0)) || (v >= ::rs::random::kinds::MM))) {
       throw js::RangeError(js::String("invalid Knuth-TAOCP state: the seeds must be integers from 0 to 2^30 - 1"));  // kinds.ts:198
     }  // kinds.ts:198
@@ -252,40 +252,20 @@ void KnuthTaocp2002::ranStart(double seed) {
   (ss = js::band(seed, ((::rs::random::kinds::MM - 1.0))));  // kinds.ts:216
   double t = (::rs::random::kinds::TT - 1.0);  // kinds.ts:217
   while (js::truthy(t)) {
-    {
-      const double __start4 = (::rs::random::kinds::KK - 1.0);  // kinds.ts:219
-      if (js::Number::isInteger(__start4)) for (double j = __start4; (j > 0.0); j--) {
-        (js::ref(x, js::ii((j + j))) = js::get(x, js::ii(j)));  // kinds.ts:220
-        (js::ref(x, js::ii(((j + j) - 1.0))) = 0.0);  // kinds.ts:221
-      }
-      else for (double j = __start4; (j > 0.0); j--) {
-        (js::ref(x, (j + j)) = js::get(x, j));  // kinds.ts:220
-        (js::ref(x, ((j + j) - 1.0)) = 0.0);  // kinds.ts:221
-      }
-    }
-    {
-      const double __start5 = ((::rs::random::kinds::KK + ::rs::random::kinds::KK) - 2.0);  // kinds.ts:223
-      if (js::Number::isInteger(__start5)) for (double j = __start5; (j >= ::rs::random::kinds::KK); j--) {
-        (js::ref(x, (j - ((::rs::random::kinds::KK - ::rs::random::kinds::LL)))) = ::rs::random::kinds::modDiff(js::get(x, (j - ((::rs::random::kinds::KK - ::rs::random::kinds::LL)))), js::get(x, js::ii(j))));  // kinds.ts:224
-        (js::ref(x, (j - ::rs::random::kinds::KK)) = ::rs::random::kinds::modDiff(js::get(x, (j - ::rs::random::kinds::KK)), js::get(x, js::ii(j))));  // kinds.ts:225
-      }
-      else for (double j = __start5; (j >= ::rs::random::kinds::KK); j--) {
-        (js::ref(x, (j - ((::rs::random::kinds::KK - ::rs::random::kinds::LL)))) = ::rs::random::kinds::modDiff(js::get(x, (j - ((::rs::random::kinds::KK - ::rs::random::kinds::LL)))), js::get(x, j)));  // kinds.ts:224
-        (js::ref(x, (j - ::rs::random::kinds::KK)) = ::rs::random::kinds::modDiff(js::get(x, (j - ::rs::random::kinds::KK)), js::get(x, j)));  // kinds.ts:225
-      }
-    }
+    for (double j = (::rs::random::kinds::KK - 1.0); (j > 0.0); j--) {
+      (js::ref(x, js::ii((j + j))) = js::get(x, js::ii(j)));  // kinds.ts:220
+      (js::ref(x, js::ii(((j + j) - 1.0))) = 0.0);  // kinds.ts:221
+    }  // kinds.ts:219
+    for (double j = ((::rs::random::kinds::KK + ::rs::random::kinds::KK) - 2.0); (j >= ::rs::random::kinds::KK); j--) {
+      (js::ref(x, js::ii((j - ((::rs::random::kinds::KK - ::rs::random::kinds::LL))))) = ::rs::random::kinds::modDiff(js::get(x, js::ii((j - ((::rs::random::kinds::KK - ::rs::random::kinds::LL))))), js::get(x, js::ii(j))));  // kinds.ts:224
+      (js::ref(x, js::ii((j - ::rs::random::kinds::KK))) = ::rs::random::kinds::modDiff(js::get(x, js::ii((j - ::rs::random::kinds::KK))), js::get(x, js::ii(j))));  // kinds.ts:225
+    }  // kinds.ts:223
     if (js::truthy(js::band(ss, 1.0))) {
-      {
-        const double __start6 = ::rs::random::kinds::KK;  // kinds.ts:228
-        if (js::Number::isInteger(__start6)) for (double j = __start6; (j > 0.0); j--) {
-          (js::ref(x, js::ii(j)) = js::get(x, js::ii((j - 1.0))));  // kinds.ts:228
-        }
-        else for (double j = __start6; (j > 0.0); j--) {
-          (js::ref(x, j) = js::get(x, (j - 1.0)));  // kinds.ts:228
-        }
-      }
-      (js::ref(x, js::ii(0.0)) = js::get(x, ::rs::random::kinds::KK));  // kinds.ts:229
-      (js::ref(x, ::rs::random::kinds::LL) = ::rs::random::kinds::modDiff(js::get(x, ::rs::random::kinds::LL), js::get(x, ::rs::random::kinds::KK)));  // kinds.ts:230
+      for (double j = ::rs::random::kinds::KK; (j > 0.0); j--) {
+        (js::ref(x, js::ii(j)) = js::get(x, js::ii((j - 1.0))));  // kinds.ts:228
+      }  // kinds.ts:228
+      (js::ref(x, js::ii(0.0)) = js::get(x, js::ii(::rs::random::kinds::KK)));  // kinds.ts:229
+      (js::ref(x, js::ii(::rs::random::kinds::LL)) = ::rs::random::kinds::modDiff(js::get(x, js::ii(::rs::random::kinds::LL)), js::get(x, js::ii(::rs::random::kinds::KK))));  // kinds.ts:230
     }  // kinds.ts:227
     if (js::truthy(ss)) {
       (ss = js::cast<double>(js::sar(js::cast<double>(ss), 1.0)));  // kinds.ts:232
@@ -295,17 +275,11 @@ void KnuthTaocp2002::ranStart(double seed) {
     }
   }  // kinds.ts:218
   for (double j = 0.0; (j < ::rs::random::kinds::LL); j++) {
-    (js::ref(this->x, ((j + ::rs::random::kinds::KK) - ::rs::random::kinds::LL)) = js::get(x, js::ii(j)));  // kinds.ts:235
+    (js::ref(this->x, js::ii(((j + ::rs::random::kinds::KK) - ::rs::random::kinds::LL))) = js::get(x, js::ii(j)));  // kinds.ts:235
   }  // kinds.ts:235
-  {
-    const double __start7 = ::rs::random::kinds::LL;  // kinds.ts:236
-    if (js::Number::isInteger(__start7)) for (double j = __start7; (j < ::rs::random::kinds::KK); j++) {
-      (js::ref(this->x, (j - ::rs::random::kinds::LL)) = js::get(x, js::ii(j)));  // kinds.ts:236
-    }
-    else for (double j = __start7; (j < ::rs::random::kinds::KK); j++) {
-      (js::ref(this->x, (j - ::rs::random::kinds::LL)) = js::get(x, j));  // kinds.ts:236
-    }
-  }
+  for (double j = ::rs::random::kinds::LL; (j < ::rs::random::kinds::KK); j++) {
+    (js::ref(this->x, js::ii((j - ::rs::random::kinds::LL))) = js::get(x, js::ii(j)));  // kinds.ts:236
+  }  // kinds.ts:236
   for (double j = 0.0; (j < 10.0); j++) {
     this->ranArray(x, ((::rs::random::kinds::KK + ::rs::random::kinds::KK) - 1.0));  // kinds.ts:237
   }  // kinds.ts:237
@@ -352,7 +326,7 @@ double KnuthTaocp1997::nextDouble() {
 js::Int32Array KnuthTaocp1997::getSeeds() {
   js::Int32Array out = js::Int32Array((::rs::random::kinds::KK + 1.0));  // kinds.ts:187
   out.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(this->x));  // kinds.ts:188
-  (js::ref(out, ::rs::random::kinds::KK) = this->pos);  // kinds.ts:189
+  (js::ref(out, js::ii(::rs::random::kinds::KK)) = this->pos);  // kinds.ts:189
   return out;  // kinds.ts:190
 }
 
@@ -360,12 +334,12 @@ void KnuthTaocp1997::setSeeds(std::variant<js::Array<double>, js::Float64Array> 
   if ((js::length(seeds) != (::rs::random::kinds::KK + 1.0))) {
     throw js::RangeError(js::String("the random seed state of Knuth-TAOCP must have 102 integers"));  // kinds.ts:193
   }  // kinds.ts:193
-  double pos = js::cast<double>(js::visit_as<js::Opt<double>>(seeds, [&](const auto& __v8) { return js::get(__v8, ::rs::random::kinds::KK); }));  // kinds.ts:194
+  double pos = js::visit_as<double>(seeds, [&](const auto& __v4) { return js::get(__v4, js::ii(::rs::random::kinds::KK)); });  // kinds.ts:194
   if (((!js::Number::isInteger(pos) || (pos < 0.0)) || (pos > ::rs::random::kinds::KK))) {
     throw js::RangeError(js::String("invalid Knuth-TAOCP state: the position must be from 0 to 100"));  // kinds.ts:195
   }  // kinds.ts:195
   for (double i = 0.0; (i < ::rs::random::kinds::KK); i++) {
-    double v = js::cast<double>(js::visit_as<js::Opt<double>>(seeds, [&](const auto& __v9) { return js::get(__v9, i); }));  // kinds.ts:197
+    double v = js::visit_as<double>(seeds, [&](const auto& __v5) { return js::get(__v5, js::ii(i)); });  // kinds.ts:197
     if (((!js::Number::isInteger(v) || (v < 0.0)) || (v >= ::rs::random::kinds::MM))) {
       throw js::RangeError(js::String("invalid Knuth-TAOCP state: the seeds must be integers from 0 to 2^30 - 1"));  // kinds.ts:198
     }  // kinds.ts:198
@@ -389,52 +363,25 @@ void KnuthTaocp1997::ranStart(double seed) {
   (ss = js::band(seed, ((::rs::random::kinds::MM - 1.0))));  // kinds.ts:253
   double t = (::rs::random::kinds::TT - 1.0);  // kinds.ts:254
   while (js::truthy(t)) {
-    {
-      const double __start10 = (::rs::random::kinds::KK - 1.0);  // kinds.ts:256
-      if (js::Number::isInteger(__start10)) for (double j = __start10; (j > 0.0); j--) {
-        (js::ref(x, js::ii((j + j))) = js::get(x, js::ii(j)));  // kinds.ts:256
-      }
-      else for (double j = __start10; (j > 0.0); j--) {
-        (js::ref(x, (j + j)) = js::get(x, j));  // kinds.ts:256
-      }
-    }
-    {
-      const double __start11 = ((::rs::random::kinds::KK + ::rs::random::kinds::KK) - 2.0);  // kinds.ts:257
-      if (js::Number::isInteger(__start11)) for (double j = __start11; (j > (::rs::random::kinds::KK - ::rs::random::kinds::LL)); (j -= 2.0)) {
-        (js::ref(x, (((::rs::random::kinds::KK + ::rs::random::kinds::KK) - 1.0) - j)) = js::fn_of(evenize, "evenize")(js::get(x, js::ii(j))));  // kinds.ts:257
-      }
-      else for (double j = __start11; (j > (::rs::random::kinds::KK - ::rs::random::kinds::LL)); (j -= 2.0)) {
-        (js::ref(x, (((::rs::random::kinds::KK + ::rs::random::kinds::KK) - 1.0) - j)) = js::fn_of(evenize, "evenize")(js::get(x, j)));  // kinds.ts:257
-      }
-    }
-    {
-      const double __start12 = ((::rs::random::kinds::KK + ::rs::random::kinds::KK) - 2.0);  // kinds.ts:258
-      if (js::Number::isInteger(__start12)) for (double j = __start12; (j >= ::rs::random::kinds::KK); j--) {
-        if (js::truthy(js::band(js::get(x, js::ii(j)), 1.0))) {
-          (js::ref(x, (j - ((::rs::random::kinds::KK - ::rs::random::kinds::LL)))) = ::rs::random::kinds::modDiff(js::get(x, (j - ((::rs::random::kinds::KK - ::rs::random::kinds::LL)))), js::get(x, js::ii(j))));  // kinds.ts:260
-          (js::ref(x, (j - ::rs::random::kinds::KK)) = ::rs::random::kinds::modDiff(js::get(x, (j - ::rs::random::kinds::KK)), js::get(x, js::ii(j))));  // kinds.ts:261
-        }  // kinds.ts:259
-      }
-      else for (double j = __start12; (j >= ::rs::random::kinds::KK); j--) {
-        if (js::truthy(js::band(js::get(x, j), 1.0))) {
-          (js::ref(x, (j - ((::rs::random::kinds::KK - ::rs::random::kinds::LL)))) = ::rs::random::kinds::modDiff(js::get(x, (j - ((::rs::random::kinds::KK - ::rs::random::kinds::LL)))), js::get(x, j)));  // kinds.ts:260
-          (js::ref(x, (j - ::rs::random::kinds::KK)) = ::rs::random::kinds::modDiff(js::get(x, (j - ::rs::random::kinds::KK)), js::get(x, j)));  // kinds.ts:261
-        }  // kinds.ts:259
-      }
-    }
+    for (double j = (::rs::random::kinds::KK - 1.0); (j > 0.0); j--) {
+      (js::ref(x, js::ii((j + j))) = js::get(x, js::ii(j)));  // kinds.ts:256
+    }  // kinds.ts:256
+    for (double j = ((::rs::random::kinds::KK + ::rs::random::kinds::KK) - 2.0); (j > (::rs::random::kinds::KK - ::rs::random::kinds::LL)); (j -= 2.0)) {
+      (js::ref(x, js::ii((((::rs::random::kinds::KK + ::rs::random::kinds::KK) - 1.0) - j))) = js::fn_of(evenize, "evenize")(js::get(x, js::ii(j))));  // kinds.ts:257
+    }  // kinds.ts:257
+    for (double j = ((::rs::random::kinds::KK + ::rs::random::kinds::KK) - 2.0); (j >= ::rs::random::kinds::KK); j--) {
+      if (js::truthy(js::band(js::get(x, js::ii(j)), 1.0))) {
+        (js::ref(x, js::ii((j - ((::rs::random::kinds::KK - ::rs::random::kinds::LL))))) = ::rs::random::kinds::modDiff(js::get(x, js::ii((j - ((::rs::random::kinds::KK - ::rs::random::kinds::LL))))), js::get(x, js::ii(j))));  // kinds.ts:260
+        (js::ref(x, js::ii((j - ::rs::random::kinds::KK))) = ::rs::random::kinds::modDiff(js::get(x, js::ii((j - ::rs::random::kinds::KK))), js::get(x, js::ii(j))));  // kinds.ts:261
+      }  // kinds.ts:259
+    }  // kinds.ts:258
     if (js::truthy(js::band(ss, 1.0))) {
-      {
-        const double __start13 = ::rs::random::kinds::KK;  // kinds.ts:265
-        if (js::Number::isInteger(__start13)) for (double j = __start13; (j > 0.0); j--) {
-          (js::ref(x, js::ii(j)) = js::get(x, js::ii((j - 1.0))));  // kinds.ts:265
-        }
-        else for (double j = __start13; (j > 0.0); j--) {
-          (js::ref(x, j) = js::get(x, (j - 1.0)));  // kinds.ts:265
-        }
-      }
-      (js::ref(x, js::ii(0.0)) = js::get(x, ::rs::random::kinds::KK));  // kinds.ts:266
-      if (js::truthy(js::band(js::get(x, ::rs::random::kinds::KK), 1.0))) {
-        (js::ref(x, ::rs::random::kinds::LL) = ::rs::random::kinds::modDiff(js::get(x, ::rs::random::kinds::LL), js::get(x, ::rs::random::kinds::KK)));  // kinds.ts:267
+      for (double j = ::rs::random::kinds::KK; (j > 0.0); j--) {
+        (js::ref(x, js::ii(j)) = js::get(x, js::ii((j - 1.0))));  // kinds.ts:265
+      }  // kinds.ts:265
+      (js::ref(x, js::ii(0.0)) = js::get(x, js::ii(::rs::random::kinds::KK)));  // kinds.ts:266
+      if (js::truthy(js::band(js::get(x, js::ii(::rs::random::kinds::KK)), 1.0))) {
+        (js::ref(x, js::ii(::rs::random::kinds::LL)) = ::rs::random::kinds::modDiff(js::get(x, js::ii(::rs::random::kinds::LL)), js::get(x, js::ii(::rs::random::kinds::KK))));  // kinds.ts:267
       }  // kinds.ts:267
     }  // kinds.ts:264
     if (js::truthy(ss)) {
@@ -445,17 +392,11 @@ void KnuthTaocp1997::ranStart(double seed) {
     }
   }  // kinds.ts:255
   for (double j = 0.0; (j < ::rs::random::kinds::LL); j++) {
-    (js::ref(this->x, ((j + ::rs::random::kinds::KK) - ::rs::random::kinds::LL)) = js::get(x, js::ii(j)));  // kinds.ts:272
+    (js::ref(this->x, js::ii(((j + ::rs::random::kinds::KK) - ::rs::random::kinds::LL))) = js::get(x, js::ii(j)));  // kinds.ts:272
   }  // kinds.ts:272
-  {
-    const double __start14 = ::rs::random::kinds::LL;  // kinds.ts:273
-    if (js::Number::isInteger(__start14)) for (double j = __start14; (j < ::rs::random::kinds::KK); j++) {
-      (js::ref(this->x, (j - ::rs::random::kinds::LL)) = js::get(x, js::ii(j)));  // kinds.ts:273
-    }
-    else for (double j = __start14; (j < ::rs::random::kinds::KK); j++) {
-      (js::ref(this->x, (j - ::rs::random::kinds::LL)) = js::get(x, j));  // kinds.ts:273
-    }
-  }
+  for (double j = ::rs::random::kinds::LL; (j < ::rs::random::kinds::KK); j++) {
+    (js::ref(this->x, js::ii((j - ::rs::random::kinds::LL))) = js::get(x, js::ii(j)));  // kinds.ts:273
+  }  // kinds.ts:273
 }
 
 }  // namespace rs::random::kinds

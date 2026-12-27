@@ -39,7 +39,7 @@ js::Obj<::rs::_anon::byLevel_Result> byLevel(const std::variant<js::Array<double
   }  // pairwise.ts:84
   js::Array<std::variant<double, js::String>> levels = js::Array_from<std::variant<double, js::String>>(js::cast<js::Iter<std::variant<double, js::String>>>(map.keys())).sort(js::cast<js::Opt<std::function<double(std::variant<double, js::String>, std::variant<double, js::String>)>>>(::rs::internal::levels::levelComparator<std::variant<double, js::String>>(order, std::function<double(std::variant<double, js::String>, std::variant<double, js::String>)>(::rs::htest::groups::compareLabels))));  // pairwise.ts:100
   for (std::variant<double, js::String> l : js::arg_copy(levels)) {
-    js::Obj<::rs::internal::dataUsage::Usage> part = js::deref(usage, "part")->part(::rs::internal::levels::levelText(js::cast<js::Value>(l)), js::String("row"), js::length(js::cast<js::Array<double>>(js::cast<js::Opt<js::Array<double>>>(rowsOf.get(l)))));  // pairwise.ts:102
+    js::Obj<::rs::internal::dataUsage::Usage> part = js::deref(usage, "part")->part(::rs::internal::levels::levelText(js::cast<js::Value>(l)), js::String("row"), js::length_as<js::Array<double>>(js::cast<js::Opt<js::Array<double>>>(rowsOf.get(l))));  // pairwise.ts:102
     for (double i : js::arg_copy(js::cast<js::Array<double>>(js::cast<js::Opt<js::Array<double>>>(rowsOf.get(l))))) {
       if (js::Number::isNaN(js::get(xs, i))) {
         js::deref(part, "drop")->drop(i, js::String("missing"), js::cast<js::Opt<js::String>>(js::String("x")));  // pairwise.ts:103
@@ -76,7 +76,7 @@ js::Obj<::rs::htest::pairwise::PairwiseResult> result(const js::String& method, 
 js::Obj<::rs::htest::pairwise::PairwiseResult> pairwiseTTest(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::pairwise::PairwiseTTestOptions>>& options__arg) {
   js::Obj<::rs::htest::pairwise::PairwiseTTestOptions> options = js::defaulted<js::Obj<::rs::htest::pairwise::PairwiseTTestOptions>>(options__arg, [&]() { return [&]() { auto __o5 = js::make<::rs::htest::pairwise::PairwiseTTestOptions>();  return __o5; }(); });
   if (!js::options_known(options, ::rs::htest::pairwise::PAIRWISE_TTEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::pairwise::PAIRWISE_TTEST_KEYS), js::arg_copy(js::String("pairwiseTTest"))); }  // pairwise.ts:167
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // pairwise.ts:168
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // pairwise.ts:168
   (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // pairwise.ts:169
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("paired"), js::String("poolSd")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("pAdjustMethod")}));  // pairwise.ts:171
   bool paired = js::nullish<bool>(js::deref(options, "paired")->paired, [&]() { return false; });  // pairwise.ts:172
@@ -87,7 +87,7 @@ js::Obj<::rs::htest::pairwise::PairwiseResult> pairwiseTTest(std::variant<js::Ar
   js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // pairwise.ts:175
   js::String adjust = js::nullish<js::String>(js::deref(options, "pAdjustMethod")->pAdjustMethod, [&]() { return js::String("holm"); });  // pairwise.ts:176
   ::rs::internal::sampleForm::checkLabels__t(g, js::arg_copy(js::String("pairwiseTTest(x, g)")));  // pairwise.ts:177
-  ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("pairwiseTTest(x, g) takes the values and their group labels")));  // pairwise.ts:178
+  (js::is_sample(x) ? void() : ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("pairwiseTTest(x, g) takes the values and their group labels"))));  // pairwise.ts:178
   js::Obj<::rs::_anon::groupLevels_Result> lv = ::rs::htest::groups::groupLevels(g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("pairwiseTTest")));  // pairwise.ts:179
   auto __d6 = ::rs::htest::pairwise::byLevel(x, js::arg_copy(js::deref(lv, "g")->g), !paired, js::arg_copy(js::deref(lv, "order")->order));  // pairwise.ts:180
   js::Array<std::variant<double, js::String>> levels = js::deref(__d6, "levels")->levels;
@@ -103,7 +103,7 @@ js::Obj<::rs::htest::pairwise::PairwiseResult> pairwiseTTest(std::variant<js::Ar
     (method = js::String("t tests with pooled SD"));  // pairwise.ts:186
     js::Array<double> n = js::cast<js::Array<double>>(groups.map([&](js::Array<double> s) -> double { return js::length(s); }));  // pairwise.ts:187
     js::Obj<::rs::internal::summary::GroupMoments> gm = ::rs::internal::summary::groupMoments(groups);  // pairwise.ts:189
-    js::Array<double> means = js::deref(gm, "mean")->mean;  // pairwise.ts:190
+    js::Array<double> means = js::deref(gm, "centred")->centred;  // pairwise.ts:190
     double df = 0.0;  // pairwise.ts:191
     for (double m : js::arg_copy(n)) {
       if ((m > 1.0)) {
@@ -134,10 +134,10 @@ js::Obj<::rs::htest::pairwise::PairwiseResult> pairwiseTTest(std::variant<js::Ar
 js::Obj<::rs::htest::pairwise::PairwiseResult> pairwiseWilcoxTest(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::pairwise::PairwiseWilcoxTestOptions>>& options__arg) {
   js::Obj<::rs::htest::pairwise::PairwiseWilcoxTestOptions> options = js::defaulted<js::Obj<::rs::htest::pairwise::PairwiseWilcoxTestOptions>>(options__arg, [&]() { return [&]() { auto __o10 = js::make<::rs::htest::pairwise::PairwiseWilcoxTestOptions>();  return __o10; }(); });
   if (!js::options_known(options, ::rs::htest::pairwise::PAIRWISE_WILCOX_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::pairwise::PAIRWISE_WILCOX_TEST_KEYS), js::arg_copy(js::String("pairwiseWilcoxTest"))); }  // pairwise.ts:240
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // pairwise.ts:241
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // pairwise.ts:241
   (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // pairwise.ts:242
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("paired")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("pAdjustMethod")}));  // pairwise.ts:244
-  ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("pairwiseWilcoxTest takes the values and their group labels, pairwiseWilcoxTest(x, g)")));  // pairwise.ts:245
+  (js::is_sample(x) ? void() : ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("pairwiseWilcoxTest takes the values and their group labels, pairwiseWilcoxTest(x, g)"))));  // pairwise.ts:245
   ::rs::internal::sampleForm::checkLabels__t(g, js::arg_copy(js::String("pairwiseWilcoxTest(x, g)")));  // pairwise.ts:246
   auto __d11 = options;  // pairwise.ts:247
   js::Opt<js::String> pAdjustMethod = js::deref(__d11, "pAdjustMethod")->pAdjustMethod;
@@ -172,8 +172,8 @@ js::Obj<::rs::htest::pairwise::PairwiseResult> pairwiseWilcoxTest(std::variant<j
 js::Obj<::rs::htest::pairwise::PairwiseResult> pairwisePropTest(js::Array<double> x, js::Array<double> n, const js::Opt<js::Obj<::rs::htest::pairwise::PairwisePropTestOptions>>& options__arg) {
   js::Obj<::rs::htest::pairwise::PairwisePropTestOptions> options = js::defaulted<js::Obj<::rs::htest::pairwise::PairwisePropTestOptions>>(options__arg, [&]() { return [&]() { auto __o16 = js::make<::rs::htest::pairwise::PairwisePropTestOptions>();  return __o16; }(); });
   if (!js::options_known(options, ::rs::htest::pairwise::PAIRWISE_PROP_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::pairwise::PAIRWISE_PROP_TEST_KEYS), js::arg_copy(js::String("pairwisePropTest"))); }  // pairwise.ts:304
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // pairwise.ts:305
-  (n = ::rs::internal::missing::naNumbers<js::Array<double>>(n));  // pairwise.ts:306
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // pairwise.ts:305
+  (n = js::na_numbers(n, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(n); }));  // pairwise.ts:306
   if ((js::length(x) != js::length(n))) {
     throw js::RangeError(js::String("'x' and 'n' must have the same length"));  // pairwise.ts:307
   }  // pairwise.ts:307

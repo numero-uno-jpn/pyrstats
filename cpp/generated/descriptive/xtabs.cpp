@@ -21,8 +21,8 @@ js::Obj<::rs::descriptive::xtabs::ContingencyTable> asTable(const js::Obj<::rs::
   js::Array<js::String> names = js::cast<js::Array<js::String>>(dim.map([&](double _u, double j) -> js::String { return js::nullish<js::String>([&]() -> js::Opt<js::String> { auto __o1 = js::deref(t, "names")->names; if (js::is_nullish(__o1)) return js::cast<js::Opt<js::String>>(js::undefined); return js::get_opt(js::cast<js::Array<js::String>>(__o1), js::ii(j)); }(), [&]() { return js::String(""); }); }));  // xtabs.ts:66
   js::Array<js::Array<js::String>> levels = js::cast<js::Array<js::Array<js::String>>>(dim.map([&](double d, double j) -> js::Array<js::String> {
   js::Opt<js::Array<js::String>> l = [&]() -> js::Opt<js::Array<js::String>> { auto __o2 = js::deref(t, "levels")->levels; if (js::is_nullish(__o2)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::get_opt(js::cast<js::Array<js::Array<js::String>>>(__o2), js::ii(j)); }();  // xtabs.ts:68
-  if ((!js::is_undefined(l) && (js::length(js::cast<js::Array<js::String>>(l)) != d))) {
-    throw js::RangeError(js::concat(fn, js::String(": dimension "), (j + 1.0), js::String(" has "), d, js::String(" levels but "), js::length(js::cast<js::Array<js::String>>(l)), js::String(" names")));  // xtabs.ts:69
+  if ((!js::is_undefined(l) && (js::length_as<js::Array<js::String>>(l) != d))) {
+    throw js::RangeError(js::concat(fn, js::String(": dimension "), (j + 1.0), js::String(" has "), d, js::String(" levels but "), js::length_as<js::Array<js::String>>(l), js::String(" names")));  // xtabs.ts:69
   }  // xtabs.ts:69
   return (js::is_undefined(l) ? js::Array_from_length<js::String>(d, [&](js::Value _u, double i) -> js::String { return js::to_string((i + 1.0)); }) : js::Array_from<js::String>(js::cast<js::Array<js::String>>(l)));  // xtabs.ts:70
 }));  // xtabs.ts:67
@@ -129,7 +129,7 @@ js::Obj<::rs::descriptive::xtabs::ContingencyTable> xtabs(const js::String& form
   if (!js::is_undefined(wSource)) {
     std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array> raw = (js::is_string(wSource) ? js::fn_of(col, "col")(js::cast<js::String>(wSource)) : js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(wSource));  // xtabs.ts:187
     (w = js::cast<js::Opt<js::Array<double>>>(js::Array_from<double>(js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(raw), [&](js::Opt<std::variant<double, js::String>> v) -> double { return (((js::is_null(v) || js::seq(v, js::String(""))) ? js::NaN : js::to_number(v))); })));  // xtabs.ts:189
-    if ((js::length(js::cast<js::Array<double>>(w)) != n)) {
+    if ((js::length_as<js::Array<double>>(w) != n)) {
       throw js::RangeError(js::String("xtabs: the weights must have one value per row"));  // xtabs.ts:190
     }  // xtabs.ts:190
   }  // xtabs.ts:186

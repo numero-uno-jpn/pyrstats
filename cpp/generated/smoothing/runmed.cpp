@@ -55,7 +55,7 @@ js::Array<double> interior(const js::Array<double>& x, double k) {
 // runmed.ts:68
 js::Array<double> smoothEnds(js::Array<double> y, js::Opt<double> k__arg) {
   double k = js::defaulted<double>(k__arg, [&]() { return 3.0; });
-  (y = ::rs::internal::missing::naNumbers<js::Array<double>>(y));  // runmed.ts:69
+  (y = js::na_numbers(y, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(y); }));  // runmed.ts:69
   (k = ::rs::internal::missing::naNumber<double>(k));  // runmed.ts:70
   if (((!((k >= 1.0)) || !js::Number::isInteger(k)) || (js::mod(k, 2.0) == 0.0))) {
     throw js::RangeError(js::String("bandwidth 'k' must be >= 1 and odd!"));  // runmed.ts:71
@@ -87,7 +87,7 @@ js::Array<double> endsOf(const js::Array<double>& x, const js::Array<double>& sm
 js::Obj<::rs::smoothing::runmed::RunmedResult> runmed(js::Array<double> x, double k, const js::Opt<js::Obj<::rs::smoothing::runmed::RunmedOptions>>& options__arg) {
   js::Obj<::rs::smoothing::runmed::RunmedOptions> options = js::defaulted<js::Obj<::rs::smoothing::runmed::RunmedOptions>>(options__arg, [&]() { return [&]() { auto __o3 = js::make<::rs::smoothing::runmed::RunmedOptions>();  return __o3; }(); });
   if (!js::options_known(options, ::rs::smoothing::runmed::RUNMED_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::runmed::RUNMED_KEYS), js::arg_copy(js::String("runmed"))); }  // runmed.ts:141
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // runmed.ts:142
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // runmed.ts:142
   (k = ::rs::internal::missing::naNumber<double>(k));  // runmed.ts:143
   js::String endrule = js::nullish<js::String>(js::deref(options, "endrule")->endrule, [&]() { return js::String("median"); });  // runmed.ts:144
   if ((((endrule != std::string_view("median", 6)) && (endrule != std::string_view("keep", 4))) && (endrule != std::string_view("constant", 8)))) {

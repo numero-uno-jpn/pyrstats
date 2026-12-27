@@ -94,11 +94,11 @@ js::Array<js::Array<double>> coxphResidualsRows(const js::Obj<::rs::models::coxp
       throw js::TypeError(js::String("'collapse' must be true, false or an array of labels"));  // coxphResiduals.ts:153
     }  // coxphResiduals.ts:153
     js::Array<double> used = (js::is_undefined(js::deref(js::opt_ref(inputs), "dataRows")->dataRows) ? keep : js::cast<js::Array<double>>(keep.map([&](double i) -> double { return js::get_elem<double>(js::deref(js::opt_ref(inputs), "dataRows")->dataRows, i); })));  // coxphResiduals.ts:154
-    if ((js::length(js::cast<js::Array<js::Value>>(collapse)) == js::deref(js::opt_ref(inputs), "nInput")->nInput)) {
+    if ((js::length_as<js::Array<js::Value>>(collapse) == js::deref(js::opt_ref(inputs), "nInput")->nInput)) {
       (labels = js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(js::cast<js::Array<js::Value>>(used.map([&](double i) -> js::Value { return js::get_elem<js::Value>(collapse, i); }))));  // coxphResiduals.ts:155
     }  // coxphResiduals.ts:155
     else {
-      if ((js::length(js::cast<js::Array<js::Value>>(collapse)) == n)) {
+      if ((js::length_as<js::Array<js::Value>>(collapse) == n)) {
         (labels = js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(collapse));  // coxphResiduals.ts:156
       }  // coxphResiduals.ts:156
       else {

@@ -59,8 +59,8 @@ js::Obj<::rs::htest::blandAltmanMore::AgreementLine> line(const js::Array<double
 js::Obj<::rs::htest::blandAltmanMore::BlandAltmanRegressionResult> blandAltmanRegression(std::variant<js::Array<double>, js::Float64Array> x, std::variant<js::Array<double>, js::Float64Array> y, const js::Opt<js::Obj<::rs::htest::blandAltmanMore::BlandAltmanRegressionOptions>>& options__arg) {
   js::Obj<::rs::htest::blandAltmanMore::BlandAltmanRegressionOptions> options = js::defaulted<js::Obj<::rs::htest::blandAltmanMore::BlandAltmanRegressionOptions>>(options__arg, [&]() { return [&]() { auto __o4 = js::make<::rs::htest::blandAltmanMore::BlandAltmanRegressionOptions>();  return __o4; }(); });
   if (!js::options_known(options, ::rs::htest::blandAltmanMore::BLAND_ALTMAN_REGRESSION_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::blandAltmanMore::BLAND_ALTMAN_REGRESSION_KEYS), js::arg_copy(js::String("blandAltmanRegression"))); }  // blandAltmanMore.ts:170
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // blandAltmanMore.ts:171
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // blandAltmanMore.ts:172
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // blandAltmanMore.ts:171
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y); }));  // blandAltmanMore.ts:172
   auto __d5 = ::rs::htest::blandAltmanMore::twoMode(options);  // blandAltmanMore.ts:173
   double two = js::deref(__d5, "two")->two;
   double mode = js::deref(__d5, "mode")->mode;
@@ -189,8 +189,8 @@ js::Obj<::rs::_anon::moverLimits_Result> moverLimits(double md, const js::Array<
 js::Obj<::rs::htest::blandAltmanMore::BlandAltmanRepeatedResult> blandAltmanRepeated(std::variant<js::Array<double>, js::Float64Array> x, std::variant<js::Array<double>, js::Float64Array> y, js::Array<std::variant<double, js::String>> subject, const js::Opt<js::Obj<::rs::htest::blandAltmanMore::BlandAltmanRepeatedOptions>>& options__arg) {
   js::Obj<::rs::htest::blandAltmanMore::BlandAltmanRepeatedOptions> options = js::defaulted<js::Obj<::rs::htest::blandAltmanMore::BlandAltmanRepeatedOptions>>(options__arg, [&]() { return [&]() { auto __o19 = js::make<::rs::htest::blandAltmanMore::BlandAltmanRepeatedOptions>();  return __o19; }(); });
   if (!js::options_known(options, ::rs::htest::blandAltmanMore::BLAND_ALTMAN_REPEATED_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::blandAltmanMore::BLAND_ALTMAN_REPEATED_KEYS), js::arg_copy(js::String("blandAltmanRepeated"))); }  // blandAltmanMore.ts:438
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // blandAltmanMore.ts:439
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // blandAltmanMore.ts:440
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // blandAltmanMore.ts:439
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y); }));  // blandAltmanMore.ts:440
   (subject = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(subject));  // blandAltmanMore.ts:441
   (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::htest::blandAltmanMore::BlandAltmanRepeatedOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("ySubject")})));  // blandAltmanMore.ts:442
   auto __d20 = ::rs::htest::blandAltmanMore::twoMode(js::cast<js::Obj<::rs::htest::blandAltmanMore::BlandAltmanRegressionOptions>>(options));  // blandAltmanMore.ts:443
@@ -208,7 +208,7 @@ js::Obj<::rs::htest::blandAltmanMore::BlandAltmanRepeatedResult> blandAltmanRepe
   if (!js::is_undefined(js::deref(options, "ySubject")->ySubject)) {
     (options = [&]() { auto __o21 = js::make<::rs::htest::blandAltmanMore::BlandAltmanRepeatedOptions>(); js::spread_fields(__o21, options); __o21->ySubject = js::cast<js::Opt<js::Array<std::variant<double, js::String>>>>(::rs::internal::typed::plainArrays<js::Array<std::variant<double, js::String>>>(js::cast<js::Array<std::variant<double, js::String>>>(js::deref(options, "ySubject")->ySubject))); return __o21; }());  // blandAltmanMore.ts:452
   }  // blandAltmanMore.ts:452
-  if ((!js::Array_isArray(subject) || (js::length(js::cast<js::Array<js::Value>>(subject)) != js::length(xs)))) {
+  if ((!js::Array_isArray(subject) || (js::length_as<js::Array<js::Value>>(subject) != js::length(xs)))) {
     throw js::TypeError(js::String("'subject' must have the length of 'x'"));  // blandAltmanMore.ts:453
   }  // blandAltmanMore.ts:453
   double sign = ((mode == 1.0) ? 1.0 : (-1.0));  // blandAltmanMore.ts:454
@@ -289,7 +289,7 @@ js::Obj<::rs::htest::blandAltmanMore::BlandAltmanRepeatedResult> blandAltmanRepe
     return js::cast<js::Obj<::rs::htest::blandAltmanMore::BlandAltmanRepeatedResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::blandAltmanRepeated_Anon3>>(js::arg_copy(js::String("blandAltmanRepeated")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::blandAltmanRepeated_Anon3>>([&]() { auto __o25 = js::make<::rs::_anon::blandAltmanRepeated_Anon3>(); __o25->trueValue = trueValue; __o25->subjects = n; __o25->n = N; __o25->meanDiff = meanDiff; __o25->sd = sd; __o25->components = [&]() { auto __o26 = js::make<::rs::_anon::blandAltmanRepeated_Anon2_components>(); __o26->between = js::fn_of(back2, "back2")(between); __o26->within = js::fn_of(back2, "back2")(msw); return __o26; }(); __o25->lowerLimit = (meanDiff - (two * sd)); __o25->upperLimit = (meanDiff + (two * sd)); __o25->two = two; __o25->method = method; __o25->lowerLimitConfInt = js::Null{}; __o25->upperLimitConfInt = js::Null{}; __o25->confLevel = confLevel; __o25->warnings = warnings; return __o25; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)), js::Array<js::Value>{}));  // blandAltmanMore.ts:527
   }  // blandAltmanMore.ts:466
   std::variant<js::Array<js::Value>, js::Array<std::variant<double, js::String>>> ySubject = js::nullish<std::variant<js::Array<js::Value>, js::Array<std::variant<double, js::String>>>>(js::deref(options, "ySubject")->ySubject, [&]() { return js::cast<std::variant<js::Array<js::Value>, js::Array<std::variant<double, js::String>>>>(subject); });  // blandAltmanMore.ts:544
-  if ((!js::Array_isArray(ySubject) || (js::length(js::cast<js::Array<js::Value>>(ySubject)) != js::length(ys)))) {
+  if ((!js::Array_isArray(ySubject) || (js::length_as<js::Array<js::Value>>(ySubject) != js::length(ys)))) {
     throw js::TypeError(js::String("'ySubject' must have the length of 'y'"));  // blandAltmanMore.ts:545
   }  // blandAltmanMore.ts:545
   js::Array<bool> useX = js::cast<js::Array<bool>>(xs.map([&](double v, double i) -> bool { return (!js::Number::isNaN(v) && !js::fn_of(noSubject, "noSubject")(js::get_elem<js::Value>(subject, i))); }));  // blandAltmanMore.ts:546

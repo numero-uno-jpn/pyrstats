@@ -56,7 +56,7 @@ js::Obj<::rs::_anon::restrict_Result> restrict(const js::Obj<::rs::models::step:
   if (js::is_float64array(c)) {
     return js::cast<js::Value>(js::Float64Array(js::Array_from<double>(rows, [&](double i) -> double { return js::get(js::cast<js::Float64Array>(c), i); })));  // step.ts:272
   }  // step.ts:272
-  if ((js::Array_isArray(col) && (js::length(js::cast<js::Array<js::Value>>(col)) == js::deref(ctx, "nAll")->nAll))) {
+  if ((js::Array_isArray(col) && (js::length_as<js::Array<js::Value>>(col) == js::deref(ctx, "nAll")->nAll))) {
     return js::cast<js::Value>(js::cast<js::Array<js::Value>>(rows.map([&](double i) -> js::Value { return js::get_elem<js::Value>(col, i); })));  // step.ts:273
   }  // step.ts:273
   return col;  // step.ts:274

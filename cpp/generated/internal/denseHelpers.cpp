@@ -18,10 +18,10 @@ double dot(const js::Array<double>& a, const js::Array<double>& b) {
 
 // denseHelpers.ts:17
 js::Array<js::Array<double>> mul(const js::Array<js::Array<double>>& a, const js::Array<js::Array<double>>& b) {
-  js::Array<js::Array<double>> out = ::rs::internal::denseHelpers::zeros(js::length(a), js::cast<js::Opt<double>>(js::nullish<double>([&]() -> js::Opt<double> { auto __o1 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o1))); }(), [&]() { return 0.0; })));  // denseHelpers.ts:18
+  js::Array<js::Array<double>> out = ::rs::internal::denseHelpers::zeros(js::length(a), js::cast<js::Opt<double>>(js::nullish<double>([&]() -> js::Opt<double> { auto __o1 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o1)); }(), [&]() { return 0.0; })));  // denseHelpers.ts:18
   for (double i = 0.0; (i < js::length(a)); i++) {
-    for (double k = 0.0; (k < (js::nullish<double>([&]() -> js::Opt<double> { auto __o2 = js::get_opt(a, js::ii(0.0)); if (js::is_nullish(__o2)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o2))); }(), [&]() { return 0.0; }))); k++) {
-      for (double j = 0.0; (j < (js::nullish<double>([&]() -> js::Opt<double> { auto __o3 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o3)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o3))); }(), [&]() { return 0.0; }))); j++) {
+    for (double k = 0.0; (k < (js::nullish<double>([&]() -> js::Opt<double> { auto __o2 = js::get_opt(a, js::ii(0.0)); if (js::is_nullish(__o2)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o2)); }(), [&]() { return 0.0; }))); k++) {
+      for (double j = 0.0; (j < (js::nullish<double>([&]() -> js::Opt<double> { auto __o3 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o3)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o3)); }(), [&]() { return 0.0; }))); j++) {
         (js::ref(js::ref_row(out, js::ii(i)), js::ii(j)) += (js::get(js::get_row(a, js::ii(i)), js::ii(k)) * js::get(js::get_row(b, js::ii(k)), js::ii(j))));  // denseHelpers.ts:21
       }  // denseHelpers.ts:21
     }  // denseHelpers.ts:20

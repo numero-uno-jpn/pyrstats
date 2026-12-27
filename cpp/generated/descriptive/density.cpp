@@ -20,7 +20,7 @@ js::Array<double> finiteValues(const std::variant<js::Array<double>, js::Float64
 
 // density.ts:111
 double bwNrd0(std::variant<js::Array<double>, js::Float64Array> x) {
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // density.ts:112
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // density.ts:112
   js::Array<double> v = ::rs::descriptive::density::finiteValues(x, js::arg_copy(js::String("bwNrd0")));  // density.ts:113
   double s = ::rs::descriptive::basic::sd(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v));  // density.ts:114
   double lo = js::Math::min(s, (::rs::descriptive::quantile::IQR(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v)) / 1.34));  // density.ts:115
@@ -32,7 +32,7 @@ double bwNrd0(std::variant<js::Array<double>, js::Float64Array> x) {
 
 // density.ts:135
 double bwNrd(std::variant<js::Array<double>, js::Float64Array> x) {
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // density.ts:136
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // density.ts:136
   js::Array<double> v = ::rs::descriptive::density::finiteValues(x, js::arg_copy(js::String("bwNrd")));  // density.ts:137
   return ((1.06 * js::Math::min(::rs::descriptive::basic::sd(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v)), (::rs::descriptive::quantile::IQR(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v)) / 1.34))) * js::pow(js::length(v), (-0.2)));  // density.ts:139
 }
@@ -112,14 +112,14 @@ js::String matchKernel(const js::Value& k) {
 js::Obj<::rs::descriptive::density::KernelDensityResult> density(std::variant<js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::descriptive::density::KernelDensityOptions>>& options__arg) {
   js::Obj<::rs::descriptive::density::KernelDensityOptions> options = js::defaulted<js::Obj<::rs::descriptive::density::KernelDensityOptions>>(options__arg, [&]() { return [&]() { auto __o4 = js::make<::rs::descriptive::density::KernelDensityOptions>();  return __o4; }(); });
   if (!js::options_known(options, ::rs::descriptive::density::DENSITY_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::density::DENSITY_KEYS), js::arg_copy(js::String("density"))); }  // density.ts:214
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // density.ts:215
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // density.ts:215
   (options = js::na_options(options, {"weights"}, [&]() -> js::Obj<::rs::descriptive::density::KernelDensityOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::density::KernelDensityOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights")})); }));  // density.ts:216
   js::Array<js::String> warnings = js::Array<js::String>{};  // density.ts:217
   js::String kernel = ::rs::descriptive::density::matchKernel(js::arg_copy(js::cast<js::Value>(js::deref(options, "kernel")->kernel)));  // density.ts:218
   js::Array<double> all = js::Array_from<double>(x);  // density.ts:219
   js::Opt<js::Array<double>> w0 = (js::is_undefined(js::deref(options, "weights")->weights) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::Array_from<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(options, "weights")->weights))));  // density.ts:220
   if (!js::is_undefined(w0)) {
-    if ((js::length(js::cast<js::Array<double>>(w0)) != js::length(all))) {
+    if ((js::length_as<js::Array<double>>(w0) != js::length(all))) {
       throw js::RangeError(js::String("'x' and 'weights' have unequal length"));  // density.ts:222
     }  // density.ts:222
     if (!js::cast<js::Array<double>>(w0).every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))) {

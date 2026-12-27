@@ -699,7 +699,7 @@ js::Obj<::rs::htest::mcreg::PabaBins> pabaBins(const js::Array<double>& x, const
 // mcreg.ts:999
 double binAt(const js::Obj<::rs::htest::mcreg::PabaBins>& b, double m) {
   if (js::is_undefined(js::deref(b, "cum")->cum)) {
-    return js::cast<double>(js::visit_as<js::Opt<double>>(js::deref(b, "bins")->bins, [&](const auto& __v27) { return js::get(__v27, (m - 1.0)); }));  // mcreg.ts:1000
+    return js::visit_as<double>(js::deref(b, "bins")->bins, [&](const auto& __v27) { return js::get(__v27, (m - 1.0)); });  // mcreg.ts:1000
   }  // mcreg.ts:1000
   double lo = 0.0;  // mcreg.ts:1002
   double hi = js::deref(b, "nBins")->nBins;  // mcreg.ts:1003
@@ -802,8 +802,8 @@ double sdNaRm(const js::Array<double>& v) {
 js::Obj<::rs::htest::mcreg::McregResult> mcreg(std::variant<js::Array<double>, js::Float64Array> x, std::variant<js::Array<double>, js::Float64Array> y, const js::Opt<js::Obj<::rs::htest::mcreg::McregOptions>>& options__arg) {
   js::Obj<::rs::htest::mcreg::McregOptions> options = js::defaulted<js::Obj<::rs::htest::mcreg::McregOptions>>(options__arg, [&]() { return [&]() { auto __o39 = js::make<::rs::htest::mcreg::McregOptions>();  return __o39; }(); });
   if (!js::options_known(options, ::rs::htest::mcreg::MCREG_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::mcreg::MCREG_KEYS), js::arg_copy(js::String("mcreg"))); }  // mcreg.ts:1188
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // mcreg.ts:1189
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // mcreg.ts:1190
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // mcreg.ts:1189
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y); }));  // mcreg.ts:1190
   js::String methodReg = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "methodReg")->methodReg)), ::rs::htest::mcreg::METHODS);  // mcreg.ts:1191
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("naRm")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("methodCi")}));  // mcreg.ts:1194
   js::String methodCi = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::nullish<js::String>(js::deref(options, "methodCi")->methodCi, [&]() { return (((methodReg == std::string_view("WDeming", 7)) ? js::String("jackknife") : js::String("analytical"))); }))), ::rs::htest::mcreg::CI_METHODS);  // mcreg.ts:1196
@@ -851,8 +851,8 @@ js::Obj<::rs::htest::mcreg::McregResult> mcreg(std::variant<js::Array<double>, j
   js::Array<double> xa = js::Array<double>{};  // mcreg.ts:1239
   js::Array<double> ya = js::Array<double>{};  // mcreg.ts:1240
   for (double i = 0.0; (i < js::length(x)); i++) {
-    double u = js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v40) { return js::get(__v40, i); }));  // mcreg.ts:1242
-    double v = js::cast<double>(js::visit_as<js::Opt<double>>(y, [&](const auto& __v41) { return js::get(__v41, i); }));  // mcreg.ts:1243
+    double u = js::visit_as<double>(x, [&](const auto& __v40) { return js::get(__v40, js::ii(i)); });  // mcreg.ts:1242
+    double v = js::visit_as<double>(y, [&](const auto& __v41) { return js::get(__v41, js::ii(i)); });  // mcreg.ts:1243
     if ((!js::is_number(u) || !js::is_number(v))) {
       throw js::TypeError(js::String("'x' and 'y' must be numeric"));  // mcreg.ts:1244
     }  // mcreg.ts:1244

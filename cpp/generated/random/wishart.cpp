@@ -5,7 +5,7 @@ namespace rs::random::wishart {
 js::Array<js::Array<js::Array<double>>> rWishart(double n, double df, js::Array<std::variant<js::Array<double>, js::Float64Array>> sigma) {
   (n = ::rs::internal::missing::naNumber<double>(n));  // wishart.ts:33
   (df = ::rs::internal::missing::naNumber<double>(df));  // wishart.ts:34
-  (sigma = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(sigma));  // wishart.ts:35
+  (sigma = js::na_numbers(sigma, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(sigma); }));  // wishart.ts:35
   double p = js::length(sigma);  // wishart.ts:36
   if (((p == 0.0) || sigma.some([&](std::variant<js::Array<double>, js::Float64Array> r) -> bool { return (js::length(r) != p); }))) {
     throw js::RangeError(js::String("'scal' must be a square, real matrix"));  // wishart.ts:37

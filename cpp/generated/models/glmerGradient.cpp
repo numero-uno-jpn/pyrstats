@@ -32,7 +32,7 @@ js::Float64Array aicDerivative(const js::Obj<::rs::models::glmerFamily::GlmerFam
             }  // glmerGradient.ts:82
             double k = ::rs::internal::integer::roundHalfEven((mi * js::get(y, js::ii(i))));  // glmerGradient.ts:83
             double total = ::rs::internal::integer::roundHalfEven(mi);  // glmerGradient.ts:84
-            double ui = js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v3) { return js::get(__v3, i); }));  // glmerGradient.ts:85
+            double ui = js::visit_as<double>(mu, [&](const auto& __v3) { return js::get(__v3, js::ii(i)); });  // glmerGradient.ts:85
             (js::ref(out, js::ii(i)) = (((-2.0) * ((js::get(w, js::ii(i)) / mi))) * (((((k == 0.0) ? 0.0 : (k / ui))) - ((((total - k) == 0.0) ? 0.0 : (((total - k)) / ((1.0 - ui)))))))));  // glmerGradient.ts:86
           }  // glmerGradient.ts:80
           return out;  // glmerGradient.ts:88
@@ -41,7 +41,7 @@ js::Float64Array aicDerivative(const js::Obj<::rs::models::glmerFamily::GlmerFam
       case 1: {
         for (double i = 0.0; (i < n); i++) {
           if ((js::get(w, js::ii(i)) > 0.0)) {
-            (js::ref(out, js::ii(i)) = (((-2.0) * js::get(w, js::ii(i))) * (((js::get(y, js::ii(i)) / js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v4) { return js::get(__v4, i); }))) - 1.0))));  // glmerGradient.ts:91
+            (js::ref(out, js::ii(i)) = (((-2.0) * js::get(w, js::ii(i))) * (((js::get(y, js::ii(i)) / js::visit_as<double>(mu, [&](const auto& __v4) { return js::get(__v4, js::ii(i)); })) - 1.0))));  // glmerGradient.ts:91
           }  // glmerGradient.ts:91
         }  // glmerGradient.ts:91
         return out;  // glmerGradient.ts:92
@@ -58,9 +58,9 @@ js::Float64Array aicDerivative(const js::Obj<::rs::models::glmerFamily::GlmerFam
             if (!((js::get(w, js::ii(i)) > 0.0))) {
               continue;
             }  // glmerGradient.ts:101
-            double num = ((((-2.0) * js::get(w, js::ii(i))) * ((js::get(y, js::ii(i)) - js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v5) { return js::get(__v5, i); }))))) * factor);  // glmerGradient.ts:102
-            double m2 = (js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v6) { return js::get(__v6, i); })) * js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v7) { return js::get(__v7, i); })));  // glmerGradient.ts:103
-            (js::ref(out, js::ii(i)) = ((m2 < js::Infinity) ? (num / m2) : ((num / js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v8) { return js::get(__v8, i); }))) / js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v9) { return js::get(__v9, i); })))));  // glmerGradient.ts:105
+            double num = ((((-2.0) * js::get(w, js::ii(i))) * ((js::get(y, js::ii(i)) - js::visit_as<double>(mu, [&](const auto& __v5) { return js::get(__v5, js::ii(i)); })))) * factor);  // glmerGradient.ts:102
+            double m2 = (js::visit_as<double>(mu, [&](const auto& __v6) { return js::get(__v6, js::ii(i)); }) * js::visit_as<double>(mu, [&](const auto& __v7) { return js::get(__v7, js::ii(i)); }));  // glmerGradient.ts:103
+            (js::ref(out, js::ii(i)) = ((m2 < js::Infinity) ? (num / m2) : ((num / js::visit_as<double>(mu, [&](const auto& __v8) { return js::get(__v8, js::ii(i)); })) / js::visit_as<double>(mu, [&](const auto& __v9) { return js::get(__v9, js::ii(i)); }))));  // glmerGradient.ts:105
           }  // glmerGradient.ts:100
           return out;  // glmerGradient.ts:107
         }
@@ -77,9 +77,9 @@ js::Float64Array aicDerivative(const js::Obj<::rs::models::glmerFamily::GlmerFam
             if (!((js::get(w, js::ii(i)) > 0.0))) {
               continue;
             }  // glmerGradient.ts:114
-            double num = (((-2.0) * js::get(w, js::ii(i))) * ((js::get(y, js::ii(i)) - js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v10) { return js::get(__v10, i); })))));  // glmerGradient.ts:115
-            double m3 = ((js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v11) { return js::get(__v11, i); })) * js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v12) { return js::get(__v12, i); }))) * js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v13) { return js::get(__v13, i); })));  // glmerGradient.ts:116
-            (js::ref(out, js::ii(i)) = (((sw / dev)) * ((((js::Math::abs(m3) >= js::pow(2.0, (-1022.0))) && (m3 < js::Infinity)) ? (num / m3) : (((num / js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v14) { return js::get(__v14, i); }))) / js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v15) { return js::get(__v15, i); }))) / js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v16) { return js::get(__v16, i); })))))));  // glmerGradient.ts:118
+            double num = (((-2.0) * js::get(w, js::ii(i))) * ((js::get(y, js::ii(i)) - js::visit_as<double>(mu, [&](const auto& __v10) { return js::get(__v10, js::ii(i)); }))));  // glmerGradient.ts:115
+            double m3 = ((js::visit_as<double>(mu, [&](const auto& __v11) { return js::get(__v11, js::ii(i)); }) * js::visit_as<double>(mu, [&](const auto& __v12) { return js::get(__v12, js::ii(i)); })) * js::visit_as<double>(mu, [&](const auto& __v13) { return js::get(__v13, js::ii(i)); }));  // glmerGradient.ts:116
+            (js::ref(out, js::ii(i)) = (((sw / dev)) * ((((js::Math::abs(m3) >= js::pow(2.0, (-1022.0))) && (m3 < js::Infinity)) ? (num / m3) : (((num / js::visit_as<double>(mu, [&](const auto& __v14) { return js::get(__v14, js::ii(i)); })) / js::visit_as<double>(mu, [&](const auto& __v15) { return js::get(__v15, js::ii(i)); })) / js::visit_as<double>(mu, [&](const auto& __v16) { return js::get(__v16, js::ii(i)); }))))));  // glmerGradient.ts:118
           }  // glmerGradient.ts:113
           return out;  // glmerGradient.ts:120
         }
@@ -94,7 +94,7 @@ js::Float64Array aicDerivative(const js::Obj<::rs::models::glmerFamily::GlmerFam
           }  // glmerGradient.ts:124
           for (double i = 0.0; (i < n); i++) {
             if ((js::get(w, js::ii(i)) > 0.0)) {
-              (js::ref(out, js::ii(i)) = (((((nPos / dev)) * (-2.0)) * js::get(w, js::ii(i))) * ((js::get(y, js::ii(i)) - js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v17) { return js::get(__v17, i); }))))));  // glmerGradient.ts:125
+              (js::ref(out, js::ii(i)) = (((((nPos / dev)) * (-2.0)) * js::get(w, js::ii(i))) * ((js::get(y, js::ii(i)) - js::visit_as<double>(mu, [&](const auto& __v17) { return js::get(__v17, js::ii(i)); })))));  // glmerGradient.ts:125
             }  // glmerGradient.ts:125
           }  // glmerGradient.ts:125
           return out;  // glmerGradient.ts:126
@@ -119,7 +119,7 @@ js::Obj<::rs::models::glmerGradient::RowWeights> rowWeights(const js::Obj<::rs::
     if ((wi == 0.0)) {
       continue;
     }  // glmerGradient.ts:150
-    js::Obj<::rs::_anon::gradientWeights_Result> g = ::rs::models::glmerFamily::gradientWeights(fam, wi, js::get(js::deref(s, "y")->y, js::ii(i)), js::cast<double>(js::visit_as<js::Opt<double>>(eta, [&](const auto& __v18) { return js::get(__v18, i); })), js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v19) { return js::get(__v19, i); })), canonical);  // glmerGradient.ts:151
+    js::Obj<::rs::_anon::gradientWeights_Result> g = ::rs::models::glmerFamily::gradientWeights(fam, wi, js::get(js::deref(s, "y")->y, js::ii(i)), js::visit_as<double>(eta, [&](const auto& __v18) { return js::get(__v18, js::ii(i)); }), js::visit_as<double>(mu, [&](const auto& __v19) { return js::get(__v19, js::ii(i)); }), canonical);  // glmerGradient.ts:151
     (js::ref(ww, js::ii(i)) = js::deref(g, "ww")->ww);  // glmerGradient.ts:152
     (js::ref(dww, js::ii(i)) = js::deref(g, "dww")->dww);  // glmerGradient.ts:153
     (js::ref(score, js::ii(i)) = js::deref(g, "score")->score);  // glmerGradient.ts:154
@@ -141,7 +141,7 @@ js::Float64Array rowLeverages(const js::Obj<::rs::models::glmerStructure::GlmerS
   js::Array<js::Float64Array> m = js::cast<js::Array<js::Float64Array>>(js::deref(s, "terms")->terms.map([&](js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> term) -> js::Float64Array { return js::Float64Array(js::length(js::deref(term, "columns")->columns)); }));  // glmerGradient.ts:170
   js::Int32Array first = js::Int32Array(nTerms);  // glmerGradient.ts:171
   for (double i = 0.0; (i < n); i++) {
-    if (js::seq(js::visit_as<js::Opt<double>>(rows, [&](const auto& __v22) { return js::get(__v22, i); }), 0.0)) {
+    if (js::seq(js::visit_as<js::Opt<double>>(rows, [&](const auto& __v22) { return js::get_opt(__v22, js::ii(i)); }), 0.0)) {
       continue;
     }  // glmerGradient.ts:173
     for (double k = 0.0; (k < nTerms); k++) {

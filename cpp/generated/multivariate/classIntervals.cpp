@@ -145,11 +145,11 @@ js::Obj<::rs::multivariate::classIntervals::ClassIntervalsResult> classIntervals
         case 0: {
           {
             js::Opt<js::Array<double>> fb = js::deref(options, "fixedBreaks")->fixedBreaks;  // classIntervals.ts:267
-            if ((!js::truthy(fb) || (js::length(js::cast<js::Array<double>>(fb)) < 2.0))) {
+            if ((!js::truthy(fb) || (js::length_as<js::Array<double>>(fb) < 2.0))) {
               throw js::RangeError(js::String("style \"fixed\" needs fixedBreaks with at least two values"));  // classIntervals.ts:268
             }  // classIntervals.ts:268
             (brks = js::cast<js::Opt<js::Array<double>>>(js::array_lit<double>{js::spread(js::cast<js::Array<double>>(fb))}.a.sort([&](double a, double b) -> double { return (a - b); })));  // classIntervals.ts:269
-            if (((js::get_elem<double>(brks, 0.0) > min_) || (js::get_elem<double>(brks, (js::length(js::cast<js::Array<double>>(brks)) - 1.0)) < max_))) {
+            if (((js::get_elem<double>(brks, 0.0) > min_) || (js::get_elem<double>(brks, (js::length_as<js::Array<double>>(brks) - 1.0)) < max_))) {
               warnings.push(js::String("variable range greater than fixedBreaks"));  // classIntervals.ts:271
             }  // classIntervals.ts:271
             break;

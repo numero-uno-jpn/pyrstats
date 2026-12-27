@@ -181,7 +181,7 @@ double sumRange(const js::Float64Array& v, double from, double to) {
 js::Obj<::rs::htest::twoByTwo::OddsRatioResult> oddsRatio(js::Array<std::variant<js::Array<double>, js::Float64Array>> table, const js::Opt<js::Obj<::rs::htest::twoByTwo::OddsRatioOptions>>& options__arg) {
   js::Obj<::rs::htest::twoByTwo::OddsRatioOptions> options = js::defaulted<js::Obj<::rs::htest::twoByTwo::OddsRatioOptions>>(options__arg, [&]() { return [&]() { auto __o29 = js::make<::rs::htest::twoByTwo::OddsRatioOptions>();  return __o29; }(); });
   if (!js::options_known(options, ::rs::htest::twoByTwo::ODDS_RATIO_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::twoByTwo::ODDS_RATIO_KEYS), js::arg_copy(js::String("oddsRatio"))); }  // twoByTwo.ts:391
-  (table = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(table));  // twoByTwo.ts:392
+  (table = js::na_numbers(table, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(table); }));  // twoByTwo.ts:392
   js::String method = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "method")->method)), ::rs::htest::twoByTwo::OR_METHODS);  // twoByTwo.ts:393
   if (((js::length(table) != 2.0) || table.some([&](std::variant<js::Array<double>, js::Float64Array> r) -> bool { return (js::length(r) != 2.0); }))) {
     throw js::TypeError(js::String("'table' must be a 2 x 2 table"));  // twoByTwo.ts:394

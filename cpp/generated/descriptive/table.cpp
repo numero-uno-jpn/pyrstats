@@ -8,7 +8,7 @@ std::array<js::String, 3> FIND_INTERVAL_KEYS = js::module_init<std::array<js::St
 // table.ts:65
 js::Array<double> tabulate(std::variant<js::Array<double>, js::Float64Array> bin, const js::Array<js::Value>& args) {
   ::rs::internal::checkOptions::checkOptions(js::arg_copy(js::cast<js::Value>(::rs::internal::optionalArgs::optionsIn(args))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::table::TABULATE_KEYS), js::arg_copy(js::String("tabulate")));  // table.ts:67
-  (bin = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(bin));  // table.ts:68
+  (bin = js::na_numbers(bin, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(bin); }));  // table.ts:68
   auto __d1 = js::cast<js::Obj<::rs::_anon::tabulate_Anon>>(::rs::internal::optionalArgs::optionalArgs<js::Obj<::rs::descriptive::table::TabulateOptions>>(js::arg_copy(js::Array<js::String>{js::String("nbins")}), args));  // table.ts:69
   js::Opt<double> given = js::deref(__d1, "nbins")->nbins;
   js::Array<double> bins = js::Array_from<double>(bin, [&](double v) -> double { return (((js::Number::isFinite(v) && (js::Math::abs(js::Math::trunc(v)) < js::pow(2.0, 31.0))) ? js::Math::trunc(v) : js::NaN)); });  // table.ts:71
@@ -49,7 +49,7 @@ js::Array<double> tabulate(std::variant<js::Array<double>, js::Float64Array> bin
 js::Obj<::rs::_anon::table_Result> table(std::variant<js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::descriptive::table::TableOptions>>& options__arg) {
   js::Obj<::rs::descriptive::table::TableOptions> options = js::defaulted<js::Obj<::rs::descriptive::table::TableOptions>>(options__arg, [&]() { return [&]() { auto __o3 = js::make<::rs::descriptive::table::TableOptions>();  return __o3; }(); });
   if (!js::options_known(options, ::rs::descriptive::table::TABLE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::table::TABLE_KEYS), js::arg_copy(js::String("table"))); }  // table.ts:127
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // table.ts:128
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // table.ts:128
   if (js::is_null_value(js::deref(options, "useNA")->useNA)) {
     throw js::RangeError(js::String("'arg' must be NULL or a character vector"));  // table.ts:130
   }  // table.ts:130
@@ -79,11 +79,11 @@ js::Obj<::rs::_anon::table_Result> table(std::variant<js::Array<double>, js::Flo
 
 // table.ts:160
 js::Array<double> unique(std::variant<js::Array<double>, js::Float64Array> x) {
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // table.ts:162
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // table.ts:162
   js::Set<double> seen = js::Set<double>();  // table.ts:163
   js::Array<double> out = js::Array<double>{};  // table.ts:164
   for (double i = 0.0; (i < js::length(x)); i++) {
-    double v = js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v5) { return js::get(__v5, i); }));  // table.ts:166
+    double v = js::visit_as<double>(x, [&](const auto& __v5) { return js::get(__v5, js::ii(i)); });  // table.ts:166
     if (seen.has(v)) {
       continue;
     }  // table.ts:168
@@ -97,9 +97,9 @@ js::Array<double> unique(std::variant<js::Array<double>, js::Float64Array> x) {
 js::Array<double> cut(std::variant<js::Array<double>, js::Float64Array> x, std::variant<double, js::Array<double>> breaks, const js::Opt<js::Obj<::rs::descriptive::table::CutOptions>>& options__arg) {
   js::Obj<::rs::descriptive::table::CutOptions> options = js::defaulted<js::Obj<::rs::descriptive::table::CutOptions>>(options__arg, [&]() { return [&]() { auto __o7 = js::make<::rs::descriptive::table::CutOptions>();  return __o7; }(); });
   if (!js::options_known(options, ::rs::descriptive::table::CUT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::table::CUT_KEYS), js::arg_copy(js::String("cut"))); }  // table.ts:207
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // table.ts:208
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // table.ts:208
   (breaks = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>>>(breaks));  // table.ts:209
-  if ((js::Array_isArray(breaks) && (js::length(js::cast<js::Array<js::Value>>(breaks)) == 1.0))) {
+  if ((js::Array_isArray(breaks) && (js::length_as<js::Array<js::Value>>(breaks) == 1.0))) {
     (breaks = js::cast<std::variant<double, js::Array<double>>>(js::get_elem<js::Value>(breaks, 0.0)));  // table.ts:211
   }  // table.ts:211
   bool right = js::nullish<bool>(js::deref(options, "right")->right, [&]() { return true; });  // table.ts:212
@@ -229,8 +229,8 @@ js::Array<double> binCode(const js::Array<double>& xs, const js::Array<double>& 
 js::Array<double> findInterval(std::variant<js::Array<double>, js::Float64Array> x, js::Array<double> vec, const js::Opt<js::Obj<::rs::descriptive::table::FindIntervalOptions>>& options__arg) {
   js::Obj<::rs::descriptive::table::FindIntervalOptions> options = js::defaulted<js::Obj<::rs::descriptive::table::FindIntervalOptions>>(options__arg, [&]() { return [&]() { auto __o10 = js::make<::rs::descriptive::table::FindIntervalOptions>();  return __o10; }(); });
   if (!js::options_known(options, ::rs::descriptive::table::FIND_INTERVAL_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::table::FIND_INTERVAL_KEYS), js::arg_copy(js::String("findInterval"))); }  // table.ts:328
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // table.ts:329
-  (vec = ::rs::internal::missing::naNumbers<js::Array<double>>(vec));  // table.ts:330
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // table.ts:329
+  (vec = js::na_numbers(vec, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(vec); }));  // table.ts:330
   double n = js::length(vec);  // table.ts:331
   for (double i = 0.0; (i < n); i++) {
     if ((js::Number::isNaN(js::get(vec, js::ii(i))) || (((i > 0.0) && (js::get(vec, js::ii(i)) < js::get(vec, js::ii((i - 1.0)))))))) {

@@ -10,6 +10,8 @@ extern std::array<js::String, 1> MULTINOM_CONFINT_KEYS;
 extern std::array<js::String, 2> MULTINOM_PREDICT_KEYS;
 js::Obj<::rs::_anon::evaluate_Result3> evaluate(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& w, double K, const js::Array<double>& b, const js::Array<js::Array<double>>& penalty);
 js::Opt<js::Array<js::Array<double>>> spdInverse(const js::Array<js::Array<double>>& A);
+double smallestPivot(const js::Array<js::Array<double>>& A);
+js::Opt<js::Array<js::Array<double>>> orthogonalising(const js::Array<js::Array<double>>& x, const js::Array<double>& w);
 double norm2(const js::Array<double>& v);
 js::Array<double> estimable(const js::Array<js::Array<double>>& x, double intercept);
 js::Array<js::Array<double>> probabilities(const js::Array<js::Array<double>>& x, const js::Array<js::Array<double>>& coef);

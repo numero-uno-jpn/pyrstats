@@ -346,13 +346,13 @@ js::Opt<js::Obj<::rs::models::glmer::GlmerResult>> fitGlmer(const js::String& fo
   if (((nAGQ == 0.0) && !js::is_undefined(startFixef))) {
     throw js::RangeError(js::String("'start' has invalid names \"fixef\""));  // glmer.ts:762
   }  // glmer.ts:762
-  if ((!js::is_undefined(startTheta) && (js::length(js::cast<js::Array<double>>(startTheta)) != nTheta))) {
+  if ((!js::is_undefined(startTheta) && (js::length_as<js::Array<double>>(startTheta) != nTheta))) {
     throw js::RangeError(js::concat(js::String("starting value of 'par' has length not equal to "), nTheta));  // glmer.ts:763
   }  // glmer.ts:763
   if (js::truthy([&]() -> js::Opt<bool> { auto __o46 = startTheta; if (js::is_nullish(__o46)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(__o46).some([&](double v, double j) -> bool { return (js::seq(js::get_opt(js::deref(s, "lower")->lower, j), 0.0) && (v < 0.0)); })); }())) {
     throw js::RangeError(js::String("Starting values violate bounds"));  // glmer.ts:764
   }  // glmer.ts:764
-  if ((!js::is_undefined(startFixef) && (js::length(js::cast<js::Array<double>>(startFixef)) != p))) {
+  if ((!js::is_undefined(startFixef) && (js::length_as<js::Array<double>>(startFixef) != p))) {
     throw js::RangeError(js::concat(js::String("starting value of 'fixef' has length not equal to "), p));  // glmer.ts:765
   }  // glmer.ts:765
   js::Array<bool> diagonal = js::cast<js::Array<bool>>(js::deref(s, "lower")->lower.map([&](double b) -> bool { return (b == 0.0); }));  // glmer.ts:767

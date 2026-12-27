@@ -197,7 +197,7 @@ js::Dict<double> getInitial(const js::String& formula, const js::Dict<std::varia
   }  // selfStart.ts:375
   js::Opt<js::String> lhs = [&]() -> js::Opt<js::String> { auto __o15 = js::RegExp(js::concat(js::String("^\\s*("), ::rs::models::formulaExpr::nameSource, js::String(")\\s*~")), js::String("u")).exec(formula); if (js::is_nullish(__o15)) return js::cast<js::Opt<js::String>>(js::undefined); return js::cast<js::Opt<js::String>>(js::prop(js::cast<js::Value>(__o15), 1.0)); }();  // selfStart.ts:378
   js::Opt<js::Array<js::Value>> yv = (js::is_undefined(lhs) ? js::cast<js::Opt<js::Array<js::Value>>>(js::undefined) : (js::cast<js::Opt<js::Array<js::Value>>>(js::get_opt(data, js::cast<js::String>(lhs)))));  // selfStart.ts:379
-  if (((!js::is_undefined(yv) && (js::length(js::cast<js::Array<js::Value>>(yv)) > 1.0)) && js::cast<js::Array<js::Value>>(yv).every([&](js::Value v) -> bool { return js::seq(v, js::get_elem<js::Value>(yv, 0.0)); }))) {
+  if (((!js::is_undefined(yv) && (js::length_as<js::Array<js::Value>>(yv) > 1.0)) && js::cast<js::Array<js::Value>>(yv).every([&](js::Value v) -> bool { return js::seq(v, js::get_elem<js::Value>(yv, 0.0)); }))) {
     throw js::RangeError(js::String("getInitial: the response is constant: the parameters of the curve are not identified"));  // selfStart.ts:380
   }  // selfStart.ts:380
   js::Opt<js::Obj<::rs::_anon::getInitial_scaled>> scaled = ::rs::models::selfStart::unitScale(formula, data);  // selfStart.ts:381

@@ -6,7 +6,7 @@ std::array<js::String, 1> NORM_KEYS = js::module_init<std::array<js::String, 1>>
 double norm(js::Array<std::variant<js::Array<double>, js::Float64Array>> x, const js::Opt<js::Obj<::rs::linalg::norm::NormOptions>>& options__arg) {
   js::Obj<::rs::linalg::norm::NormOptions> options = js::defaulted<js::Obj<::rs::linalg::norm::NormOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::linalg::norm::NormOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::linalg::norm::NORM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::norm::NORM_KEYS), js::arg_copy(js::String("norm"))); }  // norm.ts:68
-  (x = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // norm.ts:69
+  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // norm.ts:69
   js::Obj<::rs::linalg::matrix::Mat> m = ::rs::linalg::matrix::toMat(x);  // norm.ts:70
   js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("O"); });  // norm.ts:71
   if ((js::length(type) != 1.0)) {

@@ -232,7 +232,7 @@ js::Obj<::rs::htest::roc::RocResult> rocFromResponse(const js::Array<js::Opt<std
     }  // roc.ts:340
   }  // roc.ts:334
   else {
-    if ((!js::Array_isArray(js::deref(options, "levels")->levels) || (js::length(js::cast<js::Array<js::Value>>(js::deref(options, "levels")->levels)) != 2.0))) {
+    if ((!js::Array_isArray(js::deref(options, "levels")->levels) || (js::length_as<js::Array<js::Value>>(js::deref(options, "levels")->levels) != 2.0))) {
       throw js::RangeError(js::String("'levels' argument must have length 2"));  // roc.ts:342
     }  // roc.ts:342
     (levels = js::cast<js::Array<js::String>>(js::cast<js::Array<js::Value>>(js::deref(options, "levels")->levels).map([&](js::Value v) -> js::String {
@@ -341,7 +341,7 @@ js::Obj<::rs::htest::roc::RocResult> roc(std::variant<js::Array<js::Opt<std::var
     ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(y), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::roc::ROC_KEYS_1), js::arg_copy(js::String("roc")));  // roc.ts:464
   }  // roc.ts:464
   if (!js::options_known(options, ::rs::htest::roc::ROC_KEYS_1)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::roc::ROC_KEYS_1), js::arg_copy(js::String("roc"))); }  // roc.ts:466
-  (y = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::htest::roc::RocOptions>>>>(y));  // roc.ts:467
+  (y = js::na_numbers(y, [&]() -> js::Opt<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::htest::roc::RocOptions>>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::htest::roc::RocOptions>>>>(y); }));  // roc.ts:467
   (x = ::rs::internal::missing::naLabels<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array, js::Obj<::rs::htest::roc::RocSamples>, js::String>>(x));  // roc.ts:468
   if (js::is_string(x)) {
     js::String f = js::cast<js::String>(x);  // roc.ts:470
@@ -552,7 +552,7 @@ js::Obj<::rs::htest::roc::AucResult> auc(const js::Obj<::rs::htest::roc::RocResu
     return js::cast<js::Obj<::rs::htest::roc::AucResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::auc_Anon>>(js::arg_copy(js::String("auc")), ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::auc_Anon>>([&]() { auto __o45 = js::make<::rs::_anon::auc_Anon>(); __o45->auc = js::deref(curve, "auc")->auc; __o45->partialAuc = js::Null{}; __o45->focus = focus; __o45->correct = correct; __o45->warnings = js::Array<js::Undefined>{}; return __o45; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::htest::roc::RocResult>>{curve}))), js::Array<js::Value>{}));  // roc.ts:724
   }  // roc.ts:723
   js::Array<double> pa = js::cast<js::Array<double>>(js::deref(options, "partialAuc")->partialAuc);  // roc.ts:726
-  if (((!js::Array_isArray(pa) || (js::length(js::cast<js::Array<js::Value>>(pa)) != 2.0)) || js::cast<js::Array<js::Value>>(pa).some([&](js::Value v) -> bool { return !js::is_number(v); }))) {
+  if (((!js::Array_isArray(pa) || (js::length_as<js::Array<js::Value>>(pa) != 2.0)) || js::cast<js::Array<js::Value>>(pa).some([&](js::Value v) -> bool { return !js::is_number(v); }))) {
     throw js::TypeError(js::String("partialAuc must be a numeric vector of length 2"));  // roc.ts:728
   }  // roc.ts:727
   double hi = js::Math::max(js::cast<double>(js::get_elem<js::Value>(pa, 0.0)), js::cast<double>(js::get_elem<js::Value>(pa, 1.0)));  // roc.ts:730
@@ -596,7 +596,7 @@ js::Opt<js::Obj<::rs::htest::roc::AucSpec>> aucSpecOf(const js::Obj<::rs::htest:
     return js::cast<js::Opt<js::Obj<::rs::htest::roc::AucSpec>>>(js::Null{});  // roc.ts:768
   }  // roc.ts:768
   js::Array<double> pa = js::cast<js::Array<double>>(js::deref(options, "partialAuc")->partialAuc);  // roc.ts:769
-  if (((!js::Array_isArray(pa) || (js::length(js::cast<js::Array<js::Value>>(pa)) != 2.0)) || js::cast<js::Array<js::Value>>(pa).some([&](js::Value v) -> bool { return !js::is_number(v); }))) {
+  if (((!js::Array_isArray(pa) || (js::length_as<js::Array<js::Value>>(pa) != 2.0)) || js::cast<js::Array<js::Value>>(pa).some([&](js::Value v) -> bool { return !js::is_number(v); }))) {
     throw js::TypeError(js::String("partialAuc must be a numeric vector of length 2"));  // roc.ts:771
   }  // roc.ts:770
   double hi = js::Math::max(js::cast<double>(js::get_elem<js::Value>(pa, 0.0)), js::cast<double>(js::get_elem<js::Value>(pa, 1.0)));  // roc.ts:773
@@ -741,11 +741,11 @@ js::Obj<::rs::htest::roc::CoordsResult> coords(const js::Obj<::rs::htest::roc::R
   std::variant<double, js::Array<double>, js::String> x = js::defaulted<std::variant<double, js::Array<double>, js::String>>(x__arg, [&]() { return js::cast<std::variant<double, js::Array<double>, js::String>>(js::String("all")); });
   js::Obj<::rs::htest::roc::CoordsOptions> options = js::defaulted<js::Obj<::rs::htest::roc::CoordsOptions>>(options__arg, [&]() { return [&]() { auto __o56 = js::make<::rs::htest::roc::CoordsOptions>();  return __o56; }(); });
   if (!js::options_known(options, ::rs::htest::roc::COORDS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::roc::COORDS_KEYS), js::arg_copy(js::String("coords"))); }  // roc.ts:987
-  (x = ::rs::internal::missing::naNumbers<std::variant<double, js::Array<double>, js::String>>(x));  // roc.ts:988
+  (x = js::na_numbers(x, [&]() -> std::variant<double, js::Array<double>, js::String> { return ::rs::internal::missing::naNumbers<std::variant<double, js::Array<double>, js::String>>(x); }));  // roc.ts:988
   (options = js::na_options(options, {"bestWeights"}, [&]() -> js::Obj<::rs::htest::roc::CoordsOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::roc::CoordsOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("bestWeights")})); }));  // roc.ts:989
   js::String bestMethod = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "bestMethod")->bestMethod)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 3>>(js::Array<js::String>{js::String("youden"), js::String("closest.topleft"), js::String("topleft")}))), js::cast<js::Opt<js::String>>(js::String("bestMethod")));  // roc.ts:991
   js::Array<double> weights = js::nullish<js::Array<double>>(::rs::internal::missing::naNumber<js::Opt<js::Array<double>>>(js::deref(options, "bestWeights")->bestWeights), [&]() { return js::Array<double>{1.0, 0.5}; });  // roc.ts:992
-  if (((!js::Array_isArray(weights) || (js::length(js::cast<js::Array<js::Value>>(weights)) != 2.0)) || js::cast<js::Array<js::Value>>(weights).some([&](js::Value v) -> bool { return !js::is_number(v); }))) {
+  if (((!js::Array_isArray(weights) || (js::length_as<js::Array<js::Value>>(weights) != 2.0)) || js::cast<js::Array<js::Value>>(weights).some([&](js::Value v) -> bool { return !js::is_number(v); }))) {
     throw js::TypeError(js::String("'best.weights' must be a numeric vector of length 2"));  // roc.ts:994
   }  // roc.ts:993
   js::String input = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "input")->input)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 3>>(js::Array<js::String>{js::String("threshold"), js::String("specificity"), js::String("sensitivity")}))), js::cast<js::Opt<js::String>>(js::String("input")));  // roc.ts:996

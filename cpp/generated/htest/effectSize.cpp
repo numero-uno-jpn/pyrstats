@@ -97,7 +97,7 @@ js::Obj<::rs::htest::effectSize::CohensDResult> standardizedDifference(const std
     if (((n1 < 2.0) || (n2 < 2.0))) {
       throw js::RangeError(js::String("not enough observations: at least 2 are needed in each group"));  // effectSize.ts:155
     }  // effectSize.ts:155
-    (d = (js::get(js::deref(gm, "mean")->mean, js::ii(0.0)) - js::get(js::deref(gm, "mean")->mean, js::ii(1.0))));  // effectSize.ts:156
+    (d = (js::get(js::deref(gm, "centred")->centred, js::ii(0.0)) - js::get(js::deref(gm, "centred")->centred, js::ii(1.0))));  // effectSize.ts:156
     double s1 = js::Math::sqrt(js::get(js::deref(gm, "variance")->variance, js::ii(0.0)));  // effectSize.ts:157
     double s2 = js::Math::sqrt(js::get(js::deref(gm, "variance")->variance, js::ii(1.0)));  // effectSize.ts:158
     if (pooled) {
@@ -141,11 +141,11 @@ js::Obj<::rs::htest::effectSize::CohensDResult> standardizedDifference(const std
 js::Obj<::rs::htest::effectSize::CohensDResult> cohensD(std::variant<js::Array<double>, js::Float64Array> x, js::Opt<std::variant<js::Array<double>, js::Float64Array>> y, const js::Opt<js::Obj<::rs::htest::effectSize::CohensDOptions>>& options__arg) {
   js::Obj<::rs::htest::effectSize::CohensDOptions> options = js::defaulted<js::Obj<::rs::htest::effectSize::CohensDOptions>>(options__arg, [&]() { return [&]() { auto __o14 = js::make<::rs::htest::effectSize::CohensDOptions>();  return __o14; }(); });
   if (!js::options_known(options, ::rs::htest::effectSize::COHENS_D_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::effectSize::COHENS_D_KEYS), js::arg_copy(js::String("cohensD"))); }  // effectSize.ts:213
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // effectSize.ts:214
-  (y = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(y));  // effectSize.ts:215
-  ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("cohensD(x, y) takes two samples")));  // effectSize.ts:216
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // effectSize.ts:214
+  (y = js::na_numbers(y, [&]() -> js::Opt<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(y); }));  // effectSize.ts:215
+  (js::is_sample(x) ? void() : ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("cohensD(x, y) takes two samples"))));  // effectSize.ts:216
   if (!js::is_undefined(y)) {
-    ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(y), js::arg_copy(js::String("y")), js::arg_copy(js::String("cohensD(x, y) takes two samples")));  // effectSize.ts:217
+    (js::is_sample(y) ? void() : ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(y), js::arg_copy(js::String("y")), js::arg_copy(js::String("cohensD(x, y) takes two samples"))));  // effectSize.ts:217
   }  // effectSize.ts:217
   return ::rs::internal::warnings::reported<js::Obj<::rs::htest::effectSize::CohensDResult>>(js::arg_copy(js::String("cohensD")), [&]() -> js::Obj<::rs::htest::effectSize::CohensDResult> { auto __arg15 = ::rs::htest::effectSize::standardizedDifference(x, y, options, js::nullish<bool>(js::deref(options, "adjust")->adjust, [&]() { return false; })); auto __arg16 = js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::sampleUsage(x, y, js::cast<js::Opt<bool>>(js::nullish<bool>(js::deref(options, "paired")->paired, [&]() { return false; }))))); return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::effectSize::CohensDResult>>(__arg15, __arg16); }(), js::Array<js::Value>{});  // effectSize.ts:218
 }
@@ -154,11 +154,11 @@ js::Obj<::rs::htest::effectSize::CohensDResult> cohensD(std::variant<js::Array<d
 js::Obj<::rs::htest::effectSize::CohensDResult> hedgesG(std::variant<js::Array<double>, js::Float64Array> x, js::Opt<std::variant<js::Array<double>, js::Float64Array>> y, const js::Opt<js::Obj<::rs::_anon::hedgesG_options>>& options__arg) {
   js::Obj<::rs::_anon::hedgesG_options> options = js::defaulted<js::Obj<::rs::_anon::hedgesG_options>>(options__arg, [&]() { return [&]() { auto __o18 = js::make<::rs::_anon::hedgesG_options>();  return __o18; }(); });
   if (!js::options_known(options, ::rs::htest::effectSize::HEDGES_G_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::effectSize::HEDGES_G_KEYS), js::arg_copy(js::String("hedgesG"))); }  // effectSize.ts:238
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // effectSize.ts:239
-  (y = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(y));  // effectSize.ts:240
-  ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("hedgesG(x, y) takes two samples")));  // effectSize.ts:241
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // effectSize.ts:239
+  (y = js::na_numbers(y, [&]() -> js::Opt<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(y); }));  // effectSize.ts:240
+  (js::is_sample(x) ? void() : ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("hedgesG(x, y) takes two samples"))));  // effectSize.ts:241
   if (!js::is_undefined(y)) {
-    ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(y), js::arg_copy(js::String("y")), js::arg_copy(js::String("hedgesG(x, y) takes two samples")));  // effectSize.ts:242
+    (js::is_sample(y) ? void() : ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(y), js::arg_copy(js::String("y")), js::arg_copy(js::String("hedgesG(x, y) takes two samples"))));  // effectSize.ts:242
   }  // effectSize.ts:242
   return ::rs::internal::warnings::reported<js::Obj<::rs::htest::effectSize::CohensDResult>>(js::arg_copy(js::String("hedgesG")), [&]() -> js::Obj<::rs::htest::effectSize::CohensDResult> { auto __arg19 = ::rs::htest::effectSize::standardizedDifference(x, y, js::cast<js::Obj<::rs::htest::effectSize::CohensDOptions>>(options), true); auto __arg20 = js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::sampleUsage(x, y, js::cast<js::Opt<bool>>(js::nullish<bool>(js::deref(options, "paired")->paired, [&]() { return false; }))))); return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::effectSize::CohensDResult>>(__arg19, __arg20); }(), js::Array<js::Value>{});  // effectSize.ts:243
 }

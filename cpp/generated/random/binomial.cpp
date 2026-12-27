@@ -198,7 +198,7 @@ js::Array<double> rbinom(double n, std::variant<double, js::Array<double>, js::F
 js::Array<js::Array<double>> rmultinom(double n, double size, js::Array<double> prob) {
   (n = ::rs::internal::missing::naNumber<double>(n));  // binomial.ts:220
   (size = ::rs::internal::missing::naNumber<double>(size));  // binomial.ts:221
-  (prob = ::rs::internal::missing::naNumbers<js::Array<double>>(prob));  // binomial.ts:222
+  (prob = js::na_numbers(prob, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(prob); }));  // binomial.ts:222
   if (((!js::Number::isFinite(size) || (size <= (-1.0))) || (size >= 2147483648.0))) {
     throw js::RangeError(js::String("size must be non-negative, truncated to an integer up to 2147483647"));  // binomial.ts:225
   }  // binomial.ts:224

@@ -6,31 +6,42 @@ bool isLabel(const js::Value& v) {
   return ((((js::is_string(v) && !js::seq(v, js::String(""))) && !js::seq(v, js::String("NA"))) && !js::seq(v, js::String("NaN"))) && js::Number::isNaN(js::to_number(v)));  // sampleForm.ts:7
 }
 
-// sampleForm.ts:13
-void checkSample(const js::Value& v, const js::String& name, const js::String& form) {
-  if (((js::is_undefined(v) || js::is_string(v)) || ((js::Array_isArray(v) && js::cast<js::Array<js::Value>>(v).some([&](js::Value e) -> bool { return ((js::Array_isArray(e) || js::is_typed_array(e)) || ::rs::internal::sampleForm::isLabel(e)); }))))) {
-    throw js::TypeError(js::concat(js::String("'"), name, js::String("' must be an array of numbers: "), form));  // sampleForm.ts:15
-  }  // sampleForm.ts:14
+// sampleForm.ts:10
+bool holdsOther(const js::Array<js::Value>& v) {
+  for (double i = 0.0; (i < js::length(v)); i++) {
+    js::Value e = js::get(v, js::ii(i));  // sampleForm.ts:12
+    if ((!js::is_number(e) && (((js::Array_isArray(e) || js::is_typed_array(e)) || ::rs::internal::sampleForm::isLabel(e))))) {
+      return true;  // sampleForm.ts:13
+    }  // sampleForm.ts:13
+  }  // sampleForm.ts:11
+  return false;  // sampleForm.ts:15
 }
 
-// sampleForm.ts:20
+// sampleForm.ts:22
+void checkSample(const js::Value& v, const js::String& name, const js::String& form) {
+  if (((js::is_undefined(v) || js::is_string(v)) || ((js::Array_isArray(v) && ::rs::internal::sampleForm::holdsOther(js::cast<js::Array<js::Value>>(v)))))) {
+    throw js::TypeError(js::concat(js::String("'"), name, js::String("' must be an array of numbers: "), form));  // sampleForm.ts:24
+  }  // sampleForm.ts:23
+}
+
+// sampleForm.ts:29
 void checkLabels(const js::Value& g, const js::String& form) {
   if ((!js::Array_isArray(g) && !js::is_typed_array(g))) {
-    throw js::TypeError(js::concat(js::String("'g' is required, one group label per value: "), form));  // sampleForm.ts:21
-  }  // sampleForm.ts:21
+    throw js::TypeError(js::concat(js::String("'g' is required, one group label per value: "), form));  // sampleForm.ts:30
+  }  // sampleForm.ts:30
 }
 template <class __T0>
 void checkLabels__t(const __T0& g, const js::String& form) {
   if ((!js::Array_isArray(g) && !js::is_typed_array(g))) {
-    throw js::TypeError(js::concat(js::String("'g' is required, one group label per value: "), form));  // sampleForm.ts:21
-  }  // sampleForm.ts:21
+    throw js::TypeError(js::concat(js::String("'g' is required, one group label per value: "), form));  // sampleForm.ts:30
+  }  // sampleForm.ts:30
 }
 
-// sampleForm.ts:25
+// sampleForm.ts:34
 void checkBlocks(const js::Value& y, const js::String& fn) {
-  if ((!js::Array_isArray(y) || (((js::length(js::cast<js::Array<js::Value>>(y)) > 0.0) && !js::Array_isArray(js::get_elem<js::Value>(y, 0.0)))))) {
-    throw js::TypeError(js::concat(js::String("'y' must be a matrix, one row per block and one column per group: "), fn, js::String("(y), or "), fn, js::String("(\"y ~ g | b\", data)")));  // sampleForm.ts:27
-  }  // sampleForm.ts:26
+  if ((!js::Array_isArray(y) || (((js::length_as<js::Array<js::Value>>(y) > 0.0) && !js::Array_isArray(js::get_elem<js::Value>(y, 0.0)))))) {
+    throw js::TypeError(js::concat(js::String("'y' must be a matrix, one row per block and one column per group: "), fn, js::String("(y), or "), fn, js::String("(\"y ~ g | b\", data)")));  // sampleForm.ts:36
+  }  // sampleForm.ts:35
 }
 
 }  // namespace rs::internal::sampleForm

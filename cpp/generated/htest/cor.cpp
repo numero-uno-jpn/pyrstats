@@ -62,440 +62,458 @@ std::array<double, 2> pearsonDD(const js::Array<double>& x, const js::Array<doub
 }
 
 // cor.ts:166
-std::array<double, 2> pearsonOf(const js::Obj<::rs::internal::summary::Center>& dx, const js::Obj<::rs::internal::summary::Center>& dy) {
-  auto __d3 = ::rs::internal::summary::sumProducts3(dx, dy);  // cor.ts:168
-  std::array<double, 2> sxy = __d3[0];
-  std::array<double, 2> sxx = __d3[1];
-  std::array<double, 2> syy = __d3[2];
-  if (((sxx[0] == 0.0) || (syy[0] == 0.0))) {
-    return std::array<double, 2>{js::NaN, 0.0};  // cor.ts:169
+js::Opt<double> quickPearson(const js::Obj<::rs::internal::summary::QuickMoments>& x, const js::Obj<::rs::internal::summary::QuickMoments>& y) {
+  js::Obj<::rs::internal::lanes::Bounded> xy = ::rs::internal::summary::quickProducts(x, y);  // cor.ts:167
+  auto __d3 = std::array<js::Obj<::rs::internal::lanes::Bounded>, 2>{js::deref(x, "ss")->ss, js::deref(y, "ss")->ss};  // cor.ts:168
+  js::Obj<::rs::internal::lanes::Bounded> a = __d3[0];
+  js::Obj<::rs::internal::lanes::Bounded> b = __d3[1];
+  if (!(((js::deref(a, "s")->s[0] > 0.0) && (js::deref(b, "s")->s[0] > 0.0)))) {
+    return js::cast<js::Opt<double>>(js::undefined);  // cor.ts:169
   }  // cor.ts:169
-  std::array<double, 2> r = ::rs::special::dd::ddDiv(sxy, ::rs::special::dd::ddMul(::rs::htest::cor::ddSqrt(sxx), ::rs::htest::cor::ddSqrt(syy)));  // cor.ts:170
+  std::array<double, 2> s = ::rs::special::dd::ddDiv(js::deref(xy, "s")->s, [&]() -> std::array<double, 2> { auto __arg4 = ::rs::htest::cor::ddSqrt(js::deref(a, "s")->s); auto __arg5 = ::rs::htest::cor::ddSqrt(js::deref(b, "s")->s); return ::rs::special::dd::ddMul(__arg4, __arg5); }());  // cor.ts:170
+  double r = js::Math::abs(s[0]);  // cor.ts:171
+  double lost = ((((((js::deref(xy, "lost")->lost / js::Math::abs(js::deref(xy, "s")->s[0])) + (js::deref(a, "lost")->lost / js::deref(a, "s")->s[0])) + (js::deref(b, "lost")->lost / js::deref(b, "s")->s[0])) + js::pow(2.0, (-90.0)))) * r);  // cor.ts:173
+  if (!(((r + lost) < 1.0))) {
+    return js::cast<js::Opt<double>>(js::undefined);  // cor.ts:174
+  }  // cor.ts:174
+  return ::rs::internal::summary::settled([&]() { auto __o6 = js::make<::rs::internal::lanes::Bounded>(); __o6->s = s; __o6->lost = lost; return __o6; }());  // cor.ts:175
+}
+
+// cor.ts:179
+std::array<double, 2> pearsonOf(const js::Obj<::rs::internal::summary::Center>& dx, const js::Obj<::rs::internal::summary::Center>& dy) {
+  auto __d7 = ::rs::internal::summary::sumProducts3(dx, dy);  // cor.ts:181
+  std::array<double, 2> sxy = __d7[0];
+  std::array<double, 2> sxx = __d7[1];
+  std::array<double, 2> syy = __d7[2];
+  if (((sxx[0] == 0.0) || (syy[0] == 0.0))) {
+    return std::array<double, 2>{js::NaN, 0.0};  // cor.ts:182
+  }  // cor.ts:182
+  std::array<double, 2> r = ::rs::special::dd::ddDiv(sxy, ::rs::special::dd::ddMul(::rs::htest::cor::ddSqrt(sxx), ::rs::htest::cor::ddSqrt(syy)));  // cor.ts:183
   if ((r[0] >= 1.0)) {
-    return std::array<double, 2>{1.0, 0.0};  // cor.ts:171
-  }  // cor.ts:171
+    return std::array<double, 2>{1.0, 0.0};  // cor.ts:184
+  }  // cor.ts:184
   if ((r[0] <= (-1.0))) {
-    return std::array<double, 2>{(-1.0), 0.0};  // cor.ts:172
-  }  // cor.ts:172
-  return r;  // cor.ts:173
+    return std::array<double, 2>{(-1.0), 0.0};  // cor.ts:185
+  }  // cor.ts:185
+  return r;  // cor.ts:186
 }
 
-// cor.ts:177
+// cor.ts:190
 double tFromR(std::array<double, 2> r, double df) {
-  std::array<double, 2> q = ::rs::special::dd::ddMul(::rs::special::dd::ddSub(std::array<double, 2>{1.0, 0.0}, r), ::rs::special::dd::ddAdd(std::array<double, 2>{1.0, 0.0}, r));  // cor.ts:178
-  return (((js::Math::sqrt(df) * r[0])) / js::Math::sqrt(q[0]));  // cor.ts:179
+  std::array<double, 2> q = ::rs::special::dd::ddMul(::rs::special::dd::ddSub(std::array<double, 2>{1.0, 0.0}, r), ::rs::special::dd::ddAdd(std::array<double, 2>{1.0, 0.0}, r));  // cor.ts:191
+  return (((js::Math::sqrt(df) * r[0])) / js::Math::sqrt(q[0]));  // cor.ts:192
 }
 
-// cor.ts:182
+// cor.ts:195
 double atanhDD(std::array<double, 2> r) {
   if ((js::Math::abs(r[0]) < 0.5)) {
-    return js::Math::atanh(r[0]);  // cor.ts:183
-  }  // cor.ts:183
-  return (0.5 * js::Math::log((::rs::special::dd::ddAdd(std::array<double, 2>{1.0, 0.0}, r)[0] / ::rs::special::dd::ddSub(std::array<double, 2>{1.0, 0.0}, r)[0])));  // cor.ts:184
+    return js::Math::atanh(r[0]);  // cor.ts:196
+  }  // cor.ts:196
+  return (0.5 * js::Math::log((::rs::special::dd::ddAdd(std::array<double, 2>{1.0, 0.0}, r)[0] / ::rs::special::dd::ddSub(std::array<double, 2>{1.0, 0.0}, r)[0])));  // cor.ts:197
 }
 
-// cor.ts:188
+// cor.ts:201
 double pFromT(double t, double df, const js::String& alternative) {
   if ((alternative == std::string_view("less", 4))) {
-    return ::rs::distributions::t::pt1(t, df, true, false);  // cor.ts:189
-  }  // cor.ts:189
+    return ::rs::distributions::t::pt1(t, df, true, false);  // cor.ts:202
+  }  // cor.ts:202
   if ((alternative == std::string_view("greater", 7))) {
-    return ::rs::distributions::t::pt1(t, df, false, false);  // cor.ts:190
-  }  // cor.ts:190
-  return (2.0 * js::Math::min(::rs::distributions::t::pt1(t, df, true, false), ::rs::distributions::t::pt1(t, df, false, false)));  // cor.ts:191
+    return ::rs::distributions::t::pt1(t, df, false, false);  // cor.ts:203
+  }  // cor.ts:203
+  return (2.0 * js::Math::min(::rs::distributions::t::pt1(t, df, true, false), ::rs::distributions::t::pt1(t, df, false, false)));  // cor.ts:204
 }
 
-// cor.ts:194
+// cor.ts:207
 double pFromZ(double z, const js::String& alternative) {
   if ((alternative == std::string_view("less", 4))) {
-    return js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(z)));  // cor.ts:195
-  }  // cor.ts:195
+    return js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(z)));  // cor.ts:208
+  }  // cor.ts:208
   if ((alternative == std::string_view("greater", 7))) {
-    return js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(z), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o4 = js::make<::rs::distributions::normal::NormalOptions>(); __o4->lowerTail = js::cast<js::Opt<bool>>(false); return __o4; }())));  // cor.ts:196
-  }  // cor.ts:196
-  return (2.0 * js::Math::min(js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(z))), js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(z), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o5 = js::make<::rs::distributions::normal::NormalOptions>(); __o5->lowerTail = js::cast<js::Opt<bool>>(false); return __o5; }())))));  // cor.ts:197
+    return js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(z), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o8 = js::make<::rs::distributions::normal::NormalOptions>(); __o8->lowerTail = js::cast<js::Opt<bool>>(false); return __o8; }())));  // cor.ts:209
+  }  // cor.ts:209
+  return (2.0 * js::Math::min(js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(z))), js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(z), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o9 = js::make<::rs::distributions::normal::NormalOptions>(); __o9->lowerTail = js::cast<js::Opt<bool>>(false); return __o9; }())))));  // cor.ts:210
 }
 
-// cor.ts:215
+// cor.ts:228
 double kendallSFast(const js::Array<double>& x, const js::Array<double>& y) {
-  double n = js::length(x);  // cor.ts:216
-  js::Array<double> idx = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; });  // cor.ts:217
-  idx.sort([&](double a, double b) -> double { return (((js::get(x, a) < js::get(x, b)) ? (-1.0) : ((js::get(x, a) > js::get(x, b)) ? 1.0 : ((js::get(y, a) < js::get(y, b)) ? (-1.0) : ((js::get(y, a) > js::get(y, b)) ? 1.0 : 0.0))))); });  // cor.ts:218
-  double n1 = 0.0;  // cor.ts:220
-  double n3 = 0.0;  // cor.ts:221
+  double n = js::length(x);  // cor.ts:229
+  js::Array<double> idx = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; });  // cor.ts:230
+  idx.sort([&](double a, double b) -> double { return (((js::get(x, a) < js::get(x, b)) ? (-1.0) : ((js::get(x, a) > js::get(x, b)) ? 1.0 : ((js::get(y, a) < js::get(y, b)) ? (-1.0) : ((js::get(y, a) > js::get(y, b)) ? 1.0 : 0.0))))); });  // cor.ts:231
+  double n1 = 0.0;  // cor.ts:233
+  double n3 = 0.0;  // cor.ts:234
   for (double i = 0.0; (i < n); ) {
-    double j = i;  // cor.ts:223
+    double j = i;  // cor.ts:236
     while ((((j + 1.0) < n) && (js::get(x, js::get(idx, js::ii((j + 1.0)))) == js::get(x, js::get(idx, js::ii(i)))))) {
-      j++;  // cor.ts:224
-    }  // cor.ts:224
-    (n1 += ((((((j - i) + 1.0)) * ((j - i)))) / 2.0));  // cor.ts:225
+      j++;  // cor.ts:237
+    }  // cor.ts:237
+    (n1 += ((((((j - i) + 1.0)) * ((j - i)))) / 2.0));  // cor.ts:238
     for (double k = i; (k <= j); ) {
-      double m = k;  // cor.ts:227
+      double m = k;  // cor.ts:240
       while ((((m + 1.0) <= j) && (js::get(y, js::get(idx, js::ii((m + 1.0)))) == js::get(y, js::get(idx, js::ii(k)))))) {
-        m++;  // cor.ts:228
-      }  // cor.ts:228
-      (n3 += ((((((m - k) + 1.0)) * ((m - k)))) / 2.0));  // cor.ts:229
-      (k = (m + 1.0));  // cor.ts:230
-    }  // cor.ts:226
-    (i = (j + 1.0));  // cor.ts:232
-  }  // cor.ts:222
-  double n2 = 0.0;  // cor.ts:234
-  for (double t : js::arg_copy(::rs::internal::summary::tieCounts(y))) {
-    (n2 += (((t * ((t - 1.0)))) / 2.0));  // cor.ts:235
+        m++;  // cor.ts:241
+      }  // cor.ts:241
+      (n3 += ((((((m - k) + 1.0)) * ((m - k)))) / 2.0));  // cor.ts:242
+      (k = (m + 1.0));  // cor.ts:243
+    }  // cor.ts:239
+    (i = (j + 1.0));  // cor.ts:245
   }  // cor.ts:235
-  js::Float64Array a = js::Float64Array(js::Array_from<double>(idx, [&](double i) -> double { return js::get(y, i); }));  // cor.ts:237
-  js::Float64Array b = js::Float64Array(n);  // cor.ts:238
-  double swaps = 0.0;  // cor.ts:239
+  double n2 = 0.0;  // cor.ts:247
+  for (double t : js::arg_copy(::rs::internal::summary::tieCounts(y))) {
+    (n2 += (((t * ((t - 1.0)))) / 2.0));  // cor.ts:248
+  }  // cor.ts:248
+  js::Float64Array a = js::Float64Array(js::Array_from<double>(idx, [&](double i) -> double { return js::get(y, i); }));  // cor.ts:250
+  js::Float64Array b = js::Float64Array(n);  // cor.ts:251
+  double swaps = 0.0;  // cor.ts:252
   for (double w = 1.0; (w < n); (w *= 2.0)) {
     for (double lo = 0.0; (lo < n); (lo += (2.0 * w))) {
-      double mid = js::Math::min((lo + w), n);  // cor.ts:242
-      double hi = js::Math::min((lo + (2.0 * w)), n);  // cor.ts:243
-      double i = lo;  // cor.ts:244
-      double j = mid;  // cor.ts:245
-      double k = lo;  // cor.ts:246
+      double mid = js::Math::min((lo + w), n);  // cor.ts:255
+      double hi = js::Math::min((lo + (2.0 * w)), n);  // cor.ts:256
+      double i = lo;  // cor.ts:257
+      double j = mid;  // cor.ts:258
+      double k = lo;  // cor.ts:259
       while (((i < mid) && (j < hi))) {
         if ((js::get(a, js::ii(j)) < js::get(a, js::ii(i)))) {
-          (swaps += (mid - i));  // cor.ts:249
-          (js::ref(b, js::ii(k++)) = js::get(a, js::ii(j++)));  // cor.ts:250
-        }  // cor.ts:248
+          (swaps += (mid - i));  // cor.ts:262
+          (js::ref(b, js::ii(k++)) = js::get(a, js::ii(j++)));  // cor.ts:263
+        }  // cor.ts:261
         else {
-          (js::ref(b, js::ii(k++)) = js::get(a, js::ii(i++)));  // cor.ts:251
+          (js::ref(b, js::ii(k++)) = js::get(a, js::ii(i++)));  // cor.ts:264
         }
-      }  // cor.ts:247
+      }  // cor.ts:260
       while ((i < mid)) {
-        (js::ref(b, js::ii(k++)) = js::get(a, js::ii(i++)));  // cor.ts:253
-      }  // cor.ts:253
+        (js::ref(b, js::ii(k++)) = js::get(a, js::ii(i++)));  // cor.ts:266
+      }  // cor.ts:266
       while ((j < hi)) {
-        (js::ref(b, js::ii(k++)) = js::get(a, js::ii(j++)));  // cor.ts:254
-      }  // cor.ts:254
-    }  // cor.ts:241
-    [&]() { auto __d6 = std::make_tuple(b, a); a = js::cast<js::Float64Array>(std::get<0>(__d6)); b = js::cast<js::Float64Array>(std::get<1>(__d6)); }();  // cor.ts:256
-  }  // cor.ts:240
-  return (((((((n * ((n - 1.0)))) / 2.0) - n1) - n2) + n3) - (2.0 * swaps));  // cor.ts:258
+        (js::ref(b, js::ii(k++)) = js::get(a, js::ii(j++)));  // cor.ts:267
+      }  // cor.ts:267
+    }  // cor.ts:254
+    [&]() { auto __d10 = std::make_tuple(b, a); a = js::cast<js::Float64Array>(std::get<0>(__d10)); b = js::cast<js::Float64Array>(std::get<1>(__d10)); }();  // cor.ts:269
+  }  // cor.ts:253
+  return (((((((n * ((n - 1.0)))) / 2.0) - n1) - n2) + n3) - (2.0 * swaps));  // cor.ts:271
 }
 
-// cor.ts:262
+// cor.ts:275
 js::Obj<::rs::htest::cor::KendallStats> kendall(const js::Array<double>& x, const js::Array<double>& y) {
-  double n = js::length(x);  // cor.ts:263
-  double s = 0.0;  // cor.ts:264
+  double n = js::length(x);  // cor.ts:276
+  double s = 0.0;  // cor.ts:277
   if ((n >= 64.0)) {
-    (s = ::rs::htest::cor::kendallSFast(x, y));  // cor.ts:265
-  }  // cor.ts:265
+    (s = ::rs::htest::cor::kendallSFast(x, y));  // cor.ts:278
+  }  // cor.ts:278
   else {
     for (double i = 0.0; (i < n); i++) {
-      double xi = js::get(x, js::ii(i));  // cor.ts:267
-      double yi = js::get(y, js::ii(i));  // cor.ts:268
+      double xi = js::get(x, js::ii(i));  // cor.ts:280
+      double yi = js::get(y, js::ii(i));  // cor.ts:281
       for (double j = (i + 1.0); (j < n); j++) {
-        double a = ((((js::get(x, js::ii(j)) > xi) ? 1.0 : 0.0)) - (((js::get(x, js::ii(j)) < xi) ? 1.0 : 0.0)));  // cor.ts:270
-        double b = ((((js::get(y, js::ii(j)) > yi) ? 1.0 : 0.0)) - (((js::get(y, js::ii(j)) < yi) ? 1.0 : 0.0)));  // cor.ts:271
-        (s += (a * b));  // cor.ts:272
-      }  // cor.ts:269
-    }  // cor.ts:266
+        double a = ((((js::get(x, js::ii(j)) > xi) ? 1.0 : 0.0)) - (((js::get(x, js::ii(j)) < xi) ? 1.0 : 0.0)));  // cor.ts:283
+        double b = ((((js::get(y, js::ii(j)) > yi) ? 1.0 : 0.0)) - (((js::get(y, js::ii(j)) < yi) ? 1.0 : 0.0)));  // cor.ts:284
+        (s += (a * b));  // cor.ts:285
+      }  // cor.ts:282
+    }  // cor.ts:279
   }
-  js::Array<double> tx = ::rs::internal::summary::tieCounts(x);  // cor.ts:275
-  js::Array<double> ty = ::rs::internal::summary::tieCounts(y);  // cor.ts:276
-  double pairs = (((n * ((n - 1.0)))) / 2.0);  // cor.ts:277
-  double px = js::cast<double>(tx.reduce([&](double a, double t) -> double { return (a + (((t * ((t - 1.0)))) / 2.0)); }, 0.0));  // cor.ts:278
-  double py = js::cast<double>(ty.reduce([&](double a, double t) -> double { return (a + (((t * ((t - 1.0)))) / 2.0)); }, 0.0));  // cor.ts:279
-  double tau = ((((n < 2.0) || (px == pairs)) || (py == pairs)) ? js::NaN : (((px == 0.0) && (py == 0.0)) ? (s / pairs) : (s / js::Math::sqrt((((pairs - px)) * ((pairs - py)))))));  // cor.ts:281
-  return [&]() { auto __o7 = js::make<::rs::htest::cor::KendallStats>(); __o7->s = s; __o7->tau = tau; __o7->ties = ((js::length(tx) > 0.0) || (js::length(ty) > 0.0)); __o7->tx = tx; __o7->ty = ty; return __o7; }();  // cor.ts:282
+  js::Array<double> tx = ::rs::internal::summary::tieCounts(x);  // cor.ts:288
+  js::Array<double> ty = ::rs::internal::summary::tieCounts(y);  // cor.ts:289
+  double pairs = (((n * ((n - 1.0)))) / 2.0);  // cor.ts:290
+  double px = js::cast<double>(tx.reduce([&](double a, double t) -> double { return (a + (((t * ((t - 1.0)))) / 2.0)); }, 0.0));  // cor.ts:291
+  double py = js::cast<double>(ty.reduce([&](double a, double t) -> double { return (a + (((t * ((t - 1.0)))) / 2.0)); }, 0.0));  // cor.ts:292
+  double tau = ((((n < 2.0) || (px == pairs)) || (py == pairs)) ? js::NaN : (((px == 0.0) && (py == 0.0)) ? (s / pairs) : (s / js::Math::sqrt((((pairs - px)) * ((pairs - py)))))));  // cor.ts:294
+  return [&]() { auto __o11 = js::make<::rs::htest::cor::KendallStats>(); __o11->s = s; __o11->tau = tau; __o11->ties = ((js::length(tx) > 0.0) || (js::length(ty) > 0.0)); __o11->tx = tx; __o11->ty = ty; return __o11; }();  // cor.ts:295
 }
 
-double MAX_KENDALL_EXACT_N = js::module_init<double>([]() -> double { return 1290.0; }, "cor.ts:286");  // cor.ts:286
-// cor.ts:293
+double MAX_KENDALL_EXACT_N = js::module_init<double>([]() -> double { return 1290.0; }, "cor.ts:299");  // cor.ts:299
+// cor.ts:306
 double kendallCdf(double n, double c) {
-  double total = (((n * ((n - 1.0)))) / 2.0);  // cor.ts:294
+  double total = (((n * ((n - 1.0)))) / 2.0);  // cor.ts:307
   if ((c < 0.0)) {
-    return 0.0;  // cor.ts:295
-  }  // cor.ts:295
+    return 0.0;  // cor.ts:308
+  }  // cor.ts:308
   if ((c >= total)) {
-    return 1.0;  // cor.ts:296
-  }  // cor.ts:296
-  js::Float64Array p = js::Float64Array((c + 1.0));  // cor.ts:297
-  (js::ref(p, js::ii(0.0)) = 1.0);  // cor.ts:298
+    return 1.0;  // cor.ts:309
+  }  // cor.ts:309
+  js::Float64Array p = js::Float64Array((c + 1.0));  // cor.ts:310
+  (js::ref(p, js::ii(0.0)) = 1.0);  // cor.ts:311
   for (double j = 2.0; (j <= n); j++) {
-    js::Float64Array cum = js::Float64Array((c + 1.0));  // cor.ts:301
-    double acc = 0.0;  // cor.ts:302
+    js::Float64Array cum = js::Float64Array((c + 1.0));  // cor.ts:314
+    double acc = 0.0;  // cor.ts:315
     for (double k = 0.0; (k <= c); k++) {
-      (acc += js::get(p, js::ii(k)));  // cor.ts:304
-      (js::ref(cum, js::ii(k)) = acc);  // cor.ts:305
-    }  // cor.ts:303
-    js::Float64Array next = js::Float64Array((c + 1.0));  // cor.ts:307
+      (acc += js::get(p, js::ii(k)));  // cor.ts:317
+      (js::ref(cum, js::ii(k)) = acc);  // cor.ts:318
+    }  // cor.ts:316
+    js::Float64Array next = js::Float64Array((c + 1.0));  // cor.ts:320
     for (double k = 0.0; (k <= c); k++) {
-      (js::ref(next, js::ii(k)) = (((js::get(cum, js::ii(k)) - (((k >= j) ? js::get(cum, js::ii((k - j))) : 0.0)))) / j));  // cor.ts:308
-    }  // cor.ts:308
-    (p = next);  // cor.ts:309
-  }  // cor.ts:299
-  double sum = 0.0;  // cor.ts:311
+      (js::ref(next, js::ii(k)) = (((js::get(cum, js::ii(k)) - (((k >= j) ? js::get(cum, js::ii((k - j))) : 0.0)))) / j));  // cor.ts:321
+    }  // cor.ts:321
+    (p = next);  // cor.ts:322
+  }  // cor.ts:312
+  double sum = 0.0;  // cor.ts:324
   {
-    const double __start8 = c;  // cor.ts:312
-    if (js::Number::isInteger(__start8)) for (double k = __start8; (k >= 0.0); k--) {
-      (sum += js::get(p, js::ii(k)));  // cor.ts:312
+    const double __start12 = c;  // cor.ts:325
+    if (js::Number::isInteger(__start12)) for (double k = __start12; (k >= 0.0); k--) {
+      (sum += js::get(p, js::ii(k)));  // cor.ts:325
     }
-    else for (double k = __start8; (k >= 0.0); k--) {
-      (sum += js::get(p, k));  // cor.ts:312
+    else for (double k = __start12; (k >= 0.0); k--) {
+      (sum += js::get(p, k));  // cor.ts:325
     }
   }
-  return js::Math::min(1.0, sum);  // cor.ts:313
+  return js::Math::min(1.0, sum);  // cor.ts:326
 }
 
-js::Map<double, js::Float64Array> spearmanCountsCache = js::module_init<js::Map<double, js::Float64Array>>([]() -> js::Map<double, js::Float64Array> { return js::Map<double, js::Float64Array>(); }, "cor.ts:319");  // cor.ts:319
-// cor.ts:320
+js::Map<double, js::Float64Array> spearmanCountsCache = js::module_init<js::Map<double, js::Float64Array>>([]() -> js::Map<double, js::Float64Array> { return js::Map<double, js::Float64Array>(); }, "cor.ts:332");  // cor.ts:332
+// cor.ts:333
 js::Float64Array spearmanCounts(double n) {
-  js::Opt<js::Float64Array> cached = js::cast<js::Opt<js::Float64Array>>(::rs::htest::cor::spearmanCountsCache.get(n));  // cor.ts:321
+  js::Opt<js::Float64Array> cached = js::cast<js::Opt<js::Float64Array>>(::rs::htest::cor::spearmanCountsCache.get(n));  // cor.ts:334
   if (!js::is_undefined(cached)) {
-    return js::cast<js::Float64Array>(cached);  // cor.ts:322
-  }  // cor.ts:322
-  double maxS = (((n * (((n * n) - 1.0)))) / 3.0);  // cor.ts:323
-  double size = js::shl(1.0, n);  // cor.ts:324
-  js::Array<js::Opt<js::Float64Array>> dp = js::cast<js::Array<js::Opt<js::Float64Array>>>(js::Array<js::Value>::of_length(size));  // cor.ts:326
-  (js::ref(dp, js::ii(0.0)) = js::cast<js::Opt<js::Float64Array>>(js::Float64Array((maxS + 1.0))));  // cor.ts:327
-  (js::ref(js::cast<js::Float64Array>(js::get(dp, js::ii(0.0))), js::ii(0.0)) = 1.0);  // cor.ts:328
+    return js::cast<js::Float64Array>(cached);  // cor.ts:335
+  }  // cor.ts:335
+  double maxS = (((n * (((n * n) - 1.0)))) / 3.0);  // cor.ts:336
+  double size = js::shl(1.0, n);  // cor.ts:337
+  js::Array<js::Opt<js::Float64Array>> dp = js::cast<js::Array<js::Opt<js::Float64Array>>>(js::Array<js::Value>::of_length(size));  // cor.ts:339
+  (js::ref(dp, js::ii(0.0)) = js::cast<js::Opt<js::Float64Array>>(js::Float64Array((maxS + 1.0))));  // cor.ts:340
+  (js::ref(js::cast<js::Float64Array>(js::get(dp, js::ii(0.0))), js::ii(0.0)) = 1.0);  // cor.ts:341
   auto pop = [&](double m) -> double {
-  double c = 0.0;  // cor.ts:330
+  double c = 0.0;  // cor.ts:343
   for (; js::truthy(m); (m = js::cast<double>(js::band(js::cast<double>(m), (m - 1.0))))) {
-    c++;  // cor.ts:331
-  }  // cor.ts:331
-  return c;  // cor.ts:332
-};  // cor.ts:329
+    c++;  // cor.ts:344
+  }  // cor.ts:344
+  return c;  // cor.ts:345
+};  // cor.ts:342
   for (double mask = 0.0; (mask < size); mask++) {
-    js::Opt<js::Float64Array> cur = js::get(dp, js::ii(mask));  // cor.ts:335
+    js::Opt<js::Float64Array> cur = js::get(dp, js::ii(mask));  // cor.ts:348
     if (js::is_undefined(cur)) {
       continue;
-    }  // cor.ts:336
-    double pos = js::fn_of(pop, "pop")(mask);  // cor.ts:337
+    }  // cor.ts:349
+    double pos = js::fn_of(pop, "pop")(mask);  // cor.ts:350
     for (double v = 0.0; (v < n); v++) {
       if (js::truthy(js::band(mask, (js::shl(1.0, v))))) {
         continue;
-      }  // cor.ts:339
-      double d2 = js::pow(((v - pos)), 2.0);  // cor.ts:340
-      double nm = js::bor(mask, (js::shl(1.0, v)));  // cor.ts:341
-      js::Float64Array dst = js::cast<js::Float64Array>(((js::is_unset(js::ref(dp, js::ii(nm))) ? (js::ref(dp, js::ii(nm)) = js::cast<js::Opt<js::Float64Array>>(js::Float64Array((maxS + 1.0)))) : js::ref(dp, js::ii(nm)))));  // cor.ts:342
+      }  // cor.ts:352
+      double d2 = js::pow(((v - pos)), 2.0);  // cor.ts:353
+      double nm = js::bor(mask, (js::shl(1.0, v)));  // cor.ts:354
+      js::Float64Array dst = js::cast<js::Float64Array>(((js::is_unset(js::ref(dp, js::ii(nm))) ? (js::ref(dp, js::ii(nm)) = js::cast<js::Opt<js::Float64Array>>(js::Float64Array((maxS + 1.0)))) : js::ref(dp, js::ii(nm)))));  // cor.ts:355
       for (double s = 0.0; ((s + d2) <= maxS); s++) {
         if (js::truthy(js::get_opt(js::cast<js::Float64Array>(cur), js::ii(s)))) {
-          (js::ref(dst, (s + d2)) += js::get(js::cast<js::Float64Array>(cur), js::ii(s)));  // cor.ts:343
-        }  // cor.ts:343
-      }  // cor.ts:343
-    }  // cor.ts:338
+          (js::ref(dst, (s + d2)) += js::get(js::cast<js::Float64Array>(cur), js::ii(s)));  // cor.ts:356
+        }  // cor.ts:356
+      }  // cor.ts:356
+    }  // cor.ts:351
     if ((mask != (size - 1.0))) {
-      (js::ref(dp, js::ii(mask)) = js::cast<js::Opt<js::Float64Array>>(js::undefined));  // cor.ts:345
-    }  // cor.ts:345
-  }  // cor.ts:334
-  js::Float64Array out = js::cast<js::Float64Array>(js::get(dp, js::ii((size - 1.0))));  // cor.ts:347
-  js::cast<js::Map<double, js::Float64Array>>(::rs::htest::cor::spearmanCountsCache.set(n, out));  // cor.ts:348
-  return out;  // cor.ts:349
+      (js::ref(dp, js::ii(mask)) = js::cast<js::Opt<js::Float64Array>>(js::undefined));  // cor.ts:358
+    }  // cor.ts:358
+  }  // cor.ts:347
+  js::Float64Array out = js::cast<js::Float64Array>(js::get(dp, js::ii((size - 1.0))));  // cor.ts:360
+  js::cast<js::Map<double, js::Float64Array>>(::rs::htest::cor::spearmanCountsCache.set(n, out));  // cor.ts:361
+  return out;  // cor.ts:362
 }
 
-js::Array<double> C = js::module_init<js::Array<double>>([]() -> js::Array<double> { return js::Array<double>{0.2274, 0.2531, 0.1745, 0.0758, 0.1033, 0.3932, 0.0879, 0.0151, 0.0072, 0.0831, 0.0131, 0.00046}; }, "cor.ts:353");  // cor.ts:353
-// cor.ts:359
+js::Array<double> C = js::module_init<js::Array<double>>([]() -> js::Array<double> { return js::Array<double>{0.2274, 0.2531, 0.1745, 0.0758, 0.1033, 0.3932, 0.0879, 0.0151, 0.0072, 0.0831, 0.0131, 0.00046}; }, "cor.ts:366");  // cor.ts:366
+// cor.ts:372
 double spearmanEdgeworth(double n, double is, bool lower) {
-  double js_ = is;  // cor.ts:360
+  double js_ = is;  // cor.ts:373
   if ((js::mod(js_, 2.0) != 0.0)) {
-    (js_ += 1.0);  // cor.ts:361
-  }  // cor.ts:361
-  double b = (1.0 / n);  // cor.ts:362
-  double x = (((((((6.0 * ((js_ - 1.0))) * b)) / (((n * n) - 1.0))) - 1.0)) * js::Math::sqrt(((1.0 / b) - 1.0)));  // cor.ts:363
-  double y = (x * x);  // cor.ts:364
-  double u = ((x * b) * (((js::get(::rs::htest::cor::C, js::ii(0.0)) + (b * ((js::get(::rs::htest::cor::C, js::ii(1.0)) + (js::get(::rs::htest::cor::C, js::ii(2.0)) * b))))) + (y * ((((-js::get(::rs::htest::cor::C, js::ii(3.0))) + (b * ((js::get(::rs::htest::cor::C, js::ii(4.0)) + (js::get(::rs::htest::cor::C, js::ii(5.0)) * b))))) - ((y * b) * (((js::get(::rs::htest::cor::C, js::ii(6.0)) + (js::get(::rs::htest::cor::C, js::ii(7.0)) * b)) - (y * (((js::get(::rs::htest::cor::C, js::ii(8.0)) - (js::get(::rs::htest::cor::C, js::ii(9.0)) * b)) + ((y * b) * ((js::get(::rs::htest::cor::C, js::ii(10.0)) - (js::get(::rs::htest::cor::C, js::ii(11.0)) * y))))))))))))))));  // cor.ts:365
-  double e = (u / js::Math::exp((y / 2.0)));  // cor.ts:371
-  double p = (lower ? (js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(x))) - e) : (e + js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(x), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o9 = js::make<::rs::distributions::normal::NormalOptions>(); __o9->lowerTail = js::cast<js::Opt<bool>>(false); return __o9; }())))));  // cor.ts:372
-  return js::Math::min(1.0, js::Math::max(0.0, p));  // cor.ts:373
+    (js_ += 1.0);  // cor.ts:374
+  }  // cor.ts:374
+  double b = (1.0 / n);  // cor.ts:375
+  double x = (((((((6.0 * ((js_ - 1.0))) * b)) / (((n * n) - 1.0))) - 1.0)) * js::Math::sqrt(((1.0 / b) - 1.0)));  // cor.ts:376
+  double y = (x * x);  // cor.ts:377
+  double u = ((x * b) * (((js::get(::rs::htest::cor::C, js::ii(0.0)) + (b * ((js::get(::rs::htest::cor::C, js::ii(1.0)) + (js::get(::rs::htest::cor::C, js::ii(2.0)) * b))))) + (y * ((((-js::get(::rs::htest::cor::C, js::ii(3.0))) + (b * ((js::get(::rs::htest::cor::C, js::ii(4.0)) + (js::get(::rs::htest::cor::C, js::ii(5.0)) * b))))) - ((y * b) * (((js::get(::rs::htest::cor::C, js::ii(6.0)) + (js::get(::rs::htest::cor::C, js::ii(7.0)) * b)) - (y * (((js::get(::rs::htest::cor::C, js::ii(8.0)) - (js::get(::rs::htest::cor::C, js::ii(9.0)) * b)) + ((y * b) * ((js::get(::rs::htest::cor::C, js::ii(10.0)) - (js::get(::rs::htest::cor::C, js::ii(11.0)) * y))))))))))))))));  // cor.ts:378
+  double e = (u / js::Math::exp((y / 2.0)));  // cor.ts:384
+  double p = (lower ? (js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(x))) - e) : (e + js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(x), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o13 = js::make<::rs::distributions::normal::NormalOptions>(); __o13->lowerTail = js::cast<js::Opt<bool>>(false); return __o13; }())))));  // cor.ts:385
+  return js::Math::min(1.0, js::Math::max(0.0, p));  // cor.ts:386
 }
 
-// cor.ts:377
+// cor.ts:390
 double spearmanTail(double n, double q, bool lower) {
-  double maxS = (((n * (((n * n) - 1.0)))) / 3.0);  // cor.ts:378
+  double maxS = (((n * (((n * n) - 1.0)))) / 3.0);  // cor.ts:391
   if ((n <= 9.0)) {
-    js::Float64Array counts = ::rs::htest::cor::spearmanCounts(n);  // cor.ts:380
-    double fact = 1.0;  // cor.ts:381
+    js::Float64Array counts = ::rs::htest::cor::spearmanCounts(n);  // cor.ts:393
+    double fact = 1.0;  // cor.ts:394
     for (double k = 2.0; (k <= n); k++) {
-      (fact *= k);  // cor.ts:382
-    }  // cor.ts:382
-    double c = 0.0;  // cor.ts:383
+      (fact *= k);  // cor.ts:395
+    }  // cor.ts:395
+    double c = 0.0;  // cor.ts:396
     if (lower) {
       {
-        const double __start10 = js::Math::min(q, maxS);  // cor.ts:384
-        if (js::Number::isInteger(__start10)) for (double s = __start10; (s >= 0.0); s--) {
-          (c += js::get(counts, js::ii(s)));  // cor.ts:384
+        const double __start14 = js::Math::min(q, maxS);  // cor.ts:397
+        if (js::Number::isInteger(__start14)) for (double s = __start14; (s >= 0.0); s--) {
+          (c += js::get(counts, js::ii(s)));  // cor.ts:397
         }
-        else for (double s = __start10; (s >= 0.0); s--) {
-          (c += js::get(counts, s));  // cor.ts:384
+        else for (double s = __start14; (s >= 0.0); s--) {
+          (c += js::get(counts, s));  // cor.ts:397
         }
       }
-    }  // cor.ts:384
+    }  // cor.ts:397
     else {
       {
-        const double __start11 = maxS;  // cor.ts:385
-        if (js::Number::isInteger(__start11)) for (double s = __start11; (s >= js::Math::max(q, 0.0)); s--) {
-          (c += js::get(counts, js::ii(s)));  // cor.ts:385
+        const double __start15 = maxS;  // cor.ts:398
+        if (js::Number::isInteger(__start15)) for (double s = __start15; (s >= js::Math::max(q, 0.0)); s--) {
+          (c += js::get(counts, js::ii(s)));  // cor.ts:398
         }
-        else for (double s = __start11; (s >= js::Math::max(q, 0.0)); s--) {
-          (c += js::get(counts, s));  // cor.ts:385
+        else for (double s = __start15; (s >= js::Math::max(q, 0.0)); s--) {
+          (c += js::get(counts, s));  // cor.ts:398
         }
       }
     }
-    return (c / fact);  // cor.ts:386
-  }  // cor.ts:379
+    return (c / fact);  // cor.ts:399
+  }  // cor.ts:392
   if (lower) {
     if (((q + 1.0) > maxS)) {
-      return 1.0;  // cor.ts:390
-    }  // cor.ts:390
+      return 1.0;  // cor.ts:403
+    }  // cor.ts:403
     if (((q + 1.0) <= 0.0)) {
-      return 0.0;  // cor.ts:391
-    }  // cor.ts:391
-    return ::rs::htest::cor::spearmanEdgeworth(n, (q + 1.0), true);  // cor.ts:392
-  }  // cor.ts:388
+      return 0.0;  // cor.ts:404
+    }  // cor.ts:404
+    return ::rs::htest::cor::spearmanEdgeworth(n, (q + 1.0), true);  // cor.ts:405
+  }  // cor.ts:401
   if ((q <= 0.0)) {
-    return 1.0;  // cor.ts:394
-  }  // cor.ts:394
+    return 1.0;  // cor.ts:407
+  }  // cor.ts:407
   if ((q > maxS)) {
-    return 0.0;  // cor.ts:395
-  }  // cor.ts:395
-  return ::rs::htest::cor::spearmanEdgeworth(n, q, false);  // cor.ts:396
+    return 0.0;  // cor.ts:408
+  }  // cor.ts:408
+  return ::rs::htest::cor::spearmanEdgeworth(n, q, false);  // cor.ts:409
 }
 
-// cor.ts:446
+// cor.ts:459
 js::Obj<::rs::htest::cor::CorTestResult> corTest(std::variant<js::Array<double>, js::Float64Array, js::String> x, std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array> y, const js::Opt<js::Obj<::rs::htest::cor::CorTestOptions>>& options__arg) {
-  js::Obj<::rs::htest::cor::CorTestOptions> options = js::defaulted<js::Obj<::rs::htest::cor::CorTestOptions>>(options__arg, [&]() { return [&]() { auto __o13 = js::make<::rs::htest::cor::CorTestOptions>();  return __o13; }(); });
-  if (!js::options_known(options, ::rs::htest::cor::COR_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::cor::COR_TEST_KEYS), js::arg_copy(js::String("corTest"))); }  // cor.ts:448
-  if (js::Value __c14 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c14)) { ::rs::internal::checkOptions::checkOptionChoice(__c14, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::cor::COR_TEST_NA_ACTION_VALUES), js::arg_copy(js::String("corTest")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // cor.ts:449
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::String>>(x));  // cor.ts:450
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(y));  // cor.ts:451
+  js::Obj<::rs::htest::cor::CorTestOptions> options = js::defaulted<js::Obj<::rs::htest::cor::CorTestOptions>>(options__arg, [&]() { return [&]() { auto __o17 = js::make<::rs::htest::cor::CorTestOptions>();  return __o17; }(); });
+  if (!js::options_known(options, ::rs::htest::cor::COR_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::cor::COR_TEST_KEYS), js::arg_copy(js::String("corTest"))); }  // cor.ts:461
+  if (js::Value __c18 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c18)) { ::rs::internal::checkOptions::checkOptionChoice(__c18, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::cor::COR_TEST_NA_ACTION_VALUES), js::arg_copy(js::String("corTest")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // cor.ts:462
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array, js::String> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::String>>(x); }));  // cor.ts:463
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(y); }));  // cor.ts:464
   if (js::is_string(x)) {
-    auto __d15 = js::cast<js::Obj<::rs::_anon::corTest_Anon>>(::rs::models::naFail::testFormulaData<js::Obj<::rs::_anon::twoGroupData_Result>>(js::cast<js::String>(x), js::cast<js::Value>(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(y)), js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("corTest")), [&]() -> js::Obj<::rs::_anon::twoGroupData_Result> { return ::rs::htest::testFormula::correlationData(js::arg_copy(js::cast<js::String>(x)), js::arg_copy(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(y))); }));  // cor.ts:453
-    js::Obj<::rs::_anon::twoGroupData_Result> d = js::deref(__d15, "value")->value;
-    js::Obj<::rs::internal::dataUsage::Usage> usage = js::deref(__d15, "usage")->usage;
-    return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::htest::cor::corTest(js::cast<std::variant<js::Array<double>, js::Float64Array, js::String>>(js::deref(d, "x")->x), js::cast<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(js::deref(d, "y")->y), js::cast<js::Opt<js::Obj<::rs::htest::cor::CorTestOptions>>>(options)), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage));  // cor.ts:454
-  }  // cor.ts:452
-  ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("corTest(x, y) takes two samples, or corTest(\"~ x + y\", data)")));  // cor.ts:456
-  ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(y), js::arg_copy(js::String("y")), js::arg_copy(js::String("corTest(x, y) takes two samples, or corTest(\"~ x + y\", data)")));  // cor.ts:457
-  return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::htest::cor::corTestSamples(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x), js::cast<std::variant<js::Array<double>, js::Float64Array>>(y), options), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::pairUsage(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x), js::cast<std::variant<js::Array<double>, js::Float64Array>>(y)))));  // cor.ts:458
+    auto __d19 = js::cast<js::Obj<::rs::_anon::corTest_Anon>>(::rs::models::naFail::testFormulaData<js::Obj<::rs::_anon::twoGroupData_Result>>(js::cast<js::String>(x), js::cast<js::Value>(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(y)), js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("corTest")), [&]() -> js::Obj<::rs::_anon::twoGroupData_Result> { return ::rs::htest::testFormula::correlationData(js::arg_copy(js::cast<js::String>(x)), js::arg_copy(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(y))); }));  // cor.ts:466
+    js::Obj<::rs::_anon::twoGroupData_Result> d = js::deref(__d19, "value")->value;
+    js::Obj<::rs::internal::dataUsage::Usage> usage = js::deref(__d19, "usage")->usage;
+    return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::htest::cor::corTest(js::cast<std::variant<js::Array<double>, js::Float64Array, js::String>>(js::deref(d, "x")->x), js::cast<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(js::deref(d, "y")->y), js::cast<js::Opt<js::Obj<::rs::htest::cor::CorTestOptions>>>(options)), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage));  // cor.ts:467
+  }  // cor.ts:465
+  (js::is_sample(x) ? void() : ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("corTest(x, y) takes two samples, or corTest(\"~ x + y\", data)"))));  // cor.ts:469
+  (js::is_sample(y) ? void() : ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(y), js::arg_copy(js::String("y")), js::arg_copy(js::String("corTest(x, y) takes two samples, or corTest(\"~ x + y\", data)"))));  // cor.ts:470
+  return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::htest::cor::corTestSamples(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x), js::cast<std::variant<js::Array<double>, js::Float64Array>>(y), options), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::pairUsage(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x), js::cast<std::variant<js::Array<double>, js::Float64Array>>(y)))));  // cor.ts:471
 }
 
-// cor.ts:462
+// cor.ts:475
 js::Obj<::rs::htest::cor::CorTestResult> corTestSamples(const std::variant<js::Array<double>, js::Float64Array>& x, const std::variant<js::Array<double>, js::Float64Array>& y, const js::Obj<::rs::htest::cor::CorTestOptions>& options) {
   if ((js::length(x) != js::length(y))) {
-    throw js::TypeError(js::String("x and y must have the same length"));  // cor.ts:463
-  }  // cor.ts:463
-  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // cor.ts:464
-  js::String method = ::rs::htest::cor::matchMethod(js::arg_copy(js::deref(options, "method")->method));  // cor.ts:465
-  bool continuity = js::nullish<bool>(js::deref(options, "continuity")->continuity, [&]() { return false; });  // cor.ts:466
-  auto __d16 = [&]() -> std::array<js::Array<double>, 2> { auto __arg17 = js::arg_copy(js::Array_from<double>(x)); auto __arg18 = js::arg_copy(js::Array_from<double>(y)); return ::rs::internal::summary::completePairs(__arg17, __arg18); }();  // cor.ts:467
-  js::Array<double> xs = __d16[0];
-  js::Array<double> ys = __d16[1];
-  double n = js::length(xs);  // cor.ts:468
+    throw js::TypeError(js::String("x and y must have the same length"));  // cor.ts:476
+  }  // cor.ts:476
+  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // cor.ts:477
+  js::String method = ::rs::htest::cor::matchMethod(js::arg_copy(js::deref(options, "method")->method));  // cor.ts:478
+  bool continuity = js::nullish<bool>(js::deref(options, "continuity")->continuity, [&]() { return false; });  // cor.ts:479
+  auto __d20 = [&]() -> std::array<js::Array<double>, 2> { auto __arg21 = js::arg_copy(js::Array_from<double>(x)); auto __arg22 = js::arg_copy(js::Array_from<double>(y)); return ::rs::internal::summary::completePairs(__arg21, __arg22); }();  // cor.ts:480
+  js::Array<double> xs = __d20[0];
+  js::Array<double> ys = __d20[1];
+  double n = js::length(xs);  // cor.ts:481
   if ((method == std::string_view("pearson", 7))) {
-    double confLevel = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "confLevel")->confLevel), [&]() { return 0.95; });  // cor.ts:472
-    ::rs::htest::types::checkConfLevel(confLevel);  // cor.ts:473
+    double confLevel = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "confLevel")->confLevel), [&]() { return 0.95; });  // cor.ts:485
+    ::rs::htest::types::checkConfLevel(confLevel);  // cor.ts:486
     if ((n < 3.0)) {
-      throw js::Error(js::String("not enough finite observations"));  // cor.ts:474
-    }  // cor.ts:474
-    std::array<double, 2> r = ::rs::htest::cor::pearsonDD(xs, ys);  // cor.ts:475
-    double df = (n - 2.0);  // cor.ts:476
-    double t = (js::Number::isNaN(r[0]) ? js::NaN : ::rs::htest::cor::tFromR(r, df));  // cor.ts:477
-    js::Obj<::rs::htest::cor::CorTestResult> result = [&]() { auto __o19 = js::make<::rs::htest::cor::CorTestResult>(); __o19->method = js::String("Pearson's product-moment correlation"); __o19->alternative = alternative; __o19->statistic = t; __o19->statisticName = js::String("t"); __o19->parameter = js::cast<js::Opt<double>>(df); __o19->parameterName = js::cast<js::Opt<js::String>>(js::String("df")); __o19->pValue = ::rs::htest::cor::pFromT(t, df, alternative); __o19->estimate = r[0]; __o19->estimateNames = js::String("cor"); __o19->nullValue = 0.0; __o19->nullValueName = js::String("correlation"); __o19->warnings = ((js::Number::isNaN(r[0]) && ((::rs::htest::cor::finiteConstant(xs) || ::rs::htest::cor::finiteConstant(ys)))) ? js::Array<js::String>{::rs::htest::cor::SD_ZERO} : js::Array<js::String>{}); return __o19; }();  // cor.ts:478
+      throw js::Error(js::String("not enough finite observations"));  // cor.ts:487
+    }  // cor.ts:487
+    std::array<double, 2> r = ::rs::htest::cor::pearsonDD(xs, ys);  // cor.ts:488
+    double df = (n - 2.0);  // cor.ts:489
+    double t = (js::Number::isNaN(r[0]) ? js::NaN : ::rs::htest::cor::tFromR(r, df));  // cor.ts:490
+    js::Obj<::rs::htest::cor::CorTestResult> result = [&]() { auto __o23 = js::make<::rs::htest::cor::CorTestResult>(); __o23->method = js::String("Pearson's product-moment correlation"); __o23->alternative = alternative; __o23->statistic = t; __o23->statisticName = js::String("t"); __o23->parameter = js::cast<js::Opt<double>>(df); __o23->parameterName = js::cast<js::Opt<js::String>>(js::String("df")); __o23->pValue = ::rs::htest::cor::pFromT(t, df, alternative); __o23->estimate = r[0]; __o23->estimateNames = js::String("cor"); __o23->nullValue = 0.0; __o23->nullValueName = js::String("correlation"); __o23->warnings = ((js::Number::isNaN(r[0]) && ((::rs::htest::cor::finiteConstant(xs) || ::rs::htest::cor::finiteConstant(ys)))) ? js::Array<js::String>{::rs::htest::cor::SD_ZERO} : js::Array<js::String>{}); return __o23; }();  // cor.ts:491
     if ((n > 3.0)) {
-      double z = ::rs::htest::cor::atanhDD(r);  // cor.ts:493
-      double sigma = (1.0 / js::Math::sqrt((n - 3.0)));  // cor.ts:494
-      auto end = [&](double d) -> double { return js::Math::tanh((z + d)); };  // cor.ts:497
-      std::array<double, 2> ci = js::hole<std::array<double, 2>>();  // cor.ts:498
+      double z = ::rs::htest::cor::atanhDD(r);  // cor.ts:506
+      double sigma = (1.0 / js::Math::sqrt((n - 3.0)));  // cor.ts:507
+      auto end = [&](double d) -> double { return js::Math::tanh((z + d)); };  // cor.ts:510
+      std::array<double, 2> ci = js::hole<std::array<double, 2>>();  // cor.ts:511
       if ((alternative == std::string_view("less", 4))) {
-        (ci = std::array<double, 2>{(-1.0), js::fn_of(end, "end")((sigma * js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(confLevel)))))});  // cor.ts:499
-      }  // cor.ts:499
+        (ci = std::array<double, 2>{(-1.0), js::fn_of(end, "end")((sigma * js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(confLevel)))))});  // cor.ts:512
+      }  // cor.ts:512
       else {
         if ((alternative == std::string_view("greater", 7))) {
-          (ci = std::array<double, 2>{js::fn_of(end, "end")(((-sigma) * js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(confLevel))))), 1.0});  // cor.ts:500
-        }  // cor.ts:500
+          (ci = std::array<double, 2>{js::fn_of(end, "end")(((-sigma) * js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(confLevel))))), 1.0});  // cor.ts:513
+        }  // cor.ts:513
         else {
-          double a2 = (((1.0 - confLevel)) / 2.0);  // cor.ts:503
-          double c = (sigma * js::cast<double>((((a2 < 1e-8) ? ::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(a2), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o20 = js::make<::rs::distributions::normal::NormalOptions>(); __o20->lowerTail = js::cast<js::Opt<bool>>(false); return __o20; }())) : ::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + confLevel)) / 2.0))))))));  // cor.ts:504
-          (ci = std::array<double, 2>{js::fn_of(end, "end")((-c)), js::fn_of(end, "end")(c)});  // cor.ts:505
+          double a2 = (((1.0 - confLevel)) / 2.0);  // cor.ts:516
+          double c = (sigma * js::cast<double>((((a2 < 1e-8) ? ::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(a2), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o24 = js::make<::rs::distributions::normal::NormalOptions>(); __o24->lowerTail = js::cast<js::Opt<bool>>(false); return __o24; }())) : ::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + confLevel)) / 2.0))))))));  // cor.ts:517
+          (ci = std::array<double, 2>{js::fn_of(end, "end")((-c)), js::fn_of(end, "end")(c)});  // cor.ts:518
         }
       }
-      (js::deref(result, "confInt")->confInt = js::cast<js::Opt<std::array<double, 2>>>(ci));  // cor.ts:507
-      (js::deref(result, "confLevel")->confLevel = js::cast<js::Opt<double>>(confLevel));  // cor.ts:508
-    }  // cor.ts:492
-    return ::rs::internal::warnings::reported<js::Obj<::rs::htest::cor::CorTestResult>>(js::arg_copy(js::String("corTest")), result, js::Array<js::Value>{});  // cor.ts:510
-  }  // cor.ts:470
+      (js::deref(result, "confInt")->confInt = js::cast<js::Opt<std::array<double, 2>>>(ci));  // cor.ts:520
+      (js::deref(result, "confLevel")->confLevel = js::cast<js::Opt<double>>(confLevel));  // cor.ts:521
+    }  // cor.ts:505
+    return ::rs::internal::warnings::reported<js::Obj<::rs::htest::cor::CorTestResult>>(js::arg_copy(js::String("corTest")), result, js::Array<js::Value>{});  // cor.ts:523
+  }  // cor.ts:483
   if ((n < 2.0)) {
-    throw js::Error(js::String("not enough finite observations"));  // cor.ts:513
-  }  // cor.ts:513
+    throw js::Error(js::String("not enough finite observations"));  // cor.ts:526
+  }  // cor.ts:526
   if ((method == std::string_view("kendall", 7))) {
-    js::Obj<::rs::htest::cor::KendallStats> k = ::rs::htest::cor::kendall(xs, ys);  // cor.ts:516
-    js::Obj<::rs::_anon::corTestSamples_base> base = [&]() { auto __o21 = js::make<::rs::_anon::corTestSamples_base>(); __o21->method = js::String("Kendall's rank correlation tau"); __o21->alternative = alternative; __o21->estimate = js::deref(k, "tau")->tau; __o21->estimateNames = js::String("tau"); __o21->nullValue = 0.0; __o21->nullValueName = js::String("tau"); __o21->warnings = js::Array<js::String>{}; return __o21; }();  // cor.ts:517
+    js::Obj<::rs::htest::cor::KendallStats> k = ::rs::htest::cor::kendall(xs, ys);  // cor.ts:529
+    js::Obj<::rs::_anon::corTestSamples_base> base = [&]() { auto __o25 = js::make<::rs::_anon::corTestSamples_base>(); __o25->method = js::String("Kendall's rank correlation tau"); __o25->alternative = alternative; __o25->estimate = js::deref(k, "tau")->tau; __o25->estimateNames = js::String("tau"); __o25->nullValue = 0.0; __o25->nullValueName = js::String("tau"); __o25->warnings = js::Array<js::String>{}; return __o25; }();  // cor.ts:530
     if (js::Number::isNaN(js::deref(k, "tau")->tau)) {
-      return js::cast<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::corTestSamples_Anon>>(js::arg_copy(js::String("corTest")), [&]() { auto __o22 = js::make<::rs::_anon::corTestSamples_Anon>(); js::spread_fields(__o22, base); __o22->statistic = js::NaN; __o22->statisticName = js::String("T"); __o22->pValue = js::NaN; __o22->warnings = js::Array<js::String>{::rs::htest::cor::SD_ZERO}; return __o22; }(), js::Array<js::Value>{}));  // cor.ts:527
-    }  // cor.ts:527
-    bool exact = js::nullish<bool>(js::deref(options, "exact")->exact, [&]() { return (n < 50.0); });  // cor.ts:528
+      return js::cast<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::corTestSamples_Anon>>(js::arg_copy(js::String("corTest")), [&]() { auto __o26 = js::make<::rs::_anon::corTestSamples_Anon>(); js::spread_fields(__o26, base); __o26->statistic = js::NaN; __o26->statisticName = js::String("T"); __o26->pValue = js::NaN; __o26->warnings = js::Array<js::String>{::rs::htest::cor::SD_ZERO}; return __o26; }(), js::Array<js::Value>{}));  // cor.ts:540
+    }  // cor.ts:540
+    bool exact = js::nullish<bool>(js::deref(options, "exact")->exact, [&]() { return (n < 50.0); });  // cor.ts:541
     if ((exact && !js::deref(k, "ties")->ties)) {
       if ((n > ::rs::htest::cor::MAX_KENDALL_EXACT_N)) {
-        throw js::RangeError(js::concat(js::String("the exact distribution of T for n = "), n, js::String(" takes too long (at most "), ::rs::htest::cor::MAX_KENDALL_EXACT_N, js::String("): use exact: false")));  // cor.ts:533
-      }  // cor.ts:532
-      double total = (((n * ((n - 1.0)))) / 2.0);  // cor.ts:535
-      double q = (((js::deref(k, "s")->s + total)) / 2.0);  // cor.ts:536
-      double lowerP = ::rs::htest::cor::kendallCdf(n, q);  // cor.ts:538
-      double upperP = ::rs::htest::cor::kendallCdf(n, (total - q));  // cor.ts:539
-      double p = ((alternative == std::string_view("less", 4)) ? lowerP : ((alternative == std::string_view("greater", 7)) ? upperP : js::Math::min(1.0, (2.0 * js::Math::min(lowerP, upperP)))));  // cor.ts:540
-      return js::cast<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::corTestSamples_Anon2>>(js::arg_copy(js::String("corTest")), [&]() { auto __o23 = js::make<::rs::_anon::corTestSamples_Anon2>(); js::spread_fields(__o23, base); __o23->statistic = q; __o23->statisticName = js::String("T"); __o23->pValue = p; return __o23; }(), js::Array<js::Value>{}));  // cor.ts:542
-    }  // cor.ts:529
-    auto v = [&](std::function<double(double)> f, js::Array<double> ts) -> double { return js::cast<double>(ts.reduce([&](double a, double t) -> double { return (a + js::fn_of(f, "f")(t)); }, 0.0)); };  // cor.ts:545
-    auto a2 = [&](double t) -> double { return (t * ((t - 1.0))); };  // cor.ts:546
-    auto a3 = [&](double t) -> double { return ((t * ((t - 1.0))) * ((t - 2.0))); };  // cor.ts:547
-    auto a5 = [&](double t) -> double { return ((t * ((t - 1.0))) * (((2.0 * t) + 5.0))); };  // cor.ts:548
-    double varS = ((((((((n * ((n - 1.0))) * (((2.0 * n) + 5.0))) - js::fn_of(v, "v")(a5, js::deref(k, "tx")->tx)) - js::fn_of(v, "v")(a5, js::deref(k, "ty")->ty))) / 18.0) + (((n < 3.0) ? 0.0 : (((js::fn_of(v, "v")(a3, js::deref(k, "tx")->tx) * js::fn_of(v, "v")(a3, js::deref(k, "ty")->ty))) / ((((9.0 * n) * ((n - 1.0))) * ((n - 2.0)))))))) + (((js::fn_of(v, "v")(a2, js::deref(k, "tx")->tx) * js::fn_of(v, "v")(a2, js::deref(k, "ty")->ty))) / (((2.0 * n) * ((n - 1.0))))));  // cor.ts:551
-    double s = (continuity ? (js::Math::sign(js::deref(k, "s")->s) * ((js::Math::abs(js::deref(k, "s")->s) - 1.0))) : js::deref(k, "s")->s);  // cor.ts:555
-    double z = (s / js::Math::sqrt(varS));  // cor.ts:556
+        throw js::RangeError(js::concat(js::String("the exact distribution of T for n = "), n, js::String(" takes too long (at most "), ::rs::htest::cor::MAX_KENDALL_EXACT_N, js::String("): use exact: false")));  // cor.ts:546
+      }  // cor.ts:545
+      double total = (((n * ((n - 1.0)))) / 2.0);  // cor.ts:548
+      double q = (((js::deref(k, "s")->s + total)) / 2.0);  // cor.ts:549
+      double lowerP = ::rs::htest::cor::kendallCdf(n, q);  // cor.ts:551
+      double upperP = ::rs::htest::cor::kendallCdf(n, (total - q));  // cor.ts:552
+      double p = ((alternative == std::string_view("less", 4)) ? lowerP : ((alternative == std::string_view("greater", 7)) ? upperP : js::Math::min(1.0, (2.0 * js::Math::min(lowerP, upperP)))));  // cor.ts:553
+      return js::cast<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::corTestSamples_Anon2>>(js::arg_copy(js::String("corTest")), [&]() { auto __o27 = js::make<::rs::_anon::corTestSamples_Anon2>(); js::spread_fields(__o27, base); __o27->statistic = q; __o27->statisticName = js::String("T"); __o27->pValue = p; return __o27; }(), js::Array<js::Value>{}));  // cor.ts:555
+    }  // cor.ts:542
+    auto v = [&](std::function<double(double)> f, js::Array<double> ts) -> double { return js::cast<double>(ts.reduce([&](double a, double t) -> double { return (a + js::fn_of(f, "f")(t)); }, 0.0)); };  // cor.ts:558
+    auto a2 = [&](double t) -> double { return (t * ((t - 1.0))); };  // cor.ts:559
+    auto a3 = [&](double t) -> double { return ((t * ((t - 1.0))) * ((t - 2.0))); };  // cor.ts:560
+    auto a5 = [&](double t) -> double { return ((t * ((t - 1.0))) * (((2.0 * t) + 5.0))); };  // cor.ts:561
+    double varS = ((((((((n * ((n - 1.0))) * (((2.0 * n) + 5.0))) - js::fn_of(v, "v")(a5, js::deref(k, "tx")->tx)) - js::fn_of(v, "v")(a5, js::deref(k, "ty")->ty))) / 18.0) + (((n < 3.0) ? 0.0 : (((js::fn_of(v, "v")(a3, js::deref(k, "tx")->tx) * js::fn_of(v, "v")(a3, js::deref(k, "ty")->ty))) / ((((9.0 * n) * ((n - 1.0))) * ((n - 2.0)))))))) + (((js::fn_of(v, "v")(a2, js::deref(k, "tx")->tx) * js::fn_of(v, "v")(a2, js::deref(k, "ty")->ty))) / (((2.0 * n) * ((n - 1.0))))));  // cor.ts:564
+    double s = (continuity ? (js::Math::sign(js::deref(k, "s")->s) * ((js::Math::abs(js::deref(k, "s")->s) - 1.0))) : js::deref(k, "s")->s);  // cor.ts:568
+    double z = (s / js::Math::sqrt(varS));  // cor.ts:569
     if (exact) {
-      (js::deref(base, "warnings")->warnings = js::Array<js::String>{::rs::htest::cor::TIES});  // cor.ts:557
-    }  // cor.ts:557
-    return js::cast<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::corTestSamples_Anon2>>(js::arg_copy(js::String("corTest")), [&]() { auto __o24 = js::make<::rs::_anon::corTestSamples_Anon2>(); js::spread_fields(__o24, base); __o24->statistic = z; __o24->statisticName = js::String("z"); __o24->pValue = ::rs::htest::cor::pFromZ(z, alternative); return __o24; }(), js::Array<js::Value>{}));  // cor.ts:558
-  }  // cor.ts:515
-  auto __d25 = ::rs::internal::sortNumbers::rankAndTies(xs);  // cor.ts:562
-  js::Array<double> rx = js::deref(__d25, "ranks")->ranks;
-  js::Array<double> tx = js::deref(__d25, "ties")->ties;
-  auto __d26 = ::rs::internal::sortNumbers::rankAndTies(ys);  // cor.ts:563
-  js::Array<double> ry = js::deref(__d26, "ranks")->ranks;
-  js::Array<double> ty = js::deref(__d26, "ties")->ties;
-  std::array<double, 2> rho = ::rs::htest::cor::pearsonDD(rx, ry);  // cor.ts:564
-  double n3 = (((n * n) * n) - n);  // cor.ts:565
-  double S = (((n3 * ((1.0 - rho[0])))) / 6.0);  // cor.ts:566
-  js::Obj<::rs::_anon::corTestSamples_base2> base = [&]() { auto __o27 = js::make<::rs::_anon::corTestSamples_base2>(); __o27->method = js::String("Spearman's rank correlation rho"); __o27->alternative = alternative; __o27->statistic = S; __o27->statisticName = js::String("S"); __o27->estimate = rho[0]; __o27->estimateNames = js::String("rho"); __o27->nullValue = 0.0; __o27->nullValueName = js::String("rho"); __o27->warnings = js::Array<js::String>{}; return __o27; }();  // cor.ts:567
+      (js::deref(base, "warnings")->warnings = js::Array<js::String>{::rs::htest::cor::TIES});  // cor.ts:570
+    }  // cor.ts:570
+    return js::cast<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::corTestSamples_Anon2>>(js::arg_copy(js::String("corTest")), [&]() { auto __o28 = js::make<::rs::_anon::corTestSamples_Anon2>(); js::spread_fields(__o28, base); __o28->statistic = z; __o28->statisticName = js::String("z"); __o28->pValue = ::rs::htest::cor::pFromZ(z, alternative); return __o28; }(), js::Array<js::Value>{}));  // cor.ts:571
+  }  // cor.ts:528
+  auto __d29 = ::rs::internal::sortNumbers::rankAndTies(xs);  // cor.ts:575
+  js::Array<double> rx = js::deref(__d29, "ranks")->ranks;
+  js::Array<double> tx = js::deref(__d29, "ties")->ties;
+  auto __d30 = ::rs::internal::sortNumbers::rankAndTies(ys);  // cor.ts:576
+  js::Array<double> ry = js::deref(__d30, "ranks")->ranks;
+  js::Array<double> ty = js::deref(__d30, "ties")->ties;
+  std::array<double, 2> rho = ::rs::htest::cor::pearsonDD(rx, ry);  // cor.ts:577
+  double n3 = (((n * n) * n) - n);  // cor.ts:578
+  double S = (((n3 * ((1.0 - rho[0])))) / 6.0);  // cor.ts:579
+  js::Obj<::rs::_anon::corTestSamples_base2> base = [&]() { auto __o31 = js::make<::rs::_anon::corTestSamples_base2>(); __o31->method = js::String("Spearman's rank correlation rho"); __o31->alternative = alternative; __o31->statistic = S; __o31->statisticName = js::String("S"); __o31->estimate = rho[0]; __o31->estimateNames = js::String("rho"); __o31->nullValue = 0.0; __o31->nullValueName = js::String("rho"); __o31->warnings = js::Array<js::String>{}; return __o31; }();  // cor.ts:580
   if (js::Number::isNaN(rho[0])) {
-    return js::cast<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::corTestSamples_Anon3>>(js::arg_copy(js::String("corTest")), [&]() { auto __o28 = js::make<::rs::_anon::corTestSamples_Anon3>(); js::spread_fields(__o28, base); __o28->pValue = js::NaN; __o28->warnings = js::Array<js::String>{::rs::htest::cor::SD_ZERO}; return __o28; }(), js::Array<js::Value>{}));  // cor.ts:579
-  }  // cor.ts:579
-  bool ties = ((js::length(tx) > 0.0) || (js::length(ty) > 0.0));  // cor.ts:580
+    return js::cast<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::corTestSamples_Anon3>>(js::arg_copy(js::String("corTest")), [&]() { auto __o32 = js::make<::rs::_anon::corTestSamples_Anon3>(); js::spread_fields(__o32, base); __o32->pValue = js::NaN; __o32->warnings = js::Array<js::String>{::rs::htest::cor::SD_ZERO}; return __o32; }(), js::Array<js::Value>{}));  // cor.ts:592
+  }  // cor.ts:592
+  bool ties = ((js::length(tx) > 0.0) || (js::length(ty) > 0.0));  // cor.ts:593
   if ((ties && (js::nullish<bool>(js::deref(options, "exact")->exact, [&]() { return true; })))) {
-    (js::deref(base, "warnings")->warnings = js::Array<js::String>{::rs::htest::cor::TIES});  // cor.ts:582
-  }  // cor.ts:582
-  bool exact = js::nullish<bool>(js::deref(options, "exact")->exact, [&]() { return (n <= 1290.0); });  // cor.ts:583
-  if (((exact && !ties) && (n <= 1290.0))) {
-    double q = js::Math::round(S);  // cor.ts:585
-    double lowerP = ::rs::htest::cor::spearmanTail(n, q, true);  // cor.ts:586
-    double upperP = ::rs::htest::cor::spearmanTail(n, q, false);  // cor.ts:587
-    double p = ((alternative == std::string_view("greater", 7)) ? lowerP : ((alternative == std::string_view("less", 4)) ? upperP : js::Math::min(1.0, (2.0 * js::Math::min(lowerP, upperP)))));  // cor.ts:589
-    return js::cast<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::corTestSamples_Anon4>>(js::arg_copy(js::String("corTest")), [&]() { auto __o29 = js::make<::rs::_anon::corTestSamples_Anon4>(); js::spread_fields(__o29, base); __o29->pValue = p; return __o29; }(), js::Array<js::Value>{}));  // cor.ts:591
-  }  // cor.ts:584
-  std::array<double, 2> r = rho;  // cor.ts:594
-  if (continuity) {
-    std::array<double, 2> d = ::rs::special::dd::ddDiv(std::array<double, 2>{6.0, 0.0}, std::array<double, 2>{n3, 0.0});  // cor.ts:596
-    (r = ::rs::special::dd::ddDiv(::rs::special::dd::ddAdd(rho, d), ::rs::special::dd::ddAdd(std::array<double, 2>{1.0, 0.0}, d)));  // cor.ts:597
-    if ((js::Math::abs(r[0]) >= 1.0)) {
-      (r = std::array<double, 2>{js::Math::sign(r[0]), 0.0});  // cor.ts:598
-    }  // cor.ts:598
+    (js::deref(base, "warnings")->warnings = js::Array<js::String>{::rs::htest::cor::TIES});  // cor.ts:595
   }  // cor.ts:595
-  double t = ::rs::htest::cor::tFromR(r, (n - 2.0));  // cor.ts:600
+  bool exact = js::nullish<bool>(js::deref(options, "exact")->exact, [&]() { return (n <= 1290.0); });  // cor.ts:596
+  if (((exact && !ties) && (n <= 1290.0))) {
+    double q = js::Math::round(S);  // cor.ts:598
+    double lowerP = ::rs::htest::cor::spearmanTail(n, q, true);  // cor.ts:599
+    double upperP = ::rs::htest::cor::spearmanTail(n, q, false);  // cor.ts:600
+    double p = ((alternative == std::string_view("greater", 7)) ? lowerP : ((alternative == std::string_view("less", 4)) ? upperP : js::Math::min(1.0, (2.0 * js::Math::min(lowerP, upperP)))));  // cor.ts:602
+    return js::cast<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::corTestSamples_Anon4>>(js::arg_copy(js::String("corTest")), [&]() { auto __o33 = js::make<::rs::_anon::corTestSamples_Anon4>(); js::spread_fields(__o33, base); __o33->pValue = p; return __o33; }(), js::Array<js::Value>{}));  // cor.ts:604
+  }  // cor.ts:597
+  std::array<double, 2> r = rho;  // cor.ts:607
+  if (continuity) {
+    std::array<double, 2> d = ::rs::special::dd::ddDiv(std::array<double, 2>{6.0, 0.0}, std::array<double, 2>{n3, 0.0});  // cor.ts:609
+    (r = ::rs::special::dd::ddDiv(::rs::special::dd::ddAdd(rho, d), ::rs::special::dd::ddAdd(std::array<double, 2>{1.0, 0.0}, d)));  // cor.ts:610
+    if ((js::Math::abs(r[0]) >= 1.0)) {
+      (r = std::array<double, 2>{js::Math::sign(r[0]), 0.0});  // cor.ts:611
+    }  // cor.ts:611
+  }  // cor.ts:608
+  double t = ::rs::htest::cor::tFromR(r, (n - 2.0));  // cor.ts:613
   if ((n == 2.0)) {
-    (js::deref(base, "warnings")->warnings = js::array_lit<js::String>{js::spread(js::deref(base, "warnings")->warnings), ::rs::htest::cor::NANS}.a);  // cor.ts:603
-  }  // cor.ts:603
-  return js::cast<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::corTestSamples_Anon4>>(js::arg_copy(js::String("corTest")), [&]() { auto __o30 = js::make<::rs::_anon::corTestSamples_Anon4>(); js::spread_fields(__o30, base); __o30->pValue = ::rs::htest::cor::pFromT(t, (n - 2.0), alternative); return __o30; }(), js::Array<js::Value>{}));  // cor.ts:604
+    (js::deref(base, "warnings")->warnings = js::array_lit<js::String>{js::spread(js::deref(base, "warnings")->warnings), ::rs::htest::cor::NANS}.a);  // cor.ts:616
+  }  // cor.ts:616
+  return js::cast<js::Obj<::rs::htest::cor::CorTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::corTestSamples_Anon4>>(js::arg_copy(js::String("corTest")), [&]() { auto __o34 = js::make<::rs::_anon::corTestSamples_Anon4>(); js::spread_fields(__o34, base); __o34->pValue = ::rs::htest::cor::pFromT(t, (n - 2.0), alternative); return __o34; }(), js::Array<js::Value>{}));  // cor.ts:617
 }
 
-js::String SD_ZERO = js::module_init<js::String>([]() -> js::String { return js::String("the standard deviation is zero"); }, "cor.ts:608");  // cor.ts:608
-js::String NANS = js::module_init<js::String>([]() -> js::String { return js::String("NaNs produced"); }, "cor.ts:610");  // cor.ts:610
-js::String TIES = js::module_init<js::String>([]() -> js::String { return js::String("cannot compute exact p-value with ties"); }, "cor.ts:613");  // cor.ts:613
-// cor.ts:616
+js::String SD_ZERO = js::module_init<js::String>([]() -> js::String { return js::String("the standard deviation is zero"); }, "cor.ts:621");  // cor.ts:621
+js::String NANS = js::module_init<js::String>([]() -> js::String { return js::String("NaNs produced"); }, "cor.ts:623");  // cor.ts:623
+js::String TIES = js::module_init<js::String>([]() -> js::String { return js::String("cannot compute exact p-value with ties"); }, "cor.ts:626");  // cor.ts:626
+// cor.ts:629
 bool finiteConstant(const js::Array<double>& v) {
-  return (js::Number_isFinite_value(js::get_opt(v, js::ii(0.0))) && v.every([&](double a) -> bool { return js::seq(a, js::get_opt(v, js::ii(0.0))); }));  // cor.ts:617
+  return (js::Number_isFinite_value(js::get_opt(v, js::ii(0.0))) && v.every([&](double a) -> bool { return js::seq(a, js::get_opt(v, js::ii(0.0))); }));  // cor.ts:630
 }
 
 }  // namespace rs::htest::cor

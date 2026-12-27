@@ -11,7 +11,7 @@ double kappa(js::Array<std::variant<js::Array<double>, js::Float64Array>> z, con
   if (!js::options_known(options, ::rs::linalg::kappa::KAPPA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::kappa::KAPPA_KEYS), js::arg_copy(js::String("kappa"))); }  // kappa.ts:97
   if (js::Value __c3 = js::string_option(options, js::String("norm")); !js::is_undefined(__c3)) { ::rs::internal::checkOptions::checkOptionChoice(__c3, js::arg_copy(js::String("norm")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::kappa::KAPPA_NORM_VALUES), js::arg_copy(js::String("kappa"))); }  // kappa.ts:98
   if (js::Value __c4 = js::string_option(options, js::String("method")); !js::is_undefined(__c4)) { ::rs::internal::checkOptions::checkOptionChoice(__c4, js::arg_copy(js::String("method")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::kappa::KAPPA_METHOD_VALUES), js::arg_copy(js::String("kappa")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // kappa.ts:99
-  (z = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(z));  // kappa.ts:100
+  (z = js::na_numbers(z, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(z); }));  // kappa.ts:100
   js::Obj<::rs::linalg::matrix::Mat> zm0 = ::rs::linalg::matrix::toMat(z);  // kappa.ts:106
   js::Obj<::rs::linalg::matrix::Mat> zm = zm0;  // kappa.ts:107
   double by = 0.0;  // kappa.ts:108
@@ -232,7 +232,7 @@ double asum(const js::Float64Array& z) {
 js::Array<js::Array<double>> ginv(js::Array<std::variant<js::Array<double>, js::Float64Array>> x, const js::Opt<js::Obj<::rs::_anon::qrSolve_options>>& options__arg) {
   js::Obj<::rs::_anon::qrSolve_options> options = js::defaulted<js::Obj<::rs::_anon::qrSolve_options>>(options__arg, [&]() { return [&]() { auto __o18 = js::make<::rs::_anon::qrSolve_options>();  return __o18; }(); });
   if (!js::options_known(options, ::rs::linalg::kappa::GINV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::kappa::GINV_KEYS), js::arg_copy(js::String("ginv"))); }  // kappa.ts:295
-  (x = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // kappa.ts:296
+  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // kappa.ts:296
   double tol = js::nullish<double>(js::deref(options, "tol")->tol, [&]() { return js::Math::sqrt(js::Number::EPSILON); });  // kappa.ts:297
   js::Obj<::rs::linalg::matrix::Mat> a = ::rs::linalg::matrix::toMat(x);  // kappa.ts:298
   auto __d19 = ::rs::linalg::svd::svdScaled(x);  // kappa.ts:301

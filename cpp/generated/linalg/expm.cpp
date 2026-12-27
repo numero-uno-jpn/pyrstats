@@ -7,7 +7,7 @@ js::Array<js::String> METHODS = js::module_init<js::Array<js::String>>([]() -> j
 js::Array<js::Array<double>> expm(js::Array<std::variant<js::Array<double>, js::Float64Array>> x, const js::Opt<js::Obj<::rs::linalg::expm::ExpmOptions>>& options__arg) {
   js::Obj<::rs::linalg::expm::ExpmOptions> options = js::defaulted<js::Obj<::rs::linalg::expm::ExpmOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::linalg::expm::ExpmOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::linalg::expm::EXPM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::expm::EXPM_KEYS), js::arg_copy(js::String("expm"))); }  // expm.ts:86
-  (x = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // expm.ts:87
+  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // expm.ts:87
   js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return js::String("Higham08.b"); });  // expm.ts:88
   if (!::rs::linalg::expm::METHODS.includes(method)) {
     throw js::RangeError(js::concat(js::String("unknown method: "), js::to_string(method)));  // expm.ts:89

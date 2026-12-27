@@ -13,7 +13,7 @@ js::Opt<js::Obj<::rs::meta::rmaMh::RmaTables>> rmaTablesOf(const js::Obj<::rs::m
 // rmaMh.ts:195
 template <class T>
 std::array<T, 2> pair(const js::Opt<js::uvariant<T, js::Array<T>>>& x, T def, T second) {
-  return (js::is_undefined(x) ? std::array<T, 2>{def, second} : (js::Array_isArray(x) ? std::array<T, 2>{js::cast<T>(js::get_elem<js::Value>(x, 0.0)), js::cast<T>((((js::length(js::cast<js::Array<js::Value>>(x)) > 1.0) ? js::get_elem<js::Value>(x, 1.0) : js::cast<js::Value>(second))))} : std::array<T, 2>{js::cast<T>(x), second}));  // rmaMh.ts:196
+  return (js::is_undefined(x) ? std::array<T, 2>{def, second} : (js::Array_isArray(x) ? std::array<T, 2>{js::cast<T>(js::get_elem<js::Value>(x, 0.0)), js::cast<T>((((js::length_as<js::Array<js::Value>>(x) > 1.0) ? js::get_elem<js::Value>(x, 1.0) : js::cast<js::Value>(second))))} : std::array<T, 2>{js::cast<T>(x), second}));  // rmaMh.ts:196
 }
 
 // rmaMh.ts:198
@@ -476,7 +476,7 @@ js::Obj<::rs::meta::rmaMh::RmaMhStepsResult> cumulRmaMh(const js::Obj<::rs::meta
   (options = js::na_options(options, {"order"}, [&]() -> js::Obj<::rs::meta::rmaMh::CumulRmaMhOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::meta::rmaMh::CumulRmaMhOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("order")})); }));  // rmaMh.ts:623
   ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::arg_copy(js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(std::array<js::String, 1>{js::String("order")})), js::arg_copy(js::String("cumulRmaMh")));  // rmaMh.ts:624
   js::Array<double> all = ::rs::meta::rmaMh::usableStudies(fit);  // rmaMh.ts:625
-  if ((!js::is_undefined(js::deref(options, "order")->order) && (js::length(js::cast<js::Array<double>>(js::deref(options, "order")->order)) != js::length(all)))) {
+  if ((!js::is_undefined(js::deref(options, "order")->order) && (js::length_as<js::Array<double>>(js::deref(options, "order")->order) != js::length(all)))) {
     throw js::RangeError(js::String("Length of the 'order' argument does not correspond to the number of studies."));  // rmaMh.ts:626
   }  // rmaMh.ts:626
   js::Opt<js::Array<double>> keys = js::deref(options, "order")->order;  // rmaMh.ts:628

@@ -5,10 +5,10 @@ std::array<js::String, 5> CANCOR_KEYS = js::module_init<std::array<js::String, 5
 // cancor.ts:61
 js::Array<js::Array<double>> cross(const js::Array<js::Array<double>>& a, const js::Opt<js::Array<js::Array<double>>>& b__arg) {
   js::Array<js::Array<double>> b = js::defaulted<js::Array<js::Array<double>>>(b__arg, [&]() { return a; });
-  js::Array<js::Array<double>> out = js::Array_from_length<js::Array<double>>(js::nullish<double>([&]() -> js::Opt<double> { auto __o1 = js::get_opt(a, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o1))); }(), [&]() { return 0.0; }), [&]() -> js::Array<double> { return js::Array<double>::of_length(js::nullish<double>([&]() -> js::Opt<double> { auto __o2 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o2)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o2))); }(), [&]() { return 0.0; })).fill(0.0); });  // cancor.ts:62
+  js::Array<js::Array<double>> out = js::Array_from_length<js::Array<double>>(js::nullish<double>([&]() -> js::Opt<double> { auto __o1 = js::get_opt(a, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o1)); }(), [&]() { return 0.0; }), [&]() -> js::Array<double> { return js::Array<double>::of_length(js::nullish<double>([&]() -> js::Opt<double> { auto __o2 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o2)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o2)); }(), [&]() { return 0.0; })).fill(0.0); });  // cancor.ts:62
   for (double i = 0.0; (i < js::length(a)); i++) {
     for (double j = 0.0; (j < js::length(js::get(a, js::ii(i)))); j++) {
-      for (double k = 0.0; (k < (js::nullish<double>([&]() -> js::Opt<double> { auto __o3 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o3)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o3))); }(), [&]() { return 0.0; }))); k++) {
+      for (double k = 0.0; (k < (js::nullish<double>([&]() -> js::Opt<double> { auto __o3 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o3)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o3)); }(), [&]() { return 0.0; }))); k++) {
         (js::ref(js::ref_row(out, js::ii(j)), js::ii(k)) += (js::get(js::get_row(a, js::ii(i)), js::ii(j)) * js::get(js::get_row(b, js::ii(i)), js::ii(k))));  // cancor.ts:63
       }  // cancor.ts:63
     }  // cancor.ts:63
@@ -19,7 +19,7 @@ js::Array<js::Array<double>> cross(const js::Array<js::Array<double>>& a, const 
 // cancor.ts:67
 js::Array<js::Array<double>> backsolve(const js::Array<js::Array<double>>& r, const js::Array<js::Array<double>>& b) {
   double n = js::length(r);  // cancor.ts:68
-  double m = js::nullish<double>([&]() -> js::Opt<double> { auto __o4 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o4)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o4))); }(), [&]() { return 0.0; });  // cancor.ts:68
+  double m = js::nullish<double>([&]() -> js::Opt<double> { auto __o4 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o4)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o4)); }(), [&]() { return 0.0; });  // cancor.ts:68
   js::Array<js::Array<double>> out = js::Array_from_length<js::Array<double>>(n, [&]() -> js::Array<double> { return js::Array<double>::of_length(m).fill(0.0); });  // cancor.ts:69
   for (double c = 0.0; (c < m); c++) {
     for (double i = (n - 1.0); (i >= 0.0); i--) {
@@ -39,7 +39,7 @@ js::Array<double> centerArg(const js::Opt<std::variant<bool, js::Array<double>>>
     return js::Array<double>::of_length(js::length(js::get(a, js::ii(0.0)))).fill(0.0);  // cancor.ts:80
   }  // cancor.ts:80
   if (js::Array_isArray(arg)) {
-    if (((js::length(js::cast<js::Array<js::Value>>(arg)) != js::length(js::get(a, js::ii(0.0)))) || !js::cast<js::Array<js::Value>>(arg).every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })))) {
+    if (((js::length_as<js::Array<js::Value>>(arg) != js::length(js::get(a, js::ii(0.0)))) || !js::cast<js::Array<js::Value>>(arg).every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })))) {
       throw js::RangeError(js::concat(name, js::String(" must be a finite vector with one value per column")));  // cancor.ts:82
     }  // cancor.ts:82
     return js::cast<js::Array<double>>(js::Array_from<js::Value>(js::cast<js::Array<js::Value>>(arg)));  // cancor.ts:83
@@ -49,7 +49,7 @@ js::Array<double> centerArg(const js::Opt<std::variant<bool, js::Array<double>>>
 
 // cancor.ts:87
 js::Array<js::String> namesOrDefault(const js::Opt<js::Array<js::String>>& names, double p, const js::String& prefix) {
-  if ((!js::is_undefined(names) && (js::length(js::cast<js::Array<js::String>>(names)) != p))) {
+  if ((!js::is_undefined(names) && (js::length_as<js::Array<js::String>>(names) != p))) {
     throw js::RangeError(js::concat(prefix, js::String("Names must match the number of columns")));  // cancor.ts:88
   }  // cancor.ts:88
   return (js::is_undefined(names) ? js::Array_from_length<js::String>(p, [&](js::Value _u, double i) -> js::String { return js::concat(prefix, (i + 1.0)); }) : js::Array_from<js::String>(js::cast<js::Array<js::String>>(names)));  // cancor.ts:89
@@ -59,8 +59,8 @@ js::Array<js::String> namesOrDefault(const js::Opt<js::Array<js::String>>& names
 js::Obj<::rs::multivariate::cancor::CancorResult> cancor(std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> x, std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> y, const js::Opt<js::Obj<::rs::multivariate::cancor::CancorOptions>>& options__arg) {
   js::Obj<::rs::multivariate::cancor::CancorOptions> options = js::defaulted<js::Obj<::rs::multivariate::cancor::CancorOptions>>(options__arg, [&]() { return [&]() { auto __o6 = js::make<::rs::multivariate::cancor::CancorOptions>();  return __o6; }(); });
   if (!js::options_known(options, ::rs::multivariate::cancor::CANCOR_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::cancor::CANCOR_KEYS), js::arg_copy(js::String("cancor"))); }  // cancor.ts:103
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x));  // cancor.ts:104
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y));  // cancor.ts:105
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x); }));  // cancor.ts:104
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y); }));  // cancor.ts:105
   (options = js::na_options(options, {"xcenter", "ycenter"}, [&]() -> js::Obj<::rs::multivariate::cancor::CancorOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::cancor::CancorOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xcenter"), js::String("ycenter")})); }));  // cancor.ts:106
   js::Array<js::Array<double>> xm = ::rs::linalg::matrix::fromMat(js::arg_copy(::rs::linalg::matrix::toMatOrColumn(x)));  // cancor.ts:107
   js::Array<js::Array<double>> ym = ::rs::linalg::matrix::fromMat(js::arg_copy(::rs::linalg::matrix::toMatOrColumn(y)));  // cancor.ts:107

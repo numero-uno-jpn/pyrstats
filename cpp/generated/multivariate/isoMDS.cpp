@@ -30,7 +30,7 @@ void symmetrize(const js::Array<js::Array<double>>& d) {
 // isoMDS.ts:86
 js::Obj<::rs::_anon::readD_Result> readD(const std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::dist::DistResult>>& input) {
   if (js::Array_isArray(input)) {
-    double n = js::length(js::cast<js::Array<js::Value>>(input));  // isoMDS.ts:88
+    double n = js::length_as<js::Array<js::Value>>(input);  // isoMDS.ts:88
     if (((n < 2.0) || js::cast<js::Array<js::Value>>(input).some([&](js::Value r) -> bool { return (js::length(r) != n); }))) {
       throw js::RangeError(js::String("dissimilarity matrix must be square"));  // isoMDS.ts:89
     }  // isoMDS.ts:89
@@ -212,7 +212,7 @@ js::Array<js::Array<double>> unflatten(const js::Float64Array& x, double n, doub
 js::Obj<::rs::multivariate::isoMDS::IsoMDSResult> isoMDS(std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::dist::DistResult>> input, const js::Opt<js::Obj<::rs::multivariate::isoMDS::IsoMDSOptions>>& options__arg) {
   js::Obj<::rs::multivariate::isoMDS::IsoMDSOptions> options = js::defaulted<js::Obj<::rs::multivariate::isoMDS::IsoMDSOptions>>(options__arg, [&]() { return [&]() { auto __o8 = js::make<::rs::multivariate::isoMDS::IsoMDSOptions>();  return __o8; }(); });
   if (!js::options_known(options, ::rs::multivariate::isoMDS::ISO_MDS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::isoMDS::ISO_MDS_KEYS), js::arg_copy(js::String("isoMDS"))); }  // isoMDS.ts:218
-  (input = ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::dist::DistResult>>>(input));  // isoMDS.ts:219
+  (input = js::na_numbers(input, [&]() -> std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::dist::DistResult>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::dist::DistResult>>>(input); }));  // isoMDS.ts:219
   (options = js::na_options(options, {"y"}, [&]() -> js::Obj<::rs::multivariate::isoMDS::IsoMDSOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::isoMDS::IsoMDSOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("y")})); }));  // isoMDS.ts:220
   js::Obj<::rs::_anon::readD_Result> parsed = ::rs::multivariate::isoMDS::readD(js::arg_copy(::rs::internal::typed::matrixValues<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::dist::DistResult>>>(input)));  // isoMDS.ts:221
   double n = js::length(js::deref(parsed, "d")->d);  // isoMDS.ts:222
@@ -236,7 +236,7 @@ js::Obj<::rs::multivariate::isoMDS::IsoMDSResult> isoMDS(std::variant<js::Array<
     throw js::RangeError(js::String("an initial configuration must be supplied with NA/Infs in 'd'"));  // isoMDS.ts:231
   }  // isoMDS.ts:231
   js::Obj<::rs::_anon::pairsFor_Result> built = ::rs::multivariate::isoMDS::pairsFor(js::arg_copy(js::deref(parsed, "d")->d), js::deref(parsed, "missing")->missing);  // isoMDS.ts:232
-  if ((!js::is_undefined(js::deref(options, "y")->y) && (((js::length(js::cast<js::Array<js::Array<double>>>(js::deref(options, "y")->y)) != n) || js::cast<js::Array<js::Array<double>>>(js::deref(options, "y")->y).some([&](js::Array<double> r) -> bool { return (js::length(r) != k); }))))) {
+  if ((!js::is_undefined(js::deref(options, "y")->y) && (((js::length_as<js::Array<js::Array<double>>>(js::deref(options, "y")->y) != n) || js::cast<js::Array<js::Array<double>>>(js::deref(options, "y")->y).some([&](js::Array<double> r) -> bool { return (js::length(r) != k); }))))) {
     throw js::RangeError(js::String("invalid initial configuration"));  // isoMDS.ts:234
   }  // isoMDS.ts:233
   js::Array<double> condensed = js::Array<double>{};  // isoMDS.ts:236

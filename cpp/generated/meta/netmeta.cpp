@@ -156,8 +156,8 @@ js::Obj<::rs::meta::netmeta::TreatmentMatrix> matOf(const js::Array<js::String>&
 js::Obj<::rs::meta::netmeta::NetmetaResult> netmeta(js::Array<double> TE, js::Array<double> seTE, const js::Array<js::String>& treat1, const js::Array<js::String>& treat2, const js::Array<js::String>& studlab, const js::Opt<js::Obj<::rs::meta::netmeta::NetmetaOptions>>& options__arg) {
   js::Obj<::rs::meta::netmeta::NetmetaOptions> options = js::defaulted<js::Obj<::rs::meta::netmeta::NetmetaOptions>>(options__arg, [&]() { return [&]() { auto __o7 = js::make<::rs::meta::netmeta::NetmetaOptions>();  return __o7; }(); });
   if (!js::options_known(options, ::rs::meta::netmeta::NETMETA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::netmeta::NETMETA_KEYS), js::arg_copy(js::String("netmeta"))); }  // netmeta.ts:281
-  (TE = ::rs::internal::missing::naNumbers<js::Array<double>>(TE));  // netmeta.ts:282
-  (seTE = ::rs::internal::missing::naNumbers<js::Array<double>>(seTE));  // netmeta.ts:283
+  (TE = js::na_numbers(TE, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(TE); }));  // netmeta.ts:282
+  (seTE = js::na_numbers(seTE, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(seTE); }));  // netmeta.ts:283
   double m = js::length(TE);  // netmeta.ts:284
   if (!js::Array<std::variant<js::Array<double>, js::Array<js::String>>>{js::cast<std::variant<js::Array<double>, js::Array<js::String>>>(seTE), js::cast<std::variant<js::Array<double>, js::Array<js::String>>>(treat1), js::cast<std::variant<js::Array<double>, js::Array<js::String>>>(treat2), js::cast<std::variant<js::Array<double>, js::Array<js::String>>>(studlab)}.every([&](std::variant<js::Array<double>, js::Array<js::String>> x) -> bool { return (js::length(x) == m); })) {
     throw js::RangeError(js::String("netmeta: the inputs must have the same length"));  // netmeta.ts:285
@@ -385,7 +385,7 @@ js::Obj<::rs::_anon::netsplit_Result> netsplit(const js::Obj<::rs::meta::netmeta
 
 // netmeta.ts:526
 js::Obj<::rs::_anon::netconnection_Result> netconnection(const js::Array<js::String>& treat1, const js::Array<js::String>& treat2, const js::Opt<js::Array<js::String>>& studlab) {
-  if (((js::length(treat1) != js::length(treat2)) || ((!js::is_undefined(studlab) && (js::length(js::cast<js::Array<js::String>>(studlab)) != js::length(treat1)))))) {
+  if (((js::length(treat1) != js::length(treat2)) || ((!js::is_undefined(studlab) && (js::length_as<js::Array<js::String>>(studlab) != js::length(treat1)))))) {
     throw js::RangeError(js::String("netconnection: treat1, treat2 and studlab must have the same length"));  // netmeta.ts:540
   }  // netmeta.ts:540
   js::Array<js::String> trts = js::array_lit<js::String>{js::spread(js::Set<js::String>(js::array_lit<js::String>{js::spread(treat1), js::spread(treat2)}.a))}.a.sort();  // netmeta.ts:541
@@ -569,8 +569,8 @@ js::Obj<::rs::_anon::pairwise_Result> pairwise(js::Obj<::rs::_anon::pairwise_dat
 js::Obj<::rs::meta::netmeta::NetcombResult> discomb(js::Array<double> TE, js::Array<double> seTE, const js::Array<js::String>& treat1, const js::Array<js::String>& treat2, const js::Array<js::String>& studlab, const js::Opt<js::Obj<::rs::meta::netmeta::DiscombOptions>>& options__arg) {
   js::Obj<::rs::meta::netmeta::DiscombOptions> options = js::defaulted<js::Obj<::rs::meta::netmeta::DiscombOptions>>(options__arg, [&]() { return [&]() { auto __o71 = js::make<::rs::meta::netmeta::DiscombOptions>();  return __o71; }(); });
   if (!js::options_known(options, ::rs::meta::netmeta::DISCOMB_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::netmeta::DISCOMB_KEYS), js::arg_copy(js::String("discomb"))); }  // netmeta.ts:793
-  (TE = ::rs::internal::missing::naNumbers<js::Array<double>>(TE));  // netmeta.ts:794
-  (seTE = ::rs::internal::missing::naNumbers<js::Array<double>>(seTE));  // netmeta.ts:795
+  (TE = js::na_numbers(TE, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(TE); }));  // netmeta.ts:794
+  (seTE = js::na_numbers(seTE, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(seTE); }));  // netmeta.ts:795
   if ((js::length(TE) == 0.0)) {
     throw js::RangeError(::rs::meta::netmeta::NO_COMPARISONS);  // netmeta.ts:796
   }  // netmeta.ts:796
@@ -775,7 +775,7 @@ js::Array<js::Array<js::String>> netleague(const js::Obj<::rs::meta::netmeta::Ne
 
 // netmeta.ts:1006
 js::Array<js::Array<double>> netposet(js::Array<js::Array<double>> P) {
-  (P = ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(P));  // netmeta.ts:1007
+  (P = js::na_numbers(P, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(P); }));  // netmeta.ts:1007
   if (P.some([&](js::Array<double> row) -> bool { return row.some([&](double x) -> bool { return (!js::Number::isNaN(x) && !(((x >= 0.0) && (x <= 1.0)))); }); })) {
     throw js::RangeError(js::String("All elements of ranking matrix must be between 0 and 1."));  // netmeta.ts:1010
   }  // netmeta.ts:1010

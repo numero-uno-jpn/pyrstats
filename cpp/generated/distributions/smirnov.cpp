@@ -54,13 +54,13 @@ std::variant<double, js::Array<double>> psmirnov(std::variant<double, js::Array<
   js::Obj<::rs::distributions::smirnov::PsmirnovOptions> options = js::defaulted<js::Obj<::rs::distributions::smirnov::PsmirnovOptions>>(options__arg, [&]() { return [&]() { auto __o3 = js::make<::rs::distributions::smirnov::PsmirnovOptions>();  return __o3; }(); });
   if (!js::options_known(options, ::rs::distributions::smirnov::PSMIRNOV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::distributions::smirnov::PSMIRNOV_KEYS), js::arg_copy(js::String("psmirnov"))); }  // smirnov.ts:118
   (q = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>>>(q));  // smirnov.ts:119
-  (sizes = ::rs::internal::missing::naNumbers<js::Array<double>>(sizes));  // smirnov.ts:120
+  (sizes = js::na_numbers(sizes, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(sizes); }));  // smirnov.ts:120
   (options = js::na_options(options, {"z", "B"}, [&]() -> js::Obj<::rs::distributions::smirnov::PsmirnovOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::smirnov::PsmirnovOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("z")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("B")})); }));  // smirnov.ts:121
   auto __d4 = ::rs::distributions::smirnov::checkSizes(sizes, js::arg_copy(js::String("psmirnov")));  // smirnov.ts:122
   double m = __d4[0];
   double n = __d4[1];
   js::String alternative = ::rs::distributions::smirnov::checkAlternative(js::arg_copy(js::deref(options, "alternative")->alternative), js::arg_copy(js::String("psmirnov")));  // smirnov.ts:123
-  if ((!js::is_undefined(js::deref(options, "z")->z) && (js::length(js::cast<js::Array<double>>(js::deref(options, "z")->z)) != (m + n)))) {
+  if ((!js::is_undefined(js::deref(options, "z")->z) && (js::length_as<js::Array<double>>(js::deref(options, "z")->z) != (m + n)))) {
     throw js::RangeError(js::String("psmirnov: 'z' must have m + n values"));  // smirnov.ts:124
   }  // smirnov.ts:124
   if (js::truthy([&]() -> js::Opt<bool> { auto __o5 = js::deref(options, "z")->z; if (js::is_nullish(__o5)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(__o5).some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); }))); }())) {
@@ -115,14 +115,14 @@ std::variant<double, js::Array<double>> qsmirnov(std::variant<double, js::Array<
   js::Obj<::rs::distributions::smirnov::QsmirnovOptions> options = js::defaulted<js::Obj<::rs::distributions::smirnov::QsmirnovOptions>>(options__arg, [&]() { return [&]() { auto __o13 = js::make<::rs::distributions::smirnov::QsmirnovOptions>();  return __o13; }(); });
   if (!js::options_known(options, ::rs::distributions::smirnov::QSMIRNOV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::distributions::smirnov::QSMIRNOV_KEYS), js::arg_copy(js::String("qsmirnov"))); }  // smirnov.ts:215
   (p = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>>>(p));  // smirnov.ts:216
-  (sizes = ::rs::internal::missing::naNumbers<js::Array<double>>(sizes));  // smirnov.ts:217
+  (sizes = js::na_numbers(sizes, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(sizes); }));  // smirnov.ts:217
   (options = js::na_options(options, {"z", "B"}, [&]() -> js::Obj<::rs::distributions::smirnov::QsmirnovOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::smirnov::QsmirnovOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("z")}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("B")})); }));  // smirnov.ts:218
   auto __d14 = ::rs::distributions::smirnov::checkSizes(sizes, js::arg_copy(js::String("qsmirnov")));  // smirnov.ts:219
   double m = __d14[0];
   double n = __d14[1];
   js::String alternative = ::rs::distributions::smirnov::checkAlternative(js::arg_copy(js::deref(options, "alternative")->alternative), js::arg_copy(js::String("qsmirnov")));  // smirnov.ts:220
   double N = (m + n);  // smirnov.ts:221
-  if ((!js::is_undefined(js::deref(options, "z")->z) && (js::length(js::cast<js::Array<double>>(js::deref(options, "z")->z)) != N))) {
+  if ((!js::is_undefined(js::deref(options, "z")->z) && (js::length_as<js::Array<double>>(js::deref(options, "z")->z) != N))) {
     throw js::RangeError(js::String("qsmirnov: 'z' must have m + n values"));  // smirnov.ts:222
   }  // smirnov.ts:222
   if (js::truthy([&]() -> js::Opt<bool> { auto __o15 = js::deref(options, "z")->z; if (js::is_nullish(__o15)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(__o15).some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); }))); }())) {
@@ -194,13 +194,13 @@ js::Array<double> rsmirnov(double n, js::Array<double> sizes, const js::Opt<js::
   js::Obj<::rs::distributions::smirnov::RsmirnovOptions> options = js::defaulted<js::Obj<::rs::distributions::smirnov::RsmirnovOptions>>(options__arg, [&]() { return [&]() { auto __o24 = js::make<::rs::distributions::smirnov::RsmirnovOptions>();  return __o24; }(); });
   if (!js::options_known(options, ::rs::distributions::smirnov::RSMIRNOV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::distributions::smirnov::RSMIRNOV_KEYS), js::arg_copy(js::String("rsmirnov"))); }  // smirnov.ts:309
   (n = ::rs::internal::missing::naNumber<double>(n));  // smirnov.ts:310
-  (sizes = ::rs::internal::missing::naNumbers<js::Array<double>>(sizes));  // smirnov.ts:311
+  (sizes = js::na_numbers(sizes, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(sizes); }));  // smirnov.ts:311
   (options = js::na_options(options, {"z"}, [&]() -> js::Obj<::rs::distributions::smirnov::RsmirnovOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::distributions::smirnov::RsmirnovOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("z")})); }));  // smirnov.ts:312
   auto __d25 = ::rs::distributions::smirnov::checkSizes(sizes, js::arg_copy(js::String("rsmirnov")));  // smirnov.ts:313
   double m = __d25[0];
   double k = __d25[1];
   js::String alternative = ::rs::distributions::smirnov::checkAlternative(js::arg_copy(js::deref(options, "alternative")->alternative), js::arg_copy(js::String("rsmirnov")));  // smirnov.ts:314
-  if ((!js::is_undefined(js::deref(options, "z")->z) && (js::length(js::cast<js::Array<double>>(js::deref(options, "z")->z)) != (m + k)))) {
+  if ((!js::is_undefined(js::deref(options, "z")->z) && (js::length_as<js::Array<double>>(js::deref(options, "z")->z) != (m + k)))) {
     throw js::RangeError(js::String("rsmirnov: 'z' must have m + n values"));  // smirnov.ts:315
   }  // smirnov.ts:315
   if (js::truthy([&]() -> js::Opt<bool> { auto __o26 = js::deref(options, "z")->z; if (js::is_nullish(__o26)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(__o26).some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); }))); }())) {

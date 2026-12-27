@@ -6,13 +6,13 @@ std::array<js::String, 4> MANTELHAEN_TEST_KEYS = js::module_init<std::array<js::
 js::Obj<::rs::htest::mantelhaenTest::MantelhaenTestResult> mantelhaenTest(js::Array<js::Array<js::Array<double>>> strata, const js::Opt<js::Obj<::rs::htest::mantelhaenTest::MantelhaenTestOptions>>& options__arg) {
   js::Obj<::rs::htest::mantelhaenTest::MantelhaenTestOptions> options = js::defaulted<js::Obj<::rs::htest::mantelhaenTest::MantelhaenTestOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::htest::mantelhaenTest::MantelhaenTestOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::htest::mantelhaenTest::MANTELHAEN_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::mantelhaenTest::MANTELHAEN_TEST_KEYS), js::arg_copy(js::String("mantelhaenTest"))); }  // mantelhaenTest.ts:85
-  (strata = ::rs::internal::missing::naNumbers<js::Array<js::Array<js::Array<double>>>>(strata));  // mantelhaenTest.ts:86
+  (strata = js::na_numbers(strata, [&]() -> js::Array<js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<js::Array<double>>>>(strata); }));  // mantelhaenTest.ts:86
   double K = js::length(strata);  // mantelhaenTest.ts:87
   if ((K < 1.0)) {
     throw js::RangeError(js::String("'x' must have at least one stratum"));  // mantelhaenTest.ts:88
   }  // mantelhaenTest.ts:88
   double I = js::length(js::get(strata, js::ii(0.0)));  // mantelhaenTest.ts:89
-  double J = js::nullish<double>([&]() -> js::Opt<double> { auto __o3 = js::get_opt(js::get(strata, js::ii(0.0)), js::ii(0.0)); if (js::is_nullish(__o3)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o3))); }(), [&]() { return 0.0; });  // mantelhaenTest.ts:90
+  double J = js::nullish<double>([&]() -> js::Opt<double> { auto __o3 = js::get_opt(js::get(strata, js::ii(0.0)), js::ii(0.0)); if (js::is_nullish(__o3)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o3)); }(), [&]() { return 0.0; });  // mantelhaenTest.ts:90
   if ((((I < 2.0) || (J < 2.0)) || (K < 2.0))) {
     throw js::RangeError(js::String("each dimension in table must be >= 2"));  // mantelhaenTest.ts:91
   }  // mantelhaenTest.ts:91

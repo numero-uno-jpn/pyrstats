@@ -6,7 +6,7 @@ std::array<js::String, 3> BOXPLOT_STATS_KEYS = js::module_init<std::array<js::St
 js::Obj<::rs::descriptive::boxplotStats::BoxplotStatsResult> boxplotStats(std::variant<js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::descriptive::boxplotStats::BoxplotStatsOptions>>& options__arg) {
   js::Obj<::rs::descriptive::boxplotStats::BoxplotStatsOptions> options = js::defaulted<js::Obj<::rs::descriptive::boxplotStats::BoxplotStatsOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::descriptive::boxplotStats::BoxplotStatsOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::descriptive::boxplotStats::BOXPLOT_STATS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::boxplotStats::BOXPLOT_STATS_KEYS), js::arg_copy(js::String("boxplotStats"))); }  // boxplotStats.ts:64
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // boxplotStats.ts:65
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // boxplotStats.ts:65
   double coef = js::nullish<double>(js::deref(options, "coef")->coef, [&]() { return 1.5; });  // boxplotStats.ts:66
   if (!((coef >= 0.0))) {
     throw js::RangeError(js::String("'coef' must not be negative"));  // boxplotStats.ts:67

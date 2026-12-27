@@ -13,6 +13,7 @@ The ones met first:
 | `survfit`: standard error | the component `std.err` is that of log(survival) | `std_err` is that of the survival, as `summary()` prints in R |
 | Iterative fits (`lmer`, `glmer`, `rma`) | stop at the tolerance of the package | may stop closer to the optimum: the last digits differ |
 | Input without a meaning (a negative standard deviation, a group without data) | often `NaN` or a warning | often an error |
+| Data far from 0 against their spread (timestamps): `t_test`, `oneway_test`, `tukey_hsd`, `prcomp` and others | lose digits: about 1e-6 of the statistic for values a billion times their spread | as for the same data near 0 |
 | Missing values | `NA` in the result, or rows left out silently | rows left out are reported in the result |
 
 Specific to Python:

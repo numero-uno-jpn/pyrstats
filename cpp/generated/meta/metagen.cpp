@@ -161,8 +161,8 @@ js::Obj<::rs::meta::metagen::MetaResult> metaCoreScaled(const js::Array<double>&
 js::Obj<::rs::meta::metagen::MetaResult> metagen(js::Array<double> TE, js::Array<double> seTE, const js::Opt<js::Obj<::rs::meta::metagen::MetagenOptions>>& options__arg) {
   js::Obj<::rs::meta::metagen::MetagenOptions> options = js::defaulted<js::Obj<::rs::meta::metagen::MetagenOptions>>(options__arg, [&]() { return [&]() { auto __o23 = js::make<::rs::meta::metagen::MetagenOptions>();  return __o23; }(); });
   if (!js::options_known(options, ::rs::meta::metagen::METAGEN_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::metagen::METAGEN_KEYS), js::arg_copy(js::String("metagen"))); }  // metagen.ts:383
-  (TE = ::rs::internal::missing::naNumbers<js::Array<double>>(TE));  // metagen.ts:384
-  (seTE = ::rs::internal::missing::naNumbers<js::Array<double>>(seTE));  // metagen.ts:385
+  (TE = js::na_numbers(TE, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(TE); }));  // metagen.ts:384
+  (seTE = js::na_numbers(seTE, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(seTE); }));  // metagen.ts:385
   if ((js::length(TE) != js::length(seTE))) {
     throw js::RangeError(js::String("metagen: TE and seTE must have the same length"));  // metagen.ts:386
   }  // metagen.ts:386

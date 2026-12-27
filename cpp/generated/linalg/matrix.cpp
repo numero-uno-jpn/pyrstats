@@ -22,7 +22,7 @@ js::Obj<::rs::linalg::matrix::Mat> toMat(const js::Array<std::variant<js::Array<
       throw js::TypeError(js::String("all rows of the matrix must have the same length"));  // matrix.ts:50
     }  // matrix.ts:50
     for (double j = 0.0; (j < ncol); j++) {
-      (js::ref(js::deref(m, "data")->data, js::ii((i + (j * nrow)))) = js::cast<double>(js::visit_as<js::Opt<double>>(row, [&](const auto& __v3) { return js::get(__v3, j); })));  // matrix.ts:51
+      (js::ref(js::deref(m, "data")->data, js::ii((i + (j * nrow)))) = js::visit_as<double>(row, [&](const auto& __v3) { return js::get(__v3, js::ii(j)); }));  // matrix.ts:51
     }  // matrix.ts:51
   }  // matrix.ts:48
   return m;  // matrix.ts:53
@@ -88,7 +88,7 @@ void requireSquare(const js::Obj<::rs::linalg::matrix::Mat>& m, const js::Opt<js
 double rangeExponent(const std::variant<js::Array<double>, js::Float64Array>& data) {
   double mx = 0.0;  // matrix.ts:101
   for (double i = 0.0; (i < js::length(data)); i++) {
-    (mx = js::Math::max(mx, js::Math::abs(js::cast<double>(js::visit_as<js::Opt<double>>(data, [&](const auto& __v5) { return js::get(__v5, i); })))));  // matrix.ts:102
+    (mx = js::Math::max(mx, js::Math::abs(js::visit_as<double>(data, [&](const auto& __v5) { return js::get(__v5, js::ii(i)); }))));  // matrix.ts:102
   }  // matrix.ts:102
   if (((mx == 0.0) || (((mx >= js::pow(2.0, (-256.0))) && (mx <= js::pow(2.0, 256.0)))))) {
     return 0.0;  // matrix.ts:103

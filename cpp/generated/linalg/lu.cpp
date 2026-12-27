@@ -5,7 +5,7 @@ std::array<js::String, 4> PRCOMP_KEYS = js::module_init<std::array<js::String, 4
 double SFMIN = js::module_init<double>([]() -> double { return 2.2250738585072014e-308; }, "lu.ts:28");  // lu.ts:28
 // lu.ts:59
 js::Obj<::rs::linalg::lu::LuResult> lu(js::Array<std::variant<js::Array<double>, js::Float64Array>> x) {
-  (x = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // lu.ts:61
+  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // lu.ts:61
   double m = js::length(x);  // lu.ts:62
   double n = ((m == 0.0) ? 0.0 : js::length(js::get(x, js::ii(0.0))));  // lu.ts:63
   for (std::variant<js::Array<double>, js::Float64Array> r : js::arg_copy(x)) {
@@ -82,7 +82,7 @@ js::Obj<::rs::linalg::lu::LuResult> lu(js::Array<std::variant<js::Array<double>,
 js::Obj<::rs::linalg::lu::PrcompResult> prcomp(js::Array<std::variant<js::Array<double>, js::Float64Array>> x, const js::Opt<js::Obj<::rs::linalg::lu::PrcompOptions>>& options__arg) {
   js::Obj<::rs::linalg::lu::PrcompOptions> options = js::defaulted<js::Obj<::rs::linalg::lu::PrcompOptions>>(options__arg, [&]() { return [&]() { auto __o5 = js::make<::rs::linalg::lu::PrcompOptions>();  return __o5; }(); });
   if (!js::options_known(options, ::rs::linalg::lu::PRCOMP_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::lu::PRCOMP_KEYS), js::arg_copy(js::String("prcomp"))); }  // lu.ts:162
-  (x = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // lu.ts:163
+  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // lu.ts:163
   (x = ::rs::internal::typed::matrixValues<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // lu.ts:164
   (options = js::na_options(options, {"center", "scale"}, [&]() -> js::Obj<::rs::linalg::lu::PrcompOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::linalg::lu::PrcompOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("center"), js::String("scale")})); }));  // lu.ts:165
   double n = js::length(x);  // lu.ts:166
@@ -101,7 +101,7 @@ js::Obj<::rs::linalg::lu::PrcompResult> prcomp(js::Array<std::variant<js::Array<
   for (std::tuple<js::Opt<std::variant<bool, js::Array<double>>>, js::String> __e6 : js::arg_copy(js::Array_from<std::tuple<js::Opt<std::variant<bool, js::Array<double>>>, js::String>>(std::array<std::tuple<js::Opt<std::variant<bool, js::Array<double>>>, js::String>, 2>{std::tuple<js::Opt<std::variant<bool, js::Array<double>>>, js::String>{js::deref(options, "center")->center, js::String("center")}, std::tuple<js::Opt<std::variant<bool, js::Array<double>>>, js::String>{js::deref(options, "scale")->scale, js::String("scale")}}))) {
     js::Opt<std::variant<bool, js::Array<double>>> o = std::get<0>(__e6);
     js::String what = std::get<1>(__e6);
-    if ((js::Array_isArray(o) && (js::length(js::cast<js::Array<js::Value>>(o)) != p))) {
+    if ((js::Array_isArray(o) && (js::length_as<js::Array<js::Value>>(o) != p))) {
       throw js::RangeError(js::concat(js::String("length of '"), what, js::String("' must equal the number of columns of 'x'")));  // lu.ts:174
     }  // lu.ts:174
   }  // lu.ts:173

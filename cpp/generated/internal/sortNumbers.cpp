@@ -2,210 +2,345 @@
 namespace rs::internal::sortNumbers {
 
 double SHORT = js::module_init<double>([]() -> double { return 64.0; }, "sortNumbers.ts:7");  // sortNumbers.ts:7
-// sortNumbers.ts:10
+double BUCKETS = js::module_init<double>([]() -> double { return 512.0; }, "sortNumbers.ts:10");  // sortNumbers.ts:10
+double CROWDED = js::module_init<double>([]() -> double { return 24.0; }, "sortNumbers.ts:12");  // sortNumbers.ts:12
+js::Float64Array wide = js::module_init<js::Float64Array>([]() -> js::Float64Array { return js::Float64Array(1.0); }, "sortNumbers.ts:14");  // sortNumbers.ts:14
+js::Uint32Array words = js::module_init<js::Uint32Array>([]() -> js::Uint32Array { return js::Uint32Array(::rs::internal::sortNumbers::wide.buffer()); }, "sortNumbers.ts:15");  // sortNumbers.ts:15
+double TOP = js::module_init<double>([]() -> double { return (((js::ref(::rs::internal::sortNumbers::wide, js::ii(0.0)) = 1.0), (!js::seq(js::get_opt(::rs::internal::sortNumbers::words, js::ii(1.0)), 0.0) ? 1.0 : 0.0))); }, "sortNumbers.ts:17");  // sortNumbers.ts:17
+// sortNumbers.ts:31
+js::Opt<js::Obj<::rs::internal::sortNumbers::Buckets>> bucketsOf(const std::variant<js::Array<double>, js::Float64Array>& x) {
+  double n = js::length(x);  // sortNumbers.ts:32
+  if ((n < ::rs::internal::sortNumbers::BUCKETS)) {
+    return js::cast<js::Opt<js::Obj<::rs::internal::sortNumbers::Buckets>>>(js::undefined);  // sortNumbers.ts:33
+  }  // sortNumbers.ts:33
+  double low = js::Infinity;  // sortNumbers.ts:34
+  double high = (-js::Infinity);  // sortNumbers.ts:35
+  for (double i = 0.0; (i < n); i++) {
+    double v = js::visit_as<double>(x, [&](const auto& __v1) { return js::get(__v1, js::ii(i)); });  // sortNumbers.ts:37
+    if (((v != v) || (((v == 0.0) && ((1.0 / v) < 0.0))))) {
+      return js::cast<js::Opt<js::Obj<::rs::internal::sortNumbers::Buckets>>>(js::undefined);  // sortNumbers.ts:38
+    }  // sortNumbers.ts:38
+    if ((v < low)) {
+      (low = v);  // sortNumbers.ts:39
+    }  // sortNumbers.ts:39
+    if ((v > high)) {
+      (high = v);  // sortNumbers.ts:40
+    }  // sortNumbers.ts:40
+  }  // sortNumbers.ts:36
+  double parts = js::shr(n, 1.0);  // sortNumbers.ts:42
+  js::Int32Array bucket = js::Int32Array(n);  // sortNumbers.ts:43
+  auto counted = [&]() -> js::Opt<js::Int32Array> {
+  js::Int32Array start = js::Int32Array((parts + 1.0));  // sortNumbers.ts:46
+  for (double i = 0.0; (i < n); i++) {
+    js::ref(start, (js::get(bucket, js::ii(i)) + 1.0))++;  // sortNumbers.ts:47
+  }  // sortNumbers.ts:47
+  double shared = 0.0;  // sortNumbers.ts:48
+  for (double b = 1.0; (b <= parts); b++) {
+    (shared += (js::get(start, js::ii(b)) * js::get(start, js::ii(b))));  // sortNumbers.ts:49
+  }  // sortNumbers.ts:49
+  if ((shared > (::rs::internal::sortNumbers::CROWDED * n))) {
+    return js::cast<js::Opt<js::Int32Array>>(js::undefined);  // sortNumbers.ts:50
+  }  // sortNumbers.ts:50
+  for (double b = 0.0; (b < parts); b++) {
+    (js::ref(start, js::ii((b + 1.0))) += js::get(start, js::ii(b)));  // sortNumbers.ts:51
+  }  // sortNumbers.ts:51
+  return js::cast<js::Opt<js::Int32Array>>(start);  // sortNumbers.ts:52
+};  // sortNumbers.ts:45
+  double scale = (((parts - 1.0)) / ((high - low)));  // sortNumbers.ts:54
+  if (((scale > 0.0) && (scale < js::Infinity))) {
+    for (double i = 0.0; (i < n); i++) {
+      (js::ref(bucket, js::ii(i)) = (((js::visit_as<double>(x, [&](const auto& __v2) { return js::get(__v2, js::ii(i)); }) - low)) * scale));  // sortNumbers.ts:56
+    }  // sortNumbers.ts:56
+    js::Opt<js::Int32Array> start = js::fn_of(counted, "counted")();  // sortNumbers.ts:57
+    if (!js::is_undefined(start)) {
+      return js::cast<js::Opt<js::Obj<::rs::internal::sortNumbers::Buckets>>>([&]() { auto __o3 = js::make<::rs::internal::sortNumbers::Buckets>(); __o3->bucket = bucket; __o3->start = js::cast<js::Int32Array>(start); return __o3; }());  // sortNumbers.ts:58
+    }  // sortNumbers.ts:58
+  }  // sortNumbers.ts:55
+  auto key = [&](double v) -> double {
+  (js::ref(::rs::internal::sortNumbers::wide, js::ii(0.0)) = v);  // sortNumbers.ts:62
+  double w = js::get(::rs::internal::sortNumbers::words, ::rs::internal::sortNumbers::TOP);  // sortNumbers.ts:63
+  return ((v < 0.0) ? (2147483647.0 - (js::band(w, 2147483647.0))) : (w + 2147483648.0));  // sortNumbers.ts:64
+};  // sortNumbers.ts:61
+  double lowKey = js::fn_of(key, "key")(low);  // sortNumbers.ts:66
+  double keyScale = (((parts - 1.0)) / ((js::fn_of(key, "key")(high) - lowKey)));  // sortNumbers.ts:67
+  if (!((keyScale < js::Infinity))) {
+    return js::cast<js::Opt<js::Obj<::rs::internal::sortNumbers::Buckets>>>(js::undefined);  // sortNumbers.ts:68
+  }  // sortNumbers.ts:68
+  for (double i = 0.0; (i < n); i++) {
+    (js::ref(bucket, js::ii(i)) = (((js::fn_of(key, "key")(js::visit_as<double>(x, [&](const auto& __v4) { return js::get(__v4, js::ii(i)); })) - lowKey)) * keyScale));  // sortNumbers.ts:69
+  }  // sortNumbers.ts:69
+  js::Opt<js::Int32Array> start = js::fn_of(counted, "counted")();  // sortNumbers.ts:70
+  return js::cast<js::Opt<js::Obj<::rs::internal::sortNumbers::Buckets>>>(js::logical_and<js::Opt<js::Obj<::rs::_anon::bucketsOf_Anon>>>(start, [&]() { return js::cast<js::Opt<js::Obj<::rs::_anon::bucketsOf_Anon>>>([&]() { auto __o5 = js::make<::rs::internal::sortNumbers::Buckets>(); __o5->bucket = bucket; __o5->start = js::cast<js::Int32Array>(start); return __o5; }()); }));  // sortNumbers.ts:71
+}
+
+// sortNumbers.ts:75
+js::Float64Array sortedCopy(const std::variant<js::Array<double>, js::Float64Array>& x, const js::Opt<js::Obj<::rs::internal::sortNumbers::Buckets>>& buckets__arg) {
+  js::Opt<js::Obj<::rs::internal::sortNumbers::Buckets>> buckets = js::defaulted<js::Opt<js::Obj<::rs::internal::sortNumbers::Buckets>>>(buckets__arg, [&]() { return ::rs::internal::sortNumbers::bucketsOf(x); });
+  if (js::is_undefined(buckets)) {
+    return js::Float64Array(js::Array_from<double>(x)).sort();  // sortNumbers.ts:76
+  }  // sortNumbers.ts:76
+  auto __d6 = js::cast<js::Obj<::rs::internal::sortNumbers::Buckets>>(buckets);  // sortNumbers.ts:77
+  js::Int32Array bucket = js::deref(__d6, "bucket")->bucket;
+  js::Int32Array start = js::deref(__d6, "start")->start;
+  js::Int32Array next = start.slice();  // sortNumbers.ts:78
+  js::Float64Array s = js::Float64Array(js::length(x));  // sortNumbers.ts:79
+  for (double i = 0.0; (i < js::length(x)); i++) {
+    (js::ref(s, js::ref(next, js::get(bucket, js::ii(i)))++) = js::visit_as<double>(x, [&](const auto& __v7) { return js::get(__v7, js::ii(i)); }));  // sortNumbers.ts:80
+  }  // sortNumbers.ts:80
+  for (double b = 0.0; ((b + 1.0) < js::length(start)); b++) {
+    double from = js::get(start, js::ii(b));  // sortNumbers.ts:82
+    double to = js::get(start, js::ii((b + 1.0)));  // sortNumbers.ts:83
+    if (((to - from) > 40.0)) {
+      js::cast<js::Float64Array>(s.subarray(from, js::cast<js::Opt<double>>(to))).sort();  // sortNumbers.ts:85
+      continue;
+    }  // sortNumbers.ts:84
+    for (double i = (from + 1.0); (i < to); i++) {
+      double v = js::get(s, i);  // sortNumbers.ts:89
+      double j = (i - 1.0);  // sortNumbers.ts:90
+      while (((j >= from) && (js::get(s, j) > v))) {
+        (js::ref(s, (j + 1.0)) = js::get(s, j));  // sortNumbers.ts:92
+        j--;  // sortNumbers.ts:93
+      }  // sortNumbers.ts:91
+      (js::ref(s, (j + 1.0)) = v);  // sortNumbers.ts:95
+    }  // sortNumbers.ts:88
+  }  // sortNumbers.ts:81
+  return s;  // sortNumbers.ts:98
+}
+
+// sortNumbers.ts:102
 js::Array<double> sortNumbers(const js::Array<double>& x) {
-  auto byComparison = [&]() -> js::Array<double> { return js::array_lit<double>{js::spread(x)}.a.sort([&](double a, double b) -> double { return (a - b); }); };  // sortNumbers.ts:11
+  auto byComparison = [&]() -> js::Array<double> { return js::array_lit<double>{js::spread(x)}.a.sort([&](double a, double b) -> double { return (a - b); }); };  // sortNumbers.ts:103
   if ((js::length(x) < ::rs::internal::sortNumbers::SHORT)) {
-    return js::fn_of(byComparison, "byComparison")();  // sortNumbers.ts:12
-  }  // sortNumbers.ts:12
+    return js::fn_of(byComparison, "byComparison")();  // sortNumbers.ts:104
+  }  // sortNumbers.ts:104
   for (double v : js::arg_copy(x)) {
     if (((!js::is_number(v) || (v != v)) || js::same_value(v, (-0.0)))) {
-      return js::fn_of(byComparison, "byComparison")();  // sortNumbers.ts:13
-    }  // sortNumbers.ts:13
-  }  // sortNumbers.ts:13
-  return js::Array_from<double>(js::Float64Array(js::Array_from<double>(x)).sort());  // sortNumbers.ts:14
+      return js::fn_of(byComparison, "byComparison")();  // sortNumbers.ts:105
+    }  // sortNumbers.ts:105
+  }  // sortNumbers.ts:105
+  return js::Array_from<double>(::rs::internal::sortNumbers::sortedCopy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x)));  // sortNumbers.ts:106
 }
 
-// sortNumbers.ts:22
+// sortNumbers.ts:114
 std::function<js::Opt<double>(double)> orderStatistics(const js::Array<double>& x) {
-  double n = js::length(x);  // sortNumbers.ts:23
-  bool plain = (n < ::rs::internal::sortNumbers::SHORT);  // sortNumbers.ts:24
+  double n = js::length(x);  // sortNumbers.ts:115
+  bool plain = (n < ::rs::internal::sortNumbers::SHORT);  // sortNumbers.ts:116
   for (double i = 0.0; ((i < n) && !plain); i++) {
-    double v = js::get(x, js::ii(i));  // sortNumbers.ts:26
-    (plain = ((!js::is_number(v) || (v != v)) || js::same_value(v, (-0.0))));  // sortNumbers.ts:27
-  }  // sortNumbers.ts:25
+    double v = js::get(x, js::ii(i));  // sortNumbers.ts:118
+    (plain = ((!js::is_number(v) || (v != v)) || js::same_value(v, (-0.0))));  // sortNumbers.ts:119
+  }  // sortNumbers.ts:117
   if (plain) {
-    js::Array<double> s = ::rs::internal::sortNumbers::sortNumbers(x);  // sortNumbers.ts:30
-    return [=](double i) mutable -> js::Opt<double> { return js::get_opt(s, i); };  // sortNumbers.ts:31
-  }  // sortNumbers.ts:29
-  js::Float64Array a = js::Float64Array(js::Array_from<double>(x));  // sortNumbers.ts:33
-  js::Array<std::array<double, 2>> placed = js::Array<std::array<double, 2>>{std::array<double, 2>{(-1.0), (-1.0)}, std::array<double, 2>{n, n}};  // sortNumbers.ts:35
+    js::Array<double> s = ::rs::internal::sortNumbers::sortNumbers(x);  // sortNumbers.ts:122
+    return [=](double i) mutable -> js::Opt<double> { return js::get_opt(s, i); };  // sortNumbers.ts:123
+  }  // sortNumbers.ts:121
+  js::Float64Array a = js::Float64Array(js::Array_from<double>(x));  // sortNumbers.ts:125
+  js::Array<std::array<double, 2>> placed = js::Array<std::array<double, 2>>{std::array<double, 2>{(-1.0), (-1.0)}, std::array<double, 2>{n, n}};  // sortNumbers.ts:127
   return [=](double at) mutable -> js::Opt<double> {
   if (!(((at >= 0.0) && (at < n)))) {
-    return js::cast<js::Opt<double>>(js::undefined);  // sortNumbers.ts:37
-  }  // sortNumbers.ts:37
-  double next = placed.findIndex([&](std::array<double, 2> __p1) -> bool { double from = __p1[0]; return (from > at); });  // sortNumbers.ts:38
-  double lo = (js::get(placed, (next - 1.0))[1] + 1.0);  // sortNumbers.ts:39
-  double hi = (js::get(placed, next)[0] - 1.0);  // sortNumbers.ts:40
+    return js::cast<js::Opt<double>>(js::undefined);  // sortNumbers.ts:129
+  }  // sortNumbers.ts:129
+  double next = placed.findIndex([&](std::array<double, 2> __p8) -> bool { double from = __p8[0]; return (from > at); });  // sortNumbers.ts:130
+  double lo = (js::get(placed, (next - 1.0))[1] + 1.0);  // sortNumbers.ts:131
+  double hi = (js::get(placed, next)[0] - 1.0);  // sortNumbers.ts:132
   if ((lo > at)) {
-    return js::get_opt(a, at);  // sortNumbers.ts:41
-  }  // sortNumbers.ts:41
+    return js::get_opt(a, at);  // sortNumbers.ts:133
+  }  // sortNumbers.ts:133
   for (double round = (2.0 * js::Math::ceil(js::Math::log2(n))); ; round--) {
     if ((((hi - lo) < ::rs::internal::sortNumbers::SHORT) || (round == 0.0))) {
-      js::cast<js::Float64Array>(a.subarray(lo, js::cast<js::Opt<double>>((hi + 1.0)))).sort();  // sortNumbers.ts:44
-      placed.splice(next, js::cast<js::Opt<double>>(0.0), std::array<double, 2>{lo, hi});  // sortNumbers.ts:45
-      return js::get_opt(a, at);  // sortNumbers.ts:46
-    }  // sortNumbers.ts:43
-    double p = js::get(a, lo);  // sortNumbers.ts:48
-    double q = js::get(a, js::ii(js::shr(((lo + hi)), 1.0)));  // sortNumbers.ts:49
-    double r = js::get(a, hi);  // sortNumbers.ts:50
-    double pivot = js::Math::max(js::Math::min(p, q), js::Math::min(js::Math::max(p, q), r));  // sortNumbers.ts:51
-    double i = lo;  // sortNumbers.ts:52
-    double j = hi;  // sortNumbers.ts:53
+      js::cast<js::Float64Array>(a.subarray(lo, js::cast<js::Opt<double>>((hi + 1.0)))).sort();  // sortNumbers.ts:136
+      placed.splice(next, js::cast<js::Opt<double>>(0.0), std::array<double, 2>{lo, hi});  // sortNumbers.ts:137
+      return js::get_opt(a, at);  // sortNumbers.ts:138
+    }  // sortNumbers.ts:135
+    double p = js::get(a, lo);  // sortNumbers.ts:140
+    double q = js::get(a, js::ii(js::shr(((lo + hi)), 1.0)));  // sortNumbers.ts:141
+    double r = js::get(a, hi);  // sortNumbers.ts:142
+    double pivot = js::Math::max(js::Math::min(p, q), js::Math::min(js::Math::max(p, q), r));  // sortNumbers.ts:143
+    double i = lo;  // sortNumbers.ts:144
+    double j = hi;  // sortNumbers.ts:145
     while ((i <= j)) {
       while ((js::get(a, i) < pivot)) {
-        i++;  // sortNumbers.ts:55
-      }  // sortNumbers.ts:55
+        i++;  // sortNumbers.ts:147
+      }  // sortNumbers.ts:147
       while ((js::get(a, j) > pivot)) {
-        j--;  // sortNumbers.ts:56
-      }  // sortNumbers.ts:56
+        j--;  // sortNumbers.ts:148
+      }  // sortNumbers.ts:148
       if ((i <= j)) {
-        double t = js::get(a, i);  // sortNumbers.ts:58
-        (js::ref(a, i++) = js::get(a, j));  // sortNumbers.ts:59
-        (js::ref(a, j--) = t);  // sortNumbers.ts:60
-      }  // sortNumbers.ts:57
-    }  // sortNumbers.ts:54
+        double t = js::get(a, i);  // sortNumbers.ts:150
+        (js::ref(a, i++) = js::get(a, j));  // sortNumbers.ts:151
+        (js::ref(a, j--) = t);  // sortNumbers.ts:152
+      }  // sortNumbers.ts:149
+    }  // sortNumbers.ts:146
     if ((at <= j)) {
-      (hi = j);  // sortNumbers.ts:64
-    }  // sortNumbers.ts:64
+      (hi = j);  // sortNumbers.ts:156
+    }  // sortNumbers.ts:156
     else {
       if ((at >= i)) {
-        (lo = i);  // sortNumbers.ts:65
-      }  // sortNumbers.ts:65
+        (lo = i);  // sortNumbers.ts:157
+      }  // sortNumbers.ts:157
       else {
-        placed.splice(next, js::cast<js::Opt<double>>(0.0), std::array<double, 2>{(j + 1.0), (i - 1.0)});  // sortNumbers.ts:67
-        return js::get_opt(a, at);  // sortNumbers.ts:68
+        placed.splice(next, js::cast<js::Opt<double>>(0.0), std::array<double, 2>{(j + 1.0), (i - 1.0)});  // sortNumbers.ts:159
+        return js::get_opt(a, at);  // sortNumbers.ts:160
       }
     }
-  }  // sortNumbers.ts:42
+  }  // sortNumbers.ts:134
   return js::cast<js::Opt<double>>(js::undefined);  // (the end of the function)
-};  // sortNumbers.ts:36
+};  // sortNumbers.ts:128
 }
 
-// sortNumbers.ts:84
+// sortNumbers.ts:178
 js::Obj<::rs::internal::sortNumbers::Runs> runsOf(const js::Array<double>& x) {
-  js::Float64Array s = js::Float64Array(js::Array_from<double>(x)).sort();  // sortNumbers.ts:85
-  double n = js::length(s);  // sortNumbers.ts:86
-  js::Float64Array value = js::Float64Array(n);  // sortNumbers.ts:87
-  js::Int32Array first = js::Int32Array(n);  // sortNumbers.ts:88
-  js::Int32Array last = js::Int32Array(n);  // sortNumbers.ts:89
-  double count = 0.0;  // sortNumbers.ts:90
+  js::Opt<js::Obj<::rs::internal::sortNumbers::Buckets>> buckets = ::rs::internal::sortNumbers::bucketsOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // sortNumbers.ts:179
+  js::Float64Array s = ::rs::internal::sortNumbers::sortedCopy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x), buckets);  // sortNumbers.ts:180
+  double n = js::length(s);  // sortNumbers.ts:181
+  js::Float64Array value = js::Float64Array(n);  // sortNumbers.ts:182
+  js::Int32Array first = js::Int32Array(n);  // sortNumbers.ts:183
+  js::Int32Array last = js::Int32Array(n);  // sortNumbers.ts:184
+  double count = 0.0;  // sortNumbers.ts:185
   for (double i = 0.0; (i < n); ) {
-    double j = i;  // sortNumbers.ts:92
+    double j = i;  // sortNumbers.ts:187
     while ((((j + 1.0) < n) && js::seq(js::get_opt(s, js::ii((j + 1.0))), js::get_opt(s, js::ii(i))))) {
-      j++;  // sortNumbers.ts:93
-    }  // sortNumbers.ts:93
-    (js::ref(value, js::ii(count)) = js::get(s, js::ii(i)));  // sortNumbers.ts:94
-    (js::ref(first, js::ii(count)) = i);  // sortNumbers.ts:95
-    (js::ref(last, js::ii(count++)) = j);  // sortNumbers.ts:96
-    (i = (j + 1.0));  // sortNumbers.ts:97
-  }  // sortNumbers.ts:91
-  return [&]() { auto __o2 = js::make<::rs::internal::sortNumbers::Runs>(); __o2->count = count; __o2->value = value; __o2->first = first; __o2->last = last; return __o2; }();  // sortNumbers.ts:99
+      j++;  // sortNumbers.ts:188
+    }  // sortNumbers.ts:188
+    (js::ref(value, js::ii(count)) = js::get(s, js::ii(i)));  // sortNumbers.ts:189
+    (js::ref(first, js::ii(count)) = i);  // sortNumbers.ts:190
+    (js::ref(last, js::ii(count++)) = j);  // sortNumbers.ts:191
+    (i = (j + 1.0));  // sortNumbers.ts:192
+  }  // sortNumbers.ts:186
+  return [&]() { auto __o9 = js::make<::rs::internal::sortNumbers::Runs>(); __o9->count = count; __o9->value = value; __o9->first = first; __o9->last = last; js::spread_fields(__o9, (js::logical_and<js::Opt<js::Obj<::rs::_anon::runsOf_Anon>>>(buckets, [&]() { return js::cast<js::Opt<js::Obj<::rs::_anon::runsOf_Anon>>>([&]() { auto __o10 = js::make<::rs::_anon::runsOf_Anon>(); __o10->sorted = [&]() { auto __o11 = js::make<::rs::_anon::Runs_sorted>(); __o11->of = x; __o11->buckets = js::cast<js::Obj<::rs::internal::sortNumbers::Buckets>>(buckets); return __o11; }(); return __o10; }()); }))); return __o9; }();  // sortNumbers.ts:194
 }
 
-// sortNumbers.ts:103
+// sortNumbers.ts:198
 js::Array<double> ranksFromRuns(const js::Array<double>& x, const js::Obj<::rs::internal::sortNumbers::Runs>& runs, std::function<double(double, double)> rankOf) {
-  auto __d3 = runs;  // sortNumbers.ts:104
-  double count = js::deref(__d3, "count")->count;
-  js::Float64Array value = js::deref(__d3, "value")->value;
-  js::Int32Array first = js::deref(__d3, "first")->first;
-  js::Int32Array last = js::deref(__d3, "last")->last;
-  js::Float64Array r = js::Float64Array(count);  // sortNumbers.ts:105
+  auto __d12 = runs;  // sortNumbers.ts:199
+  double count = js::deref(__d12, "count")->count;
+  js::Float64Array value = js::deref(__d12, "value")->value;
+  js::Int32Array first = js::deref(__d12, "first")->first;
+  js::Int32Array last = js::deref(__d12, "last")->last;
+  js::Float64Array r = js::Float64Array(count);  // sortNumbers.ts:200
   for (double u = 0.0; (u < count); u++) {
-    (js::ref(r, js::ii(u)) = js::fn_of(rankOf, "rankOf")(js::get(first, js::ii(u)), js::get(last, js::ii(u))));  // sortNumbers.ts:106
-  }  // sortNumbers.ts:106
-  js::Array<double> out = js::Array<double>::of_length(js::length(x));  // sortNumbers.ts:107
+    (js::ref(r, js::ii(u)) = js::fn_of(rankOf, "rankOf")(js::get(first, js::ii(u)), js::get(last, js::ii(u))));  // sortNumbers.ts:201
+  }  // sortNumbers.ts:201
+  js::Array<double> out = js::Array<double>::of_length(js::length(x));  // sortNumbers.ts:202
+  if (js::seq([&]() -> js::Opt<js::Array<double>> { auto __o13 = js::deref(runs, "sorted")->sorted; if (js::is_nullish(__o13)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::_anon::Runs_sorted>>(__o13), "of")->of); }(), x)) {
+    auto __d14 = js::deref(js::cast<js::Obj<::rs::_anon::Runs_sorted>>(js::deref(runs, "sorted")->sorted), "buckets")->buckets;  // sortNumbers.ts:205
+    js::Int32Array bucket = js::deref(__d14, "bucket")->bucket;
+    js::Int32Array start = js::deref(__d14, "start")->start;
+    js::Int32Array runAt = js::Int32Array(js::length(start));  // sortNumbers.ts:206
+    for (double b = 0.0, u = 0.0; (b < js::length(start)); b++) {
+      while (((u < count) && (js::get(first, js::ii(u)) < js::get(start, js::ii(b))))) {
+        u++;  // sortNumbers.ts:208
+      }  // sortNumbers.ts:208
+      (js::ref(runAt, js::ii(b)) = u);  // sortNumbers.ts:209
+    }  // sortNumbers.ts:207
+    for (double i = 0.0; (i < js::length(x)); i++) {
+      double v = js::get(x, js::ii(i));  // sortNumbers.ts:212
+      double b = js::get(bucket, js::ii(i));  // sortNumbers.ts:213
+      double lo = js::get(runAt, b);  // sortNumbers.ts:214
+      double hi = (js::get(runAt, (b + 1.0)) - 1.0);  // sortNumbers.ts:215
+      while ((lo < hi)) {
+        double m = js::shr(((lo + hi)), 1.0);  // sortNumbers.ts:217
+        if ((js::get(value, js::ii(m)) < v)) {
+          (lo = (m + 1.0));  // sortNumbers.ts:218
+        }  // sortNumbers.ts:218
+        else {
+          (hi = m);  // sortNumbers.ts:219
+        }
+      }  // sortNumbers.ts:216
+      (js::ref(out, js::ii(i)) = js::get(r, lo));  // sortNumbers.ts:221
+    }  // sortNumbers.ts:211
+    return out;  // sortNumbers.ts:223
+  }  // sortNumbers.ts:203
   for (double i = 0.0; (i < js::length(x)); i++) {
-    double v = js::get(x, js::ii(i));  // sortNumbers.ts:109
-    double lo = 0.0;  // sortNumbers.ts:110
-    double hi = (count - 1.0);  // sortNumbers.ts:111
+    double v = js::get(x, js::ii(i));  // sortNumbers.ts:226
+    double lo = 0.0;  // sortNumbers.ts:227
+    double hi = (count - 1.0);  // sortNumbers.ts:228
     while ((lo < hi)) {
-      double m = js::shr(((lo + hi)), 1.0);  // sortNumbers.ts:113
+      double m = js::shr(((lo + hi)), 1.0);  // sortNumbers.ts:230
       if ((js::get(value, js::ii(m)) < v)) {
-        (lo = (m + 1.0));  // sortNumbers.ts:114
-      }  // sortNumbers.ts:114
+        (lo = (m + 1.0));  // sortNumbers.ts:231
+      }  // sortNumbers.ts:231
       else {
-        (hi = m);  // sortNumbers.ts:115
+        (hi = m);  // sortNumbers.ts:232
       }
-    }  // sortNumbers.ts:112
-    (js::ref(out, js::ii(i)) = js::get(r, js::ii(lo)));  // sortNumbers.ts:117
-  }  // sortNumbers.ts:108
-  return out;  // sortNumbers.ts:119
+    }  // sortNumbers.ts:229
+    (js::ref(out, js::ii(i)) = js::get(r, js::ii(lo)));  // sortNumbers.ts:234
+  }  // sortNumbers.ts:225
+  return out;  // sortNumbers.ts:236
 }
 
-// sortNumbers.ts:123
+// sortNumbers.ts:240
 double meanRank(double first, double last) {
-  return ((((first + last) + 2.0)) / 2.0);  // sortNumbers.ts:123
+  return ((((first + last) + 2.0)) / 2.0);  // sortNumbers.ts:240
 }
 
-// sortNumbers.ts:126
+// sortNumbers.ts:243
 js::Array<double> tiesOfRuns(const js::Obj<::rs::internal::sortNumbers::Runs>& __param0) {
   double count = js::deref(__param0, "count")->count;
   js::Int32Array first = js::deref(__param0, "first")->first;
   js::Int32Array last = js::deref(__param0, "last")->last;
-  js::Array<double> out = js::Array<double>{};  // sortNumbers.ts:127
+  js::Array<double> out = js::Array<double>{};  // sortNumbers.ts:244
   for (double u = 0.0; (u < count); u++) {
     if ((js::get(last, js::ii(u)) > js::get(first, js::ii(u)))) {
-      out.push(((js::get(last, js::ii(u)) - js::get(first, js::ii(u))) + 1.0));  // sortNumbers.ts:128
-    }  // sortNumbers.ts:128
-  }  // sortNumbers.ts:128
-  return out;  // sortNumbers.ts:129
+      out.push(((js::get(last, js::ii(u)) - js::get(first, js::ii(u))) + 1.0));  // sortNumbers.ts:245
+    }  // sortNumbers.ts:245
+  }  // sortNumbers.ts:245
+  return out;  // sortNumbers.ts:246
 }
 
-// sortNumbers.ts:133
+// sortNumbers.ts:250
 bool allNumbers(const js::Array<double>& x) {
   for (double i = 0.0; (i < js::length(x)); i++) {
     if ((!js::is_number(js::get_opt(x, js::ii(i))) || !js::seq(js::get_opt(x, js::ii(i)), js::get_opt(x, js::ii(i))))) {
-      return false;  // sortNumbers.ts:134
-    }  // sortNumbers.ts:134
-  }  // sortNumbers.ts:134
-  return true;  // sortNumbers.ts:135
+      return false;  // sortNumbers.ts:251
+    }  // sortNumbers.ts:251
+  }  // sortNumbers.ts:251
+  return true;  // sortNumbers.ts:252
 }
 
-// sortNumbers.ts:139
+// sortNumbers.ts:256
 js::Array<double> rankByComparison(const js::Array<double>& x) {
-  double n = js::length(x);  // sortNumbers.ts:140
-  js::Array<double> idx = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; });  // sortNumbers.ts:141
-  idx.sort([&](double a, double b) -> double { return js::logical_or<double>((js::get(x, a) - js::get(x, b)), [&]() { return (a - b); }); });  // sortNumbers.ts:142
-  js::Array<double> r = js::Array<double>::of_length(n);  // sortNumbers.ts:143
-  double i = 0.0;  // sortNumbers.ts:144
+  double n = js::length(x);  // sortNumbers.ts:257
+  js::Array<double> idx = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; });  // sortNumbers.ts:258
+  idx.sort([&](double a, double b) -> double { return js::logical_or<double>((js::get(x, a) - js::get(x, b)), [&]() { return (a - b); }); });  // sortNumbers.ts:259
+  js::Array<double> r = js::Array<double>::of_length(n);  // sortNumbers.ts:260
+  double i = 0.0;  // sortNumbers.ts:261
   while ((i < n)) {
-    double j = i;  // sortNumbers.ts:146
+    double j = i;  // sortNumbers.ts:263
     while ((((j + 1.0) < n) && js::seq(js::get_opt(x, js::get(idx, js::ii((j + 1.0)))), js::get_opt(x, js::get(idx, js::ii(i)))))) {
-      j++;  // sortNumbers.ts:147
-    }  // sortNumbers.ts:147
-    double avg = ((((i + j) + 2.0)) / 2.0);  // sortNumbers.ts:148
+      j++;  // sortNumbers.ts:264
+    }  // sortNumbers.ts:264
+    double avg = ((((i + j) + 2.0)) / 2.0);  // sortNumbers.ts:265
     for (double k = i; (k <= j); k++) {
-      (js::ref(r, js::get(idx, js::ii(k))) = avg);  // sortNumbers.ts:149
-    }  // sortNumbers.ts:149
-    (i = (j + 1.0));  // sortNumbers.ts:150
-  }  // sortNumbers.ts:145
-  return r;  // sortNumbers.ts:152
+      (js::ref(r, js::get(idx, js::ii(k))) = avg);  // sortNumbers.ts:266
+    }  // sortNumbers.ts:266
+    (i = (j + 1.0));  // sortNumbers.ts:267
+  }  // sortNumbers.ts:262
+  return r;  // sortNumbers.ts:269
 }
 
-// sortNumbers.ts:156
+// sortNumbers.ts:273
 js::Obj<::rs::_anon::rankAndTies_Result> rankAndTies(const js::Array<double>& x) {
   if (!::rs::internal::sortNumbers::allNumbers(x)) {
-    return [&]() { auto __o4 = js::make<::rs::_anon::rankAndTies_Result>(); __o4->ranks = ::rs::internal::sortNumbers::rankByComparison(x); __o4->ties = ::rs::internal::sortNumbers::tieSizes(js::arg_copy(::rs::internal::sortNumbers::sortNumbers(x))); return __o4; }();  // sortNumbers.ts:157
-  }  // sortNumbers.ts:157
-  js::Obj<::rs::internal::sortNumbers::Runs> runs = ::rs::internal::sortNumbers::runsOf(x);  // sortNumbers.ts:158
-  return [&]() { auto __o5 = js::make<::rs::_anon::rankAndTies_Result>(); __o5->ranks = ::rs::internal::sortNumbers::ranksFromRuns(x, runs, std::function<double(double, double)>(::rs::internal::sortNumbers::meanRank)); __o5->ties = ::rs::internal::sortNumbers::tiesOfRuns(runs); return __o5; }();  // sortNumbers.ts:159
+    return [&]() { auto __o15 = js::make<::rs::_anon::rankAndTies_Result>(); __o15->ranks = ::rs::internal::sortNumbers::rankByComparison(x); __o15->ties = ::rs::internal::sortNumbers::tieSizes(js::arg_copy(::rs::internal::sortNumbers::sortNumbers(x))); return __o15; }();  // sortNumbers.ts:274
+  }  // sortNumbers.ts:274
+  js::Obj<::rs::internal::sortNumbers::Runs> runs = ::rs::internal::sortNumbers::runsOf(x);  // sortNumbers.ts:275
+  return [&]() { auto __o16 = js::make<::rs::_anon::rankAndTies_Result>(); __o16->ranks = ::rs::internal::sortNumbers::ranksFromRuns(x, runs, std::function<double(double, double)>(::rs::internal::sortNumbers::meanRank)); __o16->ties = ::rs::internal::sortNumbers::tiesOfRuns(runs); return __o16; }();  // sortNumbers.ts:276
 }
 
-// sortNumbers.ts:163
+// sortNumbers.ts:280
 js::Array<double> tieSizes(const js::Array<double>& sorted) {
-  js::Array<double> out = js::Array<double>{};  // sortNumbers.ts:164
+  js::Array<double> out = js::Array<double>{};  // sortNumbers.ts:281
   for (double i = 0.0; (i < js::length(sorted)); ) {
-    double j = i;  // sortNumbers.ts:166
+    double j = i;  // sortNumbers.ts:283
     while ((((j + 1.0) < js::length(sorted)) && js::seq(js::get_opt(sorted, js::ii((j + 1.0))), js::get_opt(sorted, js::ii(i))))) {
-      j++;  // sortNumbers.ts:167
-    }  // sortNumbers.ts:167
+      j++;  // sortNumbers.ts:284
+    }  // sortNumbers.ts:284
     if ((j > i)) {
-      out.push(((j - i) + 1.0));  // sortNumbers.ts:168
-    }  // sortNumbers.ts:168
-    (i = (j + 1.0));  // sortNumbers.ts:169
-  }  // sortNumbers.ts:165
-  return out;  // sortNumbers.ts:171
+      out.push(((j - i) + 1.0));  // sortNumbers.ts:285
+    }  // sortNumbers.ts:285
+    (i = (j + 1.0));  // sortNumbers.ts:286
+  }  // sortNumbers.ts:282
+  return out;  // sortNumbers.ts:288
 }
 
 }  // namespace rs::internal::sortNumbers

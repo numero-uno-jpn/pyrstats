@@ -45,7 +45,7 @@ T recordNaAction(T fit, const js::String& action, const js::Array<double>& rows,
 
 // naAction.ts:119
 js::Opt<js::Array<double>> rowsUsed(const js::Value& fit) {
-  auto isRows = [&](js::Value v) -> bool { return (js::Array_isArray(v) && (((js::length(js::cast<js::Array<js::Value>>(v)) == 0.0) || js::is_number(js::get_elem<js::Value>(v, 0.0))))); };  // naAction.ts:120
+  auto isRows = [&](js::Value v) -> bool { return (js::Array_isArray(v) && (((js::length_as<js::Array<js::Value>>(v) == 0.0) || js::is_number(js::get_elem<js::Value>(v, 0.0))))); };  // naAction.ts:120
   js::Obj<::rs::_anon::rowsUsed_f> f = js::cast<js::Obj<::rs::_anon::rowsUsed_f>>(fit);  // naAction.ts:121
   if (js::fn_of(isRows, "isRows")(js::deref(f, "rows")->rows)) {
     return js::cast<js::Opt<js::Array<double>>>(js::deref(f, "rows")->rows);  // naAction.ts:122
@@ -87,7 +87,7 @@ T finishNaAction(T fit, const js::String& action, js::Opt<double> nInput, const 
     }  // naAction.ts:148
     return fit;  // naAction.ts:149
   }  // naAction.ts:146
-  ::rs::models::naAction::naFail(action, js::length(js::cast<js::Array<double>>(rows)), nInput);  // naAction.ts:151
+  ::rs::models::naAction::naFail(action, js::length_as<js::Array<double>>(rows), nInput);  // naAction.ts:151
   return ::rs::models::naAction::recordNaAction<T>(fit, action, js::cast<js::Array<double>>(rows), nInput, sink);  // naAction.ts:152
 }
 
@@ -128,7 +128,7 @@ T recordNaActionMask(T fit, const js::String& action, const js::Opt<js::Array<bo
   if (js::is_undefined(used)) {
     return fit;  // naAction.ts:197
   }  // naAction.ts:197
-  return [&]() -> T { auto __arg5 = fit; auto __arg6 = action; auto __arg7 = js::arg_copy(js::cast<js::Array<double>>(js::cast<js::Array<bool>>(used).flatMap([&](bool u, double i) -> js::Array<double> { return ((u ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }))); auto __arg8 = js::cast<js::Opt<double>>(js::length(js::cast<js::Array<bool>>(used))); auto __arg9 = js::nullish<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(sink, [&]() { return ::rs::internal::dataUsage::currentUsage(); }); return ::rs::models::naAction::recordNaAction<T>(__arg5, __arg6, __arg7, __arg8, __arg9); }();  // naAction.ts:198
+  return [&]() -> T { auto __arg5 = fit; auto __arg6 = action; auto __arg7 = js::arg_copy(js::cast<js::Array<double>>(js::cast<js::Array<bool>>(used).flatMap([&](bool u, double i) -> js::Array<double> { return ((u ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }))); auto __arg8 = js::cast<js::Opt<double>>(js::length_as<js::Array<bool>>(used)); auto __arg9 = js::nullish<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(sink, [&]() { return ::rs::internal::dataUsage::currentUsage(); }); return ::rs::models::naAction::recordNaAction<T>(__arg5, __arg6, __arg7, __arg8, __arg9); }();  // naAction.ts:198
 }
 
 // naAction.ts:219
@@ -149,7 +149,7 @@ js::Array<js::Opt<js::uvariant<T, bool, double>>> padWith(const js::Value& fit, 
   js::Opt<js::Array<bool>> skip = js::hole<js::Opt<js::Array<bool>>>();  // naAction.ts:235
   js::Opt<js::Array<double>> zeroRows = js::field_get<js::Opt<js::Array<double>>>((js::cast<js::Obj<::rs::_anon::recordNaAction_Anon>>(fit)), ::rs::models::naAction::ZERO_WEIGHT_ROWS);  // naAction.ts:236
   js::Set<double> left = js::Set<double>(js::deref(js::opt_ref(info), "omitted")->omitted);  // naAction.ts:237
-  if (((((js::length(v) != k) && js::is_undefined(weights)) && !js::is_undefined(zeroRows)) && (js::length(v) == (k - js::length(js::cast<js::Array<double>>(zeroRows)))))) {
+  if (((((js::length(v) != k) && js::is_undefined(weights)) && !js::is_undefined(zeroRows)) && (js::length(v) == (k - js::length_as<js::Array<double>>(zeroRows))))) {
     for (double i : js::arg_copy(js::cast<js::Array<double>>(zeroRows))) {
       js::cast<js::Set<double>>(left.add(i));  // naAction.ts:239
     }  // naAction.ts:239

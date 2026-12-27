@@ -6,8 +6,8 @@ std::array<js::String, 4> JONCKHEERE_TEST_KEYS = js::module_init<std::array<js::
 // trendTests.ts:86
 js::Obj<::rs::htest::trendTests::PropTrendTestResult> propTrendTest(std::variant<js::Array<double>, js::Float64Array> x, std::variant<js::Array<double>, js::Float64Array> n, const js::Array<js::Value>& args) {
   ::rs::internal::checkOptions::checkOptions(js::arg_copy(js::cast<js::Value>(::rs::internal::optionalArgs::optionsIn(args))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::trendTests::PROP_TREND_TEST_KEYS), js::arg_copy(js::String("propTrendTest")));  // trendTests.ts:87
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // trendTests.ts:88
-  (n = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(n));  // trendTests.ts:89
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // trendTests.ts:88
+  (n = js::na_numbers(n, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(n); }));  // trendTests.ts:89
   auto __d1 = js::cast<js::Obj<::rs::_anon::propTrendTest_Anon>>(::rs::internal::optionalArgs::optionalArgs<js::Obj<::rs::htest::trendTests::PropTrendTestOptions>>(js::arg_copy(js::Array<js::String>{js::String("score")}), args));  // trendTests.ts:90
   js::Opt<std::variant<js::Array<double>, js::Float64Array>> score = js::deref(__d1, "score")->score;
   ::rs::htest::types::checkNotCharacter(js::cast<js::Value>(x));  // trendTests.ts:92
@@ -159,7 +159,7 @@ double tiedVariance(const js::Array<double>& groupSizes, const js::Array<double>
 js::Obj<::rs::htest::trendTests::JonckheereTestResult> jonckheereTest(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::trendTests::JonckheereTestOptions>>& options__arg) {
   js::Obj<::rs::htest::trendTests::JonckheereTestOptions> options = js::defaulted<js::Obj<::rs::htest::trendTests::JonckheereTestOptions>>(options__arg, [&]() { return [&]() { auto __o9 = js::make<::rs::htest::trendTests::JonckheereTestOptions>();  return __o9; }(); });
   if (!js::options_known(options, ::rs::htest::trendTests::JONCKHEERE_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::trendTests::JONCKHEERE_TEST_KEYS), js::arg_copy(js::String("jonckheereTest"))); }  // trendTests.ts:315
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // trendTests.ts:316
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // trendTests.ts:316
   (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // trendTests.ts:317
   js::String alternative = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 3>>(js::Array<js::String>{js::String("two.sided"), js::String("increasing"), js::String("decreasing")}))));  // trendTests.ts:318
   js::String variant = js::nullish<js::String>(js::deref(options, "variant")->variant, [&]() { return js::String("DescTools"); });  // trendTests.ts:319
@@ -170,7 +170,7 @@ js::Obj<::rs::htest::trendTests::JonckheereTestResult> jonckheereTest(std::varia
     throw js::TypeError(js::String("clinfun's jonckheere.test has no option 'exact'"));  // trendTests.ts:321
   }  // trendTests.ts:321
   ::rs::internal::sampleForm::checkLabels__t(g, js::arg_copy(js::String("jonckheereTest(x, g)")));  // trendTests.ts:322
-  ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("jonckheereTest(x, g) takes the values and their group labels")));  // trendTests.ts:323
+  (js::is_sample(x) ? void() : ::rs::internal::sampleForm::checkSample(js::cast<js::Value>(x), js::arg_copy(js::String("x")), js::arg_copy(js::String("jonckheereTest(x, g) takes the values and their group labels"))));  // trendTests.ts:323
   js::Array<js::Array<double>> groups = ::rs::htest::trendTests::orderedGroups(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::cast<js::Opt<bool>>((variant == std::string_view("clinfun", 7))));  // trendTests.ts:325
   js::Obj<::rs::internal::dataUsage::Usage> usage = js::make<::rs::internal::dataUsage::Usage>(js::String("row"), js::length(x));  // trendTests.ts:327
   auto noLabel = [&](js::Value v) -> bool { return ((js::is_null(v) || js::is_undefined(v)) || ((js::is_number(v) && js::Number_isNaN_value(v)))); };  // trendTests.ts:328

@@ -15,7 +15,7 @@ js::Obj<::rs::htest::onewayTest::OnewayTestResult> onewayTest(std::variant<js::A
   }  // onewayTest.ts:98
   if (!js::options_known(options, ::rs::htest::onewayTest::ONEWAY_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::onewayTest::ONEWAY_TEST_KEYS), js::arg_copy(js::String("onewayTest"))); }  // onewayTest.ts:100
   if (js::Value __c3 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c3)) { ::rs::internal::checkOptions::checkOptionChoice(__c3, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::onewayTest::ONEWAY_TEST_NA_ACTION_VALUES), js::arg_copy(js::String("onewayTest")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // onewayTest.ts:101
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(x));  // onewayTest.ts:102
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(x); }));  // onewayTest.ts:102
   (g = ::rs::internal::missing::naLabels<js::Opt<std::variant<js::Array<std::variant<double, js::String>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Obj<::rs::htest::onewayTest::OnewayTestOptions>>>>(g));  // onewayTest.ts:103
   (g = ::rs::internal::typed::plainArrays<js::Opt<std::variant<js::Array<std::variant<double, js::String>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Obj<::rs::htest::onewayTest::OnewayTestOptions>>>>(g));  // onewayTest.ts:104
   if (js::is_string(x)) {
@@ -45,146 +45,146 @@ js::Obj<::rs::htest::onewayTest::OnewayTestResult> onewayTest(std::variant<js::A
   if (ni.some([&](double n) -> bool { return (n < 2.0); })) {
     throw js::RangeError(js::String("not enough observations"));  // onewayTest.ts:121
   }  // onewayTest.ts:121
-  js::Array<double> mi = js::deref(gm, "mean")->mean;  // onewayTest.ts:122
-  js::Array<double> vi = js::deref(gm, "variance")->variance;  // onewayTest.ts:123
-  double N = js::cast<double>(ni.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // onewayTest.ts:124
-  double statistic = js::NaN;  // onewayTest.ts:125
-  double df2 = js::NaN;  // onewayTest.ts:126
-  js::Opt<js::Array<js::Obj<::rs::_anon::onewayTest_ownItem>>> own = js::hole<js::Opt<js::Array<js::Obj<::rs::_anon::onewayTest_ownItem>>>>();  // onewayTest.ts:127
+  js::Array<double> mi = js::deref(gm, "centred")->centred;  // onewayTest.ts:123
+  js::Array<double> vi = js::deref(gm, "variance")->variance;  // onewayTest.ts:124
+  double N = js::cast<double>(ni.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // onewayTest.ts:125
+  double statistic = js::NaN;  // onewayTest.ts:126
+  double df2 = js::NaN;  // onewayTest.ts:127
+  js::Opt<js::Array<js::Obj<::rs::_anon::onewayTest_ownItem>>> own = js::hole<js::Opt<js::Array<js::Obj<::rs::_anon::onewayTest_ownItem>>>>();  // onewayTest.ts:128
   if (varEqual) {
-    double m = js::deref(gm, "grandMean")->grandMean;  // onewayTest.ts:129
-    double between = 0.0;  // onewayTest.ts:130
-    double within = 0.0;  // onewayTest.ts:131
+    double m = js::deref(gm, "centredGrand")->centredGrand;  // onewayTest.ts:130
+    double between = 0.0;  // onewayTest.ts:131
+    double within = 0.0;  // onewayTest.ts:132
     for (double i = 0.0; (i < k); i++) {
-      (between += (js::get(ni, js::ii(i)) * js::pow(((js::get(mi, js::ii(i)) - m)), 2.0)));  // onewayTest.ts:133
-      (within += (((js::get(ni, js::ii(i)) - 1.0)) * js::get(vi, js::ii(i))));  // onewayTest.ts:134
-    }  // onewayTest.ts:132
-    (df2 = (N - k));  // onewayTest.ts:136
-    ::rs::htest::multipleComparisons::checkPooledVariance(df2, js::deref(gm, "ssWithin")->ssWithin);  // onewayTest.ts:138
-    (statistic = ((between / ((k - 1.0))) / ((within / df2))));  // onewayTest.ts:139
-  }  // onewayTest.ts:128
+      (between += (js::get(ni, js::ii(i)) * js::pow(((js::get(mi, js::ii(i)) - m)), 2.0)));  // onewayTest.ts:134
+      (within += (((js::get(ni, js::ii(i)) - 1.0)) * js::get(vi, js::ii(i))));  // onewayTest.ts:135
+    }  // onewayTest.ts:133
+    (df2 = (N - k));  // onewayTest.ts:137
+    ::rs::htest::multipleComparisons::checkPooledVariance(df2, js::deref(gm, "ssWithin")->ssWithin);  // onewayTest.ts:139
+    (statistic = ((between / ((k - 1.0))) / ((within / df2))));  // onewayTest.ts:140
+  }  // onewayTest.ts:129
   else {
     if ((vi.some([&](double v) -> bool { return !((v >= ::rs::htest::onewayTest::MIN_NORMAL)); }) && !js::is_undefined(((own = ::rs::htest::onewayTest::ownScaleMoments(raw)))))) {
-      js::Array<js::Obj<::rs::_anon::onewayTest_wItem>> w = js::cast<js::Array<js::Obj<::rs::_anon::onewayTest_wItem>>>(js::cast<js::Array<js::Obj<::rs::_anon::onewayTest_ownItem>>>(own).map([&](js::Obj<::rs::_anon::onewayTest_ownItem> o, double i) -> js::Obj<::rs::_anon::onewayTest_wItem> { return ::rs::htest::onewayTest::splitPow2((js::get(ni, js::ii(i)) / js::deref(o, "variance")->variance), ((-2.0) * js::deref(o, "k")->k)); }));  // onewayTest.ts:145
-      double top = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(w.map([&](js::Obj<::rs::_anon::onewayTest_wItem> x) -> double { return js::deref(x, "e")->e; })))));  // onewayTest.ts:146
-      js::Array<double> parts = js::cast<js::Array<double>>(w.map([&](js::Obj<::rs::_anon::onewayTest_wItem> x) -> double { return ::rs::internal::summary::ldexpWide(js::deref(x, "m")->m, (js::deref(x, "e")->e - top)); }));  // onewayTest.ts:147
-      double sw = js::cast<double>(parts.reduce([&](double s, double v) -> double { return (s + v); }, 0.0));  // onewayTest.ts:148
-      double c = 0.0;  // onewayTest.ts:149
+      js::Array<js::Obj<::rs::_anon::onewayTest_wItem>> w = js::cast<js::Array<js::Obj<::rs::_anon::onewayTest_wItem>>>(js::cast<js::Array<js::Obj<::rs::_anon::onewayTest_ownItem>>>(own).map([&](js::Obj<::rs::_anon::onewayTest_ownItem> o, double i) -> js::Obj<::rs::_anon::onewayTest_wItem> { return ::rs::htest::onewayTest::splitPow2((js::get(ni, js::ii(i)) / js::deref(o, "variance")->variance), ((-2.0) * js::deref(o, "k")->k)); }));  // onewayTest.ts:146
+      double top = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(w.map([&](js::Obj<::rs::_anon::onewayTest_wItem> x) -> double { return js::deref(x, "e")->e; })))));  // onewayTest.ts:147
+      js::Array<double> parts = js::cast<js::Array<double>>(w.map([&](js::Obj<::rs::_anon::onewayTest_wItem> x) -> double { return ::rs::internal::summary::ldexpWide(js::deref(x, "m")->m, (js::deref(x, "e")->e - top)); }));  // onewayTest.ts:148
+      double sw = js::cast<double>(parts.reduce([&](double s, double v) -> double { return (s + v); }, 0.0));  // onewayTest.ts:149
+      double c = 0.0;  // onewayTest.ts:150
       for (double i = 0.0; (i < k); i++) {
-        double others = js::cast<double>(parts.reduce([&](double s, double v, double j) -> double { return (((j == i) ? s : (s + v))); }, 0.0));  // onewayTest.ts:151
-        (c += (js::pow(((others / sw)), 2.0) / ((js::get(ni, js::ii(i)) - 1.0))));  // onewayTest.ts:152
-      }  // onewayTest.ts:150
-      (c /= ((k * k) - 1.0));  // onewayTest.ts:154
-      js::Array<js::Obj<::rs::_anon::onewayTest_wItem>> terms = js::Array<js::Obj<::rs::_anon::onewayTest_wItem>>{};  // onewayTest.ts:155
+        double others = js::cast<double>(parts.reduce([&](double s, double v, double j) -> double { return (((j == i) ? s : (s + v))); }, 0.0));  // onewayTest.ts:152
+        (c += (js::pow(((others / sw)), 2.0) / ((js::get(ni, js::ii(i)) - 1.0))));  // onewayTest.ts:153
+      }  // onewayTest.ts:151
+      (c /= ((k * k) - 1.0));  // onewayTest.ts:155
+      js::Array<js::Obj<::rs::_anon::onewayTest_wItem>> terms = js::Array<js::Obj<::rs::_anon::onewayTest_wItem>>{};  // onewayTest.ts:156
       for (double i = 0.0; (i < k); i++) {
         for (double j = (i + 1.0); (j < k); j++) {
-          auto __d6 = ((js::deref(js::get_elem<js::Obj<::rs::_anon::onewayTest_ownItem>>(own, i), "k")->k >= js::deref(js::get_elem<js::Obj<::rs::_anon::onewayTest_ownItem>>(own, j), "k")->k) ? std::array<js::Obj<::rs::_anon::onewayTest_ownItem>, 2>{js::get_elem<js::Obj<::rs::_anon::onewayTest_ownItem>>(own, i), js::get_elem<js::Obj<::rs::_anon::onewayTest_ownItem>>(own, j)} : std::array<js::Obj<::rs::_anon::onewayTest_ownItem>, 2>{js::get_elem<js::Obj<::rs::_anon::onewayTest_ownItem>>(own, j), js::get_elem<js::Obj<::rs::_anon::onewayTest_ownItem>>(own, i)});  // onewayTest.ts:159
+          auto __d6 = ((js::deref(js::get_elem<js::Obj<::rs::_anon::onewayTest_ownItem>>(own, i), "k")->k >= js::deref(js::get_elem<js::Obj<::rs::_anon::onewayTest_ownItem>>(own, j), "k")->k) ? std::array<js::Obj<::rs::_anon::onewayTest_ownItem>, 2>{js::get_elem<js::Obj<::rs::_anon::onewayTest_ownItem>>(own, i), js::get_elem<js::Obj<::rs::_anon::onewayTest_ownItem>>(own, j)} : std::array<js::Obj<::rs::_anon::onewayTest_ownItem>, 2>{js::get_elem<js::Obj<::rs::_anon::onewayTest_ownItem>>(own, j), js::get_elem<js::Obj<::rs::_anon::onewayTest_ownItem>>(own, i)});  // onewayTest.ts:160
           js::Obj<::rs::_anon::onewayTest_ownItem> p = __d6[0];
           js::Obj<::rs::_anon::onewayTest_ownItem> q = __d6[1];
-          double d = (js::deref(p, "mean")->mean - ::rs::internal::summary::ldexpWide(js::deref(q, "mean")->mean, (js::deref(q, "k")->k - js::deref(p, "k")->k)));  // onewayTest.ts:160
+          double d = (js::deref(p, "mean")->mean - ::rs::internal::summary::ldexpWide(js::deref(q, "mean")->mean, (js::deref(q, "k")->k - js::deref(p, "k")->k)));  // onewayTest.ts:161
           if ((d == 0.0)) {
             continue;
-          }  // onewayTest.ts:161
-          js::Obj<::rs::_anon::onewayTest_wItem> dd = ::rs::htest::onewayTest::splitPow2(d, js::deref(p, "k")->k);  // onewayTest.ts:162
-          terms.push([&]() { auto __o7 = js::make<::rs::_anon::onewayTest_wItem>(); __o7->m = (((((js::deref(js::get(w, js::ii(i)), "m")->m * js::deref(js::get(w, js::ii(j)), "m")->m) * js::deref(dd, "m")->m) * js::deref(dd, "m")->m)) / sw); __o7->e = (((js::deref(js::get(w, js::ii(i)), "e")->e + js::deref(js::get(w, js::ii(j)), "e")->e) + (2.0 * js::deref(dd, "e")->e)) - top); return __o7; }());  // onewayTest.ts:163
-        }  // onewayTest.ts:157
-      }  // onewayTest.ts:156
-      double peak = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(terms.map([&](js::Obj<::rs::_anon::onewayTest_wItem> t) -> double { return js::deref(t, "e")->e; })))));  // onewayTest.ts:166
-      double sum = js::cast<double>(terms.reduce([&](double s, js::Obj<::rs::_anon::onewayTest_wItem> t) -> double { return (s + ::rs::internal::summary::ldexpWide(js::deref(t, "m")->m, (js::deref(t, "e")->e - peak))); }, 0.0));  // onewayTest.ts:167
-      (statistic = ((((js::length(terms) == 0.0) ? 0.0 : ::rs::internal::summary::ldexpWide(sum, peak))) / ((((k - 1.0)) * ((1.0 + ((2.0 * ((k - 2.0))) * c)))))));  // onewayTest.ts:168
-      (df2 = (1.0 / ((3.0 * c))));  // onewayTest.ts:169
-    }  // onewayTest.ts:140
+          }  // onewayTest.ts:162
+          js::Obj<::rs::_anon::onewayTest_wItem> dd = ::rs::htest::onewayTest::splitPow2(d, js::deref(p, "k")->k);  // onewayTest.ts:163
+          terms.push([&]() { auto __o7 = js::make<::rs::_anon::onewayTest_wItem>(); __o7->m = (((((js::deref(js::get(w, js::ii(i)), "m")->m * js::deref(js::get(w, js::ii(j)), "m")->m) * js::deref(dd, "m")->m) * js::deref(dd, "m")->m)) / sw); __o7->e = (((js::deref(js::get(w, js::ii(i)), "e")->e + js::deref(js::get(w, js::ii(j)), "e")->e) + (2.0 * js::deref(dd, "e")->e)) - top); return __o7; }());  // onewayTest.ts:164
+        }  // onewayTest.ts:158
+      }  // onewayTest.ts:157
+      double peak = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(terms.map([&](js::Obj<::rs::_anon::onewayTest_wItem> t) -> double { return js::deref(t, "e")->e; })))));  // onewayTest.ts:167
+      double sum = js::cast<double>(terms.reduce([&](double s, js::Obj<::rs::_anon::onewayTest_wItem> t) -> double { return (s + ::rs::internal::summary::ldexpWide(js::deref(t, "m")->m, (js::deref(t, "e")->e - peak))); }, 0.0));  // onewayTest.ts:168
+      (statistic = ((((js::length(terms) == 0.0) ? 0.0 : ::rs::internal::summary::ldexpWide(sum, peak))) / ((((k - 1.0)) * ((1.0 + ((2.0 * ((k - 2.0))) * c)))))));  // onewayTest.ts:169
+      (df2 = (1.0 / ((3.0 * c))));  // onewayTest.ts:170
+    }  // onewayTest.ts:141
     else {
       if (vi.some([&](double v) -> bool { return (v == 0.0); })) {
-        js::Array<double> zero = js::cast<js::Array<double>>(vi.flatMap([&](double v, double i) -> js::Array<double> { return (((v == 0.0) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // onewayTest.ts:175
+        js::Array<double> zero = js::cast<js::Array<double>>(vi.flatMap([&](double v, double i) -> js::Array<double> { return (((v == 0.0) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // onewayTest.ts:176
         if ((js::length(zero) > 1.0)) {
-          throw js::RangeError(js::String("Welch's test is not defined with two or more constant groups"));  // onewayTest.ts:176
-        }  // onewayTest.ts:176
-        double z = js::get(zero, js::ii(0.0));  // onewayTest.ts:177
-        double c = 0.0;  // onewayTest.ts:178
-        double num = 0.0;  // onewayTest.ts:179
+          throw js::RangeError(js::String("Welch's test is not defined with two or more constant groups"));  // onewayTest.ts:177
+        }  // onewayTest.ts:177
+        double z = js::get(zero, js::ii(0.0));  // onewayTest.ts:178
+        double c = 0.0;  // onewayTest.ts:179
+        double num = 0.0;  // onewayTest.ts:180
         for (double i = 0.0; (i < k); i++) {
           if ((i == z)) {
             continue;
-          }  // onewayTest.ts:181
-          (c += (1.0 / ((js::get(ni, js::ii(i)) - 1.0))));  // onewayTest.ts:182
-          (num += (((js::get(ni, js::ii(i)) / js::get(vi, js::ii(i)))) * js::pow(((js::get(mi, js::ii(i)) - js::get(mi, z))), 2.0)));  // onewayTest.ts:183
-        }  // onewayTest.ts:180
-        (c /= ((k * k) - 1.0));  // onewayTest.ts:185
-        (statistic = (num / ((((k - 1.0)) * ((1.0 + ((2.0 * ((k - 2.0))) * c)))))));  // onewayTest.ts:186
-        (df2 = (1.0 / ((3.0 * c))));  // onewayTest.ts:187
-      }  // onewayTest.ts:170
+          }  // onewayTest.ts:182
+          (c += (1.0 / ((js::get(ni, js::ii(i)) - 1.0))));  // onewayTest.ts:183
+          (num += (((js::get(ni, js::ii(i)) / js::get(vi, js::ii(i)))) * js::pow(((js::get(mi, js::ii(i)) - js::get(mi, z))), 2.0)));  // onewayTest.ts:184
+        }  // onewayTest.ts:181
+        (c /= ((k * k) - 1.0));  // onewayTest.ts:186
+        (statistic = (num / ((((k - 1.0)) * ((1.0 + ((2.0 * ((k - 2.0))) * c)))))));  // onewayTest.ts:187
+        (df2 = (1.0 / ((3.0 * c))));  // onewayTest.ts:188
+      }  // onewayTest.ts:171
       else {
-        js::Array<double> wi = js::cast<js::Array<double>>(ni.map([&](double n, double i) -> double { return (n / js::get(vi, js::ii(i))); }));  // onewayTest.ts:189
-        double sw = js::cast<double>(wi.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // onewayTest.ts:190
-        double c = 0.0;  // onewayTest.ts:191
-        double mw = 0.0;  // onewayTest.ts:192
+        js::Array<double> wi = js::cast<js::Array<double>>(ni.map([&](double n, double i) -> double { return (n / js::get(vi, js::ii(i))); }));  // onewayTest.ts:190
+        double sw = js::cast<double>(wi.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // onewayTest.ts:191
+        double c = 0.0;  // onewayTest.ts:192
+        double mw = 0.0;  // onewayTest.ts:193
         for (double i = 0.0; (i < k); i++) {
-          (c += (js::pow(((1.0 - (js::get(wi, js::ii(i)) / sw))), 2.0) / ((js::get(ni, js::ii(i)) - 1.0))));  // onewayTest.ts:194
-          (mw += (js::get(wi, js::ii(i)) * js::get(mi, js::ii(i))));  // onewayTest.ts:195
-        }  // onewayTest.ts:193
-        (c /= ((k * k) - 1.0));  // onewayTest.ts:197
-        (mw /= sw);  // onewayTest.ts:198
-        double num = 0.0;  // onewayTest.ts:199
+          (c += (js::pow(((1.0 - (js::get(wi, js::ii(i)) / sw))), 2.0) / ((js::get(ni, js::ii(i)) - 1.0))));  // onewayTest.ts:195
+          (mw += (js::get(wi, js::ii(i)) * js::get(mi, js::ii(i))));  // onewayTest.ts:196
+        }  // onewayTest.ts:194
+        (c /= ((k * k) - 1.0));  // onewayTest.ts:198
+        (mw /= sw);  // onewayTest.ts:199
+        double num = 0.0;  // onewayTest.ts:200
         for (double i = 0.0; (i < k); i++) {
-          (num += (js::get(wi, js::ii(i)) * js::pow(((js::get(mi, js::ii(i)) - mw)), 2.0)));  // onewayTest.ts:200
-        }  // onewayTest.ts:200
-        (statistic = (num / ((((k - 1.0)) * ((1.0 + ((2.0 * ((k - 2.0))) * c)))))));  // onewayTest.ts:201
-        (df2 = (1.0 / ((3.0 * c))));  // onewayTest.ts:202
+          (num += (js::get(wi, js::ii(i)) * js::pow(((js::get(mi, js::ii(i)) - mw)), 2.0)));  // onewayTest.ts:201
+        }  // onewayTest.ts:201
+        (statistic = (num / ((((k - 1.0)) * ((1.0 + ((2.0 * ((k - 2.0))) * c)))))));  // onewayTest.ts:202
+        (df2 = (1.0 / ((3.0 * c))));  // onewayTest.ts:203
       }
     }
   }
-  return js::cast<js::Obj<::rs::htest::onewayTest::OnewayTestResult>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::quadeTest_Anon>>([&]() { auto __o8 = js::make<::rs::_anon::quadeTest_Anon>(); __o8->method = (varEqual ? js::String("One-way analysis of means") : js::String("One-way analysis of means (not assuming equal variances)")); __o8->statistic = statistic; __o8->statisticName = js::String("F"); __o8->parameter = std::array<double, 2>{(k - 1.0), df2}; __o8->parameterName = std::array<js::String, 2>{js::String("num df"), js::String("denom df")}; __o8->pValue = ::rs::distributions::f::pf1(statistic, (k - 1.0), df2, false, false); __o8->warnings = js::Array<js::Undefined>{}; return __o8; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)));  // onewayTest.ts:204
+  return js::cast<js::Obj<::rs::htest::onewayTest::OnewayTestResult>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::quadeTest_Anon>>([&]() { auto __o8 = js::make<::rs::_anon::quadeTest_Anon>(); __o8->method = (varEqual ? js::String("One-way analysis of means") : js::String("One-way analysis of means (not assuming equal variances)")); __o8->statistic = statistic; __o8->statisticName = js::String("F"); __o8->parameter = std::array<double, 2>{(k - 1.0), df2}; __o8->parameterName = std::array<js::String, 2>{js::String("num df"), js::String("denom df")}; __o8->pValue = ::rs::distributions::f::pf1(statistic, (k - 1.0), df2, false, false); __o8->warnings = js::Array<js::Undefined>{}; return __o8; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)));  // onewayTest.ts:205
 }
 
-// onewayTest.ts:230
+// onewayTest.ts:231
 js::Obj<::rs::_anon::GTestResult> shapiroTest(std::variant<js::Array<double>, js::Float64Array> x) {
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // onewayTest.ts:231
-  js::Obj<::rs::internal::dataUsage::Usage> usage = js::make<::rs::internal::dataUsage::Usage>(js::String("row"), js::length(x));  // onewayTest.ts:232
-  js::Array<double> xs = ::rs::internal::dataUsage::keptValues(x, js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(usage), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("x")))).sort([&](double a, double b) -> double { return (a - b); });  // onewayTest.ts:233
-  double n = js::length(xs);  // onewayTest.ts:234
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // onewayTest.ts:232
+  js::Obj<::rs::internal::dataUsage::Usage> usage = js::make<::rs::internal::dataUsage::Usage>(js::String("row"), js::length(x));  // onewayTest.ts:233
+  js::Array<double> xs = ::rs::internal::dataUsage::keptValues(x, js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(usage), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("x")))).sort([&](double a, double b) -> double { return (a - b); });  // onewayTest.ts:234
+  double n = js::length(xs);  // onewayTest.ts:235
   if (((n < 3.0) || (n > 5000.0))) {
-    throw js::RangeError(js::String("sample size must be between 3 and 5000"));  // onewayTest.ts:235
-  }  // onewayTest.ts:235
-  if ((!js::Number::isFinite(js::get(xs, js::ii(0.0))) || !js::Number::isFinite(js::get(xs, js::ii((n - 1.0)))))) {
-    throw js::RangeError(js::String("'x' must be finite"));  // onewayTest.ts:236
+    throw js::RangeError(js::String("sample size must be between 3 and 5000"));  // onewayTest.ts:236
   }  // onewayTest.ts:236
-  if ((js::get(xs, js::ii((n - 1.0))) == js::get(xs, js::ii(0.0)))) {
-    throw js::RangeError(js::String("all 'x' values are identical"));  // onewayTest.ts:237
+  if ((!js::Number::isFinite(js::get(xs, js::ii(0.0))) || !js::Number::isFinite(js::get(xs, js::ii((n - 1.0)))))) {
+    throw js::RangeError(js::String("'x' must be finite"));  // onewayTest.ts:237
   }  // onewayTest.ts:237
-  double w1 = ::rs::htest::core::shapiro::swilkOneMinusW(xs);  // onewayTest.ts:238
-  return js::cast<js::Obj<::rs::_anon::GTestResult>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::adTest_Anon>>([&]() { auto __o9 = js::make<::rs::_anon::adTest_Anon>(); __o9->method = js::String("Shapiro-Wilk normality test"); __o9->statistic = (1.0 - w1); __o9->statisticName = js::String("W"); __o9->pValue = ::rs::htest::core::shapiro::swilkPValueFromOneMinusW(w1, n); __o9->warnings = js::Array<js::Undefined>{}; return __o9; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)));  // onewayTest.ts:239
+  if ((js::get(xs, js::ii((n - 1.0))) == js::get(xs, js::ii(0.0)))) {
+    throw js::RangeError(js::String("all 'x' values are identical"));  // onewayTest.ts:238
+  }  // onewayTest.ts:238
+  double w1 = ::rs::htest::core::shapiro::swilkOneMinusW(xs);  // onewayTest.ts:239
+  return js::cast<js::Obj<::rs::_anon::GTestResult>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::adTest_Anon>>([&]() { auto __o9 = js::make<::rs::_anon::adTest_Anon>(); __o9->method = js::String("Shapiro-Wilk normality test"); __o9->statistic = (1.0 - w1); __o9->statisticName = js::String("W"); __o9->pValue = ::rs::htest::core::shapiro::swilkPValueFromOneMinusW(w1, n); __o9->warnings = js::Array<js::Undefined>{}; return __o9; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)));  // onewayTest.ts:240
 }
 
-// onewayTest.ts:252
+// onewayTest.ts:253
 js::Opt<js::Array<js::Obj<::rs::_anon::onewayTest_ownItem>>> ownScaleMoments(const js::Array<js::Array<double>>& groups) {
-  js::Array<js::Obj<::rs::_anon::onewayTest_ownItem>> out = js::Array<js::Obj<::rs::_anon::onewayTest_ownItem>>{};  // onewayTest.ts:253
+  js::Array<js::Obj<::rs::_anon::onewayTest_ownItem>> out = js::Array<js::Obj<::rs::_anon::onewayTest_ownItem>>{};  // onewayTest.ts:254
   for (js::Array<double> g : js::arg_copy(groups)) {
-    js::Obj<::rs::internal::summary::GroupMoments> m = ::rs::internal::summary::groupMoments(js::arg_copy(js::Array<js::Array<double>>{g}));  // onewayTest.ts:255
-    double variance = js::get(js::deref(m, "variance")->variance, js::ii(0.0));  // onewayTest.ts:256
+    js::Obj<::rs::internal::summary::GroupMoments> m = ::rs::internal::summary::groupMoments(js::arg_copy(js::Array<js::Array<double>>{g}));  // onewayTest.ts:256
+    double variance = js::get(js::deref(m, "variance")->variance, js::ii(0.0));  // onewayTest.ts:257
     if (!((variance > 0.0))) {
-      return js::cast<js::Opt<js::Array<js::Obj<::rs::_anon::onewayTest_ownItem>>>>(js::undefined);  // onewayTest.ts:257
-    }  // onewayTest.ts:257
-    out.push([&]() { auto __o10 = js::make<::rs::_anon::onewayTest_ownItem>(); __o10->mean = js::get(js::deref(m, "mean")->mean, js::ii(0.0)); __o10->variance = variance; __o10->k = js::deref(m, "k")->k; return __o10; }());  // onewayTest.ts:258
-  }  // onewayTest.ts:254
-  return js::cast<js::Opt<js::Array<js::Obj<::rs::_anon::onewayTest_ownItem>>>>(out);  // onewayTest.ts:260
+      return js::cast<js::Opt<js::Array<js::Obj<::rs::_anon::onewayTest_ownItem>>>>(js::undefined);  // onewayTest.ts:258
+    }  // onewayTest.ts:258
+    out.push([&]() { auto __o10 = js::make<::rs::_anon::onewayTest_ownItem>(); __o10->mean = js::get(js::deref(m, "mean")->mean, js::ii(0.0)); __o10->variance = variance; __o10->k = js::deref(m, "k")->k; return __o10; }());  // onewayTest.ts:259
+  }  // onewayTest.ts:255
+  return js::cast<js::Opt<js::Array<js::Obj<::rs::_anon::onewayTest_ownItem>>>>(out);  // onewayTest.ts:261
 }
 
-// onewayTest.ts:264
+// onewayTest.ts:265
 js::Obj<::rs::_anon::onewayTest_wItem> splitPow2(double v, double e) {
-  double f = js::Math::floor(js::Math::log2(js::Math::abs(v)));  // onewayTest.ts:265
-  double m = ::rs::internal::summary::ldexpWide(v, (-f));  // onewayTest.ts:266
+  double f = js::Math::floor(js::Math::log2(js::Math::abs(v)));  // onewayTest.ts:266
+  double m = ::rs::internal::summary::ldexpWide(v, (-f));  // onewayTest.ts:267
   if ((js::Math::abs(m) >= 2.0)) {
-    (m /= 2.0);  // onewayTest.ts:268
-    f++;  // onewayTest.ts:269
-  }  // onewayTest.ts:267
+    (m /= 2.0);  // onewayTest.ts:269
+    f++;  // onewayTest.ts:270
+  }  // onewayTest.ts:268
   else {
     if ((js::Math::abs(m) < 1.0)) {
-      (m *= 2.0);  // onewayTest.ts:271
-      f--;  // onewayTest.ts:272
-    }  // onewayTest.ts:270
+      (m *= 2.0);  // onewayTest.ts:272
+      f--;  // onewayTest.ts:273
+    }  // onewayTest.ts:271
   }
-  return [&]() { auto __o11 = js::make<::rs::_anon::onewayTest_wItem>(); __o11->m = m; __o11->e = (e + f); return __o11; }();  // onewayTest.ts:274
+  return [&]() { auto __o11 = js::make<::rs::_anon::onewayTest_wItem>(); __o11->m = m; __o11->e = (e + f); return __o11; }();  // onewayTest.ts:275
 }
 
 }  // namespace rs::htest::onewayTest

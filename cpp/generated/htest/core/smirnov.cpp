@@ -23,7 +23,7 @@ js::Obj<::rs::_anon::psmirnovTails_Result> psmirnovTails(double d, double m, dou
   double N = (m + n);  // smirnov.ts:57
   js::Opt<js::Array<bool>> observed = js::hole<js::Opt<js::Array<bool>>>();  // smirnov.ts:58
   if (!js::is_undefined(js::deref(options, "z")->z)) {
-    if ((js::length(js::cast<js::Array<double>>(js::deref(options, "z")->z)) != N)) {
+    if ((js::length_as<js::Array<double>>(js::deref(options, "z")->z) != N)) {
       throw js::RangeError(js::String("z must have length m + n"));  // smirnov.ts:60
     }  // smirnov.ts:60
     js::Array<double> zs = js::array_lit<double>{js::spread(js::cast<js::Array<double>>(js::deref(options, "z")->z))}.a.sort([&](double a, double b) -> double { return (a - b); });  // smirnov.ts:61

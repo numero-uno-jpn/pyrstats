@@ -28,8 +28,8 @@ js::Array<double> positiveSample(const js::Value& v, const js::String& name) {
 js::Obj<::rs::htest::tostExtra::LogTOSTResult> logTOST(std::variant<js::Array<double>, js::Float64Array> x, std::variant<js::Array<double>, js::Float64Array> y, const js::Opt<js::Obj<::rs::htest::tostExtra::LogTOSTOptions>>& options__arg) {
   js::Obj<::rs::htest::tostExtra::LogTOSTOptions> options = js::defaulted<js::Obj<::rs::htest::tostExtra::LogTOSTOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::htest::tostExtra::LogTOSTOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::htest::tostExtra::LOG_TOST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tostExtra::LOG_TOST_KEYS), js::arg_copy(js::String("logTOST"))); }  // tostExtra.ts:172
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // tostExtra.ts:173
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // tostExtra.ts:174
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // tostExtra.ts:173
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y); }));  // tostExtra.ts:174
   (options = js::na_options(options, {"eqb"}, [&]() -> js::Obj<::rs::htest::tostExtra::LogTOSTOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::tostExtra::LogTOSTOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("eqb")})); }));  // tostExtra.ts:175
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("paired")}));  // tostExtra.ts:178
   auto __d3 = options;  // tostExtra.ts:179
@@ -46,7 +46,7 @@ js::Obj<::rs::htest::tostExtra::LogTOSTResult> logTOST(std::variant<js::Array<do
   if (!js::cast<js::Array<double>>(ev).every([&](double v) -> bool { return ((v > 0.0) && (v < js::Infinity)); })) {
     throw js::RangeError(js::String("the equivalence bounds of the ratio must be positive and finite"));  // tostExtra.ts:186
   }  // tostExtra.ts:186
-  std::array<double, 2> ratio = ((js::length(js::cast<js::Array<double>>(ev)) == 1.0) ? std::array<double, 2>{js::Math::min(js::get_elem<double>(ev, 0.0), (1.0 / js::get_elem<double>(ev, 0.0))), js::Math::max(js::get_elem<double>(ev, 0.0), (1.0 / js::get_elem<double>(ev, 0.0)))} : std::array<double, 2>{js::Math::min(js::get_elem<double>(ev, 0.0), js::get_elem<double>(ev, 1.0)), js::Math::max(js::get_elem<double>(ev, 0.0), js::get_elem<double>(ev, 1.0))});  // tostExtra.ts:187
+  std::array<double, 2> ratio = ((js::length_as<js::Array<double>>(ev) == 1.0) ? std::array<double, 2>{js::Math::min(js::get_elem<double>(ev, 0.0), (1.0 / js::get_elem<double>(ev, 0.0))), js::Math::max(js::get_elem<double>(ev, 0.0), (1.0 / js::get_elem<double>(ev, 0.0)))} : std::array<double, 2>{js::Math::min(js::get_elem<double>(ev, 0.0), js::get_elem<double>(ev, 1.0)), js::Math::max(js::get_elem<double>(ev, 0.0), js::get_elem<double>(ev, 1.0))});  // tostExtra.ts:187
   if (js::is_undefined(y)) {
     throw js::TypeError(js::String("'y' is required: one-sample tests are not offered (as TOSTER)"));  // tostExtra.ts:188
   }  // tostExtra.ts:188
@@ -138,7 +138,7 @@ js::Array<double> midRanks(const js::Array<double>& v) {
 js::Obj<::rs::_anon::rankBiserial_Result> rankBiserial(const js::Array<double>& d, const js::Opt<js::Array<double>>& y) {
   if (!js::is_undefined(y)) {
     double n1 = js::length(d);  // tostExtra.ts:381
-    double n2 = js::length(js::cast<js::Array<double>>(y));  // tostExtra.ts:382
+    double n2 = js::length_as<js::Array<double>>(y);  // tostExtra.ts:382
     js::Array<double> r = ::rs::htest::tostExtra::midRanks(js::arg_copy(js::array_lit<double>{js::spread(d), js::spread(js::cast<js::Array<double>>(y))}.a));  // tostExtra.ts:383
     double sum = 0.0;  // tostExtra.ts:384
     for (double i = 0.0; (i < n1); i++) {
@@ -186,8 +186,8 @@ js::Obj<::rs::_anon::rankBiserial_Result> effectRanks(const js::Array<double>& x
 js::Obj<::rs::htest::tostExtra::WilcoxTOSTResult> wilcoxTOST(std::variant<js::Array<double>, js::Float64Array> x, js::Opt<std::variant<js::Array<double>, js::Float64Array>> y, const js::Opt<js::Obj<::rs::htest::tostExtra::WilcoxTOSTOptions>>& options__arg) {
   js::Obj<::rs::htest::tostExtra::WilcoxTOSTOptions> options = js::defaulted<js::Obj<::rs::htest::tostExtra::WilcoxTOSTOptions>>(options__arg, [&]() { return [&]() { auto __o25 = js::make<::rs::htest::tostExtra::WilcoxTOSTOptions>();  return __o25; }(); });
   if (!js::options_known(options, ::rs::htest::tostExtra::WILCOX_TOST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tostExtra::WILCOX_TOST_KEYS), js::arg_copy(js::String("wilcoxTOST"))); }  // tostExtra.ts:464
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // tostExtra.ts:465
-  (y = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(y));  // tostExtra.ts:466
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // tostExtra.ts:465
+  (y = js::na_numbers(y, [&]() -> js::Opt<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(y); }));  // tostExtra.ts:466
   (options = js::na_options(options, {"eqb"}, [&]() -> js::Obj<::rs::htest::tostExtra::WilcoxTOSTOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::tostExtra::WilcoxTOSTOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("eqb")})); }));  // tostExtra.ts:467
   js::String hypothesis = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "hypothesis")->hypothesis)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 2>>(js::Array<js::String>{js::String("EQU"), js::String("MET")}))));  // tostExtra.ts:468
   js::String sesType = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "ses")->ses)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 4>>(js::Array<js::String>{js::String("rb"), js::String("odds"), js::String("logodds"), js::String("cstat")}))));  // tostExtra.ts:469
@@ -313,8 +313,8 @@ double normalScoreQuantile(const js::Array<double>& t, double alpha, const js::O
 js::Obj<::rs::htest::tostExtra::BootTTOSTResult> bootTTOST(std::variant<js::Array<double>, js::Float64Array> x, js::Opt<std::variant<js::Array<double>, js::Float64Array>> y, const js::Opt<js::Obj<::rs::htest::tostExtra::BootTTOSTOptions>>& options__arg) {
   js::Obj<::rs::htest::tostExtra::BootTTOSTOptions> options = js::defaulted<js::Obj<::rs::htest::tostExtra::BootTTOSTOptions>>(options__arg, [&]() { return [&]() { auto __o38 = js::make<::rs::htest::tostExtra::BootTTOSTOptions>();  return __o38; }(); });
   if (!js::options_known(options, ::rs::htest::tostExtra::BOOT_TTOST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tostExtra::BOOT_TTOST_KEYS), js::arg_copy(js::String("bootTTOST"))); }  // tostExtra.ts:750
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // tostExtra.ts:751
-  (y = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(y));  // tostExtra.ts:752
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // tostExtra.ts:751
+  (y = js::na_numbers(y, [&]() -> js::Opt<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(y); }));  // tostExtra.ts:752
   (options = js::na_options(options, {"eqb"}, [&]() -> js::Obj<::rs::htest::tostExtra::BootTTOSTOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::tostExtra::BootTTOSTOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("eqb")})); }));  // tostExtra.ts:753
   return ::rs::internal::warnings::reported<js::Obj<::rs::htest::tostExtra::BootTTOSTResult>>(js::arg_copy(js::String("bootTTOST")), [&]() -> js::Obj<::rs::htest::tostExtra::BootTTOSTResult> { auto __arg39 = ::rs::htest::tostExtra::bootTTOSTCore(x, y, options, js::arg_copy(js::String("studentized"))); auto __arg40 = js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::sampleUsage(x, y, js::cast<js::Opt<bool>>(js::nullish<bool>(js::deref(options, "paired")->paired, [&]() { return false; }))))); return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::tostExtra::BootTTOSTResult>>(__arg39, __arg40); }(), js::Array<js::Value>{});  // tostExtra.ts:754
 }
@@ -365,208 +365,209 @@ js::Obj<::rs::htest::tostExtra::BootTTOSTResult> bootTTOSTCore(const std::varian
   auto flatten = [&](double spread, double per) -> double { return (((js::Math::sqrt((spread / per)) <= noise) ? 0.0 : spread)); };  // tostExtra.ts:797
   auto settle = [&](double delta, bool flat) -> double { return (((flat && (js::Math::abs(delta) <= noise)) ? 0.0 : delta)); };  // tostExtra.ts:798
   if ((design == std::string_view("two", 3))) {
-    auto __d46 = js::cast<std::array<js::Array<double>, 2>>(js::deref(sc, "groups")->groups);  // tostExtra.ts:801
+    double origin = ::rs::internal::summary::farOrigin(js::arg_copy(js::deref(sc, "groups")->groups));  // tostExtra.ts:802
+    auto __d46 = js::cast<std::array<js::Array<double>, 2>>(js::cast<js::Array<js::Array<double>>>(js::deref(sc, "groups")->groups.map([&](js::Array<double> v) -> js::Array<double> { return ::rs::internal::summary::lessOrigin(v, origin); })));  // tostExtra.ts:803
     js::Array<double> a = __d46[0];
     js::Array<double> b = __d46[1];
-    auto __d47 = std::array<double, 2>{js::length(a), js::length(b)};  // tostExtra.ts:802
+    auto __d47 = std::array<double, 2>{js::length(a), js::length(b)};  // tostExtra.ts:804
     double n1 = __d47[0];
     double n2 = __d47[1];
-    auto __d48 = std::array<double, 2>{::rs::internal::summary::mean(a), ::rs::internal::summary::mean(b)};  // tostExtra.ts:803
+    auto __d48 = std::array<double, 2>{::rs::internal::summary::mean(a), ::rs::internal::summary::mean(b)};  // tostExtra.ts:805
     double m1 = __d48[0];
     double m2 = __d48[1];
-    double z = ((((n1 * m1) + (n2 * m2))) / ((n1 + n2)));  // tostExtra.ts:804
-    double d0 = (m1 - m2);  // tostExtra.ts:805
-    auto __d49 = ::rs::htest::tostExtra::welfordRows(a, B);  // tostExtra.ts:808
+    double z = ((((n1 * m1) + (n2 * m2))) / ((n1 + n2)));  // tostExtra.ts:806
+    double d0 = (m1 - m2);  // tostExtra.ts:807
+    auto __d49 = ::rs::htest::tostExtra::welfordRows(a, B);  // tostExtra.ts:810
     js::Float64Array sum1 = __d49[0];
     js::Float64Array ss1 = __d49[1];
-    auto __d50 = ::rs::htest::tostExtra::welfordRows(b, B);  // tostExtra.ts:809
+    auto __d50 = ::rs::htest::tostExtra::welfordRows(b, B);  // tostExtra.ts:811
     js::Float64Array sum2 = __d50[0];
     js::Float64Array ss2 = __d50[1];
-    auto __d51 = std::array<double, 2>{(n1 * js::pow(((m1 - z)), 2.0)), (n2 * js::pow(((m2 - z)), 2.0))};  // tostExtra.ts:811
+    auto __d51 = std::array<double, 2>{(n1 * js::pow(((m1 - z)), 2.0)), (n2 * js::pow(((m2 - z)), 2.0))};  // tostExtra.ts:813
     double c1 = __d51[0];
     double c2 = __d51[1];
     for (double r = 0.0; (r < B); r++) {
-      auto __d52 = std::array<double, 2>{js::get(sum1, js::ii(r)), js::get(sum2, js::ii(r))};  // tostExtra.ts:813
+      auto __d52 = std::array<double, 2>{js::get(sum1, js::ii(r)), js::get(sum2, js::ii(r))};  // tostExtra.ts:815
       double mx = __d52[0];
       double my = __d52[1];
-      auto __d53 = std::array<double, 2>{js::fn_of(flatten, "flatten")((js::get(ss1, js::ii(r)) / ((n1 - 1.0))), n1), js::fn_of(flatten, "flatten")((js::get(ss2, js::ii(r)) / ((n2 - 1.0))), n2)};  // tostExtra.ts:814
+      auto __d53 = std::array<double, 2>{js::fn_of(flatten, "flatten")((js::get(ss1, js::ii(r)) / ((n1 - 1.0))), n1), js::fn_of(flatten, "flatten")((js::get(ss2, js::ii(r)) / ((n2 - 1.0))), n2)};  // tostExtra.ts:816
       double v1 = __d53[0];
       double v2 = __d53[1];
-      (js::ref(theta, js::ii(r)) = ((mx - my) - muS));  // tostExtra.ts:815
-      (js::ref(seB, js::ii(r)) = (varEqual ? js::Math::sqrt(((((((((n1 - 1.0)) * v1) + (((n2 - 1.0)) * v2))) / (((n1 + n2) - 2.0)))) * (((1.0 / n1) + (1.0 / n2))))) : js::Math::sqrt(((v1 / n1) + (v2 / n2)))));  // tostExtra.ts:816
+      (js::ref(theta, js::ii(r)) = ((mx - my) - muS));  // tostExtra.ts:817
+      (js::ref(seB, js::ii(r)) = (varEqual ? js::Math::sqrt(((((((((n1 - 1.0)) * v1) + (((n2 - 1.0)) * v2))) / (((n1 + n2) - 2.0)))) * (((1.0 / n1) + (1.0 / n2))))) : js::Math::sqrt(((v1 / n1) + (v2 / n2)))));  // tostExtra.ts:818
       if ((statistic == std::string_view("toster", 6))) {
-        auto __d54 = std::array<double, 2>{((mx - m1) + z), ((my - m2) + z)};  // tostExtra.ts:818
+        auto __d54 = std::array<double, 2>{((mx - m1) + z), ((my - m2) + z)};  // tostExtra.ts:820
         double xc = __d54[0];
         double yc = __d54[1];
-        auto __d55 = std::array<double, 2>{(((js::get(ss1, js::ii(r)) + c1)) / ((n1 - 1.0))), (((js::get(ss2, js::ii(r)) + c2)) / ((n2 - 1.0)))};  // tostExtra.ts:819
+        auto __d55 = std::array<double, 2>{(((js::get(ss1, js::ii(r)) + c1)) / ((n1 - 1.0))), (((js::get(ss2, js::ii(r)) + c2)) / ((n2 - 1.0)))};  // tostExtra.ts:821
         double w1 = __d55[0];
         double w2 = __d55[1];
-        double seT = (varEqual ? js::Math::sqrt(((((((((n1 - 1.0)) * w1) + (((n2 - 1.0)) * w2))) / (((n1 + n2) - 2.0)))) * (((1.0 / n1) + (1.0 / n2))))) : js::Math::sqrt(((w1 / n1) + (w2 / n2))));  // tostExtra.ts:820
-        [&]() { auto __d56 = std::make_tuple((xc - yc), seT); js::ref(statNum, js::ii(r)) = js::cast<double>(std::get<0>(__d56)); js::ref(statSe, js::ii(r)) = js::cast<double>(std::get<1>(__d56)); }();  // tostExtra.ts:821
-      }  // tostExtra.ts:817
+        double seT = (varEqual ? js::Math::sqrt(((((((((n1 - 1.0)) * w1) + (((n2 - 1.0)) * w2))) / (((n1 + n2) - 2.0)))) * (((1.0 / n1) + (1.0 / n2))))) : js::Math::sqrt(((w1 / n1) + (w2 / n2))));  // tostExtra.ts:822
+        [&]() { auto __d56 = std::make_tuple((xc - yc), seT); js::ref(statNum, js::ii(r)) = js::cast<double>(std::get<0>(__d56)); js::ref(statSe, js::ii(r)) = js::cast<double>(std::get<1>(__d56)); }();  // tostExtra.ts:823
+      }  // tostExtra.ts:819
       else {
-        [&]() { auto __d57 = std::make_tuple(((mx - my) - d0), js::get(seB, js::ii(r))); js::ref(statNum, js::ii(r)) = js::cast<double>(std::get<0>(__d57)); js::ref(statSe, js::ii(r)) = js::cast<double>(std::get<1>(__d57)); }();  // tostExtra.ts:822
+        [&]() { auto __d57 = std::make_tuple(((mx - my) - d0), js::get(seB, js::ii(r))); js::ref(statNum, js::ii(r)) = js::cast<double>(std::get<0>(__d57)); js::ref(statSe, js::ii(r)) = js::cast<double>(std::get<1>(__d57)); }();  // tostExtra.ts:824
       }
-      (js::ref(stat, js::ii(r)) = (js::get(statNum, js::ii(r)) / js::get(statSe, js::ii(r))));  // tostExtra.ts:823
-      js::Obj<::rs::_anon::standardised_Result2> g = ::rs::htest::tTOST::standardised(js::arg_copy(js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o58 = js::make<::rs::_anon::standardised_m2>(); __o58->design = js::String("two"); __o58->n1 = n1; __o58->n2 = n2; __o58->delta = js::fn_of(settle, "settle")(js::get(theta, js::ii(r)), ((v1 == 0.0) && (v2 == 0.0))); __o58->s1 = js::Math::sqrt(v1); __o58->s2 = js::Math::sqrt(v2); return __o58; }())), js::cast<js::Obj<::rs::htest::tTOST::Settings>>(s));  // tostExtra.ts:824
-      [&]() { auto __d59 = std::make_tuple(js::deref(g, "estimate")->estimate, js::deref(g, "se")->se); js::ref(smdEst, js::ii(r)) = js::cast<double>(std::get<0>(__d59)); js::ref(smdSe, js::ii(r)) = js::cast<double>(std::get<1>(__d59)); }();  // tostExtra.ts:825
-    }  // tostExtra.ts:812
+      (js::ref(stat, js::ii(r)) = (js::get(statNum, js::ii(r)) / js::get(statSe, js::ii(r))));  // tostExtra.ts:825
+      js::Obj<::rs::_anon::standardised_Result2> g = ::rs::htest::tTOST::standardised(js::arg_copy(js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o58 = js::make<::rs::_anon::standardised_m2>(); __o58->design = js::String("two"); __o58->n1 = n1; __o58->n2 = n2; __o58->delta = js::fn_of(settle, "settle")(js::get(theta, js::ii(r)), ((v1 == 0.0) && (v2 == 0.0))); __o58->s1 = js::Math::sqrt(v1); __o58->s2 = js::Math::sqrt(v2); return __o58; }())), js::cast<js::Obj<::rs::htest::tTOST::Settings>>(s));  // tostExtra.ts:826
+      [&]() { auto __d59 = std::make_tuple(js::deref(g, "estimate")->estimate, js::deref(g, "se")->se); js::ref(smdEst, js::ii(r)) = js::cast<double>(std::get<0>(__d59)); js::ref(smdSe, js::ii(r)) = js::cast<double>(std::get<1>(__d59)); }();  // tostExtra.ts:827
+    }  // tostExtra.ts:814
   }  // tostExtra.ts:800
   else {
-    bool paired = (design == std::string_view("paired", 6));  // tostExtra.ts:828
-    auto __d60 = js::cast<std::tuple<js::Array<double>, js::Opt<js::Array<double>>>>(js::deref(sc, "groups")->groups);  // tostExtra.ts:829
+    bool paired = (design == std::string_view("paired", 6));  // tostExtra.ts:830
+    auto __d60 = js::cast<std::tuple<js::Array<double>, js::Opt<js::Array<double>>>>(js::deref(sc, "groups")->groups);  // tostExtra.ts:831
     js::Array<double> a = std::get<0>(__d60);
     js::Opt<js::Array<double>> b = std::get<1>(__d60);
-    js::Array<double> v = (paired ? js::cast<js::Array<double>>(a.map([&](double u, double i) -> double { return (u - js::get_elem<double>(b, i)); })) : a);  // tostExtra.ts:830
-    double n = js::length(v);  // tostExtra.ts:831
-    double m0 = ::rs::internal::summary::mean(v);  // tostExtra.ts:832
-    js::Float64Array sums = js::Float64Array(B);  // tostExtra.ts:833
-    js::Float64Array ss = js::Float64Array(B);  // tostExtra.ts:833
-    js::Float64Array ssC = js::Float64Array(B);  // tostExtra.ts:833
+    js::Array<double> v = (paired ? js::cast<js::Array<double>>(a.map([&](double u, double i) -> double { return (u - js::get_elem<double>(b, i)); })) : a);  // tostExtra.ts:832
+    double n = js::length(v);  // tostExtra.ts:833
+    double m0 = ::rs::internal::summary::mean(v);  // tostExtra.ts:834
+    js::Float64Array sums = js::Float64Array(B);  // tostExtra.ts:835
+    js::Float64Array ss = js::Float64Array(B);  // tostExtra.ts:835
+    js::Float64Array ssC = js::Float64Array(B);  // tostExtra.ts:835
     if (paired) {
-      js::Int32Array idx = js::Int32Array(n);  // tostExtra.ts:836
+      js::Int32Array idx = js::Int32Array(n);  // tostExtra.ts:838
       for (double r = 0.0; (r < B); r++) {
-        auto __d61 = std::array<double, 3>{0.0, 0.0, 0.0};  // tostExtra.ts:838
+        auto __d61 = std::array<double, 3>{0.0, 0.0, 0.0};  // tostExtra.ts:840
         double sa = __d61[0];
         double sb = __d61[1];
         double sd = __d61[2];
         for (double j = 0.0; (j < n); j++) {
-          double i = ::rs::random::rng::unifIndex(n);  // tostExtra.ts:840
-          (js::ref(idx, js::ii(j)) = i);  // tostExtra.ts:841
-          (sa += js::get(a, i));  // tostExtra.ts:842
-          (sb += js::get_elem<double>(b, i));  // tostExtra.ts:843
-          (sd += js::get(v, i));  // tostExtra.ts:844
-        }  // tostExtra.ts:839
-        auto __d62 = std::array<double, 3>{(sa / n), (sb / n), (sd / n)};  // tostExtra.ts:846
+          double i = ::rs::random::rng::unifIndex(n);  // tostExtra.ts:842
+          (js::ref(idx, js::ii(j)) = i);  // tostExtra.ts:843
+          (sa += js::get(a, i));  // tostExtra.ts:844
+          (sb += js::get_elem<double>(b, i));  // tostExtra.ts:845
+          (sd += js::get(v, i));  // tostExtra.ts:846
+        }  // tostExtra.ts:841
+        auto __d62 = std::array<double, 3>{(sa / n), (sb / n), (sd / n)};  // tostExtra.ts:848
         double ma = __d62[0];
         double mb = __d62[1];
         double md = __d62[2];
-        auto __d63 = std::array<double, 4>{0.0, 0.0, 0.0, 0.0};  // tostExtra.ts:847
+        auto __d63 = std::array<double, 4>{0.0, 0.0, 0.0, 0.0};  // tostExtra.ts:849
         double qa = __d63[0];
         double qb = __d63[1];
         double qd = __d63[2];
         double qc = __d63[3];
-        double M = (md - m0);  // tostExtra.ts:848
+        double M = (md - m0);  // tostExtra.ts:850
         for (double j = 0.0; (j < n); j++) {
-          double i = js::get(idx, js::ii(j));  // tostExtra.ts:850
-          (qa += js::pow(((js::get(a, i) - ma)), 2.0));  // tostExtra.ts:851
-          (qb += js::pow(((js::get_elem<double>(b, i) - mb)), 2.0));  // tostExtra.ts:852
-          (qd += js::pow(((js::get(v, i) - md)), 2.0));  // tostExtra.ts:853
-          (qc += js::pow(((js::get(v, i) - M)), 2.0));  // tostExtra.ts:854
-        }  // tostExtra.ts:849
-        (qd = js::fn_of(flatten, "flatten")(qd, (n * ((n - 1.0)))));  // tostExtra.ts:856
-        (js::ref(sums, js::ii(r)) = md);  // tostExtra.ts:857
-        (js::ref(ss, js::ii(r)) = qd);  // tostExtra.ts:858
-        (js::ref(ssC, js::ii(r)) = qc);  // tostExtra.ts:859
-        auto __d64 = [&]() -> js::Obj<::rs::_anon::pairSpread_Result> { auto __arg65 = js::arg_copy(js::Array_from<double>(idx, [&](double i) -> double { return js::get(a, i); })); auto __arg66 = js::arg_copy(js::Array_from<double>(idx, [&](double i) -> double { return js::get_elem<double>(b, i); })); auto __arg67 = js::Math::sqrt((qa / ((n - 1.0)))); auto __arg68 = js::Math::sqrt((qb / ((n - 1.0)))); auto __arg69 = js::Math::sqrt((qd / ((n - 1.0)))); return ::rs::htest::tTOST::pairSpread(__arg65, __arg66, __arg67, __arg68, __arg69); }();  // tostExtra.ts:861
+          double i = js::get(idx, js::ii(j));  // tostExtra.ts:852
+          (qa += js::pow(((js::get(a, i) - ma)), 2.0));  // tostExtra.ts:853
+          (qb += js::pow(((js::get_elem<double>(b, i) - mb)), 2.0));  // tostExtra.ts:854
+          (qd += js::pow(((js::get(v, i) - md)), 2.0));  // tostExtra.ts:855
+          (qc += js::pow(((js::get(v, i) - M)), 2.0));  // tostExtra.ts:856
+        }  // tostExtra.ts:851
+        (qd = js::fn_of(flatten, "flatten")(qd, (n * ((n - 1.0)))));  // tostExtra.ts:858
+        (js::ref(sums, js::ii(r)) = md);  // tostExtra.ts:859
+        (js::ref(ss, js::ii(r)) = qd);  // tostExtra.ts:860
+        (js::ref(ssC, js::ii(r)) = qc);  // tostExtra.ts:861
+        auto __d64 = [&]() -> js::Obj<::rs::_anon::pairSpread_Result> { auto __arg65 = js::arg_copy(js::Array_from<double>(idx, [&](double i) -> double { return js::get(a, i); })); auto __arg66 = js::arg_copy(js::Array_from<double>(idx, [&](double i) -> double { return js::get_elem<double>(b, i); })); auto __arg67 = js::Math::sqrt((qa / ((n - 1.0)))); auto __arg68 = js::Math::sqrt((qb / ((n - 1.0)))); auto __arg69 = js::Math::sqrt((qd / ((n - 1.0)))); return ::rs::htest::tTOST::pairSpread(__arg65, __arg66, __arg67, __arg68, __arg69); }();  // tostExtra.ts:863
         double s1 = js::deref(__d64, "s1")->s1;
         double s2 = js::deref(__d64, "s2")->s2;
         double sdif = js::deref(__d64, "sdif")->sdif;
         double oneMinusR = js::deref(__d64, "oneMinusR")->oneMinusR;
-        js::Obj<::rs::_anon::standardised_Result2> g = ::rs::htest::tTOST::standardised(js::arg_copy(js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o70 = js::make<::rs::_anon::standardised_m3>(); __o70->design = js::String("paired"); __o70->n = n; __o70->delta = js::fn_of(settle, "settle")((md - muS), (qd == 0.0)); __o70->s1 = s1; __o70->s2 = s2; __o70->sdif = sdif; __o70->oneMinusR = oneMinusR; return __o70; }())), js::cast<js::Obj<::rs::htest::tTOST::Settings>>(s));  // tostExtra.ts:862
-        [&]() { auto __d71 = std::make_tuple(js::deref(g, "estimate")->estimate, js::deref(g, "se")->se); js::ref(smdEst, js::ii(r)) = js::cast<double>(std::get<0>(__d71)); js::ref(smdSe, js::ii(r)) = js::cast<double>(std::get<1>(__d71)); }();  // tostExtra.ts:863
-      }  // tostExtra.ts:837
-    }  // tostExtra.ts:834
+        js::Obj<::rs::_anon::standardised_Result2> g = ::rs::htest::tTOST::standardised(js::arg_copy(js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o70 = js::make<::rs::_anon::standardised_m3>(); __o70->design = js::String("paired"); __o70->n = n; __o70->delta = js::fn_of(settle, "settle")((md - muS), (qd == 0.0)); __o70->s1 = s1; __o70->s2 = s2; __o70->sdif = sdif; __o70->oneMinusR = oneMinusR; return __o70; }())), js::cast<js::Obj<::rs::htest::tTOST::Settings>>(s));  // tostExtra.ts:864
+        [&]() { auto __d71 = std::make_tuple(js::deref(g, "estimate")->estimate, js::deref(g, "se")->se); js::ref(smdEst, js::ii(r)) = js::cast<double>(std::get<0>(__d71)); js::ref(smdSe, js::ii(r)) = js::cast<double>(std::get<1>(__d71)); }();  // tostExtra.ts:865
+      }  // tostExtra.ts:839
+    }  // tostExtra.ts:836
     else {
-      auto __d72 = ::rs::htest::tostExtra::welfordRows(v, B);  // tostExtra.ts:867
+      auto __d72 = ::rs::htest::tostExtra::welfordRows(v, B);  // tostExtra.ts:869
       js::Float64Array m = __d72[0];
       js::Float64Array q = __d72[1];
-      sums.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(m));  // tostExtra.ts:868
-      ss.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Float64Array>(q.map([&](double u) -> double { return js::fn_of(flatten, "flatten")(u, (n * ((n - 1.0)))); }))));  // tostExtra.ts:869
+      sums.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(m));  // tostExtra.ts:870
+      ss.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Float64Array>(q.map([&](double u) -> double { return js::fn_of(flatten, "flatten")(u, (n * ((n - 1.0)))); }))));  // tostExtra.ts:871
       for (double r = 0.0; (r < B); r++) {
-        (js::ref(ssC, js::ii(r)) = (js::get(q, js::ii(r)) + ((n * m0) * m0)));  // tostExtra.ts:871
-      }  // tostExtra.ts:871
+        (js::ref(ssC, js::ii(r)) = (js::get(q, js::ii(r)) + ((n * m0) * m0)));  // tostExtra.ts:873
+      }  // tostExtra.ts:873
       for (double r = 0.0; (r < B); r++) {
-        js::Obj<::rs::_anon::standardised_Result2> g = ::rs::htest::tTOST::standardised(js::arg_copy(js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o73 = js::make<::rs::_anon::standardised_m>(); __o73->design = js::String("one"); __o73->n = n; __o73->delta = js::fn_of(settle, "settle")((js::get(sums, js::ii(r)) - muS), js::seq(js::get_opt(ss, js::ii(r)), 0.0)); __o73->s = js::Math::sqrt((js::get(ss, js::ii(r)) / ((n - 1.0)))); return __o73; }())), js::cast<js::Obj<::rs::htest::tTOST::Settings>>(s));  // tostExtra.ts:873
-        [&]() { auto __d74 = std::make_tuple(js::deref(g, "estimate")->estimate, js::deref(g, "se")->se); js::ref(smdEst, js::ii(r)) = js::cast<double>(std::get<0>(__d74)); js::ref(smdSe, js::ii(r)) = js::cast<double>(std::get<1>(__d74)); }();  // tostExtra.ts:874
-      }  // tostExtra.ts:872
+        js::Obj<::rs::_anon::standardised_Result2> g = ::rs::htest::tTOST::standardised(js::arg_copy(js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o73 = js::make<::rs::_anon::standardised_m>(); __o73->design = js::String("one"); __o73->n = n; __o73->delta = js::fn_of(settle, "settle")((js::get(sums, js::ii(r)) - muS), js::seq(js::get_opt(ss, js::ii(r)), 0.0)); __o73->s = js::Math::sqrt((js::get(ss, js::ii(r)) / ((n - 1.0)))); return __o73; }())), js::cast<js::Obj<::rs::htest::tTOST::Settings>>(s));  // tostExtra.ts:875
+        [&]() { auto __d74 = std::make_tuple(js::deref(g, "estimate")->estimate, js::deref(g, "se")->se); js::ref(smdEst, js::ii(r)) = js::cast<double>(std::get<0>(__d74)); js::ref(smdSe, js::ii(r)) = js::cast<double>(std::get<1>(__d74)); }();  // tostExtra.ts:876
+      }  // tostExtra.ts:874
     }
     for (double r = 0.0; (r < B); r++) {
-      double M = (js::get(sums, js::ii(r)) - m0);  // tostExtra.ts:878
-      (js::ref(theta, js::ii(r)) = (js::get(sums, js::ii(r)) - muS));  // tostExtra.ts:879
-      (js::ref(seB, js::ii(r)) = js::Math::sqrt(((js::get(ss, js::ii(r)) / ((n - 1.0))) / n)));  // tostExtra.ts:880
-      [&]() { auto __d75 = std::make_tuple(M, ((statistic == std::string_view("toster", 6)) ? js::Math::sqrt(((js::get(ssC, js::ii(r)) / ((n - 1.0))) / n)) : js::get(seB, js::ii(r)))); js::ref(statNum, js::ii(r)) = js::cast<double>(std::get<0>(__d75)); js::ref(statSe, js::ii(r)) = js::cast<double>(std::get<1>(__d75)); }();  // tostExtra.ts:882
-      (js::ref(stat, js::ii(r)) = (M / js::get(statSe, js::ii(r))));  // tostExtra.ts:883
-    }  // tostExtra.ts:877
+      double M = (js::get(sums, js::ii(r)) - m0);  // tostExtra.ts:880
+      (js::ref(theta, js::ii(r)) = (js::get(sums, js::ii(r)) - muS));  // tostExtra.ts:881
+      (js::ref(seB, js::ii(r)) = js::Math::sqrt(((js::get(ss, js::ii(r)) / ((n - 1.0))) / n)));  // tostExtra.ts:882
+      [&]() { auto __d75 = std::make_tuple(M, ((statistic == std::string_view("toster", 6)) ? js::Math::sqrt(((js::get(ssC, js::ii(r)) / ((n - 1.0))) / n)) : js::get(seB, js::ii(r)))); js::ref(statNum, js::ii(r)) = js::cast<double>(std::get<0>(__d75)); js::ref(statSe, js::ii(r)) = js::cast<double>(std::get<1>(__d75)); }();  // tostExtra.ts:884
+      (js::ref(stat, js::ii(r)) = (M / js::get(statSe, js::ii(r))));  // tostExtra.ts:885
+    }  // tostExtra.ts:879
   }
-  bool equ = (js::deref(s, "hypothesis")->hypothesis == std::string_view("EQU", 3));  // tostExtra.ts:888
-  auto __d76 = std::array<double, 3>{js::deref(js::deref(obs, "tTest")->tTest, "t")->t, js::deref(js::deref(obs, "lower")->lower, "t")->t, js::deref(js::deref(obs, "upper")->upper, "t")->t};  // tostExtra.ts:889
+  bool equ = (js::deref(s, "hypothesis")->hypothesis == std::string_view("EQU", 3));  // tostExtra.ts:890
+  auto __d76 = std::array<double, 3>{js::deref(js::deref(obs, "tTest")->tTest, "t")->t, js::deref(js::deref(obs, "lower")->lower, "t")->t, js::deref(js::deref(obs, "upper")->upper, "t")->t};  // tostExtra.ts:891
   double t0 = __d76[0];
   double tL = __d76[1];
   double tU = __d76[2];
-  auto __d77 = std::array<double, 5>{0.0, 0.0, 0.0, 0.0, 0.0};  // tostExtra.ts:890
+  auto __d77 = std::array<double, 5>{0.0, 0.0, 0.0, 0.0, 0.0};  // tostExtra.ts:892
   double valid = __d77[0];
   double le = __d77[1];
   double gt = __d77[2];
   double cL = __d77[3];
   double cU = __d77[4];
   for (double r = 0.0; (r < B); r++) {
-    auto __d78 = std::array<bool, 2>{(js::get(statSe, js::ii(r)) <= noise), (js::Math::abs(js::get(statNum, js::ii(r))) <= noise)};  // tostExtra.ts:895
+    auto __d78 = std::array<bool, 2>{(js::get(statSe, js::ii(r)) <= noise), (js::Math::abs(js::get(statNum, js::ii(r))) <= noise)};  // tostExtra.ts:897
     bool flat = __d78[0];
     bool zero = __d78[1];
-    double T = (flat ? ((zero ? js::NaN : (js::get(statNum, js::ii(r)) * js::Infinity))) : js::get(stat, js::ii(r)));  // tostExtra.ts:896
+    double T = (flat ? ((zero ? js::NaN : (js::get(statNum, js::ii(r)) * js::Infinity))) : js::get(stat, js::ii(r)));  // tostExtra.ts:898
     if (js::Number::isNaN(T)) {
       continue;
-    }  // tostExtra.ts:897
-    valid++;  // tostExtra.ts:898
-    auto same = [&](double t) -> bool { return ((!flat && js::Number::isFinite(t)) && (js::Math::abs((T - t)) <= (((noise / js::get(statSe, js::ii(r)))) * ((1.0 + js::Math::abs(t)))))); };  // tostExtra.ts:899
+    }  // tostExtra.ts:899
+    valid++;  // tostExtra.ts:900
+    auto same = [&](double t) -> bool { return ((!flat && js::Number::isFinite(t)) && (js::Math::abs((T - t)) <= (((noise / js::get(statSe, js::ii(r)))) * ((1.0 + js::Math::abs(t)))))); };  // tostExtra.ts:901
     if (((T <= t0) || js::fn_of(same, "same")(t0))) {
-      le++;  // tostExtra.ts:900
-    }  // tostExtra.ts:900
+      le++;  // tostExtra.ts:902
+    }  // tostExtra.ts:902
     else {
-      gt++;  // tostExtra.ts:901
+      gt++;  // tostExtra.ts:903
     }
     if ((((equ ? (T > tL) : (T < tL))) && !js::fn_of(same, "same")(tL))) {
-      cL++;  // tostExtra.ts:902
-    }  // tostExtra.ts:902
+      cL++;  // tostExtra.ts:904
+    }  // tostExtra.ts:904
     if ((((equ ? (T < tU) : (T > tU))) && !js::fn_of(same, "same")(tU))) {
-      cU++;  // tostExtra.ts:903
-    }  // tostExtra.ts:903
-  }  // tostExtra.ts:894
-  double p0 = (((2.0 * js::Math::min(le, gt))) / valid);  // tostExtra.ts:905
-  auto __d79 = std::array<double, 2>{(cL / valid), (cU / valid)};  // tostExtra.ts:906
+      cU++;  // tostExtra.ts:905
+    }  // tostExtra.ts:905
+  }  // tostExtra.ts:896
+  double p0 = (((2.0 * js::Math::min(le, gt))) / valid);  // tostExtra.ts:907
+  auto __d79 = std::array<double, 2>{(cL / valid), (cU / valid)};  // tostExtra.ts:908
   double pL = __d79[0];
   double pU = __d79[1];
-  double pValue = (equ ? js::Math::max(pL, pU) : js::Math::min(pL, pU));  // tostExtra.ts:907
-  js::Obj<::rs::_anon::normalScoreQuantile_extreme> extreme = [&]() { auto __o80 = js::make<::rs::_anon::normalScoreQuantile_extreme>(); __o80->hit = false; return __o80; }();  // tostExtra.ts:910
-  auto q = [&](std::variant<js::Array<double>, js::Float64Array> t, double p) -> double { return ::rs::htest::tostExtra::normalScoreQuantile(js::arg_copy(js::Array_from<double>(t)), p, extreme); };  // tostExtra.ts:911
+  double pValue = (equ ? js::Math::max(pL, pU) : js::Math::min(pL, pU));  // tostExtra.ts:909
+  js::Obj<::rs::_anon::normalScoreQuantile_extreme> extreme = [&]() { auto __o80 = js::make<::rs::_anon::normalScoreQuantile_extreme>(); __o80->hit = false; return __o80; }();  // tostExtra.ts:912
+  auto q = [&](std::variant<js::Array<double>, js::Float64Array> t, double p) -> double { return ::rs::htest::tostExtra::normalScoreQuantile(js::arg_copy(js::Array_from<double>(t)), p, extreme); };  // tostExtra.ts:913
   auto interval = [&](double est, js::Float64Array reps, double se, js::Float64Array ses) -> std::array<double, 2> {
   if ((bootCi == std::string_view("stud", 4))) {
-    js::Array<double> piv = js::Array_from<double>(reps, [&](double v, double i) -> double { return (((v - est)) / js::get(ses, js::ii(i))); });  // tostExtra.ts:914
-    return std::array<double, 2>{(est - (se * js::fn_of(q, "q")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(piv), (1.0 - alpha)))), (est - (se * js::fn_of(q, "q")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(piv), alpha)))};  // tostExtra.ts:915
-  }  // tostExtra.ts:913
+    js::Array<double> piv = js::Array_from<double>(reps, [&](double v, double i) -> double { return (((v - est)) / js::get(ses, js::ii(i))); });  // tostExtra.ts:916
+    return std::array<double, 2>{(est - (se * js::fn_of(q, "q")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(piv), (1.0 - alpha)))), (est - (se * js::fn_of(q, "q")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(piv), alpha)))};  // tostExtra.ts:917
+  }  // tostExtra.ts:915
   if ((bootCi == std::string_view("basic", 5))) {
-    return std::array<double, 2>{((2.0 * est) - js::fn_of(q, "q")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(reps), (1.0 - alpha))), ((2.0 * est) - js::fn_of(q, "q")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(reps), alpha))};  // tostExtra.ts:917
-  }  // tostExtra.ts:917
-  js::Array<double> f = js::Array_from<double>(reps).filter(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }));  // tostExtra.ts:918
-  if ((js::length(f) == 0.0)) {
-    return std::array<double, 2>{js::NaN, js::NaN};  // tostExtra.ts:919
+    return std::array<double, 2>{((2.0 * est) - js::fn_of(q, "q")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(reps), (1.0 - alpha))), ((2.0 * est) - js::fn_of(q, "q")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(reps), alpha))};  // tostExtra.ts:919
   }  // tostExtra.ts:919
-  auto __d81 = js::cast<std::array<double, 2>>(::rs::descriptive::quantile::quantile(js::cast<std::variant<js::Array<double>, js::Float64Array>>(f), js::cast<js::Opt<std::variant<double, js::Array<double>>>>(js::Array<double>{alpha, (1.0 - alpha)})));  // tostExtra.ts:920
+  js::Array<double> f = js::Array_from<double>(reps).filter(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }));  // tostExtra.ts:920
+  if ((js::length(f) == 0.0)) {
+    return std::array<double, 2>{js::NaN, js::NaN};  // tostExtra.ts:921
+  }  // tostExtra.ts:921
+  auto __d81 = js::cast<std::array<double, 2>>(::rs::descriptive::quantile::quantile(js::cast<std::variant<js::Array<double>, js::Float64Array>>(f), js::cast<js::Opt<std::variant<double, js::Array<double>>>>(js::Array<double>{alpha, (1.0 - alpha)})));  // tostExtra.ts:922
   double lo = __d81[0];
   double hi = __d81[1];
-  return std::array<double, 2>{lo, hi};  // tostExtra.ts:921
-};  // tostExtra.ts:912
-  double est0 = ::rs::internal::summary::ldexp(js::deref(js::deref(obs, "raw")->raw, "estimate")->estimate, (-k));  // tostExtra.ts:923
-  double se0 = ::rs::internal::summary::ldexp(js::deref(js::deref(obs, "tTest")->tTest, "se")->se, (-k));  // tostExtra.ts:924
-  std::array<double, 2> rawCi = js::fn_of(interval, "interval")(est0, theta, se0, seB);  // tostExtra.ts:925
-  std::array<double, 2> smdCi = js::fn_of(interval, "interval")(js::deref(js::deref(obs, "smd")->smd, "estimate")->estimate, smdEst, js::deref(js::deref(obs, "smd")->smd, "se")->se, smdSe);  // tostExtra.ts:926
-  auto sdOf = [&](js::Float64Array a) -> double { return js::Math::sqrt(::rs::internal::summary::variance(js::arg_copy(js::Array_from<double>(a).filter(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))))); };  // tostExtra.ts:927
-  js::Array<js::String> warnings = js::deref(obs, "warnings")->warnings.filter([&](js::String w) -> bool { return (w != ::rs::htest::tostExtra::MET_NOTE); });  // tostExtra.ts:931
-  auto __d82 = js::deref(js::deref(obs, "bounds")->bounds, "raw")->raw;  // tostExtra.ts:932
+  return std::array<double, 2>{lo, hi};  // tostExtra.ts:923
+};  // tostExtra.ts:914
+  double est0 = ::rs::internal::summary::ldexp(js::deref(js::deref(obs, "raw")->raw, "estimate")->estimate, (-k));  // tostExtra.ts:925
+  double se0 = ::rs::internal::summary::ldexp(js::deref(js::deref(obs, "tTest")->tTest, "se")->se, (-k));  // tostExtra.ts:926
+  std::array<double, 2> rawCi = js::fn_of(interval, "interval")(est0, theta, se0, seB);  // tostExtra.ts:927
+  std::array<double, 2> smdCi = js::fn_of(interval, "interval")(js::deref(js::deref(obs, "smd")->smd, "estimate")->estimate, smdEst, js::deref(js::deref(obs, "smd")->smd, "se")->se, smdSe);  // tostExtra.ts:928
+  auto sdOf = [&](js::Float64Array a) -> double { return js::Math::sqrt(::rs::internal::summary::variance(js::arg_copy(js::Array_from<double>(a).filter(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))))); };  // tostExtra.ts:929
+  js::Array<js::String> warnings = js::deref(obs, "warnings")->warnings.filter([&](js::String w) -> bool { return (w != ::rs::htest::tostExtra::MET_NOTE); });  // tostExtra.ts:933
+  auto __d82 = js::deref(js::deref(obs, "bounds")->bounds, "raw")->raw;  // tostExtra.ts:934
   double low = __d82[0];
   double high = __d82[1];
   if (((!equ && (low <= 0.0)) && (high >= 0.0))) {
-    warnings.push(::rs::htest::tostExtra::MET_NOTE);  // tostExtra.ts:933
-  }  // tostExtra.ts:933
+    warnings.push(::rs::htest::tostExtra::MET_NOTE);  // tostExtra.ts:935
+  }  // tostExtra.ts:935
   if ((valid < B)) {
-    warnings.push(js::concat((B - valid), js::String(" of the "), B, js::String(" replicates have no statistic (a resample with no spread at the observed difference): left out of the p-values")));  // tostExtra.ts:935
-  }  // tostExtra.ts:934
+    warnings.push(js::concat((B - valid), js::String(" of the "), B, js::String(" replicates have no statistic (a resample with no spread at the observed difference): left out of the p-values")));  // tostExtra.ts:937
+  }  // tostExtra.ts:936
   if (js::deref(extreme, "hit")->hit) {
-    warnings.push(::rs::htest::tostExtra::EXTREME_NOTE);  // tostExtra.ts:937
-  }  // tostExtra.ts:937
-  auto row = [&](js::Obj<::rs::htest::tTOST::TTOSTTest> t, double pValue) -> js::Obj<::rs::htest::tTOST::TTOSTTest> { return ([&]() { auto __o83 = js::make<::rs::htest::tTOST::TTOSTTest>(); __o83->t = js::deref(t, "t")->t; __o83->se = js::deref(t, "se")->se; __o83->df = js::deref(t, "df")->df; __o83->pValue = pValue; return __o83; }()); };  // tostExtra.ts:938
-  return [&]() { auto __o84 = js::make<::rs::htest::tostExtra::BootTTOSTResult>(); __o84->tTest = js::fn_of(row, "row")(js::deref(obs, "tTest")->tTest, p0); __o84->lower = js::fn_of(row, "row")(js::deref(obs, "lower")->lower, pL); __o84->upper = js::fn_of(row, "row")(js::deref(obs, "upper")->upper, pU); __o84->pValue = pValue; __o84->bounds = js::deref(obs, "bounds")->bounds; __o84->raw = [&]() { auto __o85 = js::make<::rs::_anon::TTOSTResult_raw>(); __o85->estimate = js::deref(js::deref(obs, "raw")->raw, "estimate")->estimate; __o85->se = ::rs::internal::summary::ldexp(js::fn_of(sdOf, "sdOf")(theta), k); __o85->confInt = std::array<double, 2>{::rs::internal::summary::ldexp(rawCi[0], k), ::rs::internal::summary::ldexp(rawCi[1], k)}; return __o85; }(); __o84->smd = [&]() { auto __o86 = js::make<::rs::_anon::BootTTOSTResult_smd>(); __o86->label = js::deref(js::deref(obs, "smd")->smd, "label")->label; __o86->estimate = js::deref(js::deref(obs, "smd")->smd, "estimate")->estimate; __o86->se = js::fn_of(sdOf, "sdOf")(smdEst); __o86->confInt = smdCi; return __o86; }(); __o84->boot = [&]() { auto __o87 = js::make<::rs::_anon::BootTTOSTResult_boot>(); __o87->raw = js::Array_from<double>(theta, [&](double v) -> double { return ::rs::internal::summary::ldexp(v, k); }); __o87->smd = js::Array_from<double>(smdEst); return __o87; }(); __o84->R = B; __o84->bootCi = bootCi; __o84->confLevel = js::deref(obs, "confLevel")->confLevel; __o84->method = js::concat(js::String("Bootstrapped "), js::deref(obs, "method")->method); __o84->hypothesis = js::deref(s, "hypothesis")->hypothesis; __o84->warnings = warnings; return __o84; }();  // tostExtra.ts:939
+    warnings.push(::rs::htest::tostExtra::EXTREME_NOTE);  // tostExtra.ts:939
+  }  // tostExtra.ts:939
+  auto row = [&](js::Obj<::rs::htest::tTOST::TTOSTTest> t, double pValue) -> js::Obj<::rs::htest::tTOST::TTOSTTest> { return ([&]() { auto __o83 = js::make<::rs::htest::tTOST::TTOSTTest>(); __o83->t = js::deref(t, "t")->t; __o83->se = js::deref(t, "se")->se; __o83->df = js::deref(t, "df")->df; __o83->pValue = pValue; return __o83; }()); };  // tostExtra.ts:940
+  return [&]() { auto __o84 = js::make<::rs::htest::tostExtra::BootTTOSTResult>(); __o84->tTest = js::fn_of(row, "row")(js::deref(obs, "tTest")->tTest, p0); __o84->lower = js::fn_of(row, "row")(js::deref(obs, "lower")->lower, pL); __o84->upper = js::fn_of(row, "row")(js::deref(obs, "upper")->upper, pU); __o84->pValue = pValue; __o84->bounds = js::deref(obs, "bounds")->bounds; __o84->raw = [&]() { auto __o85 = js::make<::rs::_anon::TTOSTResult_raw>(); __o85->estimate = js::deref(js::deref(obs, "raw")->raw, "estimate")->estimate; __o85->se = ::rs::internal::summary::ldexp(js::fn_of(sdOf, "sdOf")(theta), k); __o85->confInt = std::array<double, 2>{::rs::internal::summary::ldexp(rawCi[0], k), ::rs::internal::summary::ldexp(rawCi[1], k)}; return __o85; }(); __o84->smd = [&]() { auto __o86 = js::make<::rs::_anon::BootTTOSTResult_smd>(); __o86->label = js::deref(js::deref(obs, "smd")->smd, "label")->label; __o86->estimate = js::deref(js::deref(obs, "smd")->smd, "estimate")->estimate; __o86->se = js::fn_of(sdOf, "sdOf")(smdEst); __o86->confInt = smdCi; return __o86; }(); __o84->boot = [&]() { auto __o87 = js::make<::rs::_anon::BootTTOSTResult_boot>(); __o87->raw = js::Array_from<double>(theta, [&](double v) -> double { return ::rs::internal::summary::ldexp(v, k); }); __o87->smd = js::Array_from<double>(smdEst); return __o87; }(); __o84->R = B; __o84->bootCi = bootCi; __o84->confLevel = js::deref(obs, "confLevel")->confLevel; __o84->method = js::concat(js::String("Bootstrapped "), js::deref(obs, "method")->method); __o84->hypothesis = js::deref(s, "hypothesis")->hypothesis; __o84->warnings = warnings; return __o84; }();  // tostExtra.ts:941
 }
 
 }  // namespace rs::htest::tostExtra

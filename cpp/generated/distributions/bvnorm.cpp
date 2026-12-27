@@ -104,8 +104,8 @@ double orthant(double h, double k, double r) {
 
 // bvnorm.ts:123
 double pbvnorm(js::Array<double> lower, js::Array<double> upper, double rho) {
-  (lower = ::rs::internal::missing::naNumbers<js::Array<double>>(lower));  // bvnorm.ts:124
-  (upper = ::rs::internal::missing::naNumbers<js::Array<double>>(upper));  // bvnorm.ts:125
+  (lower = js::na_numbers(lower, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(lower); }));  // bvnorm.ts:124
+  (upper = js::na_numbers(upper, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(upper); }));  // bvnorm.ts:125
   (rho = ::rs::internal::missing::naNumber<double>(rho));  // bvnorm.ts:126
   if (((js::length(lower) != 2.0) || (js::length(upper) != 2.0))) {
     throw js::TypeError(js::String("'lower' and 'upper' must have length 2"));  // bvnorm.ts:127

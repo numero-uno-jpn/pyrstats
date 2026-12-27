@@ -435,7 +435,7 @@ js::Obj<::rs::_anon::predictRmaMv_Result> predictRmaMv(const js::Obj<::rs::meta:
       if (((hasTau && hasGamma) && ((js::is_undefined(js::deref(options, "tau2Levels")->tau2Levels)) != (js::is_undefined(js::deref(options, "gamma2Levels")->gamma2Levels))))) {
         throw js::RangeError(js::String("Either specify both of 'tau2.levels' and 'gamma2.levels' or neither."));  // rmaRobust.ts:482
       }  // rmaRobust.ts:481
-      double n = js::Math::max(1.0, (hasTau ? (js::nullish<double>([&]() -> js::Opt<double> { auto __o36 = js::deref(options, "tau2Levels")->tau2Levels; if (js::is_nullish(__o36)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<std::variant<double, js::String>>>(__o36))); }(), [&]() { return 0.0; })) : 0.0), (hasGamma ? (js::nullish<double>([&]() -> js::Opt<double> { auto __o37 = js::deref(options, "gamma2Levels")->gamma2Levels; if (js::is_nullish(__o37)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<std::variant<double, js::String>>>(__o37))); }(), [&]() { return 0.0; })) : 0.0));  // rmaRobust.ts:484
+      double n = js::Math::max(1.0, (hasTau ? (js::nullish<double>([&]() -> js::Opt<double> { auto __o36 = js::deref(options, "tau2Levels")->tau2Levels; if (js::is_nullish(__o36)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<std::variant<double, js::String>>>(__o36)); }(), [&]() { return 0.0; })) : 0.0), (hasGamma ? (js::nullish<double>([&]() -> js::Opt<double> { auto __o37 = js::deref(options, "gamma2Levels")->gamma2Levels; if (js::is_nullish(__o37)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<std::variant<double, js::String>>>(__o37)); }(), [&]() { return 0.0; })) : 0.0));  // rmaRobust.ts:484
       (rows = js::Array_from_length<js::Array<double>>(n, [&]() -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (((j == js::deref(m, "icol")->icol) ? 1.0 : js::NaN)); }); }));  // rmaRobust.ts:485
     }  // rmaRobust.ts:479
     else {
@@ -471,7 +471,7 @@ js::Obj<::rs::_anon::predictRmaMv_Result> predictRmaMv(const js::Obj<::rs::meta:
   if (js::is_undefined(given)) {
     return std::tuple<double, js::Opt<js::String>>{js::NaN, js::cast<js::Opt<js::String>>(js::Null{})};  // rmaRobust.ts:512
   }  // rmaRobust.ts:512
-  std::variant<double, js::String> g = js::get_elem<std::variant<double, js::String>>(given, js::mod(i, js::length(js::cast<js::Array<std::variant<double, js::String>>>(given))));  // rmaRobust.ts:513
+  std::variant<double, js::String> g = js::get_elem<std::variant<double, js::String>>(given, js::mod(i, js::length_as<js::Array<std::variant<double, js::String>>>(given)));  // rmaRobust.ts:513
   double idx = (js::is_number(g) ? (js::cast<double>(g) - 1.0) : levels.indexOf(js::cast<js::String>(g)));  // rmaRobust.ts:514
   if (!(((idx >= 0.0) && (idx < js::length(levels))))) {
     throw js::RangeError(js::concat(js::String("Unknown level '"), g, js::String("'.")));  // rmaRobust.ts:515

@@ -84,7 +84,7 @@ js::Obj<::rs::multivariate::hclust::HclustFit> hclust(const js::Obj<::rs::multiv
   if (js::deref(d, "values")->values.some([&](double v) -> bool { return !js::Number::isFinite(v); })) {
     throw js::RangeError(js::String("dissimilarities must be finite"));  // hclust.ts:112
   }  // hclust.ts:112
-  if ((!js::is_undefined(js::deref(options, "members")->members) && (((js::length(js::cast<js::Array<double>>(js::deref(options, "members")->members)) != n) || js::cast<js::Array<double>>(js::deref(options, "members")->members).some([&](double v) -> bool { return (!js::Number::isFinite(v) || (v <= 0.0)); }))))) {
+  if ((!js::is_undefined(js::deref(options, "members")->members) && (((js::length_as<js::Array<double>>(js::deref(options, "members")->members) != n) || js::cast<js::Array<double>>(js::deref(options, "members")->members).some([&](double v) -> bool { return (!js::Number::isFinite(v) || (v <= 0.0)); }))))) {
     throw js::RangeError(js::String("invalid length or values of members"));  // hclust.ts:114
   }  // hclust.ts:113
   js::Obj<::rs::_anon::resolveMethod_Result> resolved = ::rs::multivariate::hclust::resolveMethod(js::arg_copy(js::deref(options, "method")->method));  // hclust.ts:116

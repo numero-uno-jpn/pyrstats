@@ -96,11 +96,11 @@ js::Obj<::rs::internal::dataUsage::Usage> rowUsage(double n, const js::Array<js:
     if (js::is_undefined(weights)) {
       continue;
     }  // dataUsage.ts:238
-    if (js::Number_isNaN_value(js::visit_as<js::Opt<double>>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(weights), [&](const auto& __v14) { return js::get(__v14, i); }))) {
+    if (js::Number::isNaN(js::visit_as<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(weights), [&](const auto& __v14) { return js::get(__v14, js::ii(i)); }))) {
       js::deref(u, "drop")->drop(i, js::String("missingWeight"), js::cast<js::Opt<js::String>>(weightName));  // dataUsage.ts:239
     }  // dataUsage.ts:239
     else {
-      if ((!js::deref(u, "has")->has(i) && js::seq(js::visit_as<js::Opt<double>>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(weights), [&](const auto& __v15) { return js::get(__v15, i); }), 0.0))) {
+      if ((!js::deref(u, "has")->has(i) && js::seq(js::visit_as<js::Opt<double>>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(weights), [&](const auto& __v15) { return js::get_opt(__v15, js::ii(i)); }), 0.0))) {
         js::deref(u, "drop")->drop(i, js::String("zeroWeight"), js::cast<js::Opt<js::String>>(weightName));  // dataUsage.ts:240
       }  // dataUsage.ts:240
     }
@@ -113,7 +113,7 @@ js::Array<double> keptValues(const std::variant<js::Array<double>, js::Float64Ar
   std::function<bool(double)> keep = js::defaulted<std::function<bool(double)>>(keep__arg, [&]() { return [&](double v) -> bool { return !js::Number::isNaN(v); }; });
   js::Array<double> out = js::Array<double>{};  // dataUsage.ts:250
   for (double i = 0.0; (i < js::length(x)); i++) {
-    double v = js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v16) { return js::get(__v16, i); }));  // dataUsage.ts:252
+    double v = js::visit_as<double>(x, [&](const auto& __v16) { return js::get(__v16, js::ii(i)); });  // dataUsage.ts:252
     if (js::fn_of(keep, "keep")(v)) {
       out.push(v);  // dataUsage.ts:253
     }  // dataUsage.ts:253
@@ -131,10 +131,10 @@ js::Obj<::rs::internal::dataUsage::Usage> pairUsage(const std::variant<js::Array
   js::Obj<::rs::internal::dataUsage::Usage> u = js::make<::rs::internal::dataUsage::Usage>(unit, js::length(x));  // dataUsage.ts:264
   js::String reason = ((unit == std::string_view("pair", 4)) ? js::String("incompletePair") : js::String("missing"));  // dataUsage.ts:265
   for (double i = 0.0; (i < js::length(x)); i++) {
-    if (js::Number_isNaN_value(js::visit_as<js::Opt<double>>(x, [&](const auto& __v18) { return js::get(__v18, i); }))) {
+    if (js::Number::isNaN(js::visit_as<double>(x, [&](const auto& __v18) { return js::get(__v18, js::ii(i)); }))) {
       js::deref(u, "drop")->drop(i, reason, js::cast<js::Opt<js::String>>(names[0]));  // dataUsage.ts:267
     }  // dataUsage.ts:267
-    if (js::Number_isNaN_value(js::visit_as<js::Opt<double>>(y, [&](const auto& __v19) { return js::get(__v19, i); }))) {
+    if (js::Number::isNaN(js::visit_as<double>(y, [&](const auto& __v19) { return js::get(__v19, js::ii(i)); }))) {
       js::deref(u, "drop")->drop(i, reason, js::cast<js::Opt<js::String>>(names[1]));  // dataUsage.ts:268
     }  // dataUsage.ts:268
   }  // dataUsage.ts:266
@@ -278,7 +278,7 @@ js::Obj<::rs::internal::dataUsage::DataUsage> subjectUsage(const js::Array<js::V
 template <class T>
 T withSubjects(T fit, const js::Opt<js::Array<js::Value>>& id) {
   js::Opt<js::Obj<::rs::internal::dataUsage::DataUsage>> u = ::rs::internal::dataUsage::usageOf(js::cast<js::Value>(fit));  // dataUsage.ts:401
-  if ((((js::is_undefined(id) || js::is_undefined(u)) || (js::deref(js::opt_ref(u), "unit")->unit != std::string_view("row", 3))) || (js::length(js::cast<js::Array<js::Value>>(id)) != js::deref(js::opt_ref(u), "nInput")->nInput))) {
+  if ((((js::is_undefined(id) || js::is_undefined(u)) || (js::deref(js::opt_ref(u), "unit")->unit != std::string_view("row", 3))) || (js::length_as<js::Array<js::Value>>(id) != js::deref(js::opt_ref(u), "nInput")->nInput))) {
     return fit;  // dataUsage.ts:402
   }  // dataUsage.ts:402
   js::Set<double> out = js::Set<double>(js::cast<js::Array<double>>(js::deref(js::opt_ref(u), "dropped")->dropped.filter([&](js::Obj<::rs::internal::dataUsage::DataDrop> d) -> bool { return (js::deref(d, "reason")->reason != std::string_view("zeroWeight", 10)); }).flatMap([&](js::Obj<::rs::internal::dataUsage::DataDrop> d) -> js::Array<double> { return js::deref(d, "rows")->rows; })));  // dataUsage.ts:403
@@ -301,7 +301,7 @@ T withStudies(T result, const js::Opt<js::Dict<js::uvariant<js::Array<double>, j
       js::String name = std::get<0>(__e27);
       js::uvariant<js::Array<double>, js::Float64Array> v = std::get<1>(__e27);
       for (double i = 0.0; (i < js::length(te)); i++) {
-        if (js::Number_isNaN_value(js::visit_as<js::Opt<double>>(v, [&](const auto& __v28) { return js::get(__v28, i); }))) {
+        if (js::Number::isNaN(js::visit_as<double>(v, [&](const auto& __v28) { return js::get(__v28, js::ii(i)); }))) {
           js::deref(u, "drop")->drop(i, js::String("missing"), js::cast<js::Opt<js::String>>(name));  // dataUsage.ts:421
         }  // dataUsage.ts:421
       }  // dataUsage.ts:421
@@ -311,7 +311,7 @@ T withStudies(T result, const js::Opt<js::Dict<js::uvariant<js::Array<double>, j
     if (js::deref(u, "has")->has(i)) {
       continue;
     }  // dataUsage.ts:423
-    if ((!js::is_undefined([&]() -> js::Opt<js::uvariant<js::Array<double>, js::Float64Array>> { auto __o29 = inputs; if (js::is_nullish(__o29)) return js::cast<js::Opt<js::uvariant<js::Array<double>, js::Float64Array>>>(js::undefined); return js::get_opt(js::cast<js::Dict<js::uvariant<js::Array<double>, js::Float64Array>>>(__o29), js::String("seTE")); }()) && js::seq(js::visit_as<js::Opt<double>>(js::get(js::cast<js::Dict<js::uvariant<js::Array<double>, js::Float64Array>>>(inputs), js::String("seTE")), [&](const auto& __v30) { return js::get(__v30, i); }), 0.0))) {
+    if ((!js::is_undefined([&]() -> js::Opt<js::uvariant<js::Array<double>, js::Float64Array>> { auto __o29 = inputs; if (js::is_nullish(__o29)) return js::cast<js::Opt<js::uvariant<js::Array<double>, js::Float64Array>>>(js::undefined); return js::get_opt(js::cast<js::Dict<js::uvariant<js::Array<double>, js::Float64Array>>>(__o29), js::String("seTE")); }()) && js::seq(js::visit_as<js::Opt<double>>(js::get(js::cast<js::Dict<js::uvariant<js::Array<double>, js::Float64Array>>>(inputs), js::String("seTE")), [&](const auto& __v30) { return js::get_opt(__v30, js::ii(i)); }), 0.0))) {
       js::deref(u, "drop")->drop(i, js::String("invalidValue"), js::cast<js::Opt<js::String>>(js::String("seTE")));  // dataUsage.ts:425
     }  // dataUsage.ts:425
     else {
@@ -328,7 +328,7 @@ T withStudies(T result, const js::Opt<js::Dict<js::uvariant<js::Array<double>, j
       continue;
     }  // dataUsage.ts:428
     js::Opt<double> s = js::get_opt(se, js::ii(i));  // dataUsage.ts:429
-    if (js::seq([&]() -> js::Opt<double> { auto __o32 = [&]() -> js::Opt<js::uvariant<js::Array<double>, js::Float64Array>> { auto __o31 = inputs; if (js::is_nullish(__o31)) return js::cast<js::Opt<js::uvariant<js::Array<double>, js::Float64Array>>>(js::undefined); return js::get_opt(js::cast<js::Dict<js::uvariant<js::Array<double>, js::Float64Array>>>(__o31), js::String("seTE")); }(); if (js::is_nullish(__o32)) return js::cast<js::Opt<double>>(js::undefined); return js::visit_as<js::Opt<double>>(js::cast<js::uvariant<js::Array<double>, js::Float64Array>>(__o32), [&](const auto& __v33) { return js::get(__v33, i); }); }(), 0.0)) {
+    if (js::seq([&]() -> js::Opt<double> { auto __o32 = [&]() -> js::Opt<js::uvariant<js::Array<double>, js::Float64Array>> { auto __o31 = inputs; if (js::is_nullish(__o31)) return js::cast<js::Opt<js::uvariant<js::Array<double>, js::Float64Array>>>(js::undefined); return js::get_opt(js::cast<js::Dict<js::uvariant<js::Array<double>, js::Float64Array>>>(__o31), js::String("seTE")); }(); if (js::is_nullish(__o32)) return js::cast<js::Opt<double>>(js::undefined); return js::visit_as<js::Opt<double>>(js::cast<js::uvariant<js::Array<double>, js::Float64Array>>(__o32), [&](const auto& __v33) { return js::get_opt(__v33, js::ii(i)); }); }(), 0.0)) {
       js::deref(u, "drop")->drop(i, js::String("invalidValue"), js::cast<js::Opt<js::String>>(js::String("seTE")));  // dataUsage.ts:431
     }  // dataUsage.ts:431
     else {
@@ -354,14 +354,14 @@ T withStudies(T result, const js::Opt<js::Dict<js::uvariant<js::Array<double>, j
 js::Obj<::rs::internal::dataUsage::Usage> comparisonUsage(const std::variant<js::Array<double>, js::Float64Array>& TE, const std::variant<js::Array<double>, js::Float64Array>& seTE) {
   js::Obj<::rs::internal::dataUsage::Usage> u = js::make<::rs::internal::dataUsage::Usage>(js::String("row"), js::length(TE));  // dataUsage.ts:444
   for (double i = 0.0; (i < js::length(TE)); i++) {
-    if (js::Number_isNaN_value(js::visit_as<js::Opt<double>>(TE, [&](const auto& __v34) { return js::get(__v34, i); }))) {
+    if (js::Number::isNaN(js::visit_as<double>(TE, [&](const auto& __v34) { return js::get(__v34, js::ii(i)); }))) {
       js::deref(u, "drop")->drop(i, js::String("missing"), js::cast<js::Opt<js::String>>(js::String("TE")));  // dataUsage.ts:446
     }  // dataUsage.ts:446
-    if (js::Number_isNaN_value(js::visit_as<js::Opt<double>>(seTE, [&](const auto& __v35) { return js::get(__v35, i); }))) {
+    if (js::Number::isNaN(js::visit_as<double>(seTE, [&](const auto& __v35) { return js::get(__v35, js::ii(i)); }))) {
       js::deref(u, "drop")->drop(i, js::String("missing"), js::cast<js::Opt<js::String>>(js::String("seTE")));  // dataUsage.ts:447
     }  // dataUsage.ts:447
     else {
-      if (js::seq(js::visit_as<js::Opt<double>>(seTE, [&](const auto& __v36) { return js::get(__v36, i); }), 0.0)) {
+      if (js::seq(js::visit_as<js::Opt<double>>(seTE, [&](const auto& __v36) { return js::get_opt(__v36, js::ii(i)); }), 0.0)) {
         js::deref(u, "drop")->drop(i, js::String("invalidValue"), js::cast<js::Opt<js::String>>(js::String("seTE")));  // dataUsage.ts:448
       }  // dataUsage.ts:448
     }
@@ -396,7 +396,7 @@ T withGroups(T fit, const js::Value& data, const js::Array<js::String>& groups) 
   for (js::String g : js::arg_copy(js::Set<js::String>(groups))) {
     js::Array<js::String> names = js::s_split(g, js::String(":"));  // dataUsage.ts:483
     js::Array<js::Opt<js::Array<js::Value>>> columns = js::cast<js::Array<js::Opt<js::Array<js::Value>>>>(names.map([&](js::String nm) -> js::Opt<js::Array<js::Value>> { return ((js::has_in(cols, nm) ? js::get(cols, nm) : js::cast<js::Opt<js::Array<js::Value>>>(js::undefined))); }));  // dataUsage.ts:484
-    if (columns.some([&](js::Opt<js::Array<js::Value>> c) -> bool { return (js::is_undefined(c) || (js::length(js::cast<js::Array<js::Value>>(c)) != js::deref(js::opt_ref(u), "nInput")->nInput)); })) {
+    if (columns.some([&](js::Opt<js::Array<js::Value>> c) -> bool { return (js::is_undefined(c) || (js::length_as<js::Array<js::Value>>(c) != js::deref(js::opt_ref(u), "nInput")->nInput)); })) {
       continue;
     }  // dataUsage.ts:485
     js::Array<js::Opt<js::String>> id = js::Array_from_length<js::Opt<js::String>>(js::deref(js::opt_ref(u), "nInput")->nInput, [&](js::Value _u, double i) -> js::Opt<js::String> {
@@ -502,61 +502,70 @@ T inheritUsage(T result, const js::Array<js::Value>& given) {
 js::Obj<::rs::internal::dataUsage::DataUsage> fitUsage(const js::Array<double>& rows, double nInput, const js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>& given, const js::Opt<js::Array<double>>& zeroWeightRows) {
   js::Opt<js::Obj<::rs::internal::dataUsage::Usage>> sink = (js::seq([&]() -> js::Opt<double> { auto __o51 = given; if (js::is_nullish(__o51)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::internal::dataUsage::Usage>>(__o51), "nInput")->nInput); }(), nInput) ? given : js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(js::undefined));  // dataUsage.ts:590
   js::Obj<::rs::internal::dataUsage::Usage> u = js::make<::rs::internal::dataUsage::Usage>(js::String("row"), nInput);  // dataUsage.ts:591
-  js::Set<double> used = js::Set<double>(rows);  // dataUsage.ts:592
+  if (((((js::is_undefined(sink) || (((js::deref(js::opt_ref(sink), "count")->count() == 0.0) && (js::deref(js::opt_ref(sink), "parts")->parts.size() == 0.0))))) && js::is_undefined(zeroWeightRows)) && (js::length(rows) == nInput))) {
+    double i = 0.0;  // dataUsage.ts:594
+    while (((i < nInput) && js::seq(js::get_opt(rows, js::ii(i)), i))) {
+      i++;  // dataUsage.ts:595
+    }  // dataUsage.ts:595
+    if ((i == nInput)) {
+      return js::deref(u, "build")->build();  // dataUsage.ts:596
+    }  // dataUsage.ts:596
+  }  // dataUsage.ts:593
+  js::Set<double> used = js::Set<double>(rows);  // dataUsage.ts:598
   for (double i = 0.0; (i < nInput); i++) {
-    js::Opt<js::Obj<::rs::internal::dataUsage::Left>> why = [&]() -> js::Opt<js::Obj<::rs::internal::dataUsage::Left>> { auto __o52 = sink; if (js::is_nullish(__o52)) return js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Left>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::internal::dataUsage::Usage>>(__o52), "reasonOf")->reasonOf(i); }();  // dataUsage.ts:594
+    js::Opt<js::Obj<::rs::internal::dataUsage::Left>> why = [&]() -> js::Opt<js::Obj<::rs::internal::dataUsage::Left>> { auto __o52 = sink; if (js::is_nullish(__o52)) return js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Left>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::internal::dataUsage::Usage>>(__o52), "reasonOf")->reasonOf(i); }();  // dataUsage.ts:600
     if (!used.has(i)) {
       if ((js::is_undefined(why) || (js::deref(js::opt_ref(why), "reason")->reason == std::string_view("zeroWeight", 10)))) {
-        js::deref(u, "drop")->drop(i, js::String("missing"));  // dataUsage.ts:596
-      }  // dataUsage.ts:596
+        js::deref(u, "drop")->drop(i, js::String("missing"));  // dataUsage.ts:602
+      }  // dataUsage.ts:602
       else {
         for (js::Opt<js::String> v : js::arg_copy(((js::length(js::deref(js::opt_ref(why), "variables")->variables) == 0.0) ? js::cast<js::Array<js::Opt<js::String>>>(js::Array<js::Undefined>{js::undefined}) : js::cast<js::Array<js::Opt<js::String>>>(js::deref(js::opt_ref(why), "variables")->variables)))) {
-          js::deref(u, "drop")->drop(i, js::deref(js::opt_ref(why), "reason")->reason, v);  // dataUsage.ts:597
-        }  // dataUsage.ts:597
+          js::deref(u, "drop")->drop(i, js::deref(js::opt_ref(why), "reason")->reason, v);  // dataUsage.ts:603
+        }  // dataUsage.ts:603
       }
-    }  // dataUsage.ts:595
+    }  // dataUsage.ts:601
     else {
       if (js::seq([&]() -> js::Opt<js::String> { auto __o53 = why; if (js::is_nullish(__o53)) return js::cast<js::Opt<js::String>>(js::undefined); return js::cast<js::Opt<js::String>>(js::deref(js::cast<js::Obj<::rs::internal::dataUsage::Left>>(__o53), "reason")->reason); }(), js::String("zeroWeight"))) {
-        js::deref(u, "drop")->drop(i, js::String("zeroWeight"), js::get_opt(js::deref(js::opt_ref(why), "variables")->variables, js::ii(0.0)));  // dataUsage.ts:598
-      }  // dataUsage.ts:598
+        js::deref(u, "drop")->drop(i, js::String("zeroWeight"), js::get_opt(js::deref(js::opt_ref(why), "variables")->variables, js::ii(0.0)));  // dataUsage.ts:604
+      }  // dataUsage.ts:604
     }
-  }  // dataUsage.ts:593
+  }  // dataUsage.ts:599
   for (double i : js::arg_copy(js::nullish<js::Array<double>>(zeroWeightRows, [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); }))) {
     if ((used.has(i) && !js::deref(u, "has")->has(i))) {
-      js::deref(u, "drop")->drop(i, js::String("zeroWeight"), js::cast<js::Opt<js::String>>(js::String("(weights)")));  // dataUsage.ts:600
-    }  // dataUsage.ts:600
-  }  // dataUsage.ts:600
+      js::deref(u, "drop")->drop(i, js::String("zeroWeight"), js::cast<js::Opt<js::String>>(js::String("(weights)")));  // dataUsage.ts:606
+    }  // dataUsage.ts:606
+  }  // dataUsage.ts:606
   if (!js::is_undefined(sink)) {
     for (std::tuple<js::String, std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>> __e54 : js::arg_copy(js::deref(js::opt_ref(sink), "parts")->parts)) {
       js::String k = std::get<0>(__e54);
       std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>> p = std::get<1>(__e54);
-      js::cast<js::Map<js::String, std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>(js::deref(u, "parts")->parts.set(k, p));  // dataUsage.ts:601
-    }  // dataUsage.ts:601
-  }  // dataUsage.ts:601
-  return js::deref(u, "build")->build();  // dataUsage.ts:602
+      js::cast<js::Map<js::String, std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>(js::deref(u, "parts")->parts.set(k, p));  // dataUsage.ts:607
+    }  // dataUsage.ts:607
+  }  // dataUsage.ts:607
+  return js::deref(u, "build")->build();  // dataUsage.ts:608
 }
 
-js::Opt<js::Obj<::rs::internal::dataUsage::Usage>> current = js::hole<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>();  // dataUsage.ts:606
-// dataUsage.ts:612
+js::Opt<js::Obj<::rs::internal::dataUsage::Usage>> current = js::hole<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>();  // dataUsage.ts:612
+// dataUsage.ts:618
 template <class T>
 T withUsage(const js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>& sink, std::function<T()> f) {
-  js::Opt<js::Obj<::rs::internal::dataUsage::Usage>> saved = ::rs::internal::dataUsage::current;  // dataUsage.ts:613
-  (::rs::internal::dataUsage::current = sink);  // dataUsage.ts:614
+  js::Opt<js::Obj<::rs::internal::dataUsage::Usage>> saved = ::rs::internal::dataUsage::current;  // dataUsage.ts:619
+  (::rs::internal::dataUsage::current = sink);  // dataUsage.ts:620
   {
     js::Finally __finally54([&]() {
-      (::rs::internal::dataUsage::current = saved);  // dataUsage.ts:618
+      (::rs::internal::dataUsage::current = saved);  // dataUsage.ts:624
     });
     try {
-      return js::fn_of(f, "f")();  // dataUsage.ts:616
+      return js::fn_of(f, "f")();  // dataUsage.ts:622
     }
     catch (...) { throw; }
   }
   return js::cast<T>(js::undefined);  // (the end of the function)
 }
 
-// dataUsage.ts:623
+// dataUsage.ts:629
 js::Opt<js::Obj<::rs::internal::dataUsage::Usage>> currentUsage() {
-  return ::rs::internal::dataUsage::current;  // dataUsage.ts:624
+  return ::rs::internal::dataUsage::current;  // dataUsage.ts:630
 }
 
 }  // namespace rs::internal::dataUsage

@@ -194,8 +194,8 @@ js::Array<js::Array<double>> mvrnorm(double n, js::Array<double> mu, js::Array<s
   js::Obj<::rs::random::mvrnorm::MvrnormOptions> options = js::defaulted<js::Obj<::rs::random::mvrnorm::MvrnormOptions>>(options__arg, [&]() { return [&]() { auto __o10 = js::make<::rs::random::mvrnorm::MvrnormOptions>();  return __o10; }(); });
   if (!js::options_known(options, ::rs::random::mvrnorm::MVRNORM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::random::mvrnorm::MVRNORM_KEYS), js::arg_copy(js::String("mvrnorm"))); }  // mvrnorm.ts:191
   (n = ::rs::internal::missing::naNumber<double>(n));  // mvrnorm.ts:192
-  (mu = ::rs::internal::missing::naNumbers<js::Array<double>>(mu));  // mvrnorm.ts:193
-  (Sigma = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(Sigma));  // mvrnorm.ts:194
+  (mu = js::na_numbers(mu, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(mu); }));  // mvrnorm.ts:193
+  (Sigma = js::na_numbers(Sigma, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(Sigma); }));  // mvrnorm.ts:194
   if ((!js::is_undefined(js::deref(options, "tol")->tol) && ((js::is_null_value(js::deref(options, "tol")->tol) || js::Number_isNaN_value(js::deref(options, "tol")->tol))))) {
     throw js::RangeError(js::String("missing value where TRUE/FALSE needed"));  // mvrnorm.ts:196
   }  // mvrnorm.ts:196

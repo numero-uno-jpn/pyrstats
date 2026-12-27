@@ -57,15 +57,15 @@ js::Array<js::Array<std::array<double, 2>>> contrastCrossprod(const js::Array<js
 js::Obj<::rs::models::mauchly::MauchlyTestResult> mauchlyTest(js::Array<std::variant<js::Array<double>, js::Float64Array>> y, const js::Opt<js::Obj<::rs::models::mauchly::MauchlyTestOptions>>& options__arg) {
   js::Obj<::rs::models::mauchly::MauchlyTestOptions> options = js::defaulted<js::Obj<::rs::models::mauchly::MauchlyTestOptions>>(options__arg, [&]() { return [&]() { auto __o5 = js::make<::rs::models::mauchly::MauchlyTestOptions>();  return __o5; }(); });
   if (!js::options_known(options, ::rs::models::mauchly::MAUCHLY_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::mauchly::MAUCHLY_TEST_KEYS), js::arg_copy(js::String("mauchlyTest"))); }  // mauchly.ts:146
-  (y = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(y));  // mauchly.ts:147
+  (y = js::na_numbers(y, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(y); }));  // mauchly.ts:147
   (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::models::mauchly::MauchlyTestOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("group")})));  // mauchly.ts:148
   js::Array<js::Array<double>> all = js::cast<js::Array<js::Array<double>>>(y.map([&](std::variant<js::Array<double>, js::Float64Array> r) -> js::Array<double> { return js::Array_from<double>(r); }));  // mauchly.ts:149
-  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o6 = js::get_opt(all, js::ii(0.0)); if (js::is_nullish(__o6)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o6))); }(), [&]() { return 0.0; });  // mauchly.ts:150
+  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o6 = js::get_opt(all, js::ii(0.0)); if (js::is_nullish(__o6)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o6)); }(), [&]() { return 0.0; });  // mauchly.ts:150
   if (((k == 0.0) || all.some([&](js::Array<double> r) -> bool { return (js::length(r) != k); }))) {
     throw js::TypeError(js::String("y must be a matrix with at least one column"));  // mauchly.ts:151
   }  // mauchly.ts:151
   js::Opt<js::Array<std::variant<double, js::String>>> group = js::deref(options, "group")->group;  // mauchly.ts:152
-  if ((!js::is_undefined(group) && (js::length(js::cast<js::Array<std::variant<double, js::String>>>(group)) != js::length(all)))) {
+  if ((!js::is_undefined(group) && (js::length_as<js::Array<std::variant<double, js::String>>>(group) != js::length(all)))) {
     throw js::RangeError(js::String("'group' must have one label per row of y"));  // mauchly.ts:153
   }  // mauchly.ts:153
   auto isMissing = [&](js::Value v) -> bool { return ((js::is_null(v) || js::is_undefined(v)) || ((js::is_number(v) && js::Number_isNaN_value(v)))); };  // mauchly.ts:155

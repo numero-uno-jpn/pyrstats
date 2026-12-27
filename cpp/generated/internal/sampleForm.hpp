@@ -6,6 +6,7 @@
 namespace rs::internal::sampleForm {
 
 bool isLabel(const js::Value& v);
+bool holdsOther(const js::Array<js::Value>& v);
 void checkSample(const js::Value& v, const js::String& name, const js::String& form);
 void checkLabels(const js::Value& g, const js::String& form);
 template <class __T0>

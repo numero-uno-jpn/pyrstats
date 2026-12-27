@@ -520,7 +520,7 @@ js::Obj<::rs::models::bradleyterry::BtAbilitiesResult> btAbilities(const js::Obj
 
 // bradleyterry.ts:579
 js::Obj<::rs::models::bradleyterry::CountsToBinomialResult> countsToBinomial(js::Array<js::Array<double>> table, const js::Array<js::String>& levels) {
-  (table = ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(table));  // bradleyterry.ts:580
+  (table = js::na_numbers(table, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(table); }));  // bradleyterry.ts:580
   double k = js::length(levels);  // bradleyterry.ts:581
   if (((js::length(table) != k) || table.some([&](js::Array<double> r) -> bool { return (js::length(r) != k); }))) {
     throw js::RangeError(js::String("the table must be square with one row per level"));  // bradleyterry.ts:582

@@ -6,7 +6,7 @@ js::Obj<::rs::_anon::attachStudyLabels_Result> attachStudyLabels(const js::Obj<:
   if (js::is_undefined(labels)) {
     return result;  // studlab.ts:8
   }  // studlab.ts:8
-  if ((!js::Array_isArray(labels) || (js::length(js::cast<js::Array<js::Value>>(labels)) != n))) {
+  if ((!js::Array_isArray(labels) || (js::length_as<js::Array<js::Value>>(labels) != n))) {
     throw js::RangeError(js::concat(fn, js::String(": studlab must have the same length as the study inputs")));  // studlab.ts:10
   }  // studlab.ts:9
   if (js::cast<js::Array<js::Value>>(labels).some([&](js::Value s) -> bool { return (!js::is_string(s) || (js::s_trim(js::cast<js::String>(s)) == std::string_view("", 0))); })) {

@@ -11,7 +11,7 @@ js::Array<double> recycle(const js::Opt<std::variant<double, js::Array<double>>>
   if (js::is_number(v)) {
     return js::Array<double>::of_length(n).fill(js::cast<double>(v));  // nlminb.ts:113
   }  // nlminb.ts:113
-  return js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return js::get_elem<double>(v, js::mod(i, js::length(js::cast<js::Array<double>>(v)))); });  // nlminb.ts:114
+  return js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return js::get_elem<double>(v, js::mod(i, js::length_as<js::Array<double>>(v))); });  // nlminb.ts:114
 }
 
 // nlminb.ts:142
@@ -19,7 +19,7 @@ js::Obj<::rs::optim::nlminb::NlminbResult> nlminb(js::Array<double> start, std::
   js::Obj<::rs::optim::nlminb::NlminbOptions> options = js::defaulted<js::Obj<::rs::optim::nlminb::NlminbOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::optim::nlminb::NlminbOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::optim::nlminb::NLMINB_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::optim::nlminb::NLMINB_KEYS), js::arg_copy(js::String("nlminb"))); }  // nlminb.ts:144
   ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("control")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::optim::nlminb::NLMINB_CONTROL_KEYS), js::arg_copy(js::String("nlminb")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("control"))));  // nlminb.ts:145
-  (start = ::rs::internal::missing::naNumbers<js::Array<double>>(start));  // nlminb.ts:146
+  (start = js::na_numbers(start, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(start); }));  // nlminb.ts:146
   (options = js::na_options(options, {"scale", "lower", "upper"}, [&]() -> js::Obj<::rs::optim::nlminb::NlminbOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::optim::nlminb::NlminbOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("scale"), js::String("lower"), js::String("upper")})); }));  // nlminb.ts:147
   js::Obj<::rs::optim::nlminb::Run> run = ::rs::optim::nlminb::minimise(start, objective, options, false);  // nlminb.ts:148
   return ::rs::internal::warnings::reported<js::Obj<::rs::optim::nlminb::NlminbResult>>(js::arg_copy(js::String("nlminb")), (js::has_in(run, js::String("refused")) ? js::deref(run, "result")->result : ::rs::optim::nlminb::improve(run, objective, options)), js::Array<js::Value>{});  // nlminb.ts:149

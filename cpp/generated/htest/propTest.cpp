@@ -15,7 +15,7 @@ js::Obj<::rs::htest::propTest::PropTestResult> propTest(std::variant<double, js:
   if (!js::options_known(options, ::rs::htest::propTest::PROP_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::propTest::PROP_TEST_KEYS), js::arg_copy(js::String("propTest"))); }  // propTest.ts:93
   (x = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>, js::Array<js::Array<double>>>>(x));  // propTest.ts:94
   (n = ::rs::internal::missing::naOptions<js::Opt<std::variant<double, js::Array<double>, js::Obj<::rs::htest::propTest::PropTestOptions>>>>(n, js::arg_copy(js::Array<js::String>{js::String("p")})));  // propTest.ts:95
-  (n = ::rs::internal::missing::naNumbers<js::Opt<std::variant<double, js::Array<double>, js::Obj<::rs::htest::propTest::PropTestOptions>>>>(n));  // propTest.ts:96
+  (n = js::na_numbers(n, [&]() -> js::Opt<std::variant<double, js::Array<double>, js::Obj<::rs::htest::propTest::PropTestOptions>>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<double, js::Array<double>, js::Obj<::rs::htest::propTest::PropTestOptions>>>>(n); }));  // propTest.ts:96
   (options = js::na_options(options, {"p"}, [&]() -> js::Obj<::rs::htest::propTest::PropTestOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::propTest::PropTestOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("p")})); }));  // propTest.ts:97
   ::rs::htest::types::checkNotCharacter(js::cast<js::Value>(x));  // propTest.ts:99
   if (js::Array_isArray(n)) {

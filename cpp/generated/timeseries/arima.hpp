@@ -15,6 +15,7 @@ js::Array<double> differencingDelta(double d, double D, double s);
 js::Array<double> pacfToAr(const js::Array<double>& r);
 js::Array<double> arToPacf(const js::Array<double>& aIn);
 double minRootModulus(js::Array<double> c);
+extern double SPREAD_ROOTS;
 js::Opt<double> clusterModulus(const js::Array<double>& a, const js::Array<double>& re, const js::Array<double>& im, double i0, double m0);
 js::Array<std::array<double, 2>> taylor(const js::Array<double>& a, double zr, double zi, double J);
 js::Array<double> maInvert(const js::Array<double>& ma);

@@ -10,7 +10,7 @@ double cell(const js::Value& v) {
 // kmeans.ts:74
 js::Obj<::rs::multivariate::kmeans::InputData> readData(const std::variant<js::Array<js::Array<js::Value>>, js::Array<js::Value>, js::Dict<js::Array<js::Value>>, js::Obj<::rs::multivariate::kmeans::KmeansInputTable>>& x) {
   if (js::Array_isArray(x)) {
-    if ((js::length(js::cast<js::Array<js::Value>>(x)) == 0.0)) {
+    if ((js::length_as<js::Array<js::Value>>(x) == 0.0)) {
       throw js::RangeError(js::String("x must be a non-empty numeric matrix"));  // kmeans.ts:76
     }  // kmeans.ts:76
     if (!js::Array_isArray(js::get_elem<js::Value>(x, 0.0))) {
@@ -331,7 +331,7 @@ js::Obj<::rs::multivariate::kmeans::KmeansFit> kmeans(std::variant<js::Array<js:
   js::Obj<::rs::multivariate::kmeans::InputData> data = ::rs::multivariate::kmeans::readData(js::arg_copy(::rs::internal::typed::plainArrays<std::variant<js::Array<js::Array<js::Value>>, js::Array<js::Value>, js::Dict<js::Array<js::Value>>, js::Obj<::rs::multivariate::kmeans::KmeansInputTable>>>(x)));  // kmeans.ts:294
   js::Array<js::Array<double>> rows = js::deref(data, "rows")->rows;  // kmeans.ts:295
   double n = js::length(rows);  // kmeans.ts:295
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o25 = js::get_opt(rows, js::ii(0.0)); if (js::is_nullish(__o25)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o25))); }(), [&]() { return 0.0; });  // kmeans.ts:295
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o25 = js::get_opt(rows, js::ii(0.0)); if (js::is_nullish(__o25)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o25)); }(), [&]() { return 0.0; });  // kmeans.ts:295
   if ((((n < 1.0) || (p < 1.0)) || rows.some([&](js::Array<double> r) -> bool { return (js::length(r) != p); }))) {
     throw js::RangeError(js::String("x must be a non-empty matrix"));  // kmeans.ts:296
   }  // kmeans.ts:296

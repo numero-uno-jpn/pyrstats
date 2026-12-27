@@ -12,6 +12,7 @@ js::String matchMethod(const js::Opt<js::String>& m);
 double cor(const std::variant<js::Array<double>, js::Float64Array>& x, const std::variant<js::Array<double>, js::Float64Array>& y, const js::Opt<js::Obj<::rs::htest::cor::CorOptions>>& options__arg = {});
 std::array<double, 2> ddSqrt(std::array<double, 2> a);
 std::array<double, 2> pearsonDD(const js::Array<double>& x, const js::Array<double>& y);
+js::Opt<double> quickPearson(const js::Obj<::rs::internal::summary::QuickMoments>& x, const js::Obj<::rs::internal::summary::QuickMoments>& y);
 std::array<double, 2> pearsonOf(const js::Obj<::rs::internal::summary::Center>& dx, const js::Obj<::rs::internal::summary::Center>& dy);
 double tFromR(std::array<double, 2> r, double df);
 double atanhDD(std::array<double, 2> r);

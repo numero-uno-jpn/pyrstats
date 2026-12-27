@@ -546,7 +546,7 @@ js::Obj<::rs::optim::optim::MethodResult> annealing(const js::Obj<::rs::optim::o
 js::Array<js::Array<double>> optimHess(js::Array<double> par, std::function<double(js::Array<double>)> fn, js::Opt<std::function<js::Array<double>(js::Array<double>)>> gr, const js::Opt<js::Obj<::rs::optim::optim::OptimControl>>& control__arg) {
   js::Obj<::rs::optim::optim::OptimControl> control = js::defaulted<js::Obj<::rs::optim::optim::OptimControl>>(control__arg, [&]() { return [&]() { auto __o15 = js::make<::rs::optim::optim::OptimControl>();  return __o15; }(); });
   if (!js::options_known(control, ::rs::optim::optim::OPTIM_HESS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(control), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::optim::optim::OPTIM_HESS_KEYS), js::arg_copy(js::String("optimHess")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("control")))); }  // optim.ts:642
-  (par = ::rs::internal::missing::naNumbers<js::Array<double>>(par));  // optim.ts:643
+  (par = js::na_numbers(par, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(par); }));  // optim.ts:643
   double n = js::length(par);  // optim.ts:644
   js::Obj<::rs::optim::optim::Scaled> s = js::make<::rs::optim::optim::Scaled>(fn, gr, ::rs::optim::optim::recycle(js::arg_copy(js::deref(control, "parscale")->parscale), n, 1.0), js::nullish<double>(js::deref(control, "fnscale")->fnscale, [&]() { return 1.0; }), ::rs::optim::optim::recycle(js::arg_copy(js::deref(control, "ndeps")->ndeps), n, 0.001));  // optim.ts:645
   return ::rs::optim::optim::hessianOf(s, par);  // optim.ts:646
@@ -603,7 +603,7 @@ js::Obj<::rs::optim::optim::OptimResult> optim(js::Array<double> par, std::funct
   js::Obj<::rs::optim::optim::OptimOptions> options = js::defaulted<js::Obj<::rs::optim::optim::OptimOptions>>(options__arg, [&]() { return [&]() { auto __o18 = js::make<::rs::optim::optim::OptimOptions>();  return __o18; }(); });
   if (!js::options_known(options, ::rs::optim::optim::OPTIM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::optim::optim::OPTIM_KEYS), js::arg_copy(js::String("optim"))); }  // optim.ts:723
   ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("control")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::optim::optim::OPTIM_CONTROL_KEYS), js::arg_copy(js::String("optim")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("control"))));  // optim.ts:724
-  (par = ::rs::internal::missing::naNumbers<js::Array<double>>(par));  // optim.ts:725
+  (par = js::na_numbers(par, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(par); }));  // optim.ts:725
   (options = js::na_options(options, {"lower", "upper"}, [&]() -> js::Obj<::rs::optim::optim::OptimOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::optim::optim::OptimOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("lower"), js::String("upper")})); }));  // optim.ts:726
   double n = js::length(par);  // optim.ts:727
   js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return js::String("Nelder-Mead"); });  // optim.ts:728

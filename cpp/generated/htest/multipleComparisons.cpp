@@ -124,362 +124,362 @@ double upperRange(double q, double k, double df) {
   return js::cast<double>(::rs::distributions::tukey::ptukey(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::Math::abs(q))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(k), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TukeyOptions>>>([&]() { auto __o10 = js::make<::rs::distributions::tukey::TukeyOptions>(); __o10->lowerTail = js::cast<js::Opt<bool>>(false); return __o10; }())));  // multipleComparisons.ts:224
 }
 
-// multipleComparisons.ts:230
+// multipleComparisons.ts:231
 js::Obj<::rs::_anon::pooled_Result> pooled(const js::Obj<::rs::htest::multipleComparisons::Layout>& d) {
-  js::Obj<::rs::internal::summary::GroupMoments> gm = ::rs::internal::summary::groupMoments(js::arg_copy(js::deref(d, "groups")->groups));  // multipleComparisons.ts:231
-  double df = 0.0;  // multipleComparisons.ts:232
+  js::Obj<::rs::internal::summary::GroupMoments> gm = ::rs::internal::summary::groupMoments(js::arg_copy(js::deref(d, "groups")->groups));  // multipleComparisons.ts:232
+  double df = 0.0;  // multipleComparisons.ts:233
   for (double n : js::arg_copy(js::deref(gm, "n")->n)) {
     if ((n > 1.0)) {
-      (df += (n - 1.0));  // multipleComparisons.ts:233
-    }  // multipleComparisons.ts:233
-  }  // multipleComparisons.ts:233
-  ::rs::htest::multipleComparisons::checkPooledVariance(df, js::deref(gm, "ssWithin")->ssWithin);  // multipleComparisons.ts:234
-  return [&]() { auto __o11 = js::make<::rs::_anon::pooled_Result>(); __o11->m = js::deref(gm, "mean")->mean; __o11->s2 = (js::deref(gm, "ssWithin")->ssWithin / df); __o11->df = (js::deref(d, "N")->N - js::deref(d, "k")->k); __o11->k = js::deref(gm, "k")->k; return __o11; }();  // multipleComparisons.ts:235
+      (df += (n - 1.0));  // multipleComparisons.ts:234
+    }  // multipleComparisons.ts:234
+  }  // multipleComparisons.ts:234
+  ::rs::htest::multipleComparisons::checkPooledVariance(df, js::deref(gm, "ssWithin")->ssWithin);  // multipleComparisons.ts:235
+  return [&]() { auto __o11 = js::make<::rs::_anon::pooled_Result>(); __o11->m = js::deref(gm, "centred")->centred; __o11->s2 = (js::deref(gm, "ssWithin")->ssWithin / df); __o11->df = (js::deref(d, "N")->N - js::deref(d, "k")->k); __o11->k = js::deref(gm, "k")->k; __o11->origin = js::deref(gm, "origin")->origin; return __o11; }();  // multipleComparisons.ts:236
 }
 
-// multipleComparisons.ts:243
+// multipleComparisons.ts:244
 void checkPooledVariance(double df, double ssWithin) {
   if ((df == 0.0)) {
-    throw js::RangeError(js::String("no residual degrees of freedom"));  // multipleComparisons.ts:244
-  }  // multipleComparisons.ts:244
-  if ((ssWithin == 0.0)) {
-    throw js::RangeError(js::String("the pooled within-group variance is 0"));  // multipleComparisons.ts:245
+    throw js::RangeError(js::String("no residual degrees of freedom"));  // multipleComparisons.ts:245
   }  // multipleComparisons.ts:245
+  if ((ssWithin == 0.0)) {
+    throw js::RangeError(js::String("the pooled within-group variance is 0"));  // multipleComparisons.ts:246
+  }  // multipleComparisons.ts:246
 }
 
-// multipleComparisons.ts:266
+// multipleComparisons.ts:267
 js::Obj<::rs::htest::multipleComparisons::PMCMRResult> kwAllPairsDunnTest(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::multipleComparisons::KwAllPairsDunnTestOptions>>& options__arg) {
   js::Obj<::rs::htest::multipleComparisons::KwAllPairsDunnTestOptions> options = js::defaulted<js::Obj<::rs::htest::multipleComparisons::KwAllPairsDunnTestOptions>>(options__arg, [&]() { return [&]() { auto __o13 = js::make<::rs::htest::multipleComparisons::KwAllPairsDunnTestOptions>();  return __o13; }(); });
-  if (!js::options_known(options, ::rs::htest::multipleComparisons::KW_ALL_PAIRS_DUNN_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::KW_ALL_PAIRS_DUNN_TEST_KEYS), js::arg_copy(js::String("kwAllPairsDunnTest"))); }  // multipleComparisons.ts:268
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // multipleComparisons.ts:269
-  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:270
-  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("pAdjustMethod")}));  // multipleComparisons.ts:272
-  js::String adjust = js::nullish<js::String>(js::deref(options, "pAdjustMethod")->pAdjustMethod, [&]() { return js::String("holm"); });  // multipleComparisons.ts:273
-  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("kwAllPairsDunnTest")));  // multipleComparisons.ts:274
-  auto __d14 = ::rs::htest::multipleComparisons::meanRanks(d);  // multipleComparisons.ts:275
+  if (!js::options_known(options, ::rs::htest::multipleComparisons::KW_ALL_PAIRS_DUNN_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::KW_ALL_PAIRS_DUNN_TEST_KEYS), js::arg_copy(js::String("kwAllPairsDunnTest"))); }  // multipleComparisons.ts:269
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // multipleComparisons.ts:270
+  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:271
+  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("pAdjustMethod")}));  // multipleComparisons.ts:273
+  js::String adjust = js::nullish<js::String>(js::deref(options, "pAdjustMethod")->pAdjustMethod, [&]() { return js::String("holm"); });  // multipleComparisons.ts:274
+  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("kwAllPairsDunnTest")));  // multipleComparisons.ts:275
+  auto __d14 = ::rs::htest::multipleComparisons::meanRanks(d);  // multipleComparisons.ts:276
   js::Array<double> R = js::deref(__d14, "R")->R;
   double C = js::deref(__d14, "C")->C;
-  double v = ((((js::deref(d, "N")->N * ((js::deref(d, "N")->N + 1.0)))) / 12.0) - C);  // multipleComparisons.ts:276
-  js::Array<js::Array<double>> z = ::rs::htest::multipleComparisons::lowerTable(js::deref(d, "k")->k, [&](double i, double j) -> double { return (js::Math::abs((js::get(R, i) - js::get(R, j))) / js::Math::sqrt((v * (((1.0 / js::get(js::deref(d, "n")->n, i)) + (1.0 / js::get(js::deref(d, "n")->n, j))))))); });  // multipleComparisons.ts:277
-  js::Array<js::Array<double>> p = ::rs::htest::multipleComparisons::adjustLower(js::arg_copy(js::cast<js::Array<js::Array<double>>>(z.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double s) -> double { return (2.0 * ::rs::htest::multipleComparisons::upperNormal(s)); })); }))), adjust);  // multipleComparisons.ts:278
-  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("kwAllPairsDunnTest")), ::rs::htest::multipleComparisons::allPairs(d, js::arg_copy(js::String("Dunn's all-pairs test")), z, p, adjust, js::cast<js::Opt<js::Array<js::String>>>(((C != 0.0) ? js::Array<js::String>{::rs::htest::multipleComparisons::TIES_WARNING} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{})))), js::Array<js::Value>{});  // multipleComparisons.ts:279
+  double v = ((((js::deref(d, "N")->N * ((js::deref(d, "N")->N + 1.0)))) / 12.0) - C);  // multipleComparisons.ts:277
+  js::Array<js::Array<double>> z = ::rs::htest::multipleComparisons::lowerTable(js::deref(d, "k")->k, [&](double i, double j) -> double { return (js::Math::abs((js::get(R, i) - js::get(R, j))) / js::Math::sqrt((v * (((1.0 / js::get(js::deref(d, "n")->n, i)) + (1.0 / js::get(js::deref(d, "n")->n, j))))))); });  // multipleComparisons.ts:278
+  js::Array<js::Array<double>> p = ::rs::htest::multipleComparisons::adjustLower(js::arg_copy(js::cast<js::Array<js::Array<double>>>(z.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double s) -> double { return (2.0 * ::rs::htest::multipleComparisons::upperNormal(s)); })); }))), adjust);  // multipleComparisons.ts:279
+  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("kwAllPairsDunnTest")), ::rs::htest::multipleComparisons::allPairs(d, js::arg_copy(js::String("Dunn's all-pairs test")), z, p, adjust, js::cast<js::Opt<js::Array<js::String>>>(((C != 0.0) ? js::Array<js::String>{::rs::htest::multipleComparisons::TIES_WARNING} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{})))), js::Array<js::Value>{});  // multipleComparisons.ts:280
 }
 
-// multipleComparisons.ts:299
+// multipleComparisons.ts:300
 js::Obj<::rs::htest::multipleComparisons::PMCMRResult> kwManyOneDunnTest(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::multipleComparisons::KwManyOneDunnTestOptions>>& options__arg) {
   js::Obj<::rs::htest::multipleComparisons::KwManyOneDunnTestOptions> options = js::defaulted<js::Obj<::rs::htest::multipleComparisons::KwManyOneDunnTestOptions>>(options__arg, [&]() { return [&]() { auto __o16 = js::make<::rs::htest::multipleComparisons::KwManyOneDunnTestOptions>();  return __o16; }(); });
-  if (!js::options_known(options, ::rs::htest::multipleComparisons::KW_MANY_ONE_DUNN_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::KW_MANY_ONE_DUNN_TEST_KEYS), js::arg_copy(js::String("kwManyOneDunnTest"))); }  // multipleComparisons.ts:301
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // multipleComparisons.ts:302
-  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:303
-  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // multipleComparisons.ts:304
-  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("pAdjustMethod")}));  // multipleComparisons.ts:306
-  js::String adjust = js::nullish<js::String>(js::deref(options, "pAdjustMethod")->pAdjustMethod, [&]() { return js::String("single-step"); });  // multipleComparisons.ts:307
-  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("kwManyOneDunnTest")), js::cast<js::Opt<bool>>(true));  // multipleComparisons.ts:308
-  auto __d17 = ::rs::htest::multipleComparisons::meanRanks(d);  // multipleComparisons.ts:309
+  if (!js::options_known(options, ::rs::htest::multipleComparisons::KW_MANY_ONE_DUNN_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::KW_MANY_ONE_DUNN_TEST_KEYS), js::arg_copy(js::String("kwManyOneDunnTest"))); }  // multipleComparisons.ts:302
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // multipleComparisons.ts:303
+  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:304
+  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // multipleComparisons.ts:305
+  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("pAdjustMethod")}));  // multipleComparisons.ts:307
+  js::String adjust = js::nullish<js::String>(js::deref(options, "pAdjustMethod")->pAdjustMethod, [&]() { return js::String("single-step"); });  // multipleComparisons.ts:308
+  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("kwManyOneDunnTest")), js::cast<js::Opt<bool>>(true));  // multipleComparisons.ts:309
+  auto __d17 = ::rs::htest::multipleComparisons::meanRanks(d);  // multipleComparisons.ts:310
   js::Array<double> R = js::deref(__d17, "R")->R;
   double C = js::deref(__d17, "C")->C;
-  double v = ((((js::deref(d, "N")->N * ((js::deref(d, "N")->N + 1.0)))) / 12.0) - C);  // multipleComparisons.ts:310
-  js::Array<double> idx = js::cast<js::Array<double>>(js::deref(d, "n")->n.slice(1.0).map([&](double _u, double i) -> double { return (i + 1.0); }));  // multipleComparisons.ts:311
-  js::Array<double> z = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (((js::get(R, j) - js::get(R, js::ii(0.0)))) / js::Math::sqrt((v * (((1.0 / js::get(js::deref(d, "n")->n, js::ii(0.0))) + (1.0 / js::get(js::deref(d, "n")->n, j))))))); }));  // multipleComparisons.ts:312
-  js::Array<double> lambda = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (js::get(js::deref(d, "n")->n, j) / ((js::get(js::deref(d, "n")->n, j) + js::get(js::deref(d, "n")->n, js::ii(0.0))))); }));  // multipleComparisons.ts:313
-  js::Array<double> p = ::rs::htest::multipleComparisons::manyOneNormalP(z, lambda, alternative, adjust);  // multipleComparisons.ts:314
-  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("kwManyOneDunnTest")), [&]() { auto __o18 = js::make<::rs::htest::multipleComparisons::PMCMRResult>(); js::spread_fields(__o18, ::rs::htest::multipleComparisons::manyOne(d, js::arg_copy(js::String("Dunn's many-to-one test")), z, p, adjust, js::cast<js::Opt<js::Array<js::String>>>(((C != 0.0) ? js::Array<js::String>{::rs::htest::multipleComparisons::TIES_WARNING} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}))))); js::spread_fields(__o18, ::rs::htest::multipleComparisons::sideAsked(alternative)); return __o18; }(), js::Array<js::Value>{});  // multipleComparisons.ts:315
+  double v = ((((js::deref(d, "N")->N * ((js::deref(d, "N")->N + 1.0)))) / 12.0) - C);  // multipleComparisons.ts:311
+  js::Array<double> idx = js::cast<js::Array<double>>(js::deref(d, "n")->n.slice(1.0).map([&](double _u, double i) -> double { return (i + 1.0); }));  // multipleComparisons.ts:312
+  js::Array<double> z = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (((js::get(R, j) - js::get(R, js::ii(0.0)))) / js::Math::sqrt((v * (((1.0 / js::get(js::deref(d, "n")->n, js::ii(0.0))) + (1.0 / js::get(js::deref(d, "n")->n, j))))))); }));  // multipleComparisons.ts:313
+  js::Array<double> lambda = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (js::get(js::deref(d, "n")->n, j) / ((js::get(js::deref(d, "n")->n, j) + js::get(js::deref(d, "n")->n, js::ii(0.0))))); }));  // multipleComparisons.ts:314
+  js::Array<double> p = ::rs::htest::multipleComparisons::manyOneNormalP(z, lambda, alternative, adjust);  // multipleComparisons.ts:315
+  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("kwManyOneDunnTest")), [&]() { auto __o18 = js::make<::rs::htest::multipleComparisons::PMCMRResult>(); js::spread_fields(__o18, ::rs::htest::multipleComparisons::manyOne(d, js::arg_copy(js::String("Dunn's many-to-one test")), z, p, adjust, js::cast<js::Opt<js::Array<js::String>>>(((C != 0.0) ? js::Array<js::String>{::rs::htest::multipleComparisons::TIES_WARNING} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}))))); js::spread_fields(__o18, ::rs::htest::multipleComparisons::sideAsked(alternative)); return __o18; }(), js::Array<js::Value>{});  // multipleComparisons.ts:316
 }
 
-// multipleComparisons.ts:323
+// multipleComparisons.ts:324
 js::Array<double> manyOneNormalP(const js::Array<double>& z, const js::Array<double>& lambda, const js::String& alternative, const js::String& adjust) {
   if ((adjust == std::string_view("single-step", 11))) {
-    return js::cast<js::Array<double>>(z.map([&](double s) -> double { return ((alternative == std::string_view("two.sided", 9)) ? ::rs::htest::dunnett::pDunnettUpper(s, js::arg_copy(lambda), js::Infinity, true) : ::rs::htest::dunnett::pDunnettUpper(((alternative == std::string_view("greater", 7)) ? s : (-s)), js::arg_copy(lambda), js::Infinity, false)); }));  // multipleComparisons.ts:325
-  }  // multipleComparisons.ts:324
-  return ::rs::htest::pAdjust::pAdjust(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(z.map([&](double s) -> double { return (((alternative == std::string_view("two.sided", 9)) ? (2.0 * ::rs::htest::multipleComparisons::upperNormal(js::Math::abs(s))) : ::rs::htest::multipleComparisons::upperNormal(((alternative == std::string_view("greater", 7)) ? s : (-s))))); }))), js::cast<js::Opt<std::variant<js::Obj<::rs::htest::pAdjust::PAdjustOptions>, js::String>>>(adjust));  // multipleComparisons.ts:331
+    return js::cast<js::Array<double>>(z.map([&](double s) -> double { return ((alternative == std::string_view("two.sided", 9)) ? ::rs::htest::dunnett::pDunnettUpper(s, js::arg_copy(lambda), js::Infinity, true) : ::rs::htest::dunnett::pDunnettUpper(((alternative == std::string_view("greater", 7)) ? s : (-s)), js::arg_copy(lambda), js::Infinity, false)); }));  // multipleComparisons.ts:326
+  }  // multipleComparisons.ts:325
+  return ::rs::htest::pAdjust::pAdjust(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(z.map([&](double s) -> double { return (((alternative == std::string_view("two.sided", 9)) ? (2.0 * ::rs::htest::multipleComparisons::upperNormal(js::Math::abs(s))) : ::rs::htest::multipleComparisons::upperNormal(((alternative == std::string_view("greater", 7)) ? s : (-s))))); }))), js::cast<js::Opt<std::variant<js::Obj<::rs::htest::pAdjust::PAdjustOptions>, js::String>>>(adjust));  // multipleComparisons.ts:332
 }
 
-// multipleComparisons.ts:355
+// multipleComparisons.ts:356
 js::Obj<::rs::htest::multipleComparisons::PMCMRResult> dunnettTest(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::multipleComparisons::ManyOneTestOptions>>& options__arg) {
   js::Obj<::rs::htest::multipleComparisons::ManyOneTestOptions> options = js::defaulted<js::Obj<::rs::htest::multipleComparisons::ManyOneTestOptions>>(options__arg, [&]() { return [&]() { auto __o20 = js::make<::rs::htest::multipleComparisons::ManyOneTestOptions>();  return __o20; }(); });
-  if (!js::options_known(options, ::rs::htest::multipleComparisons::DUNNETT_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::DUNNETT_TEST_KEYS), js::arg_copy(js::String("dunnettTest"))); }  // multipleComparisons.ts:357
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // multipleComparisons.ts:358
-  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:359
-  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // multipleComparisons.ts:360
-  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("dunnettTest")), js::cast<js::Opt<bool>>(true));  // multipleComparisons.ts:361
-  auto __d21 = ::rs::htest::multipleComparisons::pooled(d);  // multipleComparisons.ts:362
+  if (!js::options_known(options, ::rs::htest::multipleComparisons::DUNNETT_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::DUNNETT_TEST_KEYS), js::arg_copy(js::String("dunnettTest"))); }  // multipleComparisons.ts:358
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // multipleComparisons.ts:359
+  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:360
+  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // multipleComparisons.ts:361
+  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("dunnettTest")), js::cast<js::Opt<bool>>(true));  // multipleComparisons.ts:362
+  auto __d21 = ::rs::htest::multipleComparisons::pooled(d);  // multipleComparisons.ts:363
   js::Array<double> m = js::deref(__d21, "m")->m;
   double s2 = js::deref(__d21, "s2")->s2;
   double df = js::deref(__d21, "df")->df;
-  double s = js::Math::sqrt(s2);  // multipleComparisons.ts:363
-  js::Array<double> idx = js::cast<js::Array<double>>(js::deref(d, "n")->n.slice(1.0).map([&](double _u, double i) -> double { return (i + 1.0); }));  // multipleComparisons.ts:364
-  js::Array<double> t = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (((js::get(m, j) - js::get(m, js::ii(0.0)))) / ((s * js::Math::sqrt(((1.0 / js::get(js::deref(d, "n")->n, j)) + (1.0 / js::get(js::deref(d, "n")->n, js::ii(0.0)))))))); }));  // multipleComparisons.ts:365
-  js::Array<double> lambda = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (js::get(js::deref(d, "n")->n, j) / ((js::get(js::deref(d, "n")->n, j) + js::get(js::deref(d, "n")->n, js::ii(0.0))))); }));  // multipleComparisons.ts:366
-  js::Array<double> p = js::cast<js::Array<double>>(t.map([&](double v) -> double { return ((alternative == std::string_view("two.sided", 9)) ? ::rs::htest::dunnett::pDunnettUpper(js::Math::abs(v), lambda, df, true) : ::rs::htest::dunnett::pDunnettUpper(((alternative == std::string_view("greater", 7)) ? v : (-v)), lambda, df, false)); }));  // multipleComparisons.ts:367
-  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("dunnettTest")), [&]() { auto __o22 = js::make<::rs::htest::multipleComparisons::PMCMRResult>(); js::spread_fields(__o22, ::rs::htest::multipleComparisons::manyOne(d, js::arg_copy(js::String("Dunnett's-test for multiple\t\n                         comparisons with one control")), t, p, js::arg_copy(js::String("single-step")))); js::spread_fields(__o22, ::rs::htest::multipleComparisons::sideAsked(alternative)); return __o22; }(), js::Array<js::Value>{});  // multipleComparisons.ts:372
+  double s = js::Math::sqrt(s2);  // multipleComparisons.ts:364
+  js::Array<double> idx = js::cast<js::Array<double>>(js::deref(d, "n")->n.slice(1.0).map([&](double _u, double i) -> double { return (i + 1.0); }));  // multipleComparisons.ts:365
+  js::Array<double> t = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (((js::get(m, j) - js::get(m, js::ii(0.0)))) / ((s * js::Math::sqrt(((1.0 / js::get(js::deref(d, "n")->n, j)) + (1.0 / js::get(js::deref(d, "n")->n, js::ii(0.0)))))))); }));  // multipleComparisons.ts:366
+  js::Array<double> lambda = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (js::get(js::deref(d, "n")->n, j) / ((js::get(js::deref(d, "n")->n, j) + js::get(js::deref(d, "n")->n, js::ii(0.0))))); }));  // multipleComparisons.ts:367
+  js::Array<double> p = js::cast<js::Array<double>>(t.map([&](double v) -> double { return ((alternative == std::string_view("two.sided", 9)) ? ::rs::htest::dunnett::pDunnettUpper(js::Math::abs(v), lambda, df, true) : ::rs::htest::dunnett::pDunnettUpper(((alternative == std::string_view("greater", 7)) ? v : (-v)), lambda, df, false)); }));  // multipleComparisons.ts:368
+  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("dunnettTest")), [&]() { auto __o22 = js::make<::rs::htest::multipleComparisons::PMCMRResult>(); js::spread_fields(__o22, ::rs::htest::multipleComparisons::manyOne(d, js::arg_copy(js::String("Dunnett's-test for multiple\t\n                         comparisons with one control")), t, p, js::arg_copy(js::String("single-step")))); js::spread_fields(__o22, ::rs::htest::multipleComparisons::sideAsked(alternative)); return __o22; }(), js::Array<js::Value>{});  // multipleComparisons.ts:373
 }
 
-// multipleComparisons.ts:397
+// multipleComparisons.ts:398
 js::Obj<::rs::htest::multipleComparisons::PMCMRResult> manyOneUTest(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::multipleComparisons::KwManyOneDunnTestOptions>>& options__arg) {
   js::Obj<::rs::htest::multipleComparisons::KwManyOneDunnTestOptions> options = js::defaulted<js::Obj<::rs::htest::multipleComparisons::KwManyOneDunnTestOptions>>(options__arg, [&]() { return [&]() { auto __o24 = js::make<::rs::htest::multipleComparisons::KwManyOneDunnTestOptions>();  return __o24; }(); });
-  if (!js::options_known(options, ::rs::htest::multipleComparisons::MANY_ONE_UTEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::MANY_ONE_UTEST_KEYS), js::arg_copy(js::String("manyOneUTest"))); }  // multipleComparisons.ts:399
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // multipleComparisons.ts:400
-  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:401
-  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // multipleComparisons.ts:402
-  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("pAdjustMethod")}));  // multipleComparisons.ts:404
-  js::String adjust = js::nullish<js::String>(js::deref(options, "pAdjustMethod")->pAdjustMethod, [&]() { return js::String("single-step"); });  // multipleComparisons.ts:405
-  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("manyOneUTest")), js::cast<js::Opt<bool>>(true));  // multipleComparisons.ts:406
+  if (!js::options_known(options, ::rs::htest::multipleComparisons::MANY_ONE_UTEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::MANY_ONE_UTEST_KEYS), js::arg_copy(js::String("manyOneUTest"))); }  // multipleComparisons.ts:400
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // multipleComparisons.ts:401
+  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:402
+  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // multipleComparisons.ts:403
+  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("pAdjustMethod")}));  // multipleComparisons.ts:405
+  js::String adjust = js::nullish<js::String>(js::deref(options, "pAdjustMethod")->pAdjustMethod, [&]() { return js::String("single-step"); });  // multipleComparisons.ts:406
+  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("manyOneUTest")), js::cast<js::Opt<bool>>(true));  // multipleComparisons.ts:407
   if (((adjust == std::string_view("single-step", 11)) && (js::deref(d, "k")->k < 3.0))) {
-    throw js::RangeError(js::String("for 'p.adjust.method = single-step' at least\n\n                      k = 3 groups are required."));  // multipleComparisons.ts:408
-  }  // multipleComparisons.ts:407
-  double n1 = js::get(js::deref(d, "n")->n, js::ii(0.0));  // multipleComparisons.ts:410
-  js::Array<double> idx = js::cast<js::Array<double>>(js::deref(d, "n")->n.slice(1.0).map([&](double _u, double i) -> double { return (i + 1.0); }));  // multipleComparisons.ts:411
+    throw js::RangeError(js::String("for 'p.adjust.method = single-step' at least\n\n                      k = 3 groups are required."));  // multipleComparisons.ts:409
+  }  // multipleComparisons.ts:408
+  double n1 = js::get(js::deref(d, "n")->n, js::ii(0.0));  // multipleComparisons.ts:411
+  js::Array<double> idx = js::cast<js::Array<double>>(js::deref(d, "n")->n.slice(1.0).map([&](double _u, double i) -> double { return (i + 1.0); }));  // multipleComparisons.ts:412
   js::Array<double> z = js::cast<js::Array<double>>(idx.map([&](double j) -> double {
-  double nj = js::get(js::deref(d, "n")->n, j);  // multipleComparisons.ts:413
-  js::Array<double> pair = js::array_lit<double>{js::spread(js::get(js::deref(d, "groups")->groups, js::ii(0.0))), js::spread(js::get(js::deref(d, "groups")->groups, j))}.a;  // multipleComparisons.ts:414
-  auto __d25 = ::rs::internal::sortNumbers::rankAndTies(pair);  // multipleComparisons.ts:415
+  double nj = js::get(js::deref(d, "n")->n, j);  // multipleComparisons.ts:414
+  js::Array<double> pair = js::array_lit<double>{js::spread(js::get(js::deref(d, "groups")->groups, js::ii(0.0))), js::spread(js::get(js::deref(d, "groups")->groups, j))}.a;  // multipleComparisons.ts:415
+  auto __d25 = ::rs::internal::sortNumbers::rankAndTies(pair);  // multipleComparisons.ts:416
   js::Array<double> r = js::deref(__d25, "ranks")->ranks;
   js::Array<double> ties = js::deref(__d25, "ties")->ties;
-  double rankSumControl = 0.0;  // multipleComparisons.ts:416
+  double rankSumControl = 0.0;  // multipleComparisons.ts:417
   for (double a = 0.0; (a < n1); a++) {
-    (rankSumControl += js::get(r, js::ii(a)));  // multipleComparisons.ts:417
-  }  // multipleComparisons.ts:417
-  double S = (n1 + nj);  // multipleComparisons.ts:418
-  double uGroup = (((n1 * nj) + (((n1 * ((n1 + 1.0)))) / 2.0)) - rankSumControl);  // multipleComparisons.ts:420
-  double t3 = 0.0;  // multipleComparisons.ts:421
+    (rankSumControl += js::get(r, js::ii(a)));  // multipleComparisons.ts:418
+  }  // multipleComparisons.ts:418
+  double S = (n1 + nj);  // multipleComparisons.ts:419
+  double uGroup = (((n1 * nj) + (((n1 * ((n1 + 1.0)))) / 2.0)) - rankSumControl);  // multipleComparisons.ts:421
+  double t3 = 0.0;  // multipleComparisons.ts:422
   for (double t : js::arg_copy(ties)) {
-    (t3 += (((t * t) * t) - t));  // multipleComparisons.ts:422
-  }  // multipleComparisons.ts:422
-  double v = (((((n1 * nj)) / ((S * ((S - 1.0)))))) * (((((((S * S) * S) - S)) / 12.0) - (t3 / 12.0))));  // multipleComparisons.ts:423
-  return (((uGroup - (((n1 * nj)) / 2.0))) / js::Math::sqrt(v));  // multipleComparisons.ts:426
-}));  // multipleComparisons.ts:412
-  js::Array<double> lambda = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (js::get(js::deref(d, "n")->n, j) / ((js::get(js::deref(d, "n")->n, j) + n1))); }));  // multipleComparisons.ts:428
-  js::Array<double> p = ::rs::htest::multipleComparisons::manyOneNormalP(z, lambda, alternative, adjust);  // multipleComparisons.ts:429
-  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("manyOneUTest")), [&]() { auto __o26 = js::make<::rs::htest::multipleComparisons::PMCMRResult>(); js::spread_fields(__o26, ::rs::htest::multipleComparisons::manyOne(d, js::arg_copy(js::String("Wilcoxon, Mann, Whittney U-test\n\tfor multiple comparisons with one control")), z, p, adjust)); js::spread_fields(__o26, ::rs::htest::multipleComparisons::sideAsked(alternative)); return __o26; }(), js::Array<js::Value>{});  // multipleComparisons.ts:430
+    (t3 += (((t * t) * t) - t));  // multipleComparisons.ts:423
+  }  // multipleComparisons.ts:423
+  double v = (((((n1 * nj)) / ((S * ((S - 1.0)))))) * (((((((S * S) * S) - S)) / 12.0) - (t3 / 12.0))));  // multipleComparisons.ts:424
+  return (((uGroup - (((n1 * nj)) / 2.0))) / js::Math::sqrt(v));  // multipleComparisons.ts:427
+}));  // multipleComparisons.ts:413
+  js::Array<double> lambda = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (js::get(js::deref(d, "n")->n, j) / ((js::get(js::deref(d, "n")->n, j) + n1))); }));  // multipleComparisons.ts:429
+  js::Array<double> p = ::rs::htest::multipleComparisons::manyOneNormalP(z, lambda, alternative, adjust);  // multipleComparisons.ts:430
+  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("manyOneUTest")), [&]() { auto __o26 = js::make<::rs::htest::multipleComparisons::PMCMRResult>(); js::spread_fields(__o26, ::rs::htest::multipleComparisons::manyOne(d, js::arg_copy(js::String("Wilcoxon, Mann, Whittney U-test\n\tfor multiple comparisons with one control")), z, p, adjust)); js::spread_fields(__o26, ::rs::htest::multipleComparisons::sideAsked(alternative)); return __o26; }(), js::Array<js::Value>{});  // multipleComparisons.ts:431
 }
 
-// multipleComparisons.ts:450
+// multipleComparisons.ts:451
 js::Obj<::rs::htest::multipleComparisons::PMCMRResult> dscfAllPairsTest(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::groups::GroupLevelsOptions>>& options__arg) {
   js::Obj<::rs::htest::groups::GroupLevelsOptions> options = js::defaulted<js::Obj<::rs::htest::groups::GroupLevelsOptions>>(options__arg, [&]() { return [&]() { auto __o28 = js::make<::rs::htest::groups::GroupLevelsOptions>();  return __o28; }(); });
-  if (!js::options_known(options, ::rs::htest::multipleComparisons::DSCF_ALL_PAIRS_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::DSCF_ALL_PAIRS_TEST_KEYS), js::arg_copy(js::String("dscfAllPairsTest"))); }  // multipleComparisons.ts:452
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // multipleComparisons.ts:453
-  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:454
-  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("dscfAllPairsTest")));  // multipleComparisons.ts:455
+  if (!js::options_known(options, ::rs::htest::multipleComparisons::DSCF_ALL_PAIRS_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::DSCF_ALL_PAIRS_TEST_KEYS), js::arg_copy(js::String("dscfAllPairsTest"))); }  // multipleComparisons.ts:453
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // multipleComparisons.ts:454
+  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:455
+  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("dscfAllPairsTest")));  // multipleComparisons.ts:456
   js::Array<js::Array<double>> stat = ::rs::htest::multipleComparisons::lowerTable(js::deref(d, "k")->k, [&](double i, double j) -> double {
-  double ni = js::get(js::deref(d, "n")->n, i);  // multipleComparisons.ts:457
-  double nj = js::get(js::deref(d, "n")->n, j);  // multipleComparisons.ts:458
-  js::Array<double> both = js::array_lit<double>{js::spread(js::get(js::deref(d, "groups")->groups, i)), js::spread(js::get(js::deref(d, "groups")->groups, j))}.a;  // multipleComparisons.ts:459
-  auto __d29 = ::rs::internal::sortNumbers::rankAndTies(both);  // multipleComparisons.ts:460
+  double ni = js::get(js::deref(d, "n")->n, i);  // multipleComparisons.ts:458
+  double nj = js::get(js::deref(d, "n")->n, j);  // multipleComparisons.ts:459
+  js::Array<double> both = js::array_lit<double>{js::spread(js::get(js::deref(d, "groups")->groups, i)), js::spread(js::get(js::deref(d, "groups")->groups, j))}.a;  // multipleComparisons.ts:460
+  auto __d29 = ::rs::internal::sortNumbers::rankAndTies(both);  // multipleComparisons.ts:461
   js::Array<double> r = js::deref(__d29, "ranks")->ranks;
   js::Array<double> ties = js::deref(__d29, "ties")->ties;
-  double ri = 0.0;  // multipleComparisons.ts:461
+  double ri = 0.0;  // multipleComparisons.ts:462
   for (double a = 0.0; (a < ni); a++) {
-    (ri += js::get(r, js::ii(a)));  // multipleComparisons.ts:462
-  }  // multipleComparisons.ts:462
-  double ui = (ri - (((ni * ((ni + 1.0)))) / 2.0));  // multipleComparisons.ts:463
-  double u = js::Math::min(ui, ((ni * nj) - ui));  // multipleComparisons.ts:464
-  double S = (ni + nj);  // multipleComparisons.ts:465
-  double t3 = 0.0;  // multipleComparisons.ts:466
+    (ri += js::get(r, js::ii(a)));  // multipleComparisons.ts:463
+  }  // multipleComparisons.ts:463
+  double ui = (ri - (((ni * ((ni + 1.0)))) / 2.0));  // multipleComparisons.ts:464
+  double u = js::Math::min(ui, ((ni * nj) - ui));  // multipleComparisons.ts:465
+  double S = (ni + nj);  // multipleComparisons.ts:466
+  double t3 = 0.0;  // multipleComparisons.ts:467
   for (double t : js::arg_copy(ties)) {
-    (t3 += (((t * t) * t) - t));  // multipleComparisons.ts:467
-  }  // multipleComparisons.ts:467
-  double v = (((((ni * nj)) / ((S * ((S - 1.0)))))) * (((((((S * S) * S) - S)) / 12.0) - (t3 / 12.0))));  // multipleComparisons.ts:468
-  return (((js::Math::SQRT2 * ((u - (((ni * nj)) / 2.0))))) / js::Math::sqrt(v));  // multipleComparisons.ts:469
-});  // multipleComparisons.ts:456
-  js::Array<js::Array<double>> p = js::cast<js::Array<js::Array<double>>>(stat.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double q) -> double { return ((js::Number::isNaN(q) ? js::NaN : ::rs::htest::multipleComparisons::upperRange(q, js::deref(d, "k")->k, js::Infinity))); })); }));  // multipleComparisons.ts:471
-  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("dscfAllPairsTest")), ::rs::htest::multipleComparisons::allPairs(d, js::arg_copy(js::String("Dwass-Steele-Critchlow-Fligner all-pairs test")), stat, p, js::arg_copy(js::String("single-step"))), js::Array<js::Value>{});  // multipleComparisons.ts:472
+    (t3 += (((t * t) * t) - t));  // multipleComparisons.ts:468
+  }  // multipleComparisons.ts:468
+  double v = (((((ni * nj)) / ((S * ((S - 1.0)))))) * (((((((S * S) * S) - S)) / 12.0) - (t3 / 12.0))));  // multipleComparisons.ts:469
+  return (((js::Math::SQRT2 * ((u - (((ni * nj)) / 2.0))))) / js::Math::sqrt(v));  // multipleComparisons.ts:470
+});  // multipleComparisons.ts:457
+  js::Array<js::Array<double>> p = js::cast<js::Array<js::Array<double>>>(stat.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double q) -> double { return ((js::Number::isNaN(q) ? js::NaN : ::rs::htest::multipleComparisons::upperRange(q, js::deref(d, "k")->k, js::Infinity))); })); }));  // multipleComparisons.ts:472
+  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("dscfAllPairsTest")), ::rs::htest::multipleComparisons::allPairs(d, js::arg_copy(js::String("Dwass-Steele-Critchlow-Fligner all-pairs test")), stat, p, js::arg_copy(js::String("single-step"))), js::Array<js::Value>{});  // multipleComparisons.ts:473
 }
 
-// multipleComparisons.ts:496
+// multipleComparisons.ts:497
 js::Obj<::rs::htest::multipleComparisons::PMCMRResult> tamhaneT2Test(std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> x, js::Opt<js::Array<std::variant<double, js::String>>> g, const js::Opt<js::Obj<::rs::htest::multipleComparisons::TamhaneT2Options>>& options__arg) {
   js::Obj<::rs::htest::multipleComparisons::TamhaneT2Options> options = js::defaulted<js::Obj<::rs::htest::multipleComparisons::TamhaneT2Options>>(options__arg, [&]() { return [&]() { auto __o31 = js::make<::rs::htest::multipleComparisons::TamhaneT2Options>();  return __o31; }(); });
-  if (!js::options_known(options, ::rs::htest::multipleComparisons::TAMHANE_T2_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::TAMHANE_T2_TEST_KEYS), js::arg_copy(js::String("tamhaneT2Test"))); }  // multipleComparisons.ts:502
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x));  // multipleComparisons.ts:503
-  (g = ::rs::internal::missing::naLabels<js::Opt<js::Array<std::variant<double, js::String>>>>(g));  // multipleComparisons.ts:504
+  if (!js::options_known(options, ::rs::htest::multipleComparisons::TAMHANE_T2_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::TAMHANE_T2_TEST_KEYS), js::arg_copy(js::String("tamhaneT2Test"))); }  // multipleComparisons.ts:503
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x); }));  // multipleComparisons.ts:504
+  (g = ::rs::internal::missing::naLabels<js::Opt<js::Array<std::variant<double, js::String>>>>(g));  // multipleComparisons.ts:505
   js::Obj<::rs::htest::multipleComparisons::Layout> d = js::fn_of(([&]() -> js::Obj<::rs::htest::multipleComparisons::Layout> {
   if (!js::is_undefined(g)) {
-    return ::rs::htest::multipleComparisons::levelsLayout(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x)), js::arg_copy(js::cast<js::Array<std::variant<double, js::String>>>(g)), js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("tamhaneT2Test")));  // multipleComparisons.ts:506
-  }  // multipleComparisons.ts:506
-  if (!js::is_undefined(js::deref(options, "levels")->levels)) {
-    throw js::RangeError(js::String("tamhaneT2Test: levels apply to the form (x, g)"));  // multipleComparisons.ts:507
+    return ::rs::htest::multipleComparisons::levelsLayout(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x)), js::arg_copy(js::cast<js::Array<std::variant<double, js::String>>>(g)), js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("tamhaneT2Test")));  // multipleComparisons.ts:507
   }  // multipleComparisons.ts:507
-  js::Obj<::rs::_anon::labelledGroups_Result> grouped = ::rs::htest::groups::labelledGroups(js::arg_copy(x));  // multipleComparisons.ts:508
-  double k = js::length(js::deref(grouped, "groups")->groups);  // multipleComparisons.ts:509
+  if (!js::is_undefined(js::deref(options, "levels")->levels)) {
+    throw js::RangeError(js::String("tamhaneT2Test: levels apply to the form (x, g)"));  // multipleComparisons.ts:508
+  }  // multipleComparisons.ts:508
+  js::Obj<::rs::_anon::labelledGroups_Result> grouped = ::rs::htest::groups::labelledGroups(js::arg_copy(x));  // multipleComparisons.ts:509
+  double k = js::length(js::deref(grouped, "groups")->groups);  // multipleComparisons.ts:510
   if ((k < 2.0)) {
-    throw js::RangeError(js::String("there must be at least two groups"));  // multipleComparisons.ts:510
-  }  // multipleComparisons.ts:510
-  js::Array<double> n = js::cast<js::Array<double>>(js::deref(grouped, "groups")->groups.map([&](js::Array<double> s) -> double { return js::length(s); }));  // multipleComparisons.ts:511
-  return [&]() { auto __o32 = js::make<::rs::htest::multipleComparisons::Layout>(); __o32->labels = js::deref(grouped, "labels")->labels; __o32->groups = js::deref(grouped, "groups")->groups; __o32->n = n; __o32->N = js::cast<double>(n.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)); __o32->k = k; __o32->usage = js::cast<js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>(js::deref(grouped, "usage")->usage); return __o32; }();  // multipleComparisons.ts:512
-}), "(() => { if (g !== undefined) return levelsLayout(x as Sampl")();  // multipleComparisons.ts:505
-  js::Obj<::rs::internal::summary::GroupMoments> scaled = ::rs::internal::summary::groupMoments(js::arg_copy(js::deref(d, "groups")->groups));  // multipleComparisons.ts:516
-  js::Obj<::rs::internal::summary::GroupMoments> gm = ::rs::internal::summary::groupMoments(js::arg_copy(js::deref(scaled, "groups")->groups));  // multipleComparisons.ts:517
-  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("welch")}));  // multipleComparisons.ts:519
-  bool welch = js::nullish<bool>(js::deref(options, "welch")->welch, [&]() { return true; });  // multipleComparisons.ts:520
-  double m = ((js::deref(d, "k")->k * ((js::deref(d, "k")->k - 1.0))) / 2.0);  // multipleComparisons.ts:521
+    throw js::RangeError(js::String("there must be at least two groups"));  // multipleComparisons.ts:511
+  }  // multipleComparisons.ts:511
+  js::Array<double> n = js::cast<js::Array<double>>(js::deref(grouped, "groups")->groups.map([&](js::Array<double> s) -> double { return js::length(s); }));  // multipleComparisons.ts:512
+  return [&]() { auto __o32 = js::make<::rs::htest::multipleComparisons::Layout>(); __o32->labels = js::deref(grouped, "labels")->labels; __o32->groups = js::deref(grouped, "groups")->groups; __o32->n = n; __o32->N = js::cast<double>(n.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)); __o32->k = k; __o32->usage = js::cast<js::Opt<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>>(js::deref(grouped, "usage")->usage); return __o32; }();  // multipleComparisons.ts:513
+}), "(() => { if (g !== undefined) return levelsLayout(x as Sampl")();  // multipleComparisons.ts:506
+  js::Obj<::rs::internal::summary::GroupMoments> scaled = ::rs::internal::summary::groupMoments(js::arg_copy(js::deref(d, "groups")->groups));  // multipleComparisons.ts:517
+  js::Obj<::rs::internal::summary::GroupMoments> gm = ::rs::internal::summary::groupMoments(js::arg_copy(js::deref(scaled, "groups")->groups));  // multipleComparisons.ts:518
+  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("welch")}));  // multipleComparisons.ts:520
+  bool welch = js::nullish<bool>(js::deref(options, "welch")->welch, [&]() { return true; });  // multipleComparisons.ts:521
+  double m = ((js::deref(d, "k")->k * ((js::deref(d, "k")->k - 1.0))) / 2.0);  // multipleComparisons.ts:522
   js::Array<js::Array<double>> statistic = ::rs::htest::multipleComparisons::lowerTable(js::deref(d, "k")->k, [&](double i, double j) -> double {
-  double se2 = ((js::get(js::deref(gm, "variance")->variance, i) / js::get(js::deref(d, "n")->n, i)) + (js::get(js::deref(gm, "variance")->variance, j) / js::get(js::deref(d, "n")->n, j)));  // multipleComparisons.ts:523
-  return (((js::get(js::deref(gm, "mean")->mean, i) - js::get(js::deref(gm, "mean")->mean, j))) / js::Math::sqrt(se2));  // multipleComparisons.ts:524
-});  // multipleComparisons.ts:522
+  double se2 = ((js::get(js::deref(gm, "variance")->variance, i) / js::get(js::deref(d, "n")->n, i)) + (js::get(js::deref(gm, "variance")->variance, j) / js::get(js::deref(d, "n")->n, j)));  // multipleComparisons.ts:524
+  return (((js::get(js::deref(gm, "centred")->centred, i) - js::get(js::deref(gm, "centred")->centred, j))) / js::Math::sqrt(se2));  // multipleComparisons.ts:525
+});  // multipleComparisons.ts:523
   js::Array<js::Array<double>> pValue = ::rs::htest::multipleComparisons::lowerTable(js::deref(d, "k")->k, [&](double i, double j) -> double {
-  double t = js::get(js::get_row(statistic, (i - 1.0)), j);  // multipleComparisons.ts:527
+  double t = js::get(js::get_row(statistic, (i - 1.0)), j);  // multipleComparisons.ts:528
   if (js::Number::isNaN(t)) {
-    return js::NaN;  // multipleComparisons.ts:528
-  }  // multipleComparisons.ts:528
-  double df = (welch ? ::rs::internal::summary::satterthwaiteDfPM(js::arg_copy(js::Array<double>{js::get(js::deref(gm, "variance")->variance, i), js::get(js::deref(gm, "variance")->variance, j)}), js::arg_copy(js::Array<double>{js::get(js::deref(d, "n")->n, i), js::get(js::deref(d, "n")->n, j)})) : ((js::get(js::deref(d, "n")->n, i) + js::get(js::deref(d, "n")->n, j)) - 2.0));  // multipleComparisons.ts:529
-  double raw = (2.0 * js::cast<double>(::rs::distributions::t::pt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::Math::abs(t))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o33 = js::make<::rs::_anon::pbetaScalar_options>(); __o33->lowerTail = js::cast<js::Opt<bool>>(false); return __o33; }()))));  // multipleComparisons.ts:532
-  return ((raw >= 1.0) ? 1.0 : (-js::Math::expm1((m * js::Math::log1p((-raw))))));  // multipleComparisons.ts:533
-});  // multipleComparisons.ts:526
-  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("tamhaneT2Test")), ::rs::htest::multipleComparisons::allPairs(d, js::arg_copy((welch ? js::String("Tamhane's T2-test for unequal variances") : js::String("Tamhane's T2'-test for unequal variances"))), statistic, pValue, js::arg_copy((welch ? js::String("T2 (Sidak)") : js::String("T2' (Sidak)")))), js::Array<js::Value>{});  // multipleComparisons.ts:535
+    return js::NaN;  // multipleComparisons.ts:529
+  }  // multipleComparisons.ts:529
+  double df = (welch ? ::rs::internal::summary::satterthwaiteDfPM(js::arg_copy(js::Array<double>{js::get(js::deref(gm, "variance")->variance, i), js::get(js::deref(gm, "variance")->variance, j)}), js::arg_copy(js::Array<double>{js::get(js::deref(d, "n")->n, i), js::get(js::deref(d, "n")->n, j)})) : ((js::get(js::deref(d, "n")->n, i) + js::get(js::deref(d, "n")->n, j)) - 2.0));  // multipleComparisons.ts:530
+  double raw = (2.0 * js::cast<double>(::rs::distributions::t::pt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::Math::abs(t))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o33 = js::make<::rs::_anon::pbetaScalar_options>(); __o33->lowerTail = js::cast<js::Opt<bool>>(false); return __o33; }()))));  // multipleComparisons.ts:533
+  return ((raw >= 1.0) ? 1.0 : (-js::Math::expm1((m * js::Math::log1p((-raw))))));  // multipleComparisons.ts:534
+});  // multipleComparisons.ts:527
+  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("tamhaneT2Test")), ::rs::htest::multipleComparisons::allPairs(d, js::arg_copy((welch ? js::String("Tamhane's T2-test for unequal variances") : js::String("Tamhane's T2'-test for unequal variances"))), statistic, pValue, js::arg_copy((welch ? js::String("T2 (Sidak)") : js::String("T2' (Sidak)")))), js::Array<js::Value>{});  // multipleComparisons.ts:536
 }
 
-// multipleComparisons.ts:563
+// multipleComparisons.ts:564
 js::Obj<::rs::htest::multipleComparisons::PMCMRResult> gamesHowellTest(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::groups::GroupLevelsOptions>>& options__arg) {
   js::Obj<::rs::htest::groups::GroupLevelsOptions> options = js::defaulted<js::Obj<::rs::htest::groups::GroupLevelsOptions>>(options__arg, [&]() { return [&]() { auto __o35 = js::make<::rs::htest::groups::GroupLevelsOptions>();  return __o35; }(); });
-  if (!js::options_known(options, ::rs::htest::multipleComparisons::GAMES_HOWELL_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::GAMES_HOWELL_TEST_KEYS), js::arg_copy(js::String("gamesHowellTest"))); }  // multipleComparisons.ts:565
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // multipleComparisons.ts:566
-  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:567
-  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("gamesHowellTest")));  // multipleComparisons.ts:568
-  js::Obj<::rs::internal::summary::GroupMoments> gm = ::rs::internal::summary::groupMoments(js::arg_copy(js::deref(d, "groups")->groups));  // multipleComparisons.ts:570
-  js::Array<double> m = js::deref(gm, "mean")->mean;  // multipleComparisons.ts:571
-  js::Array<double> w = js::cast<js::Array<double>>(js::deref(gm, "variance")->variance.map([&](double v, double i) -> double { return (v / js::get(js::deref(d, "n")->n, js::ii(i))); }));  // multipleComparisons.ts:572
-  js::Array<js::Array<double>> q = ::rs::htest::multipleComparisons::lowerTable(js::deref(d, "k")->k, [&](double i, double j) -> double { return (((((js::get(m, i) - js::get(m, j))) / js::Math::sqrt((js::get(w, i) + js::get(w, j))))) * js::Math::SQRT2); });  // multipleComparisons.ts:573
+  if (!js::options_known(options, ::rs::htest::multipleComparisons::GAMES_HOWELL_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::GAMES_HOWELL_TEST_KEYS), js::arg_copy(js::String("gamesHowellTest"))); }  // multipleComparisons.ts:566
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // multipleComparisons.ts:567
+  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:568
+  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("gamesHowellTest")));  // multipleComparisons.ts:569
+  js::Obj<::rs::internal::summary::GroupMoments> gm = ::rs::internal::summary::groupMoments(js::arg_copy(js::deref(d, "groups")->groups));  // multipleComparisons.ts:571
+  js::Array<double> m = js::deref(gm, "centred")->centred;  // multipleComparisons.ts:572
+  js::Array<double> w = js::cast<js::Array<double>>(js::deref(gm, "variance")->variance.map([&](double v, double i) -> double { return (v / js::get(js::deref(d, "n")->n, js::ii(i))); }));  // multipleComparisons.ts:573
+  js::Array<js::Array<double>> q = ::rs::htest::multipleComparisons::lowerTable(js::deref(d, "k")->k, [&](double i, double j) -> double { return (((((js::get(m, i) - js::get(m, j))) / js::Math::sqrt((js::get(w, i) + js::get(w, j))))) * js::Math::SQRT2); });  // multipleComparisons.ts:574
   js::Array<js::Array<double>> p = ::rs::htest::multipleComparisons::lowerTable(js::deref(d, "k")->k, [&](double i, double j) -> double {
-  double df = ::rs::internal::summary::satterthwaiteDfPM(js::arg_copy(js::Array<double>{js::get(js::deref(gm, "variance")->variance, i), js::get(js::deref(gm, "variance")->variance, j)}), js::arg_copy(js::Array<double>{js::get(js::deref(d, "n")->n, i), js::get(js::deref(d, "n")->n, j)}));  // multipleComparisons.ts:575
-  return ::rs::htest::multipleComparisons::upperRange(js::get(js::get_row(q, (i - 1.0)), j), js::deref(d, "k")->k, ::rs::internal::roundingTies::studentizedDf(df));  // multipleComparisons.ts:576
-});  // multipleComparisons.ts:574
-  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("gamesHowellTest")), ::rs::htest::multipleComparisons::allPairs(d, js::arg_copy(js::String("Games-Howell test")), q, p, js::arg_copy(js::String("none"))), js::Array<js::Value>{});  // multipleComparisons.ts:578
+  double df = ::rs::internal::summary::satterthwaiteDfPM(js::arg_copy(js::Array<double>{js::get(js::deref(gm, "variance")->variance, i), js::get(js::deref(gm, "variance")->variance, j)}), js::arg_copy(js::Array<double>{js::get(js::deref(d, "n")->n, i), js::get(js::deref(d, "n")->n, j)}));  // multipleComparisons.ts:576
+  return ::rs::htest::multipleComparisons::upperRange(js::get(js::get_row(q, (i - 1.0)), j), js::deref(d, "k")->k, ::rs::internal::roundingTies::studentizedDf(df));  // multipleComparisons.ts:577
+});  // multipleComparisons.ts:575
+  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("gamesHowellTest")), ::rs::htest::multipleComparisons::allPairs(d, js::arg_copy(js::String("Games-Howell test")), q, p, js::arg_copy(js::String("none"))), js::Array<js::Value>{});  // multipleComparisons.ts:579
 }
 
-// multipleComparisons.ts:596
+// multipleComparisons.ts:597
 js::Obj<::rs::htest::multipleComparisons::PMCMRResult> tukeyTest(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::groups::GroupLevelsOptions>>& options__arg) {
   js::Obj<::rs::htest::groups::GroupLevelsOptions> options = js::defaulted<js::Obj<::rs::htest::groups::GroupLevelsOptions>>(options__arg, [&]() { return [&]() { auto __o37 = js::make<::rs::htest::groups::GroupLevelsOptions>();  return __o37; }(); });
-  if (!js::options_known(options, ::rs::htest::multipleComparisons::TUKEY_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::TUKEY_TEST_KEYS), js::arg_copy(js::String("tukeyTest"))); }  // multipleComparisons.ts:598
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // multipleComparisons.ts:599
-  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:600
-  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("tukeyTest")));  // multipleComparisons.ts:601
-  auto __d38 = ::rs::htest::multipleComparisons::pooled(d);  // multipleComparisons.ts:602
+  if (!js::options_known(options, ::rs::htest::multipleComparisons::TUKEY_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::TUKEY_TEST_KEYS), js::arg_copy(js::String("tukeyTest"))); }  // multipleComparisons.ts:599
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // multipleComparisons.ts:600
+  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:601
+  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("tukeyTest")));  // multipleComparisons.ts:602
+  auto __d38 = ::rs::htest::multipleComparisons::pooled(d);  // multipleComparisons.ts:603
   js::Array<double> m = js::deref(__d38, "m")->m;
   double s2 = js::deref(__d38, "s2")->s2;
   double df = js::deref(__d38, "df")->df;
   if ((df < 2.0)) {
-    throw js::RangeError(js::String("the studentized range needs at least 2 residual degrees of freedom"));  // multipleComparisons.ts:604
-  }  // multipleComparisons.ts:604
-  js::Array<js::Array<double>> q = ::rs::htest::multipleComparisons::lowerTable(js::deref(d, "k")->k, [&](double i, double j) -> double { return (((js::get(m, i) - js::get(m, j))) / js::Math::sqrt((((s2 * (((1.0 / js::get(js::deref(d, "n")->n, i)) + (1.0 / js::get(js::deref(d, "n")->n, j)))))) / 2.0))); });  // multipleComparisons.ts:605
-  js::Array<js::Array<double>> p = js::cast<js::Array<js::Array<double>>>(q.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return ((js::Number::isNaN(v) ? js::NaN : ::rs::htest::multipleComparisons::upperRange(v, js::deref(d, "k")->k, df))); })); }));  // multipleComparisons.ts:606
-  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("tukeyTest")), ::rs::htest::multipleComparisons::allPairs(d, js::arg_copy(js::String("Tukey's test")), q, p, js::arg_copy(js::String("single-step"))), js::Array<js::Value>{});  // multipleComparisons.ts:607
+    throw js::RangeError(js::String("the studentized range needs at least 2 residual degrees of freedom"));  // multipleComparisons.ts:605
+  }  // multipleComparisons.ts:605
+  js::Array<js::Array<double>> q = ::rs::htest::multipleComparisons::lowerTable(js::deref(d, "k")->k, [&](double i, double j) -> double { return (((js::get(m, i) - js::get(m, j))) / js::Math::sqrt((((s2 * (((1.0 / js::get(js::deref(d, "n")->n, i)) + (1.0 / js::get(js::deref(d, "n")->n, j)))))) / 2.0))); });  // multipleComparisons.ts:606
+  js::Array<js::Array<double>> p = js::cast<js::Array<js::Array<double>>>(q.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return ((js::Number::isNaN(v) ? js::NaN : ::rs::htest::multipleComparisons::upperRange(v, js::deref(d, "k")->k, df))); })); }));  // multipleComparisons.ts:607
+  return ::rs::internal::warnings::reported<js::Obj<::rs::htest::multipleComparisons::PMCMRResult>>(js::arg_copy(js::String("tukeyTest")), ::rs::htest::multipleComparisons::allPairs(d, js::arg_copy(js::String("Tukey's test")), q, p, js::arg_copy(js::String("single-step"))), js::Array<js::Value>{});  // multipleComparisons.ts:608
 }
 
-// multipleComparisons.ts:675
+// multipleComparisons.ts:676
 js::Obj<::rs::htest::multipleComparisons::DunnTestResult> dunnTest(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::multipleComparisons::DunnTestOptions>>& options__arg) {
   js::Obj<::rs::htest::multipleComparisons::DunnTestOptions> options = js::defaulted<js::Obj<::rs::htest::multipleComparisons::DunnTestOptions>>(options__arg, [&]() { return [&]() { auto __o40 = js::make<::rs::htest::multipleComparisons::DunnTestOptions>();  return __o40; }(); });
-  if (!js::options_known(options, ::rs::htest::multipleComparisons::DUNN_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::DUNN_TEST_KEYS), js::arg_copy(js::String("dunnTest"))); }  // multipleComparisons.ts:677
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // multipleComparisons.ts:678
-  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:679
-  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("altp"), js::String("method")}));  // multipleComparisons.ts:681
-  js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return js::String("none"); });  // multipleComparisons.ts:682
-  bool altp = js::nullish<bool>(js::deref(options, "altp")->altp, [&]() { return false; });  // multipleComparisons.ts:683
-  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("dunnTest")));  // multipleComparisons.ts:684
-  double chi2 = js::deref(::rs::htest::rankTests::kruskalTest(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(js::deref(d, "groups")->groups)), "statistic")->statistic;  // multipleComparisons.ts:686
-  auto __d41 = ::rs::htest::multipleComparisons::meanRanks(d);  // multipleComparisons.ts:687
+  if (!js::options_known(options, ::rs::htest::multipleComparisons::DUNN_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::DUNN_TEST_KEYS), js::arg_copy(js::String("dunnTest"))); }  // multipleComparisons.ts:678
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // multipleComparisons.ts:679
+  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:680
+  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("altp"), js::String("method")}));  // multipleComparisons.ts:682
+  js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return js::String("none"); });  // multipleComparisons.ts:683
+  bool altp = js::nullish<bool>(js::deref(options, "altp")->altp, [&]() { return false; });  // multipleComparisons.ts:684
+  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("dunnTest")));  // multipleComparisons.ts:685
+  double chi2 = js::deref(::rs::htest::rankTests::kruskalTest(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(js::deref(d, "groups")->groups)), "statistic")->statistic;  // multipleComparisons.ts:687
+  auto __d41 = ::rs::htest::multipleComparisons::meanRanks(d);  // multipleComparisons.ts:688
   js::Array<double> R = js::deref(__d41, "R")->R;
   double C = js::deref(__d41, "C")->C;
-  double v = ((((js::deref(d, "N")->N * ((js::deref(d, "N")->N + 1.0)))) / 12.0) - C);  // multipleComparisons.ts:688
-  js::Array<double> Z = js::Array<double>{};  // multipleComparisons.ts:689
-  js::Array<js::String> comparisons = js::Array<js::String>{};  // multipleComparisons.ts:690
+  double v = ((((js::deref(d, "N")->N * ((js::deref(d, "N")->N + 1.0)))) / 12.0) - C);  // multipleComparisons.ts:689
+  js::Array<double> Z = js::Array<double>{};  // multipleComparisons.ts:690
+  js::Array<js::String> comparisons = js::Array<js::String>{};  // multipleComparisons.ts:691
   for (double i = 1.0; (i < js::deref(d, "k")->k); i++) {
     for (double j = 0.0; (j < i); j++) {
-      Z.push((((js::get(R, js::ii(j)) - js::get(R, js::ii(i)))) / js::Math::sqrt((v * (((1.0 / js::get(js::deref(d, "n")->n, js::ii(j))) + (1.0 / js::get(js::deref(d, "n")->n, js::ii(i)))))))));  // multipleComparisons.ts:693
-      comparisons.push(js::concat(js::get_opt(js::deref(d, "labels")->labels, js::ii(j)), js::String(" - "), js::get_opt(js::deref(d, "labels")->labels, js::ii(i))));  // multipleComparisons.ts:694
-    }  // multipleComparisons.ts:692
-  }  // multipleComparisons.ts:691
-  js::Array<double> P = js::cast<js::Array<double>>(Z.map([&](double z) -> double { return (((altp ? 2.0 : 1.0)) * ::rs::htest::multipleComparisons::upperNormal(js::Math::abs(z))); }));  // multipleComparisons.ts:697
-  js::Array<double> PAdjusted = ::rs::htest::multipleComparisons::dunnAdjust(P, method);  // multipleComparisons.ts:698
-  return js::cast<js::Obj<::rs::htest::multipleComparisons::DunnTestResult>>(::rs::htest::multipleComparisons::withLayoutUsage<js::Obj<::rs::_anon::dunnTest_Anon>>(d, [&]() { auto __o42 = js::make<::rs::_anon::dunnTest_Anon>(); __o42->chi2 = chi2; __o42->Z = Z; __o42->P = P; __o42->PAdjusted = PAdjusted; __o42->zValue = Z; __o42->pValue = P; __o42->pAdjusted = PAdjusted; __o42->comparisons = comparisons; __o42->warnings = js::Array<js::Undefined>{}; return __o42; }()));  // multipleComparisons.ts:699
+      Z.push((((js::get(R, js::ii(j)) - js::get(R, js::ii(i)))) / js::Math::sqrt((v * (((1.0 / js::get(js::deref(d, "n")->n, js::ii(j))) + (1.0 / js::get(js::deref(d, "n")->n, js::ii(i)))))))));  // multipleComparisons.ts:694
+      comparisons.push(js::concat(js::get_opt(js::deref(d, "labels")->labels, js::ii(j)), js::String(" - "), js::get_opt(js::deref(d, "labels")->labels, js::ii(i))));  // multipleComparisons.ts:695
+    }  // multipleComparisons.ts:693
+  }  // multipleComparisons.ts:692
+  js::Array<double> P = js::cast<js::Array<double>>(Z.map([&](double z) -> double { return (((altp ? 2.0 : 1.0)) * ::rs::htest::multipleComparisons::upperNormal(js::Math::abs(z))); }));  // multipleComparisons.ts:698
+  js::Array<double> PAdjusted = ::rs::htest::multipleComparisons::dunnAdjust(P, method);  // multipleComparisons.ts:699
+  return js::cast<js::Obj<::rs::htest::multipleComparisons::DunnTestResult>>(::rs::htest::multipleComparisons::withLayoutUsage<js::Obj<::rs::_anon::dunnTest_Anon>>(d, [&]() { auto __o42 = js::make<::rs::_anon::dunnTest_Anon>(); __o42->chi2 = chi2; __o42->Z = Z; __o42->P = P; __o42->PAdjusted = PAdjusted; __o42->zValue = Z; __o42->pValue = P; __o42->pAdjusted = PAdjusted; __o42->comparisons = comparisons; __o42->warnings = js::Array<js::Undefined>{}; return __o42; }()));  // multipleComparisons.ts:700
 }
 
-// multipleComparisons.ts:703
+// multipleComparisons.ts:704
 js::Array<double> dunnAdjust(const js::Array<double>& P, const js::String& method) {
-  double m = js::length(P);  // multipleComparisons.ts:704
-  auto sidakLike = [&](double p, double e) -> double { return js::Math::min(1.0, (-js::Math::expm1((e * js::Math::log1p((-p)))))); };  // multipleComparisons.ts:705
+  double m = js::length(P);  // multipleComparisons.ts:705
+  auto sidakLike = [&](double p, double e) -> double { return js::Math::min(1.0, (-js::Math::expm1((e * js::Math::log1p((-p)))))); };  // multipleComparisons.ts:706
   auto ranks = [&](bool decreasing) -> js::Array<double> {
-  js::Array<double> order = js::cast<js::Array<double>>(P.map([&](double _u, double k) -> double { return k; })).sort([&](double a, double b) -> double { return js::logical_or<double>(((decreasing ? (js::get(P, b) - js::get(P, a)) : (js::get(P, a) - js::get(P, b)))), [&]() { return (a - b); }); });  // multipleComparisons.ts:711
-  js::Array<double> r = js::Array<double>::of_length(m);  // multipleComparisons.ts:712
-  order.forEach([&](double k, double pos) -> double { return ((js::ref(r, k) = (((pos > 0.0) && js::seq(js::get_opt(P, k), js::get_opt(P, js::get(order, js::ii((pos - 1.0)))))) ? js::get(r, js::get(order, js::ii((pos - 1.0)))) : (pos + 1.0)))); });  // multipleComparisons.ts:713
-  return r;  // multipleComparisons.ts:714
-};  // multipleComparisons.ts:710
+  js::Array<double> order = js::cast<js::Array<double>>(P.map([&](double _u, double k) -> double { return k; })).sort([&](double a, double b) -> double { return js::logical_or<double>(((decreasing ? (js::get(P, b) - js::get(P, a)) : (js::get(P, a) - js::get(P, b)))), [&]() { return (a - b); }); });  // multipleComparisons.ts:712
+  js::Array<double> r = js::Array<double>::of_length(m);  // multipleComparisons.ts:713
+  order.forEach([&](double k, double pos) -> double { return ((js::ref(r, k) = (((pos > 0.0) && js::seq(js::get_opt(P, k), js::get_opt(P, js::get(order, js::ii((pos - 1.0)))))) ? js::get(r, js::get(order, js::ii((pos - 1.0)))) : (pos + 1.0)))); });  // multipleComparisons.ts:714
+  return r;  // multipleComparisons.ts:715
+};  // multipleComparisons.ts:711
   {
     int __case44 = [&](const auto& __s43) -> int { int __case44 = -1; if (__s43 == std::string_view("none", 4)) __case44 = 0; else if (__s43 == std::string_view("bonferroni", 10)) __case44 = 1; else if (__s43 == std::string_view("sidak", 5)) __case44 = 2; else if (__s43 == std::string_view("holm", 4)) __case44 = 3; else if (__s43 == std::string_view("hs", 2)) __case44 = 4; else if (__s43 == std::string_view("hochberg", 8)) __case44 = 5; else if (__s43 == std::string_view("bh", 2)) __case44 = 6; else if (__s43 == std::string_view("by", 2)) __case44 = 7; return __case44; }(method);
     if (__case44 == -1) __case44 = 8;
     switch (__case44) {
       case 0: {
-        return P.slice();  // multipleComparisons.ts:718
+        return P.slice();  // multipleComparisons.ts:719
       }
       case 1: {
-        return js::cast<js::Array<double>>(P.map([&](double p) -> double { return js::Math::min(1.0, (m * p)); }));  // multipleComparisons.ts:720
+        return js::cast<js::Array<double>>(P.map([&](double p) -> double { return js::Math::min(1.0, (m * p)); }));  // multipleComparisons.ts:721
       }
       case 2: {
-        return js::cast<js::Array<double>>(P.map([&](double p) -> double { return js::fn_of(sidakLike, "sidakLike")(p, m); }));  // multipleComparisons.ts:722
+        return js::cast<js::Array<double>>(P.map([&](double p) -> double { return js::fn_of(sidakLike, "sidakLike")(p, m); }));  // multipleComparisons.ts:723
       }
       case 3: {
         {
-          js::Array<double> r = js::fn_of(ranks, "ranks")(false);  // multipleComparisons.ts:724
-          return js::cast<js::Array<double>>(P.map([&](double p, double k) -> double { return js::Math::min(1.0, ((((m + 1.0) - js::get(r, js::ii(k)))) * p)); }));  // multipleComparisons.ts:725
+          js::Array<double> r = js::fn_of(ranks, "ranks")(false);  // multipleComparisons.ts:725
+          return js::cast<js::Array<double>>(P.map([&](double p, double k) -> double { return js::Math::min(1.0, ((((m + 1.0) - js::get(r, js::ii(k)))) * p)); }));  // multipleComparisons.ts:726
         }
       }
       case 4: {
         {
-          js::Array<double> r = js::fn_of(ranks, "ranks")(false);  // multipleComparisons.ts:728
-          return js::cast<js::Array<double>>(P.map([&](double p, double k) -> double { return js::fn_of(sidakLike, "sidakLike")(p, ((m + 1.0) - js::get(r, js::ii(k)))); }));  // multipleComparisons.ts:729
+          js::Array<double> r = js::fn_of(ranks, "ranks")(false);  // multipleComparisons.ts:729
+          return js::cast<js::Array<double>>(P.map([&](double p, double k) -> double { return js::fn_of(sidakLike, "sidakLike")(p, ((m + 1.0) - js::get(r, js::ii(k)))); }));  // multipleComparisons.ts:730
         }
       }
       case 5: {
         {
-          js::Array<double> r = js::fn_of(ranks, "ranks")(true);  // multipleComparisons.ts:732
-          return js::cast<js::Array<double>>(P.map([&](double p, double k) -> double { return js::Math::min(1.0, (js::get(r, js::ii(k)) * p)); }));  // multipleComparisons.ts:733
+          js::Array<double> r = js::fn_of(ranks, "ranks")(true);  // multipleComparisons.ts:733
+          return js::cast<js::Array<double>>(P.map([&](double p, double k) -> double { return js::Math::min(1.0, (js::get(r, js::ii(k)) * p)); }));  // multipleComparisons.ts:734
         }
       }
       case 6: {
         {
-          js::Array<double> r = js::fn_of(ranks, "ranks")(true);  // multipleComparisons.ts:736
-          return js::cast<js::Array<double>>(P.map([&](double p, double k) -> double { return js::Math::min(1.0, (((m / (((m + 1.0) - js::get(r, js::ii(k)))))) * p)); }));  // multipleComparisons.ts:737
+          js::Array<double> r = js::fn_of(ranks, "ranks")(true);  // multipleComparisons.ts:737
+          return js::cast<js::Array<double>>(P.map([&](double p, double k) -> double { return js::Math::min(1.0, (((m / (((m + 1.0) - js::get(r, js::ii(k)))))) * p)); }));  // multipleComparisons.ts:738
         }
       }
       case 7: {
         {
-          js::Array<double> r = js::fn_of(ranks, "ranks")(true);  // multipleComparisons.ts:740
-          double h = 0.0;  // multipleComparisons.ts:741
+          js::Array<double> r = js::fn_of(ranks, "ranks")(true);  // multipleComparisons.ts:741
+          double h = 0.0;  // multipleComparisons.ts:742
           for (double l = 1.0; (l <= m); l++) {
-            (h += (1.0 / l));  // multipleComparisons.ts:742
-          }  // multipleComparisons.ts:742
-          return js::cast<js::Array<double>>(P.map([&](double p, double k) -> double { return js::Math::min(1.0, ((((m / (((m + 1.0) - js::get(r, js::ii(k)))))) * h) * p)); }));  // multipleComparisons.ts:743
+            (h += (1.0 / l));  // multipleComparisons.ts:743
+          }  // multipleComparisons.ts:743
+          return js::cast<js::Array<double>>(P.map([&](double p, double k) -> double { return js::Math::min(1.0, ((((m / (((m + 1.0) - js::get(r, js::ii(k)))))) * h) * p)); }));  // multipleComparisons.ts:744
         }
       }
       case 8: {
-        throw js::RangeError(js::concat(js::String("invalid method \""), js::to_string(method), js::String("\"")));  // multipleComparisons.ts:746
+        throw js::RangeError(js::concat(js::String("invalid method \""), js::to_string(method), js::String("\"")));  // multipleComparisons.ts:747
       }
     }
   }
   return js::cast<js::Array<double>>(js::undefined);  // (the end of the function)
 }
 
-// multipleComparisons.ts:810
+// multipleComparisons.ts:811
 js::Obj<::rs::htest::multipleComparisons::GlhtDunnettResult> glhtDunnett(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::multipleComparisons::GlhtDunnettOptions>>& options__arg) {
   js::Obj<::rs::htest::multipleComparisons::GlhtDunnettOptions> options = js::defaulted<js::Obj<::rs::htest::multipleComparisons::GlhtDunnettOptions>>(options__arg, [&]() { return [&]() { auto __o46 = js::make<::rs::htest::multipleComparisons::GlhtDunnettOptions>();  return __o46; }(); });
-  if (!js::options_known(options, ::rs::htest::multipleComparisons::GLHT_DUNNETT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::GLHT_DUNNETT_KEYS), js::arg_copy(js::String("glhtDunnett"))); }  // multipleComparisons.ts:812
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // multipleComparisons.ts:813
-  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:814
-  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // multipleComparisons.ts:815
-  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("glhtDunnett")), js::cast<js::Opt<bool>>(true));  // multipleComparisons.ts:816
-  auto __d47 = ::rs::htest::multipleComparisons::pooled(d);  // multipleComparisons.ts:817
+  if (!js::options_known(options, ::rs::htest::multipleComparisons::GLHT_DUNNETT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::multipleComparisons::GLHT_DUNNETT_KEYS), js::arg_copy(js::String("glhtDunnett"))); }  // multipleComparisons.ts:813
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // multipleComparisons.ts:814
+  (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // multipleComparisons.ts:815
+  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // multipleComparisons.ts:816
+  js::Obj<::rs::htest::multipleComparisons::Layout> d = ::rs::htest::multipleComparisons::levelsLayout(x, g, js::arg_copy(js::deref(options, "levels")->levels), js::arg_copy(js::String("glhtDunnett")), js::cast<js::Opt<bool>>(true));  // multipleComparisons.ts:817
+  auto __d47 = ::rs::htest::multipleComparisons::pooled(d);  // multipleComparisons.ts:818
   js::Array<double> m = js::deref(__d47, "m")->m;
   double s2 = js::deref(__d47, "s2")->s2;
   double df = js::deref(__d47, "df")->df;
   double k = js::deref(__d47, "k")->k;
-  double s = js::Math::sqrt(s2);  // multipleComparisons.ts:818
-  js::Array<double> idx = js::cast<js::Array<double>>(js::deref(d, "n")->n.slice(1.0).map([&](double _u, double i) -> double { return (i + 1.0); }));  // multipleComparisons.ts:819
-  js::Array<double> est = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (js::get(m, j) - js::get(m, js::ii(0.0))); }));  // multipleComparisons.ts:820
-  js::Array<double> seS = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (s * js::Math::sqrt(((1.0 / js::get(js::deref(d, "n")->n, j)) + (1.0 / js::get(js::deref(d, "n")->n, js::ii(0.0)))))); }));  // multipleComparisons.ts:821
-  js::Array<double> t = js::cast<js::Array<double>>(est.map([&](double e, double i) -> double { return (e / js::get(seS, js::ii(i))); }));  // multipleComparisons.ts:822
-  js::Array<double> estimate = js::cast<js::Array<double>>(est.map([&](double v) -> double { return ::rs::internal::summary::ldexp(v, k); }));  // multipleComparisons.ts:823
-  js::Array<double> se = js::cast<js::Array<double>>(seS.map([&](double v) -> double { return ::rs::internal::summary::ldexp(v, k); }));  // multipleComparisons.ts:824
-  js::Array<double> lambda = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (js::get(js::deref(d, "n")->n, j) / ((js::get(js::deref(d, "n")->n, j) + js::get(js::deref(d, "n")->n, js::ii(0.0))))); }));  // multipleComparisons.ts:825
-  js::Array<double> p = js::cast<js::Array<double>>(t.map([&](double v) -> double { return ((alternative == std::string_view("two.sided", 9)) ? ::rs::htest::dunnett::pDunnettUpper(v, lambda, df, true) : ::rs::htest::dunnett::pDunnettUpper(((alternative == std::string_view("greater", 7)) ? v : (-v)), lambda, df, false)); }));  // multipleComparisons.ts:826
-  return js::cast<js::Obj<::rs::htest::multipleComparisons::GlhtDunnettResult>>(::rs::htest::multipleComparisons::withLayoutUsage<js::Obj<::rs::_anon::glhtDunnett_Anon>>(d, [&]() { auto __o48 = js::make<::rs::_anon::glhtDunnett_Anon>(); __o48->names = js::cast<js::Array<js::String>>(idx.map([&](double j) -> js::String { return js::concat(js::get_opt(js::deref(d, "labels")->labels, j), js::String(" - "), js::get_opt(js::deref(d, "labels")->labels, js::ii(0.0))); })); __o48->estimate = estimate; __o48->se = se; __o48->t = t; __o48->p = p; __o48->stdError = se; __o48->tValue = t; __o48->pValue = p; __o48->df = df; __o48->warnings = js::Array<js::Undefined>{}; js::spread_fields(__o48, ::rs::htest::multipleComparisons::sideAsked(alternative)); return __o48; }()));  // multipleComparisons.ts:831
+  double s = js::Math::sqrt(s2);  // multipleComparisons.ts:819
+  js::Array<double> idx = js::cast<js::Array<double>>(js::deref(d, "n")->n.slice(1.0).map([&](double _u, double i) -> double { return (i + 1.0); }));  // multipleComparisons.ts:820
+  js::Array<double> est = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (js::get(m, j) - js::get(m, js::ii(0.0))); }));  // multipleComparisons.ts:821
+  js::Array<double> seS = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (s * js::Math::sqrt(((1.0 / js::get(js::deref(d, "n")->n, j)) + (1.0 / js::get(js::deref(d, "n")->n, js::ii(0.0)))))); }));  // multipleComparisons.ts:822
+  js::Array<double> t = js::cast<js::Array<double>>(est.map([&](double e, double i) -> double { return (e / js::get(seS, js::ii(i))); }));  // multipleComparisons.ts:823
+  js::Array<double> estimate = js::cast<js::Array<double>>(est.map([&](double v) -> double { return ::rs::internal::summary::ldexp(v, k); }));  // multipleComparisons.ts:824
+  js::Array<double> se = js::cast<js::Array<double>>(seS.map([&](double v) -> double { return ::rs::internal::summary::ldexp(v, k); }));  // multipleComparisons.ts:825
+  js::Array<double> lambda = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return (js::get(js::deref(d, "n")->n, j) / ((js::get(js::deref(d, "n")->n, j) + js::get(js::deref(d, "n")->n, js::ii(0.0))))); }));  // multipleComparisons.ts:826
+  js::Array<double> p = js::cast<js::Array<double>>(t.map([&](double v) -> double { return ((alternative == std::string_view("two.sided", 9)) ? ::rs::htest::dunnett::pDunnettUpper(v, lambda, df, true) : ::rs::htest::dunnett::pDunnettUpper(((alternative == std::string_view("greater", 7)) ? v : (-v)), lambda, df, false)); }));  // multipleComparisons.ts:827
+  return js::cast<js::Obj<::rs::htest::multipleComparisons::GlhtDunnettResult>>(::rs::htest::multipleComparisons::withLayoutUsage<js::Obj<::rs::_anon::glhtDunnett_Anon>>(d, [&]() { auto __o48 = js::make<::rs::_anon::glhtDunnett_Anon>(); __o48->names = js::cast<js::Array<js::String>>(idx.map([&](double j) -> js::String { return js::concat(js::get_opt(js::deref(d, "labels")->labels, j), js::String(" - "), js::get_opt(js::deref(d, "labels")->labels, js::ii(0.0))); })); __o48->estimate = estimate; __o48->se = se; __o48->t = t; __o48->p = p; __o48->stdError = se; __o48->tValue = t; __o48->pValue = p; __o48->df = df; __o48->warnings = js::Array<js::Undefined>{}; js::spread_fields(__o48, ::rs::htest::multipleComparisons::sideAsked(alternative)); return __o48; }()));  // multipleComparisons.ts:832
 }
 
 }  // namespace rs::htest::multipleComparisons

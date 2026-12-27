@@ -53,7 +53,7 @@ js::Array<double> checkState(const std::variant<js::Array<double>, js::Float64Ar
   }  // lecuyer.ts:60
   js::Array<double> s = js::Array<double>{};  // lecuyer.ts:61
   for (double i = 1.0; (i <= 6.0); i++) {
-    double v = js::cast<double>(js::visit_as<js::Opt<double>>(state, [&](const auto& __v1) { return js::get(__v1, i); }));  // lecuyer.ts:63
+    double v = js::visit_as<double>(state, [&](const auto& __v1) { return js::get(__v1, js::ii(i)); });  // lecuyer.ts:63
     if (((!js::Number::isInteger(v) || (v < (-2147483648.0))) || (v > 4294967295.0))) {
       throw js::RangeError(js::String("the random seed state must hold 32-bit integers"));  // lecuyer.ts:64
     }  // lecuyer.ts:64

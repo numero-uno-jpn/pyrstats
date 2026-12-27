@@ -273,7 +273,7 @@ js::Array<double> adjustment(const js::Array<double>& th, const js::Obj<::rs::mo
 
 // betareg.ts:347
 js::Obj<::rs::_anon::scaleColumns_Result> scaleColumns(const js::Array<js::Array<double>>& m) {
-  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o17 = js::get_opt(m, js::ii(0.0)); if (js::is_nullish(__o17)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o17))); }(), [&]() { return 0.0; });  // betareg.ts:348
+  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o17 = js::get_opt(m, js::ii(0.0)); if (js::is_nullish(__o17)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o17)); }(), [&]() { return 0.0; });  // betareg.ts:348
   double n = js::length(m);  // betareg.ts:348
   double icpt = js::Array_from_length<bool>(k, [&](js::Value _u, double j) -> bool { return m.every([&](js::Array<double> r) -> bool { return js::seq(js::get_opt(r, js::ii(j)), 1.0); }); }).indexOf(true);  // betareg.ts:349
   js::Array<double> centre = js::Array_from_length<double>(k, [&](js::Value _u, double j) -> double { return ((((j == icpt) || (icpt < 0.0)) ? 0.0 : (js::cast<double>(m.reduce([&](double s, js::Array<double> r) -> double { return (s + js::get(r, js::ii(j))); }, 0.0)) / n))); });  // betareg.ts:350
@@ -377,7 +377,7 @@ js::Obj<::rs::models::betareg::BetaregResult> betaregFit(const js::String& formu
   if (js::is_undefined(y)) {
     throw js::TypeError(js::String("the response must be numeric"));  // betareg.ts:432
   }  // betareg.ts:432
-  if ((js::length(js::cast<js::Array<double>>(y)) == 0.0)) {
+  if ((js::length_as<js::Array<double>>(y) == 0.0)) {
     throw js::RangeError(js::String("empty model"));  // betareg.ts:434
   }  // betareg.ts:434
   if (js::cast<js::Array<double>>(y).some([&](double v) -> bool { return !(((v >= 0.0) && (v <= 1.0))); })) {
@@ -429,7 +429,7 @@ js::Obj<::rs::models::betareg::BetaregResult> betaregFit(const js::String& formu
     throw js::RangeError(js::String("weights must be finite and non-negative"));  // betareg.ts:456
   }  // betareg.ts:456
   js::Array<js::Array<double>> x = js::deref(d, "x")->x;  // betareg.ts:457
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o38 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o38)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o38))); }(), [&]() { return 0.0; });  // betareg.ts:457
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o38 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o38)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o38)); }(), [&]() { return 0.0; });  // betareg.ts:457
   double q = js::length(js::get(z, js::ii(0.0)));  // betareg.ts:457
   double k = (p + q);  // betareg.ts:457
   if ((p == 0.0)) {
@@ -580,7 +580,7 @@ js::Obj<::rs::models::betareg::BetaregResult> betaregFit(const js::String& formu
 });  // betareg.ts:562
   double nobs = js::length(weights.filter([&](double w) -> bool { return (w > 0.0); }));  // betareg.ts:563
   js::Array<js::String> precisionNames = ((js::is_undefined(parsedZ) && (linkPhiName == std::string_view("identity", 8))) ? js::Array<js::String>{js::String("(phi)")} : js::cast<js::Array<js::String>>(zNames.map([&](js::String nm) -> js::String { return js::concat(js::String("(phi)_"), nm); })));  // betareg.ts:564
-  js::Obj<::rs::models::betareg::BetaregResult> result = [&]() { auto __o42 = js::make<::rs::models::betareg::BetaregResult>(); __o42->coefficients = [&]() { auto __o43 = js::make<::rs::models::betareg::BetaregCoefficients>(); __o43->mean = th.slice(0.0, js::cast<js::Opt<double>>(p)); __o43->precision = th.slice(p); return __o43; }(); __o42->meanNames = js::deref(d, "colNames")->colNames.slice(); __o42->precisionNames = precisionNames; __o42->names = js::array_lit<js::String>{js::spread(js::deref(d, "colNames")->colNames), js::spread(precisionNames)}.a; __o42->vcov = vcov; __o42->loglik = js::deref(cur, "ll")->ll; __o42->pseudoRSquared = (((sxy * sxy)) / ((sxx * syy))); __o42->fitted = js::deref(cur, "mu")->mu; __o42->linearPredictor = js::deref(cur, "e1")->e1; __o42->precision = js::deref(cur, "phi")->phi; __o42->link = linkName; __o42->linkPhi = linkPhiName; __o42->type = type; __o42->n = js::length(js::cast<js::Array<double>>(y)); __o42->nobs = nobs; __o42->dfNull = (nobs - 2.0); __o42->dfResidual = (nobs - k); __o42->iterations = iterations; __o42->converged = converged; __o42->model = model; __o42->warnings = warnings; return __o42; }();  // betareg.ts:565
+  js::Obj<::rs::models::betareg::BetaregResult> result = [&]() { auto __o42 = js::make<::rs::models::betareg::BetaregResult>(); __o42->coefficients = [&]() { auto __o43 = js::make<::rs::models::betareg::BetaregCoefficients>(); __o43->mean = th.slice(0.0, js::cast<js::Opt<double>>(p)); __o43->precision = th.slice(p); return __o43; }(); __o42->meanNames = js::deref(d, "colNames")->colNames.slice(); __o42->precisionNames = precisionNames; __o42->names = js::array_lit<js::String>{js::spread(js::deref(d, "colNames")->colNames), js::spread(precisionNames)}.a; __o42->vcov = vcov; __o42->loglik = js::deref(cur, "ll")->ll; __o42->pseudoRSquared = (((sxy * sxy)) / ((sxx * syy))); __o42->fitted = js::deref(cur, "mu")->mu; __o42->linearPredictor = js::deref(cur, "e1")->e1; __o42->precision = js::deref(cur, "phi")->phi; __o42->link = linkName; __o42->linkPhi = linkPhiName; __o42->type = type; __o42->n = js::length_as<js::Array<double>>(y); __o42->nobs = nobs; __o42->dfNull = (nobs - 2.0); __o42->dfResidual = (nobs - k); __o42->iterations = iterations; __o42->converged = converged; __o42->model = model; __o42->warnings = warnings; return __o42; }();  // betareg.ts:565
   if (!js::is_undefined(bias)) {
     (js::deref(result, "bias")->bias = bias);  // betareg.ts:571
   }  // betareg.ts:571

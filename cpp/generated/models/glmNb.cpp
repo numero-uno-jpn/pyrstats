@@ -35,7 +35,7 @@ js::Obj<::rs::models::glmNb::ThetaData> thetaData(const std::variant<js::Array<d
   }  // glmNb.ts:114
   js::Obj<::rs::models::glmNb::ThetaData> out = [&]() { auto __o3 = js::make<::rs::models::glmNb::ThetaData>(); __o3->y = js::Array<double>{}; __o3->mu = js::Array<double>{}; __o3->w = js::Array<double>{}; return __o3; }();  // glmNb.ts:115
   for (double i = 0.0; (i < n); i++) {
-    auto __d4 = std::array<double, 3>{js::cast<double>(js::visit_as<js::Opt<double>>(y, [&](const auto& __v5) { return js::get(__v5, i); })), js::cast<double>(js::visit_as<js::Opt<double>>(mu, [&](const auto& __v6) { return js::get(__v6, i); })), (js::is_undefined(weights) ? 1.0 : js::cast<double>(js::visit_as<js::Opt<double>>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(weights), [&](const auto& __v7) { return js::get(__v7, i); })))};  // glmNb.ts:117
+    auto __d4 = std::array<double, 3>{js::visit_as<double>(y, [&](const auto& __v5) { return js::get(__v5, js::ii(i)); }), js::visit_as<double>(mu, [&](const auto& __v6) { return js::get(__v6, js::ii(i)); }), (js::is_undefined(weights) ? 1.0 : js::visit_as<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(weights), [&](const auto& __v7) { return js::get(__v7, js::ii(i)); }))};  // glmNb.ts:117
     double yi = __d4[0];
     double mi = __d4[1];
     double wi = __d4[2];
@@ -421,8 +421,8 @@ js::Obj<::rs::_anon::mlCore_Result> mlCore(const js::Obj<::rs::models::glmNb::Th
 // glmNb.ts:453
 js::Obj<::rs::models::glmNb::ThetaMlResult> thetaMl(std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::models::glm::GlmResult>> first, js::Opt<std::variant<js::Array<double>, js::Float64Array>> mu, js::Opt<js::Obj<::rs::models::glmNb::ThetaOptions>> options) {
   if (!js::options_known(options, ::rs::models::glmNb::THETA_ML_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmNb::THETA_ML_KEYS), js::arg_copy(js::String("thetaMl"))); }  // glmNb.ts:455
-  (first = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::models::glm::GlmResult>>>(first));  // glmNb.ts:456
-  (mu = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(mu));  // glmNb.ts:457
+  (first = js::na_numbers(first, [&]() -> std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::models::glm::GlmResult>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::models::glm::GlmResult>>>(first); }));  // glmNb.ts:456
+  (mu = js::na_numbers(mu, [&]() -> js::Opt<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(mu); }));  // glmNb.ts:457
   (options = ::rs::internal::missing::naOptions<js::Opt<js::Obj<::rs::models::glmNb::ThetaOptions>>>(options, js::arg_copy(js::Array<js::String>{js::String("weights")})));  // glmNb.ts:458
   js::Obj<::rs::_anon::thetaArgs_Result> d = ::rs::models::glmNb::thetaArgs(first, mu, options, js::arg_copy(js::String("thetaMl")));  // glmNb.ts:459
   js::Obj<::rs::_anon::mlCore_Result> r = ::rs::models::glmNb::mlCore(js::cast<js::Obj<::rs::models::glmNb::ThetaData>>(d), js::arg_copy(js::String("thetaMl")));  // glmNb.ts:460
@@ -450,8 +450,8 @@ double dfrOf(const js::Obj<::rs::_anon::dfrOf_d>& d, js::Opt<double> dfr, const 
 // glmNb.ts:507
 js::Obj<::rs::models::glmNb::ThetaResult> thetaMd(std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::models::glm::GlmResult>> first, js::Opt<std::variant<js::Array<double>, js::Float64Array>> mu, js::Opt<double> dfr, js::Opt<js::Obj<::rs::models::glmNb::ThetaOptions>> options) {
   if (!js::options_known(options, ::rs::models::glmNb::THETA_MD_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmNb::THETA_MD_KEYS), js::arg_copy(js::String("thetaMd"))); }  // glmNb.ts:509
-  (first = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::models::glm::GlmResult>>>(first));  // glmNb.ts:510
-  (mu = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(mu));  // glmNb.ts:511
+  (first = js::na_numbers(first, [&]() -> std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::models::glm::GlmResult>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::models::glm::GlmResult>>>(first); }));  // glmNb.ts:510
+  (mu = js::na_numbers(mu, [&]() -> js::Opt<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(mu); }));  // glmNb.ts:511
   (dfr = ::rs::internal::missing::naNumber<js::Opt<double>>(dfr));  // glmNb.ts:512
   (options = ::rs::internal::missing::naOptions<js::Opt<js::Obj<::rs::models::glmNb::ThetaOptions>>>(options, js::arg_copy(js::Array<js::String>{js::String("weights")})));  // glmNb.ts:513
   js::Obj<::rs::_anon::thetaArgs_Result> d = ::rs::models::glmNb::thetaArgs(first, mu, options, js::arg_copy(js::String("thetaMd")));  // glmNb.ts:514
@@ -476,8 +476,8 @@ js::Obj<::rs::models::glmNb::ThetaResult> thetaMd(std::variant<js::Array<double>
 // glmNb.ts:553
 js::Obj<::rs::models::glmNb::ThetaResult> thetaMm(std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::models::glm::GlmResult>> first, js::Opt<std::variant<js::Array<double>, js::Float64Array>> mu, js::Opt<double> dfr, js::Opt<js::Obj<::rs::models::glmNb::ThetaOptions>> options) {
   if (!js::options_known(options, ::rs::models::glmNb::THETA_MM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmNb::THETA_MM_KEYS), js::arg_copy(js::String("thetaMm"))); }  // glmNb.ts:555
-  (first = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::models::glm::GlmResult>>>(first));  // glmNb.ts:556
-  (mu = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(mu));  // glmNb.ts:557
+  (first = js::na_numbers(first, [&]() -> std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::models::glm::GlmResult>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::models::glm::GlmResult>>>(first); }));  // glmNb.ts:556
+  (mu = js::na_numbers(mu, [&]() -> js::Opt<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(mu); }));  // glmNb.ts:557
   (dfr = ::rs::internal::missing::naNumber<js::Opt<double>>(dfr));  // glmNb.ts:558
   (options = ::rs::internal::missing::naOptions<js::Opt<js::Obj<::rs::models::glmNb::ThetaOptions>>>(options, js::arg_copy(js::Array<js::String>{js::String("weights")})));  // glmNb.ts:559
   js::Obj<::rs::_anon::thetaArgs_Result> d = ::rs::models::glmNb::thetaArgs(first, mu, options, js::arg_copy(js::String("thetaMm")));  // glmNb.ts:560
@@ -512,8 +512,8 @@ std::variant<js::Obj<::rs::models::glmNb::GlmNbFormulaResult>, js::Obj<::rs::mod
   std::variant<js::Obj<::rs::models::glmNb::GlmNbFormulaOptions>, js::Obj<::rs::models::glmNb::GlmNbOptions>> options = js::defaulted<std::variant<js::Obj<::rs::models::glmNb::GlmNbFormulaOptions>, js::Obj<::rs::models::glmNb::GlmNbOptions>>>(options__arg, [&]() { return js::cast<std::variant<js::Obj<::rs::models::glmNb::GlmNbFormulaOptions>, js::Obj<::rs::models::glmNb::GlmNbOptions>>>([&]() { auto __o62 = js::make<::rs::models::glmNb::GlmNbFormulaOptions>();  return __o62; }()); });
   ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmNb::GLM_NB_KEYS), js::arg_copy(js::String("glmNb")));  // glmNb.ts:688
   ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("link")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmNb::GLM_NB_LINK_KEYS), js::arg_copy(js::String("glmNb")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("link"))));  // glmNb.ts:689
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(x));  // glmNb.ts:690
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(y));  // glmNb.ts:691
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(x); }));  // glmNb.ts:690
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(y); }));  // glmNb.ts:691
   (options = ::rs::internal::missing::naOptions<std::variant<js::Obj<::rs::models::glmNb::GlmNbFormulaOptions>, js::Obj<::rs::models::glmNb::GlmNbOptions>>>(options, js::arg_copy(js::Array<js::String>{js::String("start"), js::String("weights"), js::String("offset")})));  // glmNb.ts:692
   if ((!js::is_string(x) && !js::is_undefined(js::visit_ref<js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>>>(options, [&](const auto& __v63) -> const js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>>& { return __v63->levels; })))) {
     throw js::RangeError(js::String("glmNb: levels applies to the formula form only (the response of the matrix form is a count, not two labels)"));  // glmNb.ts:696

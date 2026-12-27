@@ -623,20 +623,20 @@ js::Obj<::rs::io::delim::ReadTableResult> read(const js::String& fn, const js::V
     if (js::is_undefined(js::deref(options, "colNames")->colNames)) {
       throw js::RangeError(js::String("no lines available in input"));  // delim.ts:704
     }  // delim.ts:704
-    if ((js::Array_isArray(js::deref(options, "rowNames")->rowNames) && (js::length(js::cast<js::Array<js::Value>>(js::deref(options, "rowNames")->rowNames)) != 0.0))) {
+    if ((js::Array_isArray(js::deref(options, "rowNames")->rowNames) && (js::length_as<js::Array<js::Value>>(js::deref(options, "rowNames")->rowNames) != 0.0))) {
       throw js::RangeError(js::String("invalid 'row.names' length"));  // delim.ts:705
     }  // delim.ts:705
     js::Opt<std::variant<double, js::Array<js::String>, js::Null, js::String>> rn0 = js::deref(options, "rowNames")->rowNames;  // delim.ts:706
     if ((js::is_string(rn0) && !js::cast<js::Array<js::String>>(js::deref(options, "colNames")->colNames).includes(js::cast<js::String>(rn0)))) {
       throw js::RangeError(js::String("attempt to select less than one element in get1index"));  // delim.ts:707
     }  // delim.ts:707
-    if ((js::is_number(rn0) && (((js::cast<double>(rn0) < 1.0) || (js::cast<double>(rn0) > js::length(js::cast<js::Array<js::String>>(js::deref(options, "colNames")->colNames))))))) {
+    if ((js::is_number(rn0) && (((js::cast<double>(rn0) < 1.0) || (js::cast<double>(rn0) > js::length_as<js::Array<js::String>>(js::deref(options, "colNames")->colNames)))))) {
       throw js::RangeError(js::String("subscript out of bounds"));  // delim.ts:708
     }  // delim.ts:708
     js::Dict<js::Array<js::Opt<std::variant<bool, double, js::String>>>> data = [&]() { js::Dict<js::Array<js::Opt<std::variant<bool, double, js::String>>>> __o36;  return __o36; }();  // delim.ts:709
     js::Array<js::String> names0 = ((js::nullish<bool>(js::deref(options, "checkNames")->checkNames, [&]() { return true; })) ? ::rs::io::delim::makeNames(js::arg_copy(js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(js::deref(options, "colNames")->colNames))}.a)) : ::rs::io::delim::makeUnique(js::arg_copy(js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(js::deref(options, "colNames")->colNames))}.a)));  // delim.ts:710
     js::Opt<std::variant<js::Array<js::Opt<js::String>>, js::Dict<js::Opt<js::String>>, js::Null, js::String>> cc0 = js::deref(options, "colClasses")->colClasses;  // delim.ts:711
-    auto cls0 = [&](double j) -> js::Opt<std::variant<js::Null, js::String>> { return (((js::is_undefined(cc0) || js::is_null(cc0)) ? js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::undefined) : js::cast<js::Opt<std::variant<js::Null, js::String>>>((js::is_string(cc0) ? js::cast<js::Opt<js::String>>(cc0) : (js::Array_isArray(cc0) ? js::nullish<js::Opt<js::String>>(js::get((js::cast<js::Array<js::Opt<js::String>>>(cc0)), js::mod(j, js::length(js::cast<js::Array<js::Value>>(cc0)))), [&]() { return js::cast<js::Opt<js::String>>(js::undefined); }) : js::get((js::cast<js::Dict<js::Opt<js::String>>>(cc0)), js::get_elem<js::String>(js::deref(options, "colNames")->colNames, j))))))); };  // delim.ts:712
+    auto cls0 = [&](double j) -> js::Opt<std::variant<js::Null, js::String>> { return (((js::is_undefined(cc0) || js::is_null(cc0)) ? js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::undefined) : js::cast<js::Opt<std::variant<js::Null, js::String>>>((js::is_string(cc0) ? js::cast<js::Opt<js::String>>(cc0) : (js::Array_isArray(cc0) ? js::nullish<js::Opt<js::String>>(js::get((js::cast<js::Array<js::Opt<js::String>>>(cc0)), js::mod(j, js::length_as<js::Array<js::Value>>(cc0))), [&]() { return js::cast<js::Opt<js::String>>(js::undefined); }) : js::get((js::cast<js::Dict<js::Opt<js::String>>>(cc0)), js::get_elem<js::String>(js::deref(options, "colNames")->colNames, j))))))); };  // delim.ts:712
     js::Array<js::Obj<::rs::io::delim::TableColumn>> columns0 = js::Array<js::Obj<::rs::io::delim::TableColumn>>{};  // delim.ts:714
     double drop0 = (js::is_number(rn0) ? (js::cast<double>(rn0) - 1.0) : (js::is_string(rn0) ? js::cast<js::Array<js::String>>(js::deref(options, "colNames")->colNames).indexOf(js::cast<js::String>(rn0)) : (-1.0)));  // delim.ts:715
     names0.forEach([&](js::String n0, double j) -> void {
@@ -651,8 +651,8 @@ js::Obj<::rs::io::delim::ReadTableResult> read(const js::String& fn, const js::V
     return js::cast<js::Obj<::rs::io::delim::ReadTableResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::read_Anon>>(fn, [&]() { auto __o39 = js::make<::rs::_anon::read_Anon>(); __o39->data = ::rs::internal::dataMark::markData<js::Dict<js::Array<js::Opt<std::variant<bool, double, js::String>>>>>(data); __o39->columns = columns0; __o39->levels = js::Value(js::Dict<js::Value>()); __o39->rowNames = js::Null{}; __o39->nrow = 0.0; __o39->encoding = encoding; __o39->warnings = warnings; return __o39; }(), js::Array<js::Value>{}));  // delim.ts:723
   }  // delim.ts:702
   js::Opt<js::Array<js::String>> givenNames = js::deref(options, "colNames")->colNames;  // delim.ts:730
-  double firstLen = js::nullish<double>([&]() -> js::Opt<double> { auto __o40 = js::get_opt(records, js::ii(0.0)); if (js::is_nullish(__o40)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<js::Obj<::rs::io::delim::Field>>>(__o40))); }(), [&]() { return 0.0; });  // delim.ts:731
-  double col1 = js::nullish<double>([&]() -> js::Opt<double> { auto __o41 = givenNames; if (js::is_nullish(__o41)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<js::String>>(__o41))); }(), [&]() { return firstLen; });  // delim.ts:732
+  double firstLen = js::nullish<double>([&]() -> js::Opt<double> { auto __o40 = js::get_opt(records, js::ii(0.0)); if (js::is_nullish(__o40)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<js::Obj<::rs::io::delim::Field>>>(__o40)); }(), [&]() { return 0.0; });  // delim.ts:731
+  double col1 = js::nullish<double>([&]() -> js::Opt<double> { auto __o41 = givenNames; if (js::is_nullish(__o41)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<js::String>>(__o41)); }(), [&]() { return firstLen; });  // delim.ts:732
   auto lookAt = [&](bool h) -> js::Array<js::Array<js::Obj<::rs::io::delim::Field>>> { return records.slice(1.0, js::cast<js::Opt<double>>(((nrows > 0.0) ? js::Math::trunc(js::Math::min(5.0, (((h ? 1.0 : 0.0)) + nrows))) : 5.0))); };  // delim.ts:733
   auto colsOf = [&](bool h) -> double { return js::Math::max(col1, ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::fn_of(lookAt, "lookAt")(h).map([&](js::Array<js::Obj<::rs::io::delim::Field>> r) -> double { return js::length(r); })))))); };  // delim.ts:734
   if (js::is_undefined(header)) {
@@ -668,7 +668,7 @@ js::Obj<::rs::io::delim::ReadTableResult> read(const js::String& fn, const js::V
     (records = js::Array<js::Array<js::Obj<::rs::io::delim::Field>>>{});  // delim.ts:742
   }  // delim.ts:742
   bool rlabp = (js::truthy(header) && ((ncol - col1) == 1.0));  // delim.ts:743
-  if ((((js::truthy(header) && !dropData) && !js::is_undefined(givenNames)) && (firstLen != js::length(js::cast<js::Array<js::String>>(givenNames))))) {
+  if ((((js::truthy(header) && !dropData) && !js::is_undefined(givenNames)) && (firstLen != js::length_as<js::Array<js::String>>(givenNames)))) {
     warnings.push(js::String("header and 'col.names' are of different lengths"));  // delim.ts:744
   }  // delim.ts:744
   js::Array<js::String> rawNames = (!js::is_undefined(givenNames) ? js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(givenNames))}.a : (!js::is_null(headerFields) ? js::cast<js::Array<js::String>>(js::cast<js::Array<js::Obj<::rs::io::delim::Field>>>(headerFields).map([&](js::Obj<::rs::io::delim::Field> f) -> js::String { return js::deref(f, "text")->text; })) : js::Array_from_length<js::String>(ncol, [&](js::Value _u, double j) -> js::String { return js::concat(js::String("V"), (j + 1.0)); })));  // delim.ts:745
@@ -747,7 +747,7 @@ js::Obj<::rs::io::delim::ReadTableResult> read(const js::String& fn, const js::V
     return js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::cast<js::Opt<js::String>>(cc));  // delim.ts:815
   }  // delim.ts:815
   if (js::Array_isArray(cc)) {
-    return ((js::length(js::cast<js::Array<js::Value>>(cc)) == 0.0) ? js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::undefined) : js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::nullish<js::Opt<js::String>>(js::get((js::cast<js::Array<js::Opt<js::String>>>(cc)), js::mod(j, js::length(js::cast<js::Array<js::Value>>(cc)))), [&]() { return js::cast<js::Opt<js::String>>(js::undefined); })));  // delim.ts:816
+    return ((js::length_as<js::Array<js::Value>>(cc) == 0.0) ? js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::undefined) : js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::nullish<js::Opt<js::String>>(js::get((js::cast<js::Array<js::Opt<js::String>>>(cc)), js::mod(j, js::length_as<js::Array<js::Value>>(cc))), [&]() { return js::cast<js::Opt<js::String>>(js::undefined); })));  // delim.ts:816
   }  // delim.ts:816
   js::Dict<js::Opt<js::String>> rec = js::cast<js::Dict<js::Opt<js::String>>>(cc);  // delim.ts:817
   js::String key = (js::has_in(rec, js::get(rawNames, j)) ? js::get(rawNames, j) : js::get(names, j));  // delim.ts:818
@@ -813,7 +813,7 @@ js::Obj<::rs::io::delim::ReadTableResult> read(const js::String& fn, const js::V
   bool allDropped = (kept.every([&](double j) -> bool { return js::seq(js::fn_of(clsOf, "clsOf")(j), js::String("NULL")); }) && (js::length(kept) > 0.0));  // delim.ts:865
   double nrow = ((allDropped && (((rowCol < 0.0) || js::seq(js::fn_of(clsOf, "clsOf")(rowCol), js::String("NULL"))))) ? 0.0 : js::length(rows));  // delim.ts:866
   if (js::Array_isArray(rn)) {
-    if ((js::length(js::cast<js::Array<js::Value>>(rn)) != nrow)) {
+    if ((js::length_as<js::Array<js::Value>>(rn) != nrow)) {
       throw js::RangeError(js::String("invalid 'row.names' length"));  // delim.ts:868
     }  // delim.ts:868
     (rowNames = js::cast<js::Opt<js::Array<js::String>>>(js::array_lit<js::Value>{js::spread(js::cast<js::Array<js::Value>>(rn))}.a));  // delim.ts:869
@@ -835,7 +835,7 @@ js::Obj<::rs::io::delim::ReadTableResult> read(const js::String& fn, const js::V
       warnings.push(js::concat(js::String("the row names of "), ::rs::io::delim::lineList(missing), js::String(" are missing: read as \"NA\"")));  // delim.ts:883
     }  // delim.ts:883
   }  // delim.ts:871
-  if ((!js::is_null(rowNames) && (js::Set<js::String>(js::cast<js::Array<js::String>>(rowNames)).size() != js::length(js::cast<js::Array<js::String>>(rowNames))))) {
+  if ((!js::is_null(rowNames) && (js::Set<js::String>(js::cast<js::Array<js::String>>(rowNames)).size() != js::length_as<js::Array<js::String>>(rowNames)))) {
     if (strict) {
       throw js::RangeError(js::String("duplicate 'row.names' are not allowed"));  // delim.ts:886
     }  // delim.ts:886

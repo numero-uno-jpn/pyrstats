@@ -334,6 +334,221 @@
   },
   {
    "entry": "causal",
+   "name": "lmWeightit",
+   "id": "causal/weightitModels/lmWeightit",
+   "doc": "A linear model of the outcome weighted by the weights of {@link weightit }, with a variance that takes into account that\nthe weights were estimated. Equivalent to `WeightIt::lm_weightit()` in R. The call followed is\n`lm_weightit(y ~ x, data, weightit = w, vcov)` and its `summary(, ci = TRUE)`.\n\nWith the treatment as the only column of `x`, its coefficient is the weighted difference of means. `vcov: \"asympt\"`\nis the sandwich variance of the equations of the weights and of the outcome model stacked (Stefanski & Boos 2002;\nLunceford & Davidian 2004), for every method and estimand of {@link weightit } with the logit link; it is usually, not\nalways, smaller than `\"HC0\"`, which takes the weights as fixed. The tests and intervals use the normal distribution.\n\nUnits with a missing outcome or a missing value of `x` are left out of the outcome model but keep their part in the\nestimation of the weights, which must have been estimated with them (R stops). Not covered, and errors with\n`\"asympt\"`: trimmed or otherwise changed weights, other links, an estimation of the weights that did not converge or\nseparates the groups.",
+   "params": [
+    {
+     "name": "x",
+     "optional": false,
+     "rest": false,
+     "type": "MatrixInput | Sample",
+     "doc": "The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor)."
+    },
+    {
+     "name": "y",
+     "optional": false,
+     "rest": false,
+     "type": "Sample",
+     "doc": "The outcome, one value per unit, in the order of the weights."
+    },
+    {
+     "name": "options",
+     "optional": false,
+     "rest": false,
+     "type": "LmWeightitOptions",
+     "doc": "See {@link LmWeightitOptions}: the weights and the variance.",
+     "options": [
+      {
+       "name": "weightit",
+       "required": true,
+       "nullable": false,
+       "type": "WeightitResult",
+       "doc": "The result of `weightit()` for the same units, in the same order as the rows of `x`."
+      },
+      {
+       "name": "vcov",
+       "required": false,
+       "nullable": false,
+       "type": "WeightitVcovType",
+       "doc": "The variance (R's `vcov`): `\"asympt\"` (default) takes the estimation of the weights into account, `\"HC0\"` takes\nthem as fixed. `\"asympt\"` is an error for trimmed weights and those it is not available for (R's default changes to\n`\"HC0\"` there)."
+      },
+      {
+       "name": "confLevel",
+       "required": false,
+       "nullable": false,
+       "type": "number",
+       "doc": "Confidence level of `lower` and `upper` (default 0.95)."
+      },
+      {
+       "name": "naAction",
+       "required": false,
+       "nullable": false,
+       "type": "\"omit\" | \"fail\"",
+       "doc": "Units with a missing value in the outcome model: `\"omit\"` (default) leaves them out of that model, their part in the\nestimation of the weights being kept in the variance; `\"fail\"` is an error (as R, whatever its `na.action`)."
+      }
+     ]
+    }
+   ],
+   "returns": ""
+  },
+  {
+   "entry": "causal",
+   "name": "glmWeightit",
+   "id": "causal/weightitModels/glmWeightit",
+   "doc": "A generalised linear model of the outcome weighted by the weights of {@link weightit }, with a variance that takes into\naccount that the weights were estimated. Equivalent to `WeightIt::glm_weightit()` in R. The call followed is\n`glm_weightit(y ~ x, data, family, weightit = w, vcov)` and its `summary(, ci = TRUE)`.\n\nAs {@link lmWeightit}, for the families gaussian, binomial (log odds ratios) and quasipoisson (log ratios of means; for\na 0/1 outcome log risk ratios) with their default links. The coefficients and limits are on the scale of the link:\ntake `exp` for the ratios.",
+   "params": [
+    {
+     "name": "x",
+     "optional": false,
+     "rest": false,
+     "type": "MatrixInput | Sample",
+     "doc": "The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor)."
+    },
+    {
+     "name": "y",
+     "optional": false,
+     "rest": false,
+     "type": "Sample | readonly (string | number | boolean | null)[]",
+     "doc": "The outcome, one value per unit, in the order of the weights (with `levels.y`, binomial, any two labels)."
+    },
+    {
+     "name": "options",
+     "optional": false,
+     "rest": false,
+     "type": "GlmWeightitOptions",
+     "doc": "See {@link GlmWeightitOptions}: the weights, the family and the variance.",
+     "options": [
+      {
+       "name": "family",
+       "required": false,
+       "nullable": false,
+       "type": "\"gaussian\" | \"binomial\" | \"quasipoisson\"",
+       "doc": "The family with its default link (default `\"gaussian\"`): `\"gaussian\"` (identity: differences of means),\n`\"binomial\"` (logit: log odds ratios) or `\"quasipoisson\"` (log: log ratios of means or risks)."
+      },
+      {
+       "name": "levels",
+       "required": false,
+       "nullable": false,
+       "type": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+       "doc": "The values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as {@link glm}'s."
+      },
+      {
+       "name": "weightit",
+       "required": true,
+       "nullable": false,
+       "type": "WeightitResult",
+       "doc": "The result of `weightit()` for the same units, in the same order as the rows of `x`."
+      },
+      {
+       "name": "vcov",
+       "required": false,
+       "nullable": false,
+       "type": "WeightitVcovType",
+       "doc": "The variance (R's `vcov`): `\"asympt\"` (default) takes the estimation of the weights into account, `\"HC0\"` takes\nthem as fixed. `\"asympt\"` is an error for trimmed weights and those it is not available for (R's default changes to\n`\"HC0\"` there)."
+      },
+      {
+       "name": "confLevel",
+       "required": false,
+       "nullable": false,
+       "type": "number",
+       "doc": "Confidence level of `lower` and `upper` (default 0.95)."
+      },
+      {
+       "name": "naAction",
+       "required": false,
+       "nullable": false,
+       "type": "\"omit\" | \"fail\"",
+       "doc": "Units with a missing value in the outcome model: `\"omit\"` (default) leaves them out of that model, their part in the\nestimation of the weights being kept in the variance; `\"fail\"` is an error (as R, whatever its `na.action`)."
+      }
+     ]
+    }
+   ],
+   "returns": ""
+  },
+  {
+   "entry": "causal",
+   "name": "coxphWeightit",
+   "id": "causal/weightitModels/coxphWeightit",
+   "doc": "A Cox proportional hazards model weighted by the weights of {@link weightit }, with a variance that takes into account\nthat the weights were estimated. Equivalent to `WeightIt::coxph_weightit()` in R. The call followed is\n`coxph_weightit(Surv(time, status) ~ x, data, weightit = w, vcov)` and its `summary(, ci = TRUE)`.\n\nAs {@link lmWeightit}, with the units' contributions to the score of the Cox model of Lin & Wei (1989); `vcov: \"HC0\"`\nis the robust variance of {@link coxph}. With `\"asympt\"` the standard errors are those of WeightIt 2.2.0 and later;\nthose of WeightIt 2.1.0 differ by about 1 %, an error that 2.2.0 corrected. The coefficients, `lower` and `upper` are\nlog hazard ratios (unlike the limits of {@link coxph}): take `exp` for the hazard ratios.",
+   "params": [
+    {
+     "name": "time",
+     "optional": false,
+     "rest": false,
+     "type": "Sample",
+     "doc": "Follow-up times, one per unit, in the order of the weights."
+    },
+    {
+     "name": "status",
+     "optional": false,
+     "rest": false,
+     "type": "readonly (string | number | boolean | null)[]",
+     "doc": "The event indicator: 0/1, 1/2 (2 = event) or booleans, as {@link coxph}'s."
+    },
+    {
+     "name": "x",
+     "optional": false,
+     "rest": false,
+     "type": "MatrixInput | Sample",
+     "doc": "The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor)."
+    },
+    {
+     "name": "options",
+     "optional": false,
+     "rest": false,
+     "type": "CoxphWeightitOptions",
+     "doc": "See {@link CoxphWeightitOptions}: the weights, the treatment of ties and the variance.",
+     "options": [
+      {
+       "name": "ties",
+       "required": false,
+       "nullable": false,
+       "type": "\"efron\" | \"breslow\"",
+       "doc": "The treatment of tied event times: `\"breslow\"` (default, as R's `coxph_weightit()`, which has no other) or\n`\"efron\"` (the default of {@link coxph})."
+      },
+      {
+       "name": "levels",
+       "required": false,
+       "nullable": false,
+       "type": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+       "doc": "The values of the event indicator in order, `{ status: [<censored value>, <event value>] }`, as {@link coxph}'s."
+      },
+      {
+       "name": "weightit",
+       "required": true,
+       "nullable": false,
+       "type": "WeightitResult",
+       "doc": "The result of `weightit()` for the same units, in the same order as the rows of `x`."
+      },
+      {
+       "name": "vcov",
+       "required": false,
+       "nullable": false,
+       "type": "WeightitVcovType",
+       "doc": "The variance (R's `vcov`): `\"asympt\"` (default) takes the estimation of the weights into account, `\"HC0\"` takes\nthem as fixed. `\"asympt\"` is an error for trimmed weights and those it is not available for (R's default changes to\n`\"HC0\"` there)."
+      },
+      {
+       "name": "confLevel",
+       "required": false,
+       "nullable": false,
+       "type": "number",
+       "doc": "Confidence level of `lower` and `upper` (default 0.95)."
+      },
+      {
+       "name": "naAction",
+       "required": false,
+       "nullable": false,
+       "type": "\"omit\" | \"fail\"",
+       "doc": "Units with a missing value in the outcome model: `\"omit\"` (default) leaves them out of that model, their part in the\nestimation of the weights being kept in the variance; `\"fail\"` is an error (as R, whatever its `na.action`)."
+      }
+     ]
+    }
+   ],
+   "returns": ""
+  },
+  {
+   "entry": "causal",
    "name": "mediate",
    "id": "causal/mediate/mediate",
    "doc": "Causal mediation analysis for linear and binomial (logit or probit) mediator and outcome models. Equivalent to\n`mediation::mediate()` in R.\n\nThe average causal mediation effects (ACME, `d0` and `d1`), the average direct effects (ADE, `z0` and `z1`), the total\neffect (`tau`) and the proportions mediated (`n0`, `n1`) with their averages, by the quasi-Bayesian Monte Carlo\napproximation (the default) or the nonparametric bootstrap (`boot: true`), as in Imai, Keele and Tingley (2010).\nWith the same {@link setSeed } the draws, estimates, intervals and p-values equal R's: the parameters are drawn with\nthe symmetric square root of their covariance, then the mediator for every simulation and observation (normal errors\nwith the residual standard error for a linear mediator, binomial draws for a binary one).\n\nQuasi-Bayesian estimates are the means of the draws (the proportions mediated: their medians; `nAvg` the average of\nthe two medians); bootstrap estimates come from a final draw on the original data, after the replicates, as in R.\nIntervals are quantiles of type 7 of the draws (with `bootCiType: \"bca\"`: the bias-corrected and accelerated levels,\nthe bias measured against the draws' mean and the acceleration from their skewness, as R).\n\nThe models must be formula fits of {@link lm} or {@link glm} (binomial with logit or probit, or gaussian) on `data`,\non the same rows, without weights or offsets (an offset() in a formula or the `offset` option is an error); the\ntreatment and the mediator are numeric variables. A term computed from them, such as `I(M^2)` or `log(M)`, follows\nthe values the treatment and the mediator are set to (`mediation::mediate()` leaves a term such as `I(M^2)` at its\nobserved values, experiments/fix1492/A/04).",
@@ -18429,7 +18644,7 @@
        "name": "fun",
        "required": false,
        "nullable": false,
-       "type": "\"cloglog\" | \"surv\" | \"event\" | \"cumhaz\"",
+       "type": "\"cloglog\" | \"event\" | \"surv\" | \"cumhaz\"",
        "doc": "What to plot: `\"surv\"` (default) the survival S(t); `\"event\"` the cumulative incidence 1 - S(t); `\"cumhaz\"` the\nfit's cumulative hazard (no band); `\"cloglog\"` log(-log S(t)) against log t (as R's `fun`)."
       },
       {
@@ -22371,7 +22586,7 @@
        "name": "type",
        "required": false,
        "nullable": false,
-       "type": "\"link\" | \"density\" | \"response\" | \"variance\" | \"parameters\" | \"precision\" | \"quantile\" | \"probability\"",
+       "type": "\"variance\" | \"link\" | \"density\" | \"response\" | \"parameters\" | \"precision\" | \"quantile\" | \"probability\"",
        "doc": "`\"response\"` (the mean, default), `\"link\"`, `\"precision\"`, `\"variance\"`, `\"parameters\"` (rows of [mu, phi]),\n`\"density\"`, `\"probability\"` or `\"quantile\"` (at `at`)."
       },
       {
@@ -22417,7 +22632,7 @@
        "name": "type",
        "required": false,
        "nullable": false,
-       "type": "\"response\" | \"deviance\" | \"pearson\" | \"quantile\" | \"weighted\" | \"sweighted\" | \"sweighted2\"",
+       "type": "\"response\" | \"deviance\" | \"pearson\" | \"weighted\" | \"quantile\" | \"sweighted\" | \"sweighted2\"",
        "doc": "`\"quantile\"` (default), `\"deviance\"`, `\"pearson\"`, `\"response\"`, `\"weighted\"`, `\"sweighted\"` or `\"sweighted2\"`."
       }
      ]
@@ -23808,6 +24023,13 @@
      "doc": "See {@link GlmNbFormulaOptions}; controls the formula fit and theta estimation.",
      "options": [
       {
+       "name": "start",
+       "required": false,
+       "nullable": false,
+       "type": "Sample",
+       "doc": "Starting coefficients (intercept first). By default the fit starts from the responses, as in R; where the first step\nfrom them leaves the range of the link (R's error \"no valid set of coefficients has been found\"), it starts again\nfrom the constant linear predictor of the intercept-only fit; the error stays where that does not reach a maximum\ninside the range (often with binomial and the identity link)."
+      },
+      {
        "name": "link",
        "required": false,
        "nullable": false,
@@ -23841,13 +24063,6 @@
        "nullable": false,
        "type": "boolean",
        "doc": "Include an intercept (a column of ones before the columns of `x`). Default `true`."
-      },
-      {
-       "name": "start",
-       "required": false,
-       "nullable": false,
-       "type": "Sample",
-       "doc": "Starting coefficients (intercept first). By default the fit starts from the responses, as in R; where the first step\nfrom them leaves the range of the link (R's error \"no valid set of coefficients has been found\"), it starts again\nfrom the constant linear predictor of the intercept-only fit; the error stays where that does not reach a maximum\ninside the range (often with binomial and the identity link)."
       },
       {
        "name": "naAction",
@@ -24192,7 +24407,7 @@
    "entry": "smoothing",
    "name": "smoothSpline",
    "id": "smoothing/smoothSpline/smoothSpline",
-   "doc": "A cubic smoothing spline. Equivalent to R's `smooth.spline()`. The smoothing parameter is given (`spar` or `lambda`),\nreached from a target `df`, or chosen by generalised (default) or ordinary cross-validation. R's internal\napproximations are reproduced so that spar, lambda and df mean what they mean in R (the penalty's 0.333 for 1/3, the\nratio over the diagonals 3 to nk - 3, the fit of the last point of the search).",
+   "doc": "A cubic smoothing spline. Equivalent to R's `smooth.spline()`. The smoothing parameter is given (`spar` or `lambda`),\nreached from a target `df`, or chosen by generalised (default) or ordinary cross-validation. R's internal\napproximations are reproduced so that spar, lambda and df mean what they mean in R (the penalty's 0.333 for 1/3, the\nratio over the diagonals 3 to nk - 3, the fit of the last point of the search). The search finds a local minimum of\nthe criterion, as R's; where the criterion has two valleys, it need not be the lower one (compare `crit` over a grid of\n`spar`).",
    "params": [
     {
      "name": "x",
@@ -29866,6 +30081,13 @@
        "doc": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit`, e.g. 365.25 for days to\nyears): `time`, `median` and the times of `at`. `times` stay in the units of the data. Default 1."
       },
       {
+       "name": "start",
+       "required": false,
+       "nullable": false,
+       "type": "readonly number[]",
+       "doc": "Start times for counting-process data; when present, time is the stop time."
+      },
+      {
        "name": "confLevel",
        "required": false,
        "nullable": false,
@@ -29894,13 +30116,6 @@
        "doc": "Stratum labels, one per observation: a separate baseline hazard per stratum."
       },
       {
-       "name": "start",
-       "required": false,
-       "nullable": false,
-       "type": "readonly number[]",
-       "doc": "Start times for counting-process data; when present, time is the stop time."
-      },
-      {
        "name": "robust",
        "required": false,
        "nullable": false,
@@ -29915,18 +30130,18 @@
        "doc": "See {@link CoxphControl}."
       },
       {
-       "name": "ties",
-       "required": false,
-       "nullable": false,
-       "type": "\"exact\" | \"efron\" | \"breslow\"",
-       "doc": "Handling of tied event times. Default `\"efron\"`. `\"exact\"` is the exact (discrete-time, conditional logistic)\npartial likelihood: the sum over all subsets of the tied size of the risk set, O(m d p^2) per event time (m at risk,\nd tied events); case weights and the robust variance are errors, and so are the score, dfbeta, Schoenfeld and\nscaled Schoenfeld residuals, `coxZph` and a frailty term (as R); a risk set so large that the sum overflows is an\nerror."
-      },
-      {
        "name": "nocenter",
        "required": false,
        "nullable": false,
        "type": "readonly number[]",
        "doc": "Covariates whose values all lie in this set are neither centred nor scaled. Default `[-1, 0, 1]`."
+      },
+      {
+       "name": "ties",
+       "required": false,
+       "nullable": false,
+       "type": "\"exact\" | \"efron\" | \"breslow\"",
+       "doc": "Handling of tied event times. Default `\"efron\"`. `\"exact\"` is the exact (discrete-time, conditional logistic)\npartial likelihood: the sum over all subsets of the tied size of the risk set, O(m d p^2) per event time (m at risk,\nd tied events); case weights and the robust variance are errors, and so are the score, dfbeta, Schoenfeld and\nscaled Schoenfeld residuals, `coxZph` and a frailty term (as R); a risk set so large that the sum overflows is an\nerror."
       },
       {
        "name": "init",
@@ -32624,7 +32839,14 @@
        "required": false,
        "nullable": false,
        "type": "boolean",
-       "doc": "Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer, else false."
+       "doc": "Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer or `cluster` is\ngiven, else false."
+      },
+      {
+       "name": "cluster",
+       "required": false,
+       "nullable": false,
+       "type": "readonly (GroupLabel | null)[]",
+       "doc": "Cluster labels, one per observation, for the robust variance (R's `cluster`): the influences of the observations of\na cluster (a matched set, a centre) are summed before they are squared. Each curve sums over its own observations,\nso that one-to-one pairs with one member in each group leave the variances as they are without it."
       },
       {
        "name": "rmean",
@@ -47706,6 +47928,11 @@
    "causal/weightit/weightit": "  {\"causal/weightit\", \"weightit\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(a, 0); auto a1 = rspy::arg<js::Dict<std::variant<js::Array<double>, js::Array<js::String>>>>(a, 1); auto a2 = rspy::arg<js::Opt<js::Obj<::rs::causal::weightit::WeightitOptions>>>(a, 2); return rspy::to_node(::rs::causal::weightit::weightit(std::move(a0), std::move(a1), std::move(a2))); }},",
    "causal/weightit/trimWeights": "  {\"causal/weightit\", \"trimWeights\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<std::variant<js::Array<double>, js::Obj<::rs::causal::weightit::WeightitResult>>>(a, 0); auto a1 = rspy::arg<js::Obj<::rs::causal::weightit::TrimWeightsOptions>>(a, 1); return rspy::to_node(::rs::causal::weightit::trimWeights(std::move(a0), std::move(a1))); }},",
    "causal/weightit/weightSummary": "  {\"causal/weightit\", \"weightSummary\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<js::Obj<::rs::causal::weightit::WeightitResult>>(a, 0); return rspy::to_node(::rs::causal::weightit::weightSummary(std::move(a0))); }},"
+  },
+  "causal/weightitModels": {
+   "causal/weightitModels/lmWeightit": "  {\"causal/weightitModels\", \"lmWeightit\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(a, 0); auto a1 = rspy::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 1); auto a2 = rspy::arg<js::Obj<::rs::causal::weightitModels::LmWeightitOptions>>(a, 2); return rspy::to_node(::rs::causal::weightitModels::lmWeightit(std::move(a0), std::move(a1), std::move(a2))); }},",
+   "causal/weightitModels/glmWeightit": "  {\"causal/weightitModels\", \"glmWeightit\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(a, 0); auto a1 = rspy::arg<std::variant<js::Array<double>, js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(a, 1); auto a2 = rspy::arg<js::Obj<::rs::causal::weightitModels::GlmWeightitOptions>>(a, 2); return rspy::to_node(::rs::causal::weightitModels::glmWeightit(std::move(a0), std::move(a1), std::move(a2))); }},",
+   "causal/weightitModels/coxphWeightit": "  {\"causal/weightitModels\", \"coxphWeightit\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<std::variant<js::Array<double>, js::Float64Array>>(a, 0); auto a1 = rspy::arg<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(a, 1); auto a2 = rspy::arg<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(a, 2); auto a3 = rspy::arg<js::Obj<::rs::causal::weightitModels::CoxphWeightitOptions>>(a, 3); return rspy::to_node(::rs::causal::weightitModels::coxphWeightit(std::move(a0), std::move(a1), std::move(a2), std::move(a3))); }},"
   },
   "causal/mediate": {
    "causal/mediate/mediate": "  {\"causal/mediate\", \"mediate\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<std::variant<js::Obj<::rs::models::glm::GlmFormulaResult>, js::Obj<::rs::models::lm::LmFormulaResult>>>(a, 0); auto a1 = rspy::arg<std::variant<js::Obj<::rs::models::glm::GlmFormulaResult>, js::Obj<::rs::models::lm::LmFormulaResult>>>(a, 1); auto a2 = rspy::arg<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(a, 2); auto a3 = rspy::arg<js::Obj<::rs::causal::mediate::MediateOptions>>(a, 3); return rspy::to_node(::rs::causal::mediate::mediate(std::move(a0), std::move(a1), std::move(a2), std::move(a3))); }},"

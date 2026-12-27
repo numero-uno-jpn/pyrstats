@@ -26,7 +26,7 @@ js::Obj<::rs::models::lmerHypotheses::FixedEffectsDescription> fixedEffectsDescr
   auto __d14 = options;  // lmerHypotheses.ts:124
   js::Opt<js::Set<double>> counted = js::deref(__d14, "counted")->counted;
   js::Opt<js::Array<double>> chosen = (js::is_undefined(counted) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::deref(frame, "rows")->rows.flatMap([&](double row, double i) -> js::Array<double> { return ((js::cast<js::Set<double>>(counted).has(row) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }))));  // lmerHypotheses.ts:125
-  js::Opt<js::Array<double>> at = (js::seq([&]() -> js::Opt<double> { auto __o15 = chosen; if (js::is_nullish(__o15)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o15))); }(), js::length(js::deref(frame, "rows")->rows)) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : chosen);  // lmerHypotheses.ts:126
+  js::Opt<js::Array<double>> at = (js::seq([&]() -> js::Opt<double> { auto __o15 = chosen; if (js::is_nullish(__o15)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o15)); }(), js::length(js::deref(frame, "rows")->rows)) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : chosen);  // lmerHypotheses.ts:126
   js::Array<js::Array<double>> x = (js::is_undefined(at) ? js::deref(d, "x")->x : js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<double>>(at).map([&](double i) -> js::Array<double> { return js::get(js::deref(d, "x")->x, i); })));  // lmerHypotheses.ts:127
   auto frameOf = [&](std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>> v) -> std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>> {
   if (js::is_undefined(at)) {
@@ -61,13 +61,13 @@ js::Obj<::rs::models::lmerHypotheses::FixedEffectsDescription> fixedEffectsDescr
 
 // lmerHypotheses.ts:160
 js::Array<js::Array<double>> transpose(const js::Array<js::Array<double>>& m, js::Opt<double> ncol__arg) {
-  double ncol = js::defaulted<double>(ncol__arg, [&]() { return js::nullish<double>([&]() -> js::Opt<double> { auto __o34 = js::get_opt(m, js::ii(0.0)); if (js::is_nullish(__o34)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o34))); }(), [&]() { return 0.0; }); });
+  double ncol = js::defaulted<double>(ncol__arg, [&]() { return js::nullish<double>([&]() -> js::Opt<double> { auto __o34 = js::get_opt(m, js::ii(0.0)); if (js::is_nullish(__o34)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o34)); }(), [&]() { return 0.0; }); });
   return js::Array_from_length<js::Array<double>>(ncol, [&](js::Value _u, double j) -> js::Array<double> { return js::cast<js::Array<double>>(m.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(j)); })); });  // lmerHypotheses.ts:161
 }
 
 // lmerHypotheses.ts:163
 js::Array<js::Array<double>> multiply(const js::Array<js::Array<double>>& a, const js::Array<js::Array<double>>& b, js::Opt<double> ncol__arg) {
-  double ncol = js::defaulted<double>(ncol__arg, [&]() { return js::nullish<double>([&]() -> js::Opt<double> { auto __o36 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o36)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o36))); }(), [&]() { return 0.0; }); });
+  double ncol = js::defaulted<double>(ncol__arg, [&]() { return js::nullish<double>([&]() -> js::Opt<double> { auto __o36 = js::get_opt(b, js::ii(0.0)); if (js::is_nullish(__o36)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o36)); }(), [&]() { return 0.0; }); });
   return js::cast<js::Array<js::Array<double>>>(a.map([&](js::Array<double> row) -> js::Array<double> {
   js::Array<double> out = js::Array<double>::of_length(ncol).fill(0.0);  // lmerHypotheses.ts:165
   row.forEach([&](double v, double k) -> void {

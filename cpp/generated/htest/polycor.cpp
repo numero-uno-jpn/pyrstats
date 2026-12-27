@@ -443,8 +443,8 @@ std::variant<js::Obj<::rs::htest::polycor::PolychorStdErrResult>, js::Obj<::rs::
     ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(yOrOptions), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::polycor::POLYCHOR_KEYS), js::arg_copy(js::String("polychor")));  // polycor.ts:584
   }  // polycor.ts:584
   if (!js::options_known(maybeOptions, ::rs::htest::polycor::POLYCHOR_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(maybeOptions), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::polycor::POLYCHOR_KEYS), js::arg_copy(js::String("polychor"))); }  // polycor.ts:586
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(x));  // polycor.ts:587
-  (yOrOptions = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Obj<::rs::htest::polycor::PolycorOptions>>>>(yOrOptions));  // polycor.ts:588
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(x); }));  // polycor.ts:587
+  (yOrOptions = js::na_numbers(yOrOptions, [&]() -> js::Opt<std::variant<js::Array<double>, js::Obj<::rs::htest::polycor::PolycorOptions>>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Obj<::rs::htest::polycor::PolycorOptions>>>>(yOrOptions); }));  // polycor.ts:588
   js::Array<js::Array<double>> tab = js::hole<js::Array<js::Array<double>>>();  // polycor.ts:589
   js::Obj<::rs::htest::polycor::PolycorOptions> options = js::hole<js::Obj<::rs::htest::polycor::PolycorOptions>>();  // polycor.ts:590
   std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>> usage = (!::rs::htest::polycor::isVector__t(yOrOptions) ? js::cast<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::cellUsage(js::cast<js::Value>(x))) : js::cast<std::variant<js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::pairUsage(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x), js::cast<std::variant<js::Array<double>, js::Float64Array>>(yOrOptions))));  // polycor.ts:592
@@ -453,7 +453,7 @@ std::variant<js::Obj<::rs::htest::polycor::PolychorStdErrResult>, js::Obj<::rs::
     if (!t.every(std::function<bool(js::Value)>(::rs::htest::polycor::isVector))) {
       throw js::TypeError(js::String("give a table (array of rows) or two vectors"));  // polycor.ts:595
     }  // polycor.ts:595
-    double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o21 = js::get_opt(t, js::ii(0.0)); if (js::is_nullish(__o21)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o21))); }(), [&]() { return 0.0; });  // polycor.ts:596
+    double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o21 = js::get_opt(t, js::ii(0.0)); if (js::is_nullish(__o21)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o21)); }(), [&]() { return 0.0; });  // polycor.ts:596
     if (t.some([&](js::Array<double> r) -> bool { return (js::length(r) != k); })) {
       throw js::TypeError(js::String("the table must have rows of equal length"));  // polycor.ts:597
     }  // polycor.ts:597
@@ -503,7 +503,7 @@ std::variant<js::Obj<::rs::htest::polycor::PolychorStdErrResult>, js::Obj<::rs::
     (tab = js::cast<js::Array<js::Array<double>>>(tab.map([&](js::Array<double> r) -> js::Array<double> { return r.filter([&](double _u, double j) -> bool { return !js::seq(js::get_opt(colSums, js::ii(j)), 0.0); }); })));  // polycor.ts:637
   }  // polycor.ts:635
   double r = js::length(tab);  // polycor.ts:639
-  double c = js::nullish<double>([&]() -> js::Opt<double> { auto __o26 = js::get_opt(tab, js::ii(0.0)); if (js::is_nullish(__o26)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o26))); }(), [&]() { return 0.0; });  // polycor.ts:640
+  double c = js::nullish<double>([&]() -> js::Opt<double> { auto __o26 = js::get_opt(tab, js::ii(0.0)); if (js::is_nullish(__o26)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o26)); }(), [&]() { return 0.0; });  // polycor.ts:640
   if ((r < 2.0)) {
     warnings.push(js::String("the table has fewer than 2 rows"));  // polycor.ts:642
   }  // polycor.ts:642
@@ -608,8 +608,8 @@ double polyserialChisq(const js::Array<double>& codes, const js::Array<double>& 
 std::variant<js::Obj<::rs::htest::polycor::PolycorResult>, js::Obj<::rs::htest::polycor::PolyserialStdErrResult>> polyserial(js::Array<double> x, js::Array<double> y, const js::Opt<js::Obj<::rs::htest::polycor::PolycorOptions>>& options__arg) {
   js::Obj<::rs::htest::polycor::PolycorOptions> options = js::defaulted<js::Obj<::rs::htest::polycor::PolycorOptions>>(options__arg, [&]() { return [&]() { auto __o40 = js::make<::rs::htest::polycor::PolycorOptions>();  return __o40; }(); });
   if (!js::options_known(options, ::rs::htest::polycor::POLYSERIAL_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::polycor::POLYSERIAL_KEYS), js::arg_copy(js::String("polyserial"))); }  // polycor.ts:771
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // polycor.ts:772
-  (y = ::rs::internal::missing::naNumbers<js::Array<double>>(y));  // polycor.ts:773
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // polycor.ts:772
+  (y = js::na_numbers(y, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(y); }));  // polycor.ts:773
   if ((js::length(x) != js::length(y))) {
     throw js::RangeError(js::String("'x' and 'y' must have the same length"));  // polycor.ts:774
   }  // polycor.ts:774

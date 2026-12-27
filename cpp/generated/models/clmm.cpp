@@ -20,7 +20,7 @@ js::Opt<js::Obj<::rs::models::clmCore::CategoryTerms>> rowTerms(const js::Obj<::
 }
 
 // clmm.ts:248
-js::Opt<js::Obj<::rs::models::clmm::Approximation>> approximate(const js::Obj<::rs::models::clmCore::ClmProblem>& p, const js::Array<double>& thetaVec, const js::Array<double>& base, const js::Array<js::Obj<::rs::_anon::ClmmState_AItem>>& A, double q, double nAGQ, const js::Array<double>& uStart, js::Opt<bool> wantInverse__arg) {
+js::Opt<js::Obj<::rs::models::clmm::Approximation>> approximate(const js::Obj<::rs::models::clmCore::ClmProblem>& p, const js::Array<double>& thetaVec, const js::Array<double>& base, const js::Array<js::Obj<::rs::_anon::fitFrailty_AnonItem>>& A, double q, double nAGQ, const js::Array<double>& uStart, js::Opt<bool> wantInverse__arg) {
   bool wantInverse = js::defaulted<bool>(wantInverse__arg, [&]() { return false; });
   double n = js::length(js::deref(p, "y")->y);  // clmm.ts:252
   js::Array<double> u = uStart.slice();  // clmm.ts:253
@@ -36,7 +36,7 @@ js::Opt<js::Obj<::rs::models::clmm::Approximation>> approximate(const js::Obj<::
     if ((w == 0.0)) {
       continue;
     }  // clmm.ts:261
-    js::Obj<::rs::_anon::ClmmState_AItem> row = js::get(A, js::ii(i));  // clmm.ts:262
+    js::Obj<::rs::_anon::fitFrailty_AnonItem> row = js::get(A, js::ii(i));  // clmm.ts:262
     double t = 0.0;  // clmm.ts:263
     for (double r = 0.0; (r < js::length(js::deref(row, "cols")->cols)); r++) {
       (t += (js::get(js::deref(row, "vals")->vals, js::ii(r)) * js::get(uu, js::get(js::deref(row, "cols")->cols, js::ii(r)))));  // clmm.ts:264
@@ -216,14 +216,14 @@ js::Array<js::Array<double>> lambdaMatrix(const js::Obj<::rs::models::mixedStruc
 }
 
 // clmm.ts:402
-js::Array<js::Obj<::rs::_anon::ClmmState_AItem>> zLambdaRows(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta, double n) {
+js::Array<js::Obj<::rs::_anon::fitFrailty_AnonItem>> zLambdaRows(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta, double n) {
   js::Array<js::Array<js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem>>> zRows = js::cast<js::Array<js::Array<js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem>>>>(js::Array_from_length<js::Array<js::Undefined>>(n, [&]() -> js::Array<js::Undefined> { return js::Array<js::Undefined>{}; }));  // clmm.ts:403
   js::deref(s, "z")->z.forEach([&](js::Obj<::rs::models::mixedStructure::SparseColumn> col, double j) -> void { js::deref(col, "rows")->rows.forEach([&](double r, double k) -> double { return js::get(zRows, r).push([&]() { auto __o4 = js::make<::rs::_anon::zLambdaRows_zRowsItemItem>(); __o4->col = j; __o4->val = js::get(js::deref(col, "values")->values, js::ii(k)); return __o4; }()); }); });  // clmm.ts:404
   js::Array<js::Array<js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem>>> lam = js::cast<js::Array<js::Array<js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem>>>>(js::Array_from_length<js::Array<js::Undefined>>(js::deref(s, "q")->q, [&]() -> js::Array<js::Undefined> { return js::Array<js::Undefined>{}; }));  // clmm.ts:406
   for (js::Obj<::rs::models::mixedStructure::CovarianceFactorEntry> e : js::arg_copy(js::deref(s, "lambda")->lambda)) {
     js::get(lam, js::deref(e, "row")->row).push([&]() { auto __o5 = js::make<::rs::_anon::zLambdaRows_zRowsItemItem>(); __o5->col = js::deref(e, "col")->col; __o5->val = js::get(theta, js::deref(e, "theta")->theta); return __o5; }());  // clmm.ts:407
   }  // clmm.ts:407
-  return js::cast<js::Array<js::Obj<::rs::_anon::ClmmState_AItem>>>(zRows.map([&](js::Array<js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem>> zr) -> js::Obj<::rs::_anon::ClmmState_AItem> {
+  return js::cast<js::Array<js::Obj<::rs::_anon::fitFrailty_AnonItem>>>(zRows.map([&](js::Array<js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem>> zr) -> js::Obj<::rs::_anon::fitFrailty_AnonItem> {
   js::Map<double, double> acc = js::Map<double, double>();  // clmm.ts:409
   for (js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem> __e6 : js::arg_copy(zr)) {
     double j = js::deref(__e6, "col")->col;
@@ -235,7 +235,7 @@ js::Array<js::Obj<::rs::_anon::ClmmState_AItem>> zLambdaRows(const js::Obj<::rs:
     }  // clmm.ts:410
   }  // clmm.ts:410
   js::Array<double> cols = js::array_lit<double>{js::spread(js::cast<js::Iter<double>>(acc.keys()))}.a.sort([&](double x, double y) -> double { return (x - y); });  // clmm.ts:411
-  return [&]() { auto __o8 = js::make<::rs::_anon::ClmmState_AItem>(); __o8->cols = cols; __o8->vals = js::cast<js::Array<double>>(cols.map([&](double c) -> double { return js::cast<double>(js::cast<js::Opt<double>>(acc.get(c))); })); return __o8; }();  // clmm.ts:412
+  return [&]() { auto __o8 = js::make<::rs::_anon::fitFrailty_AnonItem>(); __o8->cols = cols; __o8->vals = js::cast<js::Array<double>>(cols.map([&](double c) -> double { return js::cast<double>(js::cast<js::Opt<double>>(acc.get(c))); })); return __o8; }();  // clmm.ts:412
 }));  // clmm.ts:408
 }
 
@@ -874,7 +874,7 @@ js::Obj<::rs::models::clmm::ClmmResult> clmmFit(const js::String& formula, const
   }  // clmm.ts:935
   double nll = js::fn_of(negLogLik, "negLogLik")(psi, js::hole<js::Opt<bool>>());  // clmm.ts:942
   js::Array<double> theta = psi.slice((a + pX));  // clmm.ts:943
-  js::Array<js::Obj<::rs::_anon::ClmmState_AItem>> A = ::rs::models::clmm::zLambdaRows(s, theta, n);  // clmm.ts:944
+  js::Array<js::Obj<::rs::_anon::fitFrailty_AnonItem>> A = ::rs::models::clmm::zLambdaRows(s, theta, n);  // clmm.ts:944
   js::Opt<js::Obj<::rs::models::clmm::Approximation>> finOrNot = ::rs::models::clmm::approximate(problem, js::arg_copy(js::fn_of(thresholdsOf, "thresholdsOf")(psi)), js::arg_copy(js::fn_of(baseOf, "baseOf")(psi)), A, q, nAGQ, js::arg_copy((*uWarm__cell)), js::cast<js::Opt<bool>>(true));  // clmm.ts:945
   if ((js::is_undefined(finOrNot) || !js::Number::isFinite(nll))) {
     throw js::RangeError(js::String("clmm: the Laplace approximation is not defined at the estimates (the conditional modes' information is not positive definite): the data may be separated or degenerate"));  // clmm.ts:946
@@ -1155,7 +1155,7 @@ js::Obj<::rs::models::clmm::ClmmPredictResult> clmmPredictRows(const js::Obj<::r
     (X = js::deref(p, "X")->X);  // clmm.ts:1260
     (offset = js::deref(p, "offset")->offset);  // clmm.ts:1260
     (nRows = js::length(js::deref(p, "y")->y));  // clmm.ts:1260
-    (re = js::cast<js::Array<double>>(js::deref(st, "A")->A.map([&](js::Obj<::rs::_anon::ClmmState_AItem> row) -> double { return ((conditional ? js::cast<double>(js::deref(row, "cols")->cols.reduce([&](double t, double c, double r) -> double { return (t + (js::get(js::deref(row, "vals")->vals, js::ii(r)) * js::get(js::deref(st, "u")->u, c))); }, 0.0)) : 0.0)); })));  // clmm.ts:1261
+    (re = js::cast<js::Array<double>>(js::deref(st, "A")->A.map([&](js::Obj<::rs::_anon::fitFrailty_AnonItem> row) -> double { return ((conditional ? js::cast<double>(js::deref(row, "cols")->cols.reduce([&](double t, double c, double r) -> double { return (t + (js::get(js::deref(row, "vals")->vals, js::ii(r)) * js::get(js::deref(st, "u")->u, c))); }, 0.0)) : 0.0)); })));  // clmm.ts:1261
   }  // clmm.ts:1259
   else {
     js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> nd = js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::deref(options, "newdata")->newdata);  // clmm.ts:1263

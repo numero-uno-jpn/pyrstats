@@ -72,7 +72,7 @@ js::String G_METHOD = js::module_init<js::String>([]() -> js::String { return js
 js::Obj<::rs::htest::tableTests::GTestResult> gTest(std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> x, const js::Opt<js::Obj<::rs::htest::tableTests::GTestOptions>>& options__arg) {
   js::Obj<::rs::htest::tableTests::GTestOptions> options = js::defaulted<js::Obj<::rs::htest::tableTests::GTestOptions>>(options__arg, [&]() { return [&]() { auto __o3 = js::make<::rs::htest::tableTests::GTestOptions>();  return __o3; }(); });
   if (!js::options_known(options, ::rs::htest::tableTests::G_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tableTests::G_TEST_KEYS), js::arg_copy(js::String("gTest"))); }  // tableTests.ts:194
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x));  // tableTests.ts:195
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x); }));  // tableTests.ts:195
   (options = js::na_options(options, {"p"}, [&]() -> js::Obj<::rs::htest::tableTests::GTestOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::tableTests::GTestOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("p")})); }));  // tableTests.ts:196
   js::String correct = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "correct")->correct)), ::rs::htest::tableTests::G_CORRECTIONS);  // tableTests.ts:197
   if (((!js::is_object(x) || js::is_null_value(x)) || !js::is_number(js::length(x)))) {
@@ -262,7 +262,7 @@ js::Array<js::Array<double>> squareTable(const js::Array<std::variant<js::Array<
 
 // tableTests.ts:408
 js::Obj<::rs::htest::tableTests::StuartMaxwellTestResult> stuartMaxwellTest(js::Array<std::variant<js::Array<double>, js::Float64Array>> table) {
-  (table = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(table));  // tableTests.ts:409
+  (table = js::na_numbers(table, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(table); }));  // tableTests.ts:409
   js::Array<js::Array<double>> t0 = ::rs::htest::tableTests::squareTable(table);  // tableTests.ts:410
   double total = ::rs::htest::tableTests::ddSumOf(js::arg_copy(js::cast<js::Array<double>>(t0.flat())))[0];  // tableTests.ts:414
   double k = (((total > js::pow(2.0, 400.0)) || (((total > 0.0) && (total < js::pow(2.0, (-400.0)))))) ? js::Math::round(js::Math::log2(total)) : 0.0);  // tableTests.ts:415
@@ -340,7 +340,7 @@ js::Obj<::rs::htest::tableTests::StuartMaxwellTestResult> stuartMaxwellTest(js::
 js::Obj<::rs::htest::tableTests::GoodmanKruskalGammaResult> goodmanKruskalGamma(js::Array<std::variant<js::Array<double>, js::Float64Array>> table, const js::Opt<js::Obj<::rs::htest::tableTests::GoodmanKruskalGammaOptions>>& options__arg) {
   js::Obj<::rs::htest::tableTests::GoodmanKruskalGammaOptions> options = js::defaulted<js::Obj<::rs::htest::tableTests::GoodmanKruskalGammaOptions>>(options__arg, [&]() { return [&]() { auto __o13 = js::make<::rs::htest::tableTests::GoodmanKruskalGammaOptions>();  return __o13; }(); });
   if (!js::options_known(options, ::rs::htest::tableTests::GOODMAN_KRUSKAL_GAMMA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tableTests::GOODMAN_KRUSKAL_GAMMA_KEYS), js::arg_copy(js::String("goodmanKruskalGamma"))); }  // tableTests.ts:542
-  (table = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(table));  // tableTests.ts:543
+  (table = js::na_numbers(table, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(table); }));  // tableTests.ts:543
   double confLevel = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "confLevel")->confLevel), [&]() { return 0.95; });  // tableTests.ts:545
   if (!(((js::is_number(confLevel) && (confLevel > 0.0)) && (confLevel < 1.0)))) {
     throw js::RangeError(js::String("'confLevel' must be a single number in (0, 1)"));  // tableTests.ts:546
@@ -449,7 +449,7 @@ js::Obj<::rs::_anon::pairCounts_Result> pairCounts(const js::Array<js::Array<dou
 js::Obj<::rs::htest::types::HTest> lblTest(js::Array<std::variant<js::Array<double>, js::Float64Array>> table, const js::Opt<js::Obj<::rs::htest::tableTests::LblTestOptions>>& options__arg) {
   js::Obj<::rs::htest::tableTests::LblTestOptions> options = js::defaulted<js::Obj<::rs::htest::tableTests::LblTestOptions>>(options__arg, [&]() { return [&]() { auto __o21 = js::make<::rs::htest::tableTests::LblTestOptions>();  return __o21; }(); });
   if (!js::options_known(options, ::rs::htest::tableTests::LBL_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tableTests::LBL_TEST_KEYS), js::arg_copy(js::String("lblTest"))); }  // tableTests.ts:713
-  (table = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(table));  // tableTests.ts:714
+  (table = js::na_numbers(table, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(table); }));  // tableTests.ts:714
   (options = js::na_options(options, {"rowScores", "colScores"}, [&]() -> js::Obj<::rs::htest::tableTests::LblTestOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::tableTests::LblTestOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("rowScores"), js::String("colScores")})); }));  // tableTests.ts:715
   js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // tableTests.ts:716
   js::Array<js::Array<double>> t = ::rs::htest::tableTests::countTable(table);  // tableTests.ts:717

@@ -46,7 +46,7 @@ double powInt(double x, double n) {
 
 // common.ts:36
 double recycledAt(const std::variant<double, js::Array<double>, js::Float64Array>& p, double i) {
-  return (js::is_number(p) ? js::cast<double>(p) : js::cast<double>(js::visit_as<js::Opt<double>>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(p), [&](const auto& __v1) { return js::get(__v1, js::mod(i, js::length(js::cast<std::variant<js::Array<double>, js::Float64Array>>(p)))); })));  // common.ts:37
+  return (js::is_number(p) ? js::cast<double>(p) : js::visit_as<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(p), [&](const auto& __v1) { return js::get(__v1, js::mod(i, js::length(js::cast<std::variant<js::Array<double>, js::Float64Array>>(p)))); }));  // common.ts:37
 }
 
 // common.ts:41

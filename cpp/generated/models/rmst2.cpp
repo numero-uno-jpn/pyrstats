@@ -167,8 +167,8 @@ js::Obj<::rs::_anon::adjustedFit_Result> adjustedFit(const js::Array<js::Obj<::r
 js::Obj<::rs::models::rmst2::Rmst2Result> rmst2(js::Array<double> time, js::Array<js::Opt<std::variant<bool, double, js::String>>> status, js::Array<js::Opt<std::variant<bool, double, js::String>>> arm, const js::Opt<js::Obj<::rs::models::rmst2::Rmst2Options>>& options__arg) {
   js::Obj<::rs::models::rmst2::Rmst2Options> options = js::defaulted<js::Obj<::rs::models::rmst2::Rmst2Options>>(options__arg, [&]() { return [&]() { auto __o24 = js::make<::rs::models::rmst2::Rmst2Options>();  return __o24; }(); });
   if (!js::options_known(options, ::rs::models::rmst2::RMST2_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rmst2::RMST2_KEYS), js::arg_copy(js::String("rmst2"))); }  // rmst2.ts:370
-  (time = ::rs::internal::missing::naNumbers<js::Array<double>>(time));  // rmst2.ts:371
-  (status = ::rs::internal::missing::naNumbers<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(status));  // rmst2.ts:372
+  (time = js::na_numbers(time, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(time); }));  // rmst2.ts:371
+  (status = js::na_numbers(status, [&]() -> js::Array<js::Opt<std::variant<bool, double, js::String>>> { return ::rs::internal::missing::naNumbers<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(status); }));  // rmst2.ts:372
   (options = js::na_options(options, {"covariates"}, [&]() -> js::Obj<::rs::models::rmst2::Rmst2Options> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::rmst2::Rmst2Options>>(options, js::arg_copy(js::Array<js::String>{js::String("covariates")})); }));  // rmst2.ts:373
   (status = ::rs::internal::missing::naLabels<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(status));  // rmst2.ts:374
   (arm = ::rs::internal::missing::naLabels<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(arm));  // rmst2.ts:375
@@ -212,7 +212,7 @@ js::Obj<::rs::models::rmst2::Rmst2Result> rmst2(js::Array<double> time, js::Arra
     throw js::TypeError(js::String("'covariates' must be a numeric vector or a matrix of numeric rows"));  // rmst2.ts:420
   }  // rmst2.ts:414
   js::Opt<js::Array<js::Array<double>>> X = (js::is_undefined(js::deref(options, "covariates")->covariates) ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined) : js::cast<js::Opt<js::Array<js::Array<double>>>>((vectorCovariate ? js::cast<js::Array<js::Array<double>>>((js::cast<js::Array<double>>(js::deref(options, "covariates")->covariates)).map([&](double v) -> js::Array<double> { return js::Array<double>{v}; })) : js::cast<js::Array<js::Array<double>>>((js::cast<js::Array<js::Array<double>>>(js::deref(options, "covariates")->covariates)).map([&](js::Array<double> r) -> js::Array<double> { return js::Array_from<double>(r); })))));  // rmst2.ts:422
-  if (js::truthy(js::logical_and<js::Opt<bool>>(X, [&]() { return js::cast<js::Opt<bool>>((js::length(js::cast<js::Array<js::Array<double>>>(X)) != js::length(time))); }))) {
+  if (js::truthy(js::logical_and<js::Opt<bool>>(X, [&]() { return js::cast<js::Opt<bool>>((js::length_as<js::Array<js::Array<double>>>(X) != js::length(time))); }))) {
     throw js::RangeError(js::String("'covariates' must have one row per observation"));  // rmst2.ts:428
   }  // rmst2.ts:428
   if (js::truthy(js::logical_and<js::Opt<bool>>(X, [&]() { return js::cast<js::Opt<bool>>(js::cast<js::Array<js::Array<double>>>(X).some([&](js::Array<double> row) -> bool { return (js::length(row) != js::length(js::get_elem<js::Array<double>>(X, 0.0))); })); }))) {

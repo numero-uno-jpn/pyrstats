@@ -107,7 +107,7 @@ bool nearlyCollinear(const js::Array<js::Array<double>>& X) {
 
 // rmaGlmm.ts:279
 double waldInSpan(const js::Array<double>& theta, const js::Array<js::Array<double>>& S, const js::Array<js::Array<double>>& given) {
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o11 = js::get_opt(given, js::ii(0.0)); if (js::is_nullish(__o11)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o11))); }(), [&]() { return 0.0; });  // rmaGlmm.ts:280
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o11 = js::get_opt(given, js::ii(0.0)); if (js::is_nullish(__o11)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o11)); }(), [&]() { return 0.0; });  // rmaGlmm.ts:280
   js::Array<js::Array<double>> X = (((p > 0.0) && ::rs::meta::rmaGlmm::nearlyCollinear(given)) ? js::deref(::rs::meta::conditionalMaximum::coordinatesOf(given), "q")->q : given);  // rmaGlmm.ts:282
   js::Array<js::Array<double>> Si = ::rs::meta::rmaGlmm::invert(S);  // rmaGlmm.ts:283
   js::Array<js::Array<double>> SX = js::cast<js::Array<js::Array<double>>>(Si.map([&](js::Array<double> r) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return js::cast<double>(r.reduce([&](double s, double v, double q) -> double { return (s + (v * js::get(js::get_row(X, js::ii(q)), js::ii(j)))); }, 0.0)); }); }));  // rmaGlmm.ts:284
@@ -159,7 +159,7 @@ js::Array<js::Array<double>> invert(const js::Array<js::Array<double>>& A) {
 
 // rmaGlmm.ts:306
 double waldDiagonal(const js::Array<double>& theta, const js::Array<double>& w, const js::Array<js::Array<double>>& X) {
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o13 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o13)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o13))); }(), [&]() { return 0.0; });  // rmaGlmm.ts:307
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o13 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o13)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o13)); }(), [&]() { return 0.0; });  // rmaGlmm.ts:307
   if ((p > 0.0)) {
     js::Array<double> used = js::cast<js::Array<double>>(theta.map([&](double _u, double i) -> double { return i; })).filter([&](double i) -> bool { return (js::get(w, i) > 0.0); });  // rmaGlmm.ts:309
     if ((js::length(used) == 0.0)) {

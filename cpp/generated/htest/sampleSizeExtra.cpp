@@ -166,10 +166,10 @@ double powerStratify(double n, double timeUnit, js::Array<double> gVec, js::Arra
   if (!js::options_known(options, ::rs::htest::sampleSizeExtra::POWER_STRATIFY_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::sampleSizeExtra::POWER_STRATIFY_KEYS), js::arg_copy(js::String("powerStratify"))); }  // sampleSizeExtra.ts:327
   (n = ::rs::internal::missing::naNumber<double>(n));  // sampleSizeExtra.ts:328
   (timeUnit = ::rs::internal::missing::naNumber<double>(timeUnit));  // sampleSizeExtra.ts:329
-  (gVec = ::rs::internal::missing::naNumbers<js::Array<double>>(gVec));  // sampleSizeExtra.ts:330
-  (PVec = ::rs::internal::missing::naNumbers<js::Array<double>>(PVec));  // sampleSizeExtra.ts:331
+  (gVec = js::na_numbers(gVec, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(gVec); }));  // sampleSizeExtra.ts:330
+  (PVec = js::na_numbers(PVec, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(PVec); }));  // sampleSizeExtra.ts:331
   (HR = ::rs::internal::missing::naNumber<double>(HR));  // sampleSizeExtra.ts:332
-  (lambda0Vec = ::rs::internal::missing::naNumbers<js::Array<double>>(lambda0Vec));  // sampleSizeExtra.ts:333
+  (lambda0Vec = js::na_numbers(lambda0Vec, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(lambda0Vec); }));  // sampleSizeExtra.ts:333
   double alpha = ::rs::htest::sampleSizeExtra::alphaOf(js::cast<js::Obj<::rs::_anon::powerCT_options>>(options), js::arg_copy(js::String("powerStratify")));  // sampleSizeExtra.ts:334
   ::rs::htest::sampleSizeExtra::need(::rs::htest::sampleSizeExtra::isPositive(js::cast<js::Value>(n)), js::arg_copy(js::String("powerStratify: 'n' must be positive and finite")));  // sampleSizeExtra.ts:335
   double mu2 = ::rs::htest::sampleSizeExtra::stratifyMu2(timeUnit, gVec, PVec, HR, lambda0Vec, js::arg_copy(js::String("powerStratify")));  // sampleSizeExtra.ts:336
@@ -182,10 +182,10 @@ double ssizeStratify(double power, double timeUnit, js::Array<double> gVec, js::
   if (!js::options_known(options, ::rs::htest::sampleSizeExtra::SSIZE_STRATIFY_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::sampleSizeExtra::SSIZE_STRATIFY_KEYS), js::arg_copy(js::String("ssizeStratify"))); }  // sampleSizeExtra.ts:362
   (power = ::rs::internal::missing::naNumber<double>(power));  // sampleSizeExtra.ts:363
   (timeUnit = ::rs::internal::missing::naNumber<double>(timeUnit));  // sampleSizeExtra.ts:364
-  (gVec = ::rs::internal::missing::naNumbers<js::Array<double>>(gVec));  // sampleSizeExtra.ts:365
-  (PVec = ::rs::internal::missing::naNumbers<js::Array<double>>(PVec));  // sampleSizeExtra.ts:366
+  (gVec = js::na_numbers(gVec, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(gVec); }));  // sampleSizeExtra.ts:365
+  (PVec = js::na_numbers(PVec, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(PVec); }));  // sampleSizeExtra.ts:366
   (HR = ::rs::internal::missing::naNumber<double>(HR));  // sampleSizeExtra.ts:367
-  (lambda0Vec = ::rs::internal::missing::naNumbers<js::Array<double>>(lambda0Vec));  // sampleSizeExtra.ts:368
+  (lambda0Vec = js::na_numbers(lambda0Vec, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(lambda0Vec); }));  // sampleSizeExtra.ts:368
   double alpha = ::rs::htest::sampleSizeExtra::alphaOf(js::cast<js::Obj<::rs::_anon::powerCT_options>>(options), js::arg_copy(js::String("ssizeStratify")));  // sampleSizeExtra.ts:369
   ::rs::htest::sampleSizeExtra::need(((::rs::htest::sampleSizeExtra::isProb(js::cast<js::Value>(power)) && (power > 0.0)) && (power < 1.0)), js::arg_copy(js::String("ssizeStratify: 'power' must be strictly between 0 and 1")));  // sampleSizeExtra.ts:370
   double mu2 = ::rs::htest::sampleSizeExtra::stratifyMu2(timeUnit, gVec, PVec, HR, lambda0Vec, js::arg_copy(js::String("ssizeStratify")));  // sampleSizeExtra.ts:371

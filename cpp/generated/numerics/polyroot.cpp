@@ -3,7 +3,7 @@ namespace rs::numerics::polyroot {
 
 // polyroot.ts:36
 js::Obj<::rs::_anon::polyroot_Result> polyroot(js::Array<double> z) {
-  (z = ::rs::internal::missing::naNumbers<js::Array<double>>(z));  // polyroot.ts:42
+  (z = js::na_numbers(z, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(z); }));  // polyroot.ts:42
   if (z.some([&](double v) -> bool { return !js::Number::isFinite(v); })) {
     throw js::RangeError(js::String("invalid polynomial coefficient"));  // polyroot.ts:43
   }  // polyroot.ts:43

@@ -150,6 +150,7 @@ __all__ = [
     "coxph",
     "coxph_forest_data",
     "coxph_residuals",
+    "coxph_weightit",
     "cpgram",
     "cronbach_alpha",
     "crossprod",
@@ -319,6 +320,7 @@ __all__ = [
     "glm_rstandard",
     "glm_rstudent",
     "glm_summary",
+    "glm_weightit",
     "glmer",
     "glmer_anova",
     "glmer_predict",
@@ -406,6 +408,7 @@ __all__ = [
     "lm_influence_measures",
     "lm_rstandard",
     "lm_rstudent",
+    "lm_weightit",
     "lmer",
     "lmer_anova",
     "lmer_contest",
@@ -2110,7 +2113,7 @@ def betareg_confint(fit: Any, *, level: float | None = None) -> Any:
     return call("models/betareg/betaregConfint", (fit,), {"level": level}, 1)
 
 
-def betareg_predict(fit: Any, *, newdata: Any = None, type: Literal["link", "density", "response", "variance", "parameters", "precision", "quantile", "probability"] | None = None, at: ArrayLike | None = None, elementwise: bool | None = None) -> Any:
+def betareg_predict(fit: Any, *, newdata: Any = None, type: Literal["variance", "link", "density", "response", "parameters", "precision", "quantile", "probability"] | None = None, at: ArrayLike | None = None, elementwise: bool | None = None) -> Any:
     """Predictions of a `betareg` fit: means, linear predictors, precisions, variances, or the density,
     distribution function or quantiles of the fitted beta distributions. Equivalent to
     `betareg::predict.betareg()` in R.
@@ -2135,7 +2138,7 @@ def betareg_predict(fit: Any, *, newdata: Any = None, type: Literal["link", "den
     return call("models/betareg/betaregPredict", (fit,), {"newdata": newdata, "type": type, "at": at, "elementwise": elementwise}, 1)
 
 
-def betareg_residuals(fit: Any, *, type: Literal["response", "deviance", "pearson", "quantile", "weighted", "sweighted", "sweighted2"] | None = None) -> Any:
+def betareg_residuals(fit: Any, *, type: Literal["response", "deviance", "pearson", "weighted", "quantile", "sweighted", "sweighted2"] | None = None) -> Any:
     """Residuals of a `betareg` fit (Espinheira, Ferrari and Cribari-Neto 2008; quantile residuals of Dunn and Smyth
     1996). Every type but `"response"` is multiplied by the square root of the case weight, as R. Equivalent to
     `betareg::residuals.betareg()` in R.
@@ -5047,6 +5050,46 @@ def coxph_residuals(fit: Any, *, type: Any, weighted: bool | None = None, collap
     rStats.js: coxphResiduals
     """
     return call("models/coxphResiduals/coxphResiduals", (fit,), {"type": type, "weighted": weighted, "collapse": collapse}, 1, required=True)
+
+
+def coxph_weightit(time: ArrayLike, status: Any, x: Any, *, ties: Literal["efron", "breslow"] | None = None, levels: Any = None, weightit: Any, vcov: Any = None, conf_level: float | None = None, na_action: Literal["omit", "fail"] | None = None) -> Any:
+    """A Cox proportional hazards model weighted by the weights of `weightit`, with a variance that takes into account
+    that the weights were estimated. Equivalent to `WeightIt::coxph_weightit()` in R. The call followed is
+    `coxph_weightit(Surv(time, status) ~ x, data, weightit = w, vcov)` and its `summary(, ci = TRUE)`.
+
+    As `lm_weightit`, with the units' contributions to the score of the Cox model of Lin & Wei (1989); `vcov="HC0"`
+    is the robust variance of `coxph`. With `"asympt"` the standard errors are those of WeightIt 2.2.0 and later;
+    those of WeightIt 2.1.0 differ by about 1 %, an error that 2.2.0 corrected. The coefficients, `lower` and `upper` are
+    log hazard ratios (unlike the limits of `coxph`): take `exp` for the hazard ratios.
+
+    Parameters
+    ----------
+    time
+        Follow-up times, one per unit, in the order of the weights.
+    status
+        The event indicator: 0/1, 1/2 (2 = event) or booleans, as `coxph`'s.
+    x
+        The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor).
+    ties
+        The treatment of tied event times: `"breslow"` (default, as R's `coxph_weightit()`, which has no other) or
+        `"efron"` (the default of `coxph`).
+    levels
+        The values of the event indicator in order, `{"status": [<censored value>, <event value>]}`, as `coxph`'s.
+    weightit
+        The result of `weightit()` for the same units, in the same order as the rows of `x`.
+    vcov
+        The variance (R's `vcov`): `"asympt"` (default) takes the estimation of the weights into account, `"HC0"` takes
+        them as fixed. `"asympt"` is an error for trimmed weights and those it is not available for (R's default changes to
+        `"HC0"` there).
+    conf_level
+        Confidence level of `lower` and `upper` (default 0.95).
+    na_action
+        Units with a missing value in the outcome model: `"omit"` (default) leaves them out of that model, their part in the
+        estimation of the weights being kept in the variance; `"fail"` is an error (as R, whatever its `na.action`).
+
+    rStats.js: coxphWeightit
+    """
+    return call("causal/weightitModels/coxphWeightit", (time, status, x), {"ties": ties, "levels": levels, "weightit": weightit, "vcov": vcov, "confLevel": conf_level, "naAction": na_action}, 3, required=True)
 
 
 def cpgram(x: ArrayLike, *, taper: float | None = None, frequency: float | None = None) -> Any:
@@ -9399,7 +9442,7 @@ def glm_influence_measures(fit: Any) -> Any:
     return call("models/influenceMeasures/glmInfluenceMeasures", (fit,))
 
 
-def glm_nb(x: Any, y: Any, *, link: Any = None, levels: Any = None, weights: ArrayLike | None = None, offset: ArrayLike | None = None, intercept: bool | None = None, start: ArrayLike | None = None, na_action: Any = None, init_theta: float | None = None, maxit: float | None = None, contrasts: Any = None) -> Any:
+def glm_nb(x: Any, y: Any, *, start: ArrayLike | None = None, link: Any = None, levels: Any = None, weights: ArrayLike | None = None, offset: ArrayLike | None = None, intercept: bool | None = None, na_action: Any = None, init_theta: float | None = None, maxit: float | None = None, contrasts: Any = None) -> Any:
     """Fit a negative binomial regression, the shape theta estimated by maximum likelihood, from a formula and a data
     frame. Equivalent to R's `MASS::glm.nb(formula, data, weights, link = , init.theta = )`.
     The coefficients (a `glm` of the family `negative.binomial(theta)`) and theta (as `theta_ml`) are fitted in
@@ -9424,6 +9467,11 @@ def glm_nb(x: Any, y: Any, *, link: Any = None, levels: Any = None, weights: Arr
         Predictors: a matrix (array of rows) or a vector (one predictor).
     y
         The counts.
+    start
+        Starting coefficients (intercept first). By default the fit starts from the responses, as in R; where the first step
+        from them leaves the range of the link (R's error "no valid set of coefficients has been found"), it starts again
+        from the constant linear predictor of the intercept-only fit; the error stays where that does not reach a maximum
+        inside the range (often with binomial and the identity link).
     link
         The link (overrides the family object's): a name such as `"logit"` or `power=lambda` (the quasi and
         negative.binomial families only). As in R, any named link may be used with any family except `quasi`, which takes
@@ -9439,11 +9487,6 @@ def glm_nb(x: Any, y: Any, *, link: Any = None, levels: Any = None, weights: Arr
         Offset added to the linear predictor.
     intercept
         Include an intercept (a column of ones before the columns of `x`). Default `True`.
-    start
-        Starting coefficients (intercept first). By default the fit starts from the responses, as in R; where the first step
-        from them leaves the range of the link (R's error "no valid set of coefficients has been found"), it starts again
-        from the constant linear predictor of the intercept-only fit; the error stays where that does not reach a maximum
-        inside the range (often with binomial and the identity link).
     na_action
         The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `"omit"` (default)
         leaves them out, `"exclude"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted
@@ -9458,7 +9501,7 @@ def glm_nb(x: Any, y: Any, *, link: Any = None, levels: Any = None, weights: Arr
 
     rStats.js: glmNb
     """
-    return call("models/glmNb/glmNb", (x, y), {"link": link, "levels": levels, "weights": weights, "offset": offset, "intercept": intercept, "start": start, "naAction": na_action, "initTheta": init_theta, "maxit": maxit, "contrasts": contrasts}, 2)
+    return call("models/glmNb/glmNb", (x, y), {"start": start, "link": link, "levels": levels, "weights": weights, "offset": offset, "intercept": intercept, "naAction": na_action, "initTheta": init_theta, "maxit": maxit, "contrasts": contrasts}, 2)
 
 
 def glm_nb_anova(*fits: Any) -> Any:
@@ -9567,6 +9610,43 @@ def glm_summary(given: Any, *, dispersion: float | None = None) -> Any:
     rStats.js: glmSummary
     """
     return call("models/glm/glmSummary", (given,), {"dispersion": dispersion}, 1)
+
+
+def glm_weightit(x: Any, y: Any, *, family: Literal["gaussian", "binomial", "quasipoisson"] | None = None, levels: Any = None, weightit: Any, vcov: Any = None, conf_level: float | None = None, na_action: Literal["omit", "fail"] | None = None) -> Any:
+    """A generalised linear model of the outcome weighted by the weights of `weightit`, with a variance that takes into
+    account that the weights were estimated. Equivalent to `WeightIt::glm_weightit()` in R. The call followed is
+    `glm_weightit(y ~ x, data, family, weightit = w, vcov)` and its `summary(, ci = TRUE)`.
+
+    As `lm_weightit`, for the families gaussian, binomial (log odds ratios) and quasipoisson (log ratios of means; for
+    a 0/1 outcome log risk ratios) with their default links. The coefficients and limits are on the scale of the link:
+    take `exp` for the ratios.
+
+    Parameters
+    ----------
+    x
+        The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor).
+    y
+        The outcome, one value per unit, in the order of the weights (with `levels.y`, binomial, any two labels).
+    family
+        The family with its default link (default `"gaussian"`): `"gaussian"` (identity: differences of means),
+        `"binomial"` (logit: log odds ratios) or `"quasipoisson"` (log: log ratios of means or risks).
+    levels
+        The values of a binomial response in order, `{"y": [<failure value>, <success value>]}`, as `glm`'s.
+    weightit
+        The result of `weightit()` for the same units, in the same order as the rows of `x`.
+    vcov
+        The variance (R's `vcov`): `"asympt"` (default) takes the estimation of the weights into account, `"HC0"` takes
+        them as fixed. `"asympt"` is an error for trimmed weights and those it is not available for (R's default changes to
+        `"HC0"` there).
+    conf_level
+        Confidence level of `lower` and `upper` (default 0.95).
+    na_action
+        Units with a missing value in the outcome model: `"omit"` (default) leaves them out of that model, their part in the
+        estimation of the weights being kept in the variance; `"fail"` is an error (as R, whatever its `na.action`).
+
+    rStats.js: glmWeightit
+    """
+    return call("causal/weightitModels/glmWeightit", (x, y), {"family": family, "levels": levels, "weightit": weightit, "vcov": vcov, "confLevel": conf_level, "naAction": na_action}, 2, required=True)
 
 
 def glmer(formula: str, data: Any, *, family: Any = None, link: Any = None, weights: Any = None, offset: Any = None, n_agq: float | None = None, start: Any = None, contrasts: Any = None, levels: Any = None, subset: Any = None, control: Any = None, mustart: Any = None, etastart: Any = None, na_action: Any = None) -> Any:
@@ -11783,6 +11863,44 @@ def lm_rstudent(fit: Any) -> Any:
     rStats.js: lmRstudent
     """
     return call("models/lmInfluence/lmRstudent", (fit,))
+
+
+def lm_weightit(x: Any, y: ArrayLike, *, weightit: Any, vcov: Any = None, conf_level: float | None = None, na_action: Literal["omit", "fail"] | None = None) -> Any:
+    """A linear model of the outcome weighted by the weights of `weightit`, with a variance that takes into account that
+    the weights were estimated. Equivalent to `WeightIt::lm_weightit()` in R. The call followed is
+    `lm_weightit(y ~ x, data, weightit = w, vcov)` and its `summary(, ci = TRUE)`.
+
+    With the treatment as the only column of `x`, its coefficient is the weighted difference of means. `vcov="asympt"`
+    is the sandwich variance of the equations of the weights and of the outcome model stacked (Stefanski & Boos 2002;
+    Lunceford & Davidian 2004), for every method and estimand of `weightit` with the logit link; it is usually, not
+    always, smaller than `"HC0"`, which takes the weights as fixed. The tests and intervals use the normal distribution.
+
+    Units with a missing outcome or a missing value of `x` are left out of the outcome model but keep their part in the
+    estimation of the weights, which must have been estimated with them (R stops). Not covered, and errors with
+    `"asympt"`: trimmed or otherwise changed weights, other links, an estimation of the weights that did not converge or
+    separates the groups.
+
+    Parameters
+    ----------
+    x
+        The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor).
+    y
+        The outcome, one value per unit, in the order of the weights.
+    weightit
+        The result of `weightit()` for the same units, in the same order as the rows of `x`.
+    vcov
+        The variance (R's `vcov`): `"asympt"` (default) takes the estimation of the weights into account, `"HC0"` takes
+        them as fixed. `"asympt"` is an error for trimmed weights and those it is not available for (R's default changes to
+        `"HC0"` there).
+    conf_level
+        Confidence level of `lower` and `upper` (default 0.95).
+    na_action
+        Units with a missing value in the outcome model: `"omit"` (default) leaves them out of that model, their part in the
+        estimation of the weights being kept in the variance; `"fail"` is an error (as R, whatever its `na.action`).
+
+    rStats.js: lmWeightit
+    """
+    return call("causal/weightitModels/lmWeightit", (x, y), {"weightit": weightit, "vcov": vcov, "confLevel": conf_level, "naAction": na_action}, 2, required=True)
 
 
 def lmer(formula: str, data: Any, *, reml: bool | None = None, contrasts: Any = None, levels: Any = None, weights: Any = None, offset: Any = None, subset: Any = None, control: Any = None, start: Any = None, na_action: Any = None) -> Any:
@@ -22979,7 +23097,9 @@ def smooth_spline(x: ArrayLike, y: ArrayLike, *, w: ArrayLike | None = None, df:
     """A cubic smoothing spline. Equivalent to R's `smooth.spline()`. The smoothing parameter is given (`spar` or `lambda_`),
     reached from a target `df`, or chosen by generalised (default) or ordinary cross-validation. R's internal
     approximations are reproduced so that spar, lambda and df mean what they mean in R (the penalty's 0.333 for 1/3, the
-    ratio over the diagonals 3 to nk - 3, the fit of the last point of the search).
+    ratio over the diagonals 3 to nk - 3, the fit of the last point of the search). The search finds a local minimum of
+    the criterion, as R's; where the criterion has two valleys, it need not be the lower one (compare `crit` over a grid of
+    `spar`).
 
     Parameters
     ----------
@@ -24006,7 +24126,7 @@ def supsmu(x: ArrayLike, y: ArrayLike, *, span: Any = None, bass: float | None =
     return call("timeseries/stl/supsmu", (x, y), {"span": span, "bass": bass, "wt": wt, "periodic": periodic}, 2)
 
 
-def surv_plot_data(fit: Any, *, fun: Literal["cloglog", "surv", "event", "cumhaz"] | None = None, risk_times: ArrayLike | None = None) -> Any:
+def surv_plot_data(fit: Any, *, fun: Literal["cloglog", "event", "surv", "cumhaz"] | None = None, risk_times: ArrayLike | None = None) -> Any:
     """Plot data for Kaplan-Meier (or other) survival curves from `survfit` or `survfit_coxph`: the steps with
     their confidence band, the censoring marks and a risk table. Each stratum starts at time 0 (or its first time if
     that is negative) with S = 1, as R's `plot.survfit`.
@@ -24134,7 +24254,7 @@ def survdiff(time: ArrayLike, status: Any, group: Any, *, rho: float | None = No
     return call("models/survival/survdiff", (time, status, group), {"rho": rho, "levels": levels}, 3)
 
 
-def survfit(time: Any, status: Any = None, *, group: Any = None, levels: Any = None, start: ArrayLike | None = None, id: Any = None, weights: ArrayLike | None = None, ctype: Any = None, stype: Any = None, robust: bool | None = None, rmean: Any = None, conf_type: Any = None, conf_int: float | None = None, scale: float | None = None, na_action: Any = None) -> Any:
+def survfit(time: Any, status: Any = None, *, group: Any = None, levels: Any = None, start: ArrayLike | None = None, id: Any = None, weights: ArrayLike | None = None, ctype: Any = None, stype: Any = None, robust: bool | None = None, cluster: Any = None, rmean: Any = None, conf_type: Any = None, conf_int: float | None = None, scale: float | None = None, na_action: Any = None) -> Any:
     """Kaplan-Meier or exponential cumulative-hazard estimate with pointwise confidence intervals, medians and restricted means.
     Equivalent to R's `survival::survfit()`. Supports right-censored and counting-process data, Nelson-Aalen and Fleming-Harrington cumulative hazards,
     integer case weights, infinitesimal-jackknife standard errors and all six confidence transformations.
@@ -24179,7 +24299,12 @@ def survfit(time: Any, status: Any = None, *, group: Any = None, levels: Any = N
     stype
         Survival estimator: 1 Kaplan-Meier, 2 exponential of cumulative hazard. Default 1.
     robust
-        Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer, else false.
+        Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer or `cluster` is
+        given, else false.
+    cluster
+        Cluster labels, one per observation, for the robust variance (R's `cluster`): the influences of the observations of
+        a cluster (a matched set, a centre) are summed before they are squared. Each curve sums over its own observations,
+        so that one-to-one pairs with one member in each group leave the variances as they are without it.
     rmean
         Restricted-mean upper limit: "common" (default), "individual", "none", or a finite number.
     conf_type
@@ -24202,10 +24327,10 @@ def survfit(time: Any, status: Any = None, *, group: Any = None, levels: Any = N
 
     rStats.js: survfit
     """
-    return call("models/survival/survfit", (time, status), {"group": group, "levels": levels, "start": start, "id": id, "weights": weights, "ctype": ctype, "stype": stype, "robust": robust, "rmean": rmean, "confType": conf_type, "confInt": conf_int, "scale": scale, "naAction": na_action}, 2)
+    return call("models/survival/survfit", (time, status), {"group": group, "levels": levels, "start": start, "id": id, "weights": weights, "ctype": ctype, "stype": stype, "robust": robust, "cluster": cluster, "rmean": rmean, "confType": conf_type, "confInt": conf_int, "scale": scale, "naAction": na_action}, 2)
 
 
-def survfit_coxph(time: Any, status: Any = None, x: Any = None, *, newdata: Any = None, conf_type: Literal["log", "none", "plain", "log-log"] | None = None, conf_int: float | None = None, times: ArrayLike | None = None, scale: float | None = None, conf_level: float | None = None, levels: Any = None, weights: ArrayLike | None = None, strata: Any = None, start: ArrayLike | None = None, robust: bool | None = None, control: Any = None, ties: Literal["exact", "efron", "breslow"] | None = None, nocenter: ArrayLike | None = None, init: ArrayLike | None = None) -> Any:
+def survfit_coxph(time: Any, status: Any = None, x: Any = None, *, newdata: Any = None, conf_type: Literal["log", "none", "plain", "log-log"] | None = None, conf_int: float | None = None, times: ArrayLike | None = None, scale: float | None = None, start: ArrayLike | None = None, conf_level: float | None = None, levels: Any = None, weights: ArrayLike | None = None, strata: Any = None, robust: bool | None = None, control: Any = None, nocenter: ArrayLike | None = None, ties: Literal["exact", "efron", "breslow"] | None = None, init: ArrayLike | None = None) -> Any:
     """Predicted survival curves of a Cox model for covariate profiles (adjusted survival curves). Equivalent to R's
     `survival::survfit.coxph()`. The call followed is
     `survfit(coxph(Surv(time, status) ~ ..., weights, robust = TRUE), newdata)`.
@@ -24240,6 +24365,8 @@ def survfit_coxph(time: Any, status: Any = None, x: Any = None, *, newdata: Any 
     scale
         Divide the times of the result by this positive number (R's `scale` of `summary.survfit`, e.g. 365.25 for days to
         years): `time`, `median` and the times of `at`. `times` stay in the units of the data. Default 1.
+    start
+        Start times for counting-process data; when present, time is the stop time.
     conf_level
         Confidence level of the intervals of exp(coef). Default 0.95.
     levels
@@ -24253,28 +24380,26 @@ def survfit_coxph(time: Any, status: Any = None, x: Any = None, *, newdata: Any 
         Case weights (positive). A weight that is not an integer switches the robust variance on (see `robust`).
     strata
         Stratum labels, one per observation: a separate baseline hazard per stratum.
-    start
-        Start times for counting-process data; when present, time is the stop time.
     robust
         Whether to use the robust (Lin-Wei sandwich) variance. Default as R: `True` when `cluster` is given, an `id` has
         more than one event among the rows used, or some case weight is not an integer, else `False`. With `False` a
         `cluster` is ignored (with R's warning).
     control
         See `CoxphControl`.
+    nocenter
+        Covariates whose values all lie in this set are neither centred nor scaled. Default `[-1, 0, 1]`.
     ties
         Handling of tied event times. Default `"efron"`. `"exact"` is the exact (discrete-time, conditional logistic)
         partial likelihood: the sum over all subsets of the tied size of the risk set, O(m d p^2) per event time (m at risk,
         d tied events); case weights and the robust variance are errors, and so are the score, dfbeta, Schoenfeld and
         scaled Schoenfeld residuals, `cox_zph` and a frailty term (as R); a risk set so large that the sum overflows is an
         error.
-    nocenter
-        Covariates whose values all lie in this set are neither centred nor scaled. Default `[-1, 0, 1]`.
     init
         Starting coefficients. Default 0.
 
     rStats.js: survfitCoxph
     """
-    return call("models/survfitCoxph/survfitCoxph", (time, status, x), {"newdata": newdata, "confType": conf_type, "confInt": conf_int, "times": times, "scale": scale, "confLevel": conf_level, "levels": levels, "weights": weights, "strata": strata, "start": start, "robust": robust, "control": control, "ties": ties, "nocenter": nocenter, "init": init}, 3)
+    return call("models/survfitCoxph/survfitCoxph", (time, status, x), {"newdata": newdata, "confType": conf_type, "confInt": conf_int, "times": times, "scale": scale, "start": start, "confLevel": conf_level, "levels": levels, "weights": weights, "strata": strata, "robust": robust, "control": control, "nocenter": nocenter, "ties": ties, "init": init}, 3)
 
 
 def survival_roc(time: ArrayLike, status: Any, marker: ArrayLike, *, predict_time: float, levels: Any = None, cut_values: ArrayLike | None = None, method: Literal["KM", "NNE"] | None = None, span: float | None = None, lambda_: float | None = None, window: Literal["symmetric", "asymmetric"] | None = None) -> Any:

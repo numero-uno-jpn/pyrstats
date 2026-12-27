@@ -47,14 +47,14 @@ double MersenneTwister::nextUint32() {
     double y = js::NaN;  // mt.ts:55
     for (; (kk < (::rs::random::mt::N - ::rs::random::mt::M)); kk++) {
       (y = js::bor((js::band(js::get(mt, js::ii(kk)), ::rs::random::mt::UPPER_MASK)), (js::band(js::get(mt, js::ii((kk + 1.0))), ::rs::random::mt::LOWER_MASK))));  // mt.ts:57
-      (js::ref(mt, js::ii(kk)) = js::bxor(js::bxor(js::get(mt, (kk + ::rs::random::mt::M)), (js::shr(y, 1.0))), ((js::truthy(js::band(y, 1.0)) ? ::rs::random::mt::MATRIX_A : 0.0))));  // mt.ts:58
+      (js::ref(mt, js::ii(kk)) = js::bxor(js::bxor(js::get(mt, js::ii((kk + ::rs::random::mt::M))), (js::shr(y, 1.0))), ((js::truthy(js::band(y, 1.0)) ? ::rs::random::mt::MATRIX_A : 0.0))));  // mt.ts:58
     }  // mt.ts:56
     for (; (kk < (::rs::random::mt::N - 1.0)); kk++) {
       (y = js::bor((js::band(js::get(mt, js::ii(kk)), ::rs::random::mt::UPPER_MASK)), (js::band(js::get(mt, js::ii((kk + 1.0))), ::rs::random::mt::LOWER_MASK))));  // mt.ts:61
-      (js::ref(mt, js::ii(kk)) = js::bxor(js::bxor(js::get(mt, (kk + ((::rs::random::mt::M - ::rs::random::mt::N)))), (js::shr(y, 1.0))), ((js::truthy(js::band(y, 1.0)) ? ::rs::random::mt::MATRIX_A : 0.0))));  // mt.ts:62
+      (js::ref(mt, js::ii(kk)) = js::bxor(js::bxor(js::get(mt, js::ii((kk + ((::rs::random::mt::M - ::rs::random::mt::N))))), (js::shr(y, 1.0))), ((js::truthy(js::band(y, 1.0)) ? ::rs::random::mt::MATRIX_A : 0.0))));  // mt.ts:62
     }  // mt.ts:60
-    (y = js::bor((js::band(js::get(mt, (::rs::random::mt::N - 1.0)), ::rs::random::mt::UPPER_MASK)), (js::band(js::get(mt, js::ii(0.0)), ::rs::random::mt::LOWER_MASK))));  // mt.ts:64
-    (js::ref(mt, (::rs::random::mt::N - 1.0)) = js::bxor(js::bxor(js::get(mt, (::rs::random::mt::M - 1.0)), (js::shr(y, 1.0))), ((js::truthy(js::band(y, 1.0)) ? ::rs::random::mt::MATRIX_A : 0.0))));  // mt.ts:65
+    (y = js::bor((js::band(js::get(mt, js::ii((::rs::random::mt::N - 1.0))), ::rs::random::mt::UPPER_MASK)), (js::band(js::get(mt, js::ii(0.0)), ::rs::random::mt::LOWER_MASK))));  // mt.ts:64
+    (js::ref(mt, js::ii((::rs::random::mt::N - 1.0))) = js::bxor(js::bxor(js::get(mt, js::ii((::rs::random::mt::M - 1.0))), (js::shr(y, 1.0))), ((js::truthy(js::band(y, 1.0)) ? ::rs::random::mt::MATRIX_A : 0.0))));  // mt.ts:65
     (this->mti = 0.0);  // mt.ts:66
   }  // mt.ts:52
   double y = js::get(mt, this->mti++);  // mt.ts:68
@@ -90,19 +90,19 @@ void MersenneTwister::setRandomSeed(std::variant<js::Array<double>, js::Float64A
   if ((js::length(state) != (::rs::random::mt::N + 2.0))) {
     throw js::RangeError(js::concat(js::String("the random seed state must have "), (::rs::random::mt::N + 2.0), js::String(" integers")));  // mt.ts:94
   }  // mt.ts:94
-  double mti = js::cast<double>(js::visit_as<js::Opt<double>>(state, [&](const auto& __v1) { return js::get(__v1, 1.0); }));  // mt.ts:99
+  double mti = js::visit_as<double>(state, [&](const auto& __v1) { return js::get(__v1, js::ii(1.0)); });  // mt.ts:99
   if (((!js::Number::isInteger(mti) || (mti < 0.0)) || (mti > (js::pow(2.0, 31.0) - 1.0)))) {
     throw js::RangeError(js::String("the position in the random seed state must be a non-negative 32-bit integer"));  // mt.ts:101
   }  // mt.ts:100
   for (double i = 0.0; (i < ::rs::random::mt::N); i++) {
-    double v = js::cast<double>(js::visit_as<js::Opt<double>>(state, [&](const auto& __v2) { return js::get(__v2, (i + 2.0)); }));  // mt.ts:104
+    double v = js::visit_as<double>(state, [&](const auto& __v2) { return js::get(__v2, js::ii((i + 2.0))); });  // mt.ts:104
     if (((!js::Number::isInteger(v) || (v < (-(js::pow(2.0, 31.0))))) || (v >= js::pow(2.0, 32.0)))) {
       throw js::RangeError(js::String("the random seed state must hold 32-bit integers"));  // mt.ts:106
     }  // mt.ts:106
   }  // mt.ts:103
   (this->mti = mti);  // mt.ts:108
   for (double i = 0.0; (i < ::rs::random::mt::N); i++) {
-    (js::ref(this->mt, js::ii(i)) = js::shr(js::cast<double>(js::visit_as<js::Opt<double>>(state, [&](const auto& __v3) { return js::get(__v3, (i + 2.0)); })), 0.0));  // mt.ts:109
+    (js::ref(this->mt, js::ii(i)) = js::shr(js::visit_as<double>(state, [&](const auto& __v3) { return js::get(__v3, js::ii((i + 2.0))); }), 0.0));  // mt.ts:109
   }  // mt.ts:109
 }
 

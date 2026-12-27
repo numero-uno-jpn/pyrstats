@@ -23,7 +23,7 @@ js::Obj<::rs::_anon::inputMatrix_Result> inputMatrix(js::Value input) {
     (input = js::cast<js::Value>(js::cast<js::Array<js::Value>>(js::cast<js::Array<js::Value>>(input).map([&](js::Value v) -> js::Value { return ((js::is_typed_array(v) ? js::cast<js::Value>(js::Array_from<double>(js::cast<js::Float64Array>(v))) : v)); }))));  // dist.ts:77
   }  // dist.ts:77
   if (js::Array_isArray(input)) {
-    if ((js::length(js::cast<js::Array<js::Value>>(input)) == 0.0)) {
+    if ((js::length_as<js::Array<js::Value>>(input) == 0.0)) {
       throw js::RangeError(js::String("x must be a non-empty matrix or vector"));  // dist.ts:79
     }  // dist.ts:79
     if (!js::Array_isArray(js::get_elem<js::Value>(input, 0.0))) {
@@ -208,7 +208,7 @@ js::Obj<::rs::multivariate::dist::DistResult> dist(std::variant<js::Array<js::Ar
   }  // dist.ts:210
   js::Obj<::rs::_anon::inputMatrix_Result> input = ::rs::multivariate::dist::inputMatrix(js::cast<js::Value>(::rs::internal::typed::matrixValues<std::variant<js::Array<js::Array<js::Value>>, js::Array<js::Value>, js::Dict<js::Array<js::Value>>>>(x)));  // dist.ts:211
   double n = js::length(js::deref(input, "rows")->rows);  // dist.ts:212
-  if ((!js::is_undefined(js::deref(options, "labels")->labels) && (js::length(js::cast<js::Array<js::String>>(js::deref(options, "labels")->labels)) != n))) {
+  if ((!js::is_undefined(js::deref(options, "labels")->labels) && (js::length_as<js::Array<js::String>>(js::deref(options, "labels")->labels) != n))) {
     throw js::RangeError(js::String("labels must have one entry per row"));  // dist.ts:213
   }  // dist.ts:213
   js::Opt<js::Array<js::String>> labels = (js::is_undefined(js::deref(options, "labels")->labels) ? js::deref(input, "labels")->labels : js::cast<js::Opt<js::Array<js::String>>>(js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(js::deref(options, "labels")->labels))}.a));  // dist.ts:214
@@ -234,15 +234,15 @@ js::Obj<::rs::multivariate::dist::DistResult> dist(std::variant<js::Array<js::Ar
 js::Obj<::rs::multivariate::dist::DistResult> asDist(std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::dist::DistResult>> x, const js::Opt<js::Obj<::rs::multivariate::dist::AsDistOptions>>& options__arg) {
   js::Obj<::rs::multivariate::dist::AsDistOptions> options = js::defaulted<js::Obj<::rs::multivariate::dist::AsDistOptions>>(options__arg, [&]() { return [&]() { auto __o11 = js::make<::rs::multivariate::dist::AsDistOptions>();  return __o11; }(); });
   if (!js::options_known(options, ::rs::multivariate::dist::AS_DIST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::dist::AS_DIST_KEYS), js::arg_copy(js::String("asDist"))); }  // dist.ts:243
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::dist::DistResult>>>(x));  // dist.ts:244
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::dist::DistResult>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::Obj<::rs::multivariate::dist::DistResult>>>(x); }));  // dist.ts:244
   if (::rs::multivariate::dist::isDistObject(js::cast<js::Value>(x))) {
     return js::alt<js::Obj<::rs::multivariate::dist::DistResult>>(x);  // dist.ts:245
   }  // dist.ts:245
-  double n = js::length(js::cast<js::Array<js::Array<double>>>(x));  // dist.ts:246
+  double n = js::length_as<js::Array<js::Array<double>>>(x);  // dist.ts:246
   if (((n == 0.0) || js::cast<js::Array<js::Array<double>>>(x).some([&](js::Array<double> r) -> bool { return (js::length(r) != n); }))) {
     throw js::RangeError(js::String("matrix must be square"));  // dist.ts:247
   }  // dist.ts:247
-  if ((!js::is_undefined(js::deref(options, "labels")->labels) && (js::length(js::cast<js::Array<js::String>>(js::deref(options, "labels")->labels)) != n))) {
+  if ((!js::is_undefined(js::deref(options, "labels")->labels) && (js::length_as<js::Array<js::String>>(js::deref(options, "labels")->labels) != n))) {
     throw js::RangeError(js::String("labels must have one entry per row"));  // dist.ts:248
   }  // dist.ts:248
   js::Array<double> values = js::Array<double>{};  // dist.ts:249

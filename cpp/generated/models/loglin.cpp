@@ -14,7 +14,7 @@ js::Obj<::rs::models::loglin::Table> toTable(std::variant<js::Array<js::Value>, 
     js::Array<double> dim = js::Array<double>{};  // loglin.ts:50
     js::Value cur = js::cast<js::Value>(t);  // loglin.ts:51
     while (js::Array_isArray(cur)) {
-      dim.push(js::length(js::cast<js::Array<js::Value>>(cur)));  // loglin.ts:52
+      dim.push(js::length_as<js::Array<js::Value>>(cur));  // loglin.ts:52
       (cur = js::get_elem<js::Value>(cur, 0.0));  // loglin.ts:52
     }  // loglin.ts:52
     js::Array<double> counts = js::Array<double>::of_length(js::cast<double>(dim.reduce([&](double a, double b) -> double { return (a * b); }, 1.0)));  // loglin.ts:53
@@ -24,7 +24,7 @@ js::Obj<::rs::models::loglin::Table> toTable(std::variant<js::Array<js::Value>, 
     (js::ref(counts, offset) = js::to_number(node));  // loglin.ts:56
     return;  // loglin.ts:56
   }  // loglin.ts:56
-  if ((!js::Array_isArray(node) || !js::seq(js::length(js::cast<js::Array<js::Value>>(node)), js::get_opt(dim, depth)))) {
+  if ((!js::Array_isArray(node) || !js::seq(js::length_as<js::Array<js::Value>>(node), js::get_opt(dim, depth)))) {
     throw js::RangeError(js::String("the nested arrays must form a rectangular table"));  // loglin.ts:57
   }  // loglin.ts:57
   js::cast<js::Array<js::Value>>(node).forEach([&](js::Value child, double i) -> void { js::fn_of(walk, "walk")(child, (depth + 1.0), (offset + (i * js::get(strides, depth)))); });  // loglin.ts:58
@@ -37,7 +37,7 @@ js::Obj<::rs::models::loglin::Table> toTable(std::variant<js::Array<js::Value>, 
   if ((js::length(js::deref(a, "counts")->counts) != size)) {
     throw js::RangeError(js::String("the length of 'counts' must be the product of 'dim'"));  // loglin.ts:65
   }  // loglin.ts:65
-  if ((!js::is_undefined(js::deref(a, "names")->names) && (js::length(js::cast<js::Array<js::String>>(js::deref(a, "names")->names)) != js::length(js::deref(a, "dim")->dim)))) {
+  if ((!js::is_undefined(js::deref(a, "names")->names) && (js::length_as<js::Array<js::String>>(js::deref(a, "names")->names) != js::length(js::deref(a, "dim")->dim)))) {
     throw js::RangeError(js::String("'names' must have one name per dimension"));  // loglin.ts:66
   }  // loglin.ts:66
   return [&]() { auto __o2 = js::make<::rs::models::loglin::Table>(); __o2->counts = js::Array_from<double>(js::deref(a, "counts")->counts); __o2->dim = js::Array_from<double>(js::deref(a, "dim")->dim); __o2->names = [&]() -> js::Opt<js::Array<js::String>> { auto __o3 = js::deref(a, "names")->names; if (js::is_nullish(__o3)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(__o3).slice()); }(); __o2->levels = [&]() -> js::Opt<js::Array<js::Array<js::String>>> { auto __o4 = js::deref(a, "levels")->levels; if (js::is_nullish(__o4)) return js::cast<js::Opt<js::Array<js::Array<js::String>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<js::String>>>>(js::cast<js::Array<js::Array<js::String>>>(__o4).map([&](js::Array<js::String> l) -> js::Array<js::String> { return l.slice(); })); }(); return __o2; }();  // loglin.ts:67

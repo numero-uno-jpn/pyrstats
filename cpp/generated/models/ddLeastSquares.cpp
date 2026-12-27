@@ -449,104 +449,200 @@ js::Obj<::rs::models::ddLeastSquares::Split> scaledSplit(const js::Opt<js::Obj<:
   double n = js::length(v);  // ddLeastSquares.ts:362
   js::Float64Array h = js::Float64Array(n);  // ddLeastSquares.ts:363
   js::Float64Array l = js::Float64Array(n);  // ddLeastSquares.ts:364
-  for (double k = 0.0; (k < n); k++) {
-    ::rs::models::ddLeastSquares::mulNum((js::is_undefined(s) ? 1.0 : js::get(js::deref(js::opt_ref(s), "h")->h, js::ii(k))), (js::is_undefined(s) ? 0.0 : js::get(js::deref(js::opt_ref(s), "l")->l, js::ii(k))), js::cast<double>(js::visit_as<js::Opt<double>>(v, [&](const auto& __v12) { return js::get(__v12, k); })), on);  // ddLeastSquares.ts:366
-    (js::ref(h, js::ii(k)) = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:367
-    (js::ref(l, js::ii(k)) = ::rs::models::ddLeastSquares::L);  // ddLeastSquares.ts:368
+  if (js::is_undefined(s)) {
+    for (double k = 0.0; (k < n); k++) {
+      (js::ref(h, js::ii(k)) = (on ? (js::visit_as<double>(v, [&](const auto& __v12) { return js::get(__v12, js::ii(k)); }) + 0.0) : js::visit_as<double>(v, [&](const auto& __v13) { return js::get(__v13, js::ii(k)); })));  // ddLeastSquares.ts:367
+    }  // ddLeastSquares.ts:367
+    return [&]() { auto __o14 = js::make<::rs::models::ddLeastSquares::Split>(); __o14->h = h; __o14->l = l; return __o14; }();  // ddLeastSquares.ts:368
   }  // ddLeastSquares.ts:365
-  return [&]() { auto __o13 = js::make<::rs::models::ddLeastSquares::Split>(); __o13->h = h; __o13->l = l; return __o13; }();  // ddLeastSquares.ts:370
+  for (double k = 0.0; (k < n); k++) {
+    ::rs::models::ddLeastSquares::mulNum(js::get(js::deref(js::opt_ref(s), "h")->h, js::ii(k)), js::get(js::deref(js::opt_ref(s), "l")->l, js::ii(k)), js::visit_as<double>(v, [&](const auto& __v15) { return js::get(__v15, js::ii(k)); }), on);  // ddLeastSquares.ts:371
+    (js::ref(h, js::ii(k)) = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:372
+    (js::ref(l, js::ii(k)) = ::rs::models::ddLeastSquares::L);  // ddLeastSquares.ts:373
+  }  // ddLeastSquares.ts:370
+  return [&]() { auto __o16 = js::make<::rs::models::ddLeastSquares::Split>(); __o16->h = h; __o16->l = l; return __o16; }();  // ddLeastSquares.ts:375
 }
 
-// ddLeastSquares.ts:374
+// ddLeastSquares.ts:379
 void addColumn(const js::Obj<::rs::models::ddLeastSquares::Split>& f, std::array<double, 2> c, const js::Array<js::Array<double>>& x, double j) {
-  bool on = ::rs::special::dd::isDoubleDouble();  // ddLeastSquares.ts:375
-  auto __d14 = c;  // ddLeastSquares.ts:376
-  double c0 = __d14[0];
-  double c1 = __d14[1];
-  auto __d15 = f;  // ddLeastSquares.ts:377
-  js::Float64Array h = js::deref(__d15, "h")->h;
-  js::Float64Array l = js::deref(__d15, "l")->l;
+  bool on = ::rs::special::dd::isDoubleDouble();  // ddLeastSquares.ts:380
+  auto __d17 = c;  // ddLeastSquares.ts:381
+  double c0 = __d17[0];
+  double c1 = __d17[1];
+  double tc = (::rs::special::dd::SPLITTER * c0);  // ddLeastSquares.ts:382
+  double ch = (tc - ((tc - c0)));  // ddLeastSquares.ts:383
+  double cl = (c0 - ch);  // ddLeastSquares.ts:384
+  auto __d18 = f;  // ddLeastSquares.ts:385
+  js::Float64Array h = js::deref(__d18, "h")->h;
+  js::Float64Array l = js::deref(__d18, "l")->l;
   for (double i = 0.0; (i < js::length(h)); i++) {
-    ::rs::models::ddLeastSquares::mulNum(c0, c1, js::get(js::get_row(x, js::ii(i)), j), on);  // ddLeastSquares.ts:379
-    ::rs::models::ddLeastSquares::add(js::get(h, js::ii(i)), js::get(l, js::ii(i)), ::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, on);  // ddLeastSquares.ts:380
-    (js::ref(h, js::ii(i)) = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:381
-    (js::ref(l, js::ii(i)) = ::rs::models::ddLeastSquares::L);  // ddLeastSquares.ts:382
-  }  // ddLeastSquares.ts:378
+    double b = js::get(js::get_row(x, js::ii(i)), j);  // ddLeastSquares.ts:388
+    double p = (c0 * b);  // ddLeastSquares.ts:389
+    double tb = (::rs::special::dd::SPLITTER * b);  // ddLeastSquares.ts:390
+    double bh = (tb - ((tb - b)));  // ddLeastSquares.ts:391
+    double bl = (b - bh);  // ddLeastSquares.ts:392
+    double e0 = (((((ch * bh) - p) + (ch * bl)) + (cl * bh)) + (cl * bl));  // ddLeastSquares.ts:393
+    double h0 = js::get(h, js::ii(i));  // ddLeastSquares.ts:394
+    double l0 = js::get(l, js::ii(i));  // ddLeastSquares.ts:395
+    double q = (e0 + (c1 * b));  // ddLeastSquares.ts:396
+    double mh = (p + q);  // ddLeastSquares.ts:397
+    double ml = (q - ((mh - p)));  // ddLeastSquares.ts:398
+    double s1 = (h0 + mh);  // ddLeastSquares.ts:399
+    double bb = (s1 - h0);  // ddLeastSquares.ts:400
+    double e = ((h0 - ((s1 - bb))) + ((mh - bb)));  // ddLeastSquares.ts:401
+    double t = (l0 + ml);  // ddLeastSquares.ts:402
+    double cc = (t - l0);  // ddLeastSquares.ts:403
+    double g = ((l0 - ((t - cc))) + ((ml - cc)));  // ddLeastSquares.ts:404
+    double u = (e + t);  // ddLeastSquares.ts:405
+    double v = (s1 + u);  // ddLeastSquares.ts:406
+    double r = ((u - ((v - s1))) + g);  // ddLeastSquares.ts:407
+    double hi = (v + r);  // ddLeastSquares.ts:408
+    if (((on && js::Number::isFinite(e0)) && js::Number::isFinite(s1))) {
+      (js::ref(h, js::ii(i)) = hi);  // ddLeastSquares.ts:410
+      (js::ref(l, js::ii(i)) = (r - ((hi - v))));  // ddLeastSquares.ts:411
+      continue;
+    }  // ddLeastSquares.ts:409
+    ::rs::models::ddLeastSquares::mulNum(c0, c1, js::get(js::get_row(x, js::ii(i)), j), on);  // ddLeastSquares.ts:414
+    ::rs::models::ddLeastSquares::add(js::get(h, js::ii(i)), js::get(l, js::ii(i)), ::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, on);  // ddLeastSquares.ts:415
+    (js::ref(h, js::ii(i)) = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:416
+    (js::ref(l, js::ii(i)) = ::rs::models::ddLeastSquares::L);  // ddLeastSquares.ts:417
+  }  // ddLeastSquares.ts:386
 }
 
-// ddLeastSquares.ts:387
+// ddLeastSquares.ts:422
 std::array<double, 2> weightedMean(const js::Obj<::rs::models::ddLeastSquares::Split>& f, const js::Array<double>& rows, const js::Opt<js::Array<double>>& w) {
-  bool on = ::rs::special::dd::isDoubleDouble();  // ddLeastSquares.ts:388
-  double w0 = 0.0;  // ddLeastSquares.ts:389
-  double w1 = 0.0;  // ddLeastSquares.ts:390
-  double s0 = 0.0;  // ddLeastSquares.ts:391
-  double s1 = 0.0;  // ddLeastSquares.ts:392
-  for (double k = 0.0; (k < js::length(rows)); k++) {
-    double i = js::get(rows, js::ii(k));  // ddLeastSquares.ts:394
-    double wk = (js::is_undefined(w) ? 1.0 : js::get_elem<double>(w, k));  // ddLeastSquares.ts:395
-    ::rs::models::ddLeastSquares::add(w0, w1, wk, 0.0, on);  // ddLeastSquares.ts:396
-    (w0 = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:397
-    (w1 = ::rs::models::ddLeastSquares::L);  // ddLeastSquares.ts:398
-    ::rs::models::ddLeastSquares::mulNum(js::get(js::deref(f, "h")->h, i), js::get(js::deref(f, "l")->l, i), wk, on);  // ddLeastSquares.ts:399
-    ::rs::models::ddLeastSquares::add(s0, s1, ::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, on);  // ddLeastSquares.ts:400
-    (s0 = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:401
-    (s1 = ::rs::models::ddLeastSquares::L);  // ddLeastSquares.ts:402
-  }  // ddLeastSquares.ts:393
-  return ::rs::special::dd::ddDiv(std::array<double, 2>{s0, s1}, std::array<double, 2>{w0, w1});  // ddLeastSquares.ts:404
-}
-
-// ddLeastSquares.ts:408
-std::array<double, 2> weightedSquares(const js::Obj<::rs::models::ddLeastSquares::Split>& f, std::array<double, 2> center, const js::Array<double>& rows, const js::Opt<js::Array<double>>& w) {
-  bool on = ::rs::special::dd::isDoubleDouble();  // ddLeastSquares.ts:409
-  double s0 = 0.0;  // ddLeastSquares.ts:410
-  double s1 = 0.0;  // ddLeastSquares.ts:411
-  for (double k = 0.0; (k < js::length(rows)); k++) {
-    double i = js::get(rows, js::ii(k));  // ddLeastSquares.ts:413
-    ::rs::models::ddLeastSquares::add(js::get(js::deref(f, "h")->h, i), js::get(js::deref(f, "l")->l, i), (-center[0]), (-center[1]), on);  // ddLeastSquares.ts:414
-    ::rs::models::ddLeastSquares::mul(::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, ::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, on);  // ddLeastSquares.ts:415
-    ::rs::models::ddLeastSquares::mulNum(::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, (js::is_undefined(w) ? 1.0 : js::get_elem<double>(w, k)), on);  // ddLeastSquares.ts:416
-    ::rs::models::ddLeastSquares::add(s0, s1, ::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, on);  // ddLeastSquares.ts:417
-    (s0 = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:418
-    (s1 = ::rs::models::ddLeastSquares::L);  // ddLeastSquares.ts:419
-  }  // ddLeastSquares.ts:412
-  return std::array<double, 2>{s0, s1};  // ddLeastSquares.ts:421
-}
-
-// ddLeastSquares.ts:425
-js::Array<double> residualsOf(const js::Array<double>& y, const js::Obj<::rs::models::ddLeastSquares::Split>& f) {
-  bool on = ::rs::special::dd::isDoubleDouble();  // ddLeastSquares.ts:426
-  js::Array<double> out = js::Array<double>::of_length(js::length(y));  // ddLeastSquares.ts:427
-  for (double i = 0.0; (i < js::length(y)); i++) {
-    ::rs::models::ddLeastSquares::add(js::get(y, js::ii(i)), 0.0, (-js::get(js::deref(f, "h")->h, js::ii(i))), (-js::get(js::deref(f, "l")->l, js::ii(i))), on);  // ddLeastSquares.ts:429
-    (js::ref(out, js::ii(i)) = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:430
+  bool on = ::rs::special::dd::isDoubleDouble();  // ddLeastSquares.ts:423
+  double w0 = 0.0;  // ddLeastSquares.ts:424
+  double w1 = 0.0;  // ddLeastSquares.ts:425
+  double s0 = 0.0;  // ddLeastSquares.ts:426
+  double s1 = 0.0;  // ddLeastSquares.ts:427
+  if ((on && js::is_undefined(w))) {
+    double t0 = 0.0;  // ddLeastSquares.ts:430
+    double t1 = 0.0;  // ddLeastSquares.ts:431
+    for (double k = 0.0; (k < js::length(rows)); k++) {
+      double i = js::get(rows, js::ii(k));  // ddLeastSquares.ts:433
+      double f0 = js::get(js::deref(f, "h")->h, i);  // ddLeastSquares.ts:434
+      double f1 = js::get(js::deref(f, "l")->l, i);  // ddLeastSquares.ts:435
+      double mh = (f0 + f1);  // ddLeastSquares.ts:436
+      double ml = (f1 - ((mh - f0)));  // ddLeastSquares.ts:437
+      double s1 = (t0 + mh);  // ddLeastSquares.ts:438
+      double bb = (s1 - t0);  // ddLeastSquares.ts:439
+      double e = ((t0 - ((s1 - bb))) + ((mh - bb)));  // ddLeastSquares.ts:440
+      double t = (t1 + ml);  // ddLeastSquares.ts:441
+      double cc = (t - t1);  // ddLeastSquares.ts:442
+      double g = ((t1 - ((t - cc))) + ((ml - cc)));  // ddLeastSquares.ts:443
+      double u = (e + t);  // ddLeastSquares.ts:444
+      double v = (s1 + u);  // ddLeastSquares.ts:445
+      double r = ((u - ((v - s1))) + g);  // ddLeastSquares.ts:446
+      (t0 = (v + r));  // ddLeastSquares.ts:447
+      (t1 = (r - ((t0 - v))));  // ddLeastSquares.ts:448
+    }  // ddLeastSquares.ts:432
+    if ((js::Number::isFinite(t0) && js::Number::isFinite(t1))) {
+      return ::rs::special::dd::ddDiv(std::array<double, 2>{t0, t1}, std::array<double, 2>{js::length(rows), 0.0});  // ddLeastSquares.ts:451
+    }  // ddLeastSquares.ts:451
   }  // ddLeastSquares.ts:428
-  return out;  // ddLeastSquares.ts:432
+  for (double k = 0.0; (k < js::length(rows)); k++) {
+    double i = js::get(rows, js::ii(k));  // ddLeastSquares.ts:454
+    double wk = (js::is_undefined(w) ? 1.0 : js::get_elem<double>(w, k));  // ddLeastSquares.ts:455
+    ::rs::models::ddLeastSquares::add(w0, w1, wk, 0.0, on);  // ddLeastSquares.ts:456
+    (w0 = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:457
+    (w1 = ::rs::models::ddLeastSquares::L);  // ddLeastSquares.ts:458
+    ::rs::models::ddLeastSquares::mulNum(js::get(js::deref(f, "h")->h, i), js::get(js::deref(f, "l")->l, i), wk, on);  // ddLeastSquares.ts:459
+    ::rs::models::ddLeastSquares::add(s0, s1, ::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, on);  // ddLeastSquares.ts:460
+    (s0 = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:461
+    (s1 = ::rs::models::ddLeastSquares::L);  // ddLeastSquares.ts:462
+  }  // ddLeastSquares.ts:453
+  return ::rs::special::dd::ddDiv(std::array<double, 2>{s0, s1}, std::array<double, 2>{w0, w1});  // ddLeastSquares.ts:464
 }
 
-// ddLeastSquares.ts:436
+// ddLeastSquares.ts:468
+std::array<double, 2> weightedSquares(const js::Obj<::rs::models::ddLeastSquares::Split>& f, std::array<double, 2> center, const js::Array<double>& rows, const js::Opt<js::Array<double>>& w) {
+  bool on = ::rs::special::dd::isDoubleDouble();  // ddLeastSquares.ts:469
+  double s0 = 0.0;  // ddLeastSquares.ts:470
+  double s1 = 0.0;  // ddLeastSquares.ts:471
+  if ((on && js::is_undefined(w))) {
+    double n = js::length(rows);  // ddLeastSquares.ts:473
+    js::Obj<::rs::models::ddLeastSquares::Split> d = [&]() { auto __o19 = js::make<::rs::models::ddLeastSquares::Split>(); __o19->h = js::Float64Array(n); __o19->l = js::Float64Array(n); return __o19; }();  // ddLeastSquares.ts:474
+    bool finite = true;  // ddLeastSquares.ts:475
+    double c0 = (-center[0]);  // ddLeastSquares.ts:476
+    double c1 = (-center[1]);  // ddLeastSquares.ts:477
+    for (double k = 0.0; (k < n); k++) {
+      double i = js::get(rows, js::ii(k));  // ddLeastSquares.ts:479
+      double f0 = js::get(js::deref(f, "h")->h, i);  // ddLeastSquares.ts:480
+      double f1 = js::get(js::deref(f, "l")->l, i);  // ddLeastSquares.ts:481
+      double s1 = (f0 + c0);  // ddLeastSquares.ts:482
+      double bb = (s1 - f0);  // ddLeastSquares.ts:483
+      double e = ((f0 - ((s1 - bb))) + ((c0 - bb)));  // ddLeastSquares.ts:484
+      double t = (f1 + c1);  // ddLeastSquares.ts:485
+      double cc = (t - f1);  // ddLeastSquares.ts:486
+      double g = ((f1 - ((t - cc))) + ((c1 - cc)));  // ddLeastSquares.ts:487
+      double u = (e + t);  // ddLeastSquares.ts:488
+      double v = (s1 + u);  // ddLeastSquares.ts:489
+      double r = ((u - ((v - s1))) + g);  // ddLeastSquares.ts:490
+      double hi = (v + r);  // ddLeastSquares.ts:491
+      (js::ref(js::deref(d, "h")->h, js::ii(k)) = hi);  // ddLeastSquares.ts:492
+      (js::ref(js::deref(d, "l")->l, js::ii(k)) = (r - ((hi - v))));  // ddLeastSquares.ts:493
+      if (!js::Number::isFinite(js::get(js::deref(d, "l")->l, js::ii(k)))) {
+        (finite = false);  // ddLeastSquares.ts:494
+      }  // ddLeastSquares.ts:494
+    }  // ddLeastSquares.ts:478
+    if (finite) {
+      std::array<double, 2> sum = ::rs::models::ddLeastSquares::dot(js::arg_copy(js::deref(d, "h")->h), js::arg_copy(js::deref(d, "l")->l), js::arg_copy(js::deref(d, "h")->h), js::arg_copy(js::deref(d, "l")->l), 0.0, n);  // ddLeastSquares.ts:497
+      if (js::Number::isFinite(sum[0])) {
+        return sum;  // ddLeastSquares.ts:498
+      }  // ddLeastSquares.ts:498
+    }  // ddLeastSquares.ts:496
+  }  // ddLeastSquares.ts:472
+  for (double k = 0.0; (k < js::length(rows)); k++) {
+    double i = js::get(rows, js::ii(k));  // ddLeastSquares.ts:502
+    ::rs::models::ddLeastSquares::add(js::get(js::deref(f, "h")->h, i), js::get(js::deref(f, "l")->l, i), (-center[0]), (-center[1]), on);  // ddLeastSquares.ts:503
+    ::rs::models::ddLeastSquares::mul(::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, ::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, on);  // ddLeastSquares.ts:504
+    ::rs::models::ddLeastSquares::mulNum(::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, (js::is_undefined(w) ? 1.0 : js::get_elem<double>(w, k)), on);  // ddLeastSquares.ts:505
+    ::rs::models::ddLeastSquares::add(s0, s1, ::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, on);  // ddLeastSquares.ts:506
+    (s0 = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:507
+    (s1 = ::rs::models::ddLeastSquares::L);  // ddLeastSquares.ts:508
+  }  // ddLeastSquares.ts:501
+  return std::array<double, 2>{s0, s1};  // ddLeastSquares.ts:510
+}
+
+// ddLeastSquares.ts:514
+js::Array<double> residualsOf(const js::Array<double>& y, const js::Obj<::rs::models::ddLeastSquares::Split>& f) {
+  bool on = ::rs::special::dd::isDoubleDouble();  // ddLeastSquares.ts:515
+  js::Array<double> out = js::Array<double>::of_length(js::length(y));  // ddLeastSquares.ts:516
+  for (double i = 0.0; (i < js::length(y)); i++) {
+    ::rs::models::ddLeastSquares::add(js::get(y, js::ii(i)), 0.0, (-js::get(js::deref(f, "h")->h, js::ii(i))), (-js::get(js::deref(f, "l")->l, js::ii(i))), on);  // ddLeastSquares.ts:518
+    (js::ref(out, js::ii(i)) = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:519
+  }  // ddLeastSquares.ts:517
+  return out;  // ddLeastSquares.ts:521
+}
+
+// ddLeastSquares.ts:525
 std::array<double, 2> sumSquaresSplit(const js::Obj<::rs::models::ddLeastSquares::Split>& __param0, js::Opt<double> from__arg) {
   js::Float64Array h = js::deref(__param0, "h")->h;
   js::Float64Array l = js::deref(__param0, "l")->l;
   double from = js::defaulted<double>(from__arg, [&]() { return 0.0; });
-  bool on = ::rs::special::dd::isDoubleDouble();  // ddLeastSquares.ts:437
-  double s0 = 0.0;  // ddLeastSquares.ts:438
-  double s1 = 0.0;  // ddLeastSquares.ts:439
+  bool on = ::rs::special::dd::isDoubleDouble();  // ddLeastSquares.ts:526
+  if (on) {
+    return ::rs::models::ddLeastSquares::dot(h, l, h, l, from, js::length(h));  // ddLeastSquares.ts:527
+  }  // ddLeastSquares.ts:527
+  double s0 = 0.0;  // ddLeastSquares.ts:528
+  double s1 = 0.0;  // ddLeastSquares.ts:529
   {
-    const double __start16 = from;  // ddLeastSquares.ts:440
-    if (js::Number::isInteger(__start16)) for (double i = __start16; (i < js::length(h)); i++) {
-      ::rs::models::ddLeastSquares::mul(js::get(h, js::ii(i)), js::get(l, js::ii(i)), js::get(h, js::ii(i)), js::get(l, js::ii(i)), on);  // ddLeastSquares.ts:441
-      ::rs::models::ddLeastSquares::add(s0, s1, ::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, on);  // ddLeastSquares.ts:442
-      (s0 = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:443
-      (s1 = ::rs::models::ddLeastSquares::L);  // ddLeastSquares.ts:444
+    const double __start20 = from;  // ddLeastSquares.ts:530
+    if (js::Number::isInteger(__start20)) for (double i = __start20; (i < js::length(h)); i++) {
+      ::rs::models::ddLeastSquares::mul(js::get(h, js::ii(i)), js::get(l, js::ii(i)), js::get(h, js::ii(i)), js::get(l, js::ii(i)), on);  // ddLeastSquares.ts:531
+      ::rs::models::ddLeastSquares::add(s0, s1, ::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, on);  // ddLeastSquares.ts:532
+      (s0 = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:533
+      (s1 = ::rs::models::ddLeastSquares::L);  // ddLeastSquares.ts:534
     }
-    else for (double i = __start16; (i < js::length(h)); i++) {
-      ::rs::models::ddLeastSquares::mul(js::get(h, i), js::get(l, i), js::get(h, i), js::get(l, i), on);  // ddLeastSquares.ts:441
-      ::rs::models::ddLeastSquares::add(s0, s1, ::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, on);  // ddLeastSquares.ts:442
-      (s0 = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:443
-      (s1 = ::rs::models::ddLeastSquares::L);  // ddLeastSquares.ts:444
+    else for (double i = __start20; (i < js::length(h)); i++) {
+      ::rs::models::ddLeastSquares::mul(js::get(h, i), js::get(l, i), js::get(h, i), js::get(l, i), on);  // ddLeastSquares.ts:531
+      ::rs::models::ddLeastSquares::add(s0, s1, ::rs::models::ddLeastSquares::H, ::rs::models::ddLeastSquares::L, on);  // ddLeastSquares.ts:532
+      (s0 = ::rs::models::ddLeastSquares::H);  // ddLeastSquares.ts:533
+      (s1 = ::rs::models::ddLeastSquares::L);  // ddLeastSquares.ts:534
     }
   }
-  return std::array<double, 2>{s0, s1};  // ddLeastSquares.ts:446
+  return std::array<double, 2>{s0, s1};  // ddLeastSquares.ts:536
 }
 
 }  // namespace rs::models::ddLeastSquares

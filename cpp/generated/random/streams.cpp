@@ -13,7 +13,7 @@ double mulMod(double a, double b, double m) {
 
 // streams.ts:25
 js::Int32Array jump(const std::variant<js::Array<double>, js::Float64Array>& state, const js::Array<double>& a1, const js::Array<double>& a2) {
-  double code = js::cast<double>(js::visit_as<js::Opt<double>>(state, [&](const auto& __v1) { return js::get(__v1, 0.0); }));  // streams.ts:26
+  double code = js::visit_as<double>(state, [&](const auto& __v1) { return js::get(__v1, js::ii(0.0)); });  // streams.ts:26
   if (((code != 10407.0) && (code != 407.0))) {
     throw js::RangeError(js::String("the state must be a .Random.seed of L'Ecuyer-CMRG (kind code 10407 or 407)"));  // streams.ts:29
   }  // streams.ts:29
@@ -36,13 +36,13 @@ js::Int32Array jump(const std::variant<js::Array<double>, js::Float64Array>& sta
 
 // streams.ts:71
 js::Int32Array nextRNGStream(std::variant<js::Array<double>, js::Float64Array> state) {
-  (state = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(state));  // streams.ts:72
+  (state = js::na_numbers(state, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(state); }));  // streams.ts:72
   return ::rs::random::streams::jump(state, ::rs::random::streams::A1P127, ::rs::random::streams::A2P127);  // streams.ts:73
 }
 
 // streams.ts:95
 js::Int32Array nextRNGSubStream(std::variant<js::Array<double>, js::Float64Array> state) {
-  (state = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(state));  // streams.ts:96
+  (state = js::na_numbers(state, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(state); }));  // streams.ts:96
   return ::rs::random::streams::jump(state, ::rs::random::streams::A1P76, ::rs::random::streams::A2P76);  // streams.ts:97
 }
 

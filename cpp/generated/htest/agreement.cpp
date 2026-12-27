@@ -6,7 +6,7 @@ std::array<js::String, 1> KAPPAM_FLEISS_KEYS = js::module_init<std::array<js::St
 std::array<js::String, 5> ICC_KEYS = js::module_init<std::array<js::String, 5>>([]() -> std::array<js::String, 5> { return std::array<js::String, 5>{js::String("model"), js::String("type"), js::String("unit"), js::String("r0"), js::String("confLevel")}; }, "agreement.ts:33");  // agreement.ts:33
 // agreement.ts:39
 js::Array<js::Array<double>> columnsOf(const js::Array<js::Array<double>>& x, const js::String& what) {
-  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o1 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o1))); }(), [&]() { return 0.0; });  // agreement.ts:40
+  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o1 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o1)); }(), [&]() { return 0.0; });  // agreement.ts:40
   if (x.some([&](js::Array<double> r) -> bool { return (js::length(r) != k); })) {
     throw js::TypeError(js::concat(js::String("'"), what, js::String("' must be a matrix (rows of equal length)")));  // agreement.ts:41
   }  // agreement.ts:41
@@ -32,7 +32,7 @@ double twoSidedP(double z) {
 js::Obj<::rs::_anon::kappa2_Result> kappa2(js::Array<js::Array<js::Opt<std::variant<double, js::String>>>> ratings, const js::Opt<js::Obj<::rs::htest::agreement::Kappa2Options>>& options__arg) {
   js::Obj<::rs::htest::agreement::Kappa2Options> options = js::defaulted<js::Obj<::rs::htest::agreement::Kappa2Options>>(options__arg, [&]() { return [&]() { auto __o3 = js::make<::rs::htest::agreement::Kappa2Options>();  return __o3; }(); });
   if (!js::options_known(options, ::rs::htest::agreement::KAPPA2_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::agreement::KAPPA2_KEYS), js::arg_copy(js::String("kappa2"))); }  // agreement.ts:119
-  (ratings = ::rs::internal::missing::naNumbers<js::Array<js::Array<js::Opt<std::variant<double, js::String>>>>>(ratings));  // agreement.ts:120
+  (ratings = js::na_numbers(ratings, [&]() -> js::Array<js::Array<js::Opt<std::variant<double, js::String>>>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<js::Opt<std::variant<double, js::String>>>>>(ratings); }));  // agreement.ts:120
   (ratings = ::rs::internal::missing::naLabels<js::Array<js::Array<js::Opt<std::variant<double, js::String>>>>>(ratings));  // agreement.ts:121
   js::String weight = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "weight")->weight)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 3>>(js::Array<js::String>{js::String("unweighted"), js::String("equal"), js::String("squared")}))));  // agreement.ts:122
   if (ratings.some([&](js::Array<js::Opt<std::variant<double, js::String>>> r) -> bool { return (js::length(r) != 2.0); })) {
@@ -98,7 +98,7 @@ js::Obj<::rs::_anon::kappa2_Result> kappa2(js::Array<js::Array<js::Opt<std::vari
 js::Obj<::rs::htest::agreement::KappaResult> kappamFleiss(js::Array<js::Array<double>> ratings, const js::Opt<js::Obj<::rs::htest::agreement::KappamFleissOptions>>& options__arg) {
   js::Obj<::rs::htest::agreement::KappamFleissOptions> options = js::defaulted<js::Obj<::rs::htest::agreement::KappamFleissOptions>>(options__arg, [&]() { return [&]() { auto __o17 = js::make<::rs::htest::agreement::KappamFleissOptions>();  return __o17; }(); });
   if (!js::options_known(options, ::rs::htest::agreement::KAPPAM_FLEISS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::agreement::KAPPAM_FLEISS_KEYS), js::arg_copy(js::String("kappamFleiss"))); }  // agreement.ts:199
-  (ratings = ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(ratings));  // agreement.ts:200
+  (ratings = js::na_numbers(ratings, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(ratings); }));  // agreement.ts:200
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("exact")}));  // agreement.ts:202
   bool exact = js::nullish<bool>(js::deref(options, "exact")->exact, [&]() { return false; });  // agreement.ts:203
   js::Array<js::Array<double>> cols = ::rs::htest::agreement::columnsOf(ratings, js::arg_copy(js::String("ratings")));  // agreement.ts:204
@@ -150,7 +150,7 @@ js::Obj<::rs::htest::agreement::KappaResult> kappamFleiss(js::Array<js::Array<do
 js::Obj<::rs::htest::agreement::IccResult> icc(js::Array<js::Array<double>> ratings, const js::Opt<js::Obj<::rs::htest::agreement::IccOptions>>& options__arg) {
   js::Obj<::rs::htest::agreement::IccOptions> options = js::defaulted<js::Obj<::rs::htest::agreement::IccOptions>>(options__arg, [&]() { return [&]() { auto __o23 = js::make<::rs::htest::agreement::IccOptions>();  return __o23; }(); });
   if (!js::options_known(options, ::rs::htest::agreement::ICC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::agreement::ICC_KEYS), js::arg_copy(js::String("icc"))); }  // agreement.ts:305
-  (ratings = ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(ratings));  // agreement.ts:306
+  (ratings = js::na_numbers(ratings, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(ratings); }));  // agreement.ts:306
   js::String model = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "model")->model)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 2>>(js::Array<js::String>{js::String("oneway"), js::String("twoway")}))));  // agreement.ts:307
   js::String type = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "type")->type)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 2>>(js::Array<js::String>{js::String("consistency"), js::String("agreement")}))));  // agreement.ts:308
   js::String unit = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "unit")->unit)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 2>>(js::Array<js::String>{js::String("single"), js::String("average")}))));  // agreement.ts:309
@@ -223,7 +223,7 @@ double rawAlphaOf(const js::Array<js::Array<double>>& C, const js::Array<double>
 
 // agreement.ts:430
 js::Obj<::rs::htest::agreement::CronbachAlphaResult> cronbachAlpha(js::Array<js::Array<double>> x) {
-  (x = ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x));  // agreement.ts:431
+  (x = js::na_numbers(x, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x); }));  // agreement.ts:431
   double k0 = js::length(::rs::htest::agreement::columnsOf(x, js::arg_copy(js::String("x"))));  // agreement.ts:432
   ::rs::htest::agreement::requireComplete(x, js::arg_copy(js::String("x")));  // agreement.ts:433
   if ((k0 < 2.0)) {
@@ -284,7 +284,7 @@ js::Array<js::String> alphaWarnings(double dropped, const js::Array<js::Array<do
 
 // agreement.ts:515
 double partialR(js::Array<js::Array<double>> x, double i, double j) {
-  (x = ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x));  // agreement.ts:516
+  (x = js::na_numbers(x, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x); }));  // agreement.ts:516
   (i = ::rs::internal::missing::naNumber<double>(i));  // agreement.ts:517
   (j = ::rs::internal::missing::naNumber<double>(j));  // agreement.ts:518
   double p = js::length(::rs::htest::agreement::columnsOf(x, js::arg_copy(js::String("x"))));  // agreement.ts:519

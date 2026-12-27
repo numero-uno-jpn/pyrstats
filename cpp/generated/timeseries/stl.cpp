@@ -144,7 +144,7 @@ js::Array<double> movAvg(const js::Array<double>& x, double len) {
 js::Obj<::rs::timeseries::stl::StlResult> stl(js::Array<double> x, const js::Obj<::rs::timeseries::stl::StlOptions>& options) {
   if (!js::options_known(options, ::rs::timeseries::stl::STL_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::stl::STL_KEYS), js::arg_copy(js::String("stl"))); }  // stl.ts:169
   if (js::Value __c2 = js::string_option(options, js::String("sWindow")); !js::is_undefined(__c2)) { ::rs::internal::checkOptions::checkOptionChoice(__c2, js::arg_copy(js::String("sWindow")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::stl::STL_S_WINDOW_VALUES), js::arg_copy(js::String("stl")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // stl.ts:170
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // stl.ts:171
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // stl.ts:171
   js::Array<double> y = ::rs::timeseries::input::tsInput(x, js::arg_copy(js::String("stl")));  // stl.ts:172
   double n = js::length(y);  // stl.ts:172
   double np = js::deref(options, "frequency")->frequency;  // stl.ts:172
@@ -394,8 +394,8 @@ js::Obj<::rs::_anon::runLine_Result> runLineGeneral(const js::Array<double>& x, 
 js::Obj<::rs::_anon::twoGroupData_Result> supsmu(js::Array<double> x, js::Array<double> y, const js::Opt<js::Obj<::rs::timeseries::stl::SupsmuOptions>>& options__arg) {
   js::Obj<::rs::timeseries::stl::SupsmuOptions> options = js::defaulted<js::Obj<::rs::timeseries::stl::SupsmuOptions>>(options__arg, [&]() { return [&]() { auto __o11 = js::make<::rs::timeseries::stl::SupsmuOptions>();  return __o11; }(); });
   if (!js::options_known(options, ::rs::timeseries::stl::SUPSMU_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::stl::SUPSMU_KEYS), js::arg_copy(js::String("supsmu"))); }  // stl.ts:357
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // stl.ts:358
-  (y = ::rs::internal::missing::naNumbers<js::Array<double>>(y));  // stl.ts:359
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // stl.ts:358
+  (y = js::na_numbers(y, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(y); }));  // stl.ts:359
   (options = js::na_options(options, {"wt"}, [&]() -> js::Obj<::rs::timeseries::stl::SupsmuOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::stl::SupsmuOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("wt")})); }));  // stl.ts:360
   std::variant<double, js::String> span0 = js::nullish<std::variant<double, js::String>>(js::deref(options, "span")->span, [&]() { return js::cast<std::variant<double, js::String>>(js::String("cv")); });  // stl.ts:361
   if ((!js::seq(span0, js::String("cv")) && !(((js::is_number(span0) && (js::cast<double>(span0) >= 0.0)) && (js::cast<double>(span0) <= 1.0))))) {
@@ -407,7 +407,7 @@ js::Obj<::rs::_anon::twoGroupData_Result> supsmu(js::Array<double> x, js::Array<
   if (((!js::is_undefined(js::deref(options, "wt")->wt) && (js::length(x) > 0.0)) && !js::cast<js::Array<double>>(js::deref(options, "wt")->wt).some([&](double v) -> bool { return (v > 0.0); }))) {
     throw js::RangeError(js::String("supsmu: at least one weight must be positive"));  // stl.ts:364
   }  // stl.ts:364
-  if ((!js::is_undefined(js::deref(options, "wt")->wt) && (js::length(js::cast<js::Array<double>>(js::deref(options, "wt")->wt)) != js::length(x)))) {
+  if ((!js::is_undefined(js::deref(options, "wt")->wt) && (js::length_as<js::Array<double>>(js::deref(options, "wt")->wt) != js::length(x)))) {
     throw js::RangeError(js::String("number of weights must match number of observations."));  // stl.ts:365
   }  // stl.ts:365
   js::Array<double> wAll = js::nullish<js::Array<double>>(js::deref(options, "wt")->wt, [&]() { return js::cast<js::Array<double>>(x.map([&]() -> double { return 1.0; })); });  // stl.ts:366
@@ -542,7 +542,7 @@ js::Obj<::rs::timeseries::stl::MstlResult> mstl(js::Array<double> x, const js::O
   js::Obj<::rs::timeseries::stl::MstlOptions> options = js::defaulted<js::Obj<::rs::timeseries::stl::MstlOptions>>(options__arg, [&]() { return [&]() { auto __o14 = js::make<::rs::timeseries::stl::MstlOptions>();  return __o14; }(); });
   if (!js::options_known(options, ::rs::timeseries::stl::MSTL_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::stl::MSTL_KEYS), js::arg_copy(js::String("mstl"))); }  // stl.ts:522
   if (js::Value __c15 = js::string_option(options, js::String("sWindow")); !js::is_undefined(__c15)) { ::rs::internal::checkOptions::checkOptionChoice(__c15, js::arg_copy(js::String("sWindow")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::stl::MSTL_S_WINDOW_VALUES), js::arg_copy(js::String("mstl")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // stl.ts:523
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // stl.ts:524
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // stl.ts:524
   double m = js::nullish<double>(js::deref(options, "frequency")->frequency, [&]() { return 1.0; });  // stl.ts:527
   js::Array<double> data = ::rs::timeseries::input::tsInput(x, js::arg_copy(js::String("mstl")), js::cast<js::Opt<js::Obj<::rs::_anon::tsInput_options>>>([&]() { auto __o16 = js::make<::rs::_anon::tsInput_options>(); __o16->missing = js::cast<js::Opt<js::String>>(js::String("allow")); return __o16; }()));  // stl.ts:527
   if (!((m > 0.0))) {
@@ -600,7 +600,7 @@ bool nearlyConstant(const js::Array<double>& x) {
 double nsdiffs(js::Array<double> x, const js::Obj<::rs::timeseries::stl::NsdiffsOptions>& options) {
   if (!js::options_known(options, ::rs::timeseries::stl::NSDIFFS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::stl::NSDIFFS_KEYS), js::arg_copy(js::String("nsdiffs"))); }  // stl.ts:596
   if (js::Value __c25 = js::string_option(options, js::String("test")); !js::is_undefined(__c25)) { ::rs::internal::checkOptions::checkOptionChoice(__c25, js::arg_copy(js::String("test")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::stl::NSDIFFS_TEST_VALUES), js::arg_copy(js::String("nsdiffs"))); }  // stl.ts:597
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // stl.ts:598
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // stl.ts:598
   double m = js::deref(options, "frequency")->frequency;  // stl.ts:599
   double maxD = js::nullish<double>(js::deref(options, "maxD")->maxD, [&]() { return 1.0; });  // stl.ts:599
   js::String test = js::nullish<js::String>(js::deref(options, "test")->test, [&]() { return js::String("seas"); });  // stl.ts:599
@@ -738,7 +738,7 @@ js::Obj<::rs::models::lm::LmResult> ocsbRegression(const js::Array<double>& y, d
 js::Obj<::rs::_anon::nsdiffs_r> ocsbTest(js::Array<double> x, const js::Obj<::rs::timeseries::stl::OcsbTestOptions>& options) {
   if (!js::options_known(options, ::rs::timeseries::stl::OCSB_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::stl::OCSB_TEST_KEYS), js::arg_copy(js::String("ocsbTest"))); }  // stl.ts:740
   if (js::Value __c32 = js::string_option(options, js::String("lagMethod")); !js::is_undefined(__c32)) { ::rs::internal::checkOptions::checkOptionChoice(__c32, js::arg_copy(js::String("lagMethod")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::stl::OCSB_TEST_LAG_METHOD_VALUES), js::arg_copy(js::String("ocsbTest"))); }  // stl.ts:741
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // stl.ts:742
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // stl.ts:742
   double m = js::deref(options, "frequency")->frequency;  // stl.ts:744
   js::Array<double> y = ::rs::timeseries::input::tsInput(x, js::arg_copy(js::String("ocsbTest")));  // stl.ts:744
   double maxlag = js::nullish<double>(js::deref(options, "maxlag")->maxlag, [&]() { return 0.0; });  // stl.ts:744

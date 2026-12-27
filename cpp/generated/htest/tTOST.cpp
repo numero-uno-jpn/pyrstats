@@ -368,8 +368,8 @@ js::Obj<::rs::htest::tTOST::TTOSTResult> tostCore(const js::String& name, double
 js::Obj<::rs::htest::tTOST::TTOSTResult> tTOST(std::variant<js::Array<double>, js::Float64Array> x, js::Opt<std::variant<js::Array<double>, js::Float64Array>> y, const js::Opt<js::Obj<::rs::htest::tTOST::TTOSTOptions>>& options__arg) {
   js::Obj<::rs::htest::tTOST::TTOSTOptions> options = js::defaulted<js::Obj<::rs::htest::tTOST::TTOSTOptions>>(options__arg, [&]() { return [&]() { auto __o31 = js::make<::rs::htest::tTOST::TTOSTOptions>();  return __o31; }(); });
   if (!js::options_known(options, ::rs::htest::tTOST::T_TOST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tTOST::T_TOST_KEYS), js::arg_copy(js::String("tTOST"))); }  // tTOST.ts:593
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // tTOST.ts:594
-  (y = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(y));  // tTOST.ts:595
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // tTOST.ts:594
+  (y = js::na_numbers(y, [&]() -> js::Opt<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(y); }));  // tTOST.ts:595
   (options = js::na_options(options, {"eqb"}, [&]() -> js::Obj<::rs::htest::tTOST::TTOSTOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::tTOST::TTOSTOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("eqb")})); }));  // tTOST.ts:596
   js::Obj<::rs::_anon::settingsOf_Result> s = ::rs::htest::tTOST::settingsOf(options);  // tTOST.ts:597
   std::array<double, 2> given = ::rs::htest::tTOST::boundsOf(options);  // tTOST.ts:598
@@ -395,31 +395,31 @@ js::Obj<::rs::htest::tTOST::TTOSTResult> tTOST(std::variant<js::Array<double>, j
     (k = js::deref(sc, "k")->k);  // tTOST.ts:614
     js::Array<double> v = js::get(js::deref(sc, "groups")->groups, js::ii(0.0));  // tTOST.ts:615
     (tt = ::rs::htest::tTest::tTestMoments(v, js::arg_copy(js::cast<js::Opt<js::Array<double>>>(js::undefined)), false, false));  // tTOST.ts:616
-    (effect = (js::deref(tt, "mx")->mx - ::rs::internal::summary::ldexp(mu, (-k))));  // tTOST.ts:617
-    (m = js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o33 = js::make<::rs::_anon::standardised_m>(); __o33->design = js::String("one"); __o33->n = js::length(v); __o33->delta = effect; __o33->s = js::Math::sqrt(js::deref(tt, "vx")->vx); return __o33; }()));  // tTOST.ts:618
+    (effect = [&]() -> double { auto __arg33 = v; auto __arg34 = ::rs::internal::summary::ldexp(mu, (-k)); auto __arg35 = js::deref(tt, "mx")->mx; return ::rs::internal::summary::meanLess(__arg33, __arg34, __arg35); }());  // tTOST.ts:617
+    (m = js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o36 = js::make<::rs::_anon::standardised_m>(); __o36->design = js::String("one"); __o36->n = js::length(v); __o36->delta = effect; __o36->s = js::Math::sqrt(js::deref(tt, "vx")->vx); return __o36; }()));  // tTOST.ts:618
   }  // tTOST.ts:612
   else {
     if (paired) {
-      auto __d34 = [&]() -> std::array<js::Array<double>, 2> { auto __arg35 = js::arg_copy(js::Array_from<double>(x)); auto __arg36 = js::arg_copy(js::Array_from<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y))); return ::rs::internal::summary::completePairs(__arg35, __arg36); }();  // tTOST.ts:620
-      js::Array<double> a0 = __d34[0];
-      js::Array<double> b0 = __d34[1];
+      auto __d37 = [&]() -> std::array<js::Array<double>, 2> { auto __arg38 = js::arg_copy(js::Array_from<double>(x)); auto __arg39 = js::arg_copy(js::Array_from<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y))); return ::rs::internal::summary::completePairs(__arg38, __arg39); }();  // tTOST.ts:620
+      js::Array<double> a0 = __d37[0];
+      js::Array<double> b0 = __d37[1];
       js::Obj<::rs::_anon::scaleToUnit_Result> sc = ::rs::internal::summary::scaleToUnit(js::arg_copy(js::Array<js::Array<double>>{a0, b0}));  // tTOST.ts:621
       (k = js::deref(sc, "k")->k);  // tTOST.ts:622
-      auto __d37 = js::cast<std::array<js::Array<double>, 2>>(js::deref(sc, "groups")->groups);  // tTOST.ts:623
-      js::Array<double> a = __d37[0];
-      js::Array<double> b = __d37[1];
+      auto __d40 = js::cast<std::array<js::Array<double>, 2>>(js::deref(sc, "groups")->groups);  // tTOST.ts:623
+      js::Array<double> a = __d40[0];
+      js::Array<double> b = __d40[1];
       js::Array<double> d = (::rs::internal::roundingTies::constantDifferences(a0, b0) ? js::cast<js::Array<double>>(a.map([&]() -> double { return (js::get(a, js::ii(0.0)) - js::get(b, js::ii(0.0))); })) : js::cast<js::Array<double>>(a.map([&](double v, double i) -> double { return (v - js::get(b, js::ii(i))); })));  // tTOST.ts:625
       (tt = ::rs::htest::tTest::tTestMoments(d, js::arg_copy(js::cast<js::Opt<js::Array<double>>>(js::undefined)), true, false));  // tTOST.ts:626
       js::Obj<::rs::_anon::meanVariance_Result> ma = ::rs::internal::summary::meanVariance(a);  // tTOST.ts:627
       js::Obj<::rs::_anon::meanVariance_Result> mb = ::rs::internal::summary::meanVariance(b);  // tTOST.ts:628
-      js::Obj<::rs::_anon::pairSpread_Result> sd = [&]() -> js::Obj<::rs::_anon::pairSpread_Result> { auto __arg38 = a; auto __arg39 = b; auto __arg40 = js::Math::sqrt(js::deref(ma, "variance")->variance); auto __arg41 = js::Math::sqrt(js::deref(mb, "variance")->variance); auto __arg42 = js::Math::sqrt(js::deref(tt, "vx")->vx); return ::rs::htest::tTOST::pairSpread(__arg38, __arg39, __arg40, __arg41, __arg42); }();  // tTOST.ts:629
-      auto __d43 = sd;  // tTOST.ts:630
-      double s1 = js::deref(__d43, "s1")->s1;
-      double s2 = js::deref(__d43, "s2")->s2;
-      double sdif = js::deref(__d43, "sdif")->sdif;
-      double oneMinusR = js::deref(__d43, "oneMinusR")->oneMinusR;
+      js::Obj<::rs::_anon::pairSpread_Result> sd = [&]() -> js::Obj<::rs::_anon::pairSpread_Result> { auto __arg41 = a; auto __arg42 = b; auto __arg43 = js::Math::sqrt(js::deref(ma, "variance")->variance); auto __arg44 = js::Math::sqrt(js::deref(mb, "variance")->variance); auto __arg45 = js::Math::sqrt(js::deref(tt, "vx")->vx); return ::rs::htest::tTOST::pairSpread(__arg41, __arg42, __arg43, __arg44, __arg45); }();  // tTOST.ts:629
+      auto __d46 = sd;  // tTOST.ts:630
+      double s1 = js::deref(__d46, "s1")->s1;
+      double s2 = js::deref(__d46, "s2")->s2;
+      double sdif = js::deref(__d46, "sdif")->sdif;
+      double oneMinusR = js::deref(__d46, "oneMinusR")->oneMinusR;
       (effect = (js::deref(tt, "mx")->mx - ::rs::internal::summary::ldexp(mu, (-k))));  // tTOST.ts:632
-      (m = js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o44 = js::make<::rs::_anon::standardised_m3>(); __o44->design = js::String("paired"); __o44->n = js::length(d); __o44->delta = ((js::deref(ma, "mean")->mean - js::deref(mb, "mean")->mean) - ::rs::internal::summary::ldexp(mu, (-k))); __o44->s1 = s1; __o44->s2 = s2; __o44->sdif = sdif; __o44->oneMinusR = oneMinusR; return __o44; }()));  // tTOST.ts:633
+      (m = js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o47 = js::make<::rs::_anon::standardised_m3>(); __o47->design = js::String("paired"); __o47->n = js::length(d); __o47->delta = (::rs::internal::summary::meanDifference(a, b, js::deref(ma, "mean")->mean, js::deref(mb, "mean")->mean) - ::rs::internal::summary::ldexp(mu, (-k))); __o47->s1 = s1; __o47->s2 = s2; __o47->sdif = sdif; __o47->oneMinusR = oneMinusR; return __o47; }()));  // tTOST.ts:633
       auto constant = [&](js::Array<double> v) -> bool { return v.every([&](double u) -> bool { return js::seq(u, js::get_opt(v, js::ii(0.0))); }); };  // tTOST.ts:638
       if ((js::fn_of(constant, "constant")(a) || js::fn_of(constant, "constant")(b))) {
         if ((js::deref(s, "rmCorrection")->rmCorrection && js::is_undefined(js::deref(s, "glass")->glass))) {
@@ -431,15 +431,15 @@ js::Obj<::rs::htest::tTOST::TTOSTResult> tTOST(std::variant<js::Array<double>, j
     else {
       js::Obj<::rs::_anon::scaleToUnit_Result> sc = ::rs::internal::summary::scaleToUnit(js::arg_copy(js::Array<js::Array<double>>{::rs::internal::summary::dropNaN(js::arg_copy(js::Array_from<double>(x))), ::rs::internal::summary::dropNaN(js::arg_copy(js::Array_from<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y))))}));  // tTOST.ts:648
       (k = js::deref(sc, "k")->k);  // tTOST.ts:649
-      auto __d45 = js::cast<std::array<js::Array<double>, 2>>(js::deref(sc, "groups")->groups);  // tTOST.ts:650
-      js::Array<double> a = __d45[0];
-      js::Array<double> b = __d45[1];
+      auto __d48 = js::cast<std::array<js::Array<double>, 2>>(js::deref(sc, "groups")->groups);  // tTOST.ts:650
+      js::Array<double> a = __d48[0];
+      js::Array<double> b = __d48[1];
       (tt = ::rs::htest::tTest::tTestMoments(a, js::cast<js::Opt<js::Array<double>>>(b), false, varEqual));  // tTOST.ts:651
       if (((js::length(a) < 2.0) || (js::length(b) < 2.0))) {
         throw js::RangeError(js::String("not enough observations: at least 2 are needed in each sample"));  // tTOST.ts:652
       }  // tTOST.ts:652
-      (effect = ((js::deref(tt, "mx")->mx - js::cast<double>(js::deref(tt, "my")->my)) - ::rs::internal::summary::ldexp(mu, (-k))));  // tTOST.ts:653
-      (m = js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o46 = js::make<::rs::_anon::standardised_m2>(); __o46->design = js::String("two"); __o46->n1 = js::length(a); __o46->n2 = js::length(b); __o46->delta = effect; __o46->s1 = js::Math::sqrt(js::deref(tt, "vx")->vx); __o46->s2 = js::Math::sqrt(js::cast<double>(js::deref(tt, "vy")->vy)); return __o46; }()));  // tTOST.ts:654
+      (effect = (js::cast<double>(js::deref(tt, "delta")->delta) - ::rs::internal::summary::ldexp(mu, (-k))));  // tTOST.ts:653
+      (m = js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o49 = js::make<::rs::_anon::standardised_m2>(); __o49->design = js::String("two"); __o49->n1 = js::length(a); __o49->n2 = js::length(b); __o49->delta = effect; __o49->s1 = js::Math::sqrt(js::deref(tt, "vx")->vx); __o49->s2 = js::Math::sqrt(js::cast<double>(js::deref(tt, "vy")->vy)); return __o49; }()));  // tTOST.ts:654
     }
   }
   return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::tTOST::TTOSTResult>>(::rs::htest::tTOST::tostCore(js::arg_copy(js::String("tTOST")), effect, k, js::deref(tt, "stdErr")->stdErr, k, js::deref(tt, "df")->df, js::arg_copy(js::deref(tt, "method")->method), m, k, s, given, pairWarnings), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::sampleUsage(x, y, js::cast<js::Opt<bool>>(paired)))));  // tTOST.ts:656
@@ -447,20 +447,20 @@ js::Obj<::rs::htest::tTOST::TTOSTResult> tTOST(std::variant<js::Array<double>, j
 
 // tTOST.ts:683
 js::Obj<::rs::htest::tTOST::TTOSTResult> tsumTOST(const js::Obj<::rs::htest::tTOST::TsumTOSTStatistics>& stats, const js::Opt<js::Obj<::rs::htest::tTOST::TTOSTOptions>>& options__arg) {
-  js::Obj<::rs::htest::tTOST::TTOSTOptions> options = js::defaulted<js::Obj<::rs::htest::tTOST::TTOSTOptions>>(options__arg, [&]() { return [&]() { auto __o48 = js::make<::rs::htest::tTOST::TTOSTOptions>();  return __o48; }(); });
+  js::Obj<::rs::htest::tTOST::TTOSTOptions> options = js::defaulted<js::Obj<::rs::htest::tTOST::TTOSTOptions>>(options__arg, [&]() { return [&]() { auto __o51 = js::make<::rs::htest::tTOST::TTOSTOptions>();  return __o51; }(); });
   if (!js::options_known(stats, ::rs::htest::tTOST::TSUM_TOST_KEYS_0)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(stats), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tTOST::TSUM_TOST_KEYS_0), js::arg_copy(js::String("tsumTOST"))); }  // tTOST.ts:685
   if (!js::options_known(options, ::rs::htest::tTOST::TSUM_TOST_KEYS_1)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::tTOST::TSUM_TOST_KEYS_1), js::arg_copy(js::String("tsumTOST"))); }  // tTOST.ts:687
   (options = js::na_options(options, {"eqb"}, [&]() -> js::Obj<::rs::htest::tTOST::TTOSTOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::tTOST::TTOSTOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("eqb")})); }));  // tTOST.ts:688
   js::Obj<::rs::_anon::settingsOf_Result> s = ::rs::htest::tTOST::settingsOf(options);  // tTOST.ts:689
   std::array<double, 2> given = ::rs::htest::tTOST::boundsOf(options);  // tTOST.ts:690
-  auto __d49 = stats;  // tTOST.ts:691
-  double m1 = js::deref(__d49, "m1")->m1;
-  double sd1 = js::deref(__d49, "sd1")->sd1;
-  double n1 = js::deref(__d49, "n1")->n1;
-  js::Opt<double> m2 = js::deref(__d49, "m2")->m2;
-  js::Opt<double> sd2 = js::deref(__d49, "sd2")->sd2;
-  js::Opt<double> n2 = js::deref(__d49, "n2")->n2;
-  js::Opt<double> r12 = js::deref(__d49, "r12")->r12;
+  auto __d52 = stats;  // tTOST.ts:691
+  double m1 = js::deref(__d52, "m1")->m1;
+  double sd1 = js::deref(__d52, "sd1")->sd1;
+  double n1 = js::deref(__d52, "n1")->n1;
+  js::Opt<double> m2 = js::deref(__d52, "m2")->m2;
+  js::Opt<double> sd2 = js::deref(__d52, "sd2")->sd2;
+  js::Opt<double> n2 = js::deref(__d52, "n2")->n2;
+  js::Opt<double> r12 = js::deref(__d52, "r12")->r12;
   auto num = [&](js::Value v, js::String name) -> double {
   if ((!js::is_number(v) || !js::Number_isFinite_value(v))) {
     throw js::RangeError(js::concat(js::String("'"), name, js::String("' must be a finite number")));  // tTOST.ts:693
@@ -494,19 +494,19 @@ js::Obj<::rs::htest::tTOST::TTOSTResult> tsumTOST(const js::Obj<::rs::htest::tTO
     js::fn_of(size, "size")(js::cast<js::Value>(n2), js::String("n2"));  // tTOST.ts:714
   }  // tTOST.ts:711
   js::Array<js::String> warnings = js::Array<js::String>{};  // tTOST.ts:716
-  auto __d50 = ::rs::internal::summary::scaleToUnit(js::arg_copy(js::Array<js::Array<double>>{js::array_lit<double>{m1, js::spread(((oneSample ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{js::cast<double>(m2)}))), js::deref(s, "mu")->mu}.a}));  // tTOST.ts:720
-  js::Array<js::Array<double>> gm = js::deref(__d50, "groups")->groups;
-  double kM = js::deref(__d50, "k")->k;
-  auto __d51 = ::rs::internal::summary::scaleToUnit(js::arg_copy(js::Array<js::Array<double>>{js::array_lit<double>{sd1, js::spread(((oneSample ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{js::cast<double>(sd2)})))}.a}));  // tTOST.ts:721
-  js::Array<js::Array<double>> gs = js::deref(__d51, "groups")->groups;
-  double kS = js::deref(__d51, "k")->k;
-  auto __d52 = js::cast<js::Array<double>>((oneSample ? std::tuple<js::Value, js::Opt<double>>{js::cast<js::Value>(js::get(js::get_row(gm, js::ii(0.0)), js::ii(0.0))), js::cast<js::Opt<double>>(js::undefined)} : std::tuple<js::Value, js::Opt<double>>{js::cast<js::Value>(js::get(js::get_row(gm, js::ii(0.0)), js::ii(0.0))), js::cast<js::Opt<double>>(js::get(js::get_row(gm, js::ii(0.0)), js::ii(1.0)))}));  // tTOST.ts:722
-  double a1 = js::get(__d52, 0.0);
-  double a2 = js::defaulted<double>(js::get(__d52, 1.0), [&]() { return js::NaN; });
+  auto __d53 = ::rs::internal::summary::scaleToUnit(js::arg_copy(js::Array<js::Array<double>>{js::array_lit<double>{m1, js::spread(((oneSample ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{js::cast<double>(m2)}))), js::deref(s, "mu")->mu}.a}));  // tTOST.ts:720
+  js::Array<js::Array<double>> gm = js::deref(__d53, "groups")->groups;
+  double kM = js::deref(__d53, "k")->k;
+  auto __d54 = ::rs::internal::summary::scaleToUnit(js::arg_copy(js::Array<js::Array<double>>{js::array_lit<double>{sd1, js::spread(((oneSample ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{js::cast<double>(sd2)})))}.a}));  // tTOST.ts:721
+  js::Array<js::Array<double>> gs = js::deref(__d54, "groups")->groups;
+  double kS = js::deref(__d54, "k")->k;
+  auto __d55 = js::cast<js::Array<double>>((oneSample ? std::tuple<js::Value, js::Opt<double>>{js::cast<js::Value>(js::get(js::get_row(gm, js::ii(0.0)), js::ii(0.0))), js::cast<js::Opt<double>>(js::undefined)} : std::tuple<js::Value, js::Opt<double>>{js::cast<js::Value>(js::get(js::get_row(gm, js::ii(0.0)), js::ii(0.0))), js::cast<js::Opt<double>>(js::get(js::get_row(gm, js::ii(0.0)), js::ii(1.0)))}));  // tTOST.ts:722
+  double a1 = js::get(__d55, 0.0);
+  double a2 = js::defaulted<double>(js::get(__d55, 1.0), [&]() { return js::NaN; });
   double muS = js::get(js::get_row(gm, js::ii(0.0)), js::ii((js::length(js::get(gm, js::ii(0.0))) - 1.0)));  // tTOST.ts:723
-  auto __d53 = js::get(gs, js::ii(0.0));  // tTOST.ts:724
-  js::Opt<double> b1 = js::cast<js::Opt<double>>(js::get(__d53, 0.0));
-  double b2 = js::defaulted<double>(js::get(__d53, 1.0), [&]() { return js::NaN; });
+  auto __d56 = js::get(gs, js::ii(0.0));  // tTOST.ts:724
+  js::Opt<double> b1 = js::cast<js::Opt<double>>(js::get(__d56, 0.0));
+  double b2 = js::defaulted<double>(js::get(__d56, 1.0), [&]() { return js::NaN; });
   auto inS = [&](double v) -> double { return ::rs::internal::summary::ldexp(v, (kM - kS)); };  // tTOST.ts:726
   double effect = js::NaN;  // tTOST.ts:727
   double se = js::NaN;  // tTOST.ts:728
@@ -518,7 +518,7 @@ js::Obj<::rs::htest::tTOST::TTOSTResult> tsumTOST(const js::Obj<::rs::htest::tTO
     (se = (js::cast<double>(b1) / js::Math::sqrt(n1)));  // tTOST.ts:734
     (df = (n1 - 1.0));  // tTOST.ts:735
     (method = js::String("One-sample t-test"));  // tTOST.ts:738
-    (m = js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o54 = js::make<::rs::_anon::standardised_m>(); __o54->design = js::String("one"); __o54->n = n1; __o54->delta = js::fn_of(inS, "inS")(effect); __o54->s = js::cast<double>(b1); return __o54; }()));  // tTOST.ts:739
+    (m = js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o57 = js::make<::rs::_anon::standardised_m>(); __o57->design = js::String("one"); __o57->n = n1; __o57->delta = js::fn_of(inS, "inS")(effect); __o57->s = js::cast<double>(b1); return __o57; }()));  // tTOST.ts:739
   }  // tTOST.ts:732
   else {
     if (js::deref(s, "paired")->paired) {
@@ -539,7 +539,7 @@ js::Obj<::rs::htest::tTOST::TTOSTResult> tsumTOST(const js::Obj<::rs::htest::tTO
       (se = (sdif / js::Math::sqrt(n)));  // tTOST.ts:751
       (df = (n - 1.0));  // tTOST.ts:752
       (method = js::String("Paired t-test"));  // tTOST.ts:753
-      (m = js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o55 = js::make<::rs::_anon::standardised_m3>(); __o55->design = js::String("paired"); __o55->n = n; __o55->delta = js::fn_of(inS, "inS")(effect); __o55->s1 = js::cast<double>(b1); __o55->s2 = b2; __o55->sdif = sdif; __o55->oneMinusR = (1.0 - r); return __o55; }()));  // tTOST.ts:754
+      (m = js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o58 = js::make<::rs::_anon::standardised_m3>(); __o58->design = js::String("paired"); __o58->n = n; __o58->delta = js::fn_of(inS, "inS")(effect); __o58->s1 = js::cast<double>(b1); __o58->s2 = b2; __o58->sdif = sdif; __o58->oneMinusR = (1.0 - r); return __o58; }()));  // tTOST.ts:754
     }  // tTOST.ts:740
     else {
       double n2v = js::cast<double>(n2);  // tTOST.ts:756
@@ -559,7 +559,7 @@ js::Obj<::rs::htest::tTOST::TTOSTResult> tsumTOST(const js::Obj<::rs::htest::tTO
         (df = (js::pow(((w1 + w2)), 2.0) / (((((w1 * w1)) / ((n1 - 1.0))) + (((w2 * w2)) / ((n2v - 1.0)))))));  // tTOST.ts:769
         (method = js::String("Welch Two Sample t-test"));  // tTOST.ts:770
       }
-      (m = js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o56 = js::make<::rs::_anon::standardised_m2>(); __o56->design = js::String("two"); __o56->n1 = n1; __o56->n2 = n2v; __o56->delta = js::fn_of(inS, "inS")(effect); __o56->s1 = js::cast<double>(b1); __o56->s2 = b2; return __o56; }()));  // tTOST.ts:772
+      (m = js::cast<std::variant<js::Obj<::rs::_anon::standardised_m2>, js::Obj<::rs::_anon::standardised_m3>, js::Obj<::rs::_anon::standardised_m>>>([&]() { auto __o59 = js::make<::rs::_anon::standardised_m2>(); __o59->design = js::String("two"); __o59->n1 = n1; __o59->n2 = n2v; __o59->delta = js::fn_of(inS, "inS")(effect); __o59->s1 = js::cast<double>(b1); __o59->s2 = b2; return __o59; }()));  // tTOST.ts:772
     }
   }
   return ::rs::htest::tTOST::tostCore(js::arg_copy(js::String("tsumTOST")), effect, kM, se, kS, df, method, m, kS, s, given, warnings);  // tTOST.ts:774

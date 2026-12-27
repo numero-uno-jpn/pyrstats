@@ -6,8 +6,8 @@ std::array<js::String, 3> LOWESS_KEYS = js::module_init<std::array<js::String, 3
 js::Obj<::rs::_anon::twoGroupData_Result> lowess(std::variant<js::Array<double>, js::Float64Array> x, std::variant<js::Array<double>, js::Float64Array> y, const js::Opt<js::Obj<::rs::descriptive::lowess::LowessOptions>>& options__arg) {
   js::Obj<::rs::descriptive::lowess::LowessOptions> options = js::defaulted<js::Obj<::rs::descriptive::lowess::LowessOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::descriptive::lowess::LowessOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::descriptive::lowess::LOWESS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::lowess::LOWESS_KEYS), js::arg_copy(js::String("lowess"))); }  // lowess.ts:61
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // lowess.ts:62
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // lowess.ts:63
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // lowess.ts:62
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y); }));  // lowess.ts:63
   double n = js::length(x);  // lowess.ts:64
   if ((js::length(y) != n)) {
     throw js::RangeError(js::String("'x' and 'y' lengths differ"));  // lowess.ts:65
@@ -30,16 +30,16 @@ js::Obj<::rs::_anon::twoGroupData_Result> lowess(std::variant<js::Array<double>,
   if (js::Array_from<double>(y).some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); }))) {
     throw js::RangeError(js::String("'y' contains missing values"));  // lowess.ts:74
   }  // lowess.ts:74
-  js::Array<double> ord = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; }).sort([&](double i, double j) -> double { return js::logical_or<double>((js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v3) { return js::get(__v3, i); })) - js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v4) { return js::get(__v4, j); }))), [&]() { return (i - j); }); });  // lowess.ts:75
-  js::Array<double> xSorted = js::cast<js::Array<double>>(ord.map([&](double i) -> double { return js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v5) { return js::get(__v5, i); })); }));  // lowess.ts:76
+  js::Array<double> ord = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; }).sort([&](double i, double j) -> double { return js::logical_or<double>((js::visit_as<double>(x, [&](const auto& __v3) { return js::get(__v3, i); }) - js::visit_as<double>(x, [&](const auto& __v4) { return js::get(__v4, j); })), [&]() { return (i - j); }); });  // lowess.ts:75
+  js::Array<double> xSorted = js::cast<js::Array<double>>(ord.map([&](double i) -> double { return js::visit_as<double>(x, [&](const auto& __v5) { return js::get(__v5, i); }); }));  // lowess.ts:76
   js::Array<double> yv = js::Array_from<double>(y);  // lowess.ts:81
   auto mid = [&](double lo, double hi) -> double { return ((lo / 2.0) + (hi / 2.0)); };  // lowess.ts:82
-  double cx = js::fn_of(mid, "mid")(js::get(xSorted, js::ii(0.0)), js::get(xSorted, (n - 1.0)));  // lowess.ts:83
+  double cx = js::fn_of(mid, "mid")(js::get(xSorted, js::ii(0.0)), js::get(xSorted, js::ii((n - 1.0))));  // lowess.ts:83
   js::Array<double> finite = yv.filter(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }));  // lowess.ts:85
   double cy = ((js::length(finite) == 0.0) ? 0.0 : js::fn_of(mid, "mid")(::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(finite)), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(finite))));  // lowess.ts:86
   js::Array<double> xs = js::cast<js::Array<double>>(xSorted.map([&](double t) -> double { return (t - cx); }));  // lowess.ts:87
-  js::Array<double> ys = js::cast<js::Array<double>>(ord.map([&](double i) -> double { return (js::cast<double>(js::visit_as<js::Opt<double>>(y, [&](const auto& __v6) { return js::get(__v6, i); })) - cy); }));  // lowess.ts:87
-  double range = (js::get(xs, (n - 1.0)) - js::get(xs, js::ii(0.0)));  // lowess.ts:88
+  js::Array<double> ys = js::cast<js::Array<double>>(ord.map([&](double i) -> double { return (js::visit_as<double>(y, [&](const auto& __v6) { return js::get(__v6, i); }) - cy); }));  // lowess.ts:87
+  double range = (js::get(xs, js::ii((n - 1.0))) - js::get(xs, js::ii(0.0)));  // lowess.ts:88
   double delta = js::nullish<double>(js::deref(options, "delta")->delta, [&]() { return (0.01 * range); });  // lowess.ts:89
   if (!((js::Number::isFinite(delta) && (delta >= 0.0)))) {
     throw js::RangeError(js::String("'delta' must be finite and > 0"));  // lowess.ts:91

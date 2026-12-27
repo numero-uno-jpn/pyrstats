@@ -72,7 +72,7 @@ js::Array<double> finite(const js::Array<double>& x, const js::String& what) {
 js::Obj<::rs::timeseries::tseries::TseriesTest> adfTest(js::Array<double> x, const js::Opt<js::Obj<::rs::timeseries::tseries::AdfTestOptions>>& options__arg) {
   js::Obj<::rs::timeseries::tseries::AdfTestOptions> options = js::defaulted<js::Obj<::rs::timeseries::tseries::AdfTestOptions>>(options__arg, [&]() { return [&]() { auto __o3 = js::make<::rs::timeseries::tseries::AdfTestOptions>();  return __o3; }(); });
   if (!js::options_known(options, ::rs::timeseries::tseries::ADF_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::tseries::ADF_TEST_KEYS), js::arg_copy(js::String("adfTest"))); }  // tseries.ts:142
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // tseries.ts:143
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // tseries.ts:143
   js::Array<double> y = ::rs::timeseries::scale::standardise(js::arg_copy(::rs::timeseries::scale::centred(js::arg_copy(::rs::timeseries::tseries::finite(x, js::arg_copy(js::String("adfTest")))))));  // tseries.ts:144
   double k = js::nullish<double>(js::deref(options, "k")->k, [&]() { return js::Math::trunc(js::pow(((js::length(y) - 1.0)), ((1.0 / 3.0)))); });  // tseries.ts:144
   if (!((js::Number::isInteger(k) && (k >= 0.0)))) {
@@ -126,7 +126,7 @@ double kpssMissing(const js::Array<double>& y, const js::String& type, double la
 js::Obj<::rs::timeseries::tseries::TseriesTest> kpssTest(js::Array<double> x, const js::Opt<js::Obj<::rs::timeseries::tseries::KpssTestOptions>>& options__arg) {
   js::Obj<::rs::timeseries::tseries::KpssTestOptions> options = js::defaulted<js::Obj<::rs::timeseries::tseries::KpssTestOptions>>(options__arg, [&]() { return [&]() { auto __o8 = js::make<::rs::timeseries::tseries::KpssTestOptions>();  return __o8; }(); });
   if (!js::options_known(options, ::rs::timeseries::tseries::KPSS_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::tseries::KPSS_TEST_KEYS), js::arg_copy(js::String("kpssTest"))); }  // tseries.ts:185
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // tseries.ts:186
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // tseries.ts:186
   js::Array<double> y = ::rs::timeseries::scale::standardise(js::arg_copy(::rs::timeseries::scale::centred(js::arg_copy(::rs::timeseries::input::tsInput(x, js::arg_copy(js::String("kpssTest")), js::cast<js::Opt<js::Obj<::rs::_anon::tsInput_options>>>([&]() { auto __o9 = js::make<::rs::_anon::tsInput_options>(); __o9->missing = js::cast<js::Opt<js::String>>(js::String("allow")); __o9->minLength = js::cast<js::Opt<double>>(2.0); return __o9; }()))))));  // tseries.ts:187
   double n = js::length(y);  // tseries.ts:187
   js::String type = ((::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "null")->null)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 2>>(js::Array<js::String>{js::String("Level"), js::String("Trend")}))), js::cast<js::Opt<js::String>>(js::String("null"))) == std::string_view("Trend", 5)) ? js::String("trend") : js::String("level"));  // tseries.ts:187
@@ -144,7 +144,7 @@ js::Obj<::rs::timeseries::tseries::TseriesTest> kpssTest(js::Array<double> x, co
 js::Obj<::rs::timeseries::tseries::TseriesTest> ppTest(js::Array<double> x, const js::Opt<js::Obj<::rs::timeseries::tseries::PpTestOptions>>& options__arg) {
   js::Obj<::rs::timeseries::tseries::PpTestOptions> options = js::defaulted<js::Obj<::rs::timeseries::tseries::PpTestOptions>>(options__arg, [&]() { return [&]() { auto __o13 = js::make<::rs::timeseries::tseries::PpTestOptions>();  return __o13; }(); });
   if (!js::options_known(options, ::rs::timeseries::tseries::PP_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::tseries::PP_TEST_KEYS), js::arg_copy(js::String("ppTest"))); }  // tseries.ts:219
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // tseries.ts:220
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // tseries.ts:220
   bool lastMissing = ((js::length(x) > 0.0) && js::Number::isNaN(js::to_number(js::get_opt(x, js::ii((js::length(x) - 1.0))))));  // tseries.ts:225
   js::Array<double> y = ::rs::timeseries::scale::standardise(js::arg_copy(::rs::timeseries::scale::centred(js::arg_copy((lastMissing ? js::array_lit<double>{js::spread(::rs::timeseries::tseries::finite(js::arg_copy(x.slice(0.0, js::cast<js::Opt<double>>((-1.0)))), js::arg_copy(js::String("ppTest")))), js::NaN}.a : ::rs::timeseries::tseries::finite(x, js::arg_copy(js::String("ppTest"))))))));  // tseries.ts:226
   double n = js::length(y);  // tseries.ts:226
@@ -197,10 +197,10 @@ js::Obj<::rs::_anon::PO_TABLE_T> PO_TABLE = js::module_init<js::Obj<::rs::_anon:
 js::Obj<::rs::timeseries::tseries::TseriesTest> poTest(js::Array<js::Array<double>> x, const js::Opt<js::Obj<::rs::timeseries::tseries::PoTestOptions>>& options__arg) {
   js::Obj<::rs::timeseries::tseries::PoTestOptions> options = js::defaulted<js::Obj<::rs::timeseries::tseries::PoTestOptions>>(options__arg, [&]() { return [&]() { auto __o18 = js::make<::rs::timeseries::tseries::PoTestOptions>();  return __o18; }(); });
   if (!js::options_known(options, ::rs::timeseries::tseries::PO_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::tseries::PO_TEST_KEYS), js::arg_copy(js::String("poTest"))); }  // tseries.ts:287
-  (x = ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x));  // tseries.ts:288
+  (x = js::na_numbers(x, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x); }));  // tseries.ts:288
   js::Array<js::Array<double>> X1 = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> r) -> js::Array<double> { return ::rs::timeseries::tseries::finite(r, js::arg_copy(js::String("poTest"))); }));  // tseries.ts:289
   double n = js::length(X1);  // tseries.ts:289
-  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o19 = js::get_opt(X1, js::ii(0.0)); if (js::is_nullish(__o19)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o19))); }(), [&]() { return 0.0; });  // tseries.ts:289
+  double k = js::nullish<double>([&]() -> js::Opt<double> { auto __o19 = js::get_opt(X1, js::ii(0.0)); if (js::is_nullish(__o19)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o19)); }(), [&]() { return 0.0; });  // tseries.ts:289
   if (((k < 2.0) || (k > 6.0))) {
     throw js::RangeError(js::String("poTest: x must have 2 to 6 columns"));  // tseries.ts:290
   }  // tseries.ts:290
@@ -230,7 +230,7 @@ js::Obj<::rs::timeseries::tseries::TseriesTest> poTest(js::Array<js::Array<doubl
 
 // tseries.ts:322
 js::Obj<::rs::timeseries::tseries::TseriesTest> jarqueBeraTest(js::Array<double> x) {
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // tseries.ts:323
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // tseries.ts:323
   js::Array<double> y = ::rs::timeseries::scale::standardise(js::arg_copy(::rs::timeseries::scale::centred(js::arg_copy(::rs::timeseries::tseries::finite(x, js::arg_copy(js::String("jarqueBeraTest")))))));  // tseries.ts:324
   double n = js::length(y);  // tseries.ts:324
   double m = (js::cast<double>(y.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)) / n);  // tseries.ts:324
@@ -315,7 +315,7 @@ js::Obj<::rs::timeseries::tseries::TseriesTest> terasvirtaTest(js::Array<double>
   js::Obj<::rs::timeseries::tseries::TerasvirtaTestOptions> options = js::defaulted<js::Obj<::rs::timeseries::tseries::TerasvirtaTestOptions>>(options__arg, [&]() { return [&]() { auto __o47 = js::make<::rs::timeseries::tseries::TerasvirtaTestOptions>();  return __o47; }(); });
   if (!js::options_known(options, ::rs::timeseries::tseries::TERASVIRTA_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::tseries::TERASVIRTA_TEST_KEYS), js::arg_copy(js::String("terasvirtaTest"))); }  // tseries.ts:397
   if (js::Value __c48 = js::string_option(options, js::String("type")); !js::is_undefined(__c48)) { ::rs::internal::checkOptions::checkOptionChoice(__c48, js::arg_copy(js::String("type")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::tseries::TERASVIRTA_TEST_TYPE_VALUES), js::arg_copy(js::String("terasvirtaTest"))); }  // tseries.ts:398
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // tseries.ts:399
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // tseries.ts:399
   js::Array<double> y = ::rs::timeseries::tseries::finite(x, js::arg_copy(js::String("terasvirtaTest")));  // tseries.ts:400
   double lag = js::nullish<double>(js::deref(options, "lag")->lag, [&]() { return 1.0; });  // tseries.ts:400
   if (!((lag >= 1.0))) {
@@ -364,7 +364,7 @@ js::Obj<::rs::timeseries::tseries::TseriesTest> whiteTest(js::Array<double> x, c
   js::Obj<::rs::timeseries::tseries::WhiteTestOptions> options = js::defaulted<js::Obj<::rs::timeseries::tseries::WhiteTestOptions>>(options__arg, [&]() { return [&]() { auto __o60 = js::make<::rs::timeseries::tseries::WhiteTestOptions>();  return __o60; }(); });
   if (!js::options_known(options, ::rs::timeseries::tseries::WHITE_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::tseries::WHITE_TEST_KEYS), js::arg_copy(js::String("whiteTest"))); }  // tseries.ts:454
   if (js::Value __c61 = js::string_option(options, js::String("type")); !js::is_undefined(__c61)) { ::rs::internal::checkOptions::checkOptionChoice(__c61, js::arg_copy(js::String("type")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::tseries::WHITE_TEST_TYPE_VALUES), js::arg_copy(js::String("whiteTest"))); }  // tseries.ts:455
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // tseries.ts:456
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // tseries.ts:456
   js::Array<double> y = ::rs::timeseries::tseries::finite(x, js::arg_copy(js::String("whiteTest")));  // tseries.ts:457
   if (js::nullish<bool>(js::deref(options, "scale")->scale, [&]() { return true; })) {
     (y = ::rs::timeseries::scale::standardise(js::arg_copy(::rs::timeseries::scale::centred(y))));  // tseries.ts:457

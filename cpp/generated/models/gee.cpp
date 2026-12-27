@@ -326,7 +326,7 @@ js::Array<double> pairMoments(const js::Array<double>& residuals, const js::Arra
       for (double j = 0.0; (j < js::length(g)); j++) {
         for (double k = (j + 1.0); (k < js::length(g)); k++) {
           js::Opt<js::Array<double>> designRow = js::get_opt(js::cast<js::Array<js::Array<double>>>(zcor), js::ii(pair));  // gee.ts:498
-          if ((js::is_undefined(designRow) || (js::length(js::cast<js::Array<double>>(designRow)) == 0.0))) {
+          if ((js::is_undefined(designRow) || (js::length_as<js::Array<double>>(designRow) == 0.0))) {
             throw js::RangeError(js::String("zcor must have one nonempty row per within-cluster pair"));  // gee.ts:499
           }  // gee.ts:499
           rows.push(js::Array_from<double>(js::cast<js::Array<double>>(designRow)));  // gee.ts:500
@@ -337,7 +337,7 @@ js::Array<double> pairMoments(const js::Array<double>& residuals, const js::Arra
         }  // gee.ts:497
       }  // gee.ts:497
     }  // gee.ts:497
-    if ((js::length(js::cast<js::Array<js::Array<double>>>(zcor)) != js::length(rows))) {
+    if ((js::length_as<js::Array<js::Array<double>>>(zcor) != js::length(rows))) {
       throw js::RangeError(js::String("zcor must have one row per within-cluster pair"));  // gee.ts:506
     }  // gee.ts:506
     js::Array<js::Array<double>> zt = js::cast<js::Array<js::Array<double>>>(::rs::models::gee::transpose(rows).map([&](js::Array<double> col) -> js::Array<double> { return js::cast<js::Array<double>>(col.map([&](double v, double i) -> double { return (v * js::get(pairWeights, js::ii(i))); })); }));  // gee.ts:508
@@ -686,10 +686,10 @@ js::Obj<::rs::models::gee::GeeResult> geeglmFit(const js::String& formula, const
     for (const js::Array<double>& g : js::elements_ref(clusterGroups)) {
       (pairCount += ((js::length(g) * ((js::length(g) - 1.0))) / 2.0));  // gee.ts:833
     }  // gee.ts:833
-    if ((js::length(js::cast<js::Array<js::Array<double>>>(zcor)) != pairCount)) {
+    if ((js::length_as<js::Array<js::Array<double>>>(zcor) != pairCount)) {
       throw js::RangeError(js::String("zcor must have one row per within-cluster pair"));  // gee.ts:834
     }  // gee.ts:834
-    double columns = js::nullish<double>([&]() -> js::Opt<double> { auto __o35 = js::get_opt(js::cast<js::Array<js::Array<double>>>(zcor), js::ii(0.0)); if (js::is_nullish(__o35)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o35))); }(), [&]() { return 0.0; });  // gee.ts:835
+    double columns = js::nullish<double>([&]() -> js::Opt<double> { auto __o35 = js::get_opt(js::cast<js::Array<js::Array<double>>>(zcor), js::ii(0.0)); if (js::is_nullish(__o35)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o35)); }(), [&]() { return 0.0; });  // gee.ts:835
     if (((columns == 0.0) || js::cast<js::Array<js::Array<double>>>(zcor).some([&](js::Array<double> r) -> bool { return (js::length(r) != columns); }))) {
       throw js::RangeError(js::String("zcor rows must have the same positive number of columns"));  // gee.ts:836
     }  // gee.ts:836
@@ -717,7 +717,7 @@ js::Obj<::rs::models::gee::GeeResult> geeglmFit(const js::String& formula, const
   for (const js::Array<double>& g : js::elements_ref(clusterGroups)) {
     (maxPairs = js::Math::max(maxPairs, ((js::length(g) * ((js::length(g) - 1.0))) / 2.0)));  // gee.ts:862
   }  // gee.ts:862
-  js::Array<double> alpha = (((corstr == std::string_view("exchangeable", 12)) || (corstr == std::string_view("ar1", 3))) ? js::Array<double>{0.0} : ((corstr == std::string_view("unstructured", 12)) ? js::Array<double>::of_length(maxPairs).fill(0.0) : ((corstr == std::string_view("userdefined", 11)) ? js::Array<double>::of_length(js::nullish<double>([&]() -> js::Opt<double> { auto __o38 = [&]() -> js::Opt<js::Array<double>> { auto __o37 = zcor; if (js::is_nullish(__o37)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::get_opt(js::cast<js::Array<js::Array<double>>>(__o37), js::ii(0.0)); }(); if (js::is_nullish(__o38)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o38))); }(), [&]() { return 0.0; })).fill(0.0) : js::Array<double>{})));  // gee.ts:863
+  js::Array<double> alpha = (((corstr == std::string_view("exchangeable", 12)) || (corstr == std::string_view("ar1", 3))) ? js::Array<double>{0.0} : ((corstr == std::string_view("unstructured", 12)) ? js::Array<double>::of_length(maxPairs).fill(0.0) : ((corstr == std::string_view("userdefined", 11)) ? js::Array<double>::of_length(js::nullish<double>([&]() -> js::Opt<double> { auto __o38 = [&]() -> js::Opt<js::Array<double>> { auto __o37 = zcor; if (js::is_nullish(__o37)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::get_opt(js::cast<js::Array<js::Array<double>>>(__o37), js::ii(0.0)); }(); if (js::is_nullish(__o38)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o38)); }(), [&]() { return 0.0; })).fill(0.0) : js::Array<double>{})));  // gee.ts:863
   js::Array<js::Array<double>> bread = ::rs::models::gee::identity(p);  // gee.ts:866
   js::Array<js::Array<double>> meat = ::rs::models::gee::identity(p);  // gee.ts:866
   bool converged = false;  // gee.ts:866

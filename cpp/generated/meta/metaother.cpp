@@ -53,7 +53,7 @@ js::Array<bool> missingOf(const js::Array<js::Array<double>>& v) {
 js::Obj<::rs::meta::metagen::MetaResult> pool(const js::Array<double>& TE, const js::Array<double>& seTE, const js::Obj<::rs::_anon::pool_options>& options, const js::Opt<js::Array<js::String>>& warnings__arg, const js::Opt<js::Array<bool>>& missing) {
   js::Array<js::String> warnings = js::defaulted<js::Array<js::String>>(warnings__arg, [&]() { return js::Array<js::String>{}; });
   js::Array<double> idx = js::cast<js::Array<double>>(TE.map([&](double t, double i) -> double { return (((((!js::truthy([&]() -> js::Opt<bool> { auto __o1 = missing; if (js::is_nullish(__o1)) return js::cast<js::Opt<bool>>(js::undefined); return js::get_opt(js::cast<js::Array<bool>>(__o1), i); }()) && js::Number::isFinite(t)) && js::Number::isFinite(js::get(seTE, js::ii(i)))) && (js::get(seTE, js::ii(i)) > 0.0)) ? i : (-1.0))); })).filter([&](double i) -> bool { return (i >= 0.0); });  // metaother.ts:87
-  if (((js::length(idx) == 0.0) && !js::truthy((js::logical_and<js::Opt<std::variant<bool, double>>>([&]() -> js::Opt<double> { auto __o2 = missing; if (js::is_nullish(__o2)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<bool>>(__o2))); }(), [&]() { return js::cast<js::Opt<std::variant<bool, double>>>(js::cast<js::Array<bool>>(missing).every([](const auto& __v) { return js::truthy(__v); })); }))))) {
+  if (((js::length(idx) == 0.0) && !js::truthy((js::logical_and<js::Opt<std::variant<bool, double>>>([&]() -> js::Opt<double> { auto __o2 = missing; if (js::is_nullish(__o2)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<bool>>(__o2)); }(), [&]() { return js::cast<js::Opt<std::variant<bool, double>>>(js::cast<js::Array<bool>>(missing).every([](const auto& __v) { return js::truthy(__v); })); }))))) {
     throw js::RangeError(js::String("meta: no study with a finite estimate and standard error"));  // metaother.ts:88
   }  // metaother.ts:88
   js::Obj<::rs::meta::metagen::MetaResult> core = [&]() -> js::Obj<::rs::meta::metagen::MetaResult> { auto __arg3 = js::arg_copy(js::cast<js::Array<double>>(idx.map([&](double i) -> double { return js::get(TE, i); }))); auto __arg4 = js::arg_copy(js::cast<js::Array<double>>(idx.map([&](double i) -> double { return js::get(seTE, i); }))); auto __arg5 = js::cast<js::Opt<js::Obj<::rs::_anon::metaCore_options>>>(options); return ::rs::meta::metagen::metaCore(__arg3, __arg4, __arg5); }();  // metaother.ts:89
@@ -71,12 +71,12 @@ js::Obj<::rs::meta::metagen::MetaResult> pool(const js::Array<double>& TE, const
 js::Obj<::rs::meta::metagen::MetaResult> metacont(js::Array<double> n1, js::Array<double> m1, js::Array<double> sd1, js::Array<double> n2, js::Array<double> m2, js::Array<double> sd2, const js::Opt<js::Obj<::rs::meta::metaother::MetaContOptions>>& options__arg) {
   js::Obj<::rs::meta::metaother::MetaContOptions> options = js::defaulted<js::Obj<::rs::meta::metaother::MetaContOptions>>(options__arg, [&]() { return [&]() { auto __o8 = js::make<::rs::meta::metaother::MetaContOptions>();  return __o8; }(); });
   if (!js::options_known(options, ::rs::meta::metaother::METACONT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::metaother::METACONT_KEYS), js::arg_copy(js::String("metacont"))); }  // metaother.ts:123
-  (n1 = ::rs::internal::missing::naNumbers<js::Array<double>>(n1));  // metaother.ts:124
-  (m1 = ::rs::internal::missing::naNumbers<js::Array<double>>(m1));  // metaother.ts:125
-  (sd1 = ::rs::internal::missing::naNumbers<js::Array<double>>(sd1));  // metaother.ts:126
-  (n2 = ::rs::internal::missing::naNumbers<js::Array<double>>(n2));  // metaother.ts:127
-  (m2 = ::rs::internal::missing::naNumbers<js::Array<double>>(m2));  // metaother.ts:128
-  (sd2 = ::rs::internal::missing::naNumbers<js::Array<double>>(sd2));  // metaother.ts:129
+  (n1 = js::na_numbers(n1, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(n1); }));  // metaother.ts:124
+  (m1 = js::na_numbers(m1, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(m1); }));  // metaother.ts:125
+  (sd1 = js::na_numbers(sd1, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(sd1); }));  // metaother.ts:126
+  (n2 = js::na_numbers(n2, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(n2); }));  // metaother.ts:127
+  (m2 = js::na_numbers(m2, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(m2); }));  // metaother.ts:128
+  (sd2 = js::na_numbers(sd2, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(sd2); }));  // metaother.ts:129
   ::rs::internal::choice::checkChoice(js::arg_copy(js::String("metacont")), js::arg_copy(js::String("sm")), js::arg_copy(js::cast<js::Value>(js::deref(options, "sm")->sm)), js::arg_copy(js::Array<js::String>{js::String("MD"), js::String("SMD"), js::String("ROM")}));  // metaother.ts:130
   double k = ::rs::meta::metaother::sameLength(js::arg_copy(js::String("metacont")), js::Array<js::Array<double>>{n1, m1, sd1, n2, m2, sd2});  // metaother.ts:131
   js::String sm = js::nullish<js::String>(js::deref(options, "sm")->sm, [&]() { return js::String("MD"); });  // metaother.ts:131
@@ -136,10 +136,10 @@ js::Obj<::rs::meta::metagen::MetaResult> metacont(js::Array<double> n1, js::Arra
 js::Obj<::rs::meta::metagen::MetaResult> metainc(js::Array<double> e1, js::Array<double> t1, js::Array<double> e2, js::Array<double> t2, const js::Opt<js::Obj<::rs::meta::metaother::MetaincOptions>>& options__arg) {
   js::Obj<::rs::meta::metaother::MetaincOptions> options = js::defaulted<js::Obj<::rs::meta::metaother::MetaincOptions>>(options__arg, [&]() { return [&]() { auto __o17 = js::make<::rs::meta::metaother::MetaincOptions>();  return __o17; }(); });
   if (!js::options_known(options, ::rs::meta::metaother::METAINC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::metaother::METAINC_KEYS), js::arg_copy(js::String("metainc"))); }  // metaother.ts:201
-  (e1 = ::rs::internal::missing::naNumbers<js::Array<double>>(e1));  // metaother.ts:202
-  (t1 = ::rs::internal::missing::naNumbers<js::Array<double>>(t1));  // metaother.ts:203
-  (e2 = ::rs::internal::missing::naNumbers<js::Array<double>>(e2));  // metaother.ts:204
-  (t2 = ::rs::internal::missing::naNumbers<js::Array<double>>(t2));  // metaother.ts:205
+  (e1 = js::na_numbers(e1, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(e1); }));  // metaother.ts:202
+  (t1 = js::na_numbers(t1, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(t1); }));  // metaother.ts:203
+  (e2 = js::na_numbers(e2, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(e2); }));  // metaother.ts:204
+  (t2 = js::na_numbers(t2, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(t2); }));  // metaother.ts:205
   ::rs::internal::choice::checkChoice(js::arg_copy(js::String("metainc")), js::arg_copy(js::String("sm")), js::arg_copy(js::cast<js::Value>(js::deref(options, "sm")->sm)), js::arg_copy(js::Array<js::String>{js::String("IRR"), js::String("IRD")}));  // metaother.ts:206
   ::rs::internal::choice::checkChoice(js::arg_copy(js::String("metainc")), js::arg_copy(js::String("method")), js::arg_copy(js::cast<js::Value>(js::deref(options, "method")->method)), js::arg_copy(js::Array<js::String>{js::String("MH"), js::String("Inverse")}));  // metaother.ts:207
   double k = ::rs::meta::metaother::sameLength(js::arg_copy(js::String("metainc")), js::Array<js::Array<double>>{e1, t1, e2, t2});  // metaother.ts:208
@@ -211,8 +211,8 @@ js::Obj<::rs::meta::metagen::MetaResult> metainc(js::Array<double> e1, js::Array
 js::Obj<::rs::meta::metagen::MetaResult> metacor(js::Array<double> cor, js::Array<double> n, const js::Opt<js::Obj<::rs::_anon::metacor_options>>& options__arg) {
   js::Obj<::rs::_anon::metacor_options> options = js::defaulted<js::Obj<::rs::_anon::metacor_options>>(options__arg, [&]() { return [&]() { auto __o25 = js::make<::rs::_anon::metacor_options>();  return __o25; }(); });
   if (!js::options_known(options, ::rs::meta::metaother::METACOR_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::metaother::METACOR_KEYS), js::arg_copy(js::String("metacor"))); }  // metaother.ts:260
-  (cor = ::rs::internal::missing::naNumbers<js::Array<double>>(cor));  // metaother.ts:261
-  (n = ::rs::internal::missing::naNumbers<js::Array<double>>(n));  // metaother.ts:262
+  (cor = js::na_numbers(cor, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(cor); }));  // metaother.ts:261
+  (n = js::na_numbers(n, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(n); }));  // metaother.ts:262
   ::rs::internal::choice::checkChoice(js::arg_copy(js::String("metacor")), js::arg_copy(js::String("sm")), js::arg_copy(js::cast<js::Value>(js::deref(options, "sm")->sm)), js::arg_copy(js::Array<js::String>{js::String("ZCOR"), js::String("COR")}));  // metaother.ts:263
   ::rs::meta::metaother::sameLength(js::arg_copy(js::String("metacor")), js::Array<js::Array<double>>{cor, n});  // metaother.ts:264
   js::String sm = js::nullish<js::String>(js::deref(options, "sm")->sm, [&]() { return js::String("ZCOR"); });  // metaother.ts:264
@@ -226,9 +226,9 @@ js::Obj<::rs::meta::metagen::MetaResult> metacor(js::Array<double> cor, js::Arra
 js::Obj<::rs::meta::metagen::MetaResult> metamean(js::Array<double> n, js::Array<double> mean, js::Array<double> sd, const js::Opt<js::Obj<::rs::_anon::metamean_options>>& options__arg) {
   js::Obj<::rs::_anon::metamean_options> options = js::defaulted<js::Obj<::rs::_anon::metamean_options>>(options__arg, [&]() { return [&]() { auto __o39 = js::make<::rs::_anon::metamean_options>();  return __o39; }(); });
   if (!js::options_known(options, ::rs::meta::metaother::METAMEAN_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::metaother::METAMEAN_KEYS), js::arg_copy(js::String("metamean"))); }  // metaother.ts:291
-  (n = ::rs::internal::missing::naNumbers<js::Array<double>>(n));  // metaother.ts:292
-  (mean = ::rs::internal::missing::naNumbers<js::Array<double>>(mean));  // metaother.ts:293
-  (sd = ::rs::internal::missing::naNumbers<js::Array<double>>(sd));  // metaother.ts:294
+  (n = js::na_numbers(n, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(n); }));  // metaother.ts:292
+  (mean = js::na_numbers(mean, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(mean); }));  // metaother.ts:293
+  (sd = js::na_numbers(sd, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(sd); }));  // metaother.ts:294
   ::rs::internal::choice::checkChoice(js::arg_copy(js::String("metamean")), js::arg_copy(js::String("sm")), js::arg_copy(js::cast<js::Value>(js::deref(options, "sm")->sm)), js::arg_copy(js::Array<js::String>{js::String("MRAW"), js::String("MLN")}));  // metaother.ts:295
   ::rs::meta::metaother::sameLength(js::arg_copy(js::String("metamean")), js::Array<js::Array<double>>{n, mean, sd});  // metaother.ts:296
   js::String sm = js::nullish<js::String>(js::deref(options, "sm")->sm, [&]() { return js::String("MRAW"); });  // metaother.ts:296
@@ -256,8 +256,8 @@ js::Obj<::rs::meta::metagen::MetaResult> metamean(js::Array<double> n, js::Array
 js::Obj<::rs::meta::metagen::MetaResult> metarate(js::Array<double> event, js::Array<double> time, const js::Opt<js::Obj<::rs::_anon::metarate_options>>& options__arg) {
   js::Obj<::rs::_anon::metarate_options> options = js::defaulted<js::Obj<::rs::_anon::metarate_options>>(options__arg, [&]() { return [&]() { auto __o50 = js::make<::rs::_anon::metarate_options>();  return __o50; }(); });
   if (!js::options_known(options, ::rs::meta::metaother::METARATE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::metaother::METARATE_KEYS), js::arg_copy(js::String("metarate"))); }  // metaother.ts:330
-  (event = ::rs::internal::missing::naNumbers<js::Array<double>>(event));  // metaother.ts:331
-  (time = ::rs::internal::missing::naNumbers<js::Array<double>>(time));  // metaother.ts:332
+  (event = js::na_numbers(event, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(event); }));  // metaother.ts:331
+  (time = js::na_numbers(time, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(time); }));  // metaother.ts:332
   ::rs::internal::choice::checkChoice(js::arg_copy(js::String("metarate")), js::arg_copy(js::String("sm")), js::arg_copy(js::cast<js::Value>(js::deref(options, "sm")->sm)), js::arg_copy(js::Array<js::String>{js::String("IRLN"), js::String("IR"), js::String("IRS"), js::String("IRFT")}));  // metaother.ts:333
   ::rs::meta::metaother::sameLength(js::arg_copy(js::String("metarate")), js::Array<js::Array<double>>{event, time});  // metaother.ts:334
   js::String sm = js::nullish<js::String>(js::deref(options, "sm")->sm, [&]() { return js::String("IRLN"); });  // metaother.ts:334
@@ -305,8 +305,8 @@ js::Obj<::rs::meta::metagen::MetaResult> metarate(js::Array<double> event, js::A
 js::Obj<::rs::meta::metagen::MetaResult> metaprop(js::Array<double> event, js::Array<double> n, const js::Opt<js::Obj<::rs::_anon::metaprop_options>>& options__arg) {
   js::Obj<::rs::_anon::metaprop_options> options = js::defaulted<js::Obj<::rs::_anon::metaprop_options>>(options__arg, [&]() { return [&]() { auto __o61 = js::make<::rs::_anon::metaprop_options>();  return __o61; }(); });
   if (!js::options_known(options, ::rs::meta::metaother::METAPROP_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::metaother::METAPROP_KEYS), js::arg_copy(js::String("metaprop"))); }  // metaother.ts:367
-  (event = ::rs::internal::missing::naNumbers<js::Array<double>>(event));  // metaother.ts:368
-  (n = ::rs::internal::missing::naNumbers<js::Array<double>>(n));  // metaother.ts:369
+  (event = js::na_numbers(event, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(event); }));  // metaother.ts:368
+  (n = js::na_numbers(n, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(n); }));  // metaother.ts:369
   ::rs::internal::choice::checkChoice(js::arg_copy(js::String("metaprop")), js::arg_copy(js::String("sm")), js::arg_copy(js::cast<js::Value>(js::deref(options, "sm")->sm)), js::arg_copy(js::Array<js::String>{js::String("PLOGIT"), js::String("PFT"), js::String("PAS"), js::String("PRAW"), js::String("PLN")}));  // metaother.ts:370
   ::rs::meta::metaother::sameLength(js::arg_copy(js::String("metaprop")), js::Array<js::Array<double>>{event, n});  // metaother.ts:371
   js::String sm = js::nullish<js::String>(js::deref(options, "sm")->sm, [&]() { return js::String("PLOGIT"); });  // metaother.ts:371
@@ -367,8 +367,8 @@ js::Obj<::rs::meta::metagen::MetaResult> metaprop(js::Array<double> event, js::A
 js::Obj<::rs::meta::metaother::MetapropGlmmResult> metapropGlmm(js::Array<double> event, js::Array<double> n, const js::Opt<js::Obj<::rs::_anon::metapropGlmm_options>>& options__arg) {
   js::Obj<::rs::_anon::metapropGlmm_options> options = js::defaulted<js::Obj<::rs::_anon::metapropGlmm_options>>(options__arg, [&]() { return [&]() { auto __o72 = js::make<::rs::_anon::metapropGlmm_options>();  return __o72; }(); });
   if (!js::options_known(options, ::rs::meta::metaother::METAPROP_GLMM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::metaother::METAPROP_GLMM_KEYS), js::arg_copy(js::String("metapropGlmm"))); }  // metaother.ts:427
-  (event = ::rs::internal::missing::naNumbers<js::Array<double>>(event));  // metaother.ts:428
-  (n = ::rs::internal::missing::naNumbers<js::Array<double>>(n));  // metaother.ts:429
+  (event = js::na_numbers(event, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(event); }));  // metaother.ts:428
+  (n = js::na_numbers(n, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(n); }));  // metaother.ts:429
   double k0 = ::rs::meta::metaother::sameLength(js::arg_copy(js::String("metapropGlmm")), js::Array<js::Array<double>>{event, n});  // metaother.ts:430
   js::Opt<js::Array<js::String>> labels = js::deref(options, "studlab")->studlab;  // metaother.ts:431
   ::rs::internal::choice::checkChoice(js::arg_copy(js::String("metapropGlmm")), js::arg_copy(js::String("methodRandomCi")), js::arg_copy(js::cast<js::Value>(js::deref(options, "methodRandomCi")->methodRandomCi)), js::arg_copy(js::Array<js::String>{js::String("classic"), js::String("HK")}));  // metaother.ts:432

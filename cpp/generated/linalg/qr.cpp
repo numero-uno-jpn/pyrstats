@@ -11,7 +11,7 @@ std::array<js::String, 1> QR_SOLVE_KEYS = js::module_init<std::array<js::String,
 js::Obj<::rs::linalg::qr::QR> qr(js::Array<std::variant<js::Array<double>, js::Float64Array>> x, const js::Opt<js::Obj<::rs::linalg::qr::QROptions>>& options__arg) {
   js::Obj<::rs::linalg::qr::QROptions> options = js::defaulted<js::Obj<::rs::linalg::qr::QROptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::linalg::qr::QROptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::linalg::qr::QR_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::qr::QR_KEYS), js::arg_copy(js::String("qr"))); }  // qr.ts:115
-  (x = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // qr.ts:116
+  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // qr.ts:116
   js::Obj<::rs::linalg::matrix::Mat> a = ::rs::linalg::matrix::toMat(x);  // qr.ts:117
   if (js::truthy(js::deref(options, "lapack")->lapack)) {
     js::Float64Array a0 = js::deref(a, "data")->data.slice();  // qr.ts:119
@@ -416,7 +416,7 @@ js::Array<double> range(double from, double to) {
 
 // qr.ts:480
 std::variant<js::Array<double>, js::Array<js::Array<double>>> qrQty(const js::Obj<::rs::linalg::qr::QR>& q, std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> y) {
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y));  // qr.ts:481
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y); }));  // qr.ts:481
   js::Obj<::rs::linalg::qr::Decomp> d = ::rs::linalg::qr::decomp(q);  // qr.ts:482
   js::Obj<::rs::linalg::matrix::Mat> b = ::rs::linalg::qr::rhs(d, y);  // qr.ts:483
   ::rs::linalg::qr::applyQ(d, b, true);  // qr.ts:484
@@ -425,7 +425,7 @@ std::variant<js::Array<double>, js::Array<js::Array<double>>> qrQty(const js::Ob
 
 // qr.ts:520
 std::variant<js::Array<double>, js::Array<js::Array<double>>> qrQy(const js::Obj<::rs::linalg::qr::QR>& q, std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> y) {
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y));  // qr.ts:521
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y); }));  // qr.ts:521
   js::Obj<::rs::linalg::qr::Decomp> d = ::rs::linalg::qr::decomp(q);  // qr.ts:522
   js::Obj<::rs::linalg::matrix::Mat> b = ::rs::linalg::qr::rhs(d, y);  // qr.ts:523
   ::rs::linalg::qr::applyQ(d, b, false);  // qr.ts:524
@@ -434,7 +434,7 @@ std::variant<js::Array<double>, js::Array<js::Array<double>>> qrQy(const js::Obj
 
 // qr.ts:564
 std::variant<js::Array<double>, js::Array<js::Array<double>>> qrCoef(const js::Obj<::rs::linalg::qr::QR>& q, std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> y) {
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y));  // qr.ts:565
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y); }));  // qr.ts:565
   js::Obj<::rs::linalg::qr::Decomp> d = ::rs::linalg::qr::decomp(q);  // qr.ts:566
   js::Obj<::rs::linalg::matrix::Mat> b = ::rs::linalg::qr::rhs(d, y);  // qr.ts:567
   double p = js::deref(js::deref(d, "a")->a, "ncol")->ncol;  // qr.ts:568
@@ -501,7 +501,7 @@ std::variant<js::Array<double>, js::Array<js::Array<double>>> residOrFitted(cons
 
 // qr.ts:649
 std::variant<js::Array<double>, js::Array<js::Array<double>>> qrResid(const js::Obj<::rs::linalg::qr::QR>& q, std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> y) {
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y));  // qr.ts:650
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y); }));  // qr.ts:650
   return ::rs::linalg::qr::residOrFitted(q, y, false);  // qr.ts:651
 }
 
@@ -509,7 +509,7 @@ std::variant<js::Array<double>, js::Array<js::Array<double>>> qrResid(const js::
 std::variant<js::Array<double>, js::Array<js::Array<double>>> qrFitted(const js::Obj<::rs::linalg::qr::QR>& q, std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> y, const js::Opt<js::Obj<::rs::_anon::qrFitted_options>>& options__arg) {
   js::Obj<::rs::_anon::qrFitted_options> options = js::defaulted<js::Obj<::rs::_anon::qrFitted_options>>(options__arg, [&]() { return [&]() { auto __o18 = js::make<::rs::_anon::qrFitted_options>();  return __o18; }(); });
   if (!js::options_known(options, ::rs::linalg::qr::QR_FITTED_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::qr::QR_FITTED_KEYS), js::arg_copy(js::String("qrFitted"))); }  // qr.ts:694
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y));  // qr.ts:695
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y); }));  // qr.ts:695
   return ::rs::linalg::qr::residOrFitted(q, y, true, js::deref(options, "k")->k);  // qr.ts:696
 }
 
@@ -597,8 +597,8 @@ js::Array<js::Array<double>> qrX(const js::Obj<::rs::linalg::qr::QR>& q, const j
 std::variant<js::Array<double>, js::Array<js::Array<double>>> qrSolve(std::variant<js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Obj<::rs::linalg::qr::QR>> a, js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>> b, const js::Opt<js::Obj<::rs::_anon::qrSolve_options>>& options__arg) {
   js::Obj<::rs::_anon::qrSolve_options> options = js::defaulted<js::Obj<::rs::_anon::qrSolve_options>>(options__arg, [&]() { return [&]() { auto __o26 = js::make<::rs::_anon::qrSolve_options>();  return __o26; }(); });
   if (!js::options_known(options, ::rs::linalg::qr::QR_SOLVE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::qr::QR_SOLVE_KEYS), js::arg_copy(js::String("qrSolve"))); }  // qr.ts:840
-  (a = ::rs::internal::missing::naNumbers<std::variant<js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Obj<::rs::linalg::qr::QR>>>(a));  // qr.ts:841
-  (b = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(b));  // qr.ts:842
+  (a = js::na_numbers(a, [&]() -> std::variant<js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Obj<::rs::linalg::qr::QR>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Obj<::rs::linalg::qr::QR>>>(a); }));  // qr.ts:841
+  (b = js::na_numbers(b, [&]() -> js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(b); }));  // qr.ts:842
   js::Obj<::rs::linalg::qr::QR> q = (js::Array_isArray(a) ? ::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(a), js::cast<js::Opt<js::Obj<::rs::linalg::qr::QROptions>>>([&]() { auto __o27 = js::make<::rs::linalg::qr::QROptions>(); __o27->tol = js::cast<js::Opt<double>>(js::nullish<double>(js::deref(options, "tol")->tol, [&]() { return 1e-7; })); return __o27; }())) : (js::alt_or_null<js::Obj<::rs::linalg::qr::QR>>(a)));  // qr.ts:843
   double n = js::length(js::deref(q, "qr")->qr);  // qr.ts:844
   double p = ((n == 0.0) ? 0.0 : js::length(js::get(js::deref(q, "qr")->qr, js::ii(0.0))));  // qr.ts:845

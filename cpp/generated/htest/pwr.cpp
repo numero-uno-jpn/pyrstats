@@ -35,8 +35,8 @@ double esH(double p1, double p2) {
 
 // pwr.ts:154
 double esW1(js::Array<double> p0, js::Array<double> p1) {
-  (p0 = ::rs::internal::missing::naNumbers<js::Array<double>>(p0));  // pwr.ts:155
-  (p1 = ::rs::internal::missing::naNumbers<js::Array<double>>(p1));  // pwr.ts:156
+  (p0 = js::na_numbers(p0, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(p0); }));  // pwr.ts:155
+  (p1 = js::na_numbers(p1, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(p1); }));  // pwr.ts:156
   if ((js::length(p0) != js::length(p1))) {
     throw js::RangeError(js::String("'P0' and 'P1' must have the same length"));  // pwr.ts:157
   }  // pwr.ts:157
@@ -54,7 +54,7 @@ double esW1(js::Array<double> p0, js::Array<double> p1) {
 
 // pwr.ts:179
 double esW2(js::Array<js::Array<double>> p) {
-  (p = ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(p));  // pwr.ts:180
+  (p = js::na_numbers(p, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(p); }));  // pwr.ts:180
   if ((((js::length(p) == 0.0) || (js::length(js::get(p, js::ii(0.0))) == 0.0)) || p.some([&](js::Array<double> r) -> bool { return (js::length(r) != js::length(js::get(p, js::ii(0.0)))); }))) {
     throw js::RangeError(js::String("'P' must be a non-empty matrix (rows of the same length)"));  // pwr.ts:183
   }  // pwr.ts:182
@@ -62,7 +62,7 @@ double esW2(js::Array<js::Array<double>> p) {
     throw js::RangeError(js::String("'P' must contain probabilities in [0, 1]"));  // pwr.ts:185
   }  // pwr.ts:185
   js::Array<double> rows = js::cast<js::Array<double>>(p.map([&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)); }));  // pwr.ts:186
-  double nc = js::nullish<double>([&]() -> js::Opt<double> { auto __o3 = js::get_opt(p, js::ii(0.0)); if (js::is_nullish(__o3)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o3))); }(), [&]() { return 0.0; });  // pwr.ts:187
+  double nc = js::nullish<double>([&]() -> js::Opt<double> { auto __o3 = js::get_opt(p, js::ii(0.0)); if (js::is_nullish(__o3)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o3)); }(), [&]() { return 0.0; });  // pwr.ts:187
   js::Array<double> cols = js::Array_from_length<double>(nc, [&](js::Value _u, double j) -> double { return js::cast<double>(p.reduce([&](double a, js::Array<double> r) -> double { return (a + js::get(r, js::ii(j))); }, 0.0)); });  // pwr.ts:188
   double s = 0.0;  // pwr.ts:189
   for (double j = 0.0; (j < nc); j++) {

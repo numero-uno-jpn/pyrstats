@@ -206,7 +206,7 @@ std::array<js::Float64Array, 2> bluestein(const js::Float64Array& re, const js::
 // fft.ts:187
 std::array<js::Float64Array, 2> toComplex(const std::variant<js::Array<double>, js::Obj<::rs::timeseries::fft::ComplexVector>>& z) {
   if (js::Array_isArray(z)) {
-    return std::array<js::Float64Array, 2>{js::Float64Array(js::Array_from<double>(js::cast<js::Array<double>>(z))), js::Float64Array(js::length(js::cast<js::Array<js::Value>>(z)))};  // fft.ts:188
+    return std::array<js::Float64Array, 2>{js::Float64Array(js::Array_from<double>(js::cast<js::Array<double>>(z))), js::Float64Array(js::length_as<js::Array<js::Value>>(z))};  // fft.ts:188
   }  // fft.ts:188
   js::Obj<::rs::timeseries::fft::ComplexVector> c = js::alt_or_null<js::Obj<::rs::timeseries::fft::ComplexVector>>(z);  // fft.ts:189
   if ((js::length(js::deref(c, "re")->re) != js::length(js::deref(c, "im")->im))) {
@@ -222,7 +222,7 @@ js::Obj<::rs::timeseries::fft::ComplexVector> fft(std::variant<js::Array<double>
     ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(z), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::fft::FFT_KEYS_0), js::arg_copy(js::String("fft")));  // fft.ts:212
   }  // fft.ts:212
   if (!js::options_known(options, ::rs::timeseries::fft::FFT_KEYS_1)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::fft::FFT_KEYS_1), js::arg_copy(js::String("fft"))); }  // fft.ts:214
-  (z = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Obj<::rs::timeseries::fft::ComplexVector>>>(z));  // fft.ts:215
+  (z = js::na_numbers(z, [&]() -> std::variant<js::Array<double>, js::Obj<::rs::timeseries::fft::ComplexVector>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Obj<::rs::timeseries::fft::ComplexVector>>>(z); }));  // fft.ts:215
   auto __d9 = ::rs::timeseries::fft::toComplex(z);  // fft.ts:216
   js::Float64Array re = __d9[0];
   js::Float64Array im = __d9[1];
@@ -240,7 +240,7 @@ js::Array<js::Obj<::rs::timeseries::fft::ComplexVector>> mvfft(js::Array<std::va
   js::Obj<::rs::timeseries::fft::FftOptions> options = js::defaulted<js::Obj<::rs::timeseries::fft::FftOptions>>(options__arg, [&]() { return [&]() { auto __o14 = js::make<::rs::timeseries::fft::FftOptions>();  return __o14; }(); });
   if (!js::options_known(options, ::rs::timeseries::fft::MVFFT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::fft::MVFFT_KEYS), js::arg_copy(js::String("mvfft"))); }  // fft.ts:239
   (columns = ::rs::internal::typed::plainArrays<js::Array<std::variant<js::Array<double>, js::Obj<::rs::timeseries::fft::ComplexVector>>>>(columns));  // fft.ts:240
-  auto len = [&](std::variant<js::Array<double>, js::Obj<::rs::timeseries::fft::ComplexVector>> c) -> double { return ((js::Array_isArray(c) ? js::length(js::cast<js::Array<js::Value>>(c)) : js::length(js::cast<js::Array<double>>(js::prop(js::to_value(c), js::String("re")))))); };  // fft.ts:241
+  auto len = [&](std::variant<js::Array<double>, js::Obj<::rs::timeseries::fft::ComplexVector>> c) -> double { return ((js::Array_isArray(c) ? js::length_as<js::Array<js::Value>>(c) : js::length_as<js::Array<double>>(js::prop(js::to_value(c), js::String("re"))))); };  // fft.ts:241
   if (columns.some([&](std::variant<js::Array<double>, js::Obj<::rs::timeseries::fft::ComplexVector>> c) -> bool { return (js::fn_of(len, "len")(c) != js::fn_of(len, "len")(js::get(columns, js::ii(0.0)))); })) {
     throw js::RangeError(js::String("the columns must have the same length"));  // fft.ts:242
   }  // fft.ts:242
@@ -251,7 +251,7 @@ js::Array<js::Obj<::rs::timeseries::fft::ComplexVector>> mvfft(js::Array<std::va
 double nextn(double n, const js::Opt<js::Array<double>>& factors__arg) {
   js::Array<double> factors = js::defaulted<js::Array<double>>(factors__arg, [&]() { return js::Array<double>{2.0, 3.0, 5.0}; });
   (n = ::rs::internal::missing::naNumber<double>(n));  // fft.ts:264
-  (factors = ::rs::internal::missing::naNumbers<js::Array<double>>(factors));  // fft.ts:265
+  (factors = js::na_numbers(factors, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(factors); }));  // fft.ts:265
   if ((!js::Number::isInteger(n) || (n < 0.0))) {
     throw js::RangeError(js::String("'n' must be a non-negative integer"));  // fft.ts:266
   }  // fft.ts:266
@@ -294,8 +294,8 @@ double nextn(double n, const js::Opt<js::Array<double>>& factors__arg) {
 js::Array<double> convolve(js::Array<double> x, js::Array<double> y, const js::Opt<js::Obj<::rs::timeseries::fft::ConvolveOptions>>& options__arg) {
   js::Obj<::rs::timeseries::fft::ConvolveOptions> options = js::defaulted<js::Obj<::rs::timeseries::fft::ConvolveOptions>>(options__arg, [&]() { return [&]() { auto __o16 = js::make<::rs::timeseries::fft::ConvolveOptions>();  return __o16; }(); });
   if (!js::options_known(options, ::rs::timeseries::fft::CONVOLVE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::fft::CONVOLVE_KEYS), js::arg_copy(js::String("convolve"))); }  // fft.ts:324
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // fft.ts:325
-  (y = ::rs::internal::missing::naNumbers<js::Array<double>>(y));  // fft.ts:326
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // fft.ts:325
+  (y = js::na_numbers(y, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(y); }));  // fft.ts:326
   js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("circular"); });  // fft.ts:327
   if ((((type != std::string_view("circular", 8)) && (type != std::string_view("open", 4))) && (type != std::string_view("filter", 6)))) {
     throw js::RangeError(js::String("'type' should be one of \"circular\", \"open\", \"filter\""));  // fft.ts:328

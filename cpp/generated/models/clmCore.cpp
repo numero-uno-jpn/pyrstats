@@ -295,7 +295,7 @@ js::Obj<::rs::_anon::thresholdStructure_Result> thresholdStructure(double m, con
 
 // clmCore.ts:244
 js::Opt<js::Array<double>> commonShift(const js::Array<js::Array<double>>& tJac) {
-  double a = js::nullish<double>([&]() -> js::Opt<double> { auto __o18 = js::get_opt(tJac, js::ii(0.0)); if (js::is_nullish(__o18)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o18))); }(), [&]() { return 0.0; });  // clmCore.ts:245
+  double a = js::nullish<double>([&]() -> js::Opt<double> { auto __o18 = js::get_opt(tJac, js::ii(0.0)); if (js::is_nullish(__o18)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o18)); }(), [&]() { return 0.0; });  // clmCore.ts:245
   if (((a == js::length(tJac)) && tJac.every([&](js::Array<double> row, double j) -> bool { return row.every([&](double v, double k) -> bool { return (v == (((j == k) ? 1.0 : 0.0))); }); }))) {
     return js::cast<js::Opt<js::Array<double>>>(js::Array<double>::of_length(a).fill(1.0));  // clmCore.ts:247
   }  // clmCore.ts:247
@@ -310,10 +310,10 @@ js::Opt<js::Array<double>> commonShift(const js::Array<js::Array<double>>& tJac)
 
 // clmCore.ts:294
 js::Obj<::rs::_anon::clmSizes_Result> clmSizes(const js::Obj<::rs::models::clmCore::ClmProblem>& p) {
-  double a = js::nullish<double>([&]() -> js::Opt<double> { auto __o19 = js::get_opt(js::deref(p, "tJac")->tJac, js::ii(0.0)); if (js::is_nullish(__o19)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o19))); }(), [&]() { return 0.0; });  // clmCore.ts:295
-  double nN = js::nullish<double>([&]() -> js::Opt<double> { auto __o20 = js::get_opt(js::deref(p, "N")->N, js::ii(0.0)); if (js::is_nullish(__o20)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o20))); }(), [&]() { return 1.0; });  // clmCore.ts:295
-  double pX = js::nullish<double>([&]() -> js::Opt<double> { auto __o21 = js::get_opt(js::deref(p, "X")->X, js::ii(0.0)); if (js::is_nullish(__o21)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o21))); }(), [&]() { return 0.0; });  // clmCore.ts:295
-  double pS = js::nullish<double>([&]() -> js::Opt<double> { auto __o22 = js::get_opt(js::deref(p, "S")->S, js::ii(0.0)); if (js::is_nullish(__o22)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o22))); }(), [&]() { return 0.0; });  // clmCore.ts:295
+  double a = js::nullish<double>([&]() -> js::Opt<double> { auto __o19 = js::get_opt(js::deref(p, "tJac")->tJac, js::ii(0.0)); if (js::is_nullish(__o19)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o19)); }(), [&]() { return 0.0; });  // clmCore.ts:295
+  double nN = js::nullish<double>([&]() -> js::Opt<double> { auto __o20 = js::get_opt(js::deref(p, "N")->N, js::ii(0.0)); if (js::is_nullish(__o20)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o20)); }(), [&]() { return 1.0; });  // clmCore.ts:295
+  double pX = js::nullish<double>([&]() -> js::Opt<double> { auto __o21 = js::get_opt(js::deref(p, "X")->X, js::ii(0.0)); if (js::is_nullish(__o21)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o21)); }(), [&]() { return 0.0; });  // clmCore.ts:295
+  double pS = js::nullish<double>([&]() -> js::Opt<double> { auto __o22 = js::get_opt(js::deref(p, "S")->S, js::ii(0.0)); if (js::is_nullish(__o22)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o22)); }(), [&]() { return 0.0; });  // clmCore.ts:295
   return [&]() { auto __o23 = js::make<::rs::_anon::clmSizes_Result>(); __o23->nA = (a * nN); __o23->a = a; __o23->nN = nN; __o23->pX = pX; __o23->pS = pS; __o23->total = (((a * nN) + pX) + pS); return __o23; }();  // clmCore.ts:296
 }
 

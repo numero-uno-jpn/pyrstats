@@ -152,7 +152,7 @@ js::Obj<::rs::smoothing::tukeySmooth::TukeySmoothResult> smoothOnce(const js::Ar
 js::Obj<::rs::smoothing::tukeySmooth::TukeySmoothResult> tukeySmooth(js::Array<double> x, const js::Opt<js::Obj<::rs::smoothing::tukeySmooth::TukeySmoothOptions>>& options__arg) {
   js::Obj<::rs::smoothing::tukeySmooth::TukeySmoothOptions> options = js::defaulted<js::Obj<::rs::smoothing::tukeySmooth::TukeySmoothOptions>>(options__arg, [&]() { return [&]() { auto __o14 = js::make<::rs::smoothing::tukeySmooth::TukeySmoothOptions>();  return __o14; }(); });
   if (!js::options_known(options, ::rs::smoothing::tukeySmooth::TUKEY_SMOOTH_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::tukeySmooth::TUKEY_SMOOTH_KEYS), js::arg_copy(js::String("tukeySmooth"))); }  // tukeySmooth.ts:184
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // tukeySmooth.ts:185
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // tukeySmooth.ts:185
   js::String kind = js::nullish<js::String>(js::deref(options, "kind")->kind, [&]() { return js::String("3RS3R"); });  // tukeySmooth.ts:186
   if (!js::Array<js::String>{js::String("3RS3R"), js::String("3RSS"), js::String("3RSR"), js::String("3R"), js::String("3"), js::String("S")}.includes(kind)) {
     throw js::RangeError(js::String("'kind' should be one of \"3RS3R\", \"3RSS\", \"3RSR\", \"3R\", \"3\", \"S\""));  // tukeySmooth.ts:187

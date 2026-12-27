@@ -11,10 +11,10 @@ double sum(const js::Array<double>& v) {
 js::Obj<::rs::meta::metagen::MetaResult> metabin(js::Array<double> e1, js::Array<double> n1, js::Array<double> e2, js::Array<double> n2, const js::Opt<js::Obj<::rs::meta::metabin::MetabinOptions>>& options__arg) {
   js::Obj<::rs::meta::metabin::MetabinOptions> options = js::defaulted<js::Obj<::rs::meta::metabin::MetabinOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::meta::metabin::MetabinOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::meta::metabin::METABIN_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::metabin::METABIN_KEYS), js::arg_copy(js::String("metabin"))); }  // metabin.ts:68
-  (e1 = ::rs::internal::missing::naNumbers<js::Array<double>>(e1));  // metabin.ts:69
-  (n1 = ::rs::internal::missing::naNumbers<js::Array<double>>(n1));  // metabin.ts:70
-  (e2 = ::rs::internal::missing::naNumbers<js::Array<double>>(e2));  // metabin.ts:71
-  (n2 = ::rs::internal::missing::naNumbers<js::Array<double>>(n2));  // metabin.ts:72
+  (e1 = js::na_numbers(e1, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(e1); }));  // metabin.ts:69
+  (n1 = js::na_numbers(n1, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(n1); }));  // metabin.ts:70
+  (e2 = js::na_numbers(e2, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(e2); }));  // metabin.ts:71
+  (n2 = js::na_numbers(n2, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(n2); }));  // metabin.ts:72
   double K = js::length(e1);  // metabin.ts:73
   if (!js::Array<js::Array<double>>{n1, e2, n2}.every([&](js::Array<double> v) -> bool { return (js::length(v) == K); })) {
     throw js::RangeError(js::String("metabin: e1, n1, e2 and n2 must have the same length"));  // metabin.ts:74

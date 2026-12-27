@@ -358,8 +358,8 @@ std::variant<js::Array<double>, js::Array<js::Array<double>>> solve(js::Array<st
   if (js::is_null_value((b))) {
     throw js::RangeError(js::String("'b' is null (R's NA); leave it out for the inverse"));  // solve.ts:368
   }  // solve.ts:368
-  (a = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(a));  // solve.ts:369
-  (b = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(b));  // solve.ts:370
+  (a = js::na_numbers(a, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(a); }));  // solve.ts:369
+  (b = js::na_numbers(b, [&]() -> js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(b); }));  // solve.ts:370
   js::Obj<::rs::linalg::matrix::Mat> A = ::rs::linalg::matrix::toMat(a);  // solve.ts:371
   ::rs::linalg::matrix::requireSquare(A);  // solve.ts:372
   double n = js::deref(A, "nrow")->nrow;  // solve.ts:373
@@ -451,7 +451,7 @@ void solveScaled(const js::Obj<::rs::linalg::matrix::Mat>& S, const js::Int32Arr
 js::Obj<::rs::linalg::solve::Determinant> determinant(js::Array<std::variant<js::Array<double>, js::Float64Array>> x, const js::Opt<js::Obj<::rs::_anon::determinant_options>>& options__arg) {
   js::Obj<::rs::_anon::determinant_options> options = js::defaulted<js::Obj<::rs::_anon::determinant_options>>(options__arg, [&]() { return [&]() { auto __o11 = js::make<::rs::_anon::determinant_options>();  return __o11; }(); });
   if (!js::options_known(options, ::rs::linalg::solve::DETERMINANT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::solve::DETERMINANT_KEYS), js::arg_copy(js::String("determinant"))); }  // solve.ts:480
-  (x = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // solve.ts:481
+  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // solve.ts:481
   bool logarithm = js::nullish<bool>(js::deref(options, "logarithm")->logarithm, [&]() { return true; });  // solve.ts:482
   js::Obj<::rs::linalg::matrix::Mat> A = ::rs::linalg::matrix::toMat(x);  // solve.ts:483
   ::rs::linalg::matrix::requireSquare(A);  // solve.ts:484
@@ -553,7 +553,7 @@ js::Obj<::rs::linalg::solve::Determinant> luDeterminant(const js::Obj<::rs::lina
 
 // solve.ts:575
 double det(js::Array<std::variant<js::Array<double>, js::Float64Array>> x) {
-  (x = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // solve.ts:576
+  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // solve.ts:576
   auto __d20 = ::rs::linalg::solve::determinant(x);  // solve.ts:577
   double modulus = js::deref(__d20, "modulus")->modulus;
   double sign = js::deref(__d20, "sign")->sign;
@@ -564,7 +564,7 @@ double det(js::Array<std::variant<js::Array<double>, js::Float64Array>> x) {
 double rcond(js::Array<std::variant<js::Array<double>, js::Float64Array>> x, const js::Opt<js::Obj<::rs::linalg::solve::RcondOptions>>& options__arg) {
   js::Obj<::rs::linalg::solve::RcondOptions> options = js::defaulted<js::Obj<::rs::linalg::solve::RcondOptions>>(options__arg, [&]() { return [&]() { auto __o22 = js::make<::rs::linalg::solve::RcondOptions>();  return __o22; }(); });
   if (!js::options_known(options, ::rs::linalg::solve::RCOND_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::solve::RCOND_KEYS), js::arg_copy(js::String("rcond"))); }  // solve.ts:618
-  (x = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // solve.ts:619
+  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // solve.ts:619
   js::String norm = js::nullish<js::String>(js::deref(options, "norm")->norm, [&]() { return js::String("O"); });  // solve.ts:620
   if (!js::Array<js::String>{js::String("O"), js::String("1"), js::String("I")}.includes(norm)) {
     throw js::RangeError(js::concat(js::String("norm must be \"O\", \"I\" or \"1\" (got \""), norm, js::String("\")")));  // solve.ts:621

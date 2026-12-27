@@ -5,8 +5,8 @@ std::array<js::String, 3> BACKSOLVE_KEYS = js::module_init<std::array<js::String
 std::array<js::String, 3> FORWARDSOLVE_KEYS = js::module_init<std::array<js::String, 3>>([]() -> std::array<js::String, 3> { return std::array<js::String, 3>{js::String("k"), js::String("upperTri"), js::String("transpose")}; }, "basic.ts:22");  // basic.ts:22
 // basic.ts:42
 js::Array<js::Array<double>> crossprod(std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> x, js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>> y) {
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x));  // basic.ts:43
-  (y = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(y));  // basic.ts:44
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x); }));  // basic.ts:43
+  (y = js::na_numbers(y, [&]() -> js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(y); }));  // basic.ts:44
   js::Obj<::rs::linalg::matrix::Mat> a = ::rs::linalg::matrix::toMatOrColumn(x);  // basic.ts:45
   js::Obj<::rs::linalg::matrix::Mat> b = (js::is_undefined(y) ? a : ::rs::linalg::matrix::toMatOrColumn(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y)));  // basic.ts:46
   if ((js::deref(a, "nrow")->nrow != js::deref(b, "nrow")->nrow)) {
@@ -36,8 +36,8 @@ js::Array<js::Array<double>> crossprod(std::variant<js::Array<double>, js::Array
 
 // basic.ts:82
 js::Array<js::Array<double>> tcrossprod(std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> x, js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>> y) {
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x));  // basic.ts:83
-  (y = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(y));  // basic.ts:84
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x); }));  // basic.ts:83
+  (y = js::na_numbers(y, [&]() -> js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(y); }));  // basic.ts:84
   js::Obj<::rs::linalg::matrix::Mat> a = ::rs::linalg::matrix::toMatOrColumn(x);  // basic.ts:85
   js::Obj<::rs::linalg::matrix::Mat> b = (js::is_undefined(y) ? a : ::rs::linalg::matrix::toMatOrColumn(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y)));  // basic.ts:86
   if ((js::deref(a, "ncol")->ncol != js::deref(b, "ncol")->ncol)) {
@@ -88,8 +88,8 @@ void mirrorUpper(const js::Obj<::rs::linalg::matrix::Mat>& m) {
 std::variant<js::Array<double>, js::Array<js::Array<double>>> backsolve(js::Array<std::variant<js::Array<double>, js::Float64Array>> r, std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> x, const js::Opt<js::Obj<::rs::linalg::basic::BacksolveOptions>>& options__arg) {
   js::Obj<::rs::linalg::basic::BacksolveOptions> options = js::defaulted<js::Obj<::rs::linalg::basic::BacksolveOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::linalg::basic::BacksolveOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::linalg::basic::BACKSOLVE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::basic::BACKSOLVE_KEYS), js::arg_copy(js::String("backsolve"))); }  // basic.ts:173
-  (r = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(r));  // basic.ts:174
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x));  // basic.ts:175
+  (r = js::na_numbers(r, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(r); }));  // basic.ts:174
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x); }));  // basic.ts:175
   return ::rs::linalg::basic::triangularSolve(r, x, js::deref(options, "k")->k, js::nullish<bool>(js::deref(options, "upperTri")->upperTri, [&]() { return true; }), js::nullish<bool>(js::deref(options, "transpose")->transpose, [&]() { return false; }));  // basic.ts:176
 }
 
@@ -97,8 +97,8 @@ std::variant<js::Array<double>, js::Array<js::Array<double>>> backsolve(js::Arra
 std::variant<js::Array<double>, js::Array<js::Array<double>>> forwardsolve(js::Array<std::variant<js::Array<double>, js::Float64Array>> l, std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> x, const js::Opt<js::Obj<::rs::linalg::basic::BacksolveOptions>>& options__arg) {
   js::Obj<::rs::linalg::basic::BacksolveOptions> options = js::defaulted<js::Obj<::rs::linalg::basic::BacksolveOptions>>(options__arg, [&]() { return [&]() { auto __o4 = js::make<::rs::linalg::basic::BacksolveOptions>();  return __o4; }(); });
   if (!js::options_known(options, ::rs::linalg::basic::FORWARDSOLVE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::basic::FORWARDSOLVE_KEYS), js::arg_copy(js::String("forwardsolve"))); }  // basic.ts:218
-  (l = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(l));  // basic.ts:219
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x));  // basic.ts:220
+  (l = js::na_numbers(l, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(l); }));  // basic.ts:219
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x); }));  // basic.ts:220
   return ::rs::linalg::basic::triangularSolve(l, x, js::deref(options, "k")->k, js::nullish<bool>(js::deref(options, "upperTri")->upperTri, [&]() { return false; }), js::nullish<bool>(js::deref(options, "transpose")->transpose, [&]() { return false; }));  // basic.ts:221
 }
 

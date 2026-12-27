@@ -422,7 +422,7 @@ js::Obj<::rs::htest::sampleSize::CTPilotEstimates> ctPilot(const js::Obj<::rs::h
   if (((!js::Array_isArray(time) || !js::Array_isArray(status)) || !js::Array_isArray(group))) {
     throw js::TypeError(js::concat(name, js::String(": 'time', 'status' and 'group' must be arrays")));  // sampleSize.ts:687
   }  // sampleSize.ts:687
-  if (((js::length(js::cast<js::Array<js::Value>>(time)) != js::length(js::cast<js::Array<js::Value>>(status))) || (js::length(js::cast<js::Array<js::Value>>(time)) != js::length(js::cast<js::Array<js::Value>>(group))))) {
+  if (((js::length_as<js::Array<js::Value>>(time) != js::length_as<js::Array<js::Value>>(status)) || (js::length_as<js::Array<js::Value>>(time) != js::length_as<js::Array<js::Value>>(group)))) {
     throw js::RangeError(js::concat(name, js::String(": 'time', 'status' and 'group' must have the same length")));  // sampleSize.ts:688
   }  // sampleSize.ts:688
   js::Array<double> ctrl = js::Array<double>{};  // sampleSize.ts:689
@@ -608,18 +608,18 @@ js::Obj<::rs::htest::sampleSize::EpiPilotEstimates> epiPilot(const js::Obj<::rs:
   if ((!js::Array_isArray(x1) || !js::Array_isArray(x2))) {
     throw js::TypeError(js::concat(name, js::String(": 'x1' and 'x2' must be arrays")));  // sampleSize.ts:925
   }  // sampleSize.ts:925
-  if ((js::length(js::cast<js::Array<js::Value>>(x1)) != js::length(js::cast<js::Array<js::Value>>(x2)))) {
+  if ((js::length_as<js::Array<js::Value>>(x1) != js::length_as<js::Array<js::Value>>(x2))) {
     throw js::RangeError(js::concat(name, js::String(": 'x1' and 'x2' must have the same length")));  // sampleSize.ts:926
   }  // sampleSize.ts:926
   if (withFailures) {
     if (!js::Array_isArray(failureFlag)) {
       throw js::TypeError(js::concat(name, js::String(": 'failureFlag' is required")));  // sampleSize.ts:928
     }  // sampleSize.ts:928
-    if ((js::length(js::cast<js::Array<js::Value>>(failureFlag)) != js::length(js::cast<js::Array<js::Value>>(x1)))) {
+    if ((js::length_as<js::Array<js::Value>>(failureFlag) != js::length_as<js::Array<js::Value>>(x1))) {
       throw js::RangeError(js::concat(name, js::String(": 'failureFlag' must have the length of 'x1'")));  // sampleSize.ts:929
     }  // sampleSize.ts:929
   }  // sampleSize.ts:927
-  double n = js::length(js::cast<js::Array<js::Value>>(x1));  // sampleSize.ts:931
+  double n = js::length_as<js::Array<js::Value>>(x1);  // sampleSize.ts:931
   if ((n < 2.0)) {
     throw js::RangeError(js::concat(name, js::String(": at least two subjects are needed")));  // sampleSize.ts:932
   }  // sampleSize.ts:932

@@ -110,7 +110,7 @@ std::variant<double, js::Array<double>, js::Float64Array> qgrubbs(std::variant<d
 js::Obj<::rs::htest::grubbs::GrubbsTestResult> grubbsTest(std::variant<js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::htest::grubbs::GrubbsTestOptions>>& options__arg) {
   js::Obj<::rs::htest::grubbs::GrubbsTestOptions> options = js::defaulted<js::Obj<::rs::htest::grubbs::GrubbsTestOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::htest::grubbs::GrubbsTestOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::htest::grubbs::GRUBBS_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::grubbs::GRUBBS_TEST_KEYS), js::arg_copy(js::String("grubbsTest"))); }  // grubbs.ts:169
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // grubbs.ts:170
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // grubbs.ts:170
   double type = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "type")->type), [&]() { return 10.0; });  // grubbs.ts:172
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("opposite"), js::String("twoSided")}));  // grubbs.ts:173
   if ((type != 10.0)) {

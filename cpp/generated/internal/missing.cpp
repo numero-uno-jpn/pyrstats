@@ -168,7 +168,7 @@ T naOptions(T options, const js::Array<js::String>& keys, const js::Opt<js::Arra
   js::Opt<js::Dict<js::Value>> out = js::hole<js::Opt<js::Dict<js::Value>>>();  // missing.ts:156
   for (js::String k : js::arg_copy(keys)) {
     js::Value v = js::get(o, k);  // missing.ts:158
-    js::Value w = ::rs::internal::missing::naNumbers<js::Value>(v);  // missing.ts:159
+    js::Value w = js::na_numbers(v, [&]() -> js::Value { return ::rs::internal::missing::naNumbers<js::Value>(v); });  // missing.ts:159
     if (!js::seq(w, v)) {
       (js::ref(js::cast<js::Dict<js::Value>>(((js::is_unset(out) ? (out = js::cast<js::Opt<js::Dict<js::Value>>>([&]() { js::Dict<js::Value> __o8; js::spread_fields(__o8, o); return __o8; }())) : out))), k) = w);  // missing.ts:160
     }  // missing.ts:160

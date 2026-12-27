@@ -6,7 +6,7 @@ std::array<js::String, 8> NLM_KEYS = js::module_init<std::array<js::String, 8>>(
 js::Obj<::rs::optim::nlm::NlmResult> nlm(std::function<std::variant<double, js::Obj<::rs::_anon::nlm_fRet>>(js::Array<double>)> f, js::Array<double> p, const js::Opt<js::Obj<::rs::optim::nlm::NlmOptions>>& options__arg) {
   js::Obj<::rs::optim::nlm::NlmOptions> options = js::defaulted<js::Obj<::rs::optim::nlm::NlmOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::optim::nlm::NlmOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::optim::nlm::NLM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::optim::nlm::NLM_KEYS), js::arg_copy(js::String("nlm"))); }  // nlm.ts:105
-  (p = ::rs::internal::missing::naNumbers<js::Array<double>>(p));  // nlm.ts:106
+  (p = js::na_numbers(p, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(p); }));  // nlm.ts:106
   (options = js::na_options(options, {"typsize"}, [&]() -> js::Obj<::rs::optim::nlm::NlmOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::optim::nlm::NlmOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("typsize")})); }));  // nlm.ts:107
   double n = js::length(p);  // nlm.ts:108
   if ((n == 0.0)) {
@@ -40,7 +40,7 @@ js::Obj<::rs::optim::nlm::NlmResult> nlm(std::function<std::variant<double, js::
   if (js::is_number(r)) {
     return [&]() { auto __o3 = js::make<::rs::_anon::criterionOf_ResultRet>(); __o3->f = js::cast<double>(r); return __o3; }();  // nlm.ts:132
   }  // nlm.ts:132
-  if ((!js::is_undefined(js::deref(js::alt<js::Obj<::rs::_anon::nlm_fRet>>(r), "gradient")->gradient) && (js::length(js::cast<js::Array<double>>(js::deref(js::alt<js::Obj<::rs::_anon::nlm_fRet>>(r), "gradient")->gradient)) != n))) {
+  if ((!js::is_undefined(js::deref(js::alt<js::Obj<::rs::_anon::nlm_fRet>>(r), "gradient")->gradient) && (js::length_as<js::Array<double>>(js::deref(js::alt<js::Obj<::rs::_anon::nlm_fRet>>(r), "gradient")->gradient) != n))) {
     if (!warnings.includes(js::String("gradient supplied is of the wrong length or mode, so ignored"))) {
       warnings.push(js::String("gradient supplied is of the wrong length or mode, so ignored"));  // nlm.ts:134
     }  // nlm.ts:134

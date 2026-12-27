@@ -327,8 +327,8 @@ js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>
   if (!js::options_known(options, ::rs::descriptive::dataFrames::SUBSET_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::dataFrames::SUBSET_KEYS), js::arg_copy(js::String("subset"))); }  // dataFrames.ts:380
   js::Array<js::String> names = js::Object_keys(data);  // dataFrames.ts:381
   double n = ::rs::descriptive::dataFrames::rowCount(data);  // dataFrames.ts:382
-  if ((!js::is_function_value(keep) && (js::length(js::cast<js::Array<js::Opt<bool>>>(keep)) != n))) {
-    throw js::RangeError(js::concat(js::String("'keep' has "), js::length(js::cast<js::Array<js::Opt<bool>>>(keep)), js::String(" values for "), n, js::String(" rows")));  // dataFrames.ts:384
+  if ((!js::is_function_value(keep) && (js::length_as<js::Array<js::Opt<bool>>>(keep) != n))) {
+    throw js::RangeError(js::concat(js::String("'keep' has "), js::length_as<js::Array<js::Opt<bool>>>(keep), js::String(" values for "), n, js::String(" rows")));  // dataFrames.ts:384
   }  // dataFrames.ts:383
   auto rowAt = [&](double i) -> js::Dict<js::Opt<std::variant<bool, double, js::String>>> { return js::Object_fromEntries<js::Dict<js::Opt<std::variant<bool, double, js::String>>>>(js::cast<js::Array<std::tuple<js::String, js::Opt<std::variant<bool, double, js::String>>>>>(names.map([&](js::String c) -> std::tuple<js::String, js::Opt<std::variant<bool, double, js::String>>> { return std::tuple<js::String, js::Opt<std::variant<bool, double, js::String>>>{c, ::rs::descriptive::dataFrames::valueAt(js::arg_copy(js::get(data, c)), i)}; }))); };  // dataFrames.ts:386
   js::Array<double> rows = js::Array<double>{};  // dataFrames.ts:387

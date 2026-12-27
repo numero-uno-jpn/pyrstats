@@ -403,7 +403,7 @@ js::Obj<::rs::_anon::forestPlotData_Result> forestMetafor(const std::variant<js:
       (own = js::cast<js::Array<js::String>>(rows.map([&](double i) -> js::String { return js::concat(js::String("Study "), (i + 1.0)); })));  // meta.ts:763
     }
   }
-  bool all = (((!js::is_undefined(js::deref(options, "labels")->labels) && (js::length(js::cast<js::Array<js::String>>(js::deref(options, "labels")->labels)) != js::length(te))) && (js::length(js::cast<js::Array<js::String>>(js::deref(options, "labels")->labels)) == kAll)) && (js::visit_ref<js::String>(fit, [&](const auto& __v80) -> const js::String& { return __v80->model; }) != std::string_view("rma.mv", 6)));  // meta.ts:766
+  bool all = (((!js::is_undefined(js::deref(options, "labels")->labels) && (js::length_as<js::Array<js::String>>(js::deref(options, "labels")->labels) != js::length(te))) && (js::length_as<js::Array<js::String>>(js::deref(options, "labels")->labels) == kAll)) && (js::visit_ref<js::String>(fit, [&](const auto& __v80) -> const js::String& { return __v80->model; }) != std::string_view("rma.mv", 6)));  // meta.ts:766
   js::Array<js::String> labels = (js::is_undefined(js::deref(options, "labels")->labels) ? own : (all ? js::cast<js::Array<js::String>>(rows.map([&](double i) -> js::String { return js::get_elem<js::String>(js::deref(options, "labels")->labels, i); })) : js::cast<js::Array<js::String>>(js::deref(options, "labels")->labels)));  // meta.ts:767
   if ((js::length(labels) != js::length(te))) {
     throw js::RangeError(js::String("'labels' must have one label per study"));  // meta.ts:768

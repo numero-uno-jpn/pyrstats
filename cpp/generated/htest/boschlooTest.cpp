@@ -13,7 +13,7 @@ double MAX_WORK = js::module_init<double>([]() -> double { return 340000000.0; }
 js::Obj<::rs::htest::boschlooTest::BoschlooTestResult> boschlooTest(js::Array<std::variant<js::Array<double>, js::Float64Array>> table, const js::Opt<js::Obj<::rs::htest::boschlooTest::BoschlooTestOptions>>& options__arg) {
   js::Obj<::rs::htest::boschlooTest::BoschlooTestOptions> options = js::defaulted<js::Obj<::rs::htest::boschlooTest::BoschlooTestOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::htest::boschlooTest::BoschlooTestOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::htest::boschlooTest::BOSCHLOO_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::boschlooTest::BOSCHLOO_TEST_KEYS), js::arg_copy(js::String("boschlooTest"))); }  // boschlooTest.ts:135
-  (table = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(table));  // boschlooTest.ts:136
+  (table = js::na_numbers(table, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(table); }));  // boschlooTest.ts:136
   if (((js::length(table) != 2.0) || table.some([&](std::variant<js::Array<double>, js::Float64Array> r) -> bool { return (js::length(r) != 2.0); }))) {
     throw js::TypeError(js::String("'table' must be a 2 x 2 table"));  // boschlooTest.ts:137
   }  // boschlooTest.ts:137

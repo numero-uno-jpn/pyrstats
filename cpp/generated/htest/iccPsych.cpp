@@ -406,7 +406,7 @@ js::Obj<::rs::_anon::remlCrossed_Result> remlCrossed(const js::Array<js::Obj<::r
 js::Obj<::rs::htest::iccPsych::ICCResult> ICC(js::Array<js::Array<double>> x, const js::Opt<js::Obj<::rs::htest::iccPsych::ICCOptions>>& options__arg) {
   js::Obj<::rs::htest::iccPsych::ICCOptions> options = js::defaulted<js::Obj<::rs::htest::iccPsych::ICCOptions>>(options__arg, [&]() { return [&]() { auto __o38 = js::make<::rs::htest::iccPsych::ICCOptions>();  return __o38; }(); });
   if (!js::options_known(options, ::rs::htest::iccPsych::ICC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::iccPsych::ICC_KEYS), js::arg_copy(js::String("ICC"))); }  // iccPsych.ts:534
-  (x = ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x));  // iccPsych.ts:535
+  (x = js::na_numbers(x, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x); }));  // iccPsych.ts:535
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("lmer")}));  // iccPsych.ts:537
   bool lmer = js::nullish<bool>(js::deref(options, "lmer")->lmer, [&]() { return true; });  // iccPsych.ts:538
   if (!js::is_boolean(lmer)) {
@@ -426,7 +426,7 @@ js::Obj<::rs::htest::iccPsych::ICCResult> ICC(js::Array<js::Array<double>> x, co
     ::rs::htest::types::checkConfLevelOpen(confLevel);  // iccPsych.ts:548
     (alpha = (1.0 - confLevel));  // iccPsych.ts:549
   }
-  if (((!js::Array_isArray(x) || (js::length(js::cast<js::Array<js::Value>>(x)) == 0.0)) || !js::cast<js::Array<js::Value>>(x).every([&](js::Value r) -> bool { return js::Array_isArray(r); }))) {
+  if (((!js::Array_isArray(x) || (js::length_as<js::Array<js::Value>>(x) == 0.0)) || !js::cast<js::Array<js::Value>>(x).every([&](js::Value r) -> bool { return js::Array_isArray(r); }))) {
     throw js::TypeError(js::String("'x' must be a matrix (an array of rows)"));  // iccPsych.ts:552
   }  // iccPsych.ts:551
   double k = js::length(js::get_elem<js::Array<js::Value>>(x, 0.0));  // iccPsych.ts:554
@@ -443,7 +443,7 @@ js::Obj<::rs::htest::iccPsych::ICCResult> ICC(js::Array<js::Array<double>> x, co
   if (js::cast<js::Array<js::Array<js::Value>>>(x).some([&](js::Array<js::Value> r) -> bool { return r.some([&](js::Value v) -> bool { return (js::seq(v, js::Infinity) || js::seq(v, (-js::Infinity))); }); })) {
     throw js::RangeError(js::String("'x' contains infinite ratings"));  // iccPsych.ts:561
   }  // iccPsych.ts:561
-  double n = js::length(js::cast<js::Array<js::Array<js::Value>>>(x));  // iccPsych.ts:562
+  double n = js::length_as<js::Array<js::Array<js::Value>>>(x);  // iccPsych.ts:562
   if (((n < 2.0) || (k < 2.0))) {
     throw js::RangeError(js::String("at least 2 subjects and 2 raters are needed"));  // iccPsych.ts:563
   }  // iccPsych.ts:563
@@ -633,7 +633,7 @@ js::Obj<::rs::htest::iccPsych::ICCResult> ICC(js::Array<js::Array<double>> x, co
   auto row = [&](js::String type, double ICCv, double F, double df2, double p, double lower, double upper) -> js::Obj<::rs::htest::iccPsych::ICCRow> { return ([&]() { auto __o67 = js::make<::rs::htest::iccPsych::ICCRow>(); __o67->type = type; __o67->name = js::field_get<js::String>(::rs::htest::iccPsych::NAMES, type); __o67->ICC = ICCv; __o67->F = F; __o67->df1 = dfB; __o67->df2 = df2; __o67->pValue = p; __o67->lower = lower; __o67->upper = upper; return __o67; }()); };  // iccPsych.ts:739
   js::Array<js::Obj<::rs::htest::iccPsych::ICCRow>> results = js::Array<js::Obj<::rs::htest::iccPsych::ICCRow>>{js::fn_of(row, "row")(js::String("ICC1"), icc1, F1, dfW, p1, js::fn_of(single, "single")(F1L), js::fn_of(single, "single")(F1U)), js::fn_of(row, "row")(js::String("ICC2"), icc2, F3, dfE, p3, l2, u2), js::fn_of(row, "row")(js::String("ICC3"), icc3, F3, dfE, p3, js::fn_of(single, "single")(F3L), js::fn_of(single, "single")(F3U)), js::fn_of(row, "row")(js::String("ICC1k"), (((b1 - w1)) / b1), F1, dfW, p1, js::fn_of(average, "average")(F1L), js::fn_of(average, "average")(F1U)), js::fn_of(row, "row")(js::String("ICC2k"), (((b2 - e2)) / ((b2 + (((j2 - e2)) / n)))), F3, dfE, p3, js::fn_of(sb, "sb")(l2), js::fn_of(sb, "sb")(u2)), js::fn_of(row, "row")(js::String("ICC3k"), (((b3 - e3)) / b3), F3, dfE, p3, js::fn_of(average, "average")(F3L), js::fn_of(average, "average")(F3U))};  // iccPsych.ts:750
   auto back = [&](js::Obj<::rs::htest::iccPsych::Scaled> ms) -> double { return ::rs::internal::summary::ldexpWide(js::deref(ms, "v")->v[0], js::deref(ms, "e")->e); };  // iccPsych.ts:759
-  return js::cast<js::Obj<::rs::htest::iccPsych::ICCResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::ICC_Anon2>>(js::arg_copy(js::String("ICC")), [&]() -> js::Obj<::rs::_anon::ICC_Anon2> { auto __arg69 = [&]() { auto __o68 = js::make<::rs::_anon::ICC_Anon2>(); __o68->results = results; __o68->MSB = js::fn_of(back, "back")(MSB); __o68->MSJ = js::fn_of(back, "back")(MSJ); __o68->MSE = js::fn_of(back, "back")(MSE); __o68->MSW = js::fn_of(back, "back")(MSW); __o68->n = n; __o68->k = k; __o68->confLevel = confLevel; __o68->lmer = lmer; if (js::is_undefined(variances)) {  } else { __o68->variances = variances; } __o68->warnings = warnings; return __o68; }(); auto __arg70 = js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(js::length(js::cast<js::Array<js::Array<js::Value>>>(x)))); return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::ICC_Anon2>>(__arg69, __arg70); }(), js::Array<js::Value>{}));  // iccPsych.ts:760
+  return js::cast<js::Obj<::rs::htest::iccPsych::ICCResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::ICC_Anon2>>(js::arg_copy(js::String("ICC")), [&]() -> js::Obj<::rs::_anon::ICC_Anon2> { auto __arg69 = [&]() { auto __o68 = js::make<::rs::_anon::ICC_Anon2>(); __o68->results = results; __o68->MSB = js::fn_of(back, "back")(MSB); __o68->MSJ = js::fn_of(back, "back")(MSJ); __o68->MSE = js::fn_of(back, "back")(MSE); __o68->MSW = js::fn_of(back, "back")(MSW); __o68->n = n; __o68->k = k; __o68->confLevel = confLevel; __o68->lmer = lmer; if (js::is_undefined(variances)) {  } else { __o68->variances = variances; } __o68->warnings = warnings; return __o68; }(); auto __arg70 = js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(js::length_as<js::Array<js::Array<js::Value>>>(x))); return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::ICC_Anon2>>(__arg69, __arg70); }(), js::Array<js::Value>{}));  // iccPsych.ts:760
 }
 
 }  // namespace rs::htest::iccPsych

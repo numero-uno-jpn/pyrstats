@@ -863,10 +863,10 @@ js::Obj<::rs::meta::rmaMv::View> separate(const js::Array<js::Array<double>>& bl
   auto byBlock = [&](std::variant<js::Array<double>, js::Float64Array> list, double n) -> js::Array<js::Int32Array> {
   js::Array<js::Array<double>> out = js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<js::Undefined>>>(blocks.map([&]() -> js::Array<js::Undefined> { return js::Array<js::Undefined>{}; })));  // rmaMv.ts:895
   for (double z = 0.0; (z < js::length(list)); (z += n)) {
-    js::Array<double> to = js::get(out, js::get(block, js::cast<double>(js::visit_as<js::Opt<double>>(list, [&](const auto& __v28) { return js::get(__v28, z); }))));  // rmaMv.ts:896
-    to.push(js::get(place, js::cast<double>(js::visit_as<js::Opt<double>>(list, [&](const auto& __v29) { return js::get(__v29, z); }))), js::get(place, js::cast<double>(js::visit_as<js::Opt<double>>(list, [&](const auto& __v30) { return js::get(__v30, (z + 1.0)); }))));  // rmaMv.ts:896
+    js::Array<double> to = js::get(out, js::get(block, js::visit_as<double>(list, [&](const auto& __v28) { return js::get(__v28, z); })));  // rmaMv.ts:896
+    to.push(js::get(place, js::visit_as<double>(list, [&](const auto& __v29) { return js::get(__v29, z); })), js::get(place, js::visit_as<double>(list, [&](const auto& __v30) { return js::get(__v30, (z + 1.0)); })));  // rmaMv.ts:896
     for (double i = 2.0; (i < n); i++) {
-      to.push(js::cast<double>(js::visit_as<js::Opt<double>>(list, [&](const auto& __v31) { return js::get(__v31, (z + i)); })));  // rmaMv.ts:896
+      to.push(js::visit_as<double>(list, [&](const auto& __v31) { return js::get(__v31, (z + i)); }));  // rmaMv.ts:896
     }  // rmaMv.ts:896
   }  // rmaMv.ts:896
   return js::cast<js::Array<js::Int32Array>>(out.map([&](js::Array<double> l) -> js::Int32Array { return js::Int32Array(js::Array_from<double>(l)); }));  // rmaMv.ts:897
@@ -925,7 +925,7 @@ void congruent(const js::Float64Array& A, double n, const js::Int32Array& steps,
 
 // rmaMv.ts:929
 js::Opt<js::Obj<::rs::_anon::constantColumn_Result>> constantColumn(const js::Array<js::Array<double>>& X) {
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o39 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o39)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o39))); }(), [&]() { return 0.0; });  // rmaMv.ts:930
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o39 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o39)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o39)); }(), [&]() { return 0.0; });  // rmaMv.ts:930
   if (((p < 2.0) || js::get(X, js::ii(0.0)).some([&](double v, double j) -> bool { return ((v != 0.0) && X.every([&](js::Array<double> r) -> bool { return js::seq(js::get_opt(r, js::ii(j)), v); })); }))) {
     return js::cast<js::Opt<js::Obj<::rs::_anon::constantColumn_Result>>>(js::undefined);  // rmaMv.ts:931
   }  // rmaMv.ts:931
@@ -954,7 +954,7 @@ MvModel::MvModel(js::Array<double> y, js::Float64Array V, js::Array<js::Array<do
   this->params = params;
   this->reml = reml;
   (this->k = js::length(y));  // rmaMv.ts:946
-  (this->p = js::nullish<double>([&]() -> js::Opt<double> { auto __o41 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o41)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o41))); }(), [&]() { return 0.0; }));  // rmaMv.ts:946
+  (this->p = js::nullish<double>([&]() -> js::Opt<double> { auto __o41 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o41)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o41)); }(), [&]() { return 0.0; }));  // rmaMv.ts:946
   double k = this->k;  // rmaMv.ts:949
   js::Int32Array parent = js::Int32Array(js::Array_from_length<double>(k, [&](js::Value _u, double i) -> double { return i; }));  // rmaMv.ts:949
   auto find = [&](double i) -> double {
@@ -2811,8 +2811,8 @@ js::Obj<::rs::meta::rmaMv::RmaMvResult> rmaMv(js::Array<double> yi, std::variant
   if (js::Value __c153 = js::string_option(options, js::String("struct")); !js::is_undefined(__c153)) { ::rs::internal::checkOptions::checkOptionChoice(__c153, js::arg_copy(js::String("struct")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_STRUCT_VALUES), js::arg_copy(js::String("rmaMv")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rmaMv.ts:2022
   if (js::Value __c154 = js::string_option(options, js::String("test")); !js::is_undefined(__c154)) { ::rs::internal::checkOptions::checkOptionChoice(__c154, js::arg_copy(js::String("test")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_TEST_VALUES), js::arg_copy(js::String("rmaMv")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rmaMv.ts:2023
   if (js::Value __c155 = js::string_option(options, js::String("dfs")); !js::is_undefined(__c155)) { ::rs::internal::checkOptions::checkOptionChoice(__c155, js::arg_copy(js::String("dfs")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_DFS_VALUES), js::arg_copy(js::String("rmaMv")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rmaMv.ts:2024
-  (yi = ::rs::internal::missing::naNumbers<js::Array<double>>(yi));  // rmaMv.ts:2025
-  (V = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(V));  // rmaMv.ts:2026
+  (yi = js::na_numbers(yi, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(yi); }));  // rmaMv.ts:2025
+  (V = js::na_numbers(V, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(V); }));  // rmaMv.ts:2026
   (options = js::na_options(options, {"mods", "dfs", "btt"}, [&]() -> js::Obj<::rs::meta::rmaMv::RmaMvOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::meta::rmaMv::RmaMvOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("mods"), js::String("dfs"), js::String("btt")})); }));  // rmaMv.ts:2027
   js::Value dist = js::deref((js::cast<js::Obj<::rs::_anon::rmaMv_Anon>>(options)), "dist")->dist;  // rmaMv.ts:2029
   if ((js::is_string(dist) && !js::Array<js::String>{js::String("euclidean"), js::String("maximum"), js::String("manhattan"), js::String("gcd")}.includes(js::cast<js::String>(dist)))) {
@@ -3521,13 +3521,13 @@ js::Obj<::rs::meta::rmaMv::RmaMvResult> rmaMv(js::Array<double> yi, std::variant
     (ddf = js::Array<double>::of_length(p).fill(js::NaN));  // rmaMv.ts:2493
   }  // rmaMv.ts:2493
   else {
-    if ((js::Array_isArray(dfsOpt) && (js::length(js::cast<js::Array<js::Value>>(dfsOpt)) == 1.0))) {
+    if ((js::Array_isArray(dfsOpt) && (js::length_as<js::Array<js::Value>>(dfsOpt) == 1.0))) {
       (ddf = js::Array_from_length<double>(p, [&]() -> double { return js::to_number(js::get_elem<js::Value>(dfsOpt, 0.0)); }));  // rmaMv.ts:2495
     }  // rmaMv.ts:2495
     else {
       if (js::Array_isArray(dfsOpt)) {
-        if ((js::length(js::cast<js::Array<js::Value>>(dfsOpt)) != p)) {
-          throw js::RangeError(js::concat(js::String("Length of 'dfs' argument ("), js::length(js::cast<js::Array<js::Value>>(dfsOpt)), js::String(") does not match the number of model coefficient ("), p, js::String(").")));  // rmaMv.ts:2496
+        if ((js::length_as<js::Array<js::Value>>(dfsOpt) != p)) {
+          throw js::RangeError(js::concat(js::String("Length of 'dfs' argument ("), js::length_as<js::Array<js::Value>>(dfsOpt), js::String(") does not match the number of model coefficient ("), p, js::String(").")));  // rmaMv.ts:2496
         }  // rmaMv.ts:2496
         (ddf = js::Array_from<double>(js::cast<js::Array<js::Value>>(dfsOpt), [](const auto& __v) { return js::to_number(__v); }));  // rmaMv.ts:2496
       }  // rmaMv.ts:2496
@@ -3656,7 +3656,7 @@ double logDetSym(const js::Float64Array& A, double n) {
 // rmaMv.ts:2587
 double qeOf(const js::Array<double>& y, const js::Float64Array& V, const js::Array<js::Array<double>>& X) {
   double k = js::length(y);  // rmaMv.ts:2588
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o242 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o242)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o242))); }(), [&]() { return 0.0; });  // rmaMv.ts:2588
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o242 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o242)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o242)); }(), [&]() { return 0.0; });  // rmaMv.ts:2588
   js::Int32Array parent = js::Int32Array(js::Array_from_length<double>(k, [&](js::Value _u, double i) -> double { return i; }));  // rmaMv.ts:2590
   auto find = [&](double i) -> double {
   while (!js::seq(js::get_opt(parent, i), i)) {

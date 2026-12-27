@@ -47,8 +47,8 @@ js::Opt<js::Array<double>> solve(const js::Array<js::Array<double>>& A, const js
 // ppr.ts:155
 js::Obj<::rs::smoothing::ppr::PprResult> ppr(std::variant<js::Array<js::Array<double>>, js::String> xIn, std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>> yIn, js::Obj<::rs::smoothing::ppr::PprOptions> options) {
   if (!js::options_known(options, ::rs::smoothing::ppr::PPR_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::ppr::PPR_KEYS), js::arg_copy(js::String("ppr"))); }  // ppr.ts:157
-  (xIn = ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::String>>(xIn));  // ppr.ts:158
-  (yIn = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>(yIn));  // ppr.ts:159
+  (xIn = js::na_numbers(xIn, [&]() -> std::variant<js::Array<js::Array<double>>, js::String> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::String>>(xIn); }));  // ppr.ts:158
+  (yIn = js::na_numbers(yIn, [&]() -> std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>(yIn); }));  // ppr.ts:159
   (options = js::na_options(options, {"weights"}, [&]() -> js::Obj<::rs::smoothing::ppr::PprOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::smoothing::ppr::PprOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights")})); }));  // ppr.ts:160
   js::Array<js::Array<double>> X = js::hole<js::Array<js::Array<double>>>();  // ppr.ts:161
   js::Array<double> y = js::hole<js::Array<double>>();  // ppr.ts:161
@@ -79,7 +79,7 @@ js::Obj<::rs::smoothing::ppr::PprResult> ppr(std::variant<js::Array<js::Array<do
     (usage = ::rs::internal::dataUsage::fullUsage(js::length(y)));  // ppr.ts:181
   }
   double n = js::length(y);  // ppr.ts:183
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o5 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o5)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o5))); }(), [&]() { return 0.0; });  // ppr.ts:183
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o5 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o5)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o5)); }(), [&]() { return 0.0; });  // ppr.ts:183
   if ((js::length(X) != n)) {
     throw js::RangeError(js::String("ppr: 'x' and 'y' must have the same number of rows"));  // ppr.ts:184
   }  // ppr.ts:184
@@ -279,7 +279,7 @@ js::Obj<::rs::smoothing::ppr::PprResult> ppr(std::variant<js::Array<js::Array<do
 
 // ppr.ts:355
 js::Array<double> pprPredict(const js::Obj<::rs::smoothing::ppr::PprResult>& fit, js::Array<js::Array<double>> newx) {
-  (newx = ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(newx));  // ppr.ts:356
+  (newx = js::na_numbers(newx, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(newx); }));  // ppr.ts:356
   (newx = ::rs::internal::missing::naCells<js::Array<js::Array<double>>>(newx));  // ppr.ts:357
   double width = js::length(js::deref(fit, "xNames")->xNames);  // ppr.ts:358
   return js::cast<js::Array<double>>(newx.map([&](js::Array<double> row) -> double {

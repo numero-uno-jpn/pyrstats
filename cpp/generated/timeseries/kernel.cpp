@@ -41,14 +41,14 @@ void checkSum(const js::Array<double>& coef) {
 js::Obj<::rs::timeseries::kernel::Kernel> kernel(std::variant<js::Array<double>, js::String> coef, const js::Opt<js::Obj<::rs::timeseries::kernel::KernelOptions>>& options__arg) {
   js::Obj<::rs::timeseries::kernel::KernelOptions> options = js::defaulted<js::Obj<::rs::timeseries::kernel::KernelOptions>>(options__arg, [&]() { return [&]() { auto __o3 = js::make<::rs::timeseries::kernel::KernelOptions>();  return __o3; }(); });
   if (!js::options_known(options, ::rs::timeseries::kernel::KERNEL_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::kernel::KERNEL_KEYS), js::arg_copy(js::String("kernel"))); }  // kernel.ts:89
-  (coef = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::String>>(coef));  // kernel.ts:90
+  (coef = js::na_numbers(coef, [&]() -> std::variant<js::Array<double>, js::String> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::String>>(coef); }));  // kernel.ts:90
   (options = js::na_options(options, {"m"}, [&]() -> js::Obj<::rs::timeseries::kernel::KernelOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::kernel::KernelOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("m")})); }));  // kernel.ts:91
   if (!js::is_string(coef)) {
-    if ((js::length(js::cast<js::Array<double>>(coef)) == 0.0)) {
+    if ((js::length_as<js::Array<double>>(coef) == 0.0)) {
       throw js::RangeError(js::String("'coef' does not have the correct length"));  // kernel.ts:93
     }  // kernel.ts:93
     ::rs::timeseries::kernel::checkSum(js::cast<js::Array<double>>(coef));  // kernel.ts:94
-    return [&]() { auto __o4 = js::make<::rs::timeseries::kernel::Kernel>(); __o4->coef = js::Array_from<double>(js::cast<js::Array<double>>(coef)); __o4->m = (js::length(js::cast<js::Array<double>>(coef)) - 1.0); __o4->name = js::nullish<js::String>(js::deref(options, "name")->name, [&]() { return js::String("unknown"); }); return __o4; }();  // kernel.ts:95
+    return [&]() { auto __o4 = js::make<::rs::timeseries::kernel::Kernel>(); __o4->coef = js::Array_from<double>(js::cast<js::Array<double>>(coef)); __o4->m = (js::length_as<js::Array<double>>(coef) - 1.0); __o4->name = js::nullish<js::String>(js::deref(options, "name")->name, [&]() { return js::String("unknown"); }); return __o4; }();  // kernel.ts:95
   }  // kernel.ts:92
   js::Array<double> ms = (js::is_number(js::deref(options, "m")->m) ? js::Array<double>{js::cast<double>(js::deref(options, "m")->m)} : js::Array_from<double>(js::nullish<js::Array<double>>(js::deref(options, "m")->m, [&]() { return js::Array<double>{2.0}; })));  // kernel.ts:97
   if (((js::length(ms) == 0.0) || ms.some([&](double v) -> bool { return (!js::Number::isInteger(v) || (v < 0.0)); }))) {
@@ -140,11 +140,11 @@ std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Obj<::rs::time
   }  // kernel.ts:240
   if (!js::options_known(k, ::rs::timeseries::kernel::KERNAPPLY_KEYS_0)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(k), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::kernel::KERNAPPLY_KEYS_0), js::arg_copy(js::String("kernapply"))); }  // kernel.ts:242
   if (!js::options_known(options, ::rs::timeseries::kernel::KERNAPPLY_KEYS_2)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::kernel::KERNAPPLY_KEYS_2), js::arg_copy(js::String("kernapply"))); }  // kernel.ts:244
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Obj<::rs::timeseries::kernel::Kernel>>>(x));  // kernel.ts:245
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Obj<::rs::timeseries::kernel::Kernel>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Obj<::rs::timeseries::kernel::Kernel>>>(x); }));  // kernel.ts:245
   if (!js::Array_isArray(x)) {
     return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Obj<::rs::timeseries::kernel::Kernel>>>(::rs::timeseries::kernel::fromFull(js::arg_copy(::rs::timeseries::kernel::convolveFull(js::arg_copy(::rs::timeseries::kernel::full(js::alt_or_null<js::Obj<::rs::timeseries::kernel::Kernel>>(x))), js::arg_copy(::rs::timeseries::kernel::full(k)))), js::arg_copy(js::String("unknown"))));  // kernel.ts:246
   }  // kernel.ts:246
-  if (((js::length(js::cast<js::Array<js::Value>>(x)) > 0.0) && js::Array_isArray(js::get_elem<js::Value>(x, 0.0)))) {
+  if (((js::length_as<js::Array<js::Value>>(x) > 0.0) && js::Array_isArray(js::get_elem<js::Value>(x, 0.0)))) {
     return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Obj<::rs::timeseries::kernel::Kernel>>>(js::cast<js::Array<js::Array<double>>>((js::cast<js::Array<js::Array<double>>>(x)).map([&](js::Array<double> c) -> js::Array<double> { return js::cast<js::Array<double>>(::rs::timeseries::kernel::kernapply(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Obj<::rs::timeseries::kernel::Kernel>>>(c), js::arg_copy(k), js::cast<js::Opt<js::Obj<::rs::timeseries::kernel::KernapplyOptions>>>(options))); })));  // kernel.ts:247
   }  // kernel.ts:247
   js::Array<double> v = js::cast<js::Array<double>>(x);  // kernel.ts:248

@@ -160,7 +160,7 @@ std::variant<js::Array<double>, js::Array<js::Array<double>>> elementwise(const 
   }  // ops.ts:146
   if ((::rs::linalg::ops::isMatrix(x) && ::rs::linalg::ops::isMatrix(y))) {
     double p = ::rs::linalg::ops::checkRows(js::cast<js::Array<js::Array<double>>>(x));  // ops.ts:156
-    if ((js::length(js::cast<js::Array<js::Array<double>>>(x)) != js::length(js::cast<js::Array<js::Array<double>>>(y)))) {
+    if ((js::length_as<js::Array<js::Array<double>>>(x) != js::length_as<js::Array<js::Array<double>>>(y))) {
       throw js::RangeError(js::String("non-conformable arrays"));  // ops.ts:157
     }  // ops.ts:157
     if ((p != ::rs::linalg::ops::checkRows(js::cast<js::Array<js::Array<double>>>(y)))) {
@@ -220,8 +220,8 @@ js::Dict<std::function<double(double, double)>> OUTER_OPS = js::module_init<js::
 // ops.ts:320
 js::Array<js::Array<double>> outer(std::variant<js::Array<double>, js::Float64Array> x, std::variant<js::Array<double>, js::Float64Array> y, const js::Array<js::Value>& args) {
   ::rs::internal::checkOptions::checkOptions(js::arg_copy(js::cast<js::Value>(::rs::internal::optionalArgs::optionsIn(args))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::linalg::ops::OUTER_KEYS), js::arg_copy(js::String("outer")));  // ops.ts:322
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // ops.ts:323
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // ops.ts:324
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // ops.ts:323
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y); }));  // ops.ts:324
   auto __d4 = js::cast<js::Obj<::rs::_anon::outer_Anon>>(::rs::internal::optionalArgs::optionalArgs<js::Obj<::rs::linalg::ops::OuterOptions>>(js::arg_copy(js::Array<js::String>{js::String("fun")}), args));  // ops.ts:325
   std::variant<js::String, std::function<double(double, double)>> fun = js::defaulted<std::variant<js::String, std::function<double(double, double)>>>(js::deref(__d4, "fun")->fun, [&]() { return js::cast<std::variant<js::String, std::function<double(double, double)>>>(js::String("*")); });
   js::Opt<std::function<double(double, double)>> f = (js::is_function_value(fun) ? js::cast<js::Opt<std::function<double(double, double)>>>(fun) : (js::has_in(::rs::linalg::ops::OUTER_OPS, js::cast<js::String>(fun)) ? js::get_opt(::rs::linalg::ops::OUTER_OPS, js::cast<js::String>(fun)) : js::cast<js::Opt<std::function<double(double, double)>>>(js::undefined)));  // ops.ts:327
@@ -253,7 +253,7 @@ std::variant<js::Array<double>, js::Array<js::Array<double>>> diag(std::variant<
       throw js::RangeError(js::String("'nrow' or 'ncol' cannot be specified when 'x' is a matrix"));  // ops.ts:392
     }  // ops.ts:391
     double p = ::rs::linalg::ops::checkRows(js::cast<js::Array<js::Array<double>>>(x));  // ops.ts:394
-    return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::Array_from_length<double>(js::Math::min(js::length(js::cast<js::Array<js::Array<double>>>(x)), p), [&](js::Value _u, double i) -> double { return js::get(js::get_elem<js::Array<double>>(x, i), js::ii(i)); }));  // ops.ts:395
+    return js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::Array_from_length<double>(js::Math::min(js::length_as<js::Array<js::Array<double>>>(x), p), [&](js::Value _u, double i) -> double { return js::get(js::get_elem<js::Array<double>>(x, i), js::ii(i)); }));  // ops.ts:395
   }  // ops.ts:390
   js::Array<double> v = ::rs::linalg::ops::asVector(x);  // ops.ts:397
   auto dim = [&](js::Opt<double> d, js::String name) -> js::Opt<double> {
@@ -303,7 +303,7 @@ js::Array<js::Array<double>> bindParts(const js::Array<std::variant<double, js::
   if (!::rs::linalg::ops::isMatrix(a)) {
     return;  // ops.ts:429
   }  // ops.ts:429
-  double len = (byColumn ? js::length(js::cast<js::Array<js::Array<double>>>(a)) : js::length(js::get_elem<js::Array<double>>(a, 0.0)));  // ops.ts:430
+  double len = (byColumn ? js::length_as<js::Array<js::Array<double>>>(a) : js::length(js::get_elem<js::Array<double>>(a, 0.0)));  // ops.ts:430
   if (((n >= 0.0) && (len != n))) {
     throw js::RangeError(js::concat(js::String("number of "), what, js::String(" of matrices must match (see arg "), (k + 1.0), js::String(")")));  // ops.ts:431
   }  // ops.ts:431

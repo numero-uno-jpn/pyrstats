@@ -12,7 +12,7 @@ std::array<js::String, 2> CPGRAM_KEYS = js::module_init<std::array<js::String, 2
 // spectrum.ts:51
 js::Array<double> specTaper(js::Array<double> x, js::Opt<double> p__arg) {
   double p = js::defaulted<double>(p__arg, [&]() { return 0.1; });
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // spectrum.ts:52
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // spectrum.ts:52
   (p = ::rs::internal::missing::naNumber<double>(p));  // spectrum.ts:53
   if (!(((p >= 0.0) && (p <= 0.5)))) {
     throw js::RangeError(js::String("'p' must be between 0 and 0.5"));  // spectrum.ts:54
@@ -84,7 +84,7 @@ js::Obj<::rs::timeseries::spectrum::SpecResult> specPgram(std::variant<js::Array
   if (!js::options_known(options, ::rs::timeseries::spectrum::SPEC_PGRAM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::spectrum::SPEC_PGRAM_KEYS), js::arg_copy(js::String("specPgram"))); }  // spectrum.ts:185
   ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("kernel")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::spectrum::SPEC_PGRAM_KERNEL_KEYS), js::arg_copy(js::String("specPgram")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("kernel"))));  // spectrum.ts:186
   if (js::Value __c3 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c3)) { ::rs::internal::checkOptions::checkOptionChoice(__c3, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::spectrum::SPEC_PGRAM_NA_ACTION_VALUES), js::arg_copy(js::String("specPgram")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // spectrum.ts:187
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(x));  // spectrum.ts:188
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(x); }));  // spectrum.ts:188
   (options = js::na_options(options, {"spans"}, [&]() -> js::Obj<::rs::timeseries::spectrum::SpecPgramOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::spectrum::SpecPgramOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("spans")})); }));  // spectrum.ts:189
   js::Array<js::Array<double>> cols = js::cast<js::Array<js::Array<double>>>(((((js::length(x) > 0.0) && js::Array_isArray(js::visit_as<js::Opt<std::variant<double, js::Array<double>>>>(x, [&](const auto& __v4) { return js::get(__v4, 0.0); }))) ? (js::cast<js::Array<js::Array<double>>>(x)) : js::Array<js::Array<double>>{js::cast<js::Array<double>>(x)})).map([&](js::Array<double> c) -> js::Array<double> { return js::Array_from<double>(c); }));  // spectrum.ts:190
   if (cols.some([&](js::Array<double> c) -> bool { return (js::length(c) != js::length(js::get(cols, js::ii(0.0)))); })) {
@@ -211,7 +211,7 @@ std::variant<js::Obj<::rs::timeseries::forecastUtils::SpecArResult>, js::Obj<::r
   ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("kernel")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::spectrum::SPECTRUM_KERNEL_KEYS), js::arg_copy(js::String("spectrum")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("kernel"))));  // spectrum.ts:319
   if (js::Value __c12 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c12)) { ::rs::internal::checkOptions::checkOptionChoice(__c12, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::spectrum::SPECTRUM_NA_ACTION_VALUES), js::arg_copy(js::String("spectrum")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // spectrum.ts:320
   if (js::Value __c13 = js::string_option(options, js::String("arMethod")); !js::is_undefined(__c13)) { ::rs::internal::checkOptions::checkOptionChoice(__c13, js::arg_copy(js::String("arMethod")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::spectrum::SPECTRUM_AR_METHOD_VALUES), js::arg_copy(js::String("spectrum"))); }  // spectrum.ts:321
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(x));  // spectrum.ts:322
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(x); }));  // spectrum.ts:322
   (options = js::na_options(options, {"spans"}, [&]() -> js::Obj<::rs::timeseries::spectrum::SpectrumOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::spectrum::SpectrumOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("spans")})); }));  // spectrum.ts:323
   auto __d14 = options;  // spectrum.ts:324
   js::String method = js::defaulted<js::String>(js::deref(__d14, "method")->method, [&]() { return js::String("pgram"); });
@@ -237,7 +237,7 @@ std::variant<js::Obj<::rs::timeseries::forecastUtils::SpecArResult>, js::Obj<::r
 js::Obj<::rs::timeseries::spectrum::CpgramResult> cpgram(js::Array<double> x, const js::Opt<js::Obj<::rs::timeseries::spectrum::CpgramOptions>>& options__arg) {
   js::Obj<::rs::timeseries::spectrum::CpgramOptions> options = js::defaulted<js::Obj<::rs::timeseries::spectrum::CpgramOptions>>(options__arg, [&]() { return [&]() { auto __o18 = js::make<::rs::timeseries::spectrum::CpgramOptions>();  return __o18; }(); });
   if (!js::options_known(options, ::rs::timeseries::spectrum::CPGRAM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::spectrum::CPGRAM_KEYS), js::arg_copy(js::String("cpgram"))); }  // spectrum.ts:384
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // spectrum.ts:385
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // spectrum.ts:385
   double taper = js::nullish<double>(js::deref(options, "taper")->taper, [&]() { return 0.1; });  // spectrum.ts:386
   double frequency = js::nullish<double>(js::deref(options, "frequency")->frequency, [&]() { return 1.0; });  // spectrum.ts:386
   if (!((frequency > 0.0))) {

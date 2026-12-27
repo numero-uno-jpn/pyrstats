@@ -5,7 +5,7 @@ double FAR_ORIGIN = js::module_init<double>([]() -> double { return 0.002; }, "m
 // mixedBasis.ts:20
 js::Opt<js::Obj<::rs::_anon::columnBasis_Result>> columnBasis(const js::Array<js::Array<double>>& a) {
   double n = js::length(a);  // mixedBasis.ts:21
-  double nc = js::nullish<double>([&]() -> js::Opt<double> { auto __o1 = js::get_opt(a, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o1))); }(), [&]() { return 0.0; });  // mixedBasis.ts:22
+  double nc = js::nullish<double>([&]() -> js::Opt<double> { auto __o1 = js::get_opt(a, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o1)); }(), [&]() { return 0.0; });  // mixedBasis.ts:22
   js::Array<js::Array<double>> r = js::Array_from_length<js::Array<double>>(nc, [&]() -> js::Array<double> { return js::Array<double>::of_length(nc).fill(0.0); });  // mixedBasis.ts:23
   js::Array<js::Array<double>> columns = js::Array<js::Array<double>>{};  // mixedBasis.ts:24
   auto square = [&](js::Array<double> v) -> double { return (js::cast<double>(v.reduce([&](double s, double x) -> double { return (s + (x * x)); }, 0.0)) / n); };  // mixedBasis.ts:25

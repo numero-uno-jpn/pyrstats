@@ -27,7 +27,7 @@ js::Obj<::rs::models::glmerDeviance::GlmerDeviance> glmerDeviance(const js::Obj<
   double p = js::deref(__d3, "p")->p;
   double q = js::deref(__d3, "q")->q;
   if ((nAGQ == 1.0)) {
-    if ((js::is_undefined(beta) || (js::length(js::cast<js::Array<double>>(beta)) != p))) {
+    if ((js::is_undefined(beta) || (js::length_as<js::Array<double>>(beta) != p))) {
       throw js::RangeError(js::concat(js::String("beta must have length "), p));  // glmerDeviance.ts:149
     }  // glmerDeviance.ts:149
     if (js::cast<js::Array<double>>(beta).some([&](double v) -> bool { return !js::Number::isFinite(v); })) {
@@ -160,7 +160,7 @@ js::Obj<::rs::models::glmerDeviance::GlmerDeviance> glmerDeviance(const js::Obj<
   else {
     (cur = js::fn_of(pointAt, "pointAt")(js::Float64Array(q), fixedBeta));  // glmerDeviance.ts:284
     js::Opt<js::Array<double>> uStart = js::deref(options, "uStart")->uStart;  // glmerDeviance.ts:285
-    if ((((!js::Number::isFinite(js::deref(cur, "pdev")->pdev) && !js::is_undefined(uStart)) && (js::length(js::cast<js::Array<double>>(uStart)) == q)) && js::cast<js::Array<double>>(uStart).every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })))) {
+    if ((((!js::Number::isFinite(js::deref(cur, "pdev")->pdev) && !js::is_undefined(uStart)) && (js::length_as<js::Array<double>>(uStart) == q)) && js::cast<js::Array<double>>(uStart).every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })))) {
       js::Obj<::rs::models::glmerDeviance::Point> other = js::fn_of(pointAt, "pointAt")(js::Float64Array(js::Array_from<double>(js::cast<js::Array<double>>(uStart))), fixedBeta);  // glmerDeviance.ts:287
       if (js::Number::isFinite(js::deref(other, "pdev")->pdev)) {
         (cur = other);  // glmerDeviance.ts:288

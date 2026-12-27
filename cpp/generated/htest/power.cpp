@@ -53,7 +53,7 @@ bool isPositiveFinite(double v) {
 
 // power.ts:58
 void checkExactlyOne(const js::Array<js::Value>& values, const js::String& message) {
-  if ((js::length(js::cast<js::Array<js::Undefined>>(values.filter(std::function<bool(js::Value)>(::rs::htest::power::isUnknown)))) != 1.0)) {
+  if ((js::length_as<js::Array<js::Undefined>>(values.filter(std::function<bool(js::Value)>(::rs::htest::power::isUnknown))) != 1.0)) {
     throw js::RangeError(message);  // power.ts:59
   }  // power.ts:59
 }

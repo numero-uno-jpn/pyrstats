@@ -556,7 +556,7 @@ js::Array<js::Array<double>> startThetas(const js::Array<js::Obj<::rs::htest::fr
 js::Obj<::rs::htest::free1way::Free1wayResult> free1way(js::Array<double> yIn, js::Array<std::variant<double, js::String>> groups, const js::Opt<js::Obj<::rs::htest::free1way::Free1wayOptions>>& options__arg) {
   js::Obj<::rs::htest::free1way::Free1wayOptions> options = js::defaulted<js::Obj<::rs::htest::free1way::Free1wayOptions>>(options__arg, [&]() { return [&]() { auto __o34 = js::make<::rs::htest::free1way::Free1wayOptions>();  return __o34; }(); });
   if (!js::options_known(options, ::rs::htest::free1way::FREE1WAY_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::free1way::FREE1WAY_KEYS), js::arg_copy(js::String("free1way"))); }  // free1way.ts:613
-  (yIn = ::rs::internal::missing::naNumbers<js::Array<double>>(yIn));  // free1way.ts:614
+  (yIn = js::na_numbers(yIn, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(yIn); }));  // free1way.ts:614
   (options = js::na_options(options, {"weights", "mu"}, [&]() -> js::Obj<::rs::htest::free1way::Free1wayOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::free1way::Free1wayOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights"), js::String("mu")})); }));  // free1way.ts:615
   (groups = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(groups));  // free1way.ts:616
   (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::htest::free1way::Free1wayOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("blocks")})));  // free1way.ts:617
@@ -585,7 +585,7 @@ js::Obj<::rs::htest::free1way::Free1wayResult> free1way(js::Array<double> yIn, j
     throw js::RangeError(js::String("'blocks' must have one value per observation"));  // free1way.ts:634
   }  // free1way.ts:634
   js::Opt<js::Array<bool>> ev = js::deref(options, "event")->event;  // free1way.ts:635
-  if ((!js::is_undefined(ev) && (js::length(js::cast<js::Array<bool>>(ev)) != n))) {
+  if ((!js::is_undefined(ev) && (js::length_as<js::Array<bool>>(ev) != n))) {
     throw js::RangeError(js::String("'event' must have one value per observation"));  // free1way.ts:636
   }  // free1way.ts:636
   auto isNA = [&](js::Value v) -> bool { return ((js::is_null(v) || js::is_undefined(v)) || ((js::is_number(v) && js::Number_isNaN_value(v)))); };  // free1way.ts:641
@@ -1341,7 +1341,7 @@ js::Obj<::rs::htest::free1way::DesignCells> designOf(double n, const js::Obj<::r
   js::Array<double> delta = (js::is_number(js::deref(d, "delta")->delta) ? js::Array<double>{js::cast<double>(js::deref(d, "delta")->delta)} : js::Array_from<double>(js::nullish<js::Array<double>>(js::deref(d, "delta")->delta, [&]() { return js::Array<double>{0.0}; })));  // free1way.ts:1333
   double K = (js::length(delta) + 1.0);  // free1way.ts:1334
   js::Opt<js::Array<js::Array<double>>> probs0 = (js::is_undefined(js::deref(d, "prob")->prob) ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Null{}) : js::cast<js::Opt<js::Array<js::Array<double>>>>((js::is_number(js::visit_as<js::Opt<std::variant<double, js::Array<double>>>>(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::deref(d, "prob")->prob), [&](const auto& __v94) { return js::get(__v94, 0.0); })) ? js::Array<js::Array<double>>{js::Array_from<double>(js::cast<js::Array<double>>(js::deref(d, "prob")->prob))} : js::cast<js::Array<js::Array<double>>>((js::cast<js::Array<js::Array<double>>>(js::deref(d, "prob")->prob)).map([&](js::Array<double> r) -> js::Array<double> { return js::Array_from<double>(r); })))));  // free1way.ts:1335
-  double nb = js::nullish<double>(js::deref(d, "blocks")->blocks, [&]() { return ((js::is_null(probs0) ? 1.0 : js::length(js::cast<js::Array<js::Array<double>>>(probs0)))); });  // free1way.ts:1336
+  double nb = js::nullish<double>(js::deref(d, "blocks")->blocks, [&]() { return ((js::is_null(probs0) ? 1.0 : js::length_as<js::Array<js::Array<double>>>(probs0))); });  // free1way.ts:1336
   if (!((js::Number::isInteger(nb) && (nb >= 1.0)))) {
     throw js::RangeError(js::concat(fn, js::String(": 'blocks' must be a positive integer")));  // free1way.ts:1337
   }  // free1way.ts:1337
@@ -1349,7 +1349,7 @@ js::Obj<::rs::htest::free1way::DesignCells> designOf(double n, const js::Obj<::r
   js::Array<double> a = (js::is_undefined(v) ? js::Array<double>{def} : (js::is_number(v) ? js::Array<double>{js::cast<double>(v)} : js::Array_from<double>(js::cast<js::Array<double>>(v))));  // free1way.ts:1339
   return js::Array_from_length<double>(len, [&](js::Value _u, double i) -> double { return js::get(a, js::mod(i, js::length(a))); });  // free1way.ts:1340
 };  // free1way.ts:1338
-  auto lengthOf = [&](js::Opt<std::variant<double, js::Array<double>>> v) -> double { return (((js::is_undefined(v) || js::is_number(v)) ? 1.0 : js::length(js::cast<js::Array<double>>(v)))); };  // free1way.ts:1344
+  auto lengthOf = [&](js::Opt<std::variant<double, js::Array<double>>> v) -> double { return (((js::is_undefined(v) || js::is_number(v)) ? 1.0 : js::length_as<js::Array<double>>(v))); };  // free1way.ts:1344
   if (!js::Array<double>{1.0, (K - 1.0)}.includes(js::fn_of(lengthOf, "lengthOf")(js::deref(d, "allocRatio")->allocRatio))) {
     throw js::RangeError(js::concat(fn, js::String(": 'allocRatio' must have one value or one per group after the first (R: \"invalid argument 'alloc_ratio'\")")));  // free1way.ts:1345
   }  // free1way.ts:1345
@@ -1372,7 +1372,7 @@ js::Obj<::rs::htest::free1way::DesignCells> designOf(double n, const js::Obj<::r
   return js::Math::round(m);  // free1way.ts:1356
 })); });  // free1way.ts:1349
   js::Opt<js::Array<js::Array<double>>> probs = (js::is_null(probs0) ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Null{}) : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array_from_length<js::Array<double>>(nb, [&](js::Value _u, double b) -> js::Array<double> {
-  js::Array<double> p = js::get_elem<js::Array<double>>(probs0, js::mod(b, js::length(js::cast<js::Array<js::Array<double>>>(probs0))));  // free1way.ts:1359
+  js::Array<double> p = js::get_elem<js::Array<double>>(probs0, js::mod(b, js::length_as<js::Array<js::Array<double>>>(probs0)));  // free1way.ts:1359
   if (((js::length(p) < 2.0) || p.some([&](double v) -> bool { return !((v >= 0.0)); }))) {
     throw js::RangeError(js::concat(fn, js::String(": 'prob' must hold at least two non-negative probabilities")));  // free1way.ts:1360
   }  // free1way.ts:1360
@@ -1546,7 +1546,7 @@ js::Obj<::rs::_anon::powerFree1wayTest_Result> powerFree1wayTest(js::Opt<double>
       }
     }  // free1way.ts:1554
     double nn = ((((js::fn_of(at, "at")(lo) >= target) ? lo : hi)) * step);  // free1way.ts:1555
-    return [&]() { auto __o112 = js::make<::rs::_anon::powerFree1wayTest_Result>(); __o112->n = nn; __o112->delta = js::cast<js::Array<double>>(delta0); __o112->mu = ::rs::htest::free1way::muOf(js::arg_copy(js::deref(options, "mu")->mu), js::length(js::cast<js::Array<double>>(delta0))); __o112->sigLevel = alpha; __o112->power = js::fn_of(powerAt, "powerAt")(nn, js::cast<js::Array<double>>(delta0)); __o112->alternative = alt; __o112->link = link; __o112->warnings = js::Array<js::String>{}; return __o112; }();  // free1way.ts:1556
+    return [&]() { auto __o112 = js::make<::rs::_anon::powerFree1wayTest_Result>(); __o112->n = nn; __o112->delta = js::cast<js::Array<double>>(delta0); __o112->mu = ::rs::htest::free1way::muOf(js::arg_copy(js::deref(options, "mu")->mu), js::length_as<js::Array<double>>(delta0)); __o112->sigLevel = alpha; __o112->power = js::fn_of(powerAt, "powerAt")(nn, js::cast<js::Array<double>>(delta0)); __o112->alternative = alt; __o112->link = link; __o112->warnings = js::Array<js::String>{}; return __o112; }();  // free1way.ts:1556
   }  // free1way.ts:1539
   if (js::is_undefined(delta0)) {
     if (js::is_undefined(js::deref(options, "power")->power)) {
@@ -1574,7 +1574,7 @@ js::Obj<::rs::_anon::powerFree1wayTest_Result> powerFree1wayTest(js::Opt<double>
     }  // free1way.ts:1572
     return [&]() { auto __o114 = js::make<::rs::_anon::powerFree1wayTest_Result>(); __o114->n = js::cast<double>(n); __o114->delta = js::Array<double>{js::cast<double>(dv)}; __o114->mu = ::rs::htest::free1way::muOf(js::arg_copy(js::deref(options, "mu")->mu), 1.0); __o114->sigLevel = alpha; __o114->power = js::fn_of(powerAt, "powerAt")(js::cast<double>(n), js::Array<double>{js::cast<double>(dv)}); __o114->alternative = alt; __o114->link = link; __o114->warnings = js::Array<js::String>{}; return __o114; }();  // free1way.ts:1573
   }  // free1way.ts:1558
-  return [&]() { auto __o115 = js::make<::rs::_anon::powerFree1wayTest_Result>(); __o115->n = js::cast<double>(n); __o115->delta = js::cast<js::Array<double>>(delta0); __o115->mu = ::rs::htest::free1way::muOf(js::arg_copy(js::deref(options, "mu")->mu), js::length(js::cast<js::Array<double>>(delta0))); __o115->sigLevel = alpha; __o115->power = js::fn_of(powerAt, "powerAt")(js::cast<double>(n), js::cast<js::Array<double>>(delta0)); __o115->alternative = alt; __o115->link = link; __o115->warnings = js::Array<js::String>{}; return __o115; }();  // free1way.ts:1575
+  return [&]() { auto __o115 = js::make<::rs::_anon::powerFree1wayTest_Result>(); __o115->n = js::cast<double>(n); __o115->delta = js::cast<js::Array<double>>(delta0); __o115->mu = ::rs::htest::free1way::muOf(js::arg_copy(js::deref(options, "mu")->mu), js::length_as<js::Array<double>>(delta0)); __o115->sigLevel = alpha; __o115->power = js::fn_of(powerAt, "powerAt")(js::cast<double>(n), js::cast<js::Array<double>>(delta0)); __o115->alternative = alt; __o115->link = link; __o115->warnings = js::Array<js::String>{}; return __o115; }();  // free1way.ts:1575
 }
 
 // free1way.ts:1578

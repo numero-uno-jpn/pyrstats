@@ -11,6 +11,7 @@ import subprocess
 import sys
 import time
 import warnings
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -57,7 +58,7 @@ def constant(args):
 
 
 def test_t_test_against_r():
-    done = refused = 0
+    done = refused = far = 0
     for c in fixture("tTest"):
         # (the reference values: computed with more digits, where R's own overflow)
         args, expected = numbers(c["args"]), numbers(c.get("reference") or c["expected"])
@@ -74,10 +75,16 @@ def test_t_test_against_r():
             assert "essentially constant" in str(e) and constant(args), args
             refused += 1
             continue
+        # (data far from 0 against their spread: R subtracts rounded means, pyrstats does not)
+        values = np.concatenate([np.ravel(args[k]) for k in ("x", "y") if args.get(k) is not None]).astype(float)
+        values = values[np.isfinite(values)]
+        if np.ptp(values) < 1e-4 * np.max(np.abs(values)):
+            far += 1
+            continue
         assert r.statistic == pytest.approx(expected["statistic"], rel=1e-9, abs=1e-12, nan_ok=True)
         assert r.p_value == pytest.approx(expected["pValue"], rel=1e-9, abs=1e-300, nan_ok=True)
         done += 1
-    assert done > 600 and refused < 60
+    assert done > 600 and refused < 60 and far < 60
 
 
 @pytest.mark.filterwarnings("ignore::pyrstats.RStatsWarning")
@@ -527,6 +534,64 @@ def test_mixed_models_of_data_with_a_missing_value():
     assert (step.model.data_usage.n_input, step.model.data_usage.n_used) == (n, n - 1)
 
 
+@pytest.mark.parametrize("family", ["gaussian", {"family": "gaussian", "link": "log"}, "Gamma"])
+def test_marginal_means_of_a_glm(family):
+    # (a gaussian fit computes on a scaled response, which emmeans did not find: a TypeError)
+    d = {"y": [5.4, 6.1, 2.3, 1.1, 3.7, 2.8, 3.1, 5.0, 3.3, 1.3], "x": [-0.8, -0.4, -0.3, -1.2, 1.3, 0.2, 1.4, -0.6, -0.8, 0.8], "h": list("qppqpppqqp")}
+    fit = rs.glm("y ~ x + h", d, family=family)
+    grid = rs.emmeans(fit, ["h"])
+    if family == "gaussian":
+        assert rs.emm_summary(grid).data["emmean"] == pytest.approx(rs.emm_summary(rs.emmeans(rs.lm("y ~ x + h", d), ["h"])).data["emmean"], rel=1e-12)
+
+
+def test_a_missing_label_is_the_same_missing_label():
+    # (None among the labels was unequal to itself: lmer_step refitted the rows used and lost the count of those left out)
+    n = 40
+    x = [((7 * i) % 11) / 11 for i in range(n)]
+    y = [(i % 5) + 0.3 * x[i] + ((13 * i) % 7) / 7 for i in range(n)]
+    data = {"y": y, "x": x, "g": [None if i == 7 else f"g{i % 5}" for i in range(n)]}
+    usage = rs.lmer_step(rs.lmer("y ~ x + (1 | g)", data)).model.data_usage
+    assert (usage.n_input, usage.n_used) == (n, n - 1)
+
+
+def test_models_with_the_weights_of_weightit():
+    # (the result of one function among the options of another; the values are rStats.js's)
+    age = [52, 61, 45, 70, 58, 49, 66, 73, 55, 62, 47, 68, 59, 51, 64, 71, 56, 48, 67, 60, 53, 65, 50, 69]
+    treat = [0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1]
+    y = [7.1, 6.2, 8.0, 5.1, 6.6, 7.9, 6.3, 4.8, 7.4, 6.1, 8.2, 5.6, 6.9, 7.7, 5.9, 5.0, 7.0, 7.6, 5.8, 6.8, 7.2, 6.4, 7.8, 5.3]
+    months = [14, 9, 20, 5, 11, 18, 8, 4, 15, 10, 21, 6, 13, 17, 7, 3, 16, 19, 2, 12, 22, 1, 23, 24]
+    died = [0 if i % 4 == 3 else 1 for i in range(24)]
+    w = rs.weightit(treat, {"age": age}, estimand="ATE")
+    fit = rs.lm_weightit(treat, y, weightit=w)
+    assert fit.coefficients == pytest.approx([6.990223258571753, -0.5338009415778866], rel=1e-10)
+    assert fit.se == pytest.approx([0.13869212548874596, 0.15872461360846896], rel=1e-10)
+    assert rs.lm_weightit(treat, y, weightit=w, vcov="HC0").se[1] == pytest.approx(0.4037118271826121, rel=1e-10)
+    ratio = rs.glm_weightit(treat, [int(v > 6.5) for v in y], weightit=w, family="quasipoisson")
+    assert (ratio.coefficients[1], ratio.se[1]) == pytest.approx((-0.23598948830983094, 0.1762983806699147), rel=1e-10)
+    cox = rs.coxph_weightit(months, died, treat, weightit=w)
+    assert (cox.coefficients[0], cox.se[0]) == pytest.approx((-0.42914255280239, 0.38254322113561035), rel=1e-10)
+    with pytest.raises(ValueError):
+        rs.lm_weightit(treat, y, weightit=rs.trim_weights(w, at=0.9))
+
+
+def test_data_far_from_zero():
+    # (the means were rounded before they were subtracted: at a billion times the spread F was off by about 1e-6)
+    a, b, c = [1.0, 2.5, 3.0, 4.5], [2.0, 3.5, 5.0, 5.5], [4.0, 4.5, 6.0, 8.5]
+    far = [[v + 2.0**30 for v in g] for g in (a, b, c)]
+    assert rs.t_test(far[0], far[1]).statistic == pytest.approx(rs.t_test(a, b).statistic, rel=1e-13)
+    assert rs.oneway_test(far).statistic == pytest.approx(rs.oneway_test([a, b, c]).statistic, rel=1e-13)
+
+
+@pytest.mark.parametrize("n", [63, 64, 65, 1000])
+def test_long_vectors_have_exact_sums(n):
+    # (from 64 values on, other loops than for short vectors)
+    x = np.sin(np.arange(n)) * 10.0 ** (np.arange(n) % 7)
+    exact = [Fraction(float(v)) for v in x]
+    m = sum(exact) / n
+    assert rs.mean(x) == float(m)
+    assert rs.variance(x) == float(sum((v - m) ** 2 for v in exact) / (n - 1))
+
+
 @pytest.mark.parametrize("cell", ["12.345", "\u6771\u4eac"])
 def test_reading_a_table_takes_time_in_proportion_to_its_rows(cell):
     # (each character was looked for from the start of the text: ten times the rows took 80 times as long)
@@ -540,3 +605,17 @@ def test_reading_a_table_takes_time_in_proportion_to_its_rows(cell):
         return best
 
     assert seconds(10000) < 30 * seconds(1000)
+
+
+@pytest.mark.parametrize("pooled", ["common", "random"])
+def test_leave_one_out_of_a_glmm(pooled):
+    """Each step of metainf and metacum is the GLMM of its studies."""
+    event, n = [1, 5, 30, 2, 18], [20, 40, 50, 60, 25]
+    fit = rs.metaprop_glmm(event, n)
+    left_out, added = rs.metainf(fit, pooled=pooled), rs.metacum(fit, pooled=pooled)
+    for i in range(5):
+        step = rs.metaprop_glmm(event[:i] + event[i + 1:], n[:i] + n[i + 1:])
+        assert left_out.te[i] == getattr(step, f"te_{pooled}")
+        assert left_out.tau2[i] == step.tau2
+    for i in range(1, 5):
+        assert added.te[i] == getattr(rs.metaprop_glmm(event[:i + 1], n[:i + 1]), f"te_{pooled}")

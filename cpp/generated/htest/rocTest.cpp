@@ -257,8 +257,8 @@ js::Obj<::rs::htest::rocTest::RocTestResult> rocTest(std::variant<js::Array<js::
     ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(c), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rocTest::ROC_TEST_KEYS), js::arg_copy(js::String("rocTest")));  // rocTest.ts:469
   }  // rocTest.ts:469
   if (!js::options_known(d, ::rs::htest::rocTest::ROC_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(d), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rocTest::ROC_TEST_KEYS), js::arg_copy(js::String("rocTest"))); }  // rocTest.ts:471
-  (b = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::htest::roc::RocResult>>>(b));  // rocTest.ts:472
-  (c = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::htest::rocTest::RocTestOptions>>>>(c));  // rocTest.ts:473
+  (b = js::na_numbers(b, [&]() -> std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::htest::roc::RocResult>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::htest::roc::RocResult>>>(b); }));  // rocTest.ts:472
+  (c = js::na_numbers(c, [&]() -> js::Opt<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::htest::rocTest::RocTestOptions>>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::htest::rocTest::RocTestOptions>>>>(c); }));  // rocTest.ts:473
   (d = ::rs::internal::missing::naOptions<js::Opt<js::Obj<::rs::htest::rocTest::RocTestOptions>>>(d, js::arg_copy(js::Array<js::String>{js::String("partialAuc")})));  // rocTest.ts:474
   (a = ::rs::internal::missing::naLabels<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array, js::Obj<::rs::htest::roc::RocResult>>>(a));  // rocTest.ts:475
   js::Obj<::rs::htest::rocTest::RocTestOptions> options = js::hole<js::Obj<::rs::htest::rocTest::RocTestOptions>>();  // rocTest.ts:476

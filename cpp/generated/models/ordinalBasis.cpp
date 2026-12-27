@@ -5,7 +5,7 @@ double BASIS_SHARE = js::module_init<double>([]() -> double { return 0.001; }, "
 // ordinalBasis.ts:27
 js::Obj<::rs::models::ordinalBasis::TriangularBasis> triangularBasis(const js::Array<js::Array<double>>& X, js::Opt<bool> centre__arg) {
   bool centre = js::defaulted<bool>(centre__arg, [&]() { return true; });
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o1 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o1))); }(), [&]() { return 0.0; });  // ordinalBasis.ts:28
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o1 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o1)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o1)); }(), [&]() { return 0.0; });  // ordinalBasis.ts:28
   double n = js::length(X);  // ordinalBasis.ts:28
   js::Array<double> mean = js::Array_from_length<double>(p, [&](js::Value _u, double k) -> double { return ((centre ? (js::cast<double>(X.reduce([&](double t, js::Array<double> r) -> double { return (t + js::get(r, js::ii(k))); }, 0.0)) / n) : 0.0)); });  // ordinalBasis.ts:29
   js::Array<js::Array<double>> cols = js::Array<js::Array<double>>{};  // ordinalBasis.ts:30

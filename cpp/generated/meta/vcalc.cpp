@@ -5,7 +5,7 @@ js::Set<js::String> VCALC_KEYS = js::module_init<js::Set<js::String>>([]() -> js
 // vcalc.ts:88
 js::Obj<::rs::meta::vcalc::VcalcResult> vcalc(js::Array<double> vi, js::Obj<::rs::meta::vcalc::VcalcOptions> options) {
   if (!js::options_known(options, ::rs::meta::vcalc::VCALC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::vcalc::VCALC_KEYS), js::arg_copy(js::String("vcalc"))); }  // vcalc.ts:90
-  (vi = ::rs::internal::missing::naNumbers<js::Array<double>>(vi));  // vcalc.ts:91
+  (vi = js::na_numbers(vi, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(vi); }));  // vcalc.ts:91
   (options = js::na_options(options, {"time1", "time2", "w1", "w2", "rho"}, [&]() -> js::Obj<::rs::meta::vcalc::VcalcOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::meta::vcalc::VcalcOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("time1"), js::String("time2"), js::String("w1"), js::String("w2"), js::String("rho")})); }));  // vcalc.ts:92
   (options = ::rs::internal::missing::naLabelOptions<js::Obj<::rs::meta::vcalc::VcalcOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("cluster"), js::String("subgroup"), js::String("obs"), js::String("type"), js::String("grp1"), js::String("grp2")})));  // vcalc.ts:93
   double k = js::length(vi);  // vcalc.ts:94
@@ -13,8 +13,8 @@ js::Obj<::rs::meta::vcalc::VcalcResult> vcalc(js::Array<double> vi, js::Obj<::rs
   if (js::is_undefined(x)) {
     return js::cast<js::Opt<js::Array<js::String>>>(js::undefined);  // vcalc.ts:96
   }  // vcalc.ts:96
-  if ((js::length(js::cast<js::Array<std::variant<double, js::String>>>(x)) != k)) {
-    throw js::RangeError(js::concat(js::String("Length of variable '"), name, js::String("' ("), js::length(js::cast<js::Array<std::variant<double, js::String>>>(x)), js::String(") does not match the length of 'vi' ("), k, js::String(").")));  // vcalc.ts:97
+  if ((js::length_as<js::Array<std::variant<double, js::String>>>(x) != k)) {
+    throw js::RangeError(js::concat(js::String("Length of variable '"), name, js::String("' ("), js::length_as<js::Array<std::variant<double, js::String>>>(x), js::String(") does not match the length of 'vi' ("), k, js::String(").")));  // vcalc.ts:97
   }  // vcalc.ts:97
   if (js::cast<js::Array<std::variant<double, js::String>>>(x).some([&](std::variant<double, js::String> v) -> bool { return ((js::is_null_value(v) || js::is_undefined(v)) || ((js::is_number(v) && js::Number_isNaN_value(v)))); })) {
     throw js::RangeError(js::concat(js::String("No missing values allowed in '"), name, js::String("' variable.")));  // vcalc.ts:99
@@ -35,11 +35,11 @@ js::Obj<::rs::meta::vcalc::VcalcResult> vcalc(js::Array<double> vi, js::Obj<::rs
   js::Opt<js::Array<js::String>> g2 = js::fn_of(txt, "txt")(js::deref(options, "grp2")->grp2, js::String("grp2"));  // vcalc.ts:107
   js::Opt<js::Array<double>> t1 = js::deref(options, "time1")->time1;  // vcalc.ts:108
   js::Opt<js::Array<double>> t2 = js::deref(options, "time2")->time2;  // vcalc.ts:108
-  if ((!js::is_undefined(t1) && (js::length(js::cast<js::Array<double>>(t1)) != k))) {
-    throw js::RangeError(js::concat(js::String("Length of variable 'time1' ("), js::length(js::cast<js::Array<double>>(t1)), js::String(") does not match the length of 'vi' ("), k, js::String(").")));  // vcalc.ts:109
+  if ((!js::is_undefined(t1) && (js::length_as<js::Array<double>>(t1) != k))) {
+    throw js::RangeError(js::concat(js::String("Length of variable 'time1' ("), js::length_as<js::Array<double>>(t1), js::String(") does not match the length of 'vi' ("), k, js::String(").")));  // vcalc.ts:109
   }  // vcalc.ts:109
-  if ((!js::is_undefined(t2) && (js::length(js::cast<js::Array<double>>(t2)) != k))) {
-    throw js::RangeError(js::concat(js::String("Length of variable 'time2' ("), js::length(js::cast<js::Array<double>>(t2)), js::String(") does not match the length of 'vi' ("), k, js::String(").")));  // vcalc.ts:110
+  if ((!js::is_undefined(t2) && (js::length_as<js::Array<double>>(t2) != k))) {
+    throw js::RangeError(js::concat(js::String("Length of variable 'time2' ("), js::length_as<js::Array<double>>(t2), js::String(") does not match the length of 'vi' ("), k, js::String(").")));  // vcalc.ts:110
   }  // vcalc.ts:110
   if ((!js::is_undefined(t2) && js::is_undefined(t1))) {
     throw js::RangeError(js::String("Either specify only 'time1', both 'time1' and 'time2', or neither."));  // vcalc.ts:112

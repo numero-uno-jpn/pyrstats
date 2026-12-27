@@ -141,7 +141,7 @@ js::Obj<::rs::descriptive::factanal::FactanalResult> factanal(const js::Opt<js::
       throw js::TypeError(js::String("neither 'x' nor 'covmat' supplied"));  // factanal.ts:239
     }  // factanal.ts:239
     (cv = js::cast<js::Array<js::Array<double>>>(::rs::descriptive::cov::cov(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(x))));  // factanal.ts:240
-    (nObs = js::length(js::cast<js::Array<js::Array<double>>>(x)));  // factanal.ts:241
+    (nObs = js::length_as<js::Array<js::Array<double>>>(x));  // factanal.ts:241
   }
   double p = js::length(cv);  // factanal.ts:243
   if ((p < 3.0)) {

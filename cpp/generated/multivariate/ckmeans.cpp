@@ -78,7 +78,7 @@ js::Obj<::rs::multivariate::ckmeans::CkmeansFit> ckmeans(js::Array<double> x, co
   std::variant<double, std::array<double, 2>> k = js::defaulted<std::variant<double, std::array<double, 2>>>(k__arg, [&]() { return js::cast<std::variant<double, std::array<double, 2>>>(std::array<double, 2>{1.0, 9.0}); });
   js::Obj<::rs::multivariate::ckmeans::CkmeansOptions> options = js::defaulted<js::Obj<::rs::multivariate::ckmeans::CkmeansOptions>>(options__arg, [&]() { return [&]() { auto __o5 = js::make<::rs::multivariate::ckmeans::CkmeansOptions>();  return __o5; }(); });
   if (!js::options_known(options, ::rs::multivariate::ckmeans::CKMEANS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::multivariate::ckmeans::CKMEANS_KEYS), js::arg_copy(js::String("ckmeans"))); }  // ckmeans.ts:161
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // ckmeans.ts:162
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // ckmeans.ts:162
   (k = ::rs::internal::missing::naVectorized<std::variant<double, std::array<double, 2>>>(k));  // ckmeans.ts:163
   (options = js::na_options(options, {"y"}, [&]() -> js::Obj<::rs::multivariate::ckmeans::CkmeansOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::multivariate::ckmeans::CkmeansOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("y")})); }));  // ckmeans.ts:164
   if ((!js::Array_isArray(x) && !js::is_typed_array(x))) {

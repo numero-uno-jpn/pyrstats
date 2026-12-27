@@ -22,10 +22,12 @@ js::Obj<::rs::_anon::fitBr_Result> fitBr(const js::Array<js::Array<double>>& x, 
 js::Obj<::rs::_anon::fitBr_first> walkBr(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, double tau, double maxit);
 extern double NEARLY_PARALLEL;
 extern js::String UNCERTIFIED;
+extern double WALK_FIRST;
+js::Obj<::rs::models::rq::RqLimits> defaultLimits(const js::Array<js::Array<double>>& x, double interior);
 js::Opt<js::Obj<::rs::_anon::designCentering_Result>> designCentering(const js::Array<js::Array<double>>& x);
 js::Array<js::Array<double>> centerRows(const js::Array<js::Array<double>>& x, const js::Obj<::rs::_anon::designCentering_Result>& cen);
-js::Obj<::rs::models::rq::RqFit> fitOne(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, double tau, const js::String& method, double maxit, double eps);
-js::Obj<::rs::models::rq::RqFit> fitCore(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, double tau, const js::String& method, double maxit, double eps);
+js::Obj<::rs::models::rq::RqFit> fitOne(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, double tau, const js::String& method, const js::Obj<::rs::models::rq::RqLimits>& limits, double eps);
+js::Obj<::rs::models::rq::RqFit> fitCore(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, double tau, const js::String& method, const js::Obj<::rs::models::rq::RqLimits>& limits, double eps);
 bool dualAtBound(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& residual, double tau);
 js::Obj<::rs::models::rq::RqResult> rq(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Opt<js::Obj<::rs::models::rq::RqOptions>>& options__arg = {});
 js::Obj<::rs::models::rq::RqResult> rqFit(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Opt<js::Obj<::rs::models::rq::RqOptions>>& options__arg = {}, const js::Opt<js::Obj<::rs::_anon::geeglm_frame>>& frame__arg = {});

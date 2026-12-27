@@ -123,11 +123,11 @@ js::Float64Array linearPredictors(const js::Obj<::rs::models::penalizedCox::Pena
     double e = js::get(offset, js::ii(i));  // penalizedCox.ts:164
     js::Obj<::rs::models::penalizedCox::SparseRow> zi = js::get(z, js::ii(i));  // penalizedCox.ts:165
     for (double k = 0.0; (k < js::length(js::deref(zi, "cols")->cols)); k++) {
-      (e += (js::get(js::deref(zi, "vals")->vals, js::ii(k)) * js::cast<double>(js::visit_as<js::Opt<double>>(coef, [&](const auto& __v7) { return js::get(__v7, js::get(js::deref(zi, "cols")->cols, js::ii(k))); }))));  // penalizedCox.ts:166
+      (e += (js::get(js::deref(zi, "vals")->vals, js::ii(k)) * js::visit_as<double>(coef, [&](const auto& __v7) { return js::get(__v7, js::get(js::deref(zi, "cols")->cols, js::ii(k))); })));  // penalizedCox.ts:166
     }  // penalizedCox.ts:166
     js::Array<double> xi = js::get(x, js::ii(i));  // penalizedCox.ts:167
     for (double j = 0.0; (j < p); j++) {
-      (e += (js::get(xi, js::ii(j)) * js::cast<double>(js::visit_as<js::Opt<double>>(coef, [&](const auto& __v8) { return js::get(__v8, (q + j)); }))));  // penalizedCox.ts:168
+      (e += (js::get(xi, js::ii(j)) * js::visit_as<double>(coef, [&](const auto& __v8) { return js::get(__v8, (q + j)); })));  // penalizedCox.ts:168
     }  // penalizedCox.ts:168
     (js::ref(eta, js::ii(i)) = e);  // penalizedCox.ts:169
   }  // penalizedCox.ts:163
@@ -172,7 +172,7 @@ js::Obj<::rs::models::penalizedCox::PenalizedCoxEvaluation> evaluatePenalizedCox
   js::Float64Array s1 = js::Float64Array(m);  // penalizedCox.ts:205
   js::Float64Array e1 = js::Float64Array(m);  // penalizedCox.ts:206
   js::Float64Array mean = js::Float64Array(m);  // penalizedCox.ts:207
-  js::Float64Array md = js::Float64Array(js::nullish<double>([&]() -> js::Opt<double> { auto __o16 = [&]() -> js::Opt<js::Array<double>> { auto __o15 = info; if (js::is_nullish(__o15)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::models::penalizedCox::StructuredMatrix>>(__o15), "dense")->dense); }(); if (js::is_nullish(__o16)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o16))); }(), [&]() { return 0.0; }));  // penalizedCox.ts:208
+  js::Float64Array md = js::Float64Array(js::nullish<double>([&]() -> js::Opt<double> { auto __o16 = [&]() -> js::Opt<js::Array<double>> { auto __o15 = info; if (js::is_nullish(__o15)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::models::penalizedCox::StructuredMatrix>>(__o15), "dense")->dense); }(); if (js::is_nullish(__o16)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o16)); }(), [&]() { return 0.0; }));  // penalizedCox.ts:208
   auto addRow = [&](js::Float64Array target, double i, double r) -> void {
   js::Obj<::rs::models::penalizedCox::SparseRow> zi = js::get(z, i);  // penalizedCox.ts:210
   for (double k = 0.0; (k < js::length(js::deref(zi, "cols")->cols)); k++) {
@@ -280,7 +280,7 @@ js::Obj<::rs::models::penalizedCox::PenalizedCoxEvaluation> evaluatePenalizedCox
         }
       }
       if (!js::is_undefined(byStart)) {
-        while (((leave < js::length(js::cast<js::Array<double>>(byStart))) && (js::get_elem<double>(start, js::get_elem<double>(byStart, leave)) >= t))) {
+        while (((leave < js::length_as<js::Array<double>>(byStart)) && (js::get_elem<double>(start, js::get_elem<double>(byStart, leave)) >= t))) {
           double i = js::get_elem<double>(byStart, leave);  // penalizedCox.ts:299
           (s0 -= js::get(r, (i - lo)));  // penalizedCox.ts:300
           js::fn_of(addRisk, "addRisk")(i, (-js::get(r, (i - lo))));  // penalizedCox.ts:301
@@ -568,11 +568,11 @@ js::Float64Array solveStructured(const js::Obj<::rs::models::penalizedCox::Struc
   double nd = js::length(js::deref(s, "dense")->dense);  // penalizedCox.ts:532
   js::Float64Array us = js::Float64Array(ns);  // penalizedCox.ts:534
   for (double k = 0.0; (k < ns); k++) {
-    (js::ref(us, js::ii(k)) = (js::cast<double>(js::visit_as<js::Opt<double>>(v, [&](const auto& __v24) { return js::get(__v24, js::get(js::deref(s, "sparse")->sparse, js::ii(k))); })) / js::get(dsq, js::ii(k))));  // penalizedCox.ts:535
+    (js::ref(us, js::ii(k)) = (js::visit_as<double>(v, [&](const auto& __v24) { return js::get(__v24, js::get(js::deref(s, "sparse")->sparse, js::ii(k))); }) / js::get(dsq, js::ii(k))));  // penalizedCox.ts:535
   }  // penalizedCox.ts:535
   js::Float64Array ud = js::Float64Array(nd);  // penalizedCox.ts:536
   for (double a = 0.0; (a < nd); a++) {
-    double w = js::cast<double>(js::visit_as<js::Opt<double>>(v, [&](const auto& __v25) { return js::get(__v25, js::get(js::deref(s, "dense")->dense, js::ii(a))); }));  // penalizedCox.ts:538
+    double w = js::visit_as<double>(v, [&](const auto& __v25) { return js::get(__v25, js::get(js::deref(s, "dense")->dense, js::ii(a))); });  // penalizedCox.ts:538
     for (double k = 0.0; (k < ns); k++) {
       (w -= (js::get(lsd, js::ii(((k * nd) + a))) * js::get(us, js::ii(k))));  // penalizedCox.ts:539
     }  // penalizedCox.ts:539

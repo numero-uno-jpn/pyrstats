@@ -234,7 +234,7 @@ js::Array<js::Array<double>> blockData(const js::String& formula, const js::Dict
   bool keepMissingResponse = js::defaulted<bool>(keepMissingResponse__arg, [&]() { return false; });
   js::Opt<js::Obj<::rs::_anon::splitTilde_Result>> sides = ::rs::htest::testFormula::splitTilde(formula);  // testFormula.ts:239
   js::Opt<js::Array<js::String>> parts = [&]() -> js::Opt<js::Array<js::String>> { auto __o33 = [&]() -> js::Opt<js::String> { auto __o35 = sides; if (js::is_nullish(__o35)) return js::cast<js::Opt<js::String>>(js::undefined); return js::cast<js::Opt<js::String>>(js::deref(js::cast<js::Obj<::rs::_anon::splitTilde_Result>>(__o35), "rhs")->rhs); }(); if (js::is_nullish(__o33)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::s_split(js::cast<js::String>(__o33), js::String("|")); }();  // testFormula.ts:240
-  if (((js::is_undefined(sides) || (js::deref(js::opt_ref(sides), "lhs")->lhs == std::string_view("", 0))) || (js::length(js::cast<js::Array<js::String>>(parts)) != 2.0))) {
+  if (((js::is_undefined(sides) || (js::deref(js::opt_ref(sides), "lhs")->lhs == std::string_view("", 0))) || (js::length_as<js::Array<js::String>>(parts) != 2.0))) {
     throw js::TypeError(::rs::htest::testFormula::INCORRECT_BLOCKS);  // testFormula.ts:241
   }  // testFormula.ts:241
   auto one = [&](js::String text) -> js::String {

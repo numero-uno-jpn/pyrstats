@@ -53,9 +53,9 @@ js::Obj<::rs::timeseries::kalman::StateSpaceModel> plainModel(const js::Obj<::rs
 
 // kalman.ts:80
 double checkModel(const js::Obj<::rs::timeseries::kalman::StateSpaceModel>& mod) {
-  double p = js::nullish<double>([&]() -> double { auto __o2 = js::deref(mod, "a")->a; if (js::is_nullish(__o2)) return js::cast<double>(js::undefined); return js::length(js::cast<js::Array<double>>(__o2)); }(), [&]() { return 0.0; });  // kalman.ts:81
+  double p = js::nullish<double>([&]() -> double { auto __o2 = js::deref(mod, "a")->a; if (js::is_nullish(__o2)) return js::cast<double>(js::undefined); return js::length_as<js::Array<double>>(__o2); }(), [&]() { return 0.0; });  // kalman.ts:81
   auto square = [&](js::Value A, js::String name) -> void {
-  if (((!js::Array_isArray(A) || (js::length(js::cast<js::Array<js::Value>>(A)) != p)) || js::cast<js::Array<js::Value>>(A).some([&](js::Value r) -> bool { return (!js::Array_isArray(r) || (js::length(js::cast<js::Array<js::Value>>(r)) != p)); }))) {
+  if (((!js::Array_isArray(A) || (js::length_as<js::Array<js::Value>>(A) != p)) || js::cast<js::Array<js::Value>>(A).some([&](js::Value r) -> bool { return (!js::Array_isArray(r) || (js::length_as<js::Array<js::Value>>(r) != p)); }))) {
     throw js::RangeError(js::concat(js::String("'"), name, js::String("' must be a "), p, js::String(" x "), p, js::String(" matrix")));  // kalman.ts:83
   }  // kalman.ts:83
 };  // kalman.ts:82
@@ -136,7 +136,7 @@ js::Obj<::rs::timeseries::kalman::KalmanLikeResult> kalmanLike(js::Array<double>
   js::Obj<::rs::timeseries::kalman::KalmanOptions> options = js::defaulted<js::Obj<::rs::timeseries::kalman::KalmanOptions>>(options__arg, [&]() { return [&]() { auto __o11 = js::make<::rs::timeseries::kalman::KalmanOptions>();  return __o11; }(); });
   if (!js::options_known(mod, ::rs::timeseries::kalman::KALMAN_LIKE_KEYS_1)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(mod), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::kalman::KALMAN_LIKE_KEYS_1), js::arg_copy(js::String("kalmanLike"))); }  // kalman.ts:187
   if (!js::options_known(options, ::rs::timeseries::kalman::KALMAN_LIKE_KEYS_2)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::kalman::KALMAN_LIKE_KEYS_2), js::arg_copy(js::String("kalmanLike"))); }  // kalman.ts:189
-  (y = ::rs::internal::missing::naNumbers<js::Array<double>>(y));  // kalman.ts:190
+  (y = js::na_numbers(y, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(y); }));  // kalman.ts:190
   (mod = ::rs::timeseries::kalman::plainModel(mod));  // kalman.ts:191
   js::Obj<::rs::_anon::runFilter_Result> r = ::rs::timeseries::kalman::runFilter(y, mod, js::nullish<double>(js::deref(options, "nit")->nit, [&]() { return 0.0; }));  // kalman.ts:192
   return [&]() { auto __o12 = js::make<::rs::timeseries::kalman::KalmanLikeResult>(); __o12->Lik = js::deref(r, "Lik")->Lik; __o12->s2 = js::deref(r, "s2")->s2; if (js::seq(js::deref(options, "update")->update, true)) { __o12->mod = js::cast<js::Opt<js::Obj<::rs::timeseries::kalman::StateSpaceModel>>>(::rs::timeseries::kalman::updated(mod, js::arg_copy(js::deref(r, "a")->a), js::arg_copy(js::deref(r, "P")->P), js::arg_copy(js::deref(r, "Pn")->Pn))); } return __o12; }();  // kalman.ts:193
@@ -147,7 +147,7 @@ js::Obj<::rs::timeseries::kalman::KalmanRunResult> kalmanRun(js::Array<double> y
   js::Obj<::rs::timeseries::kalman::KalmanOptions> options = js::defaulted<js::Obj<::rs::timeseries::kalman::KalmanOptions>>(options__arg, [&]() { return [&]() { auto __o14 = js::make<::rs::timeseries::kalman::KalmanOptions>();  return __o14; }(); });
   if (!js::options_known(mod, ::rs::timeseries::kalman::KALMAN_RUN_KEYS_1)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(mod), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::kalman::KALMAN_RUN_KEYS_1), js::arg_copy(js::String("kalmanRun"))); }  // kalman.ts:231
   if (!js::options_known(options, ::rs::timeseries::kalman::KALMAN_RUN_KEYS_2)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::kalman::KALMAN_RUN_KEYS_2), js::arg_copy(js::String("kalmanRun"))); }  // kalman.ts:233
-  (y = ::rs::internal::missing::naNumbers<js::Array<double>>(y));  // kalman.ts:234
+  (y = js::na_numbers(y, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(y); }));  // kalman.ts:234
   (mod = ::rs::timeseries::kalman::plainModel(mod));  // kalman.ts:235
   js::Obj<::rs::_anon::runFilter_Result> r = ::rs::timeseries::kalman::runFilter(y, mod, js::nullish<double>(js::deref(options, "nit")->nit, [&]() { return 0.0; }));  // kalman.ts:236
   return [&]() { auto __o15 = js::make<::rs::timeseries::kalman::KalmanRunResult>(); __o15->values = std::array<double, 2>{js::deref(r, "Lik")->Lik, js::deref(r, "s2")->s2}; __o15->resid = js::deref(r, "resid")->resid; __o15->states = js::deref(r, "states")->states; if (js::seq(js::deref(options, "update")->update, true)) { __o15->mod = js::cast<js::Opt<js::Obj<::rs::timeseries::kalman::StateSpaceModel>>>(::rs::timeseries::kalman::updated(mod, js::arg_copy(js::deref(r, "a")->a), js::arg_copy(js::deref(r, "P")->P), js::arg_copy(js::deref(r, "Pn")->Pn))); } return __o15; }();  // kalman.ts:237
@@ -158,7 +158,7 @@ js::Obj<::rs::timeseries::kalman::KalmanSmoothResult> kalmanSmooth(js::Array<dou
   js::Obj<::rs::_anon::kalmanSmooth_options> options = js::defaulted<js::Obj<::rs::_anon::kalmanSmooth_options>>(options__arg, [&]() { return [&]() { auto __o17 = js::make<::rs::_anon::kalmanSmooth_options>();  return __o17; }(); });
   if (!js::options_known(mod, ::rs::timeseries::kalman::KALMAN_SMOOTH_KEYS_1)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(mod), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::kalman::KALMAN_SMOOTH_KEYS_1), js::arg_copy(js::String("kalmanSmooth"))); }  // kalman.ts:270
   if (!js::options_known(options, ::rs::timeseries::kalman::KALMAN_SMOOTH_KEYS_2)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::kalman::KALMAN_SMOOTH_KEYS_2), js::arg_copy(js::String("kalmanSmooth"))); }  // kalman.ts:272
-  (y = ::rs::internal::missing::naNumbers<js::Array<double>>(y));  // kalman.ts:273
+  (y = js::na_numbers(y, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(y); }));  // kalman.ts:273
   (mod = ::rs::timeseries::kalman::plainModel(mod));  // kalman.ts:274
   js::Obj<::rs::_anon::runFilter_Result> r = ::rs::timeseries::kalman::runFilter(y, mod, js::nullish<double>(js::deref(options, "nit")->nit, [&]() { return 0.0; }));  // kalman.ts:275
   double p = js::length(js::deref(mod, "a")->a);  // kalman.ts:276
@@ -224,9 +224,9 @@ js::Obj<::rs::timeseries::kalman::KalmanForecastResult> kalmanForecast(double nA
 js::Obj<::rs::timeseries::kalman::StateSpaceModel> makeArima(js::Array<double> phi, js::Array<double> theta, js::Array<double> delta, const js::Opt<js::Obj<::rs::timeseries::kalman::MakeArimaOptions>>& options__arg) {
   js::Obj<::rs::timeseries::kalman::MakeArimaOptions> options = js::defaulted<js::Obj<::rs::timeseries::kalman::MakeArimaOptions>>(options__arg, [&]() { return [&]() { auto __o25 = js::make<::rs::timeseries::kalman::MakeArimaOptions>();  return __o25; }(); });
   if (!js::options_known(options, ::rs::timeseries::kalman::MAKE_ARIMA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::kalman::MAKE_ARIMA_KEYS), js::arg_copy(js::String("makeArima"))); }  // kalman.ts:386
-  (phi = ::rs::internal::missing::naNumbers<js::Array<double>>(phi));  // kalman.ts:387
-  (theta = ::rs::internal::missing::naNumbers<js::Array<double>>(theta));  // kalman.ts:388
-  (delta = ::rs::internal::missing::naNumbers<js::Array<double>>(delta));  // kalman.ts:389
+  (phi = js::na_numbers(phi, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(phi); }));  // kalman.ts:387
+  (theta = js::na_numbers(theta, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(theta); }));  // kalman.ts:388
+  (delta = js::na_numbers(delta, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(delta); }));  // kalman.ts:389
   js::String ss = js::nullish<js::String>(js::deref(options, "ssInit")->ssInit, [&]() { return js::String("Gardner1980"); });  // kalman.ts:390
   if (((ss != std::string_view("Gardner1980", 11)) && (ss != std::string_view("Rossignol2011", 13)))) {
     throw js::RangeError(js::concat(js::String("unknown 'ssInit' \""), js::to_string(ss), js::String("\" (\"Gardner1980\", \"Rossignol2011\")")));  // kalman.ts:391

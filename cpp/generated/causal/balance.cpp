@@ -85,7 +85,7 @@ js::Obj<::rs::causal::balance::BalTabResult> balTab(js::Array<js::Opt<std::varia
   if ((!g.includes(true) || !g.includes(false))) {
     throw js::RangeError(js::String("'tr' must contain both groups"));  // balance.ts:190
   }  // balance.ts:190
-  if ((!js::is_undefined(weights) && (js::length(js::cast<js::Array<double>>(weights)) != n))) {
+  if ((!js::is_undefined(weights) && (js::length_as<js::Array<double>>(weights) != n))) {
     throw js::RangeError(js::String("'weights' must have the length of 'tr'"));  // balance.ts:191
   }  // balance.ts:191
   if (!js::is_undefined(weights)) {
@@ -250,7 +250,7 @@ double tableOneSmd(js::Array<js::Opt<std::variant<double, js::String>>> x, js::A
     throw js::RangeError(js::String("'x' and 'group' must have the same length"));  // balance.ts:348
   }  // balance.ts:348
   if (!factor) {
-    (x = ::rs::internal::missing::naNumbers<js::Array<js::Opt<std::variant<double, js::String>>>>(x));  // balance.ts:350
+    (x = js::na_numbers(x, [&]() -> js::Array<js::Opt<std::variant<double, js::String>>> { return ::rs::internal::missing::naNumbers<js::Array<js::Opt<std::variant<double, js::String>>>>(x); }));  // balance.ts:350
   }  // balance.ts:350
   ::rs::internal::levels::checkLevelsKeys(js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy(js::Array<js::String>{js::String("group")}), js::arg_copy(js::String("tableOneSmd")));  // balance.ts:352
   (group = js::nullish<js::Array<std::variant<bool, double, js::String>>>(::rs::internal::levels::binaryLevels(js::cast<js::Array<js::Value>>(group), js::arg_copy(js::cast<js::Value>(js::deref(options, "levels")->levels)), js::arg_copy([&]() { auto __o33 = js::make<::rs::_anon::binaryLevels_call>(); __o33->fn = js::String("tableOneSmd"); __o33->name = js::String("group"); return __o33; }())), [&]() { return group; }));  // balance.ts:353

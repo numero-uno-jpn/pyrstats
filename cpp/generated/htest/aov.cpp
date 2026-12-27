@@ -9,7 +9,7 @@ std::array<js::String, 6> Z_TEST_ALTERNATIVE_VALUES = js::module_init<std::array
 std::variant<js::Obj<::rs::models::aovStrata::AovStrataFit>, js::Obj<::rs::models::lm::LmFormulaResult>> aov(std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String> x, js::Opt<std::variant<js::Array<std::variant<double, js::String>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>> g, const js::Opt<js::Obj<::rs::models::lm::LmFormulaOptions>>& options__arg) {
   js::Obj<::rs::models::lm::LmFormulaOptions> options = js::defaulted<js::Obj<::rs::models::lm::LmFormulaOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::models::lm::LmFormulaOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::htest::aov::AOV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::aov::AOV_KEYS), js::arg_copy(js::String("aov"))); }  // aov.ts:92
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(x));  // aov.ts:93
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(x); }));  // aov.ts:93
   (options = js::na_options(options, {"weights"}, [&]() -> js::Obj<::rs::models::lm::LmFormulaOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::lm::LmFormulaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights")})); }));  // aov.ts:94
   (g = ::rs::internal::missing::naLabels<js::Opt<std::variant<js::Array<std::variant<double, js::String>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>>(g));  // aov.ts:95
   if (js::is_string(x)) {
@@ -56,7 +56,7 @@ js::Obj<::rs::models::lm::LmFormulaResult> aovGroups(const std::variant<js::Arra
   if ((js::length(groups) < 2.0)) {
     throw js::RangeError(js::String("contrasts can be applied only to factors with 2 or more levels"));  // aov.ts:128
   }  // aov.ts:128
-  std::variant<js::Obj<::rs::_anon::aovGroups_order2>, js::Obj<::rs::_anon::aovGroups_order>> order = js::cast<std::variant<js::Obj<::rs::_anon::aovGroups_order2>, js::Obj<::rs::_anon::aovGroups_order>>>((labels.includes(js::String("")) ? js::Value(js::Dict<js::Value>()) : js::cast<js::Value>([&]() { auto __o14 = js::make<::rs::_anon::aovGroups_order2>(); __o14->levels = [&]() { auto __o15 = js::make<::rs::_anon::aovGroups_order2_levels>(); __o15->g = labels; return __o15; }(); return __o14; }())));  // aov.ts:134
+  std::variant<js::Obj<::rs::_anon::aovGroups_order>, js::Obj<::rs::_anon::survFrame_levelsCtx>> order = js::cast<std::variant<js::Obj<::rs::_anon::aovGroups_order>, js::Obj<::rs::_anon::survFrame_levelsCtx>>>((labels.includes(js::String("")) ? js::Value(js::Dict<js::Value>()) : js::cast<js::Value>([&]() { auto __o14 = js::make<::rs::_anon::aovGroups_order>(); __o14->levels = [&]() { auto __o15 = js::make<::rs::_anon::aovGroups_order_levels>(); __o15->g = labels; return __o15; }(); return __o14; }())));  // aov.ts:134
   if (!js::is_undefined(g)) {
     return ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::lm::LmFormulaResult>>(js::alt_or_null<js::Obj<::rs::models::lm::LmFormulaResult>>(::rs::htest::aov::aovFormula(js::arg_copy(js::String("y ~ g")), js::arg_copy([&]() { js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> __o17; js::ref(__o17, "y") = js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(js::Array_from<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x))); js::ref(__o17, "g") = js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(::rs::htest::groups::factorLabels(js::cast<js::Array<std::variant<double, js::String>>>(g))); return __o17; }()), js::cast<js::Obj<::rs::models::lm::LmFormulaOptions>>(order))), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage));  // aov.ts:137
   }  // aov.ts:135
@@ -93,7 +93,7 @@ js::Obj<::rs::htest::aov::TukeyHSDResult> TukeyHSD(std::variant<js::Array<double
     ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(g), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::aov::TUKEY_HSD_KEYS), js::arg_copy(js::String("TukeyHSD")));  // aov.ts:245
   }  // aov.ts:245
   if (!js::options_known(options, ::rs::htest::aov::TUKEY_HSD_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::aov::TUKEY_HSD_KEYS), js::arg_copy(js::String("TukeyHSD"))); }  // aov.ts:247
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x));  // aov.ts:248
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x); }));  // aov.ts:248
   (g = ::rs::internal::missing::naLabels<js::Opt<std::variant<js::Array<std::variant<double, js::String>>, js::Obj<::rs::htest::aov::TukeyHSDOptions>>>>(g));  // aov.ts:249
   (g = ::rs::internal::typed::plainArrays<js::Opt<std::variant<js::Array<std::variant<double, js::String>>, js::Obj<::rs::htest::aov::TukeyHSDOptions>>>>(g));  // aov.ts:250
   js::Opt<js::Array<std::variant<double, js::String>>> labels = js::hole<js::Opt<js::Array<std::variant<double, js::String>>>>();  // aov.ts:251
@@ -127,7 +127,7 @@ js::Obj<::rs::htest::aov::TukeyHSDResult> TukeyHSD(std::variant<js::Array<double
   }  // aov.ts:272
   auto __d27 = ::rs::internal::summary::groupMoments(groups);  // aov.ts:274
   double ssw = js::deref(__d27, "ssWithin")->ssWithin;
-  js::Array<double> means = js::deref(__d27, "mean")->mean;
+  js::Array<double> means = js::deref(__d27, "centred")->centred;
   double e = js::deref(__d27, "k")->k;
   bool constant = groups.every([&](js::Array<double> s) -> bool { return s.every([&](double v) -> bool { return js::seq(v, js::get_opt(s, js::ii(0.0))); }); });  // aov.ts:276
   double mse = (constant ? 0.0 : (ssw / df));  // aov.ts:277
@@ -161,8 +161,8 @@ js::Obj<::rs::htest::types::HTest> zTest(std::variant<js::Array<double>, js::Flo
   }  // aov.ts:333
   if (!js::options_known(options, ::rs::htest::aov::Z_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::aov::Z_TEST_KEYS), js::arg_copy(js::String("zTest"))); }  // aov.ts:335
   if (js::Value __c32 = js::string_option(options, js::String("alternative")); !js::is_undefined(__c32)) { ::rs::internal::checkOptions::checkOptionChoice(__c32, js::arg_copy(js::String("alternative")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::aov::Z_TEST_ALTERNATIVE_VALUES), js::arg_copy(js::String("zTest"))); }  // aov.ts:336
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // aov.ts:337
-  (y = ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::htest::aov::ZTestOptions>>>>(y));  // aov.ts:338
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // aov.ts:337
+  (y = js::na_numbers(y, [&]() -> js::Opt<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::htest::aov::ZTestOptions>>> { return ::rs::internal::missing::naNumbers<js::Opt<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::htest::aov::ZTestOptions>>>>(y); }));  // aov.ts:338
   js::Opt<std::variant<js::Array<double>, js::Float64Array>> ys = js::hole<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>();  // aov.ts:339
   if (((!js::is_undefined(y) && !js::is_typed_array(y)) && !js::Array_isArray(y))) {
     (options = js::cast<js::Obj<::rs::htest::aov::ZTestOptions>>(y));  // aov.ts:340
@@ -199,7 +199,7 @@ js::Obj<::rs::htest::types::HTest> zTest(std::variant<js::Array<double>, js::Flo
   if ((js::length(xs) < 3.0)) {
     throw js::RangeError(js::String("x needs at least 3 non-missing values"));  // aov.ts:359
   }  // aov.ts:359
-  if ((!js::is_undefined(yv) && (js::length(js::cast<js::Array<double>>(yv)) < 3.0))) {
+  if ((!js::is_undefined(yv) && (js::length_as<js::Array<double>>(yv) < 3.0))) {
     throw js::RangeError(js::String("y needs at least 3 non-missing values"));  // aov.ts:360
   }  // aov.ts:360
   js::Obj<::rs::_anon::scaleToUnit_Result> sc = ::rs::internal::summary::scaleToUnit(js::arg_copy(js::Array<js::Array<double>>{xs, js::nullish<js::Array<double>>(yv, [&]() { return js::Array<double>{}; }), js::Array<double>{js::cast<double>(sigmaX), js::nullish<double>(sigmaY, [&]() { return 0.0; })}}));  // aov.ts:364
@@ -212,48 +212,50 @@ js::Obj<::rs::htest::types::HTest> zTest(std::variant<js::Array<double>, js::Flo
   double syS = __d37[1];
   double meanX = ::rs::internal::summary::meanDD(js::cast<std::variant<js::Array<double>, js::Float64Array>>(xS))[0];  // aov.ts:367
   double meanY = (js::is_undefined(yv) ? js::NaN : ::rs::internal::summary::meanDD(js::cast<std::variant<js::Array<double>, js::Float64Array>>(yS))[0]);  // aov.ts:368
-  double se = (js::is_undefined(yv) ? (sxS / js::Math::sqrt(js::length(xs))) : js::Math::sqrt(((js::pow(sxS, 2.0) / js::length(xs)) + (js::pow(syS, 2.0) / js::length(js::cast<js::Array<double>>(yv))))));  // aov.ts:369
-  double target = (js::is_undefined(yv) ? meanX : (meanX - meanY));  // aov.ts:370
-  double z = js::NaN;  // aov.ts:374
+  double se = (js::is_undefined(yv) ? (sxS / js::Math::sqrt(js::length(xs))) : js::Math::sqrt(((js::pow(sxS, 2.0) / js::length(xs)) + (js::pow(syS, 2.0) / js::length_as<js::Array<double>>(yv)))));  // aov.ts:369
+  double target = (js::is_undefined(yv) ? meanX : ::rs::internal::summary::meanDifference(xS, yS, meanX, meanY));  // aov.ts:370
+  double muS = ::rs::internal::summary::ldexp(mu, (-k));  // aov.ts:372
+  double effect = (js::is_undefined(yv) ? ::rs::internal::summary::meanLess(xS, muS, meanX) : (target - muS));  // aov.ts:373
+  double z = js::NaN;  // aov.ts:377
   if ((se >= js::pow(2.0, (-1022.0)))) {
-    (z = (((target - ::rs::internal::summary::ldexp(mu, (-k)))) / se));  // aov.ts:375
-  }  // aov.ts:375
+    (z = (effect / se));  // aov.ts:378
+  }  // aov.ts:378
   else {
-    js::Obj<::rs::_anon::scaleToUnit_Result> own = ::rs::internal::summary::scaleToUnit(js::arg_copy(js::Array<js::Array<double>>{js::Array<double>{js::cast<double>(sigmaX), js::nullish<double>(sigmaY, [&]() { return 0.0; })}}));  // aov.ts:377
-    auto __d38 = js::cast<std::array<double, 2>>(js::get_opt(js::deref(own, "groups")->groups, js::ii(0.0)));  // aov.ts:378
+    js::Obj<::rs::_anon::scaleToUnit_Result> own = ::rs::internal::summary::scaleToUnit(js::arg_copy(js::Array<js::Array<double>>{js::Array<double>{js::cast<double>(sigmaX), js::nullish<double>(sigmaY, [&]() { return 0.0; })}}));  // aov.ts:380
+    auto __d38 = js::cast<std::array<double, 2>>(js::get_opt(js::deref(own, "groups")->groups, js::ii(0.0)));  // aov.ts:381
     double sxO = __d38[0];
     double syO = __d38[1];
-    double seO = (js::is_undefined(yv) ? (sxO / js::Math::sqrt(js::length(xs))) : js::Math::sqrt(((js::pow(sxO, 2.0) / js::length(xs)) + (js::pow(syO, 2.0) / js::length(js::cast<js::Array<double>>(yv))))));  // aov.ts:379
-    (z = [&]() -> double { auto __arg39 = (((target - ::rs::internal::summary::ldexp(mu, (-k)))) / seO); auto __arg40 = (k - js::deref(own, "k")->k); return ::rs::internal::summary::ldexp(__arg39, __arg40); }());  // aov.ts:380
+    double seO = (js::is_undefined(yv) ? (sxO / js::Math::sqrt(js::length(xs))) : js::Math::sqrt(((js::pow(sxO, 2.0) / js::length(xs)) + (js::pow(syO, 2.0) / js::length_as<js::Array<double>>(yv)))));  // aov.ts:382
+    (z = ::rs::internal::summary::ldexp((effect / seO), (k - js::deref(own, "k")->k)));  // aov.ts:383
   }
-  double pValue = js::NaN;  // aov.ts:383
-  std::array<double, 2> confInt = js::hole<std::array<double, 2>>();  // aov.ts:384
+  double pValue = js::NaN;  // aov.ts:386
+  std::array<double, 2> confInt = js::hole<std::array<double, 2>>();  // aov.ts:387
   if ((alternative == std::string_view("less", 4))) {
-    (pValue = js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(z))));  // aov.ts:386
-    (confInt = std::array<double, 2>{(-js::Infinity), (target + (js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(confLevel))) * se))});  // aov.ts:387
-  }  // aov.ts:385
+    (pValue = js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(z))));  // aov.ts:389
+    (confInt = std::array<double, 2>{(-js::Infinity), (target + (js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(confLevel))) * se))});  // aov.ts:390
+  }  // aov.ts:388
   else {
     if ((alternative == std::string_view("greater", 7))) {
-      (pValue = js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(z), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o41 = js::make<::rs::distributions::normal::NormalOptions>(); __o41->lowerTail = js::cast<js::Opt<bool>>(false); return __o41; }()))));  // aov.ts:389
-      (confInt = std::array<double, 2>{(target - (js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(confLevel))) * se)), js::Infinity});  // aov.ts:390
-    }  // aov.ts:388
+      (pValue = js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(z), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o39 = js::make<::rs::distributions::normal::NormalOptions>(); __o39->lowerTail = js::cast<js::Opt<bool>>(false); return __o39; }()))));  // aov.ts:392
+      (confInt = std::array<double, 2>{(target - (js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(confLevel))) * se)), js::Infinity});  // aov.ts:393
+    }  // aov.ts:391
     else {
-      (pValue = (2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(z))))))));  // aov.ts:392
-      double a2 = (((1.0 - confLevel)) / 2.0);  // aov.ts:394
-      double half = (js::cast<double>((((a2 < 1e-8) ? ::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(a2), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o42 = js::make<::rs::distributions::normal::NormalOptions>(); __o42->lowerTail = js::cast<js::Opt<bool>>(false); return __o42; }())) : ::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (((1.0 - confLevel)) / 2.0)))))))) * se);  // aov.ts:395
-      (confInt = std::array<double, 2>{(target - half), (target + half)});  // aov.ts:396
+      (pValue = (2.0 * js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(z))))))));  // aov.ts:395
+      double a2 = (((1.0 - confLevel)) / 2.0);  // aov.ts:397
+      double half = (js::cast<double>((((a2 < 1e-8) ? ::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(a2), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_NormalOptions>>>([&]() { auto __o40 = js::make<::rs::distributions::normal::NormalOptions>(); __o40->lowerTail = js::cast<js::Opt<bool>>(false); return __o40; }())) : ::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (((1.0 - confLevel)) / 2.0)))))))) * se);  // aov.ts:398
+      (confInt = std::array<double, 2>{(target - half), (target + half)});  // aov.ts:399
     }
   }
-  (confInt = std::array<double, 2>{::rs::internal::summary::ldexp(confInt[0], k), ::rs::internal::summary::ldexp(confInt[1], k)});  // aov.ts:398
-  bool twoSample = !js::is_undefined(yv);  // aov.ts:399
+  (confInt = std::array<double, 2>{::rs::internal::summary::ldexp(confInt[0], k), ::rs::internal::summary::ldexp(confInt[1], k)});  // aov.ts:401
+  bool twoSample = !js::is_undefined(yv);  // aov.ts:402
   auto reported = [&](js::Array<double> v, js::Array<double> vS, double m) -> double {
   if (!(((k > 0.0) && v.some([&](double t, double j) -> bool { return ((t != 0.0) && (js::Math::abs(js::get(vS, js::ii(j))) < js::pow(2.0, (-1022.0)))); })))) {
-    return ::rs::internal::summary::ldexp(m, k);  // aov.ts:404
-  }  // aov.ts:404
-  double own = js::Math::max(js::deref(::rs::internal::summary::scaleToUnit(js::arg_copy(js::Array<js::Array<double>>{v})), "k")->k, 0.0);  // aov.ts:405
-  return ::rs::internal::summary::ldexp(::rs::internal::summary::meanDD(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(((own == 0.0) ? v : js::cast<js::Array<double>>(v.map([&](double t) -> double { return ::rs::internal::summary::ldexp(t, (-own)); }))))))[0], own);  // aov.ts:406
-};  // aov.ts:403
-  return js::cast<js::Obj<::rs::htest::types::HTest>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::zTest_Anon>>([&]() { auto __o43 = js::make<::rs::_anon::zTest_Anon>(); __o43->method = (twoSample ? js::String("Two-sample z-Test") : js::String("One-sample z-Test")); __o43->alternative = alternative; __o43->statistic = z; __o43->statisticName = js::String("z"); __o43->pValue = pValue; __o43->confInt = confInt; __o43->confLevel = confLevel; __o43->estimate = (twoSample ? js::cast<std::variant<double, js::Array<double>>>(js::Array<double>{js::fn_of(reported, "reported")(xs, xS, meanX), js::fn_of(reported, "reported")(js::cast<js::Array<double>>(yv), yS, meanY)}) : js::cast<std::variant<double, js::Array<double>>>(js::fn_of(reported, "reported")(xs, xS, meanX))); __o43->estimateNames = (twoSample ? js::cast<std::variant<js::Array<js::String>, js::String>>(js::Array<js::String>{js::String("mean of x"), js::String("mean of y")}) : js::cast<std::variant<js::Array<js::String>, js::String>>(js::String("mean of x"))); __o43->nullValue = mu; __o43->nullValueName = (twoSample ? js::String("difference in means") : js::String("mean")); __o43->warnings = js::Array<js::Undefined>{}; return __o43; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)));  // aov.ts:408
+    return ::rs::internal::summary::ldexp(m, k);  // aov.ts:407
+  }  // aov.ts:407
+  double own = js::Math::max(js::deref(::rs::internal::summary::scaleToUnit(js::arg_copy(js::Array<js::Array<double>>{v})), "k")->k, 0.0);  // aov.ts:408
+  return ::rs::internal::summary::ldexp(::rs::internal::summary::meanDD(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(((own == 0.0) ? v : js::cast<js::Array<double>>(v.map([&](double t) -> double { return ::rs::internal::summary::ldexp(t, (-own)); }))))))[0], own);  // aov.ts:409
+};  // aov.ts:406
+  return js::cast<js::Obj<::rs::htest::types::HTest>>(::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::zTest_Anon>>([&]() { auto __o41 = js::make<::rs::_anon::zTest_Anon>(); __o41->method = (twoSample ? js::String("Two-sample z-Test") : js::String("One-sample z-Test")); __o41->alternative = alternative; __o41->statistic = z; __o41->statisticName = js::String("z"); __o41->pValue = pValue; __o41->confInt = confInt; __o41->confLevel = confLevel; __o41->estimate = (twoSample ? js::cast<std::variant<double, js::Array<double>>>(js::Array<double>{js::fn_of(reported, "reported")(xs, xS, meanX), js::fn_of(reported, "reported")(js::cast<js::Array<double>>(yv), yS, meanY)}) : js::cast<std::variant<double, js::Array<double>>>(js::fn_of(reported, "reported")(xs, xS, meanX))); __o41->estimateNames = (twoSample ? js::cast<std::variant<js::Array<js::String>, js::String>>(js::Array<js::String>{js::String("mean of x"), js::String("mean of y")}) : js::cast<std::variant<js::Array<js::String>, js::String>>(js::String("mean of x"))); __o41->nullValue = mu; __o41->nullValueName = (twoSample ? js::String("difference in means") : js::String("mean")); __o41->warnings = js::Array<js::Undefined>{}; return __o41; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)));  // aov.ts:411
 }
 
 }  // namespace rs::htest::aov

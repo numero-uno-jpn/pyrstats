@@ -6,7 +6,7 @@ std::array<js::String, 7> FISHER_TEST_KEYS = js::module_init<std::array<js::Stri
 js::Obj<::rs::htest::fisherTest::FisherTestResult> fisherTest(js::Array<std::variant<js::Array<double>, js::Float64Array>> x, const js::Opt<js::Obj<::rs::htest::fisherTest::FisherTestOptions>>& options__arg) {
   js::Obj<::rs::htest::fisherTest::FisherTestOptions> options = js::defaulted<js::Obj<::rs::htest::fisherTest::FisherTestOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::htest::fisherTest::FisherTestOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::htest::fisherTest::FISHER_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::fisherTest::FISHER_TEST_KEYS), js::arg_copy(js::String("fisherTest"))); }  // fisherTest.ts:149
-  (x = ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x));  // fisherTest.ts:150
+  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // fisherTest.ts:150
   double nr = js::length(x);  // fisherTest.ts:151
   if (((nr > 0.0) && x.every([&](std::variant<js::Array<double>, js::Float64Array> r) -> bool { return (!js::Array_isArray(r) && !js::is_typed_array(r)); }))) {
     throw js::TypeError(js::String("if 'x' is not a matrix, 'y' must be given"));  // fisherTest.ts:153

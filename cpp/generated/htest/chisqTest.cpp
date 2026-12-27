@@ -29,7 +29,7 @@ js::Obj<::rs::htest::chisqTest::ChisqTestResult> chisqTest(std::variant<js::Arra
   if (!js::is_undefined([&]() -> js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> { auto __o2 = (js::cast<js::Opt<js::Obj<::rs::htest::chisqTest::ChisqTestOptions>>>(yOrOptions)); if (js::is_nullish(__o2)) return js::cast<js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::htest::chisqTest::ChisqTestOptions>>(__o2), "levels")->levels; }())) {
     throw js::RangeError(js::String("chisqTest: levels apply to the form (x, y) of two factors"));  // chisqTest.ts:214
   }  // chisqTest.ts:214
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Opt<std::variant<js::Null, js::String>>>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x));  // chisqTest.ts:216
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<js::Opt<std::variant<js::Null, js::String>>>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Opt<std::variant<js::Null, js::String>>>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x); }));  // chisqTest.ts:216
   ::rs::htest::types::checkNotCharacter(js::cast<js::Value>(x));  // chisqTest.ts:217
   return ::rs::internal::warnings::reported<js::Obj<::rs::htest::chisqTest::ChisqTestResult>>(js::arg_copy(js::String("chisqTest")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::chisqTest::ChisqTestResult>>(::rs::htest::chisqTest::chisqCounts(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(x), js::arg_copy(js::nullish<js::Obj<::rs::htest::chisqTest::ChisqTestOptions>>((js::cast<js::Opt<js::Obj<::rs::htest::chisqTest::ChisqTestOptions>>>(yOrOptions)), [&]() { return [&]() { auto __o3 = js::make<::rs::htest::chisqTest::ChisqTestOptions>();  return __o3; }(); }))), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::cellUsage(js::cast<js::Value>(x))))), js::Array<js::Value>{});  // chisqTest.ts:218
 }
@@ -110,7 +110,7 @@ double monteCarloP(const std::variant<js::Array<double>, js::Float64Array>& sims
   double threshold = (((1.0 - (64.0 * js::Number::EPSILON))) * stat);  // chisqTest.ts:283
   double count = 0.0;  // chisqTest.ts:284
   for (double i = 0.0; (i < js::length(sims)); i++) {
-    if ((js::cast<double>(js::visit_as<js::Opt<double>>(sims, [&](const auto& __v14) { return js::get(__v14, i); })) >= threshold)) {
+    if ((js::visit_as<double>(sims, [&](const auto& __v14) { return js::get(__v14, js::ii(i)); }) >= threshold)) {
       count++;  // chisqTest.ts:285
     }  // chisqTest.ts:285
   }  // chisqTest.ts:285

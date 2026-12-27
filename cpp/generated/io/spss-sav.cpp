@@ -859,7 +859,7 @@ void applyVariableDisplayParameters(const js::Array<js::Obj<::rs::io::spss_sav::
     return;  // spss-sav.ts:905
   }  // spss-sav.ts:905
   js::Obj<::rs::io::spss_sav::RawInfo> record = js::get(records, js::ii(0.0));  // spss-sav.ts:907
-  double entries = js::cast<double>(variables.reduce([&](double n, js::Obj<::rs::io::spss_sav::ParsedVariable> v) -> double { return (n + (js::nullish<double>([&]() -> js::Opt<double> { auto __o42 = js::deref(v, "segmentSlots")->segmentSlots; if (js::is_nullish(__o42)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o42))); }(), [&]() { return 1.0; }))); }, 0.0));  // spss-sav.ts:909
+  double entries = js::cast<double>(variables.reduce([&](double n, js::Obj<::rs::io::spss_sav::ParsedVariable> v) -> double { return (n + (js::nullish<double>([&]() -> js::Opt<double> { auto __o42 = js::deref(v, "segmentSlots")->segmentSlots; if (js::is_nullish(__o42)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o42)); }(), [&]() { return 1.0; }))); }, 0.0));  // spss-sav.ts:909
   if (((js::deref(record, "size")->size != 4.0) || (((js::deref(record, "count")->count != (entries * 2.0)) && (js::deref(record, "count")->count != (entries * 3.0)))))) {
     throw js::thrown(::rs::io::spss_sav::savSyntax(js::arg_copy(js::String("SPSS SAV: malformed variable display parameter record.")), js::arg_copy(js::String("INVALID_DISPLAY_PARAMETER_LAYOUT")), js::deref(record, "offset")->offset, js::arg_copy(js::String("info-record:11")), js::cast<js::Opt<double>>(js::deref(record, "record")->record)));  // spss-sav.ts:911
   }  // spss-sav.ts:910
@@ -887,7 +887,7 @@ void applyVariableDisplayParameters(const js::Array<js::Obj<::rs::io::spss_sav::
       throw js::thrown(::rs::io::spss_sav::savSyntax(js::arg_copy(js::String("SPSS SAV: invalid variable display width.")), js::arg_copy(js::String("INVALID_DISPLAY_WIDTH")), ((js::deref(record, "offset")->offset + offset) - ((hasWidth ? 8.0 : 4.0))), js::arg_copy(js::String("info-record:11")), js::cast<js::Opt<double>>(js::deref(record, "record")->record)));  // spss-sav.ts:931
     }  // spss-sav.ts:931
     (js::deref(variable, "display")->display = js::cast<js::Opt<js::Obj<::rs::io::spss_sav::SpssSavVariableDisplayMetadata>>>([&]() { auto __o43 = js::make<::rs::io::spss_sav::SpssSavVariableDisplayMetadata>(); __o43->measure = js::get(measures, measureCode); __o43->width = width; __o43->alignment = js::get(alignments, alignmentCode); return __o43; }()));  // spss-sav.ts:932
-    (offset += ((((js::nullish<double>([&]() -> js::Opt<double> { auto __o44 = js::deref(variable, "segmentSlots")->segmentSlots; if (js::is_nullish(__o44)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o44))); }(), [&]() { return 1.0; })) - 1.0)) * ((hasWidth ? 12.0 : 8.0))));  // spss-sav.ts:938
+    (offset += ((((js::nullish<double>([&]() -> js::Opt<double> { auto __o44 = js::deref(variable, "segmentSlots")->segmentSlots; if (js::is_nullish(__o44)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o44)); }(), [&]() { return 1.0; })) - 1.0)) * ((hasWidth ? 12.0 : 8.0))));  // spss-sav.ts:938
   }  // spss-sav.ts:918
 }
 

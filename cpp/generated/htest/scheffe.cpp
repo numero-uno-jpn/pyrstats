@@ -8,7 +8,7 @@ std::array<js::String, 1> KENDALL_W_KEYS = js::module_init<std::array<js::String
 js::Obj<::rs::htest::multipleComparisons::PMCMRResult> scheffeTest(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::groups::GroupLevelsOptions>>& options__arg) {
   js::Obj<::rs::htest::groups::GroupLevelsOptions> options = js::defaulted<js::Obj<::rs::htest::groups::GroupLevelsOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::htest::groups::GroupLevelsOptions>();  return __o2; }(); });
   if (!js::options_known(options, ::rs::htest::scheffe::SCHEFFE_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::scheffe::SCHEFFE_TEST_KEYS), js::arg_copy(js::String("scheffeTest"))); }  // scheffe.ts:54
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // scheffe.ts:55
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // scheffe.ts:55
   (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // scheffe.ts:56
   if (js::Array_from<double>(x).some([&](double v) -> bool { return ((v == js::Infinity) || (v == (-js::Infinity))); })) {
     throw js::RangeError(js::String("infinite values are not allowed"));  // scheffe.ts:57
@@ -27,7 +27,7 @@ js::Obj<::rs::htest::multipleComparisons::PMCMRResult> scheffeTest(std::variant<
 js::Obj<::rs::htest::scheffe::ScheffePostHocResult> scheffePostHoc(std::variant<js::Array<double>, js::Float64Array> x, js::Array<std::variant<double, js::String>> g, const js::Opt<js::Obj<::rs::htest::scheffe::ScheffePostHocOptions>>& options__arg) {
   js::Obj<::rs::htest::scheffe::ScheffePostHocOptions> options = js::defaulted<js::Obj<::rs::htest::scheffe::ScheffePostHocOptions>>(options__arg, [&]() { return [&]() { auto __o7 = js::make<::rs::htest::scheffe::ScheffePostHocOptions>();  return __o7; }(); });
   if (!js::options_known(options, ::rs::htest::scheffe::SCHEFFE_POST_HOC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::scheffe::SCHEFFE_POST_HOC_KEYS), js::arg_copy(js::String("scheffePostHoc"))); }  // scheffe.ts:126
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // scheffe.ts:127
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // scheffe.ts:127
   (options = js::na_options(options, {"contrasts"}, [&]() -> js::Obj<::rs::htest::scheffe::ScheffePostHocOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::scheffe::ScheffePostHocOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("contrasts")})); }));  // scheffe.ts:128
   (g = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(g));  // scheffe.ts:129
   js::Opt<double> confLevel = (js::is_undefined(js::deref(options, "confLevel")->confLevel) ? js::cast<js::Opt<double>>(0.95) : js::cast<js::Opt<double>>(js::deref(options, "confLevel")->confLevel));  // scheffe.ts:130
@@ -46,6 +46,7 @@ js::Obj<::rs::htest::scheffe::ScheffePostHocResult> scheffePostHoc(std::variant<
   double s2 = js::deref(__d8, "s2")->s2;
   double df = js::deref(__d8, "df")->df;
   double e = js::deref(__d8, "k")->k;
+  double origin = js::deref(__d8, "origin")->origin;
   double k = js::deref(d, "k")->k;  // scheffe.ts:139
   js::Array<js::Array<double>> cols = js::hole<js::Array<js::Array<double>>>();  // scheffe.ts:140
   js::Array<js::String> names = js::hole<js::Array<js::String>>();  // scheffe.ts:141
@@ -86,65 +87,69 @@ js::Obj<::rs::htest::scheffe::ScheffePostHocResult> scheffePostHoc(std::variant<
       (est += (js::get(c, js::ii(i)) * js::get(m, js::ii(i))));  // scheffe.ts:175
       (v += (((js::get(c, js::ii(i)) * js::get(c, js::ii(i)))) / js::get(js::deref(d, "n")->n, js::ii(i))));  // scheffe.ts:176
     }  // scheffe.ts:174
-    double se = ::rs::internal::summary::ldexp(js::Math::sqrt((s2 * v)), e);  // scheffe.ts:178
-    (est = ::rs::internal::summary::ldexp(est, e));  // scheffe.ts:179
-    diff.push(est);  // scheffe.ts:180
-    lower.push((est - (half * se)));  // scheffe.ts:181
-    upper.push((est + (half * se)));  // scheffe.ts:182
-    pValue.push(js::cast<double>(::rs::distributions::f::pf(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((js::pow(((est / se)), 2.0) / ((k - 1.0))))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((k - 1.0))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o9 = js::make<::rs::_anon::pbetaScalar_options>(); __o9->lowerTail = js::cast<js::Opt<bool>>(false); return __o9; }()))));  // scheffe.ts:183
+    double sum = ((origin == 0.0) ? 0.0 : js::cast<double>(c.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)));  // scheffe.ts:179
+    if ((js::Math::abs(sum) > (1e-12 * js::Math_max_of(js::cast<js::Array<double>>(c.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))))))) {
+      (est += (sum * origin));  // scheffe.ts:180
+    }  // scheffe.ts:180
+    double se = ::rs::internal::summary::ldexp(js::Math::sqrt((s2 * v)), e);  // scheffe.ts:181
+    (est = ::rs::internal::summary::ldexp(est, e));  // scheffe.ts:182
+    diff.push(est);  // scheffe.ts:183
+    lower.push((est - (half * se)));  // scheffe.ts:184
+    upper.push((est + (half * se)));  // scheffe.ts:185
+    pValue.push(js::cast<double>(::rs::distributions::f::pf(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((js::pow(((est / se)), 2.0) / ((k - 1.0))))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((k - 1.0))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o9 = js::make<::rs::_anon::pbetaScalar_options>(); __o9->lowerTail = js::cast<js::Opt<bool>>(false); return __o9; }()))));  // scheffe.ts:186
   }  // scheffe.ts:171
-  return js::cast<js::Obj<::rs::htest::scheffe::ScheffePostHocResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::scheffePostHoc_Anon>>(js::arg_copy(js::String("scheffePostHoc")), ::rs::htest::multipleComparisons::withLayoutUsage<js::Obj<::rs::_anon::scheffePostHoc_Anon>>(d, [&]() { auto __o10 = js::make<::rs::_anon::scheffePostHoc_Anon>(); __o10->names = names; __o10->diff = diff; __o10->lower = lower; __o10->upper = upper; __o10->pValue = pValue; __o10->confLevel = confLevel; __o10->df = df; __o10->warnings = js::Array<js::Undefined>{}; return __o10; }()), js::Array<js::Value>{}));  // scheffe.ts:185
+  return js::cast<js::Obj<::rs::htest::scheffe::ScheffePostHocResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::scheffePostHoc_Anon>>(js::arg_copy(js::String("scheffePostHoc")), ::rs::htest::multipleComparisons::withLayoutUsage<js::Obj<::rs::_anon::scheffePostHoc_Anon>>(d, [&]() { auto __o10 = js::make<::rs::_anon::scheffePostHoc_Anon>(); __o10->names = names; __o10->diff = diff; __o10->lower = lower; __o10->upper = upper; __o10->pValue = pValue; __o10->confLevel = confLevel; __o10->df = df; __o10->warnings = js::Array<js::Undefined>{}; return __o10; }()), js::Array<js::Value>{}));  // scheffe.ts:188
 }
 
-// scheffe.ts:239
+// scheffe.ts:242
 js::Obj<::rs::htest::scheffe::KendallWResult> kendallW(js::Array<js::Array<double>> ratings, const js::Opt<js::Obj<::rs::htest::scheffe::KendallWOptions>>& options__arg) {
   js::Obj<::rs::htest::scheffe::KendallWOptions> options = js::defaulted<js::Obj<::rs::htest::scheffe::KendallWOptions>>(options__arg, [&]() { return [&]() { auto __o12 = js::make<::rs::htest::scheffe::KendallWOptions>();  return __o12; }(); });
-  if (!js::options_known(options, ::rs::htest::scheffe::KENDALL_W_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::scheffe::KENDALL_W_KEYS), js::arg_copy(js::String("kendallW"))); }  // scheffe.ts:241
-  (ratings = ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(ratings));  // scheffe.ts:242
-  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("correct")}));  // scheffe.ts:244
-  bool correct = js::nullish<bool>(js::deref(options, "correct")->correct, [&]() { return false; });  // scheffe.ts:245
-  double m = js::nullish<double>([&]() -> js::Opt<double> { auto __o13 = js::get_opt(ratings, js::ii(0.0)); if (js::is_nullish(__o13)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o13))); }(), [&]() { return 0.0; });  // scheffe.ts:246
+  if (!js::options_known(options, ::rs::htest::scheffe::KENDALL_W_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::scheffe::KENDALL_W_KEYS), js::arg_copy(js::String("kendallW"))); }  // scheffe.ts:244
+  (ratings = js::na_numbers(ratings, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(ratings); }));  // scheffe.ts:245
+  ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("correct")}));  // scheffe.ts:247
+  bool correct = js::nullish<bool>(js::deref(options, "correct")->correct, [&]() { return false; });  // scheffe.ts:248
+  double m = js::nullish<double>([&]() -> js::Opt<double> { auto __o13 = js::get_opt(ratings, js::ii(0.0)); if (js::is_nullish(__o13)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o13)); }(), [&]() { return 0.0; });  // scheffe.ts:249
   if (((js::length(ratings) == 0.0) || (m == 0.0))) {
-    throw js::RangeError(js::String("'ratings' must have at least one subject and one rater"));  // scheffe.ts:247
-  }  // scheffe.ts:247
+    throw js::RangeError(js::String("'ratings' must have at least one subject and one rater"));  // scheffe.ts:250
+  }  // scheffe.ts:250
   if (ratings.some([&](js::Array<double> r) -> bool { return (js::length(r) != m); })) {
-    throw js::RangeError(js::String("the rows of 'ratings' must have the same length"));  // scheffe.ts:248
-  }  // scheffe.ts:248
-  js::Obj<::rs::internal::dataUsage::Usage> usage = js::make<::rs::internal::dataUsage::Usage>(js::String("row"), js::length(ratings));  // scheffe.ts:250
+    throw js::RangeError(js::String("the rows of 'ratings' must have the same length"));  // scheffe.ts:251
+  }  // scheffe.ts:251
+  js::Obj<::rs::internal::dataUsage::Usage> usage = js::make<::rs::internal::dataUsage::Usage>(js::String("row"), js::length(ratings));  // scheffe.ts:253
   ratings.forEach([&](js::Array<double> r, double i) -> void { r.forEach([&](double v, double j) -> void {
   if (js::Number::isNaN(v)) {
-    js::deref(usage, "drop")->drop(i, js::String("missing"), js::cast<js::Opt<js::String>>(js::concat(js::String("rater "), (j + 1.0))));  // scheffe.ts:251
-  }  // scheffe.ts:251
-}); });  // scheffe.ts:251
-  js::Array<js::Array<double>> rows = ratings.filter([&](js::Array<double> r) -> bool { return r.every([&](double v) -> bool { return !js::Number::isNaN(v); }); });  // scheffe.ts:252
-  double n = js::length(rows);  // scheffe.ts:253
-  if ((n < 2.0)) {
-    throw js::RangeError(js::String("at least two subjects with complete ratings are needed"));  // scheffe.ts:254
+    js::deref(usage, "drop")->drop(i, js::String("missing"), js::cast<js::Opt<js::String>>(js::concat(js::String("rater "), (j + 1.0))));  // scheffe.ts:254
   }  // scheffe.ts:254
-  js::Array<double> sums = js::Array<double>::of_length(n).fill(0.0);  // scheffe.ts:255
-  double tieSum = 0.0;  // scheffe.ts:256
+}); });  // scheffe.ts:254
+  js::Array<js::Array<double>> rows = ratings.filter([&](js::Array<double> r) -> bool { return r.every([&](double v) -> bool { return !js::Number::isNaN(v); }); });  // scheffe.ts:255
+  double n = js::length(rows);  // scheffe.ts:256
+  if ((n < 2.0)) {
+    throw js::RangeError(js::String("at least two subjects with complete ratings are needed"));  // scheffe.ts:257
+  }  // scheffe.ts:257
+  js::Array<double> sums = js::Array<double>::of_length(n).fill(0.0);  // scheffe.ts:258
+  double tieSum = 0.0;  // scheffe.ts:259
   for (double j = 0.0; (j < m); j++) {
-    js::Array<double> col = js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }));  // scheffe.ts:258
-    auto __d14 = ::rs::internal::sortNumbers::rankAndTies(col);  // scheffe.ts:259
+    js::Array<double> col = js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }));  // scheffe.ts:261
+    auto __d14 = ::rs::internal::sortNumbers::rankAndTies(col);  // scheffe.ts:262
     js::Array<double> rk = js::deref(__d14, "ranks")->ranks;
     js::Array<double> ties = js::deref(__d14, "ties")->ties;
     for (double i = 0.0; (i < n); i++) {
-      (js::ref(sums, js::ii(i)) += js::get(rk, js::ii(i)));  // scheffe.ts:260
-    }  // scheffe.ts:260
+      (js::ref(sums, js::ii(i)) += js::get(rk, js::ii(i)));  // scheffe.ts:263
+    }  // scheffe.ts:263
     for (double t : js::arg_copy(ties)) {
-      (tieSum += (((t * t) * t) - t));  // scheffe.ts:261
-    }  // scheffe.ts:261
-  }  // scheffe.ts:257
-  double mean = (((m * ((n + 1.0)))) / 2.0);  // scheffe.ts:264
-  double S = 0.0;  // scheffe.ts:265
+      (tieSum += (((t * t) * t) - t));  // scheffe.ts:264
+    }  // scheffe.ts:264
+  }  // scheffe.ts:260
+  double mean = (((m * ((n + 1.0)))) / 2.0);  // scheffe.ts:267
+  double S = 0.0;  // scheffe.ts:268
   for (double s : js::arg_copy(sums)) {
-    (S += js::pow(((s - mean)), 2.0));  // scheffe.ts:266
-  }  // scheffe.ts:266
-  double denom = (correct ? (((m * m) * ((((n * n) * n) - n))) - (m * tieSum)) : ((m * m) * ((((n * n) * n) - n))));  // scheffe.ts:267
-  double W = (((12.0 * S)) / denom);  // scheffe.ts:268
-  double statistic = ((m * ((n - 1.0))) * W);  // scheffe.ts:269
-  js::Array<js::String> warnings = ((!correct && (tieSum > 0.0)) ? js::Array<js::String>{js::String("Coefficient may be incorrect due to ties")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}));  // scheffe.ts:270
-  return js::cast<js::Obj<::rs::htest::scheffe::KendallWResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::kendallW_Anon>>(js::arg_copy(js::String("kendallW")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::kendallW_Anon>>([&]() { auto __o15 = js::make<::rs::_anon::kendallW_Anon>(); __o15->method = (correct ? js::String("Kendall's coefficient of concordance Wt") : js::String("Kendall's coefficient of concordance W")); __o15->subjects = n; __o15->raters = m; __o15->value = W; __o15->statistic = statistic; __o15->df = (n - 1.0); __o15->pValue = (js::Number::isNaN(statistic) ? js::NaN : js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(statistic), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((n - 1.0))), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o16 = js::make<::rs::_anon::pbetaScalar_options>(); __o16->lowerTail = js::cast<js::Opt<bool>>(false); return __o16; }())))); __o15->warnings = warnings; return __o15; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)), js::Array<js::Value>{}));  // scheffe.ts:271
+    (S += js::pow(((s - mean)), 2.0));  // scheffe.ts:269
+  }  // scheffe.ts:269
+  double denom = (correct ? (((m * m) * ((((n * n) * n) - n))) - (m * tieSum)) : ((m * m) * ((((n * n) * n) - n))));  // scheffe.ts:270
+  double W = (((12.0 * S)) / denom);  // scheffe.ts:271
+  double statistic = ((m * ((n - 1.0))) * W);  // scheffe.ts:272
+  js::Array<js::String> warnings = ((!correct && (tieSum > 0.0)) ? js::Array<js::String>{js::String("Coefficient may be incorrect due to ties")} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}));  // scheffe.ts:273
+  return js::cast<js::Obj<::rs::htest::scheffe::KendallWResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::kendallW_Anon>>(js::arg_copy(js::String("kendallW")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::kendallW_Anon>>([&]() { auto __o15 = js::make<::rs::_anon::kendallW_Anon>(); __o15->method = (correct ? js::String("Kendall's coefficient of concordance Wt") : js::String("Kendall's coefficient of concordance W")); __o15->subjects = n; __o15->raters = m; __o15->value = W; __o15->statistic = statistic; __o15->df = (n - 1.0); __o15->pValue = (js::Number::isNaN(statistic) ? js::NaN : js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(statistic), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((n - 1.0))), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o16 = js::make<::rs::_anon::pbetaScalar_options>(); __o16->lowerTail = js::cast<js::Opt<bool>>(false); return __o16; }())))); __o15->warnings = warnings; return __o15; }(), js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(usage)), js::Array<js::Value>{}));  // scheffe.ts:274
 }
 
 }  // namespace rs::htest::scheffe

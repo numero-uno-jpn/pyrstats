@@ -9,9 +9,9 @@ js::Obj<::rs::models::concordance::ConcordanceResult> concordance(std::variant<j
     ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(status), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::concordance::CONCORDANCE_KEYS), js::arg_copy(js::String("concordance")));  // concordance.ts:98
   }  // concordance.ts:98
   if (!js::options_known(options, ::rs::models::concordance::CONCORDANCE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::concordance::CONCORDANCE_KEYS), js::arg_copy(js::String("concordance"))); }  // concordance.ts:100
-  (time = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Obj<::rs::models::coxph::CoxphResult>>>(time));  // concordance.ts:103
+  (time = js::na_numbers(time, [&]() -> std::variant<js::Array<double>, js::Obj<::rs::models::coxph::CoxphResult>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Obj<::rs::models::coxph::CoxphResult>>>(time); }));  // concordance.ts:103
   (status = ::rs::internal::missing::naOptions<js::Opt<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Obj<::rs::models::concordance::ConcordanceOptions>>>>(status, js::arg_copy(js::Array<js::String>{js::String("weights")})));  // concordance.ts:104
-  (x = ::rs::internal::missing::naNumbers<js::Opt<js::Array<double>>>(x));  // concordance.ts:105
+  (x = js::na_numbers(x, [&]() -> js::Opt<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Opt<js::Array<double>>>(x); }));  // concordance.ts:105
   (options = js::na_options(options, {"weights"}, [&]() -> js::Obj<::rs::models::concordance::ConcordanceOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::concordance::ConcordanceOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights")})); }));  // concordance.ts:106
   (status = ::rs::internal::missing::naLabelOptions<js::Opt<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Obj<::rs::models::concordance::ConcordanceOptions>>>>(status, js::arg_copy(js::Array<js::String>{js::String("strata")})));  // concordance.ts:107
   (status = ::rs::internal::missing::naLabels<js::Opt<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Obj<::rs::models::concordance::ConcordanceOptions>>>>(status));  // concordance.ts:108
@@ -54,10 +54,10 @@ js::Obj<::rs::models::concordance::ConcordanceResult> concordance(std::variant<j
   if (((js::length(s) != nIn) || (js::length(score) != nIn))) {
     throw js::RangeError(js::String("'time', 'status' and 'x' must have the same length"));  // concordance.ts:136
   }  // concordance.ts:136
-  if ((!js::is_undefined(w) && (js::length(js::cast<js::Array<double>>(w)) != nIn))) {
+  if ((!js::is_undefined(w) && (js::length_as<js::Array<double>>(w) != nIn))) {
     throw js::RangeError(js::String("'weights' must have the same length as 'time'"));  // concordance.ts:137
   }  // concordance.ts:137
-  if ((!js::is_undefined(g) && (js::length(js::cast<js::Array<std::variant<double, js::String>>>(g)) != nIn))) {
+  if ((!js::is_undefined(g) && (js::length_as<js::Array<std::variant<double, js::String>>>(g) != nIn))) {
     throw js::RangeError(js::String("'strata' must have the same length as 'time'"));  // concordance.ts:138
   }  // concordance.ts:138
   js::Array<double> keep = js::Array<double>{};  // concordance.ts:140

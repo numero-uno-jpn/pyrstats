@@ -86,7 +86,7 @@ js::String method(const js::Obj<::rs::numerics::deriv::DerivOptions>& options) {
 js::Array<double> grad(std::function<double(js::Array<double>)> func, js::Array<double> x, const js::Opt<js::Obj<::rs::numerics::deriv::DerivOptions>>& options__arg) {
   js::Obj<::rs::numerics::deriv::DerivOptions> options = js::defaulted<js::Obj<::rs::numerics::deriv::DerivOptions>>(options__arg, [&]() { return [&]() { auto __o3 = js::make<::rs::numerics::deriv::DerivOptions>();  return __o3; }(); });
   if (!js::options_known(options, ::rs::numerics::deriv::GRAD_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::numerics::deriv::GRAD_KEYS), js::arg_copy(js::String("grad"))); }  // deriv.ts:124
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // deriv.ts:125
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // deriv.ts:125
   js::Array<double> xs = js::array_lit<double>{js::spread(x)}.a;  // deriv.ts:126
   double n = js::length(xs);  // deriv.ts:127
   if ((::rs::numerics::deriv::method(options) == std::string_view("simple", 6))) {
@@ -122,7 +122,7 @@ js::Array<double> grad(std::function<double(js::Array<double>)> func, js::Array<
 js::Array<js::Array<double>> jacobian(std::function<js::Array<double>(js::Array<double>)> func, js::Array<double> x, const js::Opt<js::Obj<::rs::numerics::deriv::DerivOptions>>& options__arg) {
   js::Obj<::rs::numerics::deriv::DerivOptions> options = js::defaulted<js::Obj<::rs::numerics::deriv::DerivOptions>>(options__arg, [&]() { return [&]() { auto __o6 = js::make<::rs::numerics::deriv::DerivOptions>();  return __o6; }(); });
   if (!js::options_known(options, ::rs::numerics::deriv::JACOBIAN_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::numerics::deriv::JACOBIAN_KEYS), js::arg_copy(js::String("jacobian"))); }  // deriv.ts:173
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // deriv.ts:174
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // deriv.ts:174
   js::Array<double> xs = js::array_lit<double>{js::spread(x)}.a;  // deriv.ts:175
   double n = js::length(xs);  // deriv.ts:176
   js::Array<double> f0 = js::Array_from<double>(js::fn_of(func, "func")(js::array_lit<double>{js::spread(xs)}.a));  // deriv.ts:177
@@ -163,7 +163,7 @@ js::Array<js::Array<double>> jacobian(std::function<js::Array<double>(js::Array<
 js::Array<js::Array<double>> hessian(std::function<double(js::Array<double>)> func, js::Array<double> x, const js::Opt<js::Obj<::rs::numerics::deriv::DerivOptions>>& options__arg) {
   js::Obj<::rs::numerics::deriv::DerivOptions> options = js::defaulted<js::Obj<::rs::numerics::deriv::DerivOptions>>(options__arg, [&]() { return [&]() { auto __o9 = js::make<::rs::numerics::deriv::DerivOptions>();  return __o9; }(); });
   if (!js::options_known(options, ::rs::numerics::deriv::HESSIAN_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::numerics::deriv::HESSIAN_KEYS), js::arg_copy(js::String("hessian"))); }  // deriv.ts:224
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // deriv.ts:225
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // deriv.ts:225
   if (js::is_null_value(js::deref(options, "method")->method)) {
     throw js::RangeError(js::String("'arg' should be one of \"Richardson\""));  // deriv.ts:227
   }  // deriv.ts:227

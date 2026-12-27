@@ -30,6 +30,7 @@ std::function<js::Obj<::rs::_anon::weightedFit_Result>(double)> weightedFits(con
 js::Obj<::rs::_anon::userWeightedFit_Result> userWeightedFit(const js::Array<double>& y, const js::Array<double>& v, const js::Array<js::Array<double>>& X, double tau2, const js::Array<double>& a0);
 js::Obj<::rs::_anon::userWeightedFit_Result> userWeightedFitIn(const js::Array<double>& y, const js::Array<double>& v, const js::Array<js::Array<double>>& X, double tau2, const js::Array<double>& a0, bool every);
 js::Obj<::rs::_anon::weightedFit_Result> weightedFitCore(const js::Array<double>& y, const js::Array<double>& v, const js::Array<js::Array<double>>& X, double tau2);
+js::Opt<js::Obj<::rs::_anon::weightedFitCore_by>> projectionByContrasts(const js::Array<double>& y, const js::Array<double>& w, const js::Array<js::Array<double>>& X);
 double determinantSmall(const js::Array<js::Array<double>>& a);
 double tracePVPV(const js::Array<js::Array<double>>& P, const js::Array<double>& V);
 double tau2StandardError(const js::Array<double>& y, const js::Array<double>& v, const js::Array<js::Array<double>>& X, const js::String& method, double tau2, const js::Obj<::rs::_anon::weightedFit_Result>& fit, std::function<js::Obj<::rs::_anon::weightedFit_Result>(double)> fitAt, const js::Opt<js::Array<double>>& a__arg = {});

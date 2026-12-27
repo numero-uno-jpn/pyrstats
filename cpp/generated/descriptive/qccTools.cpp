@@ -95,7 +95,7 @@ js::Obj<::rs::descriptive::qccTools::OcCurvesResult> ocCurves(const js::Obj<::rs
 js::Obj<::rs::descriptive::qccTools::ProcessCapabilityResult> processCapability(const js::Obj<::rs::descriptive::qcc::QccResult>& chart, js::Array<double> specLimits, const js::Opt<js::Obj<::rs::descriptive::qccTools::ProcessCapabilityOptions>>& options__arg) {
   js::Obj<::rs::descriptive::qccTools::ProcessCapabilityOptions> options = js::defaulted<js::Obj<::rs::descriptive::qccTools::ProcessCapabilityOptions>>(options__arg, [&]() { return [&]() { auto __o8 = js::make<::rs::descriptive::qccTools::ProcessCapabilityOptions>();  return __o8; }(); });
   if (!js::options_known(options, ::rs::descriptive::qccTools::PROCESS_CAPABILITY_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::qccTools::PROCESS_CAPABILITY_KEYS), js::arg_copy(js::String("processCapability"))); }  // qccTools.ts:219
-  (specLimits = ::rs::internal::missing::naNumbers<js::Array<double>>(specLimits));  // qccTools.ts:220
+  (specLimits = js::na_numbers(specLimits, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(specLimits); }));  // qccTools.ts:220
   if (((js::deref(chart, "type")->type != std::string_view("xbar", 4)) && (js::deref(chart, "type")->type != std::string_view("xbar.one", 8)))) {
     throw js::RangeError(js::String("Process Capability Analysis only available for charts type \"xbar\" and \"xbar.one\" charts"));  // qccTools.ts:222
   }  // qccTools.ts:221
@@ -192,7 +192,7 @@ js::Array<js::Array<double>> covOf(const js::Array<js::Array<double>>& rows, con
 js::Obj<::rs::descriptive::qccTools::MqccResult> mqcc(std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>> data, const js::Opt<js::Obj<::rs::descriptive::qccTools::MqccOptions>>& options__arg) {
   js::Obj<::rs::descriptive::qccTools::MqccOptions> options = js::defaulted<js::Obj<::rs::descriptive::qccTools::MqccOptions>>(options__arg, [&]() { return [&]() { auto __o15 = js::make<::rs::descriptive::qccTools::MqccOptions>();  return __o15; }(); });
   if (!js::options_known(options, ::rs::descriptive::qccTools::MQCC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::qccTools::MQCC_KEYS), js::arg_copy(js::String("mqcc"))); }  // qccTools.ts:377
-  (data = ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>>>(data));  // qccTools.ts:378
+  (data = js::na_numbers(data, [&]() -> std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>>>(data); }));  // qccTools.ts:378
   (options = js::na_options(options, {"center", "cov", "newdata"}, [&]() -> js::Obj<::rs::descriptive::qccTools::MqccOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::qccTools::MqccOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("center"), js::String("cov"), js::String("newdata")})); }));  // qccTools.ts:379
   if (!js::is_undefined(js::deref(options, "newdata")->newdata)) {
     (options = [&]() { auto __o16 = js::make<::rs::descriptive::qccTools::MqccOptions>(); js::spread_fields(__o16, options); __o16->newdata = js::cast<js::Opt<std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>>>>(::rs::internal::missing::naCells<std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>>>(js::cast<std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>>>(js::deref(options, "newdata")->newdata))); return __o16; }());  // qccTools.ts:380
@@ -243,7 +243,7 @@ js::Array<js::Array<double>> rowsOfVariables(const js::Array<js::Array<js::Array
 void checkNewdata(const js::Value& data, const js::Value& newdata, const js::String& type, bool nested) {
   auto count = [&](js::Value d) -> double {
   js::Array<js::Array<js::Value>> a = js::cast<js::Array<js::Array<js::Value>>>(d);  // qccTools.ts:433
-  return (((type == std::string_view("T2", 2)) || ((nested && js::Array_isArray([&]() -> js::Value { auto __o22 = (js::get_opt(a, js::ii(0.0))); if (js::is_nullish(__o22)) return js::cast<js::Value>(js::undefined); return js::get_elem<js::Value>(__o22, 0.0); }())))) ? js::length(a) : js::nullish<double>([&]() -> js::Opt<double> { auto __o23 = js::get_opt(a, js::ii(0.0)); if (js::is_nullish(__o23)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<js::Value>>(__o23))); }(), [&]() { return 0.0; }));  // qccTools.ts:434
+  return (((type == std::string_view("T2", 2)) || ((nested && js::Array_isArray([&]() -> js::Value { auto __o22 = (js::get_opt(a, js::ii(0.0))); if (js::is_nullish(__o22)) return js::cast<js::Value>(js::undefined); return js::get_elem<js::Value>(__o22, 0.0); }())))) ? js::length(a) : js::nullish<double>([&]() -> js::Opt<double> { auto __o23 = js::get_opt(a, js::ii(0.0)); if (js::is_nullish(__o23)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<js::Value>>(__o23)); }(), [&]() { return 0.0; }));  // qccTools.ts:434
 };  // qccTools.ts:432
   double p = js::fn_of(count, "count")(data);  // qccTools.ts:436
   if ((type == std::string_view("T2", 2))) {
@@ -333,7 +333,7 @@ js::Obj<::rs::descriptive::qccTools::QccOverdispersionTestResult> qccOverdispers
   js::Obj<::rs::descriptive::qccTools::QccOverdispersionTestOptions> options = js::defaulted<js::Obj<::rs::descriptive::qccTools::QccOverdispersionTestOptions>>(options__arg, [&]() { return [&]() { auto __o29 = js::make<::rs::descriptive::qccTools::QccOverdispersionTestOptions>();  return __o29; }(); });
   if (!js::options_known(options, ::rs::descriptive::qccTools::QCC_OVERDISPERSION_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::qccTools::QCC_OVERDISPERSION_TEST_KEYS), js::arg_copy(js::String("qccOverdispersionTest"))); }  // qccTools.ts:548
   if (js::Value __c30 = js::string_option(options, js::String("type")); !js::is_undefined(__c30)) { ::rs::internal::checkOptions::checkOptionChoice(__c30, js::arg_copy(js::String("type")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::qccTools::QCC_OVERDISPERSION_TEST_TYPE_VALUES), js::arg_copy(js::String("qccOverdispersionTest")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // qccTools.ts:549
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // qccTools.ts:550
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // qccTools.ts:550
   (options = js::na_options(options, {"size"}, [&]() -> js::Obj<::rs::descriptive::qccTools::QccOverdispersionTestOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::qccTools::QccOverdispersionTestOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("size")})); }));  // qccTools.ts:551
   js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return ((js::is_undefined(js::deref(options, "size")->size) ? js::String("poisson") : js::String("binomial"))); });  // qccTools.ts:552
   double k = js::length(x);  // qccTools.ts:553
@@ -342,7 +342,7 @@ js::Obj<::rs::descriptive::qccTools::QccOverdispersionTestResult> qccOverdispers
   }  // qccTools.ts:556
   if (((type == std::string_view("binomial", 8)) && !js::is_undefined(js::deref(options, "size")->size))) {
     js::Opt<js::Array<double>> size = (js::is_number(js::deref(options, "size")->size) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::deref(options, "size")->size));  // qccTools.ts:558
-    if ((!js::is_undefined(size) && (js::length(js::cast<js::Array<double>>(size)) != k))) {
+    if ((!js::is_undefined(size) && (js::length_as<js::Array<double>>(size) != k))) {
       throw js::RangeError(js::String("size must be one value or one value per count"));  // qccTools.ts:559
     }  // qccTools.ts:559
     if (x.some([&](double v, double i) -> bool { return (v > ((js::is_undefined(size) ? js::cast<double>(js::deref(options, "size")->size) : js::get_elem<double>(size, i)))); })) {
@@ -373,7 +373,7 @@ js::Obj<::rs::descriptive::qccTools::QccOverdispersionTestResult> qccOverdispers
 
 // qccTools.ts:608
 js::Obj<::rs::descriptive::qccTools::ParetoChartResult> paretoChart(std::variant<js::Array<double>, js::Dict<double>> data, const js::Opt<js::Array<js::String>>& names) {
-  (data = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<double>>>(data));  // qccTools.ts:609
+  (data = js::na_numbers(data, [&]() -> std::variant<js::Array<double>, js::Dict<double>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<double>>>(data); }));  // qccTools.ts:609
   js::Array<double> values = (js::Array_isArray(data) ? js::array_lit<double>{js::spread((js::cast<js::Array<double>>(data)))}.a : js::array_lit<double>{js::spread(::rs::internal::missing::naNumbers<js::Array<double>>(js::cast<js::Dict<double>>(data).values()))}.a);  // qccTools.ts:611
   js::Array<js::String> labels = (js::truthy(names) ? js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(names))}.a : (js::Array_isArray(data) ? js::cast<js::Array<js::String>>(values.map([&](double _u, double i) -> js::String { return ::rs::descriptive::qccTools::letterName(i); })) : js::Object_keys(data)));  // qccTools.ts:612
   auto missing = [&](double i) -> bool { return js::Number::isNaN(js::get(values, i)); };  // qccTools.ts:615
@@ -399,7 +399,7 @@ js::String letterName(double i) {
 
 // qccTools.ts:653
 js::Obj<::rs::descriptive::qccTools::QccGroupsResult> qccGroups(js::Array<double> data, js::Array<std::variant<double, js::String>> sample) {
-  (data = ::rs::internal::missing::naNumbers<js::Array<double>>(data));  // qccTools.ts:654
+  (data = js::na_numbers(data, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(data); }));  // qccTools.ts:654
   (sample = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(sample));  // qccTools.ts:655
   (sample = ::rs::internal::typed::plainArrays<js::Array<std::variant<double, js::String>>>(sample));  // qccTools.ts:656
   if ((js::length(data) != js::length(sample))) {
@@ -422,7 +422,7 @@ js::Array<double> D3 = js::module_init<js::Array<double>>([]() -> js::Array<doub
 js::Array<double> D4 = js::module_init<js::Array<double>>([]() -> js::Array<double> { return js::Array<double>{3.267, 2.574, 2.282, 2.114, 2.004, 1.924, 1.864, 1.816, 1.777}; }, "qccTools.ts:714");  // qccTools.ts:714
 // qccTools.ts:727
 js::Obj<::rs::descriptive::qccTools::MedianChartResult> medianChart(js::Array<double> values, js::Array<std::variant<double, js::String>> groups) {
-  (values = ::rs::internal::missing::naNumbers<js::Array<double>>(values));  // qccTools.ts:728
+  (values = js::na_numbers(values, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(values); }));  // qccTools.ts:728
   (groups = ::rs::internal::missing::naLabels<js::Array<std::variant<double, js::String>>>(groups));  // qccTools.ts:729
   if ((js::length(values) != js::length(groups))) {
     throw js::RangeError(js::String("values and groups must have the same length"));  // qccTools.ts:730

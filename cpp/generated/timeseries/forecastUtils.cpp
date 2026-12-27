@@ -112,7 +112,7 @@ js::Obj<::rs::_anon::accuracy_Result> accuracy(const js::Obj<::rs::timeseries::f
 js::Array<double> ma(js::Array<double> x, double order, const js::Opt<js::Obj<::rs::_anon::ma_options>>& options__arg) {
   js::Obj<::rs::_anon::ma_options> options = js::defaulted<js::Obj<::rs::_anon::ma_options>>(options__arg, [&]() { return [&]() { auto __o8 = js::make<::rs::_anon::ma_options>();  return __o8; }(); });
   if (!js::options_known(options, ::rs::timeseries::forecastUtils::MA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::forecastUtils::MA_KEYS), js::arg_copy(js::String("ma"))); }  // forecastUtils.ts:165
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // forecastUtils.ts:166
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // forecastUtils.ts:166
   (order = ::rs::internal::missing::naNumber<double>(order));  // forecastUtils.ts:167
   ::rs::internal::optionalArgs::checkArgNotNaN(js::cast<js::Opt<std::variant<double, js::Null>>>(order), js::arg_copy(js::String("order")));  // forecastUtils.ts:170
   if (!js::Number::isInteger(order)) {
@@ -409,8 +409,8 @@ js::Array<double> bizdays(const js::Obj<::rs::timeseries::forecastUtils::Bizdays
 js::Obj<::rs::_anon::dmTest_Result> dmTest(js::Array<double> e1, js::Array<double> e2, const js::Opt<js::Obj<::rs::timeseries::forecastUtils::DmTestOptions>>& options__arg) {
   js::Obj<::rs::timeseries::forecastUtils::DmTestOptions> options = js::defaulted<js::Obj<::rs::timeseries::forecastUtils::DmTestOptions>>(options__arg, [&]() { return [&]() { auto __o24 = js::make<::rs::timeseries::forecastUtils::DmTestOptions>();  return __o24; }(); });
   if (!js::options_known(options, ::rs::timeseries::forecastUtils::DM_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::forecastUtils::DM_TEST_KEYS), js::arg_copy(js::String("dmTest"))); }  // forecastUtils.ts:488
-  (e1 = ::rs::internal::missing::naNumbers<js::Array<double>>(e1));  // forecastUtils.ts:489
-  (e2 = ::rs::internal::missing::naNumbers<js::Array<double>>(e2));  // forecastUtils.ts:490
+  (e1 = js::na_numbers(e1, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(e1); }));  // forecastUtils.ts:489
+  (e2 = js::na_numbers(e2, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(e2); }));  // forecastUtils.ts:490
   double h = js::nullish<double>(js::deref(options, "h")->h, [&]() { return 1.0; });  // forecastUtils.ts:491
   double power = js::nullish<double>(js::deref(options, "power")->power, [&]() { return 2.0; });  // forecastUtils.ts:491
   js::String alt = js::nullish<js::String>(js::deref(options, "alternative")->alternative, [&]() { return js::String("two.sided"); });  // forecastUtils.ts:491
@@ -483,8 +483,8 @@ js::Obj<::rs::_anon::dmTest_Result> dmTest(js::Array<double> e1, js::Array<doubl
 
 // forecastUtils.ts:544
 js::Obj<::rs::_anon::cvLm_Result> cvLm(js::Array<js::Array<double>> x, js::Array<double> y0) {
-  (x = ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x));  // forecastUtils.ts:556
-  (y0 = ::rs::internal::missing::naNumbers<js::Array<double>>(y0));  // forecastUtils.ts:557
+  (x = js::na_numbers(x, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x); }));  // forecastUtils.ts:556
+  (y0 = js::na_numbers(y0, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(y0); }));  // forecastUtils.ts:557
   if ((js::length(x) != js::length(y0))) {
     throw js::RangeError(js::String("cvLm: y must have one value per row of x"));  // forecastUtils.ts:558
   }  // forecastUtils.ts:558
@@ -537,7 +537,7 @@ js::Obj<::rs::_anon::orthogonalFit_Result> orthogonalFit(const js::Array<js::Arr
   if ((n > 0.0)) {
     js::fn_of(add, "add")(js::Array<double>::of_length(n).fill(1.0));  // forecastUtils.ts:598
   }  // forecastUtils.ts:598
-  for (double j = 0.0; (j < (js::nullish<double>([&]() -> js::Opt<double> { auto __o31 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o31)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o31))); }(), [&]() { return 0.0; }))); j++) {
+  for (double j = 0.0; (j < (js::nullish<double>([&]() -> js::Opt<double> { auto __o31 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o31)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o31)); }(), [&]() { return 0.0; }))); j++) {
     js::Array<double> raw = js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }));  // forecastUtils.ts:600
     if (raw.every([&](double v) -> bool { return js::seq(v, js::get_opt(raw, js::ii(0.0))); })) {
       continue;
@@ -556,7 +556,7 @@ js::Obj<::rs::_anon::orthogonalFit_Result> orthogonalFit(const js::Array<js::Arr
 js::Obj<::rs::_anon::checkresiduals_Result> checkresiduals(js::Array<double> residuals, const js::Opt<js::Obj<::rs::_anon::checkresiduals_options>>& options__arg) {
   js::Obj<::rs::_anon::checkresiduals_options> options = js::defaulted<js::Obj<::rs::_anon::checkresiduals_options>>(options__arg, [&]() { return [&]() { auto __o34 = js::make<::rs::_anon::checkresiduals_options>();  return __o34; }(); });
   if (!js::options_known(options, ::rs::timeseries::forecastUtils::CHECKRESIDUALS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::forecastUtils::CHECKRESIDUALS_KEYS), js::arg_copy(js::String("checkresiduals"))); }  // forecastUtils.ts:636
-  (residuals = ::rs::internal::missing::naNumbers<js::Array<double>>(residuals));  // forecastUtils.ts:637
+  (residuals = js::na_numbers(residuals, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(residuals); }));  // forecastUtils.ts:637
   double m = js::nullish<double>(js::deref(options, "frequency")->frequency, [&]() { return 1.0; });  // forecastUtils.ts:638
   double df = js::nullish<double>(js::deref(options, "df")->df, [&]() { return 0.0; });  // forecastUtils.ts:638
   if (!((m > 0.0))) {
@@ -595,7 +595,7 @@ double armaCoefficients(const js::Obj<::rs::timeseries::arima::ArimaResult>& fit
 js::Array<js::Array<double>> tsCV(js::Array<double> y, std::function<js::Array<double>(js::Array<double>, double)> forecastFun, const js::Opt<js::Obj<::rs::_anon::tsCV_options>>& options__arg) {
   js::Obj<::rs::_anon::tsCV_options> options = js::defaulted<js::Obj<::rs::_anon::tsCV_options>>(options__arg, [&]() { return [&]() { auto __o39 = js::make<::rs::_anon::tsCV_options>();  return __o39; }(); });
   if (!js::options_known(options, ::rs::timeseries::forecastUtils::TS_CV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::forecastUtils::TS_CV_KEYS), js::arg_copy(js::String("tsCV"))); }  // forecastUtils.ts:672
-  (y = ::rs::internal::missing::naNumbers<js::Array<double>>(y));  // forecastUtils.ts:673
+  (y = js::na_numbers(y, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(y); }));  // forecastUtils.ts:673
   double h = js::Math::floor(js::nullish<double>(js::deref(options, "h")->h, [&]() { return 1.0; }));  // forecastUtils.ts:674
   double n = js::length(y);  // forecastUtils.ts:674
   if (!((h >= 1.0))) {
@@ -630,7 +630,7 @@ js::Dict<double> arimaorder(const js::Obj<::rs::timeseries::arima::ArimaResult>&
 js::Obj<::rs::timeseries::forecastUtils::SpecArResult> specAr(std::variant<js::Array<double>, js::Obj<::rs::timeseries::statsTs::ArResult>> x, const js::Opt<js::Obj<::rs::timeseries::forecastUtils::SpecArOptions>>& options__arg) {
   js::Obj<::rs::timeseries::forecastUtils::SpecArOptions> options = js::defaulted<js::Obj<::rs::timeseries::forecastUtils::SpecArOptions>>(options__arg, [&]() { return [&]() { auto __o46 = js::make<::rs::timeseries::forecastUtils::SpecArOptions>();  return __o46; }(); });
   if (!js::options_known(options, ::rs::timeseries::forecastUtils::SPEC_AR_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::forecastUtils::SPEC_AR_KEYS), js::arg_copy(js::String("specAr"))); }  // forecastUtils.ts:760
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Obj<::rs::timeseries::statsTs::ArResult>>>(x));  // forecastUtils.ts:761
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Obj<::rs::timeseries::statsTs::ArResult>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Obj<::rs::timeseries::statsTs::ArResult>>>(x); }));  // forecastUtils.ts:761
   double nf = js::Math::ceil(js::nullish<double>(js::deref(options, "nFreq")->nFreq, [&]() { return 500.0; }));  // forecastUtils.ts:762
   if (!((nf >= 1.0))) {
     throw js::RangeError(js::String("'nFreq' must be at least 1"));  // forecastUtils.ts:763
@@ -641,7 +641,7 @@ js::Obj<::rs::timeseries::forecastUtils::SpecArResult> specAr(std::variant<js::A
     if ((!js::is_undefined(order) && (js::cast<double>(order) < 0.0))) {
       throw js::RangeError(js::String("'order.max' must be >= 0"));  // forecastUtils.ts:769
     }  // forecastUtils.ts:769
-    if ((!js::is_undefined(order) && (js::cast<double>(order) >= js::length(js::cast<js::Array<js::Value>>(x))))) {
+    if ((!js::is_undefined(order) && (js::cast<double>(order) >= js::length_as<js::Array<js::Value>>(x)))) {
       throw js::RangeError(js::String("'order.max' must be < 'n.obs'"));  // forecastUtils.ts:770
     }  // forecastUtils.ts:770
     (fit = ::rs::internal::warnings::unreported<js::Obj<::rs::timeseries::statsTs::ArResult>>([&]() -> js::Obj<::rs::timeseries::statsTs::ArResult> { return ::rs::timeseries::statsTs::ar(js::cast<js::Array<double>>(x), js::cast<js::Opt<js::Obj<::rs::timeseries::statsTs::ArOptions>>>([&]() { auto __o47 = js::make<::rs::timeseries::statsTs::ArOptions>(); if (!js::is_undefined(js::deref(options, "method")->method)) { __o47->method = js::deref(options, "method")->method; } if (!js::is_undefined(order)) { __o47->orderMax = order; __o47->aic = js::cast<js::Opt<bool>>(false); } return __o47; }())); }));  // forecastUtils.ts:771
@@ -668,7 +668,7 @@ js::Obj<::rs::timeseries::forecastUtils::SpecArResult> specAr(std::variant<js::A
 
 // forecastUtils.ts:797
 double findfrequency(js::Array<double> x) {
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // forecastUtils.ts:798
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // forecastUtils.ts:798
   js::Array<double> x0 = ::rs::timeseries::input::tsInput(x, js::arg_copy(js::String("findfrequency")), js::cast<js::Opt<js::Obj<::rs::_anon::tsInput_options>>>([&]() { auto __o50 = js::make<::rs::_anon::tsInput_options>(); __o50->missing = js::cast<js::Opt<js::String>>(js::String("allow")); __o50->minLength = js::cast<js::Opt<double>>(2.0); return __o50; }()));  // forecastUtils.ts:799
   js::Array<double> obs = js::cast<js::Array<double>>(x0.flatMap([&](double v, double t) -> js::Array<double> { return ((js::Number::isFinite(v) ? js::Array<double>{t} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // forecastUtils.ts:803
   double c0 = ::rs::timeseries::scale::powerOfTwoScale(js::arg_copy(js::cast<js::Array<double>>(obs.map([&](double t) -> double { return js::get(x0, t); }))));  // forecastUtils.ts:806
@@ -758,7 +758,7 @@ js::Array<double> approxRule2(const js::Array<double>& x) {
 js::Array<double> naInterp(js::Array<double> x, const js::Opt<js::Obj<::rs::_anon::naInterp_options>>& options__arg) {
   js::Obj<::rs::_anon::naInterp_options> options = js::defaulted<js::Obj<::rs::_anon::naInterp_options>>(options__arg, [&]() { return [&]() { auto __o57 = js::make<::rs::_anon::naInterp_options>();  return __o57; }(); });
   if (!js::options_known(options, ::rs::timeseries::forecastUtils::NA_INTERP_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::forecastUtils::NA_INTERP_KEYS), js::arg_copy(js::String("naInterp"))); }  // forecastUtils.ts:861
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // forecastUtils.ts:862
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // forecastUtils.ts:862
   (x = ::rs::timeseries::input::tsInput(x, js::arg_copy(js::String("naInterp")), js::cast<js::Opt<js::Obj<::rs::_anon::tsInput_options>>>([&]() { auto __o58 = js::make<::rs::_anon::tsInput_options>(); __o58->missing = js::cast<js::Opt<js::String>>(js::String("allow")); return __o58; }())));  // forecastUtils.ts:863
   double m = js::nullish<double>(js::deref(options, "frequency")->frequency, [&]() { return 1.0; });  // forecastUtils.ts:864
   double n = js::length(x);  // forecastUtils.ts:864
@@ -855,7 +855,7 @@ js::Array<double> outlierPass(const js::Array<double>& x, double m) {
 js::Obj<::rs::_anon::tsoutliers_Result> tsoutliers(js::Array<double> x, const js::Opt<js::Obj<::rs::_anon::tsoutliers_options>>& options__arg) {
   js::Obj<::rs::_anon::tsoutliers_options> options = js::defaulted<js::Obj<::rs::_anon::tsoutliers_options>>(options__arg, [&]() { return [&]() { auto __o68 = js::make<::rs::_anon::tsoutliers_options>();  return __o68; }(); });
   if (!js::options_known(options, ::rs::timeseries::forecastUtils::TSOUTLIERS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::forecastUtils::TSOUTLIERS_KEYS), js::arg_copy(js::String("tsoutliers"))); }  // forecastUtils.ts:951
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // forecastUtils.ts:952
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // forecastUtils.ts:952
   double m = js::nullish<double>(js::deref(options, "frequency")->frequency, [&]() { return 1.0; });  // forecastUtils.ts:955
   double it = js::Math::max(1.0, js::nullish<double>(js::deref(options, "iterate")->iterate, [&]() { return 2.0; }));  // forecastUtils.ts:955
   js::Set<double> flags = js::Set<double>();  // forecastUtils.ts:956
@@ -883,7 +883,7 @@ js::Obj<::rs::_anon::tsoutliers_Result> tsoutliers(js::Array<double> x, const js
 js::Array<double> tsclean(js::Array<double> x, const js::Opt<js::Obj<::rs::timeseries::forecastUtils::TscleanOptions>>& options__arg) {
   js::Obj<::rs::timeseries::forecastUtils::TscleanOptions> options = js::defaulted<js::Obj<::rs::timeseries::forecastUtils::TscleanOptions>>(options__arg, [&]() { return [&]() { auto __o73 = js::make<::rs::timeseries::forecastUtils::TscleanOptions>();  return __o73; }(); });
   if (!js::options_known(options, ::rs::timeseries::forecastUtils::TSCLEAN_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::forecastUtils::TSCLEAN_KEYS), js::arg_copy(js::String("tsclean"))); }  // forecastUtils.ts:997
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // forecastUtils.ts:998
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // forecastUtils.ts:998
   double m = js::nullish<double>(js::deref(options, "frequency")->frequency, [&]() { return 1.0; });  // forecastUtils.ts:999
   js::Obj<::rs::_anon::tsoutliers_Result> o = ::rs::timeseries::forecastUtils::tsoutliers(x, js::cast<js::Opt<js::Obj<::rs::_anon::tsoutliers_options>>>([&]() { auto __o74 = js::make<::rs::_anon::tsoutliers_options>(); __o74->frequency = js::cast<js::Opt<double>>(m); if (!js::is_undefined(js::deref(options, "iterate")->iterate)) { __o74->iterate = js::deref(options, "iterate")->iterate; } return __o74; }()));  // forecastUtils.ts:1000
   js::Array<double> out = x.slice();  // forecastUtils.ts:1002

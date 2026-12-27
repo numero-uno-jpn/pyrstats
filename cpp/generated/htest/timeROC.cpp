@@ -303,7 +303,7 @@ js::Array<js::Array<double>> covariates(const js::Obj<::rs::htest::timeROC::Data
   double n = js::deref(__d13, "n")->n;
   js::Array<double> marker = js::deref(__d13, "marker")->marker;
   if (!js::is_undefined(other)) {
-    if ((!js::Array_isArray(other) || (js::length(js::cast<js::Array<js::Value>>(other)) != n))) {
+    if ((!js::Array_isArray(other) || (js::length_as<js::Array<js::Value>>(other) != n))) {
       throw js::RangeError(js::String("'otherMarkers' must have one row per subject"));  // timeROC.ts:463
     }  // timeROC.ts:463
     js::Value p = js::nullish<js::Value>([&]() -> js::Value { auto __o14 = js::get_elem<js::Value>(other, 0.0); if (js::is_nullish(__o14)) return js::cast<js::Value>(js::undefined); return js::cast<js::Value>(js::length(js::cast<js::Value>(__o14))); }(), [&]() { return js::cast<js::Value>(0.0); });  // timeROC.ts:464
@@ -311,7 +311,7 @@ js::Array<js::Array<double>> covariates(const js::Obj<::rs::htest::timeROC::Data
       if (!js::Array_isArray(row)) {
         throw js::TypeError(js::String("'otherMarkers' must be an array of rows"));  // timeROC.ts:466
       }  // timeROC.ts:466
-      if (!js::seq(js::length(js::cast<js::Array<js::Value>>(row)), p)) {
+      if (!js::seq(js::length_as<js::Array<js::Value>>(row), p)) {
         throw js::RangeError(js::String("the rows of 'otherMarkers' must have the same length"));  // timeROC.ts:467
       }  // timeROC.ts:467
       for (js::Value e : js::arg_copy(js::cast<js::Array<js::Value>>(row))) {
@@ -492,7 +492,7 @@ js::Obj<::rs::htest::timeROC::Prepared> prepareFit(const js::Array<double>& time
   if ((js::is_null_value(options) || !js::is_object(options))) {
     throw js::TypeError(js::concat(fn, js::String(": 'options' with 'times' is required")));  // timeROC.ts:616
   }  // timeROC.ts:616
-  if ((!js::is_undefined(js::deref(options, "otherMarkers")->otherMarkers) && ((!js::Array_isArray(js::deref(options, "otherMarkers")->otherMarkers) || (js::length(js::cast<js::Array<js::Value>>(js::deref(options, "otherMarkers")->otherMarkers)) != js::length(time)))))) {
+  if ((!js::is_undefined(js::deref(options, "otherMarkers")->otherMarkers) && ((!js::Array_isArray(js::deref(options, "otherMarkers")->otherMarkers) || (js::length_as<js::Array<js::Value>>(js::deref(options, "otherMarkers")->otherMarkers) != js::length(time)))))) {
     throw js::RangeError(js::String("'otherMarkers' must have one row per subject"));  // timeROC.ts:618
   }  // timeROC.ts:617
   js::Array<double> keep = ::rs::htest::timeROC::completeCases(time, delta, marker, js::arg_copy(js::deref(options, "otherMarkers")->otherMarkers));  // timeROC.ts:619
@@ -594,9 +594,9 @@ js::Obj<::rs::_anon::aucInfluence_Result> aucInfluence(const js::Obj<::rs::htest
 // timeROC.ts:713
 std::variant<js::Obj<::rs::htest::timeROC::TimeROCCompetingResult>, js::Obj<::rs::htest::timeROC::TimeROCSingleResult>> timeROC(js::Array<double> time, js::Array<double> delta, js::Array<double> marker, js::Obj<::rs::htest::timeROC::TimeROCOptions> options) {
   if (!js::options_known(options, ::rs::htest::timeROC::TIME_ROC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::TIME_ROC_KEYS), js::arg_copy(js::String("timeROC"))); }  // timeROC.ts:715
-  (time = ::rs::internal::missing::naNumbers<js::Array<double>>(time));  // timeROC.ts:716
-  (delta = ::rs::internal::missing::naNumbers<js::Array<double>>(delta));  // timeROC.ts:717
-  (marker = ::rs::internal::missing::naNumbers<js::Array<double>>(marker));  // timeROC.ts:718
+  (time = js::na_numbers(time, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(time); }));  // timeROC.ts:716
+  (delta = js::na_numbers(delta, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(delta); }));  // timeROC.ts:717
+  (marker = js::na_numbers(marker, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(marker); }));  // timeROC.ts:718
   (options = js::na_options(options, {"times", "otherMarkers"}, [&]() -> js::Obj<::rs::htest::timeROC::TimeROCOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::timeROC::TimeROCOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("times"), js::String("otherMarkers")})); }));  // timeROC.ts:719
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{js::String("iid"), js::String("roc")}));  // timeROC.ts:721
   js::Obj<::rs::htest::timeROC::Prepared> p = ::rs::htest::timeROC::prepareFit(time, delta, marker, js::cast<js::Obj<::rs::_anon::prepareFit_options>>(options), js::arg_copy(js::String("timeROC")));  // timeROC.ts:722
@@ -739,7 +739,7 @@ js::Obj<::rs::htest::timeROC::TimeROCCompareResult> timeROCCompare(const std::va
   if (js::truthy(js::logical_or<js::Opt<bool>>(((((js::visit_ref<double>(x, [&](const auto& __v61) -> const double& { return __v61->n; }) != js::visit_ref<double>(y, [&](const auto& __v62) -> const double& { return __v62->n; })) || (js::length(js::visit_ref<js::Array<double>>(x, [&](const auto& __v63) -> const js::Array<double>& { return __v63->times; })) != js::length(js::visit_ref<js::Array<double>>(y, [&](const auto& __v64) -> const js::Array<double>& { return __v64->times; })))) || js::visit_ref<js::Array<double>>(x, [&](const auto& __v65) -> const js::Array<double>& { return __v65->times; }).some([&](double t, double j) -> bool { return !js::seq(t, js::get_opt(js::visit_ref<js::Array<double>>(y, [&](const auto& __v66) -> const js::Array<double>& { return __v66->times; }), js::ii(j))); })) || (js::visit_ref<bool>(x, [&](const auto& __v67) -> const bool& { return __v67->competingRisks; }) != js::visit_ref<bool>(y, [&](const auto& __v68) -> const bool& { return __v68->competingRisks; }))), [&]() { return (js::logical_and<js::Opt<bool>>(js::logical_and<js::Opt<js::Obj<::rs::_anon::TimeROCCommon_timeRocData>>>(dx, [&]() { return dy; }), [&]() { return js::cast<js::Opt<bool>>(((js::deref(js::opt_ref(dx), "time")->time.some([&](double t, double i) -> bool { return !js::seq(t, js::get_opt(js::deref(js::opt_ref(dy), "time")->time, js::ii(i))); }) || js::deref(js::opt_ref(dx), "delta")->delta.some([&](double t, double i) -> bool { return !js::seq(t, js::get_opt(js::deref(js::opt_ref(dy), "delta")->delta, js::ii(i))); })))); })); }))) {
     throw js::RangeError(js::String("the two fits must come from the same subjects and times"));  // timeROC.ts:984
   }  // timeROC.ts:982
-  if (js::truthy(js::logical_and<js::Opt<bool>>(js::logical_and<js::Opt<js::Array<double>>>([&]() -> js::Opt<js::Array<double>> { auto __o69 = dx; if (js::is_nullish(__o69)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::TimeROCCommon_timeRocData>>(__o69), "kept")->kept; }(), [&]() { return [&]() -> js::Opt<js::Array<double>> { auto __o70 = dy; if (js::is_nullish(__o70)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::TimeROCCommon_timeRocData>>(__o70), "kept")->kept; }(); }), [&]() { return js::cast<js::Opt<bool>>((((js::length(js::cast<js::Array<double>>(js::deref(js::opt_ref(dx), "kept")->kept)) != js::length(js::cast<js::Array<double>>(js::deref(js::opt_ref(dy), "kept")->kept))) || js::cast<js::Array<double>>(js::deref(js::opt_ref(dx), "kept")->kept).some([&](double k, double i) -> bool { return !js::seq(k, js::get_opt(js::cast<js::Array<double>>(js::deref(js::opt_ref(dy), "kept")->kept), js::ii(i))); })))); }))) {
+  if (js::truthy(js::logical_and<js::Opt<bool>>(js::logical_and<js::Opt<js::Array<double>>>([&]() -> js::Opt<js::Array<double>> { auto __o69 = dx; if (js::is_nullish(__o69)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::TimeROCCommon_timeRocData>>(__o69), "kept")->kept; }(), [&]() { return [&]() -> js::Opt<js::Array<double>> { auto __o70 = dy; if (js::is_nullish(__o70)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::TimeROCCommon_timeRocData>>(__o70), "kept")->kept; }(); }), [&]() { return js::cast<js::Opt<bool>>((((js::length_as<js::Array<double>>(js::deref(js::opt_ref(dx), "kept")->kept) != js::length_as<js::Array<double>>(js::deref(js::opt_ref(dy), "kept")->kept)) || js::cast<js::Array<double>>(js::deref(js::opt_ref(dx), "kept")->kept).some([&](double k, double i) -> bool { return !js::seq(k, js::get_opt(js::cast<js::Array<double>>(js::deref(js::opt_ref(dy), "kept")->kept), js::ii(i))); })))); }))) {
     throw js::RangeError(js::String("the two fits dropped different subjects with missing values: fit both on the subjects with both markers"));  // timeROC.ts:988
   }  // timeROC.ts:987
   if (!js::visit_ref<bool>(x, [&](const auto& __v71) -> const bool& { return __v71->competingRisks; })) {
@@ -1115,9 +1115,9 @@ double richtmyer(double dim, std::function<double(js::Array<double>)> point, dou
 js::Obj<::rs::htest::timeROC::SeSpPPVNPVResult> seSpPPVNPV(double cutpoint, js::Array<double> time, js::Array<double> delta, js::Array<double> marker, js::Obj<::rs::htest::timeROC::SeSpPPVNPVOptions> options) {
   if (!js::options_known(options, ::rs::htest::timeROC::SE_SP_PPVNPV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::SE_SP_PPVNPV_KEYS), js::arg_copy(js::String("seSpPPVNPV"))); }  // timeROC.ts:1457
   (cutpoint = ::rs::internal::missing::naNumber<double>(cutpoint));  // timeROC.ts:1458
-  (time = ::rs::internal::missing::naNumbers<js::Array<double>>(time));  // timeROC.ts:1459
-  (delta = ::rs::internal::missing::naNumbers<js::Array<double>>(delta));  // timeROC.ts:1460
-  (marker = ::rs::internal::missing::naNumbers<js::Array<double>>(marker));  // timeROC.ts:1461
+  (time = js::na_numbers(time, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(time); }));  // timeROC.ts:1459
+  (delta = js::na_numbers(delta, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(delta); }));  // timeROC.ts:1460
+  (marker = js::na_numbers(marker, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(marker); }));  // timeROC.ts:1461
   (options = js::na_options(options, {"times", "otherMarkers"}, [&]() -> js::Obj<::rs::htest::timeROC::SeSpPPVNPVOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::timeROC::SeSpPPVNPVOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("times"), js::String("otherMarkers")})); }));  // timeROC.ts:1462
   if ((!js::is_number(cutpoint) || js::Number::isNaN(cutpoint))) {
     throw js::RangeError(js::String("'cutpoint' must be a number"));  // timeROC.ts:1463
@@ -1322,9 +1322,9 @@ js::Array<double> nneSurvivals(const js::Array<double>& time, const js::Array<do
 js::Obj<::rs::htest::timeROC::SurvivalROCResult> survivalROC(js::Array<double> time, js::Array<js::Opt<std::variant<bool, double, js::String>>> status, js::Array<double> marker, js::Obj<::rs::htest::timeROC::SurvivalROCOptions> options) {
   if (!js::options_known(options, ::rs::htest::timeROC::SURVIVAL_ROC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::SURVIVAL_ROC_KEYS), js::arg_copy(js::String("survivalROC"))); }  // timeROC.ts:1831
   if (js::Value __c123 = js::string_option(options, js::String("window")); !js::is_undefined(__c123)) { ::rs::internal::checkOptions::checkOptionChoice(__c123, js::arg_copy(js::String("window")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::timeROC::SURVIVAL_ROC_WINDOW_VALUES), js::arg_copy(js::String("survivalROC"))); }  // timeROC.ts:1832
-  (time = ::rs::internal::missing::naNumbers<js::Array<double>>(time));  // timeROC.ts:1833
-  (status = ::rs::internal::missing::naNumbers<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(status));  // timeROC.ts:1834
-  (marker = ::rs::internal::missing::naNumbers<js::Array<double>>(marker));  // timeROC.ts:1835
+  (time = js::na_numbers(time, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(time); }));  // timeROC.ts:1833
+  (status = js::na_numbers(status, [&]() -> js::Array<js::Opt<std::variant<bool, double, js::String>>> { return ::rs::internal::missing::naNumbers<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(status); }));  // timeROC.ts:1834
+  (marker = js::na_numbers(marker, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(marker); }));  // timeROC.ts:1835
   (options = js::na_options(options, {"cutValues"}, [&]() -> js::Obj<::rs::htest::timeROC::SurvivalROCOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::htest::timeROC::SurvivalROCOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("cutValues")})); }));  // timeROC.ts:1836
   (status = ::rs::internal::missing::naLabels<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(status));  // timeROC.ts:1837
   if ((js::is_null_value(options) || !js::is_object(options))) {

@@ -15,29 +15,29 @@ js::Obj<::rs::_anon::twoGroupData_Result> regularize(const std::variant<js::Arra
   }  // interp.ts:53
   js::Array<double> idx = js::Array<double>{};  // interp.ts:56
   for (double i = 0.0; (i < js::length(x)); i++) {
-    if ((!js::Number_isNaN_value(js::visit_as<js::Opt<double>>(x, [&](const auto& __v1) { return js::get(__v1, i); })) && !js::Number_isNaN_value(js::visit_as<js::Opt<double>>(y, [&](const auto& __v2) { return js::get(__v2, i); })))) {
+    if ((!js::Number::isNaN(js::visit_as<double>(x, [&](const auto& __v1) { return js::get(__v1, js::ii(i)); })) && !js::Number::isNaN(js::visit_as<double>(y, [&](const auto& __v2) { return js::get(__v2, js::ii(i)); })))) {
       idx.push(i);  // interp.ts:57
     }  // interp.ts:57
   }  // interp.ts:57
   if (js::seq(ties, js::String("ordered"))) {
-    js::Array<double> xs = js::cast<js::Array<double>>(idx.map([&](double i) -> double { return js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v3) { return js::get(__v3, i); })); }));  // interp.ts:59
+    js::Array<double> xs = js::cast<js::Array<double>>(idx.map([&](double i) -> double { return js::visit_as<double>(x, [&](const auto& __v3) { return js::get(__v3, i); }); }));  // interp.ts:59
     if (xs.some([&](double v, double k) -> bool { return ((k > 0.0) && (v < js::get(xs, js::ii((k - 1.0))))); })) {
       throw js::RangeError(js::String("'x' must be sorted (non-decreasing) with ties = \"ordered\""));  // interp.ts:60
     }  // interp.ts:60
-    return [&]() { auto __o4 = js::make<::rs::_anon::twoGroupData_Result>(); __o4->x = xs; __o4->y = js::cast<js::Array<double>>(idx.map([&](double i) -> double { return js::cast<double>(js::visit_as<js::Opt<double>>(y, [&](const auto& __v5) { return js::get(__v5, i); })); })); return __o4; }();  // interp.ts:61
+    return [&]() { auto __o4 = js::make<::rs::_anon::twoGroupData_Result>(); __o4->x = xs; __o4->y = js::cast<js::Array<double>>(idx.map([&](double i) -> double { return js::visit_as<double>(y, [&](const auto& __v5) { return js::get(__v5, i); }); })); return __o4; }();  // interp.ts:61
   }  // interp.ts:58
-  idx.sort([&](double a, double b) -> double { return (js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v6) { return js::get(__v6, a); })) - js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v7) { return js::get(__v7, b); }))); });  // interp.ts:63
+  idx.sort([&](double a, double b) -> double { return (js::visit_as<double>(x, [&](const auto& __v6) { return js::get(__v6, a); }) - js::visit_as<double>(x, [&](const auto& __v7) { return js::get(__v7, b); })); });  // interp.ts:63
   std::function<double(js::Array<double>)> merge = (js::is_function_value(ties) ? js::cast<std::function<double(js::Array<double>)>>(ties) : ((js::cast<js::String>(ties) == js::String("min")) ? std::function<double(js::Array<double>)>([&](js::Array<double> v) -> double { return ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v)); }) : ((js::cast<js::String>(ties) == js::String("max")) ? std::function<double(js::Array<double>)>([&](js::Array<double> v) -> double { return ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v)); }) : std::function<double(js::Array<double>)>(::rs::internal::summary::mean))));  // interp.ts:64
   js::Array<double> xs = js::Array<double>{};  // interp.ts:69
   js::Array<double> ys = js::Array<double>{};  // interp.ts:70
   for (double k = 0.0; (k < js::length(idx)); ) {
-    double xv = js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v8) { return js::get(__v8, js::get(idx, js::ii(k))); }));  // interp.ts:72
+    double xv = js::visit_as<double>(x, [&](const auto& __v8) { return js::get(__v8, js::get(idx, js::ii(k))); });  // interp.ts:72
     double end = (k + 1.0);  // interp.ts:73
-    while (((end < js::length(idx)) && js::seq(js::visit_as<js::Opt<double>>(x, [&](const auto& __v9) { return js::get(__v9, js::get(idx, js::ii(end))); }), xv))) {
+    while (((end < js::length(idx)) && js::seq(js::visit_as<js::Opt<double>>(x, [&](const auto& __v9) { return js::get_opt(__v9, js::get(idx, js::ii(end))); }), xv))) {
       end++;  // interp.ts:74
     }  // interp.ts:74
     xs.push(xv);  // interp.ts:75
-    ys.push((((end - k) == 1.0) ? js::cast<double>(js::visit_as<js::Opt<double>>(y, [&](const auto& __v10) { return js::get(__v10, js::get(idx, js::ii(k))); })) : js::fn_of(merge, "merge")(js::cast<js::Array<double>>(idx.slice(k, js::cast<js::Opt<double>>(end)).map([&](double i) -> double { return js::cast<double>(js::visit_as<js::Opt<double>>(y, [&](const auto& __v11) { return js::get(__v11, i); })); })))));  // interp.ts:76
+    ys.push((((end - k) == 1.0) ? js::visit_as<double>(y, [&](const auto& __v10) { return js::get(__v10, js::get(idx, js::ii(k))); }) : js::fn_of(merge, "merge")(js::cast<js::Array<double>>(idx.slice(k, js::cast<js::Opt<double>>(end)).map([&](double i) -> double { return js::visit_as<double>(y, [&](const auto& __v11) { return js::get(__v11, i); }); })))));  // interp.ts:76
     (k = end);  // interp.ts:77
   }  // interp.ts:71
   return [&]() { auto __o12 = js::make<::rs::_anon::twoGroupData_Result>(); __o12->x = xs; __o12->y = ys; return __o12; }();  // interp.ts:79
@@ -49,14 +49,14 @@ js::Array<js::String> interpWarnings(const js::String& source, const std::varian
   if ((js::is_undefined(ties) && (js::length(x) == js::length(y)))) {
     js::Set<double> seen = js::Set<double>();  // interp.ts:91
     for (double i = 0.0; (i < js::length(x)); i++) {
-      if ((js::Number_isNaN_value(js::visit_as<js::Opt<double>>(x, [&](const auto& __v13) { return js::get(__v13, i); })) || js::Number_isNaN_value(js::visit_as<js::Opt<double>>(y, [&](const auto& __v14) { return js::get(__v14, i); })))) {
+      if ((js::Number::isNaN(js::visit_as<double>(x, [&](const auto& __v13) { return js::get(__v13, js::ii(i)); })) || js::Number::isNaN(js::visit_as<double>(y, [&](const auto& __v14) { return js::get(__v14, js::ii(i)); })))) {
         continue;
       }  // interp.ts:93
-      if (seen.has(js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v15) { return js::get(__v15, i); })))) {
+      if (seen.has(js::visit_as<double>(x, [&](const auto& __v15) { return js::get(__v15, js::ii(i)); }))) {
         out.push(js::String("collapsing to unique 'x' values"));  // interp.ts:95
         break;
       }  // interp.ts:94
-      js::cast<js::Set<double>>(seen.add(js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v16) { return js::get(__v16, i); }))));  // interp.ts:98
+      js::cast<js::Set<double>>(seen.add(js::visit_as<double>(x, [&](const auto& __v16) { return js::get(__v16, js::ii(i)); })));  // interp.ts:98
     }  // interp.ts:92
   }  // interp.ts:90
   if (js::seq(method, js::String("periodic"))) {
@@ -67,7 +67,7 @@ js::Array<js::String> interpWarnings(const js::String& source, const std::varian
     catch (...) {
       (pts = js::cast<js::Opt<js::Obj<::rs::_anon::twoGroupData_Result>>>(js::undefined));  // interp.ts:106
     }
-    double n = js::nullish<double>([&]() -> js::Opt<double> { auto __o18 = [&]() -> js::Opt<js::Array<double>> { auto __o17 = pts; if (js::is_nullish(__o17)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::_anon::twoGroupData_Result>>(__o17), "y")->y); }(); if (js::is_nullish(__o18)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o18))); }(), [&]() { return 0.0; });  // interp.ts:108
+    double n = js::nullish<double>([&]() -> js::Opt<double> { auto __o18 = [&]() -> js::Opt<js::Array<double>> { auto __o17 = pts; if (js::is_nullish(__o17)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::_anon::twoGroupData_Result>>(__o17), "y")->y); }(); if (js::is_nullish(__o18)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o18)); }(), [&]() { return 0.0; });  // interp.ts:108
     if (((n > 0.0) && !js::seq(js::get_opt(js::deref(js::cast<js::Obj<::rs::_anon::twoGroupData_Result>>(pts), "y")->y, js::ii(0.0)), js::get_opt(js::deref(js::cast<js::Obj<::rs::_anon::twoGroupData_Result>>(pts), "y")->y, (n - 1.0))))) {
       out.push(js::concat(js::String("spline: first and last y values differ - using y["), ((source == std::string_view("splinefun", 9)) ? js::String("1L") : js::String("1")), js::String("] for both")));  // interp.ts:109
     }  // interp.ts:109
@@ -179,15 +179,15 @@ std::array<double, 2> approxRule(const js::Value& rule) {
   if ((((js::length(r) < 1.0) || (js::length(r) > 2.0)) || !r.every(ok))) {
     throw js::RangeError(js::String("'rule' must be 1 or 2, or a pair of them"));  // interp.ts:238
   }  // interp.ts:238
-  return std::array<double, 2>{js::get_elem<double>(r, 0.0), js::get_elem<double>(r, (js::length(js::cast<js::Array<double>>(r)) - 1.0))};  // interp.ts:239
+  return std::array<double, 2>{js::get_elem<double>(r, 0.0), js::get_elem<double>(r, (js::length_as<js::Array<double>>(r) - 1.0))};  // interp.ts:239
 }
 
 // interp.ts:258
 js::Obj<::rs::_anon::twoGroupData_Result> approx(std::variant<js::Array<double>, js::Float64Array> x, std::variant<js::Array<double>, js::Float64Array> y, const js::Opt<js::Obj<::rs::numerics::interp::ApproxOptions>>& options__arg) {
   js::Obj<::rs::numerics::interp::ApproxOptions> options = js::defaulted<js::Obj<::rs::numerics::interp::ApproxOptions>>(options__arg, [&]() { return [&]() { auto __o20 = js::make<::rs::numerics::interp::ApproxOptions>();  return __o20; }(); });
   if (!js::options_known(options, ::rs::numerics::interp::APPROX_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::numerics::interp::APPROX_KEYS), js::arg_copy(js::String("approx"))); }  // interp.ts:269
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // interp.ts:270
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // interp.ts:271
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // interp.ts:270
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y); }));  // interp.ts:271
   (options = js::na_options(options, {"xout", "rule"}, [&]() -> js::Obj<::rs::numerics::interp::ApproxOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::numerics::interp::ApproxOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xout"), js::String("rule")})); }));  // interp.ts:272
   (options = ::rs::internal::missing::naCellOptions<js::Obj<::rs::numerics::interp::ApproxOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xout")})));  // interp.ts:273
   auto __d21 = options;  // interp.ts:274
@@ -590,8 +590,8 @@ js::String splineMethod(const js::Value& m, const js::Array<js::String>& choices
 js::Obj<::rs::_anon::twoGroupData_Result> spline(std::variant<js::Array<double>, js::Float64Array> x, std::variant<js::Array<double>, js::Float64Array> y, const js::Opt<js::Obj<::rs::numerics::interp::SplineOptions>>& options__arg) {
   js::Obj<::rs::numerics::interp::SplineOptions> options = js::defaulted<js::Obj<::rs::numerics::interp::SplineOptions>>(options__arg, [&]() { return [&]() { auto __o38 = js::make<::rs::numerics::interp::SplineOptions>();  return __o38; }(); });
   if (!js::options_known(options, ::rs::numerics::interp::SPLINE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::numerics::interp::SPLINE_KEYS), js::arg_copy(js::String("spline"))); }  // interp.ts:689
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // interp.ts:690
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // interp.ts:691
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // interp.ts:690
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y); }));  // interp.ts:691
   (options = js::na_options(options, {"xout"}, [&]() -> js::Obj<::rs::numerics::interp::SplineOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::numerics::interp::SplineOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xout")})); }));  // interp.ts:692
   (options = ::rs::internal::missing::naCellOptions<js::Obj<::rs::numerics::interp::SplineOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("xout")})));  // interp.ts:693
   js::String method = ::rs::numerics::interp::splineMethod(js::arg_copy(js::cast<js::Value>(js::deref(options, "method")->method)), js::arg_copy(js::Array<js::String>{js::String("fmm"), js::String("periodic"), js::String("natural"), js::String("hyman")}));  // interp.ts:695
@@ -626,11 +626,11 @@ js::Obj<::rs::_anon::twoGroupData_Result> spline(std::variant<js::Array<double>,
 std::function<js::Array<double>(std::variant<js::Array<double>, js::Float64Array>, js::Obj<::rs::numerics::interp::SplineFunctionOptions>)> splinefun(std::variant<js::Array<double>, js::Float64Array> x, std::variant<js::Array<double>, js::Float64Array> y, const js::Opt<js::Obj<::rs::numerics::interp::SplinefunOptions>>& options__arg) {
   js::Obj<::rs::numerics::interp::SplinefunOptions> options = js::defaulted<js::Obj<::rs::numerics::interp::SplinefunOptions>>(options__arg, [&]() { return [&]() { auto __o44 = js::make<::rs::numerics::interp::SplinefunOptions>();  return __o44; }(); });
   if (!js::options_known(options, ::rs::numerics::interp::SPLINEFUN_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::numerics::interp::SPLINEFUN_KEYS), js::arg_copy(js::String("splinefun"))); }  // interp.ts:779
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // interp.ts:780
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // interp.ts:781
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // interp.ts:780
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y); }));  // interp.ts:781
   std::function<js::Array<double>(std::variant<js::Array<double>, js::Float64Array>, double)> f = ::rs::numerics::interp::splinefunOrder(x, y, options);  // interp.ts:782
   ::rs::internal::warnings::reportWarnings(js::arg_copy(js::String("splinefun")), js::arg_copy(::rs::numerics::interp::interpWarnings(js::arg_copy(js::String("splinefun")), x, y, js::arg_copy(js::deref(options, "ties")->ties), js::arg_copy(js::cast<js::Opt<js::String>>(::rs::numerics::interp::splineMethod(js::arg_copy(js::cast<js::Value>(js::deref(options, "method")->method)), js::cast<js::Array<js::String>>(::rs::numerics::interp::SPLINEFUN_METHODS)))))));  // interp.ts:783
-  return js::cast<std::function<js::Array<double>(std::variant<js::Array<double>, js::Float64Array>, js::Obj<::rs::numerics::interp::SplineFunctionOptions>)>>([=](std::variant<js::Array<double>, js::Float64Array> xq, js::Array<js::Value> args) mutable -> js::Array<double> { return js::fn_of(f, "f")(::rs::internal::missing::naCells<std::variant<js::Array<double>, js::Float64Array>>(::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(xq)), js::nullish<double>(js::deref(js::cast<js::Obj<::rs::_anon::splinefun_Anon>>(::rs::internal::optionalArgs::optionalArgs<js::Obj<::rs::numerics::interp::SplineFunctionOptions>>(js::arg_copy(js::Array<js::String>{js::String("deriv")}), args, js::arg_copy(js::cast<js::Opt<js::String>>(js::String("the function from splinefun"))))), "deriv")->deriv, [&]() { return 0.0; })); });  // interp.ts:785
+  return js::cast<std::function<js::Array<double>(std::variant<js::Array<double>, js::Float64Array>, js::Obj<::rs::numerics::interp::SplineFunctionOptions>)>>([=](std::variant<js::Array<double>, js::Float64Array> xq, js::Array<js::Value> args) mutable -> js::Array<double> { return js::fn_of(f, "f")(::rs::internal::missing::naCells<std::variant<js::Array<double>, js::Float64Array>>(js::na_numbers(xq, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(xq); })), js::nullish<double>(js::deref(js::cast<js::Obj<::rs::_anon::splinefun_Anon>>(::rs::internal::optionalArgs::optionalArgs<js::Obj<::rs::numerics::interp::SplineFunctionOptions>>(js::arg_copy(js::Array<js::String>{js::String("deriv")}), args, js::arg_copy(js::cast<js::Opt<js::String>>(js::String("the function from splinefun"))))), "deriv")->deriv, [&]() { return 0.0; })); });  // interp.ts:785
 }
 
 std::array<js::String, 5> SPLINEFUN_METHODS = js::module_init<std::array<js::String, 5>>([]() -> std::array<js::String, 5> { return std::array<js::String, 5>{js::String("fmm"), js::String("periodic"), js::String("natural"), js::String("monoH.FC"), js::String("hyman")}; }, "interp.ts:788");  // interp.ts:788
@@ -827,9 +827,9 @@ js::Array<double> evalHermite(const js::Array<double>& x, const js::Array<double
 
 // interp.ts:994
 std::function<js::Array<double>(std::variant<js::Array<double>, js::Float64Array>, js::Obj<::rs::numerics::interp::SplineFunctionOptions>)> splinefunH(std::variant<js::Array<double>, js::Float64Array> x, std::variant<js::Array<double>, js::Float64Array> y, std::variant<js::Array<double>, js::Float64Array> m) {
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // interp.ts:995
-  (y = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y));  // interp.ts:996
-  (m = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(m));  // interp.ts:997
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // interp.ts:995
+  (y = js::na_numbers(y, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(y); }));  // interp.ts:996
+  (m = js::na_numbers(m, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(m); }));  // interp.ts:997
   double n = js::length(x);  // interp.ts:998
   if (((js::length(y) != n) || (js::length(m) != n))) {
     throw js::RangeError(js::String("'x', 'y' and 'm' must have the same length"));  // interp.ts:999
@@ -837,10 +837,10 @@ std::function<js::Array<double>(std::variant<js::Array<double>, js::Float64Array
   if ((n == 0.0)) {
     throw js::RangeError(js::String("zero non-NA points"));  // interp.ts:1000
   }  // interp.ts:1000
-  js::Array<double> order = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; }).sort([&](double a, double b) -> double { return (js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v47) { return js::get(__v47, a); })) - js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v48) { return js::get(__v48, b); }))); });  // interp.ts:1001
-  js::Array<double> X = js::cast<js::Array<double>>(order.map([&](double i) -> double { return js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v49) { return js::get(__v49, i); })); }));  // interp.ts:1002
-  js::Array<double> Y = js::cast<js::Array<double>>(order.map([&](double i) -> double { return js::cast<double>(js::visit_as<js::Opt<double>>(y, [&](const auto& __v50) { return js::get(__v50, i); })); }));  // interp.ts:1003
-  js::Array<double> M = js::cast<js::Array<double>>(order.map([&](double i) -> double { return js::cast<double>(js::visit_as<js::Opt<double>>(m, [&](const auto& __v51) { return js::get(__v51, i); })); }));  // interp.ts:1004
+  js::Array<double> order = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; }).sort([&](double a, double b) -> double { return (js::visit_as<double>(x, [&](const auto& __v47) { return js::get(__v47, a); }) - js::visit_as<double>(x, [&](const auto& __v48) { return js::get(__v48, b); })); });  // interp.ts:1001
+  js::Array<double> X = js::cast<js::Array<double>>(order.map([&](double i) -> double { return js::visit_as<double>(x, [&](const auto& __v49) { return js::get(__v49, i); }); }));  // interp.ts:1002
+  js::Array<double> Y = js::cast<js::Array<double>>(order.map([&](double i) -> double { return js::visit_as<double>(y, [&](const auto& __v50) { return js::get(__v50, i); }); }));  // interp.ts:1003
+  js::Array<double> M = js::cast<js::Array<double>>(order.map([&](double i) -> double { return js::visit_as<double>(m, [&](const auto& __v51) { return js::get(__v51, i); }); }));  // interp.ts:1004
   for (double i = 1.0; (i < n); i++) {
     if (!(((js::get(X, js::ii(i)) - js::get(X, js::ii((i - 1.0)))) > 0.0))) {
       throw js::RangeError(js::String("'x' must be *strictly* increasing (non - NA)"));  // interp.ts:1006
@@ -848,14 +848,14 @@ std::function<js::Array<double>(std::variant<js::Array<double>, js::Float64Array
   }  // interp.ts:1005
   double k = ::rs::numerics::interp::knotScale(X);  // interp.ts:1008
   js::Array<double> Xs = ((k == 0.0) ? X : js::cast<js::Array<double>>(X.map([&](double v) -> double { return ::rs::internal::summary::ldexp(v, (-k)); })));  // interp.ts:1009
-  return js::cast<std::function<js::Array<double>(std::variant<js::Array<double>, js::Float64Array>, js::Obj<::rs::numerics::interp::SplineFunctionOptions>)>>([=](std::variant<js::Array<double>, js::Float64Array> xq, js::Array<js::Value> args) mutable -> js::Array<double> { return [&]() -> js::Array<double> { auto __arg52 = Xs; auto __arg53 = Y; auto __arg54 = M; auto __arg55 = k; auto __arg56 = 0.0; auto __arg57 = js::arg_copy(::rs::internal::missing::naCells<std::variant<js::Array<double>, js::Float64Array>>(::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(xq))); auto __arg58 = js::nullish<double>(js::deref(js::cast<js::Obj<::rs::_anon::splinefun_Anon>>(::rs::internal::optionalArgs::optionalArgs<js::Obj<::rs::numerics::interp::SplineFunctionOptions>>(js::arg_copy(js::Array<js::String>{js::String("deriv")}), args, js::arg_copy(js::cast<js::Opt<js::String>>(js::String("the function from splinefunH"))))), "deriv")->deriv, [&]() { return 0.0; }); return ::rs::numerics::interp::evalHermite(__arg52, __arg53, __arg54, __arg55, __arg56, __arg57, __arg58); }(); });  // interp.ts:1011
+  return js::cast<std::function<js::Array<double>(std::variant<js::Array<double>, js::Float64Array>, js::Obj<::rs::numerics::interp::SplineFunctionOptions>)>>([=](std::variant<js::Array<double>, js::Float64Array> xq, js::Array<js::Value> args) mutable -> js::Array<double> { return [&]() -> js::Array<double> { auto __arg52 = Xs; auto __arg53 = Y; auto __arg54 = M; auto __arg55 = k; auto __arg56 = 0.0; auto __arg57 = js::arg_copy(::rs::internal::missing::naCells<std::variant<js::Array<double>, js::Float64Array>>(js::na_numbers(xq, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(xq); }))); auto __arg58 = js::nullish<double>(js::deref(js::cast<js::Obj<::rs::_anon::splinefun_Anon>>(::rs::internal::optionalArgs::optionalArgs<js::Obj<::rs::numerics::interp::SplineFunctionOptions>>(js::arg_copy(js::Array<js::String>{js::String("deriv")}), args, js::arg_copy(js::cast<js::Opt<js::String>>(js::String("the function from splinefunH"))))), "deriv")->deriv, [&]() { return 0.0; }); return ::rs::numerics::interp::evalHermite(__arg52, __arg53, __arg54, __arg55, __arg56, __arg57, __arg58); }(); });  // interp.ts:1011
 }
 
 // interp.ts:1028
 js::Array<double> barylag(std::variant<js::Array<double>, js::Float64Array> xi, std::variant<js::Array<double>, js::Float64Array> yi, std::variant<js::Array<double>, js::Float64Array> x) {
-  (xi = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(xi));  // interp.ts:1029
-  (yi = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(yi));  // interp.ts:1030
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // interp.ts:1031
+  (xi = js::na_numbers(xi, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(xi); }));  // interp.ts:1029
+  (yi = js::na_numbers(yi, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(yi); }));  // interp.ts:1030
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // interp.ts:1031
   js::Array<double> X = js::Array_from<double>(xi);  // interp.ts:1032
   js::Array<double> Y = js::Array_from<double>(yi);  // interp.ts:1033
   double n = js::length(X);  // interp.ts:1034
@@ -992,10 +992,10 @@ js::Array<double> barylag(std::variant<js::Array<double>, js::Float64Array> xi, 
 
 // interp.ts:1186
 js::Array<double> hermiteInterp(std::variant<js::Array<double>, js::Float64Array> xi, std::variant<js::Array<double>, js::Float64Array> yi, std::variant<js::Array<double>, js::Float64Array> di, std::variant<js::Array<double>, js::Float64Array> x) {
-  (xi = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(xi));  // interp.ts:1187
-  (yi = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(yi));  // interp.ts:1188
-  (di = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(di));  // interp.ts:1189
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // interp.ts:1190
+  (xi = js::na_numbers(xi, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(xi); }));  // interp.ts:1187
+  (yi = js::na_numbers(yi, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(yi); }));  // interp.ts:1188
+  (di = js::na_numbers(di, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(di); }));  // interp.ts:1189
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // interp.ts:1190
   js::Array<double> X = js::Array_from<double>(xi);  // interp.ts:1191
   js::Array<double> Y = js::Array_from<double>(yi);  // interp.ts:1192
   js::Array<double> D = js::Array_from<double>(di);  // interp.ts:1193

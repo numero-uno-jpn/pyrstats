@@ -67,8 +67,8 @@ js::Obj<::rs::models::glmAnova::GlmAnovaResult> glmAnova(const std::variant<js::
 // glmAnova.ts:154
 js::Opt<js::Obj<::rs::_anon::glmAnovaScaled_terms>> termsOf(const js::Obj<::rs::models::glm::GlmResult>& fit) {
   js::Obj<::rs::_anon::termsOf_f> f = js::cast<js::Obj<::rs::_anon::termsOf_f>>(fit);  // glmAnova.ts:155
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o20 = js::get_opt(js::deref(js::deref(fit, "model")->model, "x")->x, js::ii(0.0)); if (js::is_nullish(__o20)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<double>>(__o20))); }(), [&]() { return 0.0; });  // glmAnova.ts:156
-  if (((js::is_undefined(js::deref(f, "assign")->assign) || js::is_undefined(js::deref(f, "termLabels")->termLabels)) || (js::length(js::cast<js::Array<double>>(js::deref(f, "assign")->assign)) != p))) {
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o20 = js::get_opt(js::deref(js::deref(fit, "model")->model, "x")->x, js::ii(0.0)); if (js::is_nullish(__o20)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o20)); }(), [&]() { return 0.0; });  // glmAnova.ts:156
+  if (((js::is_undefined(js::deref(f, "assign")->assign) || js::is_undefined(js::deref(f, "termLabels")->termLabels)) || (js::length_as<js::Array<double>>(js::deref(f, "assign")->assign) != p))) {
     return js::cast<js::Opt<js::Obj<::rs::_anon::glmAnovaScaled_terms>>>(js::undefined);  // glmAnova.ts:157
   }  // glmAnova.ts:157
   return js::cast<js::Opt<js::Obj<::rs::_anon::glmAnovaScaled_terms>>>([&]() { auto __o21 = js::make<::rs::_anon::glmAnovaScaled_terms>(); __o21->assign = js::cast<js::Array<double>>(js::deref(f, "assign")->assign); __o21->labels = js::cast<js::Array<js::String>>(js::deref(f, "termLabels")->termLabels); return __o21; }());  // glmAnova.ts:158

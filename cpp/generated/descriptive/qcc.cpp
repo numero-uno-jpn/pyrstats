@@ -53,7 +53,7 @@ js::Opt<js::Array<double>> sizesOf(const js::Opt<std::variant<double, js::Array<
   if (js::is_number(given)) {
     return js::cast<js::Opt<js::Array<double>>>(js::Array<double>::of_length(count).fill(js::cast<double>(given)));  // qcc.ts:205
   }  // qcc.ts:205
-  if ((js::length(js::cast<js::Array<double>>(given)) != count)) {
+  if ((js::length_as<js::Array<double>>(given) != count)) {
     throw js::RangeError(js::concat(what, js::String(" must have one value per group")));  // qcc.ts:206
   }  // qcc.ts:206
   return js::cast<js::Opt<js::Array<double>>>(js::array_lit<double>{js::spread(js::cast<js::Array<double>>(given))}.a);  // qcc.ts:207
@@ -435,11 +435,11 @@ js::Obj<::rs::descriptive::qcc::QccViolations> shewhartRules(js::Array<double> s
   js::Obj<::rs::_anon::shewhartRules_options> options = js::defaulted<js::Obj<::rs::_anon::shewhartRules_options>>(options__arg, [&]() { return [&]() { auto __o21 = js::make<::rs::_anon::shewhartRules_options>();  return __o21; }(); });
   if (!js::options_known(limits, ::rs::descriptive::qcc::SHEWHART_RULES_KEYS_2)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(limits), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::qcc::SHEWHART_RULES_KEYS_2), js::arg_copy(js::String("shewhartRules"))); }  // qcc.ts:474
   if (!js::options_known(options, ::rs::descriptive::qcc::SHEWHART_RULES_KEYS_3)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::qcc::SHEWHART_RULES_KEYS_3), js::arg_copy(js::String("shewhartRules"))); }  // qcc.ts:476
-  (statistics = ::rs::internal::missing::naNumbers<js::Array<double>>(statistics));  // qcc.ts:477
+  (statistics = js::na_numbers(statistics, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(statistics); }));  // qcc.ts:477
   (center = ::rs::internal::missing::naVectorized<std::variant<double, js::Array<double>>>(center));  // qcc.ts:478
   (limits = [&]() { auto __o22 = js::make<::rs::_anon::shewhartRules_limits>(); __o22->lcl = ::rs::internal::missing::naNumbers<js::Array<double>>(js::deref(limits, "lcl")->lcl); __o22->ucl = ::rs::internal::missing::naNumbers<js::Array<double>>(js::deref(limits, "ucl")->ucl); return __o22; }());  // qcc.ts:480
   auto fits = [&](double length) -> bool { return ((length == 1.0) || (length == js::length(statistics))); };  // qcc.ts:482
-  if ((!js::is_number(center) && !js::fn_of(fits, "fits")(js::length(js::cast<js::Array<double>>(center))))) {
+  if ((!js::is_number(center) && !js::fn_of(fits, "fits")(js::length_as<js::Array<double>>(center)))) {
     throw js::RangeError(js::String("center must be one value or one value per statistic"));  // qcc.ts:483
   }  // qcc.ts:483
   if ((!js::fn_of(fits, "fits")(js::length(js::deref(limits, "lcl")->lcl)) || !js::fn_of(fits, "fits")(js::length(js::deref(limits, "ucl")->ucl)))) {
@@ -750,8 +750,8 @@ js::Obj<::rs::descriptive::qcc::EwmaResult> ewma(std::variant<js::Array<js::Arra
 js::Obj<::rs::descriptive::qcc::EwmaSmoothResult> ewmaSmooth(js::Array<double> x, js::Array<double> y, const js::Opt<js::Obj<::rs::descriptive::qcc::EwmaSmoothOptions>>& options__arg) {
   js::Obj<::rs::descriptive::qcc::EwmaSmoothOptions> options = js::defaulted<js::Obj<::rs::descriptive::qcc::EwmaSmoothOptions>>(options__arg, [&]() { return [&]() { auto __o51 = js::make<::rs::descriptive::qcc::EwmaSmoothOptions>();  return __o51; }(); });
   if (!js::options_known(options, ::rs::descriptive::qcc::EWMA_SMOOTH_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::qcc::EWMA_SMOOTH_KEYS), js::arg_copy(js::String("ewmaSmooth"))); }  // qcc.ts:942
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // qcc.ts:943
-  (y = ::rs::internal::missing::naNumbers<js::Array<double>>(y));  // qcc.ts:944
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // qcc.ts:943
+  (y = js::na_numbers(y, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(y); }));  // qcc.ts:944
   if ((js::length(x) != js::length(y))) {
     throw js::RangeError(js::String("x and y must have the same length"));  // qcc.ts:945
   }  // qcc.ts:945

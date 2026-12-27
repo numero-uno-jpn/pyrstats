@@ -52,7 +52,7 @@ void checkType(double type) {
 double skewness(std::variant<js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::descriptive::moments::MomentOptions>>& options__arg) {
   js::Obj<::rs::descriptive::moments::MomentOptions> options = js::defaulted<js::Obj<::rs::descriptive::moments::MomentOptions>>(options__arg, [&]() { return [&]() { auto __o3 = js::make<::rs::descriptive::moments::MomentOptions>();  return __o3; }(); });
   if (!js::options_known(options, ::rs::descriptive::moments::SKEWNESS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::moments::SKEWNESS_KEYS), js::arg_copy(js::String("skewness"))); }  // moments.ts:101
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // moments.ts:102
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // moments.ts:102
   double type = js::nullish<double>(js::deref(options, "type")->type, [&]() { return 3.0; });  // moments.ts:103
   js::Array<double> v = js::cast<js::Array<double>>(::rs::descriptive::basic::values(x, js::cast<js::Opt<bool>>(true)));  // moments.ts:104
   double n = js::length(v);  // moments.ts:105
@@ -82,7 +82,7 @@ double skewness(std::variant<js::Array<double>, js::Float64Array> x, const js::O
 double kurtosis(std::variant<js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::descriptive::moments::MomentOptions>>& options__arg) {
   js::Obj<::rs::descriptive::moments::MomentOptions> options = js::defaulted<js::Obj<::rs::descriptive::moments::MomentOptions>>(options__arg, [&]() { return [&]() { auto __o6 = js::make<::rs::descriptive::moments::MomentOptions>();  return __o6; }(); });
   if (!js::options_known(options, ::rs::descriptive::moments::KURTOSIS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::moments::KURTOSIS_KEYS), js::arg_copy(js::String("kurtosis"))); }  // moments.ts:136
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // moments.ts:137
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // moments.ts:137
   double type = js::nullish<double>(js::deref(options, "type")->type, [&]() { return 3.0; });  // moments.ts:138
   js::Array<double> v = js::cast<js::Array<double>>(::rs::descriptive::basic::values(x, js::cast<js::Opt<bool>>(true)));  // moments.ts:139
   double n = js::length(v);  // moments.ts:140
@@ -112,9 +112,9 @@ double kurtosis(std::variant<js::Array<double>, js::Float64Array> x, const js::O
 double geometricMean(std::variant<js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::descriptive::basic::NaRmOptions>>& options__arg) {
   js::Obj<::rs::descriptive::basic::NaRmOptions> options = js::defaulted<js::Obj<::rs::descriptive::basic::NaRmOptions>>(options__arg, [&]() { return [&]() { auto __o9 = js::make<::rs::descriptive::basic::NaRmOptions>();  return __o9; }(); });
   if (!js::options_known(options, ::rs::descriptive::moments::GEOMETRIC_MEAN_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::moments::GEOMETRIC_MEAN_KEYS), js::arg_copy(js::String("geometricMean"))); }  // moments.ts:173
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // moments.ts:174
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // moments.ts:174
   js::Opt<js::Array<double>> v = ::rs::descriptive::basic::values(x, js::deref(options, "naRm")->naRm);  // moments.ts:175
-  if ((js::is_undefined(v) || (js::length(js::cast<js::Array<double>>(v)) == 0.0))) {
+  if ((js::is_undefined(v) || (js::length_as<js::Array<double>>(v) == 0.0))) {
     return js::NaN;  // moments.ts:176
   }  // moments.ts:176
   bool zero = false;  // moments.ts:177
@@ -136,15 +136,15 @@ double geometricMean(std::variant<js::Array<double>, js::Float64Array> x, const 
   for (double t : js::arg_copy(js::cast<js::Array<double>>(v))) {
     (s = ::rs::special::dd::ddAdd(s, ::rs::special::dd::ddLog(std::array<double, 2>{t, 0.0})));  // moments.ts:186
   }  // moments.ts:186
-  return ::rs::internal::scaled::num(js::arg_copy(::rs::internal::scaled::expSc(::rs::special::dd::ddDivNum(s, js::length(js::cast<js::Array<double>>(v))))));  // moments.ts:187
+  return ::rs::internal::scaled::num(js::arg_copy(::rs::internal::scaled::expSc(::rs::special::dd::ddDivNum(s, js::length_as<js::Array<double>>(v)))));  // moments.ts:187
 }
 
 // moments.ts:203
 js::Obj<::rs::_anon::modes_Result> modes(std::variant<js::Array<double>, js::Float64Array> x) {
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // moments.ts:210
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // moments.ts:210
   js::Map<double, double> counts = js::Map<double, double>();  // moments.ts:211
   for (double i = 0.0; (i < js::length(x)); i++) {
-    double v = js::cast<double>(js::visit_as<js::Opt<double>>(x, [&](const auto& __v10) { return js::get(__v10, i); }));  // moments.ts:213
+    double v = js::visit_as<double>(x, [&](const auto& __v10) { return js::get(__v10, js::ii(i)); });  // moments.ts:213
     if (js::Number::isNaN(v)) {
       continue;
     }  // moments.ts:214
@@ -169,7 +169,7 @@ double meanAD(std::variant<js::Array<double>, js::Float64Array> x, const js::Opt
   js::Obj<::rs::descriptive::moments::MeanADOptions> options = js::defaulted<js::Obj<::rs::descriptive::moments::MeanADOptions>>(options__arg, [&]() { return [&]() { auto __o16 = js::make<::rs::descriptive::moments::MeanADOptions>();  return __o16; }(); });
   if (!js::options_known(options, ::rs::descriptive::moments::MEAN_AD_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::moments::MEAN_AD_KEYS), js::arg_copy(js::String("meanAD"))); }  // moments.ts:251
   if (js::Value __c17 = js::string_option(options, js::String("center")); !js::is_undefined(__c17)) { ::rs::internal::checkOptions::checkOptionChoice(__c17, js::arg_copy(js::String("center")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::moments::MEAN_AD_CENTER_VALUES), js::arg_copy(js::String("meanAD")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // moments.ts:252
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // moments.ts:253
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // moments.ts:253
   js::Array<double> v = js::cast<js::Array<double>>(::rs::descriptive::basic::values(x, js::cast<js::Opt<bool>>(true)));  // moments.ts:254
   std::variant<double, js::String> center = js::nullish<std::variant<double, js::String>>(js::deref(options, "center")->center, [&]() { return js::cast<std::variant<double, js::String>>(js::String("mean")); });  // moments.ts:255
   double c = (js::seq(center, js::String("mean")) ? ::rs::internal::summary::mean(v) : (js::seq(center, js::String("median")) ? ::rs::descriptive::basic::median(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v)) : js::cast<double>(center)));  // moments.ts:256
@@ -184,12 +184,12 @@ double meanAD(std::variant<js::Array<double>, js::Float64Array> x, const js::Opt
 double cv(std::variant<js::Array<double>, js::Float64Array> x, const js::Opt<js::Obj<::rs::descriptive::moments::CvOptions>>& options__arg) {
   js::Obj<::rs::descriptive::moments::CvOptions> options = js::defaulted<js::Obj<::rs::descriptive::moments::CvOptions>>(options__arg, [&]() { return [&]() { auto __o19 = js::make<::rs::descriptive::moments::CvOptions>();  return __o19; }(); });
   if (!js::options_known(options, ::rs::descriptive::moments::CV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::moments::CV_KEYS), js::arg_copy(js::String("cv"))); }  // moments.ts:288
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x));  // moments.ts:289
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Float64Array>>(x); }));  // moments.ts:289
   js::Opt<js::Array<double>> v = ::rs::descriptive::basic::values(x, js::deref(options, "naRm")->naRm);  // moments.ts:290
   if (js::is_undefined(v)) {
     return js::NaN;  // moments.ts:291
   }  // moments.ts:291
-  double n = js::length(js::cast<js::Array<double>>(v));  // moments.ts:292
+  double n = js::length_as<js::Array<double>>(v);  // moments.ts:292
   js::Array<double> u = js::get(js::deref(::rs::internal::summary::scaleToUnit(js::arg_copy(js::Array<js::Array<double>>{js::cast<js::Array<double>>(v)})), "groups")->groups, js::ii(0.0));  // moments.ts:294
   js::Obj<::rs::_anon::meanVariance_Result> s = ::rs::internal::summary::meanVariance(u);  // moments.ts:296
   double r = (js::Math::sqrt(js::deref(s, "variance")->variance) / js::deref(s, "mean")->mean);  // moments.ts:297
@@ -220,7 +220,7 @@ double rootMeanSquare(const js::Array<double>& v) {
 js::Obj<::rs::_anon::scale_Result> scale(std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array> x, const js::Opt<js::Obj<::rs::descriptive::moments::ScaleOptions>>& options__arg) {
   js::Obj<::rs::descriptive::moments::ScaleOptions> options = js::defaulted<js::Obj<::rs::descriptive::moments::ScaleOptions>>(options__arg, [&]() { return [&]() { auto __o21 = js::make<::rs::descriptive::moments::ScaleOptions>();  return __o21; }(); });
   if (!js::options_known(options, ::rs::descriptive::moments::SCALE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::moments::SCALE_KEYS), js::arg_copy(js::String("scale"))); }  // moments.ts:358
-  (x = ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(x));  // moments.ts:359
+  (x = js::na_numbers(x, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Float64Array>>(x); }));  // moments.ts:359
   (options = js::na_options(options, {"center", "scale"}, [&]() -> js::Obj<::rs::descriptive::moments::ScaleOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::moments::ScaleOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("center"), js::String("scale")})); }));  // moments.ts:360
   js::Array<js::Array<double>> rows = (((js::length(x) > 0.0) && !js::is_number(js::visit_as<js::Opt<std::variant<double, js::Array<double>>>>(x, [&](const auto& __v22) { return js::get(__v22, 0.0); }))) ? js::cast<js::Array<js::Array<double>>>((js::cast<js::Array<js::Array<double>>>(x)).map([&](js::Array<double> r) -> js::Array<double> { return js::Array_from<double>(r); })) : js::Array_from<js::Array<double>>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x), [&](double v) -> js::Array<double> { return js::Array<double>{v}; }));  // moments.ts:361
   double p = ((js::length(rows) == 0.0) ? 0.0 : js::length(js::get(rows, js::ii(0.0))));  // moments.ts:363
@@ -242,7 +242,7 @@ js::Obj<::rs::_anon::scale_Result> scale(std::variant<js::Array<double>, js::Arr
   }  // moments.ts:369
   else {
     if (!js::seq(center, false)) {
-      if ((js::length(js::cast<js::Array<double>>(center)) != p)) {
+      if ((js::length_as<js::Array<double>>(center) != p)) {
         throw js::RangeError(js::String("length of 'center' must equal the number of columns of 'x'"));  // moments.ts:376
       }  // moments.ts:376
       (cs = js::cast<js::Opt<js::Array<double>>>(js::Array_from<double>(js::cast<js::Array<double>>(center))));  // moments.ts:377
@@ -260,38 +260,48 @@ js::Obj<::rs::_anon::scale_Result> scale(std::variant<js::Array<double>, js::Arr
         }  // moments.ts:387
       }  // moments.ts:387
       (js::ref(half, j) = over);  // moments.ts:388
-      for (js::Array<double> r : js::arg_copy(centred)) {
-        (js::ref(r, js::ii(j)) = (over ? ((js::get(r, js::ii(j)) / 2.0) - (c / 2.0)) : (js::get(r, js::ii(j)) - c)));  // moments.ts:389
-      }  // moments.ts:389
+      js::Array<double> v = ((js::seq(center, true) && !over) ? js::fn_of(col, "col")(j).filter([&](double t) -> bool { return !js::Number::isNaN(t); }) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}));  // moments.ts:390
+      double o = ::rs::internal::summary::farOrigin(js::arg_copy(js::Array<js::Array<double>>{v}));  // moments.ts:391
+      if ((o != 0.0)) {
+        double m = ::rs::internal::summary::mean(js::arg_copy(::rs::internal::summary::lessOrigin(v, o)));  // moments.ts:393
+        for (js::Array<double> r : js::arg_copy(centred)) {
+          (js::ref(r, js::ii(j)) = ((js::get(r, js::ii(j)) - o) - m));  // moments.ts:394
+        }  // moments.ts:394
+      }  // moments.ts:392
+      else {
+        for (js::Array<double> r : js::arg_copy(centred)) {
+          (js::ref(r, js::ii(j)) = (over ? ((js::get(r, js::ii(j)) / 2.0) - (c / 2.0)) : (js::get(r, js::ii(j)) - c)));  // moments.ts:395
+        }  // moments.ts:395
+      }
     }  // moments.ts:384
   }  // moments.ts:383
-  js::Opt<js::Array<double>> ss = js::hole<js::Opt<js::Array<double>>>();  // moments.ts:392
-  js::Opt<js::Array<double>> divisors = js::hole<js::Opt<js::Array<double>>>();  // moments.ts:393
+  js::Opt<js::Array<double>> ss = js::hole<js::Opt<js::Array<double>>>();  // moments.ts:398
+  js::Opt<js::Array<double>> divisors = js::hole<js::Opt<js::Array<double>>>();  // moments.ts:399
   if (js::seq(scaleOpt, true)) {
-    (divisors = js::cast<js::Opt<js::Array<double>>>(js::Array<js::Undefined>{}));  // moments.ts:395
+    (divisors = js::cast<js::Opt<js::Array<double>>>(js::Array<js::Undefined>{}));  // moments.ts:401
     for (double j = 0.0; (j < p); j++) {
-      js::cast<js::Array<double>>(divisors).push(::rs::descriptive::moments::rootMeanSquare(js::arg_copy(js::cast<js::Array<double>>(centred.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })).filter([&](double t) -> bool { return !js::Number::isNaN(t); }))));  // moments.ts:396
-    }  // moments.ts:396
-    (ss = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(divisors).map([&](double d, double j) -> double { return ((js::truthy(js::get_opt(half, j)) ? (2.0 * d) : d)); }))));  // moments.ts:397
-  }  // moments.ts:394
+      js::cast<js::Array<double>>(divisors).push(::rs::descriptive::moments::rootMeanSquare(js::arg_copy(js::cast<js::Array<double>>(centred.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })).filter([&](double t) -> bool { return !js::Number::isNaN(t); }))));  // moments.ts:402
+    }  // moments.ts:402
+    (ss = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(divisors).map([&](double d, double j) -> double { return ((js::truthy(js::get_opt(half, j)) ? (2.0 * d) : d)); }))));  // moments.ts:403
+  }  // moments.ts:400
   else {
     if (!js::seq(scaleOpt, false)) {
-      if ((js::length(js::cast<js::Array<double>>(scaleOpt)) != p)) {
-        throw js::RangeError(js::String("length of 'scale' must equal the number of columns of 'x'"));  // moments.ts:399
-      }  // moments.ts:399
-      (ss = js::cast<js::Opt<js::Array<double>>>(js::Array_from<double>(js::cast<js::Array<double>>(scaleOpt))));  // moments.ts:400
-      (divisors = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(ss).map([&](double d, double j) -> double { return ((js::truthy(js::get_opt(half, j)) ? (d / 2.0) : d)); }))));  // moments.ts:401
-    }  // moments.ts:398
+      if ((js::length_as<js::Array<double>>(scaleOpt) != p)) {
+        throw js::RangeError(js::String("length of 'scale' must equal the number of columns of 'x'"));  // moments.ts:405
+      }  // moments.ts:405
+      (ss = js::cast<js::Opt<js::Array<double>>>(js::Array_from<double>(js::cast<js::Array<double>>(scaleOpt))));  // moments.ts:406
+      (divisors = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(ss).map([&](double d, double j) -> double { return ((js::truthy(js::get_opt(half, j)) ? (d / 2.0) : d)); }))));  // moments.ts:407
+    }  // moments.ts:404
   }
-  js::Array<js::Array<double>> scaled = (js::is_undefined(divisors) ? js::cast<js::Array<js::Array<double>>>(centred.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return ((js::truthy(js::get_opt(half, j)) ? (2.0 * v) : v)); })); })) : js::cast<js::Array<js::Array<double>>>(centred.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v / js::get_elem<double>(divisors, j)); })); })));  // moments.ts:403
-  js::Obj<::rs::_anon::scale_Result> out = [&]() { auto __o23 = js::make<::rs::_anon::scale_Result>(); __o23->scaled = scaled; return __o23; }();  // moments.ts:405
+  js::Array<js::Array<double>> scaled = (js::is_undefined(divisors) ? js::cast<js::Array<js::Array<double>>>(centred.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return ((js::truthy(js::get_opt(half, j)) ? (2.0 * v) : v)); })); })) : js::cast<js::Array<js::Array<double>>>(centred.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v / js::get_elem<double>(divisors, j)); })); })));  // moments.ts:409
+  js::Obj<::rs::_anon::scale_Result> out = [&]() { auto __o23 = js::make<::rs::_anon::scale_Result>(); __o23->scaled = scaled; return __o23; }();  // moments.ts:411
   if (!js::is_undefined(cs)) {
-    (js::deref(out, "center")->center = cs);  // moments.ts:406
-  }  // moments.ts:406
+    (js::deref(out, "center")->center = cs);  // moments.ts:412
+  }  // moments.ts:412
   if (!js::is_undefined(ss)) {
-    (js::deref(out, "scale")->scale = ss);  // moments.ts:407
-  }  // moments.ts:407
-  return out;  // moments.ts:408
+    (js::deref(out, "scale")->scale = ss);  // moments.ts:413
+  }  // moments.ts:413
+  return out;  // moments.ts:414
 }
 
 }  // namespace rs::descriptive::moments

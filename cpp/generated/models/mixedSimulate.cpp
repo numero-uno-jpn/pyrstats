@@ -243,11 +243,11 @@ js::Obj<::rs::_anon::parameters_Result> parameters(const js::Opt<js::Obj<::rs::_
   if ((!js::is_undefined(sigma) && (js::cast<double>(sigma) < 0.0))) {
     throw js::RangeError(js::String("newparams.sigma must be non-negative"));  // mixedSimulate.ts:348
   }  // mixedSimulate.ts:348
-  if ((!js::is_undefined(theta) && (js::length(js::cast<js::Array<double>>(theta)) != js::length(js::deref(fit, "theta")->theta)))) {
-    throw js::RangeError(js::concat(js::String("length mismatch in theta ("), js::length(js::cast<js::Array<double>>(theta)), js::String(" != "), js::length(js::deref(fit, "theta")->theta), js::String(")")));  // mixedSimulate.ts:349
+  if ((!js::is_undefined(theta) && (js::length_as<js::Array<double>>(theta) != js::length(js::deref(fit, "theta")->theta)))) {
+    throw js::RangeError(js::concat(js::String("length mismatch in theta ("), js::length_as<js::Array<double>>(theta), js::String(" != "), js::length(js::deref(fit, "theta")->theta), js::String(")")));  // mixedSimulate.ts:349
   }  // mixedSimulate.ts:349
-  if ((!js::is_undefined(beta) && (js::length(js::cast<js::Array<double>>(beta)) != js::length(js::deref(fit, "beta")->beta)))) {
-    throw js::RangeError(js::concat(js::String("length mismatch in beta ("), js::length(js::cast<js::Array<double>>(beta)), js::String(" != "), js::length(js::deref(fit, "beta")->beta), js::String(")")));  // mixedSimulate.ts:350
+  if ((!js::is_undefined(beta) && (js::length_as<js::Array<double>>(beta) != js::length(js::deref(fit, "beta")->beta)))) {
+    throw js::RangeError(js::concat(js::String("length mismatch in beta ("), js::length_as<js::Array<double>>(beta), js::String(" != "), js::length(js::deref(fit, "beta")->beta), js::String(")")));  // mixedSimulate.ts:350
   }  // mixedSimulate.ts:350
   if ((js::is_undefined(theta) || js::is_undefined(beta))) {
     warnings.push(js::String("some parameters not specified in setParams()"));  // mixedSimulate.ts:354
@@ -379,7 +379,7 @@ js::Array<std::variant<js::Array<double>, js::Array<std::array<double, 2>>>> sim
   js::Array<js::String> warnings = js::Array<js::String>{};  // mixedSimulate.ts:510
   js::Obj<::rs::_anon::parameters_Result> p = ::rs::models::mixedSimulate::parameters(js::arg_copy(js::deref(options, "newparams")->newparams), js::arg_copy([&]() { auto __o27 = js::make<::rs::_anon::parameters_fit>(); __o27->theta = js::deref(internals, "theta")->theta; __o27->beta = js::deref(internals, "beta")->beta; __o27->sigma = js::deref(fit, "sigma")->sigma; return __o27; }()), hasSigma, warnings);  // mixedSimulate.ts:511
   bool conditionedAll = ::rs::models::mixedSimulate::allTermsSelected(js::arg_copy(js::deref(s, "terms")->terms), js::arg_copy(js::deref(selection, "completeTerms")->completeTerms));  // mixedSimulate.ts:512
-  bool cbind = js::seq([&]() -> js::Opt<double> { auto __o28 = js::deref(s, "response")->response; if (js::is_nullish(__o28)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<js::Array<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>>>(__o28))); }(), 2.0);  // mixedSimulate.ts:513
+  bool cbind = js::seq([&]() -> js::Opt<double> { auto __o28 = js::deref(s, "response")->response; if (js::is_nullish(__o28)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>>>(__o28)); }(), 2.0);  // mixedSimulate.ts:513
   js::Obj<::rs::models::mixedSimulate::SimulationDesign> design = js::hole<js::Obj<::rs::models::mixedSimulate::SimulationDesign>>();  // mixedSimulate.ts:514
   if (!js::is_undefined(js::deref(options, "newdata")->newdata)) {
     (design = ::rs::models::mixedSimulate::newDataDesign(js::cast<std::variant<js::Obj<::rs::models::glmer::GlmerResult>, js::Obj<::rs::models::lmer::LmerResult>>>(fit), true, js::cast<js::Obj<::rs::models::mixedStructure::MixedModelStructure>>(s), js::arg_copy(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::deref(options, "newdata")->newdata)), js::arg_copy(js::deref(p, "beta")->beta), allowNewLevels));  // mixedSimulate.ts:516

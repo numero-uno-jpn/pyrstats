@@ -9,7 +9,7 @@ double sum(const js::Array<double>& v) {
 // genq.ts:31
 double pWeightedChisq(double q0, js::Array<double> lambda0) {
   (q0 = ::rs::internal::missing::naNumber<double>(q0));  // genq.ts:32
-  (lambda0 = ::rs::internal::missing::naNumbers<js::Array<double>>(lambda0));  // genq.ts:33
+  (lambda0 = js::na_numbers(lambda0, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(lambda0); }));  // genq.ts:33
   double c = ::rs::timeseries::scale::powerOfTwoScale(lambda0);  // genq.ts:36
   js::Array<double> lambda = js::cast<js::Array<double>>(lambda0.map([&](double l) -> double { return (l / c); }));  // genq.ts:36
   double q = (q0 / c);  // genq.ts:36
@@ -175,9 +175,9 @@ double cdfRoot(std::function<double(double)> cdf, double c0, double target, doub
 
 // genq.ts:149
 std::array<double, 2> genqInterval(js::Array<double> y, js::Array<double> v, js::Array<double> a, double level) {
-  (y = ::rs::internal::missing::naNumbers<js::Array<double>>(y));  // genq.ts:150
-  (v = ::rs::internal::missing::naNumbers<js::Array<double>>(v));  // genq.ts:151
-  (a = ::rs::internal::missing::naNumbers<js::Array<double>>(a));  // genq.ts:152
+  (y = js::na_numbers(y, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(y); }));  // genq.ts:150
+  (v = js::na_numbers(v, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(v); }));  // genq.ts:151
+  (a = js::na_numbers(a, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(a); }));  // genq.ts:152
   (level = ::rs::internal::missing::naNumber<double>(level));  // genq.ts:153
   if (((js::length(v) != js::length(y)) || (js::length(a) != js::length(y)))) {
     throw js::RangeError(js::String("genqInterval: 'y', 'v' and 'a' must have the same length"));  // genq.ts:154

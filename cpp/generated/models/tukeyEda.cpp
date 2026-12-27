@@ -28,7 +28,7 @@ double medNa(const js::Array<double>& v) {
 js::Obj<::rs::models::tukeyEda::MedpolishResult> medpolish(js::Array<js::Array<double>> x, const js::Opt<js::Obj<::rs::models::tukeyEda::MedpolishOptions>>& options__arg) {
   js::Obj<::rs::models::tukeyEda::MedpolishOptions> options = js::defaulted<js::Obj<::rs::models::tukeyEda::MedpolishOptions>>(options__arg, [&]() { return [&]() { auto __o3 = js::make<::rs::models::tukeyEda::MedpolishOptions>();  return __o3; }(); });
   if (!js::options_known(options, ::rs::models::tukeyEda::MEDPOLISH_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::tukeyEda::MEDPOLISH_KEYS), js::arg_copy(js::String("medpolish"))); }  // tukeyEda.ts:88
-  (x = ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x));  // tukeyEda.ts:89
+  (x = js::na_numbers(x, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x); }));  // tukeyEda.ts:89
   double nr = js::length(x);  // tukeyEda.ts:90
   double nc = ((nr > 0.0) ? js::length(js::get(x, js::ii(0.0))) : 0.0);  // tukeyEda.ts:90
   if (x.some([&](js::Array<double> r) -> bool { return (js::length(r) != nc); })) {
@@ -97,8 +97,8 @@ js::Obj<::rs::models::tukeyEda::MedpolishResult> medpolish(js::Array<js::Array<d
 js::Obj<::rs::models::tukeyEda::LineResult> line(js::Array<double> x, js::Opt<js::Array<double>> y, const js::Opt<js::Obj<::rs::_anon::line_options>>& options__arg) {
   js::Obj<::rs::_anon::line_options> options = js::defaulted<js::Obj<::rs::_anon::line_options>>(options__arg, [&]() { return [&]() { auto __o6 = js::make<::rs::_anon::line_options>();  return __o6; }(); });
   if (!js::options_known(options, ::rs::models::tukeyEda::LINE_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::tukeyEda::LINE_KEYS), js::arg_copy(js::String("line"))); }  // tukeyEda.ts:162
-  (x = ::rs::internal::missing::naNumbers<js::Array<double>>(x));  // tukeyEda.ts:163
-  (y = ::rs::internal::missing::naNumbers<js::Opt<js::Array<double>>>(y));  // tukeyEda.ts:164
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // tukeyEda.ts:163
+  (y = js::na_numbers(y, [&]() -> js::Opt<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Opt<js::Array<double>>>(y); }));  // tukeyEda.ts:164
   double iter = js::nullish<double>(js::deref(options, "iter")->iter, [&]() { return 1.0; });  // tukeyEda.ts:165
   if ((!js::Number::isInteger(iter) || (iter < 1.0))) {
     throw js::RangeError(js::String("'iter' must be a positive integer"));  // tukeyEda.ts:166
@@ -110,7 +110,7 @@ js::Obj<::rs::models::tukeyEda::LineResult> line(js::Array<double> x, js::Opt<js
     (xs = js::cast<js::Array<double>>(ys.map([&](double _u, double i) -> double { return (i + 1.0); })));  // tukeyEda.ts:168
   }  // tukeyEda.ts:168
   else {
-    if ((js::length(x) != js::length(js::cast<js::Array<double>>(y)))) {
+    if ((js::length(x) != js::length_as<js::Array<double>>(y))) {
       throw js::RangeError(js::String("'x' and 'y' lengths differ"));  // tukeyEda.ts:170
     }  // tukeyEda.ts:170
     (xs = js::Array_from<double>(x));  // tukeyEda.ts:171
