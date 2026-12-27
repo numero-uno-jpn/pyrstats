@@ -10,7 +10,7 @@ formulas and the numbers of R.
 pip install pyrstats
 ```
 
-> **Version 0.1, the first one.** Names and arguments may still change.
+> **Still a 0.x version.** Names and arguments may still change.
 
 ```python
 import pandas as pd

@@ -9,7 +9,7 @@
 pip install pyrstats
 ```
 
-> **最初の版 (0.1) です。** 名前や引数は変わることがあります。
+> **まだ 0.x の版です。** 名前や引数は変わることがあります。
 
 ```python
 import pandas as pd
