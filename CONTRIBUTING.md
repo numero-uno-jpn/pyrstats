@@ -2,7 +2,7 @@
 
 ## Reporting a wrong number
 
-Please [open an issue](https://github.com/numero-uno-jpn/pyrstats/issues) with a small data set, the call, the result, and what
+Please [open an issue](https://github.com/numero-uno-jpn/rStats.py/issues) with a small data set, the call, the result, and what
 R gives (the code, the version of R and of the package). Do not include confidential data.
 
 ## Where to change what

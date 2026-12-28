@@ -34,4 +34,4 @@ An error in a method is therefore usually repaired in rStats.js and arrives here
 - The validation uses one data set for each area. It does not cover all options.
 - There is no experience from many users yet.
 
-If a number looks wrong, please [open an issue](https://github.com/numero-uno-jpn/pyrstats/issues) with the data and the R code.
+If a number looks wrong, please [open an issue](https://github.com/numero-uno-jpn/rStats.py/issues) with the data and the R code.

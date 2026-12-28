@@ -34,10 +34,10 @@ dependencies = ["numpy>=1.26"]
 test = ["pytest", "pandas"]
 
 [project.urls]
-Homepage = "https://github.com/numero-uno-jpn/pyrstats"
-Documentation = "https://github.com/numero-uno-jpn/pyrstats/tree/main/docs"
-Changelog = "https://github.com/numero-uno-jpn/pyrstats/blob/main/CHANGELOG.md"
-Issues = "https://github.com/numero-uno-jpn/pyrstats/issues"
+Homepage = "https://github.com/numero-uno-jpn/rStats.py"
+Documentation = "https://github.com/numero-uno-jpn/rStats.py/tree/main/docs"
+Changelog = "https://github.com/numero-uno-jpn/rStats.py/blob/main/CHANGELOG.md"
+Issues = "https://github.com/numero-uno-jpn/rStats.py/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

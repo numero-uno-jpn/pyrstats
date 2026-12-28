@@ -49,8 +49,8 @@ for (const f of ['pyproject.toml', 'setup.py', 'README.md']) fs.cpSync(path.join
 // example are read from there)
 if (!dev) {
   const page = path.join(stage, 'README.md');
-  fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace(/\]\((?!https?:|#|mailto:)([^)\s]+)\)/g, '](https://github.com/numero-uno-jpn/pyrstats/blob/main/$1)')
-    .replaceAll('read_csv("examples/data/', 'read_csv("https://raw.githubusercontent.com/numero-uno-jpn/pyrstats/main/examples/data/'));
+  fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace(/\]\((?!https?:|#|mailto:)([^)\s]+)\)/g, '](https://github.com/numero-uno-jpn/rStats.py/blob/main/$1)')
+    .replaceAll('read_csv("examples/data/', 'read_csv("https://raw.githubusercontent.com/numero-uno-jpn/rStats.py/main/examples/data/'));
 }
 fs.cpSync(path.join(home, 'src'), path.join(stage, 'src'), { recursive: true, filter: (f) => !/__pycache__|\.lib$|\.exp$|egg-info/.test(f) && !f.endsWith(windows ? '.so' : '.pyd') });
 if (arm) fs.copyFileSync(path.join(work, '_core.pyd'), path.join(stage, 'src/pyrstats/_core.pyd'));
