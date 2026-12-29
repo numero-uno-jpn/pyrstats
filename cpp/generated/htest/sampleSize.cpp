@@ -510,7 +510,7 @@ std::variant<double, js::Obj<::rs::htest::sampleSize::PowerCTPilotResult>> power
   (c = ::rs::internal::missing::naNumber<double>(c));  // sampleSize.ts:779
   (d = ::rs::internal::missing::naNumber<double>(d));  // sampleSize.ts:780
   if ((js::is_object(a) && !js::is_null_value(a))) {
-    auto __d36 = js::alt_or_null<js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>((js::nullish<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>(e, [&]() { return js::cast<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>([&]() { auto __o37 = js::make<::rs::htest::sampleSize::SurvivalPilotOptions>();  return __o37; }()); })));  // sampleSize.ts:782
+    auto __d36 = js::alt_options<js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>((js::nullish<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>(e, [&]() { return js::cast<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>([&]() { auto __o37 = js::make<::rs::htest::sampleSize::SurvivalPilotOptions>();  return __o37; }()); })));  // sampleSize.ts:782
     js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> levels = js::deref(__d36, "levels")->levels;
     js::Obj<::rs::_anon::powerCT_options> options = js::rest_of<js::Obj<::rs::_anon::powerCT_options>>(__d36, {"levels"});
     ::rs::htest::sampleSize::checkNumber(d, js::arg_copy(js::String("RR")), std::function<bool(double)>(::rs::htest::sampleSize::positive), js::arg_copy(js::String("'RR' must be positive and finite")));  // sampleSize.ts:783
@@ -557,7 +557,7 @@ std::variant<js::Obj<::rs::htest::sampleSize::SSizeCTPilotResult>, js::Obj<::rs:
   (c = ::rs::internal::missing::naNumber<double>(c));  // sampleSize.ts:839
   (d = ::rs::internal::missing::naNumber<double>(d));  // sampleSize.ts:840
   if ((js::is_object(a) && !js::is_null_value(a))) {
-    auto __d42 = js::alt_or_null<js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>((js::nullish<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>(e, [&]() { return js::cast<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>([&]() { auto __o43 = js::make<::rs::htest::sampleSize::SurvivalPilotOptions>();  return __o43; }()); })));  // sampleSize.ts:842
+    auto __d42 = js::alt_options<js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>((js::nullish<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>(e, [&]() { return js::cast<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>([&]() { auto __o43 = js::make<::rs::htest::sampleSize::SurvivalPilotOptions>();  return __o43; }()); })));  // sampleSize.ts:842
     js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> levels = js::deref(__d42, "levels")->levels;
     js::Obj<::rs::_anon::powerCT_options> options = js::rest_of<js::Obj<::rs::_anon::powerCT_options>>(__d42, {"levels"});
     ::rs::htest::sampleSize::checkNumber(d, js::arg_copy(js::String("RR")), std::function<bool(double)>(::rs::htest::sampleSize::positive), js::arg_copy(js::String("'RR' must be positive and finite")));  // sampleSize.ts:843
@@ -693,7 +693,7 @@ std::variant<double, js::Obj<::rs::htest::sampleSize::PowerEpiPilotResult>> powe
   (c = ::rs::internal::missing::naNumber<double>(c));  // sampleSize.ts:1004
   (e = ::rs::internal::missing::naNumber<js::Opt<double>>(e));  // sampleSize.ts:1005
   if ((js::is_object(a) && !js::is_null_value(a))) {
-    auto __d52 = js::alt_or_null<js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>((js::nullish<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>(d, [&]() { return js::cast<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>([&]() { auto __o53 = js::make<::rs::htest::sampleSize::SurvivalPilotOptions>();  return __o53; }()); })));  // sampleSize.ts:1007
+    auto __d52 = js::alt_options<js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>((js::nullish<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>(d, [&]() { return js::cast<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>([&]() { auto __o53 = js::make<::rs::htest::sampleSize::SurvivalPilotOptions>();  return __o53; }()); })));  // sampleSize.ts:1007
     js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> levels = js::deref(__d52, "levels")->levels;
     js::Obj<::rs::_anon::powerCT_options> options = js::rest_of<js::Obj<::rs::_anon::powerCT_options>>(__d52, {"levels"});
     js::Obj<::rs::htest::sampleSize::EpiPilotEstimates> est = ::rs::htest::sampleSize::epiPilot(js::alt<js::Obj<::rs::htest::sampleSize::EpiPilot>>(a), js::arg_copy(js::String("powerEpi")), true, levels);  // sampleSize.ts:1008
@@ -731,7 +731,7 @@ std::variant<double, js::Obj<::rs::htest::sampleSize::SSizeEpiPilotResult>> ssiz
   (c = ::rs::internal::missing::naNumber<double>(c));  // sampleSize.ts:1058
   (e = ::rs::internal::missing::naNumber<js::Opt<double>>(e));  // sampleSize.ts:1059
   if ((js::is_object(a) && !js::is_null_value(a))) {
-    auto __d56 = js::alt_or_null<js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>((js::nullish<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>(d, [&]() { return js::cast<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>([&]() { auto __o57 = js::make<::rs::htest::sampleSize::SurvivalPilotOptions>();  return __o57; }()); })));  // sampleSize.ts:1061
+    auto __d56 = js::alt_options<js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>((js::nullish<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>(d, [&]() { return js::cast<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>([&]() { auto __o57 = js::make<::rs::htest::sampleSize::SurvivalPilotOptions>();  return __o57; }()); })));  // sampleSize.ts:1061
     js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> levels = js::deref(__d56, "levels")->levels;
     js::Obj<::rs::_anon::powerCT_options> options = js::rest_of<js::Obj<::rs::_anon::powerCT_options>>(__d56, {"levels"});
     js::Obj<::rs::htest::sampleSize::EpiPilotEstimates> est = ::rs::htest::sampleSize::epiPilot(js::alt<js::Obj<::rs::htest::sampleSize::EpiPilot>>(a), js::arg_copy(js::String("ssizeEpi")), true, levels);  // sampleSize.ts:1062
@@ -768,7 +768,7 @@ std::variant<double, js::Obj<::rs::htest::sampleSize::NumDEpiPilotResult>> numDE
   (b = ::rs::internal::missing::naNumber<double>(b));  // sampleSize.ts:1111
   (c = ::rs::internal::missing::naNumber<double>(c));  // sampleSize.ts:1112
   if ((js::is_object(a) && !js::is_null_value(a))) {
-    auto __d60 = js::alt_or_null<js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>((js::nullish<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>(d, [&]() { return js::cast<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>([&]() { auto __o61 = js::make<::rs::htest::sampleSize::SurvivalPilotOptions>();  return __o61; }()); })));  // sampleSize.ts:1114
+    auto __d60 = js::alt_options<js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>((js::nullish<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>(d, [&]() { return js::cast<std::variant<double, js::Obj<::rs::htest::sampleSize::SurvivalPilotOptions>>>([&]() { auto __o61 = js::make<::rs::htest::sampleSize::SurvivalPilotOptions>();  return __o61; }()); })));  // sampleSize.ts:1114
     js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> levels = js::deref(__d60, "levels")->levels;
     js::Obj<::rs::_anon::powerCT_options> options = js::rest_of<js::Obj<::rs::_anon::powerCT_options>>(__d60, {"levels"});
     auto __d62 = ::rs::htest::sampleSize::epiPilot(js::alt<js::Obj<::rs::htest::sampleSize::EpiPilot>>(a), js::arg_copy(js::String("numDEpi")), false, levels);  // sampleSize.ts:1115

@@ -7,9 +7,7 @@ js::Obj<::rs::linalg::symmetricLeading::SymmetricLeading> symmetricLeading(const
   js::Float64Array m = js::Float64Array((n * n));  // symmetricLeading.ts:19
   for (double i = 0.0; (i < n); i++) {
     for (double j = 0.0; (j <= i); j++) {
-      double v = js::get(js::get_row(a, js::ii(i)), js::ii(j));  // symmetricLeading.ts:20
-      (js::ref(m, js::ii(((i * n) + j))) = v);  // symmetricLeading.ts:20
-      (js::ref(m, js::ii(((j * n) + i))) = v);  // symmetricLeading.ts:20
+      (js::ref(m, js::ii(((i * n) + j))) = js::get(js::get_row(a, js::ii(i)), js::ii(j)));  // symmetricLeading.ts:20
     }  // symmetricLeading.ts:20
   }  // symmetricLeading.ts:20
   js::Float64Array diag = js::Float64Array(n);  // symmetricLeading.ts:21
@@ -47,219 +45,226 @@ js::Obj<::rs::linalg::symmetricLeading::SymmetricLeading> symmetricLeading(const
     if ((beta == 0.0)) {
       continue;
     }  // symmetricLeading.ts:40
-    double pv = 0.0;  // symmetricLeading.ts:42
+    p.fill(0.0, 0.0, js::cast<js::Opt<double>>(len));  // symmetricLeading.ts:43
     for (double i = 0.0; (i < len); i++) {
-      double s = 0.0;  // symmetricLeading.ts:44
       double row = ((((((c + 1.0) + i)) * n) + c) + 1.0);  // symmetricLeading.ts:45
-      for (double j = 0.0; (j < len); j++) {
-        (s += (js::get(m, js::ii((row + j))) * js::get(v, js::ii(j))));  // symmetricLeading.ts:46
-      }  // symmetricLeading.ts:46
-      (js::ref(p, js::ii(i)) = (beta * s));  // symmetricLeading.ts:47
-      (pv += (js::get(p, js::ii(i)) * js::get(v, js::ii(i))));  // symmetricLeading.ts:48
-    }  // symmetricLeading.ts:43
-    double half = ((beta * pv) / 2.0);  // symmetricLeading.ts:50
+      double vi = js::get(v, js::ii(i));  // symmetricLeading.ts:45
+      double s = 0.0;  // symmetricLeading.ts:46
+      for (double j = 0.0; (j < i); j++) {
+        double e = js::get(m, js::ii((row + j)));  // symmetricLeading.ts:47
+        (s += (e * js::get(v, js::ii(j))));  // symmetricLeading.ts:47
+        (js::ref(p, js::ii(j)) += (e * vi));  // symmetricLeading.ts:47
+      }  // symmetricLeading.ts:47
+      (js::ref(p, js::ii(i)) += (s + (js::get(m, js::ii((row + i))) * vi)));  // symmetricLeading.ts:48
+    }  // symmetricLeading.ts:44
+    double pv = 0.0;  // symmetricLeading.ts:50
     for (double i = 0.0; (i < len); i++) {
-      (js::ref(w, js::ii(i)) = (js::get(p, js::ii(i)) - (half * js::get(v, js::ii(i)))));  // symmetricLeading.ts:51
+      (js::ref(p, js::ii(i)) = (beta * js::get(p, js::ii(i))));  // symmetricLeading.ts:51
+      (pv += (js::get(p, js::ii(i)) * js::get(v, js::ii(i))));  // symmetricLeading.ts:51
     }  // symmetricLeading.ts:51
+    double half = ((beta * pv) / 2.0);  // symmetricLeading.ts:52
     for (double i = 0.0; (i < len); i++) {
-      double row = ((((((c + 1.0) + i)) * n) + c) + 1.0);  // symmetricLeading.ts:53
-      double vi = js::get(v, js::ii(i));  // symmetricLeading.ts:53
-      double wi = js::get(w, js::ii(i));  // symmetricLeading.ts:53
-      for (double j = 0.0; (j < len); j++) {
-        (js::ref(m, js::ii((row + j))) = ((js::get(m, js::ii((row + j))) - (vi * js::get(w, js::ii(j)))) - (wi * js::get(v, js::ii(j)))));  // symmetricLeading.ts:54
-      }  // symmetricLeading.ts:54
-    }  // symmetricLeading.ts:52
+      (js::ref(w, js::ii(i)) = (js::get(p, js::ii(i)) - (half * js::get(v, js::ii(i)))));  // symmetricLeading.ts:53
+    }  // symmetricLeading.ts:53
+    for (double i = 0.0; (i < len); i++) {
+      double row = ((((((c + 1.0) + i)) * n) + c) + 1.0);  // symmetricLeading.ts:55
+      double vi = js::get(v, js::ii(i));  // symmetricLeading.ts:55
+      double wi = js::get(w, js::ii(i));  // symmetricLeading.ts:55
+      for (double j = 0.0; (j <= i); j++) {
+        (js::ref(m, js::ii((row + j))) = ((js::get(m, js::ii((row + j))) - (vi * js::get(w, js::ii(j)))) - (wi * js::get(v, js::ii(j)))));  // symmetricLeading.ts:56
+      }  // symmetricLeading.ts:56
+    }  // symmetricLeading.ts:54
   }  // symmetricLeading.ts:24
   if ((n >= 2.0)) {
-    (js::ref(diag, js::ii((n - 2.0))) = js::get(m, js::ii((((((n - 2.0)) * n) + n) - 2.0))));  // symmetricLeading.ts:57
-    (js::ref(off, js::ii((n - 2.0))) = js::get(m, js::ii((((((n - 1.0)) * n) + n) - 2.0))));  // symmetricLeading.ts:57
-  }  // symmetricLeading.ts:57
-  (js::ref(diag, js::ii((n - 1.0))) = js::get(m, js::ii((((((n - 1.0)) * n) + n) - 1.0))));  // symmetricLeading.ts:58
-  double big = 0.0;  // symmetricLeading.ts:62
+    (js::ref(diag, js::ii((n - 2.0))) = js::get(m, js::ii((((((n - 2.0)) * n) + n) - 2.0))));  // symmetricLeading.ts:59
+    (js::ref(off, js::ii((n - 2.0))) = js::get(m, js::ii((((((n - 1.0)) * n) + n) - 2.0))));  // symmetricLeading.ts:59
+  }  // symmetricLeading.ts:59
+  (js::ref(diag, js::ii((n - 1.0))) = js::get(m, js::ii((((((n - 1.0)) * n) + n) - 1.0))));  // symmetricLeading.ts:60
+  double big = 0.0;  // symmetricLeading.ts:64
   for (double i = 0.0; (i < n); i++) {
-    (big = js::Math::max(big, js::Math::abs(js::get(diag, js::ii(i))), js::Math::abs(js::get(off, js::ii(i)))));  // symmetricLeading.ts:63
-  }  // symmetricLeading.ts:63
-  double unit = (((big > 0.0) && js::Number::isFinite(big)) ? js::pow(2.0, js::Math::round(js::Math::log2(big))) : 1.0);  // symmetricLeading.ts:64
-  for (double i = 0.0; (i < n); i++) {
-    (js::ref(diag, js::ii(i)) = (js::get(diag, js::ii(i)) / unit));  // symmetricLeading.ts:65
-    (js::ref(off, js::ii(i)) = (js::get(off, js::ii(i)) / unit));  // symmetricLeading.ts:65
+    (big = js::Math::max(big, js::Math::abs(js::get(diag, js::ii(i))), js::Math::abs(js::get(off, js::ii(i)))));  // symmetricLeading.ts:65
   }  // symmetricLeading.ts:65
-  double lo = js::Infinity;  // symmetricLeading.ts:67
-  double hi = (-js::Infinity);  // symmetricLeading.ts:67
-  double tnorm = 0.0;  // symmetricLeading.ts:67
+  double unit = (((big > 0.0) && js::Number::isFinite(big)) ? js::pow(2.0, js::Math::round(js::Math::log2(big))) : 1.0);  // symmetricLeading.ts:66
   for (double i = 0.0; (i < n); i++) {
-    double r = ((((i > 0.0) ? js::Math::abs(js::get(off, js::ii((i - 1.0)))) : 0.0)) + (((i < (n - 1.0)) ? js::Math::abs(js::get(off, js::ii(i))) : 0.0)));  // symmetricLeading.ts:69
-    (lo = js::Math::min(lo, (js::get(diag, js::ii(i)) - r)));  // symmetricLeading.ts:70
-    (hi = js::Math::max(hi, (js::get(diag, js::ii(i)) + r)));  // symmetricLeading.ts:70
-    (tnorm = js::Math::max(tnorm, (js::Math::abs(js::get(diag, js::ii(i))) + r)));  // symmetricLeading.ts:70
-  }  // symmetricLeading.ts:68
-  double tiny = (js::Number::MIN_VALUE / js::Number::EPSILON);  // symmetricLeading.ts:72
+    (js::ref(diag, js::ii(i)) = (js::get(diag, js::ii(i)) / unit));  // symmetricLeading.ts:67
+    (js::ref(off, js::ii(i)) = (js::get(off, js::ii(i)) / unit));  // symmetricLeading.ts:67
+  }  // symmetricLeading.ts:67
+  double lo = js::Infinity;  // symmetricLeading.ts:69
+  double hi = (-js::Infinity);  // symmetricLeading.ts:69
+  double tnorm = 0.0;  // symmetricLeading.ts:69
+  for (double i = 0.0; (i < n); i++) {
+    double r = ((((i > 0.0) ? js::Math::abs(js::get(off, js::ii((i - 1.0)))) : 0.0)) + (((i < (n - 1.0)) ? js::Math::abs(js::get(off, js::ii(i))) : 0.0)));  // symmetricLeading.ts:71
+    (lo = js::Math::min(lo, (js::get(diag, js::ii(i)) - r)));  // symmetricLeading.ts:72
+    (hi = js::Math::max(hi, (js::get(diag, js::ii(i)) + r)));  // symmetricLeading.ts:72
+    (tnorm = js::Math::max(tnorm, (js::Math::abs(js::get(diag, js::ii(i))) + r)));  // symmetricLeading.ts:72
+  }  // symmetricLeading.ts:70
+  double tiny = (js::Number::MIN_VALUE / js::Number::EPSILON);  // symmetricLeading.ts:74
   auto below = [&](double x) -> double {
-  double count = 0.0;  // symmetricLeading.ts:75
-  double q = 1.0;  // symmetricLeading.ts:75
+  double count = 0.0;  // symmetricLeading.ts:77
+  double q = 1.0;  // symmetricLeading.ts:77
   for (double i = 0.0; (i < n); i++) {
-    double b2 = ((i > 0.0) ? (js::get(off, js::ii((i - 1.0))) * js::get(off, js::ii((i - 1.0)))) : 0.0);  // symmetricLeading.ts:77
-    (q = ((js::get(diag, js::ii(i)) - x) - (((i > 0.0) ? (b2 / q) : 0.0))));  // symmetricLeading.ts:78
+    double b2 = ((i > 0.0) ? (js::get(off, js::ii((i - 1.0))) * js::get(off, js::ii((i - 1.0)))) : 0.0);  // symmetricLeading.ts:79
+    (q = ((js::get(diag, js::ii(i)) - x) - (((i > 0.0) ? (b2 / q) : 0.0))));  // symmetricLeading.ts:80
     if ((q == 0.0)) {
-      (q = ((-tiny) * js::Math::max(1.0, tnorm)));  // symmetricLeading.ts:79
-    }  // symmetricLeading.ts:79
+      (q = ((-tiny) * js::Math::max(1.0, tnorm)));  // symmetricLeading.ts:81
+    }  // symmetricLeading.ts:81
     if ((q < 0.0)) {
-      count++;  // symmetricLeading.ts:80
-    }  // symmetricLeading.ts:80
-  }  // symmetricLeading.ts:76
-  return count;  // symmetricLeading.ts:82
-};  // symmetricLeading.ts:74
-  js::Array<double> values = js::Array<double>::of_length(n);  // symmetricLeading.ts:84
+      count++;  // symmetricLeading.ts:82
+    }  // symmetricLeading.ts:82
+  }  // symmetricLeading.ts:78
+  return count;  // symmetricLeading.ts:84
+};  // symmetricLeading.ts:76
+  js::Array<double> values = js::Array<double>::of_length(n);  // symmetricLeading.ts:86
   for (double r = 0.0; (r < n); r++) {
-    double target = ((n - 1.0) - r);  // symmetricLeading.ts:86
-    double a0 = lo;  // symmetricLeading.ts:87
-    double b0 = hi;  // symmetricLeading.ts:87
+    double target = ((n - 1.0) - r);  // symmetricLeading.ts:88
+    double a0 = lo;  // symmetricLeading.ts:89
+    double b0 = hi;  // symmetricLeading.ts:89
     for (double it = 0.0; (it < 2200.0); it++) {
-      double mid = (a0 + (((b0 - a0)) / 2.0));  // symmetricLeading.ts:89
+      double mid = (a0 + (((b0 - a0)) / 2.0));  // symmetricLeading.ts:91
       if (((mid == a0) || (mid == b0))) {
         break;
-      }  // symmetricLeading.ts:90
+      }  // symmetricLeading.ts:92
       if (((b0 - a0) <= js::Math::max(((2.0 * js::Number::EPSILON) * js::Math::max(js::Math::abs(a0), js::Math::abs(b0))), ((js::Number::EPSILON * tnorm) / n)))) {
         break;
-      }  // symmetricLeading.ts:93
+      }  // symmetricLeading.ts:95
       if ((js::fn_of(below, "below")(mid) > target)) {
-        (b0 = mid);  // symmetricLeading.ts:94
-      }  // symmetricLeading.ts:94
+        (b0 = mid);  // symmetricLeading.ts:96
+      }  // symmetricLeading.ts:96
       else {
-        (a0 = mid);  // symmetricLeading.ts:94
+        (a0 = mid);  // symmetricLeading.ts:96
       }
-    }  // symmetricLeading.ts:88
-    (js::ref(values, js::ii(r)) = (a0 + (((b0 - a0)) / 2.0)));  // symmetricLeading.ts:96
-  }  // symmetricLeading.ts:85
-  js::Array<double> scaled = values.slice();  // symmetricLeading.ts:99
+    }  // symmetricLeading.ts:90
+    (js::ref(values, js::ii(r)) = (a0 + (((b0 - a0)) / 2.0)));  // symmetricLeading.ts:98
+  }  // symmetricLeading.ts:87
+  js::Array<double> scaled = values.slice();  // symmetricLeading.ts:101
   for (double r = 0.0; (r < n); r++) {
-    (js::ref(values, js::ii(r)) = (js::get(values, js::ii(r)) * unit));  // symmetricLeading.ts:100
-  }  // symmetricLeading.ts:100
-  js::Array<js::Array<double>> vectors = js::Array<js::Array<double>>{};  // symmetricLeading.ts:102
-  js::Array<js::Float64Array> done = js::Array<js::Float64Array>{};  // symmetricLeading.ts:103
-  double groupTol = (0.001 * js::Math::max(tnorm, tiny));  // symmetricLeading.ts:104
+    (js::ref(values, js::ii(r)) = (js::get(values, js::ii(r)) * unit));  // symmetricLeading.ts:102
+  }  // symmetricLeading.ts:102
+  js::Array<js::Array<double>> vectors = js::Array<js::Array<double>>{};  // symmetricLeading.ts:104
+  js::Array<js::Float64Array> done = js::Array<js::Float64Array>{};  // symmetricLeading.ts:105
+  double groupTol = (0.001 * js::Math::max(tnorm, tiny));  // symmetricLeading.ts:106
   for (double j = 0.0; (j < js::Math::min(k, n)); j++) {
-    double lambda = js::get(scaled, js::ii(j));  // symmetricLeading.ts:106
-    js::Float64Array z = js::Float64Array(n);  // symmetricLeading.ts:107
+    double lambda = js::get(scaled, js::ii(j));  // symmetricLeading.ts:108
+    js::Float64Array z = js::Float64Array(n);  // symmetricLeading.ts:109
     for (double i = 0.0; (i < n); i++) {
-      (js::ref(z, js::ii(i)) = ((1.0 / js::Math::sqrt(n)) * ((1.0 + ((js::mod((((i * 7919.0) + (j * 104729.0))), 1000.0)) / 1000.0)))));  // symmetricLeading.ts:108
-    }  // symmetricLeading.ts:108
-    double shift = (lambda + ((js::Number::EPSILON * js::Math::max(tnorm, tiny)) * ((1.0 + j))));  // symmetricLeading.ts:109
+      (js::ref(z, js::ii(i)) = ((1.0 / js::Math::sqrt(n)) * ((1.0 + ((js::mod((((i * 7919.0) + (j * 104729.0))), 1000.0)) / 1000.0)))));  // symmetricLeading.ts:110
+    }  // symmetricLeading.ts:110
+    double shift = (lambda + ((js::Number::EPSILON * js::Math::max(tnorm, tiny)) * ((1.0 + j))));  // symmetricLeading.ts:111
     for (double it = 0.0; (it < 4.0); it++) {
-      (z = ::rs::linalg::symmetricLeading::solveShifted(diag, off, shift, z, tnorm));  // symmetricLeading.ts:111
+      (z = ::rs::linalg::symmetricLeading::solveShifted(diag, off, shift, z, tnorm));  // symmetricLeading.ts:113
       for (double g = 0.0; (g < js::length(done)); g++) {
         if ((js::Math::abs((js::get(scaled, js::ii(g)) - lambda)) > groupTol)) {
           continue;
-        }  // symmetricLeading.ts:113
-        double dot = 0.0;  // symmetricLeading.ts:114
-        for (double i = 0.0; (i < n); i++) {
-          (dot += (js::get(js::get_row(done, js::ii(g)), js::ii(i)) * js::get(z, js::ii(i))));  // symmetricLeading.ts:115
         }  // symmetricLeading.ts:115
+        double dot = 0.0;  // symmetricLeading.ts:116
         for (double i = 0.0; (i < n); i++) {
-          (js::ref(z, js::ii(i)) = (js::get(z, js::ii(i)) - (dot * js::get(js::get_row(done, js::ii(g)), js::ii(i)))));  // symmetricLeading.ts:116
-        }  // symmetricLeading.ts:116
-      }  // symmetricLeading.ts:112
-      double s = 0.0;  // symmetricLeading.ts:118
+          (dot += (js::get(js::get_row(done, js::ii(g)), js::ii(i)) * js::get(z, js::ii(i))));  // symmetricLeading.ts:117
+        }  // symmetricLeading.ts:117
+        for (double i = 0.0; (i < n); i++) {
+          (js::ref(z, js::ii(i)) = (js::get(z, js::ii(i)) - (dot * js::get(js::get_row(done, js::ii(g)), js::ii(i)))));  // symmetricLeading.ts:118
+        }  // symmetricLeading.ts:118
+      }  // symmetricLeading.ts:114
+      double s = 0.0;  // symmetricLeading.ts:120
       for (double i = 0.0; (i < n); i++) {
-        (s = js::Math::max(s, js::Math::abs(js::get(z, js::ii(i)))));  // symmetricLeading.ts:119
-      }  // symmetricLeading.ts:119
+        (s = js::Math::max(s, js::Math::abs(js::get(z, js::ii(i)))));  // symmetricLeading.ts:121
+      }  // symmetricLeading.ts:121
       if ((s == 0.0)) {
-        (js::ref(z, js::mod(j, n)) = 1.0);  // symmetricLeading.ts:120
-        (s = 1.0);  // symmetricLeading.ts:120
-      }  // symmetricLeading.ts:120
-      double nn = 0.0;  // symmetricLeading.ts:121
-      for (double i = 0.0; (i < n); i++) {
-        (js::ref(z, js::ii(i)) = (js::get(z, js::ii(i)) / s));  // symmetricLeading.ts:122
-        (nn += (js::get(z, js::ii(i)) * js::get(z, js::ii(i))));  // symmetricLeading.ts:122
+        (js::ref(z, js::mod(j, n)) = 1.0);  // symmetricLeading.ts:122
+        (s = 1.0);  // symmetricLeading.ts:122
       }  // symmetricLeading.ts:122
-      (nn = js::Math::sqrt(nn));  // symmetricLeading.ts:123
+      double nn = 0.0;  // symmetricLeading.ts:123
       for (double i = 0.0; (i < n); i++) {
-        (js::ref(z, js::ii(i)) = (js::get(z, js::ii(i)) / nn));  // symmetricLeading.ts:124
+        (js::ref(z, js::ii(i)) = (js::get(z, js::ii(i)) / s));  // symmetricLeading.ts:124
+        (nn += (js::get(z, js::ii(i)) * js::get(z, js::ii(i))));  // symmetricLeading.ts:124
       }  // symmetricLeading.ts:124
-    }  // symmetricLeading.ts:110
-    done.push(js::Float64Array(js::Array_from<double>(z)));  // symmetricLeading.ts:126
-    js::Float64Array y = js::Float64Array(js::Array_from<double>(z));  // symmetricLeading.ts:127
+      (nn = js::Math::sqrt(nn));  // symmetricLeading.ts:125
+      for (double i = 0.0; (i < n); i++) {
+        (js::ref(z, js::ii(i)) = (js::get(z, js::ii(i)) / nn));  // symmetricLeading.ts:126
+      }  // symmetricLeading.ts:126
+    }  // symmetricLeading.ts:112
+    done.push(js::Float64Array(js::Array_from<double>(z)));  // symmetricLeading.ts:128
+    js::Float64Array y = js::Float64Array(js::Array_from<double>(z));  // symmetricLeading.ts:129
     for (double c = (js::length(reflectors) - 1.0); (c >= 0.0); c--) {
-      auto __d3 = js::get(reflectors, js::ii(c));  // symmetricLeading.ts:129
+      auto __d3 = js::get(reflectors, js::ii(c));  // symmetricLeading.ts:131
       js::Float64Array v = js::deref(__d3, "v")->v;
       double beta = js::deref(__d3, "beta")->beta;
       if ((beta == 0.0)) {
         continue;
-      }  // symmetricLeading.ts:130
-      double dot = 0.0;  // symmetricLeading.ts:131
-      for (double i = 0.0; (i < js::length(v)); i++) {
-        (dot += (js::get(v, js::ii(i)) * js::get(y, js::ii(((c + 1.0) + i)))));  // symmetricLeading.ts:132
       }  // symmetricLeading.ts:132
-      double f = (beta * dot);  // symmetricLeading.ts:133
+      double dot = 0.0;  // symmetricLeading.ts:133
       for (double i = 0.0; (i < js::length(v)); i++) {
-        (js::ref(y, js::ii(((c + 1.0) + i))) = (js::get(y, js::ii(((c + 1.0) + i))) - (f * js::get(v, js::ii(i)))));  // symmetricLeading.ts:134
+        (dot += (js::get(v, js::ii(i)) * js::get(y, js::ii(((c + 1.0) + i)))));  // symmetricLeading.ts:134
       }  // symmetricLeading.ts:134
-    }  // symmetricLeading.ts:128
-    vectors.push(js::Array_from<double>(y));  // symmetricLeading.ts:136
-  }  // symmetricLeading.ts:105
-  return [&]() { auto __o4 = js::make<::rs::linalg::symmetricLeading::SymmetricLeading>(); __o4->values = values; __o4->vectors = vectors; return __o4; }();  // symmetricLeading.ts:138
+      double f = (beta * dot);  // symmetricLeading.ts:135
+      for (double i = 0.0; (i < js::length(v)); i++) {
+        (js::ref(y, js::ii(((c + 1.0) + i))) = (js::get(y, js::ii(((c + 1.0) + i))) - (f * js::get(v, js::ii(i)))));  // symmetricLeading.ts:136
+      }  // symmetricLeading.ts:136
+    }  // symmetricLeading.ts:130
+    vectors.push(js::Array_from<double>(y));  // symmetricLeading.ts:138
+  }  // symmetricLeading.ts:107
+  return [&]() { auto __o4 = js::make<::rs::linalg::symmetricLeading::SymmetricLeading>(); __o4->values = values; __o4->vectors = vectors; return __o4; }();  // symmetricLeading.ts:140
 }
 
-// symmetricLeading.ts:142
+// symmetricLeading.ts:144
 js::Float64Array solveShifted(const js::Float64Array& diag, const js::Float64Array& off, double s, const js::Float64Array& b, double tnorm) {
-  double n = js::length(diag);  // symmetricLeading.ts:143
+  double n = js::length(diag);  // symmetricLeading.ts:145
   if ((n == 1.0)) {
-    double d = (js::get(diag, js::ii(0.0)) - s);  // symmetricLeading.ts:144
-    return js::Float64Array{(js::get(b, js::ii(0.0)) / (((d == 0.0) ? (js::Number::EPSILON * js::Math::max(tnorm, 1.0)) : d)))};  // symmetricLeading.ts:144
-  }  // symmetricLeading.ts:144
-  js::Float64Array dl = js::Float64Array(n);  // symmetricLeading.ts:146
-  js::Float64Array dm = js::Float64Array(n);  // symmetricLeading.ts:146
-  js::Float64Array du = js::Float64Array(n);  // symmetricLeading.ts:146
-  js::Float64Array du2 = js::Float64Array(n);  // symmetricLeading.ts:146
-  js::Float64Array x = js::Float64Array(js::Array_from<double>(b));  // symmetricLeading.ts:147
+    double d = (js::get(diag, js::ii(0.0)) - s);  // symmetricLeading.ts:146
+    return js::Float64Array{(js::get(b, js::ii(0.0)) / (((d == 0.0) ? (js::Number::EPSILON * js::Math::max(tnorm, 1.0)) : d)))};  // symmetricLeading.ts:146
+  }  // symmetricLeading.ts:146
+  js::Float64Array dl = js::Float64Array(n);  // symmetricLeading.ts:148
+  js::Float64Array dm = js::Float64Array(n);  // symmetricLeading.ts:148
+  js::Float64Array du = js::Float64Array(n);  // symmetricLeading.ts:148
+  js::Float64Array du2 = js::Float64Array(n);  // symmetricLeading.ts:148
+  js::Float64Array x = js::Float64Array(js::Array_from<double>(b));  // symmetricLeading.ts:149
   for (double i = 0.0; (i < n); i++) {
-    (js::ref(dm, js::ii(i)) = (js::get(diag, js::ii(i)) - s));  // symmetricLeading.ts:148
+    (js::ref(dm, js::ii(i)) = (js::get(diag, js::ii(i)) - s));  // symmetricLeading.ts:150
     if ((i < (n - 1.0))) {
-      (js::ref(du, js::ii(i)) = js::get(off, js::ii(i)));  // symmetricLeading.ts:148
-      (js::ref(dl, js::ii((i + 1.0))) = js::get(off, js::ii(i)));  // symmetricLeading.ts:148
-    }  // symmetricLeading.ts:148
-  }  // symmetricLeading.ts:148
-  double eps = (js::Number::EPSILON * js::Math::max(tnorm, js::Number::MIN_VALUE));  // symmetricLeading.ts:149
+      (js::ref(du, js::ii(i)) = js::get(off, js::ii(i)));  // symmetricLeading.ts:150
+      (js::ref(dl, js::ii((i + 1.0))) = js::get(off, js::ii(i)));  // symmetricLeading.ts:150
+    }  // symmetricLeading.ts:150
+  }  // symmetricLeading.ts:150
+  double eps = (js::Number::EPSILON * js::Math::max(tnorm, js::Number::MIN_VALUE));  // symmetricLeading.ts:151
   for (double i = 0.0; (i < (n - 1.0)); i++) {
     if ((js::Math::abs(js::get(dm, js::ii(i))) >= js::Math::abs(js::get(dl, js::ii((i + 1.0)))))) {
       if (js::seq(js::get_opt(dm, js::ii(i)), 0.0)) {
-        (js::ref(dm, js::ii(i)) = eps);  // symmetricLeading.ts:152
-      }  // symmetricLeading.ts:152
-      double f = (js::get(dl, js::ii((i + 1.0))) / js::get(dm, js::ii(i)));  // symmetricLeading.ts:153
-      (js::ref(dm, js::ii((i + 1.0))) = (js::get(dm, js::ii((i + 1.0))) - (f * js::get(du, js::ii(i)))));  // symmetricLeading.ts:154
+        (js::ref(dm, js::ii(i)) = eps);  // symmetricLeading.ts:154
+      }  // symmetricLeading.ts:154
+      double f = (js::get(dl, js::ii((i + 1.0))) / js::get(dm, js::ii(i)));  // symmetricLeading.ts:155
+      (js::ref(dm, js::ii((i + 1.0))) = (js::get(dm, js::ii((i + 1.0))) - (f * js::get(du, js::ii(i)))));  // symmetricLeading.ts:156
       if (((i + 1.0) < (n - 1.0))) {
-        (js::ref(du, js::ii((i + 1.0))) = (js::get(du, js::ii((i + 1.0))) - (f * js::get(du2, js::ii(i)))));  // symmetricLeading.ts:155
-      }  // symmetricLeading.ts:155
-      (js::ref(x, js::ii((i + 1.0))) = (js::get(x, js::ii((i + 1.0))) - (f * js::get(x, js::ii(i)))));  // symmetricLeading.ts:156
-    }  // symmetricLeading.ts:151
+        (js::ref(du, js::ii((i + 1.0))) = (js::get(du, js::ii((i + 1.0))) - (f * js::get(du2, js::ii(i)))));  // symmetricLeading.ts:157
+      }  // symmetricLeading.ts:157
+      (js::ref(x, js::ii((i + 1.0))) = (js::get(x, js::ii((i + 1.0))) - (f * js::get(x, js::ii(i)))));  // symmetricLeading.ts:158
+    }  // symmetricLeading.ts:153
     else {
-      double f = (js::get(dm, js::ii(i)) / js::get(dl, js::ii((i + 1.0))));  // symmetricLeading.ts:159
-      double nm = js::get(dl, js::ii((i + 1.0)));  // symmetricLeading.ts:160
-      double nu = js::get(dm, js::ii((i + 1.0)));  // symmetricLeading.ts:160
-      double nu2 = (((i + 1.0) < (n - 1.0)) ? js::get(du, js::ii((i + 1.0))) : 0.0);  // symmetricLeading.ts:160
-      (js::ref(dm, js::ii((i + 1.0))) = (js::get(du, js::ii(i)) - (f * nu)));  // symmetricLeading.ts:161
+      double f = (js::get(dm, js::ii(i)) / js::get(dl, js::ii((i + 1.0))));  // symmetricLeading.ts:161
+      double nm = js::get(dl, js::ii((i + 1.0)));  // symmetricLeading.ts:162
+      double nu = js::get(dm, js::ii((i + 1.0)));  // symmetricLeading.ts:162
+      double nu2 = (((i + 1.0) < (n - 1.0)) ? js::get(du, js::ii((i + 1.0))) : 0.0);  // symmetricLeading.ts:162
+      (js::ref(dm, js::ii((i + 1.0))) = (js::get(du, js::ii(i)) - (f * nu)));  // symmetricLeading.ts:163
       if (((i + 1.0) < (n - 1.0))) {
-        (js::ref(du, js::ii((i + 1.0))) = ((-f) * nu2));  // symmetricLeading.ts:162
-      }  // symmetricLeading.ts:162
-      (js::ref(dm, js::ii(i)) = nm);  // symmetricLeading.ts:163
-      (js::ref(du, js::ii(i)) = nu);  // symmetricLeading.ts:163
-      (js::ref(du2, js::ii(i)) = nu2);  // symmetricLeading.ts:163
-      double t = js::get(x, js::ii(i));  // symmetricLeading.ts:164
-      (js::ref(x, js::ii(i)) = js::get(x, js::ii((i + 1.0))));  // symmetricLeading.ts:164
-      (js::ref(x, js::ii((i + 1.0))) = (t - (f * js::get(x, js::ii((i + 1.0))))));  // symmetricLeading.ts:164
+        (js::ref(du, js::ii((i + 1.0))) = ((-f) * nu2));  // symmetricLeading.ts:164
+      }  // symmetricLeading.ts:164
+      (js::ref(dm, js::ii(i)) = nm);  // symmetricLeading.ts:165
+      (js::ref(du, js::ii(i)) = nu);  // symmetricLeading.ts:165
+      (js::ref(du2, js::ii(i)) = nu2);  // symmetricLeading.ts:165
+      double t = js::get(x, js::ii(i));  // symmetricLeading.ts:166
+      (js::ref(x, js::ii(i)) = js::get(x, js::ii((i + 1.0))));  // symmetricLeading.ts:166
+      (js::ref(x, js::ii((i + 1.0))) = (t - (f * js::get(x, js::ii((i + 1.0))))));  // symmetricLeading.ts:166
     }
-  }  // symmetricLeading.ts:150
+  }  // symmetricLeading.ts:152
   if (js::seq(js::get_opt(dm, js::ii((n - 1.0))), 0.0)) {
-    (js::ref(dm, js::ii((n - 1.0))) = eps);  // symmetricLeading.ts:167
-  }  // symmetricLeading.ts:167
-  (js::ref(x, js::ii((n - 1.0))) = (js::get(x, js::ii((n - 1.0))) / js::get(dm, js::ii((n - 1.0)))));  // symmetricLeading.ts:168
-  if ((n >= 2.0)) {
-    (js::ref(x, js::ii((n - 2.0))) = (((js::get(x, js::ii((n - 2.0))) - (js::get(du, js::ii((n - 2.0))) * js::get(x, js::ii((n - 1.0)))))) / ((js::seq(js::get_opt(dm, js::ii((n - 2.0))), 0.0) ? eps : js::get(dm, js::ii((n - 2.0)))))));  // symmetricLeading.ts:169
+    (js::ref(dm, js::ii((n - 1.0))) = eps);  // symmetricLeading.ts:169
   }  // symmetricLeading.ts:169
+  (js::ref(x, js::ii((n - 1.0))) = (js::get(x, js::ii((n - 1.0))) / js::get(dm, js::ii((n - 1.0)))));  // symmetricLeading.ts:170
+  if ((n >= 2.0)) {
+    (js::ref(x, js::ii((n - 2.0))) = (((js::get(x, js::ii((n - 2.0))) - (js::get(du, js::ii((n - 2.0))) * js::get(x, js::ii((n - 1.0)))))) / ((js::seq(js::get_opt(dm, js::ii((n - 2.0))), 0.0) ? eps : js::get(dm, js::ii((n - 2.0)))))));  // symmetricLeading.ts:171
+  }  // symmetricLeading.ts:171
   for (double i = (n - 3.0); (i >= 0.0); i--) {
-    (js::ref(x, js::ii(i)) = ((((js::get(x, js::ii(i)) - (js::get(du, js::ii(i)) * js::get(x, js::ii((i + 1.0))))) - (js::get(du2, js::ii(i)) * js::get(x, js::ii((i + 2.0)))))) / ((js::seq(js::get_opt(dm, js::ii(i)), 0.0) ? eps : js::get(dm, js::ii(i))))));  // symmetricLeading.ts:170
-  }  // symmetricLeading.ts:170
-  return x;  // symmetricLeading.ts:171
+    (js::ref(x, js::ii(i)) = ((((js::get(x, js::ii(i)) - (js::get(du, js::ii(i)) * js::get(x, js::ii((i + 1.0))))) - (js::get(du2, js::ii(i)) * js::get(x, js::ii((i + 2.0)))))) / ((js::seq(js::get_opt(dm, js::ii(i)), 0.0) ? eps : js::get(dm, js::ii(i))))));  // symmetricLeading.ts:172
+  }  // symmetricLeading.ts:172
+  return x;  // symmetricLeading.ts:173
 }
 
 }  // namespace rs::linalg::symmetricLeading

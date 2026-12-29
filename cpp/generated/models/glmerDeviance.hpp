@@ -7,6 +7,8 @@ namespace rs::models::glmerDeviance {
 
 extern double MAX_HALVINGS;
 extern double MAX_ITERATIONS;
+extern double MAX_NEAR_ITERATIONS;
+extern double NEAR_BOUND;
 extern double STEP_TOLERANCE;
 extern double ROUNDING_STEP;
 extern double FLAT_DECREASE;

@@ -29,14 +29,14 @@ using js::bare_t;
 
 inline std::string describe(const Node& n) {
   struct V {
-    std::string operator()(const Undef&) const { return "None"; }
-    std::string operator()(const Null&) const { return "None"; }
+    std::string operator()(const Undef&) const { return python_words ? "None" : "a missing value"; }
+    std::string operator()(const Null&) const { return python_words ? "None" : "a missing value"; }
     std::string operator()(double) const { return "a number"; }
     std::string operator()(bool) const { return "a bool"; }
     std::string operator()(const std::string& s) const { return "the string '" + s.substr(0, 40) + "'"; }
     std::string operator()(const std::shared_ptr<Nums>&) const { return "an array of numbers"; }
     std::string operator()(const std::shared_ptr<Arr>&) const { return "a list"; }
-    std::string operator()(const std::shared_ptr<Dict>&) const { return "a dict"; }
+    std::string operator()(const std::shared_ptr<Dict>&) const { return python_words ? "a dict" : "a dictionary"; }
     std::string operator()(const std::shared_ptr<HandleBase>& h) const { return "a " + h->type_name(); }
     std::string operator()(const std::shared_ptr<Bytes>&) const { return "bytes"; }
     std::string operator()(const std::shared_ptr<CallableBase>&) const { return "a function"; }
@@ -57,6 +57,26 @@ inline const Node* find_key(const Dict& d, const char* k) {
     if (n == k) return &v;
   for (const auto& [n, v] : d)
     if (n == snake_of(k)) return &v;
+  return nullptr;
+}
+
+// The same for a field of the struct S: a key that is the exact name of another field is that field's (autoArima has d and D)
+template <class S>
+bool shares_name(const char* k) {
+  static const std::vector<std::string> shared = [] {
+    std::vector<std::string> names, out;
+    js::make<S>()->js_fields([&](const char* f, auto&) { names.push_back(f); });
+    for (const auto& f : names)
+      if (snake(f) != f && std::find(names.begin(), names.end(), snake(f)) != names.end()) out.push_back(f);
+    return out;
+  }();
+  return std::find(shared.begin(), shared.end(), k) != shared.end();
+}
+template <class S>
+const Node* find_field(const Dict& d, const char* k) {
+  if (!shares_name<S>(k)) return find_key(d, k);
+  for (const auto& [n, v] : d)
+    if (n == k) return &v;
   return nullptr;
 }
 
@@ -112,6 +132,13 @@ struct StructHandle final : JsHandle {
     }
     return out;
   }
+  std::vector<std::string> empty_fields() const override {
+    std::vector<std::string> out;
+    std::as_const(*o).js_fields([&](const char* k, const auto& f) {
+      if (js::is_undefined(f) && !hidden(k)) out.push_back(k);
+    });
+    return out;
+  }
   bool get(const std::string& key, Node& out) const override {
     bool found = false;
     std::as_const(*o).js_fields([&](const char* k, const auto& f) {
@@ -162,6 +189,28 @@ T arg(const std::vector<Node>& a, std::size_t i);
 
 template <class F>
 struct Fn;
+// An argument of a function that C++ returned. An object of one option may be given as the value of that option:
+// splinefun's s(x, 1) for s(x, { deriv: 1 }), as in R
+template <class T>
+T option_arg(const std::vector<Node>& a, std::size_t i) {
+  if constexpr (js::is_obj_v<T>) {
+    using S = typename T::element_type;
+    if constexpr (js::is_struct_v<S>) {
+      if (i < a.size() && (a[i].template as<double>() || a[i].template as<bool>())) {
+        std::vector<std::string> names;
+        js::make<S>()->js_fields([&](const char* f, auto&) { names.push_back(f); });
+        if (names.size() == 1) {
+          auto d = std::make_shared<Dict>();
+          d->emplace_back(names[0], a[i]);
+          std::vector<Node> with(a);
+          with[i] = Node(d);
+          return arg<T>(with, i);
+        }
+      }
+    }
+  }
+  return arg<T>(a, i);
+}
 template <class R, class... A>
 struct Fn<std::function<R(A...)>> {
   using F = std::function<R(A...)>;
@@ -174,9 +223,9 @@ struct Fn<std::function<R(A...)>> {
     Node call(const std::vector<Node>& a, std::index_sequence<I...>) {
       if (a.size() > sizeof...(A)) type_error("too many arguments: " + std::to_string(a.size()) + " given, " + std::to_string(sizeof...(A)) + " accepted");
       if constexpr (std::is_void_v<R>) {
-        f(arg<bare_t<A>>(a, I)...);
+        f(option_arg<bare_t<A>>(a, I)...);
         return Node();
-      } else return to_node(f(arg<bare_t<A>>(a, I)...));
+      } else return to_node(f(option_arg<bare_t<A>>(a, I)...));
     }
   };
   static Node to(const F& f) {
@@ -492,7 +541,8 @@ T from_node(const Node& n) {
     type_error("expected a number, got " + describe(n));
   } else if constexpr (std::is_same_v<T, bool>) {
     if (auto p = n.as<bool>()) return *p;
-    type_error(n.none() ? "a missing value (None) where only True or False is accepted" : "expected True or False, got " + describe(n));
+    if (python_words) type_error(n.none() ? "a missing value (None) where only True or False is accepted" : "expected True or False, got " + describe(n));
+    type_error(n.none() ? "a missing value where only true or false is accepted" : "expected true or false, got " + describe(n));
   } else if constexpr (std::is_same_v<T, js::String>) {
     if (auto p = n.as<std::string>()) return js::String(*p);
     type_error("expected a string, got " + describe(n));
@@ -560,7 +610,7 @@ T from_node(const Node& n) {
   } else if constexpr (js::is_dict_v<T>) {
     if (const JsHandle* h = js_handle(n)) return js::from_value<T>(h->value(h->p));
     const Dict* d = n.dict();
-    if (!d) type_error("expected a dict, got " + describe(n));
+    if (!d) type_error((python_words ? "expected a dict, got " : "expected a dictionary, got ") + describe(n));
     T out;
     if (d->marks) out.p_->props = *std::static_pointer_cast<js::Rc<void>>(d->marks);
     for (const auto& [k, v] : *d) {
@@ -597,12 +647,12 @@ T from_node(const Node& n) {
         return o;
       }
       const Dict* d = n.dict();
-      if (!d) type_error("expected a dict or a result, got " + describe(n));
+      if (!d) type_error((python_words ? "expected a dict or a result, got " : "expected a dictionary or a result, got ") + describe(n));
       auto o = js::make<S>();
       std::vector<const Node*> used;
       o->js_fields([&](const char* k, auto& field) {
         using M = bare_t<decltype(field)>;
-        const Node* v = find_key(*d, k);
+        const Node* v = find_field<S>(*d, k);
         if (v) used.push_back(v);
         if (!v || v->as<Undef>()) {
           if constexpr (!js::is_optional_v<M> && !std::is_same_v<M, js::Value> && !js::is_function_v<M>)
@@ -621,12 +671,12 @@ T from_node(const Node& n) {
         if constexpr (js::has_extra<S>::value) o->js_extra.ref(k) = from_node<js::Value>(v);
       }
       return o;
-    } else type_error("this argument cannot be given from Python");
+    } else type_error(python_words ? "this argument cannot be given from Python" : "this argument cannot be given here");
   } else if constexpr (js::is_function_v<T>) {
     if (auto c = n.callable()) return Fn<T>::from(c);
     type_error("expected a function, got " + describe(n));
   }
-  else type_error("this argument cannot be given from Python");
+  else type_error(python_words ? "this argument cannot be given from Python" : "this argument cannot be given here");
 }
 
 template <class T>
@@ -643,6 +693,42 @@ T rest(const std::vector<Node>& a, std::size_t i) {
   std::vector<typename T::value_type> v;
   for (std::size_t k = i; k < a.size(); ++k) v.push_back(element_from_node<typename T::value_type>(a[k]));
   return T(std::move(v));
+}
+
+// rCode(name, args): the names of the function and of its options as they are written here (glm_summary, na_action) are
+// taken for those of rStats.js, which the table of the functions has. A name of rStats.js, or an unknown one, stays.
+template <class Table>
+void r_code_names(js::String& name, js::Array<js::Value>& args, const Table& table) {
+  const auto js_name = [](const auto& keys, const js::String& given) {
+    const std::string g = std::string(given);
+    std::string found;
+    for (const js::String& k : keys) {
+      const std::string own = std::string(k);
+      if (own == g) return given;
+      if (snake(own) == g || snake(own) + "_" == g) found = own;
+    }
+    return found.empty() ? given : js::String(found);
+  };
+  // (None in the place of an argument: left out, as in a call of the function)
+  for (js::Value& a : args.vec()) if (a.is<js::Null>()) a = js::Value();
+  name = js_name(js::Object_keys(table), name);
+  if (!js::has_in(table, name)) return;
+  const auto fn = js::get(table, name);
+  const double at = fn->optionsAt ? (*fn->optionsAt)(args) : fn->arity - 1;
+  if (!(at >= 0 && at < js::length(args))) return;
+  const js::Value given = js::get(args, at);
+  if (!given.is<js::Dict<js::Value>>()) return;
+  const auto known = js::Object_keys(fn->options);
+  js::Dict<js::Value> options;
+  const auto from = js::cast<js::Dict<js::Value>>(given);
+  // (None as an option: left out too, except where null has a meaning, the quantity a power function solves for)
+  for (const js::String& k : js::Object_keys(from)) {
+    const js::String key = js_name(known, k);
+    const js::Value v = js::get(from, k);
+    const bool keep = !v.is<js::Null>() || !js::has_in(fn->options, key) || (fn->nullable && fn->nullable->includes(key));
+    options.ref(key) = keep ? v : js::Value();
+  }
+  args.vec()[static_cast<std::size_t>(at)] = js::Value(options);
 }
 
 }  // namespace rspy

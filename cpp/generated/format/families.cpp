@@ -66,8 +66,8 @@ js::Obj<::rs::format::families::Family> htest = js::module_init<js::Obj<::rs::fo
     bool tost = ((::rs::format::families::num0__t(js::arg_copy(js::get(x, js::String("confLevel")))) && ::rs::format::families::num0__t(js::arg_copy(js::get(x, js::String("epsilon"))))) && js::RegExp(" TOST$", "").test(js::cast<js::String>(js::get(x, js::String("method")))));  // families.ts:73
     js::String level = (::rs::format::families::num0__t(js::arg_copy(js::get(x, js::String("confLevel")))) ? ::rs::format::number::formatLevel((tost ? ((2.0 * js::cast<double>(js::get(x, js::String("confLevel")))) - 1.0) : js::cast<double>(js::get(x, js::String("confLevel"))))) : js::String("95"));  // families.ts:74
     auto __d21 = js::Array_from<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::get(x, js::String("confInt"))));  // families.ts:76
-    js::Opt<double> lo = js::cast<js::Opt<double>>(js::get(__d21, 0.0));
-    js::Opt<double> hi = js::cast<js::Opt<double>>(js::get(__d21, 1.0));
+    js::Opt<double> lo = __d21.get_opt(0.0);
+    js::Opt<double> hi = __d21.get_opt(1.0);
     js::Array<js::String> ends = js::Array<js::String>{js::fn_of(num, "num")(js::cast<double>(lo)), js::fn_of(num, "num")(js::cast<double>(hi))};  // families.ts:77
     for (double d = (js::deref(js::deref(ctx, "o")->o, "digits")->digits + 1.0); ((((js::seq(js::get_opt(ends, js::ii(0.0)), js::get_opt(ends, js::ii(1.0))) && !js::seq(lo, hi)) && js::Number_isFinite_value(lo)) && js::Number_isFinite_value(hi)) && (d <= 15.0)); d++) {
       (ends = js::Array<js::String>{::rs::format::number::formatNumber(js::cast<double>(lo), js::cast<js::Opt<double>>(d)), ::rs::format::number::formatNumber(js::cast<double>(hi), js::cast<js::Opt<double>>(d))});  // families.ts:78
@@ -592,7 +592,7 @@ js::Opt<js::Dict<js::Value>> networkOnScale(const js::Dict<js::Value>& x, const 
   else {
     for (js::String k : js::arg_copy(::rs::format::families::NETSPLIT_PARTS)) {
       js::Dict<js::Value> p = js::cast<js::Dict<js::Value>>(js::get(x, k));  // families.ts:826
-      (js::ref(out, k) = js::cast<js::Value>([&]() { auto __o289 = js::make<::rs::_anon::networkOnScale_Anon>(); js::spread_fields(__o289, p); __o289->TE = js::fn_of(exp, "exp")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::get(p, js::String("TE")))); __o289->lower = js::fn_of(exp, "exp")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::get(p, js::String("lower")))); __o289->upper = js::fn_of(exp, "exp")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::get(p, js::String("upper")))); return __o289; }()));  // families.ts:827
+      (js::ref(out, k) = js::cast<js::Value>([&]() { auto __o289 = js::make<::rs::_anon::networkOnScale_Anon>(); js::spread_fields(__o289, js::rest_of<js::Dict<js::Value>>(p, {"TE", "lower", "upper"})); __o289->TE = js::fn_of(exp, "exp")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::get(p, js::String("TE")))); __o289->lower = js::fn_of(exp, "exp")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::get(p, js::String("lower")))); __o289->upper = js::fn_of(exp, "exp")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::get(p, js::String("upper")))); return __o289; }()));  // families.ts:827
     }  // families.ts:825
   }
   return js::cast<js::Opt<js::Dict<js::Value>>>(out);  // families.ts:829

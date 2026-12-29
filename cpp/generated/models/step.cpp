@@ -76,7 +76,7 @@ js::Obj<::rs::models::glmNb::GlmNbFormulaOptions> glmNbOptions(const js::Dict<js
   auto __d11 = options;  // step.ts:284
   js::Value family = js::get(__d11, js::String("family"));
   js::Dict<js::Value> rest = js::rest_of<js::Dict<js::Value>>(__d11, {"family"});
-  js::Opt<std::variant<js::Obj<::rs::_anon::GlmFamilySpec_link>, js::String>> link = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::GlmFamilySpec_link>, js::String>>>(js::prop(js::to_value(family), js::String("link")));  // step.ts:285
+  js::Opt<std::variant<js::Obj<::rs::_anon::GlmFamilySpec_link>, js::String>> link = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::GlmFamilySpec_link>, js::String>>>(js::opt_prop(js::to_value(family), js::String("link")));  // step.ts:285
   return [&]() { auto __o12 = js::make<::rs::models::glmNb::GlmNbFormulaOptions>(); js::spread_fields(__o12, rest); if (js::is_undefined(link)) {  } else { __o12->link = link; } return __o12; }();  // step.ts:286
 }
 
@@ -105,7 +105,7 @@ std::variant<js::Obj<::rs::models::glm::GlmFormulaResult>, js::Obj<::rs::models:
 
 // step.ts:311
 bool wholeData(const js::Obj<::rs::models::step::Context>& ctx, const js::Array<double>& rows) {
-  return ((js::length(rows) == js::deref(ctx, "nAll")->nAll) && js::deref(ctx, "data")->data.values().every([&](std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array> c) -> bool { return js::seq(js::prop(js::to_value(c), js::String("length")), js::deref(ctx, "nAll")->nAll); }));  // step.ts:312
+  return ((js::length(rows) == js::deref(ctx, "nAll")->nAll) && js::deref(ctx, "data")->data.values().every([&](std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array> c) -> bool { return js::seq(js::opt_prop(js::to_value(c), js::String("length")), js::deref(ctx, "nAll")->nAll); }));  // step.ts:312
 }
 
 // step.ts:314

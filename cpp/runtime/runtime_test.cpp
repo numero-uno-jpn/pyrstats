@@ -13,6 +13,21 @@ static int failures = 0;
     }                                                              \
   } while (0)
 
+struct TextOpts {  // (Opts with `a` as the name of a column)
+  static constexpr bool js_struct = true;
+  js::Opt<js::String> a;
+  js::Opt<bool> flag;
+  template <class V>
+  void js_fields(V&& v) {
+    v("a", a);
+    v("flag", flag);
+  }
+  template <class V>
+  void js_fields(V&& v) const {
+    v("a", a);
+    v("flag", flag);
+  }
+};
 struct Opts {
   static constexpr bool js_struct = true;
   js::Opt<double> a;
@@ -762,6 +777,32 @@ int main() {
     o->a = 3.0;
     Dict<Value> asRecord = cast<Dict<Value>>(o);
     CHECK(asRecord.get("a").as<double>() == 3.0 && !asRecord.has("flag"));
+    {
+      // (a record as the key of a WeakMap: converted each time, the same object; a copy or an equal one is another)
+      Map<Value, double> seen;
+      Dict<Array<double>> data;
+      data.ref("x") = Array<double>{1.0, 2.0};
+      seen.set(cast<Value>(data), 1.0);
+      Dict<Array<double>> same = data;
+      CHECK(seen.has(cast<Value>(data)) && seen.has(cast<Value>(same)));
+      Dict<Array<double>> spread_copy;
+      js::spread_fields(spread_copy, data);
+      CHECK(!seen.has(cast<Value>(spread_copy)));
+      Dict<Value> plain;
+      Dict<Value> other;
+      seen.set(Value(plain), 2.0);
+      CHECK(seen.has(Value(plain)) && !seen.has(Value(other)) && seen.size() == 2);
+    }
+    {
+      // (booleans stay booleans in number[] | (boolean | null)[], numbers stay numbers: the subset of lmer)
+      using Rows = std::variant<Array<double>, Array<Opt<bool>>>;
+      Rows r1 = cast<Rows>(Value(Array<Value>{Value(true), Value(Null{}), Value(false)}));
+      CHECK(r1.index() == 1 && std::get<1>(r1).length() == 3);
+      CHECK(cast<Rows>(Value(Array<Value>{Value(false), Value(true)})).index() == 1);
+      CHECK(cast<Rows>(Value(Array<Value>{Value(0.0), Value(2.0)})).index() == 0);
+      CHECK(cast<Rows>(Value(Array<Value>{})).index() == 0);
+      CHECK((cast<std::variant<Array<double>, Array<String>>>(Value(Array<Value>{Value(true)})).index() == 0));
+    }
     auto v = cast<std::variant<Array<Array<double>>, Obj<Opts>>>(Array<Undefined>{});
     CHECK(v.index() == 0 && std::get<0>(v).length() == 0);
     auto holes = cast<Array<Array<double>>>(Array<Value>::of_length(2));
@@ -828,6 +869,24 @@ int main() {
     CHECK(std::get<double>(f(Value(3.0), 4.0)) == 7 && slow == 0);
     CHECK(std::get<double>(f(Value(3.0), Array<double>{4.0, 5.0})) == -1 && slow == 1);
   }
+  // An option the other type of a union of options cannot hold, and a function without a result for one with (1.52.0)
+  {
+    auto text = make<TextOpts>();
+    text->flag = true;
+    std::variant<Obj<Opts>, Obj<TextOpts>> options = text;
+    CHECK(alt_options<Obj<Opts>>(options)->flag == true && !alt_options<Obj<Opts>>(options)->a);
+    text->a = String("w");
+    bool refused = false;
+    try {
+      alt_options<Obj<Opts>>(options);
+    } catch (const TypeError&) {
+      refused = true;
+    }
+    CHECK(refused);
+    int calls = 0;
+    auto f = cast<std::function<Opt<String>(Array<Value>, double)>>([&](Array<Value> _a, double x) mutable -> void { calls += static_cast<int>(x); });
+    CHECK(!f(Array<Value>{}, 2.0) && calls == 2);
+  }
   // Object.is of numbers in dynamic values, unions and optionals (1.49.3)
   {
     using Cell = Opt<std::variant<bool, double, String>>;
@@ -859,6 +918,28 @@ int main() {
     const String none;
     const TextAt empty(none);
     CHECK(bad == 0 && n > 30 && !get_opt(empty, 0.0) && get(empty, 0.0) == "");
+  }
+  // localeCompare(b, "en"): the order node gives
+  {
+    const char* order[] = {"", "_a", "-1", "1", "10", "2", "a", "A", "a b", "ab", "aB", "Ab", "e", "é", "É", "f", "ß", "st", "z", "α", "б", "か", "が", "き", "一", "丁", "丂", "亐", "龜"};
+    int bad = 0;
+    for (std::size_t i = 0; i + 1 < std::size(order); ++i) bad += s_localeCompare(order[i], order[i + 1]) != -1 || s_localeCompare(order[i + 1], order[i]) != 1;
+    CHECK(bad == 0 && s_localeCompare("Caf\u00e9", "Cafe\u0301") == 0);
+  }
+  // The groups of a match, a set with undefined, v?.key, and a record from a struct with other keys
+  {
+    const Value m = RegExp("^(\\w+) ~ (\\w+)$", "").exec("y ~ g");
+    CHECK(match_groups(m).slice(1.0).join("|") == "y|g");
+    const Set<Value> s(Array<Value>{cast<Value>(undefined), cast<Value>(String("both"))});
+    CHECK(has_any(s, Value()) && has_any(s, Value(String("both"))) && !has_any(s, Value(2.0)));
+    const Set<String> t(Array<String>{"a"});
+    CHECK(!has_any(t, Value()) && has_any(t, Value(String("a"))));
+    CHECK(is_undefined(opt_prop(Value(), "a")));
+    Obj<Opts> o = make<Opts>();
+    o->js_extra.ref("other") = Value(1.0);
+    Dict<Value> d;
+    spread_fields(d, o);
+    CHECK(d.has("other"));
   }
   // naOptions leaves options without a missing value as they are, and only those
   {

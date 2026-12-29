@@ -11,6 +11,9 @@ extern double LIMIT;
 double phi(double z);
 double logPhi(double x);
 double wholeLine(std::function<double(double)> f, js::Opt<double> lower__arg = {}, js::Opt<bool> checked__arg = {});
+extern double MOST_NODES;
+extern double MOST_FIRST;
+js::Opt<double> trapezoid(std::function<double(double)> f, double from, double to, double step, bool half);
 double conditionalUpper(double w, const js::Array<double>& lambda, bool twoSided);
 double pDunnettUpper(double c, const js::Array<double>& lambda, double df, bool twoSided);
 

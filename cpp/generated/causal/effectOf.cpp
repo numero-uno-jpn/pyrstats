@@ -202,7 +202,7 @@ std::variant<js::Obj<::rs::_anon::effectOf_Result2>, js::Obj<::rs::_anon::effect
   auto isSibling = [&](double k) -> bool { return ((!js::is_undefined([&]() -> js::Opt<js::Obj<::rs::_anon::ColumnPart_factor>> { auto __o63 = own; if (js::is_nullish(__o63)) return js::cast<js::Opt<js::Obj<::rs::_anon::ColumnPart_factor>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::models::modelMatrix::ColumnPart>>(__o63), "factor")->factor; }()) && (js::length(js::get(js::deref(model, "parts")->parts, k)) == 1.0)) && (js::deref(js::get(js::get_row(js::deref(model, "parts")->parts, k), js::ii(0.0)), "variable")->variable == js::deref(js::opt_ref(own), "variable")->variable)); };  // effectOf.ts:179
   js::Array<double> others = js::array_lit<double>{js::spread(js::deref(model, "kept")->kept), js::spread((((js::deref(model, "offset")->offset < 0.0) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{js::deref(model, "offset")->offset})))}.a.filter([&](double k) -> bool { return (((k != j) && !apart.includes(k)) && !js::fn_of(isSibling, "isSibling")(k)); });  // effectOf.ts:180
   auto __d64 = reads;  // effectOf.ts:181
-  js::Opt<js::String> s = js::cast<js::Opt<js::String>>(js::get(__d64, 0.0));
+  js::Opt<js::String> s = __d64.get_opt(0.0);
   if (js::is_undefined(s)) {
     return js::cast<std::variant<js::Obj<::rs::_anon::effectOf_Result2>, js::Obj<::rs::_anon::effectOf_Result>>>([&]() { auto __o65 = js::make<::rs::_anon::effectOf_Result>(); __o65->ok = true; __o65->proportions = proportions; __o65->curved = curved; return __o65; }());  // effectOf.ts:182
   }  // effectOf.ts:182

@@ -12,6 +12,10 @@ js::Float64Array crossProductBlocks(const js::Obj<::rs::models::mixedStructure::
 js::Float64Array weightedCrossProduct(const js::Obj<::rs::models::mixedDeviance::SparseSystem>& sys, const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const std::variant<js::Array<double>, js::Float64Array>& w);
 js::Float64Array zTimes(const js::Obj<::rs::models::mixedDeviance::SparseSystem>& sys, const std::variant<js::Array<double>, js::Float64Array>& v);
 js::Float64Array zTransposeTimes(const js::Obj<::rs::models::mixedDeviance::SparseSystem>& sys, const std::variant<js::Array<double>, js::Float64Array>& v);
+js::Array<js::Float64Array> weightedColumns(const js::Obj<::rs::models::mixedDeviance::SparseSystem>& sys, const js::Float64Array& w);
+js::Float64Array schurOfX(const js::Obj<::rs::models::mixedDeviance::SparseSystem>& sys, const js::Array<js::Float64Array>& wx, const js::Float64Array& c);
+void addXTimes(const js::Obj<::rs::models::mixedDeviance::SparseSystem>& sys, const std::variant<js::Array<double>, js::Float64Array>& b, const js::Float64Array& v);
+js::Float64Array xTransposeTimes(const js::Obj<::rs::models::mixedDeviance::SparseSystem>& sys, const std::variant<js::Array<double>, js::Float64Array>& v);
 js::Array<js::Float64Array> blocksOf(const js::Obj<::rs::models::mixedDeviance::SparseSystem>& sys, const js::Array<double>& theta);
 js::Float64Array lambdaTimes(const js::Obj<::rs::models::mixedDeviance::SparseSystem>& sys, const js::Array<js::Float64Array>& t, const js::Float64Array& w);
 js::Float64Array lambdaTransposeTimes(const js::Obj<::rs::models::mixedDeviance::SparseSystem>& sys, const js::Array<js::Float64Array>& t, const js::Float64Array& m, js::Opt<double> ncol__arg = {});

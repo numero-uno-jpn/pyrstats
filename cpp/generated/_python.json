@@ -9961,7 +9961,7 @@
        "name": "nuisance",
        "required": false,
        "nullable": false,
-       "type": "readonly string[]",
+       "type": "string | readonly string[]",
        "doc": "Factors averaged over and left out of the grid (R's `nuisance`)."
       },
       {
@@ -10140,7 +10140,7 @@
        "name": "nuisance",
        "required": false,
        "nullable": false,
-       "type": "readonly string[]",
+       "type": "string | readonly string[]",
        "doc": "Factors averaged over and left out of the grid (R's `nuisance`)."
       },
       {
@@ -10516,7 +10516,7 @@
        "name": "nuisance",
        "required": false,
        "nullable": false,
-       "type": "readonly string[]",
+       "type": "string | readonly string[]",
        "doc": "Factors averaged over and left out of the grid (R's `nuisance`)."
       },
       {
@@ -10681,7 +10681,7 @@
        "name": "nuisance",
        "required": false,
        "nullable": false,
-       "type": "readonly string[]",
+       "type": "string | readonly string[]",
        "doc": "Factors averaged over and left out of the grid (R's `nuisance`)."
       },
       {
@@ -14339,7 +14339,7 @@
    "entry": "mixed",
    "name": "lmer",
    "id": "models/lmer/lmer",
-   "doc": "Fit a linear mixed model by REML (default) or maximum likelihood. Equivalent to `lme4::lmer()` in R. With the\nquantities of its methods: `fixef()`, `coef(summary())` (without p-values), `vcov()`, `sigma()`, `VarCorr()`,\n`ranef()`, `fitted()`, `residuals()`, `logLik()`, `AIC()`, `BIC()`, `deviance()`, `REMLcrit()` and `isSingular()`.\n\nThe formula has random-effects terms `(lhs | group)` (correlated effects of the columns of `lhs` within each level\nof `group`) or `(lhs || group)` (uncorrelated); `group` may be `a:b` (the combinations), `a/b` (nested: `b:a` and\n`a`) and so on, as in lme4. The fixed-effects part is coded as in {@link lm }; aliased columns are dropped (with a\nmessage). Rows with a missing value in a variable of the formula (or in `weights` or `offset`) are dropped (`rows`\nlists those used; see `naAction`), and `subset` restricts the data first. Prior `weights` make the residual variance\nof row i σ² / w_i, an `offset` (or `offset()` terms of the formula) is added to the linear predictor, as in lme4; a\nrow of weight 0 is left out of the likelihood (D1567). `control` takes lme4's lmerControl() as an object (its\nchecks change what stops the fit or is warned about; the options of lme4's optimiser change nothing), and `start`\nthe starting θ.\n\nThe covariance parameters θ are the lower triangles of the relative covariance factors of the terms. The criterion\ncan have several local minima: other than with a `start` of the user a lower one is looked for, and the lowest found is\nkept, so that the estimate does not depend on the origin and units of the columns as lme4's single start does. With\none scalar random effect, `(1 | g)` or `(0 + x | g)`, it is the global minimum; with several variance parameters\nthe search is wide but no proof. The estimate is the minimiser of the profiled criterion (lme4's optimiser stops close to it, so lme4's values typically\ndiffer in the 5th to 9th significant digit). Elements on the boundary are exactly 0, and the fit is then singular.\nElements on which the criterion does not depend at the estimate (a random slope of a level that occurs in one group\nonly, once the intercept's element is 0) stay at the start, 1 on the diagonal and 0 off it, as in lme4.\nWhere the fixed and random effects fit the response exactly, the criterion decreases without bound as θ grows and the\nresidual variance tends to 0, or tends to a limit. There is then no estimate, an Error, unless a local minimum lies\nbelow the criterion at random effects 10^4 times the residual standard deviation: that is returned, with a message\nin `messages` (lme4 stops at one or the other with a convergence warning that depends on the case). A criterion that does not depend on θ (REML with one\nresidual degree of freedom, or random-effects columns within those of the fixed part) is fitted, θ at its start. A column of a random-effects term beyond 2^±500 in size whose estimate cannot be evaluated in\nthe units of the data (θ overflows there) is a RangeError: rescale that predictor. The computation is sparse (a sparse Cholesky factorisation, as in lme4), so many groups are handled quickly.\n\nThe functions that take the fit ({@link lmerSummary }, {@link lmerAnova }, {@link lmerContest } and the others) need\nthe object `lmer` returned itself: a copy of it (`structuredClone`, `{ ...fit }`, JSON or `postMessage`) lacks the\ninternal values they use and is a TypeError. The fields of a copy keep their values.",
+   "doc": "Fit a linear mixed model by REML (default) or maximum likelihood. Equivalent to `lme4::lmer()` in R. With the\nquantities of its methods: `fixef()`, `coef(summary())` (without p-values), `vcov()`, `sigma()`, `VarCorr()`,\n`ranef()`, `fitted()`, `residuals()`, `logLik()`, `AIC()`, `BIC()`, `deviance()`, `REMLcrit()` and `isSingular()`.\n\nThe formula has random-effects terms `(lhs | group)` (correlated effects of the columns of `lhs` within each level\nof `group`) or `(lhs || group)` (uncorrelated); `group` may be `a:b` (the combinations), `a/b` (nested: `b:a` and\n`a`) and so on, as in lme4. The fixed-effects part is coded as in {@link lm }; aliased columns are dropped (with a\nmessage). Rows with a missing value in a variable of the formula (or in `weights` or `offset`) are dropped (`rows`\nlists those used; see `naAction`), and `subset` restricts the data (after `poly()`, `ns()`, `bs()` and\n`scale()`, whose bases are those of all the rows, as in R). Prior `weights` make the residual variance\nof row i σ² / w_i, an `offset` (or `offset()` terms of the formula) is added to the linear predictor, as in lme4; a\nrow of weight 0 is left out of the likelihood (D1567). `control` takes lme4's lmerControl() as an object (its\nchecks change what stops the fit or is warned about; the options of lme4's optimiser change nothing), and `start`\nthe starting θ.\n\nThe covariance parameters θ are the lower triangles of the relative covariance factors of the terms. The criterion\ncan have several local minima: other than with a `start` of the user a lower one is looked for, and the lowest found is\nkept, so that the estimate does not depend on the origin and units of the columns as lme4's single start does. With\none scalar random effect, `(1 | g)` or `(0 + x | g)`, it is the global minimum; with several variance parameters\nthe search is wide but no proof. The estimate is the minimiser of the profiled criterion (lme4's optimiser stops close to it, so lme4's values typically\ndiffer in the 5th to 9th significant digit). Elements on the boundary are exactly 0, and the fit is then singular.\nElements on which the criterion does not depend at the estimate (a random slope of a level that occurs in one group\nonly, once the intercept's element is 0) stay at the start, 1 on the diagonal and 0 off it, as in lme4.\nWhere the fixed and random effects fit the response exactly, the criterion decreases without bound as θ grows and the\nresidual variance tends to 0, or tends to a limit. There is then no estimate, an Error, unless a local minimum lies\nbelow the criterion at random effects 10^4 times the residual standard deviation: that is returned, with a message\nin `messages` (lme4 stops at one or the other with a convergence warning that depends on the case). A criterion that does not depend on θ (REML with one\nresidual degree of freedom, or random-effects columns within those of the fixed part) is fitted, θ at its start. A column of a random-effects term beyond 2^±500 in size whose estimate cannot be evaluated in\nthe units of the data (θ overflows there) is a RangeError: rescale that predictor. The computation is sparse (a sparse Cholesky factorisation, as in lme4), so many groups are handled quickly.\n\nThe functions that take the fit ({@link lmerSummary }, {@link lmerAnova }, {@link lmerContest } and the others) need\nthe object `lmer` returned itself: a copy of it (`structuredClone`, `{ ...fit }`, JSON or `postMessage`) lacks the\ninternal values they use and is a TypeError. The fields of a copy keep their values.",
    "params": [
     {
      "name": "formula",
@@ -14402,7 +14402,7 @@
        "required": false,
        "nullable": false,
        "type": "MixedSubset",
-       "doc": "The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see {@link MixedSubset}).\nThe fit is that of the data restricted to those rows; its `rows`, `naAction` and per-row outputs are relative to\nthe restricted data."
+       "doc": "The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see {@link MixedSubset}).\nThe fit is that of the data restricted to those rows, with the bases of `poly()`, `ns()`,\n`bs()` and `scale()` from all the rows, as in R; its `rows`, `naAction` and per-row outputs are relative to\nthe restricted data."
       },
       {
        "name": "control",
@@ -14815,7 +14815,7 @@
        "required": false,
        "nullable": false,
        "type": "MixedSubset",
-       "doc": "The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see {@link MixedSubset}).\nThe fit is that of the data restricted to those rows; its `rows`, `naAction` and per-row outputs are relative to\nthe restricted data."
+       "doc": "The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see {@link MixedSubset}).\nThe fit is that of the data restricted to those rows, with the bases of `poly()`, `ns()`,\n`bs()` and `scale()` from all the rows, as in R; its `rows`, `naAction` and per-row outputs are relative to\nthe restricted data."
       },
       {
        "name": "control",
@@ -19542,7 +19542,7 @@
        "name": "nuisance",
        "required": false,
        "nullable": false,
-       "type": "readonly string[]",
+       "type": "string | readonly string[]",
        "doc": "Factors averaged over and left out of the grid (R's `nuisance`)."
       },
       {
@@ -19807,6 +19807,45 @@
      "rest": false,
      "type": "EwmaResult",
      "doc": "The EWMA chart result containing the group statistics, smoothed values, and control limits."
+    }
+   ],
+   "returns": ""
+  },
+  {
+   "entry": "r-code",
+   "name": "rCode",
+   "id": "rcode/index/rCode",
+   "doc": "The R code of a call of rStats.js: the code that computes the same in R. The arguments are those of the call, in the\nsame places; {@link ref } puts an R expression in the place of any of them, so that the code reads `data = data`\ninstead of holding all the values.\n\nIt knows every public function of rStats.js. Code whose result would differ is not given: `call` is null and\n`unsupported` says why. That is so for settings with which R computes something else or stops, for the few functions\nwhose R counterpart gives other results (`glmConfint`, whose limits R interpolates, `trimfill`, `ppr`, `bootTTOST`,\n`powerStratify`), and for what R does not have (`\"not-in-r\"`: the data of plots, readable output, `sobelTest` and\nothers). Differences that depend on the data, which the code does not show, are in `notes`.\n\nWhat takes an earlier result, such as a fit, needs its name in R: `ref(\"fit\")`. So do functions of JavaScript\n(`optim`, `integrate`), which have no R code, and the bytes of a file, for which R needs the name:\n`rCode(\"readSav\", [ref('\"survey.sav\"')])`. The code sets R's convergence limits where its defaults stop too early, and\nleaves the seed of random numbers to you (note `\"random\"`).\nNot an R function.",
+   "params": [
+    {
+     "name": "name",
+     "optional": false,
+     "rest": false,
+     "type": "string",
+     "doc": "The name of the function of rStats.js."
+    },
+    {
+     "name": "args",
+     "optional": false,
+     "rest": false,
+     "type": "readonly unknown[]",
+     "doc": "The arguments of the call, the options object among them."
+    }
+   ],
+   "returns": ""
+  },
+  {
+   "entry": "r-code",
+   "name": "ref",
+   "id": "rcode/text/ref",
+   "doc": "An R expression to write in place of an argument, or of the value of an option, of {@link rCode }: the name of a data\nframe (`ref(\"data\")`), a column (`ref(\"data$age\")`) or an earlier result (`ref(\"fit\")`). The text is not checked: it\ngoes into the code as it is.\nNot an R function.",
+   "params": [
+    {
+     "name": "text",
+     "optional": false,
+     "rest": false,
+     "type": "string",
+     "doc": "The R expression."
     }
    ],
    "returns": ""
@@ -20976,7 +21015,7 @@
        "required": false,
        "nullable": false,
        "type": "Record<string, number>",
-       "doc": "Named initial parameter values."
+       "doc": "Named initial parameter values. Without them a self-starting model (`SSlogis` and others) is fitted from several starts\nof its own, and the smallest sum of squares is the result; R fits from one."
       },
       {
        "name": "algorithm",
@@ -24229,7 +24268,7 @@
        "name": "naAction",
        "required": false,
        "nullable": false,
-       "type": "\"fail\" | \"+Big_alternate\" | \"-Big_alternate\" | \"na.omit\"",
+       "type": "\"fail\" | \"na.omit\" | \"+Big_alternate\" | \"-Big_alternate\"",
        "doc": "Missing values (NaN): `\"+Big_alternate\"` (default) or `\"-Big_alternate\"` (replaced by +B, -B, ... for the interior),\n`\"na.omit\"` (the values present are smoothed) or `\"fail\"` (an error)."
       }
      ]
@@ -35760,7 +35799,7 @@
    "entry": "tests",
    "name": "factanal",
    "id": "descriptive/factanal/factanal",
-   "doc": "Maximum-likelihood factor analysis of a data matrix (rows are observations) or, with `options.covmat`, of a\ncovariance matrix. Equivalent to R's `factanal()`. With `rotation` `\"varimax\"`, `\"promax\"` or `\"none\"`.",
+   "doc": "Maximum-likelihood factor analysis of a data matrix (rows are observations) or, with `options.covmat`, of a\ncovariance matrix. Equivalent to R's `factanal()`. With `rotation` `\"varimax\"`, `\"promax\"` or `\"none\"`.\nThe likelihood can have several maxima: the highest is sought from several starts, unless `control.start` is given (R stays\nat the one beside its start).",
    "params": [
     {
      "name": "x",
@@ -43261,7 +43300,7 @@
    "entry": "timeseries",
    "name": "arima",
    "id": "timeseries/arima/arima",
-   "doc": "Fits an ARIMA model by exact maximum likelihood (Kalman filter) or conditional sum of squares. Equivalent to R's\n`arima()`. The estimates are taken to the optimum, where R's optimiser may stop slightly short.\n\nA differenced model does not depend on the level of the series nor on the origin of a regressor. R's likelihood does,\nthrough the prior of its past levels (variance `kappa` about 0). Here the result is R's as long as that changes the\nlog-likelihood by at most 0.01 (and the level is below 10000 times the steps), and that of the series without its level\notherwise; with `kappa` given the level always stays in. The likelihood is that of the differences: the d + D s\nobservations that determine the past levels are not counted, where R leaves out those whose prediction variance is\n10000 or more, one too few for some models with d + D of 3 or more, and one too many after a long gap with d = 2.\n\nThe likelihood of a differenced model is searched from the starting values and, for method \"ML\", from the estimates by\nthe conditional sum of squares, and again from points well inside if a search ends beside a unit root of the AR part,\nwhere R's can stop some units below the maximum. A maximum there has a warning. Method \"CSS\" uses every difference\nwhose values are observed.",
+   "doc": "Fits an ARIMA model by exact maximum likelihood (Kalman filter) or conditional sum of squares. Equivalent to R's\n`arima()`. The estimates are taken to the optimum, where R's optimiser may stop slightly short.\n\nA differenced model does not depend on the level of the series nor on the origin of a regressor. R's likelihood does,\nthrough the prior of its past levels (variance `kappa` about 0). Here the result is R's as long as that changes the\nlog-likelihood by at most 0.01 (and the level is below 10000 times the steps), and that of the series without its level\notherwise; with `kappa` given the level always stays in. The likelihood is that of the differences: the d + D s\nobservations that determine the past levels are not counted, where R leaves out those whose prediction variance is\n10000 or more, one too few for some models with d + D of 3 or more, and one too many after a long gap with d = 2.\n\nThe likelihood of a differenced model is searched from the starting values and, for method \"ML\", from the estimates by\nthe conditional sum of squares, and again from points well inside if a search ends beside a unit root of the AR part,\nwhere R's can stop some units below the maximum. A maximum there has a warning. The likelihood of a model\nwith MA terms often has several maxima: with up to 5 of them (3 beside a seasonal part, P and Q up to 1), no fixed values\nand no `init`, the higher ones are sought by a search over the MA part (R stays at the one beside its start). Method \"CSS\" uses every difference\nwhose values are observed.",
    "params": [
     {
      "name": "xIn",
@@ -43344,7 +43383,7 @@
        "name": "method",
        "required": false,
        "nullable": false,
-       "type": "\"ML\" | \"CSS-ML\" | \"CSS\"",
+       "type": "\"ML\" | \"CSS\" | \"CSS-ML\"",
        "doc": "\"CSS-ML\" (default), \"ML\" or \"CSS\". Where the CSS estimates are not stationary (R's error \"non-stationary AR part from CSS\"), \"CSS-ML\" starts ML from points inside."
       },
       {
@@ -43651,7 +43690,7 @@
        "name": "method",
        "required": false,
        "nullable": false,
-       "type": "\"ML\" | \"CSS-ML\" | \"CSS\"",
+       "type": "\"ML\" | \"CSS\" | \"CSS-ML\"",
        "doc": "The fitting method. Default `\"CSS-ML\"`."
       }
      ]
@@ -44168,7 +44207,7 @@
    "entry": "timeseries",
    "name": "autoArima",
    "id": "timeseries/autoArima/autoArima",
-   "doc": "Chooses and fits an ARIMA model by forecast's `auto.arima()` rules: d by {@link ndiffs} (after the seasonal\ndifferences), D by {@link nsdiffs}, then the stepwise search on the AICc (or all models up to maxOrder with\n`stepwise: false`). A constant series (one observed value too, as forecast 9.1.0) is ARIMA(0,0,0) with the constant as its mean (sigma2 0), whatever the options,\nas R's.\nEquivalent to `forecast::auto.arima()` in R.\n\nWith approximation, models are ranked by the CSS fits' AICc; R's printed trace adds a constant per series whose origin\nis not known (it does not change the choice), so the trace values here are the CSS AICc themselves.",
+   "doc": "Chooses and fits an ARIMA model by forecast's `auto.arima()` rules: d by {@link ndiffs} (after the seasonal\ndifferences), D by {@link nsdiffs}, then the stepwise search on the AICc (or all models up to maxOrder with\n`stepwise: false`). A constant series (one observed value too, as forecast 9.1.0) is ARIMA(0,0,0) with the constant as its mean (sigma2 0), whatever the options,\nas R's.\nEquivalent to `forecast::auto.arima()` in R.\n\nWith approximation, models are ranked by the CSS fits' AICc; R's printed trace adds a constant per series whose origin\nis not known (it does not change the choice), so the trace values here are the CSS AICc themselves.\n\nThe candidates and the model returned are fitted at the maximum of the likelihood beside their start, as R's; `arima`\nand `forecastArima` with the same order can find a higher one, often with a root on the unit circle, which the search\nrejects.",
    "params": [
     {
      "name": "y",
@@ -44927,7 +44966,7 @@
    "entry": "timeseries",
    "name": "holtWinters",
    "id": "timeseries/holtWinters/holtWinters",
-   "doc": "Holt-Winters filtering (stats' `HoltWinters()`): exponential smoothing with optional trend and seasonal components,\nthe start values from decompose() of the first start.periods periods, the parameters minimising the SSE. As R's, a\nseasonal fit (gamma not `false`) needs a frequency above 1 and a frequency of 0 or below is an error.\nEquivalent to R's `HoltWinters()`.",
+   "doc": "Holt-Winters filtering (stats' `HoltWinters()`): exponential smoothing with optional trend and seasonal components,\nthe start values from decompose() of the first start.periods periods, the parameters minimising the SSE. As R's, a\nseasonal fit (gamma not `false`) needs a frequency above 1 and a frequency of 0 or below is an error. The SSE can have\nseveral minima: the smallest is sought from a grid of the parameters, where R stays at the one beside its start.\nEquivalent to R's `HoltWinters()`.",
    "params": [
     {
      "name": "x",
@@ -45928,7 +45967,7 @@
        "name": "finCenter",
        "required": false,
        "nullable": false,
-       "type": "\"London\" | \"NERC\" | \"New York\" | \"Toronto\" | \"Zurich\"",
+       "type": "\"New York\" | \"London\" | \"NERC\" | \"Toronto\" | \"Zurich\"",
        "doc": "Financial centre whose public holidays are excluded. Default \"New York\"."
       }
      ]
@@ -47254,7 +47293,7 @@
        "name": "method",
        "required": false,
        "nullable": false,
-       "type": "\"ar\" | \"pgram\"",
+       "type": "\"pgram\" | \"ar\"",
        "doc": "`\"pgram\"` (default) or `\"ar\"`."
       },
       {
@@ -47771,7 +47810,7 @@
    "entry": "timeseries",
    "name": "structTS",
    "id": "timeseries/structTS/structTS",
-   "doc": "Fits a basic structural model (local level, local linear trend, or with a dummy seasonal) by maximum likelihood.\nEquivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative (R's default start and optimiser;\nother starts can end at other local optima, as R's).",
+   "doc": "Fits a basic structural model (local level, local linear trend, or with a dummy seasonal) by maximum likelihood.\nEquivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative where R's search\nreaches the maximum; without `init`, `fixed` and `optimControl` a point whose log-likelihood is higher by more than 0.01\nis looked for and returned.",
    "params": [
     {
      "name": "x",
@@ -47791,7 +47830,7 @@
        "name": "type",
        "required": false,
        "nullable": false,
-       "type": "\"level\" | \"trend\" | \"BSM\"",
+       "type": "\"level\" | \"BSM\" | \"trend\"",
        "doc": "\"level\", \"trend\" or \"BSM\". Default: \"BSM\" when the frequency is above 1, else \"trend\"."
       },
       {
@@ -47899,7 +47938,7 @@
        "name": "type",
        "required": false,
        "nullable": false,
-       "type": "\"level\" | \"trend\" | \"BSM\"",
+       "type": "\"level\" | \"BSM\" | \"trend\"",
        "doc": "The structural model, as {@link structTS}'s: \"level\", \"trend\" or \"BSM\". Default: \"BSM\" when the frequency is above 1, else \"trend\"."
       },
       {
@@ -48616,6 +48655,12 @@
    "plot/quality/qccPlotData": "  {\"plot/quality\", \"qccPlotData\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<js::Obj<::rs::descriptive::qcc::QccResult>>(a, 0); return rspy::to_node(::rs::plot::quality::qccPlotData(std::move(a0))); }},",
    "plot/quality/cusumPlotData": "  {\"plot/quality\", \"cusumPlotData\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<js::Obj<::rs::descriptive::qcc::CusumResult>>(a, 0); return rspy::to_node(::rs::plot::quality::cusumPlotData(std::move(a0))); }},",
    "plot/quality/ewmaPlotData": "  {\"plot/quality\", \"ewmaPlotData\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<js::Obj<::rs::descriptive::qcc::EwmaResult>>(a, 0); return rspy::to_node(::rs::plot::quality::ewmaPlotData(std::move(a0))); }},"
+  },
+  "rcode/index": {
+   "rcode/index/rCode": "  {\"rcode/index\", \"rCode\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<js::String>(a, 0); auto a1 = rspy::arg<js::Array<js::Value>>(a, 1); for (const auto& [own, js] : {std::pair{\"rng_kind\", \"RNGkind\"}, std::pair{\"ss_logis\", \"SSlogis\"}, std::pair{\"ss_fpl\", \"SSfpl\"}, std::pair{\"ss_micmen\", \"SSmicmen\"}, std::pair{\"ss_asymp\", \"SSasymp\"}, std::pair{\"ss_asymp_off\", \"SSasympOff\"}, std::pair{\"ss_asymp_orig\", \"SSasympOrig\"}, std::pair{\"ss_biexp\", \"SSbiexp\"}, std::pair{\"ss_fol\", \"SSfol\"}, std::pair{\"ss_gompertz\", \"SSgompertz\"}, std::pair{\"ss_weibull\", \"SSweibull\"}, std::pair{\"car_anova\", \"Anova\"}, std::pair{\"se_sp_ppv_npv\", \"seSpPPVNPV\"}, std::pair{\"psych_icc\", \"ICC\"}}) if (a0 == own) { a0 = js; break; } rspy::r_code_names(a0, a1, ::rs::rcode::index::R_CODE_FUNCTIONS); return rspy::to_node(::rs::rcode::index::rCode(std::move(a0), std::move(a1))); }},"
+  },
+  "rcode/text": {
+   "rcode/text/ref": "  {\"rcode/text\", \"ref\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<js::String>(a, 0); return rspy::to_node(::rs::rcode::text::ref(std::move(a0))); }},"
   },
   "models/rlm": {
    "models/rlm/rlm": "  {\"models/rlm\", \"rlm\", [](const std::vector<rspy::Node>& a) -> rspy::Node { auto a0 = rspy::arg<js::String>(a, 0); auto a1 = rspy::arg<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(a, 1); auto a2 = rspy::arg<js::Opt<js::Obj<::rs::models::rlm::RlmOptions>>>(a, 2); return rspy::to_node(::rs::models::rlm::rlm(std::move(a0), std::move(a1), std::move(a2))); }},",

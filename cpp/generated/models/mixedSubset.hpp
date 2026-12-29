@@ -5,7 +5,7 @@
 
 namespace rs::models::mixedSubset {
 
-extern js::Map<js::Value, js::Map<js::String, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>> CACHE;
+extern js::Map<js::Value, js::Map<js::String, js::Obj<::rs::_anon::CACHE_TValueValue>>> CACHE;
 double rowCount(const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data);
 js::Array<double> subsetRows(const js::Value& subset, double n, const js::String& fn);
 js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> atRows(const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Array<double>& rows);

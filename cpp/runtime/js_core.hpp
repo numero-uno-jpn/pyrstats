@@ -71,6 +71,7 @@ std::size_t to_utf16(const char* p, std::size_t n, char16_t* out);
 std::size_t utf8_length(const char16_t* p, std::size_t n);
 std::size_t to_utf8(const char16_t* p, std::size_t n, char* out);
 bool normalize(const std::uint32_t* p, std::size_t n, int form, std::vector<std::uint32_t>& out);
+int collate(const std::vector<std::uint32_t>& a, const std::vector<std::uint32_t>& b);
 }  // namespace utf
 
 // The UTF-8 length of the character starting at byte i (1 for a stray continuation byte)

@@ -286,10 +286,10 @@ js::Obj<::rs::models::aovEz::AovEzResult> aovEz(const js::Dict<std::variant<js::
     return js::cast<js::Array<js::Obj<::rs::models::aovEz::Row>>>(js::Array<js::Undefined>{});  // aovEz.ts:393
   }  // aovEz.ts:393
   auto __d8 = js::get(js::deref(tab, "table")->table, js::ii(i));  // aovEz.ts:394
-  js::Opt<double> ss = js::cast<js::Opt<double>>(js::get(__d8, 0.0));
-  js::Opt<double> df = js::cast<js::Opt<double>>(js::get(__d8, 1.0));
-  js::Opt<double> f = js::cast<js::Opt<double>>(js::get(__d8, 2.0));
-  js::Opt<double> p = js::cast<js::Opt<double>>(js::get(__d8, 3.0));
+  js::Opt<double> ss = __d8.get_opt(0.0);
+  js::Opt<double> df = __d8.get_opt(1.0);
+  js::Opt<double> f = __d8.get_opt(2.0);
+  js::Opt<double> p = __d8.get_opt(3.0);
   return js::Array<js::Obj<::rs::models::aovEz::Row>>{[&]() { auto __o9 = js::make<::rs::models::aovEz::Row>(); __o9->name = js::deref(names, "display")->display(name); __o9->ss = js::cast<double>(ss); __o9->numDf = js::cast<double>(df); __o9->errSS = js::deref(fit, "rss")->rss; __o9->denDf = rdf; __o9->f = js::cast<double>(f); __o9->p = js::cast<double>(p); return __o9; }()};  // aovEz.ts:395
 }));  // aovEz.ts:392
   js::Array<js::String> rowNames = js::cast<js::Array<js::String>>(js::deref(tab, "rowNames")->rowNames.map(js::deref(names, "display")->display));  // aovEz.ts:397

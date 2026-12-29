@@ -200,1062 +200,1237 @@ js::Opt<js::Obj<::rs::models::clmm::Approximation>> approximate(const js::Obj<::
   return js::cast<js::Opt<js::Obj<::rs::models::clmm::Approximation>>>(out);  // clmm.ts:385
 }
 
-// clmm.ts:389
+// clmm.ts:394
+js::Array<double> laplaceGradientOf(const js::Obj<::rs::models::clmCore::ClmProblem>& p, const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& thetaVec, const js::Array<double>& base, const js::Array<js::Obj<::rs::_anon::fitFrailty_AnonItem>>& A, const js::Obj<::rs::models::clmm::Approximation>& ap) {
+  double n = js::length(js::deref(p, "y")->y);  // clmm.ts:395
+  auto __d4 = ap;  // clmm.ts:395
+  js::Array<double> u = js::deref(__d4, "u")->u;
+  js::Opt<js::Array<js::Array<double>>> hInv = js::deref(__d4, "hInv")->hInv;
+  double m = (js::deref(p, "J")->J - 1.0);  // clmm.ts:395
+  double q = js::length(u);  // clmm.ts:395
+  double nX = js::nullish<double>([&]() -> js::Opt<double> { auto __o5 = js::get_opt(js::deref(p, "X")->X, js::ii(0.0)); if (js::is_nullish(__o5)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o5)); }(), [&]() { return 0.0; });  // clmm.ts:395
+  std::array<js::Float64Array, 2> direct = std::array<js::Float64Array, 2>{js::Float64Array(n), js::Float64Array(n)};  // clmm.ts:397
+  std::array<js::Float64Array, 2> ofS = std::array<js::Float64Array, 2>{js::Float64Array(n), js::Float64Array(n)};  // clmm.ts:397
+  js::Float64Array score = js::Float64Array(n);  // clmm.ts:398
+  js::Float64Array weight = js::Float64Array(n);  // clmm.ts:398
+  js::Float64Array rhs = js::Float64Array(q);  // clmm.ts:398
+  for (double i = 0.0; (i < n); i++) {
+    double w = js::get(js::deref(p, "weights")->weights, js::ii(i));  // clmm.ts:400
+    if ((w == 0.0)) {
+      continue;
+    }  // clmm.ts:401
+    auto __d6 = js::get(A, js::ii(i));  // clmm.ts:402
+    js::Array<double> cols = js::deref(__d6, "cols")->cols;
+    js::Array<double> vals = js::deref(__d6, "vals")->vals;
+    double t = 0.0;  // clmm.ts:403
+    double h = 0.0;  // clmm.ts:403
+    for (double r = 0.0; (r < js::length(cols)); r++) {
+      (t += (js::get(vals, js::ii(r)) * js::get(u, js::get(cols, js::ii(r)))));  // clmm.ts:405
+      for (double c = 0.0; (c < js::length(cols)); c++) {
+        (h += ((js::get(vals, js::ii(r)) * js::get(vals, js::ii(c))) * js::get(js::get_elem<js::Array<double>>(hInv, js::get(cols, js::ii(r))), js::get(cols, js::ii(c)))));  // clmm.ts:406
+      }  // clmm.ts:406
+    }  // clmm.ts:404
+    double lin = (js::get(base, js::ii(i)) + t);  // clmm.ts:408
+    double k = js::get(js::deref(p, "y")->y, js::ii(i));  // clmm.ts:408
+    auto __d7 = js::cast<js::Obj<::rs::models::clmCore::CategoryTerms>>(::rs::models::clmm::rowTerms(p, thetaVec, js::get(base, js::ii(i)), t, i));  // clmm.ts:408
+    double ru = js::deref(__d7, "ru")->ru;
+    double rl = js::deref(__d7, "rl")->rl;
+    double gu = js::deref(__d7, "gu")->gu;
+    double gl = js::deref(__d7, "gl")->gl;
+    double ku = ((ru > 0.0) ? (ru * ::rs::models::clmCore::linkD2LogDensity((js::get(thetaVec, k) - lin), js::arg_copy(js::deref(p, "link")->link))) : 0.0);  // clmm.ts:409
+    double kl = ((rl > 0.0) ? (rl * ::rs::models::clmCore::linkD2LogDensity((js::get(thetaVec, (k - 1.0)) - lin), js::arg_copy(js::deref(p, "link")->link))) : 0.0);  // clmm.ts:409
+    auto third = [&](double dru, double drl, double dgu, double dgl) -> double { return ((((dgu - ((2.0 * ru) * dru)) - dgl) - ((2.0 * rl) * drl)) + (2.0 * (((dru * rl) + (ru * drl))))); };  // clmm.ts:411
+    double du = js::fn_of(third, "third")((gu - (ru * ru)), ((-rl) * ru), (ku - (gu * ru)), ((-gl) * ru));  // clmm.ts:412
+    double dl = js::fn_of(third, "third")((ru * rl), (gl + (rl * rl)), (gu * rl), (kl + (gl * rl)));  // clmm.ts:412
+    (js::ref(score, js::ii(i)) = ((-w) * ((ru - rl))));  // clmm.ts:413
+    (js::ref(weight, js::ii(i)) = ((-w) * (((((gu - (ru * ru)) - gl) - (rl * rl)) + ((2.0 * ru) * rl)))));  // clmm.ts:414
+    (js::ref(direct[0], js::ii(i)) = ((w * ru) + ((((h * w) * du)) / 2.0)));  // clmm.ts:415
+    (js::ref(direct[1], js::ii(i)) = (((-w) * rl) + ((((h * w) * dl)) / 2.0)));  // clmm.ts:416
+    (js::ref(ofS[0], js::ii(i)) = ((-w) * (((gu - (ru * ru)) + (ru * rl)))));  // clmm.ts:417
+    (js::ref(ofS[1], js::ii(i)) = ((-w) * ((((ru * rl) - gl) - (rl * rl)))));  // clmm.ts:418
+    double e = ((-(((h * w) * ((du + dl))))) / 2.0);  // clmm.ts:419
+    for (double r = 0.0; (r < js::length(cols)); r++) {
+      (js::ref(rhs, js::get(cols, js::ii(r))) += (js::get(vals, js::ii(r)) * e));  // clmm.ts:420
+    }  // clmm.ts:420
+  }  // clmm.ts:399
+  js::Array<double> z = js::cast<js::Array<double>>(js::cast<js::Array<js::Array<double>>>(hInv).map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double t, double v, double j) -> double { return (t + (v * js::get(rhs, js::ii(j)))); }, 0.0)); }));  // clmm.ts:422
+  js::Array<double> gThreshold = js::Array<double>::of_length(m).fill(0.0);  // clmm.ts:423
+  js::Array<double> gBeta = js::Array<double>::of_length(nX).fill(0.0);  // clmm.ts:423
+  js::Array<double> gTheta = js::Array<double>::of_length(js::length(js::deref(s, "theta")->theta)).fill(0.0);  // clmm.ts:423
+  js::Float64Array ofA = js::Float64Array(n);  // clmm.ts:425
+  js::Array<js::Float64Array> ha = js::Array<js::Float64Array>::of_length(n);  // clmm.ts:426
+  for (double i = 0.0; (i < n); i++) {
+    if (js::seq(js::get_opt(js::deref(p, "weights")->weights, js::ii(i)), 0.0)) {
+      continue;
+    }  // clmm.ts:428
+    auto __d8 = js::get(A, js::ii(i));  // clmm.ts:429
+    js::Array<double> cols = js::deref(__d8, "cols")->cols;
+    js::Array<double> vals = js::deref(__d8, "vals")->vals;
+    double k = js::get(js::deref(p, "y")->y, js::ii(i));  // clmm.ts:429
+    js::Float64Array row = js::Float64Array(q);  // clmm.ts:429
+    double y = 0.0;  // clmm.ts:430
+    for (double r = 0.0; (r < js::length(cols)); r++) {
+      (y += (js::get(vals, js::ii(r)) * js::get(z, js::get(cols, js::ii(r)))));  // clmm.ts:432
+      for (double c = 0.0; (c < q); c++) {
+        (js::ref(row, js::ii(c)) += (js::get(vals, js::ii(r)) * js::get(js::get_elem<js::Array<double>>(hInv, js::get(cols, js::ii(r))), js::ii(c))));  // clmm.ts:433
+      }  // clmm.ts:433
+    }  // clmm.ts:431
+    (js::ref(ha, js::ii(i)) = row);  // clmm.ts:435
+    double cu = (js::get(direct[0], js::ii(i)) + (y * js::get(ofS[0], js::ii(i))));  // clmm.ts:436
+    double cl = (js::get(direct[1], js::ii(i)) + (y * js::get(ofS[1], js::ii(i))));  // clmm.ts:436
+    if ((k < m)) {
+      (js::ref(gThreshold, k) += cu);  // clmm.ts:437
+    }  // clmm.ts:437
+    if ((k > 0.0)) {
+      (js::ref(gThreshold, (k - 1.0)) += cl);  // clmm.ts:438
+    }  // clmm.ts:438
+    (js::ref(ofA, js::ii(i)) = (-((cu + cl))));  // clmm.ts:439
+    for (double r = 0.0; (r < nX); r++) {
+      (js::ref(gBeta, js::ii(r)) -= (((cu + cl)) * js::get(js::get_row(js::deref(p, "X")->X, js::ii(i)), js::ii(r))));  // clmm.ts:440
+    }  // clmm.ts:440
+  }  // clmm.ts:427
+  for (js::Obj<::rs::models::mixedStructure::CovarianceFactorEntry> __e9 : js::arg_copy(js::deref(s, "lambda")->lambda)) {
+    double row = js::deref(__e9, "row")->row;
+    double col = js::deref(__e9, "col")->col;
+    double theta = js::deref(__e9, "theta")->theta;
+    auto __d10 = js::get(js::deref(s, "z")->z, row);  // clmm.ts:443
+    js::Array<double> rows = js::deref(__d10, "rows")->rows;
+    js::Array<double> values = js::deref(__d10, "values")->values;
+    double t = 0.0;  // clmm.ts:444
+    rows.forEach([&](double i, double k) -> void {
+  if (!js::seq(js::get_opt(js::deref(p, "weights")->weights, i), 0.0)) {
+    (t += (js::get(values, js::ii(k)) * ((((js::get(ofA, i) * js::get(u, col)) + (js::get(score, i) * js::get(z, col))) - (js::get(weight, i) * js::get(js::get_row(ha, i), col))))));  // clmm.ts:445
+  }  // clmm.ts:445
+});  // clmm.ts:445
+    (js::ref(gTheta, theta) += t);  // clmm.ts:446
+  }  // clmm.ts:442
+  double a = js::length(js::get(js::deref(p, "tJac")->tJac, js::ii(0.0)));  // clmm.ts:448
+  return js::array_lit<double>{js::spread(js::Array_from_length<double>(a, [&](js::Value _u, double c) -> double { return js::cast<double>(js::deref(p, "tJac")->tJac.reduce([&](double t, js::Array<double> row, double k) -> double { return (t + (js::get(row, js::ii(c)) * js::get(gThreshold, js::ii(k)))); }, 0.0)); })), js::spread(gBeta), js::spread(gTheta)}.a;  // clmm.ts:449
+}
+
+// clmm.ts:453
 double roundHalfEven(double x) {
-  double r = js::Math::round(x);  // clmm.ts:390
-  return (((js::Math::abs((x - js::Math::trunc(x))) == 0.5) && (js::mod(r, 2.0) != 0.0)) ? (r - 1.0) : r);  // clmm.ts:391
+  double r = js::Math::round(x);  // clmm.ts:454
+  return (((js::Math::abs((x - js::Math::trunc(x))) == 0.5) && (js::mod(r, 2.0) != 0.0)) ? (r - 1.0) : r);  // clmm.ts:455
 }
 
-// clmm.ts:395
+// clmm.ts:459
 js::Array<js::Array<double>> lambdaMatrix(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta) {
-  js::Array<js::Array<double>> L = js::Array_from_length<js::Array<double>>(js::deref(s, "q")->q, [&]() -> js::Array<double> { return js::Array<double>::of_length(js::deref(s, "q")->q).fill(0.0); });  // clmm.ts:396
+  js::Array<js::Array<double>> L = js::Array_from_length<js::Array<double>>(js::deref(s, "q")->q, [&]() -> js::Array<double> { return js::Array<double>::of_length(js::deref(s, "q")->q).fill(0.0); });  // clmm.ts:460
   for (js::Obj<::rs::models::mixedStructure::CovarianceFactorEntry> e : js::arg_copy(js::deref(s, "lambda")->lambda)) {
-    (js::ref(js::ref_row(L, js::deref(e, "row")->row), js::deref(e, "col")->col) = js::get(theta, js::deref(e, "theta")->theta));  // clmm.ts:397
-  }  // clmm.ts:397
-  return L;  // clmm.ts:398
+    (js::ref(js::ref_row(L, js::deref(e, "row")->row), js::deref(e, "col")->col) = js::get(theta, js::deref(e, "theta")->theta));  // clmm.ts:461
+  }  // clmm.ts:461
+  return L;  // clmm.ts:462
 }
 
-// clmm.ts:402
+// clmm.ts:466
 js::Array<js::Obj<::rs::_anon::fitFrailty_AnonItem>> zLambdaRows(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta, double n) {
-  js::Array<js::Array<js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem>>> zRows = js::cast<js::Array<js::Array<js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem>>>>(js::Array_from_length<js::Array<js::Undefined>>(n, [&]() -> js::Array<js::Undefined> { return js::Array<js::Undefined>{}; }));  // clmm.ts:403
-  js::deref(s, "z")->z.forEach([&](js::Obj<::rs::models::mixedStructure::SparseColumn> col, double j) -> void { js::deref(col, "rows")->rows.forEach([&](double r, double k) -> double { return js::get(zRows, r).push([&]() { auto __o4 = js::make<::rs::_anon::zLambdaRows_zRowsItemItem>(); __o4->col = j; __o4->val = js::get(js::deref(col, "values")->values, js::ii(k)); return __o4; }()); }); });  // clmm.ts:404
-  js::Array<js::Array<js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem>>> lam = js::cast<js::Array<js::Array<js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem>>>>(js::Array_from_length<js::Array<js::Undefined>>(js::deref(s, "q")->q, [&]() -> js::Array<js::Undefined> { return js::Array<js::Undefined>{}; }));  // clmm.ts:406
+  js::Array<js::Array<js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem>>> zRows = js::cast<js::Array<js::Array<js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem>>>>(js::Array_from_length<js::Array<js::Undefined>>(n, [&]() -> js::Array<js::Undefined> { return js::Array<js::Undefined>{}; }));  // clmm.ts:467
+  js::deref(s, "z")->z.forEach([&](js::Obj<::rs::models::mixedStructure::SparseColumn> col, double j) -> void { js::deref(col, "rows")->rows.forEach([&](double r, double k) -> double { return js::get(zRows, r).push([&]() { auto __o11 = js::make<::rs::_anon::zLambdaRows_zRowsItemItem>(); __o11->col = j; __o11->val = js::get(js::deref(col, "values")->values, js::ii(k)); return __o11; }()); }); });  // clmm.ts:468
+  js::Array<js::Array<js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem>>> lam = js::cast<js::Array<js::Array<js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem>>>>(js::Array_from_length<js::Array<js::Undefined>>(js::deref(s, "q")->q, [&]() -> js::Array<js::Undefined> { return js::Array<js::Undefined>{}; }));  // clmm.ts:470
   for (js::Obj<::rs::models::mixedStructure::CovarianceFactorEntry> e : js::arg_copy(js::deref(s, "lambda")->lambda)) {
-    js::get(lam, js::deref(e, "row")->row).push([&]() { auto __o5 = js::make<::rs::_anon::zLambdaRows_zRowsItemItem>(); __o5->col = js::deref(e, "col")->col; __o5->val = js::get(theta, js::deref(e, "theta")->theta); return __o5; }());  // clmm.ts:407
-  }  // clmm.ts:407
+    js::get(lam, js::deref(e, "row")->row).push([&]() { auto __o12 = js::make<::rs::_anon::zLambdaRows_zRowsItemItem>(); __o12->col = js::deref(e, "col")->col; __o12->val = js::get(theta, js::deref(e, "theta")->theta); return __o12; }());  // clmm.ts:471
+  }  // clmm.ts:471
   return js::cast<js::Array<js::Obj<::rs::_anon::fitFrailty_AnonItem>>>(zRows.map([&](js::Array<js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem>> zr) -> js::Obj<::rs::_anon::fitFrailty_AnonItem> {
-  js::Map<double, double> acc = js::Map<double, double>();  // clmm.ts:409
-  for (js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem> __e6 : js::arg_copy(zr)) {
-    double j = js::deref(__e6, "col")->col;
-    double val = js::deref(__e6, "val")->val;
-    for (js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem> __e7 : js::arg_copy(js::get(lam, j))) {
-      double c = js::deref(__e7, "col")->col;
-      double lv = js::deref(__e7, "val")->val;
-      js::cast<js::Map<double, double>>(acc.set(c, ((js::nullish<double>(js::cast<js::Opt<double>>(acc.get(c)), [&]() { return 0.0; })) + (val * lv))));  // clmm.ts:410
-    }  // clmm.ts:410
-  }  // clmm.ts:410
-  js::Array<double> cols = js::array_lit<double>{js::spread(js::cast<js::Iter<double>>(acc.keys()))}.a.sort([&](double x, double y) -> double { return (x - y); });  // clmm.ts:411
-  return [&]() { auto __o8 = js::make<::rs::_anon::fitFrailty_AnonItem>(); __o8->cols = cols; __o8->vals = js::cast<js::Array<double>>(cols.map([&](double c) -> double { return js::cast<double>(js::cast<js::Opt<double>>(acc.get(c))); })); return __o8; }();  // clmm.ts:412
-}));  // clmm.ts:408
+  js::Map<double, double> acc = js::Map<double, double>();  // clmm.ts:473
+  for (js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem> __e13 : js::arg_copy(zr)) {
+    double j = js::deref(__e13, "col")->col;
+    double val = js::deref(__e13, "val")->val;
+    for (js::Obj<::rs::_anon::zLambdaRows_zRowsItemItem> __e14 : js::arg_copy(js::get(lam, j))) {
+      double c = js::deref(__e14, "col")->col;
+      double lv = js::deref(__e14, "val")->val;
+      js::cast<js::Map<double, double>>(acc.set(c, ((js::nullish<double>(js::cast<js::Opt<double>>(acc.get(c)), [&]() { return 0.0; })) + (val * lv))));  // clmm.ts:474
+    }  // clmm.ts:474
+  }  // clmm.ts:474
+  js::Array<double> cols = js::array_lit<double>{js::spread(js::cast<js::Iter<double>>(acc.keys()))}.a.sort([&](double x, double y) -> double { return (x - y); });  // clmm.ts:475
+  return [&]() { auto __o15 = js::make<::rs::_anon::fitFrailty_AnonItem>(); __o15->cols = cols; __o15->vals = js::cast<js::Array<double>>(cols.map([&](double c) -> double { return js::cast<double>(js::cast<js::Opt<double>>(acc.get(c))); })); return __o15; }();  // clmm.ts:476
+}));  // clmm.ts:472
 }
 
-// clmm.ts:417
+// clmm.ts:481
 js::Array<double> tauFromTheta(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta, bool scalarPath) {
   if (scalarPath) {
-    return js::Array<double>{js::Math::log(js::get(theta, js::ii(0.0)))};  // clmm.ts:418
-  }  // clmm.ts:418
-  js::Array<double> out = js::Array<double>{};  // clmm.ts:419
+    return js::Array<double>{js::Math::log(js::get(theta, js::ii(0.0)))};  // clmm.ts:482
+  }  // clmm.ts:482
+  js::Array<double> out = js::Array<double>{};  // clmm.ts:483
   for (js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> t : js::arg_copy(js::deref(s, "terms")->terms)) {
-    double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:421
+    double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:485
     auto block = [&](double r, double c) -> double {
-  double idx = js::deref(t, "thetaOffset")->thetaOffset;  // clmm.ts:424
+  double idx = js::deref(t, "thetaOffset")->thetaOffset;  // clmm.ts:488
   for (double cc = 0.0; (cc < c); cc++) {
-    (idx += (k - cc));  // clmm.ts:425
-  }  // clmm.ts:425
-  return js::get(theta, (idx + ((r - c))));  // clmm.ts:426
-};  // clmm.ts:422
+    (idx += (k - cc));  // clmm.ts:489
+  }  // clmm.ts:489
+  return js::get(theta, (idx + ((r - c))));  // clmm.ts:490
+};  // clmm.ts:486
     for (double d = 0.0; (d < k); d++) {
-      out.push(js::fn_of(block, "block")(d, d));  // clmm.ts:428
-    }  // clmm.ts:428
+      out.push(js::fn_of(block, "block")(d, d));  // clmm.ts:492
+    }  // clmm.ts:492
     for (double c = 0.0; (c < k); c++) {
       for (double r = (c + 1.0); (r < k); r++) {
-        out.push(js::fn_of(block, "block")(r, c));  // clmm.ts:429
-      }  // clmm.ts:429
-    }  // clmm.ts:429
-  }  // clmm.ts:420
-  return out;  // clmm.ts:431
-}
-
-// clmm.ts:434
-js::Array<double> thetaFromTau(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& tau, bool scalarPath) {
-  if (scalarPath) {
-    return js::Array<double>{js::Math::exp(js::get(tau, js::ii(0.0)))};  // clmm.ts:435
-  }  // clmm.ts:435
-  js::Array<double> theta = js::Array<double>::of_length(js::length(js::deref(s, "theta")->theta)).fill(0.0);  // clmm.ts:436
-  double pos = 0.0;  // clmm.ts:437
-  for (js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> t : js::arg_copy(js::deref(s, "terms")->terms)) {
-    double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:439
-    auto idxOf = [&](double r, double c) -> double {
-  double idx = js::deref(t, "thetaOffset")->thetaOffset;  // clmm.ts:441
-  for (double cc = 0.0; (cc < c); cc++) {
-    (idx += (k - cc));  // clmm.ts:442
-  }  // clmm.ts:442
-  return (idx + ((r - c)));  // clmm.ts:443
-};  // clmm.ts:440
-    for (double d = 0.0; (d < k); d++) {
-      (js::ref(theta, js::fn_of(idxOf, "idxOf")(d, d)) = js::get(tau, js::ii(pos++)));  // clmm.ts:445
-    }  // clmm.ts:445
-    for (double c = 0.0; (c < k); c++) {
-      for (double r = (c + 1.0); (r < k); r++) {
-        (js::ref(theta, js::fn_of(idxOf, "idxOf")(r, c)) = js::get(tau, js::ii(pos++)));  // clmm.ts:446
-      }  // clmm.ts:446
-    }  // clmm.ts:446
-  }  // clmm.ts:438
-  return theta;  // clmm.ts:448
-}
-
-// clmm.ts:458
-js::Obj<::rs::_anon::searchStructure_Result> searchStructure(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s) {
-  js::Array<js::Obj<::rs::models::mixedStructure::SparseColumn>> z = js::deref(s, "z")->z.slice();  // clmm.ts:459
-  bool any = false;  // clmm.ts:460
-  js::Array<js::Obj<::rs::models::mixedBasis::TermCoordinates>> coords = js::cast<js::Array<js::Obj<::rs::models::mixedBasis::TermCoordinates>>>(js::deref(s, "terms")->terms.map([&](js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> t) -> js::Obj<::rs::models::mixedBasis::TermCoordinates> {
-  double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:462
-  double L = js::length(js::deref(js::get(js::deref(s, "groups")->groups, js::deref(t, "group")->group), "levels")->levels);  // clmm.ts:462
-  js::Array<double> centre = js::Array<double>::of_length(k).fill(0.0);  // clmm.ts:463
-  js::Array<double> exp = js::Array<double>::of_length(k).fill(0.0);  // clmm.ts:463
-  bool hasIntercept = js::seq(js::get_opt(js::deref(t, "columns")->columns, js::ii(0.0)), js::String("(Intercept)"));  // clmm.ts:464
-  for (double c = (hasIntercept ? 1.0 : 0.0); (c < k); c++) {
-    js::Array<double> cols = js::Array_from_length<double>(L, [&](js::Value _u, double g) -> double { return ((js::deref(t, "zOffset")->zOffset + (g * k)) + c); });  // clmm.ts:466
-    double entries = js::cast<double>(cols.reduce([&](double m, double j) -> double { return (m + js::length(js::deref(js::get(js::deref(s, "z")->z, j), "rows")->rows)); }, 0.0));  // clmm.ts:468
-    double lo = ((entries < js::length(js::deref(s, "rows")->rows)) ? 0.0 : js::Infinity);  // clmm.ts:469
-    double hi = ((entries < js::length(js::deref(s, "rows")->rows)) ? 0.0 : (-js::Infinity));  // clmm.ts:469
-    for (double j : js::arg_copy(cols)) {
-      for (double v : js::arg_copy(js::deref(js::get(js::deref(s, "z")->z, j), "values")->values)) {
-        (lo = js::Math::min(lo, v));  // clmm.ts:470
-        (hi = js::Math::max(hi, v));  // clmm.ts:470
-      }  // clmm.ts:470
-    }  // clmm.ts:470
-    ([&]() { auto __d9 = ::rs::models::mixedBasis::slopeCoordinate(lo, hi, hasIntercept); js::ref(centre, js::ii(c)) = js::deref(__d9, "centre")->centre; js::ref(exp, js::ii(c)) = js::deref(__d9, "exp")->exp; }());  // clmm.ts:471
-    if ((js::seq(js::get_opt(centre, js::ii(c)), 0.0) && js::seq(js::get_opt(exp, js::ii(c)), 0.0))) {
-      continue;
-    }  // clmm.ts:472
-    (any = true);  // clmm.ts:473
-    cols.forEach([&](double j, double g) -> void {
-  js::Obj<::rs::models::mixedStructure::SparseColumn> own = js::get(js::deref(s, "z")->z, j);  // clmm.ts:475
-  if (js::seq(js::get_opt(centre, js::ii(c)), 0.0)) {
-    (js::ref(z, j) = [&]() { auto __o10 = js::make<::rs::models::mixedStructure::SparseColumn>(); __o10->rows = js::deref(own, "rows")->rows; __o10->values = js::cast<js::Array<double>>(js::deref(own, "values")->values.map([&](double v) -> double { return ::rs::internal::summary::ldexp(v, (-js::get(exp, js::ii(c)))); })); return __o10; }());  // clmm.ts:476
-    return;  // clmm.ts:476
-  }  // clmm.ts:476
-  js::Map<double, double> at = js::Map<double, double>(js::Array_from<std::tuple<double, double>>(js::cast<js::Array<std::array<double, 2>>>(js::deref(own, "rows")->rows.map([&](double r, double i) -> std::array<double, 2> { return std::array<double, 2>{r, js::get(js::deref(own, "values")->values, js::ii(i))}; }))));  // clmm.ts:478
-  js::Array<double> rows = js::deref(js::get(js::deref(s, "z")->z, (js::deref(t, "zOffset")->zOffset + (g * k))), "rows")->rows;  // clmm.ts:479
-  (js::ref(z, j) = [&]() { auto __o11 = js::make<::rs::models::mixedStructure::SparseColumn>(); __o11->rows = rows; __o11->values = js::cast<js::Array<double>>(rows.map([&](double r) -> double { return [&]() -> double { auto __arg12 = ((js::nullish<double>(js::cast<js::Opt<double>>(at.get(r)), [&]() { return 0.0; })) - js::get(centre, js::ii(c))); auto __arg13 = (-js::get(exp, js::ii(c))); return ::rs::internal::summary::ldexp(__arg12, __arg13); }(); })); return __o11; }());  // clmm.ts:480
-});  // clmm.ts:474
-  }  // clmm.ts:465
-  return [&]() { auto __o14 = js::make<::rs::models::mixedBasis::TermCoordinates>(); __o14->centre = centre; __o14->exp = exp; __o14->active = (centre.some([&](double v) -> bool { return (v != 0.0); }) || exp.some([&](double v) -> bool { return (v != 0.0); })); return __o14; }();  // clmm.ts:483
-}));  // clmm.ts:461
-  return (any ? [&]() { auto __o15 = js::make<::rs::_anon::searchStructure_Result>(); __o15->structure = [&]() { auto __o16 = js::make<::rs::models::mixedStructure::MixedModelStructure>(); js::spread_fields(__o16, s); __o16->z = z; return __o16; }(); __o15->coords = coords; return __o15; }() : [&]() { auto __o17 = js::make<::rs::_anon::searchStructure_Result>(); __o17->structure = s; __o17->coords = coords; return __o17; }());  // clmm.ts:485
-}
-
-// clmm.ts:489
-js::Array<js::Array<double>> factorOf(const js::Array<double>& tau, double k) {
-  js::Array<js::Array<double>> L = js::Array_from_length<js::Array<double>>(k, [&]() -> js::Array<double> { return js::Array<double>::of_length(k).fill(0.0); });  // clmm.ts:490
-  double pos = 0.0;  // clmm.ts:491
-  for (double d = 0.0; (d < k); d++) {
-    (js::ref(js::ref_row(L, js::ii(d)), js::ii(d)) = js::get(tau, js::ii(pos++)));  // clmm.ts:492
-  }  // clmm.ts:492
-  for (double c = 0.0; (c < k); c++) {
-    for (double r = (c + 1.0); (r < k); r++) {
-      (js::ref(js::ref_row(L, js::ii(r)), js::ii(c)) = js::get(tau, js::ii(pos++)));  // clmm.ts:493
+        out.push(js::fn_of(block, "block")(r, c));  // clmm.ts:493
+      }  // clmm.ts:493
     }  // clmm.ts:493
-  }  // clmm.ts:493
-  return L;  // clmm.ts:494
+  }  // clmm.ts:484
+  return out;  // clmm.ts:495
 }
 
 // clmm.ts:498
-js::Array<double> tauOfFactor(const js::Array<js::Array<double>>& L) {
-  double k = js::length(L);  // clmm.ts:499
-  js::Array<double> out = js::Array<double>{};  // clmm.ts:499
+js::Array<double> thetaFromTau(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& tau, bool scalarPath) {
+  if (scalarPath) {
+    return js::Array<double>{js::Math::exp(js::get(tau, js::ii(0.0)))};  // clmm.ts:499
+  }  // clmm.ts:499
+  js::Array<double> theta = js::Array<double>::of_length(js::length(js::deref(s, "theta")->theta)).fill(0.0);  // clmm.ts:500
+  double pos = 0.0;  // clmm.ts:501
+  for (js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> t : js::arg_copy(js::deref(s, "terms")->terms)) {
+    double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:503
+    auto idxOf = [&](double r, double c) -> double {
+  double idx = js::deref(t, "thetaOffset")->thetaOffset;  // clmm.ts:505
+  for (double cc = 0.0; (cc < c); cc++) {
+    (idx += (k - cc));  // clmm.ts:506
+  }  // clmm.ts:506
+  return (idx + ((r - c)));  // clmm.ts:507
+};  // clmm.ts:504
+    for (double d = 0.0; (d < k); d++) {
+      (js::ref(theta, js::fn_of(idxOf, "idxOf")(d, d)) = js::get(tau, js::ii(pos++)));  // clmm.ts:509
+    }  // clmm.ts:509
+    for (double c = 0.0; (c < k); c++) {
+      for (double r = (c + 1.0); (r < k); r++) {
+        (js::ref(theta, js::fn_of(idxOf, "idxOf")(r, c)) = js::get(tau, js::ii(pos++)));  // clmm.ts:510
+      }  // clmm.ts:510
+    }  // clmm.ts:510
+  }  // clmm.ts:502
+  return theta;  // clmm.ts:512
+}
+
+// clmm.ts:522
+js::Obj<::rs::_anon::searchStructure_Result> searchStructure(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s) {
+  js::Array<js::Obj<::rs::models::mixedStructure::SparseColumn>> z = js::deref(s, "z")->z.slice();  // clmm.ts:523
+  bool any = false;  // clmm.ts:524
+  js::Array<js::Obj<::rs::models::mixedBasis::TermCoordinates>> coords = js::cast<js::Array<js::Obj<::rs::models::mixedBasis::TermCoordinates>>>(js::deref(s, "terms")->terms.map([&](js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> t) -> js::Obj<::rs::models::mixedBasis::TermCoordinates> {
+  double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:526
+  double L = js::length(js::deref(js::get(js::deref(s, "groups")->groups, js::deref(t, "group")->group), "levels")->levels);  // clmm.ts:526
+  js::Array<double> centre = js::Array<double>::of_length(k).fill(0.0);  // clmm.ts:527
+  js::Array<double> exp = js::Array<double>::of_length(k).fill(0.0);  // clmm.ts:527
+  bool hasIntercept = js::seq(js::get_opt(js::deref(t, "columns")->columns, js::ii(0.0)), js::String("(Intercept)"));  // clmm.ts:528
+  for (double c = (hasIntercept ? 1.0 : 0.0); (c < k); c++) {
+    js::Array<double> cols = js::Array_from_length<double>(L, [&](js::Value _u, double g) -> double { return ((js::deref(t, "zOffset")->zOffset + (g * k)) + c); });  // clmm.ts:530
+    double entries = js::cast<double>(cols.reduce([&](double m, double j) -> double { return (m + js::length(js::deref(js::get(js::deref(s, "z")->z, j), "rows")->rows)); }, 0.0));  // clmm.ts:532
+    double lo = ((entries < js::length(js::deref(s, "rows")->rows)) ? 0.0 : js::Infinity);  // clmm.ts:533
+    double hi = ((entries < js::length(js::deref(s, "rows")->rows)) ? 0.0 : (-js::Infinity));  // clmm.ts:533
+    for (double j : js::arg_copy(cols)) {
+      for (double v : js::arg_copy(js::deref(js::get(js::deref(s, "z")->z, j), "values")->values)) {
+        (lo = js::Math::min(lo, v));  // clmm.ts:534
+        (hi = js::Math::max(hi, v));  // clmm.ts:534
+      }  // clmm.ts:534
+    }  // clmm.ts:534
+    ([&]() { auto __d16 = ::rs::models::mixedBasis::slopeCoordinate(lo, hi, hasIntercept); js::ref(centre, js::ii(c)) = js::deref(__d16, "centre")->centre; js::ref(exp, js::ii(c)) = js::deref(__d16, "exp")->exp; }());  // clmm.ts:535
+    if ((js::seq(js::get_opt(centre, js::ii(c)), 0.0) && js::seq(js::get_opt(exp, js::ii(c)), 0.0))) {
+      continue;
+    }  // clmm.ts:536
+    (any = true);  // clmm.ts:537
+    cols.forEach([&](double j, double g) -> void {
+  js::Obj<::rs::models::mixedStructure::SparseColumn> own = js::get(js::deref(s, "z")->z, j);  // clmm.ts:539
+  if (js::seq(js::get_opt(centre, js::ii(c)), 0.0)) {
+    (js::ref(z, j) = [&]() { auto __o17 = js::make<::rs::models::mixedStructure::SparseColumn>(); __o17->rows = js::deref(own, "rows")->rows; __o17->values = js::cast<js::Array<double>>(js::deref(own, "values")->values.map([&](double v) -> double { return ::rs::internal::summary::ldexp(v, (-js::get(exp, js::ii(c)))); })); return __o17; }());  // clmm.ts:540
+    return;  // clmm.ts:540
+  }  // clmm.ts:540
+  js::Map<double, double> at = js::Map<double, double>(js::Array_from<std::tuple<double, double>>(js::cast<js::Array<std::array<double, 2>>>(js::deref(own, "rows")->rows.map([&](double r, double i) -> std::array<double, 2> { return std::array<double, 2>{r, js::get(js::deref(own, "values")->values, js::ii(i))}; }))));  // clmm.ts:542
+  js::Array<double> rows = js::deref(js::get(js::deref(s, "z")->z, (js::deref(t, "zOffset")->zOffset + (g * k))), "rows")->rows;  // clmm.ts:543
+  (js::ref(z, j) = [&]() { auto __o18 = js::make<::rs::models::mixedStructure::SparseColumn>(); __o18->rows = rows; __o18->values = js::cast<js::Array<double>>(rows.map([&](double r) -> double { return [&]() -> double { auto __arg19 = ((js::nullish<double>(js::cast<js::Opt<double>>(at.get(r)), [&]() { return 0.0; })) - js::get(centre, js::ii(c))); auto __arg20 = (-js::get(exp, js::ii(c))); return ::rs::internal::summary::ldexp(__arg19, __arg20); }(); })); return __o18; }());  // clmm.ts:544
+});  // clmm.ts:538
+  }  // clmm.ts:529
+  return [&]() { auto __o21 = js::make<::rs::models::mixedBasis::TermCoordinates>(); __o21->centre = centre; __o21->exp = exp; __o21->active = (centre.some([&](double v) -> bool { return (v != 0.0); }) || exp.some([&](double v) -> bool { return (v != 0.0); })); return __o21; }();  // clmm.ts:547
+}));  // clmm.ts:525
+  return (any ? [&]() { auto __o22 = js::make<::rs::_anon::searchStructure_Result>(); __o22->structure = [&]() { auto __o23 = js::make<::rs::models::mixedStructure::MixedModelStructure>(); js::spread_fields(__o23, s); __o23->z = z; return __o23; }(); __o22->coords = coords; return __o22; }() : [&]() { auto __o24 = js::make<::rs::_anon::searchStructure_Result>(); __o24->structure = s; __o24->coords = coords; return __o24; }());  // clmm.ts:549
+}
+
+// clmm.ts:553
+js::Array<js::Array<double>> factorOf(const js::Array<double>& tau, double k) {
+  js::Array<js::Array<double>> L = js::Array_from_length<js::Array<double>>(k, [&]() -> js::Array<double> { return js::Array<double>::of_length(k).fill(0.0); });  // clmm.ts:554
+  double pos = 0.0;  // clmm.ts:555
   for (double d = 0.0; (d < k); d++) {
-    out.push(js::get(js::get_row(L, js::ii(d)), js::ii(d)));  // clmm.ts:500
-  }  // clmm.ts:500
+    (js::ref(js::ref_row(L, js::ii(d)), js::ii(d)) = js::get(tau, js::ii(pos++)));  // clmm.ts:556
+  }  // clmm.ts:556
   for (double c = 0.0; (c < k); c++) {
     for (double r = (c + 1.0); (r < k); r++) {
-      out.push(js::get(js::get_row(L, js::ii(r)), js::ii(c)));  // clmm.ts:501
-    }  // clmm.ts:501
-  }  // clmm.ts:501
-  return out;  // clmm.ts:502
+      (js::ref(js::ref_row(L, js::ii(r)), js::ii(c)) = js::get(tau, js::ii(pos++)));  // clmm.ts:557
+    }  // clmm.ts:557
+  }  // clmm.ts:557
+  return L;  // clmm.ts:558
 }
 
-// clmm.ts:506
+// clmm.ts:562
+js::Array<double> tauOfFactor(const js::Array<js::Array<double>>& L) {
+  double k = js::length(L);  // clmm.ts:563
+  js::Array<double> out = js::Array<double>{};  // clmm.ts:563
+  for (double d = 0.0; (d < k); d++) {
+    out.push(js::get(js::get_row(L, js::ii(d)), js::ii(d)));  // clmm.ts:564
+  }  // clmm.ts:564
+  for (double c = 0.0; (c < k); c++) {
+    for (double r = (c + 1.0); (r < k); r++) {
+      out.push(js::get(js::get_row(L, js::ii(r)), js::ii(c)));  // clmm.ts:565
+    }  // clmm.ts:565
+  }  // clmm.ts:565
+  return out;  // clmm.ts:566
+}
+
+// clmm.ts:570
 js::Array<double> mapTau(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<js::Obj<::rs::models::mixedBasis::TermCoordinates>>& coords, const js::Array<double>& tau, bool scalarPath, std::function<js::Array<js::Array<double>>(js::Obj<::rs::models::mixedBasis::TermCoordinates>, js::Array<js::Array<double>>)> map) {
   if (scalarPath) {
-    return js::Array<double>{(js::get(tau, js::ii(0.0)) + ((((js::seq(map, std::function<js::Array<js::Array<double>>(js::Obj<::rs::models::mixedBasis::TermCoordinates>, js::Array<js::Array<double>>)>(::rs::models::mixedBasis::fromSearch)) ? (-1.0) : 1.0)) * js::get(js::deref(js::get(coords, js::ii(0.0)), "exp")->exp, js::ii(0.0))) * js::Math::LN2))};  // clmm.ts:507
-  }  // clmm.ts:507
-  double pos = 0.0;  // clmm.ts:508
+    return js::Array<double>{(js::get(tau, js::ii(0.0)) + ((((js::seq(map, std::function<js::Array<js::Array<double>>(js::Obj<::rs::models::mixedBasis::TermCoordinates>, js::Array<js::Array<double>>)>(::rs::models::mixedBasis::fromSearch)) ? (-1.0) : 1.0)) * js::get(js::deref(js::get(coords, js::ii(0.0)), "exp")->exp, js::ii(0.0))) * js::Math::LN2))};  // clmm.ts:571
+  }  // clmm.ts:571
+  double pos = 0.0;  // clmm.ts:572
   return js::cast<js::Array<double>>(js::deref(s, "terms")->terms.flatMap([&](js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> t, double i) -> js::Array<double> {
-  double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:510
-  double m = (((k * ((k + 1.0)))) / 2.0);  // clmm.ts:510
-  js::Array<double> own = [&]() -> js::Array<double> { const double __from18 = pos; return tau.slice(__from18, js::cast<js::Opt<double>>((pos += m))); }();  // clmm.ts:511
-  return (js::deref(js::get(coords, js::ii(i)), "active")->active ? ::rs::models::clmm::tauOfFactor(js::arg_copy(js::deref(::rs::models::mixedBasis::lowerFactor(js::arg_copy(js::fn_of(map, "map")(js::get(coords, js::ii(i)), ::rs::models::clmm::factorOf(own, k)))), "L")->L)) : own);  // clmm.ts:512
-}));  // clmm.ts:509
+  double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:574
+  double m = (((k * ((k + 1.0)))) / 2.0);  // clmm.ts:574
+  js::Array<double> own = [&]() -> js::Array<double> { const double __from25 = pos; return tau.slice(__from25, js::cast<js::Opt<double>>((pos += m))); }();  // clmm.ts:575
+  return (js::deref(js::get(coords, js::ii(i)), "active")->active ? ::rs::models::clmm::tauOfFactor(js::arg_copy(js::deref(::rs::models::mixedBasis::lowerFactor(js::arg_copy(js::fn_of(map, "map")(js::get(coords, js::ii(i)), ::rs::models::clmm::factorOf(own, k)))), "L")->L)) : own);  // clmm.ts:576
+}));  // clmm.ts:573
 }
 
-// clmm.ts:521
+// clmm.ts:585
 js::Array<js::Array<double>> tauJacobian(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<js::Obj<::rs::models::mixedBasis::TermCoordinates>>& coords, const js::Array<double>& tauS, bool scalarPath) {
-  double m = js::length(tauS);  // clmm.ts:522
-  js::Array<js::Array<double>> J = js::Array_from_length<js::Array<double>>(m, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(m, [&](js::Value _u, double j) -> double { return (((i == j) ? 1.0 : 0.0)); }); });  // clmm.ts:523
+  double m = js::length(tauS);  // clmm.ts:586
+  js::Array<js::Array<double>> J = js::Array_from_length<js::Array<double>>(m, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(m, [&](js::Value _u, double j) -> double { return (((i == j) ? 1.0 : 0.0)); }); });  // clmm.ts:587
   if (scalarPath) {
-    return J;  // clmm.ts:524
-  }  // clmm.ts:524
-  double pos = 0.0;  // clmm.ts:525
+    return J;  // clmm.ts:588
+  }  // clmm.ts:588
+  double pos = 0.0;  // clmm.ts:589
   js::deref(s, "terms")->terms.forEach([&](js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> t, double i) -> void {
-  double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:527
-  double size = (((k * ((k + 1.0)))) / 2.0);  // clmm.ts:527
-  double at = pos;  // clmm.ts:527
-  (pos += size);  // clmm.ts:528
-  js::Obj<::rs::models::mixedBasis::TermCoordinates> co = js::get(coords, js::ii(i));  // clmm.ts:529
+  double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:591
+  double size = (((k * ((k + 1.0)))) / 2.0);  // clmm.ts:591
+  double at = pos;  // clmm.ts:591
+  (pos += size);  // clmm.ts:592
+  js::Obj<::rs::models::mixedBasis::TermCoordinates> co = js::get(coords, js::ii(i));  // clmm.ts:593
   if (!js::deref(co, "active")->active) {
-    return;  // clmm.ts:530
-  }  // clmm.ts:530
-  js::Array<double> own = tauS.slice(at, js::cast<js::Opt<double>>((at + size)));  // clmm.ts:531
-  js::Array<js::Array<double>> Ls = ::rs::models::clmm::factorOf(own, k);  // clmm.ts:531
-  auto __d19 = ::rs::models::mixedBasis::lowerFactor(js::arg_copy(::rs::models::mixedBasis::fromSearch(co, Ls)));  // clmm.ts:532
-  js::Array<js::Array<double>> L = js::deref(__d19, "L")->L;
-  js::Array<js::Array<double>> Q = js::deref(__d19, "Q")->Q;
-  bool regular = Ls.every([&](js::Array<double> r, double d) -> bool { return (js::Math::abs(js::get(r, js::ii(d))) > (1e-10 * js::Math_hypot_of(r))); });  // clmm.ts:533
+    return;  // clmm.ts:594
+  }  // clmm.ts:594
+  js::Array<double> own = tauS.slice(at, js::cast<js::Opt<double>>((at + size)));  // clmm.ts:595
+  js::Array<js::Array<double>> Ls = ::rs::models::clmm::factorOf(own, k);  // clmm.ts:595
+  auto __d26 = ::rs::models::mixedBasis::lowerFactor(js::arg_copy(::rs::models::mixedBasis::fromSearch(co, Ls)));  // clmm.ts:596
+  js::Array<js::Array<double>> L = js::deref(__d26, "L")->L;
+  js::Array<js::Array<double>> Q = js::deref(__d26, "Q")->Q;
+  bool regular = Ls.every([&](js::Array<double> r, double d) -> bool { return (js::Math::abs(js::get(r, js::ii(d))) > (1e-10 * js::Math_hypot_of(r))); });  // clmm.ts:597
   for (double p = 0.0; (p < size); p++) {
-    js::Array<double> unit = js::cast<js::Array<double>>(own.map([&](double _u, double j) -> double { return (((j == p) ? 1.0 : 0.0)); }));  // clmm.ts:535
-    js::Array<double> d = js::hole<js::Array<double>>();  // clmm.ts:536
+    js::Array<double> unit = js::cast<js::Array<double>>(own.map([&](double _u, double j) -> double { return (((j == p) ? 1.0 : 0.0)); }));  // clmm.ts:599
+    js::Array<double> d = js::hole<js::Array<double>>();  // clmm.ts:600
     if (regular) {
-      js::Array<js::Array<double>> dL = ::rs::models::clmm::factorOf(unit, k);  // clmm.ts:538
-      js::Array<js::Array<double>> V = js::Array<js::Array<double>>{};  // clmm.ts:539
+      js::Array<js::Array<double>> dL = ::rs::models::clmm::factorOf(unit, k);  // clmm.ts:602
+      js::Array<js::Array<double>> V = js::Array<js::Array<double>>{};  // clmm.ts:603
       for (double r = 0.0; (r < k); r++) {
-        V.push(js::cast<js::Array<double>>(js::get(dL, js::ii(r)).map([&](double v, double c) -> double { return (((v - js::cast<double>(V.reduce([&](double a, js::Array<double> row, double q) -> double { return (a + (js::get(js::get_row(Ls, js::ii(r)), js::ii(q)) * js::get(row, js::ii(c)))); }, 0.0)))) / js::get(js::get_row(Ls, js::ii(r)), js::ii(r))); })));  // clmm.ts:540
-      }  // clmm.ts:540
-      js::Array<js::Array<double>> B = js::cast<js::Array<js::Array<double>>>(Q.map([&](js::Array<double> _u, double a) -> js::Array<double> { return js::cast<js::Array<double>>(Q.map([&](js::Array<double> _u, double b) -> double { return js::cast<double>(V.reduce([&](double acc, js::Array<double> row, double x) -> double { return (acc + (js::get(js::get_row(Q, js::ii(x)), js::ii(a)) * js::cast<double>(row.reduce([&](double w, double v, double y) -> double { return (w + (v * js::get(js::get_row(Q, js::ii(y)), js::ii(b)))); }, 0.0)))); }, 0.0)); })); }));  // clmm.ts:541
-      js::Array<js::Array<double>> Phi = js::cast<js::Array<js::Array<double>>>(B.map([&](js::Array<double> r, double a) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double b) -> double { return (((a < b) ? 0.0 : ((a == b) ? v : (v + js::get(js::get_row(B, js::ii(b)), js::ii(a)))))); })); }));  // clmm.ts:542
-      (d = ::rs::models::clmm::tauOfFactor(js::arg_copy(js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double _u, double c) -> double { return js::cast<double>(r.reduce([&](double w, double v, double x) -> double { return (w + (v * js::get(js::get_row(Phi, js::ii(x)), js::ii(c)))); }, 0.0)); })); })))));  // clmm.ts:543
-    }  // clmm.ts:537
+        V.push(js::cast<js::Array<double>>(js::get(dL, js::ii(r)).map([&](double v, double c) -> double { return (((v - js::cast<double>(V.reduce([&](double a, js::Array<double> row, double q) -> double { return (a + (js::get(js::get_row(Ls, js::ii(r)), js::ii(q)) * js::get(row, js::ii(c)))); }, 0.0)))) / js::get(js::get_row(Ls, js::ii(r)), js::ii(r))); })));  // clmm.ts:604
+      }  // clmm.ts:604
+      js::Array<js::Array<double>> B = js::cast<js::Array<js::Array<double>>>(Q.map([&](js::Array<double> _u, double a) -> js::Array<double> { return js::cast<js::Array<double>>(Q.map([&](js::Array<double> _u, double b) -> double { return js::cast<double>(V.reduce([&](double acc, js::Array<double> row, double x) -> double { return (acc + (js::get(js::get_row(Q, js::ii(x)), js::ii(a)) * js::cast<double>(row.reduce([&](double w, double v, double y) -> double { return (w + (v * js::get(js::get_row(Q, js::ii(y)), js::ii(b)))); }, 0.0)))); }, 0.0)); })); }));  // clmm.ts:605
+      js::Array<js::Array<double>> Phi = js::cast<js::Array<js::Array<double>>>(B.map([&](js::Array<double> r, double a) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double b) -> double { return (((a < b) ? 0.0 : ((a == b) ? v : (v + js::get(js::get_row(B, js::ii(b)), js::ii(a)))))); })); }));  // clmm.ts:606
+      (d = ::rs::models::clmm::tauOfFactor(js::arg_copy(js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double _u, double c) -> double { return js::cast<double>(r.reduce([&](double w, double v, double x) -> double { return (w + (v * js::get(js::get_row(Phi, js::ii(x)), js::ii(c)))); }, 0.0)); })); })))));  // clmm.ts:607
+    }  // clmm.ts:601
     else {
-      double h = (0.000001 * js::Math_max_of(js::array_lit<double>{0.001, js::spread(js::cast<js::Array<double>>(own.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))))}.a));  // clmm.ts:545
-      auto at2 = [&](double sgn) -> js::Array<double> { return ::rs::models::clmm::tauOfFactor(js::arg_copy(js::deref(::rs::models::mixedBasis::lowerFactor(js::arg_copy(::rs::models::mixedBasis::fromSearch(co, js::arg_copy(::rs::models::clmm::factorOf(js::arg_copy(js::cast<js::Array<double>>(own.map([&](double v, double j) -> double { return (v + ((sgn * h) * js::get(unit, js::ii(j)))); }))), k))))), "L")->L)); };  // clmm.ts:546
-      js::Array<double> up = js::fn_of(at2, "at2")(1.0);  // clmm.ts:547
-      js::Array<double> dn = js::fn_of(at2, "at2")((-1.0));  // clmm.ts:547
-      (d = js::cast<js::Array<double>>(up.map([&](double v, double j) -> double { return (((v - js::get(dn, js::ii(j)))) / ((2.0 * h))); })));  // clmm.ts:548
+      double h = (0.000001 * js::Math_max_of(js::array_lit<double>{0.001, js::spread(js::cast<js::Array<double>>(own.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))))}.a));  // clmm.ts:609
+      auto at2 = [&](double sgn) -> js::Array<double> { return ::rs::models::clmm::tauOfFactor(js::arg_copy(js::deref(::rs::models::mixedBasis::lowerFactor(js::arg_copy(::rs::models::mixedBasis::fromSearch(co, js::arg_copy(::rs::models::clmm::factorOf(js::arg_copy(js::cast<js::Array<double>>(own.map([&](double v, double j) -> double { return (v + ((sgn * h) * js::get(unit, js::ii(j)))); }))), k))))), "L")->L)); };  // clmm.ts:610
+      js::Array<double> up = js::fn_of(at2, "at2")(1.0);  // clmm.ts:611
+      js::Array<double> dn = js::fn_of(at2, "at2")((-1.0));  // clmm.ts:611
+      (d = js::cast<js::Array<double>>(up.map([&](double v, double j) -> double { return (((v - js::get(dn, js::ii(j)))) / ((2.0 * h))); })));  // clmm.ts:612
     }
     d.forEach([&](double v, double r) -> void {
-  (js::ref(js::ref_row(J, (at + r)), (at + p)) = v);  // clmm.ts:550
-});  // clmm.ts:550
-  }  // clmm.ts:534
-});  // clmm.ts:526
-  return J;  // clmm.ts:553
+  (js::ref(js::ref_row(J, (at + r)), (at + p)) = v);  // clmm.ts:614
+});  // clmm.ts:614
+  }  // clmm.ts:598
+});  // clmm.ts:590
+  return J;  // clmm.ts:617
 }
 
-// clmm.ts:557
+// clmm.ts:621
 js::Array<js::Obj<::rs::models::mixedBasis::TermCoordinates>> meanCoordinates(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s) {
   return js::cast<js::Array<js::Obj<::rs::models::mixedBasis::TermCoordinates>>>(js::cast<js::Array<js::Obj<::rs::_anon::meanCoordinates_AnonItem>>>(js::deref(s, "terms")->terms.map([&](js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> t) -> js::Obj<::rs::_anon::meanCoordinates_AnonItem> {
-  double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:559
-  double L = js::length(js::deref(js::get(js::deref(s, "groups")->groups, js::deref(t, "group")->group), "levels")->levels);  // clmm.ts:559
-  double n = js::length(js::deref(s, "rows")->rows);  // clmm.ts:559
-  js::Array<double> centre = js::Array<double>::of_length(k).fill(0.0);  // clmm.ts:560
-  js::Array<double> exp = js::Array<double>::of_length(k).fill(0.0);  // clmm.ts:560
-  bool withIntercept = js::seq(js::get_opt(js::deref(t, "columns")->columns, js::ii(0.0)), js::String("(Intercept)"));  // clmm.ts:560
+  double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:623
+  double L = js::length(js::deref(js::get(js::deref(s, "groups")->groups, js::deref(t, "group")->group), "levels")->levels);  // clmm.ts:623
+  double n = js::length(js::deref(s, "rows")->rows);  // clmm.ts:623
+  js::Array<double> centre = js::Array<double>::of_length(k).fill(0.0);  // clmm.ts:624
+  js::Array<double> exp = js::Array<double>::of_length(k).fill(0.0);  // clmm.ts:624
+  bool withIntercept = js::seq(js::get_opt(js::deref(t, "columns")->columns, js::ii(0.0)), js::String("(Intercept)"));  // clmm.ts:624
   for (double c = (withIntercept ? 1.0 : 0.0); (c < k); c++) {
-    js::Array<double> v = js::cast<js::Array<double>>(js::Array_from_length<js::Array<double>>(L, [&](js::Value _u, double g) -> js::Array<double> { return js::deref(js::get(js::deref(s, "z")->z, ((js::deref(t, "zOffset")->zOffset + (g * k)) + c)), "values")->values; }).flat());  // clmm.ts:562
-    double mean = (withIntercept ? (js::cast<double>(v.reduce([&](double sum, double x) -> double { return (sum + x); }, 0.0)) / n) : 0.0);  // clmm.ts:563
-    double spread = js::Math::sqrt((((js::cast<double>(v.reduce([&](double sum, double x) -> double { return (sum + js::pow(((x - mean)), 2.0)); }, 0.0)) + (((n - js::length(v))) * js::pow(mean, 2.0)))) / n));  // clmm.ts:564
-    (js::ref(centre, js::ii(c)) = mean);  // clmm.ts:565
-    (js::ref(exp, js::ii(c)) = ((spread > 0.0) ? js::Math::round(js::Math::log2(spread)) : 0.0));  // clmm.ts:566
-  }  // clmm.ts:561
-  return [&]() { auto __o20 = js::make<::rs::_anon::meanCoordinates_AnonItem>(); __o20->centre = centre; __o20->exp = exp; __o20->active = (k > 1.0); return __o20; }();  // clmm.ts:568
-})));  // clmm.ts:558
+    js::Array<double> v = js::cast<js::Array<double>>(js::Array_from_length<js::Array<double>>(L, [&](js::Value _u, double g) -> js::Array<double> { return js::deref(js::get(js::deref(s, "z")->z, ((js::deref(t, "zOffset")->zOffset + (g * k)) + c)), "values")->values; }).flat());  // clmm.ts:626
+    double mean = (withIntercept ? (js::cast<double>(v.reduce([&](double sum, double x) -> double { return (sum + x); }, 0.0)) / n) : 0.0);  // clmm.ts:627
+    double spread = js::Math::sqrt((((js::cast<double>(v.reduce([&](double sum, double x) -> double { return (sum + js::pow(((x - mean)), 2.0)); }, 0.0)) + (((n - js::length(v))) * js::pow(mean, 2.0)))) / n));  // clmm.ts:628
+    (js::ref(centre, js::ii(c)) = mean);  // clmm.ts:629
+    (js::ref(exp, js::ii(c)) = ((spread > 0.0) ? js::Math::round(js::Math::log2(spread)) : 0.0));  // clmm.ts:630
+  }  // clmm.ts:625
+  return [&]() { auto __o27 = js::make<::rs::_anon::meanCoordinates_AnonItem>(); __o27->centre = centre; __o27->exp = exp; __o27->active = (k > 1.0); return __o27; }();  // clmm.ts:632
+})));  // clmm.ts:622
 }
 
-// clmm.ts:573
+// clmm.ts:637
 js::Array<js::Array<double>> correlatedStarts(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& tau, const js::Array<bool>& atZero) {
-  js::Array<js::Array<double>> out = js::Array<js::Array<double>>{};  // clmm.ts:574
-  double pos = 0.0;  // clmm.ts:575
+  js::Array<js::Array<double>> out = js::Array<js::Array<double>>{};  // clmm.ts:638
+  double pos = 0.0;  // clmm.ts:639
   for (js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> t : js::arg_copy(js::deref(s, "terms")->terms)) {
-    double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:577
-    double at = pos;  // clmm.ts:577
-    double size = (((k * ((k + 1.0)))) / 2.0);  // clmm.ts:577
-    (pos += size);  // clmm.ts:578
+    double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:641
+    double at = pos;  // clmm.ts:641
+    double size = (((k * ((k + 1.0)))) / 2.0);  // clmm.ts:641
+    (pos += size);  // clmm.ts:642
     if (((k < 2.0) || !atZero.slice(at, js::cast<js::Opt<double>>((at + k))).some([](const auto& __v) { return js::truthy(__v); }))) {
       continue;
-    }  // clmm.ts:579
+    }  // clmm.ts:643
     for (double signs = 0.0; (signs < js::Math::min(4.0, js::pow(2.0, ((k - 1.0))))); signs++) {
-      js::Array<double> e = js::cast<js::Array<double>>(js::deref(t, "columns")->columns.map([&](js::String _u, double j) -> double { return ((js::truthy(js::logical_and<std::variant<bool, double>>((j > 0.0), [&]() { return js::cast<std::variant<bool, double>>(js::band((js::sar(signs, ((j - 1.0)))), 1.0)); })) ? (-1.0) : 1.0)); }));  // clmm.ts:581
-      js::Array<js::Array<double>> upper = js::cast<js::Array<js::Array<double>>>(::rs::linalg::chol::chol(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(e.map([&](double x, double i) -> js::Array<double> { return js::cast<js::Array<double>>(e.map([&](double y, double j) -> double { return (0.25 * (((i == j) ? 1.0 : ((0.95 * x) * y)))); })); })))));  // clmm.ts:582
-      out.push(js::array_lit<double>{js::spread(tau.slice(0.0, js::cast<js::Opt<double>>(at))), js::spread(::rs::models::clmm::tauOfFactor(js::arg_copy(js::cast<js::Array<js::Array<double>>>(upper.map([&](js::Array<double> _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(upper.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(i)); })); }))))), js::spread(tau.slice(pos))}.a);  // clmm.ts:583
-    }  // clmm.ts:580
-  }  // clmm.ts:576
-  return out;  // clmm.ts:586
+      js::Array<double> e = js::cast<js::Array<double>>(js::deref(t, "columns")->columns.map([&](js::String _u, double j) -> double { return ((js::truthy(js::logical_and<std::variant<bool, double>>((j > 0.0), [&]() { return js::cast<std::variant<bool, double>>(js::band((js::sar(signs, ((j - 1.0)))), 1.0)); })) ? (-1.0) : 1.0)); }));  // clmm.ts:645
+      js::Array<js::Array<double>> upper = js::cast<js::Array<js::Array<double>>>(::rs::linalg::chol::chol(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(e.map([&](double x, double i) -> js::Array<double> { return js::cast<js::Array<double>>(e.map([&](double y, double j) -> double { return (0.25 * (((i == j) ? 1.0 : ((0.95 * x) * y)))); })); })))));  // clmm.ts:646
+      out.push(js::array_lit<double>{js::spread(tau.slice(0.0, js::cast<js::Opt<double>>(at))), js::spread(::rs::models::clmm::tauOfFactor(js::arg_copy(js::cast<js::Array<js::Array<double>>>(upper.map([&](js::Array<double> _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(upper.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(i)); })); }))))), js::spread(tau.slice(pos))}.a);  // clmm.ts:647
+    }  // clmm.ts:644
+  }  // clmm.ts:640
+  return out;  // clmm.ts:650
 }
 
-// clmm.ts:590
+// clmm.ts:654
+js::Opt<js::Array<js::Array<double>>> gradientHessian(std::function<js::Opt<js::Array<double>>(js::Array<double>)> g, const js::Array<double>& x, const js::Array<double>& h0, double levels) {
+  js::Array<js::Array<double>> columns = js::Array<js::Array<double>>{};  // clmm.ts:655
+  for (double j = 0.0; (j < js::length(x)); j++) {
+    js::Array<js::Array<double>> table = js::Array<js::Array<double>>{};  // clmm.ts:657
+    for (double k = 0.0; (k < levels); k++) {
+      double h = (js::get(h0, js::ii(j)) / js::pow(2.0, k));  // clmm.ts:659
+      auto __d28 = js::cast<js::Array<js::Opt<js::Array<double>>>>(js::Array<double>{h, (-h)}.map([&](double d) -> js::Opt<js::Array<double>> { return js::fn_of(g, "g")(js::cast<js::Array<double>>(x.map([&](double v, double i) -> double { return (((i == j) ? (v + d) : v)); }))); }));  // clmm.ts:659
+      js::Opt<js::Array<double>> up = js::get(__d28, 0.0);
+      js::Opt<js::Array<double>> down = js::get(__d28, 1.0);
+      if ((js::is_undefined(up) || js::is_undefined(down))) {
+        return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined);  // clmm.ts:660
+      }  // clmm.ts:660
+      table.push(js::cast<js::Array<double>>(js::cast<js::Array<double>>(up).map([&](double v, double i) -> double { return (((v - js::get_elem<double>(down, i))) / ((2.0 * h))); })));  // clmm.ts:661
+    }  // clmm.ts:658
+    for (double m = 1.0; (js::length(table) > 1.0); m++) {
+      (table = js::cast<js::Array<js::Array<double>>>(table.slice(1.0).map([&](js::Array<double> row, double r) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double i) -> double { return ((((js::pow(4.0, m) * v) - js::get(js::get_row(table, js::ii(r)), js::ii(i)))) / ((js::pow(4.0, m) - 1.0))); })); })));  // clmm.ts:663
+    }  // clmm.ts:663
+    columns.push(js::get(table, js::ii(0.0)));  // clmm.ts:664
+  }  // clmm.ts:656
+  return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(x.map([&](double _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(x.map([&](double _u, double j) -> double { return (((js::get(js::get_row(columns, js::ii(i)), js::ii(j)) + js::get(js::get_row(columns, js::ii(j)), js::ii(i)))) / 2.0); })); })));  // clmm.ts:666
+}
+
+// clmm.ts:670
 js::Array<js::Array<double>> numericHessian(std::function<double(js::Array<double>)> f, const js::Array<double>& x, const js::Array<double>& h0, js::Opt<double> levels__arg) {
   double levels = js::defaulted<double>(levels__arg, [&]() { return 4.0; });
-  double P = js::length(x);  // clmm.ts:591
-  double f0 = js::fn_of(f, "f")(x.slice());  // clmm.ts:592
-  js::Array<js::Array<double>> H = js::Array_from_length<js::Array<double>>(P, [&]() -> js::Array<double> { return js::Array<double>::of_length(P).fill(0.0); });  // clmm.ts:593
+  double P = js::length(x);  // clmm.ts:671
+  double f0 = js::fn_of(f, "f")(x.slice());  // clmm.ts:672
+  js::Array<js::Array<double>> H = js::Array_from_length<js::Array<double>>(P, [&]() -> js::Array<double> { return js::Array<double>::of_length(P).fill(0.0); });  // clmm.ts:673
   auto rich = [&](js::Array<double> vals) -> double {
-  js::Array<double> a = vals.slice();  // clmm.ts:596
+  js::Array<double> a = vals.slice();  // clmm.ts:676
   for (double m = 1.0; (m < js::length(a)); m++) {
-    double fct = js::pow(4.0, m);  // clmm.ts:598
-    (a = js::cast<js::Array<double>>(a.slice(1.0).map([&](double v, double i) -> double { return ((((fct * v) - js::get(a, js::ii(i)))) / ((fct - 1.0))); })));  // clmm.ts:599
-  }  // clmm.ts:597
-  return js::get(a, js::ii(0.0));  // clmm.ts:601
-};  // clmm.ts:594
+    double fct = js::pow(4.0, m);  // clmm.ts:678
+    (a = js::cast<js::Array<double>>(a.slice(1.0).map([&](double v, double i) -> double { return ((((fct * v) - js::get(a, js::ii(i)))) / ((fct - 1.0))); })));  // clmm.ts:679
+  }  // clmm.ts:677
+  return js::get(a, js::ii(0.0));  // clmm.ts:681
+};  // clmm.ts:674
   for (double i = 0.0; (i < P); i++) {
     for (double j = i; (j < P); j++) {
-      js::Array<double> vals = js::Array<double>{};  // clmm.ts:605
+      js::Array<double> vals = js::Array<double>{};  // clmm.ts:685
       for (double k = 0.0; (k < levels); k++) {
-        double hi = (js::get(h0, js::ii(i)) / js::pow(2.0, k));  // clmm.ts:607
-        double hj = (js::get(h0, js::ii(j)) / js::pow(2.0, k));  // clmm.ts:607
+        double hi = (js::get(h0, js::ii(i)) / js::pow(2.0, k));  // clmm.ts:687
+        double hj = (js::get(h0, js::ii(j)) / js::pow(2.0, k));  // clmm.ts:687
         auto at = [&](double si, double sj) -> double {
-  js::Array<double> y = x.slice();  // clmm.ts:609
-  (js::ref(y, js::ii(i)) = (js::get(y, js::ii(i)) + (si * hi)));  // clmm.ts:610
-  (js::ref(y, js::ii(j)) = (js::get(y, js::ii(j)) + (sj * hj)));  // clmm.ts:611
-  return js::fn_of(f, "f")(y);  // clmm.ts:612
-};  // clmm.ts:608
+  js::Array<double> y = x.slice();  // clmm.ts:689
+  (js::ref(y, js::ii(i)) = (js::get(y, js::ii(i)) + (si * hi)));  // clmm.ts:690
+  (js::ref(y, js::ii(j)) = (js::get(y, js::ii(j)) + (sj * hj)));  // clmm.ts:691
+  return js::fn_of(f, "f")(y);  // clmm.ts:692
+};  // clmm.ts:688
         if ((i == j)) {
-          vals.push(((((js::fn_of(at, "at")(1.0, 0.0) - (2.0 * f0)) + js::fn_of(at, "at")((-1.0), 0.0))) / ((hi * hi))));  // clmm.ts:614
-        }  // clmm.ts:614
+          vals.push(((((js::fn_of(at, "at")(1.0, 0.0) - (2.0 * f0)) + js::fn_of(at, "at")((-1.0), 0.0))) / ((hi * hi))));  // clmm.ts:694
+        }  // clmm.ts:694
         else {
-          vals.push((((((js::fn_of(at, "at")(1.0, 1.0) - js::fn_of(at, "at")(1.0, (-1.0))) - js::fn_of(at, "at")((-1.0), 1.0)) + js::fn_of(at, "at")((-1.0), (-1.0)))) / (((4.0 * hi) * hj))));  // clmm.ts:615
+          vals.push((((((js::fn_of(at, "at")(1.0, 1.0) - js::fn_of(at, "at")(1.0, (-1.0))) - js::fn_of(at, "at")((-1.0), 1.0)) + js::fn_of(at, "at")((-1.0), (-1.0)))) / (((4.0 * hi) * hj))));  // clmm.ts:695
         }
-      }  // clmm.ts:606
-      (js::ref(js::ref_row(H, js::ii(i)), js::ii(j)) = (js::ref(js::ref_row(H, js::ii(j)), js::ii(i)) = js::fn_of(rich, "rich")(vals)));  // clmm.ts:617
-    }  // clmm.ts:604
-  }  // clmm.ts:603
-  return H;  // clmm.ts:620
-}
-
-// clmm.ts:658
-js::Obj<::rs::models::clmm::ClmmResult> clmm(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Opt<js::Obj<::rs::models::clmm::ClmmOptions>>& options__arg) {
-  js::Obj<::rs::models::clmm::ClmmOptions> options = js::defaulted<js::Obj<::rs::models::clmm::ClmmOptions>>(options__arg, [&]() { return [&]() { auto __o22 = js::make<::rs::models::clmm::ClmmOptions>();  return __o22; }(); });
-  if (!js::options_known(options, ::rs::models::clmm::CLMM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::clmm::CLMM_KEYS), js::arg_copy(js::String("clmm"))); }  // clmm.ts:660
-  (options = js::na_options(options, {"weights", "start"}, [&]() -> js::Obj<::rs::models::clmm::ClmmOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::clmm::ClmmOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights"), js::String("start")})); }));  // clmm.ts:661
-  ::rs::models::naFail::failBeforeFit(formula, js::cast<js::Value>(data), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::arg_copy(js::String("clmm")));  // clmm.ts:662
-  js::Obj<::rs::models::clmm::ClmmResult> fit = ::rs::models::naAction::withNaAction<js::Obj<::rs::models::clmm::ClmmResult>>(js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::clmm::ClmmResult>, std::function<js::Obj<::rs::models::clmm::ClmmResult>()>>>([=]() mutable -> js::Obj<::rs::models::clmm::ClmmResult> { return ::rs::models::clmm::clmmFit(js::arg_copy(formula), js::arg_copy(data), js::cast<js::Opt<js::Obj<::rs::models::clmm::ClmmOptions>>>(::rs::models::naAction::withoutNaAction(js::arg_copy(js::cast<js::Value>(options))))); })), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::cast<js::Value>(data), js::arg_copy(js::String("clmm")), js::arg_copy(js::cast<js::Opt<std::variant<js::Array<double>, std::function<js::Opt<js::Array<double>>()>>>>(js::undefined)), js::cast<js::Opt<std::function<void(js::Obj<::rs::internal::dataUsage::Usage>)>>>([&](js::Obj<::rs::internal::dataUsage::Usage> u) -> js::Obj<::rs::internal::dataUsage::Usage> { return ::rs::models::naFail::formulaMissing(js::arg_copy(formula), js::arg_copy(js::cast<js::Value>(data)), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(u), js::arg_copy(js::cast<js::Value>(js::deref(options, "weights")->weights))); }));  // clmm.ts:664
-  return ::rs::internal::dataUsage::withGroups<js::Obj<::rs::models::clmm::ClmmResult>>(fit, js::cast<js::Value>(data), js::arg_copy(js::cast<js::Array<js::String>>(js::deref(fit, "ranef")->ranef.map([&](js::Obj<::rs::models::clmm::ClmmRanef> r) -> js::String { return js::deref(r, "group")->group; }))));  // clmm.ts:665
-}
-
-double CLMM_BASIS_SHARE = js::module_init<double>([]() -> double { return 0.1; }, "clmm.ts:672");  // clmm.ts:672
-// clmm.ts:674
-js::Obj<::rs::models::clmm::ClmmResult> clmmFit(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Opt<js::Obj<::rs::models::clmm::ClmmOptions>>& options__arg) {
-  js::Obj<::rs::models::clmm::ClmmOptions> options = js::defaulted<js::Obj<::rs::models::clmm::ClmmOptions>>(options__arg, [&]() { return [&]() { auto __o24 = js::make<::rs::models::clmm::ClmmOptions>();  return __o24; }(); });
-  auto uWarm__cell = js::make_rc<js::Array<double>>(js::hole<js::Array<double>>());
-  js::String link = js::nullish<js::String>(js::deref(options, "link")->link, [&]() { return js::String("logit"); });  // clmm.ts:675
-  if (!::rs::models::clmCore::CLM_LINKS.includes(link)) {
-    throw js::RangeError(js::concat(js::String("'link' should be one of "), js::cast<js::Array<js::String>>(::rs::models::clmCore::CLM_LINKS.map([&](js::String l) -> js::String { return js::concat(js::String("\""), l, js::String("\"")); })).join(js::String(", "))));  // clmm.ts:676
-  }  // clmm.ts:676
-  js::String threshold = js::nullish<js::String>(js::deref(options, "threshold")->threshold, [&]() { return js::String("flexible"); });  // clmm.ts:677
-  if (!::rs::models::clmCore::CLM_THRESHOLDS.includes(threshold)) {
-    throw js::RangeError(js::concat(js::String("'threshold' should be one of "), js::cast<js::Array<js::String>>(::rs::models::clmCore::CLM_THRESHOLDS.map([&](js::String l) -> js::String { return js::concat(js::String("\""), l, js::String("\"")); })).join(js::String(", "))));  // clmm.ts:678
-  }  // clmm.ts:678
-  double nAGQgiven = js::nullish<double>(js::deref(options, "nAGQ")->nAGQ, [&]() { return 1.0; });  // clmm.ts:680
-  double nAGQ = (js::Number::isFinite(nAGQgiven) ? ::rs::models::clmm::roundHalfEven(nAGQgiven) : js::NaN);  // clmm.ts:681
-  if (((!js::Number::isFinite(nAGQ) || (nAGQ == (-1.0))) || (js::Math::abs(nAGQ) > 100.0))) {
-    throw js::RangeError(js::String("'nAGQ' must be 0 or 1 (Laplace), an integer from 2 to 100, or from -2 to -100"));  // clmm.ts:682
-  }  // clmm.ts:682
-  if ((!js::is_object(data) || js::is_null_value(data))) {
-    throw js::TypeError(js::String("data must be an object of columns"));  // clmm.ts:683
+      }  // clmm.ts:686
+      (js::ref(js::ref_row(H, js::ii(i)), js::ii(j)) = (js::ref(js::ref_row(H, js::ii(j)), js::ii(i)) = js::fn_of(rich, "rich")(vals)));  // clmm.ts:697
+    }  // clmm.ts:684
   }  // clmm.ts:683
-  js::Obj<::rs::models::formula::ParsedFormula> parsed = ::rs::models::formula::parseFormula(formula, js::cast<js::Opt<bool>>(false), js::cast<js::Opt<bool>>(true), js::cast<js::Opt<bool>>(true));  // clmm.ts:684
+  return H;  // clmm.ts:700
+}
+
+// clmm.ts:738
+js::Obj<::rs::models::clmm::ClmmResult> clmm(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Opt<js::Obj<::rs::models::clmm::ClmmOptions>>& options__arg) {
+  js::Obj<::rs::models::clmm::ClmmOptions> options = js::defaulted<js::Obj<::rs::models::clmm::ClmmOptions>>(options__arg, [&]() { return [&]() { auto __o30 = js::make<::rs::models::clmm::ClmmOptions>();  return __o30; }(); });
+  if (!js::options_known(options, ::rs::models::clmm::CLMM_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::clmm::CLMM_KEYS), js::arg_copy(js::String("clmm"))); }  // clmm.ts:740
+  (options = js::na_options(options, {"weights", "start"}, [&]() -> js::Obj<::rs::models::clmm::ClmmOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::clmm::ClmmOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("weights"), js::String("start")})); }));  // clmm.ts:741
+  ::rs::models::naFail::failBeforeFit(formula, js::cast<js::Value>(data), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::arg_copy(js::String("clmm")));  // clmm.ts:742
+  js::Obj<::rs::models::clmm::ClmmResult> fit = ::rs::models::naAction::withNaAction<js::Obj<::rs::models::clmm::ClmmResult>>(js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::clmm::ClmmResult>, std::function<js::Obj<::rs::models::clmm::ClmmResult>()>>>([=]() mutable -> js::Obj<::rs::models::clmm::ClmmResult> { return ::rs::models::clmm::clmmFit(js::arg_copy(formula), js::arg_copy(data), js::cast<js::Opt<js::Obj<::rs::models::clmm::ClmmOptions>>>(::rs::models::naAction::withoutNaAction(js::arg_copy(js::cast<js::Value>(options))))); })), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::cast<js::Value>(data), js::arg_copy(js::String("clmm")), js::arg_copy(js::cast<js::Opt<std::variant<js::Array<double>, std::function<js::Opt<js::Array<double>>()>>>>(js::undefined)), js::cast<js::Opt<std::function<void(js::Obj<::rs::internal::dataUsage::Usage>)>>>([&](js::Obj<::rs::internal::dataUsage::Usage> u) -> js::Obj<::rs::internal::dataUsage::Usage> { return ::rs::models::naFail::formulaMissing(js::arg_copy(formula), js::arg_copy(js::cast<js::Value>(data)), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(u), js::arg_copy(js::cast<js::Value>(js::deref(options, "weights")->weights))); }));  // clmm.ts:744
+  return ::rs::internal::dataUsage::withGroups<js::Obj<::rs::models::clmm::ClmmResult>>(fit, js::cast<js::Value>(data), js::arg_copy(js::cast<js::Array<js::String>>(js::deref(fit, "ranef")->ranef.map([&](js::Obj<::rs::models::clmm::ClmmRanef> r) -> js::String { return js::deref(r, "group")->group; }))));  // clmm.ts:745
+}
+
+double CLMM_BASIS_SHARE = js::module_init<double>([]() -> double { return 0.1; }, "clmm.ts:752");  // clmm.ts:752
+// clmm.ts:754
+js::Obj<::rs::models::clmm::ClmmResult> clmmFit(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Opt<js::Obj<::rs::models::clmm::ClmmOptions>>& options__arg) {
+  js::Obj<::rs::models::clmm::ClmmOptions> options = js::defaulted<js::Obj<::rs::models::clmm::ClmmOptions>>(options__arg, [&]() { return [&]() { auto __o32 = js::make<::rs::models::clmm::ClmmOptions>();  return __o32; }(); });
+  auto uWarm__cell = js::make_rc<js::Array<double>>(js::hole<js::Array<double>>());
+  js::String link = js::nullish<js::String>(js::deref(options, "link")->link, [&]() { return js::String("logit"); });  // clmm.ts:755
+  if (!::rs::models::clmCore::CLM_LINKS.includes(link)) {
+    throw js::RangeError(js::concat(js::String("'link' should be one of "), js::cast<js::Array<js::String>>(::rs::models::clmCore::CLM_LINKS.map([&](js::String l) -> js::String { return js::concat(js::String("\""), l, js::String("\"")); })).join(js::String(", "))));  // clmm.ts:756
+  }  // clmm.ts:756
+  js::String threshold = js::nullish<js::String>(js::deref(options, "threshold")->threshold, [&]() { return js::String("flexible"); });  // clmm.ts:757
+  if (!::rs::models::clmCore::CLM_THRESHOLDS.includes(threshold)) {
+    throw js::RangeError(js::concat(js::String("'threshold' should be one of "), js::cast<js::Array<js::String>>(::rs::models::clmCore::CLM_THRESHOLDS.map([&](js::String l) -> js::String { return js::concat(js::String("\""), l, js::String("\"")); })).join(js::String(", "))));  // clmm.ts:758
+  }  // clmm.ts:758
+  double nAGQgiven = js::nullish<double>(js::deref(options, "nAGQ")->nAGQ, [&]() { return 1.0; });  // clmm.ts:760
+  double nAGQ = (js::Number::isFinite(nAGQgiven) ? ::rs::models::clmm::roundHalfEven(nAGQgiven) : js::NaN);  // clmm.ts:761
+  if (((!js::Number::isFinite(nAGQ) || (nAGQ == (-1.0))) || (js::Math::abs(nAGQ) > 100.0))) {
+    throw js::RangeError(js::String("'nAGQ' must be 0 or 1 (Laplace), an integer from 2 to 100, or from -2 to -100"));  // clmm.ts:762
+  }  // clmm.ts:762
+  if ((!js::is_object(data) || js::is_null_value(data))) {
+    throw js::TypeError(js::String("data must be an object of columns"));  // clmm.ts:763
+  }  // clmm.ts:763
+  js::Obj<::rs::models::formula::ParsedFormula> parsed = ::rs::models::formula::parseFormula(formula, js::cast<js::Opt<bool>>(false), js::cast<js::Opt<bool>>(true), js::cast<js::Opt<bool>>(true));  // clmm.ts:764
   if (js::is_undefined(js::deref(parsed, "response")->response)) {
-    throw js::TypeError(js::String("the formula must have a response"));  // clmm.ts:685
-  }  // clmm.ts:685
-  js::Opt<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> firstColumn = (js::has_in(data, js::cast<js::String>(js::deref(parsed, "response")->response)) ? js::get_opt(data, js::cast<js::String>(js::deref(parsed, "response")->response)) : js::get_opt(data.values(), js::ii(0.0)));  // clmm.ts:686
-  double nAll = js::nullish<double>([&]() -> js::Opt<double> { auto __o25 = firstColumn; if (js::is_nullish(__o25)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o25))); }(), [&]() { return 0.0; });  // clmm.ts:687
-  js::Opt<js::Array<double>> weightsAll = (js::is_undefined(js::deref(options, "weights")->weights) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(::rs::models::glmerStructure::rowValues(js::arg_copy(js::cast<std::variant<js::Array<js::Opt<double>>, js::Float64Array, js::String>>(js::deref(options, "weights")->weights)), data, nAll, js::arg_copy(js::String("weights")))));  // clmm.ts:688
-  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> frameData = data;  // clmm.ts:689
-  js::Opt<js::Array<double>> kept = js::hole<js::Opt<js::Array<double>>>();  // clmm.ts:690
+    throw js::TypeError(js::String("the formula must have a response"));  // clmm.ts:765
+  }  // clmm.ts:765
+  js::Opt<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> firstColumn = (js::has_in(data, js::cast<js::String>(js::deref(parsed, "response")->response)) ? js::get_opt(data, js::cast<js::String>(js::deref(parsed, "response")->response)) : js::get_opt(data.values(), js::ii(0.0)));  // clmm.ts:766
+  double nAll = js::nullish<double>([&]() -> js::Opt<double> { auto __o33 = firstColumn; if (js::is_nullish(__o33)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o33))); }(), [&]() { return 0.0; });  // clmm.ts:767
+  js::Opt<js::Array<double>> weightsAll = (js::is_undefined(js::deref(options, "weights")->weights) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(::rs::models::glmerStructure::rowValues(js::arg_copy(js::cast<std::variant<js::Array<js::Opt<double>>, js::Float64Array, js::String>>(js::deref(options, "weights")->weights)), data, nAll, js::arg_copy(js::String("weights")))));  // clmm.ts:768
+  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> frameData = data;  // clmm.ts:769
+  js::Opt<js::Array<double>> kept = js::hole<js::Opt<js::Array<double>>>();  // clmm.ts:770
   if ((!js::is_undefined(weightsAll) && js::cast<js::Array<double>>(weightsAll).some([&](double w) -> bool { return js::Number::isNaN(w); }))) {
-    (kept = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(weightsAll).flatMap([&](double w, double i) -> js::Array<double> { return ((js::Number::isNaN(w) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{i})); }))));  // clmm.ts:692
-    js::Array<double> rows = js::cast<js::Array<double>>(kept);  // clmm.ts:693
-    (frameData = js::Object_fromEntries<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::cast<js::Array<std::tuple<js::String, std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>(data.entries().map([&](std::tuple<js::String, std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> __p26) -> std::tuple<js::String, std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> { js::String k = std::get<0>(__p26); std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array> col = std::get<1>(__p26); return std::tuple<js::String, std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>{k, ((js::length(col) == nAll) ? js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(((js::is_float64array(col) ? js::cast<std::variant<js::Array<std::variant<bool, double, js::String>>, js::Float64Array>>(js::Float64Array(js::Array_from<double>(rows, [&](double i) -> double { return js::get(js::cast<js::Float64Array>(col), i); }))) : js::cast<std::variant<js::Array<std::variant<bool, double, js::String>>, js::Float64Array>>(js::cast<js::Array<std::variant<bool, double, js::String>>>(rows.map([&](double i) -> std::variant<bool, double, js::String> { return js::cast<std::variant<bool, double, js::String>>(js::get_elem<js::Opt<std::variant<bool, double, js::String>>>(col, i)); })))))) : col)}; }))));  // clmm.ts:694
-  }  // clmm.ts:691
-  auto __d27 = options;  // clmm.ts:696
-  js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> levels = js::deref(__d27, "levels")->levels;
-  js::Opt<js::Dict<js::String>> contrasts = js::deref(__d27, "contrasts")->contrasts;
-  js::Obj<::rs::models::mixedStructure::MixedModelStructure> given = ::rs::models::mixedStructure::mixedModelStructure(formula, frameData, js::cast<js::Opt<js::Obj<::rs::models::mixedStructure::MixedModelStructureOptions>>>([&]() { auto __o28 = js::make<::rs::models::mixedStructure::MixedModelStructureOptions>(); if (js::is_undefined(levels)) {  } else { __o28->levels = levels; } if (js::is_undefined(contrasts)) {  } else { __o28->contrasts = contrasts; } __o28->checks = js::cast<js::Opt<js::Obj<::rs::models::mixedControl::StructureChecks>>>([&]() { auto __o29 = js::make<::rs::models::mixedControl::StructureChecks>(); js::spread_fields(__o29, ::rs::models::mixedControl::DEFAULT_CHECKS); __o29->rankX = js::String("ignore"); return __o29; }()); return __o28; }()), js::cast<js::Opt<bool>>(true));  // clmm.ts:697
-  auto __d30 = ::rs::models::clmm::searchStructure(given);  // clmm.ts:699
-  js::Obj<::rs::models::mixedStructure::MixedModelStructure> s = js::deref(__d30, "structure")->structure;
-  js::Array<js::Obj<::rs::models::mixedBasis::TermCoordinates>> coords = js::deref(__d30, "coords")->coords;
-  bool moved = coords.some([&](js::Obj<::rs::models::mixedBasis::TermCoordinates> c) -> bool { return js::deref(c, "active")->active; });  // clmm.ts:700
-  js::Array<double> rows = (js::is_undefined(kept) ? js::deref(s, "rows")->rows : js::cast<js::Array<double>>(js::deref(s, "rows")->rows.map([&](double i) -> double { return js::get_elem<double>(kept, i); })));  // clmm.ts:701
-  double n = js::length(rows);  // clmm.ts:702
-  js::Opt<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>> resp = [&]() -> js::Opt<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>> { auto __o31 = js::deref(s, "response")->response; if (js::is_nullish(__o31)) return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>>>(js::undefined); return js::get_opt(js::cast<js::Array<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>>>(__o31), js::ii(0.0)); }();  // clmm.ts:703
-  if (!js::seq([&]() -> js::Opt<js::String> { auto __o32 = resp; if (js::is_nullish(__o32)) return js::cast<js::Opt<js::String>>(js::undefined); return js::visit_as<js::Opt<js::String>>(js::cast<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>>(__o32), [&](const auto& __v33) { return __v33->kind; }); }(), js::String("factor"))) {
-    throw js::TypeError(js::String("response in 'formula' needs to be a factor"));  // clmm.ts:704
-  }  // clmm.ts:704
-  js::Array<double> wRaw = (js::is_undefined(weightsAll) ? js::Array<double>::of_length(n).fill(1.0) : js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get_elem<double>(weightsAll, i); })));  // clmm.ts:705
+    (kept = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(weightsAll).flatMap([&](double w, double i) -> js::Array<double> { return ((js::Number::isNaN(w) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{i})); }))));  // clmm.ts:772
+    js::Array<double> rows = js::cast<js::Array<double>>(kept);  // clmm.ts:773
+    (frameData = js::Object_fromEntries<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::cast<js::Array<std::tuple<js::String, std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>>(data.entries().map([&](std::tuple<js::String, std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> __p34) -> std::tuple<js::String, std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> { js::String k = std::get<0>(__p34); std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array> col = std::get<1>(__p34); return std::tuple<js::String, std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>{k, ((js::length(col) == nAll) ? js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(((js::is_float64array(col) ? js::cast<std::variant<js::Array<std::variant<bool, double, js::String>>, js::Float64Array>>(js::Float64Array(js::Array_from<double>(rows, [&](double i) -> double { return js::get(js::cast<js::Float64Array>(col), i); }))) : js::cast<std::variant<js::Array<std::variant<bool, double, js::String>>, js::Float64Array>>(js::cast<js::Array<std::variant<bool, double, js::String>>>(rows.map([&](double i) -> std::variant<bool, double, js::String> { return js::cast<std::variant<bool, double, js::String>>(js::get_elem<js::Opt<std::variant<bool, double, js::String>>>(col, i)); })))))) : col)}; }))));  // clmm.ts:774
+  }  // clmm.ts:771
+  auto __d35 = options;  // clmm.ts:776
+  js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> levels = js::deref(__d35, "levels")->levels;
+  js::Opt<js::Dict<js::String>> contrasts = js::deref(__d35, "contrasts")->contrasts;
+  js::Obj<::rs::models::mixedStructure::MixedModelStructure> given = ::rs::models::mixedStructure::mixedModelStructure(formula, frameData, js::cast<js::Opt<js::Obj<::rs::models::mixedStructure::MixedModelStructureOptions>>>([&]() { auto __o36 = js::make<::rs::models::mixedStructure::MixedModelStructureOptions>(); if (js::is_undefined(levels)) {  } else { __o36->levels = levels; } if (js::is_undefined(contrasts)) {  } else { __o36->contrasts = contrasts; } __o36->checks = js::cast<js::Opt<js::Obj<::rs::models::mixedControl::StructureChecks>>>([&]() { auto __o37 = js::make<::rs::models::mixedControl::StructureChecks>(); js::spread_fields(__o37, ::rs::models::mixedControl::DEFAULT_CHECKS); __o37->rankX = js::String("ignore"); return __o37; }()); return __o36; }()), js::cast<js::Opt<bool>>(true));  // clmm.ts:777
+  auto __d38 = ::rs::models::clmm::searchStructure(given);  // clmm.ts:779
+  js::Obj<::rs::models::mixedStructure::MixedModelStructure> s = js::deref(__d38, "structure")->structure;
+  js::Array<js::Obj<::rs::models::mixedBasis::TermCoordinates>> coords = js::deref(__d38, "coords")->coords;
+  bool moved = coords.some([&](js::Obj<::rs::models::mixedBasis::TermCoordinates> c) -> bool { return js::deref(c, "active")->active; });  // clmm.ts:780
+  js::Array<double> rows = (js::is_undefined(kept) ? js::deref(s, "rows")->rows : js::cast<js::Array<double>>(js::deref(s, "rows")->rows.map([&](double i) -> double { return js::get_elem<double>(kept, i); })));  // clmm.ts:781
+  double n = js::length(rows);  // clmm.ts:782
+  js::Opt<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>> resp = [&]() -> js::Opt<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>> { auto __o39 = js::deref(s, "response")->response; if (js::is_nullish(__o39)) return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>>>(js::undefined); return js::get_opt(js::cast<js::Array<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>>>(__o39), js::ii(0.0)); }();  // clmm.ts:783
+  if (!js::seq([&]() -> js::Opt<js::String> { auto __o40 = resp; if (js::is_nullish(__o40)) return js::cast<js::Opt<js::String>>(js::undefined); return js::visit_as<js::Opt<js::String>>(js::cast<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>>(__o40), [&](const auto& __v41) { return __v41->kind; }); }(), js::String("factor"))) {
+    throw js::TypeError(js::String("response in 'formula' needs to be a factor"));  // clmm.ts:784
+  }  // clmm.ts:784
+  js::Array<double> wRaw = (js::is_undefined(weightsAll) ? js::Array<double>::of_length(n).fill(1.0) : js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get_elem<double>(weightsAll, i); })));  // clmm.ts:785
   if (wRaw.some([&](double w) -> bool { return (!js::Number::isFinite(w) || (w < 0.0)); })) {
-    throw js::RangeError(js::String("negative weights or weights of NA, NaN or Inf are not allowed"));  // clmm.ts:706
-  }  // clmm.ts:706
-  bool scalarPath = ((js::length(js::deref(s, "terms")->terms) == 1.0) && (js::length(js::deref(js::get(js::deref(s, "terms")->terms, js::ii(0.0)), "columns")->columns) == 1.0));  // clmm.ts:707
+    throw js::RangeError(js::String("negative weights or weights of NA, NaN or Inf are not allowed"));  // clmm.ts:786
+  }  // clmm.ts:786
+  bool scalarPath = ((js::length(js::deref(s, "terms")->terms) == 1.0) && (js::length(js::deref(js::get(js::deref(s, "terms")->terms, js::ii(0.0)), "columns")->columns) == 1.0));  // clmm.ts:787
   if (((js::Math::abs(nAGQ) > 1.0) && !scalarPath)) {
-    throw js::RangeError(js::String("Quadrature methods are only available with a single random effects term with one column"));  // clmm.ts:708
-  }  // clmm.ts:708
-  js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(js::deref(s, "warnings")->warnings)}.a;  // clmm.ts:709
-  js::Array<js::String> lv = js::deref(js::cast<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(resp), "levels")->levels;  // clmm.ts:711
-  js::Array<bool> present = js::cast<js::Array<bool>>(lv.map([&](js::String _u, double j) -> bool { return wRaw.some([&](double w, double i) -> bool { return ((w > 0.0) && js::seq(js::get_opt(js::deref(js::cast<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(resp), "codes")->codes, js::ii(i)), j)); }); }));  // clmm.ts:712
-  js::Array<js::String> yLevels = lv.filter([&](js::String _u, double j) -> js::Opt<bool> { return js::get_opt(present, j); });  // clmm.ts:713
-  double J = js::length(yLevels);  // clmm.ts:714
+    throw js::RangeError(js::String("Quadrature methods are only available with a single random effects term with one column"));  // clmm.ts:788
+  }  // clmm.ts:788
+  js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(js::deref(s, "warnings")->warnings)}.a;  // clmm.ts:789
+  js::Array<js::String> lv = js::deref(js::cast<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(resp), "levels")->levels;  // clmm.ts:791
+  js::Array<bool> present = js::cast<js::Array<bool>>(lv.map([&](js::String _u, double j) -> bool { return wRaw.some([&](double w, double i) -> bool { return ((w > 0.0) && js::seq(js::get_opt(js::deref(js::cast<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(resp), "codes")->codes, js::ii(i)), j)); }); }));  // clmm.ts:792
+  js::Array<js::String> yLevels = lv.filter([&](js::String _u, double j) -> js::Opt<bool> { return js::get_opt(present, j); });  // clmm.ts:793
+  double J = js::length(yLevels);  // clmm.ts:794
   if ((J < 2.0)) {
-    throw js::RangeError(js::String("response must have 2 or more levels with positive weight"));  // clmm.ts:715
-  }  // clmm.ts:715
-  js::Array<double> y = js::cast<js::Array<double>>(js::deref(js::cast<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(resp), "codes")->codes.map([&](double c) -> double { return js::Math::max(0.0, yLevels.indexOf(js::get(lv, c))); }));  // clmm.ts:716
-  js::Array<js::String> flexNames = js::cast<js::Array<js::String>>(yLevels.slice(0.0, js::cast<js::Opt<double>>((-1.0))).map([&](js::String l, double j) -> js::String { return js::concat(l, js::String("|"), js::get_opt(yLevels, js::ii((j + 1.0)))); }));  // clmm.ts:717
-  auto __d34 = ::rs::models::clmCore::thresholdStructure((J - 1.0), threshold, flexNames);  // clmm.ts:718
-  js::Array<js::Array<double>> tJac = js::deref(__d34, "tJac")->tJac;
-  js::Array<js::String> thrNames = js::deref(__d34, "names")->names;
-  double a = js::length(js::get(tJac, js::ii(0.0)));  // clmm.ts:719
-  bool hasInt = js::seq(js::get_opt(js::deref(s, "xColNames")->xColNames, js::ii(0.0)), js::String("(Intercept)"));  // clmm.ts:722
-  js::Array<double> xIdx = js::cast<js::Array<double>>(js::deref(s, "xColNames")->xColNames.map([&](js::String _u, double j) -> double { return j; })).filter([&](double j) -> bool { return !((hasInt && (j == 0.0))); });  // clmm.ts:723
+    throw js::RangeError(js::String("response must have 2 or more levels with positive weight"));  // clmm.ts:795
+  }  // clmm.ts:795
+  js::Array<double> y = js::cast<js::Array<double>>(js::deref(js::cast<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(resp), "codes")->codes.map([&](double c) -> double { return js::Math::max(0.0, yLevels.indexOf(js::get(lv, c))); }));  // clmm.ts:796
+  js::Array<js::String> flexNames = js::cast<js::Array<js::String>>(yLevels.slice(0.0, js::cast<js::Opt<double>>((-1.0))).map([&](js::String l, double j) -> js::String { return js::concat(l, js::String("|"), js::get_opt(yLevels, js::ii((j + 1.0)))); }));  // clmm.ts:797
+  auto __d42 = ::rs::models::clmCore::thresholdStructure((J - 1.0), threshold, flexNames);  // clmm.ts:798
+  js::Array<js::Array<double>> tJac = js::deref(__d42, "tJac")->tJac;
+  js::Array<js::String> thrNames = js::deref(__d42, "names")->names;
+  double a = js::length(js::get(tJac, js::ii(0.0)));  // clmm.ts:799
+  bool hasInt = js::seq(js::get_opt(js::deref(s, "xColNames")->xColNames, js::ii(0.0)), js::String("(Intercept)"));  // clmm.ts:802
+  js::Array<double> xIdx = js::cast<js::Array<double>>(js::deref(s, "xColNames")->xColNames.map([&](js::String _u, double j) -> double { return j; })).filter([&](double j) -> bool { return !((hasInt && (j == 0.0))); });  // clmm.ts:803
   if (!hasInt) {
-    warnings.push(js::String("an intercept is needed and assumed in 'formula'"));  // clmm.ts:727
-  }  // clmm.ts:727
+    warnings.push(js::String("an intercept is needed and assumed in 'formula'"));  // clmm.ts:807
+  }  // clmm.ts:807
   {
-    js::Array<double> keep = [&]() -> js::Array<double> { auto __arg35 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(xIdx.map([&](double j) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(s, "x")->x.map([&](js::Array<double> r) -> double { return js::get(r, j); })); }))); auto __arg36 = js::arg_copy(js::Array<js::Array<double>>{js::Array<double>::of_length(n).fill(1.0)}); return ::rs::models::clm::independentColumns(__arg35, __arg36); }();  // clmm.ts:729
+    js::Array<double> keep = [&]() -> js::Array<double> { auto __arg43 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(xIdx.map([&](double j) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(s, "x")->x.map([&](js::Array<double> r) -> double { return js::get(r, j); })); }))); auto __arg44 = js::arg_copy(js::Array<js::Array<double>>{js::Array<double>::of_length(n).fill(1.0)}); return ::rs::models::clm::independentColumns(__arg43, __arg44); }();  // clmm.ts:809
     if ((js::length(keep) < js::length(xIdx))) {
-      warnings.push(js::concat(js::String("design is column rank deficient so dropping "), (js::length(xIdx) - js::length(keep)), js::String(" coef"), (((js::length(xIdx) - js::length(keep)) > 1.0) ? js::String("s") : js::String(""))));  // clmm.ts:730
-    }  // clmm.ts:730
-    (xIdx = js::cast<js::Array<double>>(keep.map([&](double k) -> double { return js::get(xIdx, k); })));  // clmm.ts:731
+      warnings.push(js::concat(js::String("design is column rank deficient so dropping "), (js::length(xIdx) - js::length(keep)), js::String(" coef"), (((js::length(xIdx) - js::length(keep)) > 1.0) ? js::String("s") : js::String(""))));  // clmm.ts:810
+    }  // clmm.ts:810
+    (xIdx = js::cast<js::Array<double>>(keep.map([&](double k) -> double { return js::get(xIdx, k); })));  // clmm.ts:811
   }
-  js::Array<js::String> xNames = ::rs::models::coefficientNames::distinctNames(js::arg_copy(js::cast<js::Array<js::String>>(xIdx.map([&](double j) -> js::String { return js::get(js::deref(s, "xColNames")->xColNames, j); }))), warnings);  // clmm.ts:733
-  js::Array<js::Array<double>> Xraw = js::cast<js::Array<js::Array<double>>>(js::deref(s, "x")->x.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(xIdx.map([&](double j) -> double { return js::get(r, j); })); }));  // clmm.ts:734
-  js::Opt<js::Array<double>> shift = ::rs::models::clmCore::commonShift(tJac);  // clmm.ts:735
-  js::Array<double> offsetGiven = js::nullish<js::Array<double>>(js::deref(s, "formulaOffset")->formulaOffset, [&]() { return js::Array<double>::of_length(n).fill(0.0); });  // clmm.ts:737
-  double oMiddle = ((::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(offsetGiven)) / 2.0) + (::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(offsetGiven)) / 2.0));  // clmm.ts:738
-  double oCentre = ((!js::is_undefined(shift) && (js::Math::abs(oMiddle) > 8.0)) ? oMiddle : 0.0);  // clmm.ts:739
-  js::Array<double> offset = ((oCentre == 0.0) ? offsetGiven : js::cast<js::Array<double>>(offsetGiven.map([&](double v) -> double { return (v - oCentre); })));  // clmm.ts:740
+  js::Array<js::String> xNames = ::rs::models::coefficientNames::distinctNames(js::arg_copy(js::cast<js::Array<js::String>>(xIdx.map([&](double j) -> js::String { return js::get(js::deref(s, "xColNames")->xColNames, j); }))), warnings);  // clmm.ts:813
+  js::Array<js::Array<double>> Xraw = js::cast<js::Array<js::Array<double>>>(js::deref(s, "x")->x.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(xIdx.map([&](double j) -> double { return js::get(r, j); })); }));  // clmm.ts:814
+  js::Opt<js::Array<double>> shift = ::rs::models::clmCore::commonShift(tJac);  // clmm.ts:815
+  js::Array<double> offsetGiven = js::nullish<js::Array<double>>(js::deref(s, "formulaOffset")->formulaOffset, [&]() { return js::Array<double>::of_length(n).fill(0.0); });  // clmm.ts:817
+  double oMiddle = ((::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(offsetGiven)) / 2.0) + (::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(offsetGiven)) / 2.0));  // clmm.ts:818
+  double oCentre = ((!js::is_undefined(shift) && (js::Math::abs(oMiddle) > 8.0)) ? oMiddle : 0.0);  // clmm.ts:819
+  js::Array<double> offset = ((oCentre == 0.0) ? offsetGiven : js::cast<js::Array<double>>(offsetGiven.map([&](double v) -> double { return (v - oCentre); })));  // clmm.ts:820
   js::Array<double> xCentre = js::cast<js::Array<double>>(xIdx.map([&](double _u, double k) -> double {
   if (js::is_undefined(shift)) {
-    return 0.0;  // clmm.ts:742
-  }  // clmm.ts:742
-  js::Array<double> c = js::cast<js::Array<double>>(Xraw.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(k)); }));  // clmm.ts:743
-  double lo = ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(c));  // clmm.ts:744
-  double hi = ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(c));  // clmm.ts:744
-  return ((lo == hi) ? 0.0 : (((lo + hi)) / 2.0));  // clmm.ts:745
-}));  // clmm.ts:741
+    return 0.0;  // clmm.ts:822
+  }  // clmm.ts:822
+  js::Array<double> c = js::cast<js::Array<double>>(Xraw.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(k)); }));  // clmm.ts:823
+  double lo = ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(c));  // clmm.ts:824
+  double hi = ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(c));  // clmm.ts:824
+  return ((lo == hi) ? 0.0 : (((lo + hi)) / 2.0));  // clmm.ts:825
+}));  // clmm.ts:821
   js::Array<double> xExp = js::cast<js::Array<double>>(xIdx.map([&](double _u, double k) -> double {
-  double mx = 0.0;  // clmm.ts:748
+  double mx = 0.0;  // clmm.ts:828
   for (const js::Array<double>& r : js::elements_ref(Xraw)) {
-    (mx = js::Math::max(mx, js::Math::abs((js::get(r, js::ii(k)) - js::get(xCentre, js::ii(k))))));  // clmm.ts:749
-  }  // clmm.ts:749
-  return ((mx > 0.0) ? js::Math::round(js::Math::log2(mx)) : 0.0);  // clmm.ts:750
-}));  // clmm.ts:747
-  js::Array<js::Array<double>> X = js::cast<js::Array<js::Array<double>>>(Xraw.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double k) -> double { return ::rs::internal::summary::ldexp((v - js::get(xCentre, js::ii(k))), (-js::get(xExp, js::ii(k)))); })); }));  // clmm.ts:752
-  double pX = js::length(xNames);  // clmm.ts:753
-  js::Opt<js::Obj<::rs::models::ordinalBasis::TriangularBasis>> candidate = (((pX > 1.0) && (js::length(Xraw) > 0.0)) ? js::cast<js::Opt<js::Obj<::rs::models::ordinalBasis::TriangularBasis>>>(::rs::models::ordinalBasis::triangularBasis(X, js::cast<js::Opt<bool>>(!js::is_undefined(shift)))) : js::cast<js::Opt<js::Obj<::rs::models::ordinalBasis::TriangularBasis>>>(js::undefined));  // clmm.ts:759
-  js::Opt<js::Obj<::rs::models::ordinalBasis::TriangularBasis>> xOwn = ((!js::is_undefined(candidate) && (js::deref(js::opt_ref(candidate), "share")->share < ::rs::models::clmm::CLMM_BASIS_SHARE)) ? candidate : js::cast<js::Opt<js::Obj<::rs::models::ordinalBasis::TriangularBasis>>>(js::undefined));  // clmm.ts:760
+    (mx = js::Math::max(mx, js::Math::abs((js::get(r, js::ii(k)) - js::get(xCentre, js::ii(k))))));  // clmm.ts:829
+  }  // clmm.ts:829
+  return ((mx > 0.0) ? js::Math::round(js::Math::log2(mx)) : 0.0);  // clmm.ts:830
+}));  // clmm.ts:827
+  js::Array<js::Array<double>> X = js::cast<js::Array<js::Array<double>>>(Xraw.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double k) -> double { return ::rs::internal::summary::ldexp((v - js::get(xCentre, js::ii(k))), (-js::get(xExp, js::ii(k)))); })); }));  // clmm.ts:832
+  double pX = js::length(xNames);  // clmm.ts:833
+  js::Opt<js::Obj<::rs::models::ordinalBasis::TriangularBasis>> candidate = (((pX > 1.0) && (js::length(Xraw) > 0.0)) ? js::cast<js::Opt<js::Obj<::rs::models::ordinalBasis::TriangularBasis>>>(::rs::models::ordinalBasis::triangularBasis(X, js::cast<js::Opt<bool>>(!js::is_undefined(shift)))) : js::cast<js::Opt<js::Obj<::rs::models::ordinalBasis::TriangularBasis>>>(js::undefined));  // clmm.ts:839
+  js::Opt<js::Obj<::rs::models::ordinalBasis::TriangularBasis>> xOwn = ((!js::is_undefined(candidate) && (js::deref(js::opt_ref(candidate), "share")->share < ::rs::models::clmm::CLMM_BASIS_SHARE)) ? candidate : js::cast<js::Opt<js::Obj<::rs::models::ordinalBasis::TriangularBasis>>>(js::undefined));  // clmm.ts:840
   if (!js::is_undefined(xOwn)) {
-    js::deref(js::opt_ref(xOwn), "mean")->mean.forEach([&](double m, double k) -> double { return ((js::ref(xCentre, js::ii(k)) = (js::get(xCentre, js::ii(k)) + ::rs::internal::summary::ldexp(m, js::get(xExp, js::ii(k)))))); });  // clmm.ts:762
-    (X = js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double k) -> double { return (v - js::get(js::deref(js::opt_ref(xOwn), "mean")->mean, js::ii(k))); })); })));  // clmm.ts:763
-  }  // clmm.ts:761
-  js::Array<js::Array<double>> Q = js::nullish<js::Array<js::Array<double>>>([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o37 = xOwn; if (js::is_nullish(__o37)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::ordinalBasis::TriangularBasis>>(__o37), "Q")->Q); }(), [&]() { return X; });  // clmm.ts:765
-  js::Opt<js::Array<js::Array<double>>> T = [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o38 = xOwn; if (js::is_nullish(__o38)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::ordinalBasis::TriangularBasis>>(__o38), "T")->T); }();  // clmm.ts:766
-  js::Opt<js::Array<js::Array<double>>> U = [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o39 = xOwn; if (js::is_nullish(__o39)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::ordinalBasis::TriangularBasis>>(__o39), "U")->U); }();  // clmm.ts:766
-  auto ofColumns = [&](js::Array<double> psi, js::Opt<js::Array<js::Array<double>>> M) -> js::Array<double> { return (js::is_undefined(M) ? psi.slice() : js::cast<js::Array<double>>(psi.map([&](double v, double i) -> double { return ((((i < a) || (i >= (a + pX))) ? v : js::cast<double>(js::get_elem<js::Array<double>>(M, (i - a)).reduce([&](double t, double c, double k) -> double { return (t + (c * js::get(psi, js::ii((a + k))))); }, 0.0)))); }))); };  // clmm.ts:768
-  double wExp = 0.0;  // clmm.ts:771
-  js::Array<double> weights = wRaw.slice();  // clmm.ts:772
-  js::Obj<::rs::models::clmCore::ClmProblem> problem = [&]() { auto __o40 = js::make<::rs::models::clmCore::ClmProblem>(); __o40->link = link; __o40->y = y; __o40->J = J; __o40->tJac = tJac; __o40->N = js::cast<js::Array<js::Array<double>>>(rows.map([&]() -> js::Array<double> { return js::Array<double>{1.0}; })); __o40->X = Q; __o40->S = js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<js::Undefined>>>(rows.map([&]() -> js::Array<js::Undefined> { return js::Array<js::Undefined>{}; }))); __o40->offset = offset; __o40->scaleOffset = js::Array<double>::of_length(n).fill(0.0); __o40->weights = weights; return __o40; }();  // clmm.ts:773
-  double nTheta = js::length(js::deref(s, "theta")->theta);  // clmm.ts:774
-  double P = ((a + pX) + nTheta);  // clmm.ts:775
-  auto thresholdsOf = [=](js::Array<double> psi) mutable -> js::Array<double> { return js::cast<js::Array<double>>(tJac.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double t, double v, double k) -> double { return (t + (v * js::get(psi, js::ii(k)))); }, 0.0)); })); };  // clmm.ts:776
-  auto baseOf = [=](js::Array<double> psi) mutable -> js::Array<double> { return js::cast<js::Array<double>>(Q.map([&](js::Array<double> r, double i) -> double { return js::cast<double>(r.reduce([&](double t, double v, double k) -> double { return (t + (v * js::get(psi, js::ii((a + k))))); }, js::get(offset, js::ii(i)))); })); };  // clmm.ts:777
-  double q = js::deref(s, "q")->q;  // clmm.ts:778
-  (*uWarm__cell) = js::Array<double>::of_length(q).fill(0.0);  // clmm.ts:779
+    js::deref(js::opt_ref(xOwn), "mean")->mean.forEach([&](double m, double k) -> double { return ((js::ref(xCentre, js::ii(k)) = (js::get(xCentre, js::ii(k)) + ::rs::internal::summary::ldexp(m, js::get(xExp, js::ii(k)))))); });  // clmm.ts:842
+    (X = js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double k) -> double { return (v - js::get(js::deref(js::opt_ref(xOwn), "mean")->mean, js::ii(k))); })); })));  // clmm.ts:843
+  }  // clmm.ts:841
+  js::Array<js::Array<double>> Q = js::nullish<js::Array<js::Array<double>>>([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o45 = xOwn; if (js::is_nullish(__o45)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::ordinalBasis::TriangularBasis>>(__o45), "Q")->Q); }(), [&]() { return X; });  // clmm.ts:845
+  js::Opt<js::Array<js::Array<double>>> T = [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o46 = xOwn; if (js::is_nullish(__o46)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::ordinalBasis::TriangularBasis>>(__o46), "T")->T); }();  // clmm.ts:846
+  js::Opt<js::Array<js::Array<double>>> U = [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o47 = xOwn; if (js::is_nullish(__o47)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::ordinalBasis::TriangularBasis>>(__o47), "U")->U); }();  // clmm.ts:846
+  auto ofColumns = [&](js::Array<double> psi, js::Opt<js::Array<js::Array<double>>> M) -> js::Array<double> { return (js::is_undefined(M) ? psi.slice() : js::cast<js::Array<double>>(psi.map([&](double v, double i) -> double { return ((((i < a) || (i >= (a + pX))) ? v : js::cast<double>(js::get_elem<js::Array<double>>(M, (i - a)).reduce([&](double t, double c, double k) -> double { return (t + (c * js::get(psi, js::ii((a + k))))); }, 0.0)))); }))); };  // clmm.ts:848
+  double wExp = 0.0;  // clmm.ts:851
+  js::Array<double> weights = wRaw.slice();  // clmm.ts:852
+  js::Obj<::rs::models::clmCore::ClmProblem> problem = [&]() { auto __o48 = js::make<::rs::models::clmCore::ClmProblem>(); __o48->link = link; __o48->y = y; __o48->J = J; __o48->tJac = tJac; __o48->N = js::cast<js::Array<js::Array<double>>>(rows.map([&]() -> js::Array<double> { return js::Array<double>{1.0}; })); __o48->X = Q; __o48->S = js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<js::Undefined>>>(rows.map([&]() -> js::Array<js::Undefined> { return js::Array<js::Undefined>{}; }))); __o48->offset = offset; __o48->scaleOffset = js::Array<double>::of_length(n).fill(0.0); __o48->weights = weights; return __o48; }();  // clmm.ts:853
+  double nTheta = js::length(js::deref(s, "theta")->theta);  // clmm.ts:854
+  double P = ((a + pX) + nTheta);  // clmm.ts:855
+  auto thresholdsOf = [=](js::Array<double> psi) mutable -> js::Array<double> { return js::cast<js::Array<double>>(tJac.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double t, double v, double k) -> double { return (t + (v * js::get(psi, js::ii(k)))); }, 0.0)); })); };  // clmm.ts:856
+  auto baseOf = [=](js::Array<double> psi) mutable -> js::Array<double> { return js::cast<js::Array<double>>(Q.map([&](js::Array<double> r, double i) -> double { return js::cast<double>(r.reduce([&](double t, double v, double k) -> double { return (t + (v * js::get(psi, js::ii((a + k))))); }, js::get(offset, js::ii(i)))); })); };  // clmm.ts:857
+  double q = js::deref(s, "q")->q;  // clmm.ts:858
+  (*uWarm__cell) = js::Array<double>::of_length(q).fill(0.0);  // clmm.ts:859
   auto negLogLik = [=](js::Array<double> psi, js::Opt<bool> keep__arg) mutable -> double {
   bool keep = js::defaulted<bool>(keep__arg, [&]() { return true; });
-  js::Array<double> theta = psi.slice((a + pX));  // clmm.ts:781
+  js::Array<double> theta = psi.slice((a + pX));  // clmm.ts:861
   if (theta.some([&](double v, double k) -> bool { return ((js::get(js::deref(s, "lower")->lower, js::ii(k)) == 0.0) && (v < 0.0)); })) {
-    return js::Infinity;  // clmm.ts:782
-  }  // clmm.ts:782
-  js::Opt<js::Obj<::rs::models::clmm::Approximation>> ap = ::rs::models::clmm::approximate(problem, js::arg_copy(js::fn_of(thresholdsOf, "thresholdsOf")(psi)), js::arg_copy(js::fn_of(baseOf, "baseOf")(psi)), js::arg_copy(::rs::models::clmm::zLambdaRows(s, theta, n)), q, nAGQ, js::arg_copy((*uWarm__cell)));  // clmm.ts:783
+    return js::Infinity;  // clmm.ts:862
+  }  // clmm.ts:862
+  js::Opt<js::Obj<::rs::models::clmm::Approximation>> ap = ::rs::models::clmm::approximate(problem, js::arg_copy(js::fn_of(thresholdsOf, "thresholdsOf")(psi)), js::arg_copy(js::fn_of(baseOf, "baseOf")(psi)), js::arg_copy(::rs::models::clmm::zLambdaRows(s, theta, n)), q, nAGQ, js::arg_copy((*uWarm__cell)));  // clmm.ts:863
   if ((js::is_undefined(ap) || !js::Number::isFinite(js::deref(js::opt_ref(ap), "logLik")->logLik))) {
-    return js::Infinity;  // clmm.ts:784
-  }  // clmm.ts:784
+    return js::Infinity;  // clmm.ts:864
+  }  // clmm.ts:864
   if (keep) {
-    ((*uWarm__cell) = js::deref(js::opt_ref(ap), "u")->u);  // clmm.ts:785
-  }  // clmm.ts:785
-  return (-js::deref(js::opt_ref(ap), "logLik")->logLik);  // clmm.ts:786
-};  // clmm.ts:780
-  js::Array<double> start = js::Array<double>{};  // clmm.ts:790
+    ((*uWarm__cell) = js::deref(js::opt_ref(ap), "u")->u);  // clmm.ts:865
+  }  // clmm.ts:865
+  return (-js::deref(js::opt_ref(ap), "logLik")->logLik);  // clmm.ts:866
+};  // clmm.ts:860
+  auto analytic = [=](js::Array<double> psi) mutable -> js::Opt<js::Array<double>> {
+  if ((js::Math::abs(nAGQ) > 1.0)) {
+    return js::cast<js::Opt<js::Array<double>>>(js::undefined);  // clmm.ts:871
+  }  // clmm.ts:871
+  js::Array<double> theta = psi.slice((a + pX));  // clmm.ts:872
+  js::Array<double> limits = js::fn_of(thresholdsOf, "thresholdsOf")(psi);  // clmm.ts:872
+  js::Array<double> base = js::fn_of(baseOf, "baseOf")(psi);  // clmm.ts:872
+  js::Array<js::Obj<::rs::_anon::fitFrailty_AnonItem>> A = ::rs::models::clmm::zLambdaRows(s, theta, n);  // clmm.ts:872
+  js::Opt<js::Obj<::rs::models::clmm::Approximation>> ap = ::rs::models::clmm::approximate(problem, limits, base, A, q, nAGQ, js::arg_copy((*uWarm__cell)), js::cast<js::Opt<bool>>(true));  // clmm.ts:873
+  if ((js::is_undefined(ap) || !js::Number::isFinite(js::deref(js::opt_ref(ap), "logLik")->logLik))) {
+    return js::cast<js::Opt<js::Array<double>>>(js::undefined);  // clmm.ts:874
+  }  // clmm.ts:874
+  js::Array<double> g = js::cast<js::Array<double>>(::rs::models::clmm::laplaceGradientOf(problem, s, limits, base, A, js::cast<js::Obj<::rs::models::clmm::Approximation>>(ap)).map([&](double v) -> double { return (-v); }));  // clmm.ts:875
+  return (g.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })) ? js::cast<js::Opt<js::Array<double>>>(g) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // clmm.ts:876
+};  // clmm.ts:870
+  js::Array<double> start = js::Array<double>{};  // clmm.ts:880
   if (!js::is_undefined(js::deref(options, "start")->start)) {
-    js::Array<double> st = js::Array_from<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(options, "start")->start), [](const auto& __v) { return js::to_number(__v); });  // clmm.ts:792
-    double nTau = (scalarPath ? 1.0 : nTheta);  // clmm.ts:793
+    js::Array<double> st = js::Array_from<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(options, "start")->start), [](const auto& __v) { return js::to_number(__v); });  // clmm.ts:882
+    double nTau = (scalarPath ? 1.0 : nTheta);  // clmm.ts:883
     if ((js::length(st) != ((a + pX) + nTau))) {
-      throw js::RangeError(js::concat(js::String("length of start is "), js::length(st), js::String(" should equal "), ((a + pX) + nTau)));  // clmm.ts:794
-    }  // clmm.ts:794
-    js::Array<double> fixedR = st.slice(0.0, js::cast<js::Opt<double>>((a + pX)));  // clmm.ts:795
-    js::Array<double> betaInt = js::cast<js::Array<double>>(fixedR.slice(a).map([&](double v, double k) -> double { return ::rs::internal::summary::ldexp(v, js::get(xExp, js::ii(k))); }));  // clmm.ts:797
-    js::Array<double> alphaInt = js::cast<js::Array<double>>(fixedR.slice(0.0, js::cast<js::Opt<double>>(a)).map([&](double v, double k) -> double { return ((((oCentre == 0.0) ? v : (v - (js::get_elem<double>(shift, k) * oCentre)))) - ((js::nullish<double>([&]() -> js::Opt<double> { auto __o41 = shift; if (js::is_nullish(__o41)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o41), js::ii(k)); }(), [&]() { return 0.0; })) * js::cast<double>(betaInt.reduce([&](double t, double b, double r) -> double { return (t + (b * ::rs::internal::summary::ldexp(js::get(xCentre, js::ii(r)), (-js::get(xExp, js::ii(r)))))); }, 0.0)))); }));  // clmm.ts:798
-    js::Array<double> tauGiven = st.slice((a + pX));  // clmm.ts:799
-    (start = js::fn_of(ofColumns, "ofColumns")(js::array_lit<double>{js::spread(alphaInt), js::spread(betaInt), js::spread(::rs::models::clmm::thetaFromTau(s, js::arg_copy((moved ? ::rs::models::clmm::mapTau(s, coords, tauGiven, scalarPath, std::function<js::Array<js::Array<double>>(js::Obj<::rs::models::mixedBasis::TermCoordinates>, js::Array<js::Array<double>>)>(::rs::models::mixedBasis::toSearch)) : tauGiven)), scalarPath))}.a, U));  // clmm.ts:800
-  }  // clmm.ts:791
-  js::Opt<js::Array<double>> clmPsi = js::hole<js::Opt<js::Array<double>>>();  // clmm.ts:803
+      throw js::RangeError(js::concat(js::String("length of start is "), js::length(st), js::String(" should equal "), ((a + pX) + nTau)));  // clmm.ts:884
+    }  // clmm.ts:884
+    js::Array<double> fixedR = st.slice(0.0, js::cast<js::Opt<double>>((a + pX)));  // clmm.ts:885
+    js::Array<double> betaInt = js::cast<js::Array<double>>(fixedR.slice(a).map([&](double v, double k) -> double { return ::rs::internal::summary::ldexp(v, js::get(xExp, js::ii(k))); }));  // clmm.ts:887
+    js::Array<double> alphaInt = js::cast<js::Array<double>>(fixedR.slice(0.0, js::cast<js::Opt<double>>(a)).map([&](double v, double k) -> double { return ((((oCentre == 0.0) ? v : (v - (js::get_elem<double>(shift, k) * oCentre)))) - ((js::nullish<double>([&]() -> js::Opt<double> { auto __o49 = shift; if (js::is_nullish(__o49)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o49), js::ii(k)); }(), [&]() { return 0.0; })) * js::cast<double>(betaInt.reduce([&](double t, double b, double r) -> double { return (t + (b * ::rs::internal::summary::ldexp(js::get(xCentre, js::ii(r)), (-js::get(xExp, js::ii(r)))))); }, 0.0)))); }));  // clmm.ts:888
+    js::Array<double> tauGiven = st.slice((a + pX));  // clmm.ts:889
+    (start = js::fn_of(ofColumns, "ofColumns")(js::array_lit<double>{js::spread(alphaInt), js::spread(betaInt), js::spread(::rs::models::clmm::thetaFromTau(s, js::arg_copy((moved ? ::rs::models::clmm::mapTau(s, coords, tauGiven, scalarPath, std::function<js::Array<js::Array<double>>(js::Obj<::rs::models::mixedBasis::TermCoordinates>, js::Array<js::Array<double>>)>(::rs::models::mixedBasis::toSearch)) : tauGiven)), scalarPath))}.a, U));  // clmm.ts:890
+  }  // clmm.ts:881
+  js::Opt<js::Array<double>> clmPsi = js::hole<js::Opt<js::Array<double>>>();  // clmm.ts:893
   try {
-    (clmPsi = js::cast<js::Opt<js::Array<double>>>(js::deref(::rs::models::clmCore::newtonFit([&](js::Array<double> psi) -> js::Obj<::rs::models::clmCore::ClmEvaluation> { return ::rs::models::clmCore::clmEvaluate(problem, psi); }, js::arg_copy(js::array_lit<double>{js::spread(::rs::models::clmm::startThresholds(y, weights, J, tJac, link)), js::spread(js::Array<double>::of_length(pX).fill(0.0))}.a)), "psi")->psi));  // clmm.ts:805
+    (clmPsi = js::cast<js::Opt<js::Array<double>>>(js::deref(::rs::models::clmCore::newtonFit([&](js::Array<double> psi) -> js::Obj<::rs::models::clmCore::ClmEvaluation> { return ::rs::models::clmCore::clmEvaluate(problem, psi); }, js::arg_copy(js::array_lit<double>{js::spread(::rs::models::clmm::startThresholds(y, weights, J, tJac, link)), js::spread(js::Array<double>::of_length(pX).fill(0.0))}.a)), "psi")->psi));  // clmm.ts:895
   }
   catch (...) {
     js::Caught e = js::Caught::current();
     if (js::is_undefined(js::deref(options, "start")->start)) {
-      js::rethrow(e);  // clmm.ts:807
-    }  // clmm.ts:807
+      js::rethrow(e);  // clmm.ts:897
+    }  // clmm.ts:897
   }
   if (js::is_undefined(js::deref(options, "start")->start)) {
-    (start = js::array_lit<double>{js::spread(js::cast<js::Array<double>>(clmPsi)), js::spread(js::deref(s, "theta")->theta)}.a);  // clmm.ts:809
-  }  // clmm.ts:809
+    (start = js::array_lit<double>{js::spread(js::cast<js::Array<double>>(clmPsi)), js::spread(js::deref(s, "theta")->theta)}.a);  // clmm.ts:899
+  }  // clmm.ts:899
   if (js::deref(::rs::models::clmm::EVAL_AT, "active")->active) {
-    (js::deref(::rs::models::clmm::EVAL_AT, "logLik")->logLik = (-::rs::internal::summary::ldexp(js::fn_of(negLogLik, "negLogLik")(start, js::hole<js::Opt<bool>>()), wExp)));  // clmm.ts:811
-    (js::deref(::rs::models::clmm::EVAL_AT, "u")->u = (*uWarm__cell).slice());  // clmm.ts:812
-    throw js::thrown(::rs::models::clmm::EVAL_AT);  // clmm.ts:813
-  }  // clmm.ts:810
-  js::Array<double> lower = js::array_lit<double>{js::spread(js::Array<double>::of_length((a + pX)).fill((-js::Infinity))), js::spread(js::deref(s, "lower")->lower)}.a;  // clmm.ts:815
-  auto hStep = [=](js::Array<double> x) mutable -> js::Array<double> { return js::cast<js::Array<double>>(x.map([&](double v) -> double { return (0.00001 * js::Math::max(1.0, js::Math::abs(v))); })); };  // clmm.ts:816
+    (js::deref(::rs::models::clmm::EVAL_AT, "logLik")->logLik = (-::rs::internal::summary::ldexp(js::fn_of(negLogLik, "negLogLik")(start, js::hole<js::Opt<bool>>()), wExp)));  // clmm.ts:901
+    (js::deref(::rs::models::clmm::EVAL_AT, "u")->u = (*uWarm__cell).slice());  // clmm.ts:902
+    throw js::thrown(::rs::models::clmm::EVAL_AT);  // clmm.ts:903
+  }  // clmm.ts:900
+  js::Array<double> lower = js::array_lit<double>{js::spread(js::Array<double>::of_length((a + pX)).fill((-js::Infinity))), js::spread(js::deref(s, "lower")->lower)}.a;  // clmm.ts:905
+  auto hStep = [=](js::Array<double> x) mutable -> js::Array<double> { return js::cast<js::Array<double>>(x.map([&](double v) -> double { return (0.00001 * js::Math::max(1.0, js::Math::abs(v))); })); };  // clmm.ts:906
   auto grad = [=](js::Array<double> x) mutable -> js::Array<double> {
-  js::Array<double> h = js::fn_of(hStep, "hStep")(x);  // clmm.ts:818
+  js::Opt<js::Array<double>> exact = ((link == std::string_view("cauchit", 7)) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::fn_of(analytic, "analytic")(x));  // clmm.ts:910
+  if (!js::is_undefined(exact)) {
+    return js::cast<js::Array<double>>(exact);  // clmm.ts:911
+  }  // clmm.ts:911
+  js::Array<double> h = js::fn_of(hStep, "hStep")(x);  // clmm.ts:912
   return js::cast<js::Array<double>>(x.map([&](double _u, double j) -> double {
-  js::Array<double> up = x.slice();  // clmm.ts:820
-  js::Array<double> dn = x.slice();  // clmm.ts:820
-  (js::ref(up, js::ii(j)) = (js::get(up, js::ii(j)) + js::get(h, js::ii(j))));  // clmm.ts:821
-  (js::ref(dn, js::ii(j)) = js::Math::max(js::get(lower, js::ii(j)), (js::get(dn, js::ii(j)) - js::get(h, js::ii(j)))));  // clmm.ts:822
-  return (((js::fn_of(negLogLik, "negLogLik")(up, js::cast<js::Opt<bool>>(false)) - js::fn_of(negLogLik, "negLogLik")(dn, js::cast<js::Opt<bool>>(false)))) / ((js::get(up, js::ii(j)) - js::get(dn, js::ii(j)))));  // clmm.ts:823
-}));  // clmm.ts:819
-};  // clmm.ts:817
-  js::Obj<::rs::_anon::clmmFit_o1> o1 = js::hole<js::Obj<::rs::_anon::clmmFit_o1>>();  // clmm.ts:829
+  js::Array<double> up = x.slice();  // clmm.ts:914
+  js::Array<double> dn = x.slice();  // clmm.ts:914
+  (js::ref(up, js::ii(j)) = (js::get(up, js::ii(j)) + js::get(h, js::ii(j))));  // clmm.ts:915
+  (js::ref(dn, js::ii(j)) = js::Math::max(js::get(lower, js::ii(j)), (js::get(dn, js::ii(j)) - js::get(h, js::ii(j)))));  // clmm.ts:916
+  return (((js::fn_of(negLogLik, "negLogLik")(up, js::cast<js::Opt<bool>>(false)) - js::fn_of(negLogLik, "negLogLik")(dn, js::cast<js::Opt<bool>>(false)))) / ((js::get(up, js::ii(j)) - js::get(dn, js::ii(j)))));  // clmm.ts:917
+}));  // clmm.ts:913
+};  // clmm.ts:907
+  js::Obj<::rs::_anon::clmmFit_o1> o1 = js::hole<js::Obj<::rs::_anon::clmmFit_o1>>();  // clmm.ts:923
   try {
-    (o1 = js::cast<js::Obj<::rs::_anon::clmmFit_o1>>(::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(start, [=](js::Array<double> x) mutable -> double { return js::fn_of(negLogLik, "negLogLik")(x, js::hole<js::Opt<bool>>()); }, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o42 = js::make<::rs::optim::optim::OptimOptions>(); __o42->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o42->gr = js::cast<js::Opt<std::function<js::Array<double>(js::Array<double>)>>>(grad); __o42->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(lower); __o42->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o43 = js::make<::rs::optim::optim::OptimControl>(); __o43->factr = js::cast<js::Opt<double>>(10.0); __o43->pgtol = js::cast<js::Opt<double>>(0.0); __o43->maxit = js::cast<js::Opt<double>>(1000.0); return __o43; }()); return __o42; }())); })));  // clmm.ts:831
+    (o1 = js::cast<js::Obj<::rs::_anon::clmmFit_o1>>(::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(start, [=](js::Array<double> x) mutable -> double { return js::fn_of(negLogLik, "negLogLik")(x, js::hole<js::Opt<bool>>()); }, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o50 = js::make<::rs::optim::optim::OptimOptions>(); __o50->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o50->gr = js::cast<js::Opt<std::function<js::Array<double>(js::Array<double>)>>>(grad); __o50->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(lower); __o50->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o51 = js::make<::rs::optim::optim::OptimControl>(); __o51->factr = js::cast<js::Opt<double>>(10.0); __o51->pgtol = js::cast<js::Opt<double>>(0.0); __o51->maxit = js::cast<js::Opt<double>>(1000.0); return __o51; }()); return __o50; }())); })));  // clmm.ts:925
   }
   catch (...) {
     js::Caught e = js::Caught::current();
     if (!js::RegExp("needs finite values of 'fn'|non-finite value of the gradient", "").test(js::to_string(e))) {
-      js::rethrow(e);  // clmm.ts:833
-    }  // clmm.ts:833
-    ((*uWarm__cell) = js::Array<double>::of_length(q).fill(0.0));  // clmm.ts:834
+      js::rethrow(e);  // clmm.ts:927
+    }  // clmm.ts:927
+    ((*uWarm__cell) = js::Array<double>::of_length(q).fill(0.0));  // clmm.ts:928
     if (!js::Number::isFinite(js::fn_of(negLogLik, "negLogLik")(start, js::hole<js::Opt<bool>>()))) {
-      throw js::RangeError(js::String("clmm: the likelihood cannot be evaluated at the start (the data may be separated or degenerate)"));  // clmm.ts:835
-    }  // clmm.ts:835
-    (o1 = js::cast<js::Obj<::rs::_anon::clmmFit_o1>>(::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(start, [=](js::Array<double> x) mutable -> double { return js::fn_of(negLogLik, "negLogLik")(x, js::hole<js::Opt<bool>>()); }, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o44 = js::make<::rs::optim::optim::OptimOptions>(); __o44->method = js::cast<js::Opt<js::String>>(js::String("Nelder-Mead")); __o44->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o45 = js::make<::rs::optim::optim::OptimControl>(); __o45->maxit = js::cast<js::Opt<double>>(20000.0); __o45->reltol = js::cast<js::Opt<double>>(1e-14); return __o45; }()); return __o44; }())); })));  // clmm.ts:836
+      throw js::RangeError(js::String("clmm: the likelihood cannot be evaluated at the start (the data may be separated or degenerate)"));  // clmm.ts:929
+    }  // clmm.ts:929
+    (o1 = js::cast<js::Obj<::rs::_anon::clmmFit_o1>>(::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(start, [=](js::Array<double> x) mutable -> double { return js::fn_of(negLogLik, "negLogLik")(x, js::hole<js::Opt<bool>>()); }, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o52 = js::make<::rs::optim::optim::OptimOptions>(); __o52->method = js::cast<js::Opt<js::String>>(js::String("Nelder-Mead")); __o52->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o53 = js::make<::rs::optim::optim::OptimControl>(); __o53->maxit = js::cast<js::Opt<double>>(20000.0); __o53->reltol = js::cast<js::Opt<double>>(1e-14); return __o53; }()); return __o52; }())); })));  // clmm.ts:930
   }
-  js::Array<double> psi = js::deref(o1, "par")->par;  // clmm.ts:838
-  auto atBound = [&](js::Array<double> x) -> js::Array<bool> { return js::cast<js::Array<bool>>(x.map([&](double v, double j) -> bool { return (js::seq(js::get_opt(lower, js::ii(j)), 0.0) && (v <= 1e-8)); })); };  // clmm.ts:840
+  js::Array<double> psi = js::deref(o1, "par")->par;  // clmm.ts:932
+  auto atBound = [&](js::Array<double> x) -> js::Array<bool> { return js::cast<js::Array<bool>>(x.map([&](double v, double j) -> bool { return (js::seq(js::get_opt(lower, js::ii(j)), 0.0) && (v <= 1e-8)); })); };  // clmm.ts:934
   if (!js::is_undefined(clmPsi)) {
-    js::Array<double> atZero = js::array_lit<double>{js::spread(js::cast<js::Array<double>>(clmPsi)), js::spread(js::Array<double>::of_length(nTheta).fill(0.0))}.a;  // clmm.ts:844
-    double fz = js::fn_of(negLogLik, "negLogLik")(atZero, js::cast<js::Opt<bool>>(false));  // clmm.ts:845
+    js::Array<double> atZero = js::array_lit<double>{js::spread(js::cast<js::Array<double>>(clmPsi)), js::spread(js::Array<double>::of_length(nTheta).fill(0.0))}.a;  // clmm.ts:938
+    double fz = js::fn_of(negLogLik, "negLogLik")(atZero, js::cast<js::Opt<bool>>(false));  // clmm.ts:939
     if ((js::Number::isFinite(fz) && !((js::fn_of(negLogLik, "negLogLik")(psi, js::cast<js::Opt<bool>>(false)) <= fz)))) {
-      (psi = atZero);  // clmm.ts:846
-    }  // clmm.ts:846
-  }  // clmm.ts:843
-  auto nearZero = [&](double v, double j) -> bool { return (((j >= (a + pX)) && js::seq(js::get_opt(lower, j), 0.0)) && (v <= 0.0001)); };  // clmm.ts:851
+      (psi = atZero);  // clmm.ts:940
+    }  // clmm.ts:940
+  }  // clmm.ts:937
+  auto nearZero = [&](double v, double j) -> bool { return (((j >= (a + pX)) && js::seq(js::get_opt(lower, j), 0.0)) && (v <= 0.0001)); };  // clmm.ts:945
   if (psi.some(nearZero)) {
-    double best = js::fn_of(negLogLik, "negLogLik")(psi, js::cast<js::Opt<bool>>(false));  // clmm.ts:853
+    double best = js::fn_of(negLogLik, "negLogLik")(psi, js::cast<js::Opt<bool>>(false));  // clmm.ts:947
     for (double t0 : js::arg_copy(js::Array<double>{0.05, 0.25})) {
-      js::Array<double> st = js::cast<js::Array<double>>(psi.map([&](double v, double j) -> double { return ((js::fn_of(nearZero, "nearZero")(v, j) ? t0 : v)); }));  // clmm.ts:855
+      js::Array<double> st = js::cast<js::Array<double>>(psi.map([&](double v, double j) -> double { return ((js::fn_of(nearZero, "nearZero")(v, j) ? t0 : v)); }));  // clmm.ts:949
       try {
-        js::Obj<::rs::optim::optim::OptimResult> o = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(st, [=](js::Array<double> x) mutable -> double { return js::fn_of(negLogLik, "negLogLik")(x, js::hole<js::Opt<bool>>()); }, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o46 = js::make<::rs::optim::optim::OptimOptions>(); __o46->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o46->gr = js::cast<js::Opt<std::function<js::Array<double>(js::Array<double>)>>>(grad); __o46->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(lower); __o46->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o47 = js::make<::rs::optim::optim::OptimControl>(); __o47->factr = js::cast<js::Opt<double>>(10.0); __o47->pgtol = js::cast<js::Opt<double>>(0.0); __o47->maxit = js::cast<js::Opt<double>>(1000.0); return __o47; }()); return __o46; }())); });  // clmm.ts:857
-        double f = js::fn_of(negLogLik, "negLogLik")(js::deref(o, "par")->par, js::cast<js::Opt<bool>>(false));  // clmm.ts:858
+        js::Obj<::rs::optim::optim::OptimResult> o = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(st, [=](js::Array<double> x) mutable -> double { return js::fn_of(negLogLik, "negLogLik")(x, js::hole<js::Opt<bool>>()); }, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o54 = js::make<::rs::optim::optim::OptimOptions>(); __o54->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o54->gr = js::cast<js::Opt<std::function<js::Array<double>(js::Array<double>)>>>(grad); __o54->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(lower); __o54->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o55 = js::make<::rs::optim::optim::OptimControl>(); __o55->factr = js::cast<js::Opt<double>>(10.0); __o55->pgtol = js::cast<js::Opt<double>>(0.0); __o55->maxit = js::cast<js::Opt<double>>(1000.0); return __o55; }()); return __o54; }())); });  // clmm.ts:951
+        double f = js::fn_of(negLogLik, "negLogLik")(js::deref(o, "par")->par, js::cast<js::Opt<bool>>(false));  // clmm.ts:952
         if ((f < best)) {
-          (best = f);  // clmm.ts:859
-          (psi = js::deref(o, "par")->par);  // clmm.ts:859
-        }  // clmm.ts:859
+          (best = f);  // clmm.ts:953
+          (psi = js::deref(o, "par")->par);  // clmm.ts:953
+        }  // clmm.ts:953
       }
       catch (...) {
 
       }
-    }  // clmm.ts:854
-  }  // clmm.ts:852
+    }  // clmm.ts:948
+  }  // clmm.ts:946
   if ((!scalarPath && psi.some(nearZero))) {
-    js::Array<js::Obj<::rs::models::mixedBasis::TermCoordinates>> about = ::rs::models::clmm::meanCoordinates(s);  // clmm.ts:870
-    double nFix = (a + pX);  // clmm.ts:870
-    auto toPsi = [=](js::Array<double> x) mutable -> js::Array<double> { return js::array_lit<double>{js::spread(x.slice(0.0, js::cast<js::Opt<double>>(nFix))), js::spread(::rs::models::clmm::thetaFromTau(s, js::arg_copy(::rs::models::clmm::mapTau(s, about, js::arg_copy(x.slice(nFix)), false, std::function<js::Array<js::Array<double>>(js::Obj<::rs::models::mixedBasis::TermCoordinates>, js::Array<js::Array<double>>)>(::rs::models::mixedBasis::fromSearch))), false))}.a; };  // clmm.ts:871
-    auto f = [=](js::Array<double> x, js::Opt<bool> keep__arg) mutable -> double { bool keep = js::defaulted<bool>(keep__arg, [&]() { return false; }); return js::fn_of(negLogLik, "negLogLik")(js::fn_of(toPsi, "toPsi")(x), js::cast<js::Opt<bool>>(keep)); };  // clmm.ts:872
-    js::Array<double> lowerTau = ::rs::models::clmm::tauFromTheta(s, js::arg_copy(js::deref(s, "lower")->lower), false);  // clmm.ts:873
-    js::Array<double> lowerX = js::array_lit<double>{js::spread(js::Array<double>::of_length(nFix).fill((-js::Infinity))), js::spread(lowerTau)}.a;  // clmm.ts:874
+    js::Array<js::Obj<::rs::models::mixedBasis::TermCoordinates>> about = ::rs::models::clmm::meanCoordinates(s);  // clmm.ts:964
+    double nFix = (a + pX);  // clmm.ts:964
+    auto toPsi = [=](js::Array<double> x) mutable -> js::Array<double> { return js::array_lit<double>{js::spread(x.slice(0.0, js::cast<js::Opt<double>>(nFix))), js::spread(::rs::models::clmm::thetaFromTau(s, js::arg_copy(::rs::models::clmm::mapTau(s, about, js::arg_copy(x.slice(nFix)), false, std::function<js::Array<js::Array<double>>(js::Obj<::rs::models::mixedBasis::TermCoordinates>, js::Array<js::Array<double>>)>(::rs::models::mixedBasis::fromSearch))), false))}.a; };  // clmm.ts:965
+    auto f = [=](js::Array<double> x, js::Opt<bool> keep__arg) mutable -> double { bool keep = js::defaulted<bool>(keep__arg, [&]() { return false; }); return js::fn_of(negLogLik, "negLogLik")(js::fn_of(toPsi, "toPsi")(x), js::cast<js::Opt<bool>>(keep)); };  // clmm.ts:966
+    js::Array<double> lowerTau = ::rs::models::clmm::tauFromTheta(s, js::arg_copy(js::deref(s, "lower")->lower), false);  // clmm.ts:967
+    js::Array<double> lowerX = js::array_lit<double>{js::spread(js::Array<double>::of_length(nFix).fill((-js::Infinity))), js::spread(lowerTau)}.a;  // clmm.ts:968
     auto gradX = [=](js::Array<double> x) mutable -> js::Array<double> {
-  js::Array<double> h = js::fn_of(hStep, "hStep")(x);  // clmm.ts:876
+  js::Array<double> h = js::fn_of(hStep, "hStep")(x);  // clmm.ts:970
   return js::cast<js::Array<double>>(x.map([&](double _u, double j) -> double {
-  js::Array<double> up = x.slice();  // clmm.ts:878
-  js::Array<double> dn = x.slice();  // clmm.ts:878
-  (js::ref(up, js::ii(j)) = (js::get(up, js::ii(j)) + js::get(h, js::ii(j))));  // clmm.ts:879
-  (js::ref(dn, js::ii(j)) = js::Math::max(js::get(lowerX, js::ii(j)), (js::get(dn, js::ii(j)) - js::get(h, js::ii(j)))));  // clmm.ts:880
-  return (((js::fn_of(f, "f")(up, js::hole<js::Opt<bool>>()) - js::fn_of(f, "f")(dn, js::hole<js::Opt<bool>>()))) / ((js::get(up, js::ii(j)) - js::get(dn, js::ii(j)))));  // clmm.ts:881
-}));  // clmm.ts:877
-};  // clmm.ts:875
-    auto search = [&](js::Array<double> x, double factr, double pgtol) -> js::Array<double> { return js::deref(::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(x, [=](js::Array<double> v) mutable -> double { return js::fn_of(f, "f")(v, js::cast<js::Opt<bool>>(true)); }, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o48 = js::make<::rs::optim::optim::OptimOptions>(); __o48->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o48->gr = js::cast<js::Opt<std::function<js::Array<double>(js::Array<double>)>>>(gradX); __o48->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(lowerX); __o48->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o49 = js::make<::rs::optim::optim::OptimControl>(); __o49->factr = js::cast<js::Opt<double>>(factr); __o49->pgtol = js::cast<js::Opt<double>>(pgtol); __o49->maxit = js::cast<js::Opt<double>>(1000.0); return __o49; }()); return __o48; }())); }), "par")->par; };  // clmm.ts:884
-    js::Array<double> tauNow = ::rs::models::clmm::tauFromTheta(s, js::arg_copy(psi.slice(nFix)), false);  // clmm.ts:886
-    js::Array<double> fixedStart = js::nullish<js::Array<double>>(clmPsi, [&]() { return psi.slice(0.0, js::cast<js::Opt<double>>(nFix)); });  // clmm.ts:887
-    double best = js::fn_of(negLogLik, "negLogLik")(psi, js::cast<js::Opt<bool>>(false));  // clmm.ts:888
-    js::Opt<js::Array<double>> at = js::hole<js::Opt<js::Array<double>>>();  // clmm.ts:888
-    for (js::Array<double> tau0 : js::arg_copy([&]() -> js::Array<js::Array<double>> { auto __arg50 = s; auto __arg51 = js::arg_copy(::rs::models::clmm::mapTau(s, about, tauNow, false, std::function<js::Array<js::Array<double>>(js::Obj<::rs::models::mixedBasis::TermCoordinates>, js::Array<js::Array<double>>)>(::rs::models::mixedBasis::toSearch))); auto __arg52 = js::arg_copy(js::cast<js::Array<bool>>(tauNow.map([&](double v, double j) -> bool { return (js::seq(js::get_opt(lowerTau, js::ii(j)), 0.0) && (v <= 0.0001)); }))); return ::rs::models::clmm::correlatedStarts(__arg50, __arg51, __arg52); }())) {
+  js::Array<double> up = x.slice();  // clmm.ts:972
+  js::Array<double> dn = x.slice();  // clmm.ts:972
+  (js::ref(up, js::ii(j)) = (js::get(up, js::ii(j)) + js::get(h, js::ii(j))));  // clmm.ts:973
+  (js::ref(dn, js::ii(j)) = js::Math::max(js::get(lowerX, js::ii(j)), (js::get(dn, js::ii(j)) - js::get(h, js::ii(j)))));  // clmm.ts:974
+  return (((js::fn_of(f, "f")(up, js::hole<js::Opt<bool>>()) - js::fn_of(f, "f")(dn, js::hole<js::Opt<bool>>()))) / ((js::get(up, js::ii(j)) - js::get(dn, js::ii(j)))));  // clmm.ts:975
+}));  // clmm.ts:971
+};  // clmm.ts:969
+    auto search = [&](js::Array<double> x, double factr, double pgtol) -> js::Array<double> { return js::deref(::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(x, [=](js::Array<double> v) mutable -> double { return js::fn_of(f, "f")(v, js::cast<js::Opt<bool>>(true)); }, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o56 = js::make<::rs::optim::optim::OptimOptions>(); __o56->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o56->gr = js::cast<js::Opt<std::function<js::Array<double>(js::Array<double>)>>>(gradX); __o56->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(lowerX); __o56->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o57 = js::make<::rs::optim::optim::OptimControl>(); __o57->factr = js::cast<js::Opt<double>>(factr); __o57->pgtol = js::cast<js::Opt<double>>(pgtol); __o57->maxit = js::cast<js::Opt<double>>(1000.0); return __o57; }()); return __o56; }())); }), "par")->par; };  // clmm.ts:978
+    js::Array<double> tauNow = ::rs::models::clmm::tauFromTheta(s, js::arg_copy(psi.slice(nFix)), false);  // clmm.ts:980
+    js::Array<double> fixedStart = js::nullish<js::Array<double>>(clmPsi, [&]() { return psi.slice(0.0, js::cast<js::Opt<double>>(nFix)); });  // clmm.ts:981
+    double best = js::fn_of(negLogLik, "negLogLik")(psi, js::cast<js::Opt<bool>>(false));  // clmm.ts:982
+    js::Opt<js::Array<double>> at = js::hole<js::Opt<js::Array<double>>>();  // clmm.ts:982
+    for (js::Array<double> tau0 : js::arg_copy([&]() -> js::Array<js::Array<double>> { auto __arg58 = s; auto __arg59 = js::arg_copy(::rs::models::clmm::mapTau(s, about, tauNow, false, std::function<js::Array<js::Array<double>>(js::Obj<::rs::models::mixedBasis::TermCoordinates>, js::Array<js::Array<double>>)>(::rs::models::mixedBasis::toSearch))); auto __arg60 = js::arg_copy(js::cast<js::Array<bool>>(tauNow.map([&](double v, double j) -> bool { return (js::seq(js::get_opt(lowerTau, js::ii(j)), 0.0) && (v <= 0.0001)); }))); return ::rs::models::clmm::correlatedStarts(__arg58, __arg59, __arg60); }())) {
       try {
-        js::Array<double> x = js::fn_of(search, "search")(js::array_lit<double>{js::spread(fixedStart), js::spread(tau0)}.a, 1000000000.0, 0.001);  // clmm.ts:891
-        double value = js::fn_of(f, "f")(x, js::hole<js::Opt<bool>>());  // clmm.ts:891
+        js::Array<double> x = js::fn_of(search, "search")(js::array_lit<double>{js::spread(fixedStart), js::spread(tau0)}.a, 1000000000.0, 0.001);  // clmm.ts:985
+        double value = js::fn_of(f, "f")(x, js::hole<js::Opt<bool>>());  // clmm.ts:985
         if ((value < (best - (0.000001 * js::Math::max(1.0, js::Math::abs(best)))))) {
-          (best = value);  // clmm.ts:892
-          (at = js::cast<js::Opt<js::Array<double>>>(x));  // clmm.ts:892
-        }  // clmm.ts:892
+          (best = value);  // clmm.ts:986
+          (at = js::cast<js::Opt<js::Array<double>>>(x));  // clmm.ts:986
+        }  // clmm.ts:986
       }
       catch (...) {
 
       }
-    }  // clmm.ts:889
+    }  // clmm.ts:983
     if (!js::is_undefined(at)) {
       try {
-        (at = js::cast<js::Opt<js::Array<double>>>(js::fn_of(search, "search")(js::cast<js::Array<double>>(at), 10.0, 0.0)));  // clmm.ts:899
+        (at = js::cast<js::Opt<js::Array<double>>>(js::fn_of(search, "search")(js::cast<js::Array<double>>(at), 10.0, 0.0)));  // clmm.ts:993
       }
       catch (...) {
 
       }
-      (psi = js::fn_of(toPsi, "toPsi")(js::cast<js::Array<double>>(at)));  // clmm.ts:903
+      (psi = js::fn_of(toPsi, "toPsi")(js::cast<js::Array<double>>(at)));  // clmm.ts:997
       psi.forEach([&](double v, double j) -> void {
   if ((js::fn_of(nearZero, "nearZero")(v, j) && (js::Math::abs(v) < 1e-7))) {
-    (js::ref(psi, js::ii(j)) = 0.0);  // clmm.ts:904
-  }  // clmm.ts:904
-});  // clmm.ts:904
-    }  // clmm.ts:897
-  }  // clmm.ts:869
+    (js::ref(psi, js::ii(j)) = 0.0);  // clmm.ts:998
+  }  // clmm.ts:998
+});  // clmm.ts:998
+    }  // clmm.ts:991
+  }  // clmm.ts:963
   auto polish = [&](js::Array<double> from) -> js::Array<double> {
-  js::Array<double> psi = from.slice();  // clmm.ts:908
+  js::Array<double> psi = from.slice();  // clmm.ts:1002
   for (double it = 0.0; (it < 20.0); it++) {
-    js::Array<bool> bound = js::fn_of(atBound, "atBound")(psi);  // clmm.ts:911
-    js::Array<double> idx = js::cast<js::Array<double>>(psi.map([&](double _u, double j) -> double { return j; })).filter([&](double j) -> bool { return !js::truthy(js::get_opt(bound, j)); });  // clmm.ts:912
+    js::Array<bool> bound = js::fn_of(atBound, "atBound")(psi);  // clmm.ts:1005
+    js::Array<double> idx = js::cast<js::Array<double>>(psi.map([&](double _u, double j) -> double { return j; })).filter([&](double j) -> bool { return !js::truthy(js::get_opt(bound, j)); });  // clmm.ts:1006
     if (bound.some([](const auto& __v) { return js::truthy(__v); })) {
       for (double j = 0.0; (j < P); j++) {
         if (js::truthy(js::get_opt(bound, j))) {
-          (js::ref(psi, js::ii(j)) = 0.0);  // clmm.ts:913
-        }  // clmm.ts:913
-      }  // clmm.ts:913
-    }  // clmm.ts:913
+          (js::ref(psi, js::ii(j)) = 0.0);  // clmm.ts:1007
+        }  // clmm.ts:1007
+      }  // clmm.ts:1007
+    }  // clmm.ts:1007
     auto sub = [&](js::Array<double> z) -> double {
-  js::Array<double> x = psi.slice();  // clmm.ts:914
+  js::Array<double> x = psi.slice();  // clmm.ts:1008
   idx.forEach([&](double j, double k) -> void {
-  (js::ref(x, j) = js::get(z, js::ii(k)));  // clmm.ts:914
-});  // clmm.ts:914
-  return js::fn_of(negLogLik, "negLogLik")(x, js::cast<js::Opt<bool>>(false));  // clmm.ts:914
-};  // clmm.ts:914
-    js::Array<double> z0 = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return js::get(psi, j); }));  // clmm.ts:915
-    js::Array<double> g = js::fn_of(([&]() -> js::Array<double> {
-  js::Array<double> h = js::fn_of(hStep, "hStep")(z0);  // clmm.ts:916
+  (js::ref(x, j) = js::get(z, js::ii(k)));  // clmm.ts:1008
+});  // clmm.ts:1008
+  return js::fn_of(negLogLik, "negLogLik")(x, js::cast<js::Opt<bool>>(false));  // clmm.ts:1008
+};  // clmm.ts:1008
+    js::Array<double> z0 = js::cast<js::Array<double>>(idx.map([&](double j) -> double { return js::get(psi, j); }));  // clmm.ts:1009
+    auto subGradient = [&](js::Array<double> z) -> js::Opt<js::Array<double>> {
+  js::Array<double> x = psi.slice();  // clmm.ts:1010
+  idx.forEach([&](double j, double k) -> void {
+  (js::ref(x, j) = js::get(z, js::ii(k)));  // clmm.ts:1010
+});  // clmm.ts:1010
+  js::Opt<js::Array<double>> all = js::fn_of(analytic, "analytic")(x);  // clmm.ts:1010
+  return js::logical_and<js::Opt<js::Array<double>>>(all, [&]() { return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(idx.map([&](double j) -> double { return js::get_elem<double>(all, j); }))); });  // clmm.ts:1010
+};  // clmm.ts:1010
+    js::Array<double> g = js::nullish<js::Array<double>>(js::fn_of(subGradient, "subGradient")(z0), [&]() { return js::fn_of(([&]() -> js::Array<double> {
+  js::Array<double> h = js::fn_of(hStep, "hStep")(z0);  // clmm.ts:1011
   return js::cast<js::Array<double>>(z0.map([&](double _u, double k) -> double {
-  js::Array<double> u2 = z0.slice();  // clmm.ts:916
-  js::Array<double> d2 = z0.slice();  // clmm.ts:916
-  (js::ref(u2, js::ii(k)) = (js::get(u2, js::ii(k)) + js::get(h, js::ii(k))));  // clmm.ts:916
-  (js::ref(d2, js::ii(k)) = (js::get(d2, js::ii(k)) - js::get(h, js::ii(k))));  // clmm.ts:916
-  return (((js::fn_of(sub, "sub")(u2) - js::fn_of(sub, "sub")(d2))) / ((2.0 * js::get(h, js::ii(k)))));  // clmm.ts:916
-}));  // clmm.ts:916
-}), "(() => { const h = hStep(z0); return z0.map((_, k) => { cons")();  // clmm.ts:916
-    js::Array<js::Array<double>> Hn = ::rs::models::clmm::numericHessian(sub, z0, js::arg_copy(js::cast<js::Array<double>>(z0.map([&](double v) -> double { return (0.001 * js::Math::max(1.0, js::Math::abs(v))); }))), js::cast<js::Opt<double>>(2.0));  // clmm.ts:917
-    js::Array<double> stepv = js::hole<js::Array<double>>();  // clmm.ts:918
+  js::Array<double> u2 = z0.slice();  // clmm.ts:1011
+  js::Array<double> d2 = z0.slice();  // clmm.ts:1011
+  (js::ref(u2, js::ii(k)) = (js::get(u2, js::ii(k)) + js::get(h, js::ii(k))));  // clmm.ts:1011
+  (js::ref(d2, js::ii(k)) = (js::get(d2, js::ii(k)) - js::get(h, js::ii(k))));  // clmm.ts:1011
+  return (((js::fn_of(sub, "sub")(u2) - js::fn_of(sub, "sub")(d2))) / ((2.0 * js::get(h, js::ii(k)))));  // clmm.ts:1011
+}));  // clmm.ts:1011
+}), "(() => { const h = hStep(z0); return z0.map((_, k) => { cons")(); });  // clmm.ts:1011
+    js::Array<js::Array<double>> Hn = js::nullish<js::Array<js::Array<double>>>(::rs::models::clmm::gradientHessian(subGradient, z0, js::arg_copy(js::cast<js::Array<double>>(z0.map([&](double v) -> double { return (0.001 * js::Math::max(1.0, js::Math::abs(v))); }))), 2.0), [&]() { return ::rs::models::clmm::numericHessian(sub, z0, js::arg_copy(js::cast<js::Array<double>>(z0.map([&](double v) -> double { return (0.001 * js::Math::max(1.0, js::Math::abs(v))); }))), js::cast<js::Opt<double>>(2.0)); });  // clmm.ts:1012
+    js::Array<double> stepv = js::hole<js::Array<double>>();  // clmm.ts:1013
     try {
-      js::Array<js::Array<double>> inv = ::rs::linalg::chol::chol2inv(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(::rs::linalg::chol::chol(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(Hn))));  // clmm.ts:919
-      (stepv = js::cast<js::Array<double>>(inv.map([&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double t, double v, double j) -> double { return (t + (v * js::get(g, js::ii(j)))); }, 0.0)); })));  // clmm.ts:919
+      js::Array<js::Array<double>> inv = ::rs::linalg::chol::chol2inv(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(::rs::linalg::chol::chol(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(Hn))));  // clmm.ts:1014
+      (stepv = js::cast<js::Array<double>>(inv.map([&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double t, double v, double j) -> double { return (t + (v * js::get(g, js::ii(j)))); }, 0.0)); })));  // clmm.ts:1014
     }
     catch (...) {
       break;
     }
-    double f0 = js::fn_of(sub, "sub")(z0);  // clmm.ts:920
-    double f = 1.0;  // clmm.ts:921
-    bool ok = false;  // clmm.ts:921
+    double f0 = js::fn_of(sub, "sub")(z0);  // clmm.ts:1015
+    double f = 1.0;  // clmm.ts:1016
+    bool ok = false;  // clmm.ts:1016
     for (double b = 0.0; (b < 30.0); (b++, (f /= 2.0))) {
-      js::Array<double> cand = js::cast<js::Array<double>>(z0.map([&](double v, double k) -> double { return (v - (f * js::get(stepv, js::ii(k)))); }));  // clmm.ts:923
+      js::Array<double> cand = js::cast<js::Array<double>>(z0.map([&](double v, double k) -> double { return (v - (f * js::get(stepv, js::ii(k)))); }));  // clmm.ts:1018
       if (idx.some([&](double j, double k) -> bool { return (js::seq(js::get_opt(lower, j), 0.0) && (js::get(cand, js::ii(k)) < 0.0)); })) {
         continue;
-      }  // clmm.ts:924
+      }  // clmm.ts:1019
       if ((js::fn_of(sub, "sub")(cand) <= f0)) {
         idx.forEach([&](double j, double k) -> void {
-  (js::ref(psi, j) = js::get(cand, js::ii(k)));  // clmm.ts:925
-});  // clmm.ts:925
-        (ok = true);  // clmm.ts:925
+  (js::ref(psi, j) = js::get(cand, js::ii(k)));  // clmm.ts:1020
+});  // clmm.ts:1020
+        (ok = true);  // clmm.ts:1020
         break;
-      }  // clmm.ts:925
-    }  // clmm.ts:922
-    double rel = js::Math::max(0.0, ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(stepv.map([&](double v, double k) -> double { return (js::Math::abs(v) / js::Math::max(1.0, js::Math::abs(js::get(z0, js::ii(k))))); }))))));  // clmm.ts:927
+      }  // clmm.ts:1020
+    }  // clmm.ts:1017
+    double rel = js::Math::max(0.0, ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(stepv.map([&](double v, double k) -> double { return (js::Math::abs(v) / js::Math::max(1.0, js::Math::abs(js::get(z0, js::ii(k))))); }))))));  // clmm.ts:1022
     if (((!ok || (rel < 1e-9)) || (((it > 0.0) && (rel < 0.00001))))) {
       break;
-    }  // clmm.ts:928
-  }  // clmm.ts:910
-  return psi;  // clmm.ts:930
-};  // clmm.ts:907
-  (psi = js::fn_of(polish, "polish")(psi));  // clmm.ts:932
+    }  // clmm.ts:1023
+  }  // clmm.ts:1004
+  return psi;  // clmm.ts:1025
+};  // clmm.ts:1001
+  (psi = js::fn_of(polish, "polish")(psi));  // clmm.ts:1027
   for (double j : js::arg_copy(js::cast<js::Array<double>>(psi.flatMap([&](double v, double i) -> js::Array<double> { return ((((((i >= (a + pX)) && js::seq(js::get_opt(lower, js::ii(i)), 0.0)) && (v > 1e-8)) && (v < 0.05)) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); })))) {
-    double nllHere = js::fn_of(negLogLik, "negLogLik")(psi, js::cast<js::Opt<bool>>(false));  // clmm.ts:936
-    js::Array<double> atZero = js::cast<js::Array<double>>(psi.map([&](double v, double i) -> double { return (((i == j) ? 0.0 : v)); }));  // clmm.ts:936
+    double nllHere = js::fn_of(negLogLik, "negLogLik")(psi, js::cast<js::Opt<bool>>(false));  // clmm.ts:1031
+    js::Array<double> atZero = js::cast<js::Array<double>>(psi.map([&](double v, double i) -> double { return (((i == j) ? 0.0 : v)); }));  // clmm.ts:1031
     if (!((js::fn_of(negLogLik, "negLogLik")(atZero, js::cast<js::Opt<bool>>(false)) <= (nllHere + 0.001)))) {
       continue;
-    }  // clmm.ts:937
-    js::Array<double> other = js::fn_of(polish, "polish")(atZero);  // clmm.ts:938
+    }  // clmm.ts:1032
+    js::Array<double> other = js::fn_of(polish, "polish")(atZero);  // clmm.ts:1033
     if ((js::fn_of(negLogLik, "negLogLik")(other, js::cast<js::Opt<bool>>(false)) <= nllHere)) {
-      (psi = other);  // clmm.ts:939
-    }  // clmm.ts:939
-  }  // clmm.ts:935
-  double nll = js::fn_of(negLogLik, "negLogLik")(psi, js::hole<js::Opt<bool>>());  // clmm.ts:942
-  js::Array<double> theta = psi.slice((a + pX));  // clmm.ts:943
-  js::Array<js::Obj<::rs::_anon::fitFrailty_AnonItem>> A = ::rs::models::clmm::zLambdaRows(s, theta, n);  // clmm.ts:944
-  js::Opt<js::Obj<::rs::models::clmm::Approximation>> finOrNot = ::rs::models::clmm::approximate(problem, js::arg_copy(js::fn_of(thresholdsOf, "thresholdsOf")(psi)), js::arg_copy(js::fn_of(baseOf, "baseOf")(psi)), A, q, nAGQ, js::arg_copy((*uWarm__cell)), js::cast<js::Opt<bool>>(true));  // clmm.ts:945
+      (psi = other);  // clmm.ts:1034
+    }  // clmm.ts:1034
+  }  // clmm.ts:1030
+  double nll = js::fn_of(negLogLik, "negLogLik")(psi, js::hole<js::Opt<bool>>());  // clmm.ts:1037
+  js::Array<double> theta = psi.slice((a + pX));  // clmm.ts:1038
+  js::Array<js::Obj<::rs::_anon::fitFrailty_AnonItem>> A = ::rs::models::clmm::zLambdaRows(s, theta, n);  // clmm.ts:1039
+  js::Opt<js::Obj<::rs::models::clmm::Approximation>> finOrNot = ::rs::models::clmm::approximate(problem, js::arg_copy(js::fn_of(thresholdsOf, "thresholdsOf")(psi)), js::arg_copy(js::fn_of(baseOf, "baseOf")(psi)), A, q, nAGQ, js::arg_copy((*uWarm__cell)), js::cast<js::Opt<bool>>(true));  // clmm.ts:1040
   if ((js::is_undefined(finOrNot) || !js::Number::isFinite(nll))) {
-    throw js::RangeError(js::String("clmm: the Laplace approximation is not defined at the estimates (the conditional modes' information is not positive definite): the data may be separated or degenerate"));  // clmm.ts:946
-  }  // clmm.ts:946
-  js::Obj<::rs::models::clmm::Approximation> fin = js::cast<js::Obj<::rs::models::clmm::Approximation>>(finOrNot);  // clmm.ts:947
-  js::Array<double> own = js::fn_of(ofColumns, "ofColumns")(psi, T);  // clmm.ts:950
-  js::Array<double> betaR = js::cast<js::Array<double>>(own.slice(a, js::cast<js::Opt<double>>((a + pX))).map([&](double v, double k) -> double { return ::rs::internal::summary::ldexp(v, (-js::get(xExp, js::ii(k)))); }));  // clmm.ts:951
-  double shiftTotal = js::cast<double>(betaR.reduce([&](double t, double b, double r) -> double { return (t + (b * js::get(xCentre, js::ii(r)))); }, 0.0));  // clmm.ts:952
-  js::Array<double> alphaR = js::cast<js::Array<double>>(js::cast<js::Array<double>>(psi.slice(0.0, js::cast<js::Opt<double>>(a)).map([&](double v, double k) -> double { return (v + ((js::nullish<double>([&]() -> js::Opt<double> { auto __o53 = shift; if (js::is_nullish(__o53)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o53), js::ii(k)); }(), [&]() { return 0.0; })) * shiftTotal)); })).map([&](double v, double k) -> double { return (((oCentre == 0.0) ? v : (v + (js::get_elem<double>(shift, k) * oCentre)))); }));  // clmm.ts:953
-  js::Array<double> tauS = ::rs::models::clmm::tauFromTheta(s, theta, scalarPath);  // clmm.ts:954
-  js::Array<double> tau = (moved ? ::rs::models::clmm::mapTau(s, coords, tauS, scalarPath, std::function<js::Array<js::Array<double>>(js::Obj<::rs::models::mixedBasis::TermCoordinates>, js::Array<js::Array<double>>)>(::rs::models::mixedBasis::fromSearch)) : tauS);  // clmm.ts:955
-  js::Array<bool> bound = js::fn_of(atBound, "atBound")(psi);  // clmm.ts:958
-  auto boundOf = [&](js::Array<double> v) -> js::Array<bool> { return ((scalarPath ? js::Array<bool>{js::get(bound, (a + pX))} : js::cast<js::Array<bool>>(v.map([&](double x) -> bool { return (x == 0.0); })))); };  // clmm.ts:959
-  js::Array<bool> tauBound = js::fn_of(boundOf, "boundOf")(tauS);  // clmm.ts:960
-  js::Array<double> fixedPart = psi.slice(0.0, js::cast<js::Opt<double>>((a + pX)));  // clmm.ts:961
+    throw js::RangeError(js::String("clmm: the Laplace approximation is not defined at the estimates (the conditional modes' information is not positive definite): the data may be separated or degenerate"));  // clmm.ts:1041
+  }  // clmm.ts:1041
+  js::Obj<::rs::models::clmm::Approximation> fin = js::cast<js::Obj<::rs::models::clmm::Approximation>>(finOrNot);  // clmm.ts:1042
+  js::Array<double> own = js::fn_of(ofColumns, "ofColumns")(psi, T);  // clmm.ts:1045
+  js::Array<double> betaR = js::cast<js::Array<double>>(own.slice(a, js::cast<js::Opt<double>>((a + pX))).map([&](double v, double k) -> double { return ::rs::internal::summary::ldexp(v, (-js::get(xExp, js::ii(k)))); }));  // clmm.ts:1046
+  double shiftTotal = js::cast<double>(betaR.reduce([&](double t, double b, double r) -> double { return (t + (b * js::get(xCentre, js::ii(r)))); }, 0.0));  // clmm.ts:1047
+  js::Array<double> alphaR = js::cast<js::Array<double>>(js::cast<js::Array<double>>(psi.slice(0.0, js::cast<js::Opt<double>>(a)).map([&](double v, double k) -> double { return (v + ((js::nullish<double>([&]() -> js::Opt<double> { auto __o61 = shift; if (js::is_nullish(__o61)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o61), js::ii(k)); }(), [&]() { return 0.0; })) * shiftTotal)); })).map([&](double v, double k) -> double { return (((oCentre == 0.0) ? v : (v + (js::get_elem<double>(shift, k) * oCentre)))); }));  // clmm.ts:1048
+  js::Array<double> tauS = ::rs::models::clmm::tauFromTheta(s, theta, scalarPath);  // clmm.ts:1049
+  js::Array<double> tau = (moved ? ::rs::models::clmm::mapTau(s, coords, tauS, scalarPath, std::function<js::Array<js::Array<double>>(js::Obj<::rs::models::mixedBasis::TermCoordinates>, js::Array<js::Array<double>>)>(::rs::models::mixedBasis::fromSearch)) : tauS);  // clmm.ts:1050
+  js::Array<bool> bound = js::fn_of(atBound, "atBound")(psi);  // clmm.ts:1053
+  auto boundOf = [&](js::Array<double> v) -> js::Array<bool> { return ((scalarPath ? js::Array<bool>{js::get(bound, (a + pX))} : js::cast<js::Array<bool>>(v.map([&](double x) -> bool { return (x == 0.0); })))); };  // clmm.ts:1054
+  js::Array<bool> tauBound = js::fn_of(boundOf, "boundOf")(tauS);  // clmm.ts:1055
+  js::Array<double> fixedPart = psi.slice(0.0, js::cast<js::Opt<double>>((a + pX)));  // clmm.ts:1056
   auto objR = [&](js::Array<double> x) -> double {
-  js::Array<double> tauX = tauS.slice();  // clmm.ts:963
-  double pos = (a + pX);  // clmm.ts:964
+  js::Array<double> tauX = tauS.slice();  // clmm.ts:1058
+  double pos = (a + pX);  // clmm.ts:1059
   tauS.forEach([&](double _u, double k) -> void {
   if (!js::truthy(js::get_opt(tauBound, k))) {
-    (js::ref(tauX, js::ii(k)) = js::get(x, js::ii(pos++)));  // clmm.ts:965
-  }  // clmm.ts:965
-});  // clmm.ts:965
-  return js::fn_of(negLogLik, "negLogLik")(js::array_lit<double>{js::spread(x.slice(0.0, js::cast<js::Opt<double>>((a + pX)))), js::spread(::rs::models::clmm::thetaFromTau(s, tauX, scalarPath))}.a, js::cast<js::Opt<bool>>(false));  // clmm.ts:966
-};  // clmm.ts:962
-  js::Array<double> xR = js::array_lit<double>{js::spread(fixedPart), js::spread(tauS.filter([&](double _u, double k) -> bool { return !js::truthy(js::get_opt(tauBound, k)); }))}.a;  // clmm.ts:968
-  js::Array<js::Array<double>> Hm = ::rs::models::clmm::numericHessian(objR, xR, js::arg_copy(js::cast<js::Array<double>>(xR.map([&](double v) -> double { return (0.001 * js::Math::max(1.0, js::Math::abs(v))); }))), js::cast<js::Opt<double>>(3.0));  // clmm.ts:969
-  js::Array<js::Array<double>> Hw = js::cast<js::Array<js::Array<double>>>(Hm.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return ::rs::internal::summary::ldexp(v, wExp); })); }));  // clmm.ts:970
-  double code = 0.0;  // clmm.ts:971
-  js::String message = js::String("successful convergence");  // clmm.ts:971
-  js::Array<js::Array<double>> covInt = js::hole<js::Array<js::Array<double>>>();  // clmm.ts:972
+    (js::ref(tauX, js::ii(k)) = js::get(x, js::ii(pos++)));  // clmm.ts:1060
+  }  // clmm.ts:1060
+});  // clmm.ts:1060
+  return js::fn_of(negLogLik, "negLogLik")(js::array_lit<double>{js::spread(x.slice(0.0, js::cast<js::Opt<double>>((a + pX)))), js::spread(::rs::models::clmm::thetaFromTau(s, tauX, scalarPath))}.a, js::cast<js::Opt<bool>>(false));  // clmm.ts:1061
+};  // clmm.ts:1057
+  js::Array<double> xR = js::array_lit<double>{js::spread(fixedPart), js::spread(tauS.filter([&](double _u, double k) -> bool { return !js::truthy(js::get_opt(tauBound, k)); }))}.a;  // clmm.ts:1063
+  auto gradientR = [&](js::Array<double> x) -> js::Opt<js::Array<double>> {
+  js::Array<double> tauX = tauS.slice();  // clmm.ts:1066
+  double pos = (a + pX);  // clmm.ts:1067
+  tauS.forEach([&](double _u, double k) -> void {
+  if (!js::truthy(js::get_opt(tauBound, k))) {
+    (js::ref(tauX, js::ii(k)) = js::get(x, js::ii(pos++)));  // clmm.ts:1068
+  }  // clmm.ts:1068
+});  // clmm.ts:1068
+  js::Array<double> thetaX = ::rs::models::clmm::thetaFromTau(s, tauX, scalarPath);  // clmm.ts:1069
+  js::Opt<js::Array<double>> all = js::fn_of(analytic, "analytic")(js::array_lit<double>{js::spread(x.slice(0.0, js::cast<js::Opt<double>>((a + pX)))), js::spread(thetaX)}.a);  // clmm.ts:1069
+  if (js::is_undefined(all)) {
+    return js::cast<js::Opt<js::Array<double>>>(js::undefined);  // clmm.ts:1070
+  }  // clmm.ts:1070
+  js::Array<double> ofTau = (scalarPath ? js::Array<double>{(js::get_elem<double>(all, (a + pX)) * js::get(thetaX, js::ii(0.0)))} : ::rs::models::clmm::tauFromTheta(s, js::arg_copy(js::cast<js::Array<double>>(all).slice((a + pX))), false));  // clmm.ts:1072
+  return js::cast<js::Opt<js::Array<double>>>(js::array_lit<double>{js::spread(js::cast<js::Array<double>>(all).slice(0.0, js::cast<js::Opt<double>>((a + pX)))), js::spread(ofTau.filter([&](double _u, double k) -> bool { return !js::truthy(js::get_opt(tauBound, k)); }))}.a);  // clmm.ts:1073
+};  // clmm.ts:1065
+  js::Array<double> stepsR = js::cast<js::Array<double>>(xR.map([&](double v) -> double { return (0.001 * js::Math::max(1.0, js::Math::abs(v))); }));  // clmm.ts:1075
+  js::Array<js::Array<double>> Hm = js::nullish<js::Array<js::Array<double>>>(::rs::models::clmm::gradientHessian(gradientR, xR, stepsR, 3.0), [&]() { return ::rs::models::clmm::numericHessian(objR, xR, stepsR, js::cast<js::Opt<double>>(3.0)); });  // clmm.ts:1076
+  js::Array<js::Array<double>> Hw = js::cast<js::Array<js::Array<double>>>(Hm.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return ::rs::internal::summary::ldexp(v, wExp); })); }));  // clmm.ts:1077
+  double code = 0.0;  // clmm.ts:1078
+  js::String message = js::String("successful convergence");  // clmm.ts:1078
+  js::Array<js::Array<double>> covInt = js::hole<js::Array<js::Array<double>>>();  // clmm.ts:1079
   try {
-    (covInt = ::rs::linalg::chol::chol2inv(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(::rs::linalg::chol::chol(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(Hw)))));  // clmm.ts:973
+    (covInt = ::rs::linalg::chol::chol2inv(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(::rs::linalg::chol::chol(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(Hw)))));  // clmm.ts:1080
   }
   catch (...) {
-    (covInt = js::cast<js::Array<js::Array<double>>>(Hw.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&]() -> double { return js::NaN; })); })));  // clmm.ts:973
-    (code = 1.0);  // clmm.ts:973
-    (message = js::String("the Hessian is not positive definite"));  // clmm.ts:973
+    (covInt = js::cast<js::Array<js::Array<double>>>(Hw.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&]() -> double { return js::NaN; })); })));  // clmm.ts:1080
+    (code = 1.0);  // clmm.ts:1080
+    (message = js::String("the Hessian is not positive definite"));  // clmm.ts:1080
   }
-  js::Obj<::rs::_anon::eigenRange_Result> range = ::rs::models::clmCore::eigenRange(Hw);  // clmm.ts:974
+  js::Obj<::rs::_anon::eigenRange_Result> range = ::rs::models::clmCore::eigenRange(Hw);  // clmm.ts:1081
   if (((code == 0.0) && !((js::deref(range, "min")->min_ > (js::Math::sqrt(js::Number::EPSILON) * js::deref(range, "max")->max_))))) {
-    (code = 1.0);  // clmm.ts:975
-    (message = js::String("the Hessian is numerically singular"));  // clmm.ts:975
-  }  // clmm.ts:975
+    (code = 1.0);  // clmm.ts:1082
+    (message = js::String("the Hessian is numerically singular"));  // clmm.ts:1082
+  }  // clmm.ts:1082
   if ((code != 0.0)) {
-    warnings.push(js::concat(message, js::String(": the standard errors cannot be relied on (convergence code 1; a variance near 0, a model that the data do not identify, or separated data)")));  // clmm.ts:976
-  }  // clmm.ts:976
+    warnings.push(js::concat(message, js::String(": the standard errors cannot be relied on (convergence code 1; a variance near 0, a model that the data do not identify, or separated data)")));  // clmm.ts:1083
+  }  // clmm.ts:1083
   if (tauBound.some([](const auto& __v) { return js::truthy(__v); })) {
-    warnings.push(js::String("a variance parameter is at its bound 0; it is left out of the covariance"));  // clmm.ts:977
-  }  // clmm.ts:977
-  double PR = js::length(xR);  // clmm.ts:979
-  js::Array<double> freeS = js::cast<js::Array<double>>(tauS.flatMap([&](double _u, double k) -> js::Array<double> { return ((js::truthy(js::get_opt(tauBound, k)) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{k})); }));  // clmm.ts:981
-  js::Array<double> freeOut = ((moved && !scalarPath) ? js::cast<js::Array<double>>(tau.flatMap([&](double v, double k) -> js::Array<double> { return (((v == 0.0) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{k})); })) : freeS);  // clmm.ts:982
-  js::Array<js::Array<double>> M = js::Array_from_length<js::Array<double>>(((a + pX) + js::length(freeOut)), [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(PR, [&](js::Value _u, double j) -> double { return (((i == j) ? 1.0 : 0.0)); }); });  // clmm.ts:983
-  js::Opt<js::Array<js::Array<double>>> tauJ = (moved ? js::cast<js::Opt<js::Array<js::Array<double>>>>(::rs::models::clmm::tauJacobian(s, coords, tauS, scalarPath)) : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined));  // clmm.ts:984
+    warnings.push(js::String("a variance parameter is at its bound 0; it is left out of the covariance"));  // clmm.ts:1084
+  }  // clmm.ts:1084
+  double PR = js::length(xR);  // clmm.ts:1086
+  js::Array<double> freeS = js::cast<js::Array<double>>(tauS.flatMap([&](double _u, double k) -> js::Array<double> { return ((js::truthy(js::get_opt(tauBound, k)) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{k})); }));  // clmm.ts:1088
+  js::Array<double> freeOut = ((moved && !scalarPath) ? js::cast<js::Array<double>>(tau.flatMap([&](double v, double k) -> js::Array<double> { return (((v == 0.0) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{k})); })) : freeS);  // clmm.ts:1089
+  js::Array<js::Array<double>> M = js::Array_from_length<js::Array<double>>(((a + pX) + js::length(freeOut)), [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(PR, [&](js::Value _u, double j) -> double { return (((i == j) ? 1.0 : 0.0)); }); });  // clmm.ts:1090
+  js::Opt<js::Array<js::Array<double>>> tauJ = (moved ? js::cast<js::Opt<js::Array<js::Array<double>>>>(::rs::models::clmm::tauJacobian(s, coords, tauS, scalarPath)) : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined));  // clmm.ts:1091
   if (!js::is_undefined(tauJ)) {
     freeOut.forEach([&](double r, double i) -> void {
-  (js::ref(M, js::ii(((a + pX) + i))) = js::array_lit<double>{js::spread(js::Array<double>::of_length((a + pX)).fill(0.0)), js::spread(js::cast<js::Array<double>>(freeS.map([&](double c) -> double { return js::get(js::get_elem<js::Array<double>>(tauJ, r), c); })))}.a);  // clmm.ts:985
-});  // clmm.ts:985
-  }  // clmm.ts:985
+  (js::ref(M, js::ii(((a + pX) + i))) = js::array_lit<double>{js::spread(js::Array<double>::of_length((a + pX)).fill(0.0)), js::spread(js::cast<js::Array<double>>(freeS.map([&](double c) -> double { return js::get(js::get_elem<js::Array<double>>(tauJ, r), c); })))}.a);  // clmm.ts:1092
+});  // clmm.ts:1092
+  }  // clmm.ts:1092
   if (!js::is_undefined(shift)) {
     for (double k = 0.0; (k < a); k++) {
       for (double r = 0.0; (r < pX); r++) {
-        (js::ref(js::ref_row(M, js::ii(k)), js::ii((a + r))) = (js::get_elem<double>(shift, k) * ::rs::internal::summary::ldexp(js::get(xCentre, js::ii(r)), (-js::get(xExp, js::ii(r))))));  // clmm.ts:986
-      }  // clmm.ts:986
-    }  // clmm.ts:986
-  }  // clmm.ts:986
+        (js::ref(js::ref_row(M, js::ii(k)), js::ii((a + r))) = (js::get_elem<double>(shift, k) * ::rs::internal::summary::ldexp(js::get(xCentre, js::ii(r)), (-js::get(xExp, js::ii(r))))));  // clmm.ts:1093
+      }  // clmm.ts:1093
+    }  // clmm.ts:1093
+  }  // clmm.ts:1093
   if (!js::is_undefined(T)) {
     for (double i = 0.0; (i < (a + pX)); i++) {
-      js::Array<double> row = js::get(M, js::ii(i)).slice(a, js::cast<js::Opt<double>>((a + pX)));  // clmm.ts:990
+      js::Array<double> row = js::get(M, js::ii(i)).slice(a, js::cast<js::Opt<double>>((a + pX)));  // clmm.ts:1097
       for (double k = 0.0; (k < pX); k++) {
-        (js::ref(js::ref_row(M, js::ii(i)), js::ii((a + k))) = ((i < a) ? js::cast<double>(row.reduce([&](double t, double v, double r) -> double { return (t + (v * js::get(js::get_elem<js::Array<double>>(T, r), js::ii(k)))); }, 0.0)) : js::get(js::get_elem<js::Array<double>>(T, (i - a)), js::ii(k))));  // clmm.ts:991
-      }  // clmm.ts:991
-    }  // clmm.ts:989
-  }  // clmm.ts:988
-  js::Array<double> exps = js::array_lit<double>{js::spread(js::Array<double>::of_length(a).fill(0.0)), js::spread(xExp), js::spread(js::Array<double>::of_length(js::length(freeOut)).fill(0.0))}.a;  // clmm.ts:993
+        (js::ref(js::ref_row(M, js::ii(i)), js::ii((a + k))) = ((i < a) ? js::cast<double>(row.reduce([&](double t, double v, double r) -> double { return (t + (v * js::get(js::get_elem<js::Array<double>>(T, r), js::ii(k)))); }, 0.0)) : js::get(js::get_elem<js::Array<double>>(T, (i - a)), js::ii(k))));  // clmm.ts:1098
+      }  // clmm.ts:1098
+    }  // clmm.ts:1096
+  }  // clmm.ts:1095
+  js::Array<double> exps = js::array_lit<double>{js::spread(js::Array<double>::of_length(a).fill(0.0)), js::spread(xExp), js::spread(js::Array<double>::of_length(js::length(freeOut)).fill(0.0))}.a;  // clmm.ts:1100
   js::Array<js::Array<double>> cov = js::cast<js::Array<js::Array<double>>>(M.map([&](js::Array<double> ri) -> js::Array<double> { return js::cast<js::Array<double>>(M.map([&](js::Array<double> rj) -> double {
-  double t = 0.0;  // clmm.ts:994
+  double t = 0.0;  // clmm.ts:1101
   for (double x1 = 0.0; (x1 < PR); x1++) {
     if (js::seq(js::get_opt(ri, js::ii(x1)), 0.0)) {
       continue;
-    }  // clmm.ts:994
+    }  // clmm.ts:1101
     for (double z = 0.0; (z < PR); z++) {
-      (t += ((js::get(ri, js::ii(x1)) * js::get(js::get_row(covInt, js::ii(x1)), js::ii(z))) * js::get(rj, js::ii(z))));  // clmm.ts:994
-    }  // clmm.ts:994
-  }  // clmm.ts:994
-  return t;  // clmm.ts:994
-})); }));  // clmm.ts:994
-  js::Array<double> gInt = js::cast<js::Array<double>>(js::fn_of(([&]() -> js::Array<double> {
-  js::Array<double> h = js::fn_of(hStep, "hStep")(xR);  // clmm.ts:996
+      (t += ((js::get(ri, js::ii(x1)) * js::get(js::get_row(covInt, js::ii(x1)), js::ii(z))) * js::get(rj, js::ii(z))));  // clmm.ts:1101
+    }  // clmm.ts:1101
+  }  // clmm.ts:1101
+  return t;  // clmm.ts:1101
+})); }));  // clmm.ts:1101
+  js::Array<double> gInt = js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o62 = js::fn_of(gradientR, "gradientR")(xR); if (js::is_nullish(__o62)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(__o62).map([&](double v) -> double { return (-v); })); }(), [&]() { return js::cast<js::Array<double>>(js::fn_of(([&]() -> js::Array<double> {
+  js::Array<double> h = js::fn_of(hStep, "hStep")(xR);  // clmm.ts:1103
   return js::cast<js::Array<double>>(xR.map([&](double _u, double k) -> double {
-  js::Array<double> u2 = xR.slice();  // clmm.ts:996
-  js::Array<double> d2 = xR.slice();  // clmm.ts:996
-  (js::ref(u2, js::ii(k)) = (js::get(u2, js::ii(k)) + js::get(h, js::ii(k))));  // clmm.ts:996
-  (js::ref(d2, js::ii(k)) = (js::get(d2, js::ii(k)) - js::get(h, js::ii(k))));  // clmm.ts:996
-  return ((-((js::fn_of(objR, "objR")(u2) - js::fn_of(objR, "objR")(d2)))) / ((2.0 * js::get(h, js::ii(k)))));  // clmm.ts:996
-}));  // clmm.ts:996
-}), "(() => { const h = hStep(xR); return xR.map((_, k) => { cons")().map([&](double v) -> double { return ::rs::internal::summary::ldexp(v, wExp); }));  // clmm.ts:996
-  js::Array<double> gradient = gInt.slice();  // clmm.ts:998
+  js::Array<double> u2 = xR.slice();  // clmm.ts:1103
+  js::Array<double> d2 = xR.slice();  // clmm.ts:1103
+  (js::ref(u2, js::ii(k)) = (js::get(u2, js::ii(k)) + js::get(h, js::ii(k))));  // clmm.ts:1103
+  (js::ref(d2, js::ii(k)) = (js::get(d2, js::ii(k)) - js::get(h, js::ii(k))));  // clmm.ts:1103
+  return ((-((js::fn_of(objR, "objR")(u2) - js::fn_of(objR, "objR")(d2)))) / ((2.0 * js::get(h, js::ii(k)))));  // clmm.ts:1103
+}));  // clmm.ts:1103
+}), "(() => { const h = hStep(xR); return xR.map((_, k) => { cons")().map([&](double v) -> double { return ::rs::internal::summary::ldexp(v, wExp); })); });  // clmm.ts:1103
+  js::Array<double> gradient = gInt.slice();  // clmm.ts:1105
   if (!js::is_undefined(U)) {
     for (double r = 0.0; (r < pX); r++) {
-      (js::ref(gradient, js::ii((a + r))) = js::cast<double>(js::cast<js::Array<js::Array<double>>>(U).reduce([&](double t, js::Array<double> row, double i) -> double { return (t + (js::get(row, js::ii(r)) * js::get(gInt, js::ii((a + i))))); }, 0.0)));  // clmm.ts:999
-    }  // clmm.ts:999
-  }  // clmm.ts:999
+      (js::ref(gradient, js::ii((a + r))) = js::cast<double>(js::cast<js::Array<js::Array<double>>>(U).reduce([&](double t, js::Array<double> row, double i) -> double { return (t + (js::get(row, js::ii(r)) * js::get(gInt, js::ii((a + i))))); }, 0.0)));  // clmm.ts:1106
+    }  // clmm.ts:1106
+  }  // clmm.ts:1106
   if (!js::is_undefined(shift)) {
     for (double r = 0.0; (r < pX); r++) {
       for (double k = 0.0; (k < a); k++) {
-        (js::ref(gradient, js::ii((a + r))) = (js::get(gradient, js::ii((a + r))) - ((js::get_elem<double>(shift, k) * ::rs::internal::summary::ldexp(js::get(xCentre, js::ii(r)), (-js::get(xExp, js::ii(r))))) * js::get(gradient, js::ii(k)))));  // clmm.ts:1001
-      }  // clmm.ts:1001
-    }  // clmm.ts:1001
-  }  // clmm.ts:1000
+        (js::ref(gradient, js::ii((a + r))) = (js::get(gradient, js::ii((a + r))) - ((js::get_elem<double>(shift, k) * ::rs::internal::summary::ldexp(js::get(xCentre, js::ii(r)), (-js::get(xExp, js::ii(r))))) * js::get(gradient, js::ii(k)))));  // clmm.ts:1108
+      }  // clmm.ts:1108
+    }  // clmm.ts:1108
+  }  // clmm.ts:1107
   for (double r = 0.0; (r < pX); r++) {
-    (js::ref(gradient, js::ii((a + r))) = ::rs::internal::summary::ldexp(js::get(gradient, js::ii((a + r))), js::get(xExp, js::ii(r))));  // clmm.ts:1002
-  }  // clmm.ts:1002
+    (js::ref(gradient, js::ii((a + r))) = ::rs::internal::summary::ldexp(js::get(gradient, js::ii((a + r))), js::get(xExp, js::ii(r))));  // clmm.ts:1109
+  }  // clmm.ts:1109
   if ((!js::is_undefined(tauJ) && !scalarPath)) {
-    js::Array<js::Array<double>> Jf = js::cast<js::Array<js::Array<double>>>(freeOut.map([&](double r) -> js::Array<double> { return js::cast<js::Array<double>>(freeS.map([&](double c) -> double { return js::get(js::get_elem<js::Array<double>>(tauJ, r), c); })); }));  // clmm.ts:1005
-    js::Array<double> gs = gradient.slice((a + pX));  // clmm.ts:1005
-    js::Array<double> mapped = js::hole<js::Array<double>>();  // clmm.ts:1006
+    js::Array<js::Array<double>> Jf = js::cast<js::Array<js::Array<double>>>(freeOut.map([&](double r) -> js::Array<double> { return js::cast<js::Array<double>>(freeS.map([&](double c) -> double { return js::get(js::get_elem<js::Array<double>>(tauJ, r), c); })); }));  // clmm.ts:1112
+    js::Array<double> gs = gradient.slice((a + pX));  // clmm.ts:1112
+    js::Array<double> mapped = js::hole<js::Array<double>>();  // clmm.ts:1113
     try {
-      js::Array<js::Array<double>> inv = ::rs::linalg::chol::chol2inv(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(::rs::linalg::chol::chol(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(freeS.map([&](double _u, double c1) -> js::Array<double> { return js::cast<js::Array<double>>(freeS.map([&](double _u, double c2) -> double { return js::cast<double>(Jf.reduce([&](double t, js::Array<double> r) -> double { return (t + (js::get(r, js::ii(c1)) * js::get(r, js::ii(c2)))); }, 0.0)); })); }))))));  // clmm.ts:1008
-      (mapped = js::cast<js::Array<double>>(Jf.map([&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double t, double v, double c) -> double { return (t + (v * js::cast<double>(js::get(inv, js::ii(c)).reduce([&](double w, double x, double d) -> double { return (w + (x * js::get(gs, js::ii(d)))); }, 0.0)))); }, 0.0)); })));  // clmm.ts:1009
+      js::Array<js::Array<double>> inv = ::rs::linalg::chol::chol2inv(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(::rs::linalg::chol::chol(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(freeS.map([&](double _u, double c1) -> js::Array<double> { return js::cast<js::Array<double>>(freeS.map([&](double _u, double c2) -> double { return js::cast<double>(Jf.reduce([&](double t, js::Array<double> r) -> double { return (t + (js::get(r, js::ii(c1)) * js::get(r, js::ii(c2)))); }, 0.0)); })); }))))));  // clmm.ts:1115
+      (mapped = js::cast<js::Array<double>>(Jf.map([&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double t, double v, double c) -> double { return (t + (v * js::cast<double>(js::get(inv, js::ii(c)).reduce([&](double w, double x, double d) -> double { return (w + (x * js::get(gs, js::ii(d)))); }, 0.0)))); }, 0.0)); })));  // clmm.ts:1116
     }
     catch (...) {
-      (mapped = js::cast<js::Array<double>>(freeOut.map([&]() -> double { return js::NaN; })));  // clmm.ts:1011
+      (mapped = js::cast<js::Array<double>>(freeOut.map([&]() -> double { return js::NaN; })));  // clmm.ts:1118
     }
-    gradient.splice((a + pX), js::cast<js::Opt<double>>(js::length(gs)), js::spread(mapped));  // clmm.ts:1013
-  }  // clmm.ts:1004
-  js::Array<js::Array<double>> LamS = ::rs::models::clmm::lambdaMatrix(s, theta);  // clmm.ts:1017
-  js::Array<js::Array<double>> Lam = ::rs::models::clmm::lambdaMatrix(s, js::arg_copy((moved ? ::rs::models::clmm::thetaFromTau(s, tau, scalarPath) : theta)));  // clmm.ts:1017
-  js::Array<js::Array<double>> effects = js::cast<js::Array<js::Array<double>>>(LamS.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }));  // clmm.ts:1019
+    gradient.splice((a + pX), js::cast<js::Opt<double>>(js::length(gs)), js::spread(mapped));  // clmm.ts:1120
+  }  // clmm.ts:1111
+  js::Array<js::Array<double>> LamS = ::rs::models::clmm::lambdaMatrix(s, theta);  // clmm.ts:1124
+  js::Array<js::Array<double>> Lam = ::rs::models::clmm::lambdaMatrix(s, js::arg_copy((moved ? ::rs::models::clmm::thetaFromTau(s, tau, scalarPath) : theta)));  // clmm.ts:1124
+  js::Array<js::Array<double>> effects = js::cast<js::Array<js::Array<double>>>(LamS.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }));  // clmm.ts:1126
   js::deref(s, "terms")->terms.forEach([&](js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> t, double i) -> void {
   if (!js::deref(js::get(coords, js::ii(i)), "active")->active) {
-    return;  // clmm.ts:1021
-  }  // clmm.ts:1021
-  double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:1022
+    return;  // clmm.ts:1128
+  }  // clmm.ts:1128
+  double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:1129
   js::deref(js::get(js::deref(s, "groups")->groups, js::deref(t, "group")->group), "levels")->levels.forEach([&](js::String _u, double g) -> void {
-  double at = (js::deref(t, "zOffset")->zOffset + (g * k));  // clmm.ts:1024
+  double at = (js::deref(t, "zOffset")->zOffset + (g * k));  // clmm.ts:1131
   ::rs::models::mixedBasis::fromSearch(js::arg_copy(js::get(coords, js::ii(i))), js::arg_copy(js::Array_from_length<js::Array<double>>(k, [&](js::Value _u, double r) -> js::Array<double> { return js::get(LamS, (at + r)).slice(at, js::cast<js::Opt<double>>((at + k))); }))).forEach([&](js::Array<double> r, double c) -> void {
   r.forEach([&](double v, double d) -> void {
-  (js::ref(js::ref_row(effects, (at + c)), (at + d)) = v);  // clmm.ts:1025
-});  // clmm.ts:1025
-});  // clmm.ts:1025
-});  // clmm.ts:1023
-});  // clmm.ts:1020
-  js::Array<double> b = js::cast<js::Array<double>>(effects.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double t, double v, double c) -> double { return (t + (v * js::get(js::deref(fin, "u")->u, js::ii(c)))); }, 0.0)); }));  // clmm.ts:1028
+  (js::ref(js::ref_row(effects, (at + c)), (at + d)) = v);  // clmm.ts:1132
+});  // clmm.ts:1132
+});  // clmm.ts:1132
+});  // clmm.ts:1130
+});  // clmm.ts:1127
+  js::Array<double> b = js::cast<js::Array<double>>(effects.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double t, double v, double c) -> double { return (t + (v * js::get(js::deref(fin, "u")->u, js::ii(c)))); }, 0.0)); }));  // clmm.ts:1135
   js::Array<js::Array<double>> condCov = js::cast<js::Array<js::Array<double>>>(effects.map([&](js::Array<double> ri) -> js::Array<double> { return js::cast<js::Array<double>>(effects.map([&](js::Array<double> rj) -> double {
-  double t = 0.0;  // clmm.ts:1029
+  double t = 0.0;  // clmm.ts:1136
   for (double x1 = 0.0; (x1 < q); x1++) {
     if (js::seq(js::get_opt(ri, js::ii(x1)), 0.0)) {
       continue;
-    }  // clmm.ts:1029
+    }  // clmm.ts:1136
     for (double z = 0.0; (z < q); z++) {
-      (t += ((js::get(ri, js::ii(x1)) * js::get(js::get_elem<js::Array<double>>(js::deref(fin, "hInv")->hInv, x1), js::ii(z))) * js::get(rj, js::ii(z))));  // clmm.ts:1029
-    }  // clmm.ts:1029
-  }  // clmm.ts:1029
-  return t;  // clmm.ts:1029
-})); }));  // clmm.ts:1029
+      (t += ((js::get(ri, js::ii(x1)) * js::get(js::get_elem<js::Array<double>>(js::deref(fin, "hInv")->hInv, x1), js::ii(z))) * js::get(rj, js::ii(z))));  // clmm.ts:1136
+    }  // clmm.ts:1136
+  }  // clmm.ts:1136
+  return t;  // clmm.ts:1136
+})); }));  // clmm.ts:1136
   js::Array<js::Obj<::rs::models::clmm::ClmmVarCorr>> varCorr = js::cast<js::Array<js::Obj<::rs::models::clmm::ClmmVarCorr>>>(js::deref(s, "terms")->terms.map([&](js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> t) -> js::Obj<::rs::models::clmm::ClmmVarCorr> {
-  double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:1031
-  js::Array<js::Array<double>> Lb = js::Array_from_length<js::Array<double>>(k, [&](js::Value _u, double r) -> js::Array<double> { return js::Array_from_length<double>(k, [&](js::Value _u, double c) -> double { return js::get(js::get_row(Lam, (js::deref(t, "zOffset")->zOffset + r)), (js::deref(t, "zOffset")->zOffset + c)); }); });  // clmm.ts:1032
-  js::Array<js::Array<double>> covariance = js::cast<js::Array<js::Array<double>>>(Lb.map([&](js::Array<double> ri) -> js::Array<double> { return js::cast<js::Array<double>>(Lb.map([&](js::Array<double> rj) -> double { return js::cast<double>(ri.reduce([&](double u2, double v, double x1) -> double { return (u2 + (v * js::get(rj, js::ii(x1)))); }, 0.0)); })); }));  // clmm.ts:1033
-  js::Array<double> sd = js::cast<js::Array<double>>(covariance.map([&](js::Array<double> r, double i) -> double { return js::Math::sqrt(js::get(r, js::ii(i))); }));  // clmm.ts:1034
-  return [&]() { auto __o54 = js::make<::rs::models::clmm::ClmmVarCorr>(); __o54->group = js::deref(js::get(js::deref(s, "groups")->groups, js::deref(t, "group")->group), "name")->name; __o54->names = js::deref(t, "columns")->columns.slice(); __o54->covariance = covariance; __o54->stdDev = sd; __o54->correlation = js::cast<js::Array<js::Array<double>>>(covariance.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (((i == j) ? 1.0 : (v / ((js::get(sd, js::ii(i)) * js::get(sd, js::ii(j))))))); })); })); return __o54; }();  // clmm.ts:1035
-}));  // clmm.ts:1030
+  double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:1138
+  js::Array<js::Array<double>> Lb = js::Array_from_length<js::Array<double>>(k, [&](js::Value _u, double r) -> js::Array<double> { return js::Array_from_length<double>(k, [&](js::Value _u, double c) -> double { return js::get(js::get_row(Lam, (js::deref(t, "zOffset")->zOffset + r)), (js::deref(t, "zOffset")->zOffset + c)); }); });  // clmm.ts:1139
+  js::Array<js::Array<double>> covariance = js::cast<js::Array<js::Array<double>>>(Lb.map([&](js::Array<double> ri) -> js::Array<double> { return js::cast<js::Array<double>>(Lb.map([&](js::Array<double> rj) -> double { return js::cast<double>(ri.reduce([&](double u2, double v, double x1) -> double { return (u2 + (v * js::get(rj, js::ii(x1)))); }, 0.0)); })); }));  // clmm.ts:1140
+  js::Array<double> sd = js::cast<js::Array<double>>(covariance.map([&](js::Array<double> r, double i) -> double { return js::Math::sqrt(js::get(r, js::ii(i))); }));  // clmm.ts:1141
+  return [&]() { auto __o63 = js::make<::rs::models::clmm::ClmmVarCorr>(); __o63->group = js::deref(js::get(js::deref(s, "groups")->groups, js::deref(t, "group")->group), "name")->name; __o63->names = js::deref(t, "columns")->columns.slice(); __o63->covariance = covariance; __o63->stdDev = sd; __o63->correlation = js::cast<js::Array<js::Array<double>>>(covariance.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (((i == j) ? 1.0 : (v / ((js::get(sd, js::ii(i)) * js::get(sd, js::ii(j))))))); })); })); return __o63; }();  // clmm.ts:1142
+}));  // clmm.ts:1137
   js::Array<js::Obj<::rs::models::clmm::ClmmRanef>> ranef = js::cast<js::Array<js::Obj<::rs::models::clmm::ClmmRanef>>>(js::deref(s, "terms")->terms.map([&](js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> t) -> js::Obj<::rs::models::clmm::ClmmRanef> {
-  double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:1038
-  js::Array<js::String> lvls = js::deref(js::get(js::deref(s, "groups")->groups, js::deref(t, "group")->group), "levels")->levels;  // clmm.ts:1039
-  return [&]() { auto __o55 = js::make<::rs::models::clmm::ClmmRanef>(); __o55->group = js::deref(js::get(js::deref(s, "groups")->groups, js::deref(t, "group")->group), "name")->name; __o55->levels = lvls.slice(); __o55->columns = js::deref(t, "columns")->columns.slice(); __o55->values = js::cast<js::Array<js::Array<double>>>(lvls.map([&](js::String _u, double g) -> js::Array<double> { return js::Array_from_length<double>(k, [&](js::Value _u, double c) -> double { return js::get(b, ((js::deref(t, "zOffset")->zOffset + (g * k)) + c)); }); })); __o55->condVar = js::cast<js::Array<js::Array<double>>>(lvls.map([&](js::String _u, double g) -> js::Array<double> { return js::Array_from_length<double>(k, [&](js::Value _u, double c) -> double { return js::get(js::get_row(condCov, ((js::deref(t, "zOffset")->zOffset + (g * k)) + c)), ((js::deref(t, "zOffset")->zOffset + (g * k)) + c)); }); })); return __o55; }();  // clmm.ts:1040
-}));  // clmm.ts:1037
-  js::Array<double> thr = js::fn_of(thresholdsOf, "thresholdsOf")(psi);  // clmm.ts:1047
-  js::Array<double> base = js::fn_of(baseOf, "baseOf")(psi);  // clmm.ts:1047
+  double k = js::length(js::deref(t, "columns")->columns);  // clmm.ts:1145
+  js::Array<js::String> lvls = js::deref(js::get(js::deref(s, "groups")->groups, js::deref(t, "group")->group), "levels")->levels;  // clmm.ts:1146
+  return [&]() { auto __o64 = js::make<::rs::models::clmm::ClmmRanef>(); __o64->group = js::deref(js::get(js::deref(s, "groups")->groups, js::deref(t, "group")->group), "name")->name; __o64->levels = lvls.slice(); __o64->columns = js::deref(t, "columns")->columns.slice(); __o64->values = js::cast<js::Array<js::Array<double>>>(lvls.map([&](js::String _u, double g) -> js::Array<double> { return js::Array_from_length<double>(k, [&](js::Value _u, double c) -> double { return js::get(b, ((js::deref(t, "zOffset")->zOffset + (g * k)) + c)); }); })); __o64->condVar = js::cast<js::Array<js::Array<double>>>(lvls.map([&](js::String _u, double g) -> js::Array<double> { return js::Array_from_length<double>(k, [&](js::Value _u, double c) -> double { return js::get(js::get_row(condCov, ((js::deref(t, "zOffset")->zOffset + (g * k)) + c)), ((js::deref(t, "zOffset")->zOffset + (g * k)) + c)); }); })); return __o64; }();  // clmm.ts:1147
+}));  // clmm.ts:1144
+  js::Array<double> thr = js::fn_of(thresholdsOf, "thresholdsOf")(psi);  // clmm.ts:1154
+  js::Array<double> base = js::fn_of(baseOf, "baseOf")(psi);  // clmm.ts:1154
   js::Array<double> fittedValues = js::cast<js::Array<double>>(y.map([&](double k, double i) -> double {
-  double t = 0.0;  // clmm.ts:1049
+  double t = 0.0;  // clmm.ts:1156
   for (double r = 0.0; (r < js::length(js::deref(js::get(A, js::ii(i)), "cols")->cols)); r++) {
-    (t += (js::get(js::deref(js::get(A, js::ii(i)), "vals")->vals, js::ii(r)) * js::get(js::deref(fin, "u")->u, js::get(js::deref(js::get(A, js::ii(i)), "cols")->cols, js::ii(r)))));  // clmm.ts:1050
-  }  // clmm.ts:1050
-  double lin = (js::get(base, js::ii(i)) + t);  // clmm.ts:1051
-  return js::Math::exp(::rs::models::clmCore::logCategoryProbability(((k == (J - 1.0)) ? js::Infinity : (js::get(thr, k) - lin)), ((k == 0.0) ? (-js::Infinity) : (js::get(thr, (k - 1.0)) - lin)), link));  // clmm.ts:1052
-}));  // clmm.ts:1048
-  double logLik = (-::rs::internal::summary::ldexp(nll, wExp));  // clmm.ts:1054
-  double nobs = js::cast<double>(wRaw.reduce([&](double t, double w) -> double { return (t + w); }, 0.0));  // clmm.ts:1055
-  double edf = ((a + pX) + js::length(tau));  // clmm.ts:1056
-  js::Array<js::String> coefNames = js::array_lit<js::String>{js::spread(thrNames), js::spread(xNames)}.a;  // clmm.ts:1057
-  js::Obj<::rs::models::mixedStructure::FixedPartDesign> fd = ::rs::models::mixedStructure::fixedPartDesign(formula, frameData, js::cast<js::Opt<js::Obj<::rs::models::mixedStructure::MixedModelStructureOptions>>>([&]() { auto __o56 = js::make<::rs::models::mixedStructure::MixedModelStructureOptions>(); if (js::is_undefined(levels)) {  } else { __o56->levels = levels; } if (js::is_undefined(contrasts)) {  } else { __o56->contrasts = contrasts; } return __o56; }()), js::cast<js::Opt<bool>>(true));  // clmm.ts:1058
-  js::Array<double> places = ::rs::models::mixedStructure::keptColumns(s, js::arg_copy(js::cast<js::Obj<::rs::_anon::keptColumns_design>>(js::deref(fd, "fixedDesign")->fixedDesign)));  // clmm.ts:1061
-  js::Array<double> xKeep = js::cast<js::Array<double>>(xIdx.map([&](double j) -> double { return js::get(places, j); }));  // clmm.ts:1062
-  js::Obj<::rs::models::formulaPredict::FormulaModelInfo> location = ::rs::models::formulaPredict::formulaModelInfo(js::arg_copy(js::deref(fd, "parsed")->parsed), js::arg_copy(js::deref(fd, "fixedDesign")->fixedDesign), frameData, contrasts, js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::nullish<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::deref(::rs::models::formula::splitBarTerms(js::arg_copy(js::deref(js::deref(fd, "parsed")->parsed, "rhs")->rhs)), "fixed")->fixed, [&]() { return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o57 = js::make<::rs::_anon::ParsedFormula_rhs3>(); __o57->type = js::String("num"); __o57->value = 1.0; __o57->text = js::String("1"); return __o57; }()); })));  // clmm.ts:1063
-  js::Obj<::rs::models::clmm::ClmmResult> result = [&]() { auto __o58 = js::make<::rs::models::clmm::ClmmResult>(); __o58->formula = formula; __o58->link = link; __o58->threshold = threshold; __o58->nAGQ = nAGQ; __o58->coefficients = js::array_lit<double>{js::spread(alphaR), js::spread(betaR)}.a; __o58->coefNames = coefNames; __o58->alpha = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(thrNames.map([&](js::String nm, double i) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{nm, js::get(alphaR, js::ii(i))}; }))); __o58->beta = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(xNames.map([&](js::String nm, double i) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{nm, js::get(betaR, js::ii(i))}; }))); __o58->tau = tau; __o58->stDev = js::cast<js::Array<double>>(varCorr.flatMap([&](js::Obj<::rs::models::clmm::ClmmVarCorr> v) -> js::Array<double> { return js::deref(v, "stdDev")->stdDev; })); __o58->varCorr = varCorr; __o58->ranef = ranef; __o58->tJac = js::cast<js::Array<js::Array<double>>>(tJac.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); })); __o58->yLevels = yLevels; __o58->logLik = logLik; __o58->edf = edf; __o58->nobs = nobs; __o58->n = n; __o58->aic = (((-2.0) * logLik) + (2.0 * edf)); __o58->bic = (((-2.0) * logLik) + (js::Math::log(nobs) * edf)); __o58->fittedValues = fittedValues; __o58->gradient = gradient; __o58->maxGradient = js::cast<double>(gradient.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)); __o58->condH = (js::deref(range, "max")->max_ / js::deref(range, "min")->min_); __o58->convergence = [&]() { auto __o59 = js::make<::rs::_anon::ClmResult_convergence>(); __o59->code = code; __o59->message = message; return __o59; }(); __o58->rows = rows.slice(); __o58->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(warnings))}.a; return __o58; }();  // clmm.ts:1064
-  js::Array<js::String> covNames = js::array_lit<js::String>{js::spread(coefNames), js::spread(js::cast<js::Array<js::String>>(freeOut.map([&](double k) -> js::String { return js::concat(js::String("ST"), (k + 1.0)); })))}.a;  // clmm.ts:1072
-  js::Array<double> psiGiven = ((oCentre == 0.0) ? own : js::cast<js::Array<double>>(own.map([&](double v, double k) -> double { return (((k < a) ? (v + (js::get_elem<double>(shift, k) * oCentre)) : v)); })));  // clmm.ts:1074
-  bool farX = xCentre.some([&](double c, double k) -> bool { return (js::Math::abs(c) > ::rs::internal::summary::ldexp(1000.0, js::get(xExp, js::ii(k)))); });  // clmm.ts:1075
-  js::Opt<js::Obj<::rs::_anon::ClmmState_own>> ownFit = ((js::is_undefined(T) && !farX) ? js::cast<js::Opt<js::Obj<::rs::_anon::ClmmState_own>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::_anon::ClmmState_own>>>([&]() { auto __o60 = js::make<::rs::_anon::ClmmState_own>(); __o60->T = js::nullish<js::Array<js::Array<double>>>(T, [&]() { return js::cast<js::Array<js::Array<double>>>(xNames.map([&](js::String _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(xNames.map([&](js::String ___, double j) -> double { return (((i == j) ? 1.0 : 0.0)); })); })); }); __o60->psi = js::cast<js::Array<double>>(psi.slice(0.0, js::cast<js::Opt<double>>((a + pX))).map([&](double v, double k) -> double { return ((((oCentre != 0.0) && (k < a)) ? (v + (js::get_elem<double>(shift, k) * oCentre)) : v)); })); __o60->cov = js::cast<js::Array<js::Array<double>>>(covInt.slice(0.0, js::cast<js::Opt<double>>((a + pX))).map([&](js::Array<double> r) -> js::Array<double> { return r.slice(0.0, js::cast<js::Opt<double>>((a + pX))); })); return __o60; }()));  // clmm.ts:1076
-  (js::deref(result, "clmmState")->clmmState = js::cast<js::Opt<js::Obj<::rs::models::clmm::ClmmState>>>([&]() { auto __o61 = js::make<::rs::models::clmm::ClmmState>(); __o61->problem = [&]() { auto __o62 = js::make<::rs::models::clmCore::ClmProblem>(); js::spread_fields(__o62, problem); __o62->X = X; __o62->offset = offsetGiven; return __o62; }(); __o61->A = A; __o61->q = q; __o61->psi = psiGiven; __o61->cov = cov; __o61->exps = exps; __o61->nFixed = (a + pX); __o61->covNames = covNames; __o61->location = location; __o61->xKeep = xKeep; __o61->xNames = xNames; __o61->xCentre = xCentre; __o61->xExp = xExp; __o61->structure = given; __o61->u = js::deref(fin, "u")->u; if (js::is_undefined(ownFit)) {  } else { __o61->own = ownFit; } return __o61; }()));  // clmm.ts:1081
-  ::rs::models::formulaPredict::attachFormulaInfo<js::Obj<::rs::models::clmm::ClmmResult>>(result, location);  // clmm.ts:1082
-  return ::rs::internal::warnings::reported<js::Obj<::rs::models::clmm::ClmmResult>>(js::arg_copy(js::String("clmm")), result, js::Array<js::Value>{});  // clmm.ts:1083
+    (t += (js::get(js::deref(js::get(A, js::ii(i)), "vals")->vals, js::ii(r)) * js::get(js::deref(fin, "u")->u, js::get(js::deref(js::get(A, js::ii(i)), "cols")->cols, js::ii(r)))));  // clmm.ts:1157
+  }  // clmm.ts:1157
+  double lin = (js::get(base, js::ii(i)) + t);  // clmm.ts:1158
+  return js::Math::exp(::rs::models::clmCore::logCategoryProbability(((k == (J - 1.0)) ? js::Infinity : (js::get(thr, k) - lin)), ((k == 0.0) ? (-js::Infinity) : (js::get(thr, (k - 1.0)) - lin)), link));  // clmm.ts:1159
+}));  // clmm.ts:1155
+  double logLik = (-::rs::internal::summary::ldexp(nll, wExp));  // clmm.ts:1161
+  double nobs = js::cast<double>(wRaw.reduce([&](double t, double w) -> double { return (t + w); }, 0.0));  // clmm.ts:1162
+  double edf = ((a + pX) + js::length(tau));  // clmm.ts:1163
+  js::Array<js::String> coefNames = js::array_lit<js::String>{js::spread(thrNames), js::spread(xNames)}.a;  // clmm.ts:1164
+  js::Obj<::rs::models::mixedStructure::FixedPartDesign> fd = ::rs::models::mixedStructure::fixedPartDesign(formula, frameData, js::cast<js::Opt<js::Obj<::rs::models::mixedStructure::MixedModelStructureOptions>>>([&]() { auto __o65 = js::make<::rs::models::mixedStructure::MixedModelStructureOptions>(); if (js::is_undefined(levels)) {  } else { __o65->levels = levels; } if (js::is_undefined(contrasts)) {  } else { __o65->contrasts = contrasts; } return __o65; }()), js::cast<js::Opt<bool>>(true));  // clmm.ts:1165
+  js::Array<double> places = ::rs::models::mixedStructure::keptColumns(s, js::arg_copy(js::cast<js::Obj<::rs::_anon::keptColumns_design>>(js::deref(fd, "fixedDesign")->fixedDesign)));  // clmm.ts:1168
+  js::Array<double> xKeep = js::cast<js::Array<double>>(xIdx.map([&](double j) -> double { return js::get(places, j); }));  // clmm.ts:1169
+  js::Obj<::rs::models::formulaPredict::FormulaModelInfo> location = ::rs::models::formulaPredict::formulaModelInfo(js::arg_copy(js::deref(fd, "parsed")->parsed), js::arg_copy(js::deref(fd, "fixedDesign")->fixedDesign), frameData, contrasts, js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::nullish<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::deref(::rs::models::formula::splitBarTerms(js::arg_copy(js::deref(js::deref(fd, "parsed")->parsed, "rhs")->rhs)), "fixed")->fixed, [&]() { return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o66 = js::make<::rs::_anon::ParsedFormula_rhs3>(); __o66->type = js::String("num"); __o66->value = 1.0; __o66->text = js::String("1"); return __o66; }()); })));  // clmm.ts:1170
+  js::Obj<::rs::models::clmm::ClmmResult> result = [&]() { auto __o67 = js::make<::rs::models::clmm::ClmmResult>(); __o67->formula = formula; __o67->link = link; __o67->threshold = threshold; __o67->nAGQ = nAGQ; __o67->coefficients = js::array_lit<double>{js::spread(alphaR), js::spread(betaR)}.a; __o67->coefNames = coefNames; __o67->alpha = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(thrNames.map([&](js::String nm, double i) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{nm, js::get(alphaR, js::ii(i))}; }))); __o67->beta = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(xNames.map([&](js::String nm, double i) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{nm, js::get(betaR, js::ii(i))}; }))); __o67->tau = tau; __o67->stDev = js::cast<js::Array<double>>(varCorr.flatMap([&](js::Obj<::rs::models::clmm::ClmmVarCorr> v) -> js::Array<double> { return js::deref(v, "stdDev")->stdDev; })); __o67->varCorr = varCorr; __o67->ranef = ranef; __o67->tJac = js::cast<js::Array<js::Array<double>>>(tJac.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); })); __o67->yLevels = yLevels; __o67->logLik = logLik; __o67->edf = edf; __o67->nobs = nobs; __o67->n = n; __o67->aic = (((-2.0) * logLik) + (2.0 * edf)); __o67->bic = (((-2.0) * logLik) + (js::Math::log(nobs) * edf)); __o67->fittedValues = fittedValues; __o67->gradient = gradient; __o67->maxGradient = js::cast<double>(gradient.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)); __o67->condH = (js::deref(range, "max")->max_ / js::deref(range, "min")->min_); __o67->convergence = [&]() { auto __o68 = js::make<::rs::_anon::ClmResult_convergence>(); __o68->code = code; __o68->message = message; return __o68; }(); __o67->rows = rows.slice(); __o67->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(warnings))}.a; return __o67; }();  // clmm.ts:1171
+  js::Array<js::String> covNames = js::array_lit<js::String>{js::spread(coefNames), js::spread(js::cast<js::Array<js::String>>(freeOut.map([&](double k) -> js::String { return js::concat(js::String("ST"), (k + 1.0)); })))}.a;  // clmm.ts:1179
+  js::Array<double> psiGiven = ((oCentre == 0.0) ? own : js::cast<js::Array<double>>(own.map([&](double v, double k) -> double { return (((k < a) ? (v + (js::get_elem<double>(shift, k) * oCentre)) : v)); })));  // clmm.ts:1181
+  bool farX = xCentre.some([&](double c, double k) -> bool { return (js::Math::abs(c) > ::rs::internal::summary::ldexp(1000.0, js::get(xExp, js::ii(k)))); });  // clmm.ts:1182
+  js::Opt<js::Obj<::rs::_anon::ClmmState_own>> ownFit = ((js::is_undefined(T) && !farX) ? js::cast<js::Opt<js::Obj<::rs::_anon::ClmmState_own>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::_anon::ClmmState_own>>>([&]() { auto __o69 = js::make<::rs::_anon::ClmmState_own>(); __o69->T = js::nullish<js::Array<js::Array<double>>>(T, [&]() { return js::cast<js::Array<js::Array<double>>>(xNames.map([&](js::String _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(xNames.map([&](js::String ___, double j) -> double { return (((i == j) ? 1.0 : 0.0)); })); })); }); __o69->psi = js::cast<js::Array<double>>(psi.slice(0.0, js::cast<js::Opt<double>>((a + pX))).map([&](double v, double k) -> double { return ((((oCentre != 0.0) && (k < a)) ? (v + (js::get_elem<double>(shift, k) * oCentre)) : v)); })); __o69->cov = js::cast<js::Array<js::Array<double>>>(covInt.slice(0.0, js::cast<js::Opt<double>>((a + pX))).map([&](js::Array<double> r) -> js::Array<double> { return r.slice(0.0, js::cast<js::Opt<double>>((a + pX))); })); return __o69; }()));  // clmm.ts:1183
+  (js::deref(result, "clmmState")->clmmState = js::cast<js::Opt<js::Obj<::rs::models::clmm::ClmmState>>>([&]() { auto __o70 = js::make<::rs::models::clmm::ClmmState>(); __o70->problem = [&]() { auto __o71 = js::make<::rs::models::clmCore::ClmProblem>(); js::spread_fields(__o71, problem); __o71->X = X; __o71->offset = offsetGiven; return __o71; }(); __o70->A = A; __o70->q = q; __o70->psi = psiGiven; __o70->cov = cov; __o70->exps = exps; __o70->nFixed = (a + pX); __o70->covNames = covNames; __o70->location = location; __o70->xKeep = xKeep; __o70->xNames = xNames; __o70->xCentre = xCentre; __o70->xExp = xExp; __o70->structure = given; __o70->u = js::deref(fin, "u")->u; if (js::is_undefined(ownFit)) {  } else { __o70->own = ownFit; } return __o70; }()));  // clmm.ts:1188
+  ::rs::models::formulaPredict::attachFormulaInfo<js::Obj<::rs::models::clmm::ClmmResult>>(result, location);  // clmm.ts:1189
+  return ::rs::internal::warnings::reported<js::Obj<::rs::models::clmm::ClmmResult>>(js::arg_copy(js::String("clmm")), result, js::Array<js::Value>{});  // clmm.ts:1190
 }
 
-// clmm.ts:1086
+// clmm.ts:1193
 js::Array<double> startThresholds(const js::Array<double>& y, const js::Array<double>& w, double J, const js::Array<js::Array<double>>& tJac, const js::String& link) {
-  js::Array<double> counts = js::Array<double>::of_length(J).fill(0.0);  // clmm.ts:1087
+  js::Array<double> counts = js::Array<double>::of_length(J).fill(0.0);  // clmm.ts:1194
   y.forEach([&](double k, double i) -> void {
-  (js::ref(counts, k) = (js::get(counts, k) + js::get(w, js::ii(i))));  // clmm.ts:1088
-});  // clmm.ts:1088
-  double total = js::cast<double>(counts.reduce([&](double t, double v) -> double { return (t + v); }, 0.0));  // clmm.ts:1089
-  double cum = 0.0;  // clmm.ts:1090
-  js::Array<double> theta = js::Array<double>{};  // clmm.ts:1091
+  (js::ref(counts, k) = (js::get(counts, k) + js::get(w, js::ii(i))));  // clmm.ts:1195
+});  // clmm.ts:1195
+  double total = js::cast<double>(counts.reduce([&](double t, double v) -> double { return (t + v); }, 0.0));  // clmm.ts:1196
+  double cum = 0.0;  // clmm.ts:1197
+  js::Array<double> theta = js::Array<double>{};  // clmm.ts:1198
   for (double j = 0.0; (j < (J - 1.0)); j++) {
-    (cum += js::get(counts, js::ii(j)));  // clmm.ts:1093
-    theta.push(::rs::models::clmCore::linkQuantile(js::Math::min(js::Math::max((cum / total), 0.001), (1.0 - 0.001)), js::arg_copy(((link == std::string_view("cauchit", 7)) ? js::String("probit") : link))));  // clmm.ts:1094
-  }  // clmm.ts:1092
+    (cum += js::get(counts, js::ii(j)));  // clmm.ts:1200
+    theta.push(::rs::models::clmCore::linkQuantile(js::Math::min(js::Math::max((cum / total), 0.001), (1.0 - 0.001)), js::arg_copy(((link == std::string_view("cauchit", 7)) ? js::String("probit") : link))));  // clmm.ts:1201
+  }  // clmm.ts:1199
   for (double j = 1.0; (j < js::length(theta)); j++) {
     if (!((js::get(theta, js::ii(j)) > js::get(theta, js::ii((j - 1.0)))))) {
-      (js::ref(theta, js::ii(j)) = (js::get(theta, js::ii((j - 1.0))) + 0.1));  // clmm.ts:1096
-    }  // clmm.ts:1096
-  }  // clmm.ts:1096
-  double k = js::length(js::get(tJac, js::ii(0.0)));  // clmm.ts:1097
-  js::Array<js::Array<double>> A = js::Array_from_length<js::Array<double>>(k, [&](js::Value _u, double r) -> js::Array<double> { return js::Array_from_length<double>(k, [&](js::Value _u, double c) -> double { return js::cast<double>(tJac.reduce([&](double t, js::Array<double> row) -> double { return (t + (js::get(row, js::ii(r)) * js::get(row, js::ii(c)))); }, 0.0)); }); });  // clmm.ts:1098
-  js::Array<double> bv = js::Array_from_length<double>(k, [&](js::Value _u, double r) -> double { return js::cast<double>(tJac.reduce([&](double t, js::Array<double> row, double j) -> double { return (t + (js::get(row, js::ii(r)) * js::get(theta, js::ii(j)))); }, 0.0)); });  // clmm.ts:1099
-  return js::cast<js::Array<double>>(::rs::linalg::chol::chol2inv(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(::rs::linalg::chol::chol(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(A)))).map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double t, double v, double c) -> double { return (t + (v * js::get(bv, js::ii(c)))); }, 0.0)); }));  // clmm.ts:1100
+      (js::ref(theta, js::ii(j)) = (js::get(theta, js::ii((j - 1.0))) + 0.1));  // clmm.ts:1203
+    }  // clmm.ts:1203
+  }  // clmm.ts:1203
+  double k = js::length(js::get(tJac, js::ii(0.0)));  // clmm.ts:1204
+  js::Array<js::Array<double>> A = js::Array_from_length<js::Array<double>>(k, [&](js::Value _u, double r) -> js::Array<double> { return js::Array_from_length<double>(k, [&](js::Value _u, double c) -> double { return js::cast<double>(tJac.reduce([&](double t, js::Array<double> row) -> double { return (t + (js::get(row, js::ii(r)) * js::get(row, js::ii(c)))); }, 0.0)); }); });  // clmm.ts:1205
+  js::Array<double> bv = js::Array_from_length<double>(k, [&](js::Value _u, double r) -> double { return js::cast<double>(tJac.reduce([&](double t, js::Array<double> row, double j) -> double { return (t + (js::get(row, js::ii(r)) * js::get(theta, js::ii(j)))); }, 0.0)); });  // clmm.ts:1206
+  return js::cast<js::Array<double>>(::rs::linalg::chol::chol2inv(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(::rs::linalg::chol::chol(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(A)))).map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double t, double v, double c) -> double { return (t + (v * js::get(bv, js::ii(c)))); }, 0.0)); }));  // clmm.ts:1207
 }
 
-// clmm.ts:1103
+// clmm.ts:1210
 js::Obj<::rs::models::clmm::ClmmState> stateOf(const js::Obj<::rs::models::clmm::ClmmResult>& fit, const js::String& fn) {
-  js::Opt<js::Obj<::rs::models::clmm::ClmmState>> st = ::rs::models::clmm::clmmState(js::cast<js::Value>(fit));  // clmm.ts:1104
+  js::Opt<js::Obj<::rs::models::clmm::ClmmState>> st = ::rs::models::clmm::clmmState(js::cast<js::Value>(fit));  // clmm.ts:1211
   if (js::is_undefined(st)) {
-    throw js::TypeError(js::concat(fn, js::String(": the first argument must be a fit returned by clmm")));  // clmm.ts:1105
-  }  // clmm.ts:1105
-  return js::cast<js::Obj<::rs::models::clmm::ClmmState>>(st);  // clmm.ts:1106
-}
-
-// clmm.ts:1143
-js::Obj<::rs::models::clmm::ClmmSummaryResult> clmmSummary(const js::Obj<::rs::models::clmm::ClmmResult>& fit) {
-  js::Obj<::rs::models::clmm::ClmmState> st = ::rs::models::clmm::stateOf(fit, js::arg_copy(js::String("clmmSummary")));  // clmm.ts:1144
-  js::Array<js::Array<double>> values = js::cast<js::Array<js::Array<double>>>(js::deref(fit, "coefficients")->coefficients.map([&](double est, double i) -> js::Array<double> {
-  double se = [&]() -> double { auto __arg63 = js::Math::sqrt(js::get(js::get_row(js::deref(st, "cov")->cov, js::ii(i)), js::ii(i))); auto __arg64 = (-js::get(js::deref(st, "exps")->exps, js::ii(i))); return ::rs::internal::summary::ldexp(__arg63, __arg64); }();  // clmm.ts:1146
-  double z = (est / se);  // clmm.ts:1147
-  return js::Array<double>{est, se, z, (2.0 * (js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(z))))))))};  // clmm.ts:1148
-}));  // clmm.ts:1145
-  return js::cast<js::Obj<::rs::models::clmm::ClmmSummaryResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::clmmSummary_Anon>>(js::arg_copy(js::String("clmmSummary")), [&]() { auto __o65 = js::make<::rs::_anon::clmmSummary_Anon>(); __o65->rows = js::deref(fit, "coefNames")->coefNames.slice(); __o65->columns = std::array<js::String, 4>{js::String("Estimate"), js::String("Std. Error"), js::String("z value"), js::String("Pr(>|z|)")}; __o65->values = values; __o65->varCorr = js::deref(fit, "varCorr")->varCorr; __o65->warnings = js::deref(fit, "warnings")->warnings.slice(); return __o65; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // clmm.ts:1150
-}
-
-// clmm.ts:1185
-js::Obj<::rs::models::clmm::ClmmVcovResult> clmmVcov(const js::Obj<::rs::models::clmm::ClmmResult>& fit) {
-  js::Obj<::rs::models::clmm::ClmmState> st = ::rs::models::clmm::stateOf(fit, js::arg_copy(js::String("clmmVcov")));  // clmm.ts:1186
-  return js::cast<js::Obj<::rs::models::clmm::ClmmVcovResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::clmVcov_Anon>>([&]() { auto __o66 = js::make<::rs::_anon::clmVcov_Anon>(); __o66->rows = js::deref(st, "covNames")->covNames.slice(); __o66->columns = js::deref(st, "covNames")->covNames.slice(); __o66->values = js::cast<js::Array<js::Array<double>>>(js::deref(st, "cov")->cov.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return [&]() -> double { auto __arg67 = ::rs::internal::summary::ldexp(v, (-js::get(js::deref(st, "exps")->exps, js::ii(i)))); auto __arg68 = (-js::get(js::deref(st, "exps")->exps, js::ii(j))); return ::rs::internal::summary::ldexp(__arg67, __arg68); }(); })); })); __o66->warnings = js::Array<js::Undefined>{}; return __o66; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::clmm::ClmmResult>>{fit}))));  // clmm.ts:1187
-}
-
-// clmm.ts:1239
-js::Obj<::rs::models::clmm::ClmmPredictResult> clmmPredict(const js::Obj<::rs::models::clmm::ClmmResult>& fit, const js::Opt<js::Obj<::rs::models::clmm::ClmmPredictOptions>>& options__arg) {
-  js::Obj<::rs::models::clmm::ClmmPredictOptions> options = js::defaulted<js::Obj<::rs::models::clmm::ClmmPredictOptions>>(options__arg, [&]() { return [&]() { auto __o70 = js::make<::rs::models::clmm::ClmmPredictOptions>();  return __o70; }(); });
-  if (!js::options_known(options, ::rs::models::clmm::CLMM_PREDICT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::clmm::CLMM_PREDICT_KEYS), js::arg_copy(js::String("clmmPredict"))); }  // clmm.ts:1241
-  js::Obj<::rs::models::clmm::ClmmPredictResult> out = ::rs::models::clmm::clmmPredictRows(fit, js::cast<js::Opt<js::Obj<::rs::models::clmm::ClmmPredictOptions>>>(options));  // clmm.ts:1242
-  if (!js::is_undefined([&]() -> js::Value { auto __o71 = (js::cast<js::Opt<js::Obj<::rs::_anon::lmerPredict_Anon>>>(options)); if (js::is_nullish(__o71)) return js::cast<js::Value>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::lmerPredict_Anon>>(__o71), "newdata")->newdata; }())) {
-    return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::models::clmm::ClmmPredictResult>>(out, js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::clmm::ClmmResult>>{fit})));  // clmm.ts:1243
-  }  // clmm.ts:1243
-  js::Obj<::rs::models::clmm::ClmmPredictResult> padded = ::rs::models::naAction::padFields<js::Obj<::rs::models::clmm::ClmmPredictResult>>(js::cast<js::Value>(fit), out, js::arg_copy(js::Array<js::String>{js::String("values")}));  // clmm.ts:1245
-  return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::models::clmm::ClmmPredictResult>>([&]() { auto __o72 = js::make<::rs::models::clmm::ClmmPredictResult>(); js::spread_fields(__o72, padded); __o72->rows = js::length(js::deref(padded, "values")->values); return __o72; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::clmm::ClmmResult>>{fit})));  // clmm.ts:1246
+    throw js::TypeError(js::concat(fn, js::String(": the first argument must be a fit returned by clmm")));  // clmm.ts:1212
+  }  // clmm.ts:1212
+  return js::cast<js::Obj<::rs::models::clmm::ClmmState>>(st);  // clmm.ts:1213
 }
 
 // clmm.ts:1250
+js::Obj<::rs::models::clmm::ClmmSummaryResult> clmmSummary(const js::Obj<::rs::models::clmm::ClmmResult>& fit) {
+  js::Obj<::rs::models::clmm::ClmmState> st = ::rs::models::clmm::stateOf(fit, js::arg_copy(js::String("clmmSummary")));  // clmm.ts:1251
+  js::Array<js::Array<double>> values = js::cast<js::Array<js::Array<double>>>(js::deref(fit, "coefficients")->coefficients.map([&](double est, double i) -> js::Array<double> {
+  double se = [&]() -> double { auto __arg72 = js::Math::sqrt(js::get(js::get_row(js::deref(st, "cov")->cov, js::ii(i)), js::ii(i))); auto __arg73 = (-js::get(js::deref(st, "exps")->exps, js::ii(i))); return ::rs::internal::summary::ldexp(__arg72, __arg73); }();  // clmm.ts:1253
+  double z = (est / se);  // clmm.ts:1254
+  return js::Array<double>{est, se, z, (2.0 * (js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(z))))))))};  // clmm.ts:1255
+}));  // clmm.ts:1252
+  return js::cast<js::Obj<::rs::models::clmm::ClmmSummaryResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::clmmSummary_Anon>>(js::arg_copy(js::String("clmmSummary")), [&]() { auto __o74 = js::make<::rs::_anon::clmmSummary_Anon>(); __o74->rows = js::deref(fit, "coefNames")->coefNames.slice(); __o74->columns = std::array<js::String, 4>{js::String("Estimate"), js::String("Std. Error"), js::String("z value"), js::String("Pr(>|z|)")}; __o74->values = values; __o74->varCorr = js::deref(fit, "varCorr")->varCorr; __o74->warnings = js::deref(fit, "warnings")->warnings.slice(); return __o74; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // clmm.ts:1257
+}
+
+// clmm.ts:1292
+js::Obj<::rs::models::clmm::ClmmVcovResult> clmmVcov(const js::Obj<::rs::models::clmm::ClmmResult>& fit) {
+  js::Obj<::rs::models::clmm::ClmmState> st = ::rs::models::clmm::stateOf(fit, js::arg_copy(js::String("clmmVcov")));  // clmm.ts:1293
+  return js::cast<js::Obj<::rs::models::clmm::ClmmVcovResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::clmVcov_Anon>>([&]() { auto __o75 = js::make<::rs::_anon::clmVcov_Anon>(); __o75->rows = js::deref(st, "covNames")->covNames.slice(); __o75->columns = js::deref(st, "covNames")->covNames.slice(); __o75->values = js::cast<js::Array<js::Array<double>>>(js::deref(st, "cov")->cov.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return [&]() -> double { auto __arg76 = ::rs::internal::summary::ldexp(v, (-js::get(js::deref(st, "exps")->exps, js::ii(i)))); auto __arg77 = (-js::get(js::deref(st, "exps")->exps, js::ii(j))); return ::rs::internal::summary::ldexp(__arg76, __arg77); }(); })); })); __o75->warnings = js::Array<js::Undefined>{}; return __o75; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::clmm::ClmmResult>>{fit}))));  // clmm.ts:1294
+}
+
+// clmm.ts:1346
+js::Obj<::rs::models::clmm::ClmmPredictResult> clmmPredict(const js::Obj<::rs::models::clmm::ClmmResult>& fit, const js::Opt<js::Obj<::rs::models::clmm::ClmmPredictOptions>>& options__arg) {
+  js::Obj<::rs::models::clmm::ClmmPredictOptions> options = js::defaulted<js::Obj<::rs::models::clmm::ClmmPredictOptions>>(options__arg, [&]() { return [&]() { auto __o79 = js::make<::rs::models::clmm::ClmmPredictOptions>();  return __o79; }(); });
+  if (!js::options_known(options, ::rs::models::clmm::CLMM_PREDICT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::clmm::CLMM_PREDICT_KEYS), js::arg_copy(js::String("clmmPredict"))); }  // clmm.ts:1348
+  js::Obj<::rs::models::clmm::ClmmPredictResult> out = ::rs::models::clmm::clmmPredictRows(fit, js::cast<js::Opt<js::Obj<::rs::models::clmm::ClmmPredictOptions>>>(options));  // clmm.ts:1349
+  if (!js::is_undefined([&]() -> js::Value { auto __o80 = (js::cast<js::Opt<js::Obj<::rs::_anon::lmerPredict_Anon>>>(options)); if (js::is_nullish(__o80)) return js::cast<js::Value>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::lmerPredict_Anon>>(__o80), "newdata")->newdata; }())) {
+    return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::models::clmm::ClmmPredictResult>>(out, js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::clmm::ClmmResult>>{fit})));  // clmm.ts:1350
+  }  // clmm.ts:1350
+  js::Obj<::rs::models::clmm::ClmmPredictResult> padded = ::rs::models::naAction::padFields<js::Obj<::rs::models::clmm::ClmmPredictResult>>(js::cast<js::Value>(fit), out, js::arg_copy(js::Array<js::String>{js::String("values")}));  // clmm.ts:1352
+  return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::models::clmm::ClmmPredictResult>>([&]() { auto __o81 = js::make<::rs::models::clmm::ClmmPredictResult>(); js::spread_fields(__o81, padded); __o81->rows = js::length(js::deref(padded, "values")->values); return __o81; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::clmm::ClmmResult>>{fit})));  // clmm.ts:1353
+}
+
+// clmm.ts:1357
 js::Obj<::rs::models::clmm::ClmmPredictResult> clmmPredictRows(const js::Obj<::rs::models::clmm::ClmmResult>& fit, const js::Opt<js::Obj<::rs::models::clmm::ClmmPredictOptions>>& options__arg) {
-  js::Obj<::rs::models::clmm::ClmmPredictOptions> options = js::defaulted<js::Obj<::rs::models::clmm::ClmmPredictOptions>>(options__arg, [&]() { return [&]() { auto __o74 = js::make<::rs::models::clmm::ClmmPredictOptions>();  return __o74; }(); });
-  js::Obj<::rs::models::clmm::ClmmState> st = ::rs::models::clmm::stateOf(fit, js::arg_copy(js::String("clmmPredict")));  // clmm.ts:1251
-  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("prob"); });  // clmm.ts:1252
+  js::Obj<::rs::models::clmm::ClmmPredictOptions> options = js::defaulted<js::Obj<::rs::models::clmm::ClmmPredictOptions>>(options__arg, [&]() { return [&]() { auto __o83 = js::make<::rs::models::clmm::ClmmPredictOptions>();  return __o83; }(); });
+  js::Obj<::rs::models::clmm::ClmmState> st = ::rs::models::clmm::stateOf(fit, js::arg_copy(js::String("clmmPredict")));  // clmm.ts:1358
+  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("prob"); });  // clmm.ts:1359
   if (!js::Array<js::String>{js::String("prob"), js::String("class"), js::String("cum.prob"), js::String("linear.predictor")}.includes(type)) {
-    throw js::RangeError(js::String("'type' should be one of \"prob\", \"class\", \"cum.prob\", \"linear.predictor\""));  // clmm.ts:1253
-  }  // clmm.ts:1253
-  bool conditional = js::nullish<bool>(js::deref(options, "conditional")->conditional, [&]() { return false; });  // clmm.ts:1254
-  js::Obj<::rs::models::clmCore::ClmProblem> p = js::deref(st, "problem")->problem;  // clmm.ts:1255
-  double a = js::length(js::get(js::deref(p, "tJac")->tJac, js::ii(0.0)));  // clmm.ts:1256
-  double pX = js::length(js::deref(st, "xKeep")->xKeep);  // clmm.ts:1256
-  js::Array<double> thr = js::cast<js::Array<double>>(js::deref(p, "tJac")->tJac.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double t, double v, double k) -> double { return (t + (v * js::get(js::deref(st, "psi")->psi, js::ii(k)))); }, 0.0)); }));  // clmm.ts:1257
-  js::Array<js::Array<double>> X = js::hole<js::Array<js::Array<double>>>();  // clmm.ts:1258
-  js::Array<double> offset = js::hole<js::Array<double>>();  // clmm.ts:1258
-  js::Array<double> re = js::hole<js::Array<double>>();  // clmm.ts:1258
-  double nRows = js::NaN;  // clmm.ts:1258
+    throw js::RangeError(js::String("'type' should be one of \"prob\", \"class\", \"cum.prob\", \"linear.predictor\""));  // clmm.ts:1360
+  }  // clmm.ts:1360
+  bool conditional = js::nullish<bool>(js::deref(options, "conditional")->conditional, [&]() { return false; });  // clmm.ts:1361
+  js::Obj<::rs::models::clmCore::ClmProblem> p = js::deref(st, "problem")->problem;  // clmm.ts:1362
+  double a = js::length(js::get(js::deref(p, "tJac")->tJac, js::ii(0.0)));  // clmm.ts:1363
+  double pX = js::length(js::deref(st, "xKeep")->xKeep);  // clmm.ts:1363
+  js::Array<double> thr = js::cast<js::Array<double>>(js::deref(p, "tJac")->tJac.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double t, double v, double k) -> double { return (t + (v * js::get(js::deref(st, "psi")->psi, js::ii(k)))); }, 0.0)); }));  // clmm.ts:1364
+  js::Array<js::Array<double>> X = js::hole<js::Array<js::Array<double>>>();  // clmm.ts:1365
+  js::Array<double> offset = js::hole<js::Array<double>>();  // clmm.ts:1365
+  js::Array<double> re = js::hole<js::Array<double>>();  // clmm.ts:1365
+  double nRows = js::NaN;  // clmm.ts:1365
   if (js::is_undefined(js::deref(options, "newdata")->newdata)) {
-    (X = js::deref(p, "X")->X);  // clmm.ts:1260
-    (offset = js::deref(p, "offset")->offset);  // clmm.ts:1260
-    (nRows = js::length(js::deref(p, "y")->y));  // clmm.ts:1260
-    (re = js::cast<js::Array<double>>(js::deref(st, "A")->A.map([&](js::Obj<::rs::_anon::fitFrailty_AnonItem> row) -> double { return ((conditional ? js::cast<double>(js::deref(row, "cols")->cols.reduce([&](double t, double c, double r) -> double { return (t + (js::get(js::deref(row, "vals")->vals, js::ii(r)) * js::get(js::deref(st, "u")->u, c))); }, 0.0)) : 0.0)); })));  // clmm.ts:1261
-  }  // clmm.ts:1259
+    (X = js::deref(p, "X")->X);  // clmm.ts:1367
+    (offset = js::deref(p, "offset")->offset);  // clmm.ts:1367
+    (nRows = js::length(js::deref(p, "y")->y));  // clmm.ts:1367
+    (re = js::cast<js::Array<double>>(js::deref(st, "A")->A.map([&](js::Obj<::rs::_anon::fitFrailty_AnonItem> row) -> double { return ((conditional ? js::cast<double>(js::deref(row, "cols")->cols.reduce([&](double t, double c, double r) -> double { return (t + (js::get(js::deref(row, "vals")->vals, js::ii(r)) * js::get(js::deref(st, "u")->u, c))); }, 0.0)) : 0.0)); })));  // clmm.ts:1368
+  }  // clmm.ts:1366
   else {
-    js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> nd = js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::deref(options, "newdata")->newdata);  // clmm.ts:1263
+    js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> nd = js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::deref(options, "newdata")->newdata);  // clmm.ts:1370
     if (js::is_undefined(::rs::models::inputRows::dataRowCount(nd, js::arg_copy(js::Array<js::String>{})))) {
-      throw js::TypeError(js::String("cannot determine the number of rows in newdata"));  // clmm.ts:1264
-    }  // clmm.ts:1264
-    js::Obj<::rs::_anon::predictionMatrix_Result> pm = ::rs::models::formulaPredict::predictionMatrix(js::arg_copy(js::deref(st, "location")->location), nd);  // clmm.ts:1265
-    js::Array<double> colIdx = js::deref(st, "xKeep")->xKeep;  // clmm.ts:1266
-    (X = js::cast<js::Array<js::Array<double>>>(js::deref(pm, "x")->x.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(colIdx.map([&](double j, double k) -> double { return ::rs::internal::summary::ldexp((js::get(r, j) - js::get(js::deref(st, "xCentre")->xCentre, js::ii(k))), (-js::get(js::deref(st, "xExp")->xExp, js::ii(k)))); })); })));  // clmm.ts:1267
-    (offset = js::deref(pm, "offset")->offset);  // clmm.ts:1268
-    (nRows = js::deref(pm, "n")->n);  // clmm.ts:1268
-    (re = js::Array<double>::of_length(nRows).fill(0.0));  // clmm.ts:1269
+      throw js::TypeError(js::String("cannot determine the number of rows in newdata"));  // clmm.ts:1371
+    }  // clmm.ts:1371
+    js::Obj<::rs::_anon::predictionMatrix_Result> pm = ::rs::models::formulaPredict::predictionMatrix(js::arg_copy(js::deref(st, "location")->location), nd);  // clmm.ts:1372
+    js::Array<double> colIdx = js::deref(st, "xKeep")->xKeep;  // clmm.ts:1373
+    (X = js::cast<js::Array<js::Array<double>>>(js::deref(pm, "x")->x.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(colIdx.map([&](double j, double k) -> double { return ::rs::internal::summary::ldexp((js::get(r, j) - js::get(js::deref(st, "xCentre")->xCentre, js::ii(k))), (-js::get(js::deref(st, "xExp")->xExp, js::ii(k)))); })); })));  // clmm.ts:1374
+    (offset = js::deref(pm, "offset")->offset);  // clmm.ts:1375
+    (nRows = js::deref(pm, "n")->n);  // clmm.ts:1375
+    (re = js::Array<double>::of_length(nRows).fill(0.0));  // clmm.ts:1376
     if (conditional) {
       for (js::Obj<::rs::models::clmm::ClmmRanef> t : js::arg_copy(js::deref(fit, "ranef")->ranef)) {
-        js::Opt<js::Obj<::rs::models::mixedStructure::RandomEffectsTerm>> term = js::deref(js::deref(st, "structure")->structure, "terms")->terms.find([&](js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> x) -> bool { return ((js::deref(js::get(js::deref(js::deref(st, "structure")->structure, "groups")->groups, js::deref(x, "group")->group), "name")->name == js::deref(t, "group")->group) && (js::deref(x, "columns")->columns.join() == js::deref(t, "columns")->columns.join())); });  // clmm.ts:1272
+        js::Opt<js::Obj<::rs::models::mixedStructure::RandomEffectsTerm>> term = js::deref(js::deref(st, "structure")->structure, "terms")->terms.find([&](js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> x) -> bool { return ((js::deref(js::get(js::deref(js::deref(st, "structure")->structure, "groups")->groups, js::deref(x, "group")->group), "name")->name == js::deref(t, "group")->group) && (js::deref(x, "columns")->columns.join() == js::deref(t, "columns")->columns.join())); });  // clmm.ts:1379
         if (js::is_undefined(term)) {
           continue;
-        }  // clmm.ts:1273
-        js::Array<js::String> vars = js::s_split(js::deref(t, "group")->group, js::String(":"));  // clmm.ts:1274
-        js::Opt<js::String> without = vars.find([&](js::String v) -> bool { return !js::has_in(nd, v); });  // clmm.ts:1275
+        }  // clmm.ts:1380
+        js::Array<js::String> vars = js::s_split(js::deref(t, "group")->group, js::String(":"));  // clmm.ts:1381
+        js::Opt<js::String> without = vars.find([&](js::String v) -> bool { return !js::has_in(nd, v); });  // clmm.ts:1382
         if (!js::is_undefined(without)) {
-          throw js::RangeError(js::concat(js::String("clmmPredict: conditional predictions need the grouping factor '"), without, js::String("' in newdata (a level that is not in the fit has the random effects 0)")));  // clmm.ts:1276
-        }  // clmm.ts:1276
-        js::Opt<js::String> absent = js::deref(t, "columns")->columns.find([&](js::String cn) -> bool { return ((cn != std::string_view("(Intercept)", 11)) && !js::has_in(nd, cn)); });  // clmm.ts:1278
+          throw js::RangeError(js::concat(js::String("clmmPredict: conditional predictions need the grouping factor '"), without, js::String("' in newdata (a level that is not in the fit has the random effects 0)")));  // clmm.ts:1383
+        }  // clmm.ts:1383
+        js::Opt<js::String> absent = js::deref(t, "columns")->columns.find([&](js::String cn) -> bool { return ((cn != std::string_view("(Intercept)", 11)) && !js::has_in(nd, cn)); });  // clmm.ts:1385
         if (!js::is_undefined(absent)) {
-          throw js::RangeError(js::concat(js::String("clmmPredict: the random effect '"), absent, js::String("' is not a column of newdata (a factor or a transformed variable in a random term is not supported with newdata)")));  // clmm.ts:1280
-        }  // clmm.ts:1279
+          throw js::RangeError(js::concat(js::String("clmmPredict: the random effect '"), absent, js::String("' is not a column of newdata (a factor or a transformed variable in a random term is not supported with newdata)")));  // clmm.ts:1387
+        }  // clmm.ts:1386
         for (double i = 0.0; (i < nRows); i++) {
           js::String label = js::cast<js::Array<js::String>>(vars.map([&](js::String v) -> js::String {
-  js::Value value = js::get((js::cast<js::Array<js::Value>>(js::get_opt(nd, v))), js::ii(i));  // clmm.ts:1285
-  return (js::is_boolean(value) ? ((js::truthy(value) ? js::String("TRUE") : js::String("FALSE"))) : js::to_string(value));  // clmm.ts:1286
-})).join(js::String(":"));  // clmm.ts:1284
-          double g = js::deref(t, "levels")->levels.indexOf(label);  // clmm.ts:1288
+  js::Value value = js::get((js::cast<js::Array<js::Value>>(js::get_opt(nd, v))), js::ii(i));  // clmm.ts:1392
+  return (js::is_boolean(value) ? ((js::truthy(value) ? js::String("TRUE") : js::String("FALSE"))) : js::to_string(value));  // clmm.ts:1393
+})).join(js::String(":"));  // clmm.ts:1391
+          double g = js::deref(t, "levels")->levels.indexOf(label);  // clmm.ts:1395
           if ((g < 0.0)) {
             continue;
-          }  // clmm.ts:1289
+          }  // clmm.ts:1396
           js::deref(t, "columns")->columns.forEach([&](js::String cn, double c) -> void {
-  double z = ((cn == std::string_view("(Intercept)", 11)) ? 1.0 : ::rs::internal::missing::cellNumber(js::arg_copy([&]() -> js::Value { auto __o75 = (js::cast<js::Opt<js::Array<js::Value>>>(js::get_opt(nd, cn))); if (js::is_nullish(__o75)) return js::cast<js::Value>(js::undefined); return js::get_elem<js::Value>(__o75, i); }())));  // clmm.ts:1291
-  (js::ref(re, js::ii(i)) = (js::get(re, js::ii(i)) + (z * js::get(js::get_row(js::deref(t, "values")->values, g), js::ii(c)))));  // clmm.ts:1292
-});  // clmm.ts:1290
-        }  // clmm.ts:1282
-      }  // clmm.ts:1271
-    }  // clmm.ts:1270
+  double z = ((cn == std::string_view("(Intercept)", 11)) ? 1.0 : ::rs::internal::missing::cellNumber(js::arg_copy([&]() -> js::Value { auto __o84 = (js::cast<js::Opt<js::Array<js::Value>>>(js::get_opt(nd, cn))); if (js::is_nullish(__o84)) return js::cast<js::Value>(js::undefined); return js::get_elem<js::Value>(__o84, i); }())));  // clmm.ts:1398
+  (js::ref(re, js::ii(i)) = (js::get(re, js::ii(i)) + (z * js::get(js::get_row(js::deref(t, "values")->values, g), js::ii(c)))));  // clmm.ts:1399
+});  // clmm.ts:1397
+        }  // clmm.ts:1389
+      }  // clmm.ts:1378
+    }  // clmm.ts:1377
   }
-  (a, js::undefined);  // clmm.ts:1298
-  (pX, js::undefined);  // clmm.ts:1298
+  (a, js::undefined);  // clmm.ts:1405
+  (pX, js::undefined);  // clmm.ts:1405
   js::Array<std::variant<js::Array<double>, js::Array<js::Null>, js::Array<js::String>>> values = js::Array_from_length<std::variant<js::Array<double>, js::Array<js::Null>, js::Array<js::String>>>(nRows, [&](js::Value _u, double i) -> std::variant<js::Array<double>, js::Array<js::Null>, js::Array<js::String>> {
-  double lin = (js::cast<double>(js::get(X, js::ii(i)).reduce([&](double t, double v, double k) -> double { return (t + (v * js::get(js::deref(st, "psi")->psi, js::ii((a + k))))); }, js::get(offset, js::ii(i)))) + js::get(re, js::ii(i)));  // clmm.ts:1300
+  double lin = (js::cast<double>(js::get(X, js::ii(i)).reduce([&](double t, double v, double k) -> double { return (t + (v * js::get(js::deref(st, "psi")->psi, js::ii((a + k))))); }, js::get(offset, js::ii(i)))) + js::get(re, js::ii(i)));  // clmm.ts:1407
   if (js::Number::isNaN(lin)) {
-    return ((type == std::string_view("class", 5)) ? js::cast<std::variant<js::Array<double>, js::Array<js::Null>, js::Array<js::String>>>(js::Array<js::Null>{js::Null{}}) : js::cast<std::variant<js::Array<double>, js::Array<js::Null>, js::Array<js::String>>>(js::cast<js::Array<double>>(js::deref(fit, "yLevels")->yLevels.map([&]() -> double { return js::NaN; }))));  // clmm.ts:1301
-  }  // clmm.ts:1301
+    return ((type == std::string_view("class", 5)) ? js::cast<std::variant<js::Array<double>, js::Array<js::Null>, js::Array<js::String>>>(js::Array<js::Null>{js::Null{}}) : js::cast<std::variant<js::Array<double>, js::Array<js::Null>, js::Array<js::String>>>(js::cast<js::Array<double>>(js::deref(fit, "yLevels")->yLevels.map([&]() -> double { return js::NaN; }))));  // clmm.ts:1408
+  }  // clmm.ts:1408
   if ((type == std::string_view("linear.predictor", 16))) {
-    return js::cast<std::variant<js::Array<double>, js::Array<js::Null>, js::Array<js::String>>>(js::array_lit<double>{js::spread(js::cast<js::Array<double>>(thr.map([&](double v) -> double { return (v - lin); }))), js::Infinity}.a);  // clmm.ts:1302
-  }  // clmm.ts:1302
+    return js::cast<std::variant<js::Array<double>, js::Array<js::Null>, js::Array<js::String>>>(js::array_lit<double>{js::spread(js::cast<js::Array<double>>(thr.map([&](double v) -> double { return (v - lin); }))), js::Infinity}.a);  // clmm.ts:1409
+  }  // clmm.ts:1409
   if ((type == std::string_view("cum.prob", 8))) {
-    return js::cast<std::variant<js::Array<double>, js::Array<js::Null>, js::Array<js::String>>>(js::array_lit<double>{js::spread(js::cast<js::Array<double>>(thr.map([&](double v) -> double { return js::Math::exp(::rs::models::clmCore::linkLogCdf((v - lin), js::arg_copy(js::deref(p, "link")->link))); }))), 1.0}.a);  // clmm.ts:1303
-  }  // clmm.ts:1303
-  js::Array<double> pr = ::rs::models::clmCore::categoryProbabilities(thr, lin, 1.0, js::arg_copy(js::deref(p, "link")->link));  // clmm.ts:1304
+    return js::cast<std::variant<js::Array<double>, js::Array<js::Null>, js::Array<js::String>>>(js::array_lit<double>{js::spread(js::cast<js::Array<double>>(thr.map([&](double v) -> double { return js::Math::exp(::rs::models::clmCore::linkLogCdf((v - lin), js::arg_copy(js::deref(p, "link")->link))); }))), 1.0}.a);  // clmm.ts:1410
+  }  // clmm.ts:1410
+  js::Array<double> pr = ::rs::models::clmCore::categoryProbabilities(thr, lin, 1.0, js::arg_copy(js::deref(p, "link")->link));  // clmm.ts:1411
   if ((type == std::string_view("class", 5))) {
-    double best = 0.0;  // clmm.ts:1305
+    double best = 0.0;  // clmm.ts:1412
     pr.forEach([&](double v, double j) -> void {
   if ((v > js::get(pr, js::ii(best)))) {
-    (best = j);  // clmm.ts:1305
-  }  // clmm.ts:1305
-});  // clmm.ts:1305
-    return js::cast<std::variant<js::Array<double>, js::Array<js::Null>, js::Array<js::String>>>(js::Array<js::String>{js::get(js::deref(fit, "yLevels")->yLevels, js::ii(best))});  // clmm.ts:1305
-  }  // clmm.ts:1305
-  return js::cast<std::variant<js::Array<double>, js::Array<js::Null>, js::Array<js::String>>>(pr);  // clmm.ts:1306
-});  // clmm.ts:1299
-  return [&]() { auto __o76 = js::make<::rs::models::clmm::ClmmPredictResult>(); __o76->rows = nRows; __o76->columns = ((type == std::string_view("class", 5)) ? js::Array<js::String>{js::String("class")} : js::deref(fit, "yLevels")->yLevels.slice()); __o76->values = js::cast<js::Array<js::Array<js::Opt<std::variant<double, js::String>>>>>(values); __o76->warnings = js::Array<js::String>{}; return __o76; }();  // clmm.ts:1308
+    (best = j);  // clmm.ts:1412
+  }  // clmm.ts:1412
+});  // clmm.ts:1412
+    return js::cast<std::variant<js::Array<double>, js::Array<js::Null>, js::Array<js::String>>>(js::Array<js::String>{js::get(js::deref(fit, "yLevels")->yLevels, js::ii(best))});  // clmm.ts:1412
+  }  // clmm.ts:1412
+  return js::cast<std::variant<js::Array<double>, js::Array<js::Null>, js::Array<js::String>>>(pr);  // clmm.ts:1413
+});  // clmm.ts:1406
+  return [&]() { auto __o85 = js::make<::rs::models::clmm::ClmmPredictResult>(); __o85->rows = nRows; __o85->columns = ((type == std::string_view("class", 5)) ? js::Array<js::String>{js::String("class")} : js::deref(fit, "yLevels")->yLevels.slice()); __o85->values = js::cast<js::Array<js::Array<js::Opt<std::variant<double, js::String>>>>>(values); __o85->warnings = js::Array<js::String>{}; return __o85; }();  // clmm.ts:1415
 }
 
-// clmm.ts:1327
+// clmm.ts:1434
 js::Obj<::rs::models::clm::ClmAnovaResult> clmmAnova(const js::Array<js::Obj<::rs::models::clm::OrdinalLikelihoodFit>>& fits) {
   if ((js::length(fits) < 2.0)) {
-    throw js::RangeError(js::String("clmmAnova needs two or more fits"));  // clmm.ts:1328
-  }  // clmm.ts:1328
-  return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::models::clm::ClmAnovaResult>>(::rs::internal::warnings::reported<js::Obj<::rs::models::clm::ClmAnovaResult>>(js::arg_copy(js::String("clmmAnova")), ::rs::models::clm::ordinalLrTable(fits, js::arg_copy(js::cast<js::Array<js::String>>(fits.map([&](js::Obj<::rs::models::clm::OrdinalLikelihoodFit> f, double i) -> js::String { return js::concat(js::String("Model "), (i + 1.0), js::String(": "), js::deref(f, "formula")->formula); })))), js::Array<js::Value>{}), js::cast<js::Array<js::Value>>(fits));  // clmm.ts:1330
+    throw js::RangeError(js::String("clmmAnova needs two or more fits"));  // clmm.ts:1435
+  }  // clmm.ts:1435
+  return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::models::clm::ClmAnovaResult>>(::rs::internal::warnings::reported<js::Obj<::rs::models::clm::ClmAnovaResult>>(js::arg_copy(js::String("clmmAnova")), ::rs::models::clm::ordinalLrTable(fits, js::arg_copy(js::cast<js::Array<js::String>>(fits.map([&](js::Obj<::rs::models::clm::OrdinalLikelihoodFit> f, double i) -> js::String { return js::concat(js::String("Model "), (i + 1.0), js::String(": "), js::deref(f, "formula")->formula); })))), js::Array<js::Value>{}), js::cast<js::Array<js::Value>>(fits));  // clmm.ts:1437
 }
 
-js::Obj<::rs::_anon::EVAL_AT_T> EVAL_AT = js::module_init<js::Obj<::rs::_anon::EVAL_AT_T>>([]() -> js::Obj<::rs::_anon::EVAL_AT_T> { return []() { auto __o77 = js::make<::rs::_anon::EVAL_AT_T>(); __o77->active = false; __o77->logLik = js::NaN; __o77->u = js::Array<double>{}; return __o77; }(); }, "clmm.ts:1333");  // clmm.ts:1333
-// clmm.ts:1336
+js::Obj<::rs::_anon::EVAL_AT_T> EVAL_AT = js::module_init<js::Obj<::rs::_anon::EVAL_AT_T>>([]() -> js::Obj<::rs::_anon::EVAL_AT_T> { return []() { auto __o86 = js::make<::rs::_anon::EVAL_AT_T>(); __o86->active = false; __o86->logLik = js::NaN; __o86->u = js::Array<double>{}; return __o86; }(); }, "clmm.ts:1440");  // clmm.ts:1440
+// clmm.ts:1443
 js::Obj<::rs::_anon::__clmmLogLikAt__Result_> __clmmLogLikAt_(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Obj<::rs::models::clmm::ClmmOptions>& options) {
-  (js::deref(::rs::models::clmm::EVAL_AT, "active")->active = true);  // clmm.ts:1337
+  (js::deref(::rs::models::clmm::EVAL_AT, "active")->active = true);  // clmm.ts:1444
   {
-    js::Finally __finally77([&]() {
-      (js::deref(::rs::models::clmm::EVAL_AT, "active")->active = false);  // clmm.ts:1344
+    js::Finally __finally86([&]() {
+      (js::deref(::rs::models::clmm::EVAL_AT, "active")->active = false);  // clmm.ts:1451
     });
     try {
-      ::rs::models::clmm::clmm(formula, data, js::cast<js::Opt<js::Obj<::rs::models::clmm::ClmmOptions>>>(options));  // clmm.ts:1339
+      ::rs::models::clmm::clmm(formula, data, js::cast<js::Opt<js::Obj<::rs::models::clmm::ClmmOptions>>>(options));  // clmm.ts:1446
     }
     catch (...) {
       js::Caught e = js::Caught::current();
       if (js::seq(e, ::rs::models::clmm::EVAL_AT)) {
-        return [&]() { auto __o79 = js::make<::rs::_anon::__clmmLogLikAt__Result_>(); __o79->logLik = js::deref(::rs::models::clmm::EVAL_AT, "logLik")->logLik; __o79->u = js::deref(::rs::models::clmm::EVAL_AT, "u")->u; return __o79; }();  // clmm.ts:1341
-      }  // clmm.ts:1341
-      js::rethrow(e);  // clmm.ts:1342
+        return [&]() { auto __o88 = js::make<::rs::_anon::__clmmLogLikAt__Result_>(); __o88->logLik = js::deref(::rs::models::clmm::EVAL_AT, "logLik")->logLik; __o88->u = js::deref(::rs::models::clmm::EVAL_AT, "u")->u; return __o88; }();  // clmm.ts:1448
+      }  // clmm.ts:1448
+      js::rethrow(e);  // clmm.ts:1449
     }
   }
-  throw js::Error(js::String("unreachable"));  // clmm.ts:1346
+  throw js::Error(js::String("unreachable"));  // clmm.ts:1453
 }
 
 }  // namespace rs::models::clmm

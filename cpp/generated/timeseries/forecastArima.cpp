@@ -402,7 +402,7 @@ js::Obj<::rs::_anon::MACKINNON_T> MACKINNON = js::module_init<js::Obj<::rs::_ano
 // forecastArima.ts:531
 double ppPValue(double stat, double n, const js::String& type) {
   double N = (n - 1.0);  // forecastArima.ts:532
-  js::Array<double> c = js::cast<js::Array<double>>(js::field_get<js::Array<js::Array<double>>>(::rs::timeseries::forecastArima::MACKINNON, type).map([&](js::Array<double> __p33) -> double { js::Opt<double> b0 = js::cast<js::Opt<double>>(js::get(__p33, 0.0)); js::Opt<double> b1 = js::cast<js::Opt<double>>(js::get(__p33, 1.0)); js::Opt<double> b2 = js::cast<js::Opt<double>>(js::get(__p33, 2.0)); return ((js::cast<double>(b0) + (js::cast<double>(b1) / N)) + (js::cast<double>(b2) / ((N * N)))); }));  // forecastArima.ts:532
+  js::Array<double> c = js::cast<js::Array<double>>(js::field_get<js::Array<js::Array<double>>>(::rs::timeseries::forecastArima::MACKINNON, type).map([&](js::Array<double> __p33) -> double { js::Opt<double> b0 = __p33.get_opt(0.0); js::Opt<double> b1 = __p33.get_opt(1.0); js::Opt<double> b2 = __p33.get_opt(2.0); return ((js::cast<double>(b0) + (js::cast<double>(b1) / N)) + (js::cast<double>(b2) / ((N * N)))); }));  // forecastArima.ts:532
   js::Array<double> P = js::Array<double>{0.01, 0.05, 0.1};  // forecastArima.ts:532
   if ((stat <= js::get(c, js::ii(0.0)))) {
     return 0.01;  // forecastArima.ts:533

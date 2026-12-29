@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyrstats"
-version = "0.2.0"
+version = "0.3.0"
 description = "R's statistics in Python: rStats.js converted to C++, with the same numbers"
 readme = "README.md"
 license = "MIT"

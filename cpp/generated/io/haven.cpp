@@ -395,8 +395,8 @@ js::Opt<js::Obj<::rs::_anon::RawColumn_userMissing>> spssMissing(const js::Opt<j
   js::Array<std::variant<double, js::String>> vals = js::cast<js::Array<std::variant<double, js::String>>>(js::deref(js::opt_ref(m), "values")->values.filter([&](js::Opt<std::variant<double, js::String>> v) -> bool { return !js::is_null(v); }));  // haven.ts:600
   if ((js::deref(js::opt_ref(m), "kind")->kind == std::string_view("range", 5))) {
     auto __d62 = vals;  // haven.ts:602
-    js::Opt<std::variant<double, js::String>> lo = js::cast<js::Opt<std::variant<double, js::String>>>(js::get(__d62, 0.0));
-    js::Opt<std::variant<double, js::String>> hi = js::cast<js::Opt<std::variant<double, js::String>>>(js::get(__d62, 1.0));
+    js::Opt<std::variant<double, js::String>> lo = __d62.get_opt(0.0);
+    js::Opt<std::variant<double, js::String>> hi = __d62.get_opt(1.0);
     js::Array<std::variant<double, js::String>> rest = js::cast<js::Array<std::variant<double, js::String>>>(js::Array_from<std::variant<double, js::String>>(__d62)).slice(2);
     return js::cast<js::Opt<js::Obj<::rs::_anon::RawColumn_userMissing>>>([&]() { auto __o63 = js::make<::rs::_anon::RawColumn_userMissing>(); __o63->values = rest; __o63->range = js::cast<js::Opt<std::array<double, 2>>>(std::array<double, 2>{js::cast<double>(lo), js::cast<double>(hi)}); return __o63; }());  // haven.ts:603
   }  // haven.ts:601

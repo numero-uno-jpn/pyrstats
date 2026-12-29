@@ -11,6 +11,7 @@ double sdMle(const js::Array<double>& x);
 double median(const js::Array<double>& x);
 js::Obj<::rs::_anon::standardised_Result> standardised(const js::Array<double>& x);
 js::Array<double> fit(const js::Array<double>& start, std::function<double(js::Array<double>)> nll);
+js::Obj<::rs::_anon::locationScale_Result> locationScale(const js::Array<double>& x, std::function<void(bool, js::String)> need, std::function<std::array<double, 2>(js::Array<double>)> startOf, std::function<double(double, double, double, bool)> density);
 std::function<js::Array<double>(js::Array<double>)> fittedDensity(const js::String& name, const js::Array<double>& x);
 
 }  // namespace rs::htest::fitDensity

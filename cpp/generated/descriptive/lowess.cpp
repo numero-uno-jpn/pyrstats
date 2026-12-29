@@ -37,8 +37,8 @@ js::Obj<::rs::_anon::twoGroupData_Result> lowess(std::variant<js::Array<double>,
   double cx = js::fn_of(mid, "mid")(js::get(xSorted, js::ii(0.0)), js::get(xSorted, js::ii((n - 1.0))));  // lowess.ts:83
   js::Array<double> finite = yv.filter(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }));  // lowess.ts:85
   double cy = ((js::length(finite) == 0.0) ? 0.0 : js::fn_of(mid, "mid")(::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(finite)), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(finite))));  // lowess.ts:86
-  js::Array<double> xs = js::cast<js::Array<double>>(xSorted.map([&](double t) -> double { return (t - cx); }));  // lowess.ts:87
-  js::Array<double> ys = js::cast<js::Array<double>>(ord.map([&](double i) -> double { return (js::visit_as<double>(y, [&](const auto& __v6) { return js::get(__v6, i); }) - cy); }));  // lowess.ts:87
+  js::Float64Array xs = js::Float64Array(js::Array_from<double>(xSorted, [&](double t) -> double { return (t - cx); }));  // lowess.ts:87
+  js::Float64Array ys = js::Float64Array(js::Array_from<double>(ord, [&](double i) -> double { return (js::visit_as<double>(y, [&](const auto& __v6) { return js::get(__v6, i); }) - cy); }));  // lowess.ts:87
   double range = (js::get(xs, js::ii((n - 1.0))) - js::get(xs, js::ii(0.0)));  // lowess.ts:88
   double delta = js::nullish<double>(js::deref(options, "delta")->delta, [&]() { return (0.01 * range); });  // lowess.ts:89
   if (!((js::Number::isFinite(delta) && (delta >= 0.0)))) {
@@ -46,9 +46,9 @@ js::Obj<::rs::_anon::twoGroupData_Result> lowess(std::variant<js::Array<double>,
   }  // lowess.ts:91
   double ns = js::Math::max(2.0, js::Math::min(n, js::Math::floor(((f * n) + 0.00001))));  // lowess.ts:92
   js::Array<double> fit = js::Array<double>::of_length(n).fill(0.0);  // lowess.ts:93
-  js::Array<double> rw = js::Array<double>::of_length(n).fill(1.0);  // lowess.ts:94
+  js::Float64Array rw = js::Float64Array(n).fill(1.0);  // lowess.ts:94
   js::Array<double> res = js::Array<double>::of_length(n).fill(0.0);  // lowess.ts:95
-  js::Array<double> w = js::Array<double>::of_length(n).fill(0.0);  // lowess.ts:96
+  js::Float64Array w = js::Float64Array(n);  // lowess.ts:96
   js::Array<double> size = js::Array<double>::of_length(n).fill(0.0);  // lowess.ts:98
   double windowSize = 0.0;  // lowess.ts:99
   auto fitAt = [&](double xv, double nleft, double nright, bool robust) -> js::Opt<double> {
@@ -61,155 +61,159 @@ js::Obj<::rs::_anon::twoGroupData_Result> lowess(std::variant<js::Array<double>,
     (js::ref(w, j) = 0.0);  // lowess.ts:108
     double r = js::Math::abs((js::get(xs, j) - xv));  // lowess.ts:109
     if ((r <= h9)) {
-      (js::ref(w, j) = ((r <= h1) ? 1.0 : js::pow(((1.0 - js::pow(((r / h)), 3.0))), 3.0)));  // lowess.ts:111
+      double q = (r / h);  // lowess.ts:111
+      double v = (1.0 - ((q * q) * q));  // lowess.ts:111
+      (js::ref(w, j) = ((r <= h1) ? 1.0 : ((v * v) * v)));  // lowess.ts:112
       if (robust) {
-        (js::ref(w, j) = (js::get(w, j) * js::get(rw, j)));  // lowess.ts:112
-      }  // lowess.ts:112
-      (a += js::get(w, j));  // lowess.ts:113
+        (js::ref(w, j) = (js::get(w, j) * js::get(rw, j)));  // lowess.ts:113
+      }  // lowess.ts:113
+      (a += js::get(w, j));  // lowess.ts:114
     }  // lowess.ts:110
     else {
       if ((js::get(xs, j) > xv)) {
         break;
-      }  // lowess.ts:114
+      }  // lowess.ts:115
     }
   }  // lowess.ts:107
-  double nrt = (j - 1.0);  // lowess.ts:116
-  (windowSize = 0.0);  // lowess.ts:117
+  double nrt = (j - 1.0);  // lowess.ts:117
+  (windowSize = 0.0);  // lowess.ts:118
   {
-    const double __start7 = nleft;  // lowess.ts:118
+    const double __start7 = nleft;  // lowess.ts:119
     if (js::Number::isInteger(__start7)) for (double k = __start7; (k <= nrt); k++) {
       if (!js::seq(js::get_opt(w, js::ii(k)), 0.0)) {
-        (windowSize = js::Math::max(windowSize, js::Math::abs(js::get(ys, js::ii(k)))));  // lowess.ts:118
-      }  // lowess.ts:118
+        (windowSize = js::Math::max(windowSize, js::Math::abs(js::get(ys, js::ii(k)))));  // lowess.ts:119
+      }  // lowess.ts:119
     }
     else for (double k = __start7; (k <= nrt); k++) {
       if (!js::seq(js::get_opt(w, k), 0.0)) {
-        (windowSize = js::Math::max(windowSize, js::Math::abs(js::get(ys, k))));  // lowess.ts:118
-      }  // lowess.ts:118
+        (windowSize = js::Math::max(windowSize, js::Math::abs(js::get(ys, k))));  // lowess.ts:119
+      }  // lowess.ts:119
     }
   }
   if ((a <= 0.0)) {
-    return js::cast<js::Opt<double>>(js::undefined);  // lowess.ts:119
-  }  // lowess.ts:119
+    return js::cast<js::Opt<double>>(js::undefined);  // lowess.ts:120
+  }  // lowess.ts:120
   {
-    const double __start8 = nleft;  // lowess.ts:120
+    const double __start8 = nleft;  // lowess.ts:121
     if (js::Number::isInteger(__start8)) for (double k = __start8; (k <= nrt); k++) {
-      (js::ref(w, js::ii(k)) = (js::get(w, js::ii(k)) / a));  // lowess.ts:120
+      (js::ref(w, js::ii(k)) = (js::get(w, js::ii(k)) / a));  // lowess.ts:121
     }
     else for (double k = __start8; (k <= nrt); k++) {
-      (js::ref(w, k) = (js::get(w, k) / a));  // lowess.ts:120
+      (js::ref(w, k) = (js::get(w, k) / a));  // lowess.ts:121
     }
   }
   if ((h > 0.0)) {
-    double b = 0.0;  // lowess.ts:122
+    double b = 0.0;  // lowess.ts:123
     {
-      const double __start9 = nleft;  // lowess.ts:123
+      const double __start9 = nleft;  // lowess.ts:124
       if (js::Number::isInteger(__start9)) for (double k = __start9; (k <= nrt); k++) {
-        (b += (js::get(w, js::ii(k)) * js::get(xs, js::ii(k))));  // lowess.ts:123
+        (b += (js::get(w, js::ii(k)) * js::get(xs, js::ii(k))));  // lowess.ts:124
       }
       else for (double k = __start9; (k <= nrt); k++) {
-        (b += (js::get(w, k) * js::get(xs, k)));  // lowess.ts:123
+        (b += (js::get(w, k) * js::get(xs, k)));  // lowess.ts:124
       }
     }
-    double c = 0.0;  // lowess.ts:126
+    double c = 0.0;  // lowess.ts:127
     {
-      const double __start10 = nleft;  // lowess.ts:127
+      const double __start10 = nleft;  // lowess.ts:128
       if (js::Number::isInteger(__start10)) for (double k = __start10; (k <= nrt); k++) {
-        (c += (js::get(w, js::ii(k)) * js::pow(((((js::get(xs, js::ii(k)) - b)) / range)), 2.0)));  // lowess.ts:127
+        double d = (((js::get(xs, js::ii(k)) - b)) / range);  // lowess.ts:128
+        (c += ((js::get(w, js::ii(k)) * d) * d));  // lowess.ts:128
       }
       else for (double k = __start10; (k <= nrt); k++) {
-        (c += (js::get(w, k) * js::pow(((((js::get(xs, k) - b)) / range)), 2.0)));  // lowess.ts:127
+        double d = (((js::get(xs, k) - b)) / range);  // lowess.ts:128
+        (c += ((js::get(w, k) * d) * d));  // lowess.ts:128
       }
     }
     if ((js::Math::sqrt(c) > 0.001)) {
-      double bb = ((((xv - b)) / range) / c);  // lowess.ts:129
+      double bb = ((((xv - b)) / range) / c);  // lowess.ts:130
       {
-        const double __start11 = nleft;  // lowess.ts:130
+        const double __start11 = nleft;  // lowess.ts:131
         if (js::Number::isInteger(__start11)) for (double k = __start11; (k <= nrt); k++) {
-          (js::ref(w, js::ii(k)) = (js::get(w, js::ii(k)) * (((((bb * ((js::get(xs, js::ii(k)) - b)))) / range) + 1.0))));  // lowess.ts:130
+          (js::ref(w, js::ii(k)) = (js::get(w, js::ii(k)) * (((((bb * ((js::get(xs, js::ii(k)) - b)))) / range) + 1.0))));  // lowess.ts:131
         }
         else for (double k = __start11; (k <= nrt); k++) {
-          (js::ref(w, k) = (js::get(w, k) * (((((bb * ((js::get(xs, k) - b)))) / range) + 1.0))));  // lowess.ts:130
+          (js::ref(w, k) = (js::get(w, k) * (((((bb * ((js::get(xs, k) - b)))) / range) + 1.0))));  // lowess.ts:131
         }
       }
-    }  // lowess.ts:128
-  }  // lowess.ts:121
-  double s = 0.0;  // lowess.ts:133
+    }  // lowess.ts:129
+  }  // lowess.ts:122
+  double s = 0.0;  // lowess.ts:134
   {
-    const double __start12 = nleft;  // lowess.ts:135
+    const double __start12 = nleft;  // lowess.ts:136
     if (js::Number::isInteger(__start12)) for (double k = __start12; (k <= nrt); k++) {
       if (!js::seq(js::get_opt(w, js::ii(k)), 0.0)) {
-        (s += (js::get(w, js::ii(k)) * js::get(ys, js::ii(k))));  // lowess.ts:135
-      }  // lowess.ts:135
+        (s += (js::get(w, js::ii(k)) * js::get(ys, js::ii(k))));  // lowess.ts:136
+      }  // lowess.ts:136
     }
     else for (double k = __start12; (k <= nrt); k++) {
       if (!js::seq(js::get_opt(w, k), 0.0)) {
-        (s += (js::get(w, k) * js::get(ys, k)));  // lowess.ts:135
-      }  // lowess.ts:135
+        (s += (js::get(w, k) * js::get(ys, k)));  // lowess.ts:136
+      }  // lowess.ts:136
     }
   }
-  return js::cast<js::Opt<double>>(s);  // lowess.ts:136
+  return js::cast<js::Opt<double>>(s);  // lowess.ts:137
 };  // lowess.ts:102
   for (double it = 0.0; (it <= iter); it++) {
-    double nleft = 0.0;  // lowess.ts:140
-    double nright = (ns - 1.0);  // lowess.ts:140
-    double last = (-1.0);  // lowess.ts:140
-    double i = 0.0;  // lowess.ts:140
+    double nleft = 0.0;  // lowess.ts:141
+    double nright = (ns - 1.0);  // lowess.ts:141
+    double last = (-1.0);  // lowess.ts:141
+    double i = 0.0;  // lowess.ts:141
     for (; ; ) {
       while (((nright < (n - 1.0)) && ((js::get(xs, js::ii(i)) - js::get(xs, js::ii(nleft))) > (js::get(xs, (nright + 1.0)) - js::get(xs, js::ii(i)))))) {
-        nleft++;  // lowess.ts:144
-        nright++;  // lowess.ts:145
-      }  // lowess.ts:143
-      (js::ref(fit, js::ii(i)) = js::nullish<double>(js::fn_of(fitAt, "fitAt")(js::get(xs, js::ii(i)), nleft, nright, (it > 0.0)), [&]() { return js::get(ys, js::ii(i)); }));  // lowess.ts:147
-      (js::ref(size, js::ii(i)) = windowSize);  // lowess.ts:148
+        nleft++;  // lowess.ts:145
+        nright++;  // lowess.ts:146
+      }  // lowess.ts:144
+      (js::ref(fit, js::ii(i)) = js::nullish<double>(js::fn_of(fitAt, "fitAt")(js::get(xs, js::ii(i)), nleft, nright, (it > 0.0)), [&]() { return js::get(ys, js::ii(i)); }));  // lowess.ts:148
+      (js::ref(size, js::ii(i)) = windowSize);  // lowess.ts:149
       if ((last < (i - 1.0))) {
-        double den = (js::get(xSorted, js::ii(i)) - js::get(xSorted, js::ii(last)));  // lowess.ts:153
+        double den = (js::get(xSorted, js::ii(i)) - js::get(xSorted, js::ii(last)));  // lowess.ts:154
         for (double j = (last + 1.0); (j < i); j++) {
-          double alpha = (((js::get(xSorted, js::ii(j)) - js::get(xSorted, js::ii(last)))) / den);  // lowess.ts:155
-          (js::ref(fit, js::ii(j)) = ((alpha * js::get(fit, js::ii(i))) + (((1.0 - alpha)) * js::get(fit, js::ii(last)))));  // lowess.ts:156
-          (js::ref(size, js::ii(j)) = js::Math::max(js::get(size, js::ii(i)), js::get(size, js::ii(last))));  // lowess.ts:157
-        }  // lowess.ts:154
-      }  // lowess.ts:152
-      (last = i);  // lowess.ts:160
-      double cut = (js::get(xSorted, js::ii(last)) + delta);  // lowess.ts:161
+          double alpha = (((js::get(xSorted, js::ii(j)) - js::get(xSorted, js::ii(last)))) / den);  // lowess.ts:156
+          (js::ref(fit, js::ii(j)) = ((alpha * js::get(fit, js::ii(i))) + (((1.0 - alpha)) * js::get(fit, js::ii(last)))));  // lowess.ts:157
+          (js::ref(size, js::ii(j)) = js::Math::max(js::get(size, js::ii(i)), js::get(size, js::ii(last))));  // lowess.ts:158
+        }  // lowess.ts:155
+      }  // lowess.ts:153
+      (last = i);  // lowess.ts:161
+      double cut = (js::get(xSorted, js::ii(last)) + delta);  // lowess.ts:162
       for ((i = (last + 1.0)); (i < n); i++) {
         if ((js::get(xSorted, js::ii(i)) > cut)) {
           break;
-        }  // lowess.ts:163
-        if (js::seq(js::get_opt(xs, js::ii(i)), js::get_opt(xs, js::ii(last)))) {
-          (js::ref(fit, js::ii(i)) = js::get(fit, js::ii(last)));  // lowess.ts:165
-          (js::ref(size, js::ii(i)) = js::get(size, js::ii(last)));  // lowess.ts:166
-          (last = i);  // lowess.ts:167
         }  // lowess.ts:164
-      }  // lowess.ts:162
-      (i = js::Math::max((last + 1.0), (i - 1.0)));  // lowess.ts:170
+        if (js::seq(js::get_opt(xs, js::ii(i)), js::get_opt(xs, js::ii(last)))) {
+          (js::ref(fit, js::ii(i)) = js::get(fit, js::ii(last)));  // lowess.ts:166
+          (js::ref(size, js::ii(i)) = js::get(size, js::ii(last)));  // lowess.ts:167
+          (last = i);  // lowess.ts:168
+        }  // lowess.ts:165
+      }  // lowess.ts:163
+      (i = js::Math::max((last + 1.0), (i - 1.0)));  // lowess.ts:171
       if ((last >= (n - 1.0))) {
         break;
-      }  // lowess.ts:171
-    }  // lowess.ts:141
+      }  // lowess.ts:172
+    }  // lowess.ts:142
     for (double k = 0.0; (k < n); k++) {
-      (js::ref(res, js::ii(k)) = (js::get(ys, js::ii(k)) - js::get(fit, js::ii(k))));  // lowess.ts:173
-    }  // lowess.ts:173
+      (js::ref(res, js::ii(k)) = (js::get(ys, js::ii(k)) - js::get(fit, js::ii(k))));  // lowess.ts:174
+    }  // lowess.ts:174
     if ((it == iter)) {
       break;
-    }  // lowess.ts:174
-    js::Array<double> ar = js::cast<js::Array<double>>(res.map([&](double t) -> double { return ((js::Number::isNaN(t) ? js::Infinity : js::Math::abs(t))); }));  // lowess.ts:177
-    double cmad = (6.0 * ::rs::internal::denseHelpers::median(ar));  // lowess.ts:178
-    js::Array<double> far_ = ar.filter(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }));  // lowess.ts:179
+    }  // lowess.ts:175
+    js::Array<double> ar = js::cast<js::Array<double>>(res.map([&](double t) -> double { return ((js::Number::isNaN(t) ? js::Infinity : js::Math::abs(t))); }));  // lowess.ts:178
+    double cmad = (6.0 * ::rs::internal::denseHelpers::median(ar));  // lowess.ts:179
+    js::Array<double> far_ = ar.filter(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }));  // lowess.ts:180
     if ((cmad < (1e-7 * ((js::cast<double>(far_.reduce([&](double s, double t) -> double { return (s + t); }, 0.0)) / n))))) {
       break;
-    }  // lowess.ts:180
+    }  // lowess.ts:181
     if ((::rs::internal::denseHelpers::median(js::arg_copy(js::cast<js::Array<double>>(ar.map([&](double t, double k) -> double { return (((t <= ((1024.0 * js::Number::EPSILON) * js::get(size, js::ii(k)))) ? 0.0 : t)); })))) == 0.0)) {
       break;
-    }  // lowess.ts:185
-    double c9 = (0.999 * cmad);  // lowess.ts:186
-    double c1 = (0.001 * cmad);  // lowess.ts:186
+    }  // lowess.ts:186
+    double c9 = (0.999 * cmad);  // lowess.ts:187
+    double c1 = (0.001 * cmad);  // lowess.ts:187
     for (double k = 0.0; (k < n); k++) {
-      double r = js::get(ar, js::ii(k));  // lowess.ts:188
-      (js::ref(rw, js::ii(k)) = ((r <= c1) ? 1.0 : ((r > c9) ? 0.0 : js::pow(((1.0 - js::pow(((r / cmad)), 2.0))), 2.0))));  // lowess.ts:189
-    }  // lowess.ts:187
-  }  // lowess.ts:139
-  return [&]() { auto __o13 = js::make<::rs::_anon::twoGroupData_Result>(); __o13->x = xSorted; __o13->y = js::cast<js::Array<double>>(fit.map([&](double t) -> double { return (t + cy); })); return __o13; }();  // lowess.ts:192
+      double r = js::get(ar, js::ii(k));  // lowess.ts:189
+      (js::ref(rw, js::ii(k)) = ((r <= c1) ? 1.0 : ((r > c9) ? 0.0 : js::pow(((1.0 - js::pow(((r / cmad)), 2.0))), 2.0))));  // lowess.ts:190
+    }  // lowess.ts:188
+  }  // lowess.ts:140
+  return [&]() { auto __o13 = js::make<::rs::_anon::twoGroupData_Result>(); __o13->x = xSorted; __o13->y = js::cast<js::Array<double>>(fit.map([&](double t) -> double { return (t + cy); })); return __o13; }();  // lowess.ts:193
 }
 
 }  // namespace rs::descriptive::lowess

@@ -61,7 +61,7 @@ js::Array<js::Array<double>> cholesky(const js::Array<js::Array<double>>& a) {
       }  // rq.ts:158
       if ((i == j)) {
         if ((!((value > 0.0)) || !js::Number::isFinite(value))) {
-          throw js::thrown(js::make<::rs::models::rq::SingularGramError>());  // rq.ts:160
+          throw js::thrown([&]() { auto __e2 = js::make<::rs::models::rq::SingularGramError>(); __e2->message = js::String("normal equations are not positive definite"); return __e2; }());  // rq.ts:160
         }  // rq.ts:160
         (js::ref(js::ref_row(l, js::ii(i)), js::ii(j)) = js::Math::sqrt(value));  // rq.ts:161
       }  // rq.ts:159
@@ -102,7 +102,7 @@ js::Obj<::rs::models::rq::DualDirection> dualDirection(const js::Array<js::Array
     double bi = js::get(b, js::ii(i));  // rq.ts:206
     double oneMinus = (1.0 - bi);  // rq.ts:207
     if (!(((((bi > 0.0) && (oneMinus > 0.0)) && (js::get(lower, js::ii(i)) > 0.0)) && (js::get(upper, js::ii(i)) > 0.0)))) {
-      throw js::thrown(js::make<::rs::models::rq::SingularGramError>());  // rq.ts:209
+      throw js::thrown([&]() { auto __e3 = js::make<::rs::models::rq::SingularGramError>(); __e3->message = js::String("invalid interior point in quantile regression"); return __e3; }());  // rq.ts:209
     }  // rq.ts:208
     double w = ((js::get(lower, js::ii(i)) / bi) + (js::get(upper, js::ii(i)) / oneMinus));  // rq.ts:211
     (js::ref(inverseW, js::ii(i)) = (1.0 / w));  // rq.ts:212
@@ -139,7 +139,7 @@ js::Obj<::rs::models::rq::DualDirection> dualDirection(const js::Array<js::Array
     (js::ref(dl, js::ii(i)) = ((((-js::get(rcLower, js::ii(i))) - (js::get(lower, js::ii(i)) * js::get(db, js::ii(i))))) / js::get(b, js::ii(i))));  // rq.ts:238
     (js::ref(du, js::ii(i)) = ((((-js::get(rcUpper, js::ii(i))) + (js::get(upper, js::ii(i)) * js::get(db, js::ii(i))))) / ((1.0 - js::get(b, js::ii(i))))));  // rq.ts:239
   }  // rq.ts:234
-  return [&]() { auto __o2 = js::make<::rs::models::rq::DualDirection>(); __o2->db = db; __o2->dl = dl; __o2->du = du; __o2->dbeta = dbeta; return __o2; }();  // rq.ts:241
+  return [&]() { auto __o4 = js::make<::rs::models::rq::DualDirection>(); __o4->db = db; __o4->dl = dl; __o4->du = du; __o4->dbeta = dbeta; return __o4; }();  // rq.ts:241
 }
 
 // rq.ts:244
@@ -225,7 +225,7 @@ js::Obj<::rs::_anon::fitFn_Result> fitFn(const js::Array<js::Array<double>>& x, 
     double stationarityNorm = (js::cast<double>(rd.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)) / rdScale);  // rq.ts:303
     double gapNorm = (gap / js::Math::max(1.0, js::Math::abs(primalObjective), js::Math::abs(dualObjective)));  // rq.ts:304
     if ((js::Math::max(equalityNorm, stationarityNorm, gapNorm) <= eps)) {
-      return [&]() { auto __o3 = js::make<::rs::_anon::fitFn_Result>(); __o3->beta = beta; __o3->dual = b; __o3->iterations = iterations; return __o3; }();  // rq.ts:305
+      return [&]() { auto __o5 = js::make<::rs::_anon::fitFn_Result>(); __o5->beta = beta; __o5->dual = b; __o5->iterations = iterations; return __o5; }();  // rq.ts:305
     }  // rq.ts:305
     js::Array<double> rcLowerAffine = js::cast<js::Array<double>>(b.map([&](double v, double i) -> double { return (v * js::get(lower, js::ii(i))); }));  // rq.ts:307
     js::Array<double> rcUpperAffine = js::cast<js::Array<double>>(b.map([&](double v, double i) -> double { return (((1.0 - v)) * js::get(upper, js::ii(i))); }));  // rq.ts:308
@@ -237,7 +237,7 @@ js::Obj<::rs::_anon::fitFn_Result> fitFn(const js::Array<js::Array<double>>& x, 
     catch (...) {
       js::Caught error = js::Caught::current();
       if (near_) {
-        return [&]() { auto __o4 = js::make<::rs::_anon::fitFn_Result>(); __o4->beta = beta; __o4->dual = b; __o4->iterations = iterations; return __o4; }();  // rq.ts:316
+        return [&]() { auto __o6 = js::make<::rs::_anon::fitFn_Result>(); __o6->beta = beta; __o6->dual = b; __o6->iterations = iterations; return __o6; }();  // rq.ts:316
       }  // rq.ts:316
       js::rethrow(error);  // rq.ts:317
     }
@@ -262,7 +262,7 @@ js::Obj<::rs::_anon::fitFn_Result> fitFn(const js::Array<js::Array<double>>& x, 
     catch (...) {
       js::Caught error = js::Caught::current();
       if (near_) {
-        return [&]() { auto __o5 = js::make<::rs::_anon::fitFn_Result>(); __o5->beta = beta; __o5->dual = b; __o5->iterations = iterations; return __o5; }();  // rq.ts:337
+        return [&]() { auto __o7 = js::make<::rs::_anon::fitFn_Result>(); __o7->beta = beta; __o7->dual = b; __o7->iterations = iterations; return __o7; }();  // rq.ts:337
       }  // rq.ts:337
       js::rethrow(error);  // rq.ts:338
     }
@@ -283,7 +283,7 @@ js::Obj<::rs::_anon::fitFn_Result> fitFn(const js::Array<js::Array<double>>& x, 
 // rq.ts:356
 js::Opt<js::Obj<::rs::_anon::fitFn_Result>> tryFitFn(std::tuple<js::Array<js::Array<double>>, js::Array<double>, double, double, double> args) {
   try {
-    return js::cast<js::Opt<js::Obj<::rs::_anon::fitFn_Result>>>([&]() -> js::Obj<::rs::_anon::fitFn_Result> { auto __s6 = args; return ::rs::models::rq::fitFn(js::arg_copy(js::element_as<js::Array<js::Array<double>>>(__s6, 0)), js::arg_copy(js::element_as<js::Array<double>>(__s6, 1)), js::element_as<double>(__s6, 2), js::element_as<double>(__s6, 3), js::element_as<double>(__s6, 4)); }());  // rq.ts:357
+    return js::cast<js::Opt<js::Obj<::rs::_anon::fitFn_Result>>>([&]() -> js::Obj<::rs::_anon::fitFn_Result> { auto __s8 = args; return ::rs::models::rq::fitFn(js::arg_copy(js::element_as<js::Array<js::Array<double>>>(__s8, 0)), js::arg_copy(js::element_as<js::Array<double>>(__s8, 1)), js::element_as<double>(__s8, 2), js::element_as<double>(__s8, 3), js::element_as<double>(__s8, 4)); }());  // rq.ts:357
   }
   catch (...) {
     js::Caught error = js::Caught::current();
@@ -295,1651 +295,1685 @@ js::Opt<js::Obj<::rs::_anon::fitFn_Result>> tryFitFn(std::tuple<js::Array<js::Ar
   return js::cast<js::Opt<js::Obj<::rs::_anon::fitFn_Result>>>(js::undefined);  // (the end of the function)
 }
 
-// rq.ts:371
-js::Opt<js::Obj<::rs::models::rq::VertexDirection>> directionalEdge(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, double tau, const js::Array<double>& beta, const js::Array<double>& basis, double leaving, double sign) {
-  double p = js::length(basis);  // rq.ts:381
-  js::Array<js::Array<double>> matrix = js::cast<js::Array<js::Array<double>>>(basis.map([&](double i) -> js::Array<double> { return js::Array_from<double>(js::get(x, i)); }));  // rq.ts:382
-  js::Array<double> unit = js::Array<double>::of_length(p).fill(0.0);  // rq.ts:383
-  (js::ref(unit, leaving) = sign);  // rq.ts:384
-  js::Array<double> direction = ::rs::models::rq::solveLinear(matrix, unit);  // rq.ts:385
-  js::Array<js::Obj<::rs::_anon::directionalEdge_slopeTermsItem>> slopeTerms = js::Array<js::Obj<::rs::_anon::directionalEdge_slopeTermsItem>>{};  // rq.ts:386
-  double slope = 0.0;  // rq.ts:387
-  for (double i = 0.0; (i < js::length(x)); i++) {
-    double fitted = 0.0;  // rq.ts:389
-    double movement = 0.0;  // rq.ts:390
+// rq.ts:374
+js::Obj<::rs::models::rq::AtVertex> atVertex(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& beta) {
+  double n = js::length(x);  // rq.ts:375
+  double p = js::length(beta);  // rq.ts:375
+  js::Float64Array residual = js::Float64Array(n);  // rq.ts:375
+  js::Uint8Array isZero = js::Uint8Array(n);  // rq.ts:375
+  for (double i = 0.0; (i < n); i++) {
+    js::Array<double> row = js::get(x, js::ii(i));  // rq.ts:377
+    double fitted = 0.0;  // rq.ts:378
     for (double j = 0.0; (j < p); j++) {
-      (fitted += (js::get(js::get_row(x, js::ii(i)), js::ii(j)) * js::get(beta, js::ii(j))));  // rq.ts:392
-      (movement -= (js::get(js::get_row(x, js::ii(i)), js::ii(j)) * js::get(direction, js::ii(j))));  // rq.ts:393
-    }  // rq.ts:391
-    double residual = (js::get(y, js::ii(i)) - fitted);  // rq.ts:395
-    double scale = js::Math::max(1.0, js::Math::abs(js::get(y, js::ii(i))), js::Math::abs(fitted));  // rq.ts:396
-    if ((js::Math::abs(residual) <= ((32.0 * js::Number::EPSILON) * scale))) {
+      (fitted += (js::get(row, js::ii(j)) * js::get(beta, js::ii(j))));  // rq.ts:379
+    }  // rq.ts:379
+    (js::ref(residual, js::ii(i)) = (js::get(y, js::ii(i)) - fitted));  // rq.ts:380
+    if ((js::Math::abs(js::get(residual, js::ii(i))) <= ((32.0 * js::Number::EPSILON) * js::Math::max(1.0, js::Math::abs(js::get(y, js::ii(i))), js::Math::abs(fitted))))) {
+      (js::ref(isZero, js::ii(i)) = 1.0);  // rq.ts:381
+    }  // rq.ts:381
+  }  // rq.ts:376
+  return [&]() { auto __o9 = js::make<::rs::models::rq::AtVertex>(); __o9->residual = residual; __o9->isZero = isZero; return __o9; }();  // rq.ts:383
+}
+
+// rq.ts:387
+js::Opt<js::Obj<::rs::models::rq::VertexDirection>> directionalEdge(const js::Array<js::Array<double>>& x, const js::Obj<::rs::models::rq::AtVertex>& __param1, const js::Array<double>& weights, double tau, const js::Array<double>& basis, double leaving, double sign) {
+  js::Float64Array residual = js::deref(__param1, "residual")->residual;
+  js::Uint8Array isZero = js::deref(__param1, "isZero")->isZero;
+  double p = js::length(basis);  // rq.ts:396
+  js::Array<js::Array<double>> matrix = js::cast<js::Array<js::Array<double>>>(basis.map([&](double i) -> js::Array<double> { return js::Array_from<double>(js::get(x, i)); }));  // rq.ts:397
+  js::Array<double> unit = js::Array<double>::of_length(p).fill(0.0);  // rq.ts:398
+  (js::ref(unit, leaving) = sign);  // rq.ts:399
+  js::Array<double> direction = ::rs::models::rq::solveLinear(matrix, unit);  // rq.ts:400
+  double n = js::length(x);  // rq.ts:401
+  js::Float64Array movements = js::Float64Array(n);  // rq.ts:401
+  double slope = 0.0;  // rq.ts:402
+  double size = 0.0;  // rq.ts:402
+  for (double i = 0.0; (i < n); i++) {
+    js::Array<double> row = js::get(x, js::ii(i));  // rq.ts:404
+    double w = js::get(weights, js::ii(i));  // rq.ts:404
+    double movement = 0.0;  // rq.ts:405
+    for (double j = 0.0; (j < p); j++) {
+      (movement -= (js::get(row, js::ii(j)) * js::get(direction, js::ii(j))));  // rq.ts:406
+    }  // rq.ts:406
+    (js::ref(movements, js::ii(i)) = movement);  // rq.ts:407
+    (size += (w * js::Math::abs(movement)));  // rq.ts:408
+    if (js::truthy(js::get_opt(isZero, js::ii(i)))) {
       if ((movement > 0.0)) {
-        (slope += ((js::get(weights, js::ii(i)) * tau) * movement));  // rq.ts:398
-      }  // rq.ts:398
+        (slope += ((w * tau) * movement));  // rq.ts:410
+      }  // rq.ts:410
       else {
         if ((movement < 0.0)) {
-          (slope += ((js::get(weights, js::ii(i)) * ((tau - 1.0))) * movement));  // rq.ts:399
-        }  // rq.ts:399
+          (slope += ((w * ((tau - 1.0))) * movement));  // rq.ts:411
+        }  // rq.ts:411
       }
+    }  // rq.ts:409
+    else {
+      (slope += ((w * movement) * ((tau - (((js::get(residual, js::ii(i)) < 0.0) ? 1.0 : 0.0))))));  // rq.ts:412
+    }
+  }  // rq.ts:403
+  if (!((slope < (((-64.0) * js::Number::EPSILON) * size)))) {
+    return js::cast<js::Opt<js::Obj<::rs::models::rq::VertexDirection>>>(js::undefined);  // rq.ts:416
+  }  // rq.ts:416
+  js::Array<js::Obj<::rs::_anon::directionalEdge_slopeTermsItem>> slopeTerms = js::Array<js::Obj<::rs::_anon::directionalEdge_slopeTermsItem>>{};  // rq.ts:417
+  for (double i = 0.0; (i < n); i++) {
+    double movement = js::get(movements, js::ii(i));  // rq.ts:419
+    if (js::truthy(js::logical_or<std::variant<bool, double>>(js::get_opt(isZero, js::ii(i)), [&]() { return js::cast<std::variant<bool, double>>((movement == 0.0)); }))) {
       continue;
-    }  // rq.ts:397
-    (slope += ((js::get(weights, js::ii(i)) * movement) * ((tau - (((residual < 0.0) ? 1.0 : 0.0))))));  // rq.ts:402
-    if ((movement != 0.0)) {
-      double time = ((-residual) / movement);  // rq.ts:404
-      if ((time > ((32.0 * js::Number::EPSILON) * js::Math::max(1.0, js::Math::abs(time))))) {
-        slopeTerms.push([&]() { auto __o7 = js::make<::rs::_anon::directionalEdge_slopeTermsItem>(); __o7->time = time; __o7->weight = (js::get(weights, js::ii(i)) * js::Math::abs(movement)); __o7->index = i; return __o7; }());  // rq.ts:406
-      }  // rq.ts:405
-    }  // rq.ts:403
-  }  // rq.ts:388
-  double size = js::cast<double>(x.reduce([&](double sum, js::Array<double> row, double i) -> double { return (sum + (js::get(weights, js::ii(i)) * js::Math::abs(::rs::internal::denseHelpers::dot(row, direction)))); }, 0.0));  // rq.ts:412
-  if ((!((slope < (((-64.0) * js::Number::EPSILON) * size))) || (js::length(slopeTerms) == 0.0))) {
-    return js::cast<js::Opt<js::Obj<::rs::models::rq::VertexDirection>>>(js::undefined);  // rq.ts:413
-  }  // rq.ts:413
-  slopeTerms.sort([&](js::Obj<::rs::_anon::directionalEdge_slopeTermsItem> a, js::Obj<::rs::_anon::directionalEdge_slopeTermsItem> b) -> double { return js::logical_or<double>((js::deref(a, "time")->time - js::deref(b, "time")->time), [&]() { return (js::deref(a, "index")->index - js::deref(b, "index")->index); }); });  // rq.ts:414
-  double accumulated = 0.0;  // rq.ts:415
-  double target = (-slope);  // rq.ts:416
-  double step = js::deref(js::get(slopeTerms, js::ii((js::length(slopeTerms) - 1.0))), "time")->time;  // rq.ts:417
-  for (const js::Obj<::rs::_anon::directionalEdge_slopeTermsItem>& term : js::elements_ref(slopeTerms)) {
-    (accumulated += js::deref(term, "weight")->weight);  // rq.ts:419
-    if ((accumulated >= target)) {
-      (step = js::deref(term, "time")->time);  // rq.ts:421
-      break;
     }  // rq.ts:420
+    double time = ((-js::get(residual, js::ii(i))) / movement);  // rq.ts:421
+    if ((time > ((32.0 * js::Number::EPSILON) * js::Math::max(1.0, js::Math::abs(time))))) {
+      slopeTerms.push([&]() { auto __o10 = js::make<::rs::_anon::directionalEdge_slopeTermsItem>(); __o10->time = time; __o10->weight = (js::get(weights, js::ii(i)) * js::Math::abs(movement)); __o10->index = i; return __o10; }());  // rq.ts:422
+    }  // rq.ts:422
   }  // rq.ts:418
-  double tolerance = ((128.0 * js::Number::EPSILON) * js::Math::max(1.0, js::Math::abs(step)));  // rq.ts:425
-  js::Array<js::Obj<::rs::_anon::directionalEdge_slopeTermsItem>> tied = slopeTerms.filter([&](js::Obj<::rs::_anon::directionalEdge_slopeTermsItem> term) -> bool { return (js::Math::abs((js::deref(term, "time")->time - step)) <= tolerance); });  // rq.ts:426
+  if ((js::length(slopeTerms) == 0.0)) {
+    return js::cast<js::Opt<js::Obj<::rs::models::rq::VertexDirection>>>(js::undefined);  // rq.ts:424
+  }  // rq.ts:424
+  slopeTerms.sort([&](js::Obj<::rs::_anon::directionalEdge_slopeTermsItem> a, js::Obj<::rs::_anon::directionalEdge_slopeTermsItem> b) -> double { return js::logical_or<double>((js::deref(a, "time")->time - js::deref(b, "time")->time), [&]() { return (js::deref(a, "index")->index - js::deref(b, "index")->index); }); });  // rq.ts:425
+  double accumulated = 0.0;  // rq.ts:426
+  double target = (-slope);  // rq.ts:427
+  double step = js::deref(js::get(slopeTerms, js::ii((js::length(slopeTerms) - 1.0))), "time")->time;  // rq.ts:428
+  for (const js::Obj<::rs::_anon::directionalEdge_slopeTermsItem>& term : js::elements_ref(slopeTerms)) {
+    (accumulated += js::deref(term, "weight")->weight);  // rq.ts:430
+    if ((accumulated >= target)) {
+      (step = js::deref(term, "time")->time);  // rq.ts:432
+      break;
+    }  // rq.ts:431
+  }  // rq.ts:429
+  double tolerance = ((128.0 * js::Number::EPSILON) * js::Math::max(1.0, js::Math::abs(step)));  // rq.ts:436
+  js::Array<js::Obj<::rs::_anon::directionalEdge_slopeTermsItem>> tied = slopeTerms.filter([&](js::Obj<::rs::_anon::directionalEdge_slopeTermsItem> term) -> bool { return (js::Math::abs((js::deref(term, "time")->time - step)) <= tolerance); });  // rq.ts:437
   for (js::Obj<::rs::_anon::directionalEdge_slopeTermsItem> term : js::arg_copy(tied)) {
-    js::Array<double> candidate = basis.filter([&](double _u, double j) -> bool { return (j != leaving); }).concat(js::deref(term, "index")->index);  // rq.ts:428
+    js::Array<double> candidate = basis.filter([&](double _u, double j) -> bool { return (j != leaving); }).concat(js::deref(term, "index")->index);  // rq.ts:439
     if ((js::Set<double>(candidate).size() != p)) {
       continue;
-    }  // rq.ts:429
+    }  // rq.ts:440
     if ((js::deref(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(candidate.map([&](double i) -> js::Array<double> { return js::get(x, i); })))), "rank")->rank == p)) {
-      return js::cast<js::Opt<js::Obj<::rs::models::rq::VertexDirection>>>([&]() { auto __o8 = js::make<::rs::models::rq::VertexDirection>(); __o8->slope = slope; __o8->step = step; __o8->entering = js::deref(term, "index")->index; __o8->direction = direction; __o8->leaving = leaving; return __o8; }());  // rq.ts:431
-    }  // rq.ts:430
-  }  // rq.ts:427
-  return js::cast<js::Opt<js::Obj<::rs::models::rq::VertexDirection>>>(js::undefined);  // rq.ts:434
+      return js::cast<js::Opt<js::Obj<::rs::models::rq::VertexDirection>>>([&]() { auto __o11 = js::make<::rs::models::rq::VertexDirection>(); __o11->slope = slope; __o11->step = step; __o11->entering = js::deref(term, "index")->index; __o11->direction = direction; __o11->leaving = leaving; return __o11; }());  // rq.ts:442
+    }  // rq.ts:441
+  }  // rq.ts:438
+  return js::cast<js::Opt<js::Obj<::rs::models::rq::VertexDirection>>>(js::undefined);  // rq.ts:445
 }
 
-// rq.ts:442
+// rq.ts:453
 js::Obj<::rs::_anon::fitBr_Result> fitBr(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, double tau, double maxit) {
-  js::Obj<::rs::_anon::fitBr_first> first = ::rs::models::rq::walkBr(x, y, weights, tau, maxit);  // rq.ts:445
-  js::Array<double> fitted = js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, js::arg_copy(js::deref(first, "beta")->beta)); }));  // rq.ts:446
-  double zeros = js::cast<double>(y.reduce([&](double n, double v, double i) -> double { return (((js::Math::abs((v - js::get(fitted, js::ii(i)))) <= ((64.0 * js::Number::EPSILON) * js::Math::max(js::Math::abs(v), js::Math::abs(js::get(fitted, js::ii(i)))))) ? (n + 1.0) : n)); }, 0.0));  // rq.ts:447
+  js::Obj<::rs::_anon::fitBr_first> first = ::rs::models::rq::walkBr(x, y, weights, tau, maxit);  // rq.ts:456
+  js::Array<double> fitted = js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, js::arg_copy(js::deref(first, "beta")->beta)); }));  // rq.ts:457
+  double zeros = js::cast<double>(y.reduce([&](double n, double v, double i) -> double { return (((js::Math::abs((v - js::get(fitted, js::ii(i)))) <= ((64.0 * js::Number::EPSILON) * js::Math::max(js::Math::abs(v), js::Math::abs(js::get(fitted, js::ii(i)))))) ? (n + 1.0) : n)); }, 0.0));  // rq.ts:458
   if ((zeros <= js::length(js::deref(first, "beta")->beta))) {
-    return js::cast<js::Obj<::rs::_anon::fitBr_Result>>(first);  // rq.ts:448
-  }  // rq.ts:448
+    return js::cast<js::Obj<::rs::_anon::fitBr_Result>>(first);  // rq.ts:459
+  }  // rq.ts:459
   auto loss = [&](js::Array<double> b) -> double { return js::cast<double>(x.reduce([&](double sum, js::Array<double> row, double i) -> double {
-  double r = (js::get(y, js::ii(i)) - ::rs::internal::denseHelpers::dot(row, js::arg_copy(b)));  // rq.ts:450
-  return (sum + ((js::get(weights, js::ii(i)) * r) * ((tau - (((r < 0.0) ? 1.0 : 0.0))))));  // rq.ts:451
-}, 0.0)); };  // rq.ts:449
-  double size = js::cast<double>(y.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0));  // rq.ts:453
-  js::Array<double> perturbed = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v + ((1e-7 * size) * (js::mod(((((i + 1.0)) * 0.6180339887498949)), 1.0)))); }));  // rq.ts:455
-  js::Obj<::rs::_anon::fitBr_first> second = ::rs::models::rq::walkBr(x, perturbed, weights, tau, maxit);  // rq.ts:456
-  js::Array<double> beta = [&]() -> js::Array<double> { auto __arg9 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(second, "basis")->basis.map([&](double i) -> js::Array<double> { return js::Array_from<double>(js::get(x, i)); }))); auto __arg10 = js::arg_copy(js::cast<js::Array<double>>(js::deref(second, "basis")->basis.map([&](double i) -> double { return js::get(y, i); }))); return ::rs::models::rq::solveLinear(__arg9, __arg10); }();  // rq.ts:457
-  double current = js::fn_of(loss, "loss")(js::deref(first, "beta")->beta);  // rq.ts:458
-  return js::alt<js::Obj<::rs::_anon::fitBr_Result>>(((js::fn_of(loss, "loss")(beta) < (current - (1e-10 * current))) ? js::cast<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::Obj<::rs::_anon::fitBr_first>>>([&]() { auto __o11 = js::make<::rs::_anon::fitBr_Result>(); __o11->beta = beta; __o11->iterations = (js::deref(first, "iterations")->iterations + js::deref(second, "iterations")->iterations); return __o11; }()) : js::cast<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::Obj<::rs::_anon::fitBr_first>>>(first)));  // rq.ts:459
+  double r = (js::get(y, js::ii(i)) - ::rs::internal::denseHelpers::dot(row, js::arg_copy(b)));  // rq.ts:461
+  return (sum + ((js::get(weights, js::ii(i)) * r) * ((tau - (((r < 0.0) ? 1.0 : 0.0))))));  // rq.ts:462
+}, 0.0)); };  // rq.ts:460
+  double size = js::cast<double>(y.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0));  // rq.ts:464
+  js::Array<double> perturbed = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v + ((1e-7 * size) * (js::mod(((((i + 1.0)) * 0.6180339887498949)), 1.0)))); }));  // rq.ts:466
+  js::Obj<::rs::_anon::fitBr_first> second = ::rs::models::rq::walkBr(x, perturbed, weights, tau, maxit);  // rq.ts:467
+  js::Array<double> beta = [&]() -> js::Array<double> { auto __arg12 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(second, "basis")->basis.map([&](double i) -> js::Array<double> { return js::Array_from<double>(js::get(x, i)); }))); auto __arg13 = js::arg_copy(js::cast<js::Array<double>>(js::deref(second, "basis")->basis.map([&](double i) -> double { return js::get(y, i); }))); return ::rs::models::rq::solveLinear(__arg12, __arg13); }();  // rq.ts:468
+  double current = js::fn_of(loss, "loss")(js::deref(first, "beta")->beta);  // rq.ts:469
+  return js::alt<js::Obj<::rs::_anon::fitBr_Result>>(((js::fn_of(loss, "loss")(beta) < (current - (1e-10 * current))) ? js::cast<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::Obj<::rs::_anon::fitBr_first>>>([&]() { auto __o14 = js::make<::rs::_anon::fitBr_Result>(); __o14->beta = beta; __o14->iterations = (js::deref(first, "iterations")->iterations + js::deref(second, "iterations")->iterations); return __o14; }()) : js::cast<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::Obj<::rs::_anon::fitBr_first>>>(first)));  // rq.ts:470
 }
 
-// rq.ts:463
+// rq.ts:474
 js::Obj<::rs::_anon::fitBr_first> walkBr(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, double tau, double maxit) {
-  double n = js::length(y);  // rq.ts:466
-  double p = js::length(js::get(x, js::ii(0.0)));  // rq.ts:467
-  js::Array<double> leastSquares = js::cast<js::Array<double>>(::rs::linalg::qr::qrCoef(js::arg_copy(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x))), js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y)));  // rq.ts:468
-  js::Array<double> residuals = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(x, js::ii(i))), leastSquares)); }));  // rq.ts:469
-  js::Array<double> order = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; }).sort([&](double a, double b) -> double { return js::logical_or<double>((js::Math::abs(js::get(residuals, a)) - js::Math::abs(js::get(residuals, b))), [&]() { return (a - b); }); });  // rq.ts:470
-  js::Array<double> basis = js::Array<double>{};  // rq.ts:472
+  double n = js::length(y);  // rq.ts:477
+  double p = js::length(js::get(x, js::ii(0.0)));  // rq.ts:478
+  js::Array<double> leastSquares = js::cast<js::Array<double>>(::rs::linalg::qr::qrCoef(js::arg_copy(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x))), js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y)));  // rq.ts:479
+  js::Array<double> residuals = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(x, js::ii(i))), leastSquares)); }));  // rq.ts:480
+  js::Array<double> order = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; }).sort([&](double a, double b) -> double { return js::logical_or<double>((js::Math::abs(js::get(residuals, a)) - js::Math::abs(js::get(residuals, b))), [&]() { return (a - b); }); });  // rq.ts:481
+  js::Array<double> basis = js::Array<double>{};  // rq.ts:483
   for (double i : js::arg_copy(order)) {
-    js::Array<double> trial = basis.concat(i);  // rq.ts:474
+    js::Array<double> trial = basis.concat(i);  // rq.ts:485
     if ((js::deref(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(trial.map([&](double row) -> js::Array<double> { return js::get(x, row); })))), "rank")->rank == js::length(trial))) {
-      basis.push(i);  // rq.ts:475
-    }  // rq.ts:475
+      basis.push(i);  // rq.ts:486
+    }  // rq.ts:486
     if ((js::length(basis) == p)) {
       break;
-    }  // rq.ts:476
-  }  // rq.ts:473
+    }  // rq.ts:487
+  }  // rq.ts:484
   if ((js::length(basis) != p)) {
-    throw js::RangeError(js::String("could not construct a full-rank initial quantile-regression basis"));  // rq.ts:478
-  }  // rq.ts:478
-  js::Array<double> beta = [&]() -> js::Array<double> { auto __arg12 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(basis.map([&](double i) -> js::Array<double> { return js::Array_from<double>(js::get(x, i)); }))); auto __arg13 = js::arg_copy(js::cast<js::Array<double>>(basis.map([&](double i) -> double { return js::get(y, i); }))); return ::rs::models::rq::solveLinear(__arg12, __arg13); }();  // rq.ts:479
-  js::Set<js::String> seen = js::Set<js::String>();  // rq.ts:480
+    throw js::RangeError(js::String("could not construct a full-rank initial quantile-regression basis"));  // rq.ts:489
+  }  // rq.ts:489
+  js::Array<double> beta = [&]() -> js::Array<double> { auto __arg15 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(basis.map([&](double i) -> js::Array<double> { return js::Array_from<double>(js::get(x, i)); }))); auto __arg16 = js::arg_copy(js::cast<js::Array<double>>(basis.map([&](double i) -> double { return js::get(y, i); }))); return ::rs::models::rq::solveLinear(__arg15, __arg16); }();  // rq.ts:490
+  js::Set<js::String> seen = js::Set<js::String>();  // rq.ts:491
   auto lossAt = [&](js::Array<double> b) -> double { return js::cast<double>(x.reduce([&](double sum, js::Array<double> row, double i) -> double {
-  double r = (js::get(y, js::ii(i)) - ::rs::internal::denseHelpers::dot(row, js::arg_copy(b)));  // rq.ts:482
-  return (sum + ((js::get(weights, js::ii(i)) * r) * ((tau - (((r < 0.0) ? 1.0 : 0.0))))));  // rq.ts:483
-}, 0.0)); };  // rq.ts:481
-  js::Array<double> bestBeta = beta;  // rq.ts:485
-  js::Array<double> bestBasis = basis.slice();  // rq.ts:486
-  double bestLoss = js::fn_of(lossAt, "lossAt")(beta);  // rq.ts:487
+  double r = (js::get(y, js::ii(i)) - ::rs::internal::denseHelpers::dot(row, js::arg_copy(b)));  // rq.ts:493
+  return (sum + ((js::get(weights, js::ii(i)) * r) * ((tau - (((r < 0.0) ? 1.0 : 0.0))))));  // rq.ts:494
+}, 0.0)); };  // rq.ts:492
+  js::Array<double> bestBeta = beta;  // rq.ts:496
+  js::Array<double> bestBasis = basis.slice();  // rq.ts:497
+  double bestLoss = js::fn_of(lossAt, "lossAt")(beta);  // rq.ts:498
   for (double iteration = 0.0; (iteration < maxit); iteration++) {
-    js::String key = basis.slice().sort([&](double a, double b) -> double { return (a - b); }).join(js::String(","));  // rq.ts:489
+    js::String key = basis.slice().sort([&](double a, double b) -> double { return (a - b); }).join(js::String(","));  // rq.ts:500
     if (seen.has(key)) {
-      return [&]() { auto __o14 = js::make<::rs::_anon::fitBr_first>(); __o14->beta = bestBeta; __o14->iterations = iteration; __o14->basis = bestBasis; return __o14; }();  // rq.ts:493
-    }  // rq.ts:493
-    js::cast<js::Set<js::String>>(seen.add(key));  // rq.ts:494
-    double loss = js::fn_of(lossAt, "lossAt")(beta);  // rq.ts:495
+      return [&]() { auto __o17 = js::make<::rs::_anon::fitBr_first>(); __o17->beta = bestBeta; __o17->iterations = iteration; __o17->basis = bestBasis; return __o17; }();  // rq.ts:504
+    }  // rq.ts:504
+    js::cast<js::Set<js::String>>(seen.add(key));  // rq.ts:505
+    double loss = js::fn_of(lossAt, "lossAt")(beta);  // rq.ts:506
     if ((loss < bestLoss)) {
-      (bestLoss = loss);  // rq.ts:496
-      (bestBeta = beta);  // rq.ts:496
-      (bestBasis = basis.slice());  // rq.ts:496
-    }  // rq.ts:496
-    js::Opt<js::Obj<::rs::models::rq::VertexDirection>> best = js::hole<js::Opt<js::Obj<::rs::models::rq::VertexDirection>>>();  // rq.ts:497
+      (bestLoss = loss);  // rq.ts:507
+      (bestBeta = beta);  // rq.ts:507
+      (bestBasis = basis.slice());  // rq.ts:507
+    }  // rq.ts:507
+    js::Opt<js::Obj<::rs::models::rq::VertexDirection>> best = js::hole<js::Opt<js::Obj<::rs::models::rq::VertexDirection>>>();  // rq.ts:508
+    js::Obj<::rs::models::rq::AtVertex> here = ::rs::models::rq::atVertex(x, y, beta);  // rq.ts:509
     for (double j = 0.0; (j < p); j++) {
       for (double sign : js::arg_copy(js::Array<double>{1.0, (-1.0)})) {
-        js::Opt<js::Obj<::rs::models::rq::VertexDirection>> edge = ::rs::models::rq::directionalEdge(x, y, weights, tau, beta, basis, j, sign);  // rq.ts:500
+        js::Opt<js::Obj<::rs::models::rq::VertexDirection>> edge = ::rs::models::rq::directionalEdge(x, here, weights, tau, basis, j, sign);  // rq.ts:512
         if (js::is_undefined(edge)) {
           continue;
-        }  // rq.ts:501
+        }  // rq.ts:513
         if (((js::is_undefined(best) || (js::deref(js::opt_ref(edge), "entering")->entering < js::deref(js::opt_ref(best), "entering")->entering)) || (((js::deref(js::opt_ref(edge), "entering")->entering == js::deref(js::opt_ref(best), "entering")->entering) && (js::get(basis, js::deref(js::opt_ref(edge), "leaving")->leaving) < js::get(basis, js::deref(js::opt_ref(best), "leaving")->leaving)))))) {
-          (best = edge);  // rq.ts:506
-        }  // rq.ts:504
-      }  // rq.ts:499
-    }  // rq.ts:498
+          (best = edge);  // rq.ts:518
+        }  // rq.ts:516
+      }  // rq.ts:511
+    }  // rq.ts:510
     if (js::is_undefined(best)) {
-      js::Array<double> fitted = js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, js::arg_copy(beta)); }));  // rq.ts:511
-      js::Array<double> residual = js::cast<js::Array<double>>(y.map([&](double value, double i) -> double { return (value - js::get(fitted, js::ii(i))); }));  // rq.ts:512
-      js::Array<double> zeroRows = js::cast<js::Array<double>>(js::cast<js::Array<js::Obj<::rs::_anon::walkBr_AnonItem>>>(residual.map([&](double value, double i) -> js::Obj<::rs::_anon::walkBr_AnonItem> { return ([&]() { auto __o15 = js::make<::rs::_anon::walkBr_AnonItem>(); __o15->index = i; __o15->zero = (js::Math::abs(value) <= ((64.0 * js::Number::EPSILON) * js::Math::max(1.0, js::Math::abs(js::get(y, js::ii(i))), js::Math::abs(js::get(fitted, js::ii(i)))))); return __o15; }()); })).filter([&](js::Obj<::rs::_anon::walkBr_AnonItem> item) -> bool { return (js::deref(item, "zero")->zero && !basis.includes(js::deref(item, "index")->index)); }).map([&](js::Obj<::rs::_anon::walkBr_AnonItem> item) -> double { return js::deref(item, "index")->index; }));  // rq.ts:513
+      js::Array<double> fitted = js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, js::arg_copy(beta)); }));  // rq.ts:523
+      js::Array<double> residual = js::cast<js::Array<double>>(y.map([&](double value, double i) -> double { return (value - js::get(fitted, js::ii(i))); }));  // rq.ts:524
+      js::Array<double> zeroRows = js::cast<js::Array<double>>(js::cast<js::Array<js::Obj<::rs::_anon::walkBr_AnonItem>>>(residual.map([&](double value, double i) -> js::Obj<::rs::_anon::walkBr_AnonItem> { return ([&]() { auto __o18 = js::make<::rs::_anon::walkBr_AnonItem>(); __o18->index = i; __o18->zero = (js::Math::abs(value) <= ((64.0 * js::Number::EPSILON) * js::Math::max(1.0, js::Math::abs(js::get(y, js::ii(i))), js::Math::abs(js::get(fitted, js::ii(i)))))); return __o18; }()); })).filter([&](js::Obj<::rs::_anon::walkBr_AnonItem> item) -> bool { return (js::deref(item, "zero")->zero && !basis.includes(js::deref(item, "index")->index)); }).map([&](js::Obj<::rs::_anon::walkBr_AnonItem> item) -> double { return js::deref(item, "index")->index; }));  // rq.ts:525
       if (((js::length(zeroRows) == 0.0) || residual.every([&](double value, double i) -> bool { return (js::Math::abs(value) <= ((64.0 * js::Number::EPSILON) * js::Math::max(1.0, js::Math::abs(js::get(y, js::ii(i))), js::Math::abs(js::get(fitted, js::ii(i)))))); }))) {
-        return [&]() { auto __o16 = js::make<::rs::_anon::fitBr_first>(); __o16->beta = beta; __o16->iterations = (iteration + 1.0); __o16->basis = basis; return __o16; }();  // rq.ts:519
-      }  // rq.ts:517
-      js::Opt<js::Obj<::rs::_anon::walkBr_swap>> swap = js::hole<js::Opt<js::Obj<::rs::_anon::walkBr_swap>>>();  // rq.ts:524
-      js::Array<double> leavingOrder = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return j; }).sort([&](double a, double b) -> double { return (js::get(basis, a) - js::get(basis, b)); });  // rq.ts:525
+        return [&]() { auto __o19 = js::make<::rs::_anon::fitBr_first>(); __o19->beta = beta; __o19->iterations = (iteration + 1.0); __o19->basis = basis; return __o19; }();  // rq.ts:531
+      }  // rq.ts:529
+      js::Opt<js::Obj<::rs::_anon::walkBr_swap>> swap = js::hole<js::Opt<js::Obj<::rs::_anon::walkBr_swap>>>();  // rq.ts:536
+      js::Array<double> leavingOrder = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return j; }).sort([&](double a, double b) -> double { return (js::get(basis, a) - js::get(basis, b)); });  // rq.ts:537
       for (double entering : js::arg_copy(zeroRows)) {
         for (double leaving : js::arg_copy(leavingOrder)) {
-          js::Array<double> candidateBasis = basis.filter([&](double _u, double j) -> bool { return (j != leaving); }).concat(entering);  // rq.ts:531
+          js::Array<double> candidateBasis = basis.filter([&](double _u, double j) -> bool { return (j != leaving); }).concat(entering);  // rq.ts:543
           if ((js::Set<double>(candidateBasis).size() != p)) {
             continue;
-          }  // rq.ts:532
-          js::String candidateKey = candidateBasis.slice().sort([&](double a, double b) -> double { return (a - b); }).join(js::String(","));  // rq.ts:533
+          }  // rq.ts:544
+          js::String candidateKey = candidateBasis.slice().sort([&](double a, double b) -> double { return (a - b); }).join(js::String(","));  // rq.ts:545
           if ((seen.has(candidateKey) || (js::deref(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(candidateBasis.map([&](double i) -> js::Array<double> { return js::get(x, i); })))), "rank")->rank != p))) {
             continue;
-          }  // rq.ts:534
-          js::Array<double> candidateBeta = [&]() -> js::Array<double> { auto __arg17 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(candidateBasis.map([&](double i) -> js::Array<double> { return js::Array_from<double>(js::get(x, i)); }))); auto __arg18 = js::arg_copy(js::cast<js::Array<double>>(candidateBasis.map([&](double i) -> double { return js::get(y, i); }))); return ::rs::models::rq::solveLinear(__arg17, __arg18); }();  // rq.ts:535
-          bool hasDescent = false;  // rq.ts:536
+          }  // rq.ts:546
+          js::Array<double> candidateBeta = [&]() -> js::Array<double> { auto __arg20 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(candidateBasis.map([&](double i) -> js::Array<double> { return js::Array_from<double>(js::get(x, i)); }))); auto __arg21 = js::arg_copy(js::cast<js::Array<double>>(candidateBasis.map([&](double i) -> double { return js::get(y, i); }))); return ::rs::models::rq::solveLinear(__arg20, __arg21); }();  // rq.ts:547
+          bool hasDescent = false;  // rq.ts:548
+          js::Obj<::rs::models::rq::AtVertex> there = ::rs::models::rq::atVertex(x, y, candidateBeta);  // rq.ts:549
           for (double j = 0.0; ((j < p) && !hasDescent); j++) {
             for (double sign : js::arg_copy(js::Array<double>{1.0, (-1.0)})) {
-              js::Opt<js::Obj<::rs::models::rq::VertexDirection>> edge = ::rs::models::rq::directionalEdge(x, y, weights, tau, candidateBeta, candidateBasis, j, sign);  // rq.ts:538
+              js::Opt<js::Obj<::rs::models::rq::VertexDirection>> edge = ::rs::models::rq::directionalEdge(x, there, weights, tau, candidateBasis, j, sign);  // rq.ts:551
               if (!js::is_undefined(edge)) {
-                (hasDescent = true);  // rq.ts:539
+                (hasDescent = true);  // rq.ts:552
                 break;
-              }  // rq.ts:539
-            }  // rq.ts:537
-          }  // rq.ts:537
+              }  // rq.ts:552
+            }  // rq.ts:550
+          }  // rq.ts:550
           if (hasDescent) {
-            (swap = js::cast<js::Opt<js::Obj<::rs::_anon::walkBr_swap>>>([&]() { auto __o19 = js::make<::rs::_anon::walkBr_swap>(); __o19->basis = candidateBasis; __o19->beta = candidateBeta; return __o19; }()));  // rq.ts:542
+            (swap = js::cast<js::Opt<js::Obj<::rs::_anon::walkBr_swap>>>([&]() { auto __o22 = js::make<::rs::_anon::walkBr_swap>(); __o22->basis = candidateBasis; __o22->beta = candidateBeta; return __o22; }()));  // rq.ts:555
             break;
-          }  // rq.ts:541
-        }  // rq.ts:530
+          }  // rq.ts:554
+        }  // rq.ts:542
         if (!js::is_undefined(swap)) {
           break;
-        }  // rq.ts:546
-      }  // rq.ts:529
+        }  // rq.ts:559
+      }  // rq.ts:541
       if (js::is_undefined(swap)) {
-        return [&]() { auto __o20 = js::make<::rs::_anon::fitBr_first>(); __o20->beta = beta; __o20->iterations = (iteration + 1.0); __o20->basis = basis; return __o20; }();  // rq.ts:548
-      }  // rq.ts:548
-      basis.set_length(0.0);  // rq.ts:549
+        return [&]() { auto __o23 = js::make<::rs::_anon::fitBr_first>(); __o23->beta = beta; __o23->iterations = (iteration + 1.0); __o23->basis = basis; return __o23; }();  // rq.ts:561
+      }  // rq.ts:561
+      basis.set_length(0.0);  // rq.ts:562
       for (double index : js::arg_copy(js::deref(js::opt_ref(swap), "basis")->basis)) {
-        basis.push(index);  // rq.ts:550
-      }  // rq.ts:550
-      (beta = js::deref(js::opt_ref(swap), "beta")->beta);  // rq.ts:551
+        basis.push(index);  // rq.ts:563
+      }  // rq.ts:563
+      (beta = js::deref(js::opt_ref(swap), "beta")->beta);  // rq.ts:564
       continue;
-    }  // rq.ts:510
-    js::Array<double> nextBasis = basis.filter([&](double _u, double j) -> bool { return (j != js::deref(js::cast<js::Obj<::rs::models::rq::VertexDirection>>(best), "leaving")->leaving); }).concat(js::deref(js::opt_ref(best), "entering")->entering);  // rq.ts:554
-    js::Array<double> nextBeta = [&]() -> js::Array<double> { auto __arg21 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(nextBasis.map([&](double i) -> js::Array<double> { return js::Array_from<double>(js::get(x, i)); }))); auto __arg22 = js::arg_copy(js::cast<js::Array<double>>(nextBasis.map([&](double i) -> double { return js::get(y, i); }))); return ::rs::models::rq::solveLinear(__arg21, __arg22); }();  // rq.ts:555
+    }  // rq.ts:522
+    js::Array<double> nextBasis = basis.filter([&](double _u, double j) -> bool { return (j != js::deref(js::cast<js::Obj<::rs::models::rq::VertexDirection>>(best), "leaving")->leaving); }).concat(js::deref(js::opt_ref(best), "entering")->entering);  // rq.ts:567
+    js::Array<double> nextBeta = [&]() -> js::Array<double> { auto __arg24 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(nextBasis.map([&](double i) -> js::Array<double> { return js::Array_from<double>(js::get(x, i)); }))); auto __arg25 = js::arg_copy(js::cast<js::Array<double>>(nextBasis.map([&](double i) -> double { return js::get(y, i); }))); return ::rs::models::rq::solveLinear(__arg24, __arg25); }();  // rq.ts:568
     double currentLoss = js::cast<double>(x.reduce([&](double sum, js::Array<double> row, double i) -> double {
-  double r = (js::get(y, js::ii(i)) - ::rs::internal::denseHelpers::dot(row, js::arg_copy(beta)));  // rq.ts:557
-  return (sum + ((js::get(weights, js::ii(i)) * r) * ((tau - (((r < 0.0) ? 1.0 : 0.0))))));  // rq.ts:558
-}, 0.0));  // rq.ts:556
+  double r = (js::get(y, js::ii(i)) - ::rs::internal::denseHelpers::dot(row, js::arg_copy(beta)));  // rq.ts:570
+  return (sum + ((js::get(weights, js::ii(i)) * r) * ((tau - (((r < 0.0) ? 1.0 : 0.0))))));  // rq.ts:571
+}, 0.0));  // rq.ts:569
     double nextLoss = js::cast<double>(x.reduce([&](double sum, js::Array<double> row, double i) -> double {
-  double r = (js::get(y, js::ii(i)) - ::rs::internal::denseHelpers::dot(row, nextBeta));  // rq.ts:561
-  return (sum + ((js::get(weights, js::ii(i)) * r) * ((tau - (((r < 0.0) ? 1.0 : 0.0))))));  // rq.ts:562
-}, 0.0));  // rq.ts:560
-    double objectiveTolerance = (1e-12 * js::Math::max(1.0, js::Math::abs(currentLoss), js::Math::abs(nextLoss)));  // rq.ts:564
-    bool objectiveDecreased = (nextLoss < (currentLoss - objectiveTolerance));  // rq.ts:565
-    (objectiveDecreased, js::undefined);  // rq.ts:569
-    basis.set_length(0.0);  // rq.ts:570
+  double r = (js::get(y, js::ii(i)) - ::rs::internal::denseHelpers::dot(row, nextBeta));  // rq.ts:574
+  return (sum + ((js::get(weights, js::ii(i)) * r) * ((tau - (((r < 0.0) ? 1.0 : 0.0))))));  // rq.ts:575
+}, 0.0));  // rq.ts:573
+    double objectiveTolerance = (1e-12 * js::Math::max(1.0, js::Math::abs(currentLoss), js::Math::abs(nextLoss)));  // rq.ts:577
+    bool objectiveDecreased = (nextLoss < (currentLoss - objectiveTolerance));  // rq.ts:578
+    (objectiveDecreased, js::undefined);  // rq.ts:582
+    basis.set_length(0.0);  // rq.ts:583
     for (double index : js::arg_copy(nextBasis)) {
-      basis.push(index);  // rq.ts:571
-    }  // rq.ts:571
-    (beta = nextBeta);  // rq.ts:572
-  }  // rq.ts:488
-  throw js::Error(js::String("quantile regression vertex walk did not converge within maxit"));  // rq.ts:574
+      basis.push(index);  // rq.ts:584
+    }  // rq.ts:584
+    (beta = nextBeta);  // rq.ts:585
+  }  // rq.ts:499
+  throw js::Error(js::String("quantile regression vertex walk did not converge within maxit"));  // rq.ts:587
 }
 
-double NEARLY_PARALLEL = js::module_init<double>([]() -> double { return 0.001; }, "rq.ts:578");  // rq.ts:578
-js::String UNCERTIFIED = js::module_init<js::String>([]() -> js::String { return js::String("the solution could not be verified as a minimum of the check loss"); }, "rq.ts:579");  // rq.ts:579
-double WALK_FIRST = js::module_init<double>([]() -> double { return 100.0; }, "rq.ts:584");  // rq.ts:584
-// rq.ts:592
+double NEARLY_PARALLEL = js::module_init<double>([]() -> double { return 0.001; }, "rq.ts:591");  // rq.ts:591
+js::String UNCERTIFIED = js::module_init<js::String>([]() -> js::String { return js::String("the solution could not be verified as a minimum of the check loss"); }, "rq.ts:592");  // rq.ts:592
+double WALK_FIRST = js::module_init<double>([]() -> double { return 100.0; }, "rq.ts:597");  // rq.ts:597
+// rq.ts:605
 js::Obj<::rs::models::rq::RqLimits> defaultLimits(const js::Array<js::Array<double>>& x, double interior) {
-  return [&]() { auto __o23 = js::make<::rs::models::rq::RqLimits>(); __o23->interior = interior; __o23->walk = js::Math::max(500.0, (js::length(x) * (js::nullish<double>([&]() -> js::Opt<double> { auto __o24 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o24)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o24)); }(), [&]() { return 0.0; })))); __o23->byDefault = js::cast<js::Opt<bool>>(true); return __o23; }();  // rq.ts:593
-}
-
-// rq.ts:611
-js::Opt<js::Obj<::rs::_anon::designCentering_Result>> designCentering(const js::Array<js::Array<double>>& x) {
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o25 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o25)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o25)); }(), [&]() { return 0.0; });  // rq.ts:612
-  js::Opt<double> k = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return j; }).find([&](double j) -> bool { return (!js::seq(js::get_opt(js::get(x, js::ii(0.0)), j), 0.0) && x.every([&](js::Array<double> row) -> bool { return js::seq(js::get_opt(row, j), js::get_opt(js::get(x, js::ii(0.0)), j)); })); });  // rq.ts:613
-  if (js::is_undefined(k)) {
-    return js::cast<js::Opt<js::Obj<::rs::_anon::designCentering_Result>>>(js::undefined);  // rq.ts:614
-  }  // rq.ts:614
-  js::Array<double> ratio = js::Array<double>::of_length(p).fill(0.0);  // rq.ts:615
-  for (double j = 0.0; (j < p); j++) {
-    if ((j == js::cast<double>(k))) {
-      continue;
-    }  // rq.ts:617
-    double lo = js::Infinity;  // rq.ts:618
-    double hi = (-js::Infinity);  // rq.ts:618
-    for (const js::Array<double>& row : js::elements_ref(x)) {
-      if ((js::get(row, js::ii(j)) < lo)) {
-        (lo = js::get(row, js::ii(j)));  // rq.ts:619
-      }  // rq.ts:619
-      if ((js::get(row, js::ii(j)) > hi)) {
-        (hi = js::get(row, js::ii(j)));  // rq.ts:619
-      }  // rq.ts:619
-    }  // rq.ts:619
-    if ((((hi > lo) && (js::Math::min(js::Math::abs(lo), js::Math::abs(hi)) > (1024.0 * ((hi - lo))))) && (js::Math::sign(lo) == js::Math::sign(hi)))) {
-      (js::ref(ratio, js::ii(j)) = ((((lo / 2.0) + (hi / 2.0))) / js::get(js::get_row(x, js::ii(0.0)), js::cast<double>(k))));  // rq.ts:620
-    }  // rq.ts:620
-  }  // rq.ts:616
-  return (ratio.every([&](double v) -> bool { return (v == 0.0); }) ? js::cast<js::Opt<js::Obj<::rs::_anon::designCentering_Result>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::_anon::designCentering_Result>>>([&]() { auto __o26 = js::make<::rs::_anon::designCentering_Result>(); __o26->k = js::cast<double>(k); __o26->ratio = ratio; return __o26; }()));  // rq.ts:622
+  return [&]() { auto __o26 = js::make<::rs::models::rq::RqLimits>(); __o26->interior = interior; __o26->walk = js::Math::max(500.0, (js::length(x) * (js::nullish<double>([&]() -> js::Opt<double> { auto __o27 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o27)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o27)); }(), [&]() { return 0.0; })))); __o26->byDefault = js::cast<js::Opt<bool>>(true); return __o26; }();  // rq.ts:606
 }
 
 // rq.ts:624
-js::Array<js::Array<double>> centerRows(const js::Array<js::Array<double>>& x, const js::Obj<::rs::_anon::designCentering_Result>& cen) {
-  return js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (((j == js::deref(cen, "k")->k) ? v : (v - (js::get(js::deref(cen, "ratio")->ratio, js::ii(j)) * js::get(row, js::deref(cen, "k")->k))))); })); }));  // rq.ts:625
+js::Opt<js::Obj<::rs::_anon::designCentering_Result>> designCentering(const js::Array<js::Array<double>>& x) {
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o28 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o28)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o28)); }(), [&]() { return 0.0; });  // rq.ts:625
+  js::Opt<double> k = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return j; }).find([&](double j) -> bool { return (!js::seq(js::get_opt(js::get(x, js::ii(0.0)), j), 0.0) && x.every([&](js::Array<double> row) -> bool { return js::seq(js::get_opt(row, j), js::get_opt(js::get(x, js::ii(0.0)), j)); })); });  // rq.ts:626
+  if (js::is_undefined(k)) {
+    return js::cast<js::Opt<js::Obj<::rs::_anon::designCentering_Result>>>(js::undefined);  // rq.ts:627
+  }  // rq.ts:627
+  js::Array<double> ratio = js::Array<double>::of_length(p).fill(0.0);  // rq.ts:628
+  for (double j = 0.0; (j < p); j++) {
+    if ((j == js::cast<double>(k))) {
+      continue;
+    }  // rq.ts:630
+    double lo = js::Infinity;  // rq.ts:631
+    double hi = (-js::Infinity);  // rq.ts:631
+    for (const js::Array<double>& row : js::elements_ref(x)) {
+      if ((js::get(row, js::ii(j)) < lo)) {
+        (lo = js::get(row, js::ii(j)));  // rq.ts:632
+      }  // rq.ts:632
+      if ((js::get(row, js::ii(j)) > hi)) {
+        (hi = js::get(row, js::ii(j)));  // rq.ts:632
+      }  // rq.ts:632
+    }  // rq.ts:632
+    if ((((hi > lo) && (js::Math::min(js::Math::abs(lo), js::Math::abs(hi)) > (1024.0 * ((hi - lo))))) && (js::Math::sign(lo) == js::Math::sign(hi)))) {
+      (js::ref(ratio, js::ii(j)) = ((((lo / 2.0) + (hi / 2.0))) / js::get(js::get_row(x, js::ii(0.0)), js::cast<double>(k))));  // rq.ts:633
+    }  // rq.ts:633
+  }  // rq.ts:629
+  return (ratio.every([&](double v) -> bool { return (v == 0.0); }) ? js::cast<js::Opt<js::Obj<::rs::_anon::designCentering_Result>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::_anon::designCentering_Result>>>([&]() { auto __o29 = js::make<::rs::_anon::designCentering_Result>(); __o29->k = js::cast<double>(k); __o29->ratio = ratio; return __o29; }()));  // rq.ts:635
 }
 
-// rq.ts:627
+// rq.ts:637
+js::Array<js::Array<double>> centerRows(const js::Array<js::Array<double>>& x, const js::Obj<::rs::_anon::designCentering_Result>& cen) {
+  return js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (((j == js::deref(cen, "k")->k) ? v : (v - (js::get(js::deref(cen, "ratio")->ratio, js::ii(j)) * js::get(row, js::deref(cen, "k")->k))))); })); }));  // rq.ts:638
+}
+
+// rq.ts:640
 js::Obj<::rs::models::rq::RqFit> fitOne(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, double tau, const js::String& method, const js::Obj<::rs::models::rq::RqLimits>& limits, double eps) {
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o27 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o27)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o27)); }(), [&]() { return 0.0; });  // rq.ts:631
-  js::Opt<js::Obj<::rs::_anon::designCentering_Result>> cen = ::rs::models::rq::designCentering(x);  // rq.ts:632
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o30 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o30)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o30)); }(), [&]() { return 0.0; });  // rq.ts:644
+  js::Opt<js::Obj<::rs::_anon::designCentering_Result>> cen = ::rs::models::rq::designCentering(x);  // rq.ts:645
   if (js::is_undefined(cen)) {
-    return ::rs::models::rq::fitCore(x, y, weights, tau, method, limits, eps);  // rq.ts:633
-  }  // rq.ts:633
-  auto __d28 = js::cast<js::Obj<::rs::_anon::designCentering_Result>>(cen);  // rq.ts:634
-  double k = js::deref(__d28, "k")->k;
-  js::Array<js::Array<double>> centered = ::rs::models::rq::centerRows(x, js::cast<js::Obj<::rs::_anon::designCentering_Result>>(cen));  // rq.ts:635
-  js::Obj<::rs::models::rq::RqFit> fit = ::rs::models::rq::fitCore(centered, y, weights, tau, method, limits, eps);  // rq.ts:636
-  js::Array<double> beta = js::array_lit<double>{js::spread(js::deref(fit, "beta")->beta)}.a;  // rq.ts:637
+    return ::rs::models::rq::fitCore(x, y, weights, tau, method, limits, eps);  // rq.ts:646
+  }  // rq.ts:646
+  auto __d31 = js::cast<js::Obj<::rs::_anon::designCentering_Result>>(cen);  // rq.ts:647
+  double k = js::deref(__d31, "k")->k;
+  js::Array<js::Array<double>> centered = ::rs::models::rq::centerRows(x, js::cast<js::Obj<::rs::_anon::designCentering_Result>>(cen));  // rq.ts:648
+  js::Obj<::rs::models::rq::RqFit> fit = ::rs::models::rq::fitCore(centered, y, weights, tau, method, limits, eps);  // rq.ts:649
+  js::Array<double> beta = js::array_lit<double>{js::spread(js::deref(fit, "beta")->beta)}.a;  // rq.ts:650
   for (double j = 0.0; (j < p); j++) {
     if ((j != k)) {
-      (js::ref(beta, k) = (js::get(beta, k) - (js::get(js::deref(js::opt_ref(cen), "ratio")->ratio, js::ii(j)) * js::get(js::deref(fit, "beta")->beta, js::ii(j)))));  // rq.ts:638
-    }  // rq.ts:638
-  }  // rq.ts:638
-  js::Array<double> fitted = js::cast<js::Array<double>>(centered.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, js::arg_copy(js::deref(fit, "beta")->beta)); }));  // rq.ts:639
-  js::Array<double> residuals = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - js::get(fitted, js::ii(i))); }));  // rq.ts:640
-  double rho = 0.0;  // rq.ts:641
+      (js::ref(beta, k) = (js::get(beta, k) - (js::get(js::deref(js::opt_ref(cen), "ratio")->ratio, js::ii(j)) * js::get(js::deref(fit, "beta")->beta, js::ii(j)))));  // rq.ts:651
+    }  // rq.ts:651
+  }  // rq.ts:651
+  js::Array<double> fitted = js::cast<js::Array<double>>(centered.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, js::arg_copy(js::deref(fit, "beta")->beta)); }));  // rq.ts:652
+  js::Array<double> residuals = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - js::get(fitted, js::ii(i))); }));  // rq.ts:653
+  double rho = 0.0;  // rq.ts:654
   for (double i = 0.0; (i < js::length(y)); i++) {
-    (rho += ((js::get(weights, js::ii(i)) * js::get(residuals, js::ii(i))) * ((tau - (((js::get(residuals, js::ii(i)) < 0.0) ? 1.0 : 0.0))))));  // rq.ts:642
-  }  // rq.ts:642
-  return [&]() { auto __o29 = js::make<::rs::models::rq::RqFit>(); js::spread_fields(__o29, fit); __o29->beta = beta; __o29->fitted = fitted; __o29->residuals = residuals; __o29->rho = rho; return __o29; }();  // rq.ts:643
+    (rho += ((js::get(weights, js::ii(i)) * js::get(residuals, js::ii(i))) * ((tau - (((js::get(residuals, js::ii(i)) < 0.0) ? 1.0 : 0.0))))));  // rq.ts:655
+  }  // rq.ts:655
+  return [&]() { auto __o32 = js::make<::rs::models::rq::RqFit>(); js::spread_fields(__o32, fit); __o32->beta = beta; __o32->fitted = fitted; __o32->residuals = residuals; __o32->rho = rho; return __o32; }();  // rq.ts:656
 }
 
-// rq.ts:646
+// rq.ts:659
 js::Obj<::rs::models::rq::RqFit> fitCore(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, double tau, const js::String& method, const js::Obj<::rs::models::rq::RqLimits>& limits, double eps) {
-  double n = js::length(y);  // rq.ts:650
-  double p = js::length(js::get(x, js::ii(0.0)));  // rq.ts:651
+  double n = js::length(y);  // rq.ts:663
+  double p = js::length(js::get(x, js::ii(0.0)));  // rq.ts:664
   if (((n == 0.0) || (p == 0.0))) {
-    throw js::RangeError(js::String("the design matrix must have at least one column and one row"));  // rq.ts:652
-  }  // rq.ts:652
+    throw js::RangeError(js::String("the design matrix must have at least one column and one row"));  // rq.ts:665
+  }  // rq.ts:665
   if ((n < p)) {
-    throw js::RangeError(js::String("singular design matrix"));  // rq.ts:653
-  }  // rq.ts:653
+    throw js::RangeError(js::String("singular design matrix"));  // rq.ts:666
+  }  // rq.ts:666
   if (js::get(x, js::ii(0.0)).some([&](double _u, double j) -> bool { return x.every([&](js::Array<double> row) -> bool { return js::seq(js::get_opt(row, js::ii(j)), 0.0); }); })) {
-    throw js::RangeError(js::String("singular design matrix"));  // rq.ts:654
-  }  // rq.ts:654
-  bool constant = ((p == 1.0) && x.every([&](js::Array<double> row) -> bool { return js::seq(js::get_opt(row, js::ii(0.0)), js::get_opt(js::get(x, js::ii(0.0)), js::ii(0.0))); }));  // rq.ts:655
-  js::Opt<js::Obj<::rs::_anon::rqCoordinates_Result>> coordinates = (constant ? js::cast<js::Opt<js::Obj<::rs::_anon::rqCoordinates_Result>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::_anon::rqCoordinates_Result>>>(::rs::models::rqPolish::rqCoordinates(x)));  // rq.ts:656
-  if (js::truthy(js::logical_and<js::Opt<bool>>([&]() -> js::Opt<bool> { auto __o30 = coordinates; if (js::is_nullish(__o30)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::deref(js::cast<js::Obj<::rs::_anon::rqCoordinates_Result>>(__o30), "dependent")->dependent); }(), [&]() { return js::cast<js::Opt<bool>>((js::deref(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x)), "rank")->rank < p)); }))) {
-    throw js::RangeError(js::String("singular design matrix"));  // rq.ts:659
-  }  // rq.ts:659
-  double weightScale = js::cast<double>(weights.reduce([&](double m, double v) -> double { return js::Math::max(m, v); }, 0.0));  // rq.ts:661
-  js::Array<double> shift = js::Array<double>::of_length(p).fill(0.0);  // rq.ts:667
+    throw js::RangeError(js::String("singular design matrix"));  // rq.ts:667
+  }  // rq.ts:667
+  bool constant = ((p == 1.0) && x.every([&](js::Array<double> row) -> bool { return js::seq(js::get_opt(row, js::ii(0.0)), js::get_opt(js::get(x, js::ii(0.0)), js::ii(0.0))); }));  // rq.ts:668
+  js::Opt<js::Obj<::rs::_anon::rqCoordinates_Result>> coordinates = (constant ? js::cast<js::Opt<js::Obj<::rs::_anon::rqCoordinates_Result>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::_anon::rqCoordinates_Result>>>(::rs::models::rqPolish::rqCoordinates(x)));  // rq.ts:669
+  if (js::truthy(js::logical_and<js::Opt<bool>>([&]() -> js::Opt<bool> { auto __o33 = coordinates; if (js::is_nullish(__o33)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::deref(js::cast<js::Obj<::rs::_anon::rqCoordinates_Result>>(__o33), "dependent")->dependent); }(), [&]() { return js::cast<js::Opt<bool>>((js::deref(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x)), "rank")->rank < p)); }))) {
+    throw js::RangeError(js::String("singular design matrix"));  // rq.ts:672
+  }  // rq.ts:672
+  double weightScale = js::cast<double>(weights.reduce([&](double m, double v) -> double { return js::Math::max(m, v); }, 0.0));  // rq.ts:674
+  js::Array<double> shift = js::Array<double>::of_length(p).fill(0.0);  // rq.ts:680
   if (!constant) {
-    js::Array<double> ls = js::cast<js::Array<double>>(::rs::linalg::qr::qrCoef(js::arg_copy(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x))), js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y)));  // rq.ts:669
+    js::Array<double> ls = js::cast<js::Array<double>>(::rs::linalg::qr::qrCoef(js::arg_copy(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x))), js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y)));  // rq.ts:682
     if (ls.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))) {
-      (shift = ls);  // rq.ts:670
-    }  // rq.ts:670
-  }  // rq.ts:668
-  js::Array<double> yShifted = (shift.some([&](double v) -> bool { return (v != 0.0); }) ? js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(x, js::ii(i))), js::arg_copy(shift))); })) : y);  // rq.ts:672
-  double yScale = js::logical_or<double>(js::cast<double>(yShifted.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)), [&]() { return 1.0; });  // rq.ts:673
-  bool parallel = (!js::is_undefined(coordinates) && (js::deref(js::opt_ref(coordinates), "smallest")->smallest < ::rs::models::rq::NEARLY_PARALLEL));  // rq.ts:676
-  js::Array<js::Array<double>> rotated = (parallel ? js::cast<js::Array<js::Array<double>>>(js::deref(js::opt_ref(coordinates), "q")->q.map([&](js::Array<std::array<double, 2>> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](std::array<double, 2> v) -> double { return v[0]; })); })) : x);  // rq.ts:677
-  js::Array<js::Array<double>> rows = ((method == std::string_view("fn", 2)) ? rotated : x);  // rq.ts:678
-  js::Array<double> columnScale = js::Array<double>::of_length(p).fill(0.0);  // rq.ts:679
+      (shift = ls);  // rq.ts:683
+    }  // rq.ts:683
+  }  // rq.ts:681
+  js::Array<double> yShifted = (shift.some([&](double v) -> bool { return (v != 0.0); }) ? js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(x, js::ii(i))), js::arg_copy(shift))); })) : y);  // rq.ts:685
+  double yScale = js::logical_or<double>(js::cast<double>(yShifted.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)), [&]() { return 1.0; });  // rq.ts:686
+  bool parallel = (!js::is_undefined(coordinates) && (js::deref(js::opt_ref(coordinates), "smallest")->smallest < ::rs::models::rq::NEARLY_PARALLEL));  // rq.ts:689
+  js::Array<js::Array<double>> rotated = (parallel ? js::cast<js::Array<js::Array<double>>>(js::deref(js::opt_ref(coordinates), "q")->q.map([&](js::Array<std::array<double, 2>> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](std::array<double, 2> v) -> double { return v[0]; })); })) : x);  // rq.ts:690
+  js::Array<js::Array<double>> rows = ((method == std::string_view("fn", 2)) ? rotated : x);  // rq.ts:691
+  js::Array<double> columnScale = js::Array<double>::of_length(p).fill(0.0);  // rq.ts:692
   for (js::Array<double> row : js::arg_copy(rows)) {
     for (double j = 0.0; (j < p); j++) {
-      (js::ref(columnScale, js::ii(j)) = js::Math::max(js::get(columnScale, js::ii(j)), js::Math::abs(js::get(row, js::ii(j)))));  // rq.ts:680
-    }  // rq.ts:680
-  }  // rq.ts:680
+      (js::ref(columnScale, js::ii(j)) = js::Math::max(js::get(columnScale, js::ii(j)), js::Math::abs(js::get(row, js::ii(j)))));  // rq.ts:693
+    }  // rq.ts:693
+  }  // rq.ts:693
   if (columnScale.some([&](double v) -> bool { return (!((v > 0.0)) || !js::Number::isFinite(v)); })) {
-    throw js::RangeError(js::String("singular design matrix"));  // rq.ts:681
-  }  // rq.ts:681
-  js::Array<js::Array<double>> normalizedX = js::cast<js::Array<js::Array<double>>>(rows.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (((js::get(weights, js::ii(i)) / weightScale)) * ((v / js::get(columnScale, js::ii(j))))); })); }));  // rq.ts:682
-  js::Array<double> normalizedY = js::cast<js::Array<double>>(yShifted.map([&](double v, double i) -> double { return (((js::get(weights, js::ii(i)) / weightScale)) * ((v / yScale))); }));  // rq.ts:683
-  js::Array<double> normalizedBeta = js::hole<js::Array<double>>();  // rq.ts:685
-  double iterations = js::NaN;  // rq.ts:686
-  js::Opt<js::Obj<::rs::_anon::fitFn_Result>> interior = js::hole<js::Opt<js::Obj<::rs::_anon::fitFn_Result>>>();  // rq.ts:687
-  bool certified = false;  // rq.ts:688
-  js::Opt<js::Obj<::rs::models::rqPolish::CheckLoss>> program = js::cast<js::Opt<js::Obj<::rs::models::rqPolish::CheckLoss>>>(js::logical_and<js::Opt<js::Obj<::rs::_anon::fitCore_Anon2>>>(coordinates, [&]() { return js::cast<js::Opt<js::Obj<::rs::_anon::fitCore_Anon2>>>([&]() { auto __o31 = js::make<::rs::models::rqPolish::CheckLoss>(); js::spread_fields(__o31, coordinates); __o31->y = y; __o31->w = weights; __o31->tau = tau; return __o31; }()); }));  // rq.ts:689
-  js::Opt<js::Array<double>> found = js::hole<js::Opt<js::Array<double>>>();  // rq.ts:690
+    throw js::RangeError(js::String("singular design matrix"));  // rq.ts:694
+  }  // rq.ts:694
+  js::Array<js::Array<double>> normalizedX = js::cast<js::Array<js::Array<double>>>(rows.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (((js::get(weights, js::ii(i)) / weightScale)) * ((v / js::get(columnScale, js::ii(j))))); })); }));  // rq.ts:695
+  js::Array<double> normalizedY = js::cast<js::Array<double>>(yShifted.map([&](double v, double i) -> double { return (((js::get(weights, js::ii(i)) / weightScale)) * ((v / yScale))); }));  // rq.ts:696
+  js::Array<double> normalizedBeta = js::hole<js::Array<double>>();  // rq.ts:698
+  double iterations = js::NaN;  // rq.ts:699
+  js::Opt<js::Obj<::rs::_anon::fitFn_Result>> interior = js::hole<js::Opt<js::Obj<::rs::_anon::fitFn_Result>>>();  // rq.ts:700
+  bool certified = false;  // rq.ts:701
+  js::Opt<js::Obj<::rs::models::rqPolish::CheckLoss>> program = js::cast<js::Opt<js::Obj<::rs::models::rqPolish::CheckLoss>>>(js::logical_and<js::Opt<js::Obj<::rs::_anon::fitCore_Anon2>>>(coordinates, [&]() { return js::cast<js::Opt<js::Obj<::rs::_anon::fitCore_Anon2>>>([&]() { auto __o34 = js::make<::rs::models::rqPolish::CheckLoss>(); js::spread_fields(__o34, coordinates); __o34->y = y; __o34->w = weights; __o34->tau = tau; return __o34; }()); }));  // rq.ts:702
+  js::Opt<js::Array<double>> found = js::hole<js::Opt<js::Array<double>>>();  // rq.ts:703
   auto shortWalk = [&]() -> js::Opt<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::String>> {
   if ((parallel || !js::truthy(js::deref(limits, "byDefault")->byDefault))) {
-    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::String>>>(js::String("whole"));  // rq.ts:699
-  }  // rq.ts:699
+    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::String>>>(js::String("whole"));  // rq.ts:712
+  }  // rq.ts:712
   try {
-    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::String>>>(::rs::models::rq::fitBr(normalizedX, normalizedY, js::arg_copy(js::Array<double>::of_length(n).fill(1.0)), tau, ::rs::models::rq::WALK_FIRST));  // rq.ts:701
+    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::String>>>(::rs::models::rq::fitBr(normalizedX, normalizedY, js::arg_copy(js::Array<double>::of_length(n).fill(1.0)), tau, ::rs::models::rq::WALK_FIRST));  // rq.ts:714
   }
   catch (...) {
     js::Caught error = js::Caught::current();
-    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::String>>>((js::is_error(error, "RangeError") ? js::cast<js::Opt<js::String>>(js::String("whole")) : js::cast<js::Opt<js::String>>(js::undefined)));  // rq.ts:703
+    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::String>>>((js::is_error(error, "RangeError") ? js::cast<js::Opt<js::String>>(js::String("whole")) : js::cast<js::Opt<js::String>>(js::undefined)));  // rq.ts:716
   }
   return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::String>>>(js::undefined);  // (the end of the function)
-};  // rq.ts:698
-  js::Opt<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::String>> walked = js::hole<js::Opt<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::String>>>();  // rq.ts:706
+};  // rq.ts:711
+  js::Opt<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::String>> walked = js::hole<js::Opt<std::variant<js::Obj<::rs::_anon::fitBr_Result>, js::String>>>();  // rq.ts:719
   if (constant) {
-    double scale = js::get(js::get_row(x, js::ii(0.0)), js::ii(0.0));  // rq.ts:708
-    double quantile = ((scale > 0.0) ? tau : (1.0 - tau));  // rq.ts:709
-    js::Array<js::Obj<::rs::_anon::weightedMedian_pairsItem>> ordered = js::cast<js::Array<js::Obj<::rs::_anon::weightedMedian_pairsItem>>>(y.map([&](double value, double i) -> js::Obj<::rs::_anon::weightedMedian_pairsItem> { return ([&]() { auto __o32 = js::make<::rs::_anon::weightedMedian_pairsItem>(); __o32->value = (value / scale); __o32->weight = js::get(weights, js::ii(i)); return __o32; }()); })).sort([&](js::Obj<::rs::_anon::weightedMedian_pairsItem> a, js::Obj<::rs::_anon::weightedMedian_pairsItem> b) -> double { return (js::deref(a, "value")->value - js::deref(b, "value")->value); });  // rq.ts:710
-    double total = js::cast<double>(ordered.reduce([&](double sum, js::Obj<::rs::_anon::weightedMedian_pairsItem> item) -> double { return (sum + js::deref(item, "weight")->weight); }, 0.0));  // rq.ts:712
-    double cumulative = 0.0;  // rq.ts:713
-    double estimate = js::deref(js::get(ordered, js::ii(0.0)), "value")->value;  // rq.ts:714
+    double scale = js::get(js::get_row(x, js::ii(0.0)), js::ii(0.0));  // rq.ts:721
+    double quantile = ((scale > 0.0) ? tau : (1.0 - tau));  // rq.ts:722
+    js::Array<js::Obj<::rs::_anon::weightedMedian_pairsItem>> ordered = js::cast<js::Array<js::Obj<::rs::_anon::weightedMedian_pairsItem>>>(y.map([&](double value, double i) -> js::Obj<::rs::_anon::weightedMedian_pairsItem> { return ([&]() { auto __o35 = js::make<::rs::_anon::weightedMedian_pairsItem>(); __o35->value = (value / scale); __o35->weight = js::get(weights, js::ii(i)); return __o35; }()); })).sort([&](js::Obj<::rs::_anon::weightedMedian_pairsItem> a, js::Obj<::rs::_anon::weightedMedian_pairsItem> b) -> double { return (js::deref(a, "value")->value - js::deref(b, "value")->value); });  // rq.ts:723
+    double total = js::cast<double>(ordered.reduce([&](double sum, js::Obj<::rs::_anon::weightedMedian_pairsItem> item) -> double { return (sum + js::deref(item, "weight")->weight); }, 0.0));  // rq.ts:725
+    double cumulative = 0.0;  // rq.ts:726
+    double estimate = js::deref(js::get(ordered, js::ii(0.0)), "value")->value;  // rq.ts:727
     for (const js::Obj<::rs::_anon::weightedMedian_pairsItem>& item : js::elements_ref(ordered)) {
-      (cumulative += js::deref(item, "weight")->weight);  // rq.ts:716
-      (estimate = js::deref(item, "value")->value);  // rq.ts:717
+      (cumulative += js::deref(item, "weight")->weight);  // rq.ts:729
+      (estimate = js::deref(item, "value")->value);  // rq.ts:730
       if ((cumulative >= (quantile * total))) {
         break;
-      }  // rq.ts:718
-    }  // rq.ts:715
-    (normalizedBeta = js::Array<double>{((estimate * js::get(columnScale, js::ii(0.0))) / yScale)});  // rq.ts:720
-    (iterations = js::length(ordered));  // rq.ts:721
-  }  // rq.ts:707
+      }  // rq.ts:731
+    }  // rq.ts:728
+    (normalizedBeta = js::Array<double>{((estimate * js::get(columnScale, js::ii(0.0))) / yScale)});  // rq.ts:733
+    (iterations = js::length(ordered));  // rq.ts:734
+  }  // rq.ts:720
   else {
     if (((((method == std::string_view("br", 2)) && !js::is_undefined(((walked = js::fn_of(shortWalk, "shortWalk")()))))) || js::is_undefined(((interior = ::rs::models::rq::tryFitFn(std::tuple<js::Array<js::Array<double>>, js::Array<double>, double, double, double>{normalizedX, normalizedY, tau, js::deref(limits, "interior")->interior, eps})))))) {
-      js::Obj<::rs::_anon::fitBr_Result> fit = js::hole<js::Obj<::rs::_anon::fitBr_Result>>();  // rq.ts:723
+      js::Obj<::rs::_anon::fitBr_Result> fit = js::hole<js::Obj<::rs::_anon::fitBr_Result>>();  // rq.ts:736
       try {
-        (fit = ((js::is_undefined(walked) || js::seq(walked, js::String("whole"))) ? [&]() -> js::Obj<::rs::_anon::fitBr_Result> { auto __arg33 = normalizedX; auto __arg34 = normalizedY; auto __arg35 = js::arg_copy(js::Array<double>::of_length(n).fill(1.0)); auto __arg36 = tau; auto __arg37 = js::deref(limits, "walk")->walk; return ::rs::models::rq::fitBr(__arg33, __arg34, __arg35, __arg36, __arg37); }() : js::cast<js::Obj<::rs::_anon::fitBr_Result>>(walked)));  // rq.ts:725
+        (fit = ((js::is_undefined(walked) || js::seq(walked, js::String("whole"))) ? [&]() -> js::Obj<::rs::_anon::fitBr_Result> { auto __arg36 = normalizedX; auto __arg37 = normalizedY; auto __arg38 = js::arg_copy(js::Array<double>::of_length(n).fill(1.0)); auto __arg39 = tau; auto __arg40 = js::deref(limits, "walk")->walk; return ::rs::models::rq::fitBr(__arg36, __arg37, __arg38, __arg39, __arg40); }() : js::cast<js::Obj<::rs::_anon::fitBr_Result>>(walked)));  // rq.ts:738
       }
       catch (...) {
         js::Caught error = js::Caught::current();
-        (found = ((js::is_error(error, "RangeError") && !js::is_undefined(program)) ? ::rs::models::rqPolish::rqMinimum(js::cast<js::Obj<::rs::models::rqPolish::CheckLoss>>(program), x, shift) : js::cast<js::Opt<js::Array<double>>>(js::undefined)));  // rq.ts:729
+        (found = ((js::is_error(error, "RangeError") && !js::is_undefined(program)) ? ::rs::models::rqPolish::rqMinimum(js::cast<js::Obj<::rs::models::rqPolish::CheckLoss>>(program), x, shift) : js::cast<js::Opt<js::Array<double>>>(js::undefined)));  // rq.ts:742
         if (js::is_undefined(found)) {
-          js::rethrow(error);  // rq.ts:730
-        }  // rq.ts:730
-        (fit = [&]() { auto __o38 = js::make<::rs::_anon::fitBr_Result>(); __o38->beta = js::Array<double>::of_length(p).fill(0.0); __o38->iterations = 0.0; return __o38; }());  // rq.ts:731
+          js::rethrow(error);  // rq.ts:743
+        }  // rq.ts:743
+        (fit = [&]() { auto __o41 = js::make<::rs::_anon::fitBr_Result>(); __o41->beta = js::Array<double>::of_length(p).fill(0.0); __o41->iterations = 0.0; return __o41; }());  // rq.ts:744
       }
-      (normalizedBeta = js::deref(fit, "beta")->beta);  // rq.ts:733
-      (iterations = js::deref(fit, "iterations")->iterations);  // rq.ts:734
-    }  // rq.ts:722
+      (normalizedBeta = js::deref(fit, "beta")->beta);  // rq.ts:746
+      (iterations = js::deref(fit, "iterations")->iterations);  // rq.ts:747
+    }  // rq.ts:735
     else {
-      js::Obj<::rs::_anon::fitFn_Result> fit = js::cast<js::Obj<::rs::_anon::fitFn_Result>>(interior);  // rq.ts:736
-      (normalizedBeta = js::deref(fit, "beta")->beta);  // rq.ts:737
-      (iterations = js::deref(fit, "iterations")->iterations);  // rq.ts:738
-      js::Array<double> residual = js::cast<js::Array<double>>(normalizedY.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(normalizedX, js::ii(i))), js::arg_copy(normalizedBeta))); }));  // rq.ts:741
-      js::Array<double> ordered = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; }).sort([&](double a, double b) -> double { return js::logical_or<double>((js::Math::abs(js::get(residual, a)) - js::Math::abs(js::get(residual, b))), [&]() { return (a - b); }); });  // rq.ts:742
-      js::Array<double> basis = js::Array<double>{};  // rq.ts:744
+      js::Obj<::rs::_anon::fitFn_Result> fit = js::cast<js::Obj<::rs::_anon::fitFn_Result>>(interior);  // rq.ts:749
+      (normalizedBeta = js::deref(fit, "beta")->beta);  // rq.ts:750
+      (iterations = js::deref(fit, "iterations")->iterations);  // rq.ts:751
+      js::Array<double> residual = js::cast<js::Array<double>>(normalizedY.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(normalizedX, js::ii(i))), js::arg_copy(normalizedBeta))); }));  // rq.ts:754
+      js::Array<double> ordered = js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return i; }).sort([&](double a, double b) -> double { return js::logical_or<double>((js::Math::abs(js::get(residual, a)) - js::Math::abs(js::get(residual, b))), [&]() { return (a - b); }); });  // rq.ts:755
+      js::Array<double> basis = js::Array<double>{};  // rq.ts:757
       for (double i : js::arg_copy(ordered)) {
-        js::Array<double> trial = basis.concat(i);  // rq.ts:746
+        js::Array<double> trial = basis.concat(i);  // rq.ts:759
         if ((js::deref(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(trial.map([&](double row) -> js::Array<double> { return js::get(normalizedX, row); })))), "rank")->rank == js::length(trial))) {
-          basis.push(i);  // rq.ts:747
-        }  // rq.ts:747
+          basis.push(i);  // rq.ts:760
+        }  // rq.ts:760
         if ((js::length(basis) == p)) {
           break;
-        }  // rq.ts:748
-      }  // rq.ts:745
+        }  // rq.ts:761
+      }  // rq.ts:758
       if ((js::length(basis) == p)) {
         try {
-          js::Array<double> candidate = [&]() -> js::Array<double> { auto __arg39 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(basis.map([&](double i) -> js::Array<double> { return js::Array_from<double>(js::get(normalizedX, i)); }))); auto __arg40 = js::arg_copy(js::cast<js::Array<double>>(basis.map([&](double i) -> double { return js::get(normalizedY, i); }))); return ::rs::models::rq::solveLinear(__arg39, __arg40); }();  // rq.ts:752
+          js::Array<double> candidate = [&]() -> js::Array<double> { auto __arg42 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(basis.map([&](double i) -> js::Array<double> { return js::Array_from<double>(js::get(normalizedX, i)); }))); auto __arg43 = js::arg_copy(js::cast<js::Array<double>>(basis.map([&](double i) -> double { return js::get(normalizedY, i); }))); return ::rs::models::rq::solveLinear(__arg42, __arg43); }();  // rq.ts:765
           double oldLoss = js::cast<double>(normalizedX.reduce([&](double sum, js::Array<double> row, double i) -> double {
-  double r = (js::get(normalizedY, js::ii(i)) - ::rs::internal::denseHelpers::dot(row, js::arg_copy(normalizedBeta)));  // rq.ts:754
-  return (sum + (r * ((tau - (((r < 0.0) ? 1.0 : 0.0))))));  // rq.ts:755
-}, 0.0));  // rq.ts:753
-          js::Array<double> candidateResidual = js::cast<js::Array<double>>(normalizedY.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(normalizedX, js::ii(i))), candidate)); }));  // rq.ts:757
-          double newLoss = js::cast<double>(candidateResidual.reduce([&](double sum, double r) -> double { return (sum + (r * ((tau - (((r < 0.0) ? 1.0 : 0.0)))))); }, 0.0));  // rq.ts:758
-          double dualObjective = 0.0;  // rq.ts:759
-          bool signCompatible = true;  // rq.ts:760
-          double residualScale = js::cast<double>(candidateResidual.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 1.0));  // rq.ts:761
+  double r = (js::get(normalizedY, js::ii(i)) - ::rs::internal::denseHelpers::dot(row, js::arg_copy(normalizedBeta)));  // rq.ts:767
+  return (sum + (r * ((tau - (((r < 0.0) ? 1.0 : 0.0))))));  // rq.ts:768
+}, 0.0));  // rq.ts:766
+          js::Array<double> candidateResidual = js::cast<js::Array<double>>(normalizedY.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(normalizedX, js::ii(i))), candidate)); }));  // rq.ts:770
+          double newLoss = js::cast<double>(candidateResidual.reduce([&](double sum, double r) -> double { return (sum + (r * ((tau - (((r < 0.0) ? 1.0 : 0.0)))))); }, 0.0));  // rq.ts:771
+          double dualObjective = 0.0;  // rq.ts:772
+          bool signCompatible = true;  // rq.ts:773
+          double residualScale = js::cast<double>(candidateResidual.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 1.0));  // rq.ts:774
           for (double i = 0.0; (i < n); i++) {
-            double ai = js::get(js::deref(fit, "dual")->dual, js::ii(i));  // rq.ts:763
-            (dualObjective += (js::get(normalizedY, js::ii(i)) * ai));  // rq.ts:764
+            double ai = js::get(js::deref(fit, "dual")->dual, js::ii(i));  // rq.ts:776
+            (dualObjective += (js::get(normalizedY, js::ii(i)) * ai));  // rq.ts:777
             if (((js::get(candidateResidual, js::ii(i)) > (1e-8 * residualScale)) && (ai < (1.0 - 1e-7)))) {
-              (signCompatible = false);  // rq.ts:765
-            }  // rq.ts:765
+              (signCompatible = false);  // rq.ts:778
+            }  // rq.ts:778
             if (((js::get(candidateResidual, js::ii(i)) < ((-1e-8) * residualScale)) && (ai > 1e-7))) {
-              (signCompatible = false);  // rq.ts:766
-            }  // rq.ts:766
-          }  // rq.ts:762
-          js::Array<double> equalityResidual = js::Array<double>::of_length(p).fill(0.0);  // rq.ts:768
+              (signCompatible = false);  // rq.ts:779
+            }  // rq.ts:779
+          }  // rq.ts:775
+          js::Array<double> equalityResidual = js::Array<double>::of_length(p).fill(0.0);  // rq.ts:781
           for (double i = 0.0; (i < n); i++) {
             for (double j = 0.0; (j < p); j++) {
-              (js::ref(equalityResidual, js::ii(j)) += (js::get(js::get_row(normalizedX, js::ii(i)), js::ii(j)) * ((js::get(js::deref(fit, "dual")->dual, js::ii(i)) - ((1.0 - tau))))));  // rq.ts:770
-            }  // rq.ts:769
-          }  // rq.ts:769
-          double dualEquality = js::cast<double>(equalityResidual.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0));  // rq.ts:772
-          (dualObjective -= (((1.0 - tau)) * js::cast<double>(normalizedY.reduce([&](double sum, double value) -> double { return (sum + value); }, 0.0))));  // rq.ts:773
-          bool certificate = ((signCompatible && (dualEquality <= (1e-8 * js::Math::max(1.0, js::cast<double>(js::get(normalizedX, js::ii(0.0)).reduce([&](double maximum, double _u, double j) -> double { return js::Math::max(maximum, js::Math::abs(js::cast<double>(normalizedX.reduce([&](double sum, js::Array<double> row) -> double { return (sum + js::get(row, js::ii(j))); }, 0.0)))); }, 0.0)))))) && (js::Math::abs((newLoss - dualObjective)) <= (1e-8 * js::Math::max(1.0, js::Math::abs(newLoss), js::Math::abs(dualObjective)))));  // rq.ts:774
-          (certified = certificate);  // rq.ts:778
+              (js::ref(equalityResidual, js::ii(j)) += (js::get(js::get_row(normalizedX, js::ii(i)), js::ii(j)) * ((js::get(js::deref(fit, "dual")->dual, js::ii(i)) - ((1.0 - tau))))));  // rq.ts:783
+            }  // rq.ts:782
+          }  // rq.ts:782
+          double dualEquality = js::cast<double>(equalityResidual.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0));  // rq.ts:785
+          (dualObjective -= (((1.0 - tau)) * js::cast<double>(normalizedY.reduce([&](double sum, double value) -> double { return (sum + value); }, 0.0))));  // rq.ts:786
+          bool certificate = ((signCompatible && (dualEquality <= (1e-8 * js::Math::max(1.0, js::cast<double>(js::get(normalizedX, js::ii(0.0)).reduce([&](double maximum, double _u, double j) -> double { return js::Math::max(maximum, js::Math::abs(js::cast<double>(normalizedX.reduce([&](double sum, js::Array<double> row) -> double { return (sum + js::get(row, js::ii(j))); }, 0.0)))); }, 0.0)))))) && (js::Math::abs((newLoss - dualObjective)) <= (1e-8 * js::Math::max(1.0, js::Math::abs(newLoss), js::Math::abs(dualObjective)))));  // rq.ts:787
+          (certified = certificate);  // rq.ts:791
           if ((certificate && (newLoss <= (oldLoss + (1e-12 * js::Math::max(1.0, js::Math::abs(oldLoss))))))) {
-            (normalizedBeta = candidate);  // rq.ts:779
-          }  // rq.ts:779
+            (normalizedBeta = candidate);  // rq.ts:792
+          }  // rq.ts:792
         }
         catch (...) {
 
         }
-      }  // rq.ts:750
+      }  // rq.ts:763
     }
   }
-  js::Array<double> beta = js::hole<js::Array<double>>();  // rq.ts:786
+  js::Array<double> beta = js::hole<js::Array<double>>();  // rq.ts:799
   if (!js::is_undefined(found)) {
-    (beta = js::cast<js::Array<double>>(found));  // rq.ts:787
-  }  // rq.ts:787
+    (beta = js::cast<js::Array<double>>(found));  // rq.ts:800
+  }  // rq.ts:800
   else {
-    js::Array<double> own = js::cast<js::Array<double>>(normalizedBeta.map([&](double v, double j) -> double { return ((v * yScale) / js::get(columnScale, js::ii(j))); }));  // rq.ts:789
-    (beta = js::cast<js::Array<double>>(((js::seq(rows, x) ? own : js::cast<js::Array<double>>(js::deref(js::cast<js::Obj<::rs::_anon::rqCoordinates_Result>>(coordinates), "t")->t.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, own); })))).map([&](double v, double j) -> double { return (v + js::get(shift, js::ii(j))); })));  // rq.ts:790
+    js::Array<double> own = js::cast<js::Array<double>>(normalizedBeta.map([&](double v, double j) -> double { return ((v * yScale) / js::get(columnScale, js::ii(j))); }));  // rq.ts:802
+    (beta = js::cast<js::Array<double>>(((js::seq(rows, x) ? own : js::cast<js::Array<double>>(js::deref(js::cast<js::Obj<::rs::_anon::rqCoordinates_Result>>(coordinates), "t")->t.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, own); })))).map([&](double v, double j) -> double { return (v + js::get(shift, js::ii(j))); })));  // rq.ts:803
   }
-  bool uncertified = false;  // rq.ts:794
+  bool uncertified = false;  // rq.ts:807
   if (((!js::is_undefined(program) && js::is_undefined(found)) && (((((method == std::string_view("br", 2)) || js::is_undefined(interior)) || parallel) || !certified)))) {
-    double slack = ((js::is_undefined(interior) || (method == std::string_view("br", 2))) ? 0.0 : (((((10.0 * eps) + ((parallel ? 0.0 : 1e-9)))) * weightScale) * yScale));  // rq.ts:796
-    std::variant<js::Array<double>, js::String> better = ::rs::models::rqPolish::rqImprove(js::cast<js::Obj<::rs::models::rqPolish::CheckLoss>>(program), x, beta, js::cast<js::Opt<double>>(slack));  // rq.ts:797
+    double slack = ((js::is_undefined(interior) || (method == std::string_view("br", 2))) ? 0.0 : (((((10.0 * eps) + ((parallel ? 0.0 : 1e-9)))) * weightScale) * yScale));  // rq.ts:809
+    std::variant<js::Array<double>, js::String> better = ::rs::models::rqPolish::rqImprove(js::cast<js::Obj<::rs::models::rqPolish::CheckLoss>>(program), x, beta, js::cast<js::Opt<double>>(slack));  // rq.ts:810
     if (js::seq(better, js::String("unknown"))) {
-      (uncertified = true);  // rq.ts:798
-    }  // rq.ts:798
+      (uncertified = true);  // rq.ts:811
+    }  // rq.ts:811
     else {
       if (!js::seq(better, js::String("minimum"))) {
-        (beta = js::cast<js::Array<double>>((found = js::cast<js::Opt<js::Array<double>>>(better))));  // rq.ts:799
-      }  // rq.ts:799
+        (beta = js::cast<js::Array<double>>((found = js::cast<js::Opt<js::Array<double>>>(better))));  // rq.ts:812
+      }  // rq.ts:812
     }
-  }  // rq.ts:795
+  }  // rq.ts:808
   if ((!js::is_undefined(found) && (method == std::string_view("br", 2)))) {
-    (normalizedBeta = js::cast<js::Array<double>>(js::cast<js::Array<double>>(found).map([&](double v, double j) -> double { return ((((v - js::get(shift, js::ii(j)))) * js::get(columnScale, js::ii(j))) / yScale); })));  // rq.ts:801
-  }  // rq.ts:801
-  js::Array<double> fitted = js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, js::arg_copy(beta)); }));  // rq.ts:802
-  js::Array<double> residuals = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - js::get(fitted, js::ii(i))); }));  // rq.ts:803
-  double rho = 0.0;  // rq.ts:804
+    (normalizedBeta = js::cast<js::Array<double>>(js::cast<js::Array<double>>(found).map([&](double v, double j) -> double { return ((((v - js::get(shift, js::ii(j)))) * js::get(columnScale, js::ii(j))) / yScale); })));  // rq.ts:814
+  }  // rq.ts:814
+  js::Array<double> fitted = js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, js::arg_copy(beta)); }));  // rq.ts:815
+  js::Array<double> residuals = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - js::get(fitted, js::ii(i))); }));  // rq.ts:816
+  double rho = 0.0;  // rq.ts:817
   for (double i = 0.0; (i < n); i++) {
-    (rho += ((js::get(weights, js::ii(i)) * js::get(residuals, js::ii(i))) * ((tau - (((js::get(residuals, js::ii(i)) < 0.0) ? 1.0 : 0.0))))));  // rq.ts:805
-  }  // rq.ts:805
-  bool nonunique = false;  // rq.ts:806
+    (rho += ((js::get(weights, js::ii(i)) * js::get(residuals, js::ii(i))) * ((tau - (((js::get(residuals, js::ii(i)) < 0.0) ? 1.0 : 0.0))))));  // rq.ts:818
+  }  // rq.ts:818
+  bool nonunique = false;  // rq.ts:819
   if ((method == std::string_view("br", 2))) {
-    js::Array<double> residual = js::cast<js::Array<double>>(normalizedY.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(normalizedX, js::ii(i))), js::arg_copy(normalizedBeta))); }));  // rq.ts:808
-    (nonunique = ::rs::models::rq::dualAtBound(js::arg_copy((parallel ? js::cast<js::Array<js::Array<double>>>(rotated.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return (((js::get(weights, js::ii(i)) / weightScale)) * v); })); })) : normalizedX)), normalizedY, residual, tau));  // rq.ts:809
-  }  // rq.ts:807
-  return [&]() { auto __o41 = js::make<::rs::models::rq::RqFit>(); __o41->beta = beta; __o41->fitted = fitted; __o41->residuals = residuals; __o41->rho = rho; __o41->converged = true; __o41->iterations = iterations; __o41->nonunique = nonunique; __o41->uncertified = uncertified; return __o41; }();  // rq.ts:811
+    js::Array<double> residual = js::cast<js::Array<double>>(normalizedY.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(normalizedX, js::ii(i))), js::arg_copy(normalizedBeta))); }));  // rq.ts:821
+    (nonunique = ::rs::models::rq::dualAtBound(js::arg_copy((parallel ? js::cast<js::Array<js::Array<double>>>(rotated.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return (((js::get(weights, js::ii(i)) / weightScale)) * v); })); })) : normalizedX)), normalizedY, residual, tau));  // rq.ts:822
+  }  // rq.ts:820
+  return [&]() { auto __o44 = js::make<::rs::models::rq::RqFit>(); __o44->beta = beta; __o44->fitted = fitted; __o44->residuals = residuals; __o44->rho = rho; __o44->converged = true; __o44->iterations = iterations; __o44->nonunique = nonunique; __o44->uncertified = uncertified; return __o44; }();  // rq.ts:824
 }
 
-// rq.ts:823
+// rq.ts:836
 bool dualAtBound(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& residual, double tau) {
-  double n = js::length(y);  // rq.ts:824
-  double p = js::length(js::get(x, js::ii(0.0)));  // rq.ts:824
-  double scale = js::logical_or<double>(js::cast<double>(y.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)), [&]() { return 1.0; });  // rq.ts:825
-  js::Array<double> zero = js::cast<js::Array<double>>(residual.flatMap([&](double r, double i) -> js::Array<double> { return (((js::Math::abs(r) <= (1e-10 * scale)) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // rq.ts:826
+  double n = js::length(y);  // rq.ts:837
+  double p = js::length(js::get(x, js::ii(0.0)));  // rq.ts:837
+  double scale = js::logical_or<double>(js::cast<double>(y.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)), [&]() { return 1.0; });  // rq.ts:838
+  js::Array<double> zero = js::cast<js::Array<double>>(residual.flatMap([&](double r, double i) -> js::Array<double> { return (((js::Math::abs(r) <= (1e-10 * scale)) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // rq.ts:839
   if ((js::length(zero) != p)) {
-    return false;  // rq.ts:827
-  }  // rq.ts:827
-  js::Array<double> rhs = js::Array<double>::of_length(p).fill(0.0);  // rq.ts:828
+    return false;  // rq.ts:840
+  }  // rq.ts:840
+  js::Array<double> rhs = js::Array<double>::of_length(p).fill(0.0);  // rq.ts:841
   for (double i = 0.0; (i < n); i++) {
-    double a = (((js::get(residual, js::ii(i)) > 0.0) && !zero.includes(i)) ? 1.0 : 0.0);  // rq.ts:830
+    double a = (((js::get(residual, js::ii(i)) > 0.0) && !zero.includes(i)) ? 1.0 : 0.0);  // rq.ts:843
     for (double j = 0.0; (j < p); j++) {
-      (js::ref(rhs, js::ii(j)) += (js::get(js::get_row(x, js::ii(i)), js::ii(j)) * ((((1.0 - tau)) - a))));  // rq.ts:831
-    }  // rq.ts:831
-  }  // rq.ts:829
-  js::Array<double> dual = js::hole<js::Array<double>>();  // rq.ts:833
+      (js::ref(rhs, js::ii(j)) += (js::get(js::get_row(x, js::ii(i)), js::ii(j)) * ((((1.0 - tau)) - a))));  // rq.ts:844
+    }  // rq.ts:844
+  }  // rq.ts:842
+  js::Array<double> dual = js::hole<js::Array<double>>();  // rq.ts:846
   try {
-    (dual = ::rs::models::rq::solveLinear(js::arg_copy(js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double j) -> js::Array<double> { return js::cast<js::Array<double>>(zero.map([&](double i) -> double { return js::get(js::get_row(x, i), js::ii(j)); })); })), rhs));  // rq.ts:836
+    (dual = ::rs::models::rq::solveLinear(js::arg_copy(js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double j) -> js::Array<double> { return js::cast<js::Array<double>>(zero.map([&](double i) -> double { return js::get(js::get_row(x, i), js::ii(j)); })); })), rhs));  // rq.ts:849
   }
   catch (...) {
-    return false;  // rq.ts:838
+    return false;  // rq.ts:851
   }
-  return dual.some([&](double a) -> bool { return ((js::Math::abs(a) <= 1e-8) || (js::Math::abs((1.0 - a)) <= 1e-8)); });  // rq.ts:840
+  return dual.some([&](double a) -> bool { return ((js::Math::abs(a) <= 1e-8) || (js::Math::abs((1.0 - a)) <= 1e-8)); });  // rq.ts:853
 }
 
-// rq.ts:856
+// rq.ts:869
 js::Obj<::rs::models::rq::RqResult> rq(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Opt<js::Obj<::rs::models::rq::RqOptions>>& options__arg) {
-  js::Obj<::rs::models::rq::RqOptions> options = js::defaulted<js::Obj<::rs::models::rq::RqOptions>>(options__arg, [&]() { return [&]() { auto __o43 = js::make<::rs::models::rq::RqOptions>();  return __o43; }(); });
-  if (!js::options_known(options, ::rs::models::rq::RQ_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rq::RQ_KEYS), js::arg_copy(js::String("rq"))); }  // rq.ts:858
-  (options = js::na_options(options, {"tau", "weights"}, [&]() -> js::Obj<::rs::models::rq::RqOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::rq::RqOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("tau"), js::String("weights")})); }));  // rq.ts:859
-  js::Obj<::rs::_anon::geeglm_frame> frame = [&]() { auto __o44 = js::make<::rs::_anon::geeglm_frame>();  return __o44; }();  // rq.ts:862
-  return ::rs::models::naAction::withNaAction<js::Obj<::rs::models::rq::RqResult>>(js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::rq::RqResult>, std::function<js::Obj<::rs::models::rq::RqResult>()>>>([=]() mutable -> js::Obj<::rs::models::rq::RqResult> { return ::rs::models::rq::rqFit(js::arg_copy(formula), js::arg_copy(data), js::cast<js::Opt<js::Obj<::rs::models::rq::RqOptions>>>(::rs::models::naAction::withoutNaAction(js::arg_copy(js::cast<js::Value>(options)))), js::cast<js::Opt<js::Obj<::rs::_anon::geeglm_frame>>>(frame)); })), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::cast<js::Value>(data), js::arg_copy(js::String("rq")), js::arg_copy(js::cast<js::Opt<std::variant<js::Array<double>, std::function<js::Opt<js::Array<double>>()>>>>([=]() mutable -> js::Opt<js::Array<double>> { return js::deref(frame, "rows")->rows; })), js::cast<js::Opt<std::function<void(js::Obj<::rs::internal::dataUsage::Usage>)>>>([&](js::Obj<::rs::internal::dataUsage::Usage> u) -> js::Obj<::rs::internal::dataUsage::Usage> { return ::rs::models::naFail::formulaMissing(js::arg_copy(formula), js::arg_copy(js::cast<js::Value>(data)), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(u), js::arg_copy(js::cast<js::Value>(js::deref(options, "weights")->weights))); }));  // rq.ts:863
+  js::Obj<::rs::models::rq::RqOptions> options = js::defaulted<js::Obj<::rs::models::rq::RqOptions>>(options__arg, [&]() { return [&]() { auto __o46 = js::make<::rs::models::rq::RqOptions>();  return __o46; }(); });
+  if (!js::options_known(options, ::rs::models::rq::RQ_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rq::RQ_KEYS), js::arg_copy(js::String("rq"))); }  // rq.ts:871
+  (options = js::na_options(options, {"tau", "weights"}, [&]() -> js::Obj<::rs::models::rq::RqOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::rq::RqOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("tau"), js::String("weights")})); }));  // rq.ts:872
+  js::Obj<::rs::_anon::geeglm_frame> frame = [&]() { auto __o47 = js::make<::rs::_anon::geeglm_frame>();  return __o47; }();  // rq.ts:875
+  return ::rs::models::naAction::withNaAction<js::Obj<::rs::models::rq::RqResult>>(js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::rq::RqResult>, std::function<js::Obj<::rs::models::rq::RqResult>()>>>([=]() mutable -> js::Obj<::rs::models::rq::RqResult> { return ::rs::models::rq::rqFit(js::arg_copy(formula), js::arg_copy(data), js::cast<js::Opt<js::Obj<::rs::models::rq::RqOptions>>>(::rs::models::naAction::withoutNaAction(js::arg_copy(js::cast<js::Value>(options)))), js::cast<js::Opt<js::Obj<::rs::_anon::geeglm_frame>>>(frame)); })), js::cast<js::Opt<js::Obj<::rs::_anon::withNaAction_options>>>(options), js::cast<js::Value>(data), js::arg_copy(js::String("rq")), js::arg_copy(js::cast<js::Opt<std::variant<js::Array<double>, std::function<js::Opt<js::Array<double>>()>>>>([=]() mutable -> js::Opt<js::Array<double>> { return js::deref(frame, "rows")->rows; })), js::cast<js::Opt<std::function<void(js::Obj<::rs::internal::dataUsage::Usage>)>>>([&](js::Obj<::rs::internal::dataUsage::Usage> u) -> js::Obj<::rs::internal::dataUsage::Usage> { return ::rs::models::naFail::formulaMissing(js::arg_copy(formula), js::arg_copy(js::cast<js::Value>(data)), js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(u), js::arg_copy(js::cast<js::Value>(js::deref(options, "weights")->weights))); }));  // rq.ts:876
 }
 
-// rq.ts:866
+// rq.ts:879
 js::Obj<::rs::models::rq::RqResult> rqFit(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Opt<js::Obj<::rs::models::rq::RqOptions>>& options__arg, const js::Opt<js::Obj<::rs::_anon::geeglm_frame>>& frame__arg) {
-  js::Obj<::rs::models::rq::RqOptions> options = js::defaulted<js::Obj<::rs::models::rq::RqOptions>>(options__arg, [&]() { return [&]() { auto __o47 = js::make<::rs::models::rq::RqOptions>();  return __o47; }(); });
-  js::Obj<::rs::_anon::geeglm_frame> frame = js::defaulted<js::Obj<::rs::_anon::geeglm_frame>>(frame__arg, [&]() { return [&]() { auto __o48 = js::make<::rs::_anon::geeglm_frame>();  return __o48; }(); });
-  js::Array<double> tauValues = (js::is_number(js::deref(options, "tau")->tau) ? js::Array<double>{js::cast<double>(js::deref(options, "tau")->tau)} : (js::is_undefined(js::deref(options, "tau")->tau) ? js::Array<double>{0.5} : js::Array_from<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(options, "tau")->tau))));  // rq.ts:867
+  js::Obj<::rs::models::rq::RqOptions> options = js::defaulted<js::Obj<::rs::models::rq::RqOptions>>(options__arg, [&]() { return [&]() { auto __o50 = js::make<::rs::models::rq::RqOptions>();  return __o50; }(); });
+  js::Obj<::rs::_anon::geeglm_frame> frame = js::defaulted<js::Obj<::rs::_anon::geeglm_frame>>(frame__arg, [&]() { return [&]() { auto __o51 = js::make<::rs::_anon::geeglm_frame>();  return __o51; }(); });
+  js::Array<double> tauValues = (js::is_number(js::deref(options, "tau")->tau) ? js::Array<double>{js::cast<double>(js::deref(options, "tau")->tau)} : (js::is_undefined(js::deref(options, "tau")->tau) ? js::Array<double>{0.5} : js::Array_from<double>(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(options, "tau")->tau))));  // rq.ts:880
   if (((js::length(tauValues) == 0.0) || tauValues.some([&](double v) -> bool { return (!(((v > 0.0) && (v < 1.0))) || !js::Number::isFinite(v)); }))) {
-    throw js::RangeError(js::String("tau must contain values strictly between 0 and 1"));  // rq.ts:869
-  }  // rq.ts:868
-  js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return js::String("br"); });  // rq.ts:871
+    throw js::RangeError(js::String("tau must contain values strictly between 0 and 1"));  // rq.ts:882
+  }  // rq.ts:881
+  js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return js::String("br"); });  // rq.ts:884
   if (((method != std::string_view("br", 2)) && (method != std::string_view("fn", 2)))) {
-    throw js::RangeError(js::String("method must be 'br' or 'fn'"));  // rq.ts:872
-  }  // rq.ts:872
-  double maxit = js::nullish<double>(js::deref(options, "maxit")->maxit, [&]() { return 100.0; });  // rq.ts:873
-  double eps = js::nullish<double>(js::deref(options, "eps")->eps, [&]() { return 1e-12; });  // rq.ts:874
-  if ((!js::Number::isInteger(maxit) || (maxit < 1.0))) {
-    throw js::RangeError(js::String("maxit must be a positive integer"));  // rq.ts:875
-  }  // rq.ts:875
-  if ((!((eps > 0.0)) || !js::Number::isFinite(eps))) {
-    throw js::RangeError(js::String("eps must be positive and finite"));  // rq.ts:876
-  }  // rq.ts:876
-  js::Obj<::rs::models::formula::ParsedFormula> parsed = ::rs::models::formula::parseFormula(formula);  // rq.ts:877
-  js::Obj<::rs::models::modelMatrix::Design> d = ::rs::models::modelMatrix::design(parsed, data, js::cast<js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>>>([&]() { auto __o49 = js::make<::rs::models::modelMatrix::DesignOptions>(); if (js::is_undefined(js::deref(options, "weights")->weights)) {  } else { __o49->weights = js::deref(options, "weights")->weights; } if (js::is_undefined(js::deref(options, "contrasts")->contrasts)) {  } else { __o49->contrasts = js::deref(options, "contrasts")->contrasts; } if (js::is_undefined(js::deref(options, "levels")->levels)) {  } else { __o49->levels = js::deref(options, "levels")->levels; } __o49->dropUnusedLevels = js::cast<js::Opt<bool>>(true); return __o49; }()));  // rq.ts:878
-  if (!js::is_undefined(js::deref(d, "offset")->offset)) {
-    throw js::RangeError(js::String("offset() terms are not supported by rq"));  // rq.ts:885
+    throw js::RangeError(js::String("method must be 'br' or 'fn'"));  // rq.ts:885
   }  // rq.ts:885
-  if (js::is_undefined(js::deref(d, "y")->y)) {
-    throw js::TypeError(js::String("the formula must have a numeric response"));  // rq.ts:886
-  }  // rq.ts:886
-  (js::deref(frame, "rows")->rows = js::cast<js::Opt<js::Array<double>>>(js::deref(js::deref(d, "frame")->frame, "rows")->rows));  // rq.ts:887
-  js::Array<double> weights = js::nullish<js::Array<double>>(js::deref(js::deref(d, "frame")->frame, "weights")->weights, [&]() { return js::Array<double>::of_length(js::length_as<js::Array<double>>(js::deref(d, "y")->y)).fill(1.0); });  // rq.ts:888
-  if (weights.some([&](double v) -> bool { return (!js::Number::isFinite(v) || (v < 0.0)); })) {
-    throw js::RangeError(js::String("weights must be non-negative and finite"));  // rq.ts:889
+  double maxit = js::nullish<double>(js::deref(options, "maxit")->maxit, [&]() { return 100.0; });  // rq.ts:886
+  double eps = js::nullish<double>(js::deref(options, "eps")->eps, [&]() { return 1e-12; });  // rq.ts:887
+  if ((!js::Number::isInteger(maxit) || (maxit < 1.0))) {
+    throw js::RangeError(js::String("maxit must be a positive integer"));  // rq.ts:888
+  }  // rq.ts:888
+  if ((!((eps > 0.0)) || !js::Number::isFinite(eps))) {
+    throw js::RangeError(js::String("eps must be positive and finite"));  // rq.ts:889
   }  // rq.ts:889
-  js::Array<double> kept = js::cast<js::Array<double>>(js::cast<js::Array<double>>(js::deref(d, "y")->y).map([&](double _u, double i) -> double { return i; })).filter([&](double i) -> bool { return (js::get(weights, i) > 0.0); });  // rq.ts:890
+  js::Obj<::rs::models::formula::ParsedFormula> parsed = ::rs::models::formula::parseFormula(formula);  // rq.ts:890
+  js::Obj<::rs::models::modelMatrix::Design> d = ::rs::models::modelMatrix::design(parsed, data, js::cast<js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>>>([&]() { auto __o52 = js::make<::rs::models::modelMatrix::DesignOptions>(); if (js::is_undefined(js::deref(options, "weights")->weights)) {  } else { __o52->weights = js::deref(options, "weights")->weights; } if (js::is_undefined(js::deref(options, "contrasts")->contrasts)) {  } else { __o52->contrasts = js::deref(options, "contrasts")->contrasts; } if (js::is_undefined(js::deref(options, "levels")->levels)) {  } else { __o52->levels = js::deref(options, "levels")->levels; } __o52->dropUnusedLevels = js::cast<js::Opt<bool>>(true); return __o52; }()));  // rq.ts:891
+  if (!js::is_undefined(js::deref(d, "offset")->offset)) {
+    throw js::RangeError(js::String("offset() terms are not supported by rq"));  // rq.ts:898
+  }  // rq.ts:898
+  if (js::is_undefined(js::deref(d, "y")->y)) {
+    throw js::TypeError(js::String("the formula must have a numeric response"));  // rq.ts:899
+  }  // rq.ts:899
+  (js::deref(frame, "rows")->rows = js::cast<js::Opt<js::Array<double>>>(js::deref(js::deref(d, "frame")->frame, "rows")->rows));  // rq.ts:900
+  js::Array<double> weights = js::nullish<js::Array<double>>(js::deref(js::deref(d, "frame")->frame, "weights")->weights, [&]() { return js::Array<double>::of_length(js::length_as<js::Array<double>>(js::deref(d, "y")->y)).fill(1.0); });  // rq.ts:901
+  if (weights.some([&](double v) -> bool { return (!js::Number::isFinite(v) || (v < 0.0)); })) {
+    throw js::RangeError(js::String("weights must be non-negative and finite"));  // rq.ts:902
+  }  // rq.ts:902
+  js::Array<double> kept = js::cast<js::Array<double>>(js::cast<js::Array<double>>(js::deref(d, "y")->y).map([&](double _u, double i) -> double { return i; })).filter([&](double i) -> bool { return (js::get(weights, i) > 0.0); });  // rq.ts:903
   if (((js::length(js::deref(d, "x")->x) == 0.0) || (js::length(kept) < js::length(js::get(js::deref(d, "x")->x, js::ii(0.0)))))) {
-    throw js::RangeError(js::String("singular design matrix"));  // rq.ts:892
-  }  // rq.ts:892
-  js::Array<js::Array<double>> x = js::cast<js::Array<js::Array<double>>>(kept.map([&](double i) -> js::Array<double> { return js::get(js::deref(d, "x")->x, i); }));  // rq.ts:893
-  js::Array<double> y = js::cast<js::Array<double>>(kept.map([&](double i) -> double { return js::get_elem<double>(js::deref(d, "y")->y, i); }));  // rq.ts:894
-  js::Array<double> w = js::cast<js::Array<double>>(kept.map([&](double i) -> double { return js::get(weights, i); }));  // rq.ts:895
+    throw js::RangeError(js::String("singular design matrix"));  // rq.ts:905
+  }  // rq.ts:905
+  js::Array<js::Array<double>> x = js::cast<js::Array<js::Array<double>>>(kept.map([&](double i) -> js::Array<double> { return js::get(js::deref(d, "x")->x, i); }));  // rq.ts:906
+  js::Array<double> y = js::cast<js::Array<double>>(kept.map([&](double i) -> double { return js::get_elem<double>(js::deref(d, "y")->y, i); }));  // rq.ts:907
+  js::Array<double> w = js::cast<js::Array<double>>(kept.map([&](double i) -> double { return js::get(weights, i); }));  // rq.ts:908
   if ((x.some([&](js::Array<double> row) -> bool { return row.some([&](double v) -> bool { return !js::Number::isFinite(v); }); }) || y.some([&](double v) -> bool { return !js::Number::isFinite(v); }))) {
-    throw js::RangeError(js::String("x and y must contain only finite values"));  // rq.ts:897
-  }  // rq.ts:896
-  js::Obj<::rs::models::rq::RqLimits> limits = (js::is_undefined(js::deref(options, "maxit")->maxit) ? ::rs::models::rq::defaultLimits(x, maxit) : js::cast<js::Obj<::rs::models::rq::RqLimits>>([&]() { auto __o50 = js::make<::rs::_anon::rqFit_Obj>(); __o50->interior = maxit; __o50->walk = maxit; return __o50; }()));  // rq.ts:899
-  js::Array<js::Obj<::rs::models::rq::RqFit>> fits = js::cast<js::Array<js::Obj<::rs::models::rq::RqFit>>>(tauValues.map([&](double tau) -> js::Obj<::rs::models::rq::RqFit> { return ::rs::models::rq::fitOne(x, y, w, tau, method, limits, eps); }));  // rq.ts:900
-  js::Dict<std::variant<double, js::Array<double>>> coefficients = [&]() { js::Dict<std::variant<double, js::Array<double>>> __o52;  return __o52; }();  // rq.ts:901
-  js::Array<js::String> nameWarnings = js::Array<js::String>{};  // rq.ts:902
-  js::Array<js::String> columnNames = ::rs::models::coefficientNames::distinctNames(js::arg_copy(js::deref(d, "colNames")->colNames), nameWarnings);  // rq.ts:903
-  columnNames.forEach([&](js::String name, double j) -> void {
-  (js::ref(coefficients, name) = ((js::length(tauValues) == 1.0) ? js::cast<std::variant<double, js::Array<double>>>(js::get(js::deref(js::get(fits, js::ii(0.0)), "beta")->beta, js::ii(j))) : js::cast<std::variant<double, js::Array<double>>>(js::cast<js::Array<double>>(fits.map([&](js::Obj<::rs::models::rq::RqFit> fit) -> double { return js::get(js::deref(fit, "beta")->beta, js::ii(j)); })))));  // rq.ts:905
-});  // rq.ts:904
-  js::Obj<::rs::models::rq::RqModel> model = [&]() { auto __o53 = js::make<::rs::models::rq::RqModel>(); __o53->formula = formula; __o53->x = x; __o53->y = y; __o53->weights = w; __o53->rows = js::cast<js::Array<double>>(kept.map([&](double i) -> double { return js::get(js::deref(js::deref(d, "frame")->frame, "rows")->rows, i); })); __o53->columnNames = columnNames; __o53->tau = tauValues; __o53->method = method; return __o53; }();  // rq.ts:907
-  js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(js::deref(d, "warnings")->warnings), js::spread(nameWarnings)}.a;  // rq.ts:908
-  if (fits.some([&](js::Obj<::rs::models::rq::RqFit> fit) -> bool { return !js::deref(fit, "converged")->converged; })) {
-    warnings.push(js::String("quantile regression did not converge within the iteration limit"));  // rq.ts:909
+    throw js::RangeError(js::String("x and y must contain only finite values"));  // rq.ts:910
   }  // rq.ts:909
+  js::Obj<::rs::models::rq::RqLimits> limits = (js::is_undefined(js::deref(options, "maxit")->maxit) ? ::rs::models::rq::defaultLimits(x, maxit) : js::cast<js::Obj<::rs::models::rq::RqLimits>>([&]() { auto __o53 = js::make<::rs::_anon::rqFit_Obj>(); __o53->interior = maxit; __o53->walk = maxit; return __o53; }()));  // rq.ts:912
+  js::Array<js::Obj<::rs::models::rq::RqFit>> fits = js::cast<js::Array<js::Obj<::rs::models::rq::RqFit>>>(tauValues.map([&](double tau) -> js::Obj<::rs::models::rq::RqFit> { return ::rs::models::rq::fitOne(x, y, w, tau, method, limits, eps); }));  // rq.ts:913
+  js::Dict<std::variant<double, js::Array<double>>> coefficients = [&]() { js::Dict<std::variant<double, js::Array<double>>> __o55;  return __o55; }();  // rq.ts:914
+  js::Array<js::String> nameWarnings = js::Array<js::String>{};  // rq.ts:915
+  js::Array<js::String> columnNames = ::rs::models::coefficientNames::distinctNames(js::arg_copy(js::deref(d, "colNames")->colNames), nameWarnings);  // rq.ts:916
+  columnNames.forEach([&](js::String name, double j) -> void {
+  (js::ref(coefficients, name) = ((js::length(tauValues) == 1.0) ? js::cast<std::variant<double, js::Array<double>>>(js::get(js::deref(js::get(fits, js::ii(0.0)), "beta")->beta, js::ii(j))) : js::cast<std::variant<double, js::Array<double>>>(js::cast<js::Array<double>>(fits.map([&](js::Obj<::rs::models::rq::RqFit> fit) -> double { return js::get(js::deref(fit, "beta")->beta, js::ii(j)); })))));  // rq.ts:918
+});  // rq.ts:917
+  js::Obj<::rs::models::rq::RqModel> model = [&]() { auto __o56 = js::make<::rs::models::rq::RqModel>(); __o56->formula = formula; __o56->x = x; __o56->y = y; __o56->weights = w; __o56->rows = js::cast<js::Array<double>>(kept.map([&](double i) -> double { return js::get(js::deref(js::deref(d, "frame")->frame, "rows")->rows, i); })); __o56->columnNames = columnNames; __o56->tau = tauValues; __o56->method = method; return __o56; }();  // rq.ts:920
+  js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(js::deref(d, "warnings")->warnings), js::spread(nameWarnings)}.a;  // rq.ts:921
+  if (fits.some([&](js::Obj<::rs::models::rq::RqFit> fit) -> bool { return !js::deref(fit, "converged")->converged; })) {
+    warnings.push(js::String("quantile regression did not converge within the iteration limit"));  // rq.ts:922
+  }  // rq.ts:922
   if (fits.some([&](js::Obj<::rs::models::rq::RqFit> fit) -> bool { return js::deref(fit, "nonunique")->nonunique; })) {
-    warnings.push(::rs::models::rq::NONUNIQUE);  // rq.ts:910
-  }  // rq.ts:910
+    warnings.push(::rs::models::rq::NONUNIQUE);  // rq.ts:923
+  }  // rq.ts:923
   if (fits.some([&](js::Obj<::rs::models::rq::RqFit> fit) -> bool { return js::deref(fit, "uncertified")->uncertified; })) {
-    warnings.push(::rs::models::rq::UNCERTIFIED);  // rq.ts:911
-  }  // rq.ts:911
-  auto allFitted = [&](js::Obj<::rs::models::rq::RqFit> fit) -> js::Array<double> { return (((js::length(kept) == js::length_as<js::Array<double>>(js::deref(d, "y")->y)) ? js::deref(fit, "fitted")->fitted : js::cast<js::Array<double>>(js::deref(d, "x")->x.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, js::arg_copy(js::deref(fit, "beta")->beta)); })))); };  // rq.ts:914
-  auto allResiduals = [&](js::Obj<::rs::models::rq::RqFit> fit) -> js::Array<double> { return (((js::length(kept) == js::length_as<js::Array<double>>(js::deref(d, "y")->y)) ? js::deref(fit, "residuals")->residuals : js::cast<js::Array<double>>(js::fn_of(allFitted, "allFitted")(fit).map([&](double f, double i) -> double { return (js::get_elem<double>(js::deref(d, "y")->y, i) - f); })))); };  // rq.ts:915
-  std::variant<js::Array<double>, js::Array<js::Array<double>>> fittedValues = ((js::length(tauValues) == 1.0) ? js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::fn_of(allFitted, "allFitted")(js::get(fits, js::ii(0.0)))) : js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(fits.map(allFitted))));  // rq.ts:916
-  std::variant<js::Array<double>, js::Array<js::Array<double>>> residuals = ((js::length(tauValues) == 1.0) ? js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::fn_of(allResiduals, "allResiduals")(js::get(fits, js::ii(0.0)))) : js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(fits.map(allResiduals))));  // rq.ts:917
-  std::variant<double, js::Array<double>> rho = ((js::length(tauValues) == 1.0) ? js::cast<std::variant<double, js::Array<double>>>(js::deref(js::get(fits, js::ii(0.0)), "rho")->rho) : js::cast<std::variant<double, js::Array<double>>>(js::cast<js::Array<double>>(fits.map([&](js::Obj<::rs::models::rq::RqFit> fit) -> double { return js::deref(fit, "rho")->rho; }))));  // rq.ts:918
-  js::Obj<::rs::models::formulaPredict::FormulaModelInfo> info = ::rs::models::formulaPredict::formulaModelInfo(parsed, d, data, js::arg_copy(js::deref(options, "contrasts")->contrasts));  // rq.ts:920
-  return js::cast<js::Obj<::rs::models::rq::RqResult>>(::rs::models::formulaPredict::attachFormulaInfo<js::Obj<::rs::_anon::rqFit_Anon>>([&]() -> js::Obj<::rs::_anon::rqFit_Anon> { auto __arg55 = ::rs::internal::warnings::reported<js::Obj<::rs::_anon::rqFit_Anon>>(js::arg_copy(js::String("rq")), [&]() { auto __o54 = js::make<::rs::_anon::rqFit_Anon>(); __o54->coefficients = coefficients; __o54->fittedValues = fittedValues; __o54->residuals = residuals; __o54->rho = rho; __o54->converged = fits.every([&](js::Obj<::rs::models::rq::RqFit> fit) -> bool { return js::deref(fit, "converged")->converged; }); __o54->iterations = js::cast<double>(fits.reduce([&](double m, js::Obj<::rs::models::rq::RqFit> fit) -> double { return js::Math::max(m, js::deref(fit, "iterations")->iterations); }, 0.0)); __o54->warnings = warnings; __o54->model = model; return __o54; }(), js::Array<js::Value>{}); auto __arg56 = js::arg_copy(js::deref(d, "formulaState")->formulaState); return ::rs::models::formulaPredict::setFormulaState<js::Obj<::rs::_anon::rqFit_Anon>>(__arg55, __arg56); }(), info));  // rq.ts:921
+    warnings.push(::rs::models::rq::UNCERTIFIED);  // rq.ts:924
+  }  // rq.ts:924
+  auto allFitted = [&](js::Obj<::rs::models::rq::RqFit> fit) -> js::Array<double> { return (((js::length(kept) == js::length_as<js::Array<double>>(js::deref(d, "y")->y)) ? js::deref(fit, "fitted")->fitted : js::cast<js::Array<double>>(js::deref(d, "x")->x.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, js::arg_copy(js::deref(fit, "beta")->beta)); })))); };  // rq.ts:927
+  auto allResiduals = [&](js::Obj<::rs::models::rq::RqFit> fit) -> js::Array<double> { return (((js::length(kept) == js::length_as<js::Array<double>>(js::deref(d, "y")->y)) ? js::deref(fit, "residuals")->residuals : js::cast<js::Array<double>>(js::fn_of(allFitted, "allFitted")(fit).map([&](double f, double i) -> double { return (js::get_elem<double>(js::deref(d, "y")->y, i) - f); })))); };  // rq.ts:928
+  std::variant<js::Array<double>, js::Array<js::Array<double>>> fittedValues = ((js::length(tauValues) == 1.0) ? js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::fn_of(allFitted, "allFitted")(js::get(fits, js::ii(0.0)))) : js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(fits.map(allFitted))));  // rq.ts:929
+  std::variant<js::Array<double>, js::Array<js::Array<double>>> residuals = ((js::length(tauValues) == 1.0) ? js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::fn_of(allResiduals, "allResiduals")(js::get(fits, js::ii(0.0)))) : js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(fits.map(allResiduals))));  // rq.ts:930
+  std::variant<double, js::Array<double>> rho = ((js::length(tauValues) == 1.0) ? js::cast<std::variant<double, js::Array<double>>>(js::deref(js::get(fits, js::ii(0.0)), "rho")->rho) : js::cast<std::variant<double, js::Array<double>>>(js::cast<js::Array<double>>(fits.map([&](js::Obj<::rs::models::rq::RqFit> fit) -> double { return js::deref(fit, "rho")->rho; }))));  // rq.ts:931
+  js::Obj<::rs::models::formulaPredict::FormulaModelInfo> info = ::rs::models::formulaPredict::formulaModelInfo(parsed, d, data, js::arg_copy(js::deref(options, "contrasts")->contrasts));  // rq.ts:933
+  return js::cast<js::Obj<::rs::models::rq::RqResult>>(::rs::models::formulaPredict::attachFormulaInfo<js::Obj<::rs::_anon::rqFit_Anon>>([&]() -> js::Obj<::rs::_anon::rqFit_Anon> { auto __arg58 = ::rs::internal::warnings::reported<js::Obj<::rs::_anon::rqFit_Anon>>(js::arg_copy(js::String("rq")), [&]() { auto __o57 = js::make<::rs::_anon::rqFit_Anon>(); __o57->coefficients = coefficients; __o57->fittedValues = fittedValues; __o57->residuals = residuals; __o57->rho = rho; __o57->converged = fits.every([&](js::Obj<::rs::models::rq::RqFit> fit) -> bool { return js::deref(fit, "converged")->converged; }); __o57->iterations = js::cast<double>(fits.reduce([&](double m, js::Obj<::rs::models::rq::RqFit> fit) -> double { return js::Math::max(m, js::deref(fit, "iterations")->iterations); }, 0.0)); __o57->warnings = warnings; __o57->model = model; return __o57; }(), js::Array<js::Value>{}); auto __arg59 = js::arg_copy(js::deref(d, "formulaState")->formulaState); return ::rs::models::formulaPredict::setFormulaState<js::Obj<::rs::_anon::rqFit_Anon>>(__arg58, __arg59); }(), info));  // rq.ts:934
 }
 
-// rq.ts:933
+// rq.ts:946
 js::Array<js::Array<double>> newdataMatrix(const js::Obj<::rs::models::rq::RqResult>& fit, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& newdata) {
-  js::Opt<js::Obj<::rs::models::formulaPredict::FormulaModelInfo>> info = ::rs::models::formulaPredict::formulaInfoOf(js::cast<js::Value>(fit));  // rq.ts:934
+  js::Opt<js::Obj<::rs::models::formulaPredict::FormulaModelInfo>> info = ::rs::models::formulaPredict::formulaInfoOf(js::cast<js::Value>(fit));  // rq.ts:947
   if (!js::is_undefined(info)) {
-    return js::deref(::rs::models::formulaPredict::predictionMatrix(js::cast<js::Obj<::rs::models::formulaPredict::FormulaModelInfo>>(info), newdata), "x")->x;  // rq.ts:935
-  }  // rq.ts:935
-  js::String rhs = js::s_slice(js::deref(js::deref(fit, "model")->model, "formula")->formula, (js::s_indexOf(js::deref(js::deref(fit, "model")->model, "formula")->formula, js::String("~")) + 1.0));  // rq.ts:936
-  return js::deref(::rs::models::modelMatrix::design(js::arg_copy(::rs::models::formula::parseFormula(js::arg_copy(js::concat(js::String("~ "), rhs)))), newdata, js::cast<js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>>>([&]() { auto __o57 = js::make<::rs::models::modelMatrix::DesignOptions>(); __o57->anyResponse = js::cast<js::Opt<bool>>(true); __o57->dropUnusedLevels = js::cast<js::Opt<bool>>(true); js::spread_fields(__o57, ::rs::models::formulaPredict::predictionState(js::cast<js::Value>(fit))); return __o57; }())), "x")->x;  // rq.ts:937
+    return js::deref(::rs::models::formulaPredict::predictionMatrix(js::cast<js::Obj<::rs::models::formulaPredict::FormulaModelInfo>>(info), newdata), "x")->x;  // rq.ts:948
+  }  // rq.ts:948
+  js::String rhs = js::s_slice(js::deref(js::deref(fit, "model")->model, "formula")->formula, (js::s_indexOf(js::deref(js::deref(fit, "model")->model, "formula")->formula, js::String("~")) + 1.0));  // rq.ts:949
+  return js::deref(::rs::models::modelMatrix::design(js::arg_copy(::rs::models::formula::parseFormula(js::arg_copy(js::concat(js::String("~ "), rhs)))), newdata, js::cast<js::Opt<js::Obj<::rs::models::modelMatrix::DesignOptions>>>([&]() { auto __o60 = js::make<::rs::models::modelMatrix::DesignOptions>(); __o60->anyResponse = js::cast<js::Opt<bool>>(true); __o60->dropUnusedLevels = js::cast<js::Opt<bool>>(true); js::spread_fields(__o60, ::rs::models::formulaPredict::predictionState(js::cast<js::Value>(fit))); return __o60; }())), "x")->x;  // rq.ts:950
 }
 
-// rq.ts:947
+// rq.ts:960
 std::variant<js::Array<double>, js::Array<js::Array<double>>> rqPredict(const js::Obj<::rs::models::rq::RqResult>& fit, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& newdata) {
-  js::Array<js::Array<double>> matrix = ::rs::models::rq::newdataMatrix(fit, newdata);  // rq.ts:948
+  js::Array<js::Array<double>> matrix = ::rs::models::rq::newdataMatrix(fit, newdata);  // rq.ts:961
   js::Array<js::Array<double>> coefs = js::cast<js::Array<js::Array<double>>>(js::deref(js::deref(fit, "model")->model, "tau")->tau.map([&](double _u, double k) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(js::deref(fit, "model")->model, "columnNames")->columnNames.map([&](js::String name) -> double {
-  std::variant<double, js::Array<double>> v = js::get(js::deref(fit, "coefficients")->coefficients, name);  // rq.ts:950
-  return (js::Array_isArray(v) ? js::get_elem<double>(v, k) : js::cast<double>(v));  // rq.ts:951
-})); }));  // rq.ts:949
-  js::Array<js::Array<double>> values = js::cast<js::Array<js::Array<double>>>(coefs.map([&](js::Array<double> beta) -> js::Array<double> { return js::cast<js::Array<double>>(matrix.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, js::arg_copy(beta)); })); }));  // rq.ts:953
-  return ((js::length(values) == 1.0) ? js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::get(values, js::ii(0.0))) : js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(values));  // rq.ts:954
+  std::variant<double, js::Array<double>> v = js::get(js::deref(fit, "coefficients")->coefficients, name);  // rq.ts:963
+  return (js::Array_isArray(v) ? js::get_elem<double>(v, k) : js::cast<double>(v));  // rq.ts:964
+})); }));  // rq.ts:962
+  js::Array<js::Array<double>> values = js::cast<js::Array<js::Array<double>>>(coefs.map([&](js::Array<double> beta) -> js::Array<double> { return js::cast<js::Array<double>>(matrix.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, js::arg_copy(beta)); })); }));  // rq.ts:966
+  return ((js::length(values) == 1.0) ? js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(js::get(values, js::ii(0.0))) : js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(values));  // rq.ts:967
 }
 
-// rq.ts:1054
+// rq.ts:1067
 js::Array<js::Array<double>> rqInverse(const js::Array<js::Array<double>>& a) {
-  double n = js::length(a);  // rq.ts:1055
+  double n = js::length(a);  // rq.ts:1068
   if (((n == 0.0) || a.some([&](js::Array<double> row) -> bool { return (js::length(row) != n); }))) {
-    throw js::RangeError(js::String("singular covariance matrix"));  // rq.ts:1056
-  }  // rq.ts:1056
-  js::Array<double> scale = js::cast<js::Array<double>>(a.map([&](js::Array<double> row, double i) -> double { return js::Math::sqrt(js::Math::abs(js::get(row, js::ii(i)))); }));  // rq.ts:1057
+    throw js::RangeError(js::String("singular covariance matrix"));  // rq.ts:1069
+  }  // rq.ts:1069
+  js::Array<double> scale = js::cast<js::Array<double>>(a.map([&](js::Array<double> row, double i) -> double { return js::Math::sqrt(js::Math::abs(js::get(row, js::ii(i)))); }));  // rq.ts:1070
   if (scale.some([&](double value) -> bool { return (!((value > 0.0)) || !js::Number::isFinite(value)); })) {
-    throw js::RangeError(js::String("singular covariance matrix"));  // rq.ts:1058
-  }  // rq.ts:1058
-  js::Array<js::Array<double>> m = js::cast<js::Array<js::Array<double>>>(a.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::array_lit<double>{js::spread(js::cast<js::Array<double>>(row.map([&](double value, double j) -> double { return ((value / js::get(scale, js::ii(i))) / js::get(scale, js::ii(j))); }))), js::spread(js::Array_from_length<double>(n, [&](js::Value _u, double j) -> double { return js::to_number(((i == j))); }))}.a; }));  // rq.ts:1059
+    throw js::RangeError(js::String("singular covariance matrix"));  // rq.ts:1071
+  }  // rq.ts:1071
+  js::Array<js::Array<double>> m = js::cast<js::Array<js::Array<double>>>(a.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::array_lit<double>{js::spread(js::cast<js::Array<double>>(row.map([&](double value, double j) -> double { return ((value / js::get(scale, js::ii(i))) / js::get(scale, js::ii(j))); }))), js::spread(js::Array_from_length<double>(n, [&](js::Value _u, double j) -> double { return js::to_number(((i == j))); }))}.a; }));  // rq.ts:1072
   for (double k = 0.0; (k < n); k++) {
-    double pivot = k;  // rq.ts:1062
+    double pivot = k;  // rq.ts:1075
     for (double i = (k + 1.0); (i < n); i++) {
       if ((js::Math::abs(js::get(js::get_row(m, js::ii(i)), js::ii(k))) > js::Math::abs(js::get(js::get_row(m, js::ii(pivot)), js::ii(k))))) {
-        (pivot = i);  // rq.ts:1063
-      }  // rq.ts:1063
-    }  // rq.ts:1063
-    double rowMax = 0.0;  // rq.ts:1064
+        (pivot = i);  // rq.ts:1076
+      }  // rq.ts:1076
+    }  // rq.ts:1076
+    double rowMax = 0.0;  // rq.ts:1077
     for (double j = 0.0; (j < n); j++) {
-      (rowMax = js::Math::max(rowMax, js::Math::abs(js::get(js::get_row(m, js::ii(pivot)), js::ii(j)))));  // rq.ts:1065
-    }  // rq.ts:1065
+      (rowMax = js::Math::max(rowMax, js::Math::abs(js::get(js::get_row(m, js::ii(pivot)), js::ii(j)))));  // rq.ts:1078
+    }  // rq.ts:1078
     if ((!((rowMax > 0.0)) || !((js::Math::abs(js::get(js::get_row(m, js::ii(pivot)), js::ii(k))) > (js::Number::EPSILON * rowMax))))) {
-      throw js::RangeError(js::String("singular covariance matrix"));  // rq.ts:1066
-    }  // rq.ts:1066
-    [&]() { auto __d58 = std::make_tuple(js::get(m, js::ii(pivot)), js::get(m, js::ii(k))); js::ref(m, js::ii(k)) = js::cast<js::Array<double>>(std::get<0>(__d58)); js::ref(m, js::ii(pivot)) = js::cast<js::Array<double>>(std::get<1>(__d58)); }();  // rq.ts:1067
-    double d = js::get(js::get_row(m, js::ii(k)), js::ii(k));  // rq.ts:1068
+      throw js::RangeError(js::String("singular covariance matrix"));  // rq.ts:1079
+    }  // rq.ts:1079
+    [&]() { auto __d61 = std::make_tuple(js::get(m, js::ii(pivot)), js::get(m, js::ii(k))); js::ref(m, js::ii(k)) = js::cast<js::Array<double>>(std::get<0>(__d61)); js::ref(m, js::ii(pivot)) = js::cast<js::Array<double>>(std::get<1>(__d61)); }();  // rq.ts:1080
+    double d = js::get(js::get_row(m, js::ii(k)), js::ii(k));  // rq.ts:1081
     for (double j = 0.0; (j < (2.0 * n)); j++) {
-      (js::ref(js::ref_row(m, js::ii(k)), js::ii(j)) /= d);  // rq.ts:1069
-    }  // rq.ts:1069
+      (js::ref(js::ref_row(m, js::ii(k)), js::ii(j)) /= d);  // rq.ts:1082
+    }  // rq.ts:1082
     for (double i = 0.0; (i < n); i++) {
       if ((i != k)) {
-        double v = js::get(js::get_row(m, js::ii(i)), js::ii(k));  // rq.ts:1071
+        double v = js::get(js::get_row(m, js::ii(i)), js::ii(k));  // rq.ts:1084
         for (double j = 0.0; (j < (2.0 * n)); j++) {
-          (js::ref(js::ref_row(m, js::ii(i)), js::ii(j)) -= (v * js::get(js::get_row(m, js::ii(k)), js::ii(j))));  // rq.ts:1072
-        }  // rq.ts:1072
-      }  // rq.ts:1070
-    }  // rq.ts:1070
-  }  // rq.ts:1061
-  return js::cast<js::Array<js::Array<double>>>(m.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.slice(n).map([&](double value, double j) -> double { return ((value / js::get(scale, js::ii(i))) / js::get(scale, js::ii(j))); })); }));  // rq.ts:1075
+          (js::ref(js::ref_row(m, js::ii(i)), js::ii(j)) -= (v * js::get(js::get_row(m, js::ii(k)), js::ii(j))));  // rq.ts:1085
+        }  // rq.ts:1085
+      }  // rq.ts:1083
+    }  // rq.ts:1083
+  }  // rq.ts:1074
+  return js::cast<js::Array<js::Array<double>>>(m.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.slice(n).map([&](double value, double j) -> double { return ((value / js::get(scale, js::ii(i))) / js::get(scale, js::ii(j))); })); }));  // rq.ts:1088
 }
 
-// rq.ts:1077
+// rq.ts:1090
 js::Array<js::Array<double>> rqMul(const js::Array<js::Array<double>>& a, const js::Array<js::Array<double>>& b) {
-  return js::cast<js::Array<js::Array<double>>>(a.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(js::get(b, js::ii(0.0)).map([&](double _u, double j) -> double { return js::cast<double>(row.reduce([&](double sum, double v, double k) -> double { return (sum + (v * js::get(js::get_row(b, js::ii(k)), js::ii(j)))); }, 0.0)); })); }));  // rq.ts:1078
+  return js::cast<js::Array<js::Array<double>>>(a.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(js::get(b, js::ii(0.0)).map([&](double _u, double j) -> double { return js::cast<double>(row.reduce([&](double sum, double v, double k) -> double { return (sum + (v * js::get(js::get_row(b, js::ii(k)), js::ii(j)))); }, 0.0)); })); }));  // rq.ts:1091
 }
 
-double NID_DENSITY_EPS = js::module_init<double>([]() -> double { return js::pow(2.0, (-26.0)); }, "rq.ts:1080");  // rq.ts:1080
-// rq.ts:1081
+double NID_DENSITY_EPS = js::module_init<double>([]() -> double { return js::pow(2.0, (-26.0)); }, "rq.ts:1093");  // rq.ts:1093
+// rq.ts:1094
 double rqBandwidth(double n, double tau, double level) {
-  double z = js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(tau)));  // rq.ts:1082
-  double critical = js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + level)) / 2.0)))));  // rq.ts:1083
-  double phi = (js::Math::exp((((-0.5) * z) * z)) / js::Math::sqrt((2.0 * js::Math::PI)));  // rq.ts:1084
-  return js::Math::cbrt(((((((1.5 * phi) * phi) * critical) * critical)) / ((n * ((((2.0 * z) * z) + 1.0))))));  // rq.ts:1085
+  double z = js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(tau)));  // rq.ts:1095
+  double critical = js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + level)) / 2.0)))));  // rq.ts:1096
+  double phi = (js::Math::exp((((-0.5) * z) * z)) / js::Math::sqrt((2.0 * js::Math::PI)));  // rq.ts:1097
+  return js::Math::cbrt(((((((1.5 * phi) * phi) * critical) * critical)) / ((n * ((((2.0 * z) * z) + 1.0))))));  // rq.ts:1098
 }
 
-js::String NONUNIQUE = js::module_init<js::String>([]() -> js::String { return js::String("Solution may be nonunique"); }, "rq.ts:1088");  // rq.ts:1088
-// rq.ts:1089
+js::String NONUNIQUE = js::module_init<js::String>([]() -> js::String { return js::String("Solution may be nonunique"); }, "rq.ts:1101");  // rq.ts:1101
+// rq.ts:1102
 js::Array<js::Array<double>> rqBread(const js::Obj<::rs::models::rq::RqModel>& model, double tau, double level, const js::Opt<js::Array<js::String>>& warnings) {
-  double h = ::rs::models::rq::rqBandwidth(js::length(js::deref(model, "y")->y), tau, level);  // rq.ts:1093
+  double h = ::rs::models::rq::rqBandwidth(js::length(js::deref(model, "y")->y), tau, level);  // rq.ts:1106
   while ((((tau - h) <= 0.0) || ((tau + h) >= 1.0))) {
-    (h /= 2.0);  // rq.ts:1094
-  }  // rq.ts:1094
-  js::Array<double> yc = js::deref(model, "y")->y;  // rq.ts:1099
+    (h /= 2.0);  // rq.ts:1107
+  }  // rq.ts:1107
+  js::Array<double> yc = js::deref(model, "y")->y;  // rq.ts:1112
   try {
-    js::Array<double> ls = js::cast<js::Array<double>>([&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>> { auto __arg59 = js::arg_copy(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::deref(model, "x")->x))); auto __arg60 = js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(js::deref(model, "y")->y); return ::rs::linalg::qr::qrCoef(__arg59, __arg60); }());  // rq.ts:1101
+    js::Array<double> ls = js::cast<js::Array<double>>([&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>> { auto __arg62 = js::arg_copy(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::deref(model, "x")->x))); auto __arg63 = js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(js::deref(model, "y")->y); return ::rs::linalg::qr::qrCoef(__arg62, __arg63); }());  // rq.ts:1114
     if (ls.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))) {
-      js::Array<double> centered = js::cast<js::Array<double>>(js::deref(model, "y")->y.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(js::deref(model, "x")->x, js::ii(i))), ls)); }));  // rq.ts:1103
-      auto top = [&](js::Array<double> v) -> double { return js::cast<double>(v.reduce([&](double m, double t) -> double { return js::Math::max(m, js::Math::abs(t)); }, 0.0)); };  // rq.ts:1104
+      js::Array<double> centered = js::cast<js::Array<double>>(js::deref(model, "y")->y.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(js::deref(model, "x")->x, js::ii(i))), ls)); }));  // rq.ts:1116
+      auto top = [&](js::Array<double> v) -> double { return js::cast<double>(v.reduce([&](double m, double t) -> double { return js::Math::max(m, js::Math::abs(t)); }, 0.0)); };  // rq.ts:1117
       if (((js::fn_of(top, "top")(centered) > (1e-12 * js::fn_of(top, "top")(js::deref(model, "y")->y))) && (js::fn_of(top, "top")(js::deref(model, "y")->y) > (1024.0 * js::fn_of(top, "top")(centered))))) {
-        (yc = centered);  // rq.ts:1106
-      }  // rq.ts:1106
-    }  // rq.ts:1102
+        (yc = centered);  // rq.ts:1119
+      }  // rq.ts:1119
+    }  // rq.ts:1115
   }
   catch (...) {
 
   }
-  double responseScale = 0.0;  // rq.ts:1111
+  double responseScale = 0.0;  // rq.ts:1124
   for (double value : js::arg_copy(yc)) {
-    (responseScale = js::Math::max(responseScale, js::Math::abs(value)));  // rq.ts:1112
-  }  // rq.ts:1112
-  double yScale = ((responseScale > 0.0) ? responseScale : 1.0);  // rq.ts:1113
-  js::Array<double> normalizedY = js::cast<js::Array<double>>(yc.map([&](double value) -> double { return (value / yScale); }));  // rq.ts:1114
-  js::Obj<::rs::models::rq::RqFit> minusFit = ::rs::models::rq::fitOne(js::arg_copy(js::deref(model, "x")->x), normalizedY, js::arg_copy(js::deref(model, "weights")->weights), (tau - h), js::arg_copy(js::deref(model, "method")->method), js::arg_copy(::rs::models::rq::defaultLimits(js::arg_copy(js::deref(model, "x")->x), 500.0)), 1e-12);  // rq.ts:1115
-  js::Obj<::rs::models::rq::RqFit> plusFit = ::rs::models::rq::fitOne(js::arg_copy(js::deref(model, "x")->x), normalizedY, js::arg_copy(js::deref(model, "weights")->weights), (tau + h), js::arg_copy(js::deref(model, "method")->method), js::arg_copy(::rs::models::rq::defaultLimits(js::arg_copy(js::deref(model, "x")->x), 500.0)), 1e-12);  // rq.ts:1116
+    (responseScale = js::Math::max(responseScale, js::Math::abs(value)));  // rq.ts:1125
+  }  // rq.ts:1125
+  double yScale = ((responseScale > 0.0) ? responseScale : 1.0);  // rq.ts:1126
+  js::Array<double> normalizedY = js::cast<js::Array<double>>(yc.map([&](double value) -> double { return (value / yScale); }));  // rq.ts:1127
+  js::Obj<::rs::models::rq::RqFit> minusFit = ::rs::models::rq::fitOne(js::arg_copy(js::deref(model, "x")->x), normalizedY, js::arg_copy(js::deref(model, "weights")->weights), (tau - h), js::arg_copy(js::deref(model, "method")->method), js::arg_copy(::rs::models::rq::defaultLimits(js::arg_copy(js::deref(model, "x")->x), 500.0)), 1e-12);  // rq.ts:1128
+  js::Obj<::rs::models::rq::RqFit> plusFit = ::rs::models::rq::fitOne(js::arg_copy(js::deref(model, "x")->x), normalizedY, js::arg_copy(js::deref(model, "weights")->weights), (tau + h), js::arg_copy(js::deref(model, "method")->method), js::arg_copy(::rs::models::rq::defaultLimits(js::arg_copy(js::deref(model, "x")->x), 500.0)), 1e-12);  // rq.ts:1129
   if ((js::deref(minusFit, "nonunique")->nonunique || js::deref(plusFit, "nonunique")->nonunique)) {
-    [&]() -> js::Opt<double> { auto __o61 = warnings; if (js::is_nullish(__o61)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::cast<js::Array<js::String>>(__o61).push(::rs::models::rq::NONUNIQUE)); }();  // rq.ts:1118
-  }  // rq.ts:1118
-  js::Array<double> minus = js::deref(minusFit, "beta")->beta;  // rq.ts:1119
-  js::Array<double> plus = js::deref(plusFit, "beta")->beta;  // rq.ts:1119
-  double p = js::length(js::deref(model, "columnNames")->columnNames);  // rq.ts:1120
-  js::Array<js::Array<double>> bread = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // rq.ts:1121
-  bool extremeScale = ((responseScale > 100000000.0) || (((responseScale > 0.0) && (responseScale < 1e-8))));  // rq.ts:1122
-  double densityTolerance = (::rs::models::rq::NID_DENSITY_EPS * ((extremeScale ? 1.0 : (1.0 / yScale))));  // rq.ts:1123
-  js::Array<double> delta = js::cast<js::Array<double>>(plus.map([&](double value, double j) -> double { return (value - js::get(minus, js::ii(j))); }));  // rq.ts:1124
-  double nonPositive = 0.0;  // rq.ts:1125
+    [&]() -> js::Opt<double> { auto __o64 = warnings; if (js::is_nullish(__o64)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::cast<js::Array<js::String>>(__o64).push(::rs::models::rq::NONUNIQUE)); }();  // rq.ts:1131
+  }  // rq.ts:1131
+  js::Array<double> minus = js::deref(minusFit, "beta")->beta;  // rq.ts:1132
+  js::Array<double> plus = js::deref(plusFit, "beta")->beta;  // rq.ts:1132
+  double p = js::length(js::deref(model, "columnNames")->columnNames);  // rq.ts:1133
+  js::Array<js::Array<double>> bread = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // rq.ts:1134
+  bool extremeScale = ((responseScale > 100000000.0) || (((responseScale > 0.0) && (responseScale < 1e-8))));  // rq.ts:1135
+  double densityTolerance = (::rs::models::rq::NID_DENSITY_EPS * ((extremeScale ? 1.0 : (1.0 / yScale))));  // rq.ts:1136
+  js::Array<double> delta = js::cast<js::Array<double>>(plus.map([&](double value, double j) -> double { return (value - js::get(minus, js::ii(j))); }));  // rq.ts:1137
+  double nonPositive = 0.0;  // rq.ts:1138
   for (double i = 0.0; (i < js::length(js::deref(model, "y")->y)); i++) {
-    js::Array<double> row = js::get(js::deref(model, "x")->x, js::ii(i));  // rq.ts:1127
-    double difference = ::rs::internal::denseHelpers::dot(row, delta);  // rq.ts:1128
-    double density = ((difference > densityTolerance) ? ((((2.0 * h) / yScale)) / ((difference - densityTolerance))) : 0.0);  // rq.ts:1129
+    js::Array<double> row = js::get(js::deref(model, "x")->x, js::ii(i));  // rq.ts:1140
+    double difference = ::rs::internal::denseHelpers::dot(row, delta);  // rq.ts:1141
+    double density = ((difference > densityTolerance) ? ((((2.0 * h) / yScale)) / ((difference - densityTolerance))) : 0.0);  // rq.ts:1142
     if ((density == 0.0)) {
-      nonPositive++;  // rq.ts:1130
-    }  // rq.ts:1130
+      nonPositive++;  // rq.ts:1143
+    }  // rq.ts:1143
     for (double j = 0.0; (j < p); j++) {
       for (double k = 0.0; (k <= j); k++) {
-        (js::ref(js::ref_row(bread, js::ii(j)), js::ii(k)) += (((js::get(js::deref(model, "weights")->weights, js::ii(i)) * density) * js::get(row, js::ii(j))) * js::get(row, js::ii(k))));  // rq.ts:1131
-      }  // rq.ts:1131
-    }  // rq.ts:1131
-  }  // rq.ts:1126
-  if ((nonPositive > 0.0)) {
-    [&]() -> js::Opt<double> { auto __o62 = warnings; if (js::is_nullish(__o62)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::cast<js::Array<js::String>>(__o62).push(js::concat(nonPositive, js::String(" non-positive fis")))); }();  // rq.ts:1133
-  }  // rq.ts:1133
-  for (double j = 0.0; (j < p); j++) {
-    for (double k = 0.0; (k < j); k++) {
-      (js::ref(js::ref_row(bread, js::ii(k)), js::ii(j)) = js::get(js::get_row(bread, js::ii(j)), js::ii(k)));  // rq.ts:1134
-    }  // rq.ts:1134
-  }  // rq.ts:1134
-  return bread;  // rq.ts:1135
-}
-
-// rq.ts:1137
-js::Array<js::Array<double>> rqMeat(const js::Obj<::rs::models::rq::RqModel>& model) {
-  double p = js::length(js::deref(model, "columnNames")->columnNames);  // rq.ts:1138
-  js::Array<js::Array<double>> meat = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // rq.ts:1139
-  for (double i = 0.0; (i < js::length(js::deref(model, "y")->y)); i++) {
-    js::Array<double> row = js::get(js::deref(model, "x")->x, js::ii(i));  // rq.ts:1141
-    for (double j = 0.0; (j < p); j++) {
-      for (double k = 0.0; (k <= j); k++) {
-        (js::ref(js::ref_row(meat, js::ii(j)), js::ii(k)) += ((js::pow(js::get(js::deref(model, "weights")->weights, js::ii(i)), 2.0) * js::get(row, js::ii(j))) * js::get(row, js::ii(k))));  // rq.ts:1142
-      }  // rq.ts:1142
-    }  // rq.ts:1142
-  }  // rq.ts:1140
-  for (double j = 0.0; (j < p); j++) {
-    for (double k = 0.0; (k < j); k++) {
-      (js::ref(js::ref_row(meat, js::ii(k)), js::ii(j)) = js::get(js::get_row(meat, js::ii(j)), js::ii(k)));  // rq.ts:1144
+        (js::ref(js::ref_row(bread, js::ii(j)), js::ii(k)) += (((js::get(js::deref(model, "weights")->weights, js::ii(i)) * density) * js::get(row, js::ii(j))) * js::get(row, js::ii(k))));  // rq.ts:1144
+      }  // rq.ts:1144
     }  // rq.ts:1144
-  }  // rq.ts:1144
-  return meat;  // rq.ts:1145
+  }  // rq.ts:1139
+  if ((nonPositive > 0.0)) {
+    [&]() -> js::Opt<double> { auto __o65 = warnings; if (js::is_nullish(__o65)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::cast<js::Array<js::String>>(__o65).push(js::concat(nonPositive, js::String(" non-positive fis")))); }();  // rq.ts:1146
+  }  // rq.ts:1146
+  for (double j = 0.0; (j < p); j++) {
+    for (double k = 0.0; (k < j); k++) {
+      (js::ref(js::ref_row(bread, js::ii(k)), js::ii(j)) = js::get(js::get_row(bread, js::ii(j)), js::ii(k)));  // rq.ts:1147
+    }  // rq.ts:1147
+  }  // rq.ts:1147
+  return bread;  // rq.ts:1148
 }
 
-// rq.ts:1153
-js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>> rqFarModel(const js::Obj<::rs::models::rq::RqModel>& model) {
-  auto __d63 = model;  // rq.ts:1154
-  js::Array<js::Array<double>> x = js::deref(__d63, "x")->x;
-  if ((js::length(js::get(x, js::ii(0.0))) < 2.0)) {
-    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>>>(js::undefined);  // rq.ts:1155
-  }  // rq.ts:1155
-  js::Obj<::rs::_anon::rqCoordinates_Result> c = ::rs::models::rqPolish::rqCoordinates(x);  // rq.ts:1156
-  if (js::deref(c, "dependent")->dependent) {
-    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>>>(js::String("lost"));  // rq.ts:1157
+// rq.ts:1150
+js::Array<js::Array<double>> rqMeat(const js::Obj<::rs::models::rq::RqModel>& model) {
+  double p = js::length(js::deref(model, "columnNames")->columnNames);  // rq.ts:1151
+  js::Array<js::Array<double>> meat = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // rq.ts:1152
+  for (double i = 0.0; (i < js::length(js::deref(model, "y")->y)); i++) {
+    js::Array<double> row = js::get(js::deref(model, "x")->x, js::ii(i));  // rq.ts:1154
+    for (double j = 0.0; (j < p); j++) {
+      for (double k = 0.0; (k <= j); k++) {
+        (js::ref(js::ref_row(meat, js::ii(j)), js::ii(k)) += ((js::pow(js::get(js::deref(model, "weights")->weights, js::ii(i)), 2.0) * js::get(row, js::ii(j))) * js::get(row, js::ii(k))));  // rq.ts:1155
+      }  // rq.ts:1155
+    }  // rq.ts:1155
+  }  // rq.ts:1153
+  for (double j = 0.0; (j < p); j++) {
+    for (double k = 0.0; (k < j); k++) {
+      (js::ref(js::ref_row(meat, js::ii(k)), js::ii(j)) = js::get(js::get_row(meat, js::ii(j)), js::ii(k)));  // rq.ts:1157
+    }  // rq.ts:1157
   }  // rq.ts:1157
+  return meat;  // rq.ts:1158
+}
+
+// rq.ts:1166
+js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>> rqFarModel(const js::Obj<::rs::models::rq::RqModel>& model) {
+  auto __d66 = model;  // rq.ts:1167
+  js::Array<js::Array<double>> x = js::deref(__d66, "x")->x;
+  if ((js::length(js::get(x, js::ii(0.0))) < 2.0)) {
+    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>>>(js::undefined);  // rq.ts:1168
+  }  // rq.ts:1168
+  js::Obj<::rs::_anon::rqCoordinates_Result> c = ::rs::models::rqPolish::rqCoordinates(x);  // rq.ts:1169
+  if (js::deref(c, "dependent")->dependent) {
+    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>>>(js::String("lost"));  // rq.ts:1170
+  }  // rq.ts:1170
   if (!((js::deref(c, "smallest")->smallest < ::rs::models::rq::NEARLY_PARALLEL))) {
-    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>>>(js::undefined);  // rq.ts:1158
-  }  // rq.ts:1158
-  return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>>>([&]() { auto __o64 = js::make<::rs::_anon::rqFarModel_Result>(); __o64->model = [&]() { auto __o65 = js::make<::rs::models::rq::RqModel>(); js::spread_fields(__o65, model); __o65->x = js::cast<js::Array<js::Array<double>>>(js::deref(c, "q")->q.map([&](js::Array<std::array<double, 2>> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](std::array<double, 2> v) -> double { return v[0]; })); })); return __o65; }(); __o64->T = js::deref(c, "t")->t; return __o64; }());  // rq.ts:1159
+    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>>>(js::undefined);  // rq.ts:1171
+  }  // rq.ts:1171
+  return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>>>([&]() { auto __o67 = js::make<::rs::_anon::rqFarModel_Result>(); __o67->model = [&]() { auto __o68 = js::make<::rs::models::rq::RqModel>(); js::spread_fields(__o68, model); __o68->x = js::cast<js::Array<js::Array<double>>>(js::deref(c, "q")->q.map([&](js::Array<std::array<double, 2>> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](std::array<double, 2> v) -> double { return v[0]; })); })); return __o68; }(); __o67->T = js::deref(c, "t")->t; return __o67; }());  // rq.ts:1172
 }
 
-js::String LOST = js::module_init<js::String>([]() -> js::String { return js::String("the columns of the design cannot be told apart in double precision: no standard errors or limits"); }, "rq.ts:1162");  // rq.ts:1162
-// rq.ts:1163
+js::String LOST = js::module_init<js::String>([]() -> js::String { return js::String("the columns of the design cannot be told apart in double precision: no standard errors or limits"); }, "rq.ts:1175");  // rq.ts:1175
+// rq.ts:1176
 js::Array<js::Array<double>> lostCovariance(double p) {
-  return js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(js::NaN); });  // rq.ts:1163
+  return js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(js::NaN); });  // rq.ts:1176
 }
 
-// rq.ts:1165
+// rq.ts:1178
 js::Array<js::Array<double>> ofCoefficients(const js::Opt<js::Array<js::Array<double>>>& T, const js::Array<js::Array<double>>& cov) {
   if (js::is_undefined(T)) {
-    return cov;  // rq.ts:1166
-  }  // rq.ts:1166
-  js::Array<js::Array<double>> half = ::rs::models::rq::rqMul(js::cast<js::Array<js::Array<double>>>(T), cov);  // rq.ts:1167
-  return js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(T).map([&](js::Array<double> _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(js::cast<js::Array<js::Array<double>>>(T).map([&](js::Array<double> b, double j) -> double { return (((i <= j) ? ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(half, js::ii(i))), b) : ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(half, js::ii(j))), js::arg_copy(js::get_elem<js::Array<double>>(T, i))))); })); }));  // rq.ts:1168
+    return cov;  // rq.ts:1179
+  }  // rq.ts:1179
+  js::Array<js::Array<double>> half = ::rs::models::rq::rqMul(js::cast<js::Array<js::Array<double>>>(T), cov);  // rq.ts:1180
+  return js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(T).map([&](js::Array<double> _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(js::cast<js::Array<js::Array<double>>>(T).map([&](js::Array<double> b, double j) -> double { return (((i <= j) ? ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(half, js::ii(i))), b) : ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(half, js::ii(j))), js::arg_copy(js::get_elem<js::Array<double>>(T, i))))); })); }));  // rq.ts:1181
 }
 
-// rq.ts:1170
+// rq.ts:1183
 js::Array<js::Array<double>> rqNidCovariance(const js::Obj<::rs::models::rq::RqModel>& model, double tau, double level, const js::Opt<js::Array<js::String>>& warnings) {
-  js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>> far_ = ::rs::models::rq::rqFarModel(model);  // rq.ts:1171
+  js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>> far_ = ::rs::models::rq::rqFarModel(model);  // rq.ts:1184
   if (js::seq(far_, js::String("lost"))) {
-    [&]() -> js::Opt<double> { auto __o66 = warnings; if (js::is_nullish(__o66)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::cast<js::Array<js::String>>(__o66).push(::rs::models::rq::LOST)); }();  // rq.ts:1172
-    return ::rs::models::rq::lostCovariance(js::length(js::deref(model, "columnNames")->columnNames));  // rq.ts:1172
-  }  // rq.ts:1172
-  return ::rs::models::rq::ofCoefficients(js::arg_copy([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o67 = far_; if (js::is_nullish(__o67)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(__o67), "T")->T); }()), js::arg_copy(::rs::models::rq::rqNidCovarianceOf(js::arg_copy(js::nullish<js::Obj<::rs::models::rq::RqModel>>([&]() -> js::Opt<js::Obj<::rs::models::rq::RqModel>> { auto __o68 = far_; if (js::is_nullish(__o68)) return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::undefined); return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::deref(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(__o68), "model")->model); }(), [&]() { return model; })), tau, level, warnings)));  // rq.ts:1173
+    [&]() -> js::Opt<double> { auto __o69 = warnings; if (js::is_nullish(__o69)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::cast<js::Array<js::String>>(__o69).push(::rs::models::rq::LOST)); }();  // rq.ts:1185
+    return ::rs::models::rq::lostCovariance(js::length(js::deref(model, "columnNames")->columnNames));  // rq.ts:1185
+  }  // rq.ts:1185
+  return ::rs::models::rq::ofCoefficients(js::arg_copy([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o70 = far_; if (js::is_nullish(__o70)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(__o70), "T")->T); }()), js::arg_copy(::rs::models::rq::rqNidCovarianceOf(js::arg_copy(js::nullish<js::Obj<::rs::models::rq::RqModel>>([&]() -> js::Opt<js::Obj<::rs::models::rq::RqModel>> { auto __o71 = far_; if (js::is_nullish(__o71)) return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::undefined); return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::deref(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(__o71), "model")->model); }(), [&]() { return model; })), tau, level, warnings)));  // rq.ts:1186
 }
 
-// rq.ts:1179
+// rq.ts:1192
 double waldOfRoot(const js::Array<js::Array<double>>& H, const js::Array<double>& d) {
-  js::Array<double> unit = js::cast<js::Array<double>>(H.map([&](js::Array<double> row) -> double { return js::pow(2.0, (-js::Math::round(js::Math::log2(js::cast<double>(row.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)))))); }));  // rq.ts:1180
+  js::Array<double> unit = js::cast<js::Array<double>>(H.map([&](js::Array<double> row) -> double { return js::pow(2.0, (-js::Math::round(js::Math::log2(js::cast<double>(row.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)))))); }));  // rq.ts:1193
   if (unit.some([&](double v) -> bool { return (!((v > 0.0)) || !js::Number::isFinite(v)); })) {
-    throw js::RangeError(js::String("singular covariance matrix"));  // rq.ts:1181
-  }  // rq.ts:1181
-  double n = js::length(js::get(H, js::ii(0.0)));  // rq.ts:1182
-  auto __d69 = ::rs::models::designBasis::designBasis(js::arg_copy(js::Array_from_length<js::Array<double>>(n, [&](js::Value _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(H.map([&](js::Array<double> row, double k) -> double { return (js::get(row, js::ii(i)) * js::get(unit, js::ii(k))); })); })));  // rq.ts:1183
-  js::Array<js::Array<double>> r = js::deref(__d69, "r")->r;
-  js::Set<double> aliased = js::deref(__d69, "aliased")->aliased;
+    throw js::RangeError(js::String("singular covariance matrix"));  // rq.ts:1194
+  }  // rq.ts:1194
+  double n = js::length(js::get(H, js::ii(0.0)));  // rq.ts:1195
+  auto __d72 = ::rs::models::designBasis::designBasis(js::arg_copy(js::Array_from_length<js::Array<double>>(n, [&](js::Value _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(H.map([&](js::Array<double> row, double k) -> double { return (js::get(row, js::ii(i)) * js::get(unit, js::ii(k))); })); })));  // rq.ts:1196
+  js::Array<js::Array<double>> r = js::deref(__d72, "r")->r;
+  js::Set<double> aliased = js::deref(__d72, "aliased")->aliased;
   if ((aliased.size() > 0.0)) {
-    throw js::RangeError(js::String("singular covariance matrix"));  // rq.ts:1184
-  }  // rq.ts:1184
-  return (js::cast<double>(::rs::models::ordinalBasis::solveUpperTransposed(r, js::arg_copy(js::cast<js::Array<double>>(d.map([&](double v, double k) -> double { return (v * js::get(unit, js::ii(k))); })))).reduce([&](double s, double v) -> double { return (s + (v * v)); }, 0.0)) / n);  // rq.ts:1185
+    throw js::RangeError(js::String("singular covariance matrix"));  // rq.ts:1197
+  }  // rq.ts:1197
+  return (js::cast<double>(::rs::models::ordinalBasis::solveUpperTransposed(r, js::arg_copy(js::cast<js::Array<double>>(d.map([&](double v, double k) -> double { return (v * js::get(unit, js::ii(k))); })))).reduce([&](double s, double v) -> double { return (s + (v * v)); }, 0.0)) / n);  // rq.ts:1198
 }
 
-// rq.ts:1188
+// rq.ts:1201
 js::Array<js::Array<double>> influenceRows(const js::Obj<::rs::_anon::rqFarModel_Result>& far_, const js::Array<double>& tested, double tau, const js::Array<js::String>& warnings) {
-  js::Array<js::Array<double>> half = [&]() -> js::Array<js::Array<double>> { auto __arg70 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(tested.map([&](double j) -> js::Array<double> { return js::get(js::deref(far_, "T")->T, j); }))); auto __arg71 = js::arg_copy(::rs::models::rq::rqInverse(js::arg_copy(::rs::models::rq::rqBread(js::arg_copy(js::deref(far_, "model")->model), tau, 0.95, js::cast<js::Opt<js::Array<js::String>>>(warnings))))); return ::rs::models::rq::rqMul(__arg70, __arg71); }();  // rq.ts:1189
-  return js::cast<js::Array<js::Array<double>>>(half.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(js::deref(far_, "model")->model, "x")->x.map([&](js::Array<double> z, double i) -> double { return (js::get(js::deref(js::deref(far_, "model")->model, "weights")->weights, js::ii(i)) * ::rs::internal::denseHelpers::dot(js::arg_copy(row), z)); })); }));  // rq.ts:1190
+  js::Array<js::Array<double>> half = [&]() -> js::Array<js::Array<double>> { auto __arg73 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(tested.map([&](double j) -> js::Array<double> { return js::get(js::deref(far_, "T")->T, j); }))); auto __arg74 = js::arg_copy(::rs::models::rq::rqInverse(js::arg_copy(::rs::models::rq::rqBread(js::arg_copy(js::deref(far_, "model")->model), tau, 0.95, js::cast<js::Opt<js::Array<js::String>>>(warnings))))); return ::rs::models::rq::rqMul(__arg73, __arg74); }();  // rq.ts:1202
+  return js::cast<js::Array<js::Array<double>>>(half.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(js::deref(far_, "model")->model, "x")->x.map([&](js::Array<double> z, double i) -> double { return (js::get(js::deref(js::deref(far_, "model")->model, "weights")->weights, js::ii(i)) * ::rs::internal::denseHelpers::dot(js::arg_copy(row), z)); })); }));  // rq.ts:1203
 }
 
-// rq.ts:1195
+// rq.ts:1208
 js::Array<js::Array<double>> rqKerCovariance(const js::Obj<::rs::models::rq::RqModel>& model, double tau, const js::Obj<::rs::models::rq::RqResult>& fit, double k, const js::Array<js::String>& warnings) {
-  double n = js::length(js::deref(model, "y")->y);  // rq.ts:1196
-  double p = js::length(js::deref(model, "columnNames")->columnNames);  // rq.ts:1196
+  double n = js::length(js::deref(model, "y")->y);  // rq.ts:1209
+  double p = js::length(js::deref(model, "columnNames")->columnNames);  // rq.ts:1209
   js::Array<double> beta = js::cast<js::Array<double>>(js::deref(model, "columnNames")->columnNames.map([&](js::String term) -> double {
-  std::variant<double, js::Array<double>> raw = js::get(js::deref(fit, "coefficients")->coefficients, term);  // rq.ts:1197
-  return (js::Array_isArray(raw) ? js::get_elem<double>(raw, k) : js::cast<double>(raw));  // rq.ts:1197
-}));  // rq.ts:1197
-  js::Array<double> r = js::cast<js::Array<double>>(js::deref(model, "y")->y.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(js::deref(model, "x")->x, js::ii(i))), beta)); }));  // rq.ts:1198
-  js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>> far_ = ::rs::models::rq::rqFarModel(model);  // rq.ts:1199
+  std::variant<double, js::Array<double>> raw = js::get(js::deref(fit, "coefficients")->coefficients, term);  // rq.ts:1210
+  return (js::Array_isArray(raw) ? js::get_elem<double>(raw, k) : js::cast<double>(raw));  // rq.ts:1210
+}));  // rq.ts:1210
+  js::Array<double> r = js::cast<js::Array<double>>(js::deref(model, "y")->y.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(js::deref(model, "x")->x, js::ii(i))), beta)); }));  // rq.ts:1211
+  js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>> far_ = ::rs::models::rq::rqFarModel(model);  // rq.ts:1212
   if (js::seq(far_, js::String("lost"))) {
-    warnings.push(::rs::models::rq::LOST);  // rq.ts:1200
-    return ::rs::models::rq::lostCovariance(p);  // rq.ts:1200
-  }  // rq.ts:1200
-  auto __d72 = js::nullish<js::Obj<::rs::models::rq::RqModel>>([&]() -> js::Opt<js::Obj<::rs::models::rq::RqModel>> { auto __o73 = far_; if (js::is_nullish(__o73)) return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::undefined); return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::deref(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(__o73), "model")->model); }(), [&]() { return model; });  // rq.ts:1201
-  js::Array<js::Array<double>> x = js::deref(__d72, "x")->x;
-  double h = ::rs::models::rq::rqBandwidth(n, tau, 0.95);  // rq.ts:1202
+    warnings.push(::rs::models::rq::LOST);  // rq.ts:1213
+    return ::rs::models::rq::lostCovariance(p);  // rq.ts:1213
+  }  // rq.ts:1213
+  auto __d75 = js::nullish<js::Obj<::rs::models::rq::RqModel>>([&]() -> js::Opt<js::Obj<::rs::models::rq::RqModel>> { auto __o76 = far_; if (js::is_nullish(__o76)) return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::undefined); return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::deref(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(__o76), "model")->model); }(), [&]() { return model; });  // rq.ts:1214
+  js::Array<js::Array<double>> x = js::deref(__d75, "x")->x;
+  double h = ::rs::models::rq::rqBandwidth(n, tau, 0.95);  // rq.ts:1215
   while ((((tau - h) <= 0.0) || ((tau + h) >= 1.0))) {
-    (h /= 2.0);  // rq.ts:1203
-  }  // rq.ts:1203
-  double mean = (js::cast<double>(r.reduce([&](double s, double v) -> double { return (s + v); }, 0.0)) / n);  // rq.ts:1204
-  double sd = js::Math::sqrt((js::cast<double>(r.reduce([&](double s, double v) -> double { return (s + js::pow(((v - mean)), 2.0)); }, 0.0)) / ((n - 1.0))));  // rq.ts:1205
-  js::Array<double> sorted = js::array_lit<double>{js::spread(r)}.a.sort([&](double a, double b) -> double { return (a - b); });  // rq.ts:1206
+    (h /= 2.0);  // rq.ts:1216
+  }  // rq.ts:1216
+  double mean = (js::cast<double>(r.reduce([&](double s, double v) -> double { return (s + v); }, 0.0)) / n);  // rq.ts:1217
+  double sd = js::Math::sqrt((js::cast<double>(r.reduce([&](double s, double v) -> double { return (s + js::pow(((v - mean)), 2.0)); }, 0.0)) / ((n - 1.0))));  // rq.ts:1218
+  js::Array<double> sorted = js::array_lit<double>{js::spread(r)}.a.sort([&](double a, double b) -> double { return (a - b); });  // rq.ts:1219
   auto q = [&](double pr) -> double {
-  double pos = (((n - 1.0)) * pr);  // rq.ts:1207
-  double lo = js::Math::floor(pos);  // rq.ts:1207
-  return (js::get(sorted, lo) + (((pos - lo)) * (((js::get(sorted, js::Math::min((lo + 1.0), (n - 1.0)))) - js::get(sorted, lo)))));  // rq.ts:1207
-};  // rq.ts:1207
-  double hk = (js::Math::min(sd, (((js::fn_of(q, "q")(0.75) - js::fn_of(q, "q")(0.25))) / 1.34)) * (((js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((tau + h)))))) - (js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((tau - h)))))))));  // rq.ts:1208
-  js::Array<js::Array<double>> bread = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // rq.ts:1209
+  double pos = (((n - 1.0)) * pr);  // rq.ts:1220
+  double lo = js::Math::floor(pos);  // rq.ts:1220
+  return (js::get(sorted, lo) + (((pos - lo)) * (((js::get(sorted, js::Math::min((lo + 1.0), (n - 1.0)))) - js::get(sorted, lo)))));  // rq.ts:1220
+};  // rq.ts:1220
+  double hk = (js::Math::min(sd, (((js::fn_of(q, "q")(0.75) - js::fn_of(q, "q")(0.25))) / 1.34)) * (((js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((tau + h)))))) - (js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((tau - h)))))))));  // rq.ts:1221
+  js::Array<js::Array<double>> bread = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // rq.ts:1222
   for (double i = 0.0; (i < n); i++) {
-    double f = ((js::Math::exp(((-0.5) * js::pow(((js::get(r, js::ii(i)) / hk)), 2.0))) / js::Math::sqrt((2.0 * js::Math::PI))) / hk);  // rq.ts:1211
-    js::Array<double> row = js::get(x, js::ii(i));  // rq.ts:1212
+    double f = ((js::Math::exp(((-0.5) * js::pow(((js::get(r, js::ii(i)) / hk)), 2.0))) / js::Math::sqrt((2.0 * js::Math::PI))) / hk);  // rq.ts:1224
+    js::Array<double> row = js::get(x, js::ii(i));  // rq.ts:1225
     for (double a = 0.0; (a < p); a++) {
       for (double b = 0.0; (b <= a); b++) {
-        (js::ref(js::ref_row(bread, js::ii(a)), js::ii(b)) += ((f * js::get(row, js::ii(a))) * js::get(row, js::ii(b))));  // rq.ts:1213
-      }  // rq.ts:1213
-    }  // rq.ts:1213
-  }  // rq.ts:1210
+        (js::ref(js::ref_row(bread, js::ii(a)), js::ii(b)) += ((f * js::get(row, js::ii(a))) * js::get(row, js::ii(b))));  // rq.ts:1226
+      }  // rq.ts:1226
+    }  // rq.ts:1226
+  }  // rq.ts:1223
   for (double a = 0.0; (a < p); a++) {
     for (double b = 0.0; (b < a); b++) {
-      (js::ref(js::ref_row(bread, js::ii(b)), js::ii(a)) = js::get(js::get_row(bread, js::ii(a)), js::ii(b)));  // rq.ts:1215
-    }  // rq.ts:1215
-  }  // rq.ts:1215
-  js::Array<js::Array<double>> inv = ::rs::models::rq::rqInverse(bread);  // rq.ts:1216
-  double scale = (tau * ((1.0 - tau)));  // rq.ts:1217
-  return ::rs::models::rq::ofCoefficients(js::arg_copy([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o74 = far_; if (js::is_nullish(__o74)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(__o74), "T")->T); }()), js::arg_copy(js::cast<js::Array<js::Array<double>>>(::rs::models::rq::rqMul(js::arg_copy(::rs::models::rq::rqMul(inv, js::arg_copy(::rs::models::rq::rqMeat(js::arg_copy(js::nullish<js::Obj<::rs::models::rq::RqModel>>([&]() -> js::Opt<js::Obj<::rs::models::rq::RqModel>> { auto __o75 = far_; if (js::is_nullish(__o75)) return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::undefined); return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::deref(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(__o75), "model")->model); }(), [&]() { return model; })))))), inv).map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return (v * scale); })); }))));  // rq.ts:1218
+      (js::ref(js::ref_row(bread, js::ii(b)), js::ii(a)) = js::get(js::get_row(bread, js::ii(a)), js::ii(b)));  // rq.ts:1228
+    }  // rq.ts:1228
+  }  // rq.ts:1228
+  js::Array<js::Array<double>> inv = ::rs::models::rq::rqInverse(bread);  // rq.ts:1229
+  double scale = (tau * ((1.0 - tau)));  // rq.ts:1230
+  return ::rs::models::rq::ofCoefficients(js::arg_copy([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o77 = far_; if (js::is_nullish(__o77)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(__o77), "T")->T); }()), js::arg_copy(js::cast<js::Array<js::Array<double>>>(::rs::models::rq::rqMul(js::arg_copy(::rs::models::rq::rqMul(inv, js::arg_copy(::rs::models::rq::rqMeat(js::arg_copy(js::nullish<js::Obj<::rs::models::rq::RqModel>>([&]() -> js::Opt<js::Obj<::rs::models::rq::RqModel>> { auto __o78 = far_; if (js::is_nullish(__o78)) return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::undefined); return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::deref(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(__o78), "model")->model); }(), [&]() { return model; })))))), inv).map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return (v * scale); })); }))));  // rq.ts:1231
 }
 
-// rq.ts:1228
+// rq.ts:1241
 std::function<double(double, js::Array<double>)> rqRounding(const js::Obj<::rs::models::rq::RqModel>& model) {
-  auto size = [&](js::Array<double> v) -> double { return js::cast<double>(v.reduce([&](double m, double u) -> double { return js::Math::max(m, js::Math::abs(u)); }, 0.0)); };  // rq.ts:1229
-  double y = js::fn_of(size, "size")(js::deref(model, "y")->y);  // rq.ts:1230
-  js::Array<double> sizes = js::cast<js::Array<double>>(js::deref(model, "columnNames")->columnNames.map([&](js::String _u, double j) -> double { return js::fn_of(size, "size")(js::cast<js::Array<double>>(js::deref(model, "x")->x.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(j)); }))); }));  // rq.ts:1231
-  js::Array<double> unit = js::cast<js::Array<double>>(sizes.map([&](double v) -> double { return (((v > 0.0) ? js::pow(2.0, (-js::Math::round(js::Math::log2(v)))) : 1.0)); }));  // rq.ts:1232
-  auto __d76 = ::rs::models::designBasis::designBasis(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(model, "x")->x.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v * js::get(unit, js::ii(j))); })); }))));  // rq.ts:1233
-  js::Array<js::Array<double>> r = js::deref(__d76, "r")->r;
-  js::Set<double> aliased = js::deref(__d76, "aliased")->aliased;
-  js::Array<double> spread = ((aliased.size() > 0.0) ? sizes : js::cast<js::Array<double>>(::rs::models::ordinalBasis::inverseUpper(r).map([&](js::Array<double> row, double j) -> double { return (1.0 / ((js::Math_hypot_of(row) * js::get(unit, js::ii(j))))); })));  // rq.ts:1234
-  return [=](double j, js::Array<double> beta) mutable -> double { return (((js::get(spread, j) > 0.0) ? ((((1024.0 * js::Number::EPSILON) * js::cast<double>(beta.reduce([&](double m, double b, double k) -> double { return js::Math::max(m, (js::Math::abs(b) * js::get(sizes, js::ii(k)))); }, y)))) / js::get(spread, j)) : 0.0)); };  // rq.ts:1235
+  auto size = [&](js::Array<double> v) -> double { return js::cast<double>(v.reduce([&](double m, double u) -> double { return js::Math::max(m, js::Math::abs(u)); }, 0.0)); };  // rq.ts:1242
+  double y = js::fn_of(size, "size")(js::deref(model, "y")->y);  // rq.ts:1243
+  js::Array<double> sizes = js::cast<js::Array<double>>(js::deref(model, "columnNames")->columnNames.map([&](js::String _u, double j) -> double { return js::fn_of(size, "size")(js::cast<js::Array<double>>(js::deref(model, "x")->x.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(j)); }))); }));  // rq.ts:1244
+  js::Array<double> unit = js::cast<js::Array<double>>(sizes.map([&](double v) -> double { return (((v > 0.0) ? js::pow(2.0, (-js::Math::round(js::Math::log2(v)))) : 1.0)); }));  // rq.ts:1245
+  auto __d79 = ::rs::models::designBasis::designBasis(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(model, "x")->x.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v * js::get(unit, js::ii(j))); })); }))));  // rq.ts:1246
+  js::Array<js::Array<double>> r = js::deref(__d79, "r")->r;
+  js::Set<double> aliased = js::deref(__d79, "aliased")->aliased;
+  js::Array<double> spread = ((aliased.size() > 0.0) ? sizes : js::cast<js::Array<double>>(::rs::models::ordinalBasis::inverseUpper(r).map([&](js::Array<double> row, double j) -> double { return (1.0 / ((js::Math_hypot_of(row) * js::get(unit, js::ii(j))))); })));  // rq.ts:1247
+  return [=](double j, js::Array<double> beta) mutable -> double { return (((js::get(spread, j) > 0.0) ? ((((1024.0 * js::Number::EPSILON) * js::cast<double>(beta.reduce([&](double m, double b, double k) -> double { return js::Math::max(m, (js::Math::abs(b) * js::get(sizes, js::ii(k)))); }, y)))) / js::get(spread, j)) : 0.0)); };  // rq.ts:1248
 }
 
-// rq.ts:1237
+// rq.ts:1250
 js::Array<js::Array<double>> rqBootCovariance(const js::Obj<::rs::models::rq::RqModel>& model, double tau, double draws, const js::Array<js::String>& warnings) {
-  double n = js::length(js::deref(model, "y")->y);  // rq.ts:1238
-  double p = js::length(js::deref(model, "columnNames")->columnNames);  // rq.ts:1238
-  js::Array<js::Array<double>> coefs = js::Array<js::Array<double>>{};  // rq.ts:1239
+  double n = js::length(js::deref(model, "y")->y);  // rq.ts:1251
+  double p = js::length(js::deref(model, "columnNames")->columnNames);  // rq.ts:1251
+  js::Array<js::Array<double>> coefs = js::Array<js::Array<double>>{};  // rq.ts:1252
   for (double b = 0.0; (b < draws); b++) {
-    js::Array<double> idx = js::Array_from_length<double>(n, [&]() -> double { return ::rs::random::rng::unifIndex(n); });  // rq.ts:1241
-    js::Obj<::rs::models::rq::RqFit> fitted = [&]() -> js::Obj<::rs::models::rq::RqFit> { auto __arg77 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(idx.map([&](double i) -> js::Array<double> { return js::get(js::deref(model, "x")->x, i); }))); auto __arg78 = js::arg_copy(js::cast<js::Array<double>>(idx.map([&](double i) -> double { return js::get(js::deref(model, "y")->y, i); }))); auto __arg79 = js::arg_copy(js::cast<js::Array<double>>(idx.map([&](double i) -> double { return js::get(js::deref(model, "weights")->weights, i); }))); auto __arg80 = tau; auto __arg81 = js::arg_copy(js::deref(model, "method")->method); auto __arg82 = js::arg_copy(::rs::models::rq::defaultLimits(js::arg_copy(js::deref(model, "x")->x), 500.0)); auto __arg83 = 1e-12; return ::rs::models::rq::fitOne(__arg77, __arg78, __arg79, __arg80, __arg81, __arg82, __arg83); }();  // rq.ts:1242
+    js::Array<double> idx = js::Array_from_length<double>(n, [&]() -> double { return ::rs::random::rng::unifIndex(n); });  // rq.ts:1254
+    js::Obj<::rs::models::rq::RqFit> fitted = [&]() -> js::Obj<::rs::models::rq::RqFit> { auto __arg80 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(idx.map([&](double i) -> js::Array<double> { return js::get(js::deref(model, "x")->x, i); }))); auto __arg81 = js::arg_copy(js::cast<js::Array<double>>(idx.map([&](double i) -> double { return js::get(js::deref(model, "y")->y, i); }))); auto __arg82 = js::arg_copy(js::cast<js::Array<double>>(idx.map([&](double i) -> double { return js::get(js::deref(model, "weights")->weights, i); }))); auto __arg83 = tau; auto __arg84 = js::arg_copy(js::deref(model, "method")->method); auto __arg85 = js::arg_copy(::rs::models::rq::defaultLimits(js::arg_copy(js::deref(model, "x")->x), 500.0)); auto __arg86 = 1e-12; return ::rs::models::rq::fitOne(__arg80, __arg81, __arg82, __arg83, __arg84, __arg85, __arg86); }();  // rq.ts:1255
     if (js::deref(fitted, "nonunique")->nonunique) {
-      warnings.push(::rs::models::rq::NONUNIQUE);  // rq.ts:1243
-    }  // rq.ts:1243
-    coefs.push(js::array_lit<double>{js::spread(js::deref(fitted, "beta")->beta)}.a);  // rq.ts:1244
-  }  // rq.ts:1240
-  js::Array<double> mean = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (js::cast<double>(coefs.reduce([&](double s, js::Array<double> c) -> double { return (s + js::get(c, js::ii(j))); }, 0.0)) / draws); });  // rq.ts:1246
-  js::Array<js::Array<double>> cov = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // rq.ts:1247
+      warnings.push(::rs::models::rq::NONUNIQUE);  // rq.ts:1256
+    }  // rq.ts:1256
+    coefs.push(js::array_lit<double>{js::spread(js::deref(fitted, "beta")->beta)}.a);  // rq.ts:1257
+  }  // rq.ts:1253
+  js::Array<double> mean = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (js::cast<double>(coefs.reduce([&](double s, js::Array<double> c) -> double { return (s + js::get(c, js::ii(j))); }, 0.0)) / draws); });  // rq.ts:1259
+  js::Array<js::Array<double>> cov = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // rq.ts:1260
   for (js::Array<double> c : js::arg_copy(coefs)) {
     for (double a = 0.0; (a < p); a++) {
       for (double b = 0.0; (b < p); b++) {
-        (js::ref(js::ref_row(cov, js::ii(a)), js::ii(b)) += ((((js::get(c, js::ii(a)) - js::get(mean, js::ii(a)))) * ((js::get(c, js::ii(b)) - js::get(mean, js::ii(b))))) / ((draws - 1.0))));  // rq.ts:1248
-      }  // rq.ts:1248
-    }  // rq.ts:1248
-  }  // rq.ts:1248
-  std::function<double(double, js::Array<double>)> rounding = ::rs::models::rq::rqRounding(model);  // rq.ts:1250
+        (js::ref(js::ref_row(cov, js::ii(a)), js::ii(b)) += ((((js::get(c, js::ii(a)) - js::get(mean, js::ii(a)))) * ((js::get(c, js::ii(b)) - js::get(mean, js::ii(b))))) / ((draws - 1.0))));  // rq.ts:1261
+      }  // rq.ts:1261
+    }  // rq.ts:1261
+  }  // rq.ts:1261
+  std::function<double(double, js::Array<double>)> rounding = ::rs::models::rq::rqRounding(model);  // rq.ts:1263
   for (double j = 0.0; (j < p); j++) {
     if ((js::Math::sqrt(js::get(js::get_row(cov, js::ii(j)), js::ii(j))) > js::fn_of(rounding, "rounding")(j, mean))) {
       continue;
-    }  // rq.ts:1252
+    }  // rq.ts:1265
     for (double k = 0.0; (k < p); k++) {
-      (js::ref(js::ref_row(cov, js::ii(j)), js::ii(k)) = (js::ref(js::ref_row(cov, js::ii(k)), js::ii(j)) = 0.0));  // rq.ts:1253
-    }  // rq.ts:1253
-  }  // rq.ts:1251
-  return cov;  // rq.ts:1255
+      (js::ref(js::ref_row(cov, js::ii(j)), js::ii(k)) = (js::ref(js::ref_row(cov, js::ii(k)), js::ii(j)) = 0.0));  // rq.ts:1266
+    }  // rq.ts:1266
+  }  // rq.ts:1264
+  return cov;  // rq.ts:1268
 }
 
-// rq.ts:1257
+// rq.ts:1270
 js::Array<js::Array<double>> rqNidCovarianceOf(const js::Obj<::rs::models::rq::RqModel>& model, double tau, double level, const js::Opt<js::Array<js::String>>& warnings) {
-  js::Array<js::Array<double>> inv = ::rs::models::rq::rqInverse(js::arg_copy(::rs::models::rq::rqBread(model, tau, level, warnings)));  // rq.ts:1258
-  js::Array<js::Array<double>> middle = ::rs::models::rq::rqMul(js::arg_copy(::rs::models::rq::rqMul(inv, js::arg_copy(::rs::models::rq::rqMeat(model)))), inv);  // rq.ts:1259
-  double scale = (tau * ((1.0 - tau)));  // rq.ts:1260
-  return js::cast<js::Array<js::Array<double>>>(middle.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return (v * scale); })); }));  // rq.ts:1261
+  js::Array<js::Array<double>> inv = ::rs::models::rq::rqInverse(js::arg_copy(::rs::models::rq::rqBread(model, tau, level, warnings)));  // rq.ts:1271
+  js::Array<js::Array<double>> middle = ::rs::models::rq::rqMul(js::arg_copy(::rs::models::rq::rqMul(inv, js::arg_copy(::rs::models::rq::rqMeat(model)))), inv);  // rq.ts:1272
+  double scale = (tau * ((1.0 - tau)));  // rq.ts:1273
+  return js::cast<js::Array<js::Array<double>>>(middle.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return (v * scale); })); }));  // rq.ts:1274
 }
 
-double RANK_TOL = js::module_init<double>([]() -> double { return 1e-10; }, "rq.ts:1275");  // rq.ts:1275
-// rq.ts:1277 class RankPathError
+double RANK_TOL = js::module_init<double>([]() -> double { return 1e-10; }, "rq.ts:1288");  // rq.ts:1288
+// rq.ts:1290 class RankPathError
 RankPathError::RankPathError() {
   this->name = js::String("RangeError");
 }
 
-// rq.ts:1278
+// rq.ts:1291
 js::Opt<js::Array<double>> rqRankDual(const js::Array<js::Array<double>>& xr, const js::Array<double>& basis, const js::Array<bool>& positive, double tau) {
-  double q = js::nullish<double>([&]() -> js::Opt<double> { auto __o84 = js::get_opt(xr, js::ii(0.0)); if (js::is_nullish(__o84)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o84)); }(), [&]() { return 0.0; });  // rq.ts:1279
-  js::Array<double> rhs = js::Array<double>::of_length(q).fill(0.0);  // rq.ts:1280
-  js::Set<double> inBasis = js::Set<double>(basis);  // rq.ts:1281
+  double q = js::nullish<double>([&]() -> js::Opt<double> { auto __o87 = js::get_opt(xr, js::ii(0.0)); if (js::is_nullish(__o87)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o87)); }(), [&]() { return 0.0; });  // rq.ts:1292
+  js::Array<double> rhs = js::Array<double>::of_length(q).fill(0.0);  // rq.ts:1293
+  js::Set<double> inBasis = js::Set<double>(basis);  // rq.ts:1294
   for (double i = 0.0; (i < js::length(xr)); i++) {
-    js::Array<double> row = js::get(xr, js::ii(i));  // rq.ts:1283
-    double coefficient = (((1.0 - tau)) - ((js::truthy(js::logical_and<js::Opt<bool>>(!inBasis.has(i), [&]() { return js::get_opt(positive, i); })) ? 1.0 : 0.0)));  // rq.ts:1284
+    js::Array<double> row = js::get(xr, js::ii(i));  // rq.ts:1296
+    double coefficient = (((1.0 - tau)) - ((js::truthy(js::logical_and<js::Opt<bool>>(!inBasis.has(i), [&]() { return js::get_opt(positive, i); })) ? 1.0 : 0.0)));  // rq.ts:1297
     for (double k = 0.0; (k < q); k++) {
-      (js::ref(rhs, js::ii(k)) += (coefficient * js::get(row, js::ii(k))));  // rq.ts:1285
-    }  // rq.ts:1285
-  }  // rq.ts:1282
+      (js::ref(rhs, js::ii(k)) += (coefficient * js::get(row, js::ii(k))));  // rq.ts:1298
+    }  // rq.ts:1298
+  }  // rq.ts:1295
   if ((q == 0.0)) {
-    return js::cast<js::Opt<js::Array<double>>>(js::Array<js::Undefined>{});  // rq.ts:1287
-  }  // rq.ts:1287
-  js::Array<js::Array<double>> transposed = js::Array_from_length<js::Array<double>>(q, [&](js::Value _u, double k) -> js::Array<double> { return js::cast<js::Array<double>>(basis.map([&](double i) -> double { return js::get(js::get_row(xr, i), js::ii(k)); })); });  // rq.ts:1288
-  js::Array<double> a = js::hole<js::Array<double>>();  // rq.ts:1289
+    return js::cast<js::Opt<js::Array<double>>>(js::Array<js::Undefined>{});  // rq.ts:1300
+  }  // rq.ts:1300
+  js::Array<js::Array<double>> transposed = js::Array_from_length<js::Array<double>>(q, [&](js::Value _u, double k) -> js::Array<double> { return js::cast<js::Array<double>>(basis.map([&](double i) -> double { return js::get(js::get_row(xr, i), js::ii(k)); })); });  // rq.ts:1301
+  js::Array<double> a = js::hole<js::Array<double>>();  // rq.ts:1302
   try {
-    (a = ::rs::models::rq::solveLinear(transposed, rhs));  // rq.ts:1290
+    (a = ::rs::models::rq::solveLinear(transposed, rhs));  // rq.ts:1303
   }
   catch (...) {
-    return js::cast<js::Opt<js::Array<double>>>(js::undefined);  // rq.ts:1290
+    return js::cast<js::Opt<js::Array<double>>>(js::undefined);  // rq.ts:1303
   }
-  return (a.every([&](double v) -> bool { return ((v > (-::rs::models::rq::RANK_TOL)) && (v < (1.0 + ::rs::models::rq::RANK_TOL))); }) ? js::cast<js::Opt<js::Array<double>>>(a) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // rq.ts:1291
+  return (a.every([&](double v) -> bool { return ((v > (-::rs::models::rq::RANK_TOL)) && (v < (1.0 + ::rs::models::rq::RANK_TOL))); }) ? js::cast<js::Opt<js::Array<double>>>(a) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // rq.ts:1304
 }
 
-// rq.ts:1294
+// rq.ts:1307
 js::Array<double> startFit(const js::Array<js::Array<double>>& x, const js::Array<double>& basis, const js::Array<double>& y) {
-  return [&]() -> js::Array<double> { auto __arg85 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(basis.map([&](double i) -> js::Array<double> { return js::array_lit<double>{js::spread(js::get(x, i))}.a; }))); auto __arg86 = js::arg_copy(js::cast<js::Array<double>>(basis.map([&](double i) -> double { return js::get(y, i); }))); return ::rs::models::rq::solveLinear(__arg85, __arg86); }();  // rq.ts:1295
+  return [&]() -> js::Array<double> { auto __arg88 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(basis.map([&](double i) -> js::Array<double> { return js::array_lit<double>{js::spread(js::get(x, i))}.a; }))); auto __arg89 = js::arg_copy(js::cast<js::Array<double>>(basis.map([&](double i) -> double { return js::get(y, i); }))); return ::rs::models::rq::solveLinear(__arg88, __arg89); }();  // rq.ts:1308
 }
 
-// rq.ts:1297
+// rq.ts:1310
 double rqRankEndpoint(const js::Array<js::Array<double>>& x, const js::Array<double>& y, double j, double tau, double start, const js::Array<double>& startBasis, double direction, double critical) {
-  double n = js::length(y);  // rq.ts:1299
-  js::Array<double> xj = js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return js::get(row, j); }));  // rq.ts:1300
-  js::Array<js::Array<double>> xr = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row) -> js::Array<double> { return row.filter([&](double _u, double k) -> bool { return (k != j); }); }));  // rq.ts:1301
-  double q = js::length(js::get(xr, js::ii(0.0)));  // rq.ts:1302
-  js::Array<double> xt = xj;  // rq.ts:1304
+  double n = js::length(y);  // rq.ts:1312
+  js::Array<double> xj = js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return js::get(row, j); }));  // rq.ts:1313
+  js::Array<js::Array<double>> xr = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row) -> js::Array<double> { return row.filter([&](double _u, double k) -> bool { return (k != j); }); }));  // rq.ts:1314
+  double q = js::length(js::get(xr, js::ii(0.0)));  // rq.ts:1315
+  js::Array<double> xt = xj;  // rq.ts:1317
   if ((q > 0.0)) {
-    js::Array<js::Array<double>> gram = js::Array_from_length<js::Array<double>>(q, [&](js::Value _u, double a) -> js::Array<double> { return js::Array_from_length<double>(q, [&](js::Value _u, double b) -> double { return js::cast<double>(xr.reduce([&](double s, js::Array<double> row) -> double { return (s + (js::get(row, js::ii(a)) * js::get(row, js::ii(b)))); }, 0.0)); }); });  // rq.ts:1306
-    js::Array<double> coef = ::rs::models::rq::solveLinear(gram, js::arg_copy(js::Array_from_length<double>(q, [&](js::Value _u, double a) -> double { return js::cast<double>(xr.reduce([&](double s, js::Array<double> row, double i) -> double { return (s + (js::get(row, js::ii(a)) * js::get(xj, js::ii(i)))); }, 0.0)); })));  // rq.ts:1307
-    (xt = js::cast<js::Array<double>>(xj.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(xr, js::ii(i))), coef)); })));  // rq.ts:1308
-  }  // rq.ts:1305
-  double scale = js::Math::sqrt(((tau * ((1.0 - tau))) * js::cast<double>(xt.reduce([&](double s, double v) -> double { return (s + (v * v)); }, 0.0))));  // rq.ts:1310
-  double up = 0.0;  // rq.ts:1314
-  double down = 0.0;  // rq.ts:1314
+    js::Array<js::Array<double>> gram = js::Array_from_length<js::Array<double>>(q, [&](js::Value _u, double a) -> js::Array<double> { return js::Array_from_length<double>(q, [&](js::Value _u, double b) -> double { return js::cast<double>(xr.reduce([&](double s, js::Array<double> row) -> double { return (s + (js::get(row, js::ii(a)) * js::get(row, js::ii(b)))); }, 0.0)); }); });  // rq.ts:1319
+    js::Array<double> coef = ::rs::models::rq::solveLinear(gram, js::arg_copy(js::Array_from_length<double>(q, [&](js::Value _u, double a) -> double { return js::cast<double>(xr.reduce([&](double s, js::Array<double> row, double i) -> double { return (s + (js::get(row, js::ii(a)) * js::get(xj, js::ii(i)))); }, 0.0)); })));  // rq.ts:1320
+    (xt = js::cast<js::Array<double>>(xj.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(xr, js::ii(i))), coef)); })));  // rq.ts:1321
+  }  // rq.ts:1318
+  double scale = js::Math::sqrt(((tau * ((1.0 - tau))) * js::cast<double>(xt.reduce([&](double s, double v) -> double { return (s + (v * v)); }, 0.0))));  // rq.ts:1323
+  double up = 0.0;  // rq.ts:1327
+  double down = 0.0;  // rq.ts:1327
   for (double v : js::arg_copy(xt)) {
     if ((v > 0.0)) {
-      (up += (v * tau));  // rq.ts:1316
-      (down += (v * ((1.0 - tau))));  // rq.ts:1316
-    }  // rq.ts:1316
+      (up += (v * tau));  // rq.ts:1329
+      (down += (v * ((1.0 - tau))));  // rq.ts:1329
+    }  // rq.ts:1329
     else {
-      (up -= (v * ((1.0 - tau))));  // rq.ts:1316
-      (down -= (v * tau));  // rq.ts:1316
+      (up -= (v * ((1.0 - tau))));  // rq.ts:1329
+      (down -= (v * tau));  // rq.ts:1329
     }
-  }  // rq.ts:1315
+  }  // rq.ts:1328
   if ((((((direction < 0.0) ? up : down)) / scale) < (critical * ((1.0 - 1e-12))))) {
-    return (direction * js::Infinity);  // rq.ts:1318
-  }  // rq.ts:1318
+    return (direction * js::Infinity);  // rq.ts:1331
+  }  // rq.ts:1331
   auto lines = [&](js::Array<double> basis) -> js::Obj<::rs::_anon::rqRankEndpoint_linesRet> {
   if ((q == 0.0)) {
-    return [&]() { auto __o87 = js::make<::rs::_anon::rqRankEndpoint_linesRet>(); __o87->c = js::array_lit<double>{js::spread(y)}.a; __o87->d = js::array_lit<double>{js::spread(xj)}.a; return __o87; }();  // rq.ts:1321
-  }  // rq.ts:1321
-  js::Array<js::Array<double>> xb = js::cast<js::Array<js::Array<double>>>(basis.map([&](double i) -> js::Array<double> { return js::get(xr, i); }));  // rq.ts:1322
-  js::Array<double> u = [&]() -> js::Array<double> { auto __arg88 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(xb.map([&](js::Array<double> r) -> js::Array<double> { return js::array_lit<double>{js::spread(r)}.a; }))); auto __arg89 = js::arg_copy(js::cast<js::Array<double>>(basis.map([&](double i) -> double { return js::get(y, i); }))); return ::rs::models::rq::solveLinear(__arg88, __arg89); }();  // rq.ts:1323
-  js::Array<double> v = [&]() -> js::Array<double> { auto __arg90 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(xb.map([&](js::Array<double> r) -> js::Array<double> { return js::array_lit<double>{js::spread(r)}.a; }))); auto __arg91 = js::arg_copy(js::cast<js::Array<double>>(basis.map([&](double i) -> double { return js::get(xj, i); }))); return ::rs::models::rq::solveLinear(__arg90, __arg91); }();  // rq.ts:1324
-  return [&]() { auto __o92 = js::make<::rs::_anon::rqRankEndpoint_linesRet>(); __o92->c = js::cast<js::Array<double>>(y.map([&](double yi, double i) -> double { return (yi - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(xr, js::ii(i))), u)); })); __o92->d = js::cast<js::Array<double>>(xj.map([&](double xi, double i) -> double { return (xi - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(xr, js::ii(i))), v)); })); return __o92; }();  // rq.ts:1325
-};  // rq.ts:1320
+    return [&]() { auto __o90 = js::make<::rs::_anon::rqRankEndpoint_linesRet>(); __o90->c = js::array_lit<double>{js::spread(y)}.a; __o90->d = js::array_lit<double>{js::spread(xj)}.a; return __o90; }();  // rq.ts:1334
+  }  // rq.ts:1334
+  js::Array<js::Array<double>> xb = js::cast<js::Array<js::Array<double>>>(basis.map([&](double i) -> js::Array<double> { return js::get(xr, i); }));  // rq.ts:1335
+  js::Array<double> u = [&]() -> js::Array<double> { auto __arg91 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(xb.map([&](js::Array<double> r) -> js::Array<double> { return js::array_lit<double>{js::spread(r)}.a; }))); auto __arg92 = js::arg_copy(js::cast<js::Array<double>>(basis.map([&](double i) -> double { return js::get(y, i); }))); return ::rs::models::rq::solveLinear(__arg91, __arg92); }();  // rq.ts:1336
+  js::Array<double> v = [&]() -> js::Array<double> { auto __arg93 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(xb.map([&](js::Array<double> r) -> js::Array<double> { return js::array_lit<double>{js::spread(r)}.a; }))); auto __arg94 = js::arg_copy(js::cast<js::Array<double>>(basis.map([&](double i) -> double { return js::get(xj, i); }))); return ::rs::models::rq::solveLinear(__arg93, __arg94); }();  // rq.ts:1337
+  return [&]() { auto __o95 = js::make<::rs::_anon::rqRankEndpoint_linesRet>(); __o95->c = js::cast<js::Array<double>>(y.map([&](double yi, double i) -> double { return (yi - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(xr, js::ii(i))), u)); })); __o95->d = js::cast<js::Array<double>>(xj.map([&](double xi, double i) -> double { return (xi - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(xr, js::ii(i))), v)); })); return __o95; }();  // rq.ts:1338
+};  // rq.ts:1333
   auto statistic = [&](js::Array<double> basis, js::Array<bool> positive, js::Array<double> a) -> double {
-  js::Map<double, double> inBasis = js::Map<double, double>(js::Array_from<std::tuple<double, double>>(js::cast<js::Array<std::array<double, 2>>>(basis.map([&](double i, double k) -> std::array<double, 2> { return std::array<double, 2>{i, k}; }))));  // rq.ts:1328
-  double s = 0.0;  // rq.ts:1329
+  js::Map<double, double> inBasis = js::Map<double, double>(js::Array_from<std::tuple<double, double>>(js::cast<js::Array<std::array<double, 2>>>(basis.map([&](double i, double k) -> std::array<double, 2> { return std::array<double, 2>{i, k}; }))));  // rq.ts:1341
+  double s = 0.0;  // rq.ts:1342
   for (double i = 0.0; (i < n); i++) {
-    js::Opt<double> k = js::cast<js::Opt<double>>(inBasis.get(i));  // rq.ts:1331
-    double ai = (js::is_undefined(k) ? ((js::truthy(js::get_opt(positive, i)) ? 1.0 : 0.0)) : js::get(a, js::cast<double>(k)));  // rq.ts:1332
-    (s += (js::get(xt, js::ii(i)) * ((ai - ((1.0 - tau))))));  // rq.ts:1333
-  }  // rq.ts:1330
-  return (s / scale);  // rq.ts:1335
-};  // rq.ts:1327
-  js::Array<double> basis = js::Array<double>{};  // rq.ts:1341
-  js::Array<bool> positive = js::Array<bool>{};  // rq.ts:1342
-  js::Array<double> a = js::Array<double>{};  // rq.ts:1343
-  bool found = false;  // rq.ts:1344
-  double best = (-js::Infinity);  // rq.ts:1345
-  bool shared = false;  // rq.ts:1346
+    js::Opt<double> k = js::cast<js::Opt<double>>(inBasis.get(i));  // rq.ts:1344
+    double ai = (js::is_undefined(k) ? ((js::truthy(js::get_opt(positive, i)) ? 1.0 : 0.0)) : js::get(a, js::cast<double>(k)));  // rq.ts:1345
+    (s += (js::get(xt, js::ii(i)) * ((ai - ((1.0 - tau))))));  // rq.ts:1346
+  }  // rq.ts:1343
+  return (s / scale);  // rq.ts:1348
+};  // rq.ts:1340
+  js::Array<double> basis = js::Array<double>{};  // rq.ts:1354
+  js::Array<bool> positive = js::Array<bool>{};  // rq.ts:1355
+  js::Array<double> a = js::Array<double>{};  // rq.ts:1356
+  bool found = false;  // rq.ts:1357
+  double best = (-js::Infinity);  // rq.ts:1358
+  bool shared = false;  // rq.ts:1359
   for (double leave : js::arg_copy(startBasis)) {
-    js::Array<double> candidate = startBasis.filter([&](double i) -> bool { return (i != leave); }).slice(0.0, js::cast<js::Opt<double>>(q));  // rq.ts:1348
+    js::Array<double> candidate = startBasis.filter([&](double i) -> bool { return (i != leave); }).slice(0.0, js::cast<js::Opt<double>>(q));  // rq.ts:1361
     if ((js::length(candidate) != q)) {
       continue;
-    }  // rq.ts:1349
-    js::Value ln = js::hole<js::Value>();  // rq.ts:1350
+    }  // rq.ts:1362
+    js::Value ln = js::hole<js::Value>();  // rq.ts:1363
     try {
-      (ln = js::cast<js::Value>(js::fn_of(lines, "lines")(candidate)));  // rq.ts:1351
+      (ln = js::cast<js::Value>(js::fn_of(lines, "lines")(candidate)));  // rq.ts:1364
     }
     catch (...) {
       continue;
     }
     js::Array<bool> sign = js::cast<js::Array<bool>>(y.map([&](double _u, double i) -> bool {
-  double r = (js::get(js::deref(js::cast<js::Obj<::rs::_anon::rqRankEndpoint_linesRet>>(ln), "c")->c, js::ii(i)) - (start * js::get(js::deref(js::cast<js::Obj<::rs::_anon::rqRankEndpoint_linesRet>>(ln), "d")->d, js::ii(i))));  // rq.ts:1353
+  double r = (js::get(js::deref(js::cast<js::Obj<::rs::_anon::rqRankEndpoint_linesRet>>(ln), "c")->c, js::ii(i)) - (start * js::get(js::deref(js::cast<js::Obj<::rs::_anon::rqRankEndpoint_linesRet>>(ln), "d")->d, js::ii(i))));  // rq.ts:1366
   if (((js::Math::abs(r) <= (::rs::models::rq::RANK_TOL * ((1.0 + js::Math::abs(js::get(y, js::ii(i))))))) && !startBasis.includes(i))) {
-    throw js::thrown(js::make<::rs::models::rq::RankPathError>());  // rq.ts:1354
-  }  // rq.ts:1354
-  return ((js::Math::abs(r) > (::rs::models::rq::RANK_TOL * ((1.0 + js::Math::abs(js::get(y, js::ii(i))))))) ? (r > 0.0) : (((-direction) * js::get(js::deref(js::cast<js::Obj<::rs::_anon::rqRankEndpoint_linesRet>>(ln), "d")->d, js::ii(i))) > 0.0));  // rq.ts:1355
-}));  // rq.ts:1352
-    js::Opt<js::Array<double>> dual = ::rs::models::rq::rqRankDual(xr, candidate, sign, tau);  // rq.ts:1357
+    throw js::thrown([&]() { auto __e96 = js::make<::rs::models::rq::RankPathError>(); __e96->message = js::String("rank inversion: tied residuals at the estimate"); return __e96; }());  // rq.ts:1367
+  }  // rq.ts:1367
+  return ((js::Math::abs(r) > (::rs::models::rq::RANK_TOL * ((1.0 + js::Math::abs(js::get(y, js::ii(i))))))) ? (r > 0.0) : (((-direction) * js::get(js::deref(js::cast<js::Obj<::rs::_anon::rqRankEndpoint_linesRet>>(ln), "d")->d, js::ii(i))) > 0.0));  // rq.ts:1368
+}));  // rq.ts:1365
+    js::Opt<js::Array<double>> dual = ::rs::models::rq::rqRankDual(xr, candidate, sign, tau);  // rq.ts:1370
     if (!js::truthy(dual)) {
       continue;
-    }  // rq.ts:1358
-    js::Map<double, double> position = js::Map<double, double>(js::Array_from<std::tuple<double, double>>(js::cast<js::Array<std::array<double, 2>>>(candidate.map([&](double i, double k) -> std::array<double, 2> { return std::array<double, 2>{i, k}; }))));  // rq.ts:1359
-    double value = 0.0;  // rq.ts:1360
+    }  // rq.ts:1371
+    js::Map<double, double> position = js::Map<double, double>(js::Array_from<std::tuple<double, double>>(js::cast<js::Array<std::array<double, 2>>>(candidate.map([&](double i, double k) -> std::array<double, 2> { return std::array<double, 2>{i, k}; }))));  // rq.ts:1372
+    double value = 0.0;  // rq.ts:1373
     for (double i = 0.0; (i < n); i++) {
-      js::Opt<double> k = js::cast<js::Opt<double>>(position.get(i));  // rq.ts:1362
-      (value += (js::get(xj, js::ii(i)) * ((js::is_undefined(k) ? ((js::truthy(js::get_opt(sign, i)) ? 1.0 : 0.0)) : js::get_elem<double>(dual, js::cast<double>(k))))));  // rq.ts:1363
-    }  // rq.ts:1361
-    double score = (((-direction) * value) + ((js::truthy(js::get_opt(sign, leave)) ? (::rs::models::rq::RANK_TOL / 2.0) : 0.0)));  // rq.ts:1366
+      js::Opt<double> k = js::cast<js::Opt<double>>(position.get(i));  // rq.ts:1375
+      (value += (js::get(xj, js::ii(i)) * ((js::is_undefined(k) ? ((js::truthy(js::get_opt(sign, i)) ? 1.0 : 0.0)) : js::get_elem<double>(dual, js::cast<double>(k))))));  // rq.ts:1376
+    }  // rq.ts:1374
+    double score = (((-direction) * value) + ((js::truthy(js::get_opt(sign, leave)) ? (::rs::models::rq::RANK_TOL / 2.0) : 0.0)));  // rq.ts:1379
     if ((found && (js::Math::abs((score - best)) < (::rs::models::rq::RANK_TOL / 4.0)))) {
-      (shared = true);  // rq.ts:1367
-    }  // rq.ts:1367
+      (shared = true);  // rq.ts:1380
+    }  // rq.ts:1380
     else {
       if ((!found || (score > best))) {
-        (shared = false);  // rq.ts:1368
-      }  // rq.ts:1368
+        (shared = false);  // rq.ts:1381
+      }  // rq.ts:1381
     }
     if ((!found || (score > best))) {
-      (basis = candidate);  // rq.ts:1369
-      (positive = sign);  // rq.ts:1369
-      (a = js::cast<js::Array<double>>(dual));  // rq.ts:1369
-      (best = score);  // rq.ts:1369
-      (found = true);  // rq.ts:1369
-    }  // rq.ts:1369
-  }  // rq.ts:1347
+      (basis = candidate);  // rq.ts:1382
+      (positive = sign);  // rq.ts:1382
+      (a = js::cast<js::Array<double>>(dual));  // rq.ts:1382
+      (best = score);  // rq.ts:1382
+      (found = true);  // rq.ts:1382
+    }  // rq.ts:1382
+  }  // rq.ts:1360
   if (!found) {
-    bool exact = y.every([&](double yi, double i) -> bool { return (js::Math::abs((yi - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(x, js::ii(i))), js::arg_copy(::rs::models::rq::startFit(js::arg_copy(x), js::arg_copy(startBasis), js::arg_copy(y)))))) <= (::rs::models::rq::RANK_TOL * ((1.0 + js::Math::abs(yi))))); });  // rq.ts:1376
+    bool exact = y.every([&](double yi, double i) -> bool { return (js::Math::abs((yi - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(x, js::ii(i))), js::arg_copy(::rs::models::rq::startFit(js::arg_copy(x), js::arg_copy(startBasis), js::arg_copy(y)))))) <= (::rs::models::rq::RANK_TOL * ((1.0 + js::Math::abs(yi))))); });  // rq.ts:1389
     if (exact) {
-      return start;  // rq.ts:1377
-    }  // rq.ts:1377
-    throw js::thrown(js::make<::rs::models::rq::RankPathError>());  // rq.ts:1378
-  }  // rq.ts:1371
+      return start;  // rq.ts:1390
+    }  // rq.ts:1390
+    throw js::thrown([&]() { auto __e97 = js::make<::rs::models::rq::RankPathError>(); __e97->message = js::String("rank inversion: no feasible restricted basis at the estimate"); return __e97; }());  // rq.ts:1391
+  }  // rq.ts:1384
   if (shared) {
-    throw js::thrown(js::make<::rs::models::rq::RankPathError>());  // rq.ts:1380
-  }  // rq.ts:1380
-  double b = start;  // rq.ts:1381
-  double t = js::fn_of(statistic, "statistic")(basis, positive, a);  // rq.ts:1382
-  double target = ((direction < 0.0) ? critical : (-critical));  // rq.ts:1383
+    throw js::thrown([&]() { auto __e98 = js::make<::rs::models::rq::RankPathError>(); __e98->message = js::String("rank inversion: several bases at the estimate"); return __e98; }());  // rq.ts:1393
+  }  // rq.ts:1393
+  double b = start;  // rq.ts:1394
+  double t = js::fn_of(statistic, "statistic")(basis, positive, a);  // rq.ts:1395
+  double target = ((direction < 0.0) ? critical : (-critical));  // rq.ts:1396
   if (((direction < 0.0) ? (t >= target) : (t <= target))) {
-    return start;  // rq.ts:1387
-  }  // rq.ts:1387
+    return start;  // rq.ts:1400
+  }  // rq.ts:1400
   for (double iteration = 0.0; (iteration < (50.0 * n)); iteration++) {
-    auto __d93 = js::fn_of(lines, "lines")(basis);  // rq.ts:1389
-    js::Array<double> c = js::deref(__d93, "c")->c;
-    js::Array<double> d = js::deref(__d93, "d")->d;
-    js::Set<double> inBasis = js::Set<double>(basis);  // rq.ts:1390
-    double step = js::Infinity;  // rq.ts:1392
-    double k = (-1.0);  // rq.ts:1393
+    auto __d99 = js::fn_of(lines, "lines")(basis);  // rq.ts:1402
+    js::Array<double> c = js::deref(__d99, "c")->c;
+    js::Array<double> d = js::deref(__d99, "d")->d;
+    js::Set<double> inBasis = js::Set<double>(basis);  // rq.ts:1403
+    double step = js::Infinity;  // rq.ts:1405
+    double k = (-1.0);  // rq.ts:1406
     for (double i = 0.0; (i < n); i++) {
       if ((inBasis.has(i) || js::seq(js::get_opt(d, js::ii(i)), 0.0))) {
         continue;
-      }  // rq.ts:1395
-      double root = (js::get(c, js::ii(i)) / js::get(d, js::ii(i)));  // rq.ts:1396
-      double s = (((root - b)) * direction);  // rq.ts:1397
+      }  // rq.ts:1408
+      double root = (js::get(c, js::ii(i)) / js::get(d, js::ii(i)));  // rq.ts:1409
+      double s = (((root - b)) * direction);  // rq.ts:1410
       if (((s > (::rs::models::rq::RANK_TOL * ((1.0 + js::Math::abs(b))))) && (s < step))) {
-        (step = s);  // rq.ts:1398
-        (k = i);  // rq.ts:1398
-      }  // rq.ts:1398
-    }  // rq.ts:1394
+        (step = s);  // rq.ts:1411
+        (k = i);  // rq.ts:1411
+      }  // rq.ts:1411
+    }  // rq.ts:1407
     if ((k < 0.0)) {
-      return (direction * js::Infinity);  // rq.ts:1400
-    }  // rq.ts:1400
-    double next = (b + (direction * step));  // rq.ts:1401
+      return (direction * js::Infinity);  // rq.ts:1413
+    }  // rq.ts:1413
+    double next = (b + (direction * step));  // rq.ts:1414
     for (double i = 0.0; (i < n); i++) {
       if ((((i != k) && !inBasis.has(i)) && (js::Math::abs((js::get(c, js::ii(i)) - (next * js::get(d, js::ii(i))))) <= (::rs::models::rq::RANK_TOL * (((1.0 + js::Math::abs(js::get(y, js::ii(i)))) + js::Math::abs((next * js::get(xj, js::ii(i)))))))))) {
-        throw js::thrown(js::make<::rs::models::rq::RankPathError>());  // rq.ts:1404
-      }  // rq.ts:1404
-    }  // rq.ts:1403
-    js::Array<double> nextBasis = basis;  // rq.ts:1408
-    js::Array<bool> nextPositive = positive;  // rq.ts:1409
-    js::Opt<js::Array<double>> dual = js::cast<js::Opt<js::Array<double>>>(a);  // rq.ts:1410
+        throw js::thrown([&]() { auto __e100 = js::make<::rs::models::rq::RankPathError>(); __e100->message = js::String("rank inversion: tied residuals"); return __e100; }());  // rq.ts:1417
+      }  // rq.ts:1417
+    }  // rq.ts:1416
+    js::Array<double> nextBasis = basis;  // rq.ts:1421
+    js::Array<bool> nextPositive = positive;  // rq.ts:1422
+    js::Opt<js::Array<double>> dual = js::cast<js::Opt<js::Array<double>>>(a);  // rq.ts:1423
     for (double guard = 0.0; (guard <= n); guard++) {
-      js::Obj<::rs::_anon::rqRankEndpoint_linesRet> ln = js::fn_of(lines, "lines")(nextBasis);  // rq.ts:1412
-      js::Set<double> current = js::Set<double>(nextBasis);  // rq.ts:1413
-      double flip = (-1.0);  // rq.ts:1417
-      double first = js::Infinity;  // rq.ts:1418
+      js::Obj<::rs::_anon::rqRankEndpoint_linesRet> ln = js::fn_of(lines, "lines")(nextBasis);  // rq.ts:1425
+      js::Set<double> current = js::Set<double>(nextBasis);  // rq.ts:1426
+      double flip = (-1.0);  // rq.ts:1430
+      double first = js::Infinity;  // rq.ts:1431
       for (double i = 0.0; (i < n); i++) {
         if (current.has(i)) {
           continue;
-        }  // rq.ts:1420
-        double r = (js::get(js::deref(ln, "c")->c, js::ii(i)) - (next * js::get(js::deref(ln, "d")->d, js::ii(i))));  // rq.ts:1421
+        }  // rq.ts:1433
+        double r = (js::get(js::deref(ln, "c")->c, js::ii(i)) - (next * js::get(js::deref(ln, "d")->d, js::ii(i))));  // rq.ts:1434
         if ((js::Math::abs(r) > (::rs::models::rq::RANK_TOL * (((1.0 + js::Math::abs(js::get(y, js::ii(i)))) + js::Math::abs((next * js::get(xj, js::ii(i))))))))) {
           continue;
-        }  // rq.ts:1422
-        bool beyond = (((-direction) * js::get(js::deref(ln, "d")->d, js::ii(i))) > 0.0);  // rq.ts:1423
+        }  // rq.ts:1435
+        bool beyond = (((-direction) * js::get(js::deref(ln, "d")->d, js::ii(i))) > 0.0);  // rq.ts:1436
         if ((js::seq(js::get_opt(js::deref(ln, "d")->d, js::ii(i)), 0.0) || js::seq(beyond, js::get_opt(nextPositive, i)))) {
           continue;
-        }  // rq.ts:1424
-        double ahead = (((((js::get(js::deref(ln, "c")->c, js::ii(i)) / js::get(js::deref(ln, "d")->d, js::ii(i)))) - b)) * direction);  // rq.ts:1425
+        }  // rq.ts:1437
+        double ahead = (((((js::get(js::deref(ln, "c")->c, js::ii(i)) / js::get(js::deref(ln, "d")->d, js::ii(i)))) - b)) * direction);  // rq.ts:1438
         if ((ahead < first)) {
-          (first = ahead);  // rq.ts:1426
-          (flip = i);  // rq.ts:1426
-        }  // rq.ts:1426
-      }  // rq.ts:1419
+          (first = ahead);  // rq.ts:1439
+          (flip = i);  // rq.ts:1439
+        }  // rq.ts:1439
+      }  // rq.ts:1432
       if ((flip < 0.0)) {
         break;
-      }  // rq.ts:1428
-      js::Array<bool> flipped = js::cast<js::Array<bool>>(nextPositive.map([&](bool v, double i) -> bool { return (((i == flip) ? !v : v)); }));  // rq.ts:1429
-      js::Opt<js::Array<double>> kept = ::rs::models::rq::rqRankDual(xr, nextBasis, flipped, tau);  // rq.ts:1430
+      }  // rq.ts:1441
+      js::Array<bool> flipped = js::cast<js::Array<bool>>(nextPositive.map([&](bool v, double i) -> bool { return (((i == flip) ? !v : v)); }));  // rq.ts:1442
+      js::Opt<js::Array<double>> kept = ::rs::models::rq::rqRankDual(xr, nextBasis, flipped, tau);  // rq.ts:1443
       if (js::truthy(kept)) {
-        (nextPositive = flipped);  // rq.ts:1431
-        (dual = kept);  // rq.ts:1431
+        (nextPositive = flipped);  // rq.ts:1444
+        (dual = kept);  // rq.ts:1444
         continue;
-      }  // rq.ts:1431
-      js::Opt<js::Obj<::rs::_anon::rqRankEndpoint_entered>> entered = js::hole<js::Opt<js::Obj<::rs::_anon::rqRankEndpoint_entered>>>();  // rq.ts:1435
-      bool alike = false;  // rq.ts:1436
+      }  // rq.ts:1444
+      js::Opt<js::Obj<::rs::_anon::rqRankEndpoint_entered>> entered = js::hole<js::Opt<js::Obj<::rs::_anon::rqRankEndpoint_entered>>>();  // rq.ts:1448
+      bool alike = false;  // rq.ts:1449
       for (double leave : js::arg_copy(nextBasis)) {
-        js::Array<double> candidate = js::cast<js::Array<double>>(nextBasis.map([&](double i) -> double { return (((i == leave) ? flip : i)); }));  // rq.ts:1438
-        js::Value lc = js::hole<js::Value>();  // rq.ts:1439
+        js::Array<double> candidate = js::cast<js::Array<double>>(nextBasis.map([&](double i) -> double { return (((i == leave) ? flip : i)); }));  // rq.ts:1451
+        js::Value lc = js::hole<js::Value>();  // rq.ts:1452
         try {
-          (lc = js::cast<js::Value>(js::fn_of(lines, "lines")(candidate)));  // rq.ts:1440
+          (lc = js::cast<js::Value>(js::fn_of(lines, "lines")(candidate)));  // rq.ts:1453
         }
         catch (...) {
           continue;
         }
-        js::Array<bool> sign = js::cast<js::Array<bool>>(flipped.map([&](bool v, double i) -> bool { return (((i == leave) ? (((-direction) * js::get(js::deref(js::cast<js::Obj<::rs::_anon::rqRankEndpoint_linesRet>>(lc), "d")->d, js::ii(i))) > 0.0) : v)); }));  // rq.ts:1441
-        js::Opt<js::Array<double>> trial = ::rs::models::rq::rqRankDual(xr, candidate, sign, tau);  // rq.ts:1442
+        js::Array<bool> sign = js::cast<js::Array<bool>>(flipped.map([&](bool v, double i) -> bool { return (((i == leave) ? (((-direction) * js::get(js::deref(js::cast<js::Obj<::rs::_anon::rqRankEndpoint_linesRet>>(lc), "d")->d, js::ii(i))) > 0.0) : v)); }));  // rq.ts:1454
+        js::Opt<js::Array<double>> trial = ::rs::models::rq::rqRankDual(xr, candidate, sign, tau);  // rq.ts:1455
         if (!js::truthy(trial)) {
           continue;
-        }  // rq.ts:1443
-        double rate = js::Math::abs(js::get(js::deref(js::cast<js::Obj<::rs::_anon::rqRankEndpoint_linesRet>>(lc), "d")->d, leave));  // rq.ts:1444
+        }  // rq.ts:1456
+        double rate = js::Math::abs(js::get(js::deref(js::cast<js::Obj<::rs::_anon::rqRankEndpoint_linesRet>>(lc), "d")->d, leave));  // rq.ts:1457
         if ((!js::is_undefined(entered) && (js::Math::abs((rate - js::deref(js::opt_ref(entered), "rate")->rate)) <= (1e-9 * js::Math::max(rate, js::deref(js::opt_ref(entered), "rate")->rate))))) {
-          (alike = true);  // rq.ts:1445
-        }  // rq.ts:1445
+          (alike = true);  // rq.ts:1458
+        }  // rq.ts:1458
         else {
           if ((js::is_undefined(entered) || (rate < js::deref(js::opt_ref(entered), "rate")->rate))) {
-            (entered = js::cast<js::Opt<js::Obj<::rs::_anon::rqRankEndpoint_entered>>>([&]() { auto __o94 = js::make<::rs::_anon::rqRankEndpoint_entered>(); __o94->basis = candidate; __o94->positive = sign; __o94->dual = js::cast<js::Array<double>>(trial); __o94->rate = rate; return __o94; }()));  // rq.ts:1447
-            (alike = false);  // rq.ts:1448
-          }  // rq.ts:1446
+            (entered = js::cast<js::Opt<js::Obj<::rs::_anon::rqRankEndpoint_entered>>>([&]() { auto __o101 = js::make<::rs::_anon::rqRankEndpoint_entered>(); __o101->basis = candidate; __o101->positive = sign; __o101->dual = js::cast<js::Array<double>>(trial); __o101->rate = rate; return __o101; }()));  // rq.ts:1460
+            (alike = false);  // rq.ts:1461
+          }  // rq.ts:1459
         }
-      }  // rq.ts:1437
+      }  // rq.ts:1450
       if (alike) {
-        throw js::thrown(js::make<::rs::models::rq::RankPathError>());  // rq.ts:1452
-      }  // rq.ts:1452
+        throw js::thrown([&]() { auto __e102 = js::make<::rs::models::rq::RankPathError>(); __e102->message = js::String("rank inversion: several feasible pivots"); return __e102; }());  // rq.ts:1465
+      }  // rq.ts:1465
       if (js::is_undefined(entered)) {
-        throw js::thrown(js::make<::rs::models::rq::RankPathError>());  // rq.ts:1453
-      }  // rq.ts:1453
-      ([&]() { auto __d95 = js::cast<js::Obj<::rs::_anon::rqRankEndpoint_entered>>(entered); nextBasis = js::deref(__d95, "basis")->basis; nextPositive = js::deref(__d95, "positive")->positive; dual = js::cast<js::Opt<js::Array<double>>>(js::deref(__d95, "dual")->dual); }());  // rq.ts:1454
-    }  // rq.ts:1411
+        throw js::thrown([&]() { auto __e103 = js::make<::rs::models::rq::RankPathError>(); __e103->message = js::String("rank inversion: no feasible pivot"); return __e103; }());  // rq.ts:1466
+      }  // rq.ts:1466
+      ([&]() { auto __d104 = js::cast<js::Obj<::rs::_anon::rqRankEndpoint_entered>>(entered); nextBasis = js::deref(__d104, "basis")->basis; nextPositive = js::deref(__d104, "positive")->positive; dual = js::cast<js::Opt<js::Array<double>>>(js::deref(__d104, "dual")->dual); }());  // rq.ts:1467
+    }  // rq.ts:1424
     if (!js::truthy(dual)) {
-      throw js::thrown(js::make<::rs::models::rq::RankPathError>());  // rq.ts:1456
-    }  // rq.ts:1456
-    double nextT = js::fn_of(statistic, "statistic")(nextBasis, nextPositive, js::cast<js::Array<double>>(dual));  // rq.ts:1457
+      throw js::thrown([&]() { auto __e105 = js::make<::rs::models::rq::RankPathError>(); __e105->message = js::String("rank inversion: no feasible pivot"); return __e105; }());  // rq.ts:1469
+    }  // rq.ts:1469
+    double nextT = js::fn_of(statistic, "statistic")(nextBasis, nextPositive, js::cast<js::Array<double>>(dual));  // rq.ts:1470
     if (((direction < 0.0) ? (nextT >= target) : (nextT <= target))) {
-      return (b + (((((next - b)) * ((target - t)))) / ((nextT - t))));  // rq.ts:1458
-    }  // rq.ts:1458
-    (b = next);  // rq.ts:1459
-    (t = nextT);  // rq.ts:1459
-    (basis = nextBasis);  // rq.ts:1459
-    (positive = nextPositive);  // rq.ts:1459
-    (a = js::cast<js::Array<double>>(dual));  // rq.ts:1459
-  }  // rq.ts:1388
-  throw js::thrown(js::make<::rs::models::rq::RankPathError>());  // rq.ts:1461
+      return (b + (((((next - b)) * ((target - t)))) / ((nextT - t))));  // rq.ts:1471
+    }  // rq.ts:1471
+    (b = next);  // rq.ts:1472
+    (t = nextT);  // rq.ts:1472
+    (basis = nextBasis);  // rq.ts:1472
+    (positive = nextPositive);  // rq.ts:1472
+    (a = js::cast<js::Array<double>>(dual));  // rq.ts:1472
+  }  // rq.ts:1401
+  throw js::thrown([&]() { auto __e106 = js::make<::rs::models::rq::RankPathError>(); __e106->message = js::String("rank inversion did not converge"); return __e106; }());  // rq.ts:1474
 }
 
-// rq.ts:1464
+// rq.ts:1477
 js::Array<double> rankStartBasis(const js::Array<js::Array<double>>& x, const js::Array<double>& residuals) {
-  double p = js::length(js::get(x, js::ii(0.0)));  // rq.ts:1465
-  js::Array<double> order = js::cast<js::Array<double>>(js::cast<js::Array<std::array<double, 2>>>(residuals.map([&](double r, double i) -> std::array<double, 2> { return std::array<double, 2>{js::Math::abs(r), i}; })).sort([&](std::array<double, 2> u, std::array<double, 2> v) -> double { return (u[0] - v[0]); }).map([&](std::array<double, 2> __p96) -> double { double i = __p96[1]; return i; }));  // rq.ts:1466
-  js::Array<double> basis = js::Array<double>{};  // rq.ts:1467
+  double p = js::length(js::get(x, js::ii(0.0)));  // rq.ts:1478
+  js::Array<double> order = js::cast<js::Array<double>>(js::cast<js::Array<std::array<double, 2>>>(residuals.map([&](double r, double i) -> std::array<double, 2> { return std::array<double, 2>{js::Math::abs(r), i}; })).sort([&](std::array<double, 2> u, std::array<double, 2> v) -> double { return (u[0] - v[0]); }).map([&](std::array<double, 2> __p107) -> double { double i = __p107[1]; return i; }));  // rq.ts:1479
+  js::Array<double> basis = js::Array<double>{};  // rq.ts:1480
   for (double i : js::arg_copy(order)) {
-    js::Array<double> trial = basis.concat(i);  // rq.ts:1469
+    js::Array<double> trial = basis.concat(i);  // rq.ts:1482
     if ((js::deref(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(trial.map([&](double row) -> js::Array<double> { return js::Array_from<double>(js::get(x, row)); })))), "rank")->rank == js::length(trial))) {
-      basis.push(i);  // rq.ts:1470
-    }  // rq.ts:1470
+      basis.push(i);  // rq.ts:1483
+    }  // rq.ts:1483
     if ((js::length(basis) == p)) {
       break;
-    }  // rq.ts:1471
-  }  // rq.ts:1468
-  return basis;  // rq.ts:1473
+    }  // rq.ts:1484
+  }  // rq.ts:1481
+  return basis;  // rq.ts:1486
 }
 
-// rq.ts:1476
+// rq.ts:1489
 js::Array<js::Array<double>> orthogonalOthers(const js::Array<js::Array<double>>& x, double k) {
-  js::Array<js::Array<double>> cols = js::Array<js::Array<double>>{};  // rq.ts:1477
-  js::Array<js::Array<double>> out = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row) -> js::Array<double> { return js::array_lit<double>{js::spread(row)}.a; }));  // rq.ts:1478
+  js::Array<js::Array<double>> cols = js::Array<js::Array<double>>{};  // rq.ts:1490
+  js::Array<js::Array<double>> out = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row) -> js::Array<double> { return js::array_lit<double>{js::spread(row)}.a; }));  // rq.ts:1491
   for (double j = 0.0; (j < js::length(js::get(x, js::ii(0.0)))); j++) {
     if ((j == k)) {
       continue;
-    }  // rq.ts:1480
-    js::Array<double> v = js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(j)); }));  // rq.ts:1481
+    }  // rq.ts:1493
+    js::Array<double> v = js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(j)); }));  // rq.ts:1494
     for (double pass = 0.0; (pass < 2.0); pass++) {
       for (js::Array<double> q : js::arg_copy(cols)) {
-        double c = (js::cast<double>(v.reduce([&](double s, double a, double i) -> double { return (s + (a * js::get(q, js::ii(i)))); }, 0.0)) / js::cast<double>(q.reduce([&](double s, double a) -> double { return (s + (a * a)); }, 0.0)));  // rq.ts:1484
+        double c = (js::cast<double>(v.reduce([&](double s, double a, double i) -> double { return (s + (a * js::get(q, js::ii(i)))); }, 0.0)) / js::cast<double>(q.reduce([&](double s, double a) -> double { return (s + (a * a)); }, 0.0)));  // rq.ts:1497
         for (double i = 0.0; (i < js::length(v)); i++) {
-          (js::ref(v, js::ii(i)) = (js::get(v, js::ii(i)) - (c * js::get(q, js::ii(i)))));  // rq.ts:1485
-        }  // rq.ts:1485
-      }  // rq.ts:1483
-    }  // rq.ts:1482
-    cols.push(v);  // rq.ts:1487
-    double top = js::logical_or<double>(js::cast<double>(v.reduce([&](double m, double a) -> double { return js::Math::max(m, js::Math::abs(a)); }, 0.0)), [&]() { return 1.0; });  // rq.ts:1488
-    double unit = js::pow(2.0, js::Math::round(js::Math::log2(top)));  // rq.ts:1488
+          (js::ref(v, js::ii(i)) = (js::get(v, js::ii(i)) - (c * js::get(q, js::ii(i)))));  // rq.ts:1498
+        }  // rq.ts:1498
+      }  // rq.ts:1496
+    }  // rq.ts:1495
+    cols.push(v);  // rq.ts:1500
+    double top = js::logical_or<double>(js::cast<double>(v.reduce([&](double m, double a) -> double { return js::Math::max(m, js::Math::abs(a)); }, 0.0)), [&]() { return 1.0; });  // rq.ts:1501
+    double unit = js::pow(2.0, js::Math::round(js::Math::log2(top)));  // rq.ts:1501
     for (double i = 0.0; (i < js::length(v)); i++) {
-      (js::ref(js::ref_row(out, js::ii(i)), js::ii(j)) = (js::get(v, js::ii(i)) / unit));  // rq.ts:1489
-    }  // rq.ts:1489
-  }  // rq.ts:1479
-  return out;  // rq.ts:1491
+      (js::ref(js::ref_row(out, js::ii(i)), js::ii(j)) = (js::get(v, js::ii(i)) / unit));  // rq.ts:1502
+    }  // rq.ts:1502
+  }  // rq.ts:1492
+  return out;  // rq.ts:1504
 }
 
-double TIE_PATHS = js::module_init<double>([]() -> double { return 9.0; }, "rq.ts:1494");  // rq.ts:1494
-// rq.ts:1499
+double TIE_PATHS = js::module_init<double>([]() -> double { return 9.0; }, "rq.ts:1507");  // rq.ts:1507
+// rq.ts:1512
 std::function<double(double, double)> rankLimitOfTies(const js::Obj<::rs::models::rq::RqModel>& given, const js::Array<double>& estimate, double ofTau, double level) {
-  auto __d97 = ::rs::models::rq::rankSigns(given, ofTau);  // rq.ts:1500
-  js::Array<double> columns = js::deref(__d97, "columns")->columns;
-  double response = js::deref(__d97, "response")->response;
-  js::Obj<::rs::models::rq::RqModel> model = [&]() { auto __o98 = js::make<::rs::models::rq::RqModel>(); js::spread_fields(__o98, given); __o98->x = js::cast<js::Array<js::Array<double>>>(js::deref(given, "x")->x.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (js::get(columns, js::ii(j)) * v); })); })); __o98->y = js::cast<js::Array<double>>(js::deref(given, "y")->y.map([&](double v) -> double { return (response * v); })); return __o98; }();  // rq.ts:1501
-  js::Array<double> beta = js::cast<js::Array<double>>(estimate.map([&](double v, double j) -> double { return ((response * js::get(columns, js::ii(j))) * v); }));  // rq.ts:1502
-  double tau = ((response < 0.0) ? (1.0 - ofTau) : ofTau);  // rq.ts:1502
-  std::function<double(double, double)> limitOf = ::rs::models::rq::tiedLimits(model, beta, tau, level, (response < 0.0));  // rq.ts:1503
+  auto __d108 = ::rs::models::rq::rankSigns(given, ofTau);  // rq.ts:1513
+  js::Array<double> columns = js::deref(__d108, "columns")->columns;
+  double response = js::deref(__d108, "response")->response;
+  js::Obj<::rs::models::rq::RqModel> model = [&]() { auto __o109 = js::make<::rs::models::rq::RqModel>(); js::spread_fields(__o109, given); __o109->x = js::cast<js::Array<js::Array<double>>>(js::deref(given, "x")->x.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (js::get(columns, js::ii(j)) * v); })); })); __o109->y = js::cast<js::Array<double>>(js::deref(given, "y")->y.map([&](double v) -> double { return (response * v); })); return __o109; }();  // rq.ts:1514
+  js::Array<double> beta = js::cast<js::Array<double>>(estimate.map([&](double v, double j) -> double { return ((response * js::get(columns, js::ii(j))) * v); }));  // rq.ts:1515
+  double tau = ((response < 0.0) ? (1.0 - ofTau) : ofTau);  // rq.ts:1515
+  std::function<double(double, double)> limitOf = ::rs::models::rq::tiedLimits(model, beta, tau, level, (response < 0.0));  // rq.ts:1516
   return [=](double j, double direction) mutable -> double {
-  double sign = (response * js::get(columns, j));  // rq.ts:1505
-  return (sign * js::fn_of(limitOf, "limitOf")(j, ((sign * direction))));  // rq.ts:1506
-};  // rq.ts:1504
-}
-
-// rq.ts:1514
-js::Obj<::rs::_anon::rankSigns_Result> rankSigns(const js::Obj<::rs::models::rq::RqModel>& __param0, double tau) {
-  js::Array<js::Array<double>> x = js::deref(__param0, "x")->x;
-  js::Array<double> y = js::deref(__param0, "y")->y;
-  double n = js::length(y);  // rq.ts:1515
-  auto about = [&](js::Array<double> v) -> js::Array<double> {
-  double m = js::cast<double>(v.reduce([&](double s, double a) -> double { return (s + (((a - js::get(v, js::ii(0.0)))) / n)); }, js::get(v, js::ii(0.0))));  // rq.ts:1516
-  return js::cast<js::Array<double>>(v.map([&](double a) -> double { return (a - m); }));  // rq.ts:1516
-};  // rq.ts:1516
-  auto signOf = [&](js::Array<double> terms) -> double {
-  double sum = js::cast<double>(terms.reduce([&](double s, double v) -> double { return (s + v); }, 0.0));  // rq.ts:1518
-  return ((js::Math::abs(sum) > (1e-9 * js::cast<double>(terms.reduce([&](double s, double v) -> double { return (s + js::Math::abs(v)); }, 0.0)))) ? js::Math::sign(sum) : 0.0);  // rq.ts:1518
-};  // rq.ts:1518
-  js::Array<double> r = js::fn_of(about, "about")(y);  // rq.ts:1519
-  double response = ((tau != 0.5) ? js::Math::sign((0.5 - tau)) : js::logical_or<double>(js::fn_of(signOf, "signOf")(js::cast<js::Array<double>>(r.map([&](double v) -> double { return js::pow(v, 3.0); }))), [&]() { return 1.0; }));  // rq.ts:1519
-  js::Array<double> columns = js::cast<js::Array<double>>(js::get(x, js::ii(0.0)).map([&](double _u, double j) -> double {
-  js::Array<double> c = js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(j)); }));  // rq.ts:1521
-  js::Array<double> d = js::fn_of(about, "about")(c);  // rq.ts:1521
-  if (d.every([&](double v) -> bool { return (v == 0.0); })) {
-    return js::logical_or<double>(js::Math::sign(js::get(c, js::ii(0.0))), [&]() { return 1.0; });  // rq.ts:1522
-  }  // rq.ts:1522
-  return js::logical_or<double>(js::logical_or<double>(js::logical_or<double>(js::fn_of(signOf, "signOf")(js::cast<js::Array<double>>(d.map([&](double v) -> double { return js::pow(v, 3.0); }))), [&]() { return js::fn_of(signOf, "signOf")(js::cast<js::Array<double>>(d.map([&](double v, double i) -> double { return ((response * v) * js::get(r, js::ii(i))); }))); }), [&]() { return js::fn_of(signOf, "signOf")(js::cast<js::Array<double>>(d.map([&](double v, double i) -> double { return (v * js::pow(js::get(r, js::ii(i)), 2.0)); }))); }), [&]() { return 1.0; });  // rq.ts:1523
-}));  // rq.ts:1520
-  return [&]() { auto __o99 = js::make<::rs::_anon::rankSigns_Result>(); __o99->columns = columns; __o99->response = response; return __o99; }();  // rq.ts:1525
+  double sign = (response * js::get(columns, j));  // rq.ts:1518
+  return (sign * js::fn_of(limitOf, "limitOf")(j, ((sign * direction))));  // rq.ts:1519
+};  // rq.ts:1517
 }
 
 // rq.ts:1527
+js::Obj<::rs::_anon::rankSigns_Result> rankSigns(const js::Obj<::rs::models::rq::RqModel>& __param0, double tau) {
+  js::Array<js::Array<double>> x = js::deref(__param0, "x")->x;
+  js::Array<double> y = js::deref(__param0, "y")->y;
+  double n = js::length(y);  // rq.ts:1528
+  auto about = [&](js::Array<double> v) -> js::Array<double> {
+  double m = js::cast<double>(v.reduce([&](double s, double a) -> double { return (s + (((a - js::get(v, js::ii(0.0)))) / n)); }, js::get(v, js::ii(0.0))));  // rq.ts:1529
+  return js::cast<js::Array<double>>(v.map([&](double a) -> double { return (a - m); }));  // rq.ts:1529
+};  // rq.ts:1529
+  auto signOf = [&](js::Array<double> terms) -> double {
+  double sum = js::cast<double>(terms.reduce([&](double s, double v) -> double { return (s + v); }, 0.0));  // rq.ts:1531
+  return ((js::Math::abs(sum) > (1e-9 * js::cast<double>(terms.reduce([&](double s, double v) -> double { return (s + js::Math::abs(v)); }, 0.0)))) ? js::Math::sign(sum) : 0.0);  // rq.ts:1531
+};  // rq.ts:1531
+  js::Array<double> r = js::fn_of(about, "about")(y);  // rq.ts:1532
+  double response = ((tau != 0.5) ? js::Math::sign((0.5 - tau)) : js::logical_or<double>(js::fn_of(signOf, "signOf")(js::cast<js::Array<double>>(r.map([&](double v) -> double { return js::pow(v, 3.0); }))), [&]() { return 1.0; }));  // rq.ts:1532
+  js::Array<double> columns = js::cast<js::Array<double>>(js::get(x, js::ii(0.0)).map([&](double _u, double j) -> double {
+  js::Array<double> c = js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(j)); }));  // rq.ts:1534
+  js::Array<double> d = js::fn_of(about, "about")(c);  // rq.ts:1534
+  if (d.every([&](double v) -> bool { return (v == 0.0); })) {
+    return js::logical_or<double>(js::Math::sign(js::get(c, js::ii(0.0))), [&]() { return 1.0; });  // rq.ts:1535
+  }  // rq.ts:1535
+  return js::logical_or<double>(js::logical_or<double>(js::logical_or<double>(js::fn_of(signOf, "signOf")(js::cast<js::Array<double>>(d.map([&](double v) -> double { return js::pow(v, 3.0); }))), [&]() { return js::fn_of(signOf, "signOf")(js::cast<js::Array<double>>(d.map([&](double v, double i) -> double { return ((response * v) * js::get(r, js::ii(i))); }))); }), [&]() { return js::fn_of(signOf, "signOf")(js::cast<js::Array<double>>(d.map([&](double v, double i) -> double { return (v * js::pow(js::get(r, js::ii(i)), 2.0)); }))); }), [&]() { return 1.0; });  // rq.ts:1536
+}));  // rq.ts:1533
+  return [&]() { auto __o110 = js::make<::rs::_anon::rankSigns_Result>(); __o110->columns = columns; __o110->response = response; return __o110; }();  // rq.ts:1538
+}
+
+// rq.ts:1540
 std::function<double(double, double)> tiedLimits(const js::Obj<::rs::models::rq::RqModel>& model, const js::Array<double>& beta, double tau, double level, bool upsideDown) {
   auto prepared__cell = js::make_rc<js::Opt<js::Obj<::rs::_anon::tiedLimits_prepared>>>(js::hole<js::Opt<js::Obj<::rs::_anon::tiedLimits_prepared>>>());
   return [=](double j, double direction) mutable -> double {
   if (js::is_undefined((*prepared__cell))) {
-    js::Array<double> rows = js::cast<js::Array<double>>(js::deref(model, "y")->y.map([&](double _u, double i) -> double { return i; })).sort([&](double a, double b) -> double { return js::logical_or<double>(js::logical_or<double>((js::get(js::deref(model, "y")->y, a) - js::get(js::deref(model, "y")->y, b)), [&]() { return js::cast<double>(js::get(js::deref(model, "x")->x, a).reduce([&](double s, double v, double k) -> double { return js::logical_or<double>(s, [&]() { return (v - js::get(js::get_row(js::deref(model, "x")->x, b), js::ii(k))); }); }, 0.0)); }), [&]() { return (js::get(js::deref(model, "weights")->weights, a) - js::get(js::deref(model, "weights")->weights, b)); }); });  // rq.ts:1532
-    js::Array<js::Array<double>> x = js::cast<js::Array<js::Array<double>>>(rows.map([&](double i) -> js::Array<double> { return js::get(js::deref(model, "x")->x, i); }));  // rq.ts:1533
-    js::Array<double> y = js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(js::deref(model, "y")->y, i); }));  // rq.ts:1533
-    js::Array<double> w = js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(js::deref(model, "weights")->weights, i); }));  // rq.ts:1533
-    auto __d100 = ::rs::models::rqPolish::rqCoordinates(js::arg_copy((w.every([&](double v) -> bool { return (v == 1.0); }) ? x : js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return (v * js::get(w, js::ii(i))); })); })))));  // rq.ts:1536
-    js::Array<js::Array<std::array<double, 2>>> q = js::deref(__d100, "q")->q;
-    js::Array<js::Array<double>> terms = js::deref(__d100, "terms")->terms;
-    js::Obj<::rs::_anon::tiedLimits_weighted> weighted = js::rest_of<js::Obj<::rs::_anon::tiedLimits_weighted>>(__d100, {"q", "terms"});
-    js::Obj<::rs::_anon::tiedLimits_program> program = [&]() { auto __o101 = js::make<::rs::_anon::tiedLimits_program>(); js::spread_fields(__o101, weighted); __o101->q = (w.every([&](double v) -> bool { return (v == 1.0); }) ? q : js::cast<js::Array<js::Array<std::array<double, 2>>>>(q.map([&](js::Array<std::array<double, 2>> row, double i) -> js::Array<std::array<double, 2>> { return js::cast<js::Array<std::array<double, 2>>>(row.map([&](std::array<double, 2> v) -> std::array<double, 2> { return ::rs::special::dd::ddDiv(v, std::array<double, 2>{js::get(w, js::ii(i)), 0.0}); })); }))); __o101->terms = js::cast<js::Array<js::Array<double>>>(terms.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return (v / js::get(w, js::ii(i))); })); })); __o101->y = y; __o101->w = w; __o101->tau = tau; return __o101; }();  // rq.ts:1537
-    js::Array<double> least = js::cast<js::Array<double>>(::rs::linalg::qr::qrCoef(js::arg_copy(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(js::deref(program, "q")->q.map([&](js::Array<std::array<double, 2>> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](std::array<double, 2> v) -> double { return v[0]; })); }))))), js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y)));  // rq.ts:1539
-    js::Opt<js::Obj<::rs::models::rqPolish::RqVertex>> vertex = ::rs::models::rqPolish::rqVertex(js::cast<js::Obj<::rs::models::rqPolish::CheckLoss>>(program), js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(program, "q")->q.map([&](js::Array<std::array<double, 2>> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](std::array<double, 2> v) -> double { return v[0]; })); }))), least);  // rq.ts:1539
-    ((*prepared__cell) = js::cast<js::Opt<js::Obj<::rs::_anon::tiedLimits_prepared>>>([&]() { auto __o102 = js::make<::rs::_anon::tiedLimits_prepared>(); __o102->program = js::cast<js::Obj<::rs::models::rqPolish::CheckLoss>>(program); __o102->vertex = vertex; __o102->starts = (js::is_undefined(vertex) ? js::Array<js::Obj<::rs::_anon::tiedStarts_ResultItem>>{} : ::rs::models::rqPolish::tiedStarts(js::cast<js::Obj<::rs::models::rqPolish::CheckLoss>>(program), js::cast<js::Obj<::rs::models::rqPolish::RqVertex>>(vertex), ::rs::models::rq::TIE_PATHS)); __o102->ranks = js::cast<js::Map<double, js::Obj<::rs::models::rqPolish::TiedRank>>>(js::Map<js::Value, js::Value>()); return __o102; }()));  // rq.ts:1540
-  }  // rq.ts:1530
-  auto __d103 = js::cast<js::Obj<::rs::_anon::tiedLimits_prepared>>((*prepared__cell));  // rq.ts:1542
-  js::Obj<::rs::models::rqPolish::CheckLoss> program = js::deref(__d103, "program")->program;
-  js::Opt<js::Obj<::rs::models::rqPolish::RqVertex>> vertex = js::deref(__d103, "vertex")->vertex;
-  js::Array<js::Obj<::rs::_anon::tiedStarts_ResultItem>> starts = js::deref(__d103, "starts")->starts;
-  js::Map<double, js::Obj<::rs::models::rqPolish::TiedRank>> ranks = js::deref(__d103, "ranks")->ranks;
-  double critical = js::cast<double>(::rs::distributions::t::qt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + level)) / 2.0))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((js::length(js::deref(model, "y")->y) - js::length(beta))))));  // rq.ts:1543
+    js::Array<double> rows = js::cast<js::Array<double>>(js::deref(model, "y")->y.map([&](double _u, double i) -> double { return i; })).sort([&](double a, double b) -> double { return js::logical_or<double>(js::logical_or<double>((js::get(js::deref(model, "y")->y, a) - js::get(js::deref(model, "y")->y, b)), [&]() { return js::cast<double>(js::get(js::deref(model, "x")->x, a).reduce([&](double s, double v, double k) -> double { return js::logical_or<double>(s, [&]() { return (v - js::get(js::get_row(js::deref(model, "x")->x, b), js::ii(k))); }); }, 0.0)); }), [&]() { return (js::get(js::deref(model, "weights")->weights, a) - js::get(js::deref(model, "weights")->weights, b)); }); });  // rq.ts:1545
+    js::Array<js::Array<double>> x = js::cast<js::Array<js::Array<double>>>(rows.map([&](double i) -> js::Array<double> { return js::get(js::deref(model, "x")->x, i); }));  // rq.ts:1546
+    js::Array<double> y = js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(js::deref(model, "y")->y, i); }));  // rq.ts:1546
+    js::Array<double> w = js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(js::deref(model, "weights")->weights, i); }));  // rq.ts:1546
+    auto __d111 = ::rs::models::rqPolish::rqCoordinates(js::arg_copy((w.every([&](double v) -> bool { return (v == 1.0); }) ? x : js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return (v * js::get(w, js::ii(i))); })); })))));  // rq.ts:1549
+    js::Array<js::Array<std::array<double, 2>>> q = js::deref(__d111, "q")->q;
+    js::Array<js::Array<double>> terms = js::deref(__d111, "terms")->terms;
+    js::Obj<::rs::_anon::tiedLimits_weighted> weighted = js::rest_of<js::Obj<::rs::_anon::tiedLimits_weighted>>(__d111, {"q", "terms"});
+    js::Obj<::rs::_anon::tiedLimits_program> program = [&]() { auto __o112 = js::make<::rs::_anon::tiedLimits_program>(); js::spread_fields(__o112, weighted); __o112->q = (w.every([&](double v) -> bool { return (v == 1.0); }) ? q : js::cast<js::Array<js::Array<std::array<double, 2>>>>(q.map([&](js::Array<std::array<double, 2>> row, double i) -> js::Array<std::array<double, 2>> { return js::cast<js::Array<std::array<double, 2>>>(row.map([&](std::array<double, 2> v) -> std::array<double, 2> { return ::rs::special::dd::ddDiv(v, std::array<double, 2>{js::get(w, js::ii(i)), 0.0}); })); }))); __o112->terms = js::cast<js::Array<js::Array<double>>>(terms.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return (v / js::get(w, js::ii(i))); })); })); __o112->y = y; __o112->w = w; __o112->tau = tau; return __o112; }();  // rq.ts:1550
+    js::Array<double> least = js::cast<js::Array<double>>(::rs::linalg::qr::qrCoef(js::arg_copy(::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(js::deref(program, "q")->q.map([&](js::Array<std::array<double, 2>> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](std::array<double, 2> v) -> double { return v[0]; })); }))))), js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(y)));  // rq.ts:1552
+    js::Opt<js::Obj<::rs::models::rqPolish::RqVertex>> vertex = ::rs::models::rqPolish::rqVertex(js::cast<js::Obj<::rs::models::rqPolish::CheckLoss>>(program), js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(program, "q")->q.map([&](js::Array<std::array<double, 2>> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](std::array<double, 2> v) -> double { return v[0]; })); }))), least);  // rq.ts:1552
+    ((*prepared__cell) = js::cast<js::Opt<js::Obj<::rs::_anon::tiedLimits_prepared>>>([&]() { auto __o113 = js::make<::rs::_anon::tiedLimits_prepared>(); __o113->program = js::cast<js::Obj<::rs::models::rqPolish::CheckLoss>>(program); __o113->vertex = vertex; __o113->starts = (js::is_undefined(vertex) ? js::Array<js::Obj<::rs::_anon::tiedStarts_ResultItem>>{} : ::rs::models::rqPolish::tiedStarts(js::cast<js::Obj<::rs::models::rqPolish::CheckLoss>>(program), js::cast<js::Obj<::rs::models::rqPolish::RqVertex>>(vertex), ::rs::models::rq::TIE_PATHS)); __o113->ranks = js::cast<js::Map<double, js::Obj<::rs::models::rqPolish::TiedRank>>>(js::Map<js::Value, js::Value>()); return __o113; }()));  // rq.ts:1553
+  }  // rq.ts:1543
+  auto __d114 = js::cast<js::Obj<::rs::_anon::tiedLimits_prepared>>((*prepared__cell));  // rq.ts:1555
+  js::Obj<::rs::models::rqPolish::CheckLoss> program = js::deref(__d114, "program")->program;
+  js::Opt<js::Obj<::rs::models::rqPolish::RqVertex>> vertex = js::deref(__d114, "vertex")->vertex;
+  js::Array<js::Obj<::rs::_anon::tiedStarts_ResultItem>> starts = js::deref(__d114, "starts")->starts;
+  js::Map<double, js::Obj<::rs::models::rqPolish::TiedRank>> ranks = js::deref(__d114, "ranks")->ranks;
+  double critical = js::cast<double>(::rs::distributions::t::qt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + level)) / 2.0))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((js::length(js::deref(model, "y")->y) - js::length(beta))))));  // rq.ts:1556
   if ((!js::is_undefined(vertex) && !ranks.has(j))) {
-    js::cast<js::Map<double, js::Obj<::rs::models::rqPolish::TiedRank>>>(ranks.set(j, ::rs::models::rqPolish::tiedRank(program, starts, j, js::get(beta, j))));  // rq.ts:1544
-  }  // rq.ts:1544
-  js::Opt<js::Obj<::rs::models::rqPolish::TiedRank>> rank = js::cast<js::Opt<js::Obj<::rs::models::rqPolish::TiedRank>>>(ranks.get(j));  // rq.ts:1545
-  double back = js::Math::sqrt(js::cast<double>(js::get(js::deref(program, "t")->t, j).reduce([&](double s, double v) -> double { return (s + (v * v)); }, 0.0)));  // rq.ts:1545
-  js::Opt<double> limit = (js::is_undefined(rank) ? js::cast<js::Opt<double>>(js::undefined) : ::rs::models::rqPolish::tiedRankLimit(js::cast<js::Obj<::rs::models::rqPolish::TiedRank>>(rank), tau, direction, critical, back, js::cast<js::Opt<bool>>(upsideDown)));  // rq.ts:1546
+    js::cast<js::Map<double, js::Obj<::rs::models::rqPolish::TiedRank>>>(ranks.set(j, ::rs::models::rqPolish::tiedRank(program, starts, j, js::get(beta, j))));  // rq.ts:1557
+  }  // rq.ts:1557
+  js::Opt<js::Obj<::rs::models::rqPolish::TiedRank>> rank = js::cast<js::Opt<js::Obj<::rs::models::rqPolish::TiedRank>>>(ranks.get(j));  // rq.ts:1558
+  double back = js::Math::sqrt(js::cast<double>(js::get(js::deref(program, "t")->t, j).reduce([&](double s, double v) -> double { return (s + (v * v)); }, 0.0)));  // rq.ts:1558
+  js::Opt<double> limit = (js::is_undefined(rank) ? js::cast<js::Opt<double>>(js::undefined) : ::rs::models::rqPolish::tiedRankLimit(js::cast<js::Obj<::rs::models::rqPolish::TiedRank>>(rank), tau, direction, critical, back, js::cast<js::Opt<bool>>(upsideDown)));  // rq.ts:1559
   if (js::is_undefined(limit)) {
-    throw js::RangeError(js::String("rank inversion: the path of the test could not be followed"));  // rq.ts:1547
-  }  // rq.ts:1547
-  return js::cast<double>(limit);  // rq.ts:1548
-};  // rq.ts:1529
+    throw js::RangeError(js::String("rank inversion: the path of the test could not be followed"));  // rq.ts:1560
+  }  // rq.ts:1560
+  return js::cast<double>(limit);  // rq.ts:1561
+};  // rq.ts:1542
 }
 
-// rq.ts:1552
+// rq.ts:1565
 js::Array<std::array<double, 2>> rqRankIntervals(const js::Obj<::rs::models::rq::RqModel>& model, const js::Array<double>& beta, double tau, double level) {
-  std::function<double(double, double)> ofTies = ::rs::models::rq::rankLimitOfTies(model, beta, tau, level);  // rq.ts:1553
-  js::Opt<js::Obj<::rs::_anon::designCentering_Result>> cen = ::rs::models::rq::designCentering(js::arg_copy(js::deref(model, "x")->x));  // rq.ts:1554
+  std::function<double(double, double)> ofTies = ::rs::models::rq::rankLimitOfTies(model, beta, tau, level);  // rq.ts:1566
+  js::Opt<js::Obj<::rs::_anon::designCentering_Result>> cen = ::rs::models::rq::designCentering(js::arg_copy(js::deref(model, "x")->x));  // rq.ts:1567
   if (js::is_undefined(cen)) {
-    std::function<std::array<double, 2>(double)> own = ::rs::models::rq::rqRankOn(model, js::arg_copy(js::deref(model, "x")->x), beta, tau, level, ofTies);  // rq.ts:1556
-    return js::cast<js::Array<std::array<double, 2>>>(beta.map([&](double _u, double j) -> std::array<double, 2> { return js::fn_of(own, "own")(j); }));  // rq.ts:1557
-  }  // rq.ts:1555
-  js::Array<double> centred = js::array_lit<double>{js::spread(beta)}.a;  // rq.ts:1563
+    std::function<std::array<double, 2>(double)> own = ::rs::models::rq::rqRankOn(model, js::arg_copy(js::deref(model, "x")->x), beta, tau, level, ofTies);  // rq.ts:1569
+    return js::cast<js::Array<std::array<double, 2>>>(beta.map([&](double _u, double j) -> std::array<double, 2> { return js::fn_of(own, "own")(j); }));  // rq.ts:1570
+  }  // rq.ts:1568
+  js::Array<double> centred = js::array_lit<double>{js::spread(beta)}.a;  // rq.ts:1576
   for (double j = 0.0; (j < js::length(beta)); j++) {
     if ((j != js::deref(js::opt_ref(cen), "k")->k)) {
-      (js::ref(centred, js::deref(js::opt_ref(cen), "k")->k) = (js::get(centred, js::deref(js::opt_ref(cen), "k")->k) + (js::get(js::deref(js::opt_ref(cen), "ratio")->ratio, js::ii(j)) * js::get(beta, js::ii(j)))));  // rq.ts:1564
-    }  // rq.ts:1564
-  }  // rq.ts:1564
-  js::Array<js::Array<double>> design = ::rs::models::rq::centerRows(js::arg_copy(js::deref(model, "x")->x), js::cast<js::Obj<::rs::_anon::designCentering_Result>>(cen));  // rq.ts:1565
-  std::function<std::array<double, 2>(double)> about = ::rs::models::rq::rqRankOn(model, design, centred, tau, level, ofTies);  // rq.ts:1566
-  std::function<std::array<double, 2>(double)> atZero = ::rs::models::rq::rqRankOn(model, js::arg_copy(js::deref(model, "x")->x), beta, tau, level, ofTies, js::arg_copy(js::cast<js::Opt<js::Obj<::rs::_anon::rqRankOn_about>>>([&]() { auto __o104 = js::make<::rs::_anon::rqRankOn_about>(); __o104->design = design; __o104->beta = centred; js::spread_fields(__o104, cen); return __o104; }())));  // rq.ts:1569
-  return js::cast<js::Array<std::array<double, 2>>>(beta.map([&](double _u, double j) -> std::array<double, 2> { return (((j == js::deref(js::opt_ref(cen), "k")->k) ? js::fn_of(atZero, "atZero")(j) : js::fn_of(about, "about")(j))); }));  // rq.ts:1570
+      (js::ref(centred, js::deref(js::opt_ref(cen), "k")->k) = (js::get(centred, js::deref(js::opt_ref(cen), "k")->k) + (js::get(js::deref(js::opt_ref(cen), "ratio")->ratio, js::ii(j)) * js::get(beta, js::ii(j)))));  // rq.ts:1577
+    }  // rq.ts:1577
+  }  // rq.ts:1577
+  js::Array<js::Array<double>> design = ::rs::models::rq::centerRows(js::arg_copy(js::deref(model, "x")->x), js::cast<js::Obj<::rs::_anon::designCentering_Result>>(cen));  // rq.ts:1578
+  std::function<std::array<double, 2>(double)> about = ::rs::models::rq::rqRankOn(model, design, centred, tau, level, ofTies);  // rq.ts:1579
+  std::function<std::array<double, 2>(double)> atZero = ::rs::models::rq::rqRankOn(model, js::arg_copy(js::deref(model, "x")->x), beta, tau, level, ofTies, js::arg_copy(js::cast<js::Opt<js::Obj<::rs::_anon::rqRankOn_about>>>([&]() { auto __o115 = js::make<::rs::_anon::rqRankOn_about>(); __o115->design = design; __o115->beta = centred; js::spread_fields(__o115, cen); return __o115; }())));  // rq.ts:1582
+  return js::cast<js::Array<std::array<double, 2>>>(beta.map([&](double _u, double j) -> std::array<double, 2> { return (((j == js::deref(js::opt_ref(cen), "k")->k) ? js::fn_of(atZero, "atZero")(j) : js::fn_of(about, "about")(j))); }));  // rq.ts:1583
 }
 
-// rq.ts:1576
+// rq.ts:1589
 std::function<std::array<double, 2>(double)> rqRankOn(const js::Obj<::rs::models::rq::RqModel>& model, const js::Array<js::Array<double>>& design, const js::Array<double>& beta, double tau, double level, std::function<double(double, double)> ofTies, const js::Opt<js::Obj<::rs::_anon::rqRankOn_about>>& about) {
   auto start__cell = js::make_rc<js::Opt<js::Array<double>>>(js::hole<js::Opt<js::Array<double>>>());
-  js::Array<double> w = js::deref(model, "weights")->weights;  // rq.ts:1578
-  js::Array<js::Array<double>> xw = js::cast<js::Array<js::Array<double>>>(design.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return (v * js::get(w, js::ii(i))); })); }));  // rq.ts:1579
-  js::Array<double> yw = js::cast<js::Array<double>>(js::deref(model, "y")->y.map([&](double v, double i) -> double { return (v * js::get(w, js::ii(i))); }));  // rq.ts:1580
-  double p = js::length(beta);  // rq.ts:1581
-  std::function<double(js::Array<double>)> unit = std::function<double(js::Array<double>)>(::rs::timeseries::scale::powerOfTwoScale);  // rq.ts:1584
-  double ky = js::fn_of(unit, "unit")(yw);  // rq.ts:1585
-  js::Array<double> kx = js::cast<js::Array<double>>(beta.map([&](double _u, double j) -> double { return js::fn_of(unit, "unit")(js::cast<js::Array<double>>(xw.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(j)); }))); }));  // rq.ts:1586
-  js::Array<js::Array<double>> x = js::cast<js::Array<js::Array<double>>>(xw.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v / js::get(kx, js::ii(j))); })); }));  // rq.ts:1587
-  js::Array<double> y = js::cast<js::Array<double>>(yw.map([&](double v) -> double { return (v / ky); }));  // rq.ts:1588
-  js::Array<double> scaled = js::cast<js::Array<double>>(beta.map([&](double b, double j) -> double { return (((b / ky)) * js::get(kx, js::ii(j))); }));  // rq.ts:1589
-  double critical = js::cast<double>(::rs::distributions::t::qt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + level)) / 2.0))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((js::length(y) - p)))));  // rq.ts:1591
-  js::Opt<js::Array<double>> centred = (js::is_undefined(about) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::deref(js::opt_ref(about), "beta")->beta.map([&](double b, double j) -> double { return (((b / ky)) * js::get(kx, js::ii(j))); }))));  // rq.ts:1593
-  js::Opt<js::Array<js::Array<double>>> xc = [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o106 = [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o108 = about; if (js::is_nullish(__o108)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::_anon::rqRankOn_about>>(__o108), "design")->design); }(); if (js::is_nullish(__o106)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(__o106).map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (((v * js::get(w, i))) / js::get(kx, js::ii(j))); })); })); }();  // rq.ts:1595
-  js::Array<js::Array<double>> onSpan = (js::is_undefined(about) ? x : ::rs::models::rq::orthogonalOthers(x, js::deref(js::opt_ref(about), "k")->k));  // rq.ts:1599
+  js::Array<double> w = js::deref(model, "weights")->weights;  // rq.ts:1591
+  js::Array<js::Array<double>> xw = js::cast<js::Array<js::Array<double>>>(design.map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return (v * js::get(w, js::ii(i))); })); }));  // rq.ts:1592
+  js::Array<double> yw = js::cast<js::Array<double>>(js::deref(model, "y")->y.map([&](double v, double i) -> double { return (v * js::get(w, js::ii(i))); }));  // rq.ts:1593
+  double p = js::length(beta);  // rq.ts:1594
+  std::function<double(js::Array<double>)> unit = std::function<double(js::Array<double>)>(::rs::timeseries::scale::powerOfTwoScale);  // rq.ts:1597
+  double ky = js::fn_of(unit, "unit")(yw);  // rq.ts:1598
+  js::Array<double> kx = js::cast<js::Array<double>>(beta.map([&](double _u, double j) -> double { return js::fn_of(unit, "unit")(js::cast<js::Array<double>>(xw.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(j)); }))); }));  // rq.ts:1599
+  js::Array<js::Array<double>> x = js::cast<js::Array<js::Array<double>>>(xw.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (v / js::get(kx, js::ii(j))); })); }));  // rq.ts:1600
+  js::Array<double> y = js::cast<js::Array<double>>(yw.map([&](double v) -> double { return (v / ky); }));  // rq.ts:1601
+  js::Array<double> scaled = js::cast<js::Array<double>>(beta.map([&](double b, double j) -> double { return (((b / ky)) * js::get(kx, js::ii(j))); }));  // rq.ts:1602
+  double critical = js::cast<double>(::rs::distributions::t::qt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + level)) / 2.0))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((js::length(y) - p)))));  // rq.ts:1604
+  js::Opt<js::Array<double>> centred = (js::is_undefined(about) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::deref(js::opt_ref(about), "beta")->beta.map([&](double b, double j) -> double { return (((b / ky)) * js::get(kx, js::ii(j))); }))));  // rq.ts:1606
+  js::Opt<js::Array<js::Array<double>>> xc = [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o117 = [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o119 = about; if (js::is_nullish(__o119)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::_anon::rqRankOn_about>>(__o119), "design")->design); }(); if (js::is_nullish(__o117)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(__o117).map([&](js::Array<double> row, double i) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (((v * js::get(w, i))) / js::get(kx, js::ii(j))); })); })); }();  // rq.ts:1608
+  js::Array<js::Array<double>> onSpan = (js::is_undefined(about) ? x : ::rs::models::rq::orthogonalOthers(x, js::deref(js::opt_ref(about), "k")->k));  // rq.ts:1612
   return [=](double j) mutable -> std::array<double, 2> {
-  js::Array<double> residuals = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(x, js::ii(i))), scaled)); }));  // rq.ts:1601
-  js::Array<double> startBasis = js::cast<js::Array<double>>(((js::is_unset((*start__cell)) ? ((*start__cell) = js::cast<js::Opt<js::Array<double>>>(::rs::models::rq::rankStartBasis(js::arg_copy(js::nullish<js::Array<js::Array<double>>>(xc, [&]() { return x; })), residuals))) : (*start__cell))));  // rq.ts:1602
-  bool moved = (!js::is_undefined(xc) && (j == js::deref(js::cast<js::Obj<::rs::_anon::rqRankOn_about>>(about), "k")->k));  // rq.ts:1606
-  js::Array<double> response = y;  // rq.ts:1607
-  double bj = js::get(scaled, j);  // rq.ts:1607
+  js::Array<double> residuals = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - ::rs::internal::denseHelpers::dot(js::arg_copy(js::get(x, js::ii(i))), scaled)); }));  // rq.ts:1614
+  js::Array<double> startBasis = js::cast<js::Array<double>>(((js::is_unset((*start__cell)) ? ((*start__cell) = js::cast<js::Opt<js::Array<double>>>(::rs::models::rq::rankStartBasis(js::arg_copy(js::nullish<js::Array<js::Array<double>>>(xc, [&]() { return x; })), residuals))) : (*start__cell))));  // rq.ts:1615
+  bool moved = (!js::is_undefined(xc) && (j == js::deref(js::cast<js::Obj<::rs::_anon::rqRankOn_about>>(about), "k")->k));  // rq.ts:1619
+  js::Array<double> response = y;  // rq.ts:1620
+  double bj = js::get(scaled, j);  // rq.ts:1620
   if (moved) {
-    js::Array<double> fitted = js::cast<js::Array<double>>(js::cast<js::Array<js::Array<double>>>(xc).map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, js::cast<js::Array<double>>(centred)); }));  // rq.ts:1609
-    (response = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (((js::Math::abs((v - js::get(fitted, js::ii(i)))) <= ((64.0 * js::Number::EPSILON) * js::Math::abs(v))) ? 0.0 : (v - js::get(fitted, js::ii(i))))); })));  // rq.ts:1611
-    (bj = 0.0);  // rq.ts:1612
-  }  // rq.ts:1608
-  auto back = [&](double v) -> double { return (((v / js::get(kx, j))) * ky); };  // rq.ts:1614
+    js::Array<double> fitted = js::cast<js::Array<double>>(js::cast<js::Array<js::Array<double>>>(xc).map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, js::cast<js::Array<double>>(centred)); }));  // rq.ts:1622
+    (response = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (((js::Math::abs((v - js::get(fitted, js::ii(i)))) <= ((64.0 * js::Number::EPSILON) * js::Math::abs(v))) ? 0.0 : (v - js::get(fitted, js::ii(i))))); })));  // rq.ts:1624
+    (bj = 0.0);  // rq.ts:1625
+  }  // rq.ts:1621
+  auto back = [&](double v) -> double { return (((v / js::get(kx, j))) * ky); };  // rq.ts:1627
   auto end = [&](double direction) -> double {
-  double v = js::NaN;  // rq.ts:1617
+  double v = js::NaN;  // rq.ts:1630
   try {
-    (v = ::rs::models::rq::rqRankEndpoint(onSpan, js::arg_copy(response), j, tau, bj, startBasis, direction, critical));  // rq.ts:1619
+    (v = ::rs::models::rq::rqRankEndpoint(onSpan, js::arg_copy(response), j, tau, bj, startBasis, direction, critical));  // rq.ts:1632
   }
   catch (...) {
     js::Caught error = js::Caught::current();
     if (!(js::is_error(error, "RankPathError"))) {
-      js::rethrow(error);  // rq.ts:1621
-    }  // rq.ts:1621
-    return js::fn_of(ofTies, "ofTies")(j, direction);  // rq.ts:1622
+      js::rethrow(error);  // rq.ts:1634
+    }  // rq.ts:1634
+    return js::fn_of(ofTies, "ofTies")(j, direction);  // rq.ts:1635
   }
-  return ((v == bj) ? js::get(beta, j) : (moved ? (js::get(beta, j) + js::fn_of(back, "back")(v)) : js::fn_of(back, "back")(v)));  // rq.ts:1624
-};  // rq.ts:1616
-  return std::array<double, 2>{js::fn_of(end, "end")((-1.0)), js::fn_of(end, "end")(1.0)};  // rq.ts:1626
-};  // rq.ts:1600
+  return ((v == bj) ? js::get(beta, j) : (moved ? (js::get(beta, j) + js::fn_of(back, "back")(v)) : js::fn_of(back, "back")(v)));  // rq.ts:1637
+};  // rq.ts:1629
+  return std::array<double, 2>{js::fn_of(end, "end")((-1.0)), js::fn_of(end, "end")(1.0)};  // rq.ts:1639
+};  // rq.ts:1613
 }
 
-// rq.ts:1636
+// rq.ts:1649
 js::Obj<::rs::models::rq::RqSummaryResult> rqSummary(const js::Obj<::rs::models::rq::RqResult>& fit, const js::Opt<js::Obj<::rs::models::rq::RqSummaryOptions>>& options__arg) {
-  js::Obj<::rs::models::rq::RqSummaryOptions> options = js::defaulted<js::Obj<::rs::models::rq::RqSummaryOptions>>(options__arg, [&]() { return [&]() { auto __o110 = js::make<::rs::models::rq::RqSummaryOptions>();  return __o110; }(); });
-  if (!js::options_known(options, ::rs::models::rq::RQ_SUMMARY_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rq::RQ_SUMMARY_KEYS), js::arg_copy(js::String("rqSummary"))); }  // rq.ts:1638
-  js::Obj<::rs::models::rq::RqModel> model = js::deref(fit, "model")->model;  // rq.ts:1639
-  js::Opt<js::String> requestedSe = js::deref(options, "se")->se;  // rq.ts:1640
+  js::Obj<::rs::models::rq::RqSummaryOptions> options = js::defaulted<js::Obj<::rs::models::rq::RqSummaryOptions>>(options__arg, [&]() { return [&]() { auto __o121 = js::make<::rs::models::rq::RqSummaryOptions>();  return __o121; }(); });
+  if (!js::options_known(options, ::rs::models::rq::RQ_SUMMARY_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rq::RQ_SUMMARY_KEYS), js::arg_copy(js::String("rqSummary"))); }  // rq.ts:1651
+  js::Obj<::rs::models::rq::RqModel> model = js::deref(fit, "model")->model;  // rq.ts:1652
+  js::Opt<js::String> requestedSe = js::deref(options, "se")->se;  // rq.ts:1653
   if (((((!js::is_undefined(requestedSe) && (js::cast<js::String>(requestedSe) != js::String("nid"))) && (js::cast<js::String>(requestedSe) != js::String("rank"))) && (js::cast<js::String>(requestedSe) != js::String("ker"))) && (js::cast<js::String>(requestedSe) != js::String("boot")))) {
-    throw js::RangeError(js::concat(js::String("se = \""), requestedSe, js::String("\" is not supported; use \"rank\", \"nid\", \"ker\" or \"boot\"")));  // rq.ts:1642
-  }  // rq.ts:1641
+    throw js::RangeError(js::concat(js::String("se = \""), requestedSe, js::String("\" is not supported; use \"rank\", \"nid\", \"ker\" or \"boot\"")));  // rq.ts:1655
+  }  // rq.ts:1654
   if ((((!js::is_undefined(js::deref(options, "R")->R) || !js::is_undefined(js::deref(options, "bsmethod")->bsmethod))) && !js::seq(requestedSe, js::String("boot")))) {
-    throw js::RangeError(js::String("R and bsmethod apply to se = \"boot\" only"));  // rq.ts:1644
-  }  // rq.ts:1643
-  if ((!js::is_undefined(js::deref(options, "bsmethod")->bsmethod) && (js::cast<js::String>(js::deref(options, "bsmethod")->bsmethod) != js::String("xy")))) {
-    throw js::RangeError(js::String("bsmethod = \"xy\" is the only bootstrap method supported"));  // rq.ts:1645
-  }  // rq.ts:1645
-  double draws = js::nullish<double>(js::deref(options, "R")->R, [&]() { return 200.0; });  // rq.ts:1646
-  if ((!js::Number::isInteger(draws) || (draws < 2.0))) {
-    throw js::RangeError(js::String("R must be an integer of at least 2"));  // rq.ts:1647
-  }  // rq.ts:1647
-  js::String se = js::nullish<js::String>(requestedSe, [&]() { return (((js::length(js::deref(model, "y")->y) <= 1000.0) ? js::String("rank") : js::String("nid"))); });  // rq.ts:1648
-  if ((!js::is_undefined(js::deref(options, "iid")->iid) && !js::is_boolean(js::deref(options, "iid")->iid))) {
-    throw js::TypeError(js::String("iid must be true or false"));  // rq.ts:1651
-  }  // rq.ts:1651
-  if (((se == std::string_view("rank", 4)) && js::seq(js::deref(options, "iid")->iid, false))) {
-    throw js::RangeError(js::String("se = \"rank\", iid = false is not supported; omit iid or use se = \"nid\""));  // rq.ts:1653
-  }  // rq.ts:1652
-  double level = js::nullish<double>(js::deref(options, "level")->level, [&]() { return (((se == std::string_view("rank", 4)) ? 0.9 : 0.95)); });  // rq.ts:1655
-  if (!(((level > 0.0) && (level < 1.0)))) {
-    throw js::RangeError(js::String("level must be between 0 and 1"));  // rq.ts:1656
+    throw js::RangeError(js::String("R and bsmethod apply to se = \"boot\" only"));  // rq.ts:1657
   }  // rq.ts:1656
-  js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(js::deref(fit, "warnings")->warnings)}.a;  // rq.ts:1657
+  if ((!js::is_undefined(js::deref(options, "bsmethod")->bsmethod) && (js::cast<js::String>(js::deref(options, "bsmethod")->bsmethod) != js::String("xy")))) {
+    throw js::RangeError(js::String("bsmethod = \"xy\" is the only bootstrap method supported"));  // rq.ts:1658
+  }  // rq.ts:1658
+  double draws = js::nullish<double>(js::deref(options, "R")->R, [&]() { return 200.0; });  // rq.ts:1659
+  if ((!js::Number::isInteger(draws) || (draws < 2.0))) {
+    throw js::RangeError(js::String("R must be an integer of at least 2"));  // rq.ts:1660
+  }  // rq.ts:1660
+  js::String se = js::nullish<js::String>(requestedSe, [&]() { return (((js::length(js::deref(model, "y")->y) <= 1000.0) ? js::String("rank") : js::String("nid"))); });  // rq.ts:1661
+  if ((!js::is_undefined(js::deref(options, "iid")->iid) && !js::is_boolean(js::deref(options, "iid")->iid))) {
+    throw js::TypeError(js::String("iid must be true or false"));  // rq.ts:1664
+  }  // rq.ts:1664
+  if (((se == std::string_view("rank", 4)) && js::seq(js::deref(options, "iid")->iid, false))) {
+    throw js::RangeError(js::String("se = \"rank\", iid = false is not supported; omit iid or use se = \"nid\""));  // rq.ts:1666
+  }  // rq.ts:1665
+  double level = js::nullish<double>(js::deref(options, "level")->level, [&]() { return (((se == std::string_view("rank", 4)) ? 0.9 : 0.95)); });  // rq.ts:1668
+  if (!(((level > 0.0) && (level < 1.0)))) {
+    throw js::RangeError(js::String("level must be between 0 and 1"));  // rq.ts:1669
+  }  // rq.ts:1669
+  js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(js::deref(fit, "warnings")->warnings)}.a;  // rq.ts:1670
   if ((se == std::string_view("rank", 4))) {
-    js::Array<js::Obj<::rs::models::rq::RqCoefficientSummary>> coefficients = js::Array<js::Obj<::rs::models::rq::RqCoefficientSummary>>{};  // rq.ts:1659
-    bool lost = (!js::is_undefined(::rs::models::rq::designCentering(js::arg_copy(js::deref(model, "x")->x))) && js::seq(::rs::models::rq::rqFarModel(model), js::String("lost")));  // rq.ts:1660
+    js::Array<js::Obj<::rs::models::rq::RqCoefficientSummary>> coefficients = js::Array<js::Obj<::rs::models::rq::RqCoefficientSummary>>{};  // rq.ts:1672
+    bool lost = (!js::is_undefined(::rs::models::rq::designCentering(js::arg_copy(js::deref(model, "x")->x))) && js::seq(::rs::models::rq::rqFarModel(model), js::String("lost")));  // rq.ts:1673
     if (lost) {
-      warnings.push(::rs::models::rq::LOST);  // rq.ts:1661
-    }  // rq.ts:1661
+      warnings.push(::rs::models::rq::LOST);  // rq.ts:1674
+    }  // rq.ts:1674
     for (double k = 0.0; (k < js::length(js::deref(model, "tau")->tau)); k++) {
       js::Array<double> beta = js::cast<js::Array<double>>(js::deref(model, "columnNames")->columnNames.map([&](js::String term) -> double {
-  std::variant<double, js::Array<double>> raw = js::get(js::deref(fit, "coefficients")->coefficients, term);  // rq.ts:1664
-  return (js::Array_isArray(raw) ? js::get_elem<double>(raw, k) : js::cast<double>(raw));  // rq.ts:1665
-}));  // rq.ts:1663
-      js::Array<std::array<double, 2>> intervals = (lost ? js::cast<js::Array<std::array<double, 2>>>(beta.map([&]() -> std::array<double, 2> { return std::array<double, 2>{js::NaN, js::NaN}; })) : ::rs::models::rq::rqRankIntervals(model, beta, js::get(js::deref(model, "tau")->tau, js::ii(k)), level));  // rq.ts:1667
+  std::variant<double, js::Array<double>> raw = js::get(js::deref(fit, "coefficients")->coefficients, term);  // rq.ts:1677
+  return (js::Array_isArray(raw) ? js::get_elem<double>(raw, k) : js::cast<double>(raw));  // rq.ts:1678
+}));  // rq.ts:1676
+      js::Array<std::array<double, 2>> intervals = (lost ? js::cast<js::Array<std::array<double, 2>>>(beta.map([&]() -> std::array<double, 2> { return std::array<double, 2>{js::NaN, js::NaN}; })) : ::rs::models::rq::rqRankIntervals(model, beta, js::get(js::deref(model, "tau")->tau, js::ii(k)), level));  // rq.ts:1680
       js::deref(model, "columnNames")->columnNames.forEach([&](js::String term, double j) -> void {
-  auto __d111 = js::get(intervals, js::ii(j));  // rq.ts:1669
-  double lower = __d111[0];
-  double upper = __d111[1];
-  coefficients.push([&]() { auto __o112 = js::make<::rs::models::rq::RqCoefficientSummary>(); __o112->tau = js::get(js::deref(model, "tau")->tau, js::ii(k)); __o112->term = term; __o112->estimate = js::get(beta, js::ii(j)); __o112->stdError = js::NaN; __o112->statistic = js::NaN; __o112->pValue = js::NaN; __o112->lower = js::cast<js::Opt<double>>(lower); __o112->upper = js::cast<js::Opt<double>>(upper); return __o112; }());  // rq.ts:1670
-});  // rq.ts:1668
-    }  // rq.ts:1662
-    return js::cast<js::Obj<::rs::models::rq::RqSummaryResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::rqSummary_Anon>>(js::arg_copy(js::String("rqSummary")), [&]() { auto __o113 = js::make<::rs::_anon::rqSummary_Anon>(); __o113->coefficients = coefficients; __o113->se = se; __o113->warnings = warnings; return __o113; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // rq.ts:1673
-  }  // rq.ts:1658
+  auto __d122 = js::get(intervals, js::ii(j));  // rq.ts:1682
+  double lower = __d122[0];
+  double upper = __d122[1];
+  coefficients.push([&]() { auto __o123 = js::make<::rs::models::rq::RqCoefficientSummary>(); __o123->tau = js::get(js::deref(model, "tau")->tau, js::ii(k)); __o123->term = term; __o123->estimate = js::get(beta, js::ii(j)); __o123->stdError = js::NaN; __o123->statistic = js::NaN; __o123->pValue = js::NaN; __o123->lower = js::cast<js::Opt<double>>(lower); __o123->upper = js::cast<js::Opt<double>>(upper); return __o123; }());  // rq.ts:1683
+});  // rq.ts:1681
+    }  // rq.ts:1675
+    return js::cast<js::Obj<::rs::models::rq::RqSummaryResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::rqSummary_Anon>>(js::arg_copy(js::String("rqSummary")), [&]() { auto __o124 = js::make<::rs::_anon::rqSummary_Anon>(); __o124->coefficients = coefficients; __o124->se = se; __o124->warnings = warnings; return __o124; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // rq.ts:1686
+  }  // rq.ts:1671
   if (((((se == std::string_view("ker", 3)) || (se == std::string_view("boot", 4)))) && js::deref(model, "weights")->weights.some([&](double w) -> bool { return (w != 1.0); }))) {
-    throw js::RangeError(js::concat(js::String("se = \""), se, js::String("\" with weights is not supported")));  // rq.ts:1678
-  }  // rq.ts:1677
-  js::Array<js::Array<js::Array<double>>> covariances = js::cast<js::Array<js::Array<js::Array<double>>>>(js::deref(model, "tau")->tau.map([&](double tau, double k) -> js::Array<js::Array<double>> { return ((se == std::string_view("ker", 3)) ? ::rs::models::rq::rqKerCovariance(model, tau, js::arg_copy(fit), k, warnings) : ((se == std::string_view("boot", 4)) ? ::rs::models::rq::rqBootCovariance(model, tau, draws, warnings) : ::rs::models::rq::rqNidCovariance(model, tau, 0.95, js::cast<js::Opt<js::Array<js::String>>>(warnings)))); }));  // rq.ts:1679
-  js::Array<js::Obj<::rs::models::rq::RqCoefficientSummary>> coefficients = js::Array<js::Obj<::rs::models::rq::RqCoefficientSummary>>{};  // rq.ts:1682
-  js::Opt<std::function<double(double, js::Array<double>)>> rounding = ((se == std::string_view("boot", 4)) ? js::cast<js::Opt<std::function<double(double, js::Array<double>)>>>(::rs::models::rq::rqRounding(model)) : js::cast<js::Opt<std::function<double(double, js::Array<double>)>>>(js::undefined));  // rq.ts:1683
+    throw js::RangeError(js::concat(js::String("se = \""), se, js::String("\" with weights is not supported")));  // rq.ts:1691
+  }  // rq.ts:1690
+  js::Array<js::Array<js::Array<double>>> covariances = js::cast<js::Array<js::Array<js::Array<double>>>>(js::deref(model, "tau")->tau.map([&](double tau, double k) -> js::Array<js::Array<double>> { return ((se == std::string_view("ker", 3)) ? ::rs::models::rq::rqKerCovariance(model, tau, js::arg_copy(fit), k, warnings) : ((se == std::string_view("boot", 4)) ? ::rs::models::rq::rqBootCovariance(model, tau, draws, warnings) : ::rs::models::rq::rqNidCovariance(model, tau, 0.95, js::cast<js::Opt<js::Array<js::String>>>(warnings)))); }));  // rq.ts:1692
+  js::Array<js::Obj<::rs::models::rq::RqCoefficientSummary>> coefficients = js::Array<js::Obj<::rs::models::rq::RqCoefficientSummary>>{};  // rq.ts:1695
+  js::Opt<std::function<double(double, js::Array<double>)>> rounding = ((se == std::string_view("boot", 4)) ? js::cast<js::Opt<std::function<double(double, js::Array<double>)>>>(::rs::models::rq::rqRounding(model)) : js::cast<js::Opt<std::function<double(double, js::Array<double>)>>>(js::undefined));  // rq.ts:1696
   for (double k = 0.0; (k < js::length(js::deref(model, "tau")->tau)); k++) {
     for (double j = 0.0; (j < js::length(js::deref(model, "columnNames")->columnNames)); j++) {
-      js::String term = js::get(js::deref(model, "columnNames")->columnNames, js::ii(j));  // rq.ts:1685
-      std::variant<double, js::Array<double>> raw = js::get(js::deref(fit, "coefficients")->coefficients, term);  // rq.ts:1686
-      double estimate = (js::Array_isArray(raw) ? js::get_elem<double>(raw, k) : js::cast<double>(raw));  // rq.ts:1687
-      double stdError = js::Math::sqrt(js::get(js::get_row(js::get_row(covariances, js::ii(k)), js::ii(j)), js::ii(j)));  // rq.ts:1688
+      js::String term = js::get(js::deref(model, "columnNames")->columnNames, js::ii(j));  // rq.ts:1698
+      std::variant<double, js::Array<double>> raw = js::get(js::deref(fit, "coefficients")->coefficients, term);  // rq.ts:1699
+      double estimate = (js::Array_isArray(raw) ? js::get_elem<double>(raw, k) : js::cast<double>(raw));  // rq.ts:1700
+      double stdError = js::Math::sqrt(js::get(js::get_row(js::get_row(covariances, js::ii(k)), js::ii(j)), js::ii(j)));  // rq.ts:1701
       auto beta = [&]() -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(model, "columnNames")->columnNames.map([&](js::String name) -> double {
-  std::variant<double, js::Array<double>> b = js::get(js::deref(fit, "coefficients")->coefficients, name);  // rq.ts:1689
-  return (js::Array_isArray(b) ? js::get_elem<double>(b, k) : js::cast<double>(b));  // rq.ts:1689
-})); };  // rq.ts:1689
-      double statistic = ((((stdError == 0.0) && (se == std::string_view("boot", 4))) && (js::Math::abs(estimate) <= js::fn_of(js::cast<std::function<double(double, js::Array<double>)>>(rounding), "rounding!")(j, js::fn_of(beta, "beta")()))) ? js::NaN : (estimate / stdError));  // rq.ts:1691
-      double pValue = (2.0 * (js::cast<double>([&]() -> std::variant<double, js::Array<double>, js::Float64Array> { auto __arg114 = js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(statistic)))); auto __arg115 = js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((js::length(js::deref(model, "y")->y) - js::length(js::deref(model, "columnNames")->columnNames)))); return ::rs::distributions::t::pt(__arg114, __arg115); }())));  // rq.ts:1692
-      coefficients.push([&]() { auto __o116 = js::make<::rs::models::rq::RqCoefficientSummary>(); __o116->tau = js::get(js::deref(model, "tau")->tau, js::ii(k)); __o116->term = term; __o116->estimate = estimate; __o116->stdError = stdError; __o116->statistic = statistic; __o116->pValue = pValue; return __o116; }());  // rq.ts:1693
-    }  // rq.ts:1684
-  }  // rq.ts:1684
-  return js::cast<js::Obj<::rs::models::rq::RqSummaryResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::rqSummary_Anon2>>(js::arg_copy(js::String("rqSummary")), [&]() { auto __o117 = js::make<::rs::_anon::rqSummary_Anon2>(); __o117->coefficients = coefficients; if (js::truthy(js::deref(options, "covariance")->covariance)) { __o117->covariance = js::cast<js::Opt<js::Array<js::Array<js::Array<double>>>>>(covariances); } __o117->se = se; __o117->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(warnings))}.a; return __o117; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // rq.ts:1695
+  std::variant<double, js::Array<double>> b = js::get(js::deref(fit, "coefficients")->coefficients, name);  // rq.ts:1702
+  return (js::Array_isArray(b) ? js::get_elem<double>(b, k) : js::cast<double>(b));  // rq.ts:1702
+})); };  // rq.ts:1702
+      double statistic = ((((stdError == 0.0) && (se == std::string_view("boot", 4))) && (js::Math::abs(estimate) <= js::fn_of(js::cast<std::function<double(double, js::Array<double>)>>(rounding), "rounding!")(j, js::fn_of(beta, "beta")()))) ? js::NaN : (estimate / stdError));  // rq.ts:1704
+      double pValue = (2.0 * (js::cast<double>([&]() -> std::variant<double, js::Array<double>, js::Float64Array> { auto __arg125 = js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(statistic)))); auto __arg126 = js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((js::length(js::deref(model, "y")->y) - js::length(js::deref(model, "columnNames")->columnNames)))); return ::rs::distributions::t::pt(__arg125, __arg126); }())));  // rq.ts:1705
+      coefficients.push([&]() { auto __o127 = js::make<::rs::models::rq::RqCoefficientSummary>(); __o127->tau = js::get(js::deref(model, "tau")->tau, js::ii(k)); __o127->term = term; __o127->estimate = estimate; __o127->stdError = stdError; __o127->statistic = statistic; __o127->pValue = pValue; return __o127; }());  // rq.ts:1706
+    }  // rq.ts:1697
+  }  // rq.ts:1697
+  return js::cast<js::Obj<::rs::models::rq::RqSummaryResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::rqSummary_Anon2>>(js::arg_copy(js::String("rqSummary")), [&]() { auto __o128 = js::make<::rs::_anon::rqSummary_Anon2>(); __o128->coefficients = coefficients; if (js::truthy(js::deref(options, "covariance")->covariance)) { __o128->covariance = js::cast<js::Opt<js::Array<js::Array<js::Array<double>>>>>(covariances); } __o128->se = se; __o128->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(warnings))}.a; return __o128; }(), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // rq.ts:1708
 }
 
-// rq.ts:1705
+// rq.ts:1718
 js::Obj<::rs::models::rq::RqPredictResult> rqPredictInterval(const js::Obj<::rs::models::rq::RqResult>& fit, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& newdata, const js::Opt<js::Obj<::rs::models::rq::RqPredictOptions>>& options__arg) {
-  js::Obj<::rs::models::rq::RqPredictOptions> options = js::defaulted<js::Obj<::rs::models::rq::RqPredictOptions>>(options__arg, [&]() { return [&]() { auto __o119 = js::make<::rs::models::rq::RqPredictOptions>();  return __o119; }(); });
-  if (!js::options_known(options, ::rs::models::rq::RQ_PREDICT_INTERVAL_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rq::RQ_PREDICT_INTERVAL_KEYS), js::arg_copy(js::String("rqPredictInterval"))); }  // rq.ts:1707
-  if (js::Value __c120 = js::string_option(options, js::String("type")); !js::is_undefined(__c120)) { ::rs::internal::checkOptions::checkOptionChoice(__c120, js::arg_copy(js::String("type")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rq::RQ_PREDICT_INTERVAL_TYPE_VALUES), js::arg_copy(js::String("rqPredictInterval")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rq.ts:1708
+  js::Obj<::rs::models::rq::RqPredictOptions> options = js::defaulted<js::Obj<::rs::models::rq::RqPredictOptions>>(options__arg, [&]() { return [&]() { auto __o130 = js::make<::rs::models::rq::RqPredictOptions>();  return __o130; }(); });
+  if (!js::options_known(options, ::rs::models::rq::RQ_PREDICT_INTERVAL_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rq::RQ_PREDICT_INTERVAL_KEYS), js::arg_copy(js::String("rqPredictInterval"))); }  // rq.ts:1720
+  if (js::Value __c131 = js::string_option(options, js::String("type")); !js::is_undefined(__c131)) { ::rs::internal::checkOptions::checkOptionChoice(__c131, js::arg_copy(js::String("type")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::rq::RQ_PREDICT_INTERVAL_TYPE_VALUES), js::arg_copy(js::String("rqPredictInterval")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rq.ts:1721
   for (js::String key : js::arg_copy(js::Object_keys(options))) {
     if (!js::Array<js::String>{js::String("interval"), js::String("type"), js::String("level")}.includes(key)) {
-      throw js::TypeError(js::concat(js::concat(js::String("unused argument ("), key), js::String(")")));  // rq.ts:1709
-    }  // rq.ts:1709
-  }  // rq.ts:1709
-  js::String interval = js::nullish<js::String>(js::deref(options, "interval")->interval, [&]() { return js::String("none"); });  // rq.ts:1710
-  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("none"); });  // rq.ts:1711
-  double level = js::nullish<double>(js::deref(options, "level")->level, [&]() { return 0.95; });  // rq.ts:1712
+      throw js::TypeError(js::concat(js::concat(js::String("unused argument ("), key), js::String(")")));  // rq.ts:1722
+    }  // rq.ts:1722
+  }  // rq.ts:1722
+  js::String interval = js::nullish<js::String>(js::deref(options, "interval")->interval, [&]() { return js::String("none"); });  // rq.ts:1723
+  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("none"); });  // rq.ts:1724
+  double level = js::nullish<double>(js::deref(options, "level")->level, [&]() { return 0.95; });  // rq.ts:1725
   if (!(((level > 0.0) && (level < 1.0)))) {
-    throw js::RangeError(js::String("level must be between 0 and 1"));  // rq.ts:1713
-  }  // rq.ts:1713
-  std::variant<js::Array<double>, js::Array<js::Array<double>>> predicted = ::rs::models::rq::rqPredict(fit, newdata);  // rq.ts:1714
+    throw js::RangeError(js::String("level must be between 0 and 1"));  // rq.ts:1726
+  }  // rq.ts:1726
+  std::variant<js::Array<double>, js::Array<js::Array<double>>> predicted = ::rs::models::rq::rqPredict(fit, newdata);  // rq.ts:1727
   if ((interval == std::string_view("none", 4))) {
-    return js::cast<js::Obj<::rs::models::rq::RqPredictResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::rqPredictInterval_Anon>>([&]() { auto __o121 = js::make<::rs::_anon::rqPredictInterval_Anon>(); __o121->fit = predicted; __o121->level = level; __o121->type = type; return __o121; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::rq::RqResult>>{fit}))));  // rq.ts:1715
-  }  // rq.ts:1715
+    return js::cast<js::Obj<::rs::models::rq::RqPredictResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::rqPredictInterval_Anon>>([&]() { auto __o132 = js::make<::rs::_anon::rqPredictInterval_Anon>(); __o132->fit = predicted; __o132->level = level; __o132->type = type; return __o132; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::rq::RqResult>>{fit}))));  // rq.ts:1728
+  }  // rq.ts:1728
   if ((interval != std::string_view("confidence", 10))) {
-    throw js::RangeError(js::String("interval must be 'none' or 'confidence'"));  // rq.ts:1716
-  }  // rq.ts:1716
+    throw js::RangeError(js::String("interval must be 'none' or 'confidence'"));  // rq.ts:1729
+  }  // rq.ts:1729
   if ((type == std::string_view("percentile", 10))) {
-    throw js::RangeError(js::String("percentile prediction intervals require bootstrap inference"));  // rq.ts:1717
-  }  // rq.ts:1717
-  js::Obj<::rs::models::rq::RqModel> model = js::deref(fit, "model")->model;  // rq.ts:1718
+    throw js::RangeError(js::String("percentile prediction intervals require bootstrap inference"));  // rq.ts:1730
+  }  // rq.ts:1730
+  js::Obj<::rs::models::rq::RqModel> model = js::deref(fit, "model")->model;  // rq.ts:1731
   if ((js::length(js::deref(model, "tau")->tau) != 1.0)) {
-    throw js::RangeError(js::String("confidence intervals currently require a single tau"));  // rq.ts:1719
-  }  // rq.ts:1719
-  js::Array<js::Array<double>> matrix = ::rs::models::rq::newdataMatrix(fit, newdata);  // rq.ts:1720
-  double tau = js::get(js::deref(model, "tau")->tau, js::ii(0.0));  // rq.ts:1721
-  js::Array<double> lower = js::hole<js::Array<double>>();  // rq.ts:1722
-  js::Array<double> upper = js::hole<js::Array<double>>();  // rq.ts:1723
+    throw js::RangeError(js::String("confidence intervals currently require a single tau"));  // rq.ts:1732
+  }  // rq.ts:1732
+  js::Array<js::Array<double>> matrix = ::rs::models::rq::newdataMatrix(fit, newdata);  // rq.ts:1733
+  double tau = js::get(js::deref(model, "tau")->tau, js::ii(0.0));  // rq.ts:1734
+  js::Array<double> lower = js::hole<js::Array<double>>();  // rq.ts:1735
+  js::Array<double> upper = js::hole<js::Array<double>>();  // rq.ts:1736
   if ((type == std::string_view("direct", 6))) {
-    double h = ::rs::models::rq::rqBandwidth(js::length(js::deref(model, "y")->y), tau, level);  // rq.ts:1725
+    double h = ::rs::models::rq::rqBandwidth(js::length(js::deref(model, "y")->y), tau, level);  // rq.ts:1738
     if (!((((tau - h) > 0.0) && ((tau + h) < 1.0)))) {
-      throw js::RangeError(js::String("direct interval bandwidth leaves the unit interval"));  // rq.ts:1726
-    }  // rq.ts:1726
-    js::Array<double> lo = js::deref(::rs::models::rq::fitOne(js::arg_copy(js::deref(model, "x")->x), js::arg_copy(js::deref(model, "y")->y), js::arg_copy(js::deref(model, "weights")->weights), (tau - h), js::arg_copy(js::deref(model, "method")->method), js::arg_copy(::rs::models::rq::defaultLimits(js::arg_copy(js::deref(model, "x")->x), 500.0)), 1e-12), "beta")->beta;  // rq.ts:1727
-    js::Array<double> hi = js::deref(::rs::models::rq::fitOne(js::arg_copy(js::deref(model, "x")->x), js::arg_copy(js::deref(model, "y")->y), js::arg_copy(js::deref(model, "weights")->weights), (tau + h), js::arg_copy(js::deref(model, "method")->method), js::arg_copy(::rs::models::rq::defaultLimits(js::arg_copy(js::deref(model, "x")->x), 500.0)), 1e-12), "beta")->beta;  // rq.ts:1728
-    (lower = js::cast<js::Array<double>>(matrix.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, lo); })));  // rq.ts:1729
-    (upper = js::cast<js::Array<double>>(matrix.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, hi); })));  // rq.ts:1730
-  }  // rq.ts:1724
+      throw js::RangeError(js::String("direct interval bandwidth leaves the unit interval"));  // rq.ts:1739
+    }  // rq.ts:1739
+    js::Array<double> lo = js::deref(::rs::models::rq::fitOne(js::arg_copy(js::deref(model, "x")->x), js::arg_copy(js::deref(model, "y")->y), js::arg_copy(js::deref(model, "weights")->weights), (tau - h), js::arg_copy(js::deref(model, "method")->method), js::arg_copy(::rs::models::rq::defaultLimits(js::arg_copy(js::deref(model, "x")->x), 500.0)), 1e-12), "beta")->beta;  // rq.ts:1740
+    js::Array<double> hi = js::deref(::rs::models::rq::fitOne(js::arg_copy(js::deref(model, "x")->x), js::arg_copy(js::deref(model, "y")->y), js::arg_copy(js::deref(model, "weights")->weights), (tau + h), js::arg_copy(js::deref(model, "method")->method), js::arg_copy(::rs::models::rq::defaultLimits(js::arg_copy(js::deref(model, "x")->x), 500.0)), 1e-12), "beta")->beta;  // rq.ts:1741
+    (lower = js::cast<js::Array<double>>(matrix.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, lo); })));  // rq.ts:1742
+    (upper = js::cast<js::Array<double>>(matrix.map([&](js::Array<double> row) -> double { return ::rs::internal::denseHelpers::dot(row, hi); })));  // rq.ts:1743
+  }  // rq.ts:1737
   else {
     if ((type == std::string_view("none", 4))) {
-      js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>> far_ = ::rs::models::rq::rqFarModel(model);  // rq.ts:1735
+      js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>> far_ = ::rs::models::rq::rqFarModel(model);  // rq.ts:1748
       if (js::seq(far_, js::String("lost"))) {
-        ::rs::internal::warnings::reportWarnings(js::arg_copy(js::String("rqPredictInterval")), js::arg_copy(js::Array<js::String>{::rs::models::rq::LOST}));  // rq.ts:1737
-        js::Array<double> none = js::visit_as<js::Array<double>>(predicted, [&](const auto& __v122) { return js::as_array(__v122).map([&]() -> double { return js::NaN; }); });  // rq.ts:1738
-        return js::cast<js::Obj<::rs::models::rq::RqPredictResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::rqPredictInterval_Anon2>>([&]() { auto __o123 = js::make<::rs::_anon::rqPredictInterval_Anon2>(); __o123->fit = predicted; __o123->lower = none; __o123->upper = none.slice(); __o123->level = level; __o123->type = type; return __o123; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::rq::RqResult>>{fit}))));  // rq.ts:1739
-      }  // rq.ts:1736
-      js::Array<js::Array<double>> cov = ::rs::models::rq::rqNidCovarianceOf(js::arg_copy(js::nullish<js::Obj<::rs::models::rq::RqModel>>([&]() -> js::Opt<js::Obj<::rs::models::rq::RqModel>> { auto __o124 = far_; if (js::is_nullish(__o124)) return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::undefined); return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::deref(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(__o124), "model")->model); }(), [&]() { return model; })), tau, 0.95);  // rq.ts:1741
-      js::Array<double> beta = js::cast<js::Array<double>>(js::deref(model, "columnNames")->columnNames.map([&](js::String name) -> double { return js::cast<double>(js::get_opt(js::deref(fit, "coefficients")->coefficients, name)); }));  // rq.ts:1742
-      double critical = js::cast<double>(::rs::distributions::t::qt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + level)) / 2.0))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((js::length(js::deref(model, "y")->y) - js::length(js::deref(model, "columnNames")->columnNames))))));  // rq.ts:1743
-      (lower = js::Array<double>{});  // rq.ts:1744
-      (upper = js::Array<double>{});  // rq.ts:1745
+        ::rs::internal::warnings::reportWarnings(js::arg_copy(js::String("rqPredictInterval")), js::arg_copy(js::Array<js::String>{::rs::models::rq::LOST}));  // rq.ts:1750
+        js::Array<double> none = js::visit_as<js::Array<double>>(predicted, [&](const auto& __v133) { return js::as_array(__v133).map([&]() -> double { return js::NaN; }); });  // rq.ts:1751
+        return js::cast<js::Obj<::rs::models::rq::RqPredictResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::rqPredictInterval_Anon2>>([&]() { auto __o134 = js::make<::rs::_anon::rqPredictInterval_Anon2>(); __o134->fit = predicted; __o134->lower = none; __o134->upper = none.slice(); __o134->level = level; __o134->type = type; return __o134; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::rq::RqResult>>{fit}))));  // rq.ts:1752
+      }  // rq.ts:1749
+      js::Array<js::Array<double>> cov = ::rs::models::rq::rqNidCovarianceOf(js::arg_copy(js::nullish<js::Obj<::rs::models::rq::RqModel>>([&]() -> js::Opt<js::Obj<::rs::models::rq::RqModel>> { auto __o135 = far_; if (js::is_nullish(__o135)) return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::undefined); return js::cast<js::Opt<js::Obj<::rs::models::rq::RqModel>>>(js::deref(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(__o135), "model")->model); }(), [&]() { return model; })), tau, 0.95);  // rq.ts:1754
+      js::Array<double> beta = js::cast<js::Array<double>>(js::deref(model, "columnNames")->columnNames.map([&](js::String name) -> double { return js::cast<double>(js::get_opt(js::deref(fit, "coefficients")->coefficients, name)); }));  // rq.ts:1755
+      double critical = js::cast<double>(::rs::distributions::t::qt(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((((1.0 + level)) / 2.0))), js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((js::length(js::deref(model, "y")->y) - js::length(js::deref(model, "columnNames")->columnNames))))));  // rq.ts:1756
+      (lower = js::Array<double>{});  // rq.ts:1757
+      (upper = js::Array<double>{});  // rq.ts:1758
       for (js::Array<double> row : js::arg_copy(matrix)) {
-        js::Array<double> z = (js::is_undefined(far_) ? row : ::rs::models::rqPolish::coordinateRow(js::cast<js::Obj<::rs::_anon::coordinateRow_arg0>>(far_), row));  // rq.ts:1747
-        double variance = ::rs::internal::denseHelpers::dot(z, js::arg_copy(js::cast<js::Array<double>>(cov.map([&](js::Array<double> r) -> double { return ::rs::internal::denseHelpers::dot(r, z); }))));  // rq.ts:1748
-        double center = ::rs::internal::denseHelpers::dot(row, beta);  // rq.ts:1749
-        double half = (critical * js::Math::sqrt(js::Math::max(0.0, variance)));  // rq.ts:1750
-        lower.push((center - half));  // rq.ts:1751
-        upper.push((center + half));  // rq.ts:1752
-      }  // rq.ts:1746
-    }  // rq.ts:1731
+        js::Array<double> z = (js::is_undefined(far_) ? row : ::rs::models::rqPolish::coordinateRow(js::cast<js::Obj<::rs::_anon::coordinateRow_arg0>>(far_), row));  // rq.ts:1760
+        double variance = ::rs::internal::denseHelpers::dot(z, js::arg_copy(js::cast<js::Array<double>>(cov.map([&](js::Array<double> r) -> double { return ::rs::internal::denseHelpers::dot(r, z); }))));  // rq.ts:1761
+        double center = ::rs::internal::denseHelpers::dot(row, beta);  // rq.ts:1762
+        double half = (critical * js::Math::sqrt(js::Math::max(0.0, variance)));  // rq.ts:1763
+        lower.push((center - half));  // rq.ts:1764
+        upper.push((center + half));  // rq.ts:1765
+      }  // rq.ts:1759
+    }  // rq.ts:1744
     else {
-      throw js::RangeError(js::String("type must be 'none', 'direct' or 'percentile'"));  // rq.ts:1754
+      throw js::RangeError(js::String("type must be 'none', 'direct' or 'percentile'"));  // rq.ts:1767
     }
   }
-  return js::cast<js::Obj<::rs::models::rq::RqPredictResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::rqPredictInterval_Anon3>>([&]() { auto __o125 = js::make<::rs::_anon::rqPredictInterval_Anon3>(); __o125->fit = predicted; __o125->lower = lower; __o125->upper = upper; __o125->level = level; __o125->type = type; return __o125; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::rq::RqResult>>{fit}))));  // rq.ts:1755
+  return js::cast<js::Obj<::rs::models::rq::RqPredictResult>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::rqPredictInterval_Anon3>>([&]() { auto __o136 = js::make<::rs::_anon::rqPredictInterval_Anon3>(); __o136->fit = predicted; __o136->lower = lower; __o136->upper = upper; __o136->level = level; __o136->type = type; return __o136; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::models::rq::RqResult>>{fit}))));  // rq.ts:1768
 }
 
-// rq.ts:1783
+// rq.ts:1796
 std::variant<js::Array<js::Obj<::rs::models::rq::RqWaldResult>>, js::Obj<::rs::models::rq::RqWaldResult>> rqAnova(const js::Obj<::rs::models::rq::RqResult>& fit, const js::Opt<std::variant<bool, js::Obj<::rs::models::rq::RqResult>>>& reducedOrJoint) {
   if ((js::is_object(reducedOrJoint) && !js::is_null_value(reducedOrJoint))) {
-    js::Obj<::rs::models::rq::RqModel> model = js::deref(fit, "model")->model;  // rq.ts:1785
-    js::Obj<::rs::models::rq::RqModel> smallModel = js::deref(js::cast<js::Obj<::rs::models::rq::RqResult>>(reducedOrJoint), "model")->model;  // rq.ts:1786
+    js::Obj<::rs::models::rq::RqModel> model = js::deref(fit, "model")->model;  // rq.ts:1798
+    js::Obj<::rs::models::rq::RqModel> smallModel = js::deref(js::cast<js::Obj<::rs::models::rq::RqResult>>(reducedOrJoint), "model")->model;  // rq.ts:1799
     if ((((js::length(js::deref(model, "tau")->tau) != 1.0) || (js::length(js::deref(smallModel, "tau")->tau) != 1.0)) || !js::seq(js::get_opt(js::deref(model, "tau")->tau, js::ii(0.0)), js::get_opt(js::deref(smallModel, "tau")->tau, js::ii(0.0))))) {
-      throw js::RangeError(js::String("nested Wald comparison requires two fits at the same single tau"));  // rq.ts:1788
-    }  // rq.ts:1787
+      throw js::RangeError(js::String("nested Wald comparison requires two fits at the same single tau"));  // rq.ts:1801
+    }  // rq.ts:1800
     if (((js::length(js::deref(model, "y")->y) == js::length(js::deref(smallModel, "y")->y)) && js::deref(model, "y")->y.some([&](double v, double i) -> bool { return !js::seq(v, js::get_opt(js::deref(smallModel, "y")->y, js::ii(i))); }))) {
-      throw js::RangeError(js::String("nested Wald comparison requires the same response"));  // rq.ts:1791
-    }  // rq.ts:1790
+      throw js::RangeError(js::String("nested Wald comparison requires the same response"));  // rq.ts:1804
+    }  // rq.ts:1803
     if (((js::length(js::deref(model, "y")->y) != js::length(js::deref(smallModel, "y")->y)) || js::deref(model, "weights")->weights.some([&](double w, double i) -> bool { return !js::seq(w, js::get_opt(js::deref(smallModel, "weights")->weights, js::ii(i))); }))) {
-      throw js::RangeError(js::String("nested Wald comparison requires the same observations and weights"));  // rq.ts:1794
-    }  // rq.ts:1793
-    auto same = [&](double i, double j) -> bool { return js::deref(model, "x")->x.every([&](js::Array<double> row, double r) -> bool { return js::seq(js::get_opt(row, i), js::get_opt(js::get(js::deref(smallModel, "x")->x, js::ii(r)), j)); }); };  // rq.ts:1798
-    js::Array<double> kept = js::cast<js::Array<double>>(js::deref(smallModel, "columnNames")->columnNames.map([&](js::String name, double j) -> double {
-  double i = js::deref(model, "columnNames")->columnNames.indexOf(name);  // rq.ts:1800
-  if (((i >= 0.0) && js::fn_of(same, "same")(i, j))) {
-    return i;  // rq.ts:1801
-  }  // rq.ts:1801
-  double other = js::deref(model, "columnNames")->columnNames.findIndex([&](js::String _u, double c) -> bool { return js::fn_of(same, "same")(c, j); });  // rq.ts:1802
-  return ((other >= 0.0) ? other : i);  // rq.ts:1803
-}));  // rq.ts:1799
-    js::Array<js::Obj<::rs::_anon::rqAnova_omittedItem>> omitted = js::cast<js::Array<js::Obj<::rs::_anon::rqAnova_omittedItem>>>(js::deref(model, "columnNames")->columnNames.map([&](js::String name, double i) -> js::Obj<::rs::_anon::rqAnova_omittedItem> { return ([&]() { auto __o126 = js::make<::rs::_anon::rqAnova_omittedItem>(); __o126->name = name; __o126->i = i; return __o126; }()); })).filter([&](js::Obj<::rs::_anon::rqAnova_omittedItem> __p127) -> bool { double i = js::deref(__p127, "i")->i; return !kept.includes(i); });  // rq.ts:1805
-    if (((js::length(omitted) == 0.0) || kept.some([&](double i) -> bool { return (i < 0.0); }))) {
-      throw js::RangeError(js::String("the second model must be a strict nested submodel of the first"));  // rq.ts:1807
+      throw js::RangeError(js::String("nested Wald comparison requires the same observations and weights"));  // rq.ts:1807
     }  // rq.ts:1806
-    js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(js::array_lit<js::String>{js::spread(js::deref(fit, "warnings")->warnings), js::spread(js::deref(js::cast<js::Obj<::rs::models::rq::RqResult>>(reducedOrJoint), "warnings")->warnings)}.a))}.a;  // rq.ts:1810
-    js::Array<double> indices = js::cast<js::Array<double>>(omitted.map([&](js::Obj<::rs::_anon::rqAnova_omittedItem> v) -> double { return js::deref(v, "i")->i; }));  // rq.ts:1811
-    js::Array<double> difference = js::cast<js::Array<double>>(omitted.map([&](js::Obj<::rs::_anon::rqAnova_omittedItem> __p128) -> double { js::String name = js::deref(__p128, "name")->name; return js::cast<double>(js::get_opt(js::deref(fit, "coefficients")->coefficients, name)); }));  // rq.ts:1812
-    double tau = js::get(js::deref(model, "tau")->tau, js::ii(0.0));  // rq.ts:1813
-    js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>> far_ = ::rs::models::rq::rqFarModel(model);  // rq.ts:1813
-    double statistic = js::NaN;  // rq.ts:1814
+    auto same = [&](double i, double j) -> bool { return js::deref(model, "x")->x.every([&](js::Array<double> row, double r) -> bool { return js::seq(js::get_opt(row, i), js::get_opt(js::get(js::deref(smallModel, "x")->x, js::ii(r)), j)); }); };  // rq.ts:1811
+    js::Array<double> kept = js::cast<js::Array<double>>(js::deref(smallModel, "columnNames")->columnNames.map([&](js::String name, double j) -> double {
+  double i = js::deref(model, "columnNames")->columnNames.indexOf(name);  // rq.ts:1813
+  if (((i >= 0.0) && js::fn_of(same, "same")(i, j))) {
+    return i;  // rq.ts:1814
+  }  // rq.ts:1814
+  double other = js::deref(model, "columnNames")->columnNames.findIndex([&](js::String _u, double c) -> bool { return js::fn_of(same, "same")(c, j); });  // rq.ts:1815
+  return ((other >= 0.0) ? other : i);  // rq.ts:1816
+}));  // rq.ts:1812
+    js::Array<js::Obj<::rs::_anon::rqAnova_omittedItem>> omitted = js::cast<js::Array<js::Obj<::rs::_anon::rqAnova_omittedItem>>>(js::deref(model, "columnNames")->columnNames.map([&](js::String name, double i) -> js::Obj<::rs::_anon::rqAnova_omittedItem> { return ([&]() { auto __o137 = js::make<::rs::_anon::rqAnova_omittedItem>(); __o137->name = name; __o137->i = i; return __o137; }()); })).filter([&](js::Obj<::rs::_anon::rqAnova_omittedItem> __p138) -> bool { double i = js::deref(__p138, "i")->i; return !kept.includes(i); });  // rq.ts:1818
+    if (((js::length(omitted) == 0.0) || kept.some([&](double i) -> bool { return (i < 0.0); }))) {
+      throw js::RangeError(js::String("the second model must be a strict nested submodel of the first"));  // rq.ts:1820
+    }  // rq.ts:1819
+    js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(js::array_lit<js::String>{js::spread(js::deref(fit, "warnings")->warnings), js::spread(js::deref(js::cast<js::Obj<::rs::models::rq::RqResult>>(reducedOrJoint), "warnings")->warnings)}.a))}.a;  // rq.ts:1823
+    js::Array<double> indices = js::cast<js::Array<double>>(omitted.map([&](js::Obj<::rs::_anon::rqAnova_omittedItem> v) -> double { return js::deref(v, "i")->i; }));  // rq.ts:1824
+    js::Array<double> difference = js::cast<js::Array<double>>(omitted.map([&](js::Obj<::rs::_anon::rqAnova_omittedItem> __p139) -> double { js::String name = js::deref(__p139, "name")->name; return js::cast<double>(js::get_opt(js::deref(fit, "coefficients")->coefficients, name)); }));  // rq.ts:1825
+    double tau = js::get(js::deref(model, "tau")->tau, js::ii(0.0));  // rq.ts:1826
+    js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>> far_ = ::rs::models::rq::rqFarModel(model);  // rq.ts:1826
+    double statistic = js::NaN;  // rq.ts:1827
     if (js::seq(far_, js::String("lost"))) {
-      warnings.push(::rs::models::rq::LOST);  // rq.ts:1816
-      (statistic = js::NaN);  // rq.ts:1817
-    }  // rq.ts:1815
+      warnings.push(::rs::models::rq::LOST);  // rq.ts:1829
+      (statistic = js::NaN);  // rq.ts:1830
+    }  // rq.ts:1828
     else {
       if (js::is_undefined(far_)) {
-        js::Array<js::Array<double>> covariance = ::rs::models::rq::rqNidCovarianceOf(model, tau, 0.95, js::cast<js::Opt<js::Array<js::String>>>(warnings));  // rq.ts:1819
-        js::Array<js::Array<double>> inv = ::rs::models::rq::rqInverse(js::arg_copy(js::cast<js::Array<js::Array<double>>>(indices.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(indices.map([&](double j) -> double { return js::get(js::get_row(covariance, i), j); })); }))));  // rq.ts:1820
-        js::Array<double> weighted = js::cast<js::Array<double>>(inv.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double sum, double value, double i) -> double { return (sum + (value * js::get(difference, js::ii(i)))); }, 0.0)); }));  // rq.ts:1821
-        (statistic = js::cast<double>(difference.reduce([&](double sum, double value, double i) -> double { return (sum + (value * js::get(weighted, js::ii(i)))); }, 0.0)));  // rq.ts:1822
-      }  // rq.ts:1818
+        js::Array<js::Array<double>> covariance = ::rs::models::rq::rqNidCovarianceOf(model, tau, 0.95, js::cast<js::Opt<js::Array<js::String>>>(warnings));  // rq.ts:1832
+        js::Array<js::Array<double>> inv = ::rs::models::rq::rqInverse(js::arg_copy(js::cast<js::Array<js::Array<double>>>(indices.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(indices.map([&](double j) -> double { return js::get(js::get_row(covariance, i), j); })); }))));  // rq.ts:1833
+        js::Array<double> weighted = js::cast<js::Array<double>>(inv.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double sum, double value, double i) -> double { return (sum + (value * js::get(difference, js::ii(i)))); }, 0.0)); }));  // rq.ts:1834
+        (statistic = js::cast<double>(difference.reduce([&](double sum, double value, double i) -> double { return (sum + (value * js::get(weighted, js::ii(i)))); }, 0.0)));  // rq.ts:1835
+      }  // rq.ts:1831
       else {
-        (statistic = (::rs::models::rq::waldOfRoot(js::arg_copy(::rs::models::rq::influenceRows(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(far_), indices, tau, warnings)), difference) / ((tau * ((1.0 - tau))))));  // rq.ts:1823
+        (statistic = (::rs::models::rq::waldOfRoot(js::arg_copy(::rs::models::rq::influenceRows(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(far_), indices, tau, warnings)), difference) / ((tau * ((1.0 - tau))))));  // rq.ts:1836
       }
     }
-    double df = js::length(omitted);  // rq.ts:1824
-    double dfResidual = (js::length(js::deref(model, "y")->y) - js::length(js::deref(model, "columnNames")->columnNames));  // rq.ts:1825
-    double fStatistic = (statistic / df);  // rq.ts:1826
-    return js::cast<std::variant<js::Array<js::Obj<::rs::models::rq::RqWaldResult>>, js::Obj<::rs::models::rq::RqWaldResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::rqAnova_Anon>>(js::arg_copy(js::String("rqAnova")), [&]() { auto __o129 = js::make<::rs::_anon::rqAnova_Anon>(); __o129->statistic = fStatistic; __o129->df = df; __o129->dfResidual = dfResidual; __o129->pValue = js::cast<double>(::rs::distributions::f::pf(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(fStatistic), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(dfResidual), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o130 = js::make<::rs::_anon::pbetaScalar_options>(); __o130->lowerTail = js::cast<js::Opt<bool>>(false); return __o130; }()))); __o129->method = js::String("Wald"); __o129->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(warnings))}.a; return __o129; }(), js::Array<js::Value>{js::cast<js::Value>(fit), js::cast<js::Value>(reducedOrJoint)}));  // rq.ts:1827
-  }  // rq.ts:1784
-  js::Obj<::rs::models::rq::RqModel> model = js::deref(fit, "model")->model;  // rq.ts:1830
-  double intercept = js::deref(model, "columnNames")->columnNames.findIndex([&](js::String _u, double j) -> bool { return (!js::seq(js::get_opt(js::get(js::deref(model, "x")->x, js::ii(0.0)), js::ii(j)), 0.0) && js::deref(model, "x")->x.every([&](js::Array<double> row) -> bool { return js::seq(js::get_opt(row, js::ii(j)), js::get_opt(js::get(js::deref(model, "x")->x, js::ii(0.0)), js::ii(j))); })); });  // rq.ts:1834
+    double df = js::length(omitted);  // rq.ts:1837
+    double dfResidual = (js::length(js::deref(model, "y")->y) - js::length(js::deref(model, "columnNames")->columnNames));  // rq.ts:1838
+    double fStatistic = (statistic / df);  // rq.ts:1839
+    return js::cast<std::variant<js::Array<js::Obj<::rs::models::rq::RqWaldResult>>, js::Obj<::rs::models::rq::RqWaldResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::rqAnova_Anon>>(js::arg_copy(js::String("rqAnova")), [&]() { auto __o140 = js::make<::rs::_anon::rqAnova_Anon>(); __o140->statistic = fStatistic; __o140->df = df; __o140->dfResidual = dfResidual; __o140->pValue = js::cast<double>(::rs::distributions::f::pf(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(fStatistic), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(df), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(dfResidual), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o141 = js::make<::rs::_anon::pbetaScalar_options>(); __o141->lowerTail = js::cast<js::Opt<bool>>(false); return __o141; }()))); __o140->method = js::String("Wald"); __o140->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(warnings))}.a; return __o140; }(), js::Array<js::Value>{js::cast<js::Value>(fit), js::cast<js::Value>(reducedOrJoint)}));  // rq.ts:1840
+  }  // rq.ts:1797
+  js::Obj<::rs::models::rq::RqModel> model = js::deref(fit, "model")->model;  // rq.ts:1843
+  double intercept = js::deref(model, "columnNames")->columnNames.findIndex([&](js::String _u, double j) -> bool { return (!js::seq(js::get_opt(js::get(js::deref(model, "x")->x, js::ii(0.0)), js::ii(j)), 0.0) && js::deref(model, "x")->x.every([&](js::Array<double> row) -> bool { return js::seq(js::get_opt(row, js::ii(j)), js::get_opt(js::get(js::deref(model, "x")->x, js::ii(0.0)), js::ii(j))); })); });  // rq.ts:1847
   if ((intercept < 0.0)) {
-    throw js::RangeError(js::String("rqAnova: the test of equal slopes across taus requires an intercept in the model"));  // rq.ts:1835
-  }  // rq.ts:1835
-  js::Array<double> tested = js::cast<js::Array<double>>(js::deref(model, "columnNames")->columnNames.map([&](js::String _u, double j) -> double { return j; })).filter([&](double j) -> bool { return (j != intercept); });  // rq.ts:1836
+    throw js::RangeError(js::String("rqAnova: the test of equal slopes across taus requires an intercept in the model"));  // rq.ts:1848
+  }  // rq.ts:1848
+  js::Array<double> tested = js::cast<js::Array<double>>(js::deref(model, "columnNames")->columnNames.map([&](js::String _u, double j) -> double { return j; })).filter([&](double j) -> bool { return (j != intercept); });  // rq.ts:1849
   if (js::seq(reducedOrJoint, false)) {
-    js::Array<js::Obj<::rs::models::rq::RqWaldResult>> tests = js::cast<js::Array<js::Obj<::rs::models::rq::RqWaldResult>>>(tested.map([&](double j) -> js::Obj<::rs::models::rq::RqWaldResult> { return ::rs::models::rq::rqMultiTauWald(js::arg_copy(fit), js::arg_copy(js::Array<double>{j})); }));  // rq.ts:1838
-    ::rs::internal::warnings::reportWarnings(js::arg_copy(js::String("rqAnova")), js::arg_copy(js::array_lit<js::String>{js::spread(js::Set<js::String>(js::cast<js::Array<js::String>>(tests.flatMap([&](js::Obj<::rs::models::rq::RqWaldResult> t) -> js::Array<js::String> { return js::deref(t, "warnings")->warnings; }))))}.a.filter([&](js::String w) -> bool { return !js::deref(fit, "warnings")->warnings.includes(w); })));  // rq.ts:1840
-    return js::cast<std::variant<js::Array<js::Obj<::rs::models::rq::RqWaldResult>>, js::Obj<::rs::models::rq::RqWaldResult>>>(tests);  // rq.ts:1841
-  }  // rq.ts:1837
-  return js::cast<std::variant<js::Array<js::Obj<::rs::models::rq::RqWaldResult>>, js::Obj<::rs::models::rq::RqWaldResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::models::rq::RqWaldResult>>(js::arg_copy(js::String("rqAnova")), ::rs::models::rq::rqMultiTauWald(fit, tested), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // rq.ts:1843
+    js::Array<js::Obj<::rs::models::rq::RqWaldResult>> tests = js::cast<js::Array<js::Obj<::rs::models::rq::RqWaldResult>>>(tested.map([&](double j) -> js::Obj<::rs::models::rq::RqWaldResult> { return ::rs::models::rq::rqMultiTauWald(js::arg_copy(fit), js::arg_copy(js::Array<double>{j})); }));  // rq.ts:1851
+    ::rs::internal::warnings::reportWarnings(js::arg_copy(js::String("rqAnova")), js::arg_copy(js::array_lit<js::String>{js::spread(js::Set<js::String>(js::cast<js::Array<js::String>>(tests.flatMap([&](js::Obj<::rs::models::rq::RqWaldResult> t) -> js::Array<js::String> { return js::deref(t, "warnings")->warnings; }))))}.a.filter([&](js::String w) -> bool { return !js::deref(fit, "warnings")->warnings.includes(w); })));  // rq.ts:1853
+    return js::cast<std::variant<js::Array<js::Obj<::rs::models::rq::RqWaldResult>>, js::Obj<::rs::models::rq::RqWaldResult>>>(tests);  // rq.ts:1854
+  }  // rq.ts:1850
+  return js::cast<std::variant<js::Array<js::Obj<::rs::models::rq::RqWaldResult>>, js::Obj<::rs::models::rq::RqWaldResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::models::rq::RqWaldResult>>(js::arg_copy(js::String("rqAnova")), ::rs::models::rq::rqMultiTauWald(fit, tested), js::Array<js::Value>{js::cast<js::Value>(fit)}));  // rq.ts:1856
 }
 
-// rq.ts:1867
+// rq.ts:1880
 js::Obj<::rs::models::rq::RqWaldResult> rqMultiTauWald(const js::Obj<::rs::models::rq::RqResult>& fit, const js::Array<double>& tested) {
-  js::Obj<::rs::models::rq::RqModel> model = js::deref(fit, "model")->model;  // rq.ts:1868
-  double p = js::length(js::deref(model, "columnNames")->columnNames);  // rq.ts:1869
-  double m = js::length(js::deref(model, "tau")->tau);  // rq.ts:1870
+  js::Obj<::rs::models::rq::RqModel> model = js::deref(fit, "model")->model;  // rq.ts:1881
+  double p = js::length(js::deref(model, "columnNames")->columnNames);  // rq.ts:1882
+  double m = js::length(js::deref(model, "tau")->tau);  // rq.ts:1883
   if ((m < 2.0)) {
-    throw js::RangeError(js::String("Wald anova requires a multiple-tau fit"));  // rq.ts:1871
-  }  // rq.ts:1871
+    throw js::RangeError(js::String("Wald anova requires a multiple-tau fit"));  // rq.ts:1884
+  }  // rq.ts:1884
   if ((js::length(tested) == 0.0)) {
-    throw js::RangeError(js::String("Wald anova has no slope restrictions"));  // rq.ts:1872
-  }  // rq.ts:1872
-  js::Array<js::Array<double>> restrictions = js::Array<js::Array<double>>{};  // rq.ts:1873
-  js::Array<double> difference = js::Array<double>{};  // rq.ts:1874
+    throw js::RangeError(js::String("Wald anova has no slope restrictions"));  // rq.ts:1885
+  }  // rq.ts:1885
+  js::Array<js::Array<double>> restrictions = js::Array<js::Array<double>>{};  // rq.ts:1886
+  js::Array<double> difference = js::Array<double>{};  // rq.ts:1887
   for (double j : js::arg_copy(tested)) {
-    std::variant<double, js::Array<double>> raw = js::get(js::deref(fit, "coefficients")->coefficients, js::get(js::deref(model, "columnNames")->columnNames, j));  // rq.ts:1876
+    std::variant<double, js::Array<double>> raw = js::get(js::deref(fit, "coefficients")->coefficients, js::get(js::deref(model, "columnNames")->columnNames, j));  // rq.ts:1889
     if (!js::Array_isArray(raw)) {
-      throw js::RangeError(js::String("multiple-tau coefficients are required"));  // rq.ts:1877
-    }  // rq.ts:1877
+      throw js::RangeError(js::String("multiple-tau coefficients are required"));  // rq.ts:1890
+    }  // rq.ts:1890
     for (double k = 1.0; (k < m); k++) {
-      js::Array<double> row = js::Array<double>::of_length((p * m)).fill(0.0);  // rq.ts:1879
-      (js::ref(row, ((k * p) + j)) = 1.0);  // rq.ts:1880
-      (js::ref(row, j) = (-1.0));  // rq.ts:1881
-      restrictions.push(row);  // rq.ts:1882
-      difference.push((js::get_elem<double>(raw, k) - js::get_elem<double>(raw, 0.0)));  // rq.ts:1883
-    }  // rq.ts:1878
-  }  // rq.ts:1875
-  double q = js::length(restrictions);  // rq.ts:1886
-  js::Array<js::String> warnings = js::deref(fit, "warnings")->warnings.slice();  // rq.ts:1887
-  double dfResidual = ((js::length(js::deref(model, "y")->y) * m) - q);  // rq.ts:1889
-  auto result = [&](double statistic) -> js::Obj<::rs::models::rq::RqWaldResult> { return ([&]() { auto __o131 = js::make<::rs::models::rq::RqWaldResult>(); __o131->statistic = (statistic / q); __o131->df = q; __o131->dfResidual = dfResidual; __o131->pValue = js::cast<double>(::rs::distributions::f::pf(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((statistic / q))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(q), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(dfResidual), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o132 = js::make<::rs::_anon::pbetaScalar_options>(); __o132->lowerTail = js::cast<js::Opt<bool>>(false); return __o132; }()))); __o131->method = js::String("Wald"); __o131->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(warnings))}.a; return __o131; }()); };  // rq.ts:1890
-  js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>> far_ = ::rs::models::rq::rqFarModel(model);  // rq.ts:1892
+      js::Array<double> row = js::Array<double>::of_length((p * m)).fill(0.0);  // rq.ts:1892
+      (js::ref(row, ((k * p) + j)) = 1.0);  // rq.ts:1893
+      (js::ref(row, j) = (-1.0));  // rq.ts:1894
+      restrictions.push(row);  // rq.ts:1895
+      difference.push((js::get_elem<double>(raw, k) - js::get_elem<double>(raw, 0.0)));  // rq.ts:1896
+    }  // rq.ts:1891
+  }  // rq.ts:1888
+  double q = js::length(restrictions);  // rq.ts:1899
+  js::Array<js::String> warnings = js::deref(fit, "warnings")->warnings.slice();  // rq.ts:1900
+  double dfResidual = ((js::length(js::deref(model, "y")->y) * m) - q);  // rq.ts:1902
+  auto result = [&](double statistic) -> js::Obj<::rs::models::rq::RqWaldResult> { return ([&]() { auto __o142 = js::make<::rs::models::rq::RqWaldResult>(); __o142->statistic = (statistic / q); __o142->df = q; __o142->dfResidual = dfResidual; __o142->pValue = js::cast<double>(::rs::distributions::f::pf(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((statistic / q))), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(q), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(dfResidual), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o143 = js::make<::rs::_anon::pbetaScalar_options>(); __o143->lowerTail = js::cast<js::Opt<bool>>(false); return __o143; }()))); __o142->method = js::String("Wald"); __o142->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(warnings))}.a; return __o142; }()); };  // rq.ts:1903
+  js::Opt<std::variant<js::Obj<::rs::_anon::rqFarModel_Result>, js::String>> far_ = ::rs::models::rq::rqFarModel(model);  // rq.ts:1905
   if (js::seq(far_, js::String("lost"))) {
-    warnings.push(::rs::models::rq::LOST);  // rq.ts:1893
-    return js::fn_of(result, "result")(js::NaN);  // rq.ts:1893
-  }  // rq.ts:1893
+    warnings.push(::rs::models::rq::LOST);  // rq.ts:1906
+    return js::fn_of(result, "result")(js::NaN);  // rq.ts:1906
+  }  // rq.ts:1906
   if (!js::is_undefined(far_)) {
-    js::Array<js::Array<double>> root = js::cast<js::Array<js::Array<double>>>(::rs::linalg::chol::chol(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(js::deref(model, "tau")->tau.map([&](double a) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(model, "tau")->tau.map([&](double b) -> double { return (js::Math::min(a, b) - (a * b)); })); })))));  // rq.ts:1896
-    js::Array<js::Array<js::Array<double>>> rows = js::cast<js::Array<js::Array<js::Array<double>>>>(js::deref(model, "tau")->tau.map([&](double tau) -> js::Array<js::Array<double>> { return ::rs::models::rq::influenceRows(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(far_), js::arg_copy(tested), tau, warnings); }));  // rq.ts:1897
-    js::Array<js::Array<double>> H = js::cast<js::Array<js::Array<double>>>(tested.flatMap([&](double _u, double t) -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(js::deref(model, "tau")->tau.slice(1.0).map([&](double ___, double k) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(model, "tau")->tau.flatMap([&](double ____, double c) -> js::Array<double> { return js::cast<js::Array<double>>(js::get(js::get_row(rows, js::ii(0.0)), js::ii(t)).map([&](double v, double i) -> double { return ((js::get(js::get_row(root, js::ii(c)), js::ii((k + 1.0))) * js::get(js::get_row(js::get_row(rows, js::ii((k + 1.0))), js::ii(t)), js::ii(i))) - (js::get(js::get_row(root, js::ii(c)), js::ii(0.0)) * v)); })); })); })); }));  // rq.ts:1898
-    return js::fn_of(result, "result")(::rs::models::rq::waldOfRoot(H, difference));  // rq.ts:1900
-  }  // rq.ts:1894
-  js::Array<js::Array<js::Array<double>>> bread = js::cast<js::Array<js::Array<js::Array<double>>>>(js::deref(model, "tau")->tau.map([&](double tau) -> js::Array<js::Array<double>> { return ::rs::models::rq::rqInverse(js::arg_copy(::rs::models::rq::rqBread(model, tau, 0.95, js::cast<js::Opt<js::Array<js::String>>>(warnings)))); }));  // rq.ts:1902
-  js::Array<js::Array<double>> meat = ::rs::models::rq::rqMeat(model);  // rq.ts:1903
-  js::Array<js::Array<double>> covariance = js::Array_from_length<js::Array<double>>((p * m), [&]() -> js::Array<double> { return js::Array<double>::of_length((p * m)).fill(0.0); });  // rq.ts:1904
+    js::Array<js::Array<double>> root = js::cast<js::Array<js::Array<double>>>(::rs::linalg::chol::chol(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(js::cast<js::Array<js::Array<double>>>(js::deref(model, "tau")->tau.map([&](double a) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(model, "tau")->tau.map([&](double b) -> double { return (js::Math::min(a, b) - (a * b)); })); })))));  // rq.ts:1909
+    js::Array<js::Array<js::Array<double>>> rows = js::cast<js::Array<js::Array<js::Array<double>>>>(js::deref(model, "tau")->tau.map([&](double tau) -> js::Array<js::Array<double>> { return ::rs::models::rq::influenceRows(js::cast<js::Obj<::rs::_anon::rqFarModel_Result>>(far_), js::arg_copy(tested), tau, warnings); }));  // rq.ts:1910
+    js::Array<js::Array<double>> H = js::cast<js::Array<js::Array<double>>>(tested.flatMap([&](double _u, double t) -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(js::deref(model, "tau")->tau.slice(1.0).map([&](double ___, double k) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(model, "tau")->tau.flatMap([&](double ____, double c) -> js::Array<double> { return js::cast<js::Array<double>>(js::get(js::get_row(rows, js::ii(0.0)), js::ii(t)).map([&](double v, double i) -> double { return ((js::get(js::get_row(root, js::ii(c)), js::ii((k + 1.0))) * js::get(js::get_row(js::get_row(rows, js::ii((k + 1.0))), js::ii(t)), js::ii(i))) - (js::get(js::get_row(root, js::ii(c)), js::ii(0.0)) * v)); })); })); })); }));  // rq.ts:1911
+    return js::fn_of(result, "result")(::rs::models::rq::waldOfRoot(H, difference));  // rq.ts:1913
+  }  // rq.ts:1907
+  js::Array<js::Array<js::Array<double>>> bread = js::cast<js::Array<js::Array<js::Array<double>>>>(js::deref(model, "tau")->tau.map([&](double tau) -> js::Array<js::Array<double>> { return ::rs::models::rq::rqInverse(js::arg_copy(::rs::models::rq::rqBread(model, tau, 0.95, js::cast<js::Opt<js::Array<js::String>>>(warnings)))); }));  // rq.ts:1915
+  js::Array<js::Array<double>> meat = ::rs::models::rq::rqMeat(model);  // rq.ts:1916
+  js::Array<js::Array<double>> covariance = js::Array_from_length<js::Array<double>>((p * m), [&]() -> js::Array<double> { return js::Array<double>::of_length((p * m)).fill(0.0); });  // rq.ts:1917
   for (double a = 0.0; (a < m); a++) {
     for (double b = 0.0; (b < m); b++) {
-      js::Array<js::Array<double>> block = [&]() -> js::Array<js::Array<double>> { auto __arg133 = js::arg_copy(::rs::models::rq::rqMul(js::arg_copy(js::get(bread, js::ii(a))), meat)); auto __arg134 = js::arg_copy(js::get(bread, js::ii(b))); return ::rs::models::rq::rqMul(__arg133, __arg134); }();  // rq.ts:1906
-      double scale = (js::Math::min(js::get(js::deref(model, "tau")->tau, js::ii(a)), js::get(js::deref(model, "tau")->tau, js::ii(b))) - (js::get(js::deref(model, "tau")->tau, js::ii(a)) * js::get(js::deref(model, "tau")->tau, js::ii(b))));  // rq.ts:1907
+      js::Array<js::Array<double>> block = [&]() -> js::Array<js::Array<double>> { auto __arg144 = js::arg_copy(::rs::models::rq::rqMul(js::arg_copy(js::get(bread, js::ii(a))), meat)); auto __arg145 = js::arg_copy(js::get(bread, js::ii(b))); return ::rs::models::rq::rqMul(__arg144, __arg145); }();  // rq.ts:1919
+      double scale = (js::Math::min(js::get(js::deref(model, "tau")->tau, js::ii(a)), js::get(js::deref(model, "tau")->tau, js::ii(b))) - (js::get(js::deref(model, "tau")->tau, js::ii(a)) * js::get(js::deref(model, "tau")->tau, js::ii(b))));  // rq.ts:1920
       for (double j = 0.0; (j < p); j++) {
         for (double k = 0.0; (k < p); k++) {
-          (js::ref(js::ref_row(covariance, js::ii(((a * p) + j))), js::ii(((b * p) + k))) = (js::get(js::get_row(block, js::ii(j)), js::ii(k)) * scale));  // rq.ts:1908
-        }  // rq.ts:1908
-      }  // rq.ts:1908
-    }  // rq.ts:1905
-  }  // rq.ts:1905
+          (js::ref(js::ref_row(covariance, js::ii(((a * p) + j))), js::ii(((b * p) + k))) = (js::get(js::get_row(block, js::ii(j)), js::ii(k)) * scale));  // rq.ts:1921
+        }  // rq.ts:1921
+      }  // rq.ts:1921
+    }  // rq.ts:1918
+  }  // rq.ts:1918
   js::Array<js::Array<double>> small_ = js::cast<js::Array<js::Array<double>>>(restrictions.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(restrictions.map([&](js::Array<double> c) -> double {
-  double value = 0.0;  // rq.ts:1911
+  double value = 0.0;  // rq.ts:1924
   for (double i = 0.0; (i < js::length(r)); i++) {
     for (double j = 0.0; (j < js::length(c)); j++) {
-      (value += ((js::get(r, js::ii(i)) * js::get(js::get_row(covariance, js::ii(i)), js::ii(j))) * js::get(c, js::ii(j))));  // rq.ts:1912
-    }  // rq.ts:1912
-  }  // rq.ts:1912
-  return value;  // rq.ts:1913
-})); }));  // rq.ts:1910
-  js::Array<js::Array<double>> inv = ::rs::models::rq::rqInverse(small_);  // rq.ts:1915
-  js::Array<double> weighted = js::cast<js::Array<double>>(inv.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double sum, double value, double i) -> double { return (sum + (value * js::get(difference, js::ii(i)))); }, 0.0)); }));  // rq.ts:1916
-  double statistic = js::cast<double>(difference.reduce([&](double sum, double value, double i) -> double { return (sum + (value * js::get(weighted, js::ii(i)))); }, 0.0));  // rq.ts:1917
-  return js::fn_of(result, "result")(statistic);  // rq.ts:1918
+      (value += ((js::get(r, js::ii(i)) * js::get(js::get_row(covariance, js::ii(i)), js::ii(j))) * js::get(c, js::ii(j))));  // rq.ts:1925
+    }  // rq.ts:1925
+  }  // rq.ts:1925
+  return value;  // rq.ts:1926
+})); }));  // rq.ts:1923
+  js::Array<js::Array<double>> inv = ::rs::models::rq::rqInverse(small_);  // rq.ts:1928
+  js::Array<double> weighted = js::cast<js::Array<double>>(inv.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double sum, double value, double i) -> double { return (sum + (value * js::get(difference, js::ii(i)))); }, 0.0)); }));  // rq.ts:1929
+  double statistic = js::cast<double>(difference.reduce([&](double sum, double value, double i) -> double { return (sum + (value * js::get(weighted, js::ii(i)))); }, 0.0));  // rq.ts:1930
+  return js::fn_of(result, "result")(statistic);  // rq.ts:1931
 }
 
 }  // namespace rs::models::rq

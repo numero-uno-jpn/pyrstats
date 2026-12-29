@@ -326,8 +326,8 @@ js::String PorCursor::readValueString() {
 bool isMissing(const js::Obj<::rs::io::spss_por::PorVariable>& variable, const std::variant<double, js::String>& value) {
   if ((js::seq(js::deref(variable, "missingKind")->missingKind, js::String("range")) && (js::length(js::deref(variable, "missingValues")->missingValues) >= 2.0))) {
     auto __d16 = js::deref(variable, "missingValues")->missingValues;  // spss-por.ts:258
-    js::Opt<std::variant<double, js::String>> low = js::cast<js::Opt<std::variant<double, js::String>>>(js::get(__d16, 0.0));
-    js::Opt<std::variant<double, js::String>> high = js::cast<js::Opt<std::variant<double, js::String>>>(js::get(__d16, 1.0));
+    js::Opt<std::variant<double, js::String>> low = __d16.get_opt(0.0);
+    js::Opt<std::variant<double, js::String>> high = __d16.get_opt(1.0);
     if (((((js::is_number(value) && js::is_number(low)) && js::is_number(high)) && (js::cast<double>(value) >= js::cast<double>(low))) && (js::cast<double>(value) <= js::cast<double>(high)))) {
       return true;  // spss-por.ts:259
     }  // spss-por.ts:259

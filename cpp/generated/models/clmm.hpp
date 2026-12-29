@@ -10,6 +10,7 @@ extern std::array<js::String, 3> CLMM_PREDICT_KEYS;
 js::Opt<js::Obj<::rs::models::clmm::ClmmState>> clmmState(const js::Value& fit);
 js::Opt<js::Obj<::rs::models::clmCore::CategoryTerms>> rowTerms(const js::Obj<::rs::models::clmCore::ClmProblem>& p, const js::Array<double>& theta, double base, double t, double i);
 js::Opt<js::Obj<::rs::models::clmm::Approximation>> approximate(const js::Obj<::rs::models::clmCore::ClmProblem>& p, const js::Array<double>& thetaVec, const js::Array<double>& base, const js::Array<js::Obj<::rs::_anon::fitFrailty_AnonItem>>& A, double q, double nAGQ, const js::Array<double>& uStart, js::Opt<bool> wantInverse__arg = {});
+js::Array<double> laplaceGradientOf(const js::Obj<::rs::models::clmCore::ClmProblem>& p, const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& thetaVec, const js::Array<double>& base, const js::Array<js::Obj<::rs::_anon::fitFrailty_AnonItem>>& A, const js::Obj<::rs::models::clmm::Approximation>& ap);
 double roundHalfEven(double x);
 js::Array<js::Array<double>> lambdaMatrix(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta);
 js::Array<js::Obj<::rs::_anon::fitFrailty_AnonItem>> zLambdaRows(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta, double n);
@@ -22,6 +23,7 @@ js::Array<double> mapTau(const js::Obj<::rs::models::mixedStructure::MixedModelS
 js::Array<js::Array<double>> tauJacobian(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<js::Obj<::rs::models::mixedBasis::TermCoordinates>>& coords, const js::Array<double>& tauS, bool scalarPath);
 js::Array<js::Obj<::rs::models::mixedBasis::TermCoordinates>> meanCoordinates(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s);
 js::Array<js::Array<double>> correlatedStarts(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& tau, const js::Array<bool>& atZero);
+js::Opt<js::Array<js::Array<double>>> gradientHessian(std::function<js::Opt<js::Array<double>>(js::Array<double>)> g, const js::Array<double>& x, const js::Array<double>& h0, double levels);
 js::Array<js::Array<double>> numericHessian(std::function<double(js::Array<double>)> f, const js::Array<double>& x, const js::Array<double>& h0, js::Opt<double> levels__arg = {});
 js::Obj<::rs::models::clmm::ClmmResult> clmm(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Opt<js::Obj<::rs::models::clmm::ClmmOptions>>& options__arg = {});
 extern double CLMM_BASIS_SHARE;

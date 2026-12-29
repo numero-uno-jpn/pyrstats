@@ -15,13 +15,15 @@ extern double NEGATIVE_CURVATURE_MOVE;
 extern double MAX_ITERATIONS;
 extern double NOISE_STALL;
 extern double HESSIAN_REUSE_RATIO;
+extern double ARRIVED;
+extern double ARRIVED_CRITERION;
 extern double RESTART_THRESHOLD;
 extern double MAX_RESTARTS;
 extern double MAX_STALLS;
 js::Obj<::rs::_anon::jacobiEigen_Result> symmetricEigen(const js::Array<js::Array<double>>& a0);
 extern std::function<double(js::Array<double>)> norm;
 js::Obj<::rs::_anon::trustRegionStep_Result> trustRegionStep(const js::Array<double>& g, const js::Obj<::rs::_anon::jacobiEigen_Result>& eig, double radius, double zero, double gradientZero);
-js::Obj<::rs::_anon::MinimisationFailure_best> localMinimum(const js::Obj<::rs::models::mixedMinimiser::MinimiserProblem>& problem, const js::Array<double>& start, const js::Opt<js::Set<double>>& held__arg = {});
+js::Obj<::rs::_anon::localMinimum_Result> localMinimum(const js::Obj<::rs::models::mixedMinimiser::MinimiserProblem>& problem, const js::Array<double>& start, const js::Opt<js::Set<double>>& held__arg = {});
 js::Obj<::rs::models::mixedMinimiser::MinimiserResult> minimiseWithRestarts(const js::Obj<::rs::models::mixedMinimiser::MinimiserProblem>& problem, const js::Array<double>& start, const js::Array<js::Array<double>>& blocks, const js::Opt<js::Obj<::rs::_anon::minimiseWithRestarts_options>>& options__arg = {});
 
 }  // namespace rs::models::mixedMinimiser

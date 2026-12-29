@@ -15,6 +15,7 @@ double linkLogCdf(double t, const js::String& link, js::Opt<bool> upper__arg = {
 double linkCdf(double t, const js::String& link, js::Opt<bool> upper__arg = {});
 double linkLogDensity(double t, const js::String& link);
 double linkDlogDensity(double t, const js::String& link);
+double linkD2LogDensity(double t, const js::String& link);
 double linkQuantile(double p, const js::String& link);
 double logCategoryProbability(double u, double l, const js::String& link);
 js::Opt<js::Obj<::rs::models::clmCore::CategoryTerms>> categoryTerms(double u, double l, const js::String& link);

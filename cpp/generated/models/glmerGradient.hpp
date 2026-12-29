@@ -11,6 +11,6 @@ js::Float64Array aicDerivative(const js::Obj<::rs::models::glmerFamily::GlmerFam
 js::Obj<::rs::models::glmerGradient::RowWeights> rowWeights(const js::Obj<::rs::models::glmerStructure::GlmerStructure>& s, const std::variant<js::Array<double>, js::Float64Array>& eta, const std::variant<js::Array<double>, js::Float64Array>& mu);
 js::Float64Array rowLeverages(const js::Obj<::rs::models::glmerStructure::GlmerStructure>& s, const js::Obj<::rs::models::mixedDeviance::SparseSystem>& sys, const js::Array<js::Float64Array>& t, const js::Float64Array& inv, const std::variant<js::Array<double>, js::Float64Array>& rows);
 js::Array<double> laplaceGradient(const js::Obj<::rs::models::glmerGradient::LaplaceState>& state);
-void solveBordered(const js::Obj<::rs::models::glmerStructure::GlmerStructure>& s, const js::Obj<::rs::models::mixedDeviance::SparseSystem>& sys, const js::Array<js::Float64Array>& t, const js::Float64Array& lh, const js::Float64Array& weights, const js::Float64Array& v, const js::Float64Array& vb);
+void solveBordered(const js::Obj<::rs::models::mixedDeviance::SparseSystem>& sys, const js::Array<js::Float64Array>& t, const js::Float64Array& lh, const js::Float64Array& weights, const js::Float64Array& v, const js::Float64Array& vb);
 
 }  // namespace rs::models::glmerGradient

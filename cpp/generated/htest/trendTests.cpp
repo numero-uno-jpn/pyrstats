@@ -68,8 +68,8 @@ js::Obj<::rs::htest::trendTests::PropTrendTestResult> propTrendTest(std::variant
   if ((!((sumN < js::Infinity)) || ((((p > 0.0) && (p < 1.0)) && !((((sw < js::Infinity) && (js::Math::abs(sxy) < js::Infinity)) && (sxx < js::Infinity))))))) {
     auto __d4 = ::rs::internal::summary::scaleToUnit(js::arg_copy(js::Array<js::Array<double>>{xs, ns}));  // trendTests.ts:143
     auto __d5 = js::deref(__d4, "groups")->groups;
-    js::Opt<js::Array<double>> xu = js::cast<js::Opt<js::Array<double>>>(js::get(__d5, 0.0));
-    js::Opt<js::Array<double>> nu = js::cast<js::Opt<js::Array<double>>>(js::get(__d5, 1.0));
+    js::Opt<js::Array<double>> xu = __d5.get_opt(0.0);
+    js::Opt<js::Array<double>> nu = __d5.get_opt(1.0);
     double k = js::deref(__d4, "k")->k;
     double pu = (js::cast<double>(js::cast<js::Array<double>>(xu).reduce([&](double a, double v) -> double { return (a + v); }, 0.0)) / js::cast<double>(js::cast<js::Array<double>>(nu).reduce([&](double a, double v) -> double { return (a + v); }, 0.0)));  // trendTests.ts:147
     js::Obj<::rs::_anon::trendRegression_Result> u = ::rs::htest::trendTests::trendRegression(js::cast<js::Array<double>>(nu), f, sc, rows);  // trendTests.ts:148

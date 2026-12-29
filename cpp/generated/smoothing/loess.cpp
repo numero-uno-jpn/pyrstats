@@ -265,927 +265,1011 @@ js::Opt<js::Obj<::rs::smoothing::loess::NeighbourRows>> centredFit(const js::Arr
 
 double MAX_GROWTH = js::module_init<double>([]() -> double { return 100.0; }, "loess.ts:345");  // loess.ts:345
 // loess.ts:347
-double growth(const js::Array<double>& row) {
-  return js::cast<double>(row.reduce([&](double a, double v) -> double { return (a + js::Math::abs(v)); }, 0.0));  // loess.ts:347
+double growth(const std::variant<js::Array<double>, js::Float64Array>& row) {
+  double sum = 0.0;  // loess.ts:348
+  for (double i = 0.0; (i < js::length(row)); i++) {
+    (sum += js::Math::abs(js::visit_as<double>(row, [&](const auto& __v2) { return js::get(__v2, js::ii(i)); })));  // loess.ts:349
+  }  // loess.ts:349
+  return sum;  // loess.ts:350
 }
 
-// loess.ts:353
+// loess.ts:357
 double shareOf(double sum) {
-  return (((sum < (2.0 * ::rs::smoothing::loess::MAX_GROWTH)) ? js::Math::min(1.0, (2.0 - (sum / ::rs::smoothing::loess::MAX_GROWTH))) : 0.0));  // loess.ts:353
+  return (((sum < (2.0 * ::rs::smoothing::loess::MAX_GROWTH)) ? js::Math::min(1.0, (2.0 - (sum / ::rs::smoothing::loess::MAX_GROWTH))) : 0.0));  // loess.ts:357
 }
 
-// loess.ts:355
+// loess.ts:359
 js::Array<double> mix(double share, const js::Array<double>& a, const js::Array<double>& b) {
-  return js::cast<js::Array<double>>(a.map([&](double v, double i) -> double { return ((share * v) + (((1.0 - share)) * js::get(b, js::ii(i)))); }));  // loess.ts:355
+  return js::cast<js::Array<double>>(a.map([&](double v, double i) -> double { return ((share * v) + (((1.0 - share)) * js::get(b, js::ii(i)))); }));  // loess.ts:359
 }
 
-// loess.ts:368
+// loess.ts:372
 js::Array<double> shortestFit(const js::Array<js::Array<double>>& x, const js::Array<double>& w, const js::Array<double>& x0, const js::Array<double>& judged, double degree, const js::Set<double>& drop) {
-  double total = js::cast<double>(w.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // loess.ts:369
-  js::Array<double> share = js::cast<js::Array<double>>(w.map([&](double v) -> double { return (v / total); }));  // loess.ts:369
-  auto mean = [&](js::Array<double> c) -> double { return js::cast<double>(c.reduce([&](double a, double v, double i) -> double { return (a + (js::get(share, js::ii(i)) * v)); }, 0.0)); };  // loess.ts:370
+  double total = js::cast<double>(w.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // loess.ts:373
+  js::Array<double> share = js::cast<js::Array<double>>(w.map([&](double v) -> double { return (v / total); }));  // loess.ts:373
+  auto mean = [&](js::Array<double> c) -> double { return js::cast<double>(c.reduce([&](double a, double v, double i) -> double { return (a + (js::get(share, js::ii(i)) * v)); }, 0.0)); };  // loess.ts:374
   auto centred = [&](double at, double there, js::Array<double> column) -> js::Obj<::rs::smoothing::loess::Term> {
-  double m = js::fn_of(mean, "mean")(column);  // loess.ts:373
-  return [&]() { auto __o2 = js::make<::rs::smoothing::loess::Term>(); __o2->at = (at - m); __o2->judged = (there - m); __o2->column = js::cast<js::Array<double>>(column.map([&](double v) -> double { return (v - m); })); return __o2; }();  // loess.ts:373
-};  // loess.ts:373
-  auto dot = [&](js::Array<double> a, js::Array<double> b) -> double { return js::cast<double>(a.reduce([&](double s, double v, double i) -> double { return (s + ((js::get(share, js::ii(i)) * v) * js::get(b, js::ii(i)))); }, 0.0)); };  // loess.ts:374
-  auto sizeOf = [&](js::Array<js::Array<double>> columns) -> double { return js::cast<double>(columns.reduce([&](double s, js::Array<double> c) -> double { return (s + js::fn_of(dot, "dot")(c, c)); }, 0.0)); };  // loess.ts:375
+  double m = js::fn_of(mean, "mean")(column);  // loess.ts:377
+  return [&]() { auto __o3 = js::make<::rs::smoothing::loess::Term>(); __o3->at = (at - m); __o3->judged = (there - m); __o3->column = js::cast<js::Array<double>>(column.map([&](double v) -> double { return (v - m); })); return __o3; }();  // loess.ts:377
+};  // loess.ts:377
+  auto dot = [&](js::Array<double> a, js::Array<double> b) -> double { return js::cast<double>(a.reduce([&](double s, double v, double i) -> double { return (s + ((js::get(share, js::ii(i)) * v) * js::get(b, js::ii(i)))); }, 0.0)); };  // loess.ts:378
+  auto sizeOf = [&](js::Array<js::Array<double>> columns) -> double { return js::cast<double>(columns.reduce([&](double s, js::Array<double> c) -> double { return (s + js::fn_of(dot, "dot")(c, c)); }, 0.0)); };  // loess.ts:379
   auto inverseRows = [&](js::Array<js::Obj<::rs::smoothing::loess::Term>> terms, double size) -> js::Array<js::Array<double>> {
   auto isUsed = [&](js::Array<double> direction, double eigenvalue) -> bool {
-  double by = (js::cast<double>(direction.reduce([&](double s, double v, double j) -> double { return (s + (v * js::deref(js::get(terms, js::ii(j)), "judged")->judged)); }, 0.0)) / eigenvalue);  // loess.ts:380
-  return (::rs::smoothing::loess::growth(js::arg_copy(js::cast<js::Array<double>>(share.map([&](double v, double i) -> double { return ((by * v) * js::cast<double>(direction.reduce([&](double s, double c, double j) -> double { return (s + (c * js::get(js::deref(js::get(terms, js::ii(j)), "column")->column, js::ii(i)))); }, 0.0))); })))) <= ::rs::smoothing::loess::MAX_GROWTH);  // loess.ts:381
-};  // loess.ts:379
-  js::Array<js::Array<double>> G = ::rs::smoothing::loess::pseudoSolve(js::arg_copy(js::cast<js::Array<js::Array<double>>>(terms.map([&](js::Obj<::rs::smoothing::loess::Term> a) -> js::Array<double> { return js::cast<js::Array<double>>(terms.map([&](js::Obj<::rs::smoothing::loess::Term> b) -> double { return js::fn_of(dot, "dot")(js::deref(a, "column")->column, js::deref(b, "column")->column); })); }))), size, isUsed);  // loess.ts:383
-  return js::cast<js::Array<js::Array<double>>>(G.map([&](js::Array<double> g) -> js::Array<double> { return js::cast<js::Array<double>>(share.map([&](double v, double i) -> double { return (v * js::cast<double>(g.reduce([&](double s, double c, double j) -> double { return (s + (c * js::get(js::deref(js::get(terms, js::ii(j)), "column")->column, js::ii(i)))); }, 0.0))); })); }));  // loess.ts:384
-};  // loess.ts:378
-  js::Array<double> reach = js::cast<js::Array<double>>(x0.map([&](double v, double j) -> double { return js::logical_or<double>(::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::Math::abs((js::get(r, js::ii(j)) - v)); }))))), [&]() { return 1.0; }); }));  // loess.ts:386
-  js::Array<js::Array<double>> fromX0 = ((degree >= 1.0) ? js::cast<js::Array<js::Array<double>>>(x0.map([&](double v, double j) -> js::Array<double> { return js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return (((js::get(r, js::ii(j)) - v)) / js::get(reach, js::ii(j))); })); })) : js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}));  // loess.ts:387
-  js::Array<js::Obj<::rs::smoothing::loess::Term>> slopes = js::cast<js::Array<js::Obj<::rs::smoothing::loess::Term>>>(fromX0.map([&](js::Array<double> column, double j) -> js::Obj<::rs::smoothing::loess::Term> { return js::fn_of(centred, "centred")(0.0, (((js::get(judged, js::ii(j)) - js::get(x0, js::ii(j)))) / js::get(reach, js::ii(j))), column); }));  // loess.ts:388
-  js::Array<js::Array<double>> slopeRows = js::fn_of(inverseRows, "inverseRows")(slopes, js::fn_of(sizeOf, "sizeOf")(fromX0));  // loess.ts:389
-  js::Array<double> out = share.slice();  // loess.ts:390
+  double by = (js::cast<double>(direction.reduce([&](double s, double v, double j) -> double { return (s + (v * js::deref(js::get(terms, js::ii(j)), "judged")->judged)); }, 0.0)) / eigenvalue);  // loess.ts:384
+  return (::rs::smoothing::loess::growth(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(share.map([&](double v, double i) -> double { return ((by * v) * js::cast<double>(direction.reduce([&](double s, double c, double j) -> double { return (s + (c * js::get(js::deref(js::get(terms, js::ii(j)), "column")->column, js::ii(i)))); }, 0.0))); }))))) <= ::rs::smoothing::loess::MAX_GROWTH);  // loess.ts:385
+};  // loess.ts:383
+  js::Array<js::Array<double>> G = ::rs::smoothing::loess::pseudoSolve(js::arg_copy(js::cast<js::Array<js::Array<double>>>(terms.map([&](js::Obj<::rs::smoothing::loess::Term> a) -> js::Array<double> { return js::cast<js::Array<double>>(terms.map([&](js::Obj<::rs::smoothing::loess::Term> b) -> double { return js::fn_of(dot, "dot")(js::deref(a, "column")->column, js::deref(b, "column")->column); })); }))), size, isUsed);  // loess.ts:387
+  return js::cast<js::Array<js::Array<double>>>(G.map([&](js::Array<double> g) -> js::Array<double> { return js::cast<js::Array<double>>(share.map([&](double v, double i) -> double { return (v * js::cast<double>(g.reduce([&](double s, double c, double j) -> double { return (s + (c * js::get(js::deref(js::get(terms, js::ii(j)), "column")->column, js::ii(i)))); }, 0.0))); })); }));  // loess.ts:388
+};  // loess.ts:382
+  js::Array<double> reach = js::cast<js::Array<double>>(x0.map([&](double v, double j) -> double { return js::logical_or<double>(::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::Math::abs((js::get(r, js::ii(j)) - v)); }))))), [&]() { return 1.0; }); }));  // loess.ts:390
+  js::Array<js::Array<double>> fromX0 = ((degree >= 1.0) ? js::cast<js::Array<js::Array<double>>>(x0.map([&](double v, double j) -> js::Array<double> { return js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return (((js::get(r, js::ii(j)) - v)) / js::get(reach, js::ii(j))); })); })) : js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}));  // loess.ts:391
+  js::Array<js::Obj<::rs::smoothing::loess::Term>> slopes = js::cast<js::Array<js::Obj<::rs::smoothing::loess::Term>>>(fromX0.map([&](js::Array<double> column, double j) -> js::Obj<::rs::smoothing::loess::Term> { return js::fn_of(centred, "centred")(0.0, (((js::get(judged, js::ii(j)) - js::get(x0, js::ii(j)))) / js::get(reach, js::ii(j))), column); }));  // loess.ts:392
+  js::Array<js::Array<double>> slopeRows = js::fn_of(inverseRows, "inverseRows")(slopes, js::fn_of(sizeOf, "sizeOf")(fromX0));  // loess.ts:393
+  js::Array<double> out = share.slice();  // loess.ts:394
   auto add = [&](double at, js::Array<double> row) -> void { row.forEach([&](double v, double i) -> void {
-  (js::ref(out, js::ii(i)) += (at * v));  // loess.ts:391
-}); };  // loess.ts:391
-  slopes.forEach([&](js::Obj<::rs::smoothing::loess::Term> t, double j) -> void { js::fn_of(add, "add")(js::deref(t, "at")->at, js::get(slopeRows, js::ii(j))); });  // loess.ts:392
+  (js::ref(out, js::ii(i)) += (at * v));  // loess.ts:395
+}); };  // loess.ts:395
+  slopes.forEach([&](js::Obj<::rs::smoothing::loess::Term> t, double j) -> void { js::fn_of(add, "add")(js::deref(t, "at")->at, js::get(slopeRows, js::ii(j))); });  // loess.ts:396
   if ((degree >= 2.0)) {
-    js::Array<std::array<double, 2>> pairs = js::cast<js::Array<std::array<double, 2>>>(slopes.flatMap([&](js::Obj<::rs::smoothing::loess::Term> _u, double j) -> js::Array<std::array<double, 2>> { return js::cast<js::Array<std::array<double, 2>>>(slopes.flatMap([&](js::Obj<::rs::smoothing::loess::Term> _u, double k) -> js::Array<std::array<double, 2>> { return ((((k < j) || (((k == j) && drop.has(j)))) ? js::cast<js::Array<std::array<double, 2>>>(std::tuple<>{}) : js::cast<js::Array<std::array<double, 2>>>(std::array<std::array<double, 2>, 1>{std::array<double, 2>{j, k}}))); })); }));  // loess.ts:394
-    js::Array<js::Obj<::rs::smoothing::loess::Term>> products = js::cast<js::Array<js::Obj<::rs::smoothing::loess::Term>>>(pairs.map([&](std::array<double, 2> __p3) -> js::Obj<::rs::smoothing::loess::Term> { double j = __p3[0]; double k = __p3[1]; return js::fn_of(centred, "centred")((js::deref(js::get(slopes, j), "at")->at * js::deref(js::get(slopes, k), "at")->at), (js::deref(js::get(slopes, j), "judged")->judged * js::deref(js::get(slopes, k), "judged")->judged), js::cast<js::Array<double>>(js::deref(js::get(slopes, j), "column")->column.map([&](double v, double i) -> double { return (v * js::get(js::deref(js::get(slopes, k), "column")->column, js::ii(i))); }))); }));  // loess.ts:395
+    js::Array<std::array<double, 2>> pairs = js::cast<js::Array<std::array<double, 2>>>(slopes.flatMap([&](js::Obj<::rs::smoothing::loess::Term> _u, double j) -> js::Array<std::array<double, 2>> { return js::cast<js::Array<std::array<double, 2>>>(slopes.flatMap([&](js::Obj<::rs::smoothing::loess::Term> _u, double k) -> js::Array<std::array<double, 2>> { return ((((k < j) || (((k == j) && drop.has(j)))) ? js::cast<js::Array<std::array<double, 2>>>(std::tuple<>{}) : js::cast<js::Array<std::array<double, 2>>>(std::array<std::array<double, 2>, 1>{std::array<double, 2>{j, k}}))); })); }));  // loess.ts:398
+    js::Array<js::Obj<::rs::smoothing::loess::Term>> products = js::cast<js::Array<js::Obj<::rs::smoothing::loess::Term>>>(pairs.map([&](std::array<double, 2> __p4) -> js::Obj<::rs::smoothing::loess::Term> { double j = __p4[0]; double k = __p4[1]; return js::fn_of(centred, "centred")((js::deref(js::get(slopes, j), "at")->at * js::deref(js::get(slopes, k), "at")->at), (js::deref(js::get(slopes, j), "judged")->judged * js::deref(js::get(slopes, k), "judged")->judged), js::cast<js::Array<double>>(js::deref(js::get(slopes, j), "column")->column.map([&](double v, double i) -> double { return (v * js::get(js::deref(js::get(slopes, k), "column")->column, js::ii(i))); }))); }));  // loess.ts:399
     js::Array<js::Obj<::rs::_anon::shortestFit_restItem>> rest = js::cast<js::Array<js::Obj<::rs::_anon::shortestFit_restItem>>>(products.map([&](js::Obj<::rs::smoothing::loess::Term> q) -> js::Obj<::rs::_anon::shortestFit_restItem> {
-  js::Array<double> c = js::cast<js::Array<double>>(slopeRows.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double s, double v, double i) -> double { return (s + (v * js::get(js::deref(q, "column")->column, js::ii(i)))); }, 0.0)); }));  // loess.ts:398
-  return [&]() { auto __o4 = js::make<::rs::_anon::shortestFit_restItem>(); __o4->at = js::cast<double>(c.reduce([&](double s, double v, double j) -> double { return (s - (v * js::deref(js::get(slopes, js::ii(j)), "at")->at)); }, js::deref(q, "at")->at)); __o4->judged = js::cast<double>(c.reduce([&](double s, double v, double j) -> double { return (s - (v * js::deref(js::get(slopes, js::ii(j)), "judged")->judged)); }, js::deref(q, "judged")->judged)); __o4->column = js::cast<js::Array<double>>(js::deref(q, "column")->column.map([&](double u, double i) -> double { return js::cast<double>(c.reduce([&](double s, double v, double j) -> double { return (s - (v * js::get(js::deref(js::get(slopes, js::ii(j)), "column")->column, js::ii(i)))); }, u)); })); return __o4; }();  // loess.ts:399
-}));  // loess.ts:397
-    js::Array<js::Array<double>> productRows = js::fn_of(inverseRows, "inverseRows")(js::cast<js::Array<js::Obj<::rs::smoothing::loess::Term>>>(rest), js::fn_of(sizeOf, "sizeOf")(js::cast<js::Array<js::Array<double>>>(pairs.map([&](std::array<double, 2> __p5) -> js::Array<double> { double j = __p5[0]; double k = __p5[1]; return js::cast<js::Array<double>>(js::get(fromX0, j).map([&](double v, double i) -> double { return (v * js::get(js::get_row(fromX0, k), js::ii(i))); })); }))));  // loess.ts:401
-    rest.forEach([&](js::Obj<::rs::_anon::shortestFit_restItem> t, double j) -> void { js::fn_of(add, "add")(js::deref(t, "at")->at, js::get(productRows, js::ii(j))); });  // loess.ts:402
-  }  // loess.ts:393
-  return out;  // loess.ts:404
+  js::Array<double> c = js::cast<js::Array<double>>(slopeRows.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double s, double v, double i) -> double { return (s + (v * js::get(js::deref(q, "column")->column, js::ii(i)))); }, 0.0)); }));  // loess.ts:402
+  return [&]() { auto __o5 = js::make<::rs::_anon::shortestFit_restItem>(); __o5->at = js::cast<double>(c.reduce([&](double s, double v, double j) -> double { return (s - (v * js::deref(js::get(slopes, js::ii(j)), "at")->at)); }, js::deref(q, "at")->at)); __o5->judged = js::cast<double>(c.reduce([&](double s, double v, double j) -> double { return (s - (v * js::deref(js::get(slopes, js::ii(j)), "judged")->judged)); }, js::deref(q, "judged")->judged)); __o5->column = js::cast<js::Array<double>>(js::deref(q, "column")->column.map([&](double u, double i) -> double { return js::cast<double>(c.reduce([&](double s, double v, double j) -> double { return (s - (v * js::get(js::deref(js::get(slopes, js::ii(j)), "column")->column, js::ii(i)))); }, u)); })); return __o5; }();  // loess.ts:403
+}));  // loess.ts:401
+    js::Array<js::Array<double>> productRows = js::fn_of(inverseRows, "inverseRows")(js::cast<js::Array<js::Obj<::rs::smoothing::loess::Term>>>(rest), js::fn_of(sizeOf, "sizeOf")(js::cast<js::Array<js::Array<double>>>(pairs.map([&](std::array<double, 2> __p6) -> js::Array<double> { double j = __p6[0]; double k = __p6[1]; return js::cast<js::Array<double>>(js::get(fromX0, j).map([&](double v, double i) -> double { return (v * js::get(js::get_row(fromX0, k), js::ii(i))); })); }))));  // loess.ts:405
+    rest.forEach([&](js::Obj<::rs::_anon::shortestFit_restItem> t, double j) -> void { js::fn_of(add, "add")(js::deref(t, "at")->at, js::get(productRows, js::ii(j))); });  // loess.ts:406
+  }  // loess.ts:397
+  return out;  // loess.ts:408
 }
 
-// loess.ts:408
+// loess.ts:412
 double roundingOf(double lo, double hi) {
-  return js::Math::min((1e-13 * js::Math::max(js::Math::abs(lo), js::Math::abs(hi))), (1e-9 * ((hi - lo))));  // loess.ts:408
+  return js::Math::min((1e-13 * js::Math::max(js::Math::abs(lo), js::Math::abs(hi))), (1e-9 * ((hi - lo))));  // loess.ts:412
 }
 
-// loess.ts:415
+// loess.ts:419
 js::Array<js::Array<double>> withoutRounding(const js::Array<js::Array<double>>& X) {
   js::Array<js::Array<double>> columns = js::cast<js::Array<js::Array<double>>>(js::get(X, js::ii(0.0)).map([&](double _u, double j) -> js::Array<double> {
-  js::Array<double> v = js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }));  // loess.ts:417
-  js::Array<double> order = js::cast<js::Array<double>>(v.map([&](double _u, double i) -> double { return i; })).sort([&](double a, double b) -> double { return (js::get(v, a) - js::get(v, b)); });  // loess.ts:417
-  double lo = js::get(v, js::get(order, js::ii(0.0)));  // loess.ts:418
-  double hi = js::get(v, js::get(order, js::ii((js::length(order) - 1.0))));  // loess.ts:418
-  double tol = ::rs::smoothing::loess::roundingOf(lo, hi);  // loess.ts:419
-  double first = lo;  // loess.ts:420
+  js::Array<double> v = js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }));  // loess.ts:421
+  js::Array<double> order = js::cast<js::Array<double>>(v.map([&](double _u, double i) -> double { return i; })).sort([&](double a, double b) -> double { return (js::get(v, a) - js::get(v, b)); });  // loess.ts:421
+  double lo = js::get(v, js::get(order, js::ii(0.0)));  // loess.ts:422
+  double hi = js::get(v, js::get(order, js::ii((js::length(order) - 1.0))));  // loess.ts:422
+  double tol = ::rs::smoothing::loess::roundingOf(lo, hi);  // loess.ts:423
+  double first = lo;  // loess.ts:424
   for (double i : js::arg_copy(order)) {
     if (((js::get(v, i) - first) > tol)) {
-      (first = js::get(v, i));  // loess.ts:422
-    }  // loess.ts:422
-    (js::ref(v, i) = (((hi - first) <= tol) ? hi : first));  // loess.ts:423
-  }  // loess.ts:421
-  return v;  // loess.ts:425
-}));  // loess.ts:416
-  return js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(columns.map([&](js::Array<double> c) -> double { return js::get(c, js::ii(i)); })); }));  // loess.ts:427
+      (first = js::get(v, i));  // loess.ts:426
+    }  // loess.ts:426
+    (js::ref(v, i) = (((hi - first) <= tol) ? hi : first));  // loess.ts:427
+  }  // loess.ts:425
+  return v;  // loess.ts:429
+}));  // loess.ts:420
+  return js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(columns.map([&](js::Array<double> c) -> double { return js::get(c, js::ii(i)); })); }));  // loess.ts:431
 }
 
-// loess.ts:434
+// loess.ts:438
 std::function<double(double)> snapper(const js::Array<double>& column, double centre) {
-  js::Array<double> u = js::array_lit<double>{js::spread(js::Set<double>(column))}.a.sort([&](double a, double b) -> double { return (a - b); });  // loess.ts:435
-  double lo = js::get(u, js::ii(0.0));  // loess.ts:435
-  double hi = js::get(u, js::ii((js::length(u) - 1.0)));  // loess.ts:435
-  double tol = ::rs::smoothing::loess::roundingOf((lo + centre), (hi + centre));  // loess.ts:436
+  js::Array<double> u = js::array_lit<double>{js::spread(js::Set<double>(column))}.a.sort([&](double a, double b) -> double { return (a - b); });  // loess.ts:439
+  double lo = js::get(u, js::ii(0.0));  // loess.ts:439
+  double hi = js::get(u, js::ii((js::length(u) - 1.0)));  // loess.ts:439
+  double tol = ::rs::smoothing::loess::roundingOf((lo + centre), (hi + centre));  // loess.ts:440
   return [=](double v) mutable -> double {
-  double a = 0.0;  // loess.ts:438
-  double b = js::length(u);  // loess.ts:438
+  double a = 0.0;  // loess.ts:442
+  double b = js::length(u);  // loess.ts:442
   while ((a < b)) {
-    double k = js::sar(((a + b)), 1.0);  // loess.ts:439
+    double k = js::sar(((a + b)), 1.0);  // loess.ts:443
     if ((js::get(u, js::ii(k)) <= v)) {
-      (a = (k + 1.0));  // loess.ts:439
-    }  // loess.ts:439
+      (a = (k + 1.0));  // loess.ts:443
+    }  // loess.ts:443
     else {
-      (b = k);  // loess.ts:439
+      (b = k);  // loess.ts:443
     }
-  }  // loess.ts:439
+  }  // loess.ts:443
   if (((a > 0.0) && ((v - js::get(u, js::ii((a - 1.0)))) <= tol))) {
-    return js::get(u, js::ii((a - 1.0)));  // loess.ts:440
-  }  // loess.ts:440
-  return (((a < js::length(u)) && ((js::get(u, js::ii(a)) - v) <= tol)) ? js::get(u, js::ii(a)) : v);  // loess.ts:441
-};  // loess.ts:437
+    return js::get(u, js::ii((a - 1.0)));  // loess.ts:444
+  }  // loess.ts:444
+  return (((a < js::length(u)) && ((js::get(u, js::ii(a)) - v) <= tol)) ? js::get(u, js::ii(a)) : v);  // loess.ts:445
+};  // loess.ts:441
 }
 
-// loess.ts:446
+// loess.ts:450
 js::Array<double> kernelWeights(const js::Obj<::rs::smoothing::loess::Model>& m, const js::Array<double>& x0, const js::Array<double>& extra) {
-  auto __d6 = m;  // loess.ts:447
-  double n = js::deref(__d6, "n")->n;
-  js::Array<js::Array<double>> xs = js::deref(__d6, "xs")->xs;
-  js::Array<double> scale = js::deref(__d6, "scale")->scale;
-  js::Array<double> distVars = js::deref(__d6, "distVars")->distVars;
-  double span = js::deref(__d6, "span")->span;
-  double rounding = js::defaulted<double>(js::deref(__d6, "rounding")->rounding, [&]() { return 0.0; });
-  js::Array<double> x0s = js::cast<js::Array<double>>(x0.map([&](double v, double j) -> double { return (v / js::get(scale, js::ii(j))); }));  // loess.ts:448
+  auto __d7 = m;  // loess.ts:451
+  double n = js::deref(__d7, "n")->n;
+  js::Array<js::Array<double>> xs = js::deref(__d7, "xs")->xs;
+  js::Array<double> scale = js::deref(__d7, "scale")->scale;
+  js::Array<double> distVars = js::deref(__d7, "distVars")->distVars;
+  double span = js::deref(__d7, "span")->span;
+  double rounding = js::defaulted<double>(js::deref(__d7, "rounding")->rounding, [&]() { return 0.0; });
+  js::Array<double> x0s = js::cast<js::Array<double>>(x0.map([&](double v, double j) -> double { return (v / js::get(scale, js::ii(j))); }));  // loess.ts:452
   js::Array<double> d = js::cast<js::Array<double>>(xs.map([&](js::Array<double> r) -> double {
   if ((js::length(distVars) == 1.0)) {
-    return js::Math::abs((js::get(r, js::get(distVars, js::ii(0.0))) - js::get(x0s, js::get(distVars, js::ii(0.0)))));  // loess.ts:451
-  }  // loess.ts:451
-  double s = js::cast<double>(distVars.reduce([&](double s, double j) -> double { return (s + js::pow(((js::get(r, j) - js::get(x0s, j))), 2.0)); }, 0.0));  // loess.ts:452
-  return (((s > 1e-280) && (s < js::Infinity)) ? js::Math::sqrt(s) : js::Math_hypot_of(js::cast<js::Array<double>>(distVars.map([&](double j) -> double { return (js::get(r, j) - js::get(x0s, j)); }))));  // loess.ts:453
-}));  // loess.ts:449
-  double h = js::NaN;  // loess.ts:455
+    return js::Math::abs((js::get(r, js::get(distVars, js::ii(0.0))) - js::get(x0s, js::get(distVars, js::ii(0.0)))));  // loess.ts:455
+  }  // loess.ts:455
+  double s = js::cast<double>(distVars.reduce([&](double s, double j) -> double { return (s + js::pow(((js::get(r, j) - js::get(x0s, j))), 2.0)); }, 0.0));  // loess.ts:456
+  return (((s > 1e-280) && (s < js::Infinity)) ? js::Math::sqrt(s) : js::Math_hypot_of(js::cast<js::Array<double>>(distVars.map([&](double j) -> double { return (js::get(r, j) - js::get(x0s, j)); }))));  // loess.ts:457
+}));  // loess.ts:453
+  double h = js::NaN;  // loess.ts:459
   if ((span <= 1.0)) {
-    double q = js::Math::floor(((n * span) + 0.00001));  // loess.ts:457
-    (h = js::cast<double>(js::fn_of(::rs::internal::sortNumbers::orderStatistics(d), "orderStatistics(d)")(js::Math::max(0.0, (js::Math::min(n, q) - 1.0)))));  // loess.ts:458
-  }  // loess.ts:456
+    double q = js::Math::floor(((n * span) + 0.00001));  // loess.ts:461
+    (h = js::cast<double>(js::fn_of(::rs::internal::sortNumbers::orderStatistics(d), "orderStatistics(d)")(js::Math::max(0.0, (js::Math::min(n, q) - 1.0)))));  // loess.ts:462
+  }  // loess.ts:460
   else {
-    double dmax = ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(d));  // loess.ts:460
-    (h = (dmax * js::pow(span, ((1.0 / js::Math::max(1.0, js::length(distVars)))))));  // loess.ts:461
+    double dmax = ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(d));  // loess.ts:464
+    (h = (dmax * js::pow(span, ((1.0 / js::Math::max(1.0, js::length(distVars)))))));  // loess.ts:465
   }
   if ((((js::deref(m, "p")->p == 1.0) && (h > 0.0)) && !d.some([&](double di) -> bool { return ((di < (h * ((1.0 - 1e-12)))) && ((h - di) > rounding)); }))) {
-    js::Array<double> x = js::cast<js::Array<double>>(js::deref(m, "xs")->xs.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); }));  // loess.ts:467
+    js::Array<double> x = js::cast<js::Array<double>>(js::deref(m, "xs")->xs.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); }));  // loess.ts:471
     if ((h <= (::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x)) - ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x))))) {
-      return js::cast<js::Array<double>>(d.map([&](double di, double i) -> double { return ((((di - h) <= rounding) ? js::get(extra, js::ii(i)) : 0.0)); }));  // loess.ts:468
-    }  // loess.ts:468
-  }  // loess.ts:466
+      return js::cast<js::Array<double>>(d.map([&](double di, double i) -> double { return ((((di - h) <= rounding) ? js::get(extra, js::ii(i)) : 0.0)); }));  // loess.ts:472
+    }  // loess.ts:472
+  }  // loess.ts:470
   return js::cast<js::Array<double>>(d.map([&](double di, double i) -> double {
   if (!((h > 0.0))) {
-    return ((di == 0.0) ? js::get(extra, js::ii(i)) : 0.0);  // loess.ts:471
-  }  // loess.ts:471
-  double u = (di / h);  // loess.ts:472
-  return (((u < (1.0 - 1e-12)) && ((h - di) > rounding)) ? (js::pow(((1.0 - js::pow(u, 3.0))), 3.0) * js::get(extra, js::ii(i))) : 0.0);  // loess.ts:475
-}));  // loess.ts:470
+    return ((di == 0.0) ? js::get(extra, js::ii(i)) : 0.0);  // loess.ts:475
+  }  // loess.ts:475
+  double u = (di / h);  // loess.ts:476
+  return (((u < (1.0 - 1e-12)) && ((h - di) > rounding)) ? (js::pow(((1.0 - js::pow(u, 3.0))), 3.0) * js::get(extra, js::ii(i))) : 0.0);  // loess.ts:479
+}));  // loess.ts:474
 }
 
-// loess.ts:480
+// loess.ts:484
 double localMedian(const js::Obj<::rs::smoothing::loess::Model>& m, const js::Array<double>& x0, const js::Array<double>& y) {
-  js::Array<double> wts = ::rs::smoothing::loess::kernelWeights(m, x0, js::arg_copy(js::deref(m, "w")->w));  // loess.ts:481
-  js::Array<double> order = js::cast<js::Array<double>>(wts.flatMap([&](double v, double i) -> js::Array<double> { return (((v > 0.0) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); })).sort([&](double a, double b) -> double { return (js::get(y, a) - js::get(y, b)); });  // loess.ts:482
-  double half = (js::cast<double>(order.reduce([&](double a, double i) -> double { return (a + js::get(wts, i)); }, 0.0)) / 2.0);  // loess.ts:483
-  double sum = 0.0;  // loess.ts:484
+  js::Array<double> wts = ::rs::smoothing::loess::kernelWeights(m, x0, js::arg_copy(js::deref(m, "w")->w));  // loess.ts:485
+  js::Array<double> order = js::cast<js::Array<double>>(wts.flatMap([&](double v, double i) -> js::Array<double> { return (((v > 0.0) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); })).sort([&](double a, double b) -> double { return (js::get(y, a) - js::get(y, b)); });  // loess.ts:486
+  double half = (js::cast<double>(order.reduce([&](double a, double i) -> double { return (a + js::get(wts, i)); }, 0.0)) / 2.0);  // loess.ts:487
+  double sum = 0.0;  // loess.ts:488
   for (double k = 0.0; (k < js::length(order)); k++) {
-    (sum += js::get(wts, js::get(order, js::ii(k))));  // loess.ts:486
+    (sum += js::get(wts, js::get(order, js::ii(k))));  // loess.ts:490
     if (((sum == half) && ((k + 1.0) < js::length(order)))) {
-      return ::rs::internal::extremes::midpoint(js::get(y, js::get(order, js::ii(k))), js::get(y, js::get(order, js::ii((k + 1.0)))));  // loess.ts:488
-    }  // loess.ts:488
+      return ::rs::internal::extremes::midpoint(js::get(y, js::get(order, js::ii(k))), js::get(y, js::get(order, js::ii((k + 1.0)))));  // loess.ts:492
+    }  // loess.ts:492
     if ((sum >= half)) {
-      return js::get(y, js::get(order, js::ii(k)));  // loess.ts:489
-    }  // loess.ts:489
-  }  // loess.ts:485
-  return js::NaN;  // loess.ts:491
+      return js::get(y, js::get(order, js::ii(k)));  // loess.ts:493
+    }  // loess.ts:493
+  }  // loess.ts:489
+  return js::NaN;  // loess.ts:495
 }
 
-// loess.ts:500
+// loess.ts:504
 js::Opt<js::Array<double>> throughPoint(const js::Array<js::Array<double>>& x, const js::Array<double>& w, const js::Array<double>& x0, double degree, const js::Set<double>& drop) {
-  auto equal = [&](js::Array<double> a, js::Array<double> b) -> bool { return a.every([&](double v, double j) -> bool { return js::seq(v, js::get_opt(b, js::ii(j))); }); };  // loess.ts:501
-  double terms = js::length(::rs::smoothing::loess::design(x0, x0, degree, drop));  // loess.ts:502
-  js::Array<js::Array<double>> points = js::Array<js::Array<double>>{};  // loess.ts:502
+  auto equal = [&](js::Array<double> a, js::Array<double> b) -> bool { return a.every([&](double v, double j) -> bool { return js::seq(v, js::get_opt(b, js::ii(j))); }); };  // loess.ts:505
+  double terms = js::length(::rs::smoothing::loess::design(x0, x0, degree, drop));  // loess.ts:506
+  js::Array<js::Array<double>> points = js::Array<js::Array<double>>{};  // loess.ts:506
   for (js::Array<double> r : js::arg_copy(x)) {
     if (points.some([&](js::Array<double> q) -> bool { return js::fn_of(equal, "equal")(q, r); })) {
       continue;
-    }  // loess.ts:504
+    }  // loess.ts:508
     if ((js::length(points) == terms)) {
-      return js::cast<js::Opt<js::Array<double>>>(js::undefined);  // loess.ts:505
-    }  // loess.ts:505
-    points.push(r);  // loess.ts:506
-  }  // loess.ts:503
-  js::Array<bool> here = js::cast<js::Array<bool>>(x.map([&](js::Array<double> r) -> bool { return js::fn_of(equal, "equal")(r, x0); }));  // loess.ts:508
-  double total = js::cast<double>(w.reduce([&](double a, double v, double i) -> double { return ((js::get(here, i) ? (a + v) : a)); }, 0.0));  // loess.ts:508
+      return js::cast<js::Opt<js::Array<double>>>(js::undefined);  // loess.ts:509
+    }  // loess.ts:509
+    points.push(r);  // loess.ts:510
+  }  // loess.ts:507
+  js::Array<bool> here = js::cast<js::Array<bool>>(x.map([&](js::Array<double> r) -> bool { return js::fn_of(equal, "equal")(r, x0); }));  // loess.ts:512
+  double total = js::cast<double>(w.reduce([&](double a, double v, double i) -> double { return ((js::get(here, i) ? (a + v) : a)); }, 0.0));  // loess.ts:512
   if ((total == 0.0)) {
-    return js::cast<js::Opt<js::Array<double>>>(js::undefined);  // loess.ts:509
-  }  // loess.ts:509
-  return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(w.map([&](double v, double i) -> double { return ((js::get(here, i) ? (v / total) : 0.0)); })));  // loess.ts:510
+    return js::cast<js::Opt<js::Array<double>>>(js::undefined);  // loess.ts:513
+  }  // loess.ts:513
+  return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(w.map([&](double v, double i) -> double { return ((js::get(here, i) ? (v / total) : 0.0)); })));  // loess.ts:514
 }
 
-// loess.ts:520
+// loess.ts:524
 js::Opt<js::Obj<::rs::_anon::neighbourhood_Result>> neighbourhood(const js::Obj<::rs::smoothing::loess::Model>& m, const js::Array<double>& x0, const js::Array<double>& extra, js::Opt<bool> isSlope__arg) {
   bool isSlope = js::defaulted<bool>(isSlope__arg, [&]() { return false; });
-  auto __d7 = m;  // loess.ts:530
-  double n = js::deref(__d7, "n")->n;
-  js::Array<js::Array<double>> x = js::deref(__d7, "x")->x;
-  js::Array<double> wts = ::rs::smoothing::loess::kernelWeights(m, x0, extra);  // loess.ts:531
-  js::Array<double> rows = js::Array<double>{};  // loess.ts:532
+  auto __d8 = m;  // loess.ts:534
+  double n = js::deref(__d8, "n")->n;
+  js::Array<js::Array<double>> x = js::deref(__d8, "x")->x;
+  js::Array<double> wts = ::rs::smoothing::loess::kernelWeights(m, x0, extra);  // loess.ts:535
+  js::Array<double> rows = js::Array<double>{};  // loess.ts:536
   for (double i = 0.0; (i < n); i++) {
     if ((js::get(wts, js::ii(i)) > 0.0)) {
-      rows.push(i);  // loess.ts:533
-    }  // loess.ts:533
-  }  // loess.ts:533
+      rows.push(i);  // loess.ts:537
+    }  // loess.ts:537
+  }  // loess.ts:537
   if ((js::length(rows) == 0.0)) {
-    return js::cast<js::Opt<js::Obj<::rs::_anon::neighbourhood_Result>>>(js::undefined);  // loess.ts:534
-  }  // loess.ts:534
-  js::Array<js::Array<double>> near_ = js::cast<js::Array<js::Array<double>>>(rows.map([&](double i) -> js::Array<double> { return js::get(x, i); }));  // loess.ts:535
-  js::Array<double> w = js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(wts, i); }));  // loess.ts:535
-  auto polynomial = [=](double degree) mutable -> js::Opt<js::Obj<::rs::smoothing::loess::NeighbourRows>> { return ::rs::smoothing::loess::centredFit(near_, w, js::arg_copy(x0), degree, js::arg_copy(js::deref(m, "dropSquare")->dropSquare), isSlope); };  // loess.ts:536
+    return js::cast<js::Opt<js::Obj<::rs::_anon::neighbourhood_Result>>>(js::undefined);  // loess.ts:538
+  }  // loess.ts:538
+  js::Array<js::Array<double>> near_ = js::cast<js::Array<js::Array<double>>>(rows.map([&](double i) -> js::Array<double> { return js::get(x, i); }));  // loess.ts:539
+  js::Array<double> w = js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(wts, i); }));  // loess.ts:539
+  auto polynomial = [=](double degree) mutable -> js::Opt<js::Obj<::rs::smoothing::loess::NeighbourRows>> { return ::rs::smoothing::loess::centredFit(near_, w, js::arg_copy(x0), degree, js::arg_copy(js::deref(m, "dropSquare")->dropSquare), isSlope); };  // loess.ts:540
   auto inside = [=]() mutable -> js::Array<double> { return js::cast<js::Array<double>>(x0.map([&](double v, double j) -> double {
-  js::Array<double> all = js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }));  // loess.ts:540
-  return js::Math::min(js::Math::max(v, ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(all))), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(all)));  // loess.ts:541
-})); };  // loess.ts:539
+  js::Array<double> all = js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }));  // loess.ts:544
+  return js::Math::min(js::Math::max(v, ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(all))), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(all)));  // loess.ts:545
+})); };  // loess.ts:543
   auto share = [=](js::Obj<::rs::smoothing::loess::NeighbourRows> f, double degree) mutable -> double {
-  double here = ::rs::smoothing::loess::shareOf(::rs::smoothing::loess::growth(js::arg_copy(js::deref(f, "v")->v)));  // loess.ts:544
+  double here = ::rs::smoothing::loess::shareOf(::rs::smoothing::loess::growth(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(f, "v")->v))));  // loess.ts:548
   if ((here == 1.0)) {
-    return 1.0;  // loess.ts:545
-  }  // loess.ts:545
-  js::Array<double> at = js::fn_of(inside, "inside")();  // loess.ts:546
+    return 1.0;  // loess.ts:549
+  }  // loess.ts:549
+  js::Array<double> at = js::fn_of(inside, "inside")();  // loess.ts:550
   if (at.every([&](double v, double j) -> bool { return js::seq(v, js::get_opt(x0, js::ii(j))); })) {
-    return here;  // loess.ts:547
-  }  // loess.ts:547
-  js::Opt<js::Obj<::rs::smoothing::loess::NeighbourRows>> there = ::rs::smoothing::loess::centredFit(near_, w, at, degree, js::arg_copy(js::deref(m, "dropSquare")->dropSquare), false);  // loess.ts:548
-  return js::Math::max(here, (js::is_undefined(there) ? 0.0 : ::rs::smoothing::loess::shareOf(::rs::smoothing::loess::growth(js::arg_copy(js::deref(js::opt_ref(there), "v")->v)))));  // loess.ts:549
-};  // loess.ts:543
-  return js::cast<js::Opt<js::Obj<::rs::_anon::neighbourhood_Result>>>([&]() { auto __o8 = js::make<::rs::_anon::neighbourhood_Result>(); __o8->polynomial = polynomial; __o8->share = share; __o8->shortest = [=]() mutable -> js::Array<double> { return [&]() -> js::Array<double> { auto __arg9 = near_; auto __arg10 = w; auto __arg11 = js::arg_copy(x0); auto __arg12 = js::arg_copy(js::fn_of(inside, "inside")()); auto __arg13 = js::deref(m, "degree")->degree; auto __arg14 = js::arg_copy(js::deref(m, "dropSquare")->dropSquare); return ::rs::smoothing::loess::shortestFit(__arg9, __arg10, __arg11, __arg12, __arg13, __arg14); }(); }; __o8->whole = [=](js::Array<double> row, js::Opt<bool> isValue) mutable -> js::Array<double> {
-  js::Array<double> out = js::Array<double>::of_length(n).fill(0.0);  // loess.ts:555
-  js::Opt<js::Array<double>> exact = (js::truthy(isValue) ? ::rs::smoothing::loess::throughPoint(near_, w, js::arg_copy(x0), js::deref(m, "degree")->degree, js::arg_copy(js::deref(m, "dropSquare")->dropSquare)) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // loess.ts:555
-  js::Array<double> used = (js::truthy([&]() -> js::Opt<bool> { auto __o15 = exact; if (js::is_nullish(__o15)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(__o15).every([&](double v, double r) -> bool { return (js::Math::abs((v - js::get(row, r))) < 0.00001); })); }()) ? js::cast<js::Array<double>>(exact) : row);  // loess.ts:556
+    return here;  // loess.ts:551
+  }  // loess.ts:551
+  js::Opt<js::Obj<::rs::smoothing::loess::NeighbourRows>> there = ::rs::smoothing::loess::centredFit(near_, w, at, degree, js::arg_copy(js::deref(m, "dropSquare")->dropSquare), false);  // loess.ts:552
+  return js::Math::max(here, (js::is_undefined(there) ? 0.0 : ::rs::smoothing::loess::shareOf(::rs::smoothing::loess::growth(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(js::opt_ref(there), "v")->v))))));  // loess.ts:553
+};  // loess.ts:547
+  return js::cast<js::Opt<js::Obj<::rs::_anon::neighbourhood_Result>>>([&]() { auto __o9 = js::make<::rs::_anon::neighbourhood_Result>(); __o9->polynomial = polynomial; __o9->share = share; __o9->shortest = [=]() mutable -> js::Array<double> { return [&]() -> js::Array<double> { auto __arg10 = near_; auto __arg11 = w; auto __arg12 = js::arg_copy(x0); auto __arg13 = js::arg_copy(js::fn_of(inside, "inside")()); auto __arg14 = js::deref(m, "degree")->degree; auto __arg15 = js::arg_copy(js::deref(m, "dropSquare")->dropSquare); return ::rs::smoothing::loess::shortestFit(__arg10, __arg11, __arg12, __arg13, __arg14, __arg15); }(); }; __o9->whole = [=](js::Array<double> row, js::Opt<bool> isValue) mutable -> js::Array<double> {
+  js::Array<double> out = js::Array<double>::of_length(n).fill(0.0);  // loess.ts:559
+  js::Opt<js::Array<double>> exact = (js::truthy(isValue) ? ::rs::smoothing::loess::throughPoint(near_, w, js::arg_copy(x0), js::deref(m, "degree")->degree, js::arg_copy(js::deref(m, "dropSquare")->dropSquare)) : js::cast<js::Opt<js::Array<double>>>(js::undefined));  // loess.ts:559
+  js::Array<double> used = (js::truthy([&]() -> js::Opt<bool> { auto __o16 = exact; if (js::is_nullish(__o16)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(__o16).every([&](double v, double r) -> bool { return (js::Math::abs((v - js::get(row, r))) < 0.00001); })); }()) ? js::cast<js::Array<double>>(exact) : row);  // loess.ts:560
   rows.forEach([&](double i, double r) -> void {
-  (js::ref(out, i) = js::get(used, js::ii(r)));  // loess.ts:557
-});  // loess.ts:557
-  return out;  // loess.ts:558
-}; return __o8; }());  // loess.ts:551
+  (js::ref(out, i) = js::get(used, js::ii(r)));  // loess.ts:561
+});  // loess.ts:561
+  return out;  // loess.ts:562
+}; return __o9; }());  // loess.ts:555
 }
 
-// loess.ts:569
+// loess.ts:573
 js::Obj<::rs::_anon::localFit_Result> localFit(const js::Obj<::rs::smoothing::loess::Model>& m, const js::Array<double>& x0, const js::Array<double>& extra) {
-  js::Opt<js::Obj<::rs::_anon::neighbourhood_Result>> near_ = ::rs::smoothing::loess::neighbourhood(m, x0, extra);  // loess.ts:570
+  js::Opt<js::Obj<::rs::_anon::neighbourhood_Result>> near_ = ::rs::smoothing::loess::neighbourhood(m, x0, extra);  // loess.ts:574
   if (js::is_undefined(near_)) {
-    return [&]() { auto __o16 = js::make<::rs::_anon::localFit_Result>(); __o16->value = js::Array<double>::of_length(js::deref(m, "n")->n).fill(0.0); __o16->empty = js::cast<js::Opt<bool>>(true); return __o16; }();  // loess.ts:571
-  }  // loess.ts:571
-  std::function<js::Array<double>(double)> valueOf = [&](double degree) -> js::Array<double> {
-  js::Opt<js::Obj<::rs::smoothing::loess::NeighbourRows>> f = js::deref(js::cast<js::Obj<::rs::_anon::neighbourhood_Result>>(near_), "polynomial")->polynomial(degree);  // loess.ts:573
-  double share = (js::is_undefined(f) ? 0.0 : js::deref(js::cast<js::Obj<::rs::_anon::neighbourhood_Result>>(near_), "share")->share(js::cast<js::Obj<::rs::smoothing::loess::NeighbourRows>>(f), degree));  // loess.ts:574
-  if ((share == 1.0)) {
-    return js::deref(js::cast<js::Obj<::rs::smoothing::loess::NeighbourRows>>(f), "v")->v;  // loess.ts:575
+    return [&]() { auto __o17 = js::make<::rs::_anon::localFit_Result>(); __o17->value = js::Array<double>::of_length(js::deref(m, "n")->n).fill(0.0); __o17->empty = js::cast<js::Opt<bool>>(true); return __o17; }();  // loess.ts:575
   }  // loess.ts:575
-  js::Array<double> other = ((js::length(x0) > 1.0) ? js::deref(js::cast<js::Obj<::rs::_anon::neighbourhood_Result>>(near_), "shortest")->shortest() : js::fn_of(valueOf, "valueOf")((degree - 1.0)));  // loess.ts:576
-  return ((share == 0.0) ? other : ::rs::smoothing::loess::mix(share, js::arg_copy(js::deref(js::cast<js::Obj<::rs::smoothing::loess::NeighbourRows>>(f), "v")->v), other));  // loess.ts:577
-};  // loess.ts:572
-  return [&]() { auto __o17 = js::make<::rs::_anon::localFit_Result>(); __o17->value = js::deref(js::cast<js::Obj<::rs::_anon::neighbourhood_Result>>(near_), "whole")->whole(js::fn_of(valueOf, "valueOf")(js::deref(m, "degree")->degree), js::cast<js::Opt<bool>>(true)); return __o17; }();  // loess.ts:579
+  std::function<js::Array<double>(double)> valueOf = [&](double degree) -> js::Array<double> {
+  js::Opt<js::Obj<::rs::smoothing::loess::NeighbourRows>> f = js::deref(js::cast<js::Obj<::rs::_anon::neighbourhood_Result>>(near_), "polynomial")->polynomial(degree);  // loess.ts:577
+  double share = (js::is_undefined(f) ? 0.0 : js::deref(js::cast<js::Obj<::rs::_anon::neighbourhood_Result>>(near_), "share")->share(js::cast<js::Obj<::rs::smoothing::loess::NeighbourRows>>(f), degree));  // loess.ts:578
+  if ((share == 1.0)) {
+    return js::deref(js::cast<js::Obj<::rs::smoothing::loess::NeighbourRows>>(f), "v")->v;  // loess.ts:579
+  }  // loess.ts:579
+  js::Array<double> other = ((js::length(x0) > 1.0) ? js::deref(js::cast<js::Obj<::rs::_anon::neighbourhood_Result>>(near_), "shortest")->shortest() : js::fn_of(valueOf, "valueOf")((degree - 1.0)));  // loess.ts:580
+  return ((share == 0.0) ? other : ::rs::smoothing::loess::mix(share, js::arg_copy(js::deref(js::cast<js::Obj<::rs::smoothing::loess::NeighbourRows>>(f), "v")->v), other));  // loess.ts:581
+};  // loess.ts:576
+  return [&]() { auto __o18 = js::make<::rs::_anon::localFit_Result>(); __o18->value = js::deref(js::cast<js::Obj<::rs::_anon::neighbourhood_Result>>(near_), "whole")->whole(js::fn_of(valueOf, "valueOf")(js::deref(m, "degree")->degree), js::cast<js::Opt<bool>>(true)); return __o18; }();  // loess.ts:583
 }
 
-// loess.ts:586
+// loess.ts:590
 js::Obj<::rs::smoothing::loess::LocalOps> vertexFit(const js::Obj<::rs::smoothing::loess::Model>& m, double x0, const js::Array<double>& extra) {
-  js::Opt<js::Obj<::rs::_anon::neighbourhood_Result>> near_ = ::rs::smoothing::loess::neighbourhood(m, js::arg_copy(js::Array<double>{x0}), extra, js::cast<js::Opt<bool>>(true));  // loess.ts:587
+  js::Opt<js::Obj<::rs::_anon::neighbourhood_Result>> near_ = ::rs::smoothing::loess::neighbourhood(m, js::arg_copy(js::Array<double>{x0}), extra, js::cast<js::Opt<bool>>(true));  // loess.ts:591
   if (js::is_undefined(near_)) {
-    return [&]() { auto __o18 = js::make<::rs::smoothing::loess::LocalOps>(); __o18->value = js::Array<double>::of_length(js::deref(m, "n")->n).fill(0.0); __o18->slope = js::Array<double>::of_length(js::deref(m, "n")->n).fill(0.0); __o18->empty = js::cast<js::Opt<bool>>(true); return __o18; }();  // loess.ts:588
-  }  // loess.ts:588
+    return [&]() { auto __o19 = js::make<::rs::smoothing::loess::LocalOps>(); __o19->value = js::Array<double>::of_length(js::deref(m, "n")->n).fill(0.0); __o19->slope = js::Array<double>::of_length(js::deref(m, "n")->n).fill(0.0); __o19->empty = js::cast<js::Opt<bool>>(true); return __o19; }();  // loess.ts:592
+  }  // loess.ts:592
   for (double deg = js::deref(m, "degree")->degree; ; deg--) {
-    js::Opt<js::Obj<::rs::smoothing::loess::NeighbourRows>> f = js::deref(js::cast<js::Obj<::rs::_anon::neighbourhood_Result>>(near_), "polynomial")->polynomial(deg);  // loess.ts:590
+    js::Opt<js::Obj<::rs::smoothing::loess::NeighbourRows>> f = js::deref(js::cast<js::Obj<::rs::_anon::neighbourhood_Result>>(near_), "polynomial")->polynomial(deg);  // loess.ts:594
     if (!js::is_undefined(f)) {
-      return [&]() { auto __o19 = js::make<::rs::smoothing::loess::LocalOps>(); __o19->value = js::deref(js::cast<js::Obj<::rs::_anon::neighbourhood_Result>>(near_), "whole")->whole(js::deref(js::opt_ref(f), "v")->v, js::cast<js::Opt<bool>>(true)); __o19->slope = js::deref(js::cast<js::Obj<::rs::_anon::neighbourhood_Result>>(near_), "whole")->whole(js::deref(js::opt_ref(f), "s")->s, js::cast<js::Opt<bool>>(js::undefined)); if ((deg < js::deref(m, "degree")->degree)) { __o19->lower = js::cast<js::Opt<bool>>(true); } return __o19; }();  // loess.ts:592
-    }  // loess.ts:592
-  }  // loess.ts:589
+      return [&]() { auto __o20 = js::make<::rs::smoothing::loess::LocalOps>(); __o20->value = js::deref(js::cast<js::Obj<::rs::_anon::neighbourhood_Result>>(near_), "whole")->whole(js::deref(js::opt_ref(f), "v")->v, js::cast<js::Opt<bool>>(true)); __o20->slope = js::deref(js::cast<js::Obj<::rs::_anon::neighbourhood_Result>>(near_), "whole")->whole(js::deref(js::opt_ref(f), "s")->s, js::cast<js::Opt<bool>>(js::undefined)); if ((deg < js::deref(m, "degree")->degree)) { __o20->lower = js::cast<js::Opt<bool>>(true); } return __o20; }();  // loess.ts:596
+    }  // loess.ts:596
+  }  // loess.ts:593
   return js::cast<js::Obj<::rs::smoothing::loess::LocalOps>>(js::undefined);  // (the end of the function)
 }
 
-// loess.ts:597
+// loess.ts:601
 js::Array<double> kdVertices(const js::Array<double>& xsorted, double fc) {
-  double n = js::length(xsorted);  // loess.ts:598
-  double lo = js::get(xsorted, js::ii(0.0));  // loess.ts:599
-  double hi = js::get(xsorted, js::ii((n - 1.0)));  // loess.ts:599
-  double margin = (0.005 * ((hi - lo)));  // loess.ts:599
-  js::Array<double> cuts = js::Array<double>{};  // loess.ts:600
+  double n = js::length(xsorted);  // loess.ts:602
+  double lo = js::get(xsorted, js::ii(0.0));  // loess.ts:603
+  double hi = js::get(xsorted, js::ii((n - 1.0)));  // loess.ts:603
+  double margin = (0.005 * ((hi - lo)));  // loess.ts:603
+  js::Array<double> cuts = js::Array<double>{};  // loess.ts:604
   std::function<void(double, double, double, double)> split = [&](double l, double u, double a, double b) -> void {
   if (((((u - l) + 1.0) <= fc) || (u < l))) {
-    return;  // loess.ts:603
-  }  // loess.ts:603
-  double m = js::Math::floor((((l + u)) / 2.0));  // loess.ts:604
-  double j = m;  // loess.ts:608
+    return;  // loess.ts:607
+  }  // loess.ts:607
+  double m = js::Math::floor((((l + u)) / 2.0));  // loess.ts:608
+  double j = m;  // loess.ts:612
   for (double d = 0.0; ; d++) {
-    double right = (m + d);  // loess.ts:610
-    double left = (m - d);  // loess.ts:610
+    double right = (m + d);  // loess.ts:614
+    double left = (m - d);  // loess.ts:614
     if ((right >= u)) {
       break;
-    }  // loess.ts:611
+    }  // loess.ts:615
     if (!js::seq(js::get_opt(xsorted, right), js::get_opt(xsorted, (right + 1.0)))) {
-      (j = right);  // loess.ts:612
+      (j = right);  // loess.ts:616
       break;
-    }  // loess.ts:612
+    }  // loess.ts:616
     if (((left >= l) && !js::seq(js::get_opt(xsorted, left), js::get_opt(xsorted, (left + 1.0))))) {
-      (j = left);  // loess.ts:613
+      (j = left);  // loess.ts:617
       break;
-    }  // loess.ts:613
-  }  // loess.ts:609
-  double v = js::get(xsorted, j);  // loess.ts:615
+    }  // loess.ts:617
+  }  // loess.ts:613
+  double v = js::get(xsorted, j);  // loess.ts:619
   if (((v <= a) || (v >= b))) {
-    return;  // loess.ts:616
-  }  // loess.ts:616
-  cuts.push(v);  // loess.ts:617
-  js::fn_of(split, "split")(l, j, a, v);  // loess.ts:618
-  js::fn_of(split, "split")((j + 1.0), u, v, b);  // loess.ts:619
-};  // loess.ts:601
-  js::fn_of(split, "split")(0.0, (n - 1.0), (lo - margin), (hi + margin));  // loess.ts:621
-  return js::array_lit<double>{js::spread(js::Set<double>(js::array_lit<double>{(lo - margin), js::spread(cuts), (hi + margin)}.a))}.a.sort([&](double a, double b) -> double { return (a - b); });  // loess.ts:622
+    return;  // loess.ts:620
+  }  // loess.ts:620
+  cuts.push(v);  // loess.ts:621
+  js::fn_of(split, "split")(l, j, a, v);  // loess.ts:622
+  js::fn_of(split, "split")((j + 1.0), u, v, b);  // loess.ts:623
+};  // loess.ts:605
+  js::fn_of(split, "split")(0.0, (n - 1.0), (lo - margin), (hi + margin));  // loess.ts:625
+  return js::array_lit<double>{js::spread(js::Set<double>(js::array_lit<double>{(lo - margin), js::spread(cuts), (hi + margin)}.a))}.a.sort([&](double a, double b) -> double { return (a - b); });  // loess.ts:626
 }
 
-// loess.ts:626
+// loess.ts:630
 std::array<double, 4> hermite(double x, double a, double b) {
-  double h = (b - a);  // loess.ts:627
-  double t = (((x - a)) / h);  // loess.ts:627
-  return std::array<double, 4>{(((2.0 * js::pow(t, 3.0)) - (3.0 * js::pow(t, 2.0))) + 1.0), ((((js::pow(t, 3.0) - (2.0 * js::pow(t, 2.0))) + t)) * h), (((-2.0) * js::pow(t, 3.0)) + (3.0 * js::pow(t, 2.0))), (((js::pow(t, 3.0) - js::pow(t, 2.0))) * h)};  // loess.ts:628
+  double h = (b - a);  // loess.ts:631
+  double t = (((x - a)) / h);  // loess.ts:631
+  return std::array<double, 4>{(((2.0 * js::pow(t, 3.0)) - (3.0 * js::pow(t, 2.0))) + 1.0), ((((js::pow(t, 3.0) - (2.0 * js::pow(t, 2.0))) + t)) * h), (((-2.0) * js::pow(t, 3.0)) + (3.0 * js::pow(t, 2.0))), (((js::pow(t, 3.0) - js::pow(t, 2.0))) * h)};  // loess.ts:632
 }
 
-// loess.ts:635
+// loess.ts:639
 js::Obj<::rs::_anon::cellOf_Result> cellOf(const js::Array<double>& v, double x) {
-  double c = 0.0;  // loess.ts:636
+  double c = 0.0;  // loess.ts:640
   while (((c < (js::length(v) - 2.0)) && (x > js::get(v, js::ii((c + 1.0)))))) {
-    c++;  // loess.ts:637
-  }  // loess.ts:637
-  return [&]() { auto __o20 = js::make<::rs::_anon::cellOf_Result>(); __o20->c = c; __o20->h = ::rs::smoothing::loess::hermite(x, js::get(v, js::ii(c)), js::get(v, js::ii((c + 1.0)))); return __o20; }();  // loess.ts:638
+    c++;  // loess.ts:641
+  }  // loess.ts:641
+  return [&]() { auto __o21 = js::make<::rs::_anon::cellOf_Result>(); __o21->c = c; __o21->h = ::rs::smoothing::loess::hermite(x, js::get(v, js::ii(c)), js::get(v, js::ii((c + 1.0)))); return __o21; }();  // loess.ts:642
 }
 
-// loess.ts:642
-js::Array<double> interpolantRow(const js::Obj<::rs::smoothing::loess::Vertices>& __param0, double x) {
+// loess.ts:646
+js::Float64Array interpolantRow(const js::Obj<::rs::smoothing::loess::Vertices>& __param0, double x) {
   js::Array<double> v = js::deref(__param0, "v")->v;
   js::Array<js::Obj<::rs::smoothing::loess::LocalOps>> ops = js::deref(__param0, "ops")->ops;
-  auto __d21 = ::rs::smoothing::loess::cellOf(v, x);  // loess.ts:643
-  double c = js::deref(__d21, "c")->c;
-  std::array<double, 4> h = js::deref(__d21, "h")->h;
-  js::Obj<::rs::smoothing::loess::LocalOps> A = js::get(ops, c);  // loess.ts:643
-  js::Obj<::rs::smoothing::loess::LocalOps> B = js::get(ops, (c + 1.0));  // loess.ts:643
-  return js::cast<js::Array<double>>(js::deref(A, "value")->value.map([&](double _u, double i) -> double { return ((((h[0] * js::get(js::deref(A, "value")->value, js::ii(i))) + (h[1] * js::get(js::deref(A, "slope")->slope, js::ii(i)))) + (h[2] * js::get(js::deref(B, "value")->value, js::ii(i)))) + (h[3] * js::get(js::deref(B, "slope")->slope, js::ii(i)))); }));  // loess.ts:644
+  auto __d22 = ::rs::smoothing::loess::cellOf(v, x);  // loess.ts:647
+  double c = js::deref(__d22, "c")->c;
+  auto __d23 = js::deref(__d22, "h")->h;
+  double h0 = __d23[0];
+  double h1 = __d23[1];
+  double h2 = __d23[2];
+  double h3 = __d23[3];
+  auto __d24 = js::get(ops, c);  // loess.ts:647
+  js::Array<double> av = js::deref(__d24, "value")->value;
+  js::Array<double> as = js::deref(__d24, "slope")->slope;
+  auto __d25 = js::get(ops, (c + 1.0));  // loess.ts:647
+  js::Array<double> bv = js::deref(__d25, "value")->value;
+  js::Array<double> bs = js::deref(__d25, "slope")->slope;
+  js::Float64Array row = js::Float64Array(js::length(av));  // loess.ts:648
+  for (double i = 0.0; (i < js::length(row)); i++) {
+    (js::ref(row, js::ii(i)) = ((((h0 * js::get(av, js::ii(i))) + (h1 * js::get(as, js::ii(i)))) + (h2 * js::get(bv, js::ii(i)))) + (h3 * js::get(bs, js::ii(i)))));  // loess.ts:649
+  }  // loess.ts:649
+  return row;  // loess.ts:650
 }
 
-double MAX_AT_DATA = js::module_init<double>([]() -> double { return 5.0; }, "loess.ts:652");  // loess.ts:652
-double MAX_BETWEEN = js::module_init<double>([]() -> double { return 1000.0; }, "loess.ts:655");  // loess.ts:655
-double WARN_BETWEEN = js::module_init<double>([]() -> double { return 30.0; }, "loess.ts:658");  // loess.ts:658
-double MAX_LOWER = js::module_init<double>([]() -> double { return 2.0; }, "loess.ts:666");  // loess.ts:666
-// loess.ts:676
-js::String judge(const js::Obj<::rs::smoothing::loess::Model>& m, const js::Array<double>& extra, const js::Obj<::rs::smoothing::loess::Vertices>& vertices, const js::Array<js::Array<double>>& L) {
-  auto __d22 = vertices;  // loess.ts:677
-  js::Array<double> v = js::deref(__d22, "v")->v;
-  js::Array<js::Obj<::rs::smoothing::loess::LocalOps>> ops = js::deref(__d22, "ops")->ops;
+double MAX_AT_DATA = js::module_init<double>([]() -> double { return 5.0; }, "loess.ts:658");  // loess.ts:658
+double MAX_BETWEEN = js::module_init<double>([]() -> double { return 1000.0; }, "loess.ts:661");  // loess.ts:661
+double WARN_BETWEEN = js::module_init<double>([]() -> double { return 30.0; }, "loess.ts:664");  // loess.ts:664
+double MAX_LOWER = js::module_init<double>([]() -> double { return 2.0; }, "loess.ts:672");  // loess.ts:672
+// loess.ts:682
+js::String judge(const js::Obj<::rs::smoothing::loess::Model>& m, const js::Array<double>& extra, const js::Obj<::rs::smoothing::loess::Vertices>& vertices, const js::Array<js::Float64Array>& L) {
+  auto __d26 = vertices;  // loess.ts:683
+  js::Array<double> v = js::deref(__d26, "v")->v;
+  js::Array<js::Obj<::rs::smoothing::loess::LocalOps>> ops = js::deref(__d26, "ops")->ops;
   if (ops.some([&](js::Obj<::rs::smoothing::loess::LocalOps> o) -> bool { return js::seq(js::deref(o, "empty")->empty, true); })) {
-    return js::String("unstable");  // loess.ts:678
-  }  // loess.ts:678
-  auto ratio = [&](double x, js::Array<double> row, double bound) -> double {
-  double size = ::rs::smoothing::loess::growth(row);  // loess.ts:681
+    return js::String("unstable");  // loess.ts:684
+  }  // loess.ts:684
+  auto ratio = [&](double x, std::variant<js::Array<double>, js::Float64Array> row, double bound) -> double {
+  double size = ::rs::smoothing::loess::growth(row);  // loess.ts:687
   if ((size <= bound)) {
-    return 1.0;  // loess.ts:682
-  }  // loess.ts:682
-  js::Obj<::rs::_anon::localFit_Result> local = ::rs::smoothing::loess::localFit(js::arg_copy(m), js::arg_copy(js::Array<double>{x}), js::arg_copy(extra));  // loess.ts:683
-  return (js::seq(js::deref(local, "empty")->empty, true) ? 1.0 : (size / ::rs::smoothing::loess::growth(js::arg_copy(js::deref(local, "value")->value))));  // loess.ts:684
-};  // loess.ts:680
-  bool isLower = ops.some([&](js::Obj<::rs::smoothing::loess::LocalOps> o) -> bool { return js::seq(js::deref(o, "lower")->lower, true); });  // loess.ts:686
-  double bound = (isLower ? ::rs::smoothing::loess::MAX_LOWER : ::rs::smoothing::loess::MAX_AT_DATA);  // loess.ts:686
-  double atData = js::cast<double>(L.reduce([&](double a, js::Array<double> row, double i) -> double { return js::Math::max(a, js::fn_of(ratio, "ratio")(js::get(js::get_row(js::deref(m, "x")->x, js::ii(i)), js::ii(0.0)), row, bound)); }, 1.0));  // loess.ts:687
-  if ((atData > ::rs::smoothing::loess::MAX_AT_DATA)) {
-    return js::String("unstable");  // loess.ts:688
+    return 1.0;  // loess.ts:688
   }  // loess.ts:688
-  auto inCell = [&](double c) -> js::Array<double> { return js::cast<js::Array<double>>(js::Array<double>{1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0}.map([&](double k) -> double { return (js::get(v, c) + (((((js::get(v, (c + 1.0)) - js::get(v, c))) * k)) / 8.0)); })); };  // loess.ts:689
-  js::Array<double> cells = js::cast<js::Array<double>>(v.slice(1.0).map([&](double _u, double c) -> double { return c; }));  // loess.ts:690
-  double between = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(cells.flatMap([&](double c) -> js::Array<double> { return js::cast<js::Array<double>>(js::fn_of(inCell, "inCell")(c).map([&](double x) -> double { return js::fn_of(ratio, "ratio")(x, ::rs::smoothing::loess::interpolantRow(vertices, x), ::rs::smoothing::loess::WARN_BETWEEN); })); })))));  // loess.ts:691
+  js::Obj<::rs::_anon::localFit_Result> local = ::rs::smoothing::loess::localFit(js::arg_copy(m), js::arg_copy(js::Array<double>{x}), js::arg_copy(extra));  // loess.ts:689
+  return (js::seq(js::deref(local, "empty")->empty, true) ? 1.0 : (size / ::rs::smoothing::loess::growth(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(local, "value")->value)))));  // loess.ts:690
+};  // loess.ts:686
+  bool isLower = ops.some([&](js::Obj<::rs::smoothing::loess::LocalOps> o) -> bool { return js::seq(js::deref(o, "lower")->lower, true); });  // loess.ts:692
+  double bound = (isLower ? ::rs::smoothing::loess::MAX_LOWER : ::rs::smoothing::loess::MAX_AT_DATA);  // loess.ts:692
+  double atData = js::cast<double>(L.reduce([&](double a, js::Float64Array row, double i) -> double { return js::Math::max(a, js::fn_of(ratio, "ratio")(js::get(js::get_row(js::deref(m, "x")->x, js::ii(i)), js::ii(0.0)), js::cast<std::variant<js::Array<double>, js::Float64Array>>(row), bound)); }, 1.0));  // loess.ts:693
+  if ((atData > ::rs::smoothing::loess::MAX_AT_DATA)) {
+    return js::String("unstable");  // loess.ts:694
+  }  // loess.ts:694
+  auto inCell = [&](double c) -> js::Array<double> { return js::cast<js::Array<double>>(js::Array<double>{1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0}.map([&](double k) -> double { return (js::get(v, c) + (((((js::get(v, (c + 1.0)) - js::get(v, c))) * k)) / 8.0)); })); };  // loess.ts:695
+  js::Array<double> cells = js::cast<js::Array<double>>(v.slice(1.0).map([&](double _u, double c) -> double { return c; }));  // loess.ts:696
+  double between = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(cells.flatMap([&](double c) -> js::Array<double> { return js::cast<js::Array<double>>(js::fn_of(inCell, "inCell")(c).map([&](double x) -> double { return js::fn_of(ratio, "ratio")(x, js::cast<std::variant<js::Array<double>, js::Float64Array>>(::rs::smoothing::loess::interpolantRow(vertices, x)), ::rs::smoothing::loess::WARN_BETWEEN); })); })))));  // loess.ts:697
   if ((between > ::rs::smoothing::loess::MAX_BETWEEN)) {
-    return js::String("unstable");  // loess.ts:692
-  }  // loess.ts:692
+    return js::String("unstable");  // loess.ts:698
+  }  // loess.ts:698
   if ((atData > bound)) {
-    return js::String("few");  // loess.ts:693
-  }  // loess.ts:693
+    return js::String("few");  // loess.ts:699
+  }  // loess.ts:699
   if ((isLower && cells.some([&](double c) -> bool {
   if ((!js::seq(js::deref(js::get(ops, c), "lower")->lower, true) && !js::seq(js::deref(js::get(ops, (c + 1.0)), "lower")->lower, true))) {
-    return false;  // loess.ts:695
-  }  // loess.ts:695
-  double size = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::fn_of(inCell, "inCell")(c).map([&](double x) -> double { return ::rs::smoothing::loess::growth(js::arg_copy(::rs::smoothing::loess::interpolantRow(vertices, x))); })))));  // loess.ts:696
+    return false;  // loess.ts:701
+  }  // loess.ts:701
+  double size = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::fn_of(inCell, "inCell")(c).map([&](double x) -> double { return ::rs::smoothing::loess::growth(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(::rs::smoothing::loess::interpolantRow(vertices, x)))); })))));  // loess.ts:702
   return ((size > bound) && (size > (bound * ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::fn_of(inCell, "inCell")(c).map([&](double x) -> double {
-  js::Obj<::rs::_anon::localFit_Result> local = ::rs::smoothing::loess::localFit(js::arg_copy(m), js::arg_copy(js::Array<double>{x}), js::arg_copy(extra));  // loess.ts:697
-  return (js::seq(js::deref(local, "empty")->empty, true) ? js::Infinity : ::rs::smoothing::loess::growth(js::arg_copy(js::deref(local, "value")->value)));  // loess.ts:697
-}))))))));  // loess.ts:697
+  js::Obj<::rs::_anon::localFit_Result> local = ::rs::smoothing::loess::localFit(js::arg_copy(m), js::arg_copy(js::Array<double>{x}), js::arg_copy(extra));  // loess.ts:703
+  return (js::seq(js::deref(local, "empty")->empty, true) ? js::Infinity : ::rs::smoothing::loess::growth(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(local, "value")->value))));  // loess.ts:703
+}))))))));  // loess.ts:703
 }))) {
-    return js::String("few");  // loess.ts:698
-  }  // loess.ts:694
-  return ((between > ::rs::smoothing::loess::WARN_BETWEEN) ? js::String("uncertain") : js::String("stable"));  // loess.ts:699
+    return js::String("few");  // loess.ts:704
+  }  // loess.ts:700
+  return ((between > ::rs::smoothing::loess::WARN_BETWEEN) ? js::String("uncertain") : js::String("stable"));  // loess.ts:705
 }
 
-// loess.ts:710
-std::array<double, 2> deltas(const js::Array<js::Array<double>>& L, const js::Array<double>& w, const js::Array<double>& order, const js::Opt<js::Array<double>>& sizes) {
-  js::Array<double> rows = order.filter([&](double i) -> bool { return (js::get(w, i) > 0.0); });  // loess.ts:711
-  double n = js::length(rows);  // loess.ts:711
-  double padded = (4.0 * js::Math::ceil((n / 4.0)));  // loess.ts:711
-  js::Array<js::Float64Array> B = js::Array_from_length<js::Float64Array>(padded, [&]() -> js::Float64Array { return js::Float64Array(n); });  // loess.ts:713
-  js::Int32Array from = js::Int32Array(padded).fill(n);  // loess.ts:714
-  js::Int32Array to = js::Int32Array(padded);  // loess.ts:714
+// loess.ts:716
+std::array<double, 2> deltas(const js::Array<js::Float64Array>& L, const js::Array<double>& w, const js::Array<double>& order, const js::Opt<js::Array<double>>& sizes) {
+  js::Array<double> rows = order.filter([&](double i) -> bool { return (js::get(w, i) > 0.0); });  // loess.ts:717
+  double n = js::length(rows);  // loess.ts:717
+  double padded = (4.0 * js::Math::ceil((n / 4.0)));  // loess.ts:717
+  js::Array<js::Float64Array> B = js::Array_from_length<js::Float64Array>(padded, [&]() -> js::Float64Array { return js::Float64Array(n); });  // loess.ts:719
+  js::Int32Array from = js::Int32Array(padded).fill(n);  // loess.ts:720
+  js::Int32Array to = js::Int32Array(padded);  // loess.ts:720
   rows.forEach([&](double i, double r) -> void {
-  js::Array<double> l = js::get(L, i);  // loess.ts:716
-  js::Float64Array row = js::get(B, js::ii(r));  // loess.ts:716
-  (js::ref(from, js::ii(r)) = r);  // loess.ts:717
+  js::Float64Array l = js::get(L, i);  // loess.ts:722
+  js::Float64Array row = js::get(B, js::ii(r));  // loess.ts:722
+  (js::ref(from, js::ii(r)) = r);  // loess.ts:723
   rows.forEach([&](double j, double c) -> void {
-  double b = ((((r == c) ? 1.0 : 0.0)) - ((js::seq(js::get_opt(w, i), js::get_opt(w, j)) ? js::get(l, j) : (js::get(l, j) * js::Math::sqrt((js::get(w, i) / js::get(w, j)))))));  // loess.ts:719
+  double b = ((((r == c) ? 1.0 : 0.0)) - ((js::seq(js::get_opt(w, i), js::get_opt(w, j)) ? js::get(l, j) : (js::get(l, j) * js::Math::sqrt((js::get(w, i) / js::get(w, j)))))));  // loess.ts:725
   if ((b == 0.0)) {
-    return;  // loess.ts:720
-  }  // loess.ts:720
-  (js::ref(row, js::ii(c)) = b);  // loess.ts:721
+    return;  // loess.ts:726
+  }  // loess.ts:726
+  (js::ref(row, js::ii(c)) = b);  // loess.ts:727
   if ((c < js::get(from, js::ii(r)))) {
-    (js::ref(from, js::ii(r)) = c);  // loess.ts:722
-  }  // loess.ts:722
-  (js::ref(to, js::ii(r)) = (c + 1.0));  // loess.ts:723
-});  // loess.ts:718
-});  // loess.ts:715
-  double one = 0.0;  // loess.ts:726
-  double two = 0.0;  // loess.ts:726
+    (js::ref(from, js::ii(r)) = c);  // loess.ts:728
+  }  // loess.ts:728
+  (js::ref(to, js::ii(r)) = (c + 1.0));  // loess.ts:729
+});  // loess.ts:724
+});  // loess.ts:721
+  double one = 0.0;  // loess.ts:732
+  double two = 0.0;  // loess.ts:732
   auto products = [&](double i, double j, js::Float64Array out) -> void {
-  js::Float64Array p = js::get(B, i);  // loess.ts:729
-  js::Float64Array q = js::get(B, (i + 1.0));  // loess.ts:729
-  js::Float64Array r = js::get(B, j);  // loess.ts:729
-  js::Float64Array s = js::get(B, (j + 1.0));  // loess.ts:729
-  js::Float64Array t = js::get(B, (j + 2.0));  // loess.ts:729
-  js::Float64Array u = js::get(B, (j + 3.0));  // loess.ts:729
-  double lo = js::Math::max(js::Math::min(js::get(from, i), js::get(from, (i + 1.0))), js::Math::min(js::get(from, j), js::get(from, (j + 1.0)), js::get(from, (j + 2.0)), js::get(from, (j + 3.0))));  // loess.ts:730
-  double hi = js::Math::min(js::Math::max(js::get(to, i), js::get(to, (i + 1.0))), js::Math::max(js::get(to, j), js::get(to, (j + 1.0)), js::get(to, (j + 2.0)), js::get(to, (j + 3.0))));  // loess.ts:731
-  double pr = 0.0;  // loess.ts:732
-  double ps = 0.0;  // loess.ts:732
-  double pt = 0.0;  // loess.ts:732
-  double pu = 0.0;  // loess.ts:732
-  double qr = 0.0;  // loess.ts:732
-  double qs = 0.0;  // loess.ts:732
-  double qt = 0.0;  // loess.ts:732
-  double qu = 0.0;  // loess.ts:732
+  js::Float64Array p = js::get(B, i);  // loess.ts:735
+  js::Float64Array q = js::get(B, (i + 1.0));  // loess.ts:735
+  js::Float64Array r = js::get(B, j);  // loess.ts:735
+  js::Float64Array s = js::get(B, (j + 1.0));  // loess.ts:735
+  js::Float64Array t = js::get(B, (j + 2.0));  // loess.ts:735
+  js::Float64Array u = js::get(B, (j + 3.0));  // loess.ts:735
+  double lo = js::Math::max(js::Math::min(js::get(from, i), js::get(from, (i + 1.0))), js::Math::min(js::get(from, j), js::get(from, (j + 1.0)), js::get(from, (j + 2.0)), js::get(from, (j + 3.0))));  // loess.ts:736
+  double hi = js::Math::min(js::Math::max(js::get(to, i), js::get(to, (i + 1.0))), js::Math::max(js::get(to, j), js::get(to, (j + 1.0)), js::get(to, (j + 2.0)), js::get(to, (j + 3.0))));  // loess.ts:737
+  double pr = 0.0;  // loess.ts:738
+  double ps = 0.0;  // loess.ts:738
+  double pt = 0.0;  // loess.ts:738
+  double pu = 0.0;  // loess.ts:738
+  double qr = 0.0;  // loess.ts:738
+  double qs = 0.0;  // loess.ts:738
+  double qt = 0.0;  // loess.ts:738
+  double qu = 0.0;  // loess.ts:738
   {
-    const double __start23 = lo;  // loess.ts:733
-    if (js::Number::isInteger(__start23)) for (double k = __start23; (k < hi); k++) {
-      double a = js::get(p, js::ii(k));  // loess.ts:734
-      double b = js::get(q, js::ii(k));  // loess.ts:734
-      double c = js::get(r, js::ii(k));  // loess.ts:734
-      double d = js::get(s, js::ii(k));  // loess.ts:734
-      double e = js::get(t, js::ii(k));  // loess.ts:734
-      double f = js::get(u, js::ii(k));  // loess.ts:734
-      (pr += (a * c));  // loess.ts:735
-      (ps += (a * d));  // loess.ts:735
-      (pt += (a * e));  // loess.ts:735
-      (pu += (a * f));  // loess.ts:735
-      (qr += (b * c));  // loess.ts:736
-      (qs += (b * d));  // loess.ts:736
-      (qt += (b * e));  // loess.ts:736
-      (qu += (b * f));  // loess.ts:736
+    const double __start27 = lo;  // loess.ts:739
+    if (js::Number::isInteger(__start27)) for (double k = __start27; (k < hi); k++) {
+      double a = js::get(p, js::ii(k));  // loess.ts:740
+      double b = js::get(q, js::ii(k));  // loess.ts:740
+      double c = js::get(r, js::ii(k));  // loess.ts:740
+      double d = js::get(s, js::ii(k));  // loess.ts:740
+      double e = js::get(t, js::ii(k));  // loess.ts:740
+      double f = js::get(u, js::ii(k));  // loess.ts:740
+      (pr += (a * c));  // loess.ts:741
+      (ps += (a * d));  // loess.ts:741
+      (pt += (a * e));  // loess.ts:741
+      (pu += (a * f));  // loess.ts:741
+      (qr += (b * c));  // loess.ts:742
+      (qs += (b * d));  // loess.ts:742
+      (qt += (b * e));  // loess.ts:742
+      (qu += (b * f));  // loess.ts:742
     }
-    else for (double k = __start23; (k < hi); k++) {
-      double a = js::get(p, k);  // loess.ts:734
-      double b = js::get(q, k);  // loess.ts:734
-      double c = js::get(r, k);  // loess.ts:734
-      double d = js::get(s, k);  // loess.ts:734
-      double e = js::get(t, k);  // loess.ts:734
-      double f = js::get(u, k);  // loess.ts:734
-      (pr += (a * c));  // loess.ts:735
-      (ps += (a * d));  // loess.ts:735
-      (pt += (a * e));  // loess.ts:735
-      (pu += (a * f));  // loess.ts:735
-      (qr += (b * c));  // loess.ts:736
-      (qs += (b * d));  // loess.ts:736
-      (qt += (b * e));  // loess.ts:736
-      (qu += (b * f));  // loess.ts:736
+    else for (double k = __start27; (k < hi); k++) {
+      double a = js::get(p, k);  // loess.ts:740
+      double b = js::get(q, k);  // loess.ts:740
+      double c = js::get(r, k);  // loess.ts:740
+      double d = js::get(s, k);  // loess.ts:740
+      double e = js::get(t, k);  // loess.ts:740
+      double f = js::get(u, k);  // loess.ts:740
+      (pr += (a * c));  // loess.ts:741
+      (ps += (a * d));  // loess.ts:741
+      (pt += (a * e));  // loess.ts:741
+      (pu += (a * f));  // loess.ts:741
+      (qr += (b * c));  // loess.ts:742
+      (qs += (b * d));  // loess.ts:742
+      (qt += (b * e));  // loess.ts:742
+      (qu += (b * f));  // loess.ts:742
     }
   }
-  (js::ref(out, js::ii(0.0)) = pr);  // loess.ts:738
-  (js::ref(out, js::ii(1.0)) = ps);  // loess.ts:738
-  (js::ref(out, js::ii(2.0)) = pt);  // loess.ts:738
-  (js::ref(out, js::ii(3.0)) = pu);  // loess.ts:738
-  (js::ref(out, js::ii(4.0)) = qr);  // loess.ts:738
-  (js::ref(out, js::ii(5.0)) = qs);  // loess.ts:738
-  (js::ref(out, js::ii(6.0)) = qt);  // loess.ts:738
-  (js::ref(out, js::ii(7.0)) = qu);  // loess.ts:738
-};  // loess.ts:728
-  js::Float64Array out = js::Float64Array(8.0);  // loess.ts:740
+  (js::ref(out, js::ii(0.0)) = pr);  // loess.ts:744
+  (js::ref(out, js::ii(1.0)) = ps);  // loess.ts:744
+  (js::ref(out, js::ii(2.0)) = pt);  // loess.ts:744
+  (js::ref(out, js::ii(3.0)) = pu);  // loess.ts:744
+  (js::ref(out, js::ii(4.0)) = qr);  // loess.ts:744
+  (js::ref(out, js::ii(5.0)) = qs);  // loess.ts:744
+  (js::ref(out, js::ii(6.0)) = qt);  // loess.ts:744
+  (js::ref(out, js::ii(7.0)) = qu);  // loess.ts:744
+};  // loess.ts:734
+  js::Float64Array out = js::Float64Array(8.0);  // loess.ts:746
   for (double i = 0.0; (i < n); (i += 2.0)) {
     for (double j = (i - (js::mod(i, 4.0))); (j < n); (j += 4.0)) {
-      js::fn_of(products, "products")(i, j, out);  // loess.ts:743
+      js::fn_of(products, "products")(i, j, out);  // loess.ts:749
       for (double k = 0.0; (k < 8.0); k++) {
-        double row = (i + (js::sar(k, 2.0)));  // loess.ts:745
-        double column = (j + (js::band(k, 3.0)));  // loess.ts:745
-        double m = js::get(out, js::ii(k));  // loess.ts:745
+        double row = (i + (js::sar(k, 2.0)));  // loess.ts:751
+        double column = (j + (js::band(k, 3.0)));  // loess.ts:751
+        double m = js::get(out, js::ii(k));  // loess.ts:751
         if ((row == column)) {
-          (one += m);  // loess.ts:746
-          (two += (m * m));  // loess.ts:746
-        }  // loess.ts:746
+          (one += m);  // loess.ts:752
+          (two += (m * m));  // loess.ts:752
+        }  // loess.ts:752
         else {
           if ((row < column)) {
-            (two += ((2.0 * m) * m));  // loess.ts:747
-          }  // loess.ts:747
+            (two += ((2.0 * m) * m));  // loess.ts:753
+          }  // loess.ts:753
         }
-      }  // loess.ts:744
-    }  // loess.ts:742
-  }  // loess.ts:741
-  double rounding = (js::is_undefined(sizes) ? 0.0 : js::cast<double>(rows.reduce([&](double s, double i) -> double { return (s + js::pow(((::rs::smoothing::loess::ROW_ROUNDING * ((1.0 + js::get_elem<double>(sizes, i))))), 2.0)); }, 0.0)));  // loess.ts:751
+      }  // loess.ts:750
+    }  // loess.ts:748
+  }  // loess.ts:747
+  double rounding = (js::is_undefined(sizes) ? 0.0 : js::cast<double>(rows.reduce([&](double s, double i) -> double { return (s + js::pow(((::rs::smoothing::loess::ROW_ROUNDING * ((1.0 + js::get_elem<double>(sizes, i))))), 2.0)); }, 0.0)));  // loess.ts:757
   if ((one <= rounding)) {
-    return std::array<double, 2>{0.0, 0.0};  // loess.ts:752
-  }  // loess.ts:752
-  return std::array<double, 2>{one, two};  // loess.ts:753
+    return std::array<double, 2>{0.0, 0.0};  // loess.ts:758
+  }  // loess.ts:758
+  return std::array<double, 2>{one, two};  // loess.ts:759
 }
 
-double ROW_ROUNDING = js::module_init<double>([]() -> double { return (64.0 * js::Number::EPSILON); }, "loess.ts:757");  // loess.ts:757
-// loess.ts:760
-js::Array<double> rowSizes(const js::Array<js::Array<double>>& L, const js::Array<double>& w, const js::Opt<js::Obj<::rs::smoothing::loess::Vertices>>& vertices, const js::Array<double>& x) {
-  return js::cast<js::Array<double>>(L.map([&](js::Array<double> row, double i) -> double {
-  js::Opt<js::Obj<::rs::_anon::cellOf_Result>> at = js::logical_and<js::Opt<js::Obj<::rs::_anon::cellOf_Result>>>(vertices, [&]() { return js::cast<js::Opt<js::Obj<::rs::_anon::cellOf_Result>>>(::rs::smoothing::loess::cellOf(js::arg_copy(js::deref(js::opt_ref(vertices), "v")->v), js::get(x, js::ii(i)))); });  // loess.ts:761
-  js::Opt<js::Obj<::rs::smoothing::loess::LocalOps>> A = js::logical_and<js::Opt<js::Obj<::rs::smoothing::loess::LocalOps>>>(at, [&]() { return js::cast<js::Opt<js::Obj<::rs::smoothing::loess::LocalOps>>>(js::get(js::deref(js::opt_ref(vertices), "ops")->ops, js::deref(js::opt_ref(at), "c")->c)); });  // loess.ts:761
-  js::Opt<js::Obj<::rs::smoothing::loess::LocalOps>> B = js::logical_and<js::Opt<js::Obj<::rs::smoothing::loess::LocalOps>>>(at, [&]() { return js::cast<js::Opt<js::Obj<::rs::smoothing::loess::LocalOps>>>(js::get(js::deref(js::opt_ref(vertices), "ops")->ops, (js::deref(js::opt_ref(at), "c")->c + 1.0))); });  // loess.ts:761
+double ROW_ROUNDING = js::module_init<double>([]() -> double { return (64.0 * js::Number::EPSILON); }, "loess.ts:763");  // loess.ts:763
+// loess.ts:766
+js::Array<double> rowSizes(const js::Array<js::Float64Array>& L, const js::Array<double>& w, const js::Opt<js::Obj<::rs::smoothing::loess::Vertices>>& vertices, const js::Array<double>& x) {
+  return js::cast<js::Array<double>>(L.map([&](js::Float64Array row, double i) -> double {
+  js::Opt<js::Obj<::rs::_anon::cellOf_Result>> at = js::logical_and<js::Opt<js::Obj<::rs::_anon::cellOf_Result>>>(vertices, [&]() { return js::cast<js::Opt<js::Obj<::rs::_anon::cellOf_Result>>>(::rs::smoothing::loess::cellOf(js::arg_copy(js::deref(js::opt_ref(vertices), "v")->v), js::get(x, js::ii(i)))); });  // loess.ts:767
+  js::Opt<js::Obj<::rs::smoothing::loess::LocalOps>> A = js::logical_and<js::Opt<js::Obj<::rs::smoothing::loess::LocalOps>>>(at, [&]() { return js::cast<js::Opt<js::Obj<::rs::smoothing::loess::LocalOps>>>(js::get(js::deref(js::opt_ref(vertices), "ops")->ops, js::deref(js::opt_ref(at), "c")->c)); });  // loess.ts:767
+  js::Opt<js::Obj<::rs::smoothing::loess::LocalOps>> B = js::logical_and<js::Opt<js::Obj<::rs::smoothing::loess::LocalOps>>>(at, [&]() { return js::cast<js::Opt<js::Obj<::rs::smoothing::loess::LocalOps>>>(js::get(js::deref(js::opt_ref(vertices), "ops")->ops, (js::deref(js::opt_ref(at), "c")->c + 1.0))); });  // loess.ts:767
   return js::cast<double>(row.reduce([&](double s, double l, double j) -> double {
-  double size = (js::is_undefined(at) ? js::Math::abs(l) : (((js::Math::abs((js::deref(js::opt_ref(at), "h")->h[0] * js::get(js::deref(js::cast<js::Obj<::rs::smoothing::loess::LocalOps>>(A), "value")->value, js::ii(j)))) + js::Math::abs((js::deref(js::opt_ref(at), "h")->h[1] * js::get(js::deref(js::cast<js::Obj<::rs::smoothing::loess::LocalOps>>(A), "slope")->slope, js::ii(j))))) + js::Math::abs((js::deref(js::opt_ref(at), "h")->h[2] * js::get(js::deref(js::cast<js::Obj<::rs::smoothing::loess::LocalOps>>(B), "value")->value, js::ii(j))))) + js::Math::abs((js::deref(js::opt_ref(at), "h")->h[3] * js::get(js::deref(js::cast<js::Obj<::rs::smoothing::loess::LocalOps>>(B), "slope")->slope, js::ii(j))))));  // loess.ts:763
-  return (js::seq(js::get_opt(w, js::ii(j)), 0.0) ? s : (s + (size * js::Math::sqrt((js::get(w, js::ii(i)) / js::get(w, js::ii(j)))))));  // loess.ts:764
-}, 0.0));  // loess.ts:762
-}));  // loess.ts:760
+  double size = (js::is_undefined(at) ? js::Math::abs(l) : (((js::Math::abs((js::deref(js::opt_ref(at), "h")->h[0] * js::get(js::deref(js::cast<js::Obj<::rs::smoothing::loess::LocalOps>>(A), "value")->value, js::ii(j)))) + js::Math::abs((js::deref(js::opt_ref(at), "h")->h[1] * js::get(js::deref(js::cast<js::Obj<::rs::smoothing::loess::LocalOps>>(A), "slope")->slope, js::ii(j))))) + js::Math::abs((js::deref(js::opt_ref(at), "h")->h[2] * js::get(js::deref(js::cast<js::Obj<::rs::smoothing::loess::LocalOps>>(B), "value")->value, js::ii(j))))) + js::Math::abs((js::deref(js::opt_ref(at), "h")->h[3] * js::get(js::deref(js::cast<js::Obj<::rs::smoothing::loess::LocalOps>>(B), "slope")->slope, js::ii(j))))));  // loess.ts:769
+  return (js::seq(js::get_opt(w, js::ii(j)), 0.0) ? s : (s + (size * js::Math::sqrt((js::get(w, js::ii(i)) / js::get(w, js::ii(j)))))));  // loess.ts:770
+}, 0.0));  // loess.ts:768
+}));  // loess.ts:766
 }
 
-// loess.ts:772
-std::array<double, 2> interpolantDeltas(const js::Array<js::Array<double>>& L, const js::Obj<::rs::smoothing::loess::Vertices>& __param1, const js::Array<double>& x) {
+double LEAST_DELTA = js::module_init<double>([]() -> double { return 0.05; }, "loess.ts:775");  // loess.ts:775
+// loess.ts:781
+js::Opt<std::array<double, 2>> traceDeltas(const js::Array<js::Float64Array>& G, const js::Array<js::Float64Array>& W, const js::Array<double>& x, const js::Array<double>& v, double unit) {
+  double n = js::length(x);  // loess.ts:782
+  double m = js::length(G);  // loess.ts:782
+  if (((4.0 * m) > n)) {
+    return js::cast<js::Opt<std::array<double, 2>>>(js::undefined);  // loess.ts:783
+  }  // loess.ts:783
+  js::Array<js::Array<double>> GG = js::cast<js::Array<js::Array<double>>>(G.map([&](js::Float64Array g) -> js::Array<double> { return js::cast<js::Array<double>>(G.map([&](js::Float64Array h) -> double {
+  double s = 0.0;  // loess.ts:785
+  for (double j = 0.0; (j < n); j++) {
+    (s += (js::get(g, js::ii(j)) * js::get(h, js::ii(j))));  // loess.ts:785
+  }  // loess.ts:785
+  return s;  // loess.ts:785
+})); }));  // loess.ts:785
+  js::Array<js::Float64Array> GH = js::cast<js::Array<js::Float64Array>>(G.map([&]() -> js::Float64Array { return js::Float64Array(m); }));  // loess.ts:786
+  x.forEach([&](double xi, double i) -> void {
+  auto __d28 = ::rs::smoothing::loess::cellOf(js::arg_copy(v), xi);  // loess.ts:788
+  double c = js::deref(__d28, "c")->c;
+  auto __d29 = js::deref(__d28, "h")->h;
+  double a0 = __d29[0];
+  double a1 = __d29[1];
+  double b0 = __d29[2];
+  double b1 = __d29[3];
+  js::Array<double> h = js::Array<double>{a0, (a1 / unit), b0, (b1 / unit)};  // loess.ts:788
+  for (double r = 0.0; (r < m); r++) {
+    for (double q = 0.0; (q < 4.0); q++) {
+      (js::ref(js::ref_row(GH, js::ii(r)), ((2.0 * c) + q)) += (js::get(js::get_row(G, js::ii(r)), js::ii(i)) * js::get(h, js::ii(q))));  // loess.ts:789
+    }  // loess.ts:789
+  }  // loess.ts:789
+});  // loess.ts:787
+  auto right = [&](double r, double c) -> double { return (((r < m) ? (((c < m) ? js::get(js::get_row(GG, r), c) : js::get(js::get_row(GH, r), (c - m)))) : ((c < m) ? js::get(js::get_row(GH, c), (r - m)) : js::get(js::get_row(W, (r - m)), (c - m))))); };  // loess.ts:792
+  js::Array<js::Float64Array> T = js::Array_from_length<js::Float64Array>((2.0 * m), [&](js::Value _u, double r) -> js::Float64Array { return js::Float64Array(js::Array_from_length<double>((2.0 * m), [&](js::Value _u, double c) -> double {
+  if ((r >= m)) {
+    return js::fn_of(right, "right")((r - m), c);  // loess.ts:794
+  }  // loess.ts:794
+  double s = js::fn_of(right, "right")((r + m), c);  // loess.ts:795
+  for (double k = js::Math::max(0.0, (r - 3.0)); (k < js::Math::min(m, (r + 4.0))); k++) {
+    (s -= (js::get(js::get_row(W, js::ii(r)), js::ii(k)) * js::fn_of(right, "right")(k, c)));  // loess.ts:797
+  }  // loess.ts:797
+  return s;  // loess.ts:798
+})); });  // loess.ts:793
+  double trace = 0.0;  // loess.ts:800
+  double square = 0.0;  // loess.ts:800
+  for (double r = 0.0; (r < (2.0 * m)); r++) {
+    (trace += js::get(js::get_row(T, js::ii(r)), js::ii(r)));  // loess.ts:801
+    for (double c = 0.0; (c < (2.0 * m)); c++) {
+      (square += (js::get(js::get_row(T, js::ii(r)), js::ii(c)) * js::get(js::get_row(T, js::ii(c)), js::ii(r))));  // loess.ts:801
+    }  // loess.ts:801
+  }  // loess.ts:801
+  double one = (n - trace);  // loess.ts:802
+  double two = ((n - (2.0 * trace)) + square);  // loess.ts:802
+  return (((one > (::rs::smoothing::loess::LEAST_DELTA * n)) && (two > (::rs::smoothing::loess::LEAST_DELTA * n))) ? js::cast<js::Opt<std::array<double, 2>>>(std::array<double, 2>{one, two}) : js::cast<js::Opt<std::array<double, 2>>>(js::undefined));  // loess.ts:803
+}
+
+// loess.ts:810
+std::array<double, 2> interpolantDeltas(const js::Array<js::Float64Array>& L, const js::Obj<::rs::smoothing::loess::Vertices>& __param1, const js::Array<double>& x) {
   js::Array<double> v = js::deref(__param1, "v")->v;
   js::Array<js::Obj<::rs::smoothing::loess::LocalOps>> ops = js::deref(__param1, "ops")->ops;
-  double unit = ::rs::smoothing::loess::powerOfTwo((js::get(v, js::ii((js::length(v) - 1.0))) - js::get(v, js::ii(0.0))));  // loess.ts:774
-  double n = js::length(L);  // loess.ts:775
-  js::Array<js::Float64Array> G = js::cast<js::Array<js::Float64Array>>(ops.flatMap([&](js::Obj<::rs::smoothing::loess::LocalOps> o) -> js::Array<js::Float64Array> { return js::Array<js::Float64Array>{js::Float64Array(js::Array_from<double>(js::deref(o, "value")->value)), js::Float64Array(js::Array_from<double>(js::deref(o, "slope")->slope, [&](double b) -> double { return (b * unit); }))}; }));  // loess.ts:775
-  js::Array<js::Float64Array> W = js::cast<js::Array<js::Float64Array>>(G.map([&]() -> js::Float64Array { return js::Float64Array(js::length(G)); }));  // loess.ts:776
+  double unit = ::rs::smoothing::loess::powerOfTwo((js::get(v, js::ii((js::length(v) - 1.0))) - js::get(v, js::ii(0.0))));  // loess.ts:812
+  double n = js::length(L);  // loess.ts:813
+  js::Array<js::Float64Array> G = js::cast<js::Array<js::Float64Array>>(ops.flatMap([&](js::Obj<::rs::smoothing::loess::LocalOps> o) -> js::Array<js::Float64Array> { return js::Array<js::Float64Array>{js::Float64Array(js::Array_from<double>(js::deref(o, "value")->value)), js::Float64Array(js::Array_from<double>(js::deref(o, "slope")->slope, [&](double b) -> double { return (b * unit); }))}; }));  // loess.ts:813
+  js::Array<js::Float64Array> W = js::cast<js::Array<js::Float64Array>>(G.map([&]() -> js::Float64Array { return js::Float64Array(js::length(G)); }));  // loess.ts:814
   for (double xi : js::arg_copy(x)) {
-    auto __d24 = ::rs::smoothing::loess::cellOf(v, xi);  // loess.ts:778
-    double c = js::deref(__d24, "c")->c;
-    auto __d25 = js::deref(__d24, "h")->h;
-    double a0 = __d25[0];
-    double a1 = __d25[1];
-    double b0 = __d25[2];
-    double b1 = __d25[3];
-    js::Array<double> h = js::Array<double>{a0, (a1 / unit), b0, (b1 / unit)};  // loess.ts:778
+    auto __d30 = ::rs::smoothing::loess::cellOf(v, xi);  // loess.ts:816
+    double c = js::deref(__d30, "c")->c;
+    auto __d31 = js::deref(__d30, "h")->h;
+    double a0 = __d31[0];
+    double a1 = __d31[1];
+    double b0 = __d31[2];
+    double b1 = __d31[3];
+    js::Array<double> h = js::Array<double>{a0, (a1 / unit), b0, (b1 / unit)};  // loess.ts:816
     h.forEach([&](double a, double p) -> void { h.forEach([&](double b, double q) -> void {
-  (js::ref(js::ref_row(W, ((2.0 * c) + p)), ((2.0 * c) + q)) += (a * b));  // loess.ts:779
-}); });  // loess.ts:779
-  }  // loess.ts:777
-  js::Array<js::Float64Array> WG = js::cast<js::Array<js::Float64Array>>(W.map([&](js::Float64Array row) -> js::Float64Array { return js::cast<js::Float64Array>(js::get(G, js::ii(0.0)).map([&](double _u, double j) -> double { return js::cast<double>(row.reduce([&](double s, double wv, double r) -> double { return (s + (wv * js::get(js::get_row(G, js::ii(r)), js::ii(j)))); }, 0.0)); })); }));  // loess.ts:781
-  double one = 0.0;  // loess.ts:782
-  double two = 0.0;  // loess.ts:782
-  js::Float64Array sums = js::Float64Array(n);  // loess.ts:783
+  (js::ref(js::ref_row(W, ((2.0 * c) + p)), ((2.0 * c) + q)) += (a * b));  // loess.ts:817
+}); });  // loess.ts:817
+  }  // loess.ts:815
+  js::Opt<std::array<double, 2>> short_ = ::rs::smoothing::loess::traceDeltas(G, W, x, v, unit);  // loess.ts:819
+  if (!js::is_undefined(short_)) {
+    return js::cast<std::array<double, 2>>(short_);  // loess.ts:820
+  }  // loess.ts:820
+  js::Array<js::Float64Array> WG = js::cast<js::Array<js::Float64Array>>(W.map([&](js::Float64Array row) -> js::Float64Array { return js::cast<js::Float64Array>(js::get(G, js::ii(0.0)).map([&](double _u, double j) -> double { return js::cast<double>(row.reduce([&](double s, double wv, double r) -> double { return (s + (wv * js::get(js::get_row(G, js::ii(r)), js::ii(j)))); }, 0.0)); })); }));  // loess.ts:821
+  double one = 0.0;  // loess.ts:822
+  double two = 0.0;  // loess.ts:822
+  js::Float64Array sums = js::Float64Array(n);  // loess.ts:823
   for (double i = 0.0; (i < n); i++) {
-    sums.fill(0.0, i);  // loess.ts:785
+    sums.fill(0.0, i);  // loess.ts:825
     G.forEach([&](js::Float64Array g, double a) -> void {
-  double f = js::get(g, js::ii(i));  // loess.ts:787
-  js::Float64Array u = js::get(WG, js::ii(a));  // loess.ts:787
+  double f = js::get(g, js::ii(i));  // loess.ts:827
+  js::Float64Array u = js::get(WG, js::ii(a));  // loess.ts:827
   if ((f != 0.0)) {
     for (double j = i; (j < n); j++) {
-      (js::ref(sums, js::ii(j)) += (f * js::get(u, js::ii(j))));  // loess.ts:788
-    }  // loess.ts:788
-  }  // loess.ts:788
-});  // loess.ts:786
+      (js::ref(sums, js::ii(j)) += (f * js::get(u, js::ii(j))));  // loess.ts:828
+    }  // loess.ts:828
+  }  // loess.ts:828
+});  // loess.ts:826
     for (double j = i; (j < n); j++) {
-      double m = ((((((i == j) ? 1.0 : 0.0)) - js::get(js::get_row(L, js::ii(i)), js::ii(j))) - js::get(js::get_row(L, js::ii(j)), js::ii(i))) + js::get(sums, js::ii(j)));  // loess.ts:791
+      double m = ((((((i == j) ? 1.0 : 0.0)) - js::get(js::get_row(L, js::ii(i)), js::ii(j))) - js::get(js::get_row(L, js::ii(j)), js::ii(i))) + js::get(sums, js::ii(j)));  // loess.ts:831
       if ((i == j)) {
-        (one += m);  // loess.ts:792
-        (two += (m * m));  // loess.ts:792
-      }  // loess.ts:792
+        (one += m);  // loess.ts:832
+        (two += (m * m));  // loess.ts:832
+      }  // loess.ts:832
       else {
-        (two += ((2.0 * m) * m));  // loess.ts:793
+        (two += ((2.0 * m) * m));  // loess.ts:833
       }
-    }  // loess.ts:790
-  }  // loess.ts:784
-  return std::array<double, 2>{one, two};  // loess.ts:796
+    }  // loess.ts:830
+  }  // loess.ts:824
+  return std::array<double, 2>{one, two};  // loess.ts:836
 }
 
-// loess.ts:799
+// loess.ts:839
 js::Obj<::rs::_anon::parseFormula_Result> parseFormula(const js::String& formula, const js::Dict<js::Array<js::Opt<double>>>& data) {
-  auto __d26 = js::cast<js::Array<js::String>>(js::s_split(formula, js::String("~")).map([&](js::String s) -> js::String { return js::s_trim(s); }));  // loess.ts:800
-  js::Opt<js::String> lhs = js::cast<js::Opt<js::String>>(js::get(__d26, 0.0));
-  js::Opt<js::String> rhs = js::cast<js::Opt<js::String>>(js::get(__d26, 1.0));
+  auto __d32 = js::cast<js::Array<js::String>>(js::s_split(formula, js::String("~")).map([&](js::String s) -> js::String { return js::s_trim(s); }));  // loess.ts:840
+  js::Opt<js::String> lhs = __d32.get_opt(0.0);
+  js::Opt<js::String> rhs = __d32.get_opt(1.0);
   if ((!js::truthy(lhs) || !js::truthy(rhs))) {
-    throw js::RangeError(js::String("loess: the formula must be 'y ~ x' or 'y ~ x1 + x2' (or '*')"));  // loess.ts:801
-  }  // loess.ts:801
+    throw js::RangeError(js::String("loess: the formula must be 'y ~ x' or 'y ~ x1 + x2' (or '*')"));  // loess.ts:841
+  }  // loess.ts:841
   if (js::RegExp("\\boffset\\s*\\(", "").test(js::cast<js::String>(rhs))) {
-    throw js::RangeError(js::String("offset() terms are not supported by loess"));  // loess.ts:802
-  }  // loess.ts:802
-  js::Array<js::String> names = js::cast<js::Array<js::String>>(js::s_split(js::cast<js::String>(rhs), js::RegExp("[+*]", "")).map([&](js::String s) -> js::String { return js::s_trim(s); })).filter([&](js::String s) -> bool { return (s != std::string_view("", 0)); });  // loess.ts:803
-  ::rs::internal::frameLengths::checkColumnLengths(js::cast<js::Dict<js::Value>>(data), js::arg_copy(js::array_lit<js::String>{js::cast<js::String>(lhs), js::spread(names)}.a));  // loess.ts:804
+    throw js::RangeError(js::String("offset() terms are not supported by loess"));  // loess.ts:842
+  }  // loess.ts:842
+  js::Array<js::String> names = js::cast<js::Array<js::String>>(js::s_split(js::cast<js::String>(rhs), js::RegExp("[+*]", "")).map([&](js::String s) -> js::String { return js::s_trim(s); })).filter([&](js::String s) -> bool { return (s != std::string_view("", 0)); });  // loess.ts:843
+  ::rs::internal::frameLengths::checkColumnLengths(js::cast<js::Dict<js::Value>>(data), js::arg_copy(js::array_lit<js::String>{js::cast<js::String>(lhs), js::spread(names)}.a));  // loess.ts:844
   js::Array<js::Array<double>> cols = js::cast<js::Array<js::Array<double>>>(js::array_lit<js::String>{js::cast<js::String>(lhs), js::spread(names)}.a.map([&](js::String nm) -> js::Array<double> {
-  js::Opt<js::Array<js::Opt<double>>> c = js::get_opt(data, nm);  // loess.ts:806
+  js::Opt<js::Array<js::Opt<double>>> c = js::get_opt(data, nm);  // loess.ts:846
   if (js::is_undefined(c)) {
-    throw js::RangeError(js::concat(js::String("loess: object '"), nm, js::String("' not found")));  // loess.ts:807
-  }  // loess.ts:807
-  return js::Array_from<double>(js::cast<js::Array<js::Opt<double>>>(c), std::function<double(js::Value)>(::rs::internal::missing::cellNumber));  // loess.ts:808
-}));  // loess.ts:805
-  js::Array<bool> keep = js::cast<js::Array<bool>>(js::get(cols, js::ii(0.0)).map([&](double _u, double i) -> bool { return cols.every([&](js::Array<double> c) -> bool { return !js::Number::isNaN(js::get(c, js::ii(i))); }); }));  // loess.ts:810
-  js::Array<double> rows = js::cast<js::Array<double>>(keep.flatMap([&](bool k, double i) -> js::Array<double> { return ((k ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // loess.ts:811
-  return [&]() { auto __o27 = js::make<::rs::_anon::parseFormula_Result>(); __o27->y = js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(js::get_row(cols, js::ii(0.0)), i); })); __o27->x = js::cast<js::Array<js::Array<double>>>(rows.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(names.map([&](js::String _u, double j) -> double { return js::get(js::get_row(cols, js::ii((j + 1.0))), i); })); })); __o27->names = names; __o27->rows = rows; __o27->total = js::length(keep); return __o27; }();  // loess.ts:812
+    throw js::RangeError(js::concat(js::String("loess: object '"), nm, js::String("' not found")));  // loess.ts:847
+  }  // loess.ts:847
+  return js::Array_from<double>(js::cast<js::Array<js::Opt<double>>>(c), std::function<double(js::Value)>(::rs::internal::missing::cellNumber));  // loess.ts:848
+}));  // loess.ts:845
+  js::Array<bool> keep = js::cast<js::Array<bool>>(js::get(cols, js::ii(0.0)).map([&](double _u, double i) -> bool { return cols.every([&](js::Array<double> c) -> bool { return !js::Number::isNaN(js::get(c, js::ii(i))); }); }));  // loess.ts:850
+  js::Array<double> rows = js::cast<js::Array<double>>(keep.flatMap([&](bool k, double i) -> js::Array<double> { return ((k ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // loess.ts:851
+  return [&]() { auto __o33 = js::make<::rs::_anon::parseFormula_Result>(); __o33->y = js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(js::get_row(cols, js::ii(0.0)), i); })); __o33->x = js::cast<js::Array<js::Array<double>>>(rows.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(names.map([&](js::String _u, double j) -> double { return js::get(js::get_row(cols, js::ii((j + 1.0))), i); })); })); __o33->names = names; __o33->rows = rows; __o33->total = js::length(keep); return __o33; }();  // loess.ts:852
 }
 
-// loess.ts:868
+// loess.ts:908
 js::Obj<::rs::smoothing::loess::LoessResult> loess(std::variant<js::Array<double>, js::Array<js::Array<double>>, js::String> xIn, std::variant<js::Array<double>, js::Dict<js::Array<js::Opt<double>>>> yIn, const js::Opt<js::Obj<::rs::smoothing::loess::LoessOptions>>& options__arg) {
-  js::Obj<::rs::smoothing::loess::LoessOptions> options = js::defaulted<js::Obj<::rs::smoothing::loess::LoessOptions>>(options__arg, [&]() { return [&]() { auto __o29 = js::make<::rs::smoothing::loess::LoessOptions>();  return __o29; }(); });
-  if (!js::options_known(options, ::rs::smoothing::loess::LOESS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::loess::LOESS_KEYS), js::arg_copy(js::String("loess"))); }  // loess.ts:870
-  if (js::Value __c30 = js::string_option(options, js::String("traceHat")); !js::is_undefined(__c30)) { ::rs::internal::checkOptions::checkOptionChoice(__c30, js::arg_copy(js::String("traceHat")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::loess::LOESS_TRACE_HAT_VALUES), js::arg_copy(js::String("loess"))); }  // loess.ts:871
-  if (js::Value __c31 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c31)) { ::rs::internal::checkOptions::checkOptionChoice(__c31, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::loess::LOESS_NA_ACTION_VALUES), js::arg_copy(js::String("loess")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // loess.ts:872
-  (xIn = js::na_numbers(xIn, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>, js::String> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::String>>(xIn); }));  // loess.ts:873
-  (yIn = js::na_numbers(yIn, [&]() -> std::variant<js::Array<double>, js::Dict<js::Array<js::Opt<double>>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<js::Array<js::Opt<double>>>>>(yIn); }));  // loess.ts:874
-  (options = js::na_options(options, {"parametric", "dropSquare", "weights"}, [&]() -> js::Obj<::rs::smoothing::loess::LoessOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::smoothing::loess::LoessOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("parametric"), js::String("dropSquare"), js::String("weights")})); }));  // loess.ts:875
-  js::Array<js::Array<double>> X = js::hole<js::Array<js::Array<double>>>();  // loess.ts:876
-  js::Array<double> Y = js::hole<js::Array<double>>();  // loess.ts:876
-  js::Opt<js::Array<double>> wIn = js::deref(options, "weights")->weights;  // loess.ts:879
-  js::Opt<js::Obj<::rs::_anon::loess_formulaRows>> formulaRows = js::hole<js::Opt<js::Obj<::rs::_anon::loess_formulaRows>>>();  // loess.ts:880
+  js::Obj<::rs::smoothing::loess::LoessOptions> options = js::defaulted<js::Obj<::rs::smoothing::loess::LoessOptions>>(options__arg, [&]() { return [&]() { auto __o35 = js::make<::rs::smoothing::loess::LoessOptions>();  return __o35; }(); });
+  if (!js::options_known(options, ::rs::smoothing::loess::LOESS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::loess::LOESS_KEYS), js::arg_copy(js::String("loess"))); }  // loess.ts:910
+  if (js::Value __c36 = js::string_option(options, js::String("traceHat")); !js::is_undefined(__c36)) { ::rs::internal::checkOptions::checkOptionChoice(__c36, js::arg_copy(js::String("traceHat")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::loess::LOESS_TRACE_HAT_VALUES), js::arg_copy(js::String("loess"))); }  // loess.ts:911
+  if (js::Value __c37 = js::string_option(options, js::String("naAction")); !js::is_undefined(__c37)) { ::rs::internal::checkOptions::checkOptionChoice(__c37, js::arg_copy(js::String("naAction")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::loess::LOESS_NA_ACTION_VALUES), js::arg_copy(js::String("loess")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // loess.ts:912
+  (xIn = js::na_numbers(xIn, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>, js::String> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::String>>(xIn); }));  // loess.ts:913
+  (yIn = js::na_numbers(yIn, [&]() -> std::variant<js::Array<double>, js::Dict<js::Array<js::Opt<double>>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Dict<js::Array<js::Opt<double>>>>>(yIn); }));  // loess.ts:914
+  (options = js::na_options(options, {"parametric", "dropSquare", "weights"}, [&]() -> js::Obj<::rs::smoothing::loess::LoessOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::smoothing::loess::LoessOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("parametric"), js::String("dropSquare"), js::String("weights")})); }));  // loess.ts:915
+  js::Array<js::Array<double>> X = js::hole<js::Array<js::Array<double>>>();  // loess.ts:916
+  js::Array<double> Y = js::hole<js::Array<double>>();  // loess.ts:916
+  js::Opt<js::Array<double>> wIn = js::deref(options, "weights")->weights;  // loess.ts:919
+  js::Opt<js::Obj<::rs::_anon::loess_formulaRows>> formulaRows = js::hole<js::Opt<js::Obj<::rs::_anon::loess_formulaRows>>>();  // loess.ts:920
   if (js::is_string(xIn)) {
-    js::Obj<::rs::_anon::parseFormula_Result> f = ::rs::smoothing::loess::parseFormula(js::cast<js::String>(xIn), js::cast<js::Dict<js::Array<js::Opt<double>>>>(yIn));  // loess.ts:882
-    (X = js::deref(f, "x")->x);  // loess.ts:883
-    (Y = js::deref(f, "y")->y);  // loess.ts:883
-    (formulaRows = js::cast<js::Opt<js::Obj<::rs::_anon::loess_formulaRows>>>([&]() { auto __o32 = js::make<::rs::_anon::loess_formulaRows>(); __o32->rows = js::deref(f, "rows")->rows; __o32->total = js::deref(f, "total")->total; return __o32; }()));  // loess.ts:884
+    js::Obj<::rs::_anon::parseFormula_Result> f = ::rs::smoothing::loess::parseFormula(js::cast<js::String>(xIn), js::cast<js::Dict<js::Array<js::Opt<double>>>>(yIn));  // loess.ts:922
+    (X = js::deref(f, "x")->x);  // loess.ts:923
+    (Y = js::deref(f, "y")->y);  // loess.ts:923
+    (formulaRows = js::cast<js::Opt<js::Obj<::rs::_anon::loess_formulaRows>>>([&]() { auto __o38 = js::make<::rs::_anon::loess_formulaRows>(); __o38->rows = js::deref(f, "rows")->rows; __o38->total = js::deref(f, "total")->total; return __o38; }()));  // loess.ts:924
     if (((!js::is_undefined(wIn) && (js::length_as<js::Array<double>>(wIn) == js::deref(f, "total")->total)) && (js::length(js::deref(f, "rows")->rows) < js::deref(f, "total")->total))) {
-      (wIn = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::deref(f, "rows")->rows.map([&](double i) -> double { return js::get_elem<double>(wIn, i); }))));  // loess.ts:885
-    }  // loess.ts:885
+      (wIn = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::deref(f, "rows")->rows.map([&](double i) -> double { return js::get_elem<double>(wIn, i); }))));  // loess.ts:925
+    }  // loess.ts:925
     if (!js::is_undefined(wIn)) {
-      js::Array<bool> keepW = js::cast<js::Array<bool>>(js::cast<js::Array<double>>(wIn).map([&](double v) -> bool { return !js::Number::isNaN(v); }));  // loess.ts:888
+      js::Array<bool> keepW = js::cast<js::Array<bool>>(js::cast<js::Array<double>>(wIn).map([&](double v) -> bool { return !js::Number::isNaN(v); }));  // loess.ts:928
       if (keepW.some([&](bool k) -> bool { return !k; })) {
-        (X = X.filter([&](js::Array<double> _u, double i) -> bool { return js::get(keepW, i); }));  // loess.ts:890
-        (Y = Y.filter([&](double _u, double i) -> bool { return js::get(keepW, i); }));  // loess.ts:891
-        (wIn = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(wIn).filter([&](double _u, double i) -> bool { return js::get(keepW, i); })));  // loess.ts:892
-        (formulaRows = js::cast<js::Opt<js::Obj<::rs::_anon::loess_formulaRows>>>([&]() { auto __o33 = js::make<::rs::_anon::loess_formulaRows>(); __o33->rows = js::deref(js::cast<js::Obj<::rs::_anon::loess_formulaRows>>(formulaRows), "rows")->rows.filter([&](double _u, double i) -> bool { return js::get(keepW, i); }); __o33->total = js::deref(js::cast<js::Obj<::rs::_anon::loess_formulaRows>>(formulaRows), "total")->total; return __o33; }()));  // loess.ts:893
-      }  // loess.ts:889
-    }  // loess.ts:887
-  }  // loess.ts:881
+        (X = X.filter([&](js::Array<double> _u, double i) -> bool { return js::get(keepW, i); }));  // loess.ts:930
+        (Y = Y.filter([&](double _u, double i) -> bool { return js::get(keepW, i); }));  // loess.ts:931
+        (wIn = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(wIn).filter([&](double _u, double i) -> bool { return js::get(keepW, i); })));  // loess.ts:932
+        (formulaRows = js::cast<js::Opt<js::Obj<::rs::_anon::loess_formulaRows>>>([&]() { auto __o39 = js::make<::rs::_anon::loess_formulaRows>(); __o39->rows = js::deref(js::cast<js::Obj<::rs::_anon::loess_formulaRows>>(formulaRows), "rows")->rows.filter([&](double _u, double i) -> bool { return js::get(keepW, i); }); __o39->total = js::deref(js::cast<js::Obj<::rs::_anon::loess_formulaRows>>(formulaRows), "total")->total; return __o39; }()));  // loess.ts:933
+      }  // loess.ts:929
+    }  // loess.ts:927
+  }  // loess.ts:921
   else {
-    (Y = js::Array_from<double>(js::cast<js::Array<double>>(yIn)));  // loess.ts:897
-    (X = js::cast<js::Array<js::Array<double>>>((js::cast<js::Array<js::Value>>(xIn)).map([&](js::Value r) -> js::Array<double> { return ((js::is_number(r) ? js::Array<double>{js::cast<double>(r)} : js::Array_from<double>(js::cast<js::Array<double>>(r)))); })));  // loess.ts:898
+    (Y = js::Array_from<double>(js::cast<js::Array<double>>(yIn)));  // loess.ts:937
+    (X = js::cast<js::Array<js::Array<double>>>((js::cast<js::Array<js::Value>>(xIn)).map([&](js::Value r) -> js::Array<double> { return ((js::is_number(r) ? js::Array<double>{js::cast<double>(r)} : js::Array_from<double>(js::cast<js::Array<double>>(r)))); })));  // loess.ts:938
   }
-  double n = js::length(Y);  // loess.ts:900
+  double n = js::length(Y);  // loess.ts:940
   if ((js::length(X) != n)) {
-    throw js::RangeError(js::String("loess: 'x' and 'y' lengths differ"));  // loess.ts:901
-  }  // loess.ts:901
+    throw js::RangeError(js::String("loess: 'x' and 'y' lengths differ"));  // loess.ts:941
+  }  // loess.ts:941
   if ((X.some([&](js::Array<double> r) -> bool { return r.some([&](double v) -> bool { return !js::Number::isFinite(v); }); }) || Y.some([&](double v) -> bool { return !js::Number::isFinite(v); }))) {
-    throw js::RangeError(js::String("NA/NaN/Inf in foreign function call (arg 2)"));  // loess.ts:902
-  }  // loess.ts:902
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o34 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o34)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o34)); }(), [&]() { return 0.0; });  // loess.ts:903
+    throw js::RangeError(js::String("NA/NaN/Inf in foreign function call (arg 2)"));  // loess.ts:942
+  }  // loess.ts:942
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o40 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o40)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o40)); }(), [&]() { return 0.0; });  // loess.ts:943
   if ((n == 1.0)) {
-    throw js::RangeError(js::String("span is too small"));  // loess.ts:905
-  }  // loess.ts:905
+    throw js::RangeError(js::String("span is too small"));  // loess.ts:945
+  }  // loess.ts:945
   if (((p < 1.0) || (p > 4.0))) {
-    throw js::RangeError(js::String("only 1-4 predictors are allowed"));  // loess.ts:906
-  }  // loess.ts:906
-  double degree = js::nullish<double>(js::deref(options, "degree")->degree, [&]() { return 2.0; });  // loess.ts:907
+    throw js::RangeError(js::String("only 1-4 predictors are allowed"));  // loess.ts:946
+  }  // loess.ts:946
+  double degree = js::nullish<double>(js::deref(options, "degree")->degree, [&]() { return 2.0; });  // loess.ts:947
   if ((((degree != 0.0) && (degree != 1.0)) && (degree != 2.0))) {
-    throw js::RangeError(js::String("'degree' must be 0, 1 or 2"));  // loess.ts:908
-  }  // loess.ts:908
-  js::Array<js::String> warnings = js::Array<js::String>{};  // loess.ts:909
+    throw js::RangeError(js::String("'degree' must be 0, 1 or 2"));  // loess.ts:948
+  }  // loess.ts:948
+  js::Array<js::String> warnings = js::Array<js::String>{};  // loess.ts:949
   for (js::String key : js::arg_copy(js::Array_from<js::String>(std::array<js::String, 2>{js::String("parametric"), js::String("dropSquare")}))) {
-    js::Opt<double> wrong = js::Array_from<double>(js::nullish<js::Array<double>>(js::field_get<js::Opt<js::Array<double>>>(options, key), [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); })).find([&](double j) -> bool { return !(((js::Number::isInteger(j) && (j >= 0.0)) && (j < p))); });  // loess.ts:912
+    js::Opt<double> wrong = js::Array_from<double>(js::nullish<js::Array<double>>(js::field_get<js::Opt<js::Array<double>>>(options, key), [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); })).find([&](double j) -> bool { return !(((js::Number::isInteger(j) && (j >= 0.0)) && (j < p))); });  // loess.ts:952
     if (!js::is_undefined(wrong)) {
-      throw js::RangeError(js::concat(js::String("loess: '"), key, js::String("' must hold 0-based indices of the predictors (0 to "), (p - 1.0), js::String("), not "), js::cast<js::String>(js::JSON_stringify(js::to_value(wrong)))));  // loess.ts:913
-    }  // loess.ts:913
-  }  // loess.ts:911
-  js::Set<double> parametric = js::Set<double>(js::nullish<js::Array<double>>(js::deref(options, "parametric")->parametric, [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); }));  // loess.ts:915
+      throw js::RangeError(js::concat(js::String("loess: '"), key, js::String("' must hold 0-based indices of the predictors (0 to "), (p - 1.0), js::String("), not "), js::cast<js::String>(js::JSON_stringify(js::to_value(wrong)))));  // loess.ts:953
+    }  // loess.ts:953
+  }  // loess.ts:951
+  js::Set<double> parametric = js::Set<double>(js::nullish<js::Array<double>>(js::deref(options, "parametric")->parametric, [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); }));  // loess.ts:955
   if ((parametric.size() >= p)) {
-    throw js::RangeError(js::String("specified parametric for all predictors"));  // loess.ts:916
-  }  // loess.ts:916
-  js::Array<double> distVars = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return j; }).filter([&](double j) -> bool { return !parametric.has(j); });  // loess.ts:917
-  double span = js::nullish<double>(js::deref(options, "span")->span, [&]() { return 0.75; });  // loess.ts:920
+    throw js::RangeError(js::String("specified parametric for all predictors"));  // loess.ts:956
+  }  // loess.ts:956
+  js::Array<double> distVars = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return j; }).filter([&](double j) -> bool { return !parametric.has(j); });  // loess.ts:957
+  double span = js::nullish<double>(js::deref(options, "span")->span, [&]() { return 0.75; });  // loess.ts:960
   if (!js::is_undefined(js::deref(options, "enpTarget")->enpTarget)) {
     if (!js::is_undefined(js::deref(options, "span")->span)) {
-      warnings.push(js::String("both 'span' and 'enp.target' specified: 'span' will be used"));  // loess.ts:922
-    }  // loess.ts:922
+      warnings.push(js::String("both 'span' and 'enp.target' specified: 'span' will be used"));  // loess.ts:962
+    }  // loess.ts:962
     else {
-      double dropped = js::Set<double>(js::nullish<js::Array<double>>(js::deref(options, "dropSquare")->dropSquare, [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); })).size();  // loess.ts:924
-      double k = ((degree == 0.0) ? 1.0 : ((degree == 1.0) ? (p + 1.0) : ((((((p + 1.0)) * ((p + 2.0)))) / 2.0) - dropped)));  // loess.ts:925
-      (span = (((1.2 * k)) / js::cast<double>(js::deref(options, "enpTarget")->enpTarget)));  // loess.ts:926
+      double dropped = js::Set<double>(js::nullish<js::Array<double>>(js::deref(options, "dropSquare")->dropSquare, [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); })).size();  // loess.ts:964
+      double k = ((degree == 0.0) ? 1.0 : ((degree == 1.0) ? (p + 1.0) : ((((((p + 1.0)) * ((p + 2.0)))) / 2.0) - dropped)));  // loess.ts:965
+      (span = (((1.2 * k)) / js::cast<double>(js::deref(options, "enpTarget")->enpTarget)));  // loess.ts:966
     }
-  }  // loess.ts:921
+  }  // loess.ts:961
   if (!((span > 0.0))) {
-    throw js::RangeError(js::String("span is too small"));  // loess.ts:929
-  }  // loess.ts:929
+    throw js::RangeError(js::String("span is too small"));  // loess.ts:969
+  }  // loess.ts:969
   if (((span <= 1.0) && (js::Math::floor(((n * span) + 0.00001)) < 1.0))) {
-    throw js::RangeError(js::String("span is too small"));  // loess.ts:931
-  }  // loess.ts:931
-  (X = ::rs::smoothing::loess::withoutRounding(X));  // loess.ts:932
-  js::Array<double> centre = js::cast<js::Array<double>>(js::get(X, js::ii(0.0)).map([&](double _u, double j) -> double { return (js::cast<double>(X.reduce([&](double a, js::Array<double> r) -> double { return (a + js::get(r, js::ii(j))); }, 0.0)) / n); }));  // loess.ts:934
-  (X = js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - js::get(centre, js::ii(j))); })); })));  // loess.ts:935
-  bool normalize = js::nullish<bool>(js::deref(options, "normalize")->normalize, [&]() { return true; });  // loess.ts:936
-  js::Array<double> scale = js::cast<js::Array<double>>(js::get(X, js::ii(0.0)).map([&](double _u, double j) -> double { return (((normalize && (p > 1.0)) ? js::logical_or<double>(::rs::smoothing::loess::trimmedSd(js::arg_copy(js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })))), [&]() { return 1.0; }) : 1.0)); }));  // loess.ts:937
-  js::Array<double> w = (js::is_undefined(wIn) ? js::Array<double>::of_length(n).fill(1.0) : js::Array_from<double>(js::cast<js::Array<double>>(wIn)));  // loess.ts:938
+    throw js::RangeError(js::String("span is too small"));  // loess.ts:971
+  }  // loess.ts:971
+  (X = ::rs::smoothing::loess::withoutRounding(X));  // loess.ts:972
+  js::Array<double> centre = js::cast<js::Array<double>>(js::get(X, js::ii(0.0)).map([&](double _u, double j) -> double { return (js::cast<double>(X.reduce([&](double a, js::Array<double> r) -> double { return (a + js::get(r, js::ii(j))); }, 0.0)) / n); }));  // loess.ts:974
+  (X = js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - js::get(centre, js::ii(j))); })); })));  // loess.ts:975
+  bool normalize = js::nullish<bool>(js::deref(options, "normalize")->normalize, [&]() { return true; });  // loess.ts:976
+  js::Array<double> scale = js::cast<js::Array<double>>(js::get(X, js::ii(0.0)).map([&](double _u, double j) -> double { return (((normalize && (p > 1.0)) ? js::logical_or<double>(::rs::smoothing::loess::trimmedSd(js::arg_copy(js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })))), [&]() { return 1.0; }) : 1.0)); }));  // loess.ts:977
+  js::Array<double> w = (js::is_undefined(wIn) ? js::Array<double>::of_length(n).fill(1.0) : js::Array_from<double>(js::cast<js::Array<double>>(wIn)));  // loess.ts:978
   if ((js::length(w) != n)) {
-    throw js::RangeError(js::String("loess: 'weights' must have one value per observation"));  // loess.ts:939
-  }  // loess.ts:939
+    throw js::RangeError(js::String("loess: 'weights' must have one value per observation"));  // loess.ts:979
+  }  // loess.ts:979
   if ((w.some([&](double v) -> bool { return !(((v >= 0.0) && (v < js::Infinity))); }) || !w.some([&](double v) -> bool { return (v > 0.0); }))) {
-    throw js::RangeError(js::String("loess: 'weights' must be non-negative finite numbers, at least one of them positive"));  // loess.ts:941
-  }  // loess.ts:940
-  js::Obj<::rs::smoothing::loess::Model> model = [&]() { auto __o35 = js::make<::rs::smoothing::loess::Model>(); __o35->x = X; __o35->xs = js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v / js::get(scale, js::ii(j))); })); })); __o35->scale = scale; __o35->distVars = distVars; __o35->w = w; __o35->span = span; __o35->degree = degree; __o35->dropSquare = js::Set<double>(js::nullish<js::Array<double>>(js::deref(options, "dropSquare")->dropSquare, [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); })); __o35->n = n; __o35->p = p; __o35->rounding = js::cast<js::Opt<double>>(((4.0 * js::Number::EPSILON) * js::cast<double>(distVars.reduce([&](double a, double j) -> double { return (a + (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::Math::abs((js::get(r, j) + js::get(centre, j))); }))))) / js::get(scale, j))); }, 0.0)))); return __o35; }();  // loess.ts:943
-  double xRange = ((p == 1.0) ? (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); }))))) - ::rs::internal::extremes::minOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); })))))) : 0.0);  // loess.ts:948
-  js::String surface = (((((js::nullish<js::String>(js::deref(options, "surface")->surface, [&]() { return js::String("interpolate"); })) == std::string_view("interpolate", 11)) && (p == 1.0)) && (xRange > 0.0)) ? js::String("interpolate") : js::String("direct"));  // loess.ts:949
-  js::String family = js::nullish<js::String>(js::deref(options, "family")->family, [&]() { return js::String("gaussian"); });  // loess.ts:950
+    throw js::RangeError(js::String("loess: 'weights' must be non-negative finite numbers, at least one of them positive"));  // loess.ts:981
+  }  // loess.ts:980
+  js::Obj<::rs::smoothing::loess::Model> model = [&]() { auto __o41 = js::make<::rs::smoothing::loess::Model>(); __o41->x = X; __o41->xs = js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v / js::get(scale, js::ii(j))); })); })); __o41->scale = scale; __o41->distVars = distVars; __o41->w = w; __o41->span = span; __o41->degree = degree; __o41->dropSquare = js::Set<double>(js::nullish<js::Array<double>>(js::deref(options, "dropSquare")->dropSquare, [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); })); __o41->n = n; __o41->p = p; __o41->rounding = js::cast<js::Opt<double>>(((4.0 * js::Number::EPSILON) * js::cast<double>(distVars.reduce([&](double a, double j) -> double { return (a + (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::Math::abs((js::get(r, j) + js::get(centre, j))); }))))) / js::get(scale, j))); }, 0.0)))); return __o41; }();  // loess.ts:983
+  double xRange = ((p == 1.0) ? (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); }))))) - ::rs::internal::extremes::minOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); })))))) : 0.0);  // loess.ts:988
+  js::String surface = (((((js::nullish<js::String>(js::deref(options, "surface")->surface, [&]() { return js::String("interpolate"); })) == std::string_view("interpolate", 11)) && (p == 1.0)) && (xRange > 0.0)) ? js::String("interpolate") : js::String("direct"));  // loess.ts:989
+  js::String family = js::nullish<js::String>(js::deref(options, "family")->family, [&]() { return js::String("gaussian"); });  // loess.ts:990
   if (((family != std::string_view("gaussian", 8)) && (family != std::string_view("symmetric", 9)))) {
-    throw js::RangeError(js::String("'family' must be \"gaussian\" or \"symmetric\""));  // loess.ts:951
-  }  // loess.ts:951
-  js::String surfaceOpt = js::nullish<js::String>(js::deref(options, "surface")->surface, [&]() { return js::String("interpolate"); });  // loess.ts:953
+    throw js::RangeError(js::String("'family' must be \"gaussian\" or \"symmetric\""));  // loess.ts:991
+  }  // loess.ts:991
+  js::String surfaceOpt = js::nullish<js::String>(js::deref(options, "surface")->surface, [&]() { return js::String("interpolate"); });  // loess.ts:993
   if (((surfaceOpt != std::string_view("interpolate", 11)) && (surfaceOpt != std::string_view("direct", 6)))) {
-    throw js::RangeError(js::String("'arg' should be one of \"interpolate\", \"direct\""));  // loess.ts:954
-  }  // loess.ts:954
-  js::String statsOpt = js::nullish<js::String>(js::deref(options, "statistics")->statistics, [&]() { return js::String("approximate"); });  // loess.ts:955
+    throw js::RangeError(js::String("'arg' should be one of \"interpolate\", \"direct\""));  // loess.ts:994
+  }  // loess.ts:994
+  js::String statsOpt = js::nullish<js::String>(js::deref(options, "statistics")->statistics, [&]() { return js::String("approximate"); });  // loess.ts:995
   if ((((statsOpt != std::string_view("approximate", 11)) && (statsOpt != std::string_view("exact", 5))) && (statsOpt != std::string_view("none", 4)))) {
-    throw js::RangeError(js::String("'arg' should be one of \"approximate\", \"exact\", \"none\""));  // loess.ts:956
-  }  // loess.ts:956
+    throw js::RangeError(js::String("'arg' should be one of \"approximate\", \"exact\", \"none\""));  // loess.ts:996
+  }  // loess.ts:996
   if ((!js::is_undefined(js::deref(options, "iterations")->iterations) && !((js::Math::trunc(js::cast<double>(js::deref(options, "iterations")->iterations)) > 0.0)))) {
-    throw js::RangeError(js::String("as.integer(iterations) > 0L is not TRUE"));  // loess.ts:958
-  }  // loess.ts:958
-  double iterations = ((family == std::string_view("symmetric", 9)) ? js::Math::trunc(js::nullish<double>(js::deref(options, "iterations")->iterations, [&]() { return 4.0; })) : 1.0);  // loess.ts:959
-  double cell = js::nullish<double>(js::deref(options, "cell")->cell, [&]() { return 0.2; });  // loess.ts:960
+    throw js::RangeError(js::String("as.integer(iterations) > 0L is not TRUE"));  // loess.ts:998
+  }  // loess.ts:998
+  double iterations = ((family == std::string_view("symmetric", 9)) ? js::Math::trunc(js::nullish<double>(js::deref(options, "iterations")->iterations, [&]() { return 4.0; })) : 1.0);  // loess.ts:999
+  double cell = js::nullish<double>(js::deref(options, "cell")->cell, [&]() { return 0.2; });  // loess.ts:1000
   auto operator_ = [&](js::Array<double> robust) -> js::Obj<::rs::smoothing::loess::Operator> {
-  js::Array<double> extra = js::cast<js::Array<double>>(w.map([&](double v, double i) -> double { return (v * js::get(robust, js::ii(i))); }));  // loess.ts:964
+  js::Array<double> extra = js::cast<js::Array<double>>(w.map([&](double v, double i) -> double { return (v * js::get(robust, js::ii(i))); }));  // loess.ts:1004
   if ((surface == std::string_view("direct", 6))) {
-    js::Array<js::Obj<::rs::_anon::localFit_Result>> rows = js::cast<js::Array<js::Obj<::rs::_anon::localFit_Result>>>(X.map([&](js::Array<double> xi) -> js::Obj<::rs::_anon::localFit_Result> { return ::rs::smoothing::loess::localFit(model, xi, extra); }));  // loess.ts:966
-    return [&]() { auto __o36 = js::make<::rs::smoothing::loess::Operator>(); __o36->L = js::cast<js::Array<js::Array<double>>>(rows.map([&](js::Obj<::rs::_anon::localFit_Result> o) -> js::Array<double> { return js::deref(o, "value")->value; })); __o36->none = js::cast<js::Array<bool>>(rows.map([&](js::Obj<::rs::_anon::localFit_Result> o) -> bool { return js::seq(js::deref(o, "empty")->empty, true); })); return __o36; }();  // loess.ts:967
-  }  // loess.ts:965
-  js::Array<double> v = [&]() -> js::Array<double> { auto __arg37 = js::arg_copy(js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); })).sort([&](double a, double b) -> double { return (a - b); })); auto __arg38 = js::Math::floor(((n * span) * cell)); return ::rs::smoothing::loess::kdVertices(__arg37, __arg38); }();  // loess.ts:969
-  js::Obj<::rs::smoothing::loess::Vertices> vertices = [&]() { auto __o39 = js::make<::rs::smoothing::loess::Vertices>(); __o39->v = v; __o39->ops = js::cast<js::Array<js::Obj<::rs::smoothing::loess::LocalOps>>>(v.map([&](double vv) -> js::Obj<::rs::smoothing::loess::LocalOps> { return ::rs::smoothing::loess::vertexFit(model, vv, extra); })); return __o39; }();  // loess.ts:970
+    js::Array<js::Obj<::rs::_anon::localFit_Result>> rows = js::cast<js::Array<js::Obj<::rs::_anon::localFit_Result>>>(X.map([&](js::Array<double> xi) -> js::Obj<::rs::_anon::localFit_Result> { return ::rs::smoothing::loess::localFit(model, xi, extra); }));  // loess.ts:1006
+    return [&]() { auto __o42 = js::make<::rs::smoothing::loess::Operator>(); __o42->L = js::cast<js::Array<js::Float64Array>>(rows.map([&](js::Obj<::rs::_anon::localFit_Result> o) -> js::Float64Array { return js::Float64Array(js::Array_from<double>(js::deref(o, "value")->value)); })); __o42->none = js::cast<js::Array<bool>>(rows.map([&](js::Obj<::rs::_anon::localFit_Result> o) -> bool { return js::seq(js::deref(o, "empty")->empty, true); })); return __o42; }();  // loess.ts:1007
+  }  // loess.ts:1005
+  js::Array<double> v = [&]() -> js::Array<double> { auto __arg43 = js::arg_copy(js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); })).sort([&](double a, double b) -> double { return (a - b); })); auto __arg44 = js::Math::floor(((n * span) * cell)); return ::rs::smoothing::loess::kdVertices(__arg43, __arg44); }();  // loess.ts:1009
+  js::Obj<::rs::smoothing::loess::Vertices> vertices = [&]() { auto __o45 = js::make<::rs::smoothing::loess::Vertices>(); __o45->v = v; __o45->ops = js::cast<js::Array<js::Obj<::rs::smoothing::loess::LocalOps>>>(v.map([&](double vv) -> js::Obj<::rs::smoothing::loess::LocalOps> { return ::rs::smoothing::loess::vertexFit(model, vv, extra); })); return __o45; }();  // loess.ts:1010
   js::Array<bool> none = js::cast<js::Array<bool>>(X.map([&](js::Array<double> xi) -> bool {
-  auto __d40 = ::rs::smoothing::loess::cellOf(v, js::get(xi, js::ii(0.0)));  // loess.ts:972
-  double c = js::deref(__d40, "c")->c;
-  return js::Array<double>{c, (c + 1.0)}.some([&](double k) -> bool { return js::seq(js::deref(js::get(js::deref(vertices, "ops")->ops, k), "empty")->empty, true); });  // loess.ts:972
-}));  // loess.ts:972
-  return [&]() { auto __o41 = js::make<::rs::smoothing::loess::Operator>(); __o41->L = js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> xi) -> js::Array<double> { return ::rs::smoothing::loess::interpolantRow(vertices, js::get(xi, js::ii(0.0))); })); __o41->none = none; __o41->vertices = js::cast<js::Opt<js::Obj<::rs::smoothing::loess::Vertices>>>(vertices); return __o41; }();  // loess.ts:973
-};  // loess.ts:963
-  double yScale = js::cast<double>(Y.reduce([&](double a, double v) -> double { return js::Math::max(a, js::Math::abs(v)); }, 0.0));  // loess.ts:975
+  auto __d46 = ::rs::smoothing::loess::cellOf(v, js::get(xi, js::ii(0.0)));  // loess.ts:1012
+  double c = js::deref(__d46, "c")->c;
+  return js::Array<double>{c, (c + 1.0)}.some([&](double k) -> bool { return js::seq(js::deref(js::get(js::deref(vertices, "ops")->ops, k), "empty")->empty, true); });  // loess.ts:1012
+}));  // loess.ts:1012
+  return [&]() { auto __o47 = js::make<::rs::smoothing::loess::Operator>(); __o47->L = js::cast<js::Array<js::Float64Array>>(X.map([&](js::Array<double> xi) -> js::Float64Array { return ::rs::smoothing::loess::interpolantRow(vertices, js::get(xi, js::ii(0.0))); })); __o47->none = none; __o47->vertices = js::cast<js::Opt<js::Obj<::rs::smoothing::loess::Vertices>>>(vertices); return __o47; }();  // loess.ts:1013
+};  // loess.ts:1003
+  double yScale = js::cast<double>(Y.reduce([&](double a, double v) -> double { return js::Math::max(a, js::Math::abs(v)); }, 0.0));  // loess.ts:1015
   auto fitAll = [&](js::Obj<::rs::smoothing::loess::Operator> first) -> js::Obj<::rs::_anon::loess_fitAllRet> {
-  js::Array<double> robust = js::Array<double>::of_length(n).fill(1.0);  // loess.ts:978
-  js::Obj<::rs::smoothing::loess::Operator> cur = first;  // loess.ts:979
-  auto fittedBy = [&](js::Obj<::rs::smoothing::loess::Operator> op) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(op, "L")->L.map([&](js::Array<double> row, double k) -> double { return ((js::get(js::deref(op, "none")->none, k) ? js::NaN : js::cast<double>(row.reduce([&](double s, double l, double i) -> double { return (s + (l * js::get(Y, js::ii(i)))); }, 0.0)))); })); };  // loess.ts:980
-  js::Array<double> fitted = js::fn_of(fittedBy, "fittedBy")(cur);  // loess.ts:981
+  js::Array<double> robust = js::Array<double>::of_length(n).fill(1.0);  // loess.ts:1018
+  js::Obj<::rs::smoothing::loess::Operator> cur = first;  // loess.ts:1019
+  auto fittedBy = [&](js::Obj<::rs::smoothing::loess::Operator> op) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(op, "L")->L.map([&](js::Float64Array row, double k) -> double {
+  if (js::get(js::deref(op, "none")->none, k)) {
+    return js::NaN;  // loess.ts:1021
+  }  // loess.ts:1021
+  double sum = 0.0;  // loess.ts:1022
+  for (double i = 0.0; (i < js::length(row)); i++) {
+    (sum += (js::get(row, js::ii(i)) * js::get(Y, js::ii(i))));  // loess.ts:1023
+  }  // loess.ts:1023
+  return sum;  // loess.ts:1024
+})); };  // loess.ts:1020
+  js::Array<double> fitted = js::fn_of(fittedBy, "fittedBy")(cur);  // loess.ts:1026
   for (double it = 1.0; (it < iterations); it++) {
-    js::Array<double> r = js::cast<js::Array<double>>(Y.map([&](double v, double i) -> double { return (v - js::get(fitted, js::ii(i))); }));  // loess.ts:983
-    js::Array<double> abs = js::cast<js::Array<double>>(r.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))).filter([&](double v) -> bool { return !js::Number::isNaN(v); }).sort([&](double a, double b) -> double { return (a - b); });  // loess.ts:984
-    double med = ::rs::smoothing::loess::medianOfSorted(abs);  // loess.ts:985
+    js::Array<double> r = js::cast<js::Array<double>>(Y.map([&](double v, double i) -> double { return (v - js::get(fitted, js::ii(i))); }));  // loess.ts:1028
+    js::Array<double> abs = js::cast<js::Array<double>>(r.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))).filter([&](double v) -> bool { return !js::Number::isNaN(v); }).sort([&](double a, double b) -> double { return (a - b); });  // loess.ts:1029
+    double med = ::rs::smoothing::loess::medianOfSorted(abs);  // loess.ts:1030
     if (((med <= ((8.0 * js::Number::EPSILON) * yScale)) || ((6.0 * med) < (1e-7 * ((js::cast<double>(abs.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)) / js::length(abs))))))) {
       js::Array<double> relative = js::cast<js::Array<double>>(r.flatMap([&](double v, double i) -> js::Array<double> {
   if (js::Number::isNaN(v)) {
-    return js::cast<js::Array<double>>(js::Array<js::Undefined>{});  // loess.ts:992
-  }  // loess.ts:992
-  double terms = js::cast<double>(js::get(js::deref(cur, "L")->L, js::ii(i)).reduce([&](double s, double l, double j) -> double { return (s + js::Math::abs((l * js::get(Y, js::ii(j))))); }, js::Math::abs(js::get(Y, js::ii(i)))));  // loess.ts:993
-  return js::Array<double>{((v == 0.0) ? 0.0 : (js::Math::abs(v) / terms))};  // loess.ts:994
-})).sort([&](double a, double b) -> double { return (a - b); });  // loess.ts:991
+    return js::cast<js::Array<double>>(js::Array<js::Undefined>{});  // loess.ts:1037
+  }  // loess.ts:1037
+  double terms = js::cast<double>(js::get(js::deref(cur, "L")->L, js::ii(i)).reduce([&](double s, double l, double j) -> double { return (s + js::Math::abs((l * js::get(Y, js::ii(j))))); }, js::Math::abs(js::get(Y, js::ii(i)))));  // loess.ts:1038
+  return js::Array<double>{((v == 0.0) ? 0.0 : (js::Math::abs(v) / terms))};  // loess.ts:1039
+})).sort([&](double a, double b) -> double { return (a - b); });  // loess.ts:1036
       if ((::rs::smoothing::loess::medianOfSorted(relative) <= 1e-10)) {
         break;
-      }  // loess.ts:996
-    }  // loess.ts:990
+      }  // loess.ts:1041
+    }  // loess.ts:1035
     (robust = js::cast<js::Array<double>>(r.map([&](double v0, double i) -> double {
-  double v = (js::Number::isNaN(v0) ? (js::get(Y, js::ii(i)) - ::rs::smoothing::loess::localMedian(model, js::arg_copy(js::get(X, js::ii(i))), js::arg_copy(Y))) : v0);  // loess.ts:1001
-  double u = (v / ((6.0 * med)));  // loess.ts:1002
-  return ((js::Math::abs(u) < 1.0) ? js::pow(((1.0 - (u * u))), 2.0) : 0.0);  // loess.ts:1003
-})));  // loess.ts:998
-    (cur = js::fn_of(operator_, "operator")(robust));  // loess.ts:1005
-    (fitted = js::fn_of(fittedBy, "fittedBy")(cur));  // loess.ts:1006
-  }  // loess.ts:982
-  return [&]() { auto __o42 = js::make<::rs::_anon::loess_fitAllRet>(); __o42->first = first; __o42->cur = cur; __o42->fitted = fitted; __o42->robust = robust; return __o42; }();  // loess.ts:1008
-};  // loess.ts:977
-  js::Array<double> equal = js::Array<double>::of_length(n).fill(1.0);  // loess.ts:1012
-  auto verdictOf = [&](js::Obj<::rs::smoothing::loess::Operator> op, js::Array<double> extra) -> js::String { return ((js::is_undefined(js::deref(op, "vertices")->vertices) ? js::String("stable") : ::rs::smoothing::loess::judge(model, extra, js::arg_copy(js::cast<js::Obj<::rs::smoothing::loess::Vertices>>(js::deref(op, "vertices")->vertices)), js::arg_copy(js::deref(op, "L")->L)))); };  // loess.ts:1013
-  js::Obj<::rs::smoothing::loess::Operator> start = js::fn_of(operator_, "operator")(equal);  // loess.ts:1014
-  js::String byX = js::fn_of(verdictOf, "verdictOf")(start, w);  // loess.ts:1015
-  js::Opt<js::Obj<::rs::_anon::loess_fitAllRet>> done = (((byX == std::string_view("unstable", 8)) || (byX == std::string_view("few", 3))) ? js::cast<js::Opt<js::Obj<::rs::_anon::loess_fitAllRet>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::_anon::loess_fitAllRet>>>(js::fn_of(fitAll, "fitAll")(start)));  // loess.ts:1016
-  js::String byWeights = ((js::is_undefined(done) || js::seq(js::deref(js::opt_ref(done), "cur")->cur, start)) ? js::String("stable") : js::fn_of(verdictOf, "verdictOf")(js::deref(js::opt_ref(done), "cur")->cur, js::cast<js::Array<double>>(w.map([&](double v, double i) -> double { return (v * js::get(js::deref(js::cast<js::Obj<::rs::_anon::loess_fitAllRet>>(done), "robust")->robust, js::ii(i))); }))));  // loess.ts:1017
-  bool switched = ((js::is_undefined(done) || (byWeights == std::string_view("unstable", 8))) || (byWeights == std::string_view("few", 3)));  // loess.ts:1018
+  double v = (js::Number::isNaN(v0) ? (js::get(Y, js::ii(i)) - ::rs::smoothing::loess::localMedian(model, js::arg_copy(js::get(X, js::ii(i))), js::arg_copy(Y))) : v0);  // loess.ts:1046
+  double u = (v / ((6.0 * med)));  // loess.ts:1047
+  return ((js::Math::abs(u) < 1.0) ? js::pow(((1.0 - (u * u))), 2.0) : 0.0);  // loess.ts:1048
+})));  // loess.ts:1043
+    (cur = js::fn_of(operator_, "operator")(robust));  // loess.ts:1050
+    (fitted = js::fn_of(fittedBy, "fittedBy")(cur));  // loess.ts:1051
+  }  // loess.ts:1027
+  return [&]() { auto __o48 = js::make<::rs::_anon::loess_fitAllRet>(); __o48->first = first; __o48->cur = cur; __o48->fitted = fitted; __o48->robust = robust; return __o48; }();  // loess.ts:1053
+};  // loess.ts:1017
+  js::Array<double> equal = js::Array<double>::of_length(n).fill(1.0);  // loess.ts:1057
+  auto verdictOf = [&](js::Obj<::rs::smoothing::loess::Operator> op, js::Array<double> extra) -> js::String { return ((js::is_undefined(js::deref(op, "vertices")->vertices) ? js::String("stable") : ::rs::smoothing::loess::judge(model, extra, js::arg_copy(js::cast<js::Obj<::rs::smoothing::loess::Vertices>>(js::deref(op, "vertices")->vertices)), js::arg_copy(js::deref(op, "L")->L)))); };  // loess.ts:1058
+  js::Obj<::rs::smoothing::loess::Operator> start = js::fn_of(operator_, "operator")(equal);  // loess.ts:1059
+  js::String byX = js::fn_of(verdictOf, "verdictOf")(start, w);  // loess.ts:1060
+  js::Opt<js::Obj<::rs::_anon::loess_fitAllRet>> done = (((byX == std::string_view("unstable", 8)) || (byX == std::string_view("few", 3))) ? js::cast<js::Opt<js::Obj<::rs::_anon::loess_fitAllRet>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::_anon::loess_fitAllRet>>>(js::fn_of(fitAll, "fitAll")(start)));  // loess.ts:1061
+  js::String byWeights = ((js::is_undefined(done) || js::seq(js::deref(js::opt_ref(done), "cur")->cur, start)) ? js::String("stable") : js::fn_of(verdictOf, "verdictOf")(js::deref(js::opt_ref(done), "cur")->cur, js::cast<js::Array<double>>(w.map([&](double v, double i) -> double { return (v * js::get(js::deref(js::cast<js::Obj<::rs::_anon::loess_fitAllRet>>(done), "robust")->robust, js::ii(i))); }))));  // loess.ts:1062
+  bool switched = ((js::is_undefined(done) || (byWeights == std::string_view("unstable", 8))) || (byWeights == std::string_view("few", 3)));  // loess.ts:1063
   if (switched) {
-    (surface = js::String("direct"));  // loess.ts:1020
-    warnings.push(((byX == std::string_view("unstable", 8)) ? js::String("the interpolated surface is unstable for these values of x (near-ties or wide gaps): the local fit was computed at every point, as with surface \"direct\"") : ((byX == std::string_view("few", 3)) ? js::String("the interpolated surface is unstable: too few different values of x near some points for the degree. The local fit was computed at every point, as with surface \"direct\"") : js::String("the interpolated surface is unstable with the robustness weights (0 for some observations): the local fit was computed at every point, as with surface \"direct\""))));  // loess.ts:1021
-    (start = js::fn_of(operator_, "operator")(equal));  // loess.ts:1026
-    (done = js::cast<js::Opt<js::Obj<::rs::_anon::loess_fitAllRet>>>(js::fn_of(fitAll, "fitAll")(start)));  // loess.ts:1027
-  }  // loess.ts:1019
+    (surface = js::String("direct"));  // loess.ts:1065
+    warnings.push(((byX == std::string_view("unstable", 8)) ? js::String("the interpolated surface is unstable for these values of x (near-ties or wide gaps): the local fit was computed at every point, as with surface \"direct\"") : ((byX == std::string_view("few", 3)) ? js::String("the interpolated surface is unstable: too few different values of x near some points for the degree. The local fit was computed at every point, as with surface \"direct\"") : js::String("the interpolated surface is unstable with the robustness weights (0 for some observations): the local fit was computed at every point, as with surface \"direct\""))));  // loess.ts:1066
+    (start = js::fn_of(operator_, "operator")(equal));  // loess.ts:1071
+    (done = js::cast<js::Opt<js::Obj<::rs::_anon::loess_fitAllRet>>>(js::fn_of(fitAll, "fitAll")(start)));  // loess.ts:1072
+  }  // loess.ts:1064
   else {
     if (((byX == std::string_view("uncertain", 9)) || (byWeights == std::string_view("uncertain", 9)))) {
-      warnings.push(js::String("between some of the values of x the curve is far more uncertain than at the data (near-ties or a wide gap): see the standard errors of the predictions"));  // loess.ts:1028
-    }  // loess.ts:1028
+      warnings.push(js::String("between some of the values of x the curve is far more uncertain than at the data (near-ties or a wide gap): see the standard errors of the predictions"));  // loess.ts:1073
+    }  // loess.ts:1073
   }
-  auto __d43 = js::cast<js::Obj<::rs::_anon::loess_fitAllRet>>(done);  // loess.ts:1029
-  js::Obj<::rs::smoothing::loess::Operator> first = js::deref(__d43, "first")->first;
-  js::Obj<::rs::smoothing::loess::Operator> cur = js::deref(__d43, "cur")->cur;
-  js::Array<double> fitted = js::deref(__d43, "fitted")->fitted;
-  js::Array<double> robust = js::deref(__d43, "robust")->robust;
+  auto __d49 = js::cast<js::Obj<::rs::_anon::loess_fitAllRet>>(done);  // loess.ts:1074
+  js::Obj<::rs::smoothing::loess::Operator> first = js::deref(__d49, "first")->first;
+  js::Obj<::rs::smoothing::loess::Operator> cur = js::deref(__d49, "cur")->cur;
+  js::Array<double> fitted = js::deref(__d49, "fitted")->fitted;
+  js::Array<double> robust = js::deref(__d49, "robust")->robust;
   if (fitted.some([&](double v) -> bool { return js::Number::isNaN(v); })) {
-    warnings.push(js::String("no observation has a positive weight near some points: their fitted values are NaN"));  // loess.ts:1031
-  }  // loess.ts:1031
-  js::Array<double> residuals = js::cast<js::Array<double>>(Y.map([&](double v, double i) -> double { return (v - js::get(fitted, js::ii(i))); }));  // loess.ts:1032
-  js::String stats = js::nullish<js::String>(js::deref(options, "statistics")->statistics, [&]() { return js::String("approximate"); });  // loess.ts:1034
-  double traceHat = 0.0;  // loess.ts:1035
-  double oneDelta = 0.0;  // loess.ts:1035
-  double twoDelta = 0.0;  // loess.ts:1035
-  double enp = (-n);  // loess.ts:1035
+    warnings.push(js::String("no observation has a positive weight near some points: their fitted values are NaN"));  // loess.ts:1076
+  }  // loess.ts:1076
+  js::Array<double> residuals = js::cast<js::Array<double>>(Y.map([&](double v, double i) -> double { return (v - js::get(fitted, js::ii(i))); }));  // loess.ts:1077
+  js::String stats = js::nullish<js::String>(js::deref(options, "statistics")->statistics, [&]() { return js::String("approximate"); });  // loess.ts:1079
+  double traceHat = 0.0;  // loess.ts:1080
+  double oneDelta = 0.0;  // loess.ts:1080
+  double twoDelta = 0.0;  // loess.ts:1080
+  double enp = (-n);  // loess.ts:1080
   if ((stats != std::string_view("none", 4))) {
-    auto __d44 = first;  // loess.ts:1037
-    js::Array<js::Array<double>> L = js::deref(__d44, "L")->L;
-    js::Opt<js::Obj<::rs::smoothing::loess::Vertices>> vertices = js::deref(__d44, "vertices")->vertices;
-    (enp = 0.0);  // loess.ts:1038
-    L.forEach([&](js::Array<double> row, double i) -> void {
-  (traceHat += js::get(row, js::ii(i)));  // loess.ts:1039
-  for (double l : js::arg_copy(row)) {
-    (enp += (l * l));  // loess.ts:1039
-  }  // loess.ts:1039
-});  // loess.ts:1039
-    js::Array<double> x1 = js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); }));  // loess.ts:1040
+    auto __d50 = first;  // loess.ts:1082
+    js::Array<js::Float64Array> L = js::deref(__d50, "L")->L;
+    js::Opt<js::Obj<::rs::smoothing::loess::Vertices>> vertices = js::deref(__d50, "vertices")->vertices;
+    (enp = 0.0);  // loess.ts:1083
+    L.forEach([&](js::Float64Array row, double i) -> void {
+  (traceHat += js::get(row, js::ii(i)));  // loess.ts:1084
+  for (double j = 0.0; (j < js::length(row)); j++) {
+    (enp += (js::get(row, js::ii(j)) * js::get(row, js::ii(j))));  // loess.ts:1084
+  }  // loess.ts:1084
+});  // loess.ts:1084
+    js::Array<double> x1 = js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); }));  // loess.ts:1085
     if ((!js::is_undefined(vertices) && w.every([&](double v) -> bool { return js::seq(v, js::get_opt(w, js::ii(0.0))); }))) {
-      [&]() { auto __d45 = ::rs::smoothing::loess::interpolantDeltas(L, js::cast<js::Obj<::rs::smoothing::loess::Vertices>>(vertices), x1); oneDelta = __d45[0]; twoDelta = __d45[1]; }();  // loess.ts:1041
-    }  // loess.ts:1041
+      [&]() { auto __d51 = ::rs::smoothing::loess::interpolantDeltas(L, js::cast<js::Obj<::rs::smoothing::loess::Vertices>>(vertices), x1); oneDelta = __d51[0]; twoDelta = __d51[1]; }();  // loess.ts:1086
+    }  // loess.ts:1086
     if (!((oneDelta > (0.000001 * n)))) {
-      [&]() { auto __d46 = ::rs::smoothing::loess::deltas(L, w, js::arg_copy(js::cast<js::Array<double>>(w.map([&](double _u, double i) -> double { return i; })).sort([&](double a, double b) -> double { return (js::get(x1, a) - js::get(x1, b)); })), js::arg_copy(js::cast<js::Opt<js::Array<double>>>(::rs::smoothing::loess::rowSizes(L, w, vertices, x1)))); oneDelta = __d46[0]; twoDelta = __d46[1]; }();  // loess.ts:1043
-    }  // loess.ts:1043
-  }  // loess.ts:1036
-  double s = js::NaN;  // loess.ts:1045
+      [&]() { auto __d52 = ::rs::smoothing::loess::deltas(L, w, js::arg_copy(js::cast<js::Array<double>>(w.map([&](double _u, double i) -> double { return i; })).sort([&](double a, double b) -> double { return (js::get(x1, a) - js::get(x1, b)); })), js::arg_copy(js::cast<js::Opt<js::Array<double>>>(::rs::smoothing::loess::rowSizes(L, w, vertices, x1)))); oneDelta = __d52[0]; twoDelta = __d52[1]; }();  // loess.ts:1088
+    }  // loess.ts:1088
+  }  // loess.ts:1081
+  double s = js::NaN;  // loess.ts:1090
   if (((stats == std::string_view("none", 4)) || (oneDelta == 0.0))) {
-    (s = js::Infinity);  // loess.ts:1047
-  }  // loess.ts:1047
+    (s = js::Infinity);  // loess.ts:1092
+  }  // loess.ts:1092
   else {
     if ((family == std::string_view("gaussian", 8))) {
-      (s = js::Math::sqrt((js::cast<double>(residuals.reduce([&](double a, double r, double i) -> double { return (((js::seq(js::get_opt(w, js::ii(i)), 0.0) || js::Number::isNaN(r)) ? a : (a + ((js::get(w, js::ii(i)) * r) * r)))); }, 0.0)) / oneDelta)));  // loess.ts:1049
-    }  // loess.ts:1049
+      (s = js::Math::sqrt((js::cast<double>(residuals.reduce([&](double a, double r, double i) -> double { return (((js::seq(js::get_opt(w, js::ii(i)), 0.0) || js::Number::isNaN(r)) ? a : (a + ((js::get(w, js::ii(i)) * r) * r)))); }, 0.0)) / oneDelta)));  // loess.ts:1094
+    }  // loess.ts:1094
     else {
-      double med = ::rs::smoothing::loess::medianOfSorted(js::arg_copy(js::cast<js::Array<double>>(residuals.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))).filter([&](double v) -> bool { return !js::Number::isNaN(v); }).sort([&](double a, double b) -> double { return (a - b); })));  // loess.ts:1052
-      double c6 = (6.0 * med);  // loess.ts:1053
-      js::Array<double> u = js::cast<js::Array<double>>(residuals.map([&](double r) -> double { return (r / c6); }));  // loess.ts:1054
-      js::Array<double> psi = js::cast<js::Array<double>>(u.map([&](double v) -> double { return (((js::Math::abs(v) < 1.0) ? (v * js::pow(((1.0 - (v * v))), 2.0)) : 0.0)); }));  // loess.ts:1055
-      js::Array<double> dpsi = js::cast<js::Array<double>>(u.map([&](double v) -> double { return (((js::Math::abs(v) < 1.0) ? (((1.0 - (v * v))) * ((1.0 - ((5.0 * v) * v)))) : 0.0)); }));  // loess.ts:1056
-      double cc = (n / js::cast<double>(dpsi.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)));  // loess.ts:1057
-      (s = ((c6 == 0.0) ? 0.0 : js::Math::sqrt((js::cast<double>(psi.reduce([&](double a, double v, double i) -> double { return (((js::seq(js::get_opt(w, js::ii(i)), 0.0) || js::Number::isNaN(v)) ? a : (a + (js::get(w, js::ii(i)) * js::pow((((cc * v) * c6)), 2.0))))); }, 0.0)) / oneDelta))));  // loess.ts:1059
+      double med = ::rs::smoothing::loess::medianOfSorted(js::arg_copy(js::cast<js::Array<double>>(residuals.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))).filter([&](double v) -> bool { return !js::Number::isNaN(v); }).sort([&](double a, double b) -> double { return (a - b); })));  // loess.ts:1097
+      double c6 = (6.0 * med);  // loess.ts:1098
+      js::Array<double> u = js::cast<js::Array<double>>(residuals.map([&](double r) -> double { return (r / c6); }));  // loess.ts:1099
+      js::Array<double> psi = js::cast<js::Array<double>>(u.map([&](double v) -> double { return (((js::Math::abs(v) < 1.0) ? (v * js::pow(((1.0 - (v * v))), 2.0)) : 0.0)); }));  // loess.ts:1100
+      js::Array<double> dpsi = js::cast<js::Array<double>>(u.map([&](double v) -> double { return (((js::Math::abs(v) < 1.0) ? (((1.0 - (v * v))) * ((1.0 - ((5.0 * v) * v)))) : 0.0)); }));  // loess.ts:1101
+      double cc = (n / js::cast<double>(dpsi.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)));  // loess.ts:1102
+      (s = ((c6 == 0.0) ? 0.0 : js::Math::sqrt((js::cast<double>(psi.reduce([&](double a, double v, double i) -> double { return (((js::seq(js::get_opt(w, js::ii(i)), 0.0) || js::Number::isNaN(v)) ? a : (a + (js::get(w, js::ii(i)) * js::pow((((cc * v) * c6)), 2.0))))); }, 0.0)) / oneDelta))));  // loess.ts:1104
     }
   }
-  js::Obj<::rs::smoothing::loess::LoessResult> out = [&]() { auto __o47 = js::make<::rs::smoothing::loess::LoessResult>(); __o47->fitted = fitted; __o47->residuals = residuals; __o47->enp = enp; __o47->s = s; __o47->oneDelta = oneDelta; __o47->twoDelta = twoDelta; __o47->traceHat = traceHat; __o47->span = span; __o47->degree = degree; __o47->surface = surface; __o47->n = n; __o47->warnings = warnings; return __o47; }();  // loess.ts:1061
-  (js::deref(out, "loessState")->loessState = js::cast<js::Opt<js::Obj<::rs::smoothing::loess::LoessState>>>([&]() { auto __o48 = js::make<::rs::smoothing::loess::LoessState>(); __o48->model = [&]() { auto __o49 = js::make<::rs::_anon::LoessState_model>(); js::spread_fields(__o49, js::rest_of<js::Dict<js::Value>>(model, {"dropSquare"})); __o49->dropSquare = js::array_lit<double>{js::spread(js::deref(model, "dropSquare")->dropSquare)}.a; return __o49; }(); __o48->y = Y; __o48->robust = robust; if (js::is_undefined(js::deref(cur, "vertices")->vertices)) {  } else { __o48->vertices = js::deref(cur, "vertices")->vertices; } if (switched) { __o48->inRange = js::cast<js::Opt<bool>>(true); } __o48->family = family; __o48->centre = centre; return __o48; }()));  // loess.ts:1064
-  return (js::is_undefined(formulaRows) ? ::rs::internal::warnings::reported<js::Obj<::rs::smoothing::loess::LoessResult>>(js::arg_copy(js::String("loess")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::smoothing::loess::LoessResult>>(out, js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::rowUsage(js::length(X), js::arg_copy(js::cast<js::Array<js::Obj<::rs::_anon::rowUsage_variablesItem>>>(js::Array<js::Obj<::rs::_anon::lmMatrix_AnonItem>>{js::cast<js::Obj<::rs::_anon::lmMatrix_AnonItem>>([&]() { auto __o50 = js::make<::rs::_anon::rowUsage_variablesItem>(); __o50->name = js::String("y"); __o50->missing = [&](double i) -> bool { return js::Number::isNaN(js::get(Y, i)); }; return __o50; }()), js::cast<js::Obj<::rs::_anon::lmMatrix_AnonItem>>([&]() { auto __o51 = js::make<::rs::_anon::rowUsage_variablesItem>(); __o51->name = js::String("x"); __o51->missing = [&](double i) -> bool { return js::get(X, i).some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); })); }; return __o51; }())})))))), js::Array<js::Value>{}) : [&]() -> js::Obj<::rs::smoothing::loess::LoessResult> { auto __arg52 = ::rs::internal::warnings::reported<js::Obj<::rs::smoothing::loess::LoessResult>>(js::arg_copy(js::String("loess")), out, js::Array<js::Value>{}); auto __arg53 = js::arg_copy(::rs::models::naAction::naActionOption(js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("loess")))); auto __arg54 = js::cast<js::Opt<double>>(js::deref(js::opt_ref(formulaRows), "total")->total); auto __arg55 = js::cast<js::Opt<js::Array<double>>>(js::deref(js::opt_ref(formulaRows), "rows")->rows); auto __arg56 = js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::naFail::formulaMissing(js::cast<js::String>(xIn), js::cast<js::Value>(yIn), js::arg_copy(js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(js::undefined)), js::arg_copy(js::cast<js::Value>((js::is_string(js::deref(options, "weights")->weights) ? js::cast<js::Undefined>(js::deref(options, "weights")->weights) : js::undefined))))); return ::rs::models::naAction::finishNaAction<js::Obj<::rs::smoothing::loess::LoessResult>>(__arg52, __arg53, __arg54, __arg55, __arg56); }());  // loess.ts:1066
+  js::Obj<::rs::smoothing::loess::LoessResult> out = [&]() { auto __o53 = js::make<::rs::smoothing::loess::LoessResult>(); __o53->fitted = fitted; __o53->residuals = residuals; __o53->enp = enp; __o53->s = s; __o53->oneDelta = oneDelta; __o53->twoDelta = twoDelta; __o53->traceHat = traceHat; __o53->span = span; __o53->degree = degree; __o53->surface = surface; __o53->n = n; __o53->warnings = warnings; return __o53; }();  // loess.ts:1106
+  (js::deref(out, "loessState")->loessState = js::cast<js::Opt<js::Obj<::rs::smoothing::loess::LoessState>>>([&]() { auto __o54 = js::make<::rs::smoothing::loess::LoessState>(); __o54->model = [&]() { auto __o55 = js::make<::rs::_anon::LoessState_model>(); js::spread_fields(__o55, js::rest_of<js::Dict<js::Value>>(model, {"dropSquare"})); __o55->dropSquare = js::array_lit<double>{js::spread(js::deref(model, "dropSquare")->dropSquare)}.a; return __o55; }(); __o54->y = Y; __o54->robust = robust; if (js::is_undefined(js::deref(cur, "vertices")->vertices)) {  } else { __o54->vertices = js::deref(cur, "vertices")->vertices; } if (switched) { __o54->inRange = js::cast<js::Opt<bool>>(true); } __o54->family = family; __o54->centre = centre; return __o54; }()));  // loess.ts:1109
+  return (js::is_undefined(formulaRows) ? ::rs::internal::warnings::reported<js::Obj<::rs::smoothing::loess::LoessResult>>(js::arg_copy(js::String("loess")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::smoothing::loess::LoessResult>>(out, js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::rowUsage(js::length(X), js::arg_copy(js::cast<js::Array<js::Obj<::rs::_anon::rowUsage_variablesItem>>>(js::Array<js::Obj<::rs::_anon::lmMatrix_AnonItem>>{js::cast<js::Obj<::rs::_anon::lmMatrix_AnonItem>>([&]() { auto __o56 = js::make<::rs::_anon::rowUsage_variablesItem>(); __o56->name = js::String("y"); __o56->missing = [&](double i) -> bool { return js::Number::isNaN(js::get(Y, i)); }; return __o56; }()), js::cast<js::Obj<::rs::_anon::lmMatrix_AnonItem>>([&]() { auto __o57 = js::make<::rs::_anon::rowUsage_variablesItem>(); __o57->name = js::String("x"); __o57->missing = [&](double i) -> bool { return js::get(X, i).some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); })); }; return __o57; }())})))))), js::Array<js::Value>{}) : [&]() -> js::Obj<::rs::smoothing::loess::LoessResult> { auto __arg58 = ::rs::internal::warnings::reported<js::Obj<::rs::smoothing::loess::LoessResult>>(js::arg_copy(js::String("loess")), out, js::Array<js::Value>{}); auto __arg59 = js::arg_copy(::rs::models::naAction::naActionOption(js::arg_copy(js::cast<js::Value>(js::deref(options, "naAction")->naAction)), js::arg_copy(js::String("loess")))); auto __arg60 = js::cast<js::Opt<double>>(js::deref(js::opt_ref(formulaRows), "total")->total); auto __arg61 = js::cast<js::Opt<js::Array<double>>>(js::deref(js::opt_ref(formulaRows), "rows")->rows); auto __arg62 = js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::naFail::formulaMissing(js::cast<js::String>(xIn), js::cast<js::Value>(yIn), js::arg_copy(js::cast<js::Opt<js::Obj<::rs::internal::dataUsage::Usage>>>(js::undefined)), js::arg_copy(js::cast<js::Value>((js::is_string(js::deref(options, "weights")->weights) ? js::cast<js::Undefined>(js::deref(options, "weights")->weights) : js::undefined))))); return ::rs::models::naAction::finishNaAction<js::Obj<::rs::smoothing::loess::LoessResult>>(__arg58, __arg59, __arg60, __arg61, __arg62); }());  // loess.ts:1111
 }
 
-// loess.ts:1101
+// loess.ts:1146
 js::Obj<::rs::_anon::predictLoess_Result> predictLoess(const js::Obj<::rs::smoothing::loess::LoessResult>& fit, std::variant<js::Array<double>, js::Array<js::Array<double>>> newdata, const js::Opt<js::Obj<::rs::smoothing::loess::PredictLoessOptions>>& options__arg) {
-  js::Obj<::rs::smoothing::loess::PredictLoessOptions> options = js::defaulted<js::Obj<::rs::smoothing::loess::PredictLoessOptions>>(options__arg, [&]() { return [&]() { auto __o58 = js::make<::rs::smoothing::loess::PredictLoessOptions>();  return __o58; }(); });
-  if (!js::options_known(options, ::rs::smoothing::loess::PREDICT_LOESS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::loess::PREDICT_LOESS_KEYS), js::arg_copy(js::String("predictLoess"))); }  // loess.ts:1114
-  (newdata = js::na_numbers(newdata, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(newdata); }));  // loess.ts:1115
-  js::Opt<js::Obj<::rs::smoothing::loess::LoessState>> st = ((((js::is_object(fit) && !js::is_null_value(fit)) && js::is_object(js::deref(fit, "loessState")->loessState)) && !js::is_null_value(js::deref(fit, "loessState")->loessState)) ? js::deref(fit, "loessState")->loessState : js::cast<js::Opt<js::Obj<::rs::smoothing::loess::LoessState>>>(js::undefined));  // loess.ts:1116
+  js::Obj<::rs::smoothing::loess::PredictLoessOptions> options = js::defaulted<js::Obj<::rs::smoothing::loess::PredictLoessOptions>>(options__arg, [&]() { return [&]() { auto __o64 = js::make<::rs::smoothing::loess::PredictLoessOptions>();  return __o64; }(); });
+  if (!js::options_known(options, ::rs::smoothing::loess::PREDICT_LOESS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::loess::PREDICT_LOESS_KEYS), js::arg_copy(js::String("predictLoess"))); }  // loess.ts:1159
+  (newdata = js::na_numbers(newdata, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(newdata); }));  // loess.ts:1160
+  js::Opt<js::Obj<::rs::smoothing::loess::LoessState>> st = ((((js::is_object(fit) && !js::is_null_value(fit)) && js::is_object(js::deref(fit, "loessState")->loessState)) && !js::is_null_value(js::deref(fit, "loessState")->loessState)) ? js::deref(fit, "loessState")->loessState : js::cast<js::Opt<js::Obj<::rs::smoothing::loess::LoessState>>>(js::undefined));  // loess.ts:1161
   if (js::is_undefined(st)) {
-    throw js::RangeError(js::String("predictLoess: not a loess fit"));  // loess.ts:1117
-  }  // loess.ts:1117
-  auto __d59 = js::cast<js::Obj<::rs::smoothing::loess::LoessState>>(st);  // loess.ts:1118
-  js::Array<double> y = js::deref(__d59, "y")->y;
-  js::Array<double> robust = js::deref(__d59, "robust")->robust;
-  js::Opt<js::Obj<::rs::smoothing::loess::Vertices>> vertices = js::deref(__d59, "vertices")->vertices;
-  js::Array<double> centre = js::deref(__d59, "centre")->centre;
-  js::Obj<::rs::smoothing::loess::Model> model = [&]() { auto __o60 = js::make<::rs::smoothing::loess::Model>(); js::spread_fields(__o60, js::rest_of<js::Dict<js::Value>>(js::deref(js::opt_ref(st), "model")->model, {"dropSquare"})); __o60->dropSquare = js::Set<double>(js::deref(js::deref(js::opt_ref(st), "model")->model, "dropSquare")->dropSquare); return __o60; }();  // loess.ts:1119
-  js::Array<js::Array<double>> given = js::cast<js::Array<js::Array<double>>>((js::cast<js::Array<js::Value>>(newdata)).map([&](js::Value r) -> js::Array<double> { return (((js::is_number(r) || js::is_string(r)) ? js::Array<double>{js::cast<double>(r)} : js::Array_from<double>(js::cast<js::Array<double>>(r)))); }));  // loess.ts:1120
+    throw js::RangeError(js::String("predictLoess: not a loess fit"));  // loess.ts:1162
+  }  // loess.ts:1162
+  auto __d65 = js::cast<js::Obj<::rs::smoothing::loess::LoessState>>(st);  // loess.ts:1163
+  js::Array<double> y = js::deref(__d65, "y")->y;
+  js::Array<double> robust = js::deref(__d65, "robust")->robust;
+  js::Opt<js::Obj<::rs::smoothing::loess::Vertices>> vertices = js::deref(__d65, "vertices")->vertices;
+  js::Array<double> centre = js::deref(__d65, "centre")->centre;
+  js::Obj<::rs::smoothing::loess::Model> model = [&]() { auto __o66 = js::make<::rs::smoothing::loess::Model>(); js::spread_fields(__o66, js::rest_of<js::Dict<js::Value>>(js::deref(js::opt_ref(st), "model")->model, {"dropSquare"})); __o66->dropSquare = js::Set<double>(js::deref(js::deref(js::opt_ref(st), "model")->model, "dropSquare")->dropSquare); return __o66; }();  // loess.ts:1164
+  js::Array<js::Array<double>> given = js::cast<js::Array<js::Array<double>>>((js::cast<js::Array<js::Value>>(newdata)).map([&](js::Value r) -> js::Array<double> { return (((js::is_number(r) || js::is_string(r)) ? js::Array<double>{js::cast<double>(r)} : js::Array_from<double>(js::cast<js::Array<double>>(r)))); }));  // loess.ts:1165
   if (given.some([&](js::Array<double> r) -> bool { return (js::length(r) != js::deref(model, "p")->p); })) {
-    throw js::RangeError(js::concat(js::String("predictLoess: each point of newdata must have the "), js::deref(model, "p")->p, js::String(" predictor(s) of the fit")));  // loess.ts:1121
-  }  // loess.ts:1121
-  js::Array<std::function<double(double)>> snap = js::cast<js::Array<std::function<double(double)>>>(centre.map([&](double c, double j) -> std::function<double(double)> { return ::rs::smoothing::loess::snapper(js::arg_copy(js::cast<js::Array<double>>(js::deref(model, "x")->x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }))), c); }));  // loess.ts:1123
-  js::Array<js::Array<double>> pts = js::cast<js::Array<js::Array<double>>>(given.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return ((js::seq((v), js::String("")) ? js::NaN : js::fn_of(js::get(snap, js::ii(j)), "snap[j]!")((js::to_number(v) - js::get(centre, js::ii(j)))))); })); }));  // loess.ts:1124
-  double lo = ::rs::internal::extremes::minOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::deref(model, "x")->x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); })))));  // loess.ts:1125
-  double hi = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::deref(model, "x")->x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); })))));  // loess.ts:1125
-  js::Array<double> extra = js::cast<js::Array<double>>(js::deref(model, "w")->w.map([&](double v, double i) -> double { return (v * js::get(robust, js::ii(i))); }));  // loess.ts:1126
+    throw js::RangeError(js::concat(js::String("predictLoess: each point of newdata must have the "), js::deref(model, "p")->p, js::String(" predictor(s) of the fit")));  // loess.ts:1166
+  }  // loess.ts:1166
+  js::Array<std::function<double(double)>> snap = js::cast<js::Array<std::function<double(double)>>>(centre.map([&](double c, double j) -> std::function<double(double)> { return ::rs::smoothing::loess::snapper(js::arg_copy(js::cast<js::Array<double>>(js::deref(model, "x")->x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }))), c); }));  // loess.ts:1168
+  js::Array<js::Array<double>> pts = js::cast<js::Array<js::Array<double>>>(given.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return ((js::seq((v), js::String("")) ? js::NaN : js::fn_of(js::get(snap, js::ii(j)), "snap[j]!")((js::to_number(v) - js::get(centre, js::ii(j)))))); })); }));  // loess.ts:1169
+  double lo = ::rs::internal::extremes::minOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::deref(model, "x")->x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); })))));  // loess.ts:1170
+  double hi = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::deref(model, "x")->x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); })))));  // loess.ts:1170
+  js::Array<double> extra = js::cast<js::Array<double>>(js::deref(model, "w")->w.map([&](double v, double i) -> double { return (v * js::get(robust, js::ii(i))); }));  // loess.ts:1171
   js::Array<js::Opt<js::Array<double>>> rows = js::cast<js::Array<js::Opt<js::Array<double>>>>(pts.map([&](js::Array<double> pt) -> js::Opt<js::Array<double>> {
   if (pt.some([&](double v) -> bool { return js::Number::isNaN(v); })) {
-    return js::cast<js::Opt<js::Array<double>>>(js::Null{});  // loess.ts:1128
-  }  // loess.ts:1128
+    return js::cast<js::Opt<js::Array<double>>>(js::Null{});  // loess.ts:1173
+  }  // loess.ts:1173
   if ((((!js::is_undefined(vertices) || js::seq(js::deref(js::opt_ref(st), "inRange")->inRange, true))) && (((js::get(pt, js::ii(0.0)) < lo) || (js::get(pt, js::ii(0.0)) > hi))))) {
-    return js::cast<js::Opt<js::Array<double>>>(js::Null{});  // loess.ts:1129
-  }  // loess.ts:1129
+    return js::cast<js::Opt<js::Array<double>>>(js::Null{});  // loess.ts:1174
+  }  // loess.ts:1174
   if (!js::is_undefined(vertices)) {
-    return js::cast<js::Opt<js::Array<double>>>(::rs::smoothing::loess::interpolantRow(js::cast<js::Obj<::rs::smoothing::loess::Vertices>>(vertices), js::get(pt, js::ii(0.0))));  // loess.ts:1130
-  }  // loess.ts:1130
-  js::Obj<::rs::_anon::localFit_Result> o = ::rs::smoothing::loess::localFit(model, pt, extra);  // loess.ts:1131
-  return (js::seq(js::deref(o, "empty")->empty, true) ? js::cast<js::Opt<js::Array<double>>>(js::Null{}) : js::cast<js::Opt<js::Array<double>>>(js::deref(o, "value")->value));  // loess.ts:1132
-}));  // loess.ts:1127
-  js::Obj<::rs::_anon::predictLoess_out> out = [&]() { auto __o61 = js::make<::rs::_anon::predictLoess_out>(); __o61->fit = js::cast<js::Array<double>>(rows.map([&](js::Opt<js::Array<double>> r) -> double { return ((js::is_null(r) ? js::NaN : js::cast<double>(js::cast<js::Array<double>>(r).reduce([&](double s, double l, double i) -> double { return (s + (l * js::get(y, js::ii(i)))); }, 0.0)))); })); return __o61; }();  // loess.ts:1134
+    return js::cast<js::Opt<js::Array<double>>>(js::Array_from<double>(::rs::smoothing::loess::interpolantRow(js::cast<js::Obj<::rs::smoothing::loess::Vertices>>(vertices), js::get(pt, js::ii(0.0)))));  // loess.ts:1175
+  }  // loess.ts:1175
+  js::Obj<::rs::_anon::localFit_Result> o = ::rs::smoothing::loess::localFit(model, pt, extra);  // loess.ts:1176
+  return (js::seq(js::deref(o, "empty")->empty, true) ? js::cast<js::Opt<js::Array<double>>>(js::Null{}) : js::cast<js::Opt<js::Array<double>>>(js::deref(o, "value")->value));  // loess.ts:1177
+}));  // loess.ts:1172
+  js::Obj<::rs::_anon::predictLoess_out> out = [&]() { auto __o67 = js::make<::rs::_anon::predictLoess_out>(); __o67->fit = js::cast<js::Array<double>>(rows.map([&](js::Opt<js::Array<double>> r) -> double { return ((js::is_null(r) ? js::NaN : js::cast<double>(js::cast<js::Array<double>>(r).reduce([&](double s, double l, double i) -> double { return (s + (l * js::get(y, js::ii(i)))); }, 0.0)))); })); return __o67; }();  // loess.ts:1179
   if (js::seq(js::deref(options, "se")->se, true)) {
-    (js::deref(out, "se")->se = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(rows.map([&](js::Opt<js::Array<double>> r) -> double { return ((js::is_null(r) ? js::NaN : (js::deref(fit, "s")->s * js::Math::sqrt(js::cast<double>(js::cast<js::Array<double>>(r).reduce([&](double s, double l, double i) -> double { return (((l == 0.0) ? s : (s + (((l * l)) / js::get(js::deref(model, "w")->w, js::ii(i)))))); }, 0.0)))))); }))));  // loess.ts:1138
-    (js::deref(out, "residualScale")->residualScale = js::cast<js::Opt<double>>(js::deref(fit, "s")->s));  // loess.ts:1139
-    (js::deref(out, "df")->df = js::cast<js::Opt<double>>((js::pow(js::deref(fit, "oneDelta")->oneDelta, 2.0) / js::deref(fit, "twoDelta")->twoDelta)));  // loess.ts:1140
-  }  // loess.ts:1137
-  return js::cast<js::Obj<::rs::_anon::predictLoess_Result>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::predictLoess_out>>(out, js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::smoothing::loess::LoessResult>>{fit}))));  // loess.ts:1142
+    (js::deref(out, "se")->se = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(rows.map([&](js::Opt<js::Array<double>> r) -> double { return ((js::is_null(r) ? js::NaN : (js::deref(fit, "s")->s * js::Math::sqrt(js::cast<double>(js::cast<js::Array<double>>(r).reduce([&](double s, double l, double i) -> double { return (((l == 0.0) ? s : (s + (((l * l)) / js::get(js::deref(model, "w")->w, js::ii(i)))))); }, 0.0)))))); }))));  // loess.ts:1183
+    (js::deref(out, "residualScale")->residualScale = js::cast<js::Opt<double>>(js::deref(fit, "s")->s));  // loess.ts:1184
+    (js::deref(out, "df")->df = js::cast<js::Opt<double>>((js::pow(js::deref(fit, "oneDelta")->oneDelta, 2.0) / js::deref(fit, "twoDelta")->twoDelta)));  // loess.ts:1185
+  }  // loess.ts:1182
+  return js::cast<js::Obj<::rs::_anon::predictLoess_Result>>(::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::predictLoess_out>>(out, js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::smoothing::loess::LoessResult>>{fit}))));  // loess.ts:1187
 }
 
-// loess.ts:1181
+// loess.ts:1226
 js::Obj<::rs::smoothing::loess::AnovaLoessResult> anovaLoess(const js::Array<js::Obj<::rs::smoothing::loess::LoessResult>>& fits) {
   if ((js::length(fits) < 2.0)) {
-    throw js::RangeError(js::String("no models to compare"));  // loess.ts:1182
-  }  // loess.ts:1182
+    throw js::RangeError(js::String("no models to compare"));  // loess.ts:1227
+  }  // loess.ts:1227
   js::Array<double> rss = js::cast<js::Array<double>>(fits.map([&](js::Obj<::rs::smoothing::loess::LoessResult> f) -> double {
-  js::Opt<js::Array<double>> w = [&]() -> js::Opt<js::Array<double>> { auto __o63 = [&]() -> js::Opt<js::Obj<::rs::_anon::LoessState_model>> { auto __o62 = js::deref(f, "loessState")->loessState; if (js::is_nullish(__o62)) return js::cast<js::Opt<js::Obj<::rs::_anon::LoessState_model>>>(js::undefined); return js::cast<js::Opt<js::Obj<::rs::_anon::LoessState_model>>>(js::deref(js::cast<js::Obj<::rs::smoothing::loess::LoessState>>(__o62), "model")->model); }(); if (js::is_nullish(__o63)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::_anon::LoessState_model>>(__o63), "w")->w); }();  // loess.ts:1185
-  return js::cast<double>(js::deref(f, "residuals")->residuals.reduce([&](double a, double r, double i) -> double { return ((js::seq([&]() -> js::Opt<double> { auto __o64 = w; if (js::is_nullish(__o64)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o64), js::ii(i)); }(), 0.0) ? a : (a + (((js::nullish<double>([&]() -> js::Opt<double> { auto __o65 = w; if (js::is_nullish(__o65)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o65), js::ii(i)); }(), [&]() { return 1.0; })) * r) * r)))); }, 0.0));  // loess.ts:1186
-}));  // loess.ts:1184
-  js::Array<double> fValue = js::Array<double>{js::NaN};  // loess.ts:1188
-  js::Array<double> pValue = js::Array<double>{js::NaN};  // loess.ts:1188
+  js::Opt<js::Array<double>> w = [&]() -> js::Opt<js::Array<double>> { auto __o69 = [&]() -> js::Opt<js::Obj<::rs::_anon::LoessState_model>> { auto __o68 = js::deref(f, "loessState")->loessState; if (js::is_nullish(__o68)) return js::cast<js::Opt<js::Obj<::rs::_anon::LoessState_model>>>(js::undefined); return js::cast<js::Opt<js::Obj<::rs::_anon::LoessState_model>>>(js::deref(js::cast<js::Obj<::rs::smoothing::loess::LoessState>>(__o68), "model")->model); }(); if (js::is_nullish(__o69)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::_anon::LoessState_model>>(__o69), "w")->w); }();  // loess.ts:1230
+  return js::cast<double>(js::deref(f, "residuals")->residuals.reduce([&](double a, double r, double i) -> double { return ((js::seq([&]() -> js::Opt<double> { auto __o70 = w; if (js::is_nullish(__o70)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o70), js::ii(i)); }(), 0.0) ? a : (a + (((js::nullish<double>([&]() -> js::Opt<double> { auto __o71 = w; if (js::is_nullish(__o71)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o71), js::ii(i)); }(), [&]() { return 1.0; })) * r) * r)))); }, 0.0));  // loess.ts:1231
+}));  // loess.ts:1229
+  js::Array<double> fValue = js::Array<double>{js::NaN};  // loess.ts:1233
+  js::Array<double> pValue = js::Array<double>{js::NaN};  // loess.ts:1233
   for (double i = 1.0; (i < js::length(fits)); i++) {
-    double a = (i - 1.0);  // loess.ts:1190
-    double b = i;  // loess.ts:1190
+    double a = (i - 1.0);  // loess.ts:1235
+    double b = i;  // loess.ts:1235
     if ((js::deref(js::get(fits, a), "enp")->enp > js::deref(js::get(fits, b), "enp")->enp)) {
-      [&]() { auto __d66 = std::make_tuple(b, a); a = js::cast<double>(std::get<0>(__d66)); b = js::cast<double>(std::get<1>(__d66)); }();  // loess.ts:1191
-    }  // loess.ts:1191
-    js::Obj<::rs::smoothing::loess::LoessResult> fa = js::get(fits, a);  // loess.ts:1192
-    js::Obj<::rs::smoothing::loess::LoessResult> fb = js::get(fits, b);  // loess.ts:1192
-    double F = (((((js::get(rss, a) - js::get(rss, b))) / ((js::deref(fa, "oneDelta")->oneDelta - js::deref(fb, "oneDelta")->oneDelta)))) / ((js::get(rss, b) / js::deref(fb, "oneDelta")->oneDelta)));  // loess.ts:1193
-    double d1 = (js::pow(((js::deref(fa, "oneDelta")->oneDelta - js::deref(fb, "oneDelta")->oneDelta)), 2.0) / ((js::deref(fa, "twoDelta")->twoDelta - js::deref(fb, "twoDelta")->twoDelta)));  // loess.ts:1194
-    double d2 = (js::pow(js::deref(fb, "oneDelta")->oneDelta, 2.0) / js::deref(fb, "twoDelta")->twoDelta);  // loess.ts:1195
-    fValue.push(F);  // loess.ts:1196
-    pValue.push(js::cast<double>(::rs::distributions::f::pf(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(F), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(d1), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(d2), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o67 = js::make<::rs::_anon::pbetaScalar_options>(); __o67->lowerTail = js::cast<js::Opt<bool>>(false); return __o67; }()))));  // loess.ts:1197
-  }  // loess.ts:1189
-  return js::cast<js::Obj<::rs::smoothing::loess::AnovaLoessResult>>([&]() -> js::Obj<::rs::_anon::anovaLoess_Anon> { auto __s68 = fits; return ::rs::internal::warnings::reported<js::Obj<::rs::_anon::anovaLoess_Anon>>(js::arg_copy(js::String("anovaLoess")), [&]() { auto __o69 = js::make<::rs::_anon::anovaLoess_Anon>(); __o69->enp = js::cast<js::Array<double>>(fits.map([&](js::Obj<::rs::smoothing::loess::LoessResult> f) -> double { return js::deref(f, "enp")->enp; })); __o69->rss = rss; __o69->fValue = fValue; __o69->pValue = pValue; __o69->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(js::cast<js::Array<js::String>>(fits.flatMap([&](js::Obj<::rs::smoothing::loess::LoessResult> f) -> js::Array<js::String> { return js::deref(f, "warnings")->warnings; }))))}.a; return __o69; }(), js::cast<js::Array<js::Value>>(__s68)); }());  // loess.ts:1199
+      [&]() { auto __d72 = std::make_tuple(b, a); a = js::cast<double>(std::get<0>(__d72)); b = js::cast<double>(std::get<1>(__d72)); }();  // loess.ts:1236
+    }  // loess.ts:1236
+    js::Obj<::rs::smoothing::loess::LoessResult> fa = js::get(fits, a);  // loess.ts:1237
+    js::Obj<::rs::smoothing::loess::LoessResult> fb = js::get(fits, b);  // loess.ts:1237
+    double F = (((((js::get(rss, a) - js::get(rss, b))) / ((js::deref(fa, "oneDelta")->oneDelta - js::deref(fb, "oneDelta")->oneDelta)))) / ((js::get(rss, b) / js::deref(fb, "oneDelta")->oneDelta)));  // loess.ts:1238
+    double d1 = (js::pow(((js::deref(fa, "oneDelta")->oneDelta - js::deref(fb, "oneDelta")->oneDelta)), 2.0) / ((js::deref(fa, "twoDelta")->twoDelta - js::deref(fb, "twoDelta")->twoDelta)));  // loess.ts:1239
+    double d2 = (js::pow(js::deref(fb, "oneDelta")->oneDelta, 2.0) / js::deref(fb, "twoDelta")->twoDelta);  // loess.ts:1240
+    fValue.push(F);  // loess.ts:1241
+    pValue.push(js::cast<double>(::rs::distributions::f::pf(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(F), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(d1), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(d2), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o73 = js::make<::rs::_anon::pbetaScalar_options>(); __o73->lowerTail = js::cast<js::Opt<bool>>(false); return __o73; }()))));  // loess.ts:1242
+  }  // loess.ts:1234
+  return js::cast<js::Obj<::rs::smoothing::loess::AnovaLoessResult>>([&]() -> js::Obj<::rs::_anon::anovaLoess_Anon> { auto __s74 = fits; return ::rs::internal::warnings::reported<js::Obj<::rs::_anon::anovaLoess_Anon>>(js::arg_copy(js::String("anovaLoess")), [&]() { auto __o75 = js::make<::rs::_anon::anovaLoess_Anon>(); __o75->enp = js::cast<js::Array<double>>(fits.map([&](js::Obj<::rs::smoothing::loess::LoessResult> f) -> double { return js::deref(f, "enp")->enp; })); __o75->rss = rss; __o75->fValue = fValue; __o75->pValue = pValue; __o75->warnings = js::array_lit<js::String>{js::spread(js::Set<js::String>(js::cast<js::Array<js::String>>(fits.flatMap([&](js::Obj<::rs::smoothing::loess::LoessResult> f) -> js::Array<js::String> { return js::deref(f, "warnings")->warnings; }))))}.a; return __o75; }(), js::cast<js::Array<js::Value>>(__s74)); }());  // loess.ts:1244
 }
 
-// loess.ts:1233
+// loess.ts:1278
 js::Obj<::rs::_anon::twoGroupData_Result> loessSmooth(js::Array<double> x, js::Array<double> y, const js::Opt<js::Obj<::rs::smoothing::loess::LoessSmoothOptions>>& options__arg) {
-  js::Obj<::rs::smoothing::loess::LoessSmoothOptions> options = js::defaulted<js::Obj<::rs::smoothing::loess::LoessSmoothOptions>>(options__arg, [&]() { return [&]() { auto __o71 = js::make<::rs::smoothing::loess::LoessSmoothOptions>();  return __o71; }(); });
-  if (!js::options_known(options, ::rs::smoothing::loess::LOESS_SMOOTH_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::loess::LOESS_SMOOTH_KEYS), js::arg_copy(js::String("loessSmooth"))); }  // loess.ts:1240
-  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // loess.ts:1241
-  (y = js::na_numbers(y, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(y); }));  // loess.ts:1242
+  js::Obj<::rs::smoothing::loess::LoessSmoothOptions> options = js::defaulted<js::Obj<::rs::smoothing::loess::LoessSmoothOptions>>(options__arg, [&]() { return [&]() { auto __o77 = js::make<::rs::smoothing::loess::LoessSmoothOptions>();  return __o77; }(); });
+  if (!js::options_known(options, ::rs::smoothing::loess::LOESS_SMOOTH_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::smoothing::loess::LOESS_SMOOTH_KEYS), js::arg_copy(js::String("loessSmooth"))); }  // loess.ts:1285
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // loess.ts:1286
+  (y = js::na_numbers(y, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(y); }));  // loess.ts:1287
   if ((js::length(x) != js::length(y))) {
-    throw js::RangeError(js::String("loessSmooth: 'x' and 'y' lengths differ"));  // loess.ts:1243
-  }  // loess.ts:1243
-  js::Array<double> keep = js::cast<js::Array<double>>(x.map([&](double _u, double i) -> double { return i; })).filter([&](double i) -> bool { return (js::Number::isFinite(js::get(x, i)) && js::Number::isFinite(js::get(y, i))); });  // loess.ts:1245
+    throw js::RangeError(js::String("loessSmooth: 'x' and 'y' lengths differ"));  // loess.ts:1288
+  }  // loess.ts:1288
+  js::Array<double> keep = js::cast<js::Array<double>>(x.map([&](double _u, double i) -> double { return i; })).filter([&](double i) -> bool { return (js::Number::isFinite(js::get(x, i)) && js::Number::isFinite(js::get(y, i))); });  // loess.ts:1290
   if ((js::length(keep) < js::length(x))) {
-    (x = js::cast<js::Array<double>>(keep.map([&](double i) -> double { return js::get(x, i); })));  // loess.ts:1246
-    (y = js::cast<js::Array<double>>(keep.map([&](double i) -> double { return js::get(y, i); })));  // loess.ts:1246
-  }  // loess.ts:1246
+    (x = js::cast<js::Array<double>>(keep.map([&](double i) -> double { return js::get(x, i); })));  // loess.ts:1291
+    (y = js::cast<js::Array<double>>(keep.map([&](double i) -> double { return js::get(y, i); })));  // loess.ts:1291
+  }  // loess.ts:1291
   if ((!js::is_undefined(js::deref(options, "evaluation")->evaluation) && !((js::cast<double>(js::deref(options, "evaluation")->evaluation) >= 0.0)))) {
-    throw js::RangeError(js::String("'length.out' must be a non-negative number"));  // loess.ts:1248
-  }  // loess.ts:1248
+    throw js::RangeError(js::String("'length.out' must be a non-negative number"));  // loess.ts:1293
+  }  // loess.ts:1293
   if ((js::length(x) < 2.0)) {
-    throw js::RangeError(js::String("span is too small"));  // loess.ts:1249
-  }  // loess.ts:1249
-  js::Obj<::rs::smoothing::loess::LoessResult> fit = ::rs::smoothing::loess::loess(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::String>>(x), js::cast<std::variant<js::Array<double>, js::Dict<js::Array<js::Opt<double>>>>>(y), js::cast<js::Opt<js::Obj<::rs::smoothing::loess::LoessOptions>>>([&]() { auto __o72 = js::make<::rs::smoothing::loess::LoessOptions>(); __o72->span = js::cast<js::Opt<double>>(js::nullish<double>(js::deref(options, "span")->span, [&]() { return (2.0 / 3.0); })); __o72->degree = js::cast<js::Opt<double>>(js::nullish<double>(js::deref(options, "degree")->degree, [&]() { return 1.0; })); __o72->family = js::cast<js::Opt<js::String>>(js::nullish<js::String>(js::deref(options, "family")->family, [&]() { return js::String("symmetric"); })); __o72->statistics = js::cast<js::Opt<js::String>>(js::String("none")); return __o72; }()));  // loess.ts:1250
-  double m = js::Math::ceil(js::nullish<double>(js::deref(options, "evaluation")->evaluation, [&]() { return 50.0; }));  // loess.ts:1251
-  double lo = ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // loess.ts:1252
-  double hi = ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // loess.ts:1252
-  js::Array<double> grid = js::Array_from_length<double>(m, [&](js::Value _u, double i) -> double { return (((m == 1.0) ? lo : ((i == (m - 1.0)) ? hi : js::Math::min((lo + (((((hi - lo)) * i)) / ((m - 1.0)))), hi)))); });  // loess.ts:1253
-  return [&]() { auto __o73 = js::make<::rs::_anon::twoGroupData_Result>(); __o73->x = grid; __o73->y = js::deref(::rs::smoothing::loess::predictLoess(fit, js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(grid)), "fit")->fit; return __o73; }();  // loess.ts:1254
+    throw js::RangeError(js::String("span is too small"));  // loess.ts:1294
+  }  // loess.ts:1294
+  js::Obj<::rs::smoothing::loess::LoessResult> fit = ::rs::smoothing::loess::loess(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::String>>(x), js::cast<std::variant<js::Array<double>, js::Dict<js::Array<js::Opt<double>>>>>(y), js::cast<js::Opt<js::Obj<::rs::smoothing::loess::LoessOptions>>>([&]() { auto __o78 = js::make<::rs::smoothing::loess::LoessOptions>(); __o78->span = js::cast<js::Opt<double>>(js::nullish<double>(js::deref(options, "span")->span, [&]() { return (2.0 / 3.0); })); __o78->degree = js::cast<js::Opt<double>>(js::nullish<double>(js::deref(options, "degree")->degree, [&]() { return 1.0; })); __o78->family = js::cast<js::Opt<js::String>>(js::nullish<js::String>(js::deref(options, "family")->family, [&]() { return js::String("symmetric"); })); __o78->statistics = js::cast<js::Opt<js::String>>(js::String("none")); return __o78; }()));  // loess.ts:1295
+  double m = js::Math::ceil(js::nullish<double>(js::deref(options, "evaluation")->evaluation, [&]() { return 50.0; }));  // loess.ts:1296
+  double lo = ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // loess.ts:1297
+  double hi = ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // loess.ts:1297
+  js::Array<double> grid = js::Array_from_length<double>(m, [&](js::Value _u, double i) -> double { return (((m == 1.0) ? lo : ((i == (m - 1.0)) ? hi : js::Math::min((lo + (((((hi - lo)) * i)) / ((m - 1.0)))), hi)))); });  // loess.ts:1298
+  return [&]() { auto __o79 = js::make<::rs::_anon::twoGroupData_Result>(); __o79->x = grid; __o79->y = js::deref(::rs::smoothing::loess::predictLoess(fit, js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(grid)), "fit")->fit; return __o79; }();  // loess.ts:1299
 }
 
 }  // namespace rs::smoothing::loess

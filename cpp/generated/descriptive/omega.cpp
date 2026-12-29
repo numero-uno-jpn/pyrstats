@@ -179,236 +179,247 @@ js::Array<js::Array<double>> minres(const js::Array<js::Array<double>>& S0, doub
   if (js::deref(fit, "par")->par.some([&](double v) -> bool { return (v == lower); })) {
     (fit = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(js::deref(fit, "par")->par, objective, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o8 = js::make<::rs::optim::optim::OptimOptions>(); __o8->gr = js::cast<js::Opt<std::function<js::Array<double>(js::Array<double>)>>>(trueGradient); js::spread_fields(__o8, bounds); __o8->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o9 = js::make<::rs::optim::optim::OptimControl>(); __o9->fnscale = js::cast<js::Opt<double>>(1.0); __o9->parscale = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(parscale); __o9->factr = js::cast<js::Opt<double>>(1000.0); return __o9; }()); return __o8; }())); }));  // omega.ts:197
   }  // omega.ts:196
-  if ((js::deref(fit, "convergence")->convergence != 0.0)) {
-    ::rs::descriptive::omega::addMessage(warnings, js::arg_copy(js::concat(js::String("minres did not converge (optim convergence code "), js::deref(fit, "convergence")->convergence, js::String("): examine the results carefully"))));  // omega.ts:202
+  if ((p > 3.0)) {
+    js::Array<js::Array<double>> starts = js::cast<js::Array<js::Array<double>>>(s.map([&](double _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(s.map([&](double v, double j) -> double { return (((j == i) ? lower : (1.0 - v))); })); }));  // omega.ts:202
+    js::Array<js::Array<double>> chosen = ((p <= ::rs::descriptive::omega::MOST_STARTS) ? starts : js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Obj<::rs::_anon::factanal_startsItem>>>(starts.map([&](js::Array<double> from) -> js::Obj<::rs::_anon::factanal_startsItem> { return ([&]() { auto __o10 = js::make<::rs::_anon::factanal_startsItem>(); __o10->from = from; __o10->value = js::fn_of(objective, "objective")(from); return __o10; }()); })).sort([&](js::Obj<::rs::_anon::factanal_startsItem> a, js::Obj<::rs::_anon::factanal_startsItem> b) -> double { return (js::deref(a, "value")->value - js::deref(b, "value")->value); }).slice(0.0, js::cast<js::Opt<double>>(::rs::descriptive::omega::MOST_STARTS)).map([&](js::Obj<::rs::_anon::factanal_startsItem> __p11) -> js::Array<double> { js::Array<double> from = js::deref(__p11, "from")->from; return from; })));  // omega.ts:204
+    for (js::Array<double> from : js::arg_copy(chosen)) {
+      js::Obj<::rs::optim::optim::OptimResult> other = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(from, objective, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o12 = js::make<::rs::optim::optim::OptimOptions>(); __o12->gr = js::cast<js::Opt<std::function<js::Array<double>(js::Array<double>)>>>(trueGradient); js::spread_fields(__o12, bounds); __o12->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o13 = js::make<::rs::optim::optim::OptimControl>(); __o13->fnscale = js::cast<js::Opt<double>>(1.0); __o13->parscale = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(parscale); return __o13; }()); return __o12; }())); });  // omega.ts:206
+      if ((js::deref(other, "value")->value < ((js::deref(fit, "value")->value - (0.001 * js::deref(fit, "value")->value)) - 0.000001))) {
+        (fit = other);  // omega.ts:207
+      }  // omega.ts:207
+    }  // omega.ts:205
   }  // omega.ts:201
-  js::Array<double> psi = js::deref(fit, "par")->par;  // omega.ts:204
-  js::Array<js::Array<double>> L = ::rs::descriptive::omega::principalLoadings(S, js::arg_copy(js::cast<js::Array<double>>(psi.map([&](double v, double i) -> double { return (js::get(js::get_row(S, js::ii(i)), js::ii(i)) - v); }))), q, [&](double e) -> double { return js::Math::max(e, 0.0); });  // omega.ts:205
-  (L = ::rs::descriptive::omega::signColumns(L, q));  // omega.ts:206
-  (L = js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (((v == 0.0) ? 1e-15 : v)); })); })));  // omega.ts:207
+  if ((js::deref(fit, "convergence")->convergence != 0.0)) {
+    ::rs::descriptive::omega::addMessage(warnings, js::arg_copy(js::concat(js::String("minres did not converge (optim convergence code "), js::deref(fit, "convergence")->convergence, js::String("): examine the results carefully"))));  // omega.ts:213
+  }  // omega.ts:212
+  js::Array<double> psi = js::deref(fit, "par")->par;  // omega.ts:215
+  js::Array<js::Array<double>> L = ::rs::descriptive::omega::principalLoadings(S, js::arg_copy(js::cast<js::Array<double>>(psi.map([&](double v, double i) -> double { return (js::get(js::get_row(S, js::ii(i)), js::ii(i)) - v); }))), q, [&](double e) -> double { return js::Math::max(e, 0.0); });  // omega.ts:216
+  (L = ::rs::descriptive::omega::signColumns(L, q));  // omega.ts:217
+  (L = js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (((v == 0.0) ? 1e-15 : v)); })); })));  // omega.ts:218
   if (::rs::descriptive::omega::rowSums(L, js::cast<js::Opt<std::function<double(double)>>>([&](double v) -> double { return (v * v); })).some([&](double h) -> bool { return (h > 1.0); })) {
-    ::rs::descriptive::omega::addMessage(warnings, js::arg_copy(js::String("An ultra-Heywood case was detected.  Examine the results carefully")));  // omega.ts:209
-  }  // omega.ts:208
+    ::rs::descriptive::omega::addMessage(warnings, js::arg_copy(js::String("An ultra-Heywood case was detected.  Examine the results carefully")));  // omega.ts:220
+  }  // omega.ts:219
   if ((q > 1.0)) {
-    (L = ::rs::descriptive::omega::signColumns(js::arg_copy(js::deref(::rs::descriptive::factanal::varimaxRotation(L), "loadings")->loadings), q));  // omega.ts:212
-    js::Array<double> ssq = ::rs::descriptive::omega::colSums(L, js::cast<js::Opt<std::function<double(double)>>>([&](double v) -> double { return (v * v); }));  // omega.ts:213
-    js::Array<double> order = js::cast<js::Array<double>>(ssq.map([&](double _u, double j) -> double { return j; })).sort([&](double a, double b) -> double { return js::logical_or<double>((js::get(ssq, b) - js::get(ssq, a)), [&]() { return (a - b); }); });  // omega.ts:214
-    (L = js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(order.map([&](double j) -> double { return js::get(r, j); })); })));  // omega.ts:215
-  }  // omega.ts:211
+    (L = ::rs::descriptive::omega::signColumns(js::arg_copy(js::deref(::rs::descriptive::factanal::varimaxRotation(L), "loadings")->loadings), q));  // omega.ts:223
+    js::Array<double> ssq = ::rs::descriptive::omega::colSums(L, js::cast<js::Opt<std::function<double(double)>>>([&](double v) -> double { return (v * v); }));  // omega.ts:224
+    js::Array<double> order = js::cast<js::Array<double>>(ssq.map([&](double _u, double j) -> double { return j; })).sort([&](double a, double b) -> double { return js::logical_or<double>((js::get(ssq, b) - js::get(ssq, a)), [&]() { return (a - b); }); });  // omega.ts:225
+    (L = js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(order.map([&](double j) -> double { return js::get(r, j); })); })));  // omega.ts:226
+  }  // omega.ts:222
   else {
-    (L = ::rs::descriptive::omega::signColumns(L, q));  // omega.ts:217
+    (L = ::rs::descriptive::omega::signColumns(L, q));  // omega.ts:228
   }
-  return L;  // omega.ts:219
+  return L;  // omega.ts:230
 }
 
-// omega.ts:223
+double MOST_STARTS = js::module_init<double>([]() -> double { return 12.0; }, "omega.ts:234");  // omega.ts:234
+// omega.ts:237
 js::Array<js::Array<double>> signColumns(const js::Array<js::Array<double>>& L, double q) {
-  js::Array<double> sign = js::cast<js::Array<double>>(::rs::descriptive::omega::colSums(L).map(std::function<double(double)>(::rs::descriptive::omega::signOf)));  // omega.ts:224
+  js::Array<double> sign = js::cast<js::Array<double>>(::rs::descriptive::omega::colSums(L).map(std::function<double(double)>(::rs::descriptive::omega::signOf)));  // omega.ts:238
   if ((q == 1.0)) {
-    return ((js::get(sign, js::ii(0.0)) < 0.0) ? js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (-v); })); })) : L);  // omega.ts:225
-  }  // omega.ts:225
-  return js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (js::get(sign, js::ii(j)) * v); })); }));  // omega.ts:226
+    return ((js::get(sign, js::ii(0.0)) < 0.0) ? js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (-v); })); })) : L);  // omega.ts:239
+  }  // omega.ts:239
+  return js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (js::get(sign, js::ii(j)) * v); })); }));  // omega.ts:240
 }
 
-// omega.ts:230
+// omega.ts:244
 js::Obj<::rs::_anon::quartimin_Result> quartimin(const js::Array<js::Array<double>>& L) {
-  double q = js::length(js::get(L, js::ii(0.0)));  // omega.ts:231
-  js::Array<js::Array<double>> L2 = js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v * v); })); }));  // omega.ts:232
+  double q = js::length(js::get(L, js::ii(0.0)));  // omega.ts:245
+  js::Array<js::Array<double>> L2 = js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v * v); })); }));  // omega.ts:246
   js::Array<js::Array<double>> X = js::cast<js::Array<js::Array<double>>>(L2.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double _u, double j) -> double {
-  double s = 0.0;  // omega.ts:234
+  double s = 0.0;  // omega.ts:248
   for (double m = 0.0; (m < q); m++) {
     if ((m != j)) {
-      (s += js::get(r, js::ii(m)));  // omega.ts:235
-    }  // omega.ts:235
-  }  // omega.ts:235
-  return s;  // omega.ts:236
-})); }));  // omega.ts:233
-  return [&]() { auto __o10 = js::make<::rs::_anon::quartimin_Result>(); __o10->f = (::rs::descriptive::omega::sumAll(js::arg_copy(js::cast<js::Array<js::Array<double>>>(L2.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v * js::get(js::get_row(X, js::ii(i)), js::ii(j))); })); })))) / 4.0); __o10->Gq = js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v * js::get(js::get_row(X, js::ii(i)), js::ii(j))); })); })); return __o10; }();  // omega.ts:238
+      (s += js::get(r, js::ii(m)));  // omega.ts:249
+    }  // omega.ts:249
+  }  // omega.ts:249
+  return s;  // omega.ts:250
+})); }));  // omega.ts:247
+  return [&]() { auto __o14 = js::make<::rs::_anon::quartimin_Result>(); __o14->f = (::rs::descriptive::omega::sumAll(js::arg_copy(js::cast<js::Array<js::Array<double>>>(L2.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v * js::get(js::get_row(X, js::ii(i)), js::ii(j))); })); })))) / 4.0); __o14->Gq = js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v * js::get(js::get_row(X, js::ii(i)), js::ii(j))); })); })); return __o14; }();  // omega.ts:252
 }
 
-// omega.ts:242
+// omega.ts:256
 js::Obj<::rs::_anon::oblimin_Result> oblimin(const js::Array<js::Array<double>>& A) {
-  double q = js::length(js::get(A, js::ii(0.0)));  // omega.ts:243
+  double q = js::length(js::get(A, js::ii(0.0)));  // omega.ts:257
   auto at = [&](js::Array<js::Array<double>> T) -> js::Obj<::rs::_anon::oblimin_atRet> {
-  js::Array<js::Array<double>> Ti = js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(T)));  // omega.ts:245
-  js::Array<js::Array<double>> L = ::rs::descriptive::omega::matMul(js::arg_copy(A), js::arg_copy(::rs::descriptive::omega::transpose(Ti)));  // omega.ts:246
-  auto __d11 = ::rs::descriptive::omega::quartimin(L);  // omega.ts:247
-  double f = js::deref(__d11, "f")->f;
-  js::Array<js::Array<double>> Gq = js::deref(__d11, "Gq")->Gq;
-  js::Array<js::Array<double>> G = js::cast<js::Array<js::Array<double>>>(::rs::descriptive::omega::transpose(js::arg_copy(::rs::descriptive::omega::matMul(js::arg_copy(::rs::descriptive::omega::matMul(js::arg_copy(::rs::descriptive::omega::transpose(L)), Gq)), Ti))).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (-v); })); }));  // omega.ts:248
-  return [&]() { auto __o12 = js::make<::rs::_anon::oblimin_atRet>(); __o12->L = L; __o12->f = f; __o12->G = G; return __o12; }();  // omega.ts:249
-};  // omega.ts:244
-  js::Array<js::Array<double>> T = js::Array_from_length<js::Array<double>>(q, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(q, [&](js::Value _u, double j) -> double { return (((i == j) ? 1.0 : 0.0)); }); });  // omega.ts:251
-  double alpha = 1.0;  // omega.ts:252
-  js::Obj<::rs::_anon::oblimin_atRet> cur = js::fn_of(at, "at")(T);  // omega.ts:253
-  js::Opt<js::Obj<::rs::_anon::oblimin_previous>> previous = js::hole<js::Opt<js::Obj<::rs::_anon::oblimin_previous>>>();  // omega.ts:254
-  js::Array<double> values = js::Array<double>{};  // omega.ts:255
-  bool converged = false;  // omega.ts:256
+  js::Array<js::Array<double>> Ti = js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(T)));  // omega.ts:259
+  js::Array<js::Array<double>> L = ::rs::descriptive::omega::matMul(js::arg_copy(A), js::arg_copy(::rs::descriptive::omega::transpose(Ti)));  // omega.ts:260
+  auto __d15 = ::rs::descriptive::omega::quartimin(L);  // omega.ts:261
+  double f = js::deref(__d15, "f")->f;
+  js::Array<js::Array<double>> Gq = js::deref(__d15, "Gq")->Gq;
+  js::Array<js::Array<double>> G = js::cast<js::Array<js::Array<double>>>(::rs::descriptive::omega::transpose(js::arg_copy(::rs::descriptive::omega::matMul(js::arg_copy(::rs::descriptive::omega::matMul(js::arg_copy(::rs::descriptive::omega::transpose(L)), Gq)), Ti))).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (-v); })); }));  // omega.ts:262
+  return [&]() { auto __o16 = js::make<::rs::_anon::oblimin_atRet>(); __o16->L = L; __o16->f = f; __o16->G = G; return __o16; }();  // omega.ts:263
+};  // omega.ts:258
+  js::Array<js::Array<double>> T = js::Array_from_length<js::Array<double>>(q, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(q, [&](js::Value _u, double j) -> double { return (((i == j) ? 1.0 : 0.0)); }); });  // omega.ts:265
+  double alpha = 1.0;  // omega.ts:266
+  js::Obj<::rs::_anon::oblimin_atRet> cur = js::fn_of(at, "at")(T);  // omega.ts:267
+  js::Opt<js::Obj<::rs::_anon::oblimin_previous>> previous = js::hole<js::Opt<js::Obj<::rs::_anon::oblimin_previous>>>();  // omega.ts:268
+  js::Array<double> values = js::Array<double>{};  // omega.ts:269
+  bool converged = false;  // omega.ts:270
   for (double iter = 0.0; (iter <= 2000.0); iter++) {
-    js::Array<double> d = ::rs::descriptive::omega::colSums(js::arg_copy(js::cast<js::Array<js::Array<double>>>(T.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v * js::get(js::get_row(js::deref(cur, "G")->G, js::ii(i)), js::ii(j))); })); }))));  // omega.ts:258
-    js::Array<js::Array<double>> Gp = js::cast<js::Array<js::Array<double>>>(js::deref(cur, "G")->G.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - (js::get(js::get_row(T, js::ii(i)), js::ii(j)) * js::get(d, js::ii(j)))); })); }));  // omega.ts:259
-    double s = js::Math::sqrt(::rs::descriptive::omega::sumAll(Gp, js::cast<js::Opt<std::function<double(double)>>>([&](double v) -> double { return (v * v); })));  // omega.ts:260
-    values.push(js::deref(cur, "f")->f);  // omega.ts:261
+    js::Array<double> d = ::rs::descriptive::omega::colSums(js::arg_copy(js::cast<js::Array<js::Array<double>>>(T.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v * js::get(js::get_row(js::deref(cur, "G")->G, js::ii(i)), js::ii(j))); })); }))));  // omega.ts:272
+    js::Array<js::Array<double>> Gp = js::cast<js::Array<js::Array<double>>>(js::deref(cur, "G")->G.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - (js::get(js::get_row(T, js::ii(i)), js::ii(j)) * js::get(d, js::ii(j)))); })); }));  // omega.ts:273
+    double s = js::Math::sqrt(::rs::descriptive::omega::sumAll(Gp, js::cast<js::Opt<std::function<double(double)>>>([&](double v) -> double { return (v * v); })));  // omega.ts:274
+    values.push(js::deref(cur, "f")->f);  // omega.ts:275
     if ((s < 0.00001)) {
-      (converged = true);  // omega.ts:263
+      (converged = true);  // omega.ts:277
       break;
-    }  // omega.ts:262
+    }  // omega.ts:276
     if (!js::is_undefined(previous)) {
-      js::Obj<::rs::_anon::oblimin_previous> P = js::cast<js::Obj<::rs::_anon::oblimin_previous>>(previous);  // omega.ts:267
-      js::Array<js::Array<double>> dT = js::cast<js::Array<js::Array<double>>>(T.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - js::get(js::get_row(js::deref(P, "T")->T, js::ii(i)), js::ii(j))); })); }));  // omega.ts:268
-      js::Array<js::Array<double>> dG = js::cast<js::Array<js::Array<double>>>(Gp.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - js::get(js::get_row(js::deref(P, "Gp")->Gp, js::ii(i)), js::ii(j))); })); }));  // omega.ts:269
+      js::Obj<::rs::_anon::oblimin_previous> P = js::cast<js::Obj<::rs::_anon::oblimin_previous>>(previous);  // omega.ts:281
+      js::Array<js::Array<double>> dT = js::cast<js::Array<js::Array<double>>>(T.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - js::get(js::get_row(js::deref(P, "T")->T, js::ii(i)), js::ii(j))); })); }));  // omega.ts:282
+      js::Array<js::Array<double>> dG = js::cast<js::Array<js::Array<double>>>(Gp.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - js::get(js::get_row(js::deref(P, "Gp")->Gp, js::ii(i)), js::ii(j))); })); }));  // omega.ts:283
       if ((::rs::descriptive::omega::sumAll(dG, js::cast<js::Opt<std::function<double(double)>>>([&](double v) -> double { return (v * v); })) > 0.0)) {
-        (alpha = (::rs::descriptive::omega::sumAll(dT, js::cast<js::Opt<std::function<double(double)>>>([&](double v) -> double { return (v * v); })) / js::Math::abs(::rs::descriptive::omega::sumAll(js::arg_copy(js::cast<js::Array<js::Array<double>>>(dT.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v * js::get(js::get_row(dG, js::ii(i)), js::ii(j))); })); })))))));  // omega.ts:271
-        (alpha = js::Math::max(1e-10, js::Math::min(alpha, 20.0)));  // omega.ts:272
-      }  // omega.ts:270
-    }  // omega.ts:266
+        (alpha = (::rs::descriptive::omega::sumAll(dT, js::cast<js::Opt<std::function<double(double)>>>([&](double v) -> double { return (v * v); })) / js::Math::abs(::rs::descriptive::omega::sumAll(js::arg_copy(js::cast<js::Array<js::Array<double>>>(dT.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v * js::get(js::get_row(dG, js::ii(i)), js::ii(j))); })); })))))));  // omega.ts:285
+        (alpha = js::Math::max(1e-10, js::Math::min(alpha, 20.0)));  // omega.ts:286
+      }  // omega.ts:284
+    }  // omega.ts:280
     else {
-      (alpha = (2.0 * alpha));  // omega.ts:275
+      (alpha = (2.0 * alpha));  // omega.ts:289
     }
-    double target = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(values.slice((-10.0)))));  // omega.ts:277
-    js::Obj<::rs::_anon::oblimin_atRet> trial = cur;  // omega.ts:278
-    js::Array<js::Array<double>> Tt = T;  // omega.ts:279
+    double target = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(values.slice((-10.0)))));  // omega.ts:291
+    js::Obj<::rs::_anon::oblimin_atRet> trial = cur;  // omega.ts:292
+    js::Array<js::Array<double>> Tt = T;  // omega.ts:293
     for (double i = 0.0; (i <= 10.0); i++) {
-      js::Array<js::Array<double>> X = js::cast<js::Array<js::Array<double>>>(T.map([&](js::Array<double> r, double a) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double b) -> double { return (v - (alpha * js::get(js::get_row(Gp, js::ii(a)), js::ii(b)))); })); }));  // omega.ts:281
-      js::Array<double> len = js::cast<js::Array<double>>(::rs::descriptive::omega::colSums(X, js::cast<js::Opt<std::function<double(double)>>>([&](double v) -> double { return (v * v); })).map([&](double v) -> double { return (1.0 / js::Math::sqrt(v)); }));  // omega.ts:282
-      (Tt = js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v * js::get(len, js::ii(j))); })); })));  // omega.ts:283
-      (trial = js::fn_of(at, "at")(Tt));  // omega.ts:284
+      js::Array<js::Array<double>> X = js::cast<js::Array<js::Array<double>>>(T.map([&](js::Array<double> r, double a) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double b) -> double { return (v - (alpha * js::get(js::get_row(Gp, js::ii(a)), js::ii(b)))); })); }));  // omega.ts:295
+      js::Array<double> len = js::cast<js::Array<double>>(::rs::descriptive::omega::colSums(X, js::cast<js::Opt<std::function<double(double)>>>([&](double v) -> double { return (v * v); })).map([&](double v) -> double { return (1.0 / js::Math::sqrt(v)); }));  // omega.ts:296
+      (Tt = js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v * js::get(len, js::ii(j))); })); })));  // omega.ts:297
+      (trial = js::fn_of(at, "at")(Tt));  // omega.ts:298
       if (((target - js::deref(trial, "f")->f) > (((0.5 * s) * s) * alpha))) {
         break;
-      }  // omega.ts:285
-      (alpha = (alpha / 2.0));  // omega.ts:286
-    }  // omega.ts:280
-    (previous = js::cast<js::Opt<js::Obj<::rs::_anon::oblimin_previous>>>([&]() { auto __o13 = js::make<::rs::_anon::oblimin_previous>(); __o13->T = T; __o13->Gp = Gp; return __o13; }()));  // omega.ts:288
-    (T = Tt);  // omega.ts:289
-    (cur = trial);  // omega.ts:290
-  }  // omega.ts:257
-  return [&]() { auto __o14 = js::make<::rs::_anon::oblimin_Result>(); __o14->loadings = js::deref(cur, "L")->L; __o14->phi = ::rs::descriptive::omega::matMul(js::arg_copy(::rs::descriptive::omega::transpose(T)), T); __o14->converged = converged; return __o14; }();  // omega.ts:292
+      }  // omega.ts:299
+      (alpha = (alpha / 2.0));  // omega.ts:300
+    }  // omega.ts:294
+    (previous = js::cast<js::Opt<js::Obj<::rs::_anon::oblimin_previous>>>([&]() { auto __o17 = js::make<::rs::_anon::oblimin_previous>(); __o17->T = T; __o17->Gp = Gp; return __o17; }()));  // omega.ts:302
+    (T = Tt);  // omega.ts:303
+    (cur = trial);  // omega.ts:304
+  }  // omega.ts:271
+  return [&]() { auto __o18 = js::make<::rs::_anon::oblimin_Result>(); __o18->loadings = js::deref(cur, "L")->L; __o18->phi = ::rs::descriptive::omega::matMul(js::arg_copy(::rs::descriptive::omega::transpose(T)), T); __o18->converged = converged; return __o18; }();  // omega.ts:306
 }
 
-// omega.ts:322
+// omega.ts:336
 js::Obj<::rs::descriptive::omega::OmegaResult> omega(const js::Opt<js::Array<js::Array<double>>>& x, const js::Opt<js::Obj<::rs::descriptive::omega::OmegaOptions>>& options__arg) {
-  js::Obj<::rs::descriptive::omega::OmegaOptions> options = js::defaulted<js::Obj<::rs::descriptive::omega::OmegaOptions>>(options__arg, [&]() { return [&]() { auto __o16 = js::make<::rs::descriptive::omega::OmegaOptions>();  return __o16; }(); });
-  if (!js::options_known(options, ::rs::descriptive::omega::OMEGA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::omega::OMEGA_KEYS), js::arg_copy(js::String("omega"))); }  // omega.ts:324
-  (options = js::na_options(options, {"covmat"}, [&]() -> js::Obj<::rs::descriptive::omega::OmegaOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::omega::OmegaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("covmat")})); }));  // omega.ts:325
-  double q = js::nullish<double>(js::deref(options, "nfactors")->nfactors, [&]() { return 3.0; });  // omega.ts:326
+  js::Obj<::rs::descriptive::omega::OmegaOptions> options = js::defaulted<js::Obj<::rs::descriptive::omega::OmegaOptions>>(options__arg, [&]() { return [&]() { auto __o20 = js::make<::rs::descriptive::omega::OmegaOptions>();  return __o20; }(); });
+  if (!js::options_known(options, ::rs::descriptive::omega::OMEGA_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::omega::OMEGA_KEYS), js::arg_copy(js::String("omega"))); }  // omega.ts:338
+  (options = js::na_options(options, {"covmat"}, [&]() -> js::Obj<::rs::descriptive::omega::OmegaOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::omega::OmegaOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("covmat")})); }));  // omega.ts:339
+  double q = js::nullish<double>(js::deref(options, "nfactors")->nfactors, [&]() { return 3.0; });  // omega.ts:340
   if ((!js::Number::isInteger(q) || (q < 1.0))) {
-    throw js::RangeError(js::String("'nfactors' must be a positive integer"));  // omega.ts:327
-  }  // omega.ts:327
-  js::Array<js::Array<double>> R = js::hole<js::Array<js::Array<double>>>();  // omega.ts:328
+    throw js::RangeError(js::String("'nfactors' must be a positive integer"));  // omega.ts:341
+  }  // omega.ts:341
+  js::Array<js::Array<double>> R = js::hole<js::Array<js::Array<double>>>();  // omega.ts:342
   if (!js::is_undefined(js::deref(options, "covmat")->covmat)) {
-    ::rs::internal::covmat::checkCovmat(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(options, "covmat")->covmat)));  // omega.ts:330
-    (R = ::rs::descriptive::omega::toCorrelation(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(options, "covmat")->covmat))));  // omega.ts:331
-  }  // omega.ts:329
+    ::rs::internal::covmat::checkCovmat(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(options, "covmat")->covmat)));  // omega.ts:344
+    (R = ::rs::descriptive::omega::toCorrelation(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(options, "covmat")->covmat))));  // omega.ts:345
+  }  // omega.ts:343
   else {
     if (js::is_null(x)) {
-      throw js::TypeError(js::String("neither 'x' nor 'covmat' supplied"));  // omega.ts:333
-    }  // omega.ts:333
-    (R = js::cast<js::Array<js::Array<double>>>(::rs::descriptive::cov::cor(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(x), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>>>(js::undefined), js::cast<js::Opt<js::Obj<::rs::descriptive::cov::CovOptions>>>([&]() { auto __o17 = js::make<::rs::descriptive::cov::CovOptions>(); __o17->use = js::cast<js::Opt<js::String>>(js::String("pairwise.complete.obs")); return __o17; }()))));  // omega.ts:334
+      throw js::TypeError(js::String("neither 'x' nor 'covmat' supplied"));  // omega.ts:347
+    }  // omega.ts:347
+    (R = js::cast<js::Array<js::Array<double>>>(::rs::descriptive::cov::cor(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(x), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array, js::Obj<::rs::descriptive::cov::CovOptions>>>>(js::undefined), js::cast<js::Opt<js::Obj<::rs::descriptive::cov::CovOptions>>>([&]() { auto __o21 = js::make<::rs::descriptive::cov::CovOptions>(); __o21->use = js::cast<js::Opt<js::String>>(js::String("pairwise.complete.obs")); return __o21; }()))));  // omega.ts:348
   }
-  double p = js::length(R);  // omega.ts:336
+  double p = js::length(R);  // omega.ts:350
   if ((p < 2.0)) {
-    throw js::RangeError(js::concat(js::String("omega needs at least 2 variables (got "), p, js::String(")")));  // omega.ts:339
-  }  // omega.ts:339
+    throw js::RangeError(js::concat(js::String("omega needs at least 2 variables (got "), p, js::String(")")));  // omega.ts:353
+  }  // omega.ts:353
   if ((q > p)) {
-    throw js::RangeError(js::concat(js::String("'nfactors' ("), q, js::String(") must not exceed the number of variables ("), p, js::String(")")));  // omega.ts:341
-  }  // omega.ts:341
-  js::Array<js::String> warnings = js::Array<js::String>{};  // omega.ts:342
-  js::Array<js::String> messages = js::Array<js::String>{};  // omega.ts:343
-  js::Array<js::Array<double>> orthog = ::rs::descriptive::omega::minres(R, q, warnings, messages);  // omega.ts:345
-  js::Array<js::Array<double>> oblique = js::hole<js::Array<js::Array<double>>>();  // omega.ts:346
-  js::Opt<js::Array<js::Array<double>>> phi = js::hole<js::Opt<js::Array<js::Array<double>>>>();  // omega.ts:347
-  js::Array<double> gloading = js::hole<js::Array<double>>();  // omega.ts:348
+    throw js::RangeError(js::concat(js::String("'nfactors' ("), q, js::String(") must not exceed the number of variables ("), p, js::String(")")));  // omega.ts:355
+  }  // omega.ts:355
+  js::Array<js::String> warnings = js::Array<js::String>{};  // omega.ts:356
+  js::Array<js::String> messages = js::Array<js::String>{};  // omega.ts:357
+  js::Array<js::Array<double>> orthog = ::rs::descriptive::omega::minres(R, q, warnings, messages);  // omega.ts:359
+  js::Array<js::Array<double>> oblique = js::hole<js::Array<js::Array<double>>>();  // omega.ts:360
+  js::Opt<js::Array<js::Array<double>>> phi = js::hole<js::Opt<js::Array<js::Array<double>>>>();  // omega.ts:361
+  js::Array<double> gloading = js::hole<js::Array<double>>();  // omega.ts:362
   if ((q == 1.0)) {
-    (oblique = js::cast<js::Array<js::Array<double>>>(orthog.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); })));  // omega.ts:350
-    (gloading = js::Array<double>{1.0});  // omega.ts:351
-    ::rs::descriptive::omega::addMessage(messages, js::arg_copy(js::String("Omega_h for 1 factor is not meaningful, just omega_t\n")));  // omega.ts:352
-    ::rs::descriptive::omega::addMessage(warnings, js::arg_copy(js::String("Omega_h and Omega_asymptotic are not meaningful with one factor")));  // omega.ts:353
-  }  // omega.ts:349
+    (oblique = js::cast<js::Array<js::Array<double>>>(orthog.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); })));  // omega.ts:364
+    (gloading = js::Array<double>{1.0});  // omega.ts:365
+    ::rs::descriptive::omega::addMessage(messages, js::arg_copy(js::String("Omega_h for 1 factor is not meaningful, just omega_t\n")));  // omega.ts:366
+    ::rs::descriptive::omega::addMessage(warnings, js::arg_copy(js::String("Omega_h and Omega_asymptotic are not meaningful with one factor")));  // omega.ts:367
+  }  // omega.ts:363
   else {
-    js::Obj<::rs::_anon::oblimin_Result> rot = ::rs::descriptive::omega::oblimin(orthog);  // omega.ts:355
+    js::Obj<::rs::_anon::oblimin_Result> rot = ::rs::descriptive::omega::oblimin(orthog);  // omega.ts:369
     if (!js::deref(rot, "converged")->converged) {
-      ::rs::descriptive::omega::addMessage(warnings, js::arg_copy(js::String("oblimin did not converge in 2000 iterations")));  // omega.ts:356
-    }  // omega.ts:356
-    (oblique = js::deref(rot, "loadings")->loadings);  // omega.ts:357
-    (phi = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(rot, "phi")->phi));  // omega.ts:358
+      ::rs::descriptive::omega::addMessage(warnings, js::arg_copy(js::String("oblimin did not converge in 2000 iterations")));  // omega.ts:370
+    }  // omega.ts:370
+    (oblique = js::deref(rot, "loadings")->loadings);  // omega.ts:371
+    (phi = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(rot, "phi")->phi));  // omega.ts:372
     if ((q == 2.0)) {
-      double r12 = js::get(js::get_elem<js::Array<double>>(phi, 0.0), js::ii(1.0));  // omega.ts:360
-      double a = js::Math::sqrt(js::Math::abs(r12));  // omega.ts:361
-      (gloading = js::Array<double>{a, (::rs::descriptive::omega::signOf(r12) * a)});  // omega.ts:362
-      ::rs::descriptive::omega::addMessage(messages, ::rs::descriptive::omega::TWO_FACTOR_MESSAGE);  // omega.ts:363
-    }  // omega.ts:359
+      double r12 = js::get(js::get_elem<js::Array<double>>(phi, 0.0), js::ii(1.0));  // omega.ts:374
+      double a = js::Math::sqrt(js::Math::abs(r12));  // omega.ts:375
+      (gloading = js::Array<double>{a, (::rs::descriptive::omega::signOf(r12) * a)});  // omega.ts:376
+      ::rs::descriptive::omega::addMessage(messages, ::rs::descriptive::omega::TWO_FACTOR_MESSAGE);  // omega.ts:377
+    }  // omega.ts:373
     else {
-      (gloading = js::cast<js::Array<double>>(::rs::descriptive::omega::minres(js::cast<js::Array<js::Array<double>>>(phi), 1.0, warnings, messages).map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); })));  // omega.ts:365
+      (gloading = js::cast<js::Array<double>>(::rs::descriptive::omega::minres(js::cast<js::Array<js::Array<double>>>(phi), 1.0, warnings, messages).map([&](js::Array<double> r) -> double { return js::get(r, js::ii(0.0)); })));  // omega.ts:379
     }
   }
   js::Array<double> g = js::cast<js::Array<double>>(oblique.map([&](js::Array<double> r) -> double {
-  double s = 0.0;  // omega.ts:371
+  double s = 0.0;  // omega.ts:385
   for (double k = 0.0; (k < q); k++) {
-    (s += (js::get(r, js::ii(k)) * js::get(gloading, js::ii(k))));  // omega.ts:372
-  }  // omega.ts:372
-  return s;  // omega.ts:373
-}));  // omega.ts:370
-  js::Array<double> h2 = ::rs::descriptive::omega::rowSums(orthog, js::cast<js::Opt<std::function<double(double)>>>([&](double v) -> double { return (v * v); }));  // omega.ts:375
-  js::Array<double> u2 = js::cast<js::Array<double>>(h2.map([&](double h, double i) -> double { return (js::get(js::get_row(R, js::ii(i)), js::ii(i)) - h); }));  // omega.ts:376
+    (s += (js::get(r, js::ii(k)) * js::get(gloading, js::ii(k))));  // omega.ts:386
+  }  // omega.ts:386
+  return s;  // omega.ts:387
+}));  // omega.ts:384
+  js::Array<double> h2 = ::rs::descriptive::omega::rowSums(orthog, js::cast<js::Opt<std::function<double(double)>>>([&](double v) -> double { return (v * v); }));  // omega.ts:389
+  js::Array<double> u2 = js::cast<js::Array<double>>(h2.map([&](double h, double i) -> double { return (js::get(js::get_row(R, js::ii(i)), js::ii(i)) - h); }));  // omega.ts:390
   js::Array<js::Array<double>> groupLoadings = js::cast<js::Array<js::Array<double>>>(oblique.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double k) -> double {
   if ((q == 1.0)) {
-    return 0.0;  // omega.ts:379
-  }  // omega.ts:379
-  double Rii = js::get(js::get_row(R, js::ii(i)), js::ii(i));  // omega.ts:380
-  double w = ((Rii - ((Rii - (v * v)))) - js::pow(((v * js::get(gloading, js::ii(k)))), 2.0));  // omega.ts:381
-  if ((w < 0.0)) {
-    (w = 0.0);  // omega.ts:382
-  }  // omega.ts:382
-  return (::rs::descriptive::omega::signOf(v) * js::Math::sqrt(w));  // omega.ts:383
-})); }));  // omega.ts:377
-  js::Array<double> p2 = js::cast<js::Array<double>>(g.map([&](double v, double i) -> double { return (((v * v)) / js::get(h2, js::ii(i))); }));  // omega.ts:385
-  js::Array<double> com = js::cast<js::Array<double>>(g.map([&](double v, double i) -> double {
-  js::Array<double> F = js::array_lit<double>{v, js::spread(js::get(groupLoadings, js::ii(i)))}.a;  // omega.ts:387
-  return (js::pow(::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(F.map([&](double f) -> double { return (f * f); })))), 2.0) / ::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(F.map([&](double f) -> double { return js::pow(f, 4.0); })))));  // omega.ts:388
-}));  // omega.ts:386
-  js::Array<double> key = js::cast<js::Array<double>>(g.map(std::function<double(double)>(::rs::descriptive::omega::signOf)));  // omega.ts:392
-  if (key.some([&](double k) -> bool { return (k < 0.0); })) {
-    (R = js::cast<js::Array<js::Array<double>>>(R.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return ((js::get(key, js::ii(i)) * v) * js::get(key, js::ii(j))); })); })));  // omega.ts:393
+    return 0.0;  // omega.ts:393
   }  // omega.ts:393
-  js::Array<double> gs = js::cast<js::Array<double>>(g.map([&](double v, double i) -> double { return (js::get(key, js::ii(i)) * v); }));  // omega.ts:394
-  js::Array<js::Array<double>> Fs = js::cast<js::Array<js::Array<double>>>(groupLoadings.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (js::get(key, js::ii(i)) * v); })); }));  // omega.ts:395
-  js::Array<js::Array<double>> sl = js::cast<js::Array<js::Array<double>>>(gs.map([&](double v, double i) -> js::Array<double> { return js::array_lit<double>{v, js::spread(js::get(Fs, js::ii(i))), js::get(h2, js::ii(i)), js::get(u2, js::ii(i)), js::get(p2, js::ii(i)), js::get(com, js::ii(i))}.a; }));  // omega.ts:396
-  double Vt = ::rs::descriptive::omega::sumAll(R);  // omega.ts:399
-  double Vitem = ::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(R.map([&](js::Array<double> r, double i) -> double { return js::get(r, js::ii(i)); }))));  // omega.ts:400
-  double gsq = js::pow(::rs::descriptive::factanal::sumOnce(gs), 2.0);  // omega.ts:401
-  double U = ::rs::descriptive::factanal::sumOnce(u2);  // omega.ts:402
-  double omegaH = (gsq / Vt);  // omega.ts:403
-  double omegaTot = (((Vt - U)) / Vt);  // omega.ts:404
-  double omegaLim = (gsq / ((Vt - U)));  // omega.ts:405
-  double alpha = (((((((Vt - Vitem)) / Vt)) * p)) / ((p - 1.0)));  // omega.ts:406
-  double G6 = ((((Vt + ::rs::descriptive::factanal::sumOnce(js::arg_copy(::rs::descriptive::omega::smc(R, messages)))) - Vitem)) / Vt);  // omega.ts:407
-  js::Array<double> ev = ::rs::descriptive::omega::colSums(js::arg_copy(js::cast<js::Array<js::Array<double>>>(sl.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(0.0, js::cast<js::Opt<double>>((q + 1.0))); }))), js::cast<js::Opt<std::function<double(double)>>>([&](double v) -> double { return (v * v); }));  // omega.ts:408
-  double ECV = (js::get(ev, js::ii(0.0)) / ::rs::descriptive::factanal::sumOnce(ev));  // omega.ts:409
+  double Rii = js::get(js::get_row(R, js::ii(i)), js::ii(i));  // omega.ts:394
+  double w = ((Rii - ((Rii - (v * v)))) - js::pow(((v * js::get(gloading, js::ii(k)))), 2.0));  // omega.ts:395
+  if ((w < 0.0)) {
+    (w = 0.0);  // omega.ts:396
+  }  // omega.ts:396
+  return (::rs::descriptive::omega::signOf(v) * js::Math::sqrt(w));  // omega.ts:397
+})); }));  // omega.ts:391
+  js::Array<double> p2 = js::cast<js::Array<double>>(g.map([&](double v, double i) -> double { return (((v * v)) / js::get(h2, js::ii(i))); }));  // omega.ts:399
+  js::Array<double> com = js::cast<js::Array<double>>(g.map([&](double v, double i) -> double {
+  js::Array<double> F = js::array_lit<double>{v, js::spread(js::get(groupLoadings, js::ii(i)))}.a;  // omega.ts:401
+  return (js::pow(::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(F.map([&](double f) -> double { return (f * f); })))), 2.0) / ::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(F.map([&](double f) -> double { return js::pow(f, 4.0); })))));  // omega.ts:402
+}));  // omega.ts:400
+  js::Array<double> key = js::cast<js::Array<double>>(g.map(std::function<double(double)>(::rs::descriptive::omega::signOf)));  // omega.ts:406
+  if (key.some([&](double k) -> bool { return (k < 0.0); })) {
+    (R = js::cast<js::Array<js::Array<double>>>(R.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return ((js::get(key, js::ii(i)) * v) * js::get(key, js::ii(j))); })); })));  // omega.ts:407
+  }  // omega.ts:407
+  js::Array<double> gs = js::cast<js::Array<double>>(g.map([&](double v, double i) -> double { return (js::get(key, js::ii(i)) * v); }));  // omega.ts:408
+  js::Array<js::Array<double>> Fs = js::cast<js::Array<js::Array<double>>>(groupLoadings.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (js::get(key, js::ii(i)) * v); })); }));  // omega.ts:409
+  js::Array<js::Array<double>> sl = js::cast<js::Array<js::Array<double>>>(gs.map([&](double v, double i) -> js::Array<double> { return js::array_lit<double>{v, js::spread(js::get(Fs, js::ii(i))), js::get(h2, js::ii(i)), js::get(u2, js::ii(i)), js::get(p2, js::ii(i)), js::get(com, js::ii(i))}.a; }));  // omega.ts:410
+  double Vt = ::rs::descriptive::omega::sumAll(R);  // omega.ts:413
+  double Vitem = ::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(R.map([&](js::Array<double> r, double i) -> double { return js::get(r, js::ii(i)); }))));  // omega.ts:414
+  double gsq = js::pow(::rs::descriptive::factanal::sumOnce(gs), 2.0);  // omega.ts:415
+  double U = ::rs::descriptive::factanal::sumOnce(u2);  // omega.ts:416
+  double omegaH = (gsq / Vt);  // omega.ts:417
+  double omegaTot = (((Vt - U)) / Vt);  // omega.ts:418
+  double omegaLim = (gsq / ((Vt - U)));  // omega.ts:419
+  double alpha = (((((((Vt - Vitem)) / Vt)) * p)) / ((p - 1.0)));  // omega.ts:420
+  double G6 = ((((Vt + ::rs::descriptive::factanal::sumOnce(js::arg_copy(::rs::descriptive::omega::smc(R, messages)))) - Vitem)) / Vt);  // omega.ts:421
+  js::Array<double> ev = ::rs::descriptive::omega::colSums(js::arg_copy(js::cast<js::Array<js::Array<double>>>(sl.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(0.0, js::cast<js::Opt<double>>((q + 1.0))); }))), js::cast<js::Opt<std::function<double(double)>>>([&](double v) -> double { return (v * v); }));  // omega.ts:422
+  double ECV = (js::get(ev, js::ii(0.0)) / ::rs::descriptive::factanal::sumOnce(ev));  // omega.ts:423
   js::Array<double> group = js::cast<js::Array<double>>(Fs.map([&](js::Array<double> r) -> double {
-  double best = 0.0;  // omega.ts:413
+  double best = 0.0;  // omega.ts:427
   for (double k = 1.0; (k < q); k++) {
     if ((js::Math::abs(js::get(r, js::ii(k))) > js::Math::abs(js::get(r, js::ii(best))))) {
-      (best = k);  // omega.ts:414
-    }  // omega.ts:414
-  }  // omega.ts:414
-  return best;  // omega.ts:415
-}));  // omega.ts:412
-  js::Array<js::Array<double>> groupRows = js::Array<js::Array<double>>{};  // omega.ts:417
-  js::Array<double> aSquares = js::Array<double>{};  // omega.ts:418
+      (best = k);  // omega.ts:428
+    }  // omega.ts:428
+  }  // omega.ts:428
+  return best;  // omega.ts:429
+}));  // omega.ts:426
+  js::Array<js::Array<double>> groupRows = js::Array<js::Array<double>>{};  // omega.ts:431
+  js::Array<double> aSquares = js::Array<double>{};  // omega.ts:432
   for (double k = 0.0; (k < q); k++) {
-    js::Array<double> items = js::cast<js::Array<double>>(group.map([&](double _u, double i) -> double { return i; })).filter([&](double i) -> bool { return js::seq(js::get_opt(group, i), k); });  // omega.ts:420
-    double V = ::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(items.flatMap([&](double j) -> js::Array<double> { return js::cast<js::Array<double>>(items.map([&](double i) -> double { return js::get(js::get_row(R, i), j); })); }))));  // omega.ts:421
-    double a = ::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(items.map([&](double i) -> double { return js::get(js::get_row(Fs, i), js::ii(k)); }))));  // omega.ts:422
-    double b = ::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(items.map([&](double i) -> double { return js::get(gs, i); }))));  // omega.ts:423
-    aSquares.push((a * a));  // omega.ts:424
-    groupRows.push(js::Array<double>{((((a * a) + (b * b))) / V), (((b * b)) / V), (((a * a)) / V)});  // omega.ts:425
-  }  // omega.ts:419
-  js::Array<js::Array<double>> omegaGroup = js::array_lit<js::Array<double>>{js::Array<double>{omegaTot, (js::pow(::rs::descriptive::factanal::sumOnce(gs), 2.0) / Vt), (::rs::descriptive::factanal::sumOnce(aSquares) / Vt)}, js::spread(groupRows)}.a;  // omega.ts:427
-  js::Obj<::rs::descriptive::omega::OmegaResult> out = [&]() { auto __o18 = js::make<::rs::descriptive::omega::OmegaResult>(); __o18->omegaH = omegaH; __o18->omegaLim = omegaLim; __o18->alpha = alpha; __o18->omegaTot = omegaTot; __o18->G6 = G6; __o18->ECV = ECV; __o18->sl = sl; __o18->slNames = js::array_lit<js::String>{js::String("g"), js::spread(js::Array_from_length<js::String>(q, [&](js::Value _u, double k) -> js::String { return js::concat(js::String("F"), (k + 1.0), js::String("*")); })), js::String("h2"), js::String("u2"), js::String("p2"), js::String("com")}.a; __o18->orthog = orthog; __o18->oblique = oblique; __o18->gloading = gloading; __o18->key = key; __o18->omegaGroup = omegaGroup; __o18->warnings = warnings; __o18->messages = messages; return __o18; }();  // omega.ts:429
+    js::Array<double> items = js::cast<js::Array<double>>(group.map([&](double _u, double i) -> double { return i; })).filter([&](double i) -> bool { return js::seq(js::get_opt(group, i), k); });  // omega.ts:434
+    double V = ::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(items.flatMap([&](double j) -> js::Array<double> { return js::cast<js::Array<double>>(items.map([&](double i) -> double { return js::get(js::get_row(R, i), j); })); }))));  // omega.ts:435
+    double a = ::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(items.map([&](double i) -> double { return js::get(js::get_row(Fs, i), js::ii(k)); }))));  // omega.ts:436
+    double b = ::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(items.map([&](double i) -> double { return js::get(gs, i); }))));  // omega.ts:437
+    aSquares.push((a * a));  // omega.ts:438
+    groupRows.push(js::Array<double>{((((a * a) + (b * b))) / V), (((b * b)) / V), (((a * a)) / V)});  // omega.ts:439
+  }  // omega.ts:433
+  js::Array<js::Array<double>> omegaGroup = js::array_lit<js::Array<double>>{js::Array<double>{omegaTot, (js::pow(::rs::descriptive::factanal::sumOnce(gs), 2.0) / Vt), (::rs::descriptive::factanal::sumOnce(aSquares) / Vt)}, js::spread(groupRows)}.a;  // omega.ts:441
+  js::Obj<::rs::descriptive::omega::OmegaResult> out = [&]() { auto __o22 = js::make<::rs::descriptive::omega::OmegaResult>(); __o22->omegaH = omegaH; __o22->omegaLim = omegaLim; __o22->alpha = alpha; __o22->omegaTot = omegaTot; __o22->G6 = G6; __o22->ECV = ECV; __o22->sl = sl; __o22->slNames = js::array_lit<js::String>{js::String("g"), js::spread(js::Array_from_length<js::String>(q, [&](js::Value _u, double k) -> js::String { return js::concat(js::String("F"), (k + 1.0), js::String("*")); })), js::String("h2"), js::String("u2"), js::String("p2"), js::String("com")}.a; __o22->orthog = orthog; __o22->oblique = oblique; __o22->gloading = gloading; __o22->key = key; __o22->omegaGroup = omegaGroup; __o22->warnings = warnings; __o22->messages = messages; return __o22; }();  // omega.ts:443
   if (!js::is_undefined(phi)) {
-    (js::deref(out, "phi")->phi = phi);  // omega.ts:446
-  }  // omega.ts:446
-  return ::rs::internal::warnings::reported<js::Obj<::rs::descriptive::omega::OmegaResult>>(js::arg_copy(js::String("omega")), out, js::Array<js::Value>{});  // omega.ts:447
+    (js::deref(out, "phi")->phi = phi);  // omega.ts:460
+  }  // omega.ts:460
+  return ::rs::internal::warnings::reported<js::Obj<::rs::descriptive::omega::OmegaResult>>(js::arg_copy(js::String("omega")), out, js::Array<js::Value>{});  // omega.ts:461
 }
 
 }  // namespace rs::descriptive::omega

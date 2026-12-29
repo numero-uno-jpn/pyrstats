@@ -271,8 +271,8 @@ js::Obj<::rs::models::mixedProfile::HeldCoordinates> heldCoordinates(const js::O
   }  // mixedProfile.ts:297
   double h = (js::pow(2.0, (-6.0)) * js::Math::max(1.0, js::Math::abs(v)));  // mixedProfile.ts:298
   auto __d39 = js::cast<js::Array<js::Array<js::Array<double>>>>(js::Array<double>{h, (-h)}.map([&](double d) -> js::Array<js::Array<double>> { return js::deref(js::fn_of(blockAt, "blockAt")(js::cast<js::Array<double>>(x.map([&](double w, double i) -> double { return (((i == c) ? (w + d) : w)); })), value), "M")->M; }));  // mixedProfile.ts:299
-  js::Opt<js::Array<js::Array<double>>> plus = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::get(__d39, 0.0));
-  js::Opt<js::Array<js::Array<double>>> minus = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::get(__d39, 1.0));
+  js::Opt<js::Array<js::Array<double>>> plus = __d39.get_opt(0.0);
+  js::Opt<js::Array<js::Array<double>>> minus = __d39.get_opt(1.0);
   js::Array<js::Array<double>> D = js::cast<js::Array<js::Array<double>>>(M.map([&](js::Array<double> _u, double i) -> js::Array<double> { return js::Array_from_length<double>(nc, [&](js::Value _u, double j) -> double { return js::cast<double>(Q.reduce([&](double sum, js::Array<double> row, double q) -> double { return (sum + (((((js::get(js::get_elem<js::Array<double>>(plus, i), js::ii(q)) - js::get(js::get_elem<js::Array<double>>(minus, i), js::ii(q)))) / ((2.0 * h)))) * js::get(row, js::ii(j)))); }, 0.0)); }); }));  // mixedProfile.ts:300
   js::Array<js::Array<double>> A = js::cast<js::Array<js::Array<double>>>(M.map([&]() -> js::Array<double> { return js::Array<double>::of_length(nc).fill(0.0); }));  // mixedProfile.ts:301
   for (double i = 0.0; (i < nc); i++) {

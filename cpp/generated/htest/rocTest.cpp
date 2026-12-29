@@ -270,7 +270,7 @@ js::Obj<::rs::htest::rocTest::RocTestResult> rocTest(std::variant<js::Array<js::
     if (!::rs::htest::rocTest::isCurve(js::cast<js::Value>(b))) {
       throw js::TypeError(js::String("roc2 must be a curve from roc()"));  // rocTest.ts:482
     }  // rocTest.ts:482
-    (options = js::alt_or_null<js::Obj<::rs::htest::rocTest::RocTestOptions>>((js::nullish<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::htest::rocTest::RocTestOptions>>>(c, [&]() { return js::cast<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::htest::rocTest::RocTestOptions>>>([&]() { auto __o28 = js::make<::rs::htest::rocTest::RocTestOptions>();  return __o28; }()); }))));  // rocTest.ts:483
+    (options = js::alt_options<js::Obj<::rs::htest::rocTest::RocTestOptions>>((js::nullish<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::htest::rocTest::RocTestOptions>>>(c, [&]() { return js::cast<std::variant<js::Array<double>, js::Float64Array, js::Obj<::rs::htest::rocTest::RocTestOptions>>>([&]() { auto __o28 = js::make<::rs::htest::rocTest::RocTestOptions>();  return __o28; }()); }))));  // rocTest.ts:483
     if ((!js::is_undefined(js::deref(options, "levels")->levels) || !js::is_undefined(js::deref(options, "direction")->direction))) {
       throw js::RangeError(js::String("'levels' and 'direction' apply only to a response and two predictors"));  // rocTest.ts:485
     }  // rocTest.ts:484

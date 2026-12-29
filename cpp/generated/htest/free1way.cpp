@@ -570,7 +570,7 @@ js::Obj<::rs::htest::free1way::Free1wayResult> free1way(js::Array<double> yIn, j
   ::rs::internal::missing::rejectNullOptions(js::cast<js::Value>(options), js::arg_copy(js::Array<js::String>{}), js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("link")}));  // free1way.ts:625
   js::String link = js::nullish<js::String>(js::deref(options, "link")->link, [&]() { return js::String("logit"); });  // free1way.ts:626
   js::Obj<::rs::htest::free1way::LinkFns> L = js::field_get<js::Obj<::rs::htest::free1way::LinkFns>>(::rs::htest::free1way::LINKS, link);  // free1way.ts:627
-  if (js::is_undefined(L)) {
+  if (js::is_nullish(L)) {
     throw js::RangeError(js::String("'link' should be one of \"logit\", \"probit\", \"cloglog\", \"loglog\""));  // free1way.ts:628
   }  // free1way.ts:628
   js::Array<double> w0 = js::nullish<js::Array<double>>(js::deref(options, "weights")->weights, [&]() { return js::Array<double>::of_length(n).fill(1.0); });  // free1way.ts:629
@@ -1317,8 +1317,8 @@ js::Array<js::Array<double>> free1wayConfint(const js::Obj<::rs::htest::free1way
 };  // free1way.ts:1275
   return js::cast<js::Array<js::Array<double>>>(shift.map([&](js::Array<double> ci, double i) -> js::Array<double> {
   auto __d93 = js::cast<js::Array<double>>(ci.map([&](double v) -> double { return (v + js::get(js::deref(fit, "mu")->mu, js::ii(i))); }));  // free1way.ts:1288
-  js::Opt<double> a = js::cast<js::Opt<double>>(js::get(__d93, 0.0));
-  js::Opt<double> b = js::cast<js::Opt<double>>(js::get(__d93, 1.0));
+  js::Opt<double> a = __d93.get_opt(0.0);
+  js::Opt<double> b = __d93.get_opt(1.0);
   if ((what == std::string_view("OVL", 3))) {
     double lo = (((js::cast<double>(a) <= 0.0) && (js::cast<double>(b) >= 0.0)) ? 1.0 : js::Math::max(js::fn_of(ovl, "ovl")(js::cast<double>(a)), js::fn_of(ovl, "ovl")(js::cast<double>(b))));  // free1way.ts:1290
     return js::Array<double>{js::Math::min(js::fn_of(ovl, "ovl")(js::cast<double>(a)), js::fn_of(ovl, "ovl")(js::cast<double>(b))), lo};  // free1way.ts:1291
@@ -1335,7 +1335,7 @@ js::Obj<::rs::htest::free1way::DesignCells> designOf(double n, const js::Obj<::r
   }  // free1way.ts:1329
   js::String link = js::nullish<js::String>(js::deref(d, "link")->link, [&]() { return js::String("logit"); });  // free1way.ts:1330
   js::Obj<::rs::htest::free1way::LinkFns> L = js::field_get<js::Obj<::rs::htest::free1way::LinkFns>>(::rs::htest::free1way::LINKS, link);  // free1way.ts:1331
-  if (js::is_undefined(L)) {
+  if (js::is_nullish(L)) {
     throw js::RangeError(js::concat(fn, js::String(": 'link' should be one of \"logit\", \"probit\", \"cloglog\", \"loglog\"")));  // free1way.ts:1332
   }  // free1way.ts:1332
   js::Array<double> delta = (js::is_number(js::deref(d, "delta")->delta) ? js::Array<double>{js::cast<double>(js::deref(d, "delta")->delta)} : js::Array_from<double>(js::nullish<js::Array<double>>(js::deref(d, "delta")->delta, [&]() { return js::Array<double>{0.0}; })));  // free1way.ts:1333

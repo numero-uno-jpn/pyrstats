@@ -29,6 +29,8 @@ double nullIntercept(const js::Array<double>& y, const js::Array<double>& weight
 double loss(const js::Array<double>& y, const js::Array<double>& eta, const js::Array<double>& weights, const js::String& family);
 double deviance(const js::Array<double>& y, const js::Array<double>& eta, const js::Array<double>& weights, const js::String& family);
 double scalarKktResidual(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, const js::Array<double>& eta, const js::String& family, double alpha, double lambda, const js::Array<double>& beta, bool intercept, const js::Array<double>& penalty, const js::Array<double>& lower, const js::Array<double>& upper, const js::Opt<js::Array<double>>& ridgePenalty__arg = {}, const js::Opt<js::Obj<::rs::_anon::scalarKktResidual_rounding>>& rounding = {});
+extern js::Map<js::Value, js::Obj<::rs::_anon::KEPT_TValue>> KEPT;
+js::Opt<js::Obj<::rs::models::glmnet::CrossProducts>> crossProducts(const js::Value& x, const js::Array<js::Float64Array>& columns, const js::Array<double>& weights, const js::Opt<js::Array<double>>& kept);
 js::Obj<::rs::_anon::fitOne_Result> fitOne(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, const js::Array<double>& offset, const js::String& family, double alpha, double lambda, const js::Array<double>& start, bool intercept, const js::Array<double>& penalty, const js::Array<double>& lower, const js::Array<double>& upper, double maxit, double thresh, const js::Opt<js::Array<double>>& ridgePenalty__arg = {});
 extern js::String GROUPED_ENFORCED;
 extern double MIN_PATH_POINTS;

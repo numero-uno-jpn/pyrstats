@@ -17,8 +17,8 @@ js::Opt<js::Obj<::rs::_anon::selfStartCall_Result>> selfStartCall(const js::Stri
 double initialValue(const js::String& name, const js::Array<double>& x, const js::Array<double>& y, const js::Opt<js::String>& model = {});
 js::Opt<js::Obj<::rs::_anon::linearTrend_Result>> linearTrend(const js::Array<double>& x, const js::Array<double>& y);
 js::Opt<js::Obj<::rs::_anon::asymptoticRiseStart_Result>> asymptoticRiseStart(const js::Array<double>& x, const js::Array<double>& y, bool shifted);
-js::Opt<js::Obj<::rs::_anon::fourParameterLogisticStart_Result>> fourParameterLogisticStart(const js::Array<double>& x, const js::Array<double>& y);
-js::Opt<js::Obj<::rs::_anon::weibullRiseStart_Result>> weibullRiseStart(const js::Array<double>& x, const js::Array<double>& y);
+js::Opt<js::Obj<::rs::_anon::MODELS_Anon2_parametersRet>> fourParameterLogisticStart(const js::Array<double>& x, const js::Array<double>& y);
+js::Opt<js::Obj<::rs::_anon::MODELS_Anon9_parametersRet>> weibullRiseStart(const js::Array<double>& x, const js::Array<double>& y);
 js::Array<double> solve(const js::Array<js::Array<double>>& A0, const js::Array<double>& b0);
 js::Array<js::Array<double>> inverse(const js::Array<js::Array<double>>& A);
 js::Array<double> columnScales(const js::Array<js::Array<double>>& J);

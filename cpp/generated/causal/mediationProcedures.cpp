@@ -92,7 +92,7 @@ js::Array<js::String> sameAsLevel(const js::Array<js::Obj<::rs::causal::mediatio
     return js::Array<js::String>{};  // mediationProcedures.ts:181
   }  // mediationProcedures.ts:181
   auto __d28 = js::deref(js::cast<js::Obj<::rs::causal::mediationProcedures::ModelColumn>>(column), "readsOf")->readsOf(js::deref(js::opt_ref(part), "variable")->variable);  // mediationProcedures.ts:182
-  js::Opt<js::String> variable = js::cast<js::Opt<js::String>>(js::get(__d28, 0.0));
+  js::Opt<js::String> variable = __d28.get_opt(0.0);
   js::Array<js::String> more = js::cast<js::Array<js::String>>(js::Array_from<js::String>(__d28)).slice(1);
   auto __d29 = js::cast<js::Obj<::rs::models::formulaPredict::FormulaModelInfo>>(::rs::models::formulaPredict::formulaInfoOf(js::cast<js::Value>(fit)));  // mediationProcedures.ts:183
   js::Opt<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>> data = js::deref(__d29, "data")->data;
@@ -101,8 +101,8 @@ js::Array<js::String> sameAsLevel(const js::Array<js::Obj<::rs::causal::mediatio
   }  // mediationProcedures.ts:184
   js::Array<double> values = js::array_lit<double>{js::spread(js::Set<double>(js::cast<js::Array<double>>(::rs::causal::mediationProcedures::rowsOfFit(fit).map([&](double r) -> double { return js::to_number(js::visit_as<js::Opt<std::variant<bool, double, js::Null, js::String>>>(js::get(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(data), js::cast<js::String>(variable)), [&](const auto& __v30) { return js::get(__v30, r); })); }))))}.a.sort([&](double a, double b) -> double { return (a - b); });  // mediationProcedures.ts:185
   auto __d31 = js::cast<js::Array<double>>(js::cast<js::Array<double>>(js::deref(js::cast<js::Obj<::rs::_anon::ColumnPart_factor>>(js::deref(js::opt_ref(part), "factor")->factor), "levels")->levels.map([&](js::String level) -> double { return (((level == std::string_view("TRUE", 4)) ? 1.0 : ((level == std::string_view("FALSE", 5)) ? 0.0 : js::to_number(level)))); })).map([&](double v) -> double { return values.indexOf(v); }));  // mediationProcedures.ts:186
-  js::Opt<double> low = js::cast<js::Opt<double>>(js::get(__d31, 0.0));
-  js::Opt<double> high = js::cast<js::Opt<double>>(js::get(__d31, 1.0));
+  js::Opt<double> low = __d31.get_opt(0.0);
+  js::Opt<double> high = __d31.get_opt(1.0);
   if (((((js::length(values) != 2.0) || ((js::get(values, js::ii(1.0)) - js::get(values, js::ii(0.0))) != 1.0)) || (js::cast<double>(low) < 0.0)) || (js::cast<double>(high) < 0.0))) {
     return js::Array<js::String>{};  // mediationProcedures.ts:187
   }  // mediationProcedures.ts:187
@@ -150,8 +150,8 @@ double covarianceOf(const js::Obj<::rs::causal::mediationProcedures::Coefficient
     return js::get(js::get_row(js::deref(a, "vcov")->vcov, js::deref(a, "k")->k), js::deref(b, "k")->k);  // mediationProcedures.ts:227
   }  // mediationProcedures.ts:227
   auto __d42 = js::cast<js::Array<js::Array<double>>>(js::Array<js::Obj<::rs::causal::mediationProcedures::Coefficient>>{a, b}.map([&](js::Obj<::rs::causal::mediationProcedures::Coefficient> c) -> js::Array<double> { return js::nullish<js::Array<double>>(js::deref(c, "weights")->weights, [&]() { return js::cast<js::Array<double>>(js::deref(c, "vcov")->vcov.map([&](js::Array<double> _u, double k) -> double { return (((k == js::deref(c, "k")->k) ? 1.0 : 0.0)); })); }); }));  // mediationProcedures.ts:228
-  js::Opt<js::Array<double>> wa = js::cast<js::Opt<js::Array<double>>>(js::get(__d42, 0.0));
-  js::Opt<js::Array<double>> wb = js::cast<js::Opt<js::Array<double>>>(js::get(__d42, 1.0));
+  js::Opt<js::Array<double>> wa = __d42.get_opt(0.0);
+  js::Opt<js::Array<double>> wb = __d42.get_opt(1.0);
   return js::cast<double>(js::deref(a, "vcov")->vcov.reduce([&](double t, js::Array<double> r, double i) -> double { return (t + (js::get_elem<double>(wa, i) * js::cast<double>(r.reduce([&](double u, double v, double k) -> double { return (u + (js::get_elem<double>(wb, k) * v)); }, 0.0)))); }, 0.0));  // mediationProcedures.ts:229
 }
 

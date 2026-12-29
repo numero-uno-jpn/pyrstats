@@ -27,8 +27,8 @@ export const pyName = (s) => (KEYWORDS.has(snake(s)) ? `${snake(s)}_` : snake(s)
 export const FUNCTION_NAMES = { Anova: 'car_anova', ICC: 'psych_icc', RNGkind: 'rng_kind', seSpPPVNPV: 'se_sp_ppv_npv' };
 // (R's self-starting models: SSlogis -> ss_logis)
 // A module of functions by subject takes another name where there is a function of its name: importing pyrstats.format
-// would put the module in the place of pyrstats.format()
-const MODULE_NAMES = { emmeans: 'marginal_means', format: 'formatting' };
+// would put the module in the place of pyrstats.format(). (r-code is no name in Python, r_code a function)
+const MODULE_NAMES = { emmeans: 'marginal_means', format: 'formatting', 'r-code': 'rcode' };
 export const moduleName = (entry) => MODULE_NAMES[entry] ?? entry;
 
 export const functionName = (s) => FUNCTION_NAMES[s] ?? (/^SS[a-z]/.test(s) ? `ss_${pyName(s.slice(2))}` : pyName(s));

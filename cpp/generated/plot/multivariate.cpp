@@ -20,8 +20,8 @@ js::Obj<::rs::_anon::dendrogramData_Result> dendrogramData(const js::Obj<::rs::m
   js::Array<double> leafTop = js::Array<double>::of_length(n).fill(0.0);  // multivariate.ts:73
   auto xOf = [&](double m) -> double { return (((m < 0.0) ? js::get(leafPos, ((-m) - 1.0)) : js::get(nodeX, (m - 1.0)))); };  // multivariate.ts:74
   js::deref(fit, "merge")->merge.forEach([&](js::Array<double> __p3, double j) -> void {
-  js::Opt<double> a = js::cast<js::Opt<double>>(js::get(__p3, 0.0));
-  js::Opt<double> b = js::cast<js::Opt<double>>(js::get(__p3, 1.0));
+  js::Opt<double> a = __p3.get_opt(0.0);
+  js::Opt<double> b = __p3.get_opt(1.0);
   double h = js::get(heights, js::ii(j));  // multivariate.ts:76
   double xa = js::fn_of(xOf, "xOf")(js::cast<double>(a));  // multivariate.ts:77
   double xb = js::fn_of(xOf, "xOf")(js::cast<double>(b));  // multivariate.ts:77

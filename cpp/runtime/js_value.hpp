@@ -274,11 +274,21 @@ template <class To>
 template <bool Spread = false, class D, class S>
 void assign_fields(const Obj<D>& dst, const S& src, std::source_location loc = std::source_location::current());
 
+// The object a record used as a key stands for. A record converted to a dynamic value (each time a WeakMap of the data of
+// a fit is asked) is a new store that shares the hidden properties of the original, and is the same object in JS: these
+// are the identity, made here when there are none yet (wholeData.ts: the bases of poly() / ns() with a subset)
+inline const void* dict_key(const Dict<Value>& d) {
+  if (!d.p_->props) d.p_->props = js::make_rc<Dict<Value>>();
+  return d.p_->props.get();
+}
+inline bool same_dict_key(const Value& a, const Value& b) {
+  return a.is<Dict<Value>>() && b.is<Dict<Value>>() && dict_key(a.as<Dict<Value>>()) == dict_key(b.as<Dict<Value>>());
+}
 // SameValueZero of dynamic values as Map keys
 inline std::size_t hash_value(const Value& v) {
   return std::visit([](const auto& a) -> std::size_t {
     using A = bare_t<decltype(a)>;
-    if constexpr (std::is_same_v<A, Dict<Value>>) return KeyHash_dict(a);
+    if constexpr (std::is_same_v<A, Dict<Value>>) return std::hash<const void*>()(dict_key(a));
     else return KeyHash()(a);
   }, v.v) ^ v.v.index();
 }
@@ -368,6 +378,15 @@ struct fn_sig<std::function<R(A...)>> {
   using args = std::tuple<A...>;
   static constexpr std::size_t arity = sizeof...(A);
 };
+
+// Whether F gives nothing where the function type To gives a value (`write: (_args, draft) => { draft.refuse(...); }` as
+// a function of `string | undefined`). Asked before is_constructible<To, F>: for an optional result that question itself
+// does not compile with libc++, which forms a reference to void in the constructor of std::optional.
+template <class To, class F>
+constexpr bool gives_nothing_for_value() {
+  if constexpr (is_function_v<To> && is_callable_v<F>) return std::is_void_v<typename fn_sig<F>::ret> && !std::is_void_v<typename fn_sig<To>::ret>;
+  else return false;
+}
 
 // The rest parameter of a lambda given for a type that names the arguments (splinefun returns `(xq, ...args: unknown[])`
 // as `(x, options?) => number[]`): the arguments from there on, without the ones left out at the end
@@ -723,6 +742,33 @@ bool strings_as_numbers(const Array<Value>& f) {
   return false;
 }
 
+// Whether the values are booleans (missing ones among them) where the array type A has numbers and the union To has an
+// array of booleans as well: true converts to 1, but a (boolean | null)[] | number[] of booleans is to stay one (the
+// rows of lmer's subset, which were read as the row indices 1 and 0)
+template <class E>
+inline constexpr bool is_bool_elem_v = std::is_same_v<E, bool> || std::is_same_v<E, std::optional<bool>>;
+template <class A>
+struct is_bool_array : std::false_type {};
+template <class E>
+struct is_bool_array<Array<E>> : std::bool_constant<is_bool_elem_v<E>> {};
+template <class To>
+struct has_bool_array : std::false_type {};
+template <class... T>
+struct has_bool_array<std::variant<T...>> : std::bool_constant<(is_bool_array<T>::value || ...)> {};
+template <class To, class A>
+bool booleans_as_numbers(const Array<Value>& f) {
+  using E = typename A::value_type;
+  if constexpr (has_bool_array<To>::value && (std::is_same_v<E, double> || std::is_same_v<E, std::optional<double>>)) {
+    bool some = false;
+    for (const Value& e : f.vec()) {
+      if (e.is<bool>()) some = true;
+      else if (!e.is<Null>() && !e.is<Undefined>()) return false;
+    }
+    return some;
+  }
+  return false;
+}
+
 template <class To, std::size_t I, class From>
 To variant_pick(const From& f, const std::source_location& loc, const TypeError* first = nullptr, bool strict = true) {
   if constexpr (I == 0) {
@@ -763,7 +809,7 @@ To variant_pick(const From& f, const std::source_location& loc, const TypeError*
     using A = std::variant_alternative_t<I, To>;
     if constexpr (castable_v<A, From>) {
       if constexpr (is_array_v<A> && std::is_same_v<bare_t<From>, Array<Value>>) {
-        if (strict && strings_as_numbers<A>(f)) return variant_pick<To, I + 1>(f, loc, first, strict);
+        if (strict && (strings_as_numbers<A>(f) || booleans_as_numbers<To, A>(f))) return variant_pick<To, I + 1>(f, loc, first, strict);
       }
       if constexpr (obj_castable<A, From>::value) {
         if (strict && !fields_covered<typename A::element_type>(f)) return variant_pick<To, I + 1>(f, loc, first, strict);
@@ -975,6 +1021,8 @@ To cast(const From& f, std::source_location loc) {
     auto o = make<typename To::element_type>();
     o->js_call = cast<typename To::element_type::js_callable>(f, loc);
     return o;
+  } else if constexpr (gives_nothing_for_value<To, F>()) {
+    return function_adapt<To>(f, std::make_index_sequence<fn_sig<F>::arity>{});
   } else if constexpr (std::is_constructible_v<To, const F&>) {
     return To(f);
   } else if constexpr (is_function_v<To> && is_callable_v<F>) {
@@ -1780,6 +1828,15 @@ Array<Value> array_or_none(const V& v) {
   return x.template is<Dict<Value>>() ? hole<Array<Value>>() : cast<Array<Value>>(v);
 }
 // xs.includes(v as T): v may be of another type than the elements (undefined asserted to be a string)
+// set.has(v as T): v itself, which may be undefined or of another type at run time
+template <class T, class V>
+bool has_any(const Set<T>& s, const V& v) {
+  if constexpr (std::is_same_v<T, Value>) return s.has(to_value(v));
+  else {
+    for (const auto& e : s.p_->index) if (seq(e.first, v)) return true;
+    return false;
+  }
+}
 template <class A, class V>
 bool includes_any(const A& xs, const V& v) {
   for (const auto& e : xs.vec()) if (seq(e, v)) return true;
@@ -1896,10 +1953,7 @@ inline String s_toLowerCase(String s) {
 }
 // String.prototype.normalize: on the code points of the UTF-16 view (a lone surrogate kept as itself), by libunicode
 // (js_unicode.cpp). An ASCII string is its own normal form in all four.
-inline String s_normalize(const String& s, const String& form = "NFC") {
-  const int f = form == "NFC" ? 0 : form == "NFD" ? 1 : form == "NFKC" ? 2 : form == "NFKD" ? 3 : -1;
-  if (f < 0) throw RangeError("The normalization form should be one of NFC, NFD, NFKC, NFKD.");
-  if (utf::is_ascii(s.data(), s.size())) return s;
+inline std::vector<std::uint32_t> normal_form(const String& s, int f) {
   const std::u16string u = u16_of(s);
   std::vector<std::uint32_t> cp;
   cp.reserve(u.size());
@@ -1912,6 +1966,13 @@ inline String s_normalize(const String& s, const String& form = "NFC") {
   }
   std::vector<std::uint32_t> out;
   if (!utf::normalize(cp.data(), cp.size(), f, out)) throw RangeError("Invalid string length");
+  return out;
+}
+inline String s_normalize(const String& s, const String& form = "NFC") {
+  const int f = form == "NFC" ? 0 : form == "NFD" ? 1 : form == "NFKC" ? 2 : form == "NFKD" ? 3 : -1;
+  if (f < 0) throw RangeError("The normalization form should be one of NFC, NFD, NFKC, NFKD.");
+  if (utf::is_ascii(s.data(), s.size())) return s;
+  const std::vector<std::uint32_t> out = normal_form(s, f);
   std::u16string r;
   r.reserve(out.size());
   for (std::uint32_t c : out) {
@@ -1922,6 +1983,10 @@ inline String s_normalize(const String& s, const String& form = "NFC") {
     } else r.push_back(static_cast<char16_t>(c));
   }
   return utf8_of(r.data(), r.size());
+}
+// a.localeCompare(b, "en"): ICU's root order (js_unicode.cpp)
+inline double s_localeCompare(const String& a, const String& b, const String& = "en") {
+  return a == b ? 0 : utf::collate(normal_form(a, 1), normal_form(b, 1));
 }
 // JS's WhiteSpace and LineTerminator, as trim and StringToNumber strip them: the ASCII ones and U+00A0, U+1680,
 // U+2000-200A, U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF (readCsv's "　12", an ideographic space, is 12)
@@ -2351,7 +2416,22 @@ inline Value prop(const Value& v, const String& key, std::source_location loc = 
     throw TypeError("Cannot read properties of " + String(v.is<Null>() ? "null" : "undefined") + " (reading '" + key + "') at " + loc_str(loc));
   return Value();
 }
-inline Value prop(const Value& v, double i, std::source_location loc = std::source_location::current()) {
+// v?.key
+inline Value opt_prop(const Value& v, const String& key) {
+  return v.is<Undefined>() || v.is<Null>() ? Value() : prop(v, key);
+}
+inline Value prop(const Value& v, double i, std::source_location loc = std::source_location::current());
+// The groups of a match (re.exec(s), a record here) as the array that it is in JS
+inline Array<String> match_groups(const Value& m) {
+  std::vector<String> out;
+  const double n = cast<double>(prop(m, String("length")));
+  for (double i = 0; i < n; ++i) {
+    const Value g = prop(m, i);
+    out.push_back(g.is<String>() ? g.as<String>() : String());
+  }
+  return Array<String>(std::move(out));
+}
+inline Value prop(const Value& v, double i, std::source_location loc) {
   if (v.is<Array<Value>>()) return v.as<Array<Value>>().get(i);
   if (v.is<Float64Array>()) return v.as<Float64Array>().get(i);
   if (v.is<Uint8Array>()) return v.as<Uint8Array>().get(i);
@@ -2822,9 +2902,19 @@ void assign_fields(Dict<T>& dst, const S& src) {
   } else if constexpr (is_obj_v<X>) {
     if (!src) return;
     if constexpr (is_struct_v<typename X::element_type>) {
+      const auto kept = [&](const auto& key) {
+        if constexpr (has_hidden<typename X::element_type>::value) return std::find(src->js_hidden.begin(), src->js_hidden.end(), key) == src->js_hidden.end();
+        else return true;
+      };
       src->js_fields([&](const char* k, const auto& m) {
-        if (!is_undefined(m)) dst.ref(k) = cast<T>(m);
+        if (!is_undefined(m) && kept(k)) dst.ref(k) = cast<T>(m);
       });
+      // (the keys that are not fields of the struct: rCode's `{ REML, ...FIT }` lost "control")
+      if constexpr (has_extra<typename X::element_type>::value) {
+        for (const auto& k : src->js_extra.keys()) {
+          if (!is_symbol_key(k) && kept(k) && !src->js_extra.get(k).template is<Opaque>()) dst.ref(k) = cast<T>(src->js_extra.get(k));
+        }
+      }
     }
   } else if constexpr (std::is_same_v<X, Undefined> || std::is_same_v<X, Null> || std::is_arithmetic_v<X> || std::is_same_v<X, String>) {
   } else {
@@ -3382,6 +3472,13 @@ T module_init(F f, const char* where) {
 }  // namespace js
 
 namespace js {
+// `x as { a?: unknown } | null | undefined` of an unknown x: an array, a string or a number has none of the fields
+template <class T, class S>
+T object_or_empty(const Value& v) {
+  const bool object = v.is<Dict<Value>>() || v.is<Opaque>() || v.is<Undefined>() || v.is<Null>();
+  return object ? cast<T>(v) : cast<T>(make<S>());
+}
+
 // const { a, ...rest } = x: the remaining fields of x, as the struct type of rest
 template <class R, class S>
 R rest_of(const S& src, std::initializer_list<const char*> taken = {}) {
@@ -3490,6 +3587,31 @@ A alt_or_null(const std::variant<Ts...>& v, std::source_location loc = std::sour
   } catch (const TypeError&) {
     return A();
   }
+}
+
+// alt_or_null of a union of options (`options as SurvfitOptions` of SurvfitOptions | SurvfitFormulaOptions): an option
+// whose value the other type cannot hold (`weights` as the name of a column, given with arrays) is refused. The cast
+// leaves such a field out, and survfit gave the curve without weights; JS sees the string and throws.
+template <class A, class... Ts>
+A alt_options(const std::variant<Ts...>& v, std::source_location loc = std::source_location::current()) {
+  if (const A* p = std::get_if<A>(&v)) return *p;
+  const A out = alt_or_null<A>(v, loc);
+  std::visit([&](const auto& a) {
+    using F = bare_t<decltype(a)>;
+    if constexpr (is_obj_v<F> && !std::is_same_v<F, A>) {
+      if constexpr (is_struct_v<typename F::element_type>) {
+        if (!a) return;
+        if (!out) throw TypeError("an option has a value of the wrong type");
+        std::vector<const char*> given;
+        std::as_const(*a).js_fields([&](const char* k, const auto& f) { if (!is_nullish(f)) given.push_back(k); });
+        std::as_const(*out).js_fields([&](const char* k, const auto& f) {
+          if (!is_undefined(f)) return;
+          for (const char* g : given) if (std::strcmp(g, k) == 0) throw TypeError(String("'") + k + "' has a value of the wrong type");
+        });
+      }
+    }
+  }, v);
+  return out;
 }
 
 // ---- naOptions(options, keys, numberKeys) (internal/missing.ts) of an options struct in which it has nothing to

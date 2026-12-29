@@ -70,7 +70,7 @@ struct KeyEq {
   template <class T>
   bool operator()(const T& a, const T& b) const {
     if constexpr (is_array_v<T>) return a.p_ == b.p_;
-    else if constexpr (std::is_same_v<T, Value>) return seq(a, b) || (is_nan_value(a) && is_nan_value(b));
+    else if constexpr (std::is_same_v<T, Value>) return seq(a, b) || (is_nan_value(a) && is_nan_value(b)) || same_dict_key(a, b);
     else if constexpr (is_optional_v<T>) return a.has_value() == b.has_value() && (!a || (*this)(*a, *b));
     else if constexpr (is_variant_v<T>) {
       if (a.index() != b.index()) return false;

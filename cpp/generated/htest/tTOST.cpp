@@ -505,7 +505,7 @@ js::Obj<::rs::htest::tTOST::TTOSTResult> tsumTOST(const js::Obj<::rs::htest::tTO
   double a2 = js::defaulted<double>(js::get(__d55, 1.0), [&]() { return js::NaN; });
   double muS = js::get(js::get_row(gm, js::ii(0.0)), js::ii((js::length(js::get(gm, js::ii(0.0))) - 1.0)));  // tTOST.ts:723
   auto __d56 = js::get(gs, js::ii(0.0));  // tTOST.ts:724
-  js::Opt<double> b1 = js::cast<js::Opt<double>>(js::get(__d56, 0.0));
+  js::Opt<double> b1 = __d56.get_opt(0.0);
   double b2 = js::defaulted<double>(js::get(__d56, 1.0), [&]() { return js::NaN; });
   auto inS = [&](double v) -> double { return ::rs::internal::summary::ldexp(v, (kM - kS)); };  // tTOST.ts:726
   double effect = js::NaN;  // tTOST.ts:727

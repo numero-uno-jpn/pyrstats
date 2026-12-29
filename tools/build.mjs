@@ -5,6 +5,7 @@
 //   node tools/build.mjs port           compile port/generated (unity build) into build/port.obj
 //   node tools/build.mjs replay         build the replay harness build/replay.exe (REPLAY_EXE=path for another file)
 //   node tools/build.mjs python         build the Python extension module (run by tools/python/build.mjs)
+//   node tools/build.mjs cxx            build the C and C++ library from the same parts (run by tools/cxx/build.mjs)
 //
 // The machine this was set up on is Windows ARM64 without ARM64 MSVC libraries, so the target is x86_64 (run under
 // emulation). Override the compiler with CXX and the target with CXX_TARGET ("" for the host default).
@@ -17,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const build = path.join(root, 'build');
-// (the C++: port/ where it is made, cpp/ in the public repository pyrstats)
+// (the C++: port/ where it is made, cpp/ in the public repositories pyrstats and rStats.cpp)
 const cpp = path.join(root, fs.existsSync(path.join(root, 'port')) ? 'port' : 'cpp');
 fs.mkdirSync(build, { recursive: true });
 
@@ -136,7 +137,7 @@ if (what === 'runtime-test') {
   status = mi.status;
   const objs = status === 0 ? runtimeObjs() : null;
   if (status === 0) status = objs ? run(cxx, [...common, ...extra, ...mi.flags, path.join(cpp, 'replay/replay_main.cpp'), ...objs, ...crtLink, '-o', out]) : 1;
-} else if (what === 'python') {
+} else if (what === 'python' || what === 'cxx') {
   // The parts of the converted code with their bindings (tools/python/build.mjs), the calls into them, and the module
   // with Python.h (port/python/py_node.hpp). PYTHON_JOBS units compile at a time (default 3: a part takes 2 to 3 GB)
   const mi = mimalloc();
@@ -172,8 +173,14 @@ if (what === 'runtime-test') {
   status = objs ? 0 : 1;
   const number = (f) => Number(/\d+/.exec(f)[0]);
   const parts = fs.readdirSync(dir).filter((f) => /^_part\d+\.cpp$/.test(f)).sort((a, b) => number(a) - number(b));
+  // (cxx: the C interface in the place of the module; CXX_LIB_DIR has its table of names)
+  const forC = what === 'cxx';
+  // (at the root of the public rStats.cpp)
+  const own = fs.existsSync(path.join(root, 'cxx')) ? path.join(root, 'cxx') : root;
   const sources = [
-    [path.join(py, 'py_module.cpp'), [`-I${process.env.PYTHON_INCLUDE}`, ...(windows ? ['-fms-compatibility'] : [])]],
+    ...(forC
+      ? [[path.join(own, 'src/c_api.cpp'), [`-I${py}`, `-I${path.join(own, 'include')}`]], [path.join(process.env.CXX_LIB_DIR, '_names.cpp'), []]]
+      : [[path.join(py, 'py_module.cpp'), [`-I${process.env.PYTHON_INCLUDE}`, ...(windows ? ['-fms-compatibility'] : [])]]]),
     [path.join(py, 'py_bindings.cpp'), [`-I${py}`, ...defs]],
     ...parts.map((f) => [path.join(dir, f), [`-I${py}`]]),
   ];
@@ -194,12 +201,19 @@ if (what === 'runtime-test') {
   // be offered to the other extensions of the process, and memory from libstdc++.so could be freed by the wrong one.
   // (Python's own symbols come from the interpreter)
   // macOS: the system's C++ library; only the entry is visible
-  const link = mac
+  const out = process.env.CXX_LIB_OUT;
+  const link = forC
+    ? mac
+      ? ['-dynamiclib', '-Wl,-x', '-Wl,-exported_symbol,_cpprstats_*', `-Wl,-install_name,@rpath/${path.basename(out)}`, ...units, ...objs, ...libs]
+      : windows
+      ? [`--target=${target}`, '-shared', ...crtFlags, ...crtLink, ...units, ...objs, ...libs, '-Xlinker', `-implib:${process.env.CXX_IMPLIB}`]
+      : ['-shared', '-s', '-static-libstdc++', '-static-libgcc', `-Wl,--version-script=${path.join(own, 'src/exports.map')}`, `-Wl,-soname,${path.basename(out)}`, ...units, ...objs, ...libs, '-lm', '-lpthread', '-ldl']
+    : mac
     ? ['-bundle', '-undefined', 'dynamic_lookup', '-Wl,-x', '-Wl,-exported_symbol,_PyInit__core', ...units, ...objs, ...libs]
     : windows
     ? [`--target=${target}`, '-shared', ...crtFlags, ...crtLink, ...units, ...objs, ...libs, `-L${process.env.PYTHON_LIBS}`, '-lpython3']
     : ['-shared', '-s', '-static-libstdc++', '-static-libgcc', `-Wl,--version-script=${path.join(py, 'exports.map')}`, ...units, ...objs, ...libs, '-lm', '-lpthread', '-ldl'];
-  status ||= run(cxx, [...link, '-o', process.env.PYTHON_OUT]);
+  status ||= run(cxx, [...link, '-o', forC ? out : process.env.PYTHON_OUT]);
 } else {
   console.error(`unknown target ${what}`);
   status = 2;

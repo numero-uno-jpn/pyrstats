@@ -48,6 +48,7 @@ extern double MVT_EPS;
 extern double MVT_MAXPTS;
 extern double MVT_TINY;
 js::Obj<::rs::models::emmeans::EmmSummary> emmSummary(const js::Obj<::rs::models::emmGrid::EmmGrid>& grid, const js::Opt<js::Obj<::rs::models::emmeans::EmmSummaryOptions>>& options__arg = {});
+js::Array<js::String> byOf(const js::String& fn, const js::Obj<::rs::models::emmGrid::EmmGrid>& grid, const js::Opt<std::variant<js::Array<js::String>, js::Null, js::String>>& given);
 js::Obj<::rs::models::emmeans::EmmSummary> summaryOf(const js::String& fn, const js::Obj<::rs::models::emmGrid::EmmGrid>& grid, const js::Obj<::rs::models::emmeans::EmmSummaryOptions>& options);
 js::Array<js::Obj<::rs::_anon::summaryOf_groupsItem>> familyGroups(const js::Obj<::rs::models::emmGrid::EmmGrid>& grid, const js::Array<js::String>& by, bool byGiven);
 extern js::String NO_SIGMA;

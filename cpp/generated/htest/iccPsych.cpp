@@ -71,16 +71,16 @@ double sRatio(const js::Obj<::rs::htest::iccPsych::Scaled>& a, const js::Obj<::r
 // iccPsych.ts:190
 bool sLess(const js::Obj<::rs::htest::iccPsych::Scaled>& a, const js::Obj<::rs::htest::iccPsych::Scaled>& b) {
   auto __d7 = ::rs::htest::iccPsych::inCommon(js::Array<js::Obj<::rs::htest::iccPsych::Scaled>>{a, b});  // iccPsych.ts:191
-  js::Opt<js::Obj<::rs::_anon::inCommon_ResultItem>> x = js::cast<js::Opt<js::Obj<::rs::_anon::inCommon_ResultItem>>>(js::get(__d7, 0.0));
-  js::Opt<js::Obj<::rs::_anon::inCommon_ResultItem>> y = js::cast<js::Opt<js::Obj<::rs::_anon::inCommon_ResultItem>>>(js::get(__d7, 1.0));
+  js::Opt<js::Obj<::rs::_anon::inCommon_ResultItem>> x = __d7.get_opt(0.0);
+  js::Opt<js::Obj<::rs::_anon::inCommon_ResultItem>> y = __d7.get_opt(1.0);
   return (js::deref(js::cast<js::Obj<::rs::_anon::inCommon_ResultItem>>(x), "at")->at < js::deref(js::cast<js::Obj<::rs::_anon::inCommon_ResultItem>>(y), "at")->at);  // iccPsych.ts:192
 }
 
 // iccPsych.ts:194
 bool sLessEq(const js::Obj<::rs::htest::iccPsych::Scaled>& a, const js::Obj<::rs::htest::iccPsych::Scaled>& b) {
   auto __d8 = ::rs::htest::iccPsych::inCommon(js::Array<js::Obj<::rs::htest::iccPsych::Scaled>>{a, b});  // iccPsych.ts:195
-  js::Opt<js::Obj<::rs::_anon::inCommon_ResultItem>> x = js::cast<js::Opt<js::Obj<::rs::_anon::inCommon_ResultItem>>>(js::get(__d8, 0.0));
-  js::Opt<js::Obj<::rs::_anon::inCommon_ResultItem>> y = js::cast<js::Opt<js::Obj<::rs::_anon::inCommon_ResultItem>>>(js::get(__d8, 1.0));
+  js::Opt<js::Obj<::rs::_anon::inCommon_ResultItem>> x = __d8.get_opt(0.0);
+  js::Opt<js::Obj<::rs::_anon::inCommon_ResultItem>> y = __d8.get_opt(1.0);
   return (js::deref(js::cast<js::Obj<::rs::_anon::inCommon_ResultItem>>(x), "at")->at <= js::deref(js::cast<js::Obj<::rs::_anon::inCommon_ResultItem>>(y), "at")->at);  // iccPsych.ts:196
 }
 

@@ -20,6 +20,7 @@ void addMessage(const js::Array<js::String>& list, const js::String& m);
 js::Array<js::Array<double>> principalLoadings(const js::Array<js::Array<double>>& S, const js::Array<double>& diag, double q, std::function<double(double)> clip);
 js::Array<js::Array<double>> outer(const js::Array<js::Array<double>>& L);
 js::Array<js::Array<double>> minres(const js::Array<js::Array<double>>& S0, double q, const js::Array<js::String>& warnings, const js::Array<js::String>& messages);
+extern double MOST_STARTS;
 js::Array<js::Array<double>> signColumns(const js::Array<js::Array<double>>& L, double q);
 js::Obj<::rs::_anon::quartimin_Result> quartimin(const js::Array<js::Array<double>>& L);
 js::Obj<::rs::_anon::oblimin_Result> oblimin(const js::Array<js::Array<double>>& A);

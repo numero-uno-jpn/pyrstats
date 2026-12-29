@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // Builds the Python package from the converted C++ (port/generated, node tools/ts2cpp/convert.mjs --all first).
 //
-//   node tools/python/build.mjs [--generate-only] [--only <module or directory/>,...]
+//   node tools/python/build.mjs [--generate-only | --parts] [--only <module or directory/>,...]
 //
 // Writes the translation units (build/python/_part<n>.cpp: the modules in ES evaluation order, cut into parts that
 // compile apart, each with the binding table of its functions; the objects are linked in the same order, so that the
 // modules initialize in it), the Python functions
 // (python/src/pyrstats/_functions.py and one module per entry of rStats.js) and the extension module
 // (python/src/pyrstats/_core.pyd). PYTHON names the interpreter whose headers and libraries are used.
+// --parts writes the translation units alone and needs no Python (tools/cxx/build.mjs).
 // Windows ARM64 has a folder of its own, build/python/win-arm64, also for its _core.pyd: the files of x64 stay.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -21,9 +22,12 @@ const dev = fs.existsSync(path.join(repo, 'port'));
 const cpp = path.join(repo, dev ? 'port' : 'cpp');
 const generated = path.join(cpp, 'generated');
 const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
-const q = spawnSync(python, ['-c', 'import sys, sysconfig, os; print(sysconfig.get_path("include")); print(os.path.join(sys.base_prefix, "libs")); print(sysconfig.get_platform())'], { encoding: 'utf8' });
+const partsOnly = process.argv.includes('--parts');
+const q = partsOnly
+  ? { status: 0, stdout: `\n\n${process.env.CXX_TARGET?.startsWith('aarch64') && process.platform === 'win32' ? 'win-arm64' : ''}` }
+  : spawnSync(python, ['-c', 'import sys, sysconfig, os; print(sysconfig.get_path("include")); print(os.path.join(sys.base_prefix, "libs")); print(sysconfig.get_platform())'], { encoding: 'utf8' });
 if (q.status !== 0) throw new Error(`cannot run ${python}: ${q.stderr ?? q.error}`);
-const [includeDir, libs, platform] = q.stdout.trim().split(/\r?\n/);
+const [includeDir, libs, platform] = q.stdout.split(/\r?\n/).map((s) => s.trim());
 const out = path.join(repo, 'build/python', platform === 'win-arm64' ? platform : '');
 const pkg = path.join(repo, dev ? 'python' : '', 'src/pyrstats');
 const argv = process.argv.slice(2);
@@ -109,6 +113,11 @@ writeIfChanged(
     `static std::vector<const std::vector<Binding>*> binding_parts() { return {${parts.map((_, i) => `&bindings_${i}()`).join(', ')}}; }`, '}  // namespace rspy', '',
   ].join('\n'),
 );
+
+if (partsOnly) {
+  console.log(`${units.length} modules, ${parts.length} parts`);
+  process.exit(0);
+}
 
 // ---------------------------------------------------------------------------------------------------------------
 // Python: one function per public function, with its options as keyword arguments

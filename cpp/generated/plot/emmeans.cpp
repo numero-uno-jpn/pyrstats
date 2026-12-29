@@ -11,11 +11,11 @@ std::array<js::String, 2> EMM_PLOT_DATA_TYPE_VALUES = js::module_init<std::array
 // emmeans.ts:43
 js::Obj<::rs::_anon::parseIp_Result> parseIp(const js::String& formula) {
   auto __d1 = (js::s_includes(formula, js::String("~")) ? js::s_split(formula, js::String("~")) : js::cast<js::Array<js::String>>(std::array<js::String, 2>{js::String(""), formula}));  // emmeans.ts:44
-  js::Opt<js::String> lhs = js::cast<js::Opt<js::String>>(js::get(__d1, 0.0));
-  js::Opt<js::String> rhs = js::cast<js::Opt<js::String>>(js::get(__d1, 1.0));
+  js::Opt<js::String> lhs = __d1.get_opt(0.0);
+  js::Opt<js::String> rhs = __d1.get_opt(1.0);
   auto __d2 = js::s_split((js::nullish<js::String>(rhs, [&]() { return js::String(""); })), js::String("|"));  // emmeans.ts:45
-  js::Opt<js::String> xs = js::cast<js::Opt<js::String>>(js::get(__d2, 0.0));
-  js::Opt<js::String> bys = js::cast<js::Opt<js::String>>(js::get(__d2, 1.0));
+  js::Opt<js::String> xs = __d2.get_opt(0.0);
+  js::Opt<js::String> bys = __d2.get_opt(1.0);
   auto names = [&](js::Opt<js::String> t) -> js::Array<js::String> { return js::cast<js::Array<js::String>>(js::s_split((js::nullish<js::String>(t, [&]() { return js::String(""); })), js::RegExp("[*:+]", "")).map([&](js::String s) -> js::String { return js::s_trim(s); })).filter([&](js::String s) -> bool { return ((s != std::string_view("", 0)) && (s != std::string_view("1", 1))); }); };  // emmeans.ts:46
   return [&]() { auto __o3 = js::make<::rs::_anon::parseIp_Result>(); __o3->trace = js::fn_of(names, "names")(lhs); __o3->x = js::fn_of(names, "names")(xs); __o3->by = js::fn_of(names, "names")(bys); return __o3; }();  // emmeans.ts:47
 }

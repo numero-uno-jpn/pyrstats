@@ -380,6 +380,8 @@ PyObject* result_getattro(PyObject* self, PyObject* name) {
     for (const auto& k : held(self).keys())
       if ((snake(k) == want || snake(k) + "_" == want) && held(self).get(k, out)) return to_python(out);
     if (held(self).get(want, out)) return to_python(out);
+    for (const auto& k : held(self).empty_fields())
+      if (snake(k) == want || snake(k) + "_" == want || k == want) return Py_NewRef(Py_None);
     fail(PyExc_AttributeError, "this " + held(self).type_name() + " has no field '" + want + "'");
   });
 }

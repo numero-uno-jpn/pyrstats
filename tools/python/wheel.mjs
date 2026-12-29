@@ -17,7 +17,7 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 // (the public repository pyrstats has the package, its licence and the notices at its root)
 const dev = fs.existsSync(path.join(repo, 'port'));
 const home = path.join(repo, dev ? 'python' : '');
-const licences = dev ? '../rStats.js' : '.';
+const licences = dev ? path.relative(repo, path.resolve(repo, process.env.TS2CPP_RSTATS_JS ?? '../rStats.js')) : '.';
 const windows = process.platform === 'win32';
 const mac = process.platform === 'darwin';
 const bin = windows ? 'Scripts/python.exe' : 'bin/python';

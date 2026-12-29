@@ -25,8 +25,8 @@ js::String formatNumber(double x, js::Opt<double> digits__arg) {
     }  // number.ts:16
   }  // number.ts:11
   auto __d1 = js::s_split(js::toExponential(x, js::cast<js::Opt<double>>((digits - 1.0))), js::String("e"));  // number.ts:18
-  js::Opt<js::String> m = js::cast<js::Opt<js::String>>(js::get(__d1, 0.0));
-  js::Opt<js::String> e = js::cast<js::Opt<js::String>>(js::get(__d1, 1.0));
+  js::Opt<js::String> m = __d1.get_opt(0.0);
+  js::Opt<js::String> e = __d1.get_opt(1.0);
   double exp = js::to_number(e);  // number.ts:19
   return js::concat(::rs::format::number::trimZeros(js::cast<js::String>(m)), js::String("e"), ((exp < 0.0) ? js::String("-") : js::String("+")), js::s_padStart(js::to_string(js::Math::abs(exp)), 2.0, js::String("0")));  // number.ts:20
 }

@@ -56,199 +56,316 @@ js::Obj<::rs::timeseries::kalman::StateSpaceModel> modelOf(const js::String& typ
   return [&]() { auto __o4 = js::make<::rs::timeseries::kalman::StateSpaceModel>(); __o4->T = T; __o4->Z = Z; __o4->h = js::get(v, js::ii((js::length(v) - 1.0))); __o4->V = V; __o4->a = a0; __o4->P = P0; __o4->Pn = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); }); return __o4; }();  // structTS.ts:110
 }
 
-// structTS.ts:114
+// structTS.ts:118
 std::array<double, 3> pieces(const js::Array<double>& y, const js::Obj<::rs::timeseries::kalman::StateSpaceModel>& mod) {
-  auto __d5 = mod;  // structTS.ts:115
-  js::Array<js::Array<double>> T = js::deref(__d5, "T")->T;
+  auto __d5 = mod;  // structTS.ts:119
   js::Array<double> Z = js::deref(__d5, "Z")->Z;
   js::Array<js::Array<double>> V = js::deref(__d5, "V")->V;
   double h = js::deref(__d5, "h")->h;
-  double p = js::length(Z);  // structTS.ts:116
-  js::Array<double> a = js::deref(mod, "a")->a.slice();  // structTS.ts:117
-  js::Array<js::Array<double>> P = js::cast<js::Array<js::Array<double>>>(js::deref(mod, "P")->P.map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); }));  // structTS.ts:117
-  double S1 = 0.0;  // structTS.ts:118
-  double S2 = 0.0;  // structTS.ts:118
-  double N = 0.0;  // structTS.ts:118
-  js::Array<js::Array<double>> TP = js::Array<js::Array<double>>::of_length(p);  // structTS.ts:119
+  double p = js::length(Z);  // structTS.ts:119
+  bool seasonal = (p > 2.0);  // structTS.ts:119
+  js::Float64Array a = js::Float64Array(js::Array_from<double>(js::deref(mod, "a")->a));  // structTS.ts:120
+  js::Float64Array P = js::Float64Array(js::Array_from<double>(js::cast<js::Array<double>>(js::deref(mod, "P")->P.flat())));  // structTS.ts:120
+  js::Float64Array M = js::Float64Array((p * p));  // structTS.ts:120
+  js::Float64Array PZ = js::Float64Array(p);  // structTS.ts:120
+  double v0 = js::get(js::get_row(V, js::ii(0.0)), js::ii(0.0));  // structTS.ts:120
+  double v1 = ((p > 1.0) ? js::get(js::get_row(V, js::ii(1.0)), js::ii(1.0)) : 0.0);  // structTS.ts:120
+  double v2 = (seasonal ? js::get(js::get_row(V, js::ii(2.0)), js::ii(2.0)) : 0.0);  // structTS.ts:120
+  double S1 = 0.0;  // structTS.ts:121
+  double S2 = 0.0;  // structTS.ts:121
+  double N = 0.0;  // structTS.ts:121
   for (double yt : js::arg_copy(y)) {
-    (a = js::cast<js::Array<double>>(T.map([&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double s, double v, double k) -> double { return (s + (v * js::get(a, js::ii(k)))); }, 0.0)); })));  // structTS.ts:121
+    if ((p > 1.0)) {
+      (js::ref(a, js::ii(0.0)) += js::get(a, js::ii(1.0)));  // structTS.ts:123
+    }  // structTS.ts:123
+    if (seasonal) {
+      double sum = 0.0;  // structTS.ts:124
+      for (double j = 2.0; (j < p); j++) {
+        (sum += js::get(a, js::ii(j)));  // structTS.ts:124
+      }  // structTS.ts:124
+      for (double j = (p - 1.0); (j > 2.0); j--) {
+        (js::ref(a, js::ii(j)) = js::get(a, js::ii((j - 1.0))));  // structTS.ts:124
+      }  // structTS.ts:124
+      (js::ref(a, js::ii(2.0)) = (-sum));  // structTS.ts:124
+    }  // structTS.ts:124
+    for (double j = 0.0; (j < p); j++) {
+      (js::ref(M, js::ii(j)) = ((p > 1.0) ? (js::get(P, js::ii(j)) + js::get(P, js::ii((p + j)))) : js::get(P, js::ii(j))));  // structTS.ts:127
+      if ((p > 1.0)) {
+        (js::ref(M, js::ii((p + j))) = js::get(P, js::ii((p + j))));  // structTS.ts:128
+      }  // structTS.ts:128
+      if (seasonal) {
+        double sum = 0.0;  // structTS.ts:129
+        for (double i = 2.0; (i < p); i++) {
+          (sum += js::get(P, js::ii(((i * p) + j))));  // structTS.ts:129
+        }  // structTS.ts:129
+        (js::ref(M, js::ii(((2.0 * p) + j))) = (-sum));  // structTS.ts:129
+        for (double i = 3.0; (i < p); i++) {
+          (js::ref(M, js::ii(((i * p) + j))) = js::get(P, js::ii(((((i - 1.0)) * p) + j))));  // structTS.ts:129
+        }  // structTS.ts:129
+      }  // structTS.ts:129
+    }  // structTS.ts:126
     for (double i = 0.0; (i < p); i++) {
-      (js::ref(TP, js::ii(i)) = js::cast<js::Array<double>>(js::get(P, js::ii(0.0)).map([&](double _u, double j) -> double { return js::cast<double>(js::get(T, js::ii(i)).reduce([&](double s, double v, double k) -> double { return (s + (v * js::get(js::get_row(P, js::ii(k)), js::ii(j)))); }, 0.0)); })));  // structTS.ts:122
-    }  // structTS.ts:122
-    (P = js::cast<js::Array<js::Array<double>>>(TP.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(T.map([&](js::Array<double> row, double j) -> double { return (js::cast<double>(r.reduce([&](double s, double v, double k) -> double { return (s + (v * js::get(row, js::ii(k)))); }, 0.0)) + js::get(js::get_row(V, js::ii(i)), js::ii(j))); })); })));  // structTS.ts:123
+      double o = (i * p);  // structTS.ts:133
+      (js::ref(P, js::ii(o)) = ((p > 1.0) ? (js::get(M, js::ii(o)) + js::get(M, js::ii((o + 1.0)))) : js::get(M, js::ii(o))));  // structTS.ts:134
+      if ((p > 1.0)) {
+        (js::ref(P, js::ii((o + 1.0))) = js::get(M, js::ii((o + 1.0))));  // structTS.ts:135
+      }  // structTS.ts:135
+      if (seasonal) {
+        double sum = 0.0;  // structTS.ts:136
+        for (double j = 2.0; (j < p); j++) {
+          (sum += js::get(M, js::ii((o + j))));  // structTS.ts:136
+        }  // structTS.ts:136
+        (js::ref(P, js::ii((o + 2.0))) = (-sum));  // structTS.ts:136
+        for (double j = 3.0; (j < p); j++) {
+          (js::ref(P, js::ii((o + j))) = js::get(M, js::ii(((o + j) - 1.0))));  // structTS.ts:136
+        }  // structTS.ts:136
+      }  // structTS.ts:136
+    }  // structTS.ts:132
+    (js::ref(P, js::ii(0.0)) += v0);  // structTS.ts:138
+    if ((p > 1.0)) {
+      (js::ref(P, js::ii((p + 1.0))) += v1);  // structTS.ts:139
+    }  // structTS.ts:139
+    if (seasonal) {
+      (js::ref(P, js::ii(((2.0 * p) + 2.0))) += v2);  // structTS.ts:140
+    }  // structTS.ts:140
     if (js::Number::isNaN(yt)) {
       continue;
-    }  // structTS.ts:124
-    js::Array<double> PZ = js::cast<js::Array<double>>(P.map([&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double s, double v, double k) -> double { return (s + (v * js::get(Z, js::ii(k)))); }, 0.0)); }));  // structTS.ts:125
-    double F = (js::cast<double>(Z.reduce([&](double s, double z, double k) -> double { return (s + (z * js::get(PZ, js::ii(k)))); }, 0.0)) + h);  // structTS.ts:126
-    double v = (yt - js::cast<double>(Z.reduce([&](double s, double z, double k) -> double { return (s + (z * js::get(a, js::ii(k)))); }, 0.0)));  // structTS.ts:127
-    (S1 += js::Math::log(F));  // structTS.ts:128
-    (S2 += (((v * v)) / F));  // structTS.ts:129
-    N++;  // structTS.ts:130
-    (a = js::cast<js::Array<double>>(a.map([&](double x, double i) -> double { return (x + (((js::get(PZ, js::ii(i)) * v)) / F)); })));  // structTS.ts:131
-    (P = js::cast<js::Array<js::Array<double>>>(P.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double x, double j) -> double { return (x - (((js::get(PZ, js::ii(i)) * js::get(PZ, js::ii(j)))) / F)); })); })));  // structTS.ts:132
-  }  // structTS.ts:120
-  return std::array<double, 3>{S1, S2, N};  // structTS.ts:134
+    }  // structTS.ts:141
+    for (double i = 0.0; (i < p); i++) {
+      (js::ref(PZ, js::ii(i)) = (seasonal ? (js::get(P, js::ii((i * p))) + js::get(P, js::ii(((i * p) + 2.0)))) : js::get(P, js::ii((i * p)))));  // structTS.ts:143
+    }  // structTS.ts:143
+    double F = (((seasonal ? (js::get(PZ, js::ii(0.0)) + js::get(PZ, js::ii(2.0))) : js::get(PZ, js::ii(0.0)))) + h);  // structTS.ts:144
+    double v = (yt - ((seasonal ? (js::get(a, js::ii(0.0)) + js::get(a, js::ii(2.0))) : js::get(a, js::ii(0.0)))));  // structTS.ts:144
+    (S1 += js::Math::log(F));  // structTS.ts:145
+    (S2 += (((v * v)) / F));  // structTS.ts:146
+    N++;  // structTS.ts:147
+    for (double i = 0.0; (i < p); i++) {
+      double g = (js::get(PZ, js::ii(i)) / F);  // structTS.ts:149
+      (js::ref(a, js::ii(i)) += (g * v));  // structTS.ts:150
+      for (double j = 0.0; (j < p); j++) {
+        (js::ref(P, js::ii(((i * p) + j))) -= (g * js::get(PZ, js::ii(j))));  // structTS.ts:151
+      }  // structTS.ts:151
+    }  // structTS.ts:148
+  }  // structTS.ts:122
+  return std::array<double, 3>{S1, S2, N};  // structTS.ts:154
 }
 
-// structTS.ts:154
+double LEAST_RATIO = js::module_init<double>([]() -> double { return 0.000001; }, "structTS.ts:158");  // structTS.ts:158
+js::Array<double> RATIOS = js::module_init<js::Array<double>>([]() -> js::Array<double> { return js::Array<double>{::rs::timeseries::structTS::LEAST_RATIO, 0.0001, 0.01, 1.0}; }, "structTS.ts:159");  // structTS.ts:159
+// structTS.ts:166
+js::Array<js::Array<double>> ratioStarts(double np, std::function<std::array<double, 3>(js::Array<double>)> filter) {
+  js::Array<double> levels = ::rs::timeseries::structTS::RATIOS;  // structTS.ts:167
+  double top = (js::length(levels) - 1.0);  // structTS.ts:167
+  js::Map<js::String, js::Obj<::rs::_anon::ratioStarts_pointsValue>> points = js::Map<js::String, js::Obj<::rs::_anon::ratioStarts_pointsValue>>();  // structTS.ts:168
+  for (double code = 0.0; (code < js::pow(js::length(levels), np)); code++) {
+    js::Array<double> at = js::Array_from_length<double>(np, [&](js::Value _u, double i) -> double { return js::mod(js::Math::floor((code / js::pow(js::length(levels), i))), js::length(levels)); });  // structTS.ts:170
+    if (!at.includes(top)) {
+      continue;
+    }  // structTS.ts:171
+    js::Array<double> ratios = js::cast<js::Array<double>>(at.map([&](double l) -> double { return js::get(levels, l); }));  // structTS.ts:172
+    auto __d6 = js::fn_of(filter, "filter")(ratios);  // structTS.ts:172
+    double S1 = __d6[0];
+    double S2 = __d6[1];
+    double N = __d6[2];
+    double size = (S2 / N);  // structTS.ts:172
+    double value = (S1 + (N * js::Math::log(size)));  // structTS.ts:173
+    if (js::Number::isFinite(value)) {
+      js::cast<js::Map<js::String, js::Obj<::rs::_anon::ratioStarts_pointsValue>>>(points.set(at.join(), [&]() { auto __o7 = js::make<::rs::_anon::ratioStarts_pointsValue>(); __o7->at = at; __o7->value = value; __o7->start = js::cast<js::Array<double>>(ratios.map([&](double r) -> double { return (r * size); })); return __o7; }()));  // structTS.ts:174
+    }  // structTS.ts:174
+  }  // structTS.ts:169
+  auto isLowest = [&](js::Obj<::rs::_anon::ratioStarts_isLowestArg0> __p8) -> bool { js::Array<double> at = js::deref(__p8, "at")->at; double value = js::deref(__p8, "value")->value; return at.every([&](double l, double i) -> bool { return js::Array<double>{(l - 1.0), (l + 1.0)}.every([&](double next) -> bool {
+  js::Opt<js::Obj<::rs::_anon::ratioStarts_pointsValue>> beside = js::cast<js::Opt<js::Obj<::rs::_anon::ratioStarts_pointsValue>>>(points.get(js::cast<js::Array<double>>(at.map([&](double v, double j) -> double { return (((j == i) ? next : v)); })).join()));  // structTS.ts:177
+  return (js::is_undefined(beside) || (js::deref(js::opt_ref(beside), "value")->value >= value));  // structTS.ts:178
+}); }); };  // structTS.ts:176
+  return js::cast<js::Array<js::Array<double>>>(js::array_lit<js::Obj<::rs::_anon::ratioStarts_pointsValue>>{js::spread(js::cast<js::Iter<js::Obj<::rs::_anon::ratioStarts_pointsValue>>>(points.values()))}.a.filter(isLowest).sort([&](js::Obj<::rs::_anon::ratioStarts_pointsValue> a, js::Obj<::rs::_anon::ratioStarts_pointsValue> b) -> double { return (js::deref(a, "value")->value - js::deref(b, "value")->value); }).slice(0.0, js::cast<js::Opt<double>>(3.0)).map([&](js::Obj<::rs::_anon::ratioStarts_pointsValue> __p9) -> js::Array<double> { js::Array<double> start = js::deref(__p9, "start")->start; return start; }));  // structTS.ts:180
+}
+
+// structTS.ts:201
 js::Obj<::rs::timeseries::structTS::StructTSResult> structTS(js::Array<double> x, const js::Opt<js::Obj<::rs::timeseries::structTS::StructTSOptions>>& options__arg) {
-  js::Obj<::rs::timeseries::structTS::StructTSOptions> options = js::defaulted<js::Obj<::rs::timeseries::structTS::StructTSOptions>>(options__arg, [&]() { return [&]() { auto __o7 = js::make<::rs::timeseries::structTS::StructTSOptions>();  return __o7; }(); });
-  if (!js::options_known(options, ::rs::timeseries::structTS::STRUCT_TS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::structTS::STRUCT_TS_KEYS), js::arg_copy(js::String("structTS"))); }  // structTS.ts:156
-  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("optimControl")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::structTS::STRUCT_TS_OPTIM_CONTROL_KEYS), js::arg_copy(js::String("structTS")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("optimControl"))));  // structTS.ts:157
-  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // structTS.ts:158
-  (options = js::na_options(options, {"init", "fixed"}, [&]() -> js::Obj<::rs::timeseries::structTS::StructTSOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::structTS::StructTSOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("init"), js::String("fixed")})); }));  // structTS.ts:159
-  js::Array<double> y = js::Array_from<double>(x);  // structTS.ts:160
-  double n = js::length(y);  // structTS.ts:161
-  double f = js::nullish<double>(js::deref(options, "frequency")->frequency, [&]() { return 1.0; });  // structTS.ts:162
+  js::Obj<::rs::timeseries::structTS::StructTSOptions> options = js::defaulted<js::Obj<::rs::timeseries::structTS::StructTSOptions>>(options__arg, [&]() { return [&]() { auto __o11 = js::make<::rs::timeseries::structTS::StructTSOptions>();  return __o11; }(); });
+  if (!js::options_known(options, ::rs::timeseries::structTS::STRUCT_TS_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::structTS::STRUCT_TS_KEYS), js::arg_copy(js::String("structTS"))); }  // structTS.ts:203
+  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("optimControl")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::structTS::STRUCT_TS_OPTIM_CONTROL_KEYS), js::arg_copy(js::String("structTS")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("optimControl"))));  // structTS.ts:204
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // structTS.ts:205
+  (options = js::na_options(options, {"init", "fixed"}, [&]() -> js::Obj<::rs::timeseries::structTS::StructTSOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::timeseries::structTS::StructTSOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("init"), js::String("fixed")})); }));  // structTS.ts:206
+  js::Array<double> y = js::Array_from<double>(x);  // structTS.ts:207
+  double n = js::length(y);  // structTS.ts:208
+  double f = js::nullish<double>(js::deref(options, "frequency")->frequency, [&]() { return 1.0; });  // structTS.ts:209
   if (!((f > 0.0))) {
-    throw js::RangeError(js::String("'frequency' must be positive"));  // structTS.ts:164
-  }  // structTS.ts:164
-  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return (((f > 1.0) ? js::String("BSM") : js::String("trend"))); });  // structTS.ts:165
-  ::rs::timeseries::structTS::checkType(js::cast<js::Value>(type), f);  // structTS.ts:166
+    throw js::RangeError(js::String("'frequency' must be positive"));  // structTS.ts:211
+  }  // structTS.ts:211
+  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return (((f > 1.0) ? js::String("BSM") : js::String("trend"))); });  // structTS.ts:212
+  ::rs::timeseries::structTS::checkType(js::cast<js::Value>(type), f);  // structTS.ts:213
   if ((n == 0.0)) {
-    throw js::RangeError(js::String("'ts' object must have one or more observations"));  // structTS.ts:167
-  }  // structTS.ts:167
+    throw js::RangeError(js::String("'ts' object must have one or more observations"));  // structTS.ts:214
+  }  // structTS.ts:214
   if (js::Number::isNaN(js::get(y, js::ii(0.0)))) {
-    throw js::RangeError(js::String("the first value of the time series must not be missing"));  // structTS.ts:168
-  }  // structTS.ts:168
-  js::Array<double> obs = y.filter([&](double v) -> bool { return !js::Number::isNaN(v); });  // structTS.ts:169
+    throw js::RangeError(js::String("the first value of the time series must not be missing"));  // structTS.ts:215
+  }  // structTS.ts:215
+  js::Array<double> obs = y.filter([&](double v) -> bool { return !js::Number::isNaN(v); });  // structTS.ts:216
   if (obs.some([&](double v) -> bool { return !js::Number::isFinite(v); })) {
-    throw js::RangeError(js::String("infinite values in the series"));  // structTS.ts:170
-  }  // structTS.ts:170
+    throw js::RangeError(js::String("infinite values in the series"));  // structTS.ts:217
+  }  // structTS.ts:217
   if ((js::length(obs) < 2.0)) {
-    throw js::RangeError(js::String("StructTS needs at least 2 observed values"));  // structTS.ts:171
-  }  // structTS.ts:171
-  double mean = (js::cast<double>(obs.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)) / js::length(obs));  // structTS.ts:172
-  double vxY = ((js::cast<double>(obs.reduce([&](double a, double b) -> double { return (a + js::pow(((b - mean)), 2.0)); }, 0.0)) / ((js::length(obs) - 1.0))) / 100.0);  // structTS.ts:173
+    throw js::RangeError(js::String("StructTS needs at least 2 observed values"));  // structTS.ts:218
+  }  // structTS.ts:218
+  double mean = (js::cast<double>(obs.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)) / js::length(obs));  // structTS.ts:219
+  double vxY = ((js::cast<double>(obs.reduce([&](double a, double b) -> double { return (a + js::pow(((b - mean)), 2.0)); }, 0.0)) / ((js::length(obs) - 1.0))) / 100.0);  // structTS.ts:220
   if ((!((vxY > 0.0)) || obs.every([&](double v) -> bool { return js::seq(v, js::get_opt(obs, js::ii(0.0))); }))) {
-    throw js::RangeError(js::String("the series is constant: the variances cannot be estimated"));  // structTS.ts:176
-  }  // structTS.ts:176
-  double shift = js::get(y, js::ii(0.0));  // structTS.ts:181
-  double sc = js::pow(2.0, js::Math::round(js::Math::log2(js::Math::sqrt((vxY * 100.0)))));  // structTS.ts:181
-  y.forEach([&](double v, double i) -> double { return ((js::ref(y, js::ii(i)) = (((v - shift)) / sc))); });  // structTS.ts:182
-  double vx = (vxY / ((sc * sc)));  // structTS.ts:183
-  js::Array<js::String> names = js::field_get<js::Array<js::String>>(::rs::timeseries::structTS::NAMES, type);  // structTS.ts:184
-  double np = js::length(names);  // structTS.ts:185
-  js::Array<double> fixed = js::cast<js::Array<double>>((js::nullish<js::Array<double>>(js::deref(options, "fixed")->fixed, [&]() { return js::Array<double>::of_length(np).fill(js::NaN); })).map([&](double v) -> double { return (v / ((sc * sc))); }));  // structTS.ts:186
+    throw js::RangeError(js::String("the series is constant: the variances cannot be estimated"));  // structTS.ts:223
+  }  // structTS.ts:223
+  double shift = js::get(y, js::ii(0.0));  // structTS.ts:228
+  double sc = js::pow(2.0, js::Math::round(js::Math::log2(js::Math::sqrt((vxY * 100.0)))));  // structTS.ts:228
+  y.forEach([&](double v, double i) -> double { return ((js::ref(y, js::ii(i)) = (((v - shift)) / sc))); });  // structTS.ts:229
+  double vx = (vxY / ((sc * sc)));  // structTS.ts:230
+  js::Array<js::String> names = js::field_get<js::Array<js::String>>(::rs::timeseries::structTS::NAMES, type);  // structTS.ts:231
+  double np = js::length(names);  // structTS.ts:232
+  js::Array<double> fixed = js::cast<js::Array<double>>((js::nullish<js::Array<double>>(js::deref(options, "fixed")->fixed, [&]() { return js::Array<double>::of_length(np).fill(js::NaN); })).map([&](double v) -> double { return (v / ((sc * sc))); }));  // structTS.ts:233
   if ((js::length(fixed) != np)) {
-    throw js::RangeError(js::concat(js::String("'fixed' must have "), np, js::String(" values ("), names.join(js::String(", ")), js::String(")")));  // structTS.ts:187
-  }  // structTS.ts:187
+    throw js::RangeError(js::concat(js::String("'fixed' must have "), np, js::String(" values ("), names.join(js::String(", ")), js::String(")")));  // structTS.ts:234
+  }  // structTS.ts:234
   if ((js::nullish<js::Array<double>>(js::deref(options, "fixed")->fixed, [&]() { return js::cast<js::Array<double>>(js::Array<js::Undefined>{}); })).some([&](double v) -> bool { return (!js::Number::isNaN(v) && !(((v >= 0.0) && js::Number::isFinite(v)))); })) {
-    throw js::RangeError(js::String("fixed variances must be finite and non-negative"));  // structTS.ts:188
-  }  // structTS.ts:188
-  js::Array<bool> free = js::cast<js::Array<bool>>(fixed.map([&](double v) -> bool { return js::Number::isNaN(v); }));  // structTS.ts:189
+    throw js::RangeError(js::String("fixed variances must be finite and non-negative"));  // structTS.ts:235
+  }  // structTS.ts:235
+  js::Array<bool> free = js::cast<js::Array<bool>>(fixed.map([&](double v) -> bool { return js::Number::isNaN(v); }));  // structTS.ts:236
   if (!free.some([](const auto& __v) { return js::truthy(__v); })) {
-    throw js::RangeError(js::String("all parameters were fixed"));  // structTS.ts:190
-  }  // structTS.ts:190
-  js::Array<double> initY = js::nullish<js::Array<double>>(js::deref(options, "init")->init, [&]() { return js::Array<double>::of_length(np).fill(vxY); });  // structTS.ts:191
+    throw js::RangeError(js::String("all parameters were fixed"));  // structTS.ts:237
+  }  // structTS.ts:237
+  js::Array<double> initY = js::nullish<js::Array<double>>(js::deref(options, "init")->init, [&]() { return js::Array<double>::of_length(np).fill(vxY); });  // structTS.ts:238
   if ((js::length(initY) != np)) {
-    throw js::RangeError(js::concat(js::String("'init' must have "), np, js::String(" values ("), names.join(js::String(", ")), js::String(")")));  // structTS.ts:192
-  }  // structTS.ts:192
+    throw js::RangeError(js::concat(js::String("'init' must have "), np, js::String(" values ("), names.join(js::String(", ")), js::String(")")));  // structTS.ts:239
+  }  // structTS.ts:239
   if (initY.some([&](double v, double i) -> js::Opt<bool> { return js::logical_and<js::Opt<bool>>(js::get_opt(free, i), [&]() { return js::cast<js::Opt<bool>>(!(((v > 0.0) && js::Number::isFinite(v)))); }); })) {
-    throw js::RangeError(js::String("starting values must be positive and finite"));  // structTS.ts:193
-  }  // structTS.ts:193
-  js::Array<double> init = js::cast<js::Array<double>>(initY.map([&](double v) -> double { return (v / ((sc * sc))); }));  // structTS.ts:194
-  auto __d8 = ::rs::timeseries::structTS::structure(type, f);  // structTS.ts:195
-  double p = js::deref(__d8, "p")->p;
-  js::Array<double> a0 = js::array_lit<double>{js::get(y, js::ii(0.0)), js::spread(js::Array<double>::of_length((p - 1.0)).fill(0.0))}.a;  // structTS.ts:196
-  js::Array<js::Array<double>> P0 = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill((1000000.0 * vx)); });  // structTS.ts:197
+    throw js::RangeError(js::String("starting values must be positive and finite"));  // structTS.ts:240
+  }  // structTS.ts:240
+  js::Array<double> init = js::cast<js::Array<double>>(initY.map([&](double v) -> double { return (v / ((sc * sc))); }));  // structTS.ts:241
+  auto __d12 = ::rs::timeseries::structTS::structure(type, f);  // structTS.ts:242
+  double p = js::deref(__d12, "p")->p;
+  js::Array<double> a0 = js::array_lit<double>{js::get(y, js::ii(0.0)), js::spread(js::Array<double>::of_length((p - 1.0)).fill(0.0))}.a;  // structTS.ts:243
+  js::Array<js::Array<double>> P0 = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill((1000000.0 * vx)); });  // structTS.ts:244
   auto full = [=](js::Array<double> th) mutable -> js::Array<double> {
-  double k = 0.0;  // structTS.ts:199
-  return js::cast<js::Array<double>>(fixed.map([&](double v, double i) -> double { return ((js::truthy(js::get_opt(free, i)) ? (js::get(th, js::ii(k++)) * vx) : v)); }));  // structTS.ts:200
-};  // structTS.ts:198
+  double k = 0.0;  // structTS.ts:246
+  return js::cast<js::Array<double>>(fixed.map([&](double v, double i) -> double { return ((js::truthy(js::get_opt(free, i)) ? (js::get(th, js::ii(k++)) * vx) : v)); }));  // structTS.ts:247
+};  // structTS.ts:245
   auto objective = [=](js::Array<double> th) mutable -> double {
-  auto __d9 = ::rs::timeseries::structTS::pieces(y, js::arg_copy(::rs::timeseries::structTS::modelOf(type, f, js::arg_copy(js::fn_of(full, "full")(th)), a0, P0)));  // structTS.ts:203
-  double S1 = __d9[0];
-  double S2 = __d9[1];
-  double N = __d9[2];
-  return (((0.5 * ((S1 + S2)))) / N);  // structTS.ts:204
-};  // structTS.ts:202
-  js::Array<double> start = js::cast<js::Array<double>>(init.filter([&](double _u, double i) -> js::Opt<bool> { return js::get_opt(free, i); }).map([&](double v) -> double { return (v / vx); }));  // structTS.ts:206
-  double nf = js::length(start);  // structTS.ts:207
-  js::Obj<::rs::optim::optim::OptimResult> opt = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(start, objective, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o10 = js::make<::rs::optim::optim::OptimOptions>(); __o10->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o10->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(js::Array<double>::of_length(nf).fill(0.0)); __o10->upper = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(js::Array<double>::of_length(nf).fill(js::Infinity)); if (!js::is_undefined(js::deref(options, "optimControl")->optimControl)) { __o10->control = js::deref(options, "optimControl")->optimControl; } return __o10; }())); });  // structTS.ts:208
-  js::Array<double> variances = js::fn_of(full, "full")(js::cast<js::Array<double>>(js::deref(opt, "par")->par.map([&](double v) -> double { return js::Math::max(0.0, v); })));  // structTS.ts:210
-  js::Obj<::rs::timeseries::kalman::StateSpaceModel> modelZ = ::rs::timeseries::structTS::modelOf(type, f, variances, a0, P0);  // structTS.ts:211
-  auto __d11 = ::rs::timeseries::structTS::pieces(y, modelZ);  // structTS.ts:212
-  double S1 = __d11[0];
-  double S2 = __d11[1];
-  double N = __d11[2];
-  js::Obj<::rs::timeseries::kalman::KalmanRunResult> run = ::rs::timeseries::kalman::kalmanRun(y, modelZ, js::cast<js::Opt<js::Obj<::rs::timeseries::kalman::KalmanOptions>>>([&]() { auto __o12 = js::make<::rs::timeseries::kalman::KalmanOptions>(); __o12->nit = js::cast<js::Opt<double>>((-1.0)); __o12->update = js::cast<js::Opt<bool>>(true); return __o12; }()));  // structTS.ts:213
-  js::Array<js::String> stateNames = ((type == std::string_view("level", 5)) ? js::Array<js::String>{js::String("level")} : ((type == std::string_view("trend", 5)) ? js::Array<js::String>{js::String("level"), js::String("slope")} : js::Array<js::String>{js::String("level"), js::String("slope"), js::String("sea")}));  // structTS.ts:214
-  js::Dict<js::Array<double>> fitted = [&]() { js::Dict<js::Array<double>> __o14;  return __o14; }();  // structTS.ts:215
-  stateNames.forEach([&](js::String nm, double j) -> js::Array<double> { return ((js::ref(fitted, nm) = js::cast<js::Array<double>>(js::deref(run, "states")->states.map([&](js::Array<double> r) -> double { return ((js::get(r, js::ii(j)) * sc) + (((j == 0.0) ? shift : 0.0))); })))); });  // structTS.ts:216
-  js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(js::deref(opt, "warnings")->warnings), js::spread((((js::deref(opt, "convergence")->convergence == 0.0) ? js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}) : js::Array<js::String>{js::concat(js::String("possible convergence problem: 'optim' gave code = "), js::deref(opt, "convergence")->convergence, js::String(" and message \xe2""\x80""\x98"""), js::nullish<js::String>(js::deref(opt, "message")->message, [&]() { return js::String(""); }), js::String("\xe2""\x80""\x99"""))})))}.a;  // structTS.ts:219
-  double logS = (N * js::Math::log(sc));  // structTS.ts:220
-  return js::cast<js::Obj<::rs::timeseries::structTS::StructTSResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::structTS_Anon2>>(js::arg_copy(js::String("structTS")), [&]() { auto __o15 = js::make<::rs::_anon::structTS_Anon2>(); __o15->coef = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(names.map([&](js::String nm, double i) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{nm, ((js::get(variances, js::ii(i)) * sc) * sc)}; }))); __o15->loglik = ((((-0.5) * ((S1 + S2))) - ((0.5 * N) * js::Math::log((2.0 * js::Math::PI)))) - logS); __o15->loglik0 = ((((-0.5) * ((S1 + S2))) + (n * js::Math::log((2.0 * js::Math::PI)))) - logS); __o15->code = js::deref(opt, "convergence")->convergence; __o15->residuals = js::deref(run, "resid")->resid; __o15->fitted = fitted; __o15->model0 = ::rs::timeseries::structTS::rescaleModel(modelZ, shift, sc); __o15->model = ::rs::timeseries::structTS::rescaleModel(js::arg_copy(js::cast<js::Obj<::rs::timeseries::kalman::StateSpaceModel>>(js::deref(run, "mod")->mod)), shift, sc); __o15->data = js::Array_from<double>(x); __o15->type = type; __o15->warnings = warnings; return __o15; }(), js::Array<js::Value>{}));  // structTS.ts:221
+  auto __d13 = ::rs::timeseries::structTS::pieces(y, js::arg_copy(::rs::timeseries::structTS::modelOf(type, f, js::arg_copy(js::fn_of(full, "full")(th)), a0, P0)));  // structTS.ts:250
+  double S1 = __d13[0];
+  double S2 = __d13[1];
+  double N = __d13[2];
+  return (((0.5 * ((S1 + S2)))) / N);  // structTS.ts:251
+};  // structTS.ts:249
+  js::Array<double> start = js::cast<js::Array<double>>(init.filter([&](double _u, double i) -> js::Opt<bool> { return js::get_opt(free, i); }).map([&](double v) -> double { return (v / vx); }));  // structTS.ts:253
+  double nf = js::length(start);  // structTS.ts:254
+  auto search = [&](js::Array<double> from) -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(from, objective, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o14 = js::make<::rs::optim::optim::OptimOptions>(); __o14->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o14->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(js::Array<double>::of_length(nf).fill(0.0)); __o14->upper = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(js::Array<double>::of_length(nf).fill(js::Infinity)); if (!js::is_undefined(js::deref(options, "optimControl")->optimControl)) { __o14->control = js::deref(options, "optimControl")->optimControl; } return __o14; }())); }); };  // structTS.ts:255
+  js::Obj<::rs::optim::optim::OptimResult> opt = js::fn_of(search, "search")(start);  // structTS.ts:256
+  if (((js::is_undefined(js::deref(options, "init")->init) && js::is_undefined(js::deref(options, "optimControl")->optimControl)) && free.every([](const auto& __v) { return js::truthy(__v); }))) {
+    auto climb = [&](js::Array<double> from, double reltol) -> js::Obj<::rs::_anon::structTS_climbRet> {
+  js::Obj<::rs::optim::optim::OptimResult> best = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return [&]() -> js::Obj<::rs::optim::optim::OptimResult> { auto __arg17 = js::cast<js::Array<double>>(from.map([&]() -> double { return 1.0; })); auto __arg18 = [=](js::Array<double> r) mutable -> double {
+  double v = js::fn_of(objective, "objective")(js::cast<js::Array<double>>(r.map([&](double q, double k) -> double { return ((q * q) * js::get(from, js::ii(k))); })));  // structTS.ts:263
+  return (js::Number::isFinite(v) ? v : 1e+300);  // structTS.ts:264
+}; auto __arg19 = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o15 = js::make<::rs::optim::optim::OptimOptions>(); __o15->method = js::cast<js::Opt<js::String>>(js::String("BFGS")); __o15->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o16 = js::make<::rs::optim::optim::OptimControl>(); __o16->reltol = js::cast<js::Opt<double>>(reltol); __o16->ndeps = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(js::cast<js::Array<double>>(from.map([&]() -> double { return 0.00001; }))); return __o16; }()); return __o15; }()); return ::rs::optim::optim::optim(__arg17, __arg18, __arg19); }(); });  // structTS.ts:262
+  return [&]() { auto __o20 = js::make<::rs::_anon::structTS_climbRet>(); __o20->th = js::cast<js::Array<double>>(js::deref(best, "par")->par.map([&](double q, double k) -> double { return ((q * q) * js::get(from, js::ii(k))); })); __o20->value = js::deref(best, "value")->value; return __o20; }();  // structTS.ts:266
+};  // structTS.ts:261
+    double least = (::rs::timeseries::structTS::LEAST_RATIO * js::Math_max_of(js::deref(opt, "par")->par));  // structTS.ts:268
+    js::Array<js::Array<double>> starts = js::array_lit<js::Array<double>>{js::cast<js::Array<double>>(js::deref(opt, "par")->par.map([&](double v) -> double { return js::Math::max(v, least); })), js::spread(::rs::timeseries::structTS::ratioStarts(np, [&](js::Array<double> th) -> std::array<double, 3> { return ::rs::timeseries::structTS::pieces(y, js::arg_copy(::rs::timeseries::structTS::modelOf(type, f, js::arg_copy(js::fn_of(full, "full")(th)), a0, P0))); }))}.a;  // structTS.ts:269
+    auto __d21 = js::cast<js::Array<js::Obj<::rs::_anon::structTS_climbRet>>>(starts.map([&](js::Array<double> from) -> js::Obj<::rs::_anon::structTS_climbRet> { return js::fn_of(climb, "climb")(from, 1e-7); })).sort([&](js::Obj<::rs::_anon::structTS_climbRet> a, js::Obj<::rs::_anon::structTS_climbRet> b) -> double { return (js::deref(a, "value")->value - js::deref(b, "value")->value); });  // structTS.ts:270
+    js::Opt<js::Obj<::rs::_anon::structTS_climbRet>> first = __d21.get_opt(0.0);
+    auto __d22 = js::fn_of(climb, "climb")(js::cast<js::Array<double>>(js::deref(js::cast<js::Obj<::rs::_anon::structTS_climbRet>>(first), "th")->th.map([&](double v) -> double { return js::Math::max(v, (::rs::timeseries::structTS::LEAST_RATIO * js::Math_max_of(js::deref(js::cast<js::Obj<::rs::_anon::structTS_climbRet>>(first), "th")->th))); })), 1e-12);  // structTS.ts:271
+    js::Array<double> th = js::deref(__d22, "th")->th;
+    double value = js::deref(__d22, "value")->value;
+    for (double k = 0.0; (k < np); k++) {
+      js::Array<double> without = js::cast<js::Array<double>>(th.map([&](double v, double i) -> double { return (((i == k) ? 0.0 : v)); }));  // structTS.ts:274
+      double at = js::fn_of(objective, "objective")(without);  // structTS.ts:274
+      if ((at <= (value + 1e-10))) {
+        (th = without);  // structTS.ts:275
+        (value = js::Math::min(at, value));  // structTS.ts:275
+      }  // structTS.ts:275
+    }  // structTS.ts:273
+    if (((((js::deref(opt, "value")->value - value)) * js::length(obs)) > 0.01)) {
+      (opt = [&]() { auto __o23 = js::make<::rs::optim::optim::OptimResult>(); js::spread_fields(__o23, opt); __o23->par = th; __o23->value = value; __o23->convergence = 0.0; return __o23; }());  // structTS.ts:277
+    }  // structTS.ts:277
+  }  // structTS.ts:260
+  js::Array<double> variances = js::fn_of(full, "full")(js::cast<js::Array<double>>(js::deref(opt, "par")->par.map([&](double v) -> double { return js::Math::max(0.0, v); })));  // structTS.ts:280
+  js::Obj<::rs::timeseries::kalman::StateSpaceModel> modelZ = ::rs::timeseries::structTS::modelOf(type, f, variances, a0, P0);  // structTS.ts:281
+  auto __d24 = ::rs::timeseries::structTS::pieces(y, modelZ);  // structTS.ts:282
+  double S1 = __d24[0];
+  double S2 = __d24[1];
+  double N = __d24[2];
+  js::Obj<::rs::timeseries::kalman::KalmanRunResult> run = ::rs::timeseries::kalman::kalmanRun(y, modelZ, js::cast<js::Opt<js::Obj<::rs::timeseries::kalman::KalmanOptions>>>([&]() { auto __o25 = js::make<::rs::timeseries::kalman::KalmanOptions>(); __o25->nit = js::cast<js::Opt<double>>((-1.0)); __o25->update = js::cast<js::Opt<bool>>(true); return __o25; }()));  // structTS.ts:283
+  js::Array<js::String> stateNames = ((type == std::string_view("level", 5)) ? js::Array<js::String>{js::String("level")} : ((type == std::string_view("trend", 5)) ? js::Array<js::String>{js::String("level"), js::String("slope")} : js::Array<js::String>{js::String("level"), js::String("slope"), js::String("sea")}));  // structTS.ts:284
+  js::Dict<js::Array<double>> fitted = [&]() { js::Dict<js::Array<double>> __o27;  return __o27; }();  // structTS.ts:285
+  stateNames.forEach([&](js::String nm, double j) -> js::Array<double> { return ((js::ref(fitted, nm) = js::cast<js::Array<double>>(js::deref(run, "states")->states.map([&](js::Array<double> r) -> double { return ((js::get(r, js::ii(j)) * sc) + (((j == 0.0) ? shift : 0.0))); })))); });  // structTS.ts:286
+  js::Array<js::String> warnings = js::array_lit<js::String>{js::spread(js::deref(opt, "warnings")->warnings), js::spread((((js::deref(opt, "convergence")->convergence == 0.0) ? js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}) : js::Array<js::String>{js::concat(js::String("possible convergence problem: 'optim' gave code = "), js::deref(opt, "convergence")->convergence, js::String(" and message \xe2""\x80""\x98"""), js::nullish<js::String>(js::deref(opt, "message")->message, [&]() { return js::String(""); }), js::String("\xe2""\x80""\x99"""))})))}.a;  // structTS.ts:289
+  double logS = (N * js::Math::log(sc));  // structTS.ts:290
+  return js::cast<js::Obj<::rs::timeseries::structTS::StructTSResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::structTS_Anon4>>(js::arg_copy(js::String("structTS")), [&]() { auto __o28 = js::make<::rs::_anon::structTS_Anon4>(); __o28->coef = js::Object_fromEntries<js::Dict<double>>(js::cast<js::Array<std::tuple<js::String, double>>>(names.map([&](js::String nm, double i) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{nm, ((js::get(variances, js::ii(i)) * sc) * sc)}; }))); __o28->loglik = ((((-0.5) * ((S1 + S2))) - ((0.5 * N) * js::Math::log((2.0 * js::Math::PI)))) - logS); __o28->loglik0 = ((((-0.5) * ((S1 + S2))) + (n * js::Math::log((2.0 * js::Math::PI)))) - logS); __o28->code = js::deref(opt, "convergence")->convergence; __o28->residuals = js::deref(run, "resid")->resid; __o28->fitted = fitted; __o28->model0 = ::rs::timeseries::structTS::rescaleModel(modelZ, shift, sc); __o28->model = ::rs::timeseries::structTS::rescaleModel(js::arg_copy(js::cast<js::Obj<::rs::timeseries::kalman::StateSpaceModel>>(js::deref(run, "mod")->mod)), shift, sc); __o28->data = js::Array_from<double>(x); __o28->type = type; __o28->warnings = warnings; return __o28; }(), js::Array<js::Value>{}));  // structTS.ts:291
 }
 
-// structTS.ts:277
+// structTS.ts:347
 js::Array<double> naKalman(js::Array<double> x, const js::Opt<js::Obj<::rs::timeseries::structTS::NaKalmanOptions>>& options__arg) {
-  js::Obj<::rs::timeseries::structTS::NaKalmanOptions> options = js::defaulted<js::Obj<::rs::timeseries::structTS::NaKalmanOptions>>(options__arg, [&]() { return [&]() { auto __o17 = js::make<::rs::timeseries::structTS::NaKalmanOptions>();  return __o17; }(); });
-  if (!js::options_known(options, ::rs::timeseries::structTS::NA_KALMAN_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::structTS::NA_KALMAN_KEYS), js::arg_copy(js::String("naKalman"))); }  // structTS.ts:279
-  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // structTS.ts:280
-  js::Array<double> out = js::Array_from<double>(x);  // structTS.ts:281
-  double f = js::nullish<double>(js::deref(options, "frequency")->frequency, [&]() { return 1.0; });  // structTS.ts:282
+  js::Obj<::rs::timeseries::structTS::NaKalmanOptions> options = js::defaulted<js::Obj<::rs::timeseries::structTS::NaKalmanOptions>>(options__arg, [&]() { return [&]() { auto __o30 = js::make<::rs::timeseries::structTS::NaKalmanOptions>();  return __o30; }(); });
+  if (!js::options_known(options, ::rs::timeseries::structTS::NA_KALMAN_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::structTS::NA_KALMAN_KEYS), js::arg_copy(js::String("naKalman"))); }  // structTS.ts:349
+  (x = js::na_numbers(x, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(x); }));  // structTS.ts:350
+  js::Array<double> out = js::Array_from<double>(x);  // structTS.ts:351
+  double f = js::nullish<double>(js::deref(options, "frequency")->frequency, [&]() { return 1.0; });  // structTS.ts:352
   if (!((f > 0.0))) {
-    throw js::RangeError(js::String("'frequency' must be positive"));  // structTS.ts:283
-  }  // structTS.ts:283
-  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return (((f > 1.0) ? js::String("BSM") : js::String("trend"))); });  // structTS.ts:284
-  ::rs::timeseries::structTS::checkType(js::cast<js::Value>(type), f);  // structTS.ts:285
+    throw js::RangeError(js::String("'frequency' must be positive"));  // structTS.ts:353
+  }  // structTS.ts:353
+  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return (((f > 1.0) ? js::String("BSM") : js::String("trend"))); });  // structTS.ts:354
+  ::rs::timeseries::structTS::checkType(js::cast<js::Value>(type), f);  // structTS.ts:355
   if (out.some([&](double v) -> bool { return ((v == js::Infinity) || (v == (-js::Infinity))); })) {
-    throw js::RangeError(js::String("naKalman: infinite values in the series"));  // structTS.ts:286
-  }  // structTS.ts:286
+    throw js::RangeError(js::String("naKalman: infinite values in the series"));  // structTS.ts:356
+  }  // structTS.ts:356
   if (!out.some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); }))) {
-    return out;  // structTS.ts:287
-  }  // structTS.ts:287
-  js::Array<double> obs = out.filter([&](double v) -> bool { return !js::Number::isNaN(v); });  // structTS.ts:288
+    return out;  // structTS.ts:357
+  }  // structTS.ts:357
+  js::Array<double> obs = out.filter([&](double v) -> bool { return !js::Number::isNaN(v); });  // structTS.ts:358
   if ((js::length(obs) < 3.0)) {
-    throw js::RangeError(js::concat(js::String("naKalman: at least 3 observed values are needed (got "), js::length(obs), js::String(")")));  // structTS.ts:289
-  }  // structTS.ts:289
+    throw js::RangeError(js::concat(js::String("naKalman: at least 3 observed values are needed (got "), js::length(obs), js::String(")")));  // structTS.ts:359
+  }  // structTS.ts:359
   if (obs.every([&](double v) -> bool { return js::seq(v, js::get_opt(obs, js::ii(0.0))); })) {
-    ::rs::internal::warnings::reportWarnings(js::arg_copy(js::String("naKalman")), js::arg_copy(js::Array<js::String>{js::String("the observed values are all equal: the missing values are filled with that value")}));  // structTS.ts:291
-    return js::cast<js::Array<double>>(out.map([&](double v) -> double { return ((js::Number::isNaN(v) ? js::get(obs, js::ii(0.0)) : v)); }));  // structTS.ts:292
-  }  // structTS.ts:290
-  js::Array<double> z = out.slice();  // structTS.ts:295
+    ::rs::internal::warnings::reportWarnings(js::arg_copy(js::String("naKalman")), js::arg_copy(js::Array<js::String>{js::String("the observed values are all equal: the missing values are filled with that value")}));  // structTS.ts:361
+    return js::cast<js::Array<double>>(out.map([&](double v) -> double { return ((js::Number::isNaN(v) ? js::get(obs, js::ii(0.0)) : v)); }));  // structTS.ts:362
+  }  // structTS.ts:360
+  js::Array<double> z = out.slice();  // structTS.ts:365
   if (js::Number::isNaN(js::get(z, js::ii(0.0)))) {
-    (js::ref(z, js::ii(0.0)) = js::get(obs, js::ii(0.0)));  // structTS.ts:296
-  }  // structTS.ts:296
-  js::Obj<::rs::timeseries::structTS::StructTSResult> fit = ::rs::internal::warnings::unreported<js::Obj<::rs::timeseries::structTS::StructTSResult>>([&]() -> js::Obj<::rs::timeseries::structTS::StructTSResult> { return ::rs::timeseries::structTS::structTS(z, js::cast<js::Opt<js::Obj<::rs::timeseries::structTS::StructTSOptions>>>([&]() { auto __o18 = js::make<::rs::timeseries::structTS::StructTSOptions>(); __o18->type = js::cast<js::Opt<js::String>>(type); __o18->frequency = js::cast<js::Opt<double>>(f); return __o18; }())); });  // structTS.ts:297
-  js::Dict<js::Array<double>> s = ::rs::timeseries::structTS::tsSmooth(fit);  // structTS.ts:298
-  ::rs::internal::warnings::reportWarnings(js::arg_copy(js::String("naKalman")), js::arg_copy(js::deref(fit, "warnings")->warnings));  // structTS.ts:299
-  return js::cast<js::Array<double>>(out.map([&](double v, double i) -> double { return ((js::Number::isNaN(v) ? (js::get_elem<double>(js::get_opt(s, js::String("level")), i) + (((type == std::string_view("BSM", 3)) ? js::get_elem<double>(js::get_opt(s, js::String("sea")), i) : 0.0))) : v)); }));  // structTS.ts:300
+    (js::ref(z, js::ii(0.0)) = js::get(obs, js::ii(0.0)));  // structTS.ts:366
+  }  // structTS.ts:366
+  js::Obj<::rs::timeseries::structTS::StructTSResult> fit = ::rs::internal::warnings::unreported<js::Obj<::rs::timeseries::structTS::StructTSResult>>([&]() -> js::Obj<::rs::timeseries::structTS::StructTSResult> { return ::rs::timeseries::structTS::structTS(z, js::cast<js::Opt<js::Obj<::rs::timeseries::structTS::StructTSOptions>>>([&]() { auto __o31 = js::make<::rs::timeseries::structTS::StructTSOptions>(); __o31->type = js::cast<js::Opt<js::String>>(type); __o31->frequency = js::cast<js::Opt<double>>(f); return __o31; }())); });  // structTS.ts:367
+  js::Dict<js::Array<double>> s = ::rs::timeseries::structTS::tsSmooth(fit);  // structTS.ts:368
+  ::rs::internal::warnings::reportWarnings(js::arg_copy(js::String("naKalman")), js::arg_copy(js::deref(fit, "warnings")->warnings));  // structTS.ts:369
+  return js::cast<js::Array<double>>(out.map([&](double v, double i) -> double { return ((js::Number::isNaN(v) ? (js::get_elem<double>(js::get_opt(s, js::String("level")), i) + (((type == std::string_view("BSM", 3)) ? js::get_elem<double>(js::get_opt(s, js::String("sea")), i) : 0.0))) : v)); }));  // structTS.ts:370
 }
 
-// structTS.ts:317
+// structTS.ts:387
 js::Dict<js::Array<double>> tsSmooth(const js::Obj<::rs::timeseries::structTS::StructTSResult>& fit) {
-  js::Array<double> obs = js::deref(fit, "data")->data.filter([&](double v) -> bool { return !js::Number::isNaN(v); });  // structTS.ts:319
-  double mean = (js::cast<double>(obs.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)) / js::length(obs));  // structTS.ts:320
-  double sd = js::Math::sqrt((js::cast<double>(obs.reduce([&](double a, double b) -> double { return (a + js::pow(((b - mean)), 2.0)); }, 0.0)) / ((js::length(obs) - 1.0))));  // structTS.ts:321
-  double shift = js::get(js::deref(fit, "data")->data, js::ii(0.0));  // structTS.ts:322
-  double sc = ((sd > 0.0) ? js::pow(2.0, js::Math::round(js::Math::log2(sd))) : 1.0);  // structTS.ts:322
-  js::Array<double> z = js::cast<js::Array<double>>(js::deref(fit, "data")->data.map([&](double v) -> double { return (((v - shift)) / sc); }));  // structTS.ts:323
-  js::Obj<::rs::timeseries::kalman::KalmanSmoothResult> s = ::rs::timeseries::kalman::kalmanSmooth(z, ::rs::timeseries::structTS::rescaleModel(js::arg_copy(js::deref(fit, "model0")->model0), ((-shift) / sc), (1.0 / sc)), js::cast<js::Opt<js::Obj<::rs::_anon::kalmanSmooth_options>>>([&]() { auto __o19 = js::make<::rs::_anon::kalmanSmooth_options>(); __o19->nit = js::cast<js::Opt<double>>((-1.0)); return __o19; }()));  // structTS.ts:324
-  js::Array<js::String> stateNames = ((js::deref(fit, "type")->type == std::string_view("level", 5)) ? js::Array<js::String>{js::String("level")} : ((js::deref(fit, "type")->type == std::string_view("trend", 5)) ? js::Array<js::String>{js::String("level"), js::String("slope")} : js::Array<js::String>{js::String("level"), js::String("slope"), js::String("sea")}));  // structTS.ts:325
-  return js::Object_fromEntries<js::Dict<js::Array<double>>>(js::cast<js::Array<std::tuple<js::String, js::Array<double>>>>(stateNames.map([&](js::String nm, double j) -> std::tuple<js::String, js::Array<double>> { return std::tuple<js::String, js::Array<double>>{nm, js::cast<js::Array<double>>(js::deref(s, "smooth")->smooth.map([&](js::Array<double> r) -> double { return ((js::get(r, js::ii(j)) * sc) + (((j == 0.0) ? shift : 0.0))); }))}; })));  // structTS.ts:326
+  js::Array<double> obs = js::deref(fit, "data")->data.filter([&](double v) -> bool { return !js::Number::isNaN(v); });  // structTS.ts:389
+  double mean = (js::cast<double>(obs.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)) / js::length(obs));  // structTS.ts:390
+  double sd = js::Math::sqrt((js::cast<double>(obs.reduce([&](double a, double b) -> double { return (a + js::pow(((b - mean)), 2.0)); }, 0.0)) / ((js::length(obs) - 1.0))));  // structTS.ts:391
+  double shift = js::get(js::deref(fit, "data")->data, js::ii(0.0));  // structTS.ts:392
+  double sc = ((sd > 0.0) ? js::pow(2.0, js::Math::round(js::Math::log2(sd))) : 1.0);  // structTS.ts:392
+  js::Array<double> z = js::cast<js::Array<double>>(js::deref(fit, "data")->data.map([&](double v) -> double { return (((v - shift)) / sc); }));  // structTS.ts:393
+  js::Obj<::rs::timeseries::kalman::KalmanSmoothResult> s = ::rs::timeseries::kalman::kalmanSmooth(z, ::rs::timeseries::structTS::rescaleModel(js::arg_copy(js::deref(fit, "model0")->model0), ((-shift) / sc), (1.0 / sc)), js::cast<js::Opt<js::Obj<::rs::_anon::kalmanSmooth_options>>>([&]() { auto __o32 = js::make<::rs::_anon::kalmanSmooth_options>(); __o32->nit = js::cast<js::Opt<double>>((-1.0)); return __o32; }()));  // structTS.ts:394
+  js::Array<js::String> stateNames = ((js::deref(fit, "type")->type == std::string_view("level", 5)) ? js::Array<js::String>{js::String("level")} : ((js::deref(fit, "type")->type == std::string_view("trend", 5)) ? js::Array<js::String>{js::String("level"), js::String("slope")} : js::Array<js::String>{js::String("level"), js::String("slope"), js::String("sea")}));  // structTS.ts:395
+  return js::Object_fromEntries<js::Dict<js::Array<double>>>(js::cast<js::Array<std::tuple<js::String, js::Array<double>>>>(stateNames.map([&](js::String nm, double j) -> std::tuple<js::String, js::Array<double>> { return std::tuple<js::String, js::Array<double>>{nm, js::cast<js::Array<double>>(js::deref(s, "smooth")->smooth.map([&](js::Array<double> r) -> double { return ((js::get(r, js::ii(j)) * sc) + (((j == 0.0) ? shift : 0.0))); }))}; })));  // structTS.ts:396
 }
 
-// structTS.ts:330
+// structTS.ts:400
 js::Obj<::rs::timeseries::kalman::StateSpaceModel> rescaleModel(const js::Obj<::rs::timeseries::kalman::StateSpaceModel>& mod, double shift, double sc) {
-  double s2 = (sc * sc);  // structTS.ts:331
-  auto sq = [&](js::Array<js::Array<double>> m) -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(m.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v * s2); })); })); };  // structTS.ts:332
-  return [&]() { auto __o20 = js::make<::rs::timeseries::kalman::StateSpaceModel>(); js::spread_fields(__o20, mod); __o20->a = js::cast<js::Array<double>>(js::deref(mod, "a")->a.map([&](double v, double j) -> double { return ((v * sc) + (((j == 0.0) ? shift : 0.0))); })); __o20->P = js::fn_of(sq, "sq")(js::deref(mod, "P")->P); __o20->Pn = js::fn_of(sq, "sq")(js::deref(mod, "Pn")->Pn); __o20->V = js::fn_of(sq, "sq")(js::deref(mod, "V")->V); __o20->h = (js::deref(mod, "h")->h * s2); return __o20; }();  // structTS.ts:333
+  double s2 = (sc * sc);  // structTS.ts:401
+  auto sq = [&](js::Array<js::Array<double>> m) -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(m.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v * s2); })); })); };  // structTS.ts:402
+  return [&]() { auto __o33 = js::make<::rs::timeseries::kalman::StateSpaceModel>(); js::spread_fields(__o33, mod); __o33->a = js::cast<js::Array<double>>(js::deref(mod, "a")->a.map([&](double v, double j) -> double { return ((v * sc) + (((j == 0.0) ? shift : 0.0))); })); __o33->P = js::fn_of(sq, "sq")(js::deref(mod, "P")->P); __o33->Pn = js::fn_of(sq, "sq")(js::deref(mod, "Pn")->Pn); __o33->V = js::fn_of(sq, "sq")(js::deref(mod, "V")->V); __o33->h = (js::deref(mod, "h")->h * s2); return __o33; }();  // structTS.ts:403
 }
 
-// structTS.ts:372
+// structTS.ts:442
 js::Obj<::rs::timeseries::structTS::TsdiagResult> tsdiag(const std::variant<js::Obj<::rs::timeseries::arima::ArimaResult>, js::Obj<::rs::timeseries::structTS::StructTSResult>>& fit, const js::Opt<js::Obj<::rs::_anon::tsdiag_options>>& options__arg) {
-  js::Obj<::rs::_anon::tsdiag_options> options = js::defaulted<js::Obj<::rs::_anon::tsdiag_options>>(options__arg, [&]() { return [&]() { auto __o22 = js::make<::rs::_anon::tsdiag_options>();  return __o22; }(); });
-  if (!js::options_known(options, ::rs::timeseries::structTS::TSDIAG_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::structTS::TSDIAG_KEYS), js::arg_copy(js::String("tsdiag"))); }  // structTS.ts:374
-  double gofLag = js::nullish<double>(js::deref(options, "gofLag")->gofLag, [&]() { return 10.0; });  // structTS.ts:375
+  js::Obj<::rs::_anon::tsdiag_options> options = js::defaulted<js::Obj<::rs::_anon::tsdiag_options>>(options__arg, [&]() { return [&]() { auto __o35 = js::make<::rs::_anon::tsdiag_options>();  return __o35; }(); });
+  if (!js::options_known(options, ::rs::timeseries::structTS::TSDIAG_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::timeseries::structTS::TSDIAG_KEYS), js::arg_copy(js::String("tsdiag"))); }  // structTS.ts:444
+  double gofLag = js::nullish<double>(js::deref(options, "gofLag")->gofLag, [&]() { return 10.0; });  // structTS.ts:445
   if (!((gofLag > 0.0))) {
-    throw js::RangeError(js::String("'gofLag' must be positive"));  // structTS.ts:377
-  }  // structTS.ts:377
-  js::Array<double> rs_ = (js::has_in(fit, js::String("model0")) ? js::deref(js::alt<js::Obj<::rs::timeseries::structTS::StructTSResult>>(fit), "residuals")->residuals : js::cast<js::Array<double>>(js::deref((js::alt_or_null<js::Obj<::rs::timeseries::arima::ArimaResult>>(fit)), "residuals")->residuals.map([&](double v) -> double { return (v / js::Math::sqrt(js::deref((js::alt_or_null<js::Obj<::rs::timeseries::arima::ArimaResult>>(fit)), "sigma2")->sigma2)); })));  // structTS.ts:378
-  js::Obj<::rs::timeseries::acf::AcfResult> a = ::rs::internal::warnings::unreported<js::Obj<::rs::timeseries::acf::AcfResult>>([&]() -> js::Obj<::rs::timeseries::acf::AcfResult> { return ::rs::timeseries::acf::acf(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(rs_), js::cast<js::Opt<js::Obj<::rs::timeseries::acf::AcfOptions>>>([&]() { auto __o23 = js::make<::rs::timeseries::acf::AcfOptions>(); __o23->naAction = js::cast<js::Opt<js::String>>(js::String("pass")); return __o23; }())); });  // structTS.ts:379
-  return ::rs::internal::warnings::reported<js::Obj<::rs::timeseries::structTS::TsdiagResult>>(js::arg_copy(js::String("tsdiag")), [&]() { auto __o24 = js::make<::rs::timeseries::structTS::TsdiagResult>(); __o24->stdResiduals = rs_; __o24->acf = js::deref(a, "acf")->acf; __o24->acfBand = (js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(0.975)))) / js::Math::sqrt(js::length(rs_))); __o24->pValues = js::Array_from_length<double>(js::Math::max(1.0, js::Math::floor(gofLag)), [&](js::Value _u, double i) -> double { return js::deref(::rs::internal::warnings::unreported<js::Obj<::rs::_anon::boxTest_Result>>([&]() -> js::Obj<::rs::_anon::boxTest_Result> { return ::rs::timeseries::statsTs::boxTest(rs_, js::cast<js::Opt<js::Obj<::rs::timeseries::statsTs::BoxTestOptions>>>([&]() { auto __o25 = js::make<::rs::timeseries::statsTs::BoxTestOptions>(); __o25->lag = js::cast<js::Opt<double>>((i + 1.0)); __o25->type = js::cast<js::Opt<js::String>>(js::String("Ljung-Box")); __o25->fitdf = js::cast<js::Opt<double>>(0.0); return __o25; }())); }), "pValue")->pValue; }); __o24->warnings = js::visit_ref<js::Array<js::String>>(fit, [&](const auto& __v26) -> const js::Array<js::String>& { return __v26->warnings; }).slice(); return __o24; }(), js::Array<js::Value>{js::cast<js::Value>(fit)});  // structTS.ts:380
+    throw js::RangeError(js::String("'gofLag' must be positive"));  // structTS.ts:447
+  }  // structTS.ts:447
+  js::Array<double> rs_ = (js::has_in(fit, js::String("model0")) ? js::deref(js::alt<js::Obj<::rs::timeseries::structTS::StructTSResult>>(fit), "residuals")->residuals : js::cast<js::Array<double>>(js::deref((js::alt_or_null<js::Obj<::rs::timeseries::arima::ArimaResult>>(fit)), "residuals")->residuals.map([&](double v) -> double { return (v / js::Math::sqrt(js::deref((js::alt_or_null<js::Obj<::rs::timeseries::arima::ArimaResult>>(fit)), "sigma2")->sigma2)); })));  // structTS.ts:448
+  js::Obj<::rs::timeseries::acf::AcfResult> a = ::rs::internal::warnings::unreported<js::Obj<::rs::timeseries::acf::AcfResult>>([&]() -> js::Obj<::rs::timeseries::acf::AcfResult> { return ::rs::timeseries::acf::acf(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(rs_), js::cast<js::Opt<js::Obj<::rs::timeseries::acf::AcfOptions>>>([&]() { auto __o36 = js::make<::rs::timeseries::acf::AcfOptions>(); __o36->naAction = js::cast<js::Opt<js::String>>(js::String("pass")); return __o36; }())); });  // structTS.ts:449
+  return ::rs::internal::warnings::reported<js::Obj<::rs::timeseries::structTS::TsdiagResult>>(js::arg_copy(js::String("tsdiag")), [&]() { auto __o37 = js::make<::rs::timeseries::structTS::TsdiagResult>(); __o37->stdResiduals = rs_; __o37->acf = js::deref(a, "acf")->acf; __o37->acfBand = (js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(0.975)))) / js::Math::sqrt(js::length(rs_))); __o37->pValues = js::Array_from_length<double>(js::Math::max(1.0, js::Math::floor(gofLag)), [&](js::Value _u, double i) -> double { return js::deref(::rs::internal::warnings::unreported<js::Obj<::rs::_anon::boxTest_Result>>([&]() -> js::Obj<::rs::_anon::boxTest_Result> { return ::rs::timeseries::statsTs::boxTest(rs_, js::cast<js::Opt<js::Obj<::rs::timeseries::statsTs::BoxTestOptions>>>([&]() { auto __o38 = js::make<::rs::timeseries::statsTs::BoxTestOptions>(); __o38->lag = js::cast<js::Opt<double>>((i + 1.0)); __o38->type = js::cast<js::Opt<js::String>>(js::String("Ljung-Box")); __o38->fitdf = js::cast<js::Opt<double>>(0.0); return __o38; }())); }), "pValue")->pValue; }); __o37->warnings = js::visit_ref<js::Array<js::String>>(fit, [&](const auto& __v39) -> const js::Array<js::String>& { return __v39->warnings; }).slice(); return __o37; }(), js::Array<js::Value>{js::cast<js::Value>(fit)});  // structTS.ts:450
 }
 
 }  // namespace rs::timeseries::structTS

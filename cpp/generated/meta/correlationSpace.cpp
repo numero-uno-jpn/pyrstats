@@ -362,8 +362,8 @@ js::Opt<std::function<js::Opt<double>(double, double)>> withChords(double q, std
     auto next = [&](double i) -> js::Array<double> { return js::array_lit<double>{js::spread(left)}.a.filter([&](double j) -> bool { return js::fn_of(given, "given")(i, j); }); };  // correlationSpace.ts:254
     double i = js::cast<double>(js::array_lit<double>{js::spread(left)}.a.find([&](double z) -> bool { return (js::length(js::fn_of(next, "next")(z)) <= 2.0); }));  // correlationSpace.ts:254
     auto __d29 = js::fn_of(next, "next")(i);  // correlationSpace.ts:255
-    js::Opt<double> a = js::cast<js::Opt<double>>(js::get(__d29, 0.0));
-    js::Opt<double> b = js::cast<js::Opt<double>>(js::get(__d29, 1.0));
+    js::Opt<double> a = __d29.get_opt(0.0);
+    js::Opt<double> b = __d29.get_opt(1.0);
     left.delete_(i);  // correlationSpace.ts:256
     if (((js::is_undefined(a) || js::is_undefined(b)) || js::fn_of(given, "given")(js::cast<double>(a), js::cast<double>(b)))) {
       continue;
@@ -420,8 +420,8 @@ bool joinsFour(double q, std::function<bool(double, double)> given) {
       return true;  // correlationSpace.ts:291
     }  // correlationSpace.ts:291
     auto __d30 = js::get(next, i);  // correlationSpace.ts:292
-    js::Opt<double> a = js::cast<js::Opt<double>>(js::get(js::Array_from<double>(__d30), 0.0));
-    js::Opt<double> b = js::cast<js::Opt<double>>(js::get(js::Array_from<double>(__d30), 1.0));
+    js::Opt<double> a = js::Array_from<double>(__d30).get_opt(0.0);
+    js::Opt<double> b = js::Array_from<double>(__d30).get_opt(1.0);
     for (js::Set<double> z : js::arg_copy(next)) {
       z.delete_(i);  // correlationSpace.ts:293
     }  // correlationSpace.ts:293

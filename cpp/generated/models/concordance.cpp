@@ -31,7 +31,7 @@ js::Obj<::rs::models::concordance::ConcordanceResult> concordance(std::variant<j
     if (!js::is_undefined(js::deref(js::opt_ref(data), "start")->start)) {
       throw js::RangeError(js::String("concordance: a counting-process fit is not supported"));  // concordance.ts:120
     }  // concordance.ts:120
-    js::Obj<::rs::models::concordance::ConcordanceOptions> opts = js::alt_or_null<js::Obj<::rs::models::concordance::ConcordanceOptions>>((js::nullish<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Obj<::rs::models::concordance::ConcordanceOptions>>>(status, [&]() { return js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Obj<::rs::models::concordance::ConcordanceOptions>>>([&]() { auto __o3 = js::make<::rs::models::concordance::ConcordanceOptions>();  return __o3; }()); })));  // concordance.ts:121
+    js::Obj<::rs::models::concordance::ConcordanceOptions> opts = js::alt_options<js::Obj<::rs::models::concordance::ConcordanceOptions>>((js::nullish<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Obj<::rs::models::concordance::ConcordanceOptions>>>(status, [&]() { return js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Obj<::rs::models::concordance::ConcordanceOptions>>>([&]() { auto __o3 = js::make<::rs::models::concordance::ConcordanceOptions>();  return __o3; }()); })));  // concordance.ts:121
     if (js::Array_isArray(status)) {
       throw js::RangeError(js::String("concordance of a fit takes only options"));  // concordance.ts:122
     }  // concordance.ts:122

@@ -8,6 +8,10 @@ namespace rs::timeseries::holtWinters {
 extern js::Set<js::String> HOLT_WINTERS_KEYS;
 extern std::array<js::String, 3> PREDICT_HOLT_WINTERS_KEYS;
 js::Obj<::rs::timeseries::holtWinters::HoltWintersResult> holtWinters(js::Array<double> x, const js::Opt<js::Obj<::rs::timeseries::holtWinters::HoltWintersOptions>>& options__arg = {});
+extern js::Array<double> GRID;
+extern js::Array<double> ALPHA_GRID;
+extern double MOST_STARTS;
+js::Opt<js::Array<double>> lowerMinimum(std::function<double(js::Array<double>)> sse, const js::Array<js::Array<double>>& grids, double reached, double count, const js::Array<double>& x);
 js::Obj<::rs::timeseries::holtWinters::HoltWintersResult> holtWintersScaled(const js::Array<double>& xs, const js::Obj<::rs::timeseries::holtWinters::HoltWintersOptions>& options);
 js::Obj<::rs::_anon::predictHoltWinters_Result> predictHoltWinters(const js::Obj<::rs::timeseries::holtWinters::HoltWintersResult>& fit, const js::Opt<js::Obj<::rs::timeseries::holtWinters::PredictHoltWintersOptions>>& options__arg = {});
 

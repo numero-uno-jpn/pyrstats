@@ -904,7 +904,7 @@ js::Obj<::rs::models::clm::ClmState> conditionedState(const js::Obj<::rs::models
   (_u, js::undefined);  // clm.ts:1059
   (___, js::undefined);  // clm.ts:1059
   try {
-    js::Obj<::rs::models::clm::ClmResult> again = ::rs::internal::warnings::unreported<js::Obj<::rs::models::clm::ClmResult>>([&]() -> js::Obj<::rs::models::clm::ClmResult> { return ::rs::models::clm::clmFit(js::arg_copy(js::deref(fit, "formula")->formula), js::arg_copy(js::deref(s, "data")->data), js::cast<js::Opt<js::Obj<::rs::models::clm::ClmOptions>>>([&]() { auto __o90 = js::make<::rs::models::clm::ClmOptions>(); js::spread_fields(__o90, ::rs::models::naAction::withoutNaAction(js::cast<js::Value>(options))); __o90->start = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(js::deref(fit, "coefficients")->coefficients.filter([&](double _v, double i) -> js::Opt<bool> { return js::get_opt(js::deref(s, "free")->free, i); })); return __o90; }()), js::cast<js::Opt<bool>>(true)); });  // clm.ts:1061
+    js::Obj<::rs::models::clm::ClmResult> again = ::rs::internal::warnings::unreported<js::Obj<::rs::models::clm::ClmResult>>([&]() -> js::Obj<::rs::models::clm::ClmResult> { return ::rs::models::clm::clmFit(js::arg_copy(js::deref(fit, "formula")->formula), js::arg_copy(js::deref(s, "data")->data), js::cast<js::Opt<js::Obj<::rs::models::clm::ClmOptions>>>([&]() { auto __o90 = js::make<::rs::models::clm::ClmOptions>(); js::spread_fields(__o90, js::rest_of<js::Dict<js::Value>>(::rs::models::naAction::withoutNaAction(js::cast<js::Value>(options)), {"start"})); __o90->start = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array>>>(js::deref(fit, "coefficients")->coefficients.filter([&](double _v, double i) -> js::Opt<bool> { return js::get_opt(js::deref(s, "free")->free, i); })); return __o90; }()), js::cast<js::Opt<bool>>(true)); });  // clm.ts:1061
     if ((::rs::models::clm::converged(again) && (js::Math::abs((js::deref(again, "logLik")->logLik - js::deref(fit, "logLik")->logLik)) < (1e-7 * ((1.0 + js::Math::abs(js::deref(fit, "logLik")->logLik))))))) {
       return js::cast<js::Obj<::rs::models::clm::ClmState>>(::rs::models::clm::stateField(js::cast<js::Value>(again)));  // clm.ts:1062
     }  // clm.ts:1062
@@ -1668,7 +1668,7 @@ js::Obj<::rs::_anon::clmConfint_direct> steadyLimits(const js::Obj<::rs::models:
   auto aroundLogit = [&](js::Obj<::rs::models::clmCore::ClmProblem> problem, js::Array<js::Array<double>> from) -> js::Array<js::Array<double>> {
   js::Obj<::rs::models::clmCore::ClmProblem> logit = [&]() { auto __o207 = js::make<::rs::models::clmCore::ClmProblem>(); js::spread_fields(__o207, problem); __o207->link = js::String("logit"); return __o207; }();  // clm.ts:1951
   auto __d208 = js::fn_of(likely, "likely")(logit, from);  // clm.ts:1951
-  js::Opt<js::Obj<::rs::_anon::steadyLimits_likelyRetItem>> start = js::cast<js::Opt<js::Obj<::rs::_anon::steadyLimits_likelyRetItem>>>(js::get(__d208, 0.0));
+  js::Opt<js::Obj<::rs::_anon::steadyLimits_likelyRetItem>> start = __d208.get_opt(0.0);
   if (js::is_undefined(start)) {
     return js::Array<js::Array<double>>{};  // clm.ts:1952
   }  // clm.ts:1952
@@ -1694,7 +1694,7 @@ js::Obj<::rs::_anon::clmConfint_direct> steadyLimits(const js::Obj<::rs::models:
   auto elsewhere = [&](js::Obj<::rs::models::clmCore::ClmProblem> problem, double b, js::Array<js::Array<double>> from) -> js::Array<js::Array<double>> {
   js::Array<js::Array<double>> logistic = ((js::deref(problem, "link")->link == std::string_view("cauchit", 7)) ? js::fn_of(aroundLogit, "aroundLogit")(problem, js::cast<js::Array<js::Array<double>>>(from.map([&](js::Array<double> v) -> js::Array<double> { return js::fn_of(pin, "pin")(v.slice(), b); }))) : js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}));  // clm.ts:1966
   auto __d215 = logistic;  // clm.ts:1967
-  js::Opt<js::Array<double>> first = js::cast<js::Opt<js::Array<double>>>(js::get(__d215, 0.0));
+  js::Opt<js::Array<double>> first = __d215.get_opt(0.0);
   js::Array<js::Array<double>> others = js::cast<js::Array<js::Array<double>>>(js::Array_from<js::Array<double>>(__d215)).slice(1);
   js::Array<js::Array<double>> start = (js::is_undefined(first) ? js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}) : js::array_lit<js::Array<double>>{js::cast<js::Array<double>>(first), js::spread(js::cast<js::Array<js::Array<double>>>(js::fn_of(likely, "likely")(problem, others).slice(0.0, js::cast<js::Opt<double>>(8.0)).map([&](js::Obj<::rs::_anon::steadyLimits_likelyRetItem> v) -> js::Array<double> { return js::deref(v, "v")->v; })))}.a);  // clm.ts:1967
   double ratio = (b / hat);  // clm.ts:1969
@@ -1759,7 +1759,7 @@ js::Obj<::rs::_anon::clmConfint_direct> steadyLimits(const js::Obj<::rs::models:
     std::function<js::Obj<::rs::models::clmCore::ClmEvaluation>(js::Array<double>)> evaluate = js::fn_of(evaluatorOf, "evaluatorOf")(problem);  // clm.ts:2018
     js::Array<js::Array<double>> ahead = js::array_lit<js::Array<double>>{last, js::fn_of(kept, "kept")(at, last, (js::deref(from, "b")->b + (((((b - js::deref(from, "b")->b)) * ((i - 1.0)))) / steps))), js::spread(((js::is_undefined(before) ? js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}) : js::Array<js::Array<double>>{js::cast<js::Array<double>>(last.map([&](double v, double j) -> double { return ((2.0 * v) - js::get_elem<double>(before, j)); }))})))}.a;  // clm.ts:2019
     auto __d227 = js::fn_of(likely, "likely")(problem, js::cast<js::Array<js::Array<double>>>(ahead.map([&](js::Array<double> v) -> js::Array<double> { return js::fn_of(pin, "pin")(v.slice(), at); })));  // clm.ts:2020
-    js::Opt<js::Obj<::rs::_anon::steadyLimits_likelyRetItem>> start = js::cast<js::Opt<js::Obj<::rs::_anon::steadyLimits_likelyRetItem>>>(js::get(__d227, 0.0));
+    js::Opt<js::Obj<::rs::_anon::steadyLimits_likelyRetItem>> start = __d227.get_opt(0.0);
     if (js::is_undefined(start)) {
       return js::cast<js::Opt<js::Array<double>>>(js::undefined);  // clm.ts:2021
     }  // clm.ts:2021
@@ -2084,7 +2084,7 @@ js::Obj<::rs::_anon::termLabelsOf_Result> termLabelsOf(const js::Opt<js::String>
 // clm.ts:2269
 js::Obj<::rs::models::clm::ClmTestResult> ordinalTestTable(const js::Obj<::rs::models::clm::ClmResult>& fit, const js::String& kind, const js::Opt<js::Array<js::String>>& scope) {
   js::Obj<::rs::models::clm::ClmState> s = ::rs::models::clm::stateOf(fit, js::arg_copy(((kind == std::string_view("nominal", 7)) ? js::String("clmNominalTest") : js::String("clmScaleTest"))));  // clm.ts:2270
-  js::Obj<::rs::_anon::termLabelsOf_Result> loc = ::rs::models::clm::termLabelsOf(js::arg_copy(js::cast<js::Opt<js::String>>((js::is_undefined(js::deref(s, "options")->options) ? js::deref(fit, "formula")->formula : js::deref(fit, "formula")->formula))), js::arg_copy(js::deref(s, "data")->data));  // clm.ts:2271
+  js::Obj<::rs::_anon::termLabelsOf_Result> loc = ::rs::models::clm::termLabelsOf(js::arg_copy(js::cast<js::Opt<js::String>>((js::is_nullish(js::deref(s, "options")->options) ? js::deref(fit, "formula")->formula : js::deref(fit, "formula")->formula))), js::arg_copy(js::deref(s, "data")->data));  // clm.ts:2271
   js::Obj<::rs::_anon::termLabelsOf_Result> sc = ::rs::models::clm::termLabelsOf(js::arg_copy(js::deref(fit, "scale")->scale), js::arg_copy(js::deref(s, "data")->data));  // clm.ts:2272
   js::Obj<::rs::_anon::termLabelsOf_Result> nom = ::rs::models::clm::termLabelsOf(js::arg_copy(js::deref(fit, "nominal")->nominal), js::arg_copy(js::deref(s, "data")->data));  // clm.ts:2273
   js::Array<js::String> candidates = js::hole<js::Array<js::String>>();  // clm.ts:2274

@@ -717,6 +717,7 @@ __all__ = [
     "qweibull",
     "qwilcox",
     "r2dtable",
+    "r_code",
     "r_wishart",
     "range",
     "rank",
@@ -740,6 +741,7 @@ __all__ = [
     "read_table",
     "read_xlsx",
     "read_xpt",
+    "ref",
     "ref_grid",
     "regrid",
     "regtest",
@@ -1432,7 +1434,7 @@ def ar(x: ArrayLike, *, method: Literal["mle", "yule-walker", "burg", "ols"] | N
     return call("timeseries/statsTs/ar", (x,), {"method": method, "orderMax": order_max, "aic": aic, "demean": demean, "varMethod": var_method}, 1)
 
 
-def arima(x_in: ArrayLike, *, order: Any = None, seasonal: Any = None, frequency: float | None = None, xreg: Any = None, xreg_names: Any = None, include_mean: bool | None = None, transform_pars: bool | None = None, fixed: ArrayLike | None = None, init: ArrayLike | None = None, method: Literal["ML", "CSS-ML", "CSS"] | None = None, n_cond: float | None = None, kappa: float | None = None, hessian: Literal["exact", "R"] | None = None) -> Any:
+def arima(x_in: ArrayLike, *, order: Any = None, seasonal: Any = None, frequency: float | None = None, xreg: Any = None, xreg_names: Any = None, include_mean: bool | None = None, transform_pars: bool | None = None, fixed: ArrayLike | None = None, init: ArrayLike | None = None, method: Literal["ML", "CSS", "CSS-ML"] | None = None, n_cond: float | None = None, kappa: float | None = None, hessian: Literal["exact", "R"] | None = None) -> Any:
     """Fits an ARIMA model by exact maximum likelihood (Kalman filter) or conditional sum of squares. Equivalent to R's
     `arima()`. The estimates are taken to the optimum, where R's optimiser may stop slightly short.
 
@@ -1445,7 +1447,9 @@ def arima(x_in: ArrayLike, *, order: Any = None, seasonal: Any = None, frequency
 
     The likelihood of a differenced model is searched from the starting values and, for method "ML", from the estimates by
     the conditional sum of squares, and again from points well inside if a search ends beside a unit root of the AR part,
-    where R's can stop some units below the maximum. A maximum there has a warning. Method "CSS" uses every difference
+    where R's can stop some units below the maximum. A maximum there has a warning. The likelihood of a model
+    with MA terms often has several maxima: with up to 5 of them (3 beside a seasonal part, P and Q up to 1), no fixed values
+    and no `init`, the higher ones are sought by a search over the MA part (R stays at the one beside its start). Method "CSS" uses every difference
     whose values are observed.
 
     Parameters
@@ -1672,6 +1676,10 @@ def auto_arima(y: ArrayLike, *, frequency: float | None = None, d: float | None 
 
     With approximation, models are ranked by the CSS fits' AICc; R's printed trace adds a constant per series whose origin
     is not known (it does not change the choice), so the trace values here are the CSS AICc themselves.
+
+    The candidates and the model returned are fitted at the maximum of the likelihood beside their start, as R's; `arima`
+    and `forecast_arima` with the same order can find a higher one, often with a root on the unit circle, which the search
+    rejects.
 
     Parameters
     ----------
@@ -2371,7 +2379,7 @@ def biplot_data(fit: Any, *, choices: Any = None, scale: float | None = None, pc
     return call("plot/multivariate/biplotData", (fit,), {"choices": choices, "scale": scale, "pcBiplot": pc_biplot, "variableNames": variable_names}, 1)
 
 
-def bizdays(*, start_year: float, start_period: float | None = None, n: float, frequency: Any = None, fin_center: Literal["London", "NERC", "New York", "Toronto", "Zurich"] | None = None) -> Any:
+def bizdays(*, start_year: float, start_period: float | None = None, n: float, frequency: Any = None, fin_center: Literal["New York", "London", "NERC", "Toronto", "Zurich"] | None = None) -> Any:
     """Trading days in each month or quarter (forecast's `bizdays()`): weekdays minus the holidays of the financial centre
     ("New York" (NYSE, default), "London", "NERC", "Toronto", "Zurich"; the rules of log 30-32).
     Equivalent to `forecast::bizdays()` in R.
@@ -8048,6 +8056,8 @@ def extract_aic(fit: Any, *, k: float | None = None, scale: float | None = None)
 def factanal(x: Any, factors: float, *, covmat: Any = None, n_obs: float | None = None, rotation: Any = None, scores: Any = None, control: Any = None) -> Any:
     """Maximum-likelihood factor analysis of a data matrix (rows are observations) or, with `options.covmat`, of a
     covariance matrix. Equivalent to R's `factanal()`. With `rotation` `"varimax"`, `"promax"` or `"none"`.
+    The likelihood can have several maxima: the highest is sought from several starts, unless `control.start` is given (R stays
+    at the one beside its start).
 
     Parameters
     ----------
@@ -8279,7 +8289,7 @@ def forecast(object: Any, *, h: float | None = None, level: ArrayLike | None = N
     return call("timeseries/forecastDispatch/forecast", (object,), {"h": h, "level": level, "frequency": frequency}, 1)
 
 
-def forecast_arima(y: ArrayLike, *, order: Any = None, seasonal: Any = None, frequency: float | None = None, xreg: Any = None, xreg_names: Any = None, include_mean: bool | None = None, include_drift: bool | None = None, include_constant: bool | None = None, lambda_: Any = None, biasadj: bool | None = None, method: Literal["ML", "CSS-ML", "CSS"] | None = None) -> Any:
+def forecast_arima(y: ArrayLike, *, order: Any = None, seasonal: Any = None, frequency: float | None = None, xreg: Any = None, xreg_names: Any = None, include_mean: bool | None = None, include_drift: bool | None = None, include_constant: bool | None = None, lambda_: Any = None, biasadj: bool | None = None, method: Literal["ML", "CSS", "CSS-ML"] | None = None) -> Any:
     """Fits an ARIMA model as forecast's `Arima()`: stats' arima on the Box-Cox transformed series, with a drift, and
     forecast's innovations variance, AICc and BIC.
     Equivalent to `forecast::Arima()` in R. It differs for a differenced model of a series far from 0: R's variance then
@@ -9727,7 +9737,8 @@ def glmer(formula: str, data: Any, *, family: Any = None, link: Any = None, weig
         response given as strings, the first level is failure and the others success.
     subset
         The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see `MixedSubset`).
-        The fit is that of the data restricted to those rows; its `rows`, `na_action` and per-row outputs are relative to
+        The fit is that of the data restricted to those rows, with the bases of `poly()`, `ns()`,
+        `bs()` and `scale()` from all the rows, as in R; its `rows`, `na_action` and per-row outputs are relative to
         the restricted data.
     control
         lme4's glmerControl() as an object, with R's names (see `MixedControl`): its checking options, the
@@ -10345,7 +10356,8 @@ def holt(y: ArrayLike, *, h: float | None = None, level: ArrayLike | None = None
 def holt_winters(x: ArrayLike, *, frequency: float | None = None, alpha: float | None = None, beta: Any = None, gamma: Any = None, seasonal: Literal["additive", "multiplicative"] | None = None, start_periods: float | None = None, l_start: float | None = None, b_start: float | None = None, s_start: ArrayLike | None = None) -> Any:
     """Holt-Winters filtering (stats' `HoltWinters()`): exponential smoothing with optional trend and seasonal components,
     the start values from decompose() of the first start.periods periods, the parameters minimising the SSE. As R's, a
-    seasonal fit (gamma not `False`) needs a frequency above 1 and a frequency of 0 or below is an error.
+    seasonal fit (gamma not `False`) needs a frequency above 1 and a frequency of 0 or below is an error. The SSE can have
+    several minima: the smallest is sought from a grid of the parameters, where R stays at the one beside its start.
     Equivalent to R's `HoltWinters()`.
 
     Parameters
@@ -11912,7 +11924,8 @@ def lmer(formula: str, data: Any, *, reml: bool | None = None, contrasts: Any = 
     of `group`) or `(lhs || group)` (uncorrelated); `group` may be `a:b` (the combinations), `a/b` (nested: `b:a` and
     `a`) and so on, as in lme4. The fixed-effects part is coded as in `lm`; aliased columns are dropped (with a
     message). Rows with a missing value in a variable of the formula (or in `weights` or `offset`) are dropped (`rows`
-    lists those used; see `na_action`), and `subset` restricts the data first. Prior `weights` make the residual variance
+    lists those used; see `na_action`), and `subset` restricts the data (after `poly()`, `ns()`, `bs()` and
+    `scale()`, whose bases are those of all the rows, as in R). Prior `weights` make the residual variance
     of row i σ² / w_i, an `offset` (or `offset()` terms of the formula) is added to the linear predictor, as in lme4; a
     row of weight 0 is left out of the likelihood (D1567). `control` takes lme4's lmerControl() as an object (its
     checks change what stops the fit or is warned about; the options of lme4's optimiser change nothing), and `start`
@@ -11964,7 +11977,8 @@ def lmer(formula: str, data: Any, *, reml: bool | None = None, contrasts: Any = 
         missing), or the name of a numeric column. `offset()` terms of the formula add to it.
     subset
         The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see `MixedSubset`).
-        The fit is that of the data restricted to those rows; its `rows`, `na_action` and per-row outputs are relative to
+        The fit is that of the data restricted to those rows, with the bases of `poly()`, `ns()`,
+        `bs()` and `scale()` from all the rows, as in R; its `rows`, `na_action` and per-row outputs are relative to
         the restricted data.
     control
         lme4's lmerControl() as an object, with R's names (see `MixedControl`): its checking options and the
@@ -14481,7 +14495,7 @@ def na_interp(x: ArrayLike, *, frequency: float | None = None) -> Any:
     return call("timeseries/forecastUtils/naInterp", (x,), {"frequency": frequency}, 1)
 
 
-def na_kalman(x: ArrayLike, *, type: Literal["level", "trend", "BSM"] | None = None, frequency: float | None = None) -> Any:
+def na_kalman(x: ArrayLike, *, type: Literal["level", "BSM", "trend"] | None = None, frequency: float | None = None) -> Any:
     """Fills the missing values of a time series by Kalman smoothing on a structural model fitted by maximum likelihood
     (`struct_ts`): each missing value becomes the smoothed level, plus the smoothed season for "BSM". The observed
     values are returned as given. Equivalent to `imputeTS::na_kalman()` in R. It does what `na_kalman` does with its
@@ -15021,7 +15035,8 @@ def nls(formula: str, data: Any, *, start: Any = None, algorithm: Any = None, we
     data
         Numeric data columns.
     start
-        Named initial parameter values.
+        Named initial parameter values. Without them a self-starting model (`ss_logis` and others) is fitted from several starts
+        of its own, and the smallest sum of squares is the result; R fits from one.
     algorithm
         Nonlinear least-squares algorithm.
     weights
@@ -19982,6 +19997,35 @@ def r2dtable(n: float, r: ArrayLike, c: ArrayLike) -> Any:
     return call("random/r2dtable/r2dtable", (n, r, c))
 
 
+def r_code(name: str, args: Any) -> Any:
+    """The R code of a call of rStats.js: the code that computes the same in R. The arguments are those of the call, in the
+    same places; `ref` puts an R expression in the place of any of them, so that the code reads `data = data`
+    instead of holding all the values.
+
+    It knows every public function of rStats.js. Code whose result would differ is not given: `call` is null and
+    `unsupported` says why. That is so for settings with which R computes something else or stops, for the few functions
+    whose R counterpart gives other results (`glm_confint`, whose limits R interpolates, `trimfill`, `ppr`, `boot_ttost`,
+    `power_stratify`), and for what R does not have (`"not-in-r"`: the data of plots, readable output, `sobel_test` and
+    others). Differences that depend on the data, which the code does not show, are in `notes`.
+
+    What takes an earlier result, such as a fit, needs its name in R: `ref("fit")`. So do functions of JavaScript
+    (`optim`, `integrate`), which have no R code, and the bytes of a file, for which R needs the name:
+    `r_code("readSav", [ref('"survey.sav"')])`. The code sets R's convergence limits where its defaults stop too early, and
+    leaves the seed of random numbers to you (note `"random"`).
+    Not an R function.
+
+    Parameters
+    ----------
+    name
+        The name of the function of rStats.js.
+    args
+        The arguments of the call, the options object among them.
+
+    rStats.js: rCode
+    """
+    return call("rcode/index/rCode", (name, args))
+
+
 def r_wishart(n: float, df: float, sigma: Any) -> Any:
     """Random matrices from the Wishart distribution W_p(Sigma, df), the distribution of X'X for df rows X_i ~ N_p(0,
     Sigma). Equivalent to R's `rWishart()`. The same draws after `set_seed`. Returns an array of n p x p matrices
@@ -20807,6 +20851,22 @@ def read_xpt(bytes: Any, *, encoding: str | None = None, col_select: Any = None,
     rStats.js: readXpt
     """
     return call("io/haven/readXpt", (file(bytes),), {"encoding": encoding, "colSelect": col_select, "skip": skip, "nMax": n_max, "dates": dates}, 1)
+
+
+def ref(text: str) -> Any:
+    """An R expression to write in place of an argument, or of the value of an option, of `r_code`: the name of a data
+    frame (`ref("data")`), a column (`ref("data$age")`) or an earlier result (`ref("fit")`). The text is not checked: it
+    goes into the code as it is.
+    Not an R function.
+
+    Parameters
+    ----------
+    text
+        The R expression.
+
+    rStats.js: ref
+    """
+    return call("rcode/text/ref", (text,))
 
 
 def ref_grid(fit: Any, *, at: Any = None, cov_reduce: Any = None, cov_keep: Any = None, nuisance: Any = None, wt_nuis: Literal["equal", "proportional"] | None = None, offset: float | None = None, lmer_df: Any = None, df: float | None = None, type: Literal["link", "response"] | None = None, regrid: Any = None, mult_name: str | None = None, mode: Any = None, rescale: Any = None, nesting: Any = UNSET, sigma: float | None = None, bias_adjust: bool | None = None, mult_levs: Any = None, counterfactuals: Any = None) -> Any:
@@ -22230,7 +22290,7 @@ def runif(n: float, *, min: Any = None, max: Any = None) -> Any:
     return call("random/continuous/runif", (n,), {"min": min, "max": max}, 1)
 
 
-def runmed(x: ArrayLike, k: float, *, endrule: Literal["constant", "keep", "median"] | None = None, na_action: Literal["fail", "+Big_alternate", "-Big_alternate", "na.omit"] | None = None) -> Any:
+def runmed(x: ArrayLike, k: float, *, endrule: Literal["constant", "keep", "median"] | None = None, na_action: Literal["fail", "na.omit", "+Big_alternate", "-Big_alternate"] | None = None) -> Any:
     """Running medians of odd span k, with Tukey's end rules. Equivalent to R's `runmed()`. Both of R's algorithms give the
     same values. An even k is made odd (k + 1) and a k larger than n the largest odd k <= n, with R's warnings.
 
@@ -23297,7 +23357,7 @@ def spec_taper(x: ArrayLike, p: float | None = None) -> Any:
     return call("timeseries/spectrum/specTaper", (x, p))
 
 
-def spectrum(x: Any, *, method: Literal["ar", "pgram"] | None = None, n_freq: float | None = None, order: float | None = None, ar_method: Literal["mle", "yule-walker", "burg", "ols"] | None = None, spans: ArrayLike | None = None, kernel: Any = None, taper: float | None = None, pad: float | None = None, fast: bool | None = None, demean: bool | None = None, detrend: bool | None = None, frequency: float | None = None, na_action: Any = None) -> Any:
+def spectrum(x: Any, *, method: Literal["pgram", "ar"] | None = None, n_freq: float | None = None, order: float | None = None, ar_method: Literal["mle", "yule-walker", "burg", "ols"] | None = None, spans: ArrayLike | None = None, kernel: Any = None, taper: float | None = None, pad: float | None = None, fast: bool | None = None, demean: bool | None = None, detrend: bool | None = None, frequency: float | None = None, na_action: Any = None) -> Any:
     """The spectral density by the periodogram (spec.pgram) or by an autoregressive fit (spec.ar). Equivalent to R's
     `spectrum()`.
 
@@ -24002,10 +24062,11 @@ def stlm(y: ArrayLike, *, frequency: float, method: Literal["arima", "ets"] | No
     return call("timeseries/forecastDispatch/stlm", (y,), {"frequency": frequency, "method": method, "etsModel": ets_model, "sWindow": s_window, "robust": robust, "lambda": lambda_, "biasadj": biasadj}, 1, required=True)
 
 
-def struct_ts(x: ArrayLike, *, type: Literal["level", "trend", "BSM"] | None = None, frequency: float | None = None, init: ArrayLike | None = None, fixed: ArrayLike | None = None, optim_control: Any = None) -> Any:
+def struct_ts(x: ArrayLike, *, type: Literal["level", "BSM", "trend"] | None = None, frequency: float | None = None, init: ArrayLike | None = None, fixed: ArrayLike | None = None, optim_control: Any = None) -> Any:
     """Fits a basic structural model (local level, local linear trend, or with a dummy seasonal) by maximum likelihood.
-    Equivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative (R's default start and optimiser;
-    other starts can end at other local optima, as R's).
+    Equivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative where R's search
+    reaches the maximum; without `init`, `fixed` and `optim_control` a point whose log-likelihood is higher by more than 0.01
+    is looked for and returned.
 
     Parameters
     ----------

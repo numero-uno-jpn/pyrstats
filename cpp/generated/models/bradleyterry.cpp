@@ -115,7 +115,7 @@ js::Obj<::rs::models::bradleyterry::BtmResult> btm(const js::Dict<std::variant<j
   js::Obj<::rs::models::bradleyterry::Terms> terms = ::rs::models::bradleyterry::parseBtFormula(js::arg_copy(js::nullish<js::String>(js::deref(options, "formula")->formula, [&]() { return js::String("~ .."); })));  // bradleyterry.ts:206
   js::String linkName = js::nullish<js::String>(js::deref(options, "link")->link, [&]() { return js::String("logit"); });  // bradleyterry.ts:207
   js::Obj<::rs::models::bradleyterry::Link> link = js::field_get<js::Obj<::rs::models::bradleyterry::Link>>(::rs::models::bradleyterry::LINKS, linkName);  // bradleyterry.ts:208
-  if (js::is_undefined(link)) {
+  if (js::is_nullish(link)) {
     throw js::RangeError(js::concat(js::String("unknown link \""), linkName, js::String("\"")));  // bradleyterry.ts:209
   }  // bradleyterry.ts:209
   auto absent = [&](js::Value v) -> bool { return ((js::is_null(v) || js::is_undefined(v)) || ((js::is_number(v) && js::Number_isNaN_value(v)))); };  // bradleyterry.ts:212

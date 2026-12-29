@@ -409,6 +409,7 @@ def test_functions_as_results():
     assert list(s([1.0, 2.0])) == pytest.approx([1, 4])
     assert list(s([1.0, 2.0], deriv=1)) == pytest.approx([2, 4])
     assert list(s([1.0, 2.0], {"deriv": 2})) == pytest.approx([2, 2])
+    assert list(s([1.0, 2.0], 1)) == pytest.approx([2, 4])
     # (given to C++ again)
     assert rs.integrate(f, 0, 1.5).value == pytest.approx(0.125, abs=1e-4)
 
@@ -477,6 +478,56 @@ def test_options_that_differ_in_case_alone():
             if k in given:
                 assert arma[i] == given[k]
     assert rs.auto_arima(y, frequency=4, d=1, max_seasonal_d=0).arma[6] == 0
+
+
+def test_r_code():
+    # the names of the function and of its options, as in Python and as in rStats.js
+    for name, option in (("glm", "na_action"), ("glm", "naAction")):
+        code = rs.r_code(name, ["y ~ age", rs.ref("data"), {"family": "poisson", option: "exclude"}])
+        assert code.call == "glm(y ~ age, data = data, family = poisson(), na.action = na.exclude)"
+    for name in ("glm_predict", "glmPredict"):
+        assert rs.r_code(name, [rs.ref("fit"), {"type": "response"}]).call == 'predict(fit, type = "response", se.fit = TRUE)'
+    code = rs.r_code("glm", ["y ~ age", rs.ref("data"), {"no_such": 1}])
+    assert code.call is None and "no_such" in code.unsupported[0].message
+    assert rs.r_code("no_such", []).unsupported[0].code == "function"
+    # (the values themselves)
+    assert rs.r_code("pbinom", [[1, 2, 3], 5, 0.5]).call == "pbinom(c(1, 2, 3), 5, 0.5)"
+
+
+def test_empty_fields_are_none():
+    # (a field that the type of the result has, without a value; an unknown name is an AttributeError)
+    code = rs.r_code("sobel_test", [])
+    assert code.call is None and "call" not in code.to_dict()
+    with pytest.raises(AttributeError, match="no_such"):
+        code.no_such
+
+
+def test_nls_where_the_symbolic_derivative_is_not_finite():
+    # (x^b at x = 0: 0 * log(0))
+    fit = rs.nls("y ~ a*x^b", {"x": [0, 1, 2, 3, 4, 5, 6], "y": [0.1, 2.1, 5.8, 10.2, 16.1, 22.1, 29.6]}, start={"a": 1, "b": 1.5})
+    assert fit.coefficients["a"] == pytest.approx(1.9796100602618123, rel=1e-12)
+    assert fit.coefficients["b"] == pytest.approx(1.5066401787174972, rel=1e-12)
+
+
+def test_r_code_knows_every_function():
+    from pyrstats import _functions
+
+    # (the names that differ from the rule too: car_anova is Anova, ss_logis SSlogis)
+    names = [n for n in _functions.__all__ if callable(getattr(rs, n))]
+    assert len(names) > 900
+    unknown = [n for n in names if any(u.code == "function" for u in rs.r_code(n, []).unsupported)]
+    assert unknown == []
+    code = rs.r_code("t_test", [[1, 2, 3], [2, 4, 7], {"var_equal": True}])
+    assert code.call == "t.test(c(1, 2, 3), c(2, 4, 7), var.equal = TRUE)"
+    # (the labels in the order of rStats.js, by code point)
+    code = rs.r_code("kruskal_test", [[1, 2, 3, 4], ["b", "a", "B", "a"]])
+    assert code.call == 'kruskal.test(c(1, 2, 3, 4), factor(c("b", "a", "B", "a"), levels = c("B", "a", "b")))'
+    data = {"y": ["No", "Yes", "No", "Yes"], "x": [1, 2, 3, 5], "id": [1, 1, 2, 2]}
+    code = rs.r_code("geeglm", ["y ~ x", data, {"id": "id", "family": "binomial", "levels": {"y": ["No", "Yes"]}}])
+    assert 'y = match(y, c("No", "Yes")) - 1)' in code.call and code.packages == ["geepack"]
+    assert rs.r_code("sobel_test", []).unsupported[0].code == "not-in-r"
+    # (an argument left out)
+    assert rs.r_code("cohens_d", [[1, 2, 4], None, {"mu": 5}]).call == "effectsize::cohens_d(c(1, 2, 4), mu = 5)"
 
 
 def test_no_module_hides_a_function():

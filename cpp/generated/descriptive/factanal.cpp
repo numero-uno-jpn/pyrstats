@@ -115,110 +115,151 @@ js::Obj<::rs::_anon::varimaxRotation_Result> promaxRotation(const js::Array<js::
   return [&]() { auto __o9 = js::make<::rs::_anon::varimaxRotation_Result>(); __o9->loadings = ::rs::descriptive::factanal::matMul(X, U); __o9->rotmat = ::rs::descriptive::factanal::matMul(js::arg_copy(js::deref(v, "rotmat")->rotmat), U); return __o9; }();  // factanal.ts:199
 }
 
-// factanal.ts:221
-js::Obj<::rs::descriptive::factanal::FactanalResult> factanal(const js::Opt<js::Array<js::Array<double>>>& x, double factors, const js::Opt<js::Obj<::rs::descriptive::factanal::FactanalOptions>>& options__arg) {
-  js::Obj<::rs::descriptive::factanal::FactanalOptions> options = js::defaulted<js::Obj<::rs::descriptive::factanal::FactanalOptions>>(options__arg, [&]() { return [&]() { auto __o11 = js::make<::rs::descriptive::factanal::FactanalOptions>();  return __o11; }(); });
-  if (!js::options_known(options, ::rs::descriptive::factanal::FACTANAL_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::factanal::FACTANAL_KEYS), js::arg_copy(js::String("factanal"))); }  // factanal.ts:223
-  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("control")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::factanal::FACTANAL_CONTROL_KEYS), js::arg_copy(js::String("factanal")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("control"))));  // factanal.ts:224
-  (factors = ::rs::internal::missing::naNumber<double>(factors));  // factanal.ts:225
-  (options = js::na_options(options, {"covmat"}, [&]() -> js::Obj<::rs::descriptive::factanal::FactanalOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::factanal::FactanalOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("covmat")})); }));  // factanal.ts:226
-  js::String scores = js::nullish<js::String>(js::deref(options, "scores")->scores, [&]() { return js::String("none"); });  // factanal.ts:227
-  if ((((scores != std::string_view("none", 4)) && (scores != std::string_view("regression", 10))) && (scores != std::string_view("Bartlett", 8)))) {
-    throw js::RangeError(js::String("'arg' should be one of \xe2""\x80""\x9c""none\xe2""\x80""\x9d"", \xe2""\x80""\x9c""regression\xe2""\x80""\x9d"", \xe2""\x80""\x9c""Bartlett\xe2""\x80""\x9d"""));  // factanal.ts:229
-  }  // factanal.ts:228
-  js::Array<js::Array<double>> cv = js::hole<js::Array<js::Array<double>>>();  // factanal.ts:231
-  double nObs = js::NaN;  // factanal.ts:232
-  if (!js::is_undefined(js::deref(options, "covmat")->covmat)) {
-    if ((scores != std::string_view("none", 4))) {
-      throw js::RangeError(js::String("requested scores without an 'x' matrix"));  // factanal.ts:234
-    }  // factanal.ts:234
-    ::rs::internal::covmat::checkCovmat(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(options, "covmat")->covmat)));  // factanal.ts:235
-    (cv = js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(js::deref(options, "covmat")->covmat).map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); })));  // factanal.ts:236
-    (nObs = js::nullish<double>(js::deref(options, "nObs")->nObs, [&]() { return js::NaN; }));  // factanal.ts:237
-  }  // factanal.ts:233
-  else {
-    if (js::is_null(x)) {
-      throw js::TypeError(js::String("neither 'x' nor 'covmat' supplied"));  // factanal.ts:239
-    }  // factanal.ts:239
-    (cv = js::cast<js::Array<js::Array<double>>>(::rs::descriptive::cov::cov(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(x))));  // factanal.ts:240
-    (nObs = js::length_as<js::Array<js::Array<double>>>(x));  // factanal.ts:241
+double MOST_STARTS = js::module_init<double>([]() -> double { return 12.0; }, "factanal.ts:203");  // factanal.ts:203
+double CLEARLY = js::module_init<double>([]() -> double { return 0.0001; }, "factanal.ts:205");  // factanal.ts:205
+// factanal.ts:212
+js::Array<js::Array<double>> boundaryStarts(const js::Array<js::Array<double>>& S, double q, double lower) {
+  double p = js::length(S);  // factanal.ts:213
+  return js::cast<js::Array<js::Array<double>>>(S.flatMap([&](js::Array<double> _u, double j) -> js::Array<js::Array<double>> {
+  js::Array<double> others = js::cast<js::Array<double>>(S.map([&](js::Array<double> _u, double i) -> double { return i; })).filter([&](double i) -> bool { return (i != j); });  // factanal.ts:215
+  js::Array<js::Array<double>> given = js::cast<js::Array<js::Array<double>>>(others.map([&](double a) -> js::Array<double> { return js::cast<js::Array<double>>(others.map([&](double b) -> double { return (js::get(js::get_row(S, a), b) - (js::get(js::get_row(S, a), js::ii(j)) * js::get(js::get_row(S, b), js::ii(j)))); })); }));  // factanal.ts:216
+  try {
+    js::Opt<js::Array<js::Array<double>>> inverse = ((q > 1.0) ? js::cast<js::Opt<js::Array<js::Array<double>>>>((js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(given))))) : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined));  // factanal.ts:218
+    js::Array<double> start = js::Array<double>::of_length(p).fill(lower);  // factanal.ts:219
+    others.forEach([&](double i, double k) -> void {
+  (js::ref(start, i) = js::Math::min(1.0, js::Math::max(lower, (js::truthy(inverse) ? (((1.0 - (((q - 1.0)) / ((2.0 * ((p - 1.0))))))) / js::get(js::get_elem<js::Array<double>>(inverse, k), js::ii(k))) : js::get(js::get_row(given, js::ii(k)), js::ii(k))))));  // factanal.ts:220
+});  // factanal.ts:220
+    return (start.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })) ? js::Array<js::Array<double>>{start} : js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}));  // factanal.ts:221
   }
-  double p = js::length(cv);  // factanal.ts:243
-  if ((p < 3.0)) {
-    throw js::RangeError(js::String("factor analysis requires at least three variables"));  // factanal.ts:244
-  }  // factanal.ts:244
-  double q = factors;  // factanal.ts:245
-  if ((!js::Number::isInteger(q) || (q < 1.0))) {
-    throw js::RangeError(js::String("'factors' must be a positive integer"));  // factanal.ts:246
-  }  // factanal.ts:246
-  double dof = ((((js::pow(((p - q)), 2.0) - p) - q)) / 2.0);  // factanal.ts:247
-  if ((dof < 0.0)) {
-    throw js::RangeError(js::concat(q, js::String(" "), ((q == 1.0) ? js::String("factor is") : js::String("factors are")), js::String(" too many for "), p, js::String(" variables")));  // factanal.ts:248
-  }  // factanal.ts:248
-  js::Array<double> sds = js::cast<js::Array<double>>(cv.map([&](js::Array<double> r, double i) -> double { return js::Math::sqrt(js::get(r, js::ii(i))); }));  // factanal.ts:249
-  js::Array<js::Array<double>> S = js::cast<js::Array<js::Array<double>>>(cv.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v / ((js::get(sds, js::ii(i)) * js::get(sds, js::ii(j))))); })); }));  // factanal.ts:250
-  double lower = js::nullish<double>([&]() -> js::Opt<double> { auto __o12 = js::deref(options, "control")->control; if (js::is_nullish(__o12)) return js::cast<js::Opt<double>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::FactanalOptions_control>>(__o12), "lower")->lower; }(), [&]() { return 0.005; });  // factanal.ts:252
-  js::Array<double> start = js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o13 = [&]() -> js::Opt<js::Array<double>> { auto __o14 = js::deref(options, "control")->control; if (js::is_nullish(__o14)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::FactanalOptions_control>>(__o14), "start")->start; }(); if (js::is_nullish(__o13)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(__o13).slice()); }(), [&]() { return js::cast<js::Array<double>>((js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(S)))).map([&](js::Array<double> r, double i) -> double { return (((1.0 - (q / ((2.0 * p))))) / js::get(r, js::ii(i))); })); });  // factanal.ts:253
-  auto objective = [=](js::Array<double> psi) mutable -> double {
-  js::Array<double> e = js::deref(::rs::linalg::eigen::eigen(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(::rs::descriptive::factanal::scaled(S, psi)), js::cast<js::Opt<js::Obj<::rs::linalg::eigen::EigenOptions>>>([&]() { auto __o15 = js::make<::rs::linalg::eigen::EigenOptions>(); __o15->symmetric = js::cast<js::Opt<bool>>(true); __o15->onlyValues = js::cast<js::Opt<bool>>(true); return __o15; }())), "values")->values.slice(q);  // factanal.ts:255
-  return (-(((::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(e.map([&](double v) -> double { return (js::Math::log(v) - v); })))) - q) + p)));  // factanal.ts:256
-};  // factanal.ts:254
-  auto gradient = [=](js::Array<double> psi) mutable -> js::Array<double> {
-  js::Array<js::Array<double>> L = ::rs::descriptive::factanal::loadingsAt(S, psi, q);  // factanal.ts:259
-  return js::cast<js::Array<double>>(psi.map([&](double v, double i) -> double {
-  double s = 0.0;  // factanal.ts:261
-  for (double k = 0.0; (k < q); k++) {
-    (s += (js::get(js::get_row(L, js::ii(i)), js::ii(k)) * js::get(js::get_row(L, js::ii(i)), js::ii(k))));  // factanal.ts:262
-  }  // factanal.ts:262
-  return ((((s + v) - js::get(js::get_row(S, js::ii(i)), js::ii(i)))) / ((v * v)));  // factanal.ts:263
-}));  // factanal.ts:260
-};  // factanal.ts:258
-  js::Obj<::rs::optim::optim::OptimResult> fit = ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(start, objective, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o16 = js::make<::rs::optim::optim::OptimOptions>(); __o16->gr = js::cast<js::Opt<std::function<js::Array<double>(js::Array<double>)>>>(gradient); __o16->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o16->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(lower); __o16->upper = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(1.0); __o16->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o17 = js::make<::rs::optim::optim::OptimControl>(); __o17->fnscale = js::cast<js::Opt<double>>(1.0); __o17->parscale = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(js::Array<double>::of_length(p).fill(0.01)); return __o17; }()); return __o16; }())); });  // factanal.ts:266
-  if ((js::deref(fit, "convergence")->convergence != 0.0)) {
-    throw js::Error(js::String("unable to optimize from this starting value"));  // factanal.ts:275
-  }  // factanal.ts:275
-  js::Array<double> psi = js::deref(fit, "par")->par;  // factanal.ts:276
-  js::Array<js::Array<double>> L = js::deref(::rs::descriptive::factanal::orderAndSignColumns(js::arg_copy(::rs::descriptive::factanal::loadingsAt(S, psi, q))), "L")->L;  // factanal.ts:277
-  js::Opt<js::Array<js::Array<double>>> rotmat = js::hole<js::Opt<js::Array<js::Array<double>>>>();  // factanal.ts:278
-  js::String rotation = js::nullish<js::String>(js::deref(options, "rotation")->rotation, [&]() { return js::String("varimax"); });  // factanal.ts:279
-  if ((((rotation != std::string_view("varimax", 7)) && (rotation != std::string_view("promax", 6))) && (rotation != std::string_view("none", 4)))) {
-    throw js::RangeError(js::concat(js::String("unknown rotation '"), js::to_string(rotation), js::String("'")));  // factanal.ts:280
-  }  // factanal.ts:280
-  if (((rotation != std::string_view("none", 4)) && (q >= 2.0))) {
-    js::Obj<::rs::_anon::varimaxRotation_Result> r = ((rotation == std::string_view("varimax", 7)) ? ::rs::descriptive::factanal::varimaxRotation(L) : ::rs::descriptive::factanal::promaxRotation(L));  // factanal.ts:282
-    js::Obj<::rs::_anon::orderAndSignColumns_Result> sorted = ::rs::descriptive::factanal::orderAndSignColumns(js::arg_copy(js::deref(r, "loadings")->loadings), js::arg_copy(js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(r, "rotmat")->rotmat)));  // factanal.ts:283
-    (L = js::deref(sorted, "L")->L);  // factanal.ts:284
-    (rotmat = js::deref(sorted, "rot")->rot);  // factanal.ts:285
-  }  // factanal.ts:281
-  double STATISTIC = js::NaN;  // factanal.ts:287
-  double PVAL = js::NaN;  // factanal.ts:288
-  if ((!js::Number::isNaN(nObs) && (dof > 0.0))) {
-    (STATISTIC = (((((nObs - 1.0) - ((((2.0 * p) + 5.0)) / 6.0)) - (((2.0 * q)) / 3.0))) * js::deref(fit, "value")->value));  // factanal.ts:290
-    (PVAL = js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(STATISTIC), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(dof), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o18 = js::make<::rs::_anon::pbetaScalar_options>(); __o18->lowerTail = js::cast<js::Opt<bool>>(false); return __o18; }()))));  // factanal.ts:291
-  }  // factanal.ts:289
-  js::Obj<::rs::descriptive::factanal::FactanalResult> out = [&]() { auto __o19 = js::make<::rs::descriptive::factanal::FactanalResult>(); __o19->uniquenesses = psi; __o19->loadings = L; __o19->STATISTIC = STATISTIC; __o19->statistic = STATISTIC; __o19->dof = dof; __o19->df = dof; __o19->PVAL = PVAL; __o19->pValue = PVAL; __o19->converged = true; __o19->objective = js::deref(fit, "value")->value; __o19->counts = js::deref(fit, "counts")->counts; __o19->warnings = js::Array<js::String>{}; return __o19; }();  // factanal.ts:293
-  if ((scores != std::string_view("none", 4))) {
-    (js::deref(out, "scores")->scores = js::cast<js::Opt<js::Array<js::Array<double>>>>(::rs::descriptive::factanal::factorScores(js::arg_copy(::rs::internal::typed::plainArrays<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(x))), S, psi, L, scores, js::arg_copy(((rotation == std::string_view("promax", 6)) ? rotmat : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined))))));  // factanal.ts:307
-  }  // factanal.ts:307
-  if (!js::is_undefined(rotmat)) {
-    (js::deref(out, "rotmat")->rotmat = rotmat);  // factanal.ts:308
-  }  // factanal.ts:308
-  return out;  // factanal.ts:309
+  catch (...) {
+    return js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{});  // factanal.ts:222
+  }
+  return js::cast<js::Array<js::Array<double>>>(js::undefined);  // (the end of the function)
+}));  // factanal.ts:214
 }
 
-// factanal.ts:320
+// factanal.ts:247
+js::Obj<::rs::descriptive::factanal::FactanalResult> factanal(const js::Opt<js::Array<js::Array<double>>>& x, double factors, const js::Opt<js::Obj<::rs::descriptive::factanal::FactanalOptions>>& options__arg) {
+  js::Obj<::rs::descriptive::factanal::FactanalOptions> options = js::defaulted<js::Obj<::rs::descriptive::factanal::FactanalOptions>>(options__arg, [&]() { return [&]() { auto __o11 = js::make<::rs::descriptive::factanal::FactanalOptions>();  return __o11; }(); });
+  if (!js::options_known(options, ::rs::descriptive::factanal::FACTANAL_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::factanal::FACTANAL_KEYS), js::arg_copy(js::String("factanal"))); }  // factanal.ts:249
+  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("control")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::descriptive::factanal::FACTANAL_CONTROL_KEYS), js::arg_copy(js::String("factanal")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("control"))));  // factanal.ts:250
+  (factors = ::rs::internal::missing::naNumber<double>(factors));  // factanal.ts:251
+  (options = js::na_options(options, {"covmat"}, [&]() -> js::Obj<::rs::descriptive::factanal::FactanalOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::descriptive::factanal::FactanalOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("covmat")})); }));  // factanal.ts:252
+  js::String scores = js::nullish<js::String>(js::deref(options, "scores")->scores, [&]() { return js::String("none"); });  // factanal.ts:253
+  if ((((scores != std::string_view("none", 4)) && (scores != std::string_view("regression", 10))) && (scores != std::string_view("Bartlett", 8)))) {
+    throw js::RangeError(js::String("'arg' should be one of \xe2""\x80""\x9c""none\xe2""\x80""\x9d"", \xe2""\x80""\x9c""regression\xe2""\x80""\x9d"", \xe2""\x80""\x9c""Bartlett\xe2""\x80""\x9d"""));  // factanal.ts:255
+  }  // factanal.ts:254
+  js::Array<js::Array<double>> cv = js::hole<js::Array<js::Array<double>>>();  // factanal.ts:257
+  double nObs = js::NaN;  // factanal.ts:258
+  if (!js::is_undefined(js::deref(options, "covmat")->covmat)) {
+    if ((scores != std::string_view("none", 4))) {
+      throw js::RangeError(js::String("requested scores without an 'x' matrix"));  // factanal.ts:260
+    }  // factanal.ts:260
+    ::rs::internal::covmat::checkCovmat(js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(options, "covmat")->covmat)));  // factanal.ts:261
+    (cv = js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(js::deref(options, "covmat")->covmat).map([&](js::Array<double> r) -> js::Array<double> { return r.slice(); })));  // factanal.ts:262
+    (nObs = js::nullish<double>(js::deref(options, "nObs")->nObs, [&]() { return js::NaN; }));  // factanal.ts:263
+  }  // factanal.ts:259
+  else {
+    if (js::is_null(x)) {
+      throw js::TypeError(js::String("neither 'x' nor 'covmat' supplied"));  // factanal.ts:265
+    }  // factanal.ts:265
+    (cv = js::cast<js::Array<js::Array<double>>>(::rs::descriptive::cov::cov(js::cast<std::variant<js::Array<double>, js::Array<js::Array<double>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(x))));  // factanal.ts:266
+    (nObs = js::length_as<js::Array<js::Array<double>>>(x));  // factanal.ts:267
+  }
+  double p = js::length(cv);  // factanal.ts:269
+  if ((p < 3.0)) {
+    throw js::RangeError(js::String("factor analysis requires at least three variables"));  // factanal.ts:270
+  }  // factanal.ts:270
+  double q = factors;  // factanal.ts:271
+  if ((!js::Number::isInteger(q) || (q < 1.0))) {
+    throw js::RangeError(js::String("'factors' must be a positive integer"));  // factanal.ts:272
+  }  // factanal.ts:272
+  double dof = ((((js::pow(((p - q)), 2.0) - p) - q)) / 2.0);  // factanal.ts:273
+  if ((dof < 0.0)) {
+    throw js::RangeError(js::concat(q, js::String(" "), ((q == 1.0) ? js::String("factor is") : js::String("factors are")), js::String(" too many for "), p, js::String(" variables")));  // factanal.ts:274
+  }  // factanal.ts:274
+  js::Array<double> sds = js::cast<js::Array<double>>(cv.map([&](js::Array<double> r, double i) -> double { return js::Math::sqrt(js::get(r, js::ii(i))); }));  // factanal.ts:275
+  js::Array<js::Array<double>> S = js::cast<js::Array<js::Array<double>>>(cv.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v / ((js::get(sds, js::ii(i)) * js::get(sds, js::ii(j))))); })); }));  // factanal.ts:276
+  double lower = js::nullish<double>([&]() -> js::Opt<double> { auto __o12 = js::deref(options, "control")->control; if (js::is_nullish(__o12)) return js::cast<js::Opt<double>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::FactanalOptions_control>>(__o12), "lower")->lower; }(), [&]() { return 0.005; });  // factanal.ts:278
+  js::Array<double> start = js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o13 = [&]() -> js::Opt<js::Array<double>> { auto __o14 = js::deref(options, "control")->control; if (js::is_nullish(__o14)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::FactanalOptions_control>>(__o14), "start")->start; }(); if (js::is_nullish(__o13)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(__o13).slice()); }(), [&]() { return js::cast<js::Array<double>>((js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(S)))).map([&](js::Array<double> r, double i) -> double { return (((1.0 - (q / ((2.0 * p))))) / js::get(r, js::ii(i))); })); });  // factanal.ts:279
+  auto objective = [=](js::Array<double> psi) mutable -> double {
+  js::Array<double> e = js::deref(::rs::linalg::eigen::eigen(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(::rs::descriptive::factanal::scaled(S, psi)), js::cast<js::Opt<js::Obj<::rs::linalg::eigen::EigenOptions>>>([&]() { auto __o15 = js::make<::rs::linalg::eigen::EigenOptions>(); __o15->symmetric = js::cast<js::Opt<bool>>(true); __o15->onlyValues = js::cast<js::Opt<bool>>(true); return __o15; }())), "values")->values.slice(q);  // factanal.ts:281
+  return (-(((::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(e.map([&](double v) -> double { return (js::Math::log(v) - v); })))) - q) + p)));  // factanal.ts:282
+};  // factanal.ts:280
+  auto gradient = [=](js::Array<double> psi) mutable -> js::Array<double> {
+  js::Array<js::Array<double>> L = ::rs::descriptive::factanal::loadingsAt(S, psi, q);  // factanal.ts:285
+  return js::cast<js::Array<double>>(psi.map([&](double v, double i) -> double {
+  double s = 0.0;  // factanal.ts:287
+  for (double k = 0.0; (k < q); k++) {
+    (s += (js::get(js::get_row(L, js::ii(i)), js::ii(k)) * js::get(js::get_row(L, js::ii(i)), js::ii(k))));  // factanal.ts:288
+  }  // factanal.ts:288
+  return ((((s + v) - js::get(js::get_row(S, js::ii(i)), js::ii(i)))) / ((v * v)));  // factanal.ts:289
+}));  // factanal.ts:286
+};  // factanal.ts:284
+  auto search = [&](js::Array<double> from) -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return [&]() -> js::Obj<::rs::optim::optim::OptimResult> { auto __arg18 = from.slice(); auto __arg19 = objective; auto __arg20 = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o16 = js::make<::rs::optim::optim::OptimOptions>(); __o16->gr = js::cast<js::Opt<std::function<js::Array<double>(js::Array<double>)>>>(gradient); __o16->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o16->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(lower); __o16->upper = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(1.0); __o16->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o17 = js::make<::rs::optim::optim::OptimControl>(); __o17->fnscale = js::cast<js::Opt<double>>(1.0); __o17->parscale = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(js::Array<double>::of_length(p).fill(0.01)); return __o17; }()); return __o16; }()); return ::rs::optim::optim::optim(__arg18, __arg19, __arg20); }(); }); };  // factanal.ts:292
+  js::Obj<::rs::optim::optim::OptimResult> fit = js::fn_of(search, "search")(start);  // factanal.ts:301
+  if ((js::deref(fit, "convergence")->convergence != 0.0)) {
+    throw js::Error(js::String("unable to optimize from this starting value"));  // factanal.ts:302
+  }  // factanal.ts:302
+  if ((js::is_undefined([&]() -> js::Opt<js::Array<double>> { auto __o21 = js::deref(options, "control")->control; if (js::is_nullish(__o21)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::_anon::FactanalOptions_control>>(__o21), "start")->start; }()) && (dof > 0.0))) {
+    js::Array<js::Obj<::rs::_anon::factanal_startsItem>> starts = js::cast<js::Array<js::Obj<::rs::_anon::factanal_startsItem>>>(::rs::descriptive::factanal::boundaryStarts(S, q, lower).map([&](js::Array<double> from) -> js::Obj<::rs::_anon::factanal_startsItem> { return ([&]() { auto __o22 = js::make<::rs::_anon::factanal_startsItem>(); __o22->from = from; __o22->value = js::fn_of(objective, "objective")(from); return __o22; }()); })).filter([&](js::Obj<::rs::_anon::factanal_startsItem> e) -> bool { return js::Number::isFinite(js::deref(e, "value")->value); }).sort([&](js::Obj<::rs::_anon::factanal_startsItem> a, js::Obj<::rs::_anon::factanal_startsItem> b) -> double { return (js::deref(a, "value")->value - js::deref(b, "value")->value); }).slice(0.0, js::cast<js::Opt<double>>(::rs::descriptive::factanal::MOST_STARTS));  // factanal.ts:306
+    double reached = js::deref(fit, "value")->value;  // factanal.ts:307
+    for (js::Obj<::rs::_anon::factanal_startsItem> __e23 : js::arg_copy(starts)) {
+      js::Array<double> from = js::deref(__e23, "from")->from;
+      js::Obj<::rs::optim::optim::OptimResult> r = js::hole<js::Obj<::rs::optim::optim::OptimResult>>();  // factanal.ts:309
+      try {
+        (r = js::fn_of(search, "search")(from));  // factanal.ts:310
+      }
+      catch (...) {
+        continue;
+      }
+      if ((((js::deref(r, "convergence")->convergence == 0.0) && (js::deref(r, "value")->value < js::deref(fit, "value")->value)) && (js::deref(r, "value")->value < (reached - ::rs::descriptive::factanal::CLEARLY)))) {
+        (fit = r);  // factanal.ts:311
+      }  // factanal.ts:311
+    }  // factanal.ts:308
+  }  // factanal.ts:305
+  js::Array<double> psi = js::deref(fit, "par")->par;  // factanal.ts:314
+  js::Array<js::Array<double>> L = js::deref(::rs::descriptive::factanal::orderAndSignColumns(js::arg_copy(::rs::descriptive::factanal::loadingsAt(S, psi, q))), "L")->L;  // factanal.ts:315
+  js::Opt<js::Array<js::Array<double>>> rotmat = js::hole<js::Opt<js::Array<js::Array<double>>>>();  // factanal.ts:316
+  js::String rotation = js::nullish<js::String>(js::deref(options, "rotation")->rotation, [&]() { return js::String("varimax"); });  // factanal.ts:317
+  if ((((rotation != std::string_view("varimax", 7)) && (rotation != std::string_view("promax", 6))) && (rotation != std::string_view("none", 4)))) {
+    throw js::RangeError(js::concat(js::String("unknown rotation '"), js::to_string(rotation), js::String("'")));  // factanal.ts:318
+  }  // factanal.ts:318
+  if (((rotation != std::string_view("none", 4)) && (q >= 2.0))) {
+    js::Obj<::rs::_anon::varimaxRotation_Result> r = ((rotation == std::string_view("varimax", 7)) ? ::rs::descriptive::factanal::varimaxRotation(L) : ::rs::descriptive::factanal::promaxRotation(L));  // factanal.ts:320
+    js::Obj<::rs::_anon::orderAndSignColumns_Result> sorted = ::rs::descriptive::factanal::orderAndSignColumns(js::arg_copy(js::deref(r, "loadings")->loadings), js::arg_copy(js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(r, "rotmat")->rotmat)));  // factanal.ts:321
+    (L = js::deref(sorted, "L")->L);  // factanal.ts:322
+    (rotmat = js::deref(sorted, "rot")->rot);  // factanal.ts:323
+  }  // factanal.ts:319
+  double STATISTIC = js::NaN;  // factanal.ts:325
+  double PVAL = js::NaN;  // factanal.ts:326
+  if ((!js::Number::isNaN(nObs) && (dof > 0.0))) {
+    (STATISTIC = (((((nObs - 1.0) - ((((2.0 * p) + 5.0)) / 6.0)) - (((2.0 * q)) / 3.0))) * js::deref(fit, "value")->value));  // factanal.ts:328
+    (PVAL = js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(STATISTIC), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(dof), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o24 = js::make<::rs::_anon::pbetaScalar_options>(); __o24->lowerTail = js::cast<js::Opt<bool>>(false); return __o24; }()))));  // factanal.ts:329
+  }  // factanal.ts:327
+  js::Obj<::rs::descriptive::factanal::FactanalResult> out = [&]() { auto __o25 = js::make<::rs::descriptive::factanal::FactanalResult>(); __o25->uniquenesses = psi; __o25->loadings = L; __o25->STATISTIC = STATISTIC; __o25->statistic = STATISTIC; __o25->dof = dof; __o25->df = dof; __o25->PVAL = PVAL; __o25->pValue = PVAL; __o25->converged = true; __o25->objective = js::deref(fit, "value")->value; __o25->counts = js::deref(fit, "counts")->counts; __o25->warnings = js::Array<js::String>{}; return __o25; }();  // factanal.ts:331
+  if ((scores != std::string_view("none", 4))) {
+    (js::deref(out, "scores")->scores = js::cast<js::Opt<js::Array<js::Array<double>>>>(::rs::descriptive::factanal::factorScores(js::arg_copy(::rs::internal::typed::plainArrays<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(x))), S, psi, L, scores, js::arg_copy(((rotation == std::string_view("promax", 6)) ? rotmat : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined))))));  // factanal.ts:345
+  }  // factanal.ts:345
+  if (!js::is_undefined(rotmat)) {
+    (js::deref(out, "rotmat")->rotmat = rotmat);  // factanal.ts:346
+  }  // factanal.ts:346
+  return out;  // factanal.ts:347
+}
+
+// factanal.ts:358
 js::Array<js::Array<double>> factorScores(const js::Array<js::Array<double>>& x, const js::Array<js::Array<double>>& S, const js::Array<double>& psi, const js::Array<js::Array<double>>& L, const js::String& method, const js::Opt<js::Array<js::Array<double>>>& oblique) {
-  double n = js::length(x);  // factanal.ts:328
-  js::Array<double> means = js::cast<js::Array<double>>(js::get(x, js::ii(0.0)).map([&](double _u, double j) -> double { return (::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })))) / n); }));  // factanal.ts:329
-  js::Array<js::Array<double>> centred = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - js::get(means, js::ii(j))); })); }));  // factanal.ts:330
-  js::Array<double> sds = js::cast<js::Array<double>>(::rs::descriptive::factanal::colSumsOf(centred, [&](double v) -> double { return (v * v); }).map([&](double s) -> double { return js::Math::sqrt((s / ((n - 1.0)))); }));  // factanal.ts:331
-  js::Array<js::Array<double>> z = js::cast<js::Array<js::Array<double>>>(centred.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v / js::get(sds, js::ii(j))); })); }));  // factanal.ts:332
+  double n = js::length(x);  // factanal.ts:366
+  js::Array<double> means = js::cast<js::Array<double>>(js::get(x, js::ii(0.0)).map([&](double _u, double j) -> double { return (::rs::descriptive::factanal::sumOnce(js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })))) / n); }));  // factanal.ts:367
+  js::Array<js::Array<double>> centred = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v - js::get(means, js::ii(j))); })); }));  // factanal.ts:368
+  js::Array<double> sds = js::cast<js::Array<double>>(::rs::descriptive::factanal::colSumsOf(centred, [&](double v) -> double { return (v * v); }).map([&](double s) -> double { return js::Math::sqrt((s / ((n - 1.0)))); }));  // factanal.ts:369
+  js::Array<js::Array<double>> z = js::cast<js::Array<js::Array<double>>>(centred.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v / js::get(sds, js::ii(j))); })); }));  // factanal.ts:370
   if ((method == std::string_view("regression", 10))) {
-    js::Array<js::Array<double>> f = ::rs::descriptive::factanal::matMul(z, js::arg_copy(js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(S), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(L)))));  // factanal.ts:334
-    return (js::is_undefined(oblique) ? f : ::rs::descriptive::factanal::transpose(js::arg_copy(js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(::rs::descriptive::factanal::matMul(js::arg_copy(::rs::descriptive::factanal::transpose(js::cast<js::Array<js::Array<double>>>(oblique))), js::cast<js::Array<js::Array<double>>>(oblique))), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(::rs::descriptive::factanal::transpose(f)))))));  // factanal.ts:336
-  }  // factanal.ts:333
-  js::Array<js::Array<double>> WL = js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v / js::get(psi, js::ii(i))); })); }));  // factanal.ts:338
-  return ::rs::descriptive::factanal::matMul(z, js::arg_copy(::rs::descriptive::factanal::transpose(js::arg_copy(js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(::rs::descriptive::factanal::matMul(js::arg_copy(::rs::descriptive::factanal::transpose(L)), WL)), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(::rs::descriptive::factanal::transpose(WL))))))));  // factanal.ts:340
+    js::Array<js::Array<double>> f = ::rs::descriptive::factanal::matMul(z, js::arg_copy(js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(S), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(L)))));  // factanal.ts:372
+    return (js::is_undefined(oblique) ? f : ::rs::descriptive::factanal::transpose(js::arg_copy(js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(::rs::descriptive::factanal::matMul(js::arg_copy(::rs::descriptive::factanal::transpose(js::cast<js::Array<js::Array<double>>>(oblique))), js::cast<js::Array<js::Array<double>>>(oblique))), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(::rs::descriptive::factanal::transpose(f)))))));  // factanal.ts:374
+  }  // factanal.ts:371
+  js::Array<js::Array<double>> WL = js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v / js::get(psi, js::ii(i))); })); }));  // factanal.ts:376
+  return ::rs::descriptive::factanal::matMul(z, js::arg_copy(::rs::descriptive::factanal::transpose(js::arg_copy(js::cast<js::Array<js::Array<double>>>(::rs::linalg::solve::solve(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(::rs::descriptive::factanal::matMul(js::arg_copy(::rs::descriptive::factanal::transpose(L)), WL)), js::cast<js::Opt<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>>(::rs::descriptive::factanal::transpose(WL))))))));  // factanal.ts:378
 }
 
 }  // namespace rs::descriptive::factanal

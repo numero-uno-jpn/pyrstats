@@ -19,6 +19,8 @@ struct HandleBase {
   virtual std::string type_name() const = 0;
   virtual std::vector<std::string> keys() const = 0;         // the fields that are set, by their JS names
   virtual bool get(const std::string& key, Node& out) const = 0;  // false: no such field
+  // the fields that the type of the result has and that hold no value (r_code's `call` where there is no R code)
+  virtual std::vector<std::string> empty_fields() const { return {}; }
   virtual const void* identity() const = 0;
 };
 
@@ -88,6 +90,9 @@ inline std::string snake(const std::string& s) {
   }
   return out;
 }
+
+// Whether the messages speak of Python's values (None, True, a dict); the C interface (cxx/src/c_api.cpp) turns it off
+inline bool python_words = true;
 
 // What a call gave: a value, or the name and message of the JS error
 struct Outcome {

@@ -189,7 +189,7 @@ js::Obj<::rs::htest::types::HTest> pageTest(std::variant<js::Array<double>, js::
     }  // rankTests.ts:286
     else {
       (matrix = js::cast<js::Array<js::Array<double>>>((js::cast<js::Array<js::Array<double>>>(y)).map([&](js::Array<double> row) -> js::Array<double> { return js::Array_from<double>(row); })));  // rankTests.ts:322
-      (options = js::alt_or_null<js::Obj<::rs::htest::rankTests::PageTestOptions>>(groupsOrOptions));  // rankTests.ts:323
+      (options = js::alt_options<js::Obj<::rs::htest::rankTests::PageTestOptions>>(groupsOrOptions));  // rankTests.ts:323
       if ((js::Array_isArray(options) || js::is_typed_array(options))) {
         if (!js::options_known(options, ::rs::htest::rankTests::PAGE_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::rankTests::PAGE_TEST_KEYS), js::arg_copy(js::String("pageTest"))); }  // rankTests.ts:325
       }  // rankTests.ts:325

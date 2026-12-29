@@ -16,6 +16,9 @@ js::Array<js::Array<double>> matMul(const js::Array<js::Array<double>>& A, const
 js::Array<js::Array<double>> transpose(const js::Array<js::Array<double>>& A);
 js::Obj<::rs::_anon::varimaxRotation_Result> varimaxRotation(const js::Array<js::Array<double>>& L, js::Opt<bool> normalize__arg = {}, js::Opt<double> eps__arg = {});
 js::Obj<::rs::_anon::varimaxRotation_Result> promaxRotation(const js::Array<js::Array<double>>& L, js::Opt<double> m__arg = {});
+extern double MOST_STARTS;
+extern double CLEARLY;
+js::Array<js::Array<double>> boundaryStarts(const js::Array<js::Array<double>>& S, double q, double lower);
 js::Obj<::rs::descriptive::factanal::FactanalResult> factanal(const js::Opt<js::Array<js::Array<double>>>& x, double factors, const js::Opt<js::Obj<::rs::descriptive::factanal::FactanalOptions>>& options__arg = {});
 js::Array<js::Array<double>> factorScores(const js::Array<js::Array<double>>& x, const js::Array<js::Array<double>>& S, const js::Array<double>& psi, const js::Array<js::Array<double>>& L, const js::String& method, const js::Opt<js::Array<js::Array<double>>>& oblique = {});
 

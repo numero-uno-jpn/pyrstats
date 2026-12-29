@@ -1984,1753 +1984,1773 @@ js::Array<js::Obj<::rs::_anon::otherMaxima_ResultItem>> otherMaxima(const js::Ob
       js::fn_of(line, "line")(grid, [&](double t) -> js::Array<double> { return js::cast<js::Array<double>>(at.map([&](double z, double j) -> double { return (((j == i) ? 0.0 : (variances.includes(j) ? t : z))); })); }, js::cast<js::Opt<double>>(js::undefined));  // rmaMv.ts:1452
     }  // rmaMv.ts:1452
   }  // rmaMv.ts:1452
+  if ((((js::length(variances) > 2.0) && (js::length(variances) <= 6.0)) && (k <= 40.0))) {
+    double high = ((4.0 * ((squares + ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(v))))) / k);  // rmaMv.ts:1456
+    double low = js::Math::max(::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(positive)), (0.001 * high));  // rmaMv.ts:1456
+    double size = 7.0;  // rmaMv.ts:1456
+    js::Array<double> points = js::array_lit<double>{0.0, js::spread(js::Array_from_length<double>((size - 1.0), [&](js::Value _u, double q) -> double { return (low * js::pow(((high / low)), ((q / ((size - 2.0)))))); }))}.a;  // rmaMv.ts:1457
+    variances.forEach([&](double a, double x) -> void { variances.slice((x + 1.0)).forEach([&](double b, double w) -> void { variances.slice(((x + w) + 2.0)).forEach([&](double c) -> void {
+  auto put = [&](js::Array<double> q) -> js::Array<double> { return js::cast<js::Array<double>>(at.map([&](double z, double j) -> double { return (((j == a) ? js::get(points, js::get(q, js::ii(0.0))) : ((j == b) ? js::get(points, js::get(q, js::ii(1.0))) : ((j == c) ? js::get(points, js::get(q, js::ii(2.0))) : z)))); })); };  // rmaMv.ts:1459
+  js::Array<double> map = js::Array_from_length<double>(js::pow(size, 3.0), [&](js::Value _u, double i) -> double {
+  js::Array<double> theta = js::fn_of(put, "put")(js::Array<double>{js::Math::floor((i / js::pow(size, 2.0))), js::mod(js::Math::floor((i / size)), size), js::mod(i, size)});  // rmaMv.ts:1460
+  return (js::fn_of(validG, "validG")(theta) ? js::deref(model, "logLikelihood")->logLikelihood(theta) : (-js::Infinity));  // rmaMv.ts:1460
+});  // rmaMv.ts:1460
+  auto value = [&](js::Array<double> q) -> double { return ((q.every([&](double z) -> bool { return ((z >= 0.0) && (z < size)); }) ? js::get(map, (((((js::get(q, js::ii(0.0)) * size) + js::get(q, js::ii(1.0)))) * size) + js::get(q, js::ii(2.0)))) : (-js::Infinity))); };  // rmaMv.ts:1461
+  map.forEach([&](double here3, double i) -> void {
+  js::Array<double> q = js::Array<double>{js::Math::floor((i / js::pow(size, 2.0))), js::mod(js::Math::floor((i / size)), size), js::mod(i, size)};  // rmaMv.ts:1463
+  if (((here3 > ((here - 2.0) - (0.02 * k))) && js::Array<double>{0.0, 1.0, 2.0}.every([&](double e) -> bool { return js::Array<double>{(-1.0), 1.0}.every([&](double by) -> bool { return !((js::fn_of(value, "value")(js::cast<js::Array<double>>(q.map([&](double z, double f) -> double { return (((f == e) ? (z + by) : z)); }))) > here3)); }); }))) {
+    found.push([&]() { auto __o88 = js::make<::rs::_anon::otherMaxima_ResultItem>(); __o88->theta = js::fn_of(put, "put")(q); __o88->value = here3; return __o88; }());  // rmaMv.ts:1464
+  }  // rmaMv.ts:1464
+});  // rmaMv.ts:1462
+}); }); });  // rmaMv.ts:1458
+  }  // rmaMv.ts:1455
   free.forEach([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> void {
   if ((variances.includes(i) || !js::Number::isFinite(js::deref(s, "upper")->upper))) {
-    return;  // rmaMv.ts:1454
-  }  // rmaMv.ts:1454
-  js::Array<double> points = js::Array_from_length<double>(21.0, [&](js::Value _u, double q) -> double { return (js::deref(s, "lower")->lower + (((((js::deref(s, "upper")->upper - js::deref(s, "lower")->lower)) * q)) / 20.0)); });  // rmaMv.ts:1455
-  js::fn_of(line, "line")(points, [&](double t) -> js::Array<double> { return js::cast<js::Array<double>>(at.map([&](double z, double j) -> double { return (((j == i) ? t : z)); })); }, js::cast<js::Opt<double>>(js::get(at, js::ii(i))));  // rmaMv.ts:1456
-});  // rmaMv.ts:1453
+    return;  // rmaMv.ts:1469
+  }  // rmaMv.ts:1469
+  js::Array<double> points = js::Array_from_length<double>(21.0, [&](js::Value _u, double q) -> double { return (js::deref(s, "lower")->lower + (((((js::deref(s, "upper")->upper - js::deref(s, "lower")->lower)) * q)) / 20.0)); });  // rmaMv.ts:1470
+  js::fn_of(line, "line")(points, [&](double t) -> js::Array<double> { return js::cast<js::Array<double>>(at.map([&](double z, double j) -> double { return (((j == i) ? t : z)); })); }, js::cast<js::Opt<double>>(js::get(at, js::ii(i))));  // rmaMv.ts:1471
+});  // rmaMv.ts:1468
   for (double term : js::arg_copy(js::Set<double>(js::cast<js::Array<double>>(free.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (js::deref(s, "term")->term >= 0.0); }).map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return js::deref(s, "term")->term; }))))) {
-    js::Array<double> own = js::cast<js::Array<double>>(free.flatMap([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> js::Array<double> { return (((js::deref(s, "term")->term == term) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // rmaMv.ts:1460
-    js::Array<double> taus = own.filter([&](double i) -> bool { return variances.includes(i); });  // rmaMv.ts:1460
-    js::Array<double> rhos = own.filter([&](double i) -> bool { return !variances.includes(i); });  // rmaMv.ts:1460
+    js::Array<double> own = js::cast<js::Array<double>>(free.flatMap([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> js::Array<double> { return (((js::deref(s, "term")->term == term) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // rmaMv.ts:1475
+    js::Array<double> taus = own.filter([&](double i) -> bool { return variances.includes(i); });  // rmaMv.ts:1475
+    js::Array<double> rhos = own.filter([&](double i) -> bool { return !variances.includes(i); });  // rmaMv.ts:1475
     if ((((js::length(rhos) != 1.0) || (js::length(taus) == 0.0)) || !js::Number::isFinite(js::deref(js::get(free, js::get(rhos, js::ii(0.0))), "upper")->upper))) {
       continue;
-    }  // rmaMv.ts:1461
-    auto __d88 = js::get(free, js::get(rhos, js::ii(0.0)));  // rmaMv.ts:1462
-    double lower = js::deref(__d88, "lower")->lower;
-    double upper = js::deref(__d88, "upper")->upper;
-    js::Array<double> coarse = grid.filter([&](double _u, double i) -> bool { return (js::mod(i, 2.0) == 0.0); });  // rmaMv.ts:1462
+    }  // rmaMv.ts:1476
+    auto __d89 = js::get(free, js::get(rhos, js::ii(0.0)));  // rmaMv.ts:1477
+    double lower = js::deref(__d89, "lower")->lower;
+    double upper = js::deref(__d89, "upper")->upper;
+    js::Array<double> coarse = grid.filter([&](double _u, double i) -> bool { return (js::mod(i, 2.0) == 0.0); });  // rmaMv.ts:1477
     for (js::Opt<double> without : js::arg_copy(js::array_lit<js::Opt<double>>{js::cast<js::Opt<double>>(js::undefined), js::spread((((js::length(taus) > 1.0) ? taus : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))))}.a)) {
-      auto put = [&](double t, double q) -> js::Array<double> { return js::cast<js::Array<double>>(at.map([&](double z, double j) -> double { return ((js::seq(j, js::get_opt(rhos, js::ii(0.0))) ? (lower + (((((upper - lower)) * q)) / 8.0)) : (js::seq(j, without) ? 0.0 : (taus.includes(j) ? t : z)))); })); };  // rmaMv.ts:1465
+      auto put = [&](double t, double q) -> js::Array<double> { return js::cast<js::Array<double>>(at.map([&](double z, double j) -> double { return ((js::seq(j, js::get_opt(rhos, js::ii(0.0))) ? (lower + (((((upper - lower)) * q)) / 8.0)) : (js::seq(j, without) ? 0.0 : (taus.includes(j) ? t : z)))); })); };  // rmaMv.ts:1480
       js::Array<js::Array<double>> map = js::cast<js::Array<js::Array<double>>>(coarse.map([&](double t) -> js::Array<double> { return js::Array_from_length<double>(9.0, [&](js::Value _u, double q) -> double {
-  js::Array<double> theta = js::fn_of(put, "put")(t, q);  // rmaMv.ts:1466
-  return (js::fn_of(validG, "validG")(theta) ? js::deref(model, "logLikelihood")->logLikelihood(theta) : (-js::Infinity));  // rmaMv.ts:1466
-}); }));  // rmaMv.ts:1466
+  js::Array<double> theta = js::fn_of(put, "put")(t, q);  // rmaMv.ts:1481
+  return (js::fn_of(validG, "validG")(theta) ? js::deref(model, "logLikelihood")->logLikelihood(theta) : (-js::Infinity));  // rmaMv.ts:1481
+}); }));  // rmaMv.ts:1481
       map.forEach([&](js::Array<double> row, double i) -> void { row.forEach([&](double value, double q) -> void {
   if (((i == 0.0) || !((value > ((here - 6.0) - (0.02 * k)))))) {
-    return;  // rmaMv.ts:1468
-  }  // rmaMv.ts:1468
-  if (js::Array<double>{(-1.0), 0.0, 1.0}.every([&](double a) -> bool { return js::Array<double>{(-1.0), 0.0, 1.0}.every([&](double b) -> bool { return !(((js::nullish<double>([&]() -> js::Opt<double> { auto __o89 = js::get_opt(map, (i + a)); if (js::is_nullish(__o89)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o89), (q + b)); }(), [&]() { return (-js::Infinity); })) > value)); }); })) {
-    found.push([&]() { auto __o90 = js::make<::rs::_anon::otherMaxima_ResultItem>(); __o90->theta = js::fn_of(put, "put")(js::get(coarse, js::ii(i)), q); __o90->value = value; return __o90; }());  // rmaMv.ts:1469
-  }  // rmaMv.ts:1469
-}); });  // rmaMv.ts:1467
-    }  // rmaMv.ts:1464
-  }  // rmaMv.ts:1459
-  return found.sort([&](js::Obj<::rs::_anon::otherMaxima_ResultItem> a, js::Obj<::rs::_anon::otherMaxima_ResultItem> b) -> double { return (js::deref(b, "value")->value - js::deref(a, "value")->value); });  // rmaMv.ts:1473
+    return;  // rmaMv.ts:1483
+  }  // rmaMv.ts:1483
+  if (js::Array<double>{(-1.0), 0.0, 1.0}.every([&](double a) -> bool { return js::Array<double>{(-1.0), 0.0, 1.0}.every([&](double b) -> bool { return !(((js::nullish<double>([&]() -> js::Opt<double> { auto __o90 = js::get_opt(map, (i + a)); if (js::is_nullish(__o90)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o90), (q + b)); }(), [&]() { return (-js::Infinity); })) > value)); }); })) {
+    found.push([&]() { auto __o91 = js::make<::rs::_anon::otherMaxima_ResultItem>(); __o91->theta = js::fn_of(put, "put")(js::get(coarse, js::ii(i)), q); __o91->value = value; return __o91; }());  // rmaMv.ts:1484
+  }  // rmaMv.ts:1484
+}); });  // rmaMv.ts:1482
+    }  // rmaMv.ts:1479
+  }  // rmaMv.ts:1474
+  return found.sort([&](js::Obj<::rs::_anon::otherMaxima_ResultItem> a, js::Obj<::rs::_anon::otherMaxima_ResultItem> b) -> double { return (js::deref(b, "value")->value - js::deref(a, "value")->value); });  // rmaMv.ts:1488
 }
 
-// rmaMv.ts:1487
+// rmaMv.ts:1502
 js::Array<js::Array<double>> smoothStarts(const js::Obj<::rs::meta::rmaMv::MvModel>& model, const js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>>& free, const js::Array<js::Obj<::rs::meta::rmaMv::InnerTerm>>& innerTerms, const js::Array<double>& from, double total, std::function<bool(js::Array<double>)> validG, const js::Opt<js::Array<js::Array<double>>>& starts, const js::Opt<js::Array<js::Array<double>>>& near___arg, js::Opt<double> most__arg, js::Opt<bool> quick__arg) {
   js::Array<js::Array<double>> near_ = js::defaulted<js::Array<js::Array<double>>>(near___arg, [&]() { return js::Array<js::Array<double>>{}; });
   double most = js::defaulted<double>(most__arg, [&]() { return 500.0; });
   bool quick = js::defaulted<bool>(quick__arg, [&]() { return free.some([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3)))) && !js::Number::isFinite(js::deref(s, "upper")->upper)); }); });
   auto size__cell = js::make_rc<double>(js::NaN);
-  double tiny = (1e-10 * total);  // rmaMv.ts:1488
-  double nf = js::length(free);  // rmaMv.ts:1488
-  (*size__cell) = nf;  // rmaMv.ts:1489
-  auto isTau = [&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "group")->group == std::string_view("tau2", 4)) || (js::deref(s, "group")->group == std::string_view("gamma2", 6))); };  // rmaMv.ts:1490
-  auto isRho = [&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3))); };  // rmaMv.ts:1491
-  auto isRange = [&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (js::fn_of(isRho, "isRho")(s) && !js::Number::isFinite(js::deref(s, "upper")->upper)); };  // rmaMv.ts:1492
-  auto lower = [&](double J) -> js::Array<std::array<double, 2>> { return js::cast<js::Array<std::array<double, 2>>>(js::Array_from_length<js::Array<std::array<double, 2>>>(J, [&](js::Value _u, double i) -> js::Array<std::array<double, 2>> { return js::Array_from_length<std::array<double, 2>>((i + 1.0), [&](js::Value _u, double j) -> std::array<double, 2> { return std::array<double, 2>{i, j}; }); }).flat()); };  // rmaMv.ts:1493
+  double tiny = (1e-10 * total);  // rmaMv.ts:1503
+  double nf = js::length(free);  // rmaMv.ts:1503
+  (*size__cell) = nf;  // rmaMv.ts:1504
+  auto isTau = [&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "group")->group == std::string_view("tau2", 4)) || (js::deref(s, "group")->group == std::string_view("gamma2", 6))); };  // rmaMv.ts:1505
+  auto isRho = [&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3))); };  // rmaMv.ts:1506
+  auto isRange = [&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (js::fn_of(isRho, "isRho")(s) && !js::Number::isFinite(js::deref(s, "upper")->upper)); };  // rmaMv.ts:1507
+  auto lower = [&](double J) -> js::Array<std::array<double, 2>> { return js::cast<js::Array<std::array<double, 2>>>(js::Array_from_length<js::Array<std::array<double, 2>>>(J, [&](js::Value _u, double i) -> js::Array<std::array<double, 2>> { return js::Array_from_length<std::array<double, 2>>((i + 1.0), [&](js::Value _u, double j) -> std::array<double, 2> { return std::array<double, 2>{i, j}; }); }).flat()); };  // rmaMv.ts:1508
   js::Array<js::Obj<::rs::_anon::smoothStarts_blocksItem>> blocks = js::cast<js::Array<js::Obj<::rs::_anon::smoothStarts_blocksItem>>>(innerTerms.flatMap([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t, double ti) -> js::Array<js::Obj<::rs::_anon::smoothStarts_blocksItem>> {
   if (((js::deref(t, "struct")->struct_ != std::string_view("UN", 2)) && !(((js::deref(t, "struct")->struct_ == std::string_view("GEN", 3)) && (js::length(js::deref(t, "innerNames")->innerNames) > 2.0))))) {
-    return js::cast<js::Array<js::Obj<::rs::_anon::smoothStarts_blocksItem>>>(js::Array<js::Undefined>{});  // rmaMv.ts:1496
-  }  // rmaMv.ts:1496
-  double J = ::rs::meta::rmaMv::freeLevels(t);  // rmaMv.ts:1497
-  js::Array<double> taus = js::cast<js::Array<double>>(free.flatMap([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> js::Array<double> { return ((((js::deref(s, "term")->term == ti) && js::fn_of(isTau, "isTau")(s)) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // rmaMv.ts:1498
-  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = js::deref(model, "params")->params.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "term")->term == ti) && js::fn_of(isRho, "isRho")(s)); });  // rmaMv.ts:1499
+    return js::cast<js::Array<js::Obj<::rs::_anon::smoothStarts_blocksItem>>>(js::Array<js::Undefined>{});  // rmaMv.ts:1511
+  }  // rmaMv.ts:1511
+  double J = ::rs::meta::rmaMv::freeLevels(t);  // rmaMv.ts:1512
+  js::Array<double> taus = js::cast<js::Array<double>>(free.flatMap([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> js::Array<double> { return ((((js::deref(s, "term")->term == ti) && js::fn_of(isTau, "isTau")(s)) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // rmaMv.ts:1513
+  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = js::deref(model, "params")->params.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "term")->term == ti) && js::fn_of(isRho, "isRho")(s)); });  // rmaMv.ts:1514
   if (((js::length(taus) < J) || own.some([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (js::deref(s, "fixed")->fixed && !js::seq(js::deref(s, "inert")->inert, true)); }))) {
-    return js::cast<js::Array<js::Obj<::rs::_anon::smoothStarts_blocksItem>>>(js::Array<js::Undefined>{});  // rmaMv.ts:1500
-  }  // rmaMv.ts:1500
-  return js::Array<js::Obj<::rs::_anon::smoothStarts_blocksItem>>{[&]() { auto __o91 = js::make<::rs::_anon::smoothStarts_blocksItem>(); __o91->J = J; __o91->own = own; __o91->taus = taus; __o91->rhos = js::cast<js::Array<double>>(own.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return ((js::deref(s, "fixed")->fixed ? (*size__cell)++ : free.indexOf(s))); })); return __o91; }()};  // rmaMv.ts:1501
-}));  // rmaMv.ts:1495
+    return js::cast<js::Array<js::Obj<::rs::_anon::smoothStarts_blocksItem>>>(js::Array<js::Undefined>{});  // rmaMv.ts:1515
+  }  // rmaMv.ts:1515
+  return js::Array<js::Obj<::rs::_anon::smoothStarts_blocksItem>>{[&]() { auto __o92 = js::make<::rs::_anon::smoothStarts_blocksItem>(); __o92->J = J; __o92->own = own; __o92->taus = taus; __o92->rhos = js::cast<js::Array<double>>(own.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return ((js::deref(s, "fixed")->fixed ? (*size__cell)++ : free.indexOf(s))); })); return __o92; }()};  // rmaMv.ts:1516
+}));  // rmaMv.ts:1510
   js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem>> spaces = js::cast<js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem>>>(innerTerms.flatMap([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t, double ti) -> js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem>> {
-  double q = ::rs::meta::rmaMv::freeLevels(t);  // rmaMv.ts:1507
-  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = js::deref(model, "params")->params.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "term")->term == ti) && js::fn_of(isRho, "isRho")(s)); });  // rmaMv.ts:1507
+  double q = ::rs::meta::rmaMv::freeLevels(t);  // rmaMv.ts:1522
+  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = js::deref(model, "params")->params.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "term")->term == ti) && js::fn_of(isRho, "isRho")(s)); });  // rmaMv.ts:1522
   if ((((q < 3.0) || !own.some([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return !js::deref(s, "fixed")->fixed; })) || blocks.some([&](js::Obj<::rs::_anon::smoothStarts_blocksItem> b) -> bool { return js::seq(js::get_opt(js::deref(b, "own")->own, js::ii(0.0)), js::get_opt(own, js::ii(0.0))); }))) {
-    return js::cast<js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem>>>(js::Array<js::Undefined>{});  // rmaMv.ts:1508
-  }  // rmaMv.ts:1508
-  js::Opt<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>> space = ::rs::meta::rmaMv::spaceOf(q, js::cast<js::Array<js::Obj<::rs::_anon::spaceOf_ownItem>>>(own));  // rmaMv.ts:1509
-  js::Array<double> rhos = js::cast<js::Array<double>>(own.flatMap([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> js::Array<double> { return ((!js::deref(s, "fixed")->fixed ? js::Array<double>{free.indexOf(s)} : (js::seq(js::deref(s, "inert")->inert, true) ? js::Array<double>{(*size__cell)++} : js::cast<js::Array<double>>(js::Array<js::Undefined>{})))); }));  // rmaMv.ts:1509
-  js::Array<std::array<double, 2>> pairs = js::cast<js::Array<std::array<double, 2>>>(own.flatMap([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double c) -> js::Array<std::array<double, 2>> { return (((js::deref(s, "fixed")->fixed && !js::seq(js::deref(s, "inert")->inert, true)) ? js::cast<js::Array<std::array<double, 2>>>(std::tuple<>{}) : js::cast<js::Array<std::array<double, 2>>>(std::array<std::array<double, 2>, 1>{js::cast<std::array<double, 2>>(js::fn_of(lower, "lower")(q).find([&](std::array<double, 2> __p92) -> bool { double i = __p92[0]; double j = __p92[1]; return ((i != j) && (::rs::meta::rmaMv::unIndex(q, i, j) == c)); }))}))); }));  // rmaMv.ts:1511
+    return js::cast<js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem>>>(js::Array<js::Undefined>{});  // rmaMv.ts:1523
+  }  // rmaMv.ts:1523
+  js::Opt<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>> space = ::rs::meta::rmaMv::spaceOf(q, js::cast<js::Array<js::Obj<::rs::_anon::spaceOf_ownItem>>>(own));  // rmaMv.ts:1524
+  js::Array<double> rhos = js::cast<js::Array<double>>(own.flatMap([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> js::Array<double> { return ((!js::deref(s, "fixed")->fixed ? js::Array<double>{free.indexOf(s)} : (js::seq(js::deref(s, "inert")->inert, true) ? js::Array<double>{(*size__cell)++} : js::cast<js::Array<double>>(js::Array<js::Undefined>{})))); }));  // rmaMv.ts:1524
+  js::Array<std::array<double, 2>> pairs = js::cast<js::Array<std::array<double, 2>>>(own.flatMap([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double c) -> js::Array<std::array<double, 2>> { return (((js::deref(s, "fixed")->fixed && !js::seq(js::deref(s, "inert")->inert, true)) ? js::cast<js::Array<std::array<double, 2>>>(std::tuple<>{}) : js::cast<js::Array<std::array<double, 2>>>(std::array<std::array<double, 2>, 1>{js::cast<std::array<double, 2>>(js::fn_of(lower, "lower")(q).find([&](std::array<double, 2> __p93) -> bool { double i = __p93[0]; double j = __p93[1]; return ((i != j) && (::rs::meta::rmaMv::unIndex(q, i, j) == c)); }))}))); }));  // rmaMv.ts:1526
   if (js::is_undefined(space)) {
-    return js::cast<js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem>>>(js::Array<js::Undefined>{});  // rmaMv.ts:1512
-  }  // rmaMv.ts:1512
+    return js::cast<js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem>>>(js::Array<js::Undefined>{});  // rmaMv.ts:1527
+  }  // rmaMv.ts:1527
   js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem>> joint = js::cast<js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem>>>(js::deref(js::opt_ref(space), "rows")->rows.flatMap([&](js::Obj<::rs::_anon::CorrelationSpace_rowsItem> z) -> js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem>> {
-  double tau = free.findIndex([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (((js::deref(s, "term")->term == ti) && js::fn_of(isTau, "isTau")(s)) && (js::deref(s, "index")->index == js::deref(z, "level")->level)); });  // rmaMv.ts:1514
-  return (((js::deref(z, "bound")->bound || (js::deref(z, "count")->count == 0.0)) || (tau < 0.0)) ? js::cast<js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem>>>(js::Array<js::Undefined>{}) : js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem>>{[&]() { auto __o93 = js::make<::rs::_anon::smoothStarts_spacesItem_jointItem>(); js::spread_fields(__o93, z); __o93->tau = tau; return __o93; }()});  // rmaMv.ts:1515
-}));  // rmaMv.ts:1513
-  return js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem>>{[&]() { auto __o94 = js::make<::rs::_anon::smoothStarts_spacesItem>(); __o94->q = q; __o94->own = own; __o94->rhos = rhos; __o94->space = js::cast<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>>(space); __o94->pairs = pairs; __o94->joint = joint; __o94->direct = js::Set<double>(js::cast<js::Array<double>>(joint.map([&](js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem> z) -> double { return js::deref(z, "level")->level; }))); return __o94; }()};  // rmaMv.ts:1517
-}));  // rmaMv.ts:1506
-  js::Set<double> inBlock = js::Set<double>(js::array_lit<double>{js::spread(js::cast<js::Array<double>>(blocks.flatMap([&](js::Obj<::rs::_anon::smoothStarts_blocksItem> b) -> js::Array<double> { return js::array_lit<double>{js::spread(js::deref(b, "taus")->taus), js::spread(js::deref(b, "rhos")->rhos)}.a; }))), js::spread(js::cast<js::Array<double>>(spaces.flatMap([&](js::Obj<::rs::_anon::smoothStarts_spacesItem> b) -> js::Array<double> { return js::array_lit<double>{js::spread(js::deref(b, "rhos")->rhos), js::spread(js::cast<js::Array<double>>(js::deref(b, "joint")->joint.map([&](js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem> z) -> double { return js::deref(z, "tau")->tau; })))}.a; })))}.a);  // rmaMv.ts:1519
-  js::Array<js::Array<double>> places = js::cast<js::Array<js::Array<double>>>(blocks.map([&](js::Obj<::rs::_anon::smoothStarts_blocksItem> b) -> js::Array<double> { return js::array_lit<double>{js::spread(js::deref(b, "taus")->taus), js::spread(js::deref(b, "rhos")->rhos)}.a; }));  // rmaMv.ts:1521
+  double tau = free.findIndex([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (((js::deref(s, "term")->term == ti) && js::fn_of(isTau, "isTau")(s)) && (js::deref(s, "index")->index == js::deref(z, "level")->level)); });  // rmaMv.ts:1529
+  return (((js::deref(z, "bound")->bound || (js::deref(z, "count")->count == 0.0)) || (tau < 0.0)) ? js::cast<js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem>>>(js::Array<js::Undefined>{}) : js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem>>{[&]() { auto __o94 = js::make<::rs::_anon::smoothStarts_spacesItem_jointItem>(); js::spread_fields(__o94, z); __o94->tau = tau; return __o94; }()});  // rmaMv.ts:1530
+}));  // rmaMv.ts:1528
+  return js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem>>{[&]() { auto __o95 = js::make<::rs::_anon::smoothStarts_spacesItem>(); __o95->q = q; __o95->own = own; __o95->rhos = rhos; __o95->space = js::cast<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>>(space); __o95->pairs = pairs; __o95->joint = joint; __o95->direct = js::Set<double>(js::cast<js::Array<double>>(joint.map([&](js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem> z) -> double { return js::deref(z, "level")->level; }))); return __o95; }()};  // rmaMv.ts:1532
+}));  // rmaMv.ts:1521
+  js::Set<double> inBlock = js::Set<double>(js::array_lit<double>{js::spread(js::cast<js::Array<double>>(blocks.flatMap([&](js::Obj<::rs::_anon::smoothStarts_blocksItem> b) -> js::Array<double> { return js::array_lit<double>{js::spread(js::deref(b, "taus")->taus), js::spread(js::deref(b, "rhos")->rhos)}.a; }))), js::spread(js::cast<js::Array<double>>(spaces.flatMap([&](js::Obj<::rs::_anon::smoothStarts_spacesItem> b) -> js::Array<double> { return js::array_lit<double>{js::spread(js::deref(b, "rhos")->rhos), js::spread(js::cast<js::Array<double>>(js::deref(b, "joint")->joint.map([&](js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem> z) -> double { return js::deref(z, "tau")->tau; })))}.a; })))}.a);  // rmaMv.ts:1534
+  js::Array<js::Array<double>> places = js::cast<js::Array<js::Array<double>>>(blocks.map([&](js::Obj<::rs::_anon::smoothStarts_blocksItem> b) -> js::Array<double> { return js::array_lit<double>{js::spread(js::deref(b, "taus")->taus), js::spread(js::deref(b, "rhos")->rhos)}.a; }));  // rmaMv.ts:1536
   auto toTheta = [&](js::Array<double> w) -> js::Obj<::rs::_anon::smoothStarts_toThetaRet> {
-  js::Array<double> theta = w.slice();  // rmaMv.ts:1523
-  js::Array<std::function<void(js::Array<double>, js::Array<double>)>> back = js::Array<std::function<void(js::Array<double>, js::Array<double>)>>{};  // rmaMv.ts:1524
+  js::Array<double> theta = w.slice();  // rmaMv.ts:1538
+  js::Array<std::function<void(js::Array<double>, js::Array<double>)>> back = js::Array<std::function<void(js::Array<double>, js::Array<double>)>>{};  // rmaMv.ts:1539
   free.forEach([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> void {
   if (inBlock.has(i)) {
-    return;  // rmaMv.ts:1526
-  }  // rmaMv.ts:1526
+    return;  // rmaMv.ts:1541
+  }  // rmaMv.ts:1541
   if (!js::fn_of(isRho, "isRho")(s)) {
-    (js::ref(theta, js::ii(i)) = js::Math::min(js::nullish<double>(js::deref(s, "most")->most, [&]() { return js::Infinity; }), (js::get(w, js::ii(i)) * js::get(w, js::ii(i)))));  // rmaMv.ts:1528
+    (js::ref(theta, js::ii(i)) = js::Math::min(js::nullish<double>(js::deref(s, "most")->most, [&]() { return js::Infinity; }), (js::get(w, js::ii(i)) * js::get(w, js::ii(i)))));  // rmaMv.ts:1543
     back.push([=](js::Array<double> g, js::Array<double> out) mutable -> void {
-  (js::ref(out, js::ii(i)) = (js::seq(js::get(theta, js::ii(i)), js::deref(s, "most")->most) ? 0.0 : ((js::get(g, js::ii(i)) * 2.0) * js::get(w, js::ii(i)))));  // rmaMv.ts:1529
-});  // rmaMv.ts:1529
-  }  // rmaMv.ts:1527
+  (js::ref(out, js::ii(i)) = (js::seq(js::get(theta, js::ii(i)), js::deref(s, "most")->most) ? 0.0 : ((js::get(g, js::ii(i)) * 2.0) * js::get(w, js::ii(i)))));  // rmaMv.ts:1544
+});  // rmaMv.ts:1544
+  }  // rmaMv.ts:1542
   else {
     if (js::fn_of(isRange, "isRange")(s)) {
-      (js::ref(theta, js::ii(i)) = js::Math::min(js::nullish<double>(js::deref(s, "most")->most, [&]() { return js::Infinity; }), js::Math::exp(js::get(w, js::ii(i)))));  // rmaMv.ts:1531
+      (js::ref(theta, js::ii(i)) = js::Math::min(js::nullish<double>(js::deref(s, "most")->most, [&]() { return js::Infinity; }), js::Math::exp(js::get(w, js::ii(i)))));  // rmaMv.ts:1546
       back.push([=](js::Array<double> g, js::Array<double> out) mutable -> void {
-  (js::ref(out, js::ii(i)) = (js::seq(js::get(theta, js::ii(i)), js::deref(s, "most")->most) ? 0.0 : (js::get(g, js::ii(i)) * js::get(theta, js::ii(i)))));  // rmaMv.ts:1532
-});  // rmaMv.ts:1532
-    }  // rmaMv.ts:1530
+  (js::ref(out, js::ii(i)) = (js::seq(js::get(theta, js::ii(i)), js::deref(s, "most")->most) ? 0.0 : (js::get(g, js::ii(i)) * js::get(theta, js::ii(i)))));  // rmaMv.ts:1547
+});  // rmaMv.ts:1547
+    }  // rmaMv.ts:1545
     else {
-      double h = js::Math::tanh(js::get(w, js::ii(i)));  // rmaMv.ts:1534
-      double half = (((js::deref(s, "upper")->upper - js::deref(s, "lower")->lower)) / 2.0);  // rmaMv.ts:1534
-      (js::ref(theta, js::ii(i)) = (js::deref(s, "lower")->lower + (half * ((1.0 + h)))));  // rmaMv.ts:1535
+      double h = js::Math::tanh(js::get(w, js::ii(i)));  // rmaMv.ts:1549
+      double half = (((js::deref(s, "upper")->upper - js::deref(s, "lower")->lower)) / 2.0);  // rmaMv.ts:1549
+      (js::ref(theta, js::ii(i)) = (js::deref(s, "lower")->lower + (half * ((1.0 + h)))));  // rmaMv.ts:1550
       back.push([=](js::Array<double> g, js::Array<double> out) mutable -> void {
-  (js::ref(out, js::ii(i)) = ((js::get(g, js::ii(i)) * half) * ((1.0 - (h * h)))));  // rmaMv.ts:1536
-});  // rmaMv.ts:1536
+  (js::ref(out, js::ii(i)) = ((js::get(g, js::ii(i)) * half) * ((1.0 - (h * h)))));  // rmaMv.ts:1551
+});  // rmaMv.ts:1551
     }
   }
-});  // rmaMv.ts:1525
+});  // rmaMv.ts:1540
   blocks.forEach([&](js::Obj<::rs::_anon::smoothStarts_blocksItem> b, double bi) -> void {
-  auto __d95 = b;  // rmaMv.ts:1540
-  double J = js::deref(__d95, "J")->J;
-  js::Array<double> at = js::get(places, js::ii(bi));  // rmaMv.ts:1540
-  js::Array<std::array<double, 2>> cells = js::fn_of(lower, "lower")(J);  // rmaMv.ts:1540
-  js::Array<js::Array<double>> L = js::Array_from_length<js::Array<double>>(J, [&]() -> js::Array<double> { return js::Array<double>::of_length(J).fill(0.0); });  // rmaMv.ts:1541
-  cells.forEach([&](std::array<double, 2> __p96, double c) -> void {
-  double i = __p96[0];
-  double j = __p96[1];
-  (js::ref(js::ref_row(L, i), j) = js::get(w, js::get(at, js::ii(c))));  // rmaMv.ts:1542
-});  // rmaMv.ts:1542
-  js::Array<js::Array<double>> G = js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> a) -> js::Array<double> { return js::cast<js::Array<double>>(L.map([&](js::Array<double> c) -> double { return js::cast<double>(a.reduce([&](double sum, double v, double k) -> double { return (sum + (v * js::get(c, js::ii(k)))); }, 0.0)); })); }));  // rmaMv.ts:1543
-  js::Array<double> sd = js::cast<js::Array<double>>(G.map([&](js::Array<double> r, double i) -> double { return js::Math::sqrt(js::get(r, js::ii(i))); }));  // rmaMv.ts:1544
-  for (double i = 0.0; (i < J); i++) {
-    (js::ref(theta, js::get(js::deref(b, "taus")->taus, js::ii(i))) = js::get(js::get_row(G, js::ii(i)), js::ii(i)));  // rmaMv.ts:1545
-  }  // rmaMv.ts:1545
-  for (double i = 0.0; (i < J); i++) {
-    for (double j = (i + 1.0); (j < J); j++) {
-      (js::ref(theta, js::get(js::deref(b, "rhos")->rhos, ::rs::meta::rmaMv::unIndex(J, i, j))) = (((js::get(sd, js::ii(i)) * js::get(sd, js::ii(j))) > 0.0) ? js::Math::min(1.0, js::Math::max((-1.0), (js::get(js::get_row(G, js::ii(i)), js::ii(j)) / ((js::get(sd, js::ii(i)) * js::get(sd, js::ii(j))))))) : 0.0));  // rmaMv.ts:1546
-    }  // rmaMv.ts:1546
-  }  // rmaMv.ts:1546
-  back.push([=](js::Array<double> g, js::Array<double> out) mutable -> void {
+  auto __d96 = b;  // rmaMv.ts:1555
+  double J = js::deref(__d96, "J")->J;
+  js::Array<double> at = js::get(places, js::ii(bi));  // rmaMv.ts:1555
+  js::Array<std::array<double, 2>> cells = js::fn_of(lower, "lower")(J);  // rmaMv.ts:1555
+  js::Array<js::Array<double>> L = js::Array_from_length<js::Array<double>>(J, [&]() -> js::Array<double> { return js::Array<double>::of_length(J).fill(0.0); });  // rmaMv.ts:1556
   cells.forEach([&](std::array<double, 2> __p97, double c) -> void {
   double i = __p97[0];
-  double k = __p97[1];
-  double d = ((js::get(g, js::get(js::deref(b, "taus")->taus, i)) * 2.0) * js::get(js::get_row(L, i), k));  // rmaMv.ts:1549
+  double j = __p97[1];
+  (js::ref(js::ref_row(L, i), j) = js::get(w, js::get(at, js::ii(c))));  // rmaMv.ts:1557
+});  // rmaMv.ts:1557
+  js::Array<js::Array<double>> G = js::cast<js::Array<js::Array<double>>>(L.map([&](js::Array<double> a) -> js::Array<double> { return js::cast<js::Array<double>>(L.map([&](js::Array<double> c) -> double { return js::cast<double>(a.reduce([&](double sum, double v, double k) -> double { return (sum + (v * js::get(c, js::ii(k)))); }, 0.0)); })); }));  // rmaMv.ts:1558
+  js::Array<double> sd = js::cast<js::Array<double>>(G.map([&](js::Array<double> r, double i) -> double { return js::Math::sqrt(js::get(r, js::ii(i))); }));  // rmaMv.ts:1559
+  for (double i = 0.0; (i < J); i++) {
+    (js::ref(theta, js::get(js::deref(b, "taus")->taus, js::ii(i))) = js::get(js::get_row(G, js::ii(i)), js::ii(i)));  // rmaMv.ts:1560
+  }  // rmaMv.ts:1560
+  for (double i = 0.0; (i < J); i++) {
+    for (double j = (i + 1.0); (j < J); j++) {
+      (js::ref(theta, js::get(js::deref(b, "rhos")->rhos, ::rs::meta::rmaMv::unIndex(J, i, j))) = (((js::get(sd, js::ii(i)) * js::get(sd, js::ii(j))) > 0.0) ? js::Math::min(1.0, js::Math::max((-1.0), (js::get(js::get_row(G, js::ii(i)), js::ii(j)) / ((js::get(sd, js::ii(i)) * js::get(sd, js::ii(j))))))) : 0.0));  // rmaMv.ts:1561
+    }  // rmaMv.ts:1561
+  }  // rmaMv.ts:1561
+  back.push([=](js::Array<double> g, js::Array<double> out) mutable -> void {
+  cells.forEach([&](std::array<double, 2> __p98, double c) -> void {
+  double i = __p98[0];
+  double k = __p98[1];
+  double d = ((js::get(g, js::get(js::deref(b, "taus")->taus, i)) * 2.0) * js::get(js::get_row(L, i), k));  // rmaMv.ts:1564
   for (double j = 0.0; (j < J); j++) {
     if (((j == i) || !(((js::get(sd, i) * js::get(sd, js::ii(j))) > 0.0)))) {
       continue;
-    }  // rmaMv.ts:1551
-    (d += (js::get(g, js::get(js::deref(b, "rhos")->rhos, ::rs::meta::rmaMv::unIndex(J, i, j))) * (((js::get(js::get_row(L, js::ii(j)), k) / ((js::get(sd, i) * js::get(sd, js::ii(j))))) - (((js::get(theta, js::get(js::deref(b, "rhos")->rhos, ::rs::meta::rmaMv::unIndex(J, i, j))) * js::get(js::get_row(L, i), k))) / js::get(js::get_row(G, i), i))))));  // rmaMv.ts:1552
-  }  // rmaMv.ts:1550
-  (js::ref(out, js::get(at, js::ii(c))) = d);  // rmaMv.ts:1554
-});  // rmaMv.ts:1548
-});  // rmaMv.ts:1547
-});  // rmaMv.ts:1539
-  for (js::Obj<::rs::_anon::smoothStarts_spacesItem> __e98 : js::arg_copy(spaces)) {
-    js::Array<double> rhos = js::deref(__e98, "rhos")->rhos;
-    js::Obj<::rs::meta::correlationSpace::CorrelationSpace> space = js::deref(__e98, "space")->space;
-    js::Array<std::array<double, 2>> pairs = js::deref(__e98, "pairs")->pairs;
-    js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem>> joint = js::deref(__e98, "joint")->joint;
-    js::Set<double> direct = js::deref(__e98, "direct")->direct;
-    js::Array<double> places = js::array_lit<double>{js::spread(rhos), js::spread(js::cast<js::Array<double>>(joint.map([&](js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem> z) -> double { return js::deref(z, "tau")->tau; })))}.a;  // rmaMv.ts:1560
-    js::Array<double> own = js::cast<js::Array<double>>(places.map([&](double i) -> double { return js::get(w, i); }));  // rmaMv.ts:1560
+    }  // rmaMv.ts:1566
+    (d += (js::get(g, js::get(js::deref(b, "rhos")->rhos, ::rs::meta::rmaMv::unIndex(J, i, j))) * (((js::get(js::get_row(L, js::ii(j)), k) / ((js::get(sd, i) * js::get(sd, js::ii(j))))) - (((js::get(theta, js::get(js::deref(b, "rhos")->rhos, ::rs::meta::rmaMv::unIndex(J, i, j))) * js::get(js::get_row(L, i), k))) / js::get(js::get_row(G, i), i))))));  // rmaMv.ts:1567
+  }  // rmaMv.ts:1565
+  (js::ref(out, js::get(at, js::ii(c))) = d);  // rmaMv.ts:1569
+});  // rmaMv.ts:1563
+});  // rmaMv.ts:1562
+});  // rmaMv.ts:1554
+  for (js::Obj<::rs::_anon::smoothStarts_spacesItem> __e99 : js::arg_copy(spaces)) {
+    js::Array<double> rhos = js::deref(__e99, "rhos")->rhos;
+    js::Obj<::rs::meta::correlationSpace::CorrelationSpace> space = js::deref(__e99, "space")->space;
+    js::Array<std::array<double, 2>> pairs = js::deref(__e99, "pairs")->pairs;
+    js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem>> joint = js::deref(__e99, "joint")->joint;
+    js::Set<double> direct = js::deref(__e99, "direct")->direct;
+    js::Array<double> places = js::array_lit<double>{js::spread(rhos), js::spread(js::cast<js::Array<double>>(joint.map([&](js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem> z) -> double { return js::deref(z, "tau")->tau; })))}.a;  // rmaMv.ts:1575
+    js::Array<double> own = js::cast<js::Array<double>>(places.map([&](double i) -> double { return js::get(w, i); }));  // rmaMv.ts:1575
     auto values = [=](js::Array<double> z) mutable -> js::Array<double> {
-  js::Array<double> u = z.slice(0.0, js::cast<js::Opt<double>>(js::length(rhos)));  // rmaMv.ts:1562
-  js::Array<double> taus = js::cast<js::Array<double>>(joint.map([&](js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem> __p99, double a) -> double {
-  double first = js::deref(__p99, "from")->from;
-  double count = js::deref(__p99, "count")->count;
-  double n = js::Math_hypot_of(js::array_lit<double>{js::spread(z.slice(first, js::cast<js::Opt<double>>((first + count)))), js::get(z, js::ii((js::length(rhos) + a)))}.a);  // rmaMv.ts:1564
+  js::Array<double> u = z.slice(0.0, js::cast<js::Opt<double>>(js::length(rhos)));  // rmaMv.ts:1577
+  js::Array<double> taus = js::cast<js::Array<double>>(joint.map([&](js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem> __p100, double a) -> double {
+  double first = js::deref(__p100, "from")->from;
+  double count = js::deref(__p100, "count")->count;
+  double n = js::Math_hypot_of(js::array_lit<double>{js::spread(z.slice(first, js::cast<js::Opt<double>>((first + count)))), js::get(z, js::ii((js::length(rhos) + a)))}.a);  // rmaMv.ts:1579
   {
-    const double __start100 = first;  // rmaMv.ts:1565
-    if (js::Number::isInteger(__start100)) for (double b = __start100; (b < (first + count)); b++) {
-      (js::ref(u, js::ii(b)) = ((n > 0.0) ? (js::get(u, js::ii(b)) / n) : 0.0));  // rmaMv.ts:1565
+    const double __start101 = first;  // rmaMv.ts:1580
+    if (js::Number::isInteger(__start101)) for (double b = __start101; (b < (first + count)); b++) {
+      (js::ref(u, js::ii(b)) = ((n > 0.0) ? (js::get(u, js::ii(b)) / n) : 0.0));  // rmaMv.ts:1580
     }
-    else for (double b = __start100; (b < (first + count)); b++) {
-      (js::ref(u, b) = ((n > 0.0) ? (js::get(u, b) / n) : 0.0));  // rmaMv.ts:1565
+    else for (double b = __start101; (b < (first + count)); b++) {
+      (js::ref(u, b) = ((n > 0.0) ? (js::get(u, b) / n) : 0.0));  // rmaMv.ts:1580
     }
   }
-  return (n * n);  // rmaMv.ts:1566
-}));  // rmaMv.ts:1563
-  js::Opt<js::Array<js::Array<double>>> R = js::deref(space, "at")->at(u, js::cast<js::Opt<js::Set<double>>>(direct));  // rmaMv.ts:1568
-  return js::array_lit<double>{js::spread(js::cast<js::Array<double>>(pairs.map([&](std::array<double, 2> __p101) -> double { double i = __p101[0]; double j = __p101[1]; return js::nullish<double>([&]() -> js::Opt<double> { auto __o103 = [&]() -> js::Opt<js::Array<double>> { auto __o102 = R; if (js::is_nullish(__o102)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::get_opt(js::cast<js::Array<js::Array<double>>>(__o102), i); }(); if (js::is_nullish(__o103)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o103), j); }(), [&]() { return js::NaN; }); }))), js::spread(taus)}.a;  // rmaMv.ts:1569
-};  // rmaMv.ts:1561
+  return (n * n);  // rmaMv.ts:1581
+}));  // rmaMv.ts:1578
+  js::Opt<js::Array<js::Array<double>>> R = js::deref(space, "at")->at(u, js::cast<js::Opt<js::Set<double>>>(direct));  // rmaMv.ts:1583
+  return js::array_lit<double>{js::spread(js::cast<js::Array<double>>(pairs.map([&](std::array<double, 2> __p102) -> double { double i = __p102[0]; double j = __p102[1]; return js::nullish<double>([&]() -> js::Opt<double> { auto __o104 = [&]() -> js::Opt<js::Array<double>> { auto __o103 = R; if (js::is_nullish(__o103)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::get_opt(js::cast<js::Array<js::Array<double>>>(__o103), i); }(); if (js::is_nullish(__o104)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o104), j); }(), [&]() { return js::NaN; }); }))), js::spread(taus)}.a;  // rmaMv.ts:1584
+};  // rmaMv.ts:1576
     js::fn_of(values, "values")(own).forEach([&](double v, double a) -> void {
-  (js::ref(theta, js::get(places, js::ii(a))) = v);  // rmaMv.ts:1571
-});  // rmaMv.ts:1571
+  (js::ref(theta, js::get(places, js::ii(a))) = v);  // rmaMv.ts:1586
+});  // rmaMv.ts:1586
     back.push([=](js::Array<double> g, js::Array<double> out) mutable -> void { own.forEach([&](double v, double a) -> void {
-  js::Opt<js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem>> row = joint.find([&](js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem> z, double b) -> bool { return ((((a >= js::deref(z, "from")->from) && (a < (js::deref(z, "from")->from + js::deref(z, "count")->count)))) || (a == (js::length(rhos) + b))); });  // rmaMv.ts:1574
-  double h = (0.000001 * ((js::is_undefined(row) ? 1.0 : js::Math::sqrt(js::Math::max(js::get(theta, js::deref(js::opt_ref(row), "tau")->tau), tiny)))));  // rmaMv.ts:1575
-  js::Array<double> up = js::fn_of(values, "values")(js::cast<js::Array<double>>(own.map([&](double z, double b) -> double { return (((b == a) ? (v + h) : z)); })));  // rmaMv.ts:1576
-  js::Array<double> down = js::fn_of(values, "values")(js::cast<js::Array<double>>(own.map([&](double z, double b) -> double { return (((b == a) ? (v - h) : z)); })));  // rmaMv.ts:1576
-  (js::ref(out, js::get(places, js::ii(a))) = js::cast<double>(places.reduce([&](double s, double i, double b) -> double { return (s + (((js::get(g, i) * ((js::get(up, js::ii(b)) - js::get(down, js::ii(b)))))) / ((2.0 * h)))); }, 0.0)));  // rmaMv.ts:1577
-}); });  // rmaMv.ts:1572
-  }  // rmaMv.ts:1558
-  return [&]() { auto __o104 = js::make<::rs::_anon::smoothStarts_toThetaRet>(); __o104->theta = (((*size__cell) > nf) ? theta.slice(0.0, js::cast<js::Opt<double>>(nf)) : theta); __o104->chain = [=](js::Array<double> grad) mutable -> js::Array<double> {
-  js::Array<double> out = js::Array<double>::of_length(js::length(w)).fill(0.0);  // rmaMv.ts:1583
-  js::Array<double> all = (((*size__cell) > nf) ? js::array_lit<double>{js::spread(grad), js::spread(js::Array<double>::of_length(((*size__cell) - nf)).fill(0.0))}.a : grad);  // rmaMv.ts:1583
+  js::Opt<js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem>> row = joint.find([&](js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem> z, double b) -> bool { return ((((a >= js::deref(z, "from")->from) && (a < (js::deref(z, "from")->from + js::deref(z, "count")->count)))) || (a == (js::length(rhos) + b))); });  // rmaMv.ts:1589
+  double h = (0.000001 * ((js::is_undefined(row) ? 1.0 : js::Math::sqrt(js::Math::max(js::get(theta, js::deref(js::opt_ref(row), "tau")->tau), tiny)))));  // rmaMv.ts:1590
+  js::Array<double> up = js::fn_of(values, "values")(js::cast<js::Array<double>>(own.map([&](double z, double b) -> double { return (((b == a) ? (v + h) : z)); })));  // rmaMv.ts:1591
+  js::Array<double> down = js::fn_of(values, "values")(js::cast<js::Array<double>>(own.map([&](double z, double b) -> double { return (((b == a) ? (v - h) : z)); })));  // rmaMv.ts:1591
+  (js::ref(out, js::get(places, js::ii(a))) = js::cast<double>(places.reduce([&](double s, double i, double b) -> double { return (s + (((js::get(g, i) * ((js::get(up, js::ii(b)) - js::get(down, js::ii(b)))))) / ((2.0 * h)))); }, 0.0)));  // rmaMv.ts:1592
+}); });  // rmaMv.ts:1587
+  }  // rmaMv.ts:1573
+  return [&]() { auto __o105 = js::make<::rs::_anon::smoothStarts_toThetaRet>(); __o105->theta = (((*size__cell) > nf) ? theta.slice(0.0, js::cast<js::Opt<double>>(nf)) : theta); __o105->chain = [=](js::Array<double> grad) mutable -> js::Array<double> {
+  js::Array<double> out = js::Array<double>::of_length(js::length(w)).fill(0.0);  // rmaMv.ts:1598
+  js::Array<double> all = (((*size__cell) > nf) ? js::array_lit<double>{js::spread(grad), js::spread(js::Array<double>::of_length(((*size__cell) - nf)).fill(0.0))}.a : grad);  // rmaMv.ts:1598
   for (std::function<void(js::Array<double>, js::Array<double>)> f : js::arg_copy(back)) {
-    js::fn_of(f, "f")(all, out);  // rmaMv.ts:1584
-  }  // rmaMv.ts:1584
-  return out;  // rmaMv.ts:1585
-}; return __o104; }();  // rmaMv.ts:1580
-};  // rmaMv.ts:1522
+    js::fn_of(f, "f")(all, out);  // rmaMv.ts:1599
+  }  // rmaMv.ts:1599
+  return out;  // rmaMv.ts:1600
+}; return __o105; }();  // rmaMv.ts:1595
+};  // rmaMv.ts:1537
   auto toW = [&](js::Array<double> theta) -> js::Array<double> {
   js::Array<double> w = js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> double {
   if (!js::fn_of(isRho, "isRho")(s)) {
-    return js::Math::sqrt(js::Math::max(js::get(theta, js::ii(i)), tiny));  // rmaMv.ts:1591
-  }  // rmaMv.ts:1591
+    return js::Math::sqrt(js::Math::max(js::get(theta, js::ii(i)), tiny));  // rmaMv.ts:1606
+  }  // rmaMv.ts:1606
   if (js::fn_of(isRange, "isRange")(s)) {
-    return js::Math::log(js::Math::max(js::get(theta, js::ii(i)), 0.001));  // rmaMv.ts:1592
-  }  // rmaMv.ts:1592
+    return js::Math::log(js::Math::max(js::get(theta, js::ii(i)), 0.001));  // rmaMv.ts:1607
+  }  // rmaMv.ts:1607
   if ((js::deref(s, "upper")->upper == js::deref(s, "lower")->lower)) {
-    return 0.0;  // rmaMv.ts:1593
-  }  // rmaMv.ts:1593
-  return js::Math::atanh(js::Math::min(0.999, js::Math::max((-0.999), ((((2.0 * ((js::get(theta, js::ii(i)) - js::deref(s, "lower")->lower)))) / ((js::deref(s, "upper")->upper - js::deref(s, "lower")->lower))) - 1.0))));  // rmaMv.ts:1594
-}));  // rmaMv.ts:1590
+    return 0.0;  // rmaMv.ts:1608
+  }  // rmaMv.ts:1608
+  return js::Math::atanh(js::Math::min(0.999, js::Math::max((-0.999), ((((2.0 * ((js::get(theta, js::ii(i)) - js::deref(s, "lower")->lower)))) / ((js::deref(s, "upper")->upper - js::deref(s, "lower")->lower))) - 1.0))));  // rmaMv.ts:1609
+}));  // rmaMv.ts:1605
   blocks.forEach([&](js::Obj<::rs::_anon::smoothStarts_blocksItem> b, double bi) -> void {
-  auto __d105 = b;  // rmaMv.ts:1597
-  double J = js::deref(__d105, "J")->J;
-  js::Array<js::Array<double>> C = ::rs::meta::rmaMv::filledIn(J, js::arg_copy(js::deref(b, "own")->own), js::arg_copy(::rs::meta::rmaMv::correlationMatrix(J, js::arg_copy(js::cast<js::Array<double>>(js::deref(b, "rhos")->rhos.map([&](double i) -> double { return js::nullish<double>(js::get_opt(theta, i), [&]() { return js::NaN; }); }))))));  // rmaMv.ts:1597
-  js::Array<double> sd = js::cast<js::Array<double>>(js::deref(b, "taus")->taus.map([&](double i) -> double { return js::Math::sqrt(js::Math::max(js::get(theta, i), tiny)); }));  // rmaMv.ts:1598
-  js::Float64Array R = js::Float64Array((J * J));  // rmaMv.ts:1599
-  js::Opt<js::Float64Array> L = js::cast<js::Opt<js::Float64Array>>(js::Null{});  // rmaMv.ts:1599
+  auto __d106 = b;  // rmaMv.ts:1612
+  double J = js::deref(__d106, "J")->J;
+  js::Array<js::Array<double>> C = ::rs::meta::rmaMv::filledIn(J, js::arg_copy(js::deref(b, "own")->own), js::arg_copy(::rs::meta::rmaMv::correlationMatrix(J, js::arg_copy(js::cast<js::Array<double>>(js::deref(b, "rhos")->rhos.map([&](double i) -> double { return js::nullish<double>(js::get_opt(theta, i), [&]() { return js::NaN; }); }))))));  // rmaMv.ts:1612
+  js::Array<double> sd = js::cast<js::Array<double>>(js::deref(b, "taus")->taus.map([&](double i) -> double { return js::Math::sqrt(js::Math::max(js::get(theta, i), tiny)); }));  // rmaMv.ts:1613
+  js::Float64Array R = js::Float64Array((J * J));  // rmaMv.ts:1614
+  js::Opt<js::Float64Array> L = js::cast<js::Opt<js::Float64Array>>(js::Null{});  // rmaMv.ts:1614
   for (double shrink = 0.999; js::is_null(L); (shrink *= 0.9)) {
     for (double i = 0.0; (i < J); i++) {
       for (double j = 0.0; (j < J); j++) {
-        (js::ref(R, ((i * J) + j)) = ((i == j) ? 1.0 : (shrink * ((js::Number::isNaN(js::get(js::get_row(C, js::ii(i)), js::ii(j))) ? 0.0 : js::get(js::get_row(C, js::ii(i)), js::ii(j)))))));  // rmaMv.ts:1602
-      }  // rmaMv.ts:1602
-    }  // rmaMv.ts:1602
-    (L = ::rs::meta::rmaMv::cholesky(R, J));  // rmaMv.ts:1603
-  }  // rmaMv.ts:1601
-  js::fn_of(lower, "lower")(J).forEach([&](std::array<double, 2> __p106, double c) -> void {
-  double i = __p106[0];
-  double j = __p106[1];
-  (js::ref(w, js::get(js::get_row(places, js::ii(bi)), js::ii(c))) = (js::get(sd, i) * js::get(js::cast<js::Float64Array>(L), ((i * J) + j))));  // rmaMv.ts:1605
-});  // rmaMv.ts:1605
-});  // rmaMv.ts:1596
-  for (js::Obj<::rs::_anon::smoothStarts_spacesItem> __e107 : js::arg_copy(spaces)) {
-    double q = js::deref(__e107, "q")->q;
-    js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = js::deref(__e107, "own")->own;
-    js::Array<double> rhos = js::deref(__e107, "rhos")->rhos;
-    js::Obj<::rs::meta::correlationSpace::CorrelationSpace> space = js::deref(__e107, "space")->space;
-    js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem>> joint = js::deref(__e107, "joint")->joint;
-    js::Set<double> direct = js::deref(__e107, "direct")->direct;
-    js::Array<double> values = js::cast<js::Array<double>>(own.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return ((js::deref(s, "fixed")->fixed ? js::deref(s, "value")->value : js::get(theta, free.indexOf(s)))); }));  // rmaMv.ts:1608
-    js::Opt<js::Array<double>> z = js::deref(space, "near")->near_(::rs::meta::rmaMv::filledIn(q, own, js::arg_copy(::rs::meta::rmaMv::correlationMatrix(q, values))), js::cast<js::Opt<js::Set<double>>>(direct));  // rmaMv.ts:1609
+        (js::ref(R, ((i * J) + j)) = ((i == j) ? 1.0 : (shrink * ((js::Number::isNaN(js::get(js::get_row(C, js::ii(i)), js::ii(j))) ? 0.0 : js::get(js::get_row(C, js::ii(i)), js::ii(j)))))));  // rmaMv.ts:1617
+      }  // rmaMv.ts:1617
+    }  // rmaMv.ts:1617
+    (L = ::rs::meta::rmaMv::cholesky(R, J));  // rmaMv.ts:1618
+  }  // rmaMv.ts:1616
+  js::fn_of(lower, "lower")(J).forEach([&](std::array<double, 2> __p107, double c) -> void {
+  double i = __p107[0];
+  double j = __p107[1];
+  (js::ref(w, js::get(js::get_row(places, js::ii(bi)), js::ii(c))) = (js::get(sd, i) * js::get(js::cast<js::Float64Array>(L), ((i * J) + j))));  // rmaMv.ts:1620
+});  // rmaMv.ts:1620
+});  // rmaMv.ts:1611
+  for (js::Obj<::rs::_anon::smoothStarts_spacesItem> __e108 : js::arg_copy(spaces)) {
+    double q = js::deref(__e108, "q")->q;
+    js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = js::deref(__e108, "own")->own;
+    js::Array<double> rhos = js::deref(__e108, "rhos")->rhos;
+    js::Obj<::rs::meta::correlationSpace::CorrelationSpace> space = js::deref(__e108, "space")->space;
+    js::Array<js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem>> joint = js::deref(__e108, "joint")->joint;
+    js::Set<double> direct = js::deref(__e108, "direct")->direct;
+    js::Array<double> values = js::cast<js::Array<double>>(own.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return ((js::deref(s, "fixed")->fixed ? js::deref(s, "value")->value : js::get(theta, free.indexOf(s)))); }));  // rmaMv.ts:1623
+    js::Opt<js::Array<double>> z = js::deref(space, "near")->near_(::rs::meta::rmaMv::filledIn(q, own, js::arg_copy(::rs::meta::rmaMv::correlationMatrix(q, values))), js::cast<js::Opt<js::Set<double>>>(direct));  // rmaMv.ts:1624
     if (js::is_undefined(z)) {
-      throw js::RangeError(js::String("No correlation matrix has these correlations."));  // rmaMv.ts:1610
-    }  // rmaMv.ts:1610
-    for (js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem> __e108 : js::arg_copy(joint)) {
-      double first = js::deref(__e108, "from")->from;
-      double count = js::deref(__e108, "count")->count;
-      double tau = js::deref(__e108, "tau")->tau;
-      double sd = js::Math::sqrt(js::Math::max(js::get(theta, tau), tiny));  // rmaMv.ts:1612
-      js::Array<double> u = js::cast<js::Array<double>>(z).slice(first, js::cast<js::Opt<double>>((first + count)));  // rmaMv.ts:1612
-      (js::ref(w, tau) = (sd * js::Math::sqrt((1.0 - js::cast<double>(u.reduce([&](double t, double v) -> double { return (t + (v * v)); }, 0.0))))));  // rmaMv.ts:1613
+      throw js::RangeError(js::String("No correlation matrix has these correlations."));  // rmaMv.ts:1625
+    }  // rmaMv.ts:1625
+    for (js::Obj<::rs::_anon::smoothStarts_spacesItem_jointItem> __e109 : js::arg_copy(joint)) {
+      double first = js::deref(__e109, "from")->from;
+      double count = js::deref(__e109, "count")->count;
+      double tau = js::deref(__e109, "tau")->tau;
+      double sd = js::Math::sqrt(js::Math::max(js::get(theta, tau), tiny));  // rmaMv.ts:1627
+      js::Array<double> u = js::cast<js::Array<double>>(z).slice(first, js::cast<js::Opt<double>>((first + count)));  // rmaMv.ts:1627
+      (js::ref(w, tau) = (sd * js::Math::sqrt((1.0 - js::cast<double>(u.reduce([&](double t, double v) -> double { return (t + (v * v)); }, 0.0))))));  // rmaMv.ts:1628
       u.forEach([&](double v, double a) -> void {
-  (js::ref(js::cast<js::Array<double>>(z), (first + a)) = (sd * v));  // rmaMv.ts:1614
-});  // rmaMv.ts:1614
-    }  // rmaMv.ts:1611
+  (js::ref(js::cast<js::Array<double>>(z), (first + a)) = (sd * v));  // rmaMv.ts:1629
+});  // rmaMv.ts:1629
+    }  // rmaMv.ts:1626
     js::cast<js::Array<double>>(z).forEach([&](double v, double a) -> void {
-  (js::ref(w, js::get(rhos, js::ii(a))) = v);  // rmaMv.ts:1616
-});  // rmaMv.ts:1616
-  }  // rmaMv.ts:1607
-  return w;  // rmaMv.ts:1618
-};  // rmaMv.ts:1589
-  js::Opt<js::Obj<::rs::_anon::smoothStarts_last>> last = js::hole<js::Opt<js::Obj<::rs::_anon::smoothStarts_last>>>();  // rmaMv.ts:1621
+  (js::ref(w, js::get(rhos, js::ii(a))) = v);  // rmaMv.ts:1631
+});  // rmaMv.ts:1631
+  }  // rmaMv.ts:1622
+  return w;  // rmaMv.ts:1633
+};  // rmaMv.ts:1604
+  js::Opt<js::Obj<::rs::_anon::smoothStarts_last>> last = js::hole<js::Opt<js::Obj<::rs::_anon::smoothStarts_last>>>();  // rmaMv.ts:1636
   auto at = [&](js::Array<double> w) -> js::Obj<::rs::_anon::smoothStarts_last> {
-  js::String key = w.join();  // rmaMv.ts:1623
-  if (js::seq([&]() -> js::Opt<js::String> { auto __o109 = last; if (js::is_nullish(__o109)) return js::cast<js::Opt<js::String>>(js::undefined); return js::cast<js::Opt<js::String>>(js::deref(js::cast<js::Obj<::rs::_anon::smoothStarts_last>>(__o109), "key")->key); }(), key)) {
-    return js::cast<js::Obj<::rs::_anon::smoothStarts_last>>(last);  // rmaMv.ts:1624
-  }  // rmaMv.ts:1624
-  auto __d110 = js::fn_of(toTheta, "toTheta")(w);  // rmaMv.ts:1625
-  js::Array<double> theta = js::deref(__d110, "theta")->theta;
-  std::function<js::Array<double>(js::Array<double>)> chain = js::deref(__d110, "chain")->chain;
-  js::Opt<js::Obj<::rs::_anon::slope_Result>> e = ((theta.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })) && ((((*size__cell) > nf) || js::fn_of(validG, "validG")(theta)))) ? ((quick ? js::deref(model, "slope")->slope(theta) : js::cast<js::Opt<js::Obj<::rs::_anon::slope_Result>>>(js::deref(model, "evaluate")->evaluate(theta, true, js::cast<js::Opt<bool>>(true))))) : js::cast<js::Opt<js::Obj<::rs::_anon::slope_Result>>>(js::Null{}));  // rmaMv.ts:1627
-  (last = js::cast<js::Opt<js::Obj<::rs::_anon::smoothStarts_last>>>([&]() { auto __o111 = js::make<::rs::_anon::smoothStarts_last>(); __o111->key = key; __o111->value = (js::is_null(e) ? js::Infinity : (-js::deref(js::opt_ref(e), "ll")->ll)); __o111->grad = (js::is_null(e) ? js::cast<js::Array<double>>(w.map([&]() -> double { return 0.0; })) : js::cast<js::Array<double>>(js::fn_of(chain, "chain")(js::deref(js::opt_ref(e), "grad")->grad).map([&](double v) -> double { return (-v); }))); return __o111; }()));  // rmaMv.ts:1628
-  return js::cast<js::Obj<::rs::_anon::smoothStarts_last>>(last);  // rmaMv.ts:1629
-};  // rmaMv.ts:1622
+  js::String key = w.join();  // rmaMv.ts:1638
+  if (js::seq([&]() -> js::Opt<js::String> { auto __o110 = last; if (js::is_nullish(__o110)) return js::cast<js::Opt<js::String>>(js::undefined); return js::cast<js::Opt<js::String>>(js::deref(js::cast<js::Obj<::rs::_anon::smoothStarts_last>>(__o110), "key")->key); }(), key)) {
+    return js::cast<js::Obj<::rs::_anon::smoothStarts_last>>(last);  // rmaMv.ts:1639
+  }  // rmaMv.ts:1639
+  auto __d111 = js::fn_of(toTheta, "toTheta")(w);  // rmaMv.ts:1640
+  js::Array<double> theta = js::deref(__d111, "theta")->theta;
+  std::function<js::Array<double>(js::Array<double>)> chain = js::deref(__d111, "chain")->chain;
+  js::Opt<js::Obj<::rs::_anon::slope_Result>> e = ((theta.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })) && ((((*size__cell) > nf) || js::fn_of(validG, "validG")(theta)))) ? ((quick ? js::deref(model, "slope")->slope(theta) : js::cast<js::Opt<js::Obj<::rs::_anon::slope_Result>>>(js::deref(model, "evaluate")->evaluate(theta, true, js::cast<js::Opt<bool>>(true))))) : js::cast<js::Opt<js::Obj<::rs::_anon::slope_Result>>>(js::Null{}));  // rmaMv.ts:1642
+  (last = js::cast<js::Opt<js::Obj<::rs::_anon::smoothStarts_last>>>([&]() { auto __o112 = js::make<::rs::_anon::smoothStarts_last>(); __o112->key = key; __o112->value = (js::is_null(e) ? js::Infinity : (-js::deref(js::opt_ref(e), "ll")->ll)); __o112->grad = (js::is_null(e) ? js::cast<js::Array<double>>(w.map([&]() -> double { return 0.0; })) : js::cast<js::Array<double>>(js::fn_of(chain, "chain")(js::deref(js::opt_ref(e), "grad")->grad).map([&](double v) -> double { return (-v); }))); return __o112; }()));  // rmaMv.ts:1643
+  return js::cast<js::Obj<::rs::_anon::smoothStarts_last>>(last);  // rmaMv.ts:1644
+};  // rmaMv.ts:1637
   double meanTau = js::fn_of(([&]() -> double {
-  js::Array<double> v = js::cast<js::Array<double>>(free.flatMap([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> js::Array<double> { return (((js::fn_of(isTau, "isTau")(s) && (js::get(from, js::ii(i)) > tiny)) ? js::Array<double>{js::get(from, js::ii(i))} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // rmaMv.ts:1632
-  return ((js::length(v) == 0.0) ? total : (js::cast<double>(v.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)) / js::length(v)));  // rmaMv.ts:1632
-}), "(() => { const v = free.flatMap((s, i) => (isTau(s) && from[")();  // rmaMv.ts:1632
-  js::Array<js::Array<double>> thetas = js::nullish<js::Array<js::Array<double>>>(starts, [&]() { return js::Array<js::Array<double>>{js::cast<js::Array<double>>(from.map([&](double v, double i) -> double { return (((js::fn_of(isTau, "isTau")(js::get(free, js::ii(i))) && (v <= tiny)) ? (meanTau / 2.0) : v)); }))}; });  // rmaMv.ts:1633
-  js::Array<double> base = js::nullish<js::Array<double>>(js::get_opt(near_, js::ii(0.0)), [&]() { return js::get(thetas, js::ii(0.0)); });  // rmaMv.ts:1634
+  js::Array<double> v = js::cast<js::Array<double>>(free.flatMap([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> js::Array<double> { return (((js::fn_of(isTau, "isTau")(s) && (js::get(from, js::ii(i)) > tiny)) ? js::Array<double>{js::get(from, js::ii(i))} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // rmaMv.ts:1647
+  return ((js::length(v) == 0.0) ? total : (js::cast<double>(v.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)) / js::length(v)));  // rmaMv.ts:1647
+}), "(() => { const v = free.flatMap((s, i) => (isTau(s) && from[")();  // rmaMv.ts:1647
+  js::Array<js::Array<double>> thetas = js::nullish<js::Array<js::Array<double>>>(starts, [&]() { return js::Array<js::Array<double>>{js::cast<js::Array<double>>(from.map([&](double v, double i) -> double { return (((js::fn_of(isTau, "isTau")(js::get(free, js::ii(i))) && (v <= tiny)) ? (meanTau / 2.0) : v)); }))}; });  // rmaMv.ts:1648
+  js::Array<double> base = js::nullish<js::Array<double>>(js::get_opt(near_, js::ii(0.0)), [&]() { return js::get(thetas, js::ii(0.0)); });  // rmaMv.ts:1649
   if ((js::is_undefined(starts) && (js::length(spaces) > 0.0))) {
-    thetas.push(js::spread(js::cast<js::Array<js::Array<double>>>(near_.map([&](js::Array<double> z) -> js::Array<double> { return z.slice(); }))));  // rmaMv.ts:1635
-  }  // rmaMv.ts:1635
+    thetas.push(js::spread(js::cast<js::Array<js::Array<double>>>(near_.map([&](js::Array<double> z) -> js::Array<double> { return z.slice(); }))));  // rmaMv.ts:1650
+  }  // rmaMv.ts:1650
   if (js::is_undefined(starts)) {
-    for (std::array<double, 2> __e112 : js::arg_copy(js::Array_from<std::array<double, 2>>(std::array<std::array<double, 2>, 5>{std::array<double, 2>{1.0, 0.0}, std::array<double, 2>{1.0, 0.5}, std::array<double, 2>{1.0, (-0.3)}, std::array<double, 2>{0.25, 0.9}, std::array<double, 2>{1.0, (-0.8)}}))) {
-      double tau = __e112[0];
-      double rho = __e112[1];
-      thetas.push(js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> double { return ((js::fn_of(isTau, "isTau")(s) ? (tau * total) : (js::fn_of(isRange, "isRange")(s) ? js::get(from, js::ii(i)) : (js::fn_of(isRho, "isRho")(s) ? rho : js::Math::max(js::get(from, js::ii(i)), (0.1 * total)))))); })));  // rmaMv.ts:1637
-    }  // rmaMv.ts:1636
-  }  // rmaMv.ts:1636
+    for (std::array<double, 2> __e113 : js::arg_copy(js::Array_from<std::array<double, 2>>(std::array<std::array<double, 2>, 5>{std::array<double, 2>{1.0, 0.0}, std::array<double, 2>{1.0, 0.5}, std::array<double, 2>{1.0, (-0.3)}, std::array<double, 2>{0.25, 0.9}, std::array<double, 2>{1.0, (-0.8)}}))) {
+      double tau = __e113[0];
+      double rho = __e113[1];
+      thetas.push(js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> double { return ((js::fn_of(isTau, "isTau")(s) ? (tau * total) : (js::fn_of(isRange, "isRange")(s) ? js::get(from, js::ii(i)) : (js::fn_of(isRho, "isRho")(s) ? rho : js::Math::max(js::get(from, js::ii(i)), (0.1 * total)))))); })));  // rmaMv.ts:1652
+    }  // rmaMv.ts:1651
+  }  // rmaMv.ts:1651
   if (js::is_undefined(starts)) {
-    for (js::Obj<::rs::_anon::smoothStarts_spacesItem> __e113 : js::arg_copy(spaces)) {
-      double q = js::deref(__e113, "q")->q;
-      js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = js::deref(__e113, "own")->own;
-      js::Array<double> rhos = js::deref(__e113, "rhos")->rhos;
-      js::Array<std::array<double, 2>> pairs = js::deref(__e113, "pairs")->pairs;
+    for (js::Obj<::rs::_anon::smoothStarts_spacesItem> __e114 : js::arg_copy(spaces)) {
+      double q = js::deref(__e114, "q")->q;
+      js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = js::deref(__e114, "own")->own;
+      js::Array<double> rhos = js::deref(__e114, "rhos")->rhos;
+      js::Array<std::array<double, 2>> pairs = js::deref(__e114, "pairs")->pairs;
       for (double set = 1.0; (set < js::pow(2.0, js::Math::min((q - 1.0), 3.0))); set++) {
-        auto sign = [&](double i) -> double { return ((js::truthy(js::band((js::sar(set, i)), 1.0)) ? (-1.0) : 1.0)); };  // rmaMv.ts:1643
-        js::Array<double> theta = base.slice();  // rmaMv.ts:1643
+        auto sign = [&](double i) -> double { return ((js::truthy(js::band((js::sar(set, i)), 1.0)) ? (-1.0) : 1.0)); };  // rmaMv.ts:1658
+        js::Array<double> theta = base.slice();  // rmaMv.ts:1658
         rhos.forEach([&](double i, double a) -> void {
   if ((i < nf)) {
-    (js::ref(theta, i) *= (js::fn_of(sign, "sign")(js::get(pairs, js::ii(a))[0]) * js::fn_of(sign, "sign")(js::get(pairs, js::ii(a))[1])));  // rmaMv.ts:1644
-  }  // rmaMv.ts:1644
-});  // rmaMv.ts:1644
-        thetas.push(theta);  // rmaMv.ts:1645
-      }  // rmaMv.ts:1642
-      js::Array<double> taus = js::cast<js::Array<double>>(free.flatMap([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> js::Array<double> { return (((js::fn_of(isTau, "isTau")(s) && (js::deref(s, "term")->term == js::deref(js::get(own, js::ii(0.0)), "term")->term)) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // rmaMv.ts:1647
+    (js::ref(theta, i) *= (js::fn_of(sign, "sign")(js::get(pairs, js::ii(a))[0]) * js::fn_of(sign, "sign")(js::get(pairs, js::ii(a))[1])));  // rmaMv.ts:1659
+  }  // rmaMv.ts:1659
+});  // rmaMv.ts:1659
+        thetas.push(theta);  // rmaMv.ts:1660
+      }  // rmaMv.ts:1657
+      js::Array<double> taus = js::cast<js::Array<double>>(free.flatMap([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> js::Array<double> { return (((js::fn_of(isTau, "isTau")(s) && (js::deref(s, "term")->term == js::deref(js::get(own, js::ii(0.0)), "term")->term)) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // rmaMv.ts:1662
       if ((js::length(taus) > 1.0)) {
         taus.forEach([&](double i) -> void {
-  thetas.push(js::cast<js::Array<double>>(base.map([&](double v, double j) -> double { return (((j == i) ? 0.0 : (js::truthy([&]() -> js::Opt<bool> { auto __o114 = js::get_opt(pairs, rhos.indexOf(j)); if (js::is_nullish(__o114)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(js::cast<std::array<double, 2>>(__o114)).includes(js::deref(js::get(free, i), "index")->index)); }()) ? js::NaN : v))); })));  // rmaMv.ts:1650
-});  // rmaMv.ts:1648
-      }  // rmaMv.ts:1648
-    }  // rmaMv.ts:1641
-  }  // rmaMv.ts:1641
-  js::Array<js::Array<double>> found = js::Array<js::Array<double>>{};  // rmaMv.ts:1653
+  thetas.push(js::cast<js::Array<double>>(base.map([&](double v, double j) -> double { return (((j == i) ? 0.0 : (js::truthy([&]() -> js::Opt<bool> { auto __o115 = js::get_opt(pairs, rhos.indexOf(j)); if (js::is_nullish(__o115)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(js::cast<std::array<double, 2>>(__o115)).includes(js::deref(js::get(free, i), "index")->index)); }()) ? js::NaN : v))); })));  // rmaMv.ts:1665
+});  // rmaMv.ts:1663
+      }  // rmaMv.ts:1663
+    }  // rmaMv.ts:1656
+  }  // rmaMv.ts:1656
+  js::Array<js::Array<double>> found = js::Array<js::Array<double>>{};  // rmaMv.ts:1668
   for (js::Array<double> theta : js::arg_copy(thetas)) {
     if ((quick && ((js::length(blocks) + js::length(spaces)) == 0.0))) {
-      js::Opt<js::Obj<::rs::meta::rmaMv::Found>> o = [&]() -> js::Opt<js::Obj<::rs::meta::rmaMv::Found>> { auto __arg115 = model; auto __arg116 = innerTerms; auto __arg117 = free; auto __arg118 = theta; auto __arg119 = js::arg_copy(js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return js::deref(s, "lower")->lower; }))); auto __arg120 = js::arg_copy(js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return js::nullish<double>(js::deref(s, "most")->most, [&]() { return js::deref(s, "upper")->upper; }); }))); auto __arg121 = total; auto __arg122 = (-1.0); auto __arg123 = 0.0; auto __arg124 = js::Infinity; auto __arg125 = 60.0; return ::rs::meta::rmaMv::settle(__arg115, __arg116, __arg117, __arg118, __arg119, __arg120, __arg121, __arg122, __arg123, __arg124, __arg125); }();  // rmaMv.ts:1656
+      js::Opt<js::Obj<::rs::meta::rmaMv::Found>> o = [&]() -> js::Opt<js::Obj<::rs::meta::rmaMv::Found>> { auto __arg116 = model; auto __arg117 = innerTerms; auto __arg118 = free; auto __arg119 = theta; auto __arg120 = js::arg_copy(js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return js::deref(s, "lower")->lower; }))); auto __arg121 = js::arg_copy(js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return js::nullish<double>(js::deref(s, "most")->most, [&]() { return js::deref(s, "upper")->upper; }); }))); auto __arg122 = total; auto __arg123 = (-1.0); auto __arg124 = 0.0; auto __arg125 = js::Infinity; auto __arg126 = 60.0; return ::rs::meta::rmaMv::settle(__arg116, __arg117, __arg118, __arg119, __arg120, __arg121, __arg122, __arg123, __arg124, __arg125, __arg126); }();  // rmaMv.ts:1671
       if (!js::is_undefined(o)) {
-        found.push(js::deref(js::opt_ref(o), "theta")->theta);  // rmaMv.ts:1657
-      }  // rmaMv.ts:1657
+        found.push(js::deref(js::opt_ref(o), "theta")->theta);  // rmaMv.ts:1672
+      }  // rmaMv.ts:1672
       continue;
-    }  // rmaMv.ts:1655
+    }  // rmaMv.ts:1670
     try {
-      auto search = [&](js::Array<double> w, double most) -> js::Array<double> { return js::deref(::rs::optim::optim::variableMetric(js::arg_copy([&]() { auto __o126 = js::make<::rs::_anon::variableMetric_s>(); __o126->f = [&](js::Array<double> z) -> double { return js::deref(js::fn_of(at, "at")(z), "value")->value; }; __o126->g = js::cast<std::function<js::Array<double>(js::Array<double>, js::Opt<js::Array<double>>, js::Opt<js::Array<double>>)>>([&](js::Array<double> z) -> js::Array<double> { return js::deref(js::fn_of(at, "at")(z), "grad")->grad.slice(); }); return __o126; }()), w, (-js::Infinity), 1e-12, most), "par")->par; };  // rmaMv.ts:1661
-      js::Array<double> w = js::fn_of(toW, "toW")(theta);  // rmaMv.ts:1662
+      auto search = [&](js::Array<double> w, double most) -> js::Array<double> { return js::deref(::rs::optim::optim::variableMetric(js::arg_copy([&]() { auto __o127 = js::make<::rs::_anon::variableMetric_s>(); __o127->f = [&](js::Array<double> z) -> double { return js::deref(js::fn_of(at, "at")(z), "value")->value; }; __o127->g = js::cast<std::function<js::Array<double>(js::Array<double>, js::Opt<js::Array<double>>, js::Opt<js::Array<double>>)>>([&](js::Array<double> z) -> js::Array<double> { return js::deref(js::fn_of(at, "at")(z), "grad")->grad.slice(); }); return __o127; }()), w, (-js::Infinity), 1e-12, most), "par")->par; };  // rmaMv.ts:1676
+      js::Array<double> w = js::fn_of(toW, "toW")(theta);  // rmaMv.ts:1677
       if (!free.some(isRange)) {
-        (w = js::fn_of(search, "search")(w, most));  // rmaMv.ts:1663
-      }  // rmaMv.ts:1663
+        (w = js::fn_of(search, "search")(w, most));  // rmaMv.ts:1678
+      }  // rmaMv.ts:1678
       else {
         for (double round = 0.0; (round < 6.0); round++) {
-          double before = js::deref(js::fn_of(at, "at")(w), "value")->value;  // rmaMv.ts:1666
-          js::Array<js::Array<double>> axes = ::rs::meta::rmaMv::scaledAxes(w, [&](js::Array<double> z) -> js::Array<double> { return js::deref(js::fn_of(at, "at")(z), "grad")->grad.slice(); });  // rmaMv.ts:1666
-          js::Array<double> from = w;  // rmaMv.ts:1667
+          double before = js::deref(js::fn_of(at, "at")(w), "value")->value;  // rmaMv.ts:1681
+          js::Array<js::Array<double>> axes = ::rs::meta::rmaMv::scaledAxes(w, [&](js::Array<double> z) -> js::Array<double> { return js::deref(js::fn_of(at, "at")(z), "grad")->grad.slice(); });  // rmaMv.ts:1681
+          js::Array<double> from = w;  // rmaMv.ts:1682
           auto put = [&](js::Array<double> u) -> js::Array<double> { return js::cast<js::Array<double>>(from.map([&](double v, double i) -> double {
-  double t = v;  // rmaMv.ts:1667
+  double t = v;  // rmaMv.ts:1682
   for (double q = 0.0; (q < js::length(u)); q++) {
-    (t += (js::get(js::get_row(axes, js::ii(i)), js::ii(q)) * js::get(u, js::ii(q))));  // rmaMv.ts:1667
-  }  // rmaMv.ts:1667
-  return t;  // rmaMv.ts:1667
-})); };  // rmaMv.ts:1667
-          js::Array<double> u = js::deref(::rs::optim::optim::variableMetric(js::arg_copy([&]() { auto __o127 = js::make<::rs::_anon::variableMetric_s>(); __o127->f = [&](js::Array<double> z) -> double { return js::deref(js::fn_of(at, "at")(js::fn_of(put, "put")(z)), "value")->value; }; __o127->g = js::cast<std::function<js::Array<double>(js::Array<double>, js::Opt<js::Array<double>>, js::Opt<js::Array<double>>)>>([&](js::Array<double> z) -> js::Array<double> {
-  js::Array<double> g = js::deref(js::fn_of(at, "at")(js::fn_of(put, "put")(z)), "grad")->grad;  // rmaMv.ts:1668
-  return js::cast<js::Array<double>>(z.map([&](double _u, double q) -> double { return js::cast<double>(g.reduce([&](double t, double v, double i) -> double { return (t + (v * js::get(js::get_row(axes, js::ii(i)), js::ii(q)))); }, 0.0)); }));  // rmaMv.ts:1668
-}); return __o127; }()), js::arg_copy(js::cast<js::Array<double>>(w.map([&]() -> double { return 0.0; }))), (-js::Infinity), 1e-11, 40.0), "par")->par;  // rmaMv.ts:1668
-          (w = js::fn_of(put, "put")(u));  // rmaMv.ts:1669
+    (t += (js::get(js::get_row(axes, js::ii(i)), js::ii(q)) * js::get(u, js::ii(q))));  // rmaMv.ts:1682
+  }  // rmaMv.ts:1682
+  return t;  // rmaMv.ts:1682
+})); };  // rmaMv.ts:1682
+          js::Array<double> u = js::deref(::rs::optim::optim::variableMetric(js::arg_copy([&]() { auto __o128 = js::make<::rs::_anon::variableMetric_s>(); __o128->f = [&](js::Array<double> z) -> double { return js::deref(js::fn_of(at, "at")(js::fn_of(put, "put")(z)), "value")->value; }; __o128->g = js::cast<std::function<js::Array<double>(js::Array<double>, js::Opt<js::Array<double>>, js::Opt<js::Array<double>>)>>([&](js::Array<double> z) -> js::Array<double> {
+  js::Array<double> g = js::deref(js::fn_of(at, "at")(js::fn_of(put, "put")(z)), "grad")->grad;  // rmaMv.ts:1683
+  return js::cast<js::Array<double>>(z.map([&](double _u, double q) -> double { return js::cast<double>(g.reduce([&](double t, double v, double i) -> double { return (t + (v * js::get(js::get_row(axes, js::ii(i)), js::ii(q)))); }, 0.0)); }));  // rmaMv.ts:1683
+}); return __o128; }()), js::arg_copy(js::cast<js::Array<double>>(w.map([&]() -> double { return 0.0; }))), (-js::Infinity), 1e-11, 40.0), "par")->par;  // rmaMv.ts:1683
+          (w = js::fn_of(put, "put")(u));  // rmaMv.ts:1684
           if (!(((before - js::deref(js::fn_of(at, "at")(w), "value")->value) > (1e-9 * ((1.0 + js::Math::abs(before))))))) {
             break;
-          }  // rmaMv.ts:1670
-        }  // rmaMv.ts:1664
+          }  // rmaMv.ts:1685
+        }  // rmaMv.ts:1679
       }
-      found.push(js::deref(js::fn_of(toTheta, "toTheta")(w), "theta")->theta);  // rmaMv.ts:1672
+      found.push(js::deref(js::fn_of(toTheta, "toTheta")(w), "theta")->theta);  // rmaMv.ts:1687
     }
     catch (...) {
 
     }
-  }  // rmaMv.ts:1654
-  return found;  // rmaMv.ts:1675
+  }  // rmaMv.ts:1669
+  return found;  // rmaMv.ts:1690
 }
 
-// rmaMv.ts:1683
+// rmaMv.ts:1698
 js::Opt<js::Obj<::rs::meta::rmaMv::Found>> settle(const js::Obj<::rs::meta::rmaMv::MvModel>& model, const js::Array<js::Obj<::rs::meta::rmaMv::InnerTerm>>& innerTerms, const js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>>& free, const js::Array<double>& start, const js::Array<double>& lower, const js::Array<double>& upper, double total, double at, double a, double b, double steps) {
-  auto isVariance = [&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "group")->group != std::string_view("rho", 3)) && (js::deref(s, "group")->group != std::string_view("phi", 3))); };  // rmaMv.ts:1684
-  js::Array<js::String> kind = js::cast<js::Array<js::String>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> js::String { return (((i == at) ? js::String("at") : (!js::fn_of(isVariance, "isVariance")(s) ? ((js::Number::isFinite(js::deref(s, "upper")->upper) ? js::String("rho") : js::String("range"))) : ((((js::deref(s, "term")->term >= 0.0) && (js::deref(js::get(innerTerms, js::deref(s, "term")->term), "struct")->struct_ != std::string_view("DIAG", 4))) && !::rs::meta::rmaMv::SINGLE_TAU.has(js::deref(js::get(innerTerms, js::deref(s, "term")->term), "struct")->struct_)) ? js::String("sd") : js::String("variance"))))); }));  // rmaMv.ts:1685
-  (b = js::Math::min(b, js::nullish<double>(js::get_opt(upper, at), [&]() { return js::Infinity; })));  // rmaMv.ts:1687
-  double floor = js::Math::max((a * ((1.0 + 1e-12))), js::Number::MIN_VALUE);  // rmaMv.ts:1688
-  bool moves = ((b > floor) && (js::get(start, at) > 0.0));  // rmaMv.ts:1688
-  double tiny = (1e-12 * total);  // rmaMv.ts:1689
-  auto toTheta = [&](js::Array<double> z) -> js::Array<double> { return js::cast<js::Array<double>>(z.map([&](double v, double i) -> double { return ((js::seq(js::get_opt(kind, js::ii(i)), js::String("sd")) ? (v * v) : (js::seq(js::get_opt(kind, js::ii(i)), js::String("at")) ? ((moves ? js::Math::min(b, js::Math::max(floor, js::Math::exp(v))) : js::get(start, js::ii(i)))) : (js::seq(js::get_opt(kind, js::ii(i)), js::String("range")) ? js::Math::min(js::get(upper, js::ii(i)), js::Math::exp(v)) : v)))); })); };  // rmaMv.ts:1690
-  js::Array<double> low = js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> _u, double i) -> double { return ((js::seq(js::get_opt(kind, js::ii(i)), js::String("sd")) ? js::Math::sqrt(tiny) : (js::seq(js::get_opt(kind, js::ii(i)), js::String("at")) ? js::Math::log(floor) : (js::seq(js::get_opt(kind, js::ii(i)), js::String("range")) ? js::Math::log(js::get(lower, js::ii(i))) : js::get(lower, js::ii(i)))))); }));  // rmaMv.ts:1691
-  js::Array<double> high = js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> _u, double i) -> double { return ((js::seq(js::get_opt(kind, js::ii(i)), js::String("at")) ? js::Math::log(b) : (js::seq(js::get_opt(kind, js::ii(i)), js::String("range")) ? js::Math::log(js::get(upper, js::ii(i))) : js::get(upper, js::ii(i))))); }));  // rmaMv.ts:1692
+  auto isVariance = [&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "group")->group != std::string_view("rho", 3)) && (js::deref(s, "group")->group != std::string_view("phi", 3))); };  // rmaMv.ts:1699
+  js::Array<js::String> kind = js::cast<js::Array<js::String>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> js::String { return (((i == at) ? js::String("at") : (!js::fn_of(isVariance, "isVariance")(s) ? ((js::Number::isFinite(js::deref(s, "upper")->upper) ? js::String("rho") : js::String("range"))) : ((((js::deref(s, "term")->term >= 0.0) && (js::deref(js::get(innerTerms, js::deref(s, "term")->term), "struct")->struct_ != std::string_view("DIAG", 4))) && !::rs::meta::rmaMv::SINGLE_TAU.has(js::deref(js::get(innerTerms, js::deref(s, "term")->term), "struct")->struct_)) ? js::String("sd") : js::String("variance"))))); }));  // rmaMv.ts:1700
+  (b = js::Math::min(b, js::nullish<double>(js::get_opt(upper, at), [&]() { return js::Infinity; })));  // rmaMv.ts:1702
+  double floor = js::Math::max((a * ((1.0 + 1e-12))), js::Number::MIN_VALUE);  // rmaMv.ts:1703
+  bool moves = ((b > floor) && (js::get(start, at) > 0.0));  // rmaMv.ts:1703
+  double tiny = (1e-12 * total);  // rmaMv.ts:1704
+  auto toTheta = [&](js::Array<double> z) -> js::Array<double> { return js::cast<js::Array<double>>(z.map([&](double v, double i) -> double { return ((js::seq(js::get_opt(kind, js::ii(i)), js::String("sd")) ? (v * v) : (js::seq(js::get_opt(kind, js::ii(i)), js::String("at")) ? ((moves ? js::Math::min(b, js::Math::max(floor, js::Math::exp(v))) : js::get(start, js::ii(i)))) : (js::seq(js::get_opt(kind, js::ii(i)), js::String("range")) ? js::Math::min(js::get(upper, js::ii(i)), js::Math::exp(v)) : v)))); })); };  // rmaMv.ts:1705
+  js::Array<double> low = js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> _u, double i) -> double { return ((js::seq(js::get_opt(kind, js::ii(i)), js::String("sd")) ? js::Math::sqrt(tiny) : (js::seq(js::get_opt(kind, js::ii(i)), js::String("at")) ? js::Math::log(floor) : (js::seq(js::get_opt(kind, js::ii(i)), js::String("range")) ? js::Math::log(js::get(lower, js::ii(i))) : js::get(lower, js::ii(i)))))); }));  // rmaMv.ts:1706
+  js::Array<double> high = js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> _u, double i) -> double { return ((js::seq(js::get_opt(kind, js::ii(i)), js::String("at")) ? js::Math::log(b) : (js::seq(js::get_opt(kind, js::ii(i)), js::String("range")) ? js::Math::log(js::get(upper, js::ii(i))) : js::get(upper, js::ii(i))))); }));  // rmaMv.ts:1707
   auto at0 = [&](js::Array<double> z) -> js::Opt<js::Obj<::rs::_anon::settle_at0Ret>> {
-  js::Array<double> theta = js::fn_of(toTheta, "toTheta")(z);  // rmaMv.ts:1694
-  js::Opt<js::Obj<::rs::_anon::slope_Result>> e = js::deref(model, "slope")->slope(theta);  // rmaMv.ts:1694
+  js::Array<double> theta = js::fn_of(toTheta, "toTheta")(z);  // rmaMv.ts:1709
+  js::Opt<js::Obj<::rs::_anon::slope_Result>> e = js::deref(model, "slope")->slope(theta);  // rmaMv.ts:1709
   if ((js::is_null(e) || !js::Number::isFinite(js::deref(js::opt_ref(e), "ll")->ll))) {
-    return js::cast<js::Opt<js::Obj<::rs::_anon::settle_at0Ret>>>(js::Null{});  // rmaMv.ts:1695
-  }  // rmaMv.ts:1695
-  return js::cast<js::Opt<js::Obj<::rs::_anon::settle_at0Ret>>>([&]() { auto __o128 = js::make<::rs::_anon::settle_at0Ret>(); __o128->ll = js::deref(js::opt_ref(e), "ll")->ll; __o128->g = js::cast<js::Array<double>>(js::deref(js::opt_ref(e), "grad")->grad.map([&](double v, double i) -> double { return ((js::seq(js::get_opt(kind, js::ii(i)), js::String("sd")) ? ((2.0 * js::get(z, js::ii(i))) * v) : ((js::seq(js::get_opt(kind, js::ii(i)), js::String("at")) || js::seq(js::get_opt(kind, js::ii(i)), js::String("range"))) ? (js::get(theta, js::ii(i)) * v) : v))); })); return __o128; }());  // rmaMv.ts:1696
-};  // rmaMv.ts:1693
-  auto box = [&](js::Array<double> z) -> js::Array<double> { return js::cast<js::Array<double>>(z.map([&](double v, double i) -> double { return js::Math::min(js::get(high, js::ii(i)), js::Math::max(js::get(low, js::ii(i)), v)); })); };  // rmaMv.ts:1698
-  js::Array<double> z = js::fn_of(box, "box")(js::cast<js::Array<double>>(start.map([&](double v, double i) -> double { return ((js::seq(js::get_opt(kind, js::ii(i)), js::String("sd")) ? js::Math::sqrt(js::Math::max(v, tiny)) : ((js::seq(js::get_opt(kind, js::ii(i)), js::String("at")) || js::seq(js::get_opt(kind, js::ii(i)), js::String("range"))) ? js::Math::log(js::Math::max(v, js::Number::MIN_VALUE)) : v))); })));  // rmaMv.ts:1699
-  js::Opt<js::Obj<::rs::_anon::settle_at0Ret>> cur = js::fn_of(at0, "at0")(z);  // rmaMv.ts:1700
+    return js::cast<js::Opt<js::Obj<::rs::_anon::settle_at0Ret>>>(js::Null{});  // rmaMv.ts:1710
+  }  // rmaMv.ts:1710
+  return js::cast<js::Opt<js::Obj<::rs::_anon::settle_at0Ret>>>([&]() { auto __o129 = js::make<::rs::_anon::settle_at0Ret>(); __o129->ll = js::deref(js::opt_ref(e), "ll")->ll; __o129->g = js::cast<js::Array<double>>(js::deref(js::opt_ref(e), "grad")->grad.map([&](double v, double i) -> double { return ((js::seq(js::get_opt(kind, js::ii(i)), js::String("sd")) ? ((2.0 * js::get(z, js::ii(i))) * v) : ((js::seq(js::get_opt(kind, js::ii(i)), js::String("at")) || js::seq(js::get_opt(kind, js::ii(i)), js::String("range"))) ? (js::get(theta, js::ii(i)) * v) : v))); })); return __o129; }());  // rmaMv.ts:1711
+};  // rmaMv.ts:1708
+  auto box = [&](js::Array<double> z) -> js::Array<double> { return js::cast<js::Array<double>>(z.map([&](double v, double i) -> double { return js::Math::min(js::get(high, js::ii(i)), js::Math::max(js::get(low, js::ii(i)), v)); })); };  // rmaMv.ts:1713
+  js::Array<double> z = js::fn_of(box, "box")(js::cast<js::Array<double>>(start.map([&](double v, double i) -> double { return ((js::seq(js::get_opt(kind, js::ii(i)), js::String("sd")) ? js::Math::sqrt(js::Math::max(v, tiny)) : ((js::seq(js::get_opt(kind, js::ii(i)), js::String("at")) || js::seq(js::get_opt(kind, js::ii(i)), js::String("range"))) ? js::Math::log(js::Math::max(v, js::Number::MIN_VALUE)) : v))); })));  // rmaMv.ts:1714
+  js::Opt<js::Obj<::rs::_anon::settle_at0Ret>> cur = js::fn_of(at0, "at0")(z);  // rmaMv.ts:1715
   if (js::is_null(cur)) {
-    return js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>(js::undefined);  // rmaMv.ts:1701
-  }  // rmaMv.ts:1701
-  js::Array<double> typical = js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> _u, double i) -> double { return ((js::seq(js::get_opt(kind, js::ii(i)), js::String("variance")) ? total : (js::seq(js::get_opt(kind, js::ii(i)), js::String("sd")) ? js::Math::sqrt(total) : 1.0))); }));  // rmaMv.ts:1702
+    return js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>(js::undefined);  // rmaMv.ts:1716
+  }  // rmaMv.ts:1716
+  js::Array<double> typical = js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> _u, double i) -> double { return ((js::seq(js::get_opt(kind, js::ii(i)), js::String("variance")) ? total : (js::seq(js::get_opt(kind, js::ii(i)), js::String("sd")) ? js::Math::sqrt(total) : 1.0))); }));  // rmaMv.ts:1717
   for (double it = 0.0, tried = 0.0; (it < steps); it++) {
     auto lift = [&]() -> bool {
   if ((tried++ > 2.0)) {
-    return false;  // rmaMv.ts:1706
-  }  // rmaMv.ts:1706
+    return false;  // rmaMv.ts:1721
+  }  // rmaMv.ts:1721
   for (double i : js::arg_copy(js::cast<js::Array<double>>(z.flatMap([&](double v, double q) -> js::Array<double> { return (((js::seq(js::get_opt(kind, js::ii(q)), js::String("sd")) && (v <= (0.0001 * js::get(typical, js::ii(q))))) ? js::Array<double>{q} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); })))) {
     for (double by : js::arg_copy(js::Array<double>{0.03, 0.3})) {
-      js::Array<double> cand = js::cast<js::Array<double>>(z.map([&](double v, double q) -> double { return (((q == i) ? (by * js::get(typical, i)) : v)); }));  // rmaMv.ts:1708
-      js::Opt<js::Obj<::rs::_anon::settle_at0Ret>> there = js::fn_of(at0, "at0")(cand);  // rmaMv.ts:1708
+      js::Array<double> cand = js::cast<js::Array<double>>(z.map([&](double v, double q) -> double { return (((q == i) ? (by * js::get(typical, i)) : v)); }));  // rmaMv.ts:1723
+      js::Opt<js::Obj<::rs::_anon::settle_at0Ret>> there = js::fn_of(at0, "at0")(cand);  // rmaMv.ts:1723
       if ((!js::is_null(there) && (js::deref(js::opt_ref(there), "ll")->ll > (js::deref(js::cast<js::Obj<::rs::_anon::settle_at0Ret>>(cur), "ll")->ll + 1e-9)))) {
-        (z = cand);  // rmaMv.ts:1709
-        (cur = there);  // rmaMv.ts:1709
-        return true;  // rmaMv.ts:1709
-      }  // rmaMv.ts:1709
-    }  // rmaMv.ts:1707
-  }  // rmaMv.ts:1707
-  return false;  // rmaMv.ts:1711
-};  // rmaMv.ts:1705
-    js::Array<double> set = js::cast<js::Array<double>>(z.flatMap([&](double v, double i) -> js::Array<double> { return (((((((i == at) && !moves)) || (((v <= js::get(low, js::ii(i))) && (js::get(js::deref(js::cast<js::Obj<::rs::_anon::settle_at0Ret>>(cur), "g")->g, js::ii(i)) <= 0.0)))) || (((v >= js::get(high, js::ii(i))) && (js::get(js::deref(js::cast<js::Obj<::rs::_anon::settle_at0Ret>>(cur), "g")->g, js::ii(i)) >= 0.0)))) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{i})); }));  // rmaMv.ts:1713
+        (z = cand);  // rmaMv.ts:1724
+        (cur = there);  // rmaMv.ts:1724
+        return true;  // rmaMv.ts:1724
+      }  // rmaMv.ts:1724
+    }  // rmaMv.ts:1722
+  }  // rmaMv.ts:1722
+  return false;  // rmaMv.ts:1726
+};  // rmaMv.ts:1720
+    js::Array<double> set = js::cast<js::Array<double>>(z.flatMap([&](double v, double i) -> js::Array<double> { return (((((((i == at) && !moves)) || (((v <= js::get(low, js::ii(i))) && (js::get(js::deref(js::cast<js::Obj<::rs::_anon::settle_at0Ret>>(cur), "g")->g, js::ii(i)) <= 0.0)))) || (((v >= js::get(high, js::ii(i))) && (js::get(js::deref(js::cast<js::Obj<::rs::_anon::settle_at0Ret>>(cur), "g")->g, js::ii(i)) >= 0.0)))) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{i})); }));  // rmaMv.ts:1728
     if ((js::length(set) == 0.0)) {
       if (js::fn_of(lift, "lift")()) {
         continue;
-      }  // rmaMv.ts:1714
+      }  // rmaMv.ts:1729
       break;
-    }  // rmaMv.ts:1714
+    }  // rmaMv.ts:1729
     js::Array<js::Opt<js::Array<double>>> columns = js::cast<js::Array<js::Opt<js::Array<double>>>>(set.map([&](double i) -> js::Opt<js::Array<double>> {
-  double h = (0.0001 * (((js::seq(js::get_opt(kind, i), js::String("variance")) || js::seq(js::get_opt(kind, i), js::String("sd"))) ? js::Math::max(js::get(z, i), (0.01 * js::get(typical, i))) : 1.0)));  // rmaMv.ts:1717
+  double h = (0.0001 * (((js::seq(js::get_opt(kind, i), js::String("variance")) || js::seq(js::get_opt(kind, i), js::String("sd"))) ? js::Math::max(js::get(z, i), (0.01 * js::get(typical, i))) : 1.0)));  // rmaMv.ts:1732
   if (((js::get(z, i) + h) > js::get(high, i))) {
-    (h = (-h));  // rmaMv.ts:1718
-  }  // rmaMv.ts:1718
-  js::Opt<js::Obj<::rs::_anon::settle_at0Ret>> e = js::fn_of(at0, "at0")(js::cast<js::Array<double>>(z.map([&](double v, double j) -> double { return (((j == i) ? (v + h) : v)); })));  // rmaMv.ts:1719
-  return (js::is_null(e) ? js::cast<js::Opt<js::Array<double>>>(js::Null{}) : js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(set.map([&](double j) -> double { return (((js::get(js::deref(js::opt_ref(e), "g")->g, j) - js::get(js::deref(js::cast<js::Obj<::rs::_anon::settle_at0Ret>>(cur), "g")->g, j))) / h); }))));  // rmaMv.ts:1720
-}));  // rmaMv.ts:1716
+    (h = (-h));  // rmaMv.ts:1733
+  }  // rmaMv.ts:1733
+  js::Opt<js::Obj<::rs::_anon::settle_at0Ret>> e = js::fn_of(at0, "at0")(js::cast<js::Array<double>>(z.map([&](double v, double j) -> double { return (((j == i) ? (v + h) : v)); })));  // rmaMv.ts:1734
+  return (js::is_null(e) ? js::cast<js::Opt<js::Array<double>>>(js::Null{}) : js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(set.map([&](double j) -> double { return (((js::get(js::deref(js::opt_ref(e), "g")->g, j) - js::get(js::deref(js::cast<js::Obj<::rs::_anon::settle_at0Ret>>(cur), "g")->g, j))) / h); }))));  // rmaMv.ts:1735
+}));  // rmaMv.ts:1731
     if (columns.some([&](js::Opt<js::Array<double>> c) -> bool { return (js::is_null(c) || !js::cast<js::Array<double>>(c).every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))); })) {
       break;
-    }  // rmaMv.ts:1722
-    js::Array<double> scale = js::cast<js::Array<double>>(set.map([&](double i, double q) -> double { return js::Math::max(js::Math::abs(js::get_elem<double>(js::get(columns, js::ii(q)), q)), (0.0001 / js::pow(js::get(typical, i), 2.0))); }));  // rmaMv.ts:1723
-    js::Opt<js::Array<double>> d = js::hole<js::Opt<js::Array<double>>>();  // rmaMv.ts:1724
+    }  // rmaMv.ts:1737
+    js::Array<double> scale = js::cast<js::Array<double>>(set.map([&](double i, double q) -> double { return js::Math::max(js::Math::abs(js::get_elem<double>(js::get(columns, js::ii(q)), q)), (0.0001 / js::pow(js::get(typical, i), 2.0))); }));  // rmaMv.ts:1738
+    js::Opt<js::Array<double>> d = js::hole<js::Opt<js::Array<double>>>();  // rmaMv.ts:1739
     for (double ridge = 0.0; (js::is_undefined(d) && (ridge < 100000000.0)); (ridge = ((ridge == 0.0) ? 0.001 : (ridge * 8.0)))) {
-      js::Opt<js::Array<js::Array<double>>> inv = ::rs::meta::rmaMv::smallInverse(js::arg_copy(js::cast<js::Array<js::Array<double>>>(set.map([&](double _u, double q) -> js::Array<double> { return js::cast<js::Array<double>>(set.map([&](double _j, double r) -> double { return (((-((js::get_elem<double>(js::get(columns, js::ii(q)), r) + js::get_elem<double>(js::get(columns, js::ii(r)), q)))) / 2.0) + (((q == r) ? (ridge * js::get(scale, js::ii(q))) : 0.0))); })); }))));  // rmaMv.ts:1726
-      js::Opt<js::Array<double>> step = [&]() -> js::Opt<js::Array<double>> { auto __o129 = inv; if (js::is_nullish(__o129)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(__o129).map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double t, double v, double r) -> double { return (t + (v * js::get(js::deref(js::cast<js::Obj<::rs::_anon::settle_at0Ret>>(cur), "g")->g, js::get(set, js::ii(r))))); }, 0.0)); })); }();  // rmaMv.ts:1727
-      if (js::truthy([&]() -> js::Opt<bool> { auto __o130 = step; if (js::is_nullish(__o130)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(__o130).every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))); }())) {
-        (d = step);  // rmaMv.ts:1728
-      }  // rmaMv.ts:1728
-    }  // rmaMv.ts:1725
+      js::Opt<js::Array<js::Array<double>>> inv = ::rs::meta::rmaMv::smallInverse(js::arg_copy(js::cast<js::Array<js::Array<double>>>(set.map([&](double _u, double q) -> js::Array<double> { return js::cast<js::Array<double>>(set.map([&](double _j, double r) -> double { return (((-((js::get_elem<double>(js::get(columns, js::ii(q)), r) + js::get_elem<double>(js::get(columns, js::ii(r)), q)))) / 2.0) + (((q == r) ? (ridge * js::get(scale, js::ii(q))) : 0.0))); })); }))));  // rmaMv.ts:1741
+      js::Opt<js::Array<double>> step = [&]() -> js::Opt<js::Array<double>> { auto __o130 = inv; if (js::is_nullish(__o130)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(__o130).map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double t, double v, double r) -> double { return (t + (v * js::get(js::deref(js::cast<js::Obj<::rs::_anon::settle_at0Ret>>(cur), "g")->g, js::get(set, js::ii(r))))); }, 0.0)); })); }();  // rmaMv.ts:1742
+      if (js::truthy([&]() -> js::Opt<bool> { auto __o131 = step; if (js::is_nullish(__o131)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(__o131).every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))); }())) {
+        (d = step);  // rmaMv.ts:1743
+      }  // rmaMv.ts:1743
+    }  // rmaMv.ts:1740
     if (js::is_undefined(d)) {
       break;
-    }  // rmaMv.ts:1730
-    js::Opt<js::Obj<::rs::_anon::settle_at0Ret>> next = js::cast<js::Opt<js::Obj<::rs::_anon::settle_at0Ret>>>(js::Null{});  // rmaMv.ts:1731
-    double by = 1.0;  // rmaMv.ts:1731
-    js::Array<double> cand = z;  // rmaMv.ts:1731
+    }  // rmaMv.ts:1745
+    js::Opt<js::Obj<::rs::_anon::settle_at0Ret>> next = js::cast<js::Opt<js::Obj<::rs::_anon::settle_at0Ret>>>(js::Null{});  // rmaMv.ts:1746
+    double by = 1.0;  // rmaMv.ts:1746
+    js::Array<double> cand = z;  // rmaMv.ts:1746
     for (double h = 0.0; (h < 12.0); (h++, (by /= 3.0))) {
-      (cand = z.slice());  // rmaMv.ts:1733
+      (cand = z.slice());  // rmaMv.ts:1748
       set.forEach([&](double i, double q) -> void {
-  (js::ref(cand, i) += (by * js::get_elem<double>(d, q)));  // rmaMv.ts:1734
-});  // rmaMv.ts:1734
-      (cand = js::fn_of(box, "box")(cand));  // rmaMv.ts:1735
-      (next = js::fn_of(at0, "at0")(cand));  // rmaMv.ts:1736
+  (js::ref(cand, i) += (by * js::get_elem<double>(d, q)));  // rmaMv.ts:1749
+});  // rmaMv.ts:1749
+      (cand = js::fn_of(box, "box")(cand));  // rmaMv.ts:1750
+      (next = js::fn_of(at0, "at0")(cand));  // rmaMv.ts:1751
       if ((!js::is_null(next) && (js::deref(js::opt_ref(next), "ll")->ll > js::deref(js::opt_ref(cur), "ll")->ll))) {
         break;
-      }  // rmaMv.ts:1737
-      (next = js::cast<js::Opt<js::Obj<::rs::_anon::settle_at0Ret>>>(js::Null{}));  // rmaMv.ts:1738
-    }  // rmaMv.ts:1732
+      }  // rmaMv.ts:1752
+      (next = js::cast<js::Opt<js::Obj<::rs::_anon::settle_at0Ret>>>(js::Null{}));  // rmaMv.ts:1753
+    }  // rmaMv.ts:1747
     if (js::is_null(next)) {
       if (js::fn_of(lift, "lift")()) {
         continue;
-      }  // rmaMv.ts:1740
+      }  // rmaMv.ts:1755
       break;
-    }  // rmaMv.ts:1740
-    double gain = (js::deref(js::opt_ref(next), "ll")->ll - js::deref(js::opt_ref(cur), "ll")->ll);  // rmaMv.ts:1741
-    (z = cand);  // rmaMv.ts:1742
-    (cur = next);  // rmaMv.ts:1742
+    }  // rmaMv.ts:1755
+    double gain = (js::deref(js::opt_ref(next), "ll")->ll - js::deref(js::opt_ref(cur), "ll")->ll);  // rmaMv.ts:1756
+    (z = cand);  // rmaMv.ts:1757
+    (cur = next);  // rmaMv.ts:1757
     if (((gain < (1e-11 * ((1.0 + js::Math::abs(js::deref(js::opt_ref(cur), "ll")->ll))))) && !js::fn_of(lift, "lift")())) {
       break;
-    }  // rmaMv.ts:1743
-  }  // rmaMv.ts:1703
-  js::Array<double> theta = js::cast<js::Array<double>>(js::fn_of(toTheta, "toTheta")(z).map([&](double v, double i) -> double { return (((js::seq(js::get_opt(kind, js::ii(i)), js::String("sd")) && (v <= (2.0 * tiny))) ? 0.0 : ((((i == at) && moves) && (v <= floor)) ? js::Math::max(a, js::Number::MIN_VALUE) : v))); }));  // rmaMv.ts:1745
-  return js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>([&]() { auto __o131 = js::make<::rs::meta::rmaMv::Found>(); __o131->theta = theta; __o131->ll = js::deref(model, "logLikelihood")->logLikelihood(theta); return __o131; }());  // rmaMv.ts:1746
+    }  // rmaMv.ts:1758
+  }  // rmaMv.ts:1718
+  js::Array<double> theta = js::cast<js::Array<double>>(js::fn_of(toTheta, "toTheta")(z).map([&](double v, double i) -> double { return (((js::seq(js::get_opt(kind, js::ii(i)), js::String("sd")) && (v <= (2.0 * tiny))) ? 0.0 : ((((i == at) && moves) && (v <= floor)) ? js::Math::max(a, js::Number::MIN_VALUE) : v))); }));  // rmaMv.ts:1760
+  return js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>([&]() { auto __o132 = js::make<::rs::meta::rmaMv::Found>(); __o132->theta = theta; __o132->ll = js::deref(model, "logLikelihood")->logLikelihood(theta); return __o132; }());  // rmaMv.ts:1761
 }
 
-double RANGE_RATIO = js::module_init<double>([]() -> double { return 1.4; }, "rmaMv.ts:1750");  // rmaMv.ts:1750
-// rmaMv.ts:1759
+double RANGE_RATIO = js::module_init<double>([]() -> double { return 1.4; }, "rmaMv.ts:1765");  // rmaMv.ts:1765
+// rmaMv.ts:1774
 js::Array<js::Obj<::rs::meta::rmaMv::Found>> rangeSearch(const js::Obj<::rs::meta::rmaMv::MvModel>& model, const js::Obj<::rs::meta::rmaMv::InnerTerm>& term, double at, const js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>>& free, const js::Array<js::Obj<::rs::meta::rmaMv::Found>>& from, std::function<bool(js::Array<double>)> validG, bool wide, std::function<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>(js::Array<double>, double, double, double)> climb) {
-  auto __d132 = term;  // rmaMv.ts:1760
-  double J = js::deref(__d132, "J")->J;
-  js::Opt<js::Float64Array> D = js::deref(__d132, "dist")->dist;
-  js::Int32Array P = js::deref(__d132, "pairs")->pairs;
-  js::Set<double> set = js::Set<double>();  // rmaMv.ts:1760
+  auto __d133 = term;  // rmaMv.ts:1775
+  double J = js::deref(__d133, "J")->J;
+  js::Opt<js::Float64Array> D = js::deref(__d133, "dist")->dist;
+  js::Int32Array P = js::deref(__d133, "pairs")->pairs;
+  js::Set<double> set = js::Set<double>();  // rmaMv.ts:1775
   for (double z = 0.0; (z < js::length(P)); (z += 4.0)) {
-    js::cast<js::Set<double>>(set.add(js::get(js::cast<js::Float64Array>(D), ((js::get(P, js::ii((z + 2.0))) * J) + js::get(P, js::ii((z + 3.0)))))));  // rmaMv.ts:1761
-  }  // rmaMv.ts:1761
-  js::Array<double> distances = js::array_lit<double>{js::spread(set)}.a.filter([&](double d) -> bool { return (d > 0.0); }).sort([&](double a, double b) -> double { return (a - b); });  // rmaMv.ts:1762
+    js::cast<js::Set<double>>(set.add(js::get(js::cast<js::Float64Array>(D), ((js::get(P, js::ii((z + 2.0))) * J) + js::get(P, js::ii((z + 3.0)))))));  // rmaMv.ts:1776
+  }  // rmaMv.ts:1776
+  js::Array<double> distances = js::array_lit<double>{js::spread(set)}.a.filter([&](double d) -> bool { return (d > 0.0); }).sort([&](double a, double b) -> double { return (a - b); });  // rmaMv.ts:1777
   if ((js::length(distances) == 0.0)) {
-    return js::Array<js::Obj<::rs::meta::rmaMv::Found>>{};  // rmaMv.ts:1763
-  }  // rmaMv.ts:1763
-  double least = js::get(distances, js::ii(0.0));  // rmaMv.ts:1764
-  double largest = js::get(distances, js::ii((js::length(distances) - 1.0)));  // rmaMv.ts:1764
-  auto __d133 = js::get(free, at);  // rmaMv.ts:1764
-  double most = js::defaulted<double>(js::deref(__d133, "most")->most, [&]() { return js::Infinity; });
-  double e = ::rs::meta::rmaMv::growth(term);  // rmaMv.ts:1764
-  double tau = free.findIndex([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "term")->term == js::deref(js::get(free, at), "term")->term) && (((js::deref(s, "group")->group == std::string_view("tau2", 4)) || (js::deref(s, "group")->group == std::string_view("gamma2", 6))))); });  // rmaMv.ts:1764
-  auto ll = [&](js::Array<double> theta) -> double { return ((js::fn_of(validG, "validG")(theta) ? js::deref(model, "logLikelihood")->logLikelihood(theta) : (-js::Infinity))); };  // rmaMv.ts:1765
+    return js::Array<js::Obj<::rs::meta::rmaMv::Found>>{};  // rmaMv.ts:1778
+  }  // rmaMv.ts:1778
+  double least = js::get(distances, js::ii(0.0));  // rmaMv.ts:1779
+  double largest = js::get(distances, js::ii((js::length(distances) - 1.0)));  // rmaMv.ts:1779
+  auto __d134 = js::get(free, at);  // rmaMv.ts:1779
+  double most = js::defaulted<double>(js::deref(__d134, "most")->most, [&]() { return js::Infinity; });
+  double e = ::rs::meta::rmaMv::growth(term);  // rmaMv.ts:1779
+  double tau = free.findIndex([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "term")->term == js::deref(js::get(free, at), "term")->term) && (((js::deref(s, "group")->group == std::string_view("tau2", 4)) || (js::deref(s, "group")->group == std::string_view("gamma2", 6))))); });  // rmaMv.ts:1779
+  auto ll = [&](js::Array<double> theta) -> double { return ((js::fn_of(validG, "validG")(theta) ? js::deref(model, "logLikelihood")->logLikelihood(theta) : (-js::Infinity))); };  // rmaMv.ts:1780
   auto besideRange = [&](js::Array<js::Array<double>> starts, double r, double steps) -> js::Opt<js::Obj<::rs::meta::rmaMv::Found>> {
-  js::Opt<js::Obj<::rs::meta::rmaMv::Found>> start = js::hole<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>();  // rmaMv.ts:1768
+  js::Opt<js::Obj<::rs::meta::rmaMv::Found>> start = js::hole<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>();  // rmaMv.ts:1783
   for (js::Array<double> z : js::arg_copy(starts)) {
     for (double by : js::arg_copy((((((tau >= 0.0) && (js::get(z, at) > 0.0)) && (r > 0.0)) && (js::Math::max(r, js::get(z, at)) > least)) ? js::Array<double>{1.0, js::pow(((r / js::get(z, at))), e)} : js::Array<double>{1.0}))) {
-      js::Array<double> theta = z.slice();  // rmaMv.ts:1772
-      (js::ref(theta, at) = r);  // rmaMv.ts:1772
+      js::Array<double> theta = z.slice();  // rmaMv.ts:1787
+      (js::ref(theta, at) = r);  // rmaMv.ts:1787
       if ((by != 1.0)) {
-        (js::ref(theta, tau) = js::Math::min(js::nullish<double>(js::deref(js::get(free, tau), "most")->most, [&]() { return js::Infinity; }), (js::get(theta, tau) * by)));  // rmaMv.ts:1773
-      }  // rmaMv.ts:1773
-      double v = js::fn_of(ll, "ll")(theta);  // rmaMv.ts:1774
-      if ((v > (js::nullish<double>([&]() -> js::Opt<double> { auto __o134 = start; if (js::is_nullish(__o134)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::meta::rmaMv::Found>>(__o134), "ll")->ll); }(), [&]() { return (-js::Infinity); })))) {
-        (start = js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>([&]() { auto __o135 = js::make<::rs::meta::rmaMv::Found>(); __o135->theta = theta; __o135->ll = v; return __o135; }()));  // rmaMv.ts:1775
-      }  // rmaMv.ts:1775
-    }  // rmaMv.ts:1771
-  }  // rmaMv.ts:1769
+        (js::ref(theta, tau) = js::Math::min(js::nullish<double>(js::deref(js::get(free, tau), "most")->most, [&]() { return js::Infinity; }), (js::get(theta, tau) * by)));  // rmaMv.ts:1788
+      }  // rmaMv.ts:1788
+      double v = js::fn_of(ll, "ll")(theta);  // rmaMv.ts:1789
+      if ((v > (js::nullish<double>([&]() -> js::Opt<double> { auto __o135 = start; if (js::is_nullish(__o135)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::meta::rmaMv::Found>>(__o135), "ll")->ll); }(), [&]() { return (-js::Infinity); })))) {
+        (start = js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>([&]() { auto __o136 = js::make<::rs::meta::rmaMv::Found>(); __o136->theta = theta; __o136->ll = v; return __o136; }()));  // rmaMv.ts:1790
+      }  // rmaMv.ts:1790
+    }  // rmaMv.ts:1786
+  }  // rmaMv.ts:1784
   if (js::is_undefined(start)) {
-    return js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>(js::undefined);  // rmaMv.ts:1778
-  }  // rmaMv.ts:1778
-  js::Opt<js::Obj<::rs::meta::rmaMv::Found>> o = js::fn_of(climb, "climb")(js::deref(js::opt_ref(start), "theta")->theta, r, r, steps);  // rmaMv.ts:1779
-  return ((!js::is_undefined(o) && (js::deref(js::opt_ref(o), "ll")->ll > js::deref(js::opt_ref(start), "ll")->ll)) ? o : start);  // rmaMv.ts:1780
-};  // rmaMv.ts:1767
+    return js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>(js::undefined);  // rmaMv.ts:1793
+  }  // rmaMv.ts:1793
+  js::Opt<js::Obj<::rs::meta::rmaMv::Found>> o = js::fn_of(climb, "climb")(js::deref(js::opt_ref(start), "theta")->theta, r, r, steps);  // rmaMv.ts:1794
+  return ((!js::is_undefined(o) && (js::deref(js::opt_ref(o), "ll")->ll > js::deref(js::opt_ref(start), "ll")->ll)) ? o : start);  // rmaMv.ts:1795
+};  // rmaMv.ts:1782
   auto refine = [&](js::Obj<::rs::meta::rmaMv::Found> point, double a, double b) -> js::Obj<::rs::meta::rmaMv::Found> {
-  js::Obj<::rs::meta::rmaMv::Found> best = point;  // rmaMv.ts:1784
+  js::Obj<::rs::meta::rmaMv::Found> best = point;  // rmaMv.ts:1799
   auto take = [&](js::Opt<js::Obj<::rs::meta::rmaMv::Found>> z) -> bool {
-  bool higher = (!js::is_undefined(z) && (js::deref(js::opt_ref(z), "ll")->ll > (js::deref(best, "ll")->ll + (1e-10 * ((1.0 + js::Math::abs(js::deref(best, "ll")->ll)))))));  // rmaMv.ts:1785
+  bool higher = (!js::is_undefined(z) && (js::deref(js::opt_ref(z), "ll")->ll > (js::deref(best, "ll")->ll + (1e-10 * ((1.0 + js::Math::abs(js::deref(best, "ll")->ll)))))));  // rmaMv.ts:1800
   if (higher) {
-    (best = js::cast<js::Obj<::rs::meta::rmaMv::Found>>(z));  // rmaMv.ts:1785
-  }  // rmaMv.ts:1785
-  return higher;  // rmaMv.ts:1785
-};  // rmaMv.ts:1785
-  js::Array<double> kinks = ((js::deref(term, "struct")->struct_ == std::string_view("SPLIN", 5)) ? distances : js::cast<js::Array<double>>(js::Array<js::Undefined>{}));  // rmaMv.ts:1786
+    (best = js::cast<js::Obj<::rs::meta::rmaMv::Found>>(z));  // rmaMv.ts:1800
+  }  // rmaMv.ts:1800
+  return higher;  // rmaMv.ts:1800
+};  // rmaMv.ts:1800
+  js::Array<double> kinks = ((js::deref(term, "struct")->struct_ == std::string_view("SPLIN", 5)) ? distances : js::cast<js::Array<double>>(js::Array<js::Undefined>{}));  // rmaMv.ts:1801
   for (double round = 0.0; (round < 8.0); round++) {
-    js::Array<double> inner = (((js::deref(term, "struct")->struct_ == std::string_view("SPLIN", 5)) || (js::deref(term, "struct")->struct_ == std::string_view("SPSPH", 5))) ? distances.filter([&](double d) -> bool { return ((d > a) && (d < b)); }) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}));  // rmaMv.ts:1788
-    js::Array<double> some = inner.filter([&](double _u, double i) -> bool { return (js::mod(i, js::Math::ceil((js::length(inner) / 60.0))) == 0.0); });  // rmaMv.ts:1788
-    js::Array<double> points = js::array_lit<double>{js::spread(some), js::spread(js::Array_from_length<double>(11.0, [&](js::Value _u, double i) -> double { return (js::Math::max(a, (0.01 * least)) * js::pow(((b / js::Math::max(a, (0.01 * least)))), ((((i + 1.0)) / 12.0)))); }))}.a.sort([&](double x, double y) -> double { return (x - y); });  // rmaMv.ts:1789
-    js::Array<double> values = js::cast<js::Array<double>>(points.map([&](double r) -> double { return js::fn_of(ll, "ll")(js::cast<js::Array<double>>(js::deref(best, "theta")->theta.map([&](double v, double i) -> double { return (((i == at) ? r : v)); }))); }));  // rmaMv.ts:1790
-    js::Array<double> tops = js::cast<js::Array<double>>(::rs::meta::maximaOfGrid::peaks(values).sort([&](double x, double y) -> double { return (js::get(values, y) - js::get(values, x)); }).slice(0.0, js::cast<js::Opt<double>>(2.0)).map([&](double i) -> double { return js::get(points, i); }));  // rmaMv.ts:1791
-    bool moved = false;  // rmaMv.ts:1792
+    js::Array<double> inner = (((js::deref(term, "struct")->struct_ == std::string_view("SPLIN", 5)) || (js::deref(term, "struct")->struct_ == std::string_view("SPSPH", 5))) ? distances.filter([&](double d) -> bool { return ((d > a) && (d < b)); }) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}));  // rmaMv.ts:1803
+    js::Array<double> some = inner.filter([&](double _u, double i) -> bool { return (js::mod(i, js::Math::ceil((js::length(inner) / 60.0))) == 0.0); });  // rmaMv.ts:1803
+    js::Array<double> points = js::array_lit<double>{js::spread(some), js::spread(js::Array_from_length<double>(11.0, [&](js::Value _u, double i) -> double { return (js::Math::max(a, (0.01 * least)) * js::pow(((b / js::Math::max(a, (0.01 * least)))), ((((i + 1.0)) / 12.0)))); }))}.a.sort([&](double x, double y) -> double { return (x - y); });  // rmaMv.ts:1804
+    js::Array<double> values = js::cast<js::Array<double>>(points.map([&](double r) -> double { return js::fn_of(ll, "ll")(js::cast<js::Array<double>>(js::deref(best, "theta")->theta.map([&](double v, double i) -> double { return (((i == at) ? r : v)); }))); }));  // rmaMv.ts:1805
+    js::Array<double> tops = js::cast<js::Array<double>>(::rs::meta::maximaOfGrid::peaks(values).sort([&](double x, double y) -> double { return (js::get(values, y) - js::get(values, x)); }).slice(0.0, js::cast<js::Opt<double>>(2.0)).map([&](double i) -> double { return js::get(points, i); }));  // rmaMv.ts:1806
+    bool moved = false;  // rmaMv.ts:1807
     for (double r : js::arg_copy(tops)) {
       if ((js::Math::abs((r - js::get(js::deref(best, "theta")->theta, at))) > (1e-9 * r))) {
-        (moved = (js::fn_of(take, "take")(js::fn_of(besideRange, "besideRange")(js::Array<js::Array<double>>{js::deref(best, "theta")->theta}, r, 6.0)) || moved));  // rmaMv.ts:1793
-      }  // rmaMv.ts:1793
-    }  // rmaMv.ts:1793
-    double here = js::get(js::deref(best, "theta")->theta, at);  // rmaMv.ts:1795
-    double low = js::nullish<double>(kinks.filter([&](double d) -> bool { return (d < here); }).pop(), [&]() { return 0.0; });  // rmaMv.ts:1795
-    double high = js::nullish<double>(kinks.find([&](double d) -> bool { return (d > here); }), [&]() { return js::Infinity; });  // rmaMv.ts:1795
-    bool is = kinks.includes(here);  // rmaMv.ts:1795
-    for (std::array<double, 2> __e136 : js::arg_copy((is ? js::cast<js::Array<std::array<double, 2>>>(std::array<std::array<double, 2>, 2>{std::array<double, 2>{low, here}, std::array<double, 2>{here, high}}) : js::cast<js::Array<std::array<double, 2>>>(std::array<std::array<double, 2>, 1>{std::array<double, 2>{low, high}})))) {
-      double x = __e136[0];
-      double z = __e136[1];
-      (moved = (js::fn_of(take, "take")(js::fn_of(climb, "climb")(js::deref(best, "theta")->theta, x, z, 40.0)) || moved));  // rmaMv.ts:1796
-    }  // rmaMv.ts:1796
+        (moved = (js::fn_of(take, "take")(js::fn_of(besideRange, "besideRange")(js::Array<js::Array<double>>{js::deref(best, "theta")->theta}, r, 6.0)) || moved));  // rmaMv.ts:1808
+      }  // rmaMv.ts:1808
+    }  // rmaMv.ts:1808
+    double here = js::get(js::deref(best, "theta")->theta, at);  // rmaMv.ts:1810
+    double low = js::nullish<double>(kinks.filter([&](double d) -> bool { return (d < here); }).pop(), [&]() { return 0.0; });  // rmaMv.ts:1810
+    double high = js::nullish<double>(kinks.find([&](double d) -> bool { return (d > here); }), [&]() { return js::Infinity; });  // rmaMv.ts:1810
+    bool is = kinks.includes(here);  // rmaMv.ts:1810
+    for (std::array<double, 2> __e137 : js::arg_copy((is ? js::cast<js::Array<std::array<double, 2>>>(std::array<std::array<double, 2>, 2>{std::array<double, 2>{low, here}, std::array<double, 2>{here, high}}) : js::cast<js::Array<std::array<double, 2>>>(std::array<std::array<double, 2>, 1>{std::array<double, 2>{low, high}})))) {
+      double x = __e137[0];
+      double z = __e137[1];
+      (moved = (js::fn_of(take, "take")(js::fn_of(climb, "climb")(js::deref(best, "theta")->theta, x, z, 40.0)) || moved));  // rmaMv.ts:1811
+    }  // rmaMv.ts:1811
     if ((moved && kinks.includes(js::get(js::deref(best, "theta")->theta, at)))) {
-      js::fn_of(take, "take")(js::fn_of(besideRange, "besideRange")(js::Array<js::Array<double>>{js::deref(best, "theta")->theta}, js::get(js::deref(best, "theta")->theta, at), 40.0));  // rmaMv.ts:1797
-    }  // rmaMv.ts:1797
+      js::fn_of(take, "take")(js::fn_of(besideRange, "besideRange")(js::Array<js::Array<double>>{js::deref(best, "theta")->theta}, js::get(js::deref(best, "theta")->theta, at), 40.0));  // rmaMv.ts:1812
+    }  // rmaMv.ts:1812
     if (!moved) {
       break;
-    }  // rmaMv.ts:1798
+    }  // rmaMv.ts:1813
     if (((js::get(js::deref(best, "theta")->theta, at) <= a) || (js::get(js::deref(best, "theta")->theta, at) >= b))) {
-      (a = js::Math::min(a, (js::get(js::deref(best, "theta")->theta, at) / ::rs::meta::rmaMv::RANGE_RATIO)));  // rmaMv.ts:1799
-      (b = js::Math::min(most, js::Math::max(b, (js::get(js::deref(best, "theta")->theta, at) * ::rs::meta::rmaMv::RANGE_RATIO))));  // rmaMv.ts:1799
-    }  // rmaMv.ts:1799
-  }  // rmaMv.ts:1787
-  return best;  // rmaMv.ts:1801
-};  // rmaMv.ts:1783
+      (a = js::Math::min(a, (js::get(js::deref(best, "theta")->theta, at) / ::rs::meta::rmaMv::RANGE_RATIO)));  // rmaMv.ts:1814
+      (b = js::Math::min(most, js::Math::max(b, (js::get(js::deref(best, "theta")->theta, at) * ::rs::meta::rmaMv::RANGE_RATIO))));  // rmaMv.ts:1814
+    }  // rmaMv.ts:1814
+  }  // rmaMv.ts:1802
+  return best;  // rmaMv.ts:1816
+};  // rmaMv.ts:1798
   if (!wide) {
-    return js::cast<js::Array<js::Obj<::rs::meta::rmaMv::Found>>>(from.map([&](js::Obj<::rs::meta::rmaMv::Found> z) -> js::Obj<::rs::meta::rmaMv::Found> { return (((js::get(js::deref(z, "theta")->theta, at) > 0.0) ? js::fn_of(refine, "refine")(z, (js::get(js::deref(z, "theta")->theta, at) / ::rs::meta::rmaMv::RANGE_RATIO), js::Math::min(most, (js::get(js::deref(z, "theta")->theta, at) * ::rs::meta::rmaMv::RANGE_RATIO))) : z)); }));  // rmaMv.ts:1803
-  }  // rmaMv.ts:1803
-  bool large = (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::deref(model, "blocks")->blocks.map([&](js::Array<double> r) -> double { return js::length(r); }))))) > 100.0);  // rmaMv.ts:1805
-  double ratio = js::Math::max((large ? 2.5 : ::rs::meta::rmaMv::RANGE_RATIO), js::pow((((8.0 * largest) / least)), ((large ? (1.0 / 10.0) : (1.0 / 30.0)))));  // rmaMv.ts:1805
-  js::Array<double> grid = js::Array<double>{0.0};  // rmaMv.ts:1805
+    return js::cast<js::Array<js::Obj<::rs::meta::rmaMv::Found>>>(from.map([&](js::Obj<::rs::meta::rmaMv::Found> z) -> js::Obj<::rs::meta::rmaMv::Found> { return (((js::get(js::deref(z, "theta")->theta, at) > 0.0) ? js::fn_of(refine, "refine")(z, (js::get(js::deref(z, "theta")->theta, at) / ::rs::meta::rmaMv::RANGE_RATIO), js::Math::min(most, (js::get(js::deref(z, "theta")->theta, at) * ::rs::meta::rmaMv::RANGE_RATIO))) : z)); }));  // rmaMv.ts:1818
+  }  // rmaMv.ts:1818
+  bool large = (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::deref(model, "blocks")->blocks.map([&](js::Array<double> r) -> double { return js::length(r); }))))) > 100.0);  // rmaMv.ts:1820
+  double ratio = js::Math::max((large ? 2.5 : ::rs::meta::rmaMv::RANGE_RATIO), js::pow((((8.0 * largest) / least)), ((large ? (1.0 / 10.0) : (1.0 / 30.0)))));  // rmaMv.ts:1820
+  js::Array<double> grid = js::Array<double>{0.0};  // rmaMv.ts:1820
   for (double r = (least / 2.0); (r < ((4.0 * largest) * ratio)); (r *= ratio)) {
-    grid.push(r);  // rmaMv.ts:1806
-  }  // rmaMv.ts:1806
+    grid.push(r);  // rmaMv.ts:1821
+  }  // rmaMv.ts:1821
   for (double by : js::arg_copy(js::Array<double>{30.0, 1000.0, 100000.0, 100000000.0, 100000000000.0, 100000000000000.0})) {
     if (((by * largest) < (0.9 * most))) {
-      grid.push((by * largest));  // rmaMv.ts:1808
-    }  // rmaMv.ts:1808
-  }  // rmaMv.ts:1808
-  grid.push(most);  // rmaMv.ts:1809
-  js::Array<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>> best = js::cast<js::Array<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>>(js::cast<js::Array<js::Undefined>>(grid.map([&]() -> void { js::undefined; })));  // rmaMv.ts:1810
+      grid.push((by * largest));  // rmaMv.ts:1823
+    }  // rmaMv.ts:1823
+  }  // rmaMv.ts:1823
+  grid.push(most);  // rmaMv.ts:1824
+  js::Array<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>> best = js::cast<js::Array<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>>(js::cast<js::Array<js::Undefined>>(grid.map([&]() -> void { js::undefined; })));  // rmaMv.ts:1825
   auto visit = [&](double i, js::Array<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>> near_) -> void {
-  js::Array<js::Array<double>> starts = js::cast<js::Array<js::Array<double>>>(js::array_lit<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>{js::get(best, i), js::spread(near_)}.a.flatMap([&](js::Opt<js::Obj<::rs::meta::rmaMv::Found>> z) -> js::Array<js::Array<double>> { return ((js::is_undefined(z) ? js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}) : js::Array<js::Array<double>>{js::deref(js::opt_ref(z), "theta")->theta})); }));  // rmaMv.ts:1812
-  js::Opt<js::Obj<::rs::meta::rmaMv::Found>> o = ((js::length(starts) == 0.0) ? js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>(js::undefined) : js::fn_of(besideRange, "besideRange")(starts, js::get(grid, i), (large ? 1.0 : 4.0)));  // rmaMv.ts:1813
-  if ((!js::is_undefined(o) && (js::deref(js::opt_ref(o), "ll")->ll > (js::nullish<double>([&]() -> js::Opt<double> { auto __o137 = js::get(best, i); if (js::is_nullish(__o137)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::meta::rmaMv::Found>>(__o137), "ll")->ll); }(), [&]() { return (-js::Infinity); }))))) {
-    (js::ref(best, i) = o);  // rmaMv.ts:1814
-  }  // rmaMv.ts:1814
-};  // rmaMv.ts:1811
-  js::Obj<::rs::meta::rmaMv::Found> top = js::cast<js::Obj<::rs::meta::rmaMv::Found>>(from.reduce([&](js::Obj<::rs::meta::rmaMv::Found> a, js::Obj<::rs::meta::rmaMv::Found> b) -> js::Obj<::rs::meta::rmaMv::Found> { return (((js::deref(b, "ll")->ll > js::deref(a, "ll")->ll) ? b : a)); }));  // rmaMv.ts:1816
-  double mid = js::Math::max(0.0, (js::length(grid.filter([&](double r) -> bool { return (r <= js::get(js::deref(top, "theta")->theta, at)); })) - 1.0));  // rmaMv.ts:1816
+  js::Array<js::Array<double>> starts = js::cast<js::Array<js::Array<double>>>(js::array_lit<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>{js::get(best, i), js::spread(near_)}.a.flatMap([&](js::Opt<js::Obj<::rs::meta::rmaMv::Found>> z) -> js::Array<js::Array<double>> { return ((js::is_undefined(z) ? js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}) : js::Array<js::Array<double>>{js::deref(js::opt_ref(z), "theta")->theta})); }));  // rmaMv.ts:1827
+  js::Opt<js::Obj<::rs::meta::rmaMv::Found>> o = ((js::length(starts) == 0.0) ? js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>(js::undefined) : js::fn_of(besideRange, "besideRange")(starts, js::get(grid, i), (large ? 1.0 : 4.0)));  // rmaMv.ts:1828
+  if ((!js::is_undefined(o) && (js::deref(js::opt_ref(o), "ll")->ll > (js::nullish<double>([&]() -> js::Opt<double> { auto __o138 = js::get(best, i); if (js::is_nullish(__o138)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::meta::rmaMv::Found>>(__o138), "ll")->ll); }(), [&]() { return (-js::Infinity); }))))) {
+    (js::ref(best, i) = o);  // rmaMv.ts:1829
+  }  // rmaMv.ts:1829
+};  // rmaMv.ts:1826
+  js::Obj<::rs::meta::rmaMv::Found> top = js::cast<js::Obj<::rs::meta::rmaMv::Found>>(from.reduce([&](js::Obj<::rs::meta::rmaMv::Found> a, js::Obj<::rs::meta::rmaMv::Found> b) -> js::Obj<::rs::meta::rmaMv::Found> { return (((js::deref(b, "ll")->ll > js::deref(a, "ll")->ll) ? b : a)); }));  // rmaMv.ts:1831
+  double mid = js::Math::max(0.0, (js::length(grid.filter([&](double r) -> bool { return (r <= js::get(js::deref(top, "theta")->theta, at)); })) - 1.0));  // rmaMv.ts:1831
   for (double i = mid; (i >= 0.0); i--) {
-    js::fn_of(visit, "visit")(i, js::cast<js::Array<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>>(js::Array<js::Obj<::rs::meta::rmaMv::Found>>{js::nullish<js::Obj<::rs::meta::rmaMv::Found>>(js::get(best, js::ii((i + 1.0))), [&]() { return top; })}));  // rmaMv.ts:1817
-  }  // rmaMv.ts:1817
+    js::fn_of(visit, "visit")(i, js::cast<js::Array<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>>(js::Array<js::Obj<::rs::meta::rmaMv::Found>>{js::nullish<js::Obj<::rs::meta::rmaMv::Found>>(js::get(best, js::ii((i + 1.0))), [&]() { return top; })}));  // rmaMv.ts:1832
+  }  // rmaMv.ts:1832
   for (double i = 1.0; (i < js::length(grid)); i++) {
-    js::fn_of(visit, "visit")(i, js::array_lit<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>{js::get(best, js::ii((i - 1.0))), js::spread((((i == (mid + 1.0)) ? js::Array<js::Obj<::rs::meta::rmaMv::Found>>{top} : js::cast<js::Array<js::Obj<::rs::meta::rmaMv::Found>>>(js::Array<js::Undefined>{}))))}.a);  // rmaMv.ts:1818
-  }  // rmaMv.ts:1818
+    js::fn_of(visit, "visit")(i, js::array_lit<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>{js::get(best, js::ii((i - 1.0))), js::spread((((i == (mid + 1.0)) ? js::Array<js::Obj<::rs::meta::rmaMv::Found>>{top} : js::cast<js::Array<js::Obj<::rs::meta::rmaMv::Found>>>(js::Array<js::Undefined>{}))))}.a);  // rmaMv.ts:1833
+  }  // rmaMv.ts:1833
   if (!large) {
     for (double i = (js::length(grid) - 2.0); (i >= 0.0); i--) {
-      js::fn_of(visit, "visit")(i, js::Array<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>{js::get(best, js::ii((i + 1.0)))});  // rmaMv.ts:1819
-    }  // rmaMv.ts:1819
-  }  // rmaMv.ts:1819
-  js::Array<double> values = js::cast<js::Array<double>>(best.map([&](js::Opt<js::Obj<::rs::meta::rmaMv::Found>> z) -> double { return js::nullish<double>([&]() -> js::Opt<double> { auto __o138 = z; if (js::is_nullish(__o138)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::meta::rmaMv::Found>>(__o138), "ll")->ll); }(), [&]() { return (-js::Infinity); }); }));  // rmaMv.ts:1820
-  double high = ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(values));  // rmaMv.ts:1820
-  double lowest = (high - ((large ? 0.5 : 2.0)));  // rmaMv.ts:1820
-  js::Array<js::Obj<::rs::_anon::rangeSearch_topsItem>> tops = js::cast<js::Array<js::Obj<::rs::_anon::rangeSearch_topsItem>>>(::rs::meta::maximaOfGrid::peaks(values).map([&](double i) -> js::Obj<::rs::_anon::rangeSearch_topsItem> { return ([&]() { auto __o139 = js::make<::rs::_anon::rangeSearch_topsItem>(); __o139->point = js::cast<js::Obj<::rs::meta::rmaMv::Found>>(js::get(best, i)); __o139->a = js::nullish<double>(js::get_opt(grid, (i - 1.0)), [&]() { return 0.0; }); __o139->b = js::nullish<double>(js::get_opt(grid, (i + 1.0)), [&]() { return most; }); return __o139; }()); }));  // rmaMv.ts:1821
-  bool kinked = ((js::deref(term, "struct")->struct_ == std::string_view("SPLIN", 5)) || (js::deref(term, "struct")->struct_ == std::string_view("SPSPH", 5)));  // rmaMv.ts:1823
+      js::fn_of(visit, "visit")(i, js::Array<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>{js::get(best, js::ii((i + 1.0)))});  // rmaMv.ts:1834
+    }  // rmaMv.ts:1834
+  }  // rmaMv.ts:1834
+  js::Array<double> values = js::cast<js::Array<double>>(best.map([&](js::Opt<js::Obj<::rs::meta::rmaMv::Found>> z) -> double { return js::nullish<double>([&]() -> js::Opt<double> { auto __o139 = z; if (js::is_nullish(__o139)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::meta::rmaMv::Found>>(__o139), "ll")->ll); }(), [&]() { return (-js::Infinity); }); }));  // rmaMv.ts:1835
+  double high = ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(values));  // rmaMv.ts:1835
+  double lowest = (high - ((large ? 0.5 : 2.0)));  // rmaMv.ts:1835
+  js::Array<js::Obj<::rs::_anon::rangeSearch_topsItem>> tops = js::cast<js::Array<js::Obj<::rs::_anon::rangeSearch_topsItem>>>(::rs::meta::maximaOfGrid::peaks(values).map([&](double i) -> js::Obj<::rs::_anon::rangeSearch_topsItem> { return ([&]() { auto __o140 = js::make<::rs::_anon::rangeSearch_topsItem>(); __o140->point = js::cast<js::Obj<::rs::meta::rmaMv::Found>>(js::get(best, i)); __o140->a = js::nullish<double>(js::get_opt(grid, (i - 1.0)), [&]() { return 0.0; }); __o140->b = js::nullish<double>(js::get_opt(grid, (i + 1.0)), [&]() { return most; }); return __o140; }()); }));  // rmaMv.ts:1836
+  bool kinked = ((js::deref(term, "struct")->struct_ == std::string_view("SPLIN", 5)) || (js::deref(term, "struct")->struct_ == std::string_view("SPSPH", 5)));  // rmaMv.ts:1838
   for (double i = 1.0; (i < (js::length(grid) - 1.0)); i++) {
-    js::Array<double> all = distances.filter([&](double d) -> bool { return ((d > js::get(grid, js::ii(i))) && (d < js::get(grid, js::ii((i + 1.0))))); });  // rmaMv.ts:1825
-    js::Array<double> between = js::cast<js::Array<double>>(js::Array<double>{0.25, 0.5, 0.75}.map([&](double q) -> double { return (js::get(grid, js::ii(i)) * js::pow(((js::get(grid, js::ii((i + 1.0))) / js::get(grid, js::ii(i)))), q)); }));  // rmaMv.ts:1825
-    js::Array<double> inner = js::array_lit<double>{js::spread(((kinked ? all.filter([&](double _u, double q) -> bool { return (js::mod(q, js::Math::ceil((js::length(all) / 30.0))) == 0.0); }) : js::cast<js::Array<double>>(js::Array<js::Undefined>{})))), js::spread(between)}.a.sort([&](double a, double b) -> double { return (a - b); });  // rmaMv.ts:1826
-    js::Array<js::Array<double>> sides = js::cast<js::Array<js::Array<double>>>(js::Array<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>{js::get(best, js::ii(i)), js::get(best, js::ii((i + 1.0)))}.flatMap([&](js::Opt<js::Obj<::rs::meta::rmaMv::Found>> z) -> js::Array<js::Array<double>> { return ((js::is_undefined(z) ? js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}) : js::Array<js::Array<double>>{js::deref(js::opt_ref(z), "theta")->theta})); }));  // rmaMv.ts:1826
-    js::Array<double> there = js::cast<js::Array<double>>(inner.map([&](double d) -> double { return js::Math_max_of(js::cast<js::Array<double>>(sides.map([&](js::Array<double> z) -> double { return js::fn_of(ll, "ll")(js::cast<js::Array<double>>(z.map([&](double v, double q) -> double { return (((q == at) ? d : v)); }))); }))); }));  // rmaMv.ts:1827
+    js::Array<double> all = distances.filter([&](double d) -> bool { return ((d > js::get(grid, js::ii(i))) && (d < js::get(grid, js::ii((i + 1.0))))); });  // rmaMv.ts:1840
+    js::Array<double> between = js::cast<js::Array<double>>(js::Array<double>{0.25, 0.5, 0.75}.map([&](double q) -> double { return (js::get(grid, js::ii(i)) * js::pow(((js::get(grid, js::ii((i + 1.0))) / js::get(grid, js::ii(i)))), q)); }));  // rmaMv.ts:1840
+    js::Array<double> inner = js::array_lit<double>{js::spread(((kinked ? all.filter([&](double _u, double q) -> bool { return (js::mod(q, js::Math::ceil((js::length(all) / 30.0))) == 0.0); }) : js::cast<js::Array<double>>(js::Array<js::Undefined>{})))), js::spread(between)}.a.sort([&](double a, double b) -> double { return (a - b); });  // rmaMv.ts:1841
+    js::Array<js::Array<double>> sides = js::cast<js::Array<js::Array<double>>>(js::Array<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>{js::get(best, js::ii(i)), js::get(best, js::ii((i + 1.0)))}.flatMap([&](js::Opt<js::Obj<::rs::meta::rmaMv::Found>> z) -> js::Array<js::Array<double>> { return ((js::is_undefined(z) ? js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}) : js::Array<js::Array<double>>{js::deref(js::opt_ref(z), "theta")->theta})); }));  // rmaMv.ts:1841
+    js::Array<double> there = js::cast<js::Array<double>>(inner.map([&](double d) -> double { return js::Math_max_of(js::cast<js::Array<double>>(sides.map([&](js::Array<double> z) -> double { return js::fn_of(ll, "ll")(js::cast<js::Array<double>>(z.map([&](double v, double q) -> double { return (((q == at) ? d : v)); }))); }))); }));  // rmaMv.ts:1842
     for (double q : js::arg_copy(::rs::meta::maximaOfGrid::peaks(there).sort([&](double x, double y) -> double { return (js::get(there, y) - js::get(there, x)); }).slice(0.0, js::cast<js::Opt<double>>(2.0)))) {
-      js::Opt<js::Obj<::rs::meta::rmaMv::Found>> point = ((js::get(there, q) > (lowest - 1.0)) ? js::fn_of(besideRange, "besideRange")(sides, js::get(inner, q), 4.0) : js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>(js::undefined));  // rmaMv.ts:1829
+      js::Opt<js::Obj<::rs::meta::rmaMv::Found>> point = ((js::get(there, q) > (lowest - 1.0)) ? js::fn_of(besideRange, "besideRange")(sides, js::get(inner, q), 4.0) : js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>(js::undefined));  // rmaMv.ts:1844
       if ((!js::is_undefined(point) && (js::deref(js::opt_ref(point), "ll")->ll > js::Math::max(js::get(values, js::ii(i)), js::get(values, js::ii((i + 1.0))))))) {
-        tops.push([&]() { auto __o140 = js::make<::rs::_anon::rangeSearch_topsItem>(); __o140->point = js::cast<js::Obj<::rs::meta::rmaMv::Found>>(point); __o140->a = js::get(grid, js::ii(i)); __o140->b = js::get(grid, js::ii((i + 1.0))); return __o140; }());  // rmaMv.ts:1830
-      }  // rmaMv.ts:1830
-    }  // rmaMv.ts:1828
-  }  // rmaMv.ts:1824
-  return js::cast<js::Array<js::Obj<::rs::meta::rmaMv::Found>>>(tops.filter([&](js::Obj<::rs::_anon::rangeSearch_topsItem> z) -> bool { return (js::deref(js::deref(z, "point")->point, "ll")->ll > lowest); }).sort([&](js::Obj<::rs::_anon::rangeSearch_topsItem> x, js::Obj<::rs::_anon::rangeSearch_topsItem> y) -> double { return (js::deref(js::deref(y, "point")->point, "ll")->ll - js::deref(js::deref(x, "point")->point, "ll")->ll); }).slice(0.0, js::cast<js::Opt<double>>((large ? 2.0 : 5.0))).map([&](js::Obj<::rs::_anon::rangeSearch_topsItem> __p141) -> js::Obj<::rs::meta::rmaMv::Found> { js::Obj<::rs::meta::rmaMv::Found> point = js::deref(__p141, "point")->point; double a = js::deref(__p141, "a")->a; double b = js::deref(__p141, "b")->b; return js::fn_of(refine, "refine")(point, a, b); }));  // rmaMv.ts:1833
+        tops.push([&]() { auto __o141 = js::make<::rs::_anon::rangeSearch_topsItem>(); __o141->point = js::cast<js::Obj<::rs::meta::rmaMv::Found>>(point); __o141->a = js::get(grid, js::ii(i)); __o141->b = js::get(grid, js::ii((i + 1.0))); return __o141; }());  // rmaMv.ts:1845
+      }  // rmaMv.ts:1845
+    }  // rmaMv.ts:1843
+  }  // rmaMv.ts:1839
+  return js::cast<js::Array<js::Obj<::rs::meta::rmaMv::Found>>>(tops.filter([&](js::Obj<::rs::_anon::rangeSearch_topsItem> z) -> bool { return (js::deref(js::deref(z, "point")->point, "ll")->ll > lowest); }).sort([&](js::Obj<::rs::_anon::rangeSearch_topsItem> x, js::Obj<::rs::_anon::rangeSearch_topsItem> y) -> double { return (js::deref(js::deref(y, "point")->point, "ll")->ll - js::deref(js::deref(x, "point")->point, "ll")->ll); }).slice(0.0, js::cast<js::Opt<double>>((large ? 2.0 : 5.0))).map([&](js::Obj<::rs::_anon::rangeSearch_topsItem> __p142) -> js::Obj<::rs::meta::rmaMv::Found> { js::Obj<::rs::meta::rmaMv::Found> point = js::deref(__p142, "point")->point; double a = js::deref(__p142, "a")->a; double b = js::deref(__p142, "b")->b; return js::fn_of(refine, "refine")(point, a, b); }));  // rmaMv.ts:1848
 }
 
-// rmaMv.ts:1837
+// rmaMv.ts:1852
 bool isAtEdge(const js::Array<js::Obj<::rs::meta::rmaMv::InnerTerm>>& innerTerms, const js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>>& ps, double total) {
   return innerTerms.some([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t, double ti) -> bool {
-  double q = ::rs::meta::rmaMv::freeLevels(t);  // rmaMv.ts:1839
-  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = ps.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (js::deref(s, "term")->term == ti); });  // rmaMv.ts:1839
-  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> rho = own.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3))); });  // rmaMv.ts:1839
+  double q = ::rs::meta::rmaMv::freeLevels(t);  // rmaMv.ts:1854
+  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = ps.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (js::deref(s, "term")->term == ti); });  // rmaMv.ts:1854
+  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> rho = own.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3))); });  // rmaMv.ts:1854
   if (((q < 3.0) || rho.every([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return js::deref(s, "fixed")->fixed; }))) {
-    return false;  // rmaMv.ts:1840
-  }  // rmaMv.ts:1840
+    return false;  // rmaMv.ts:1855
+  }  // rmaMv.ts:1855
   if (own.some([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((!rho.includes(s) && !js::deref(s, "fixed")->fixed) && (js::deref(s, "value")->value < (0.000001 * total))); })) {
-    return true;  // rmaMv.ts:1841
-  }  // rmaMv.ts:1841
-  return js::is_null(::rs::meta::rmaMv::cholesky(js::arg_copy(js::Float64Array(js::Array_from<double>(js::cast<js::Array<double>>(::rs::meta::rmaMv::correlationMatrix(q, js::arg_copy(js::cast<js::Array<double>>(rho.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return js::deref(s, "value")->value; })))).flatMap([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (((i == j) ? (1.0 - 0.000001) : v)); })); }))))), q));  // rmaMv.ts:1842
-});  // rmaMv.ts:1838
+    return true;  // rmaMv.ts:1856
+  }  // rmaMv.ts:1856
+  return js::is_null(::rs::meta::rmaMv::cholesky(js::arg_copy(js::Float64Array(js::Array_from<double>(js::cast<js::Array<double>>(::rs::meta::rmaMv::correlationMatrix(q, js::arg_copy(js::cast<js::Array<double>>(rho.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return js::deref(s, "value")->value; })))).flatMap([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (((i == j) ? (1.0 - 0.000001) : v)); })); }))))), q));  // rmaMv.ts:1857
+});  // rmaMv.ts:1853
 }
 
-// rmaMv.ts:1846
+// rmaMv.ts:1861
 bool isPair(const js::Obj<::rs::meta::rmaMv::InnerTerm>& t) {
-  return ((::rs::meta::rmaMv::nTau(t) > 1.0) && (::rs::meta::rmaMv::nRho(t) == 1.0));  // rmaMv.ts:1846
+  return ((::rs::meta::rmaMv::nTau(t) > 1.0) && (::rs::meta::rmaMv::nRho(t) == 1.0));  // rmaMv.ts:1861
 }
 
-// rmaMv.ts:1851
+// rmaMv.ts:1866
 js::Array<js::Array<double>> scatteredStarts(const js::Obj<::rs::meta::rmaMv::MvModel>& model, const js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>>& free, const js::Array<js::Obj<::rs::meta::rmaMv::InnerTerm>>& innerTerms, const js::Array<double>& from, double total, double count) {
-  double state = 20241.0;  // rmaMv.ts:1853
+  double state = 20241.0;  // rmaMv.ts:1868
   auto uniform = [&]() -> double {
-  (state = js::mod((((state * 69069.0) + 1.0)), 4294967296.0));  // rmaMv.ts:1854
-  return (state / 4294967296.0);  // rmaMv.ts:1854
-};  // rmaMv.ts:1854
+  (state = js::mod((((state * 69069.0) + 1.0)), 4294967296.0));  // rmaMv.ts:1869
+  return (state / 4294967296.0);  // rmaMv.ts:1869
+};  // rmaMv.ts:1869
   js::Array<js::Obj<::rs::_anon::rangeSearch_Anon>> points = js::Array_from_length<js::Obj<::rs::_anon::rangeSearch_Anon>>((3.0 * count), [&](js::Value _u, double n) -> js::Obj<::rs::_anon::rangeSearch_Anon> {
   js::Array<js::Array<js::Array<double>>> matrix = js::cast<js::Array<js::Array<js::Array<double>>>>(innerTerms.map([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t) -> js::Array<js::Array<double>> {
-  double q = ::rs::meta::rmaMv::freeLevels(t);  // rmaMv.ts:1856
-  return js::Array_from_length<js::Array<double>>(q, [&]() -> js::Array<double> { return js::Array_from_length<double>(q, [&]() -> double { return ((js::fn_of(uniform, "uniform")() + js::fn_of(uniform, "uniform")()) - 1.0); }); });  // rmaMv.ts:1856
-}));  // rmaMv.ts:1856
+  double q = ::rs::meta::rmaMv::freeLevels(t);  // rmaMv.ts:1871
+  return js::Array_from_length<js::Array<double>>(q, [&]() -> js::Array<double> { return js::Array_from_length<double>(q, [&]() -> double { return ((js::fn_of(uniform, "uniform")() + js::fn_of(uniform, "uniform")()) - 1.0); }); });  // rmaMv.ts:1871
+}));  // rmaMv.ts:1871
   js::Array<double> theta = js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> double {
-  double q = ((js::deref(s, "term")->term < 0.0) ? 0.0 : ::rs::meta::rmaMv::freeLevels(js::arg_copy(js::get(innerTerms, js::deref(s, "term")->term))));  // rmaMv.ts:1858
-  bool rho = ((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3)));  // rmaMv.ts:1858
+  double q = ((js::deref(s, "term")->term < 0.0) ? 0.0 : ::rs::meta::rmaMv::freeLevels(js::arg_copy(js::get(innerTerms, js::deref(s, "term")->term))));  // rmaMv.ts:1873
+  bool rho = ((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3)));  // rmaMv.ts:1873
   if (((js::deref(s, "term")->term >= 0.0) && ::rs::meta::rmaMv::isPair(js::arg_copy(js::get(innerTerms, js::deref(s, "term")->term))))) {
     if (rho) {
-      return (js::deref(s, "lower")->lower + (((js::deref(s, "upper")->upper - js::deref(s, "lower")->lower)) * js::Math::min(1.0, js::Math::max(0.0, ((1.5 * js::fn_of(uniform, "uniform")()) - 0.25)))));  // rmaMv.ts:1861
-    }  // rmaMv.ts:1861
-    return ((js::deref(s, "index")->index == js::mod(n, ((2.0 * ::rs::meta::rmaMv::nTau(js::arg_copy(js::get(innerTerms, js::deref(s, "term")->term))))))) ? 0.0 : (total * js::Math::exp(((4.0 * js::fn_of(uniform, "uniform")()) - 3.0))));  // rmaMv.ts:1862
-  }  // rmaMv.ts:1859
+      return (js::deref(s, "lower")->lower + (((js::deref(s, "upper")->upper - js::deref(s, "lower")->lower)) * js::Math::min(1.0, js::Math::max(0.0, ((1.5 * js::fn_of(uniform, "uniform")()) - 0.25)))));  // rmaMv.ts:1876
+    }  // rmaMv.ts:1876
+    return ((js::deref(s, "index")->index == js::mod(n, ((2.0 * ::rs::meta::rmaMv::nTau(js::arg_copy(js::get(innerTerms, js::deref(s, "term")->term))))))) ? 0.0 : (total * js::Math::exp(((4.0 * js::fn_of(uniform, "uniform")()) - 3.0))));  // rmaMv.ts:1877
+  }  // rmaMv.ts:1874
   if ((q < 3.0)) {
-    return (rho ? js::get(from, js::ii(i)) : (js::Math::max(js::get(from, js::ii(i)), (0.1 * total)) * js::Math::exp(((4.0 * js::fn_of(uniform, "uniform")()) - 3.0))));  // rmaMv.ts:1864
-  }  // rmaMv.ts:1864
+    return (rho ? js::get(from, js::ii(i)) : (js::Math::max(js::get(from, js::ii(i)), (0.1 * total)) * js::Math::exp(((4.0 * js::fn_of(uniform, "uniform")()) - 3.0))));  // rmaMv.ts:1879
+  }  // rmaMv.ts:1879
   if (!rho) {
-    return (total * js::Math::exp(((4.0 * js::fn_of(uniform, "uniform")()) - 3.0)));  // rmaMv.ts:1865
-  }  // rmaMv.ts:1865
-  auto __d142 = js::cast<std::array<js::Array<double>, 2>>(js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<double>>(::rs::meta::rmaMv::pairOf(q, js::deref(s, "index")->index)).map([&](double z) -> js::Array<double> { return js::get(js::get_row(matrix, js::deref(s, "term")->term), z); })));  // rmaMv.ts:1866
-  js::Array<double> a = __d142[0];
-  js::Array<double> b = __d142[1];
-  return (js::cast<double>(a.reduce([&](double t, double v, double k) -> double { return (t + (v * js::get(b, js::ii(k)))); }, 0.0)) / ((js::Math_hypot_of(a) * js::Math_hypot_of(b))));  // rmaMv.ts:1867
-}));  // rmaMv.ts:1857
-  return [&]() { auto __o143 = js::make<::rs::_anon::rangeSearch_Anon>(); __o143->theta = theta; __o143->ll = js::deref(model, "logLikelihood")->logLikelihood(theta); return __o143; }();  // rmaMv.ts:1869
-});  // rmaMv.ts:1855
-  return js::cast<js::Array<js::Array<double>>>(points.sort([&](js::Obj<::rs::_anon::rangeSearch_Anon> a, js::Obj<::rs::_anon::rangeSearch_Anon> b) -> double { return (js::deref(b, "ll")->ll - js::deref(a, "ll")->ll); }).slice(0.0, js::cast<js::Opt<double>>(count)).map([&](js::Obj<::rs::_anon::rangeSearch_Anon> z) -> js::Array<double> { return js::deref(z, "theta")->theta; }));  // rmaMv.ts:1871
+    return (total * js::Math::exp(((4.0 * js::fn_of(uniform, "uniform")()) - 3.0)));  // rmaMv.ts:1880
+  }  // rmaMv.ts:1880
+  auto __d143 = js::cast<std::array<js::Array<double>, 2>>(js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<double>>(::rs::meta::rmaMv::pairOf(q, js::deref(s, "index")->index)).map([&](double z) -> js::Array<double> { return js::get(js::get_row(matrix, js::deref(s, "term")->term), z); })));  // rmaMv.ts:1881
+  js::Array<double> a = __d143[0];
+  js::Array<double> b = __d143[1];
+  return (js::cast<double>(a.reduce([&](double t, double v, double k) -> double { return (t + (v * js::get(b, js::ii(k)))); }, 0.0)) / ((js::Math_hypot_of(a) * js::Math_hypot_of(b))));  // rmaMv.ts:1882
+}));  // rmaMv.ts:1872
+  return [&]() { auto __o144 = js::make<::rs::_anon::rangeSearch_Anon>(); __o144->theta = theta; __o144->ll = js::deref(model, "logLikelihood")->logLikelihood(theta); return __o144; }();  // rmaMv.ts:1884
+});  // rmaMv.ts:1870
+  return js::cast<js::Array<js::Array<double>>>(points.sort([&](js::Obj<::rs::_anon::rangeSearch_Anon> a, js::Obj<::rs::_anon::rangeSearch_Anon> b) -> double { return (js::deref(b, "ll")->ll - js::deref(a, "ll")->ll); }).slice(0.0, js::cast<js::Opt<double>>(count)).map([&](js::Obj<::rs::_anon::rangeSearch_Anon> z) -> js::Array<double> { return js::deref(z, "theta")->theta; }));  // rmaMv.ts:1886
 }
 
-// rmaMv.ts:1875
+// rmaMv.ts:1890
 js::Array<js::Array<double>> scaledAxes(const js::Array<double>& w, std::function<js::Array<double>(js::Array<double>)> slope) {
-  double n = js::length(w);  // rmaMv.ts:1876
-  js::Array<double> g = js::fn_of(slope, "slope")(w);  // rmaMv.ts:1876
-  js::Array<double> h = js::cast<js::Array<double>>(w.map([&](double v) -> double { return (0.00001 * js::Math::max(0.01, js::Math::abs(v))); }));  // rmaMv.ts:1876
+  double n = js::length(w);  // rmaMv.ts:1891
+  js::Array<double> g = js::fn_of(slope, "slope")(w);  // rmaMv.ts:1891
+  js::Array<double> h = js::cast<js::Array<double>>(w.map([&](double v) -> double { return (0.00001 * js::Math::max(0.01, js::Math::abs(v))); }));  // rmaMv.ts:1891
   js::Array<js::Array<double>> H = js::cast<js::Array<js::Array<double>>>(w.map([&](double _u, double i) -> js::Array<double> {
-  js::Array<double> e = js::fn_of(slope, "slope")(js::cast<js::Array<double>>(w.map([&](double v, double j) -> double { return (((j == i) ? (v + js::get(h, js::ii(i))) : v)); })));  // rmaMv.ts:1877
+  js::Array<double> e = js::fn_of(slope, "slope")(js::cast<js::Array<double>>(w.map([&](double v, double j) -> double { return (((j == i) ? (v + js::get(h, js::ii(i))) : v)); })));  // rmaMv.ts:1892
   return js::cast<js::Array<double>>(e.map([&](double v, double j) -> double {
-  double d = (((v - js::get(g, js::ii(j)))) / js::get(h, js::ii(i)));  // rmaMv.ts:1877
-  return (js::Number::isFinite(d) ? d : 0.0);  // rmaMv.ts:1877
-}));  // rmaMv.ts:1877
-}));  // rmaMv.ts:1877
-  js::Array<double> own = js::cast<js::Array<double>>(H.map([&](js::Array<double> r, double i) -> double { return js::Math::max(js::Math::abs(js::get(r, js::ii(i))), 0.001); }));  // rmaMv.ts:1878
+  double d = (((v - js::get(g, js::ii(j)))) / js::get(h, js::ii(i)));  // rmaMv.ts:1892
+  return (js::Number::isFinite(d) ? d : 0.0);  // rmaMv.ts:1892
+}));  // rmaMv.ts:1892
+}));  // rmaMv.ts:1892
+  js::Array<double> own = js::cast<js::Array<double>>(H.map([&](js::Array<double> r, double i) -> double { return js::Math::max(js::Math::abs(js::get(r, js::ii(i))), 0.001); }));  // rmaMv.ts:1893
   for (double ridge = 0.0; ; (ridge = ((ridge == 0.0) ? 0.01 : (4.0 * ridge)))) {
-    js::Float64Array A = js::Float64Array((n * n));  // rmaMv.ts:1880
+    js::Float64Array A = js::Float64Array((n * n));  // rmaMv.ts:1895
     for (double i = 0.0; (i < n); i++) {
       for (double j = 0.0; (j < n); j++) {
-        (js::ref(A, js::ii(((i * n) + j))) = ((i == j) ? (js::get(js::get_row(H, js::ii(i)), js::ii(i)) + (ridge * js::get(own, js::ii(i)))) : (((js::get(js::get_row(H, js::ii(i)), js::ii(j)) + js::get(js::get_row(H, js::ii(j)), js::ii(i)))) / 2.0)));  // rmaMv.ts:1881
-      }  // rmaMv.ts:1881
-    }  // rmaMv.ts:1881
-    js::Opt<js::Float64Array> L = ::rs::meta::rmaMv::cholesky(A, n);  // rmaMv.ts:1882
+        (js::ref(A, js::ii(((i * n) + j))) = ((i == j) ? (js::get(js::get_row(H, js::ii(i)), js::ii(i)) + (ridge * js::get(own, js::ii(i)))) : (((js::get(js::get_row(H, js::ii(i)), js::ii(j)) + js::get(js::get_row(H, js::ii(j)), js::ii(i)))) / 2.0)));  // rmaMv.ts:1896
+      }  // rmaMv.ts:1896
+    }  // rmaMv.ts:1896
+    js::Opt<js::Float64Array> L = ::rs::meta::rmaMv::cholesky(A, n);  // rmaMv.ts:1897
     if (js::is_null(L)) {
       if ((ridge < 1000000000.0)) {
         continue;
-      }  // rmaMv.ts:1883
-      return js::cast<js::Array<js::Array<double>>>(w.map([&](double _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(w.map([&](double _v, double j) -> double { return (((i == j) ? 1.0 : 0.0)); })); }));  // rmaMv.ts:1883
-    }  // rmaMv.ts:1883
-    js::Array<js::Array<double>> out = js::cast<js::Array<js::Array<double>>>(w.map([&]() -> js::Array<double> { return js::Array<double>::of_length(n).fill(0.0); }));  // rmaMv.ts:1885
+      }  // rmaMv.ts:1898
+      return js::cast<js::Array<js::Array<double>>>(w.map([&](double _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(w.map([&](double _v, double j) -> double { return (((i == j) ? 1.0 : 0.0)); })); }));  // rmaMv.ts:1898
+    }  // rmaMv.ts:1898
+    js::Array<js::Array<double>> out = js::cast<js::Array<js::Array<double>>>(w.map([&]() -> js::Array<double> { return js::Array<double>::of_length(n).fill(0.0); }));  // rmaMv.ts:1900
     for (double q = 0.0; (q < n); q++) {
       for (double i = q; (i >= 0.0); i--) {
-        double t = ((i == q) ? 1.0 : 0.0);  // rmaMv.ts:1886
+        double t = ((i == q) ? 1.0 : 0.0);  // rmaMv.ts:1901
         for (double a = (i + 1.0); (a <= q); a++) {
-          (t -= (js::get(js::cast<js::Float64Array>(L), js::ii(((a * n) + i))) * js::get(js::get_row(out, js::ii(a)), js::ii(q))));  // rmaMv.ts:1886
-        }  // rmaMv.ts:1886
-        (js::ref(js::ref_row(out, js::ii(i)), js::ii(q)) = (t / js::get(js::cast<js::Float64Array>(L), js::ii(((i * n) + i)))));  // rmaMv.ts:1886
-      }  // rmaMv.ts:1886
-    }  // rmaMv.ts:1886
-    return out;  // rmaMv.ts:1887
-  }  // rmaMv.ts:1879
+          (t -= (js::get(js::cast<js::Float64Array>(L), js::ii(((a * n) + i))) * js::get(js::get_row(out, js::ii(a)), js::ii(q))));  // rmaMv.ts:1901
+        }  // rmaMv.ts:1901
+        (js::ref(js::ref_row(out, js::ii(i)), js::ii(q)) = (t / js::get(js::cast<js::Float64Array>(L), js::ii(((i * n) + i)))));  // rmaMv.ts:1901
+      }  // rmaMv.ts:1901
+    }  // rmaMv.ts:1901
+    return out;  // rmaMv.ts:1902
+  }  // rmaMv.ts:1894
   return js::cast<js::Array<js::Array<double>>>(js::undefined);  // (the end of the function)
 }
 
-// rmaMv.ts:1891
+// rmaMv.ts:1906
 js::Obj<::rs::_anon::maximise_Result> maximise(const js::Obj<::rs::meta::rmaMv::MvModel>& model, const js::Array<double>& start, const js::Array<double>& lower, const js::Array<double>& upper, double maxiter, std::function<bool(js::Array<double>)> validG) {
-  js::Array<double> theta = start.slice();  // rmaMv.ts:1892
-  js::Opt<js::Obj<::rs::_anon::evaluate_Result>> first = js::deref(model, "evaluate")->evaluate(theta, true);  // rmaMv.ts:1893
+  js::Array<double> theta = start.slice();  // rmaMv.ts:1907
+  js::Opt<js::Obj<::rs::_anon::evaluate_Result>> first = js::deref(model, "evaluate")->evaluate(theta, true);  // rmaMv.ts:1908
   if (js::is_null(first)) {
-    throw js::RangeError(js::String("Final variance-covariance matrix not positive definite."));  // rmaMv.ts:1894
-  }  // rmaMv.ts:1894
-  js::Obj<::rs::_anon::evaluate_Result> cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(first);  // rmaMv.ts:1896
-  double it = 0.0;  // rmaMv.ts:1897
-  double n = js::length(theta);  // rmaMv.ts:1898
+    throw js::RangeError(js::String("Final variance-covariance matrix not positive definite."));  // rmaMv.ts:1909
+  }  // rmaMv.ts:1909
+  js::Obj<::rs::_anon::evaluate_Result> cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(first);  // rmaMv.ts:1911
+  double it = 0.0;  // rmaMv.ts:1912
+  double n = js::length(theta);  // rmaMv.ts:1913
   for (; ((it < maxiter) && (n > 0.0)); it++) {
-    js::Array<double> g = js::deref(cur, "grad")->grad;  // rmaMv.ts:1900
-    js::Array<bool> free = js::cast<js::Array<bool>>(theta.map([&](double v, double i) -> bool { return !(((((v <= js::get(lower, js::ii(i))) && (js::get(g, js::ii(i)) <= 0.0))) || (((v >= js::get(upper, js::ii(i))) && (js::get(g, js::ii(i)) >= 0.0))))); }));  // rmaMv.ts:1901
-    js::Array<double> idx = js::cast<js::Array<double>>(free.map([&](bool f, double i) -> double { return ((f ? i : (-1.0))); })).filter([&](double i) -> bool { return (i >= 0.0); });  // rmaMv.ts:1902
+    js::Array<double> g = js::deref(cur, "grad")->grad;  // rmaMv.ts:1915
+    js::Array<bool> free = js::cast<js::Array<bool>>(theta.map([&](double v, double i) -> bool { return !(((((v <= js::get(lower, js::ii(i))) && (js::get(g, js::ii(i)) <= 0.0))) || (((v >= js::get(upper, js::ii(i))) && (js::get(g, js::ii(i)) >= 0.0))))); }));  // rmaMv.ts:1916
+    js::Array<double> idx = js::cast<js::Array<double>>(free.map([&](bool f, double i) -> double { return ((f ? i : (-1.0))); })).filter([&](double i) -> bool { return (i >= 0.0); });  // rmaMv.ts:1917
     auto solveOn = [&](js::Array<double> set) -> js::Opt<js::Array<double>> {
-  js::Array<js::Array<double>> F = js::cast<js::Array<js::Array<double>>>(set.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(set.map([&](double j) -> double { return js::get(js::get_row(js::deref(cur, "info")->info, i), j); })); }));  // rmaMv.ts:1906
-  js::Array<double> gf = js::cast<js::Array<double>>(set.map([&](double i) -> double { return js::get(g, i); }));  // rmaMv.ts:1907
+  js::Array<js::Array<double>> F = js::cast<js::Array<js::Array<double>>>(set.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(set.map([&](double j) -> double { return js::get(js::get_row(js::deref(cur, "info")->info, i), j); })); }));  // rmaMv.ts:1921
+  js::Array<double> gf = js::cast<js::Array<double>>(set.map([&](double i) -> double { return js::get(g, i); }));  // rmaMv.ts:1922
   for (double ridge = 0.0; (ridge < 1000000.0); (ridge = ((ridge == 0.0) ? 1e-10 : (ridge * 100.0)))) {
-    js::Array<js::Array<double>> Fr = js::cast<js::Array<js::Array<double>>>(F.map([&](js::Array<double> row, double a) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double b) -> double { return (((a == b) ? ((v * ((1.0 + ridge))) + (ridge * 1e-300)) : v)); })); }));  // rmaMv.ts:1909
-    js::Opt<js::Array<js::Array<double>>> inv = ::rs::meta::rmaMv::smallInverse(Fr);  // rmaMv.ts:1910
-    js::Opt<js::Array<double>> step = [&]() -> js::Opt<js::Array<double>> { auto __o144 = inv; if (js::is_nullish(__o144)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(__o144).map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double s, double v, double j) -> double { return (s + (v * js::get(gf, js::ii(j)))); }, 0.0)); })); }();  // rmaMv.ts:1913
+    js::Array<js::Array<double>> Fr = js::cast<js::Array<js::Array<double>>>(F.map([&](js::Array<double> row, double a) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double b) -> double { return (((a == b) ? ((v * ((1.0 + ridge))) + (ridge * 1e-300)) : v)); })); }));  // rmaMv.ts:1924
+    js::Opt<js::Array<js::Array<double>>> inv = ::rs::meta::rmaMv::smallInverse(Fr);  // rmaMv.ts:1925
+    js::Opt<js::Array<double>> step = [&]() -> js::Opt<js::Array<double>> { auto __o145 = inv; if (js::is_nullish(__o145)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(__o145).map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double s, double v, double j) -> double { return (s + (v * js::get(gf, js::ii(j)))); }, 0.0)); })); }();  // rmaMv.ts:1928
     if ((!js::is_undefined(step) && js::cast<js::Array<double>>(step).every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })))) {
-      return step;  // rmaMv.ts:1914
-    }  // rmaMv.ts:1914
-  }  // rmaMv.ts:1908
-  return js::cast<js::Opt<js::Array<double>>>(js::Null{});  // rmaMv.ts:1916
-};  // rmaMv.ts:1905
+      return step;  // rmaMv.ts:1929
+    }  // rmaMv.ts:1929
+  }  // rmaMv.ts:1923
+  return js::cast<js::Opt<js::Array<double>>>(js::Null{});  // rmaMv.ts:1931
+};  // rmaMv.ts:1920
     auto scoringStep = [&](js::Array<double> given) -> js::Opt<js::Obj<::rs::_anon::maximise_scoringStepRet>> {
-  js::Array<double> set = given.slice();  // rmaMv.ts:1921
-  js::Opt<js::Array<double>> sol = js::cast<js::Opt<js::Array<double>>>(js::Null{});  // rmaMv.ts:1921
+  js::Array<double> set = given.slice();  // rmaMv.ts:1936
+  js::Opt<js::Array<double>> sol = js::cast<js::Opt<js::Array<double>>>(js::Null{});  // rmaMv.ts:1936
   for (double pass = 0.0; (pass <= js::length(given)); pass++) {
     if ((js::length(set) == 0.0)) {
-      return js::cast<js::Opt<js::Obj<::rs::_anon::maximise_scoringStepRet>>>(js::Null{});  // rmaMv.ts:1923
-    }  // rmaMv.ts:1923
-    (sol = js::fn_of(solveOn, "solveOn")(set));  // rmaMv.ts:1924
+      return js::cast<js::Opt<js::Obj<::rs::_anon::maximise_scoringStepRet>>>(js::Null{});  // rmaMv.ts:1938
+    }  // rmaMv.ts:1938
+    (sol = js::fn_of(solveOn, "solveOn")(set));  // rmaMv.ts:1939
     if (js::is_null(sol)) {
-      return js::cast<js::Opt<js::Obj<::rs::_anon::maximise_scoringStepRet>>>(js::Null{});  // rmaMv.ts:1925
-    }  // rmaMv.ts:1925
-    js::Array<double> out = set.filter([&](double i, double a) -> bool { return ((((js::get(theta, i) <= js::get(lower, i)) && (js::get_elem<double>(sol, a) < 0.0))) || (((js::get(theta, i) >= js::get(upper, i)) && (js::get_elem<double>(sol, a) > 0.0)))); });  // rmaMv.ts:1926
+      return js::cast<js::Opt<js::Obj<::rs::_anon::maximise_scoringStepRet>>>(js::Null{});  // rmaMv.ts:1940
+    }  // rmaMv.ts:1940
+    js::Array<double> out = set.filter([&](double i, double a) -> bool { return ((((js::get(theta, i) <= js::get(lower, i)) && (js::get_elem<double>(sol, a) < 0.0))) || (((js::get(theta, i) >= js::get(upper, i)) && (js::get_elem<double>(sol, a) > 0.0)))); });  // rmaMv.ts:1941
     if ((js::length(out) == 0.0)) {
       break;
-    }  // rmaMv.ts:1927
-    (set = set.filter([&](double i) -> bool { return !out.includes(i); }));  // rmaMv.ts:1928
-  }  // rmaMv.ts:1922
+    }  // rmaMv.ts:1942
+    (set = set.filter([&](double i) -> bool { return !out.includes(i); }));  // rmaMv.ts:1943
+  }  // rmaMv.ts:1937
   if ((js::is_null(sol) || (js::length(set) == 0.0))) {
-    return js::cast<js::Opt<js::Obj<::rs::_anon::maximise_scoringStepRet>>>(js::Null{});  // rmaMv.ts:1930
-  }  // rmaMv.ts:1930
-  js::Array<double> step = js::Array<double>::of_length(n).fill(0.0);  // rmaMv.ts:1931
+    return js::cast<js::Opt<js::Obj<::rs::_anon::maximise_scoringStepRet>>>(js::Null{});  // rmaMv.ts:1945
+  }  // rmaMv.ts:1945
+  js::Array<double> step = js::Array<double>::of_length(n).fill(0.0);  // rmaMv.ts:1946
   set.forEach([&](double i, double a) -> void {
-  (js::ref(step, i) = js::get_elem<double>(sol, a));  // rmaMv.ts:1932
-});  // rmaMv.ts:1932
-  double alpha = 1.0;  // rmaMv.ts:1933
+  (js::ref(step, i) = js::get_elem<double>(sol, a));  // rmaMv.ts:1947
+});  // rmaMv.ts:1947
+  double alpha = 1.0;  // rmaMv.ts:1948
   for (double h = 0.0; (h < 60.0); (h++, (alpha /= 2.0))) {
-    js::Array<double> c = js::cast<js::Array<double>>(theta.map([&](double v, double i) -> double { return [&]() -> double { auto __arg145 = js::Math::min(js::get(upper, js::ii(i)), js::Math::max(js::get(lower, js::ii(i)), (v + (alpha * js::get(step, js::ii(i)))))); auto __arg146 = js::get(lower, js::ii(i)); auto __arg147 = js::get(upper, js::ii(i)); return ::rs::meta::rmaMv::snap(__arg145, __arg146, __arg147); }(); }));  // rmaMv.ts:1937
+    js::Array<double> c = js::cast<js::Array<double>>(theta.map([&](double v, double i) -> double { return [&]() -> double { auto __arg146 = js::Math::min(js::get(upper, js::ii(i)), js::Math::max(js::get(lower, js::ii(i)), (v + (alpha * js::get(step, js::ii(i)))))); auto __arg147 = js::get(lower, js::ii(i)); auto __arg148 = js::get(upper, js::ii(i)); return ::rs::meta::rmaMv::snap(__arg146, __arg147, __arg148); }(); }));  // rmaMv.ts:1952
     if ((!js::fn_of(validG, "validG")(c) || !c.some([&](double v, double i) -> bool { return !js::seq(v, js::get_opt(theta, js::ii(i))); }))) {
       continue;
-    }  // rmaMv.ts:1938
-    js::Opt<js::Obj<::rs::_anon::evaluate_Result>> e = js::deref(model, "evaluate")->evaluate(c, true);  // rmaMv.ts:1939
+    }  // rmaMv.ts:1953
+    js::Opt<js::Obj<::rs::_anon::evaluate_Result>> e = js::deref(model, "evaluate")->evaluate(c, true);  // rmaMv.ts:1954
     if ((!js::is_null(e) && (js::deref(js::opt_ref(e), "ll")->ll >= (js::deref(cur, "ll")->ll - (1e-15 * js::Math::abs(js::deref(cur, "ll")->ll)))))) {
-      return js::cast<js::Opt<js::Obj<::rs::_anon::maximise_scoringStepRet>>>([&]() { auto __o148 = js::make<::rs::_anon::maximise_scoringStepRet>(); __o148->cand = c; __o148->next = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(e); __o148->improved = ((js::deref(js::opt_ref(e), "ll")->ll > js::deref(cur, "ll")->ll) || (h == 0.0)); return __o148; }());  // rmaMv.ts:1940
-    }  // rmaMv.ts:1940
-  }  // rmaMv.ts:1934
-  return js::cast<js::Opt<js::Obj<::rs::_anon::maximise_scoringStepRet>>>(js::Null{});  // rmaMv.ts:1942
-};  // rmaMv.ts:1918
-    js::Opt<js::Obj<::rs::_anon::maximise_scoringStepRet>> r = js::fn_of(scoringStep, "scoringStep")(idx);  // rmaMv.ts:1946
-    js::Array<double> interior = idx.filter([&](double i) -> bool { return ((js::get(theta, i) > js::get(lower, i)) && (js::get(theta, i) < js::get(upper, i))); });  // rmaMv.ts:1947
+      return js::cast<js::Opt<js::Obj<::rs::_anon::maximise_scoringStepRet>>>([&]() { auto __o149 = js::make<::rs::_anon::maximise_scoringStepRet>(); __o149->cand = c; __o149->next = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(e); __o149->improved = ((js::deref(js::opt_ref(e), "ll")->ll > js::deref(cur, "ll")->ll) || (h == 0.0)); return __o149; }());  // rmaMv.ts:1955
+    }  // rmaMv.ts:1955
+  }  // rmaMv.ts:1949
+  return js::cast<js::Opt<js::Obj<::rs::_anon::maximise_scoringStepRet>>>(js::Null{});  // rmaMv.ts:1957
+};  // rmaMv.ts:1933
+    js::Opt<js::Obj<::rs::_anon::maximise_scoringStepRet>> r = js::fn_of(scoringStep, "scoringStep")(idx);  // rmaMv.ts:1961
+    js::Array<double> interior = idx.filter([&](double i) -> bool { return ((js::get(theta, i) > js::get(lower, i)) && (js::get(theta, i) < js::get(upper, i))); });  // rmaMv.ts:1962
     if ((js::length(interior) < js::length(idx))) {
-      js::Opt<js::Obj<::rs::_anon::maximise_scoringStepRet>> r2 = js::fn_of(scoringStep, "scoringStep")(interior);  // rmaMv.ts:1950
+      js::Opt<js::Obj<::rs::_anon::maximise_scoringStepRet>> r2 = js::fn_of(scoringStep, "scoringStep")(interior);  // rmaMv.ts:1965
       if ((js::is_null(r) || ((!js::is_null(r2) && (js::deref(js::deref(js::opt_ref(r2), "next")->next, "ll")->ll > js::deref(js::deref(js::opt_ref(r), "next")->next, "ll")->ll))))) {
-        (r = r2);  // rmaMv.ts:1951
-      }  // rmaMv.ts:1951
-    }  // rmaMv.ts:1948
-    bool improved = false;  // rmaMv.ts:1953
-    js::Opt<js::Obj<::rs::_anon::evaluate_Result>> next = js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::Null{});  // rmaMv.ts:1953
-    js::Array<double> cand = theta;  // rmaMv.ts:1953
+        (r = r2);  // rmaMv.ts:1966
+      }  // rmaMv.ts:1966
+    }  // rmaMv.ts:1963
+    bool improved = false;  // rmaMv.ts:1968
+    js::Opt<js::Obj<::rs::_anon::evaluate_Result>> next = js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::Null{});  // rmaMv.ts:1968
+    js::Array<double> cand = theta;  // rmaMv.ts:1968
     if (!js::is_null(r)) {
-      ([&]() { auto __d149 = js::cast<js::Obj<::rs::_anon::maximise_scoringStepRet>>(r); cand = js::deref(__d149, "cand")->cand; next = js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::deref(__d149, "next")->next); improved = js::deref(__d149, "improved")->improved; }());  // rmaMv.ts:1954
-    }  // rmaMv.ts:1954
+      ([&]() { auto __d150 = js::cast<js::Obj<::rs::_anon::maximise_scoringStepRet>>(r); cand = js::deref(__d150, "cand")->cand; next = js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::deref(__d150, "next")->next); improved = js::deref(__d150, "improved")->improved; }());  // rmaMv.ts:1969
+    }  // rmaMv.ts:1969
     if (js::is_null(next)) {
-      js::Array<double> step = g.slice();  // rmaMv.ts:1956
-      double alpha = 1.0;  // rmaMv.ts:1957
-      double gn = js::logical_or<double>(js::Math::sqrt(js::cast<double>(g.reduce([&](double s, double v) -> double { return (s + (v * v)); }, 0.0))), [&]() { return 1.0; });  // rmaMv.ts:1958
+      js::Array<double> step = g.slice();  // rmaMv.ts:1971
+      double alpha = 1.0;  // rmaMv.ts:1972
+      double gn = js::logical_or<double>(js::Math::sqrt(js::cast<double>(g.reduce([&](double s, double v) -> double { return (s + (v * v)); }, 0.0))), [&]() { return 1.0; });  // rmaMv.ts:1973
       for (double h = 0.0; (h < 80.0); (h++, (alpha /= 2.0))) {
-        (cand = js::cast<js::Array<double>>(theta.map([&](double v, double i) -> double { return js::Math::min(js::get(upper, js::ii(i)), js::Math::max(js::get(lower, js::ii(i)), (v + (((alpha * js::get(step, js::ii(i)))) / gn)))); })));  // rmaMv.ts:1960
+        (cand = js::cast<js::Array<double>>(theta.map([&](double v, double i) -> double { return js::Math::min(js::get(upper, js::ii(i)), js::Math::max(js::get(lower, js::ii(i)), (v + (((alpha * js::get(step, js::ii(i)))) / gn)))); })));  // rmaMv.ts:1975
         if (!js::fn_of(validG, "validG")(cand)) {
           continue;
-        }  // rmaMv.ts:1961
-        (next = js::deref(model, "evaluate")->evaluate(cand, true));  // rmaMv.ts:1962
+        }  // rmaMv.ts:1976
+        (next = js::deref(model, "evaluate")->evaluate(cand, true));  // rmaMv.ts:1977
         if ((!js::is_null(next) && (js::deref(js::opt_ref(next), "ll")->ll > js::deref(cur, "ll")->ll))) {
-          (improved = true);  // rmaMv.ts:1963
+          (improved = true);  // rmaMv.ts:1978
           break;
-        }  // rmaMv.ts:1963
-        (next = js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::Null{}));  // rmaMv.ts:1964
-      }  // rmaMv.ts:1959
+        }  // rmaMv.ts:1978
+        (next = js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::Null{}));  // rmaMv.ts:1979
+      }  // rmaMv.ts:1974
       if (js::is_null(next)) {
         break;
-      }  // rmaMv.ts:1966
-    }  // rmaMv.ts:1955
-    double moved = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(cand.map([&](double v, double i) -> double { return (js::Math::abs((v - js::get(theta, js::ii(i)))) / js::Math::max(1.0, js::Math::abs(v))); })))));  // rmaMv.ts:1968
-    double gain = (js::deref(js::cast<js::Obj<::rs::_anon::evaluate_Result>>(next), "ll")->ll - js::deref(cur, "ll")->ll);  // rmaMv.ts:1969
-    (theta = cand);  // rmaMv.ts:1970
-    (cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(next));  // rmaMv.ts:1970
+      }  // rmaMv.ts:1981
+    }  // rmaMv.ts:1970
+    double moved = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(cand.map([&](double v, double i) -> double { return (js::Math::abs((v - js::get(theta, js::ii(i)))) / js::Math::max(1.0, js::Math::abs(v))); })))));  // rmaMv.ts:1983
+    double gain = (js::deref(js::cast<js::Obj<::rs::_anon::evaluate_Result>>(next), "ll")->ll - js::deref(cur, "ll")->ll);  // rmaMv.ts:1984
+    (theta = cand);  // rmaMv.ts:1985
+    (cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(next));  // rmaMv.ts:1985
     if ((((moved < 1e-13) || ((!improved && (moved < 1e-10)))) || ((((gain >= 0.0) && (gain < (1e-15 * js::Math::max(1.0, js::Math::abs(js::deref(cur, "ll")->ll))))) && (moved < 1e-9))))) {
-      it++;  // rmaMv.ts:1971
+      it++;  // rmaMv.ts:1986
       break;
-    }  // rmaMv.ts:1971
-  }  // rmaMv.ts:1899
-  return [&]() { auto __o150 = js::make<::rs::_anon::maximise_Result>(); __o150->theta = theta; __o150->cur = cur; __o150->iterations = it; return __o150; }();  // rmaMv.ts:1973
+    }  // rmaMv.ts:1986
+  }  // rmaMv.ts:1914
+  return [&]() { auto __o151 = js::make<::rs::_anon::maximise_Result>(); __o151->theta = theta; __o151->cur = cur; __o151->iterations = it; return __o151; }();  // rmaMv.ts:1988
 }
 
-// rmaMv.ts:2017
+// rmaMv.ts:2032
 js::Obj<::rs::meta::rmaMv::RmaMvResult> rmaMv(js::Array<double> yi, std::variant<js::Array<double>, js::Array<js::Array<double>>> V, const js::Opt<js::Obj<::rs::meta::rmaMv::RmaMvOptions>>& options__arg) {
-  js::Obj<::rs::meta::rmaMv::RmaMvOptions> options = js::defaulted<js::Obj<::rs::meta::rmaMv::RmaMvOptions>>(options__arg, [&]() { return [&]() { auto __o152 = js::make<::rs::meta::rmaMv::RmaMvOptions>();  return __o152; }(); });
-  if (!js::options_known(options, ::rs::meta::rmaMv::RMA_MV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_KEYS), js::arg_copy(js::String("rmaMv"))); }  // rmaMv.ts:2019
-  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("dist")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_DIST_KEYS), js::arg_copy(js::String("rmaMv")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("dist"))));  // rmaMv.ts:2020
-  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("control")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_CONTROL_KEYS), js::arg_copy(js::String("rmaMv")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("control"))));  // rmaMv.ts:2021
-  if (js::Value __c153 = js::string_option(options, js::String("struct")); !js::is_undefined(__c153)) { ::rs::internal::checkOptions::checkOptionChoice(__c153, js::arg_copy(js::String("struct")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_STRUCT_VALUES), js::arg_copy(js::String("rmaMv")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rmaMv.ts:2022
-  if (js::Value __c154 = js::string_option(options, js::String("test")); !js::is_undefined(__c154)) { ::rs::internal::checkOptions::checkOptionChoice(__c154, js::arg_copy(js::String("test")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_TEST_VALUES), js::arg_copy(js::String("rmaMv")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rmaMv.ts:2023
-  if (js::Value __c155 = js::string_option(options, js::String("dfs")); !js::is_undefined(__c155)) { ::rs::internal::checkOptions::checkOptionChoice(__c155, js::arg_copy(js::String("dfs")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_DFS_VALUES), js::arg_copy(js::String("rmaMv")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rmaMv.ts:2024
-  (yi = js::na_numbers(yi, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(yi); }));  // rmaMv.ts:2025
-  (V = js::na_numbers(V, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(V); }));  // rmaMv.ts:2026
-  (options = js::na_options(options, {"mods", "dfs", "btt"}, [&]() -> js::Obj<::rs::meta::rmaMv::RmaMvOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::meta::rmaMv::RmaMvOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("mods"), js::String("dfs"), js::String("btt")})); }));  // rmaMv.ts:2027
-  js::Value dist = js::deref((js::cast<js::Obj<::rs::_anon::rmaMv_Anon>>(options)), "dist")->dist;  // rmaMv.ts:2029
+  js::Obj<::rs::meta::rmaMv::RmaMvOptions> options = js::defaulted<js::Obj<::rs::meta::rmaMv::RmaMvOptions>>(options__arg, [&]() { return [&]() { auto __o153 = js::make<::rs::meta::rmaMv::RmaMvOptions>();  return __o153; }(); });
+  if (!js::options_known(options, ::rs::meta::rmaMv::RMA_MV_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_KEYS), js::arg_copy(js::String("rmaMv"))); }  // rmaMv.ts:2034
+  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("dist")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_DIST_KEYS), js::arg_copy(js::String("rmaMv")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("dist"))));  // rmaMv.ts:2035
+  ::rs::internal::checkOptions::checkOptions(js::arg_copy(::rs::internal::checkOptions::nestedOptions(js::cast<js::Value>(options), js::arg_copy(js::String("control")))), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_CONTROL_KEYS), js::arg_copy(js::String("rmaMv")), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("control"))));  // rmaMv.ts:2036
+  if (js::Value __c154 = js::string_option(options, js::String("struct")); !js::is_undefined(__c154)) { ::rs::internal::checkOptions::checkOptionChoice(__c154, js::arg_copy(js::String("struct")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_STRUCT_VALUES), js::arg_copy(js::String("rmaMv")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rmaMv.ts:2037
+  if (js::Value __c155 = js::string_option(options, js::String("test")); !js::is_undefined(__c155)) { ::rs::internal::checkOptions::checkOptionChoice(__c155, js::arg_copy(js::String("test")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_TEST_VALUES), js::arg_copy(js::String("rmaMv")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rmaMv.ts:2038
+  if (js::Value __c156 = js::string_option(options, js::String("dfs")); !js::is_undefined(__c156)) { ::rs::internal::checkOptions::checkOptionChoice(__c156, js::arg_copy(js::String("dfs")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::meta::rmaMv::RMA_MV_DFS_VALUES), js::arg_copy(js::String("rmaMv")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // rmaMv.ts:2039
+  (yi = js::na_numbers(yi, [&]() -> js::Array<double> { return ::rs::internal::missing::naNumbers<js::Array<double>>(yi); }));  // rmaMv.ts:2040
+  (V = js::na_numbers(V, [&]() -> std::variant<js::Array<double>, js::Array<js::Array<double>>> { return ::rs::internal::missing::naNumbers<std::variant<js::Array<double>, js::Array<js::Array<double>>>>(V); }));  // rmaMv.ts:2041
+  (options = js::na_options(options, {"mods", "dfs", "btt"}, [&]() -> js::Obj<::rs::meta::rmaMv::RmaMvOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::meta::rmaMv::RmaMvOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("mods"), js::String("dfs"), js::String("btt")})); }));  // rmaMv.ts:2042
+  js::Value dist = js::deref((js::cast<js::Obj<::rs::_anon::rmaMv_Anon>>(options)), "dist")->dist;  // rmaMv.ts:2044
   if ((js::is_string(dist) && !js::Array<js::String>{js::String("euclidean"), js::String("maximum"), js::String("manhattan"), js::String("gcd")}.includes(js::cast<js::String>(dist)))) {
-    throw js::RangeError(js::String("Argument 'dist' must be one of 'euclidean', 'maximum', 'manhattan' or 'gcd', or a distance matrix."));  // rmaMv.ts:2030
-  }  // rmaMv.ts:2030
-  js::Array<js::String> warnings = js::Array<js::String>{};  // rmaMv.ts:2031
-  js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return js::String("REML"); });  // rmaMv.ts:2032
-  if (((method != std::string_view("REML", 4)) && (method != std::string_view("ML", 2)))) {
-    throw js::RangeError(js::String("Unknown 'method' specified."));  // rmaMv.ts:2033
-  }  // rmaMv.ts:2033
-  double level = ::rs::models::metaAnalysis::metaforLevel(js::nullish<double>(js::deref(options, "level")->level, [&]() { return 95.0; }));  // rmaMv.ts:2034
-  if (!(((level > 0.0) && (level < 100.0)))) {
-    throw js::RangeError(js::String("level must be between 0 and 100"));  // rmaMv.ts:2035
-  }  // rmaMv.ts:2035
-  std::variant<js::Array<double>, js::String> dfsOpt = js::nullish<std::variant<js::Array<double>, js::String>>(js::deref(options, "dfs")->dfs, [&]() { return js::cast<std::variant<js::Array<double>, js::String>>(js::String("residual")); });  // rmaMv.ts:2036
-  ::rs::internal::choice::checkChoice(js::arg_copy(js::String("rmaMv")), js::arg_copy(js::String("test")), js::arg_copy(js::cast<js::Value>(js::deref(options, "test")->test)), js::arg_copy(js::Array<js::String>{js::String("z"), js::String("t")}));  // rmaMv.ts:2037
-  ::rs::internal::choice::checkChoice(js::arg_copy(js::String("rmaMv")), js::arg_copy(js::String("dfs")), js::arg_copy(js::cast<js::Value>((js::is_string(dfsOpt) ? js::cast<js::Opt<js::String>>(dfsOpt) : js::cast<js::Opt<js::String>>(js::undefined)))), js::arg_copy(js::Array<js::String>{js::String("residual"), js::String("contain")}));  // rmaMv.ts:2038
-  js::String test = ((js::seq(dfsOpt, js::String("contain")) || js::Array_isArray(dfsOpt)) ? js::String("t") : js::nullish<js::String>(js::deref(options, "test")->test, [&]() { return js::String("z"); }));  // rmaMv.ts:2039
-  double kAll = js::length(yi);  // rmaMv.ts:2040
-  js::Array<double> yAll = js::Array_from<double>(yi, [](const auto& __v) { return js::to_number(__v); });  // rmaMv.ts:2041
-  js::Float64Array Vfull = js::Float64Array((kAll * kAll));  // rmaMv.ts:2043
-  if ((js::length(V) != kAll)) {
-    throw js::RangeError(js::String("Length of 'yi' and 'V' is not the same."));  // rmaMv.ts:2044
-  }  // rmaMv.ts:2044
-  if (js::is_number(js::visit_as<js::Opt<std::variant<double, js::Array<double>>>>(V, [&](const auto& __v156) { return js::get(__v156, 0.0); }))) {
-    (js::cast<js::Array<double>>(V)).forEach([&](double v, double i) -> void {
-  (js::ref(Vfull, js::ii(((i * kAll) + i))) = js::to_number(v));  // rmaMv.ts:2045
-});  // rmaMv.ts:2045
+    throw js::RangeError(js::String("Argument 'dist' must be one of 'euclidean', 'maximum', 'manhattan' or 'gcd', or a distance matrix."));  // rmaMv.ts:2045
   }  // rmaMv.ts:2045
+  js::Array<js::String> warnings = js::Array<js::String>{};  // rmaMv.ts:2046
+  js::String method = js::nullish<js::String>(js::deref(options, "method")->method, [&]() { return js::String("REML"); });  // rmaMv.ts:2047
+  if (((method != std::string_view("REML", 4)) && (method != std::string_view("ML", 2)))) {
+    throw js::RangeError(js::String("Unknown 'method' specified."));  // rmaMv.ts:2048
+  }  // rmaMv.ts:2048
+  double level = ::rs::models::metaAnalysis::metaforLevel(js::nullish<double>(js::deref(options, "level")->level, [&]() { return 95.0; }));  // rmaMv.ts:2049
+  if (!(((level > 0.0) && (level < 100.0)))) {
+    throw js::RangeError(js::String("level must be between 0 and 100"));  // rmaMv.ts:2050
+  }  // rmaMv.ts:2050
+  std::variant<js::Array<double>, js::String> dfsOpt = js::nullish<std::variant<js::Array<double>, js::String>>(js::deref(options, "dfs")->dfs, [&]() { return js::cast<std::variant<js::Array<double>, js::String>>(js::String("residual")); });  // rmaMv.ts:2051
+  ::rs::internal::choice::checkChoice(js::arg_copy(js::String("rmaMv")), js::arg_copy(js::String("test")), js::arg_copy(js::cast<js::Value>(js::deref(options, "test")->test)), js::arg_copy(js::Array<js::String>{js::String("z"), js::String("t")}));  // rmaMv.ts:2052
+  ::rs::internal::choice::checkChoice(js::arg_copy(js::String("rmaMv")), js::arg_copy(js::String("dfs")), js::arg_copy(js::cast<js::Value>((js::is_string(dfsOpt) ? js::cast<js::Opt<js::String>>(dfsOpt) : js::cast<js::Opt<js::String>>(js::undefined)))), js::arg_copy(js::Array<js::String>{js::String("residual"), js::String("contain")}));  // rmaMv.ts:2053
+  js::String test = ((js::seq(dfsOpt, js::String("contain")) || js::Array_isArray(dfsOpt)) ? js::String("t") : js::nullish<js::String>(js::deref(options, "test")->test, [&]() { return js::String("z"); }));  // rmaMv.ts:2054
+  double kAll = js::length(yi);  // rmaMv.ts:2055
+  js::Array<double> yAll = js::Array_from<double>(yi, [](const auto& __v) { return js::to_number(__v); });  // rmaMv.ts:2056
+  js::Float64Array Vfull = js::Float64Array((kAll * kAll));  // rmaMv.ts:2058
+  if ((js::length(V) != kAll)) {
+    throw js::RangeError(js::String("Length of 'yi' and 'V' is not the same."));  // rmaMv.ts:2059
+  }  // rmaMv.ts:2059
+  if (js::is_number(js::visit_as<js::Opt<std::variant<double, js::Array<double>>>>(V, [&](const auto& __v157) { return js::get(__v157, 0.0); }))) {
+    (js::cast<js::Array<double>>(V)).forEach([&](double v, double i) -> void {
+  (js::ref(Vfull, js::ii(((i * kAll) + i))) = js::to_number(v));  // rmaMv.ts:2060
+});  // rmaMv.ts:2060
+  }  // rmaMv.ts:2060
   else {
     (js::cast<js::Array<js::Array<double>>>(V)).forEach([&](js::Array<double> row, double i) -> void {
   if ((js::length(row) != kAll)) {
-    throw js::RangeError(js::String("'V' must be a vector or a k x k matrix."));  // rmaMv.ts:2048
-  }  // rmaMv.ts:2048
+    throw js::RangeError(js::String("'V' must be a vector or a k x k matrix."));  // rmaMv.ts:2063
+  }  // rmaMv.ts:2063
   row.forEach([&](double v, double j) -> void {
-  (js::ref(Vfull, js::ii(((i * kAll) + j))) = js::to_number(v));  // rmaMv.ts:2049
-});  // rmaMv.ts:2049
-});  // rmaMv.ts:2047
+  (js::ref(Vfull, js::ii(((i * kAll) + j))) = js::to_number(v));  // rmaMv.ts:2064
+});  // rmaMv.ts:2064
+});  // rmaMv.ts:2062
     for (double i = 0.0; (i < kAll); i++) {
       for (double j = 0.0; (j < i); j++) {
         if ((js::Math::abs((js::get(Vfull, js::ii(((i * kAll) + j))) - js::get(Vfull, js::ii(((j * kAll) + i))))) > (1e-12 * js::Math::max(js::Math::abs(js::get(Vfull, js::ii(((i * kAll) + j)))), js::Math::sqrt(js::Math::abs((js::get(Vfull, js::ii(((i * kAll) + i))) * js::get(Vfull, js::ii(((j * kAll) + j)))))))))) {
-          throw js::RangeError(js::String("'V' must be a symmetric matrix."));  // rmaMv.ts:2051
-        }  // rmaMv.ts:2051
-      }  // rmaMv.ts:2051
-    }  // rmaMv.ts:2051
+          throw js::RangeError(js::String("'V' must be a symmetric matrix."));  // rmaMv.ts:2066
+        }  // rmaMv.ts:2066
+      }  // rmaMv.ts:2066
+    }  // rmaMv.ts:2066
   }
-  js::Array<js::String> slabAll = (!js::is_undefined(js::deref(options, "slab")->slab) ? js::Array_from<js::String>(js::cast<js::Array<js::String>>(js::deref(options, "slab")->slab), [](const auto& __v) { return js::to_string(__v); }) : js::Array_from_length<js::String>(kAll, [&](js::Value _u, double i) -> js::String { return js::to_string((i + 1.0)); }));  // rmaMv.ts:2053
+  js::Array<js::String> slabAll = (!js::is_undefined(js::deref(options, "slab")->slab) ? js::Array_from<js::String>(js::cast<js::Array<js::String>>(js::deref(options, "slab")->slab), [](const auto& __v) { return js::to_string(__v); }) : js::Array_from_length<js::String>(kAll, [&](js::Value _u, double i) -> js::String { return js::to_string((i + 1.0)); }));  // rmaMv.ts:2068
   if ((js::length(slabAll) != kAll)) {
-    throw js::RangeError(js::concat(js::String("Length of the 'slab' argument ("), js::length(slabAll), js::String(") does not correspond to the size of the dataset ("), kAll, js::String(").")));  // rmaMv.ts:2055
-  }  // rmaMv.ts:2055
-  js::Array<js::String> structs = (js::is_undefined(js::deref(options, "struct")->struct_) ? js::Array<js::String>{js::String("CS"), js::String("CS")} : (js::is_string(js::deref(options, "struct")->struct_) ? js::Array<js::String>{js::cast<js::String>(js::deref(options, "struct")->struct_), js::cast<js::String>(js::deref(options, "struct")->struct_)} : js::Array_from<js::String>(js::cast<js::Array<js::String>>(js::deref(options, "struct")->struct_))));  // rmaMv.ts:2056
-  if ((kAll <= 1.0)) {
-    throw js::RangeError(js::String("Processing terminated since k <= 1."));  // rmaMv.ts:2058
-  }  // rmaMv.ts:2058
-  js::Obj<::rs::_anon::buildDesign_Result> built = ::rs::models::metaAnalysis::buildDesign(kAll, js::arg_copy(js::deref(options, "mods")->mods), js::nullish<bool>(js::deref(options, "intercept")->intercept, [&]() { return true; }), js::arg_copy(js::deref(options, "data")->data), js::cast<js::Opt<bool>>(false), js::cast<js::Opt<bool>>(true));  // rmaMv.ts:2060
-  if (js::deref(built, "x")->x.some([&](js::Array<double> r) -> bool { return r.some([&](double v) -> bool { return ((v == js::Infinity) || (v == (-js::Infinity))); }); })) {
-    throw js::RangeError(js::String("Error in check for redundant predictors."));  // rmaMv.ts:2062
-  }  // rmaMv.ts:2062
-  for (js::String w : js::arg_copy(js::deref(built, "warnings")->warnings)) {
-    warnings.push(w);  // rmaMv.ts:2063
-  }  // rmaMv.ts:2063
-  if ((!js::is_undefined(js::deref(options, "sparse")->sparse) && !js::is_boolean(js::deref(options, "sparse")->sparse))) {
-    throw js::TypeError(js::String("'sparse' must be true or false."));  // rmaMv.ts:2064
-  }  // rmaMv.ts:2064
-  js::Array<bool> ok = js::Array_from_length<bool>(kAll, [&](js::Value _u, double i) -> bool { return ((js::Number::isFinite(js::get(yAll, js::ii(i))) && js::Number::isFinite(js::get(Vfull, js::ii(((i * kAll) + i))))) && js::get(js::deref(built, "x")->x, js::ii(i)).every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))); });  // rmaMv.ts:2065
-  js::Array<double> keepIdx = js::cast<js::Array<double>>(ok.map([&](bool o, double i) -> double { return ((o ? i : (-1.0))); })).filter([&](double i) -> bool { return (i >= 0.0); });  // rmaMv.ts:2066
-  auto __d157 = ::rs::meta::rmaMv::parseRandom(options, kAll, keepIdx, structs, warnings);  // rmaMv.ts:2068
-  js::Array<js::Obj<::rs::meta::rmaMv::Sigma2Term>> sigma2Terms = js::deref(__d157, "sigma2Terms")->sigma2Terms;
-  js::Array<js::Obj<::rs::meta::rmaMv::InnerTerm>> innerTerms = js::deref(__d157, "innerTerms")->innerTerms;
-  if ((js::length(keepIdx) < kAll)) {
-    warnings.push(js::concat((kAll - js::length(keepIdx)), js::String(" row"), (((kAll - js::length(keepIdx)) == 1.0) ? js::String("") : js::String("s")), js::String(" with NAs omitted from model fitting.")));  // rmaMv.ts:2070
+    throw js::RangeError(js::concat(js::String("Length of the 'slab' argument ("), js::length(slabAll), js::String(") does not correspond to the size of the dataset ("), kAll, js::String(").")));  // rmaMv.ts:2070
   }  // rmaMv.ts:2070
-  double k = js::length(keepIdx);  // rmaMv.ts:2071
+  js::Array<js::String> structs = (js::is_undefined(js::deref(options, "struct")->struct_) ? js::Array<js::String>{js::String("CS"), js::String("CS")} : (js::is_string(js::deref(options, "struct")->struct_) ? js::Array<js::String>{js::cast<js::String>(js::deref(options, "struct")->struct_), js::cast<js::String>(js::deref(options, "struct")->struct_)} : js::Array_from<js::String>(js::cast<js::Array<js::String>>(js::deref(options, "struct")->struct_))));  // rmaMv.ts:2071
+  if ((kAll <= 1.0)) {
+    throw js::RangeError(js::String("Processing terminated since k <= 1."));  // rmaMv.ts:2073
+  }  // rmaMv.ts:2073
+  js::Obj<::rs::_anon::buildDesign_Result> built = ::rs::models::metaAnalysis::buildDesign(kAll, js::arg_copy(js::deref(options, "mods")->mods), js::nullish<bool>(js::deref(options, "intercept")->intercept, [&]() { return true; }), js::arg_copy(js::deref(options, "data")->data), js::cast<js::Opt<bool>>(false), js::cast<js::Opt<bool>>(true));  // rmaMv.ts:2075
+  if (js::deref(built, "x")->x.some([&](js::Array<double> r) -> bool { return r.some([&](double v) -> bool { return ((v == js::Infinity) || (v == (-js::Infinity))); }); })) {
+    throw js::RangeError(js::String("Error in check for redundant predictors."));  // rmaMv.ts:2077
+  }  // rmaMv.ts:2077
+  for (js::String w : js::arg_copy(js::deref(built, "warnings")->warnings)) {
+    warnings.push(w);  // rmaMv.ts:2078
+  }  // rmaMv.ts:2078
+  if ((!js::is_undefined(js::deref(options, "sparse")->sparse) && !js::is_boolean(js::deref(options, "sparse")->sparse))) {
+    throw js::TypeError(js::String("'sparse' must be true or false."));  // rmaMv.ts:2079
+  }  // rmaMv.ts:2079
+  js::Array<bool> ok = js::Array_from_length<bool>(kAll, [&](js::Value _u, double i) -> bool { return ((js::Number::isFinite(js::get(yAll, js::ii(i))) && js::Number::isFinite(js::get(Vfull, js::ii(((i * kAll) + i))))) && js::get(js::deref(built, "x")->x, js::ii(i)).every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))); });  // rmaMv.ts:2080
+  js::Array<double> keepIdx = js::cast<js::Array<double>>(ok.map([&](bool o, double i) -> double { return ((o ? i : (-1.0))); })).filter([&](double i) -> bool { return (i >= 0.0); });  // rmaMv.ts:2081
+  auto __d158 = ::rs::meta::rmaMv::parseRandom(options, kAll, keepIdx, structs, warnings);  // rmaMv.ts:2083
+  js::Array<js::Obj<::rs::meta::rmaMv::Sigma2Term>> sigma2Terms = js::deref(__d158, "sigma2Terms")->sigma2Terms;
+  js::Array<js::Obj<::rs::meta::rmaMv::InnerTerm>> innerTerms = js::deref(__d158, "innerTerms")->innerTerms;
+  if ((js::length(keepIdx) < kAll)) {
+    warnings.push(js::concat((kAll - js::length(keepIdx)), js::String(" row"), (((kAll - js::length(keepIdx)) == 1.0) ? js::String("") : js::String("s")), js::String(" with NAs omitted from model fitting.")));  // rmaMv.ts:2085
+  }  // rmaMv.ts:2085
+  double k = js::length(keepIdx);  // rmaMv.ts:2086
   if ((k <= 1.0)) {
-    throw js::RangeError(js::String("Processing terminated since k <= 1."));  // rmaMv.ts:2072
-  }  // rmaMv.ts:2072
+    throw js::RangeError(js::String("Processing terminated since k <= 1."));  // rmaMv.ts:2087
+  }  // rmaMv.ts:2087
   for (double a = 0.0; (a < k); a++) {
     if (!((js::get(Vfull, ((js::get(keepIdx, js::ii(a)) * kAll) + js::get(keepIdx, js::ii(a)))) >= 0.0))) {
-      throw js::RangeError(js::String("Sampling variances must be non-negative."));  // rmaMv.ts:2073
-    }  // rmaMv.ts:2073
-  }  // rmaMv.ts:2073
-  bool hasIntercept = (((js::length(keepIdx) > 0.0) && keepIdx.every([&](double i) -> bool { return js::seq(js::get_opt(js::get(js::deref(built, "x")->x, i), js::ii(0.0)), 1.0); })) && js::seq(js::get_opt(js::deref(built, "names")->names, js::ii(0.0)), js::String("intrcpt")));  // rmaMv.ts:2078
-  double yRef = (hasIntercept ? ::rs::timeseries::scale::shiftReference(js::arg_copy(js::cast<js::Array<double>>(keepIdx.map([&](double i) -> double { return js::get(yAll, i); })))) : 0.0);  // rmaMv.ts:2079
-  double c = ::rs::timeseries::scale::powerOfTwoScale(js::arg_copy(js::array_lit<double>{js::spread(js::cast<js::Array<double>>(keepIdx.map([&](double i) -> double { return (js::get(yAll, i) - yRef); }))), js::spread(js::cast<js::Array<double>>(keepIdx.map([&](double i) -> double { return js::Math::sqrt(js::get(Vfull, ((i * kAll) + i))); })))}.a));  // rmaMv.ts:2080
-  js::Array<double> y = js::cast<js::Array<double>>(keepIdx.map([&](double i) -> double { return (((js::get(yAll, i) - yRef)) / c); }));  // rmaMv.ts:2081
-  js::Float64Array Vk = js::Float64Array((k * k));  // rmaMv.ts:2082
+      throw js::RangeError(js::String("Sampling variances must be non-negative."));  // rmaMv.ts:2088
+    }  // rmaMv.ts:2088
+  }  // rmaMv.ts:2088
+  bool hasIntercept = (((js::length(keepIdx) > 0.0) && keepIdx.every([&](double i) -> bool { return js::seq(js::get_opt(js::get(js::deref(built, "x")->x, i), js::ii(0.0)), 1.0); })) && js::seq(js::get_opt(js::deref(built, "names")->names, js::ii(0.0)), js::String("intrcpt")));  // rmaMv.ts:2093
+  double yRef = (hasIntercept ? ::rs::timeseries::scale::shiftReference(js::arg_copy(js::cast<js::Array<double>>(keepIdx.map([&](double i) -> double { return js::get(yAll, i); })))) : 0.0);  // rmaMv.ts:2094
+  double c = ::rs::timeseries::scale::powerOfTwoScale(js::arg_copy(js::array_lit<double>{js::spread(js::cast<js::Array<double>>(keepIdx.map([&](double i) -> double { return (js::get(yAll, i) - yRef); }))), js::spread(js::cast<js::Array<double>>(keepIdx.map([&](double i) -> double { return js::Math::sqrt(js::get(Vfull, ((i * kAll) + i))); })))}.a));  // rmaMv.ts:2095
+  js::Array<double> y = js::cast<js::Array<double>>(keepIdx.map([&](double i) -> double { return (((js::get(yAll, i) - yRef)) / c); }));  // rmaMv.ts:2096
+  js::Float64Array Vk = js::Float64Array((k * k));  // rmaMv.ts:2097
   for (double a = 0.0; (a < k); a++) {
     for (double b = 0.0; (b < k); b++) {
-      (js::ref(Vk, js::ii(((a * k) + b))) = ((js::get(Vfull, ((js::get(keepIdx, js::ii(a)) * kAll) + js::get(keepIdx, js::ii(b)))) / c) / c));  // rmaMv.ts:2083
-    }  // rmaMv.ts:2083
-  }  // rmaMv.ts:2083
+      (js::ref(Vk, js::ii(((a * k) + b))) = ((js::get(Vfull, ((js::get(keepIdx, js::ii(a)) * kAll) + js::get(keepIdx, js::ii(b)))) / c) / c));  // rmaMv.ts:2098
+    }  // rmaMv.ts:2098
+  }  // rmaMv.ts:2098
   if (js::Array_from_length<double>(k, [&](js::Value _u, double i) -> double { return js::get(Vk, js::ii(((i * k) + i))); }).some([&](double v) -> bool { return !((v > 0.0)); })) {
-    warnings.push(js::String("There are outcomes with non-positive sampling variances."));  // rmaMv.ts:2086
-  }  // rmaMv.ts:2086
-  js::Array<js::Array<double>> Xraw = js::cast<js::Array<js::Array<double>>>(keepIdx.map([&](double i) -> js::Array<double> { return js::get(js::deref(built, "x")->x, i); }));  // rmaMv.ts:2088
-  double p = js::length(js::get(Xraw, js::ii(0.0)));  // rmaMv.ts:2089
-  double icol = js::nullish<double>(js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return j; }).find([&](double j) -> bool { return Xraw.every([&](js::Array<double> r) -> bool { return js::seq(js::get_opt(r, j), 1.0); }); }), [&]() { return (-1.0); });  // rmaMv.ts:2090
-  js::Array<double> xRef = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return ((((j == icol) || (icol < 0.0)) ? 0.0 : ::rs::timeseries::scale::shiftReference(js::arg_copy(js::cast<js::Array<double>>(Xraw.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })))))); });  // rmaMv.ts:2091
-  js::Array<double> xScale = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (((j == icol) ? 1.0 : ::rs::timeseries::scale::powerOfTwoScale(js::arg_copy(js::cast<js::Array<double>>(Xraw.map([&](js::Array<double> r) -> double { return (js::get(r, js::ii(j)) - js::get(xRef, js::ii(j))); })))))); });  // rmaMv.ts:2092
-  js::Opt<js::Obj<::rs::models::designBasis::DesignCoordinates>> nearly = ::rs::models::designBasis::designCoordinates(Xraw);  // rmaMv.ts:2094
-  js::Array<js::Array<double>> X = js::nullish<js::Array<js::Array<double>>>([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o158 = nearly; if (js::is_nullish(__o158)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::designBasis::DesignCoordinates>>(__o158), "q")->q); }(), [&]() { return js::cast<js::Array<js::Array<double>>>(Xraw.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (((v - js::get(xRef, js::ii(j)))) / js::get(xScale, js::ii(j))); })); })); });  // rmaMv.ts:2095
-  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> params = js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>>{};  // rmaMv.ts:2097
-  js::Array<js::Opt<double>> s2Fixed = ::rs::meta::rmaMv::toVec(js::arg_copy(js::deref(options, "sigma2")->sigma2), js::length(sigma2Terms), js::arg_copy(js::String("sigma2")));  // rmaMv.ts:2098
-  js::Obj<::rs::_anon::RmaMvOptions_control> init = js::nullish<js::Obj<::rs::_anon::RmaMvOptions_control>>(js::deref(options, "control")->control, [&]() { return [&]() { auto __o159 = js::make<::rs::_anon::RmaMvOptions_control>();  return __o159; }(); });  // rmaMv.ts:2099
-  double vbar = (js::cast<double>(y.reduce([&](double s, double _u, double i) -> double { return (s + js::get(Vk, js::ii(((i * k) + i)))); }, 0.0)) / k);  // rmaMv.ts:2101
-  double ym = (js::cast<double>(y.reduce([&](double s, double v) -> double { return (s + v); }, 0.0)) / k);  // rmaMv.ts:2102
-  double total = js::Math::max(((js::cast<double>(y.reduce([&](double s, double v) -> double { return (s + js::pow(((v - ym)), 2.0)); }, 0.0)) / js::Math::max(1.0, (k - 1.0))) - vbar), (0.01 * (js::logical_or<double>(vbar, [&]() { return 1.0; }))));  // rmaMv.ts:2103
-  double nComp = js::logical_or<double>((js::length(sigma2Terms) + js::length(innerTerms)), [&]() { return 1.0; });  // rmaMv.ts:2104
-  double c2 = (c * c);  // rmaMv.ts:2105
+    warnings.push(js::String("There are outcomes with non-positive sampling variances."));  // rmaMv.ts:2101
+  }  // rmaMv.ts:2101
+  js::Array<js::Array<double>> Xraw = js::cast<js::Array<js::Array<double>>>(keepIdx.map([&](double i) -> js::Array<double> { return js::get(js::deref(built, "x")->x, i); }));  // rmaMv.ts:2103
+  double p = js::length(js::get(Xraw, js::ii(0.0)));  // rmaMv.ts:2104
+  double icol = js::nullish<double>(js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return j; }).find([&](double j) -> bool { return Xraw.every([&](js::Array<double> r) -> bool { return js::seq(js::get_opt(r, j), 1.0); }); }), [&]() { return (-1.0); });  // rmaMv.ts:2105
+  js::Array<double> xRef = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return ((((j == icol) || (icol < 0.0)) ? 0.0 : ::rs::timeseries::scale::shiftReference(js::arg_copy(js::cast<js::Array<double>>(Xraw.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })))))); });  // rmaMv.ts:2106
+  js::Array<double> xScale = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (((j == icol) ? 1.0 : ::rs::timeseries::scale::powerOfTwoScale(js::arg_copy(js::cast<js::Array<double>>(Xraw.map([&](js::Array<double> r) -> double { return (js::get(r, js::ii(j)) - js::get(xRef, js::ii(j))); })))))); });  // rmaMv.ts:2107
+  js::Opt<js::Obj<::rs::models::designBasis::DesignCoordinates>> nearly = ::rs::models::designBasis::designCoordinates(Xraw);  // rmaMv.ts:2109
+  js::Array<js::Array<double>> X = js::nullish<js::Array<js::Array<double>>>([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o159 = nearly; if (js::is_nullish(__o159)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::designBasis::DesignCoordinates>>(__o159), "q")->q); }(), [&]() { return js::cast<js::Array<js::Array<double>>>(Xraw.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (((v - js::get(xRef, js::ii(j)))) / js::get(xScale, js::ii(j))); })); })); });  // rmaMv.ts:2110
+  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> params = js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>>{};  // rmaMv.ts:2112
+  js::Array<js::Opt<double>> s2Fixed = ::rs::meta::rmaMv::toVec(js::arg_copy(js::deref(options, "sigma2")->sigma2), js::length(sigma2Terms), js::arg_copy(js::String("sigma2")));  // rmaMv.ts:2113
+  js::Obj<::rs::_anon::RmaMvOptions_control> init = js::nullish<js::Obj<::rs::_anon::RmaMvOptions_control>>(js::deref(options, "control")->control, [&]() { return [&]() { auto __o160 = js::make<::rs::_anon::RmaMvOptions_control>();  return __o160; }(); });  // rmaMv.ts:2114
+  double vbar = (js::cast<double>(y.reduce([&](double s, double _u, double i) -> double { return (s + js::get(Vk, js::ii(((i * k) + i)))); }, 0.0)) / k);  // rmaMv.ts:2116
+  double ym = (js::cast<double>(y.reduce([&](double s, double v) -> double { return (s + v); }, 0.0)) / k);  // rmaMv.ts:2117
+  double total = js::Math::max(((js::cast<double>(y.reduce([&](double s, double v) -> double { return (s + js::pow(((v - ym)), 2.0)); }, 0.0)) / js::Math::max(1.0, (k - 1.0))) - vbar), (0.01 * (js::logical_or<double>(vbar, [&]() { return 1.0; }))));  // rmaMv.ts:2118
+  double nComp = js::logical_or<double>((js::length(sigma2Terms) + js::length(innerTerms)), [&]() { return 1.0; });  // rmaMv.ts:2119
+  double c2 = (c * c);  // rmaMv.ts:2120
   sigma2Terms.forEach([&](js::Obj<::rs::meta::rmaMv::Sigma2Term> t, double j) -> void {
-  js::Opt<std::variant<double, js::Null>> f = js::get_null_aware<js::Opt<std::variant<double, js::Null>>>(s2Fixed, j);  // rmaMv.ts:2107
-  bool single = ((js::deref(t, "nlevels")->nlevels == 1.0) && js::is_null(f));  // rmaMv.ts:2108
+  js::Opt<std::variant<double, js::Null>> f = js::get_null_aware<js::Opt<std::variant<double, js::Null>>>(s2Fixed, j);  // rmaMv.ts:2122
+  bool single = ((js::deref(t, "nlevels")->nlevels == 1.0) && js::is_null(f));  // rmaMv.ts:2123
   if (single) {
-    warnings.push(js::String("Single-level factor(s) found in 'random' argument. Corresponding 'sigma2' value(s) fixed to 0."));  // rmaMv.ts:2109
-  }  // rmaMv.ts:2109
-  params.push([&]() { auto __o160 = js::make<::rs::meta::rmaMv::ParamSpec>(); __o160->group = js::String("sigma2"); __o160->index = j; __o160->term = (-1.0); __o160->lower = 0.0; __o160->upper = js::Infinity; __o160->fixed = (!js::is_null(f) || single); __o160->value = (!js::is_nullish(f) ? (js::cast<double>(f) / c2) : (single ? 0.0 : js::logical_or<double>(((js::nullish<double>([&]() -> js::Opt<double> { auto __o161 = js::deref(init, "sigma2Init")->sigma2Init; if (js::is_nullish(__o161)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o161), js::ii(j)); }(), [&]() { return js::NaN; })) / c2), [&]() { return (total / nComp); }))); __o160->unit = c2; return __o160; }());  // rmaMv.ts:2110
-});  // rmaMv.ts:2106
-  js::Array<js::Obj<::rs::_anon::rmaMv_rangeStartsItem>> rangeStarts = js::Array<js::Obj<::rs::_anon::rmaMv_rangeStartsItem>>{};  // rmaMv.ts:2114
+    warnings.push(js::String("Single-level factor(s) found in 'random' argument. Corresponding 'sigma2' value(s) fixed to 0."));  // rmaMv.ts:2124
+  }  // rmaMv.ts:2124
+  params.push([&]() { auto __o161 = js::make<::rs::meta::rmaMv::ParamSpec>(); __o161->group = js::String("sigma2"); __o161->index = j; __o161->term = (-1.0); __o161->lower = 0.0; __o161->upper = js::Infinity; __o161->fixed = (!js::is_null(f) || single); __o161->value = (!js::is_nullish(f) ? (js::cast<double>(f) / c2) : (single ? 0.0 : js::logical_or<double>(((js::nullish<double>([&]() -> js::Opt<double> { auto __o162 = js::deref(init, "sigma2Init")->sigma2Init; if (js::is_nullish(__o162)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o162), js::ii(j)); }(), [&]() { return js::NaN; })) / c2), [&]() { return (total / nComp); }))); __o161->unit = c2; return __o161; }());  // rmaMv.ts:2125
+});  // rmaMv.ts:2121
+  js::Array<js::Obj<::rs::_anon::rmaMv_rangeStartsItem>> rangeStarts = js::Array<js::Obj<::rs::_anon::rmaMv_rangeStartsItem>>{};  // rmaMv.ts:2129
   innerTerms.forEach([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t, double ti) -> void {
-  js::String tg = ((ti == 0.0) ? js::String("tau2") : js::String("gamma2"));  // rmaMv.ts:2116
-  js::String rg = ((ti == 0.0) ? js::String("rho") : js::String("phi"));  // rmaMv.ts:2116
-  js::Array<js::Opt<double>> tf = ::rs::meta::rmaMv::toVec(js::arg_copy(((ti == 0.0) ? js::deref(options, "tau2")->tau2 : js::deref(options, "gamma2")->gamma2)), ::rs::meta::rmaMv::nTau(t), tg);  // rmaMv.ts:2117
-  double nr = ::rs::meta::rmaMv::nRho(t);  // rmaMv.ts:2118
-  js::Array<js::Opt<double>> rf = ::rs::meta::rmaMv::toVec(js::arg_copy(((ti == 0.0) ? js::deref(options, "rho")->rho : js::deref(options, "phi")->phi)), nr, rg);  // rmaMv.ts:2119
-  js::Opt<js::Array<double>> tInit = ((ti == 0.0) ? js::deref(init, "tau2Init")->tau2Init : js::deref(init, "gamma2Init")->gamma2Init);  // rmaMv.ts:2120
-  js::Opt<js::Array<double>> rInit = ((ti == 0.0) ? js::deref(init, "rhoInit")->rhoInit : js::deref(init, "phiInit")->phiInit);  // rmaMv.ts:2120
+  js::String tg = ((ti == 0.0) ? js::String("tau2") : js::String("gamma2"));  // rmaMv.ts:2131
+  js::String rg = ((ti == 0.0) ? js::String("rho") : js::String("phi"));  // rmaMv.ts:2131
+  js::Array<js::Opt<double>> tf = ::rs::meta::rmaMv::toVec(js::arg_copy(((ti == 0.0) ? js::deref(options, "tau2")->tau2 : js::deref(options, "gamma2")->gamma2)), ::rs::meta::rmaMv::nTau(t), tg);  // rmaMv.ts:2132
+  double nr = ::rs::meta::rmaMv::nRho(t);  // rmaMv.ts:2133
+  js::Array<js::Opt<double>> rf = ::rs::meta::rmaMv::toVec(js::arg_copy(((ti == 0.0) ? js::deref(options, "rho")->rho : js::deref(options, "phi")->phi)), nr, rg);  // rmaMv.ts:2134
+  js::Opt<js::Array<double>> tInit = ((ti == 0.0) ? js::deref(init, "tau2Init")->tau2Init : js::deref(init, "gamma2Init")->gamma2Init);  // rmaMv.ts:2135
+  js::Opt<js::Array<double>> rInit = ((ti == 0.0) ? js::deref(init, "rhoInit")->rhoInit : js::deref(init, "phiInit")->phiInit);  // rmaMv.ts:2135
   tf.forEach([&](js::Opt<double> f, double j) -> void {
-  double unit = (c2 / (((js::deref(t, "struct")->struct_ == std::string_view("GEN", 3)) ? js::pow(js::get(js::deref(t, "zScale")->zScale, js::ii(j)), 2.0) : 1.0)));  // rmaMv.ts:2123
-  params.push([&]() { auto __o162 = js::make<::rs::meta::rmaMv::ParamSpec>(); __o162->group = tg; __o162->index = j; __o162->term = ti; __o162->lower = 0.0; __o162->upper = js::Infinity; __o162->fixed = !js::is_null(f); __o162->value = (!js::is_null(f) ? (js::cast<double>(f) / unit) : js::logical_or<double>(((js::nullish<double>([&]() -> js::Opt<double> { auto __o163 = tInit; if (js::is_nullish(__o163)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o163), js::ii(j)); }(), [&]() { return js::NaN; })) / unit), [&]() { return (total / nComp); })); __o162->unit = unit; return __o162; }());  // rmaMv.ts:2124
-});  // rmaMv.ts:2122
-  bool spatial = ::rs::meta::rmaMv::SPATIAL.has(js::deref(t, "struct")->struct_);  // rmaMv.ts:2129
-  double lowerRho = (((js::deref(t, "struct")->struct_ == std::string_view("CS", 2)) || (js::deref(t, "struct")->struct_ == std::string_view("HCS", 3))) ? (((js::deref(t, "J")->J > 1.0) ? ((-1.0) / ((js::deref(t, "J")->J - 1.0))) : (-1.0))) : (((js::deref(t, "struct")->struct_ == std::string_view("CAR", 3)) || spatial) ? 0.0 : (-1.0)));  // rmaMv.ts:2130
-  double upperRho = (spatial ? js::Infinity : 1.0);  // rmaMv.ts:2131
-  double unit = (spatial ? js::deref(t, "distScale")->distScale : 1.0);  // rmaMv.ts:2132
-  js::Set<double> together = js::Set<double>();  // rmaMv.ts:2133
+  double unit = (c2 / (((js::deref(t, "struct")->struct_ == std::string_view("GEN", 3)) ? js::pow(js::get(js::deref(t, "zScale")->zScale, js::ii(j)), 2.0) : 1.0)));  // rmaMv.ts:2138
+  params.push([&]() { auto __o163 = js::make<::rs::meta::rmaMv::ParamSpec>(); __o163->group = tg; __o163->index = j; __o163->term = ti; __o163->lower = 0.0; __o163->upper = js::Infinity; __o163->fixed = !js::is_null(f); __o163->value = (!js::is_null(f) ? (js::cast<double>(f) / unit) : js::logical_or<double>(((js::nullish<double>([&]() -> js::Opt<double> { auto __o164 = tInit; if (js::is_nullish(__o164)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o164), js::ii(j)); }(), [&]() { return js::NaN; })) / unit), [&]() { return (total / nComp); })); __o163->unit = unit; return __o163; }());  // rmaMv.ts:2139
+});  // rmaMv.ts:2137
+  bool spatial = ::rs::meta::rmaMv::SPATIAL.has(js::deref(t, "struct")->struct_);  // rmaMv.ts:2144
+  double lowerRho = (((js::deref(t, "struct")->struct_ == std::string_view("CS", 2)) || (js::deref(t, "struct")->struct_ == std::string_view("HCS", 3))) ? (((js::deref(t, "J")->J > 1.0) ? ((-1.0) / ((js::deref(t, "J")->J - 1.0))) : (-1.0))) : (((js::deref(t, "struct")->struct_ == std::string_view("CAR", 3)) || spatial) ? 0.0 : (-1.0)));  // rmaMv.ts:2145
+  double upperRho = (spatial ? js::Infinity : 1.0);  // rmaMv.ts:2146
+  double unit = (spatial ? js::deref(t, "distScale")->distScale : 1.0);  // rmaMv.ts:2147
+  js::Set<double> together = js::Set<double>();  // rmaMv.ts:2148
   if ((js::deref(t, "struct")->struct_ == std::string_view("UN", 2))) {
     for (double z = 0.0; (z < js::length(js::deref(t, "pairs")->pairs)); (z += 4.0)) {
-      double ia = js::get(js::deref(t, "pairs")->pairs, js::ii((z + 2.0)));  // rmaMv.ts:2134
-      double ib = js::get(js::deref(t, "pairs")->pairs, js::ii((z + 3.0)));  // rmaMv.ts:2134
+      double ia = js::get(js::deref(t, "pairs")->pairs, js::ii((z + 2.0)));  // rmaMv.ts:2149
+      double ib = js::get(js::deref(t, "pairs")->pairs, js::ii((z + 3.0)));  // rmaMv.ts:2149
       if ((ia != ib)) {
-        js::cast<js::Set<double>>(together.add(::rs::meta::rmaMv::unIndex(js::deref(t, "J")->J, ia, ib)));  // rmaMv.ts:2134
-      }  // rmaMv.ts:2134
-    }  // rmaMv.ts:2134
-  }  // rmaMv.ts:2134
+        js::cast<js::Set<double>>(together.add(::rs::meta::rmaMv::unIndex(js::deref(t, "J")->J, ia, ib)));  // rmaMv.ts:2149
+      }  // rmaMv.ts:2149
+    }  // rmaMv.ts:2149
+  }  // rmaMv.ts:2149
   if ((js::deref(t, "struct")->struct_ == std::string_view("GEN", 3))) {
-    double q = js::length(js::deref(t, "innerNames")->innerNames);  // rmaMv.ts:2136
-    js::Array<js::Array<double>> Z = js::cast<js::Array<js::Array<double>>>(js::deref(t, "z")->z);  // rmaMv.ts:2136
+    double q = js::length(js::deref(t, "innerNames")->innerNames);  // rmaMv.ts:2151
+    js::Array<js::Array<double>> Z = js::cast<js::Array<js::Array<double>>>(js::deref(t, "z")->z);  // rmaMv.ts:2151
     for (double i = 0.0; (i < q); i++) {
       for (double j = (i + 1.0); (j < q); j++) {
         for (double z = 0.0; (z < js::length(js::deref(t, "pairs")->pairs)); (z += 4.0)) {
-          js::Array<double> a = js::get(Z, js::get(js::deref(t, "pairs")->pairs, js::ii((z + 2.0))));  // rmaMv.ts:2138
-          js::Array<double> b = js::get(Z, js::get(js::deref(t, "pairs")->pairs, js::ii((z + 3.0))));  // rmaMv.ts:2138
+          js::Array<double> a = js::get(Z, js::get(js::deref(t, "pairs")->pairs, js::ii((z + 2.0))));  // rmaMv.ts:2153
+          js::Array<double> b = js::get(Z, js::get(js::deref(t, "pairs")->pairs, js::ii((z + 3.0))));  // rmaMv.ts:2153
           if ((((js::get(a, js::ii(i)) * js::get(b, js::ii(j))) + (js::get(a, js::ii(j)) * js::get(b, js::ii(i)))) != 0.0)) {
-            js::cast<js::Set<double>>(together.add(::rs::meta::rmaMv::unIndex(q, i, j)));  // rmaMv.ts:2139
+            js::cast<js::Set<double>>(together.add(::rs::meta::rmaMv::unIndex(q, i, j)));  // rmaMv.ts:2154
             break;
-          }  // rmaMv.ts:2139
-        }  // rmaMv.ts:2137
-      }  // rmaMv.ts:2137
-    }  // rmaMv.ts:2137
-  }  // rmaMv.ts:2135
+          }  // rmaMv.ts:2154
+        }  // rmaMv.ts:2152
+      }  // rmaMv.ts:2152
+    }  // rmaMv.ts:2152
+  }  // rmaMv.ts:2150
   if ((((js::deref(t, "struct")->struct_ == std::string_view("UN", 2)) && (js::deref(t, "J")->J > 1.0)) && rf.some([&](js::Opt<double> f, double j) -> bool { return (js::is_null(f) && !together.has(j)); }))) {
-    warnings.push(js::concat(js::String("Some combinations of the levels of the inner factor never occurred. Corresponding "), rg, js::String(" value(s) fixed to 0.")));  // rmaMv.ts:2143
-  }  // rmaMv.ts:2142
+    warnings.push(js::concat(js::String("Some combinations of the levels of the inner factor never occurred. Corresponding "), rg, js::String(" value(s) fixed to 0.")));  // rmaMv.ts:2158
+  }  // rmaMv.ts:2157
   rf.forEach([&](js::Opt<double> f, double j) -> void {
   if (((!js::is_null(f) && (js::deref(t, "struct")->struct_ == std::string_view("CAR", 3))) && !(((js::cast<double>(f) >= 0.0) && (js::cast<double>(f) <= 1.0))))) {
-    throw js::RangeError(js::String("Specified value(s) of rho must be in [0,1]."));  // rmaMv.ts:2146
-  }  // rmaMv.ts:2146
+    throw js::RangeError(js::String("Specified value(s) of rho must be in [0,1]."));  // rmaMv.ts:2161
+  }  // rmaMv.ts:2161
   if (((!js::is_null(f) && spatial) && !(((js::cast<double>(f) >= 0.0) && (js::cast<double>(f) < js::Infinity))))) {
-    throw js::RangeError(js::String("Specified value(s) of rho must be >= 0."));  // rmaMv.ts:2147
-  }  // rmaMv.ts:2147
+    throw js::RangeError(js::String("Specified value(s) of rho must be >= 0."));  // rmaMv.ts:2162
+  }  // rmaMv.ts:2162
   if (((js::is_null(f) && (js::deref(t, "struct")->struct_ == std::string_view("CAR", 3))) && (js::deref(t, "J")->J == 1.0))) {
-    warnings.push(js::String("Inner factor has only a single level, so fixed value of rho to 0."));  // rmaMv.ts:2149
-  }  // rmaMv.ts:2149
-  bool unidentified = (js::is_null(f) && (((((js::deref(t, "J")->J == 1.0) && (js::deref(t, "struct")->struct_ != std::string_view("GEN", 3)))) || (((js::deref(t, "struct")->struct_ == std::string_view("UN", 2)) && !together.has(j))))));  // rmaMv.ts:2150
-  double start = (!js::is_undefined([&]() -> js::Opt<double> { auto __o164 = rInit; if (js::is_nullish(__o164)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o164), js::ii(j)); }()) ? (js::get_elem<double>(rInit, j) / unit) : (spatial ? js::NaN : ((js::deref(t, "struct")->struct_ == std::string_view("GEN", 3)) ? 0.0 : 0.5)));  // rmaMv.ts:2151
+    warnings.push(js::String("Inner factor has only a single level, so fixed value of rho to 0."));  // rmaMv.ts:2164
+  }  // rmaMv.ts:2164
+  bool unidentified = (js::is_null(f) && (((((js::deref(t, "J")->J == 1.0) && (js::deref(t, "struct")->struct_ != std::string_view("GEN", 3)))) || (((js::deref(t, "struct")->struct_ == std::string_view("UN", 2)) && !together.has(j))))));  // rmaMv.ts:2165
+  double start = (!js::is_undefined([&]() -> js::Opt<double> { auto __o165 = rInit; if (js::is_nullish(__o165)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o165), js::ii(j)); }()) ? (js::get_elem<double>(rInit, j) / unit) : (spatial ? js::NaN : ((js::deref(t, "struct")->struct_ == std::string_view("GEN", 3)) ? 0.0 : 0.5)));  // rmaMv.ts:2166
   if ((((js::is_null(f) && !unidentified) && spatial) && ((js::Number::isNaN(start) || js::seq(js::field_get<js::Opt<bool>>((js::cast<js::Obj<::rs::meta::rmaMv::RefitControl>>(init)), ::rs::meta::rmaMv::SEARCH_ALL), true))))) {
-    js::Float64Array D = js::cast<js::Float64Array>(js::deref(t, "dist")->dist);  // rmaMv.ts:2155
-    double J = js::deref(t, "J")->J;  // rmaMv.ts:2155
-    js::Array<double> ds = js::Array<double>{};  // rmaMv.ts:2155
+    js::Float64Array D = js::cast<js::Float64Array>(js::deref(t, "dist")->dist);  // rmaMv.ts:2170
+    double J = js::deref(t, "J")->J;  // rmaMv.ts:2170
+    js::Array<double> ds = js::Array<double>{};  // rmaMv.ts:2170
     for (double i = 0.0; (i < J); i++) {
       for (double jj = (i + 1.0); (jj < J); jj++) {
         if ((js::get(D, ((i * J) + jj)) > 0.0)) {
-          ds.push(js::get(D, ((i * J) + jj)));  // rmaMv.ts:2156
-        }  // rmaMv.ts:2156
-      }  // rmaMv.ts:2156
-    }  // rmaMv.ts:2156
-    ds.sort([&](double a, double b) -> double { return (a - b); });  // rmaMv.ts:2157
-    js::Array<double> qs = ((js::length(ds) == 0.0) ? js::Array<double>{1.0} : js::array_lit<double>{js::spread(js::Set<double>(js::cast<js::Array<double>>(js::Array<double>{0.1, 0.25, 0.5, 0.75, 0.9}.map([&](double q) -> double { return js::get(ds, js::Math::min((js::length(ds) - 1.0), js::Math::floor((q * ((js::length(ds) - 1.0)))))); })))), (js::get(ds, js::ii(0.0)) / 2.0), (2.0 * js::get(ds, js::ii((js::length(ds) - 1.0))))}.a);  // rmaMv.ts:2158
+          ds.push(js::get(D, ((i * J) + jj)));  // rmaMv.ts:2171
+        }  // rmaMv.ts:2171
+      }  // rmaMv.ts:2171
+    }  // rmaMv.ts:2171
+    ds.sort([&](double a, double b) -> double { return (a - b); });  // rmaMv.ts:2172
+    js::Array<double> qs = ((js::length(ds) == 0.0) ? js::Array<double>{1.0} : js::array_lit<double>{js::spread(js::Set<double>(js::cast<js::Array<double>>(js::Array<double>{0.1, 0.25, 0.5, 0.75, 0.9}.map([&](double q) -> double { return js::get(ds, js::Math::min((js::length(ds) - 1.0), js::Math::floor((q * ((js::length(ds) - 1.0)))))); })))), (js::get(ds, js::ii(0.0)) / 2.0), (2.0 * js::get(ds, js::ii((js::length(ds) - 1.0))))}.a);  // rmaMv.ts:2173
     if (js::Number::isNaN(start)) {
-      (start = js::get(qs, js::ii(0.0)));  // rmaMv.ts:2159
-    }  // rmaMv.ts:2159
-    rangeStarts.push([&]() { auto __o165 = js::make<::rs::_anon::rmaMv_rangeStartsItem>(); __o165->param = js::length(params); __o165->values = qs; return __o165; }());  // rmaMv.ts:2160
-  }  // rmaMv.ts:2152
-  params.push([&]() { auto __o166 = js::make<::rs::meta::rmaMv::ParamSpec>(); __o166->group = rg; __o166->index = j; __o166->term = ti; __o166->lower = lowerRho; __o166->upper = upperRho; __o166->fixed = (!js::is_null(f) || unidentified); __o166->value = (!js::is_null(f) ? (js::cast<double>(f) / unit) : (unidentified ? ((spatial ? 1.0 : 0.0)) : start)); __o166->unit = unit; if (((((js::deref(t, "struct")->struct_ == std::string_view("UN", 2)) || (js::deref(t, "struct")->struct_ == std::string_view("GEN", 3)))) && !together.has(j))) { __o166->inert = js::cast<js::Opt<bool>>(true); } return __o166; }());  // rmaMv.ts:2162
-});  // rmaMv.ts:2145
+      (start = js::get(qs, js::ii(0.0)));  // rmaMv.ts:2174
+    }  // rmaMv.ts:2174
+    rangeStarts.push([&]() { auto __o166 = js::make<::rs::_anon::rmaMv_rangeStartsItem>(); __o166->param = js::length(params); __o166->values = qs; return __o166; }());  // rmaMv.ts:2175
+  }  // rmaMv.ts:2167
+  params.push([&]() { auto __o167 = js::make<::rs::meta::rmaMv::ParamSpec>(); __o167->group = rg; __o167->index = j; __o167->term = ti; __o167->lower = lowerRho; __o167->upper = upperRho; __o167->fixed = (!js::is_null(f) || unidentified); __o167->value = (!js::is_null(f) ? (js::cast<double>(f) / unit) : (unidentified ? ((spatial ? 1.0 : 0.0)) : start)); __o167->unit = unit; if (((((js::deref(t, "struct")->struct_ == std::string_view("UN", 2)) || (js::deref(t, "struct")->struct_ == std::string_view("GEN", 3)))) && !together.has(j))) { __o167->inert = js::cast<js::Opt<bool>>(true); } return __o167; }());  // rmaMv.ts:2177
+});  // rmaMv.ts:2160
   if (spatial) {
-    auto __d167 = js::cast<std::array<js::Obj<::rs::meta::rmaMv::ParamSpec>, 2>>(params.slice((-2.0)));  // rmaMv.ts:2165
-    js::Obj<::rs::meta::rmaMv::ParamSpec> variance = __d167[0];
-    js::Obj<::rs::meta::rmaMv::ParamSpec> range = __d167[1];
-    ::rs::meta::rmaMv::setLargest(t, variance, range, Vk, k, (total + vbar));  // rmaMv.ts:2166
-  }  // rmaMv.ts:2164
-});  // rmaMv.ts:2115
+    auto __d168 = js::cast<std::array<js::Obj<::rs::meta::rmaMv::ParamSpec>, 2>>(params.slice((-2.0)));  // rmaMv.ts:2180
+    js::Obj<::rs::meta::rmaMv::ParamSpec> variance = __d168[0];
+    js::Obj<::rs::meta::rmaMv::ParamSpec> range = __d168[1];
+    ::rs::meta::rmaMv::setLargest(t, variance, range, Vk, k, (total + vbar));  // rmaMv.ts:2181
+  }  // rmaMv.ts:2179
+});  // rmaMv.ts:2130
   for (js::Obj<::rs::meta::rmaMv::ParamSpec> s : js::arg_copy(params)) {
     if ((((js::deref(s, "fixed")->fixed && (((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3))))) && js::Number::isFinite(js::deref(s, "upper")->upper)) && !(((js::deref(s, "value")->value >= (-1.0)) && (js::deref(s, "value")->value <= 1.0))))) {
-      throw js::RangeError(js::String("Fixed correlations must be between -1 and 1."));  // rmaMv.ts:2169
-    }  // rmaMv.ts:2169
-  }  // rmaMv.ts:2169
+      throw js::RangeError(js::String("Fixed correlations must be between -1 and 1."));  // rmaMv.ts:2184
+    }  // rmaMv.ts:2184
+  }  // rmaMv.ts:2184
   for (js::Obj<::rs::meta::rmaMv::ParamSpec> s : js::arg_copy(params)) {
     if (((js::deref(s, "fixed")->fixed && ((((js::deref(s, "group")->group == std::string_view("sigma2", 6)) || (js::deref(s, "group")->group == std::string_view("tau2", 4))) || (js::deref(s, "group")->group == std::string_view("gamma2", 6))))) && !((js::deref(s, "value")->value >= 0.0)))) {
-      throw js::RangeError(js::String("Fixed variance components must be non-negative."));  // rmaMv.ts:2170
-    }  // rmaMv.ts:2170
-  }  // rmaMv.ts:2170
-  js::Obj<::rs::meta::rmaMv::MvModel> model = js::make<::rs::meta::rmaMv::MvModel>(y, Vk, X, sigma2Terms, innerTerms, params, (method == std::string_view("REML", 4)));  // rmaMv.ts:2171
-  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> free = params.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return !js::deref(s, "fixed")->fixed; });  // rmaMv.ts:2172
-  js::Obj<::rs::meta::rmaMv::RefitControl> refit = js::cast<js::Obj<::rs::meta::rmaMv::RefitControl>>(init);  // rmaMv.ts:2173
-  js::Array<std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>>> spaces = js::cast<js::Array<std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>>>>(innerTerms.map([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t, double ti) -> std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>> {
-  double q = ::rs::meta::rmaMv::freeLevels(t);  // rmaMv.ts:2179
-  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = params.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3)))) && (js::deref(s, "term")->term == ti)); });  // rmaMv.ts:2179
-  js::String name = ((ti == 0.0) ? js::String("rho") : js::String("phi"));  // rmaMv.ts:2180
-  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> kept = own.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (js::deref(s, "fixed")->fixed && !js::seq(js::deref(s, "inert")->inert, true)); });  // rmaMv.ts:2180
-  auto impossible = [&]() -> js::Caught { return js::cast<js::Caught>(js::RangeError(js::concat(js::String("No correlation matrix has the fixed value(s) of "), name, js::String(" (struct "), js::deref(t, "struct")->struct_, js::String(").")))); };  // rmaMv.ts:2181
-  auto multiply = [&](js::Opt<double> by, double J, double within) -> void {
-  if ((js::is_undefined(by) || (js::cast<double>(by) < (1.0 - within)))) {
-    js::rethrow(js::fn_of(impossible, "impossible")());  // rmaMv.ts:2184
-  }  // rmaMv.ts:2184
-  if ((js::cast<double>(by) < 1.0)) {
-    for (js::Obj<::rs::meta::rmaMv::ParamSpec> s : js::arg_copy(kept)) {
-      (js::deref(s, "value")->value *= js::cast<double>(by));  // rmaMv.ts:2185
+      throw js::RangeError(js::String("Fixed variance components must be non-negative."));  // rmaMv.ts:2185
     }  // rmaMv.ts:2185
   }  // rmaMv.ts:2185
+  js::Obj<::rs::meta::rmaMv::MvModel> model = js::make<::rs::meta::rmaMv::MvModel>(y, Vk, X, sigma2Terms, innerTerms, params, (method == std::string_view("REML", 4)));  // rmaMv.ts:2186
+  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> free = params.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return !js::deref(s, "fixed")->fixed; });  // rmaMv.ts:2187
+  js::Obj<::rs::meta::rmaMv::RefitControl> refit = js::cast<js::Obj<::rs::meta::rmaMv::RefitControl>>(init);  // rmaMv.ts:2188
+  js::Array<std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>>> spaces = js::cast<js::Array<std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>>>>(innerTerms.map([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t, double ti) -> std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>> {
+  double q = ::rs::meta::rmaMv::freeLevels(t);  // rmaMv.ts:2194
+  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = params.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3)))) && (js::deref(s, "term")->term == ti)); });  // rmaMv.ts:2194
+  js::String name = ((ti == 0.0) ? js::String("rho") : js::String("phi"));  // rmaMv.ts:2195
+  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> kept = own.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (js::deref(s, "fixed")->fixed && !js::seq(js::deref(s, "inert")->inert, true)); });  // rmaMv.ts:2195
+  auto impossible = [&]() -> js::Caught { return js::cast<js::Caught>(js::RangeError(js::concat(js::String("No correlation matrix has the fixed value(s) of "), name, js::String(" (struct "), js::deref(t, "struct")->struct_, js::String(").")))); };  // rmaMv.ts:2196
+  auto multiply = [&](js::Opt<double> by, double J, double within) -> void {
+  if ((js::is_undefined(by) || (js::cast<double>(by) < (1.0 - within)))) {
+    js::rethrow(js::fn_of(impossible, "impossible")());  // rmaMv.ts:2199
+  }  // rmaMv.ts:2199
+  if ((js::cast<double>(by) < 1.0)) {
+    for (js::Obj<::rs::meta::rmaMv::ParamSpec> s : js::arg_copy(kept)) {
+      (js::deref(s, "value")->value *= js::cast<double>(by));  // rmaMv.ts:2200
+    }  // rmaMv.ts:2200
+  }  // rmaMv.ts:2200
   if (((1.0 - js::cast<double>(by)) > (0.00005 * ((J - 1.0))))) {
-    warnings.push(js::concat(js::String("No correlation matrix has the fixed value(s) of "), name, js::String(". They were multiplied by "), js::toPrecision(js::cast<double>(by), js::cast<js::Opt<double>>(4.0)), js::String(".")));  // rmaMv.ts:2186
-  }  // rmaMv.ts:2186
-};  // rmaMv.ts:2183
-  auto roundingOf = [&](double J) -> double { return ((!js::is_undefined(js::field_get<js::Opt<js::Array<js::Array<double>>>>(refit, ::rs::meta::rmaMv::FOLLOW)) ? 1e-9 : ((0.005 * ((J - 1.0))) * ((1.0 + 1e-9))))); };  // rmaMv.ts:2188
+    warnings.push(js::concat(js::String("No correlation matrix has the fixed value(s) of "), name, js::String(". They were multiplied by "), js::toPrecision(js::cast<double>(by), js::cast<js::Opt<double>>(4.0)), js::String(".")));  // rmaMv.ts:2201
+  }  // rmaMv.ts:2201
+};  // rmaMv.ts:2198
+  auto roundingOf = [&](double J) -> double { return ((!js::is_undefined(js::field_get<js::Opt<js::Array<js::Array<double>>>>(refit, ::rs::meta::rmaMv::FOLLOW)) ? 1e-9 : ((0.005 * ((J - 1.0))) * ((1.0 + 1e-9))))); };  // rmaMv.ts:2203
   if ((q < 3.0)) {
     for (js::Obj<::rs::meta::rmaMv::ParamSpec> s : js::arg_copy(kept)) {
       if (((js::deref(s, "value")->value > js::deref(s, "upper")->upper) || (js::deref(s, "value")->value < (js::deref(s, "lower")->lower - 1e-12)))) {
-        js::fn_of(multiply, "multiply")((((js::deref(s, "value")->value > js::deref(s, "upper")->upper) || !((js::deref(s, "lower")->lower < 0.0))) ? js::cast<js::Opt<double>>(js::undefined) : js::cast<js::Opt<double>>((js::deref(s, "lower")->lower / js::deref(s, "value")->value))), js::deref(t, "J")->J, js::fn_of(roundingOf, "roundingOf")(js::deref(t, "J")->J));  // rmaMv.ts:2191
-      }  // rmaMv.ts:2191
-    }  // rmaMv.ts:2191
-    return js::cast<std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>>>([&]() { auto __o168 = js::make<::rs::_anon::rmaMv_spacesItem>(); __o168->q = q; __o168->own = own; __o168->space = js::undefined; js::note_key(__o168, "space"); __o168->test = js::undefined; js::note_key(__o168, "test"); return __o168; }());  // rmaMv.ts:2192
-  }  // rmaMv.ts:2189
-  js::Array<bool> keeps = js::cast<js::Array<bool>>(own.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (js::deref(s, "fixed")->fixed && !js::seq(js::deref(s, "inert")->inert, true)); }));  // rmaMv.ts:2194
-  js::Obj<::rs::_anon::partialCorrelation_Result> tester = ::rs::meta::correlationSpace::partialCorrelation(q, [=](double i, double j) mutable -> bool { return js::get(keeps, ::rs::meta::rmaMv::unIndex(q, i, j)); });  // rmaMv.ts:2194
-  js::fn_of(multiply, "multiply")(::rs::meta::rmaMv::shrinkToMatrix(q, own, js::fn_of(roundingOf, "roundingOf")(q), tester), q, js::fn_of(roundingOf, "roundingOf")(q));  // rmaMv.ts:2195
-  return js::cast<std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>>>([&]() { auto __o169 = js::make<::rs::_anon::rmaMv_spacesItem2>(); __o169->q = q; __o169->own = own; __o169->space = ::rs::meta::rmaMv::spaceOf(q, js::cast<js::Array<js::Obj<::rs::_anon::spaceOf_ownItem>>>(own)); if (own.every([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> js::Opt<bool> { return js::logical_or<js::Opt<bool>>(js::seq(js::deref(s, "inert")->inert, true), [&]() { return js::get_opt(keeps, i); }); })) { __o169->test = js::cast<js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>>>(js::deref(tester, "test")->test); } return __o169; }());  // rmaMv.ts:2197
-}));  // rmaMv.ts:2178
-  js::Array<js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>>> partial = js::cast<js::Array<js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>>>>(spaces.map([&](std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>> __p170) -> js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>> { double q = js::visit_as<double>(__p170, [&](const auto& __v171) { return __v171->q; }); js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = js::visit_as<js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>>>(__p170, [&](const auto& __v172) { return __v172->own; }); js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>> known = js::visit_as<js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>>>(__p170, [&](const auto& __v173) { return __v173->test; }); return ((((q > 2.0) && own.some([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return js::seq(js::deref(s, "inert")->inert, true); })) ? js::cast<js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>>>(js::nullish<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>>(known, [&]() { return js::deref(::rs::meta::correlationSpace::partialCorrelation(q, [&](double i, double j) -> bool { return !js::seq(js::deref(js::get(own, ::rs::meta::rmaMv::unIndex(q, i, j)), "inert")->inert, true); }), "test")->test; })) : js::cast<js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>>>(js::undefined))); }));  // rmaMv.ts:2199
+        js::fn_of(multiply, "multiply")((((js::deref(s, "value")->value > js::deref(s, "upper")->upper) || !((js::deref(s, "lower")->lower < 0.0))) ? js::cast<js::Opt<double>>(js::undefined) : js::cast<js::Opt<double>>((js::deref(s, "lower")->lower / js::deref(s, "value")->value))), js::deref(t, "J")->J, js::fn_of(roundingOf, "roundingOf")(js::deref(t, "J")->J));  // rmaMv.ts:2206
+      }  // rmaMv.ts:2206
+    }  // rmaMv.ts:2206
+    return js::cast<std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>>>([&]() { auto __o169 = js::make<::rs::_anon::rmaMv_spacesItem>(); __o169->q = q; __o169->own = own; __o169->space = js::undefined; js::note_key(__o169, "space"); __o169->test = js::undefined; js::note_key(__o169, "test"); return __o169; }());  // rmaMv.ts:2207
+  }  // rmaMv.ts:2204
+  js::Array<bool> keeps = js::cast<js::Array<bool>>(own.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (js::deref(s, "fixed")->fixed && !js::seq(js::deref(s, "inert")->inert, true)); }));  // rmaMv.ts:2209
+  js::Obj<::rs::_anon::partialCorrelation_Result> tester = ::rs::meta::correlationSpace::partialCorrelation(q, [=](double i, double j) mutable -> bool { return js::get(keeps, ::rs::meta::rmaMv::unIndex(q, i, j)); });  // rmaMv.ts:2209
+  js::fn_of(multiply, "multiply")(::rs::meta::rmaMv::shrinkToMatrix(q, own, js::fn_of(roundingOf, "roundingOf")(q), tester), q, js::fn_of(roundingOf, "roundingOf")(q));  // rmaMv.ts:2210
+  return js::cast<std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>>>([&]() { auto __o170 = js::make<::rs::_anon::rmaMv_spacesItem2>(); __o170->q = q; __o170->own = own; __o170->space = ::rs::meta::rmaMv::spaceOf(q, js::cast<js::Array<js::Obj<::rs::_anon::spaceOf_ownItem>>>(own)); if (own.every([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> js::Opt<bool> { return js::logical_or<js::Opt<bool>>(js::seq(js::deref(s, "inert")->inert, true), [&]() { return js::get_opt(keeps, i); }); })) { __o170->test = js::cast<js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>>>(js::deref(tester, "test")->test); } return __o170; }());  // rmaMv.ts:2212
+}));  // rmaMv.ts:2193
+  js::Array<js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>>> partial = js::cast<js::Array<js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>>>>(spaces.map([&](std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>> __p171) -> js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>> { double q = js::visit_as<double>(__p171, [&](const auto& __v172) { return __v172->q; }); js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = js::visit_as<js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>>>(__p171, [&](const auto& __v173) { return __v173->own; }); js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>> known = js::visit_as<js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>>>(__p171, [&](const auto& __v174) { return __v174->test; }); return ((((q > 2.0) && own.some([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return js::seq(js::deref(s, "inert")->inert, true); })) ? js::cast<js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>>>(js::nullish<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>>(known, [&]() { return js::deref(::rs::meta::correlationSpace::partialCorrelation(q, [&](double i, double j) -> bool { return !js::seq(js::deref(js::get(own, ::rs::meta::rmaMv::unIndex(q, i, j)), "inert")->inert, true); }), "test")->test; })) : js::cast<js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>>>(js::undefined))); }));  // rmaMv.ts:2214
   auto validG = [=](js::Array<double> theta, js::Opt<bool> thorough__arg) mutable -> bool {
   bool thorough = js::defaulted<bool>(thorough__arg, [&]() { return false; });
-  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> ps = js::deref(model, "full")->full(theta);  // rmaMv.ts:2202
+  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> ps = js::deref(model, "full")->full(theta);  // rmaMv.ts:2217
   return innerTerms.every([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t, double ti) -> bool {
-  double q = ((js::deref(t, "struct")->struct_ == std::string_view("GEN", 3)) ? js::length(js::deref(t, "innerNames")->innerNames) : js::deref(t, "J")->J);  // rmaMv.ts:2204
+  double q = ((js::deref(t, "struct")->struct_ == std::string_view("GEN", 3)) ? js::length(js::deref(t, "innerNames")->innerNames) : js::deref(t, "J")->J);  // rmaMv.ts:2219
   if (((((js::deref(t, "struct")->struct_ != std::string_view("UN", 2)) && (js::deref(t, "struct")->struct_ != std::string_view("GEN", 3)))) || (q < 3.0))) {
-    return true;  // rmaMv.ts:2205
-  }  // rmaMv.ts:2205
-  js::Array<double> r = js::cast<js::Array<double>>(ps.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3)))) && (js::deref(s, "term")->term == ti)); }).map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return js::deref(s, "value")->value; }));  // rmaMv.ts:2206
-  js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>> test = js::get(partial, js::ii(ti));  // rmaMv.ts:2207
+    return true;  // rmaMv.ts:2220
+  }  // rmaMv.ts:2220
+  js::Array<double> r = js::cast<js::Array<double>>(ps.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3)))) && (js::deref(s, "term")->term == ti)); }).map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return js::deref(s, "value")->value; }));  // rmaMv.ts:2221
+  js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>> test = js::get(partial, js::ii(ti));  // rmaMv.ts:2222
   if (!js::is_undefined(test)) {
-    return js::fn_of(js::opt_ref(test), "test")(::rs::meta::rmaMv::correlationMatrix(q, r), js::cast<js::Opt<bool>>(thorough));  // rmaMv.ts:2208
-  }  // rmaMv.ts:2208
-  js::Float64Array R = js::Float64Array((q * q));  // rmaMv.ts:2209
+    return js::fn_of(js::opt_ref(test), "test")(::rs::meta::rmaMv::correlationMatrix(q, r), js::cast<js::Opt<bool>>(thorough));  // rmaMv.ts:2223
+  }  // rmaMv.ts:2223
+  js::Float64Array R = js::Float64Array((q * q));  // rmaMv.ts:2224
   for (double i = 0.0; (i < q); i++) {
     for (double j = 0.0; (j < q); j++) {
-      (js::ref(R, ((i * q) + j)) = ((i == j) ? (1.0 + (js::nullish<double>([&]() -> js::Opt<double> { auto __o175 = js::visit_as<js::Opt<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>>>(js::get(spaces, js::ii(ti)), [&](const auto& __v174) { return __v174->space; }); if (js::is_nullish(__o175)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>>(__o175), "slack")->slack); }(), [&]() { return 1e-12; }))) : js::get(r, ::rs::meta::rmaMv::unIndex(q, i, j))));  // rmaMv.ts:2210
-    }  // rmaMv.ts:2210
-  }  // rmaMv.ts:2210
-  return !js::is_null(::rs::meta::rmaMv::cholesky(R, q));  // rmaMv.ts:2211
-});  // rmaMv.ts:2203
-};  // rmaMv.ts:2200
-  js::Array<double> lowerB = js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return js::deref(s, "lower")->lower; }));  // rmaMv.ts:2214
-  js::Array<double> upperB = js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return js::nullish<double>(js::deref(s, "most")->most, [&]() { return js::deref(s, "upper")->upper; }); }));  // rmaMv.ts:2214
-  double maxiter = js::nullish<double>(js::deref(init, "maxiter")->maxiter, [&]() { return 1000.0; });  // rmaMv.ts:2214
+      (js::ref(R, ((i * q) + j)) = ((i == j) ? (1.0 + (js::nullish<double>([&]() -> js::Opt<double> { auto __o176 = js::visit_as<js::Opt<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>>>(js::get(spaces, js::ii(ti)), [&](const auto& __v175) { return __v175->space; }); if (js::is_nullish(__o176)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>>(__o176), "slack")->slack); }(), [&]() { return 1e-12; }))) : js::get(r, ::rs::meta::rmaMv::unIndex(q, i, j))));  // rmaMv.ts:2225
+    }  // rmaMv.ts:2225
+  }  // rmaMv.ts:2225
+  return !js::is_null(::rs::meta::rmaMv::cholesky(R, q));  // rmaMv.ts:2226
+});  // rmaMv.ts:2218
+};  // rmaMv.ts:2215
+  js::Array<double> lowerB = js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return js::deref(s, "lower")->lower; }));  // rmaMv.ts:2229
+  js::Array<double> upperB = js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return js::nullish<double>(js::deref(s, "most")->most, [&]() { return js::deref(s, "upper")->upper; }); }));  // rmaMv.ts:2229
+  double maxiter = js::nullish<double>(js::deref(init, "maxiter")->maxiter, [&]() { return 1000.0; });  // rmaMv.ts:2229
   auto possible = [&](js::Array<double> theta) -> js::Array<double> {
-  js::Array<double> inside = js::cast<js::Array<double>>(theta.map([&](double v, double i) -> double { return js::Math::min(js::get(upperB, js::ii(i)), js::Math::max(js::get(lowerB, js::ii(i)), v)); }));  // rmaMv.ts:2216
+  js::Array<double> inside = js::cast<js::Array<double>>(theta.map([&](double v, double i) -> double { return js::Math::min(js::get(upperB, js::ii(i)), js::Math::max(js::get(lowerB, js::ii(i)), v)); }));  // rmaMv.ts:2231
   if (js::fn_of(validG, "validG")(inside, js::cast<js::Opt<bool>>(true))) {
-    return inside;  // rmaMv.ts:2217
-  }  // rmaMv.ts:2217
-  for (std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>> __e176 : js::arg_copy(spaces)) {
-    double q = js::visit_as<double>(__e176, [&](const auto& __v177) { return __v177->q; });
-    js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = js::visit_as<js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>>>(__e176, [&](const auto& __v178) { return __v178->own; });
-    js::Opt<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>> space = js::visit_as<js::Opt<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>>>(__e176, [&](const auto& __v179) { return __v179->space; });
-    js::Opt<js::Array<double>> w = [&]() -> js::Opt<js::Array<double>> { auto __o180 = space; if (js::is_nullish(__o180)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>>(__o180), "near")->near_(::rs::meta::rmaMv::filledIn(q, own, js::arg_copy(::rs::meta::rmaMv::correlationMatrix(q, js::arg_copy(js::cast<js::Array<double>>(own.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return ((js::deref(s, "fixed")->fixed ? js::deref(s, "value")->value : js::get(inside, free.indexOf(s)))); })))))), js::cast<js::Opt<js::Set<double>>>(js::undefined)); }();  // rmaMv.ts:2219
-    js::Opt<js::Array<js::Array<double>>> R = (js::is_undefined(w) ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined) : js::deref(js::cast<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>>(space), "at")->at(js::cast<js::Array<double>>(w), js::cast<js::Opt<js::Set<double>>>(js::undefined)));  // rmaMv.ts:2220
+    return inside;  // rmaMv.ts:2232
+  }  // rmaMv.ts:2232
+  for (std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>> __e177 : js::arg_copy(spaces)) {
+    double q = js::visit_as<double>(__e177, [&](const auto& __v178) { return __v178->q; });
+    js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = js::visit_as<js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>>>(__e177, [&](const auto& __v179) { return __v179->own; });
+    js::Opt<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>> space = js::visit_as<js::Opt<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>>>(__e177, [&](const auto& __v180) { return __v180->space; });
+    js::Opt<js::Array<double>> w = [&]() -> js::Opt<js::Array<double>> { auto __o181 = space; if (js::is_nullish(__o181)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>>(__o181), "near")->near_(::rs::meta::rmaMv::filledIn(q, own, js::arg_copy(::rs::meta::rmaMv::correlationMatrix(q, js::arg_copy(js::cast<js::Array<double>>(own.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return ((js::deref(s, "fixed")->fixed ? js::deref(s, "value")->value : js::get(inside, free.indexOf(s)))); })))))), js::cast<js::Opt<js::Set<double>>>(js::undefined)); }();  // rmaMv.ts:2234
+    js::Opt<js::Array<js::Array<double>>> R = (js::is_undefined(w) ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined) : js::deref(js::cast<js::Obj<::rs::meta::correlationSpace::CorrelationSpace>>(space), "at")->at(js::cast<js::Array<double>>(w), js::cast<js::Opt<js::Set<double>>>(js::undefined)));  // rmaMv.ts:2235
     if (!js::is_undefined(R)) {
       for (double i = 0.0; (i < q); i++) {
         for (double j = 0.0; (j < i); j++) {
-          double c = free.indexOf(js::get(own, ::rs::meta::rmaMv::unIndex(q, i, j)));  // rmaMv.ts:2221
+          double c = free.indexOf(js::get(own, ::rs::meta::rmaMv::unIndex(q, i, j)));  // rmaMv.ts:2236
           if ((c >= 0.0)) {
-            (js::ref(inside, c) = js::get(js::get_elem<js::Array<double>>(R, i), js::ii(j)));  // rmaMv.ts:2221
-          }  // rmaMv.ts:2221
-        }  // rmaMv.ts:2221
-      }  // rmaMv.ts:2221
-    }  // rmaMv.ts:2221
-  }  // rmaMv.ts:2218
-  return inside;  // rmaMv.ts:2223
-};  // rmaMv.ts:2215
-  js::Array<double> start = js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return js::deref(s, "value")->value; }));  // rmaMv.ts:2225
-  bool wide = js::seq(js::field_get<js::Opt<bool>>(refit, ::rs::meta::rmaMv::SEARCH_ALL), true);  // rmaMv.ts:2228
-  js::Array<js::Array<double>> nearby = js::nullish<js::Array<js::Array<double>>>(js::field_get<js::Opt<js::Array<js::Array<double>>>>(refit, ::rs::meta::rmaMv::FOLLOW), [&]() { return js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}); });  // rmaMv.ts:2228
-  bool follow = (!js::is_undefined(js::field_get<js::Opt<js::Array<js::Array<double>>>>(refit, ::rs::meta::rmaMv::FOLLOW)) && !wide);  // rmaMv.ts:2228
-  auto isRho = [&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3))); };  // rmaMv.ts:2229
-  js::Array<double> plain = (!wide ? start : js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return ((!js::fn_of(isRho, "isRho")(s) ? (total / nComp) : (!js::Number::isFinite(js::deref(s, "upper")->upper) ? js::deref(s, "value")->value : ((js::deref(js::get(innerTerms, js::deref(s, "term")->term), "struct")->struct_ == std::string_view("GEN", 3)) ? 0.0 : 0.5)))); })));  // rmaMv.ts:2230
-  auto freeIndex = [&](double pi) -> double { return free.indexOf(js::get(params, pi)); };  // rmaMv.ts:2231
-  js::Array<js::Array<double>> combos = js::Array<js::Array<double>>{plain};  // rmaMv.ts:2232
+            (js::ref(inside, c) = js::get(js::get_elem<js::Array<double>>(R, i), js::ii(j)));  // rmaMv.ts:2236
+          }  // rmaMv.ts:2236
+        }  // rmaMv.ts:2236
+      }  // rmaMv.ts:2236
+    }  // rmaMv.ts:2236
+  }  // rmaMv.ts:2233
+  return inside;  // rmaMv.ts:2238
+};  // rmaMv.ts:2230
+  js::Array<double> start = js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return js::deref(s, "value")->value; }));  // rmaMv.ts:2240
+  bool wide = js::seq(js::field_get<js::Opt<bool>>(refit, ::rs::meta::rmaMv::SEARCH_ALL), true);  // rmaMv.ts:2243
+  js::Array<js::Array<double>> nearby = js::nullish<js::Array<js::Array<double>>>(js::field_get<js::Opt<js::Array<js::Array<double>>>>(refit, ::rs::meta::rmaMv::FOLLOW), [&]() { return js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}); });  // rmaMv.ts:2243
+  bool follow = (!js::is_undefined(js::field_get<js::Opt<js::Array<js::Array<double>>>>(refit, ::rs::meta::rmaMv::FOLLOW)) && !wide);  // rmaMv.ts:2243
+  auto isRho = [&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3))); };  // rmaMv.ts:2244
+  js::Array<double> plain = (!wide ? start : js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return ((!js::fn_of(isRho, "isRho")(s) ? (total / nComp) : (!js::Number::isFinite(js::deref(s, "upper")->upper) ? js::deref(s, "value")->value : ((js::deref(js::get(innerTerms, js::deref(s, "term")->term), "struct")->struct_ == std::string_view("GEN", 3)) ? 0.0 : 0.5)))); })));  // rmaMv.ts:2245
+  auto freeIndex = [&](double pi) -> double { return free.indexOf(js::get(params, pi)); };  // rmaMv.ts:2246
+  js::Array<js::Array<double>> combos = js::Array<js::Array<double>>{plain};  // rmaMv.ts:2247
   for (js::Obj<::rs::_anon::rmaMv_rangeStartsItem> rs_ : js::arg_copy(rangeStarts)) {
     (combos = js::cast<js::Array<js::Array<double>>>(combos.flatMap([&](js::Array<double> st) -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(js::deref(rs_, "values")->values.map([&](double v) -> js::Array<double> {
-  js::Array<double> c0 = st.slice();  // rmaMv.ts:2233
-  (js::ref(c0, js::fn_of(freeIndex, "freeIndex")(js::deref(rs_, "param")->param)) = v);  // rmaMv.ts:2233
-  return c0;  // rmaMv.ts:2233
-})); })));  // rmaMv.ts:2233
-  }  // rmaMv.ts:2233
-  js::Array<js::Array<double>> first = (wide ? js::array_lit<js::Array<double>>{start, js::spread(js::cast<js::Array<js::Array<double>>>(nearby.map([&](js::Array<double> z) -> js::Array<double> { return z.slice(); })))}.a : js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}));  // rmaMv.ts:2234
-  js::Opt<js::Obj<::rs::_anon::maximise_Result>> opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>(js::Null{});  // rmaMv.ts:2235
-  js::Value firstError = js::cast<js::Value>(js::Null{});  // rmaMv.ts:2235
-  js::Array<js::Array<double>> near_ = (wide ? first.slice() : js::Array<js::Array<double>>{});  // rmaMv.ts:2236
-  js::Array<double> spatialAt = js::cast<js::Array<double>>(free.flatMap([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> js::Array<double> { return (((js::fn_of(isRho, "isRho")(s) && !js::Number::isFinite(js::deref(s, "upper")->upper)) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // rmaMv.ts:2237
-  bool matrices = innerTerms.some([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t, double ti) -> bool { return ((::rs::meta::rmaMv::freeLevels(t) > 2.0) && free.some([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "term")->term == ti) && js::fn_of(isRho, "isRho")(s)); })); });  // rmaMv.ts:2239
+  js::Array<double> c0 = st.slice();  // rmaMv.ts:2248
+  (js::ref(c0, js::fn_of(freeIndex, "freeIndex")(js::deref(rs_, "param")->param)) = v);  // rmaMv.ts:2248
+  return c0;  // rmaMv.ts:2248
+})); })));  // rmaMv.ts:2248
+  }  // rmaMv.ts:2248
+  js::Array<js::Array<double>> first = (wide ? js::array_lit<js::Array<double>>{start, js::spread(js::cast<js::Array<js::Array<double>>>(nearby.map([&](js::Array<double> z) -> js::Array<double> { return z.slice(); })))}.a : js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}));  // rmaMv.ts:2249
+  js::Opt<js::Obj<::rs::_anon::maximise_Result>> opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>(js::Null{});  // rmaMv.ts:2250
+  js::Value firstError = js::cast<js::Value>(js::Null{});  // rmaMv.ts:2250
+  js::Array<js::Array<double>> near_ = (wide ? first.slice() : js::Array<js::Array<double>>{});  // rmaMv.ts:2251
+  js::Array<double> spatialAt = js::cast<js::Array<double>>(free.flatMap([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> js::Array<double> { return (((js::fn_of(isRho, "isRho")(s) && !js::Number::isFinite(js::deref(s, "upper")->upper)) ? js::Array<double>{i} : js::cast<js::Array<double>>(js::Array<js::Undefined>{}))); }));  // rmaMv.ts:2252
+  bool matrices = innerTerms.some([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t, double ti) -> bool { return ((::rs::meta::rmaMv::freeLevels(t) > 2.0) && free.some([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "term")->term == ti) && js::fn_of(isRho, "isRho")(s)); })); });  // rmaMv.ts:2254
   auto climbAt = [&](double at) -> std::function<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>(js::Array<double>, double, double, double)> { return [=](js::Array<double> theta, double a, double b, double steps) mutable -> js::Opt<js::Obj<::rs::meta::rmaMv::Found>> {
   if (!matrices) {
-    return ::rs::meta::rmaMv::settle(model, innerTerms, free, theta, lowerB, upperB, total, at, a, b, steps);  // rmaMv.ts:2241
-  }  // rmaMv.ts:2241
-  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> specs = (((a == 0.0) && (b == js::Infinity)) ? free : js::cast<js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double j) -> js::Obj<::rs::meta::rmaMv::ParamSpec> { return (((j == at) ? [&]() { auto __o181 = js::make<::rs::meta::rmaMv::ParamSpec>(); js::spread_fields(__o181, s); __o181->lower = a; __o181->upper = js::Math::min(js::nullish<double>(js::deref(s, "most")->most, [&]() { return js::Infinity; }), ((b == js::Infinity) ? js::Math::max((1000.0 * a), (1000.0 * js::get(theta, at))) : b)); return __o181; }() : s)); })));  // rmaMv.ts:2242
-  auto __d182 = ::rs::meta::rmaMv::smoothStarts(model, specs, innerTerms, theta, total, js::cast<std::function<bool(js::Array<double>)>>(validG), js::arg_copy(js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array<js::Array<double>>{theta.slice()})), js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array<js::Undefined>{}), js::cast<js::Opt<double>>(((a == b) ? (5.0 * steps) : 500.0)));  // rmaMv.ts:2243
-  js::Opt<js::Array<double>> found = js::cast<js::Opt<js::Array<double>>>(js::get(__d182, 0.0));
-  return js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>((js::is_undefined(found) ? js::cast<js::Opt<js::Obj<::rs::_anon::rangeSearch_Anon>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::_anon::rangeSearch_Anon>>>([&]() { auto __o183 = js::make<::rs::meta::rmaMv::Found>(); __o183->theta = js::cast<js::Array<double>>(found); __o183->ll = js::deref(model, "logLikelihood")->logLikelihood(js::cast<js::Array<double>>(found)); return __o183; }())));  // rmaMv.ts:2244
-}; };  // rmaMv.ts:2240
+    return ::rs::meta::rmaMv::settle(model, innerTerms, free, theta, lowerB, upperB, total, at, a, b, steps);  // rmaMv.ts:2256
+  }  // rmaMv.ts:2256
+  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> specs = (((a == 0.0) && (b == js::Infinity)) ? free : js::cast<js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double j) -> js::Obj<::rs::meta::rmaMv::ParamSpec> { return (((j == at) ? [&]() { auto __o182 = js::make<::rs::meta::rmaMv::ParamSpec>(); js::spread_fields(__o182, s); __o182->lower = a; __o182->upper = js::Math::min(js::nullish<double>(js::deref(s, "most")->most, [&]() { return js::Infinity; }), ((b == js::Infinity) ? js::Math::max((1000.0 * a), (1000.0 * js::get(theta, at))) : b)); return __o182; }() : s)); })));  // rmaMv.ts:2257
+  auto __d183 = ::rs::meta::rmaMv::smoothStarts(model, specs, innerTerms, theta, total, js::cast<std::function<bool(js::Array<double>)>>(validG), js::arg_copy(js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array<js::Array<double>>{theta.slice()})), js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array<js::Undefined>{}), js::cast<js::Opt<double>>(((a == b) ? (5.0 * steps) : 500.0)));  // rmaMv.ts:2258
+  js::Opt<js::Array<double>> found = __d183.get_opt(0.0);
+  return js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::Found>>>((js::is_undefined(found) ? js::cast<js::Opt<js::Obj<::rs::_anon::rangeSearch_Anon>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::_anon::rangeSearch_Anon>>>([&]() { auto __o184 = js::make<::rs::meta::rmaMv::Found>(); __o184->theta = js::cast<js::Array<double>>(found); __o184->ll = js::deref(model, "logLikelihood")->logLikelihood(js::cast<js::Array<double>>(found)); return __o184; }())));  // rmaMv.ts:2259
+}; };  // rmaMv.ts:2255
   auto overRanges = [&](js::Array<js::Array<double>> from, bool all) -> void {
-  auto found = [&](js::Array<double> theta) -> js::Obj<::rs::meta::rmaMv::Found> { return ([&]() { auto __o184 = js::make<::rs::meta::rmaMv::Found>(); __o184->theta = theta; __o184->ll = js::deref(model, "logLikelihood")->logLikelihood(theta); return __o184; }()); };  // rmaMv.ts:2248
-  js::Array<js::Obj<::rs::meta::rmaMv::Found>> points = js::cast<js::Array<js::Obj<::rs::meta::rmaMv::Found>>>(from.map(found));  // rmaMv.ts:2249
+  auto found = [&](js::Array<double> theta) -> js::Obj<::rs::meta::rmaMv::Found> { return ([&]() { auto __o185 = js::make<::rs::meta::rmaMv::Found>(); __o185->theta = theta; __o185->ll = js::deref(model, "logLikelihood")->logLikelihood(theta); return __o185; }()); };  // rmaMv.ts:2263
+  js::Array<js::Obj<::rs::meta::rmaMv::Found>> points = js::cast<js::Array<js::Obj<::rs::meta::rmaMv::Found>>>(from.map(found));  // rmaMv.ts:2264
   if ((all && (js::length(free) > 2.0))) {
-    for (js::Obj<::rs::_anon::rmaMv_rangeStartsItem> __e185 : js::arg_copy(rangeStarts)) {
-      double param = js::deref(__e185, "param")->param;
-      double at = js::fn_of(freeIndex, "freeIndex")(param);  // rmaMv.ts:2253
-      auto __d186 = js::get(innerTerms, js::deref(js::get(params, param), "term")->term);  // rmaMv.ts:2253
-      double J = js::deref(__d186, "J")->J;
-      js::Opt<js::Float64Array> D = js::deref(__d186, "dist")->dist;
-      js::Array<double> distances = js::array_lit<double>{js::spread(js::Set<double>(js::Array_from_length<double>((J * J), [&](js::Value _u, double i) -> double { return js::get(js::cast<js::Float64Array>(D), js::ii(i)); })))}.a.filter([&](double d) -> bool { return (d > 0.0); }).sort([&](double a, double b) -> double { return (a - b); });  // rmaMv.ts:2253
+    for (js::Obj<::rs::_anon::rmaMv_rangeStartsItem> __e186 : js::arg_copy(rangeStarts)) {
+      double param = js::deref(__e186, "param")->param;
+      double at = js::fn_of(freeIndex, "freeIndex")(param);  // rmaMv.ts:2268
+      auto __d187 = js::get(innerTerms, js::deref(js::get(params, param), "term")->term);  // rmaMv.ts:2268
+      double J = js::deref(__d187, "J")->J;
+      js::Opt<js::Float64Array> D = js::deref(__d187, "dist")->dist;
+      js::Array<double> distances = js::array_lit<double>{js::spread(js::Set<double>(js::Array_from_length<double>((J * J), [&](js::Value _u, double i) -> double { return js::get(js::cast<js::Float64Array>(D), js::ii(i)); })))}.a.filter([&](double d) -> bool { return (d > 0.0); }).sort([&](double a, double b) -> double { return (a - b); });  // rmaMv.ts:2268
       if ((js::length(distances) == 0.0)) {
         continue;
-      }  // rmaMv.ts:2254
-      js::Array<double> ranges = js::array_lit<double>{(js::get(distances, js::ii(0.0)) / 2.0), js::spread(js::Array_from_length<double>(24.0, [&](js::Value _u, double i) -> double { return js::get(distances, js::ii(js::Math::round((((i * ((js::length(distances) - 1.0)))) / 23.0)))); })), (3.0 * js::get(distances, js::ii((js::length(distances) - 1.0))))}.a;  // rmaMv.ts:2255
-      bool kinks = js::Array<js::String>{js::String("SPLIN"), js::String("SPSPH")}.includes(js::deref(js::get(innerTerms, js::deref(js::get(params, param), "term")->term), "struct")->struct_);  // rmaMv.ts:2257
-      bool large = (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::deref(model, "blocks")->blocks.map([&](js::Array<double> r) -> double { return js::length(r); }))))) > 100.0);  // rmaMv.ts:2258
-      double count = (large ? 2.0 : js::Math::min(40.0, (8.0 * ((js::length(free) - 1.0)))));  // rmaMv.ts:2258
+      }  // rmaMv.ts:2269
+      js::Array<double> ranges = js::array_lit<double>{(js::get(distances, js::ii(0.0)) / 2.0), js::spread(js::Array_from_length<double>(24.0, [&](js::Value _u, double i) -> double { return js::get(distances, js::ii(js::Math::round((((i * ((js::length(distances) - 1.0)))) / 23.0)))); })), (3.0 * js::get(distances, js::ii((js::length(distances) - 1.0))))}.a;  // rmaMv.ts:2270
+      bool kinks = js::Array<js::String>{js::String("SPLIN"), js::String("SPSPH")}.includes(js::deref(js::get(innerTerms, js::deref(js::get(params, param), "term")->term), "struct")->struct_);  // rmaMv.ts:2272
+      bool large = (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::deref(model, "blocks")->blocks.map([&](js::Array<double> r) -> double { return js::length(r); }))))) > 100.0);  // rmaMv.ts:2273
+      double count = (large ? 2.0 : js::Math::min(40.0, (8.0 * ((js::length(free) - 1.0)))));  // rmaMv.ts:2273
       js::Array<js::Obj<::rs::meta::rmaMv::Found>> starts = js::cast<js::Array<js::Obj<::rs::meta::rmaMv::Found>>>(ranges.flatMap([&](double r, double a) -> js::Array<js::Obj<::rs::meta::rmaMv::Found>> { return js::Array_from_length<js::Obj<::rs::meta::rmaMv::Found>>(count, [&](js::Value _u, double b) -> js::Obj<::rs::meta::rmaMv::Found> { return js::fn_of(found, "found")(js::fn_of(possible, "possible")(js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> double {
-  double u = js::mod(((((((a * count) + b) + 1.0)) * js::Math::sqrt(js::get(js::Array<double>{2.0, 3.0, 5.0, 7.0, 11.0, 13.0, 17.0, 19.0, 23.0, 29.0}, js::mod(i, 10.0))))), 1.0);  // rmaMv.ts:2261
+  double u = js::mod(((((((a * count) + b) + 1.0)) * js::Math::sqrt(js::get(js::Array<double>{2.0, 3.0, 5.0, 7.0, 11.0, 13.0, 17.0, 19.0, 23.0, 29.0}, js::mod(i, 10.0))))), 1.0);  // rmaMv.ts:2276
   if ((i == at)) {
-    return r;  // rmaMv.ts:2262
-  }  // rmaMv.ts:2262
+    return r;  // rmaMv.ts:2277
+  }  // rmaMv.ts:2277
   if (!js::fn_of(isRho, "isRho")(s)) {
-    return ((total * 0.02) * js::pow(100.0, u));  // rmaMv.ts:2263
-  }  // rmaMv.ts:2263
-  return (!js::Number::isFinite(js::deref(s, "upper")->upper) ? js::get(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "theta")->theta, js::ii(i)) : (js::deref(s, "lower")->lower + (((0.05 + (0.9 * u))) * ((js::deref(s, "upper")->upper - js::deref(s, "lower")->lower)))));  // rmaMv.ts:2264
-})))); }); }));  // rmaMv.ts:2259
-      points.push(js::spread(js::cast<js::Array<js::Obj<::rs::meta::rmaMv::Found>>>(starts.sort([&](js::Obj<::rs::meta::rmaMv::Found> a, js::Obj<::rs::meta::rmaMv::Found> b) -> double { return (js::deref(b, "ll")->ll - js::deref(a, "ll")->ll); }).slice(0.0, js::cast<js::Opt<double>>((large ? 2.0 : (matrices ? 5.0 : (8.0 * js::Math::min(3.0, (js::length(free) - 2.0))))))).flatMap([&](js::Obj<::rs::meta::rmaMv::Found> z) -> std::variant<js::Array<js::Undefined>, js::Obj<::rs::meta::rmaMv::Found>> { return js::nullish<std::variant<js::Array<js::Undefined>, js::Obj<::rs::meta::rmaMv::Found>>>([&]() -> js::Opt<js::Obj<::rs::meta::rmaMv::Found>> { auto __s187 = ((kinks ? std::array<double, 2>{js::get(js::deref(z, "theta")->theta, at), js::get(js::deref(z, "theta")->theta, at)} : std::array<double, 2>{0.0, js::Infinity})); return js::fn_of(js::fn_of(climbAt, "climbAt")(at), "climbAt(at)")(js::deref(z, "theta")->theta, js::element_as<double>(__s187, 0), js::element_as<double>(__s187, 1), 25.0); }(), [&]() { return js::cast<std::variant<js::Array<js::Undefined>, js::Obj<::rs::meta::rmaMv::Found>>>(js::Array<js::Undefined>{}); }); }))));  // rmaMv.ts:2266
-    }  // rmaMv.ts:2252
-  }  // rmaMv.ts:2252
+    return ((total * 0.02) * js::pow(100.0, u));  // rmaMv.ts:2278
+  }  // rmaMv.ts:2278
+  return (!js::Number::isFinite(js::deref(s, "upper")->upper) ? js::get(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "theta")->theta, js::ii(i)) : (js::deref(s, "lower")->lower + (((0.05 + (0.9 * u))) * ((js::deref(s, "upper")->upper - js::deref(s, "lower")->lower)))));  // rmaMv.ts:2279
+})))); }); }));  // rmaMv.ts:2274
+      points.push(js::spread(js::cast<js::Array<js::Obj<::rs::meta::rmaMv::Found>>>(starts.sort([&](js::Obj<::rs::meta::rmaMv::Found> a, js::Obj<::rs::meta::rmaMv::Found> b) -> double { return (js::deref(b, "ll")->ll - js::deref(a, "ll")->ll); }).slice(0.0, js::cast<js::Opt<double>>((large ? 2.0 : (matrices ? 5.0 : (8.0 * js::Math::min(3.0, (js::length(free) - 2.0))))))).flatMap([&](js::Obj<::rs::meta::rmaMv::Found> z) -> std::variant<js::Array<js::Undefined>, js::Obj<::rs::meta::rmaMv::Found>> { return js::nullish<std::variant<js::Array<js::Undefined>, js::Obj<::rs::meta::rmaMv::Found>>>([&]() -> js::Opt<js::Obj<::rs::meta::rmaMv::Found>> { auto __s188 = ((kinks ? std::array<double, 2>{js::get(js::deref(z, "theta")->theta, at), js::get(js::deref(z, "theta")->theta, at)} : std::array<double, 2>{0.0, js::Infinity})); return js::fn_of(js::fn_of(climbAt, "climbAt")(at), "climbAt(at)")(js::deref(z, "theta")->theta, js::element_as<double>(__s188, 0), js::element_as<double>(__s188, 1), 25.0); }(), [&]() { return js::cast<std::variant<js::Array<js::Undefined>, js::Obj<::rs::meta::rmaMv::Found>>>(js::Array<js::Undefined>{}); }); }))));  // rmaMv.ts:2281
+    }  // rmaMv.ts:2267
+  }  // rmaMv.ts:2267
   for (double round = 0.0; (round < (((js::length(spatialAt) > 1.0) ? 3.0 : 1.0))); round++) {
-    double before = js::nullish<double>([&]() -> js::Opt<double> { auto __o189 = [&]() -> js::Opt<js::Obj<::rs::_anon::evaluate_Result>> { auto __o188 = opt; if (js::is_nullish(__o188)) return js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::undefined); return js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(__o188), "cur")->cur); }(); if (js::is_nullish(__o189)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::_anon::evaluate_Result>>(__o189), "ll")->ll); }(), [&]() { return (-js::Infinity); });  // rmaMv.ts:2269
+    double before = js::nullish<double>([&]() -> js::Opt<double> { auto __o190 = [&]() -> js::Opt<js::Obj<::rs::_anon::evaluate_Result>> { auto __o189 = opt; if (js::is_nullish(__o189)) return js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::undefined); return js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(__o189), "cur")->cur); }(); if (js::is_nullish(__o190)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::_anon::evaluate_Result>>(__o190), "ll")->ll); }(), [&]() { return (-js::Infinity); });  // rmaMv.ts:2284
     for (double i : js::arg_copy(spatialAt)) {
-      for (js::Obj<::rs::meta::rmaMv::Found> __e190 : js::arg_copy(((points = ::rs::meta::rmaMv::rangeSearch(model, js::arg_copy(js::get(innerTerms, js::deref(js::get(free, i), "term")->term)), i, free, points, js::cast<std::function<bool(js::Array<double>)>>(validG), all, js::fn_of(climbAt, "climbAt")(i)))))) {
-        js::Array<double> theta = js::deref(__e190, "theta")->theta;
-        double ll = js::deref(__e190, "ll")->ll;
+      for (js::Obj<::rs::meta::rmaMv::Found> __e191 : js::arg_copy(((points = ::rs::meta::rmaMv::rangeSearch(model, js::arg_copy(js::get(innerTerms, js::deref(js::get(free, i), "term")->term)), i, free, points, js::cast<std::function<bool(js::Array<double>)>>(validG), all, js::fn_of(climbAt, "climbAt")(i)))))) {
+        js::Array<double> theta = js::deref(__e191, "theta")->theta;
+        double ll = js::deref(__e191, "ll")->ll;
         if (!((ll > ((js::is_null(opt) ? (-js::Infinity) : (js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll + (1e-7 * ((1.0 + (js::Math::abs(js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll) * 0.001)))))))))) {
           continue;
-        }  // rmaMv.ts:2271
-        js::Opt<js::Obj<::rs::_anon::evaluate_Result>> cur = js::deref(model, "evaluate")->evaluate(theta, true);  // rmaMv.ts:2272
+        }  // rmaMv.ts:2286
+        js::Opt<js::Obj<::rs::_anon::evaluate_Result>> cur = js::deref(model, "evaluate")->evaluate(theta, true);  // rmaMv.ts:2287
         if ((!js::is_null(cur) && ((js::is_null(opt) || (js::deref(js::opt_ref(cur), "ll")->ll > js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll))))) {
-          (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>([&]() { auto __o191 = js::make<::rs::_anon::maximise_Result>(); __o191->theta = theta; __o191->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(cur); __o191->iterations = js::nullish<double>([&]() -> js::Opt<double> { auto __o192 = opt; if (js::is_nullish(__o192)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(__o192), "iterations")->iterations); }(), [&]() { return 0.0; }); return __o191; }()));  // rmaMv.ts:2273
-        }  // rmaMv.ts:2273
-      }  // rmaMv.ts:2270
-    }  // rmaMv.ts:2270
+          (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>([&]() { auto __o192 = js::make<::rs::_anon::maximise_Result>(); __o192->theta = theta; __o192->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(cur); __o192->iterations = js::nullish<double>([&]() -> js::Opt<double> { auto __o193 = opt; if (js::is_nullish(__o193)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(__o193), "iterations")->iterations); }(), [&]() { return 0.0; }); return __o192; }()));  // rmaMv.ts:2288
+        }  // rmaMv.ts:2288
+      }  // rmaMv.ts:2285
+    }  // rmaMv.ts:2285
     if (((js::length(points) == 0.0) || !((js::deref(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "cur")->cur, "ll")->ll > (before + 1e-7))))) {
       break;
-    }  // rmaMv.ts:2275
-  }  // rmaMv.ts:2268
-};  // rmaMv.ts:2247
-  bool smoothly = innerTerms.some([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t) -> bool { return (js::Array<js::String>{js::String("UN"), js::String("HCS"), js::String("HAR"), js::String("DIAG"), js::String("AR")}.includes(js::deref(t, "struct")->struct_) || (((js::deref(t, "struct")->struct_ == std::string_view("GEN", 3)) && (js::length(js::deref(t, "innerNames")->innerNames) > 2.0)))); });  // rmaMv.ts:2278
+    }  // rmaMv.ts:2290
+  }  // rmaMv.ts:2283
+};  // rmaMv.ts:2262
+  bool smoothly = innerTerms.some([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t) -> bool { return (js::Array<js::String>{js::String("UN"), js::String("HCS"), js::String("HAR"), js::String("DIAG"), js::String("AR")}.includes(js::deref(t, "struct")->struct_) || (((js::deref(t, "struct")->struct_ == std::string_view("GEN", 3)) && (js::length(js::deref(t, "innerNames")->innerNames) > 2.0)))); });  // rmaMv.ts:2293
   if (follow) {
     for (js::Array<double> z : js::arg_copy(nearby)) {
-      js::Array<double> st = js::fn_of(possible, "possible")(z);  // rmaMv.ts:2282
-      js::Array<double> up = js::cast<js::Array<double>>(st.map([&](double v, double i) -> double { return (((!js::fn_of(isRho, "isRho")(js::get(free, js::ii(i))) && (v <= (1e-8 * total))) ? (0.05 * total) : v)); }));  // rmaMv.ts:2282
+      js::Array<double> st = js::fn_of(possible, "possible")(z);  // rmaMv.ts:2297
+      js::Array<double> up = js::cast<js::Array<double>>(st.map([&](double v, double i) -> double { return (((!js::fn_of(isRho, "isRho")(js::get(free, js::ii(i))) && (v <= (1e-8 * total))) ? (0.05 * total) : v)); }));  // rmaMv.ts:2297
       js::Opt<js::Array<js::Array<double>>> near_ = (((js::length(spatialAt) == 0.0) || matrices) ? js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined) : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(js::Array<js::Array<double>>{st, up}.flatMap([&](js::Array<double> v) -> js::Array<js::Array<double>> {
-  js::Opt<js::Obj<::rs::meta::rmaMv::Found>> o = ::rs::meta::rmaMv::settle(model, innerTerms, free, v, lowerB, upperB, total, (-1.0), 0.0, js::Infinity, 40.0);  // rmaMv.ts:2283
-  return (js::is_undefined(o) ? js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}) : js::Array<js::Array<double>>{js::deref(js::opt_ref(o), "theta")->theta});  // rmaMv.ts:2283
-}))));  // rmaMv.ts:2283
+  js::Opt<js::Obj<::rs::meta::rmaMv::Found>> o = ::rs::meta::rmaMv::settle(model, innerTerms, free, v, lowerB, upperB, total, (-1.0), 0.0, js::Infinity, 40.0);  // rmaMv.ts:2298
+  return (js::is_undefined(o) ? js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}) : js::Array<js::Array<double>>{js::deref(js::opt_ref(o), "theta")->theta});  // rmaMv.ts:2298
+}))));  // rmaMv.ts:2298
       for (js::Array<double> theta : js::arg_copy(js::array_lit<js::Array<double>>{st, js::spread(js::nullish<js::Array<js::Array<double>>>(near_, [&]() { return ::rs::meta::rmaMv::smoothStarts(model, free, innerTerms, st, total, js::cast<std::function<bool(js::Array<double>)>>(validG), js::arg_copy(js::cast<js::Opt<js::Array<js::Array<double>>>>((up.some([&](double v, double i) -> bool { return !js::seq(v, js::get_opt(st, js::ii(i))); }) ? js::Array<js::Array<double>>{st, up} : js::Array<js::Array<double>>{st}))), js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array<js::Undefined>{}), js::cast<js::Opt<double>>(500.0), js::cast<js::Opt<bool>>(true)); }))}.a)) {
-        js::Opt<js::Obj<::rs::_anon::evaluate_Result>> cur = js::deref(model, "evaluate")->evaluate(theta, false);  // rmaMv.ts:2285
+        js::Opt<js::Obj<::rs::_anon::evaluate_Result>> cur = js::deref(model, "evaluate")->evaluate(theta, false);  // rmaMv.ts:2300
         if ((!js::is_null(cur) && ((js::is_null(opt) || (js::deref(js::opt_ref(cur), "ll")->ll > js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll))))) {
-          (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>([&]() { auto __o193 = js::make<::rs::_anon::maximise_Result>(); __o193->theta = theta; __o193->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(cur); __o193->iterations = 0.0; return __o193; }()));  // rmaMv.ts:2286
-        }  // rmaMv.ts:2286
-      }  // rmaMv.ts:2284
-    }  // rmaMv.ts:2281
+          (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>([&]() { auto __o194 = js::make<::rs::_anon::maximise_Result>(); __o194->theta = theta; __o194->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(cur); __o194->iterations = 0.0; return __o194; }()));  // rmaMv.ts:2301
+        }  // rmaMv.ts:2301
+      }  // rmaMv.ts:2299
+    }  // rmaMv.ts:2296
     if ((!js::is_null(opt) && (js::length(spatialAt) > 0.0))) {
-      js::fn_of(overRanges, "overRanges")(js::Array<js::Array<double>>{js::deref((js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt)), "theta")->theta}, false);  // rmaMv.ts:2289
-    }  // rmaMv.ts:2289
-    (combos = (js::is_null(opt) ? combos : js::Array<js::Array<double>>{}));  // rmaMv.ts:2290
-  }  // rmaMv.ts:2279
+      js::fn_of(overRanges, "overRanges")(js::Array<js::Array<double>>{js::deref((js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt)), "theta")->theta}, false);  // rmaMv.ts:2304
+    }  // rmaMv.ts:2304
+    (combos = (js::is_null(opt) ? combos : js::Array<js::Array<double>>{}));  // rmaMv.ts:2305
+  }  // rmaMv.ts:2294
   else {
-    (combos = js::array_lit<js::Array<double>>{js::spread(first), js::spread(combos)}.a);  // rmaMv.ts:2291
+    (combos = js::array_lit<js::Array<double>>{js::spread(first), js::spread(combos)}.a);  // rmaMv.ts:2306
   }
   auto ascend = [&](js::Array<double> from, double steps) -> js::Obj<::rs::_anon::maximise_Result> {
   if (((wide && !matrices) && ((smoothly || (js::length(spatialAt) > 0.0))))) {
-    js::Opt<js::Obj<::rs::meta::rmaMv::Found>> o = ::rs::meta::rmaMv::settle(model, innerTerms, free, from, lowerB, upperB, total, (-1.0), 0.0, js::Infinity, steps);  // rmaMv.ts:2295
-    js::Opt<js::Obj<::rs::_anon::evaluate_Result>> cur = (js::is_undefined(o) ? js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::Null{}) : js::deref(model, "evaluate")->evaluate(js::deref(js::opt_ref(o), "theta")->theta, false));  // rmaMv.ts:2295
+    js::Opt<js::Obj<::rs::meta::rmaMv::Found>> o = ::rs::meta::rmaMv::settle(model, innerTerms, free, from, lowerB, upperB, total, (-1.0), 0.0, js::Infinity, steps);  // rmaMv.ts:2310
+    js::Opt<js::Obj<::rs::_anon::evaluate_Result>> cur = (js::is_undefined(o) ? js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::Null{}) : js::deref(model, "evaluate")->evaluate(js::deref(js::opt_ref(o), "theta")->theta, false));  // rmaMv.ts:2310
     if (!js::is_null(cur)) {
-      return [&]() { auto __o194 = js::make<::rs::_anon::maximise_Result>(); __o194->theta = js::deref(js::cast<js::Obj<::rs::meta::rmaMv::Found>>(o), "theta")->theta; __o194->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(cur); __o194->iterations = 0.0; return __o194; }();  // rmaMv.ts:2296
-    }  // rmaMv.ts:2296
-  }  // rmaMv.ts:2294
-  return ::rs::meta::rmaMv::maximise(model, from, lowerB, upperB, steps, js::cast<std::function<bool(js::Array<double>)>>(validG));  // rmaMv.ts:2298
-};  // rmaMv.ts:2293
+      return [&]() { auto __o195 = js::make<::rs::_anon::maximise_Result>(); __o195->theta = js::deref(js::cast<js::Obj<::rs::meta::rmaMv::Found>>(o), "theta")->theta; __o195->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(cur); __o195->iterations = 0.0; return __o195; }();  // rmaMv.ts:2311
+    }  // rmaMv.ts:2311
+  }  // rmaMv.ts:2309
+  return ::rs::meta::rmaMv::maximise(model, from, lowerB, upperB, steps, js::cast<std::function<bool(js::Array<double>)>>(validG));  // rmaMv.ts:2313
+};  // rmaMv.ts:2308
   for (js::Array<double> st : js::arg_copy(combos)) {
     try {
-      js::Obj<::rs::_anon::maximise_Result> o = js::fn_of(ascend, "ascend")(js::fn_of(possible, "possible")(st), ((wide && (((js::length(spatialAt) > 0.0) || smoothly))) ? js::Math::min(25.0, maxiter) : js::Math::min(((js::length(spatialAt) > 0.0) ? 100.0 : js::Infinity), maxiter)));  // rmaMv.ts:2304
+      js::Obj<::rs::_anon::maximise_Result> o = js::fn_of(ascend, "ascend")(js::fn_of(possible, "possible")(st), ((wide && (((js::length(spatialAt) > 0.0) || smoothly))) ? js::Math::min(25.0, maxiter) : js::Math::min(((js::length(spatialAt) > 0.0) ? 100.0 : js::Infinity), maxiter)));  // rmaMv.ts:2319
       if ((wide && js::seq(st, js::get_opt(combos, js::ii(js::length(first)))))) {
-        near_.push(js::deref(o, "theta")->theta);  // rmaMv.ts:2305
-      }  // rmaMv.ts:2305
+        near_.push(js::deref(o, "theta")->theta);  // rmaMv.ts:2320
+      }  // rmaMv.ts:2320
       if ((js::is_null(opt) || (js::deref(js::deref(o, "cur")->cur, "ll")->ll > (js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll + ((wide ? (1e-9 * ((1.0 + js::Math::abs(js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll)))) : 0.0)))))) {
-        (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>(o));  // rmaMv.ts:2307
-      }  // rmaMv.ts:2307
-    }
-    catch (...) {
-      js::Caught e = js::Caught::current();
-      (js::is_unset(firstError) ? (firstError = js::cast<js::Value>(e)) : firstError);  // rmaMv.ts:2308
-    }
-  }  // rmaMv.ts:2300
-  if (js::is_null(opt)) {
-    throw js::thrown(firstError);  // rmaMv.ts:2310
-  }  // rmaMv.ts:2310
-  for (const auto& __e196 : js::arg_copy(js::Array_from<js::Value>((follow ? js::cast<std::variant<js::Array<js::Undefined>, js::Iter<std::tuple<double, js::Obj<::rs::meta::rmaMv::ParamSpec>>>>>(js::Array<js::Undefined>{}) : js::cast<std::variant<js::Array<js::Undefined>, js::Iter<std::tuple<double, js::Obj<::rs::meta::rmaMv::ParamSpec>>>>>(js::cast<js::Iter<std::tuple<double, js::Obj<::rs::meta::rmaMv::ParamSpec>>>>(free.entries())))))) {
-    std::tuple<double, js::Obj<::rs::meta::rmaMv::ParamSpec>> __e195 = js::cast<std::tuple<double, js::Obj<::rs::meta::rmaMv::ParamSpec>>>(__e196);
-    double i = std::get<0>(__e195);
-    js::Obj<::rs::meta::rmaMv::ParamSpec> s = std::get<1>(__e195);
-    if ((((((js::deref(s, "group")->group != std::string_view("rho", 3)) && (js::deref(s, "group")->group != std::string_view("phi", 3)))) || js::seq(js::deref(s, "inert")->inert, true)) || !js::Number::isFinite(js::deref(s, "upper")->upper))) {
-      continue;
-    }  // rmaMv.ts:2315
-    double v = js::get(js::deref(js::opt_ref(opt), "theta")->theta, i);  // rmaMv.ts:2316
-    double lo = js::deref(s, "lower")->lower;  // rmaMv.ts:2316
-    double hi = js::deref(s, "upper")->upper;  // rmaMv.ts:2316
-    if (!(((v <= lo) || (v >= hi)))) {
-      continue;
-    }  // rmaMv.ts:2317
-    js::Array<double> st = js::deref(js::opt_ref(opt), "theta")->theta.slice();  // rmaMv.ts:2318
-    (js::ref(st, i) = ((v <= lo) ? (lo + (0.75 * ((hi - lo)))) : (lo + (0.25 * ((hi - lo))))));  // rmaMv.ts:2319
-    try {
-      js::Obj<::rs::_anon::maximise_Result> o = js::fn_of(ascend, "ascend")(js::fn_of(possible, "possible")(st), maxiter);  // rmaMv.ts:2321
-      if ((js::deref(js::deref(o, "cur")->cur, "ll")->ll > js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll)) {
         (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>(o));  // rmaMv.ts:2322
       }  // rmaMv.ts:2322
     }
     catch (...) {
+      js::Caught e = js::Caught::current();
+      (js::is_unset(firstError) ? (firstError = js::cast<js::Value>(e)) : firstError);  // rmaMv.ts:2323
+    }
+  }  // rmaMv.ts:2315
+  if (js::is_null(opt)) {
+    throw js::thrown(firstError);  // rmaMv.ts:2325
+  }  // rmaMv.ts:2325
+  for (const auto& __e197 : js::arg_copy(js::Array_from<js::Value>((follow ? js::cast<std::variant<js::Array<js::Undefined>, js::Iter<std::tuple<double, js::Obj<::rs::meta::rmaMv::ParamSpec>>>>>(js::Array<js::Undefined>{}) : js::cast<std::variant<js::Array<js::Undefined>, js::Iter<std::tuple<double, js::Obj<::rs::meta::rmaMv::ParamSpec>>>>>(js::cast<js::Iter<std::tuple<double, js::Obj<::rs::meta::rmaMv::ParamSpec>>>>(free.entries())))))) {
+    std::tuple<double, js::Obj<::rs::meta::rmaMv::ParamSpec>> __e196 = js::cast<std::tuple<double, js::Obj<::rs::meta::rmaMv::ParamSpec>>>(__e197);
+    double i = std::get<0>(__e196);
+    js::Obj<::rs::meta::rmaMv::ParamSpec> s = std::get<1>(__e196);
+    if ((((((js::deref(s, "group")->group != std::string_view("rho", 3)) && (js::deref(s, "group")->group != std::string_view("phi", 3)))) || js::seq(js::deref(s, "inert")->inert, true)) || !js::Number::isFinite(js::deref(s, "upper")->upper))) {
+      continue;
+    }  // rmaMv.ts:2330
+    double v = js::get(js::deref(js::opt_ref(opt), "theta")->theta, i);  // rmaMv.ts:2331
+    double lo = js::deref(s, "lower")->lower;  // rmaMv.ts:2331
+    double hi = js::deref(s, "upper")->upper;  // rmaMv.ts:2331
+    if (!(((v <= lo) || (v >= hi)))) {
+      continue;
+    }  // rmaMv.ts:2332
+    js::Array<double> st = js::deref(js::opt_ref(opt), "theta")->theta.slice();  // rmaMv.ts:2333
+    (js::ref(st, i) = ((v <= lo) ? (lo + (0.75 * ((hi - lo)))) : (lo + (0.25 * ((hi - lo))))));  // rmaMv.ts:2334
+    try {
+      js::Obj<::rs::_anon::maximise_Result> o = js::fn_of(ascend, "ascend")(js::fn_of(possible, "possible")(st), maxiter);  // rmaMv.ts:2336
+      if ((js::deref(js::deref(o, "cur")->cur, "ll")->ll > js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll)) {
+        (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>(o));  // rmaMv.ts:2337
+      }  // rmaMv.ts:2337
+    }
+    catch (...) {
 
     }
-  }  // rmaMv.ts:2314
+  }  // rmaMv.ts:2329
   if ((!follow && (js::length(spatialAt) > 0.0))) {
-    js::fn_of(overRanges, "overRanges")(js::Array<js::Array<double>>{js::deref(js::opt_ref(opt), "theta")->theta}, true);  // rmaMv.ts:2325
-  }  // rmaMv.ts:2325
-  js::Set<js::Obj<::rs::meta::rmaMv::InnerTerm>> flat = js::Set<js::Obj<::rs::meta::rmaMv::InnerTerm>>();  // rmaMv.ts:2326
-  double found = js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll;  // rmaMv.ts:2327
+    js::fn_of(overRanges, "overRanges")(js::Array<js::Array<double>>{js::deref(js::opt_ref(opt), "theta")->theta}, true);  // rmaMv.ts:2340
+  }  // rmaMv.ts:2340
+  js::Set<js::Obj<::rs::meta::rmaMv::InnerTerm>> flat = js::Set<js::Obj<::rs::meta::rmaMv::InnerTerm>>();  // rmaMv.ts:2341
+  double found = js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll;  // rmaMv.ts:2342
   if ((!follow && smoothly)) {
     auto take = [&](js::Array<double> st) -> void {
-  double better = (js::deref(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "cur")->cur, "ll")->ll + (1e-7 * ((1.0 + (js::Math::abs(js::deref(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "cur")->cur, "ll")->ll) * 0.001)))));  // rmaMv.ts:2334
+  double better = (js::deref(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "cur")->cur, "ll")->ll + (1e-7 * ((1.0 + (js::Math::abs(js::deref(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "cur")->cur, "ll")->ll) * 0.001)))));  // rmaMv.ts:2349
   try {
-    js::Opt<js::Obj<::rs::_anon::evaluate_Result>> there = js::deref(model, "evaluate")->evaluate(st, false);  // rmaMv.ts:2337
-    if (!(((js::nullish<double>([&]() -> js::Opt<double> { auto __o197 = there; if (js::is_nullish(__o197)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::_anon::evaluate_Result>>(__o197), "ll")->ll); }(), [&]() { return (-js::Infinity); })) > better))) {
-      return;  // rmaMv.ts:2338
-    }  // rmaMv.ts:2338
-    js::Obj<::rs::_anon::maximise_Result> o = js::fn_of(ascend, "ascend")(js::fn_of(possible, "possible")(st), js::Math::min(maxiter, 100.0));  // rmaMv.ts:2340
+    js::Opt<js::Obj<::rs::_anon::evaluate_Result>> there = js::deref(model, "evaluate")->evaluate(st, false);  // rmaMv.ts:2352
+    if (!(((js::nullish<double>([&]() -> js::Opt<double> { auto __o198 = there; if (js::is_nullish(__o198)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::_anon::evaluate_Result>>(__o198), "ll")->ll); }(), [&]() { return (-js::Infinity); })) > better))) {
+      return;  // rmaMv.ts:2353
+    }  // rmaMv.ts:2353
+    js::Obj<::rs::_anon::maximise_Result> o = js::fn_of(ascend, "ascend")(js::fn_of(possible, "possible")(st), js::Math::min(maxiter, 100.0));  // rmaMv.ts:2355
     if ((partial.some([&](js::Opt<std::function<bool(js::Array<js::Array<double>>, js::Opt<bool>)>> z) -> bool { return !js::is_undefined(z); }) && (js::deref(js::cast<js::Obj<::rs::_anon::evaluate_Result>>(there), "ll")->ll > js::deref(js::deref(o, "cur")->cur, "ll")->ll))) {
-      (o = [&]() { auto __o198 = js::make<::rs::_anon::maximise_Result>(); __o198->theta = st; __o198->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(there); __o198->iterations = js::deref(o, "iterations")->iterations; return __o198; }());  // rmaMv.ts:2342
-    }  // rmaMv.ts:2342
+      (o = [&]() { auto __o199 = js::make<::rs::_anon::maximise_Result>(); __o199->theta = st; __o199->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(there); __o199->iterations = js::deref(o, "iterations")->iterations; return __o199; }());  // rmaMv.ts:2357
+    }  // rmaMv.ts:2357
     if ((js::deref(js::deref(o, "cur")->cur, "ll")->ll > better)) {
-      (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>(o));  // rmaMv.ts:2343
-    }  // rmaMv.ts:2343
+      (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>(o));  // rmaMv.ts:2358
+    }  // rmaMv.ts:2358
   }
   catch (...) {
 
   }
-};  // rmaMv.ts:2333
-    ::rs::meta::rmaMv::smoothStarts(model, free, innerTerms, js::arg_copy(js::deref(js::opt_ref(opt), "theta")->theta), total, js::cast<std::function<bool(js::Array<double>)>>(validG), js::arg_copy(js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined)), js::cast<js::Opt<js::Array<js::Array<double>>>>(near_), js::cast<js::Opt<double>>(500.0), js::cast<js::Opt<bool>>((wide || (js::length(spatialAt) > 0.0)))).forEach(take);  // rmaMv.ts:2346
+};  // rmaMv.ts:2348
+    ::rs::meta::rmaMv::smoothStarts(model, free, innerTerms, js::arg_copy(js::deref(js::opt_ref(opt), "theta")->theta), total, js::cast<std::function<bool(js::Array<double>)>>(validG), js::arg_copy(js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined)), js::cast<js::Opt<js::Array<js::Array<double>>>>(near_), js::cast<js::Opt<double>>(500.0), js::cast<js::Opt<bool>>((wide || (js::length(spatialAt) > 0.0)))).forEach(take);  // rmaMv.ts:2361
     if ((matrices && ::rs::meta::rmaMv::isAtEdge(innerTerms, js::arg_copy(js::deref(model, "full")->full(js::deref(js::opt_ref(opt), "theta")->theta)), total))) {
-      js::Array<js::Array<double>> scattered = ::rs::meta::rmaMv::smoothStarts(model, free, innerTerms, js::arg_copy(js::deref(js::opt_ref(opt), "theta")->theta), total, js::cast<std::function<bool(js::Array<double>)>>(validG), js::arg_copy(js::cast<js::Opt<js::Array<js::Array<double>>>>(::rs::meta::rmaMv::scatteredStarts(model, free, innerTerms, js::arg_copy(js::deref(js::opt_ref(opt), "theta")->theta), total, (wide ? 8.0 : 40.0)))), js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array<js::Undefined>{}), js::cast<js::Opt<double>>(25.0), js::cast<js::Opt<bool>>(true));  // rmaMv.ts:2351
-      js::Array<js::Obj<::rs::_anon::rangeSearch_Anon>> best = js::cast<js::Array<js::Obj<::rs::_anon::rangeSearch_Anon>>>(scattered.map([&](js::Array<double> theta) -> js::Obj<::rs::_anon::rangeSearch_Anon> { return ([&]() { auto __o199 = js::make<::rs::_anon::rangeSearch_Anon>(); __o199->theta = theta; __o199->ll = js::deref(model, "logLikelihood")->logLikelihood(theta); return __o199; }()); })).filter([&](js::Obj<::rs::_anon::rangeSearch_Anon> z) -> bool { return (js::deref(z, "ll")->ll > (js::deref(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "cur")->cur, "ll")->ll - 2.0)); }).sort([&](js::Obj<::rs::_anon::rangeSearch_Anon> a, js::Obj<::rs::_anon::rangeSearch_Anon> b) -> double { return (js::deref(b, "ll")->ll - js::deref(a, "ll")->ll); }).slice(0.0, js::cast<js::Opt<double>>(5.0));  // rmaMv.ts:2352
-      ::rs::meta::rmaMv::smoothStarts(model, free, innerTerms, js::arg_copy(js::deref(js::opt_ref(opt), "theta")->theta), total, js::cast<std::function<bool(js::Array<double>)>>(validG), js::arg_copy(js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(best.map([&](js::Obj<::rs::_anon::rangeSearch_Anon> z) -> js::Array<double> { return js::deref(z, "theta")->theta; })))), js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array<js::Undefined>{}), js::cast<js::Opt<double>>(500.0), js::cast<js::Opt<bool>>(true)).forEach(take);  // rmaMv.ts:2353
-    }  // rmaMv.ts:2349
-  }  // rmaMv.ts:2332
+      js::Array<js::Array<double>> scattered = ::rs::meta::rmaMv::smoothStarts(model, free, innerTerms, js::arg_copy(js::deref(js::opt_ref(opt), "theta")->theta), total, js::cast<std::function<bool(js::Array<double>)>>(validG), js::arg_copy(js::cast<js::Opt<js::Array<js::Array<double>>>>(::rs::meta::rmaMv::scatteredStarts(model, free, innerTerms, js::arg_copy(js::deref(js::opt_ref(opt), "theta")->theta), total, (wide ? 8.0 : 40.0)))), js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array<js::Undefined>{}), js::cast<js::Opt<double>>(25.0), js::cast<js::Opt<bool>>(true));  // rmaMv.ts:2366
+      js::Array<js::Obj<::rs::_anon::rangeSearch_Anon>> best = js::cast<js::Array<js::Obj<::rs::_anon::rangeSearch_Anon>>>(scattered.map([&](js::Array<double> theta) -> js::Obj<::rs::_anon::rangeSearch_Anon> { return ([&]() { auto __o200 = js::make<::rs::_anon::rangeSearch_Anon>(); __o200->theta = theta; __o200->ll = js::deref(model, "logLikelihood")->logLikelihood(theta); return __o200; }()); })).filter([&](js::Obj<::rs::_anon::rangeSearch_Anon> z) -> bool { return (js::deref(z, "ll")->ll > (js::deref(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "cur")->cur, "ll")->ll - 2.0)); }).sort([&](js::Obj<::rs::_anon::rangeSearch_Anon> a, js::Obj<::rs::_anon::rangeSearch_Anon> b) -> double { return (js::deref(b, "ll")->ll - js::deref(a, "ll")->ll); }).slice(0.0, js::cast<js::Opt<double>>(5.0));  // rmaMv.ts:2367
+      ::rs::meta::rmaMv::smoothStarts(model, free, innerTerms, js::arg_copy(js::deref(js::opt_ref(opt), "theta")->theta), total, js::cast<std::function<bool(js::Array<double>)>>(validG), js::arg_copy(js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(best.map([&](js::Obj<::rs::_anon::rangeSearch_Anon> z) -> js::Array<double> { return js::deref(z, "theta")->theta; })))), js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array<js::Undefined>{}), js::cast<js::Opt<double>>(500.0), js::cast<js::Opt<bool>>(true)).forEach(take);  // rmaMv.ts:2368
+    }  // rmaMv.ts:2364
+  }  // rmaMv.ts:2347
   if ((((!follow && !matrices) && innerTerms.some(std::function<bool(js::Obj<::rs::meta::rmaMv::InnerTerm>)>(::rs::meta::rmaMv::isPair))) && (js::length(free) > 2.0))) {
-    auto reach = [&](js::Array<js::Array<double>> from, double steps) -> js::Array<js::Obj<::rs::meta::rmaMv::Found>> { return js::cast<js::Array<js::Obj<::rs::meta::rmaMv::Found>>>(from.flatMap([&](js::Array<double> theta) -> std::variant<js::Array<js::Undefined>, js::Obj<::rs::meta::rmaMv::Found>> { return js::nullish<std::variant<js::Array<js::Undefined>, js::Obj<::rs::meta::rmaMv::Found>>>(::rs::meta::rmaMv::settle(model, innerTerms, free, theta, lowerB, upperB, total, (-1.0), 0.0, js::Infinity, steps), [&]() { return js::cast<std::variant<js::Array<js::Undefined>, js::Obj<::rs::meta::rmaMv::Found>>>(js::Array<js::Undefined>{}); }); })).sort([&](js::Obj<::rs::meta::rmaMv::Found> a, js::Obj<::rs::meta::rmaMv::Found> b) -> double { return (js::deref(b, "ll")->ll - js::deref(a, "ll")->ll); }); };  // rmaMv.ts:2358
-    js::Array<js::Obj<::rs::meta::rmaMv::Found>> few = js::fn_of(reach, "reach")(::rs::meta::rmaMv::scatteredStarts(model, free, innerTerms, js::arg_copy(js::deref(js::opt_ref(opt), "theta")->theta), total, js::Math::min(50.0, js::Math::ceil((3000.0 / k)))), 6.0).slice(0.0, js::cast<js::Opt<double>>(6.0));  // rmaMv.ts:2361
+    auto reach = [&](js::Array<js::Array<double>> from, double steps) -> js::Array<js::Obj<::rs::meta::rmaMv::Found>> { return js::cast<js::Array<js::Obj<::rs::meta::rmaMv::Found>>>(from.flatMap([&](js::Array<double> theta) -> std::variant<js::Array<js::Undefined>, js::Obj<::rs::meta::rmaMv::Found>> { return js::nullish<std::variant<js::Array<js::Undefined>, js::Obj<::rs::meta::rmaMv::Found>>>(::rs::meta::rmaMv::settle(model, innerTerms, free, theta, lowerB, upperB, total, (-1.0), 0.0, js::Infinity, steps), [&]() { return js::cast<std::variant<js::Array<js::Undefined>, js::Obj<::rs::meta::rmaMv::Found>>>(js::Array<js::Undefined>{}); }); })).sort([&](js::Obj<::rs::meta::rmaMv::Found> a, js::Obj<::rs::meta::rmaMv::Found> b) -> double { return (js::deref(b, "ll")->ll - js::deref(a, "ll")->ll); }); };  // rmaMv.ts:2373
+    js::Array<js::Obj<::rs::meta::rmaMv::Found>> few = js::fn_of(reach, "reach")(::rs::meta::rmaMv::scatteredStarts(model, free, innerTerms, js::arg_copy(js::deref(js::opt_ref(opt), "theta")->theta), total, js::Math::min(50.0, js::Math::ceil((3000.0 / k)))), 6.0).slice(0.0, js::cast<js::Opt<double>>(6.0));  // rmaMv.ts:2376
     js::Array<js::Obj<::rs::_anon::rangeSearch_Anon>> large = js::cast<js::Array<js::Obj<::rs::_anon::rangeSearch_Anon>>>((((k > 30.0) ? js::cast<js::Array<double>>(js::Array<js::Undefined>{}) : js::Array<double>{(-0.5), 0.0, 0.5})).flatMap([&](double r) -> js::Array<js::Obj<::rs::_anon::rangeSearch_Anon>> {
-  js::Array<double> from = js::fn_of(possible, "possible")(js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> double { return ((((js::deref(s, "term")->term < 0.0) || !::rs::meta::rmaMv::isPair(js::arg_copy(js::get(innerTerms, js::deref(s, "term")->term)))) ? js::get(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "theta")->theta, js::ii(i)) : (js::fn_of(isRho, "isRho")(s) ? r : (50.0 * total)))); })));  // rmaMv.ts:2364
+  js::Array<double> from = js::fn_of(possible, "possible")(js::cast<js::Array<double>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> double { return ((((js::deref(s, "term")->term < 0.0) || !::rs::meta::rmaMv::isPair(js::arg_copy(js::get(innerTerms, js::deref(s, "term")->term)))) ? js::get(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "theta")->theta, js::ii(i)) : (js::fn_of(isRho, "isRho")(s) ? r : (50.0 * total)))); })));  // rmaMv.ts:2379
   try {
-    js::Obj<::rs::_anon::maximise_Result> o = ::rs::meta::rmaMv::maximise(model, from, lowerB, upperB, js::Math::min(maxiter, 100.0), js::cast<std::function<bool(js::Array<double>)>>(validG));  // rmaMv.ts:2365
-    return js::Array<js::Obj<::rs::_anon::rangeSearch_Anon>>{[&]() { auto __o200 = js::make<::rs::_anon::rangeSearch_Anon>(); __o200->theta = js::deref(o, "theta")->theta; __o200->ll = js::deref(js::deref(o, "cur")->cur, "ll")->ll; return __o200; }()};  // rmaMv.ts:2365
+    js::Obj<::rs::_anon::maximise_Result> o = ::rs::meta::rmaMv::maximise(model, from, lowerB, upperB, js::Math::min(maxiter, 100.0), js::cast<std::function<bool(js::Array<double>)>>(validG));  // rmaMv.ts:2380
+    return js::Array<js::Obj<::rs::_anon::rangeSearch_Anon>>{[&]() { auto __o201 = js::make<::rs::_anon::rangeSearch_Anon>(); __o201->theta = js::deref(o, "theta")->theta; __o201->ll = js::deref(js::deref(o, "cur")->cur, "ll")->ll; return __o201; }()};  // rmaMv.ts:2380
   }
   catch (...) {
-    return js::cast<js::Array<js::Obj<::rs::_anon::rangeSearch_Anon>>>(js::Array<js::Undefined>{});  // rmaMv.ts:2365
+    return js::cast<js::Array<js::Obj<::rs::_anon::rangeSearch_Anon>>>(js::Array<js::Undefined>{});  // rmaMv.ts:2380
   }
   return js::cast<js::Array<js::Obj<::rs::_anon::rangeSearch_Anon>>>(js::undefined);  // (the end of the function)
-}));  // rmaMv.ts:2363
-    for (js::Obj<::rs::meta::rmaMv::Found> __e201 : js::arg_copy(js::array_lit<js::Obj<::rs::meta::rmaMv::Found>>{js::spread(js::fn_of(reach, "reach")(js::cast<js::Array<js::Array<double>>>(few.map([&](js::Obj<::rs::meta::rmaMv::Found> z) -> js::Array<double> { return js::deref(z, "theta")->theta; })), 40.0)), js::spread(large)}.a.sort([&](js::Obj<::rs::meta::rmaMv::Found> a, js::Obj<::rs::meta::rmaMv::Found> b) -> double { return (js::deref(b, "ll")->ll - js::deref(a, "ll")->ll); }).slice(0.0, js::cast<js::Opt<double>>(2.0)))) {
-      js::Array<double> theta = js::deref(__e201, "theta")->theta;
-      double ll = js::deref(__e201, "ll")->ll;
+}));  // rmaMv.ts:2378
+    for (js::Obj<::rs::meta::rmaMv::Found> __e202 : js::arg_copy(js::array_lit<js::Obj<::rs::meta::rmaMv::Found>>{js::spread(js::fn_of(reach, "reach")(js::cast<js::Array<js::Array<double>>>(few.map([&](js::Obj<::rs::meta::rmaMv::Found> z) -> js::Array<double> { return js::deref(z, "theta")->theta; })), 40.0)), js::spread(large)}.a.sort([&](js::Obj<::rs::meta::rmaMv::Found> a, js::Obj<::rs::meta::rmaMv::Found> b) -> double { return (js::deref(b, "ll")->ll - js::deref(a, "ll")->ll); }).slice(0.0, js::cast<js::Opt<double>>(2.0)))) {
+      js::Array<double> theta = js::deref(__e202, "theta")->theta;
+      double ll = js::deref(__e202, "ll")->ll;
       if (!((ll > (js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll + (1e-7 * ((1.0 + (js::Math::abs(js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll) * 0.001)))))))) {
         break;
-      }  // rmaMv.ts:2368
-      js::Obj<::rs::_anon::maximise_Result> o = js::fn_of(ascend, "ascend")(theta, maxiter);  // rmaMv.ts:2369
+      }  // rmaMv.ts:2383
+      js::Obj<::rs::_anon::maximise_Result> o = js::fn_of(ascend, "ascend")(theta, maxiter);  // rmaMv.ts:2384
       if ((js::deref(js::deref(o, "cur")->cur, "ll")->ll > js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll)) {
-        (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>(o));  // rmaMv.ts:2370
-      }  // rmaMv.ts:2370
-    }  // rmaMv.ts:2367
-  }  // rmaMv.ts:2357
-  bool initGiven = (follow || (!js::seq(js::field_get<js::Opt<bool>>(refit, ::rs::meta::rmaMv::SEARCH_ALL), true) && js::Array<js::Opt<js::Array<double>>>{js::deref(init, "sigma2Init")->sigma2Init, js::deref(init, "tau2Init")->tau2Init, js::deref(init, "rhoInit")->rhoInit, js::deref(init, "gamma2Init")->gamma2Init, js::deref(init, "phiInit")->phiInit}.some([&](js::Opt<js::Array<double>> z) -> bool { return !js::is_undefined(z); })));  // rmaMv.ts:2376
+        (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>(o));  // rmaMv.ts:2385
+      }  // rmaMv.ts:2385
+    }  // rmaMv.ts:2382
+  }  // rmaMv.ts:2372
+  bool initGiven = (follow || (!js::seq(js::field_get<js::Opt<bool>>(refit, ::rs::meta::rmaMv::SEARCH_ALL), true) && js::Array<js::Opt<js::Array<double>>>{js::deref(init, "sigma2Init")->sigma2Init, js::deref(init, "tau2Init")->tau2Init, js::deref(init, "rhoInit")->rhoInit, js::deref(init, "gamma2Init")->gamma2Init, js::deref(init, "phiInit")->phiInit}.some([&](js::Opt<js::Array<double>> z) -> bool { return !js::is_undefined(z); })));  // rmaMv.ts:2391
   for (double round = 0.0; ((!initGiven && (js::length(free) > 0.0)) && (round < 10.0)); round++) {
-    double here = js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll;  // rmaMv.ts:2378
-    double better = (here + (1e-9 * js::Math::max(1.0, js::Math::abs(here))));  // rmaMv.ts:2378
-    js::Array<js::Array<double>> starts = js::cast<js::Array<js::Array<double>>>(::rs::meta::rmaMv::otherMaxima(model, free, js::arg_copy(js::deref(js::opt_ref(opt), "theta")->theta), here, js::cast<std::function<bool(js::Array<double>)>>(validG)).slice(0.0, js::cast<js::Opt<double>>(10.0)).map([&](js::Obj<::rs::_anon::otherMaxima_ResultItem> z) -> js::Array<double> { return js::deref(z, "theta")->theta; }));  // rmaMv.ts:2379
-    bool smooth = free.some([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3)))) && js::Number::isFinite(js::deref(s, "upper")->upper)); });  // rmaMv.ts:2381
+    double here = js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll;  // rmaMv.ts:2393
+    double better = (here + (1e-9 * js::Math::max(1.0, js::Math::abs(here))));  // rmaMv.ts:2393
+    js::Array<js::Array<double>> starts = js::cast<js::Array<js::Array<double>>>(::rs::meta::rmaMv::otherMaxima(model, free, js::arg_copy(js::deref(js::opt_ref(opt), "theta")->theta), here, js::cast<std::function<bool(js::Array<double>)>>(validG)).slice(0.0, js::cast<js::Opt<double>>(10.0)).map([&](js::Obj<::rs::_anon::otherMaxima_ResultItem> z) -> js::Array<double> { return js::deref(z, "theta")->theta; }));  // rmaMv.ts:2394
+    bool smooth = free.some([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((((js::deref(s, "group")->group == std::string_view("rho", 3)) || (js::deref(s, "group")->group == std::string_view("phi", 3)))) && js::Number::isFinite(js::deref(s, "upper")->upper)); });  // rmaMv.ts:2396
     if (smooth) {
       js::Array<js::Array<double>> few = js::cast<js::Array<js::Array<double>>>(starts.slice(0.0, js::cast<js::Opt<double>>(5.0)).flatMap([&](js::Array<double> theta) -> js::Array<js::Array<double>> {
   try {
-    return js::Array<js::Array<double>>{js::deref(js::fn_of(ascend, "ascend")(theta, js::Math::min(maxiter, 30.0)), "theta")->theta};  // rmaMv.ts:2384
+    return js::Array<js::Array<double>>{js::deref(js::fn_of(ascend, "ascend")(theta, js::Math::min(maxiter, 30.0)), "theta")->theta};  // rmaMv.ts:2399
   }
   catch (...) {
-    return js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{});  // rmaMv.ts:2384
+    return js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{});  // rmaMv.ts:2399
   }
   return js::cast<js::Array<js::Array<double>>>(js::undefined);  // (the end of the function)
-}));  // rmaMv.ts:2384
-      (starts = js::array_lit<js::Array<double>>{js::spread(::rs::meta::rmaMv::smoothStarts(model, free, innerTerms, js::arg_copy(js::deref(js::opt_ref(opt), "theta")->theta), total, js::cast<std::function<bool(js::Array<double>)>>(validG), js::cast<js::Opt<js::Array<js::Array<double>>>>(starts), js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array<js::Undefined>{}), js::cast<js::Opt<double>>(500.0), js::cast<js::Opt<bool>>((wide || (js::length(spatialAt) > 0.0))))), js::spread(few)}.a.filter([&](js::Array<double> theta) -> bool { return (js::deref(model, "logLikelihood")->logLikelihood(theta) > better); }));  // rmaMv.ts:2385
-    }  // rmaMv.ts:2383
+}));  // rmaMv.ts:2399
+      (starts = js::array_lit<js::Array<double>>{js::spread(::rs::meta::rmaMv::smoothStarts(model, free, innerTerms, js::arg_copy(js::deref(js::opt_ref(opt), "theta")->theta), total, js::cast<std::function<bool(js::Array<double>)>>(validG), js::cast<js::Opt<js::Array<js::Array<double>>>>(starts), js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array<js::Undefined>{}), js::cast<js::Opt<double>>(500.0), js::cast<js::Opt<bool>>((wide || (js::length(spatialAt) > 0.0))))), js::spread(few)}.a.filter([&](js::Array<double> theta) -> bool { return (js::deref(model, "logLikelihood")->logLikelihood(theta) > better); }));  // rmaMv.ts:2400
+    }  // rmaMv.ts:2398
     for (js::Array<double> theta : js::arg_copy(starts)) {
       try {
-        js::Obj<::rs::_anon::maximise_Result> o = js::fn_of(ascend, "ascend")(theta, maxiter);  // rmaMv.ts:2389
+        js::Obj<::rs::_anon::maximise_Result> o = js::fn_of(ascend, "ascend")(theta, maxiter);  // rmaMv.ts:2404
         if (((js::deref(js::deref(o, "cur")->cur, "ll")->ll > js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll) && (js::deref(js::deref(o, "cur")->cur, "ll")->ll > better))) {
-          (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>(o));  // rmaMv.ts:2390
-        }  // rmaMv.ts:2390
+          (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>(o));  // rmaMv.ts:2405
+        }  // rmaMv.ts:2405
       }
       catch (...) {
 
       }
-    }  // rmaMv.ts:2387
+    }  // rmaMv.ts:2402
     if (!((js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll > better))) {
       break;
-    }  // rmaMv.ts:2393
-  }  // rmaMv.ts:2377
+    }  // rmaMv.ts:2408
+  }  // rmaMv.ts:2392
   if (((!follow && (js::length(spatialAt) > 0.0)) && (js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll > (found + 0.000001)))) {
-    js::fn_of(overRanges, "overRanges")(js::Array<js::Array<double>>{js::deref(js::opt_ref(opt), "theta")->theta}, true);  // rmaMv.ts:2395
-  }  // rmaMv.ts:2395
-  double same = js::Math::max(0.000001, (1e-14 * js::cast<double>(y.reduce([&](double s, double _u, double i) -> double { return (s + (((total + vbar)) / (js::logical_or<double>(js::get(Vk, js::ii(((i * k) + i))), [&]() { return js::Infinity; })))); }, 0.0))));  // rmaMv.ts:2399
+    js::fn_of(overRanges, "overRanges")(js::Array<js::Array<double>>{js::deref(js::opt_ref(opt), "theta")->theta}, true);  // rmaMv.ts:2410
+  }  // rmaMv.ts:2410
+  double same = js::Math::max(0.000001, (1e-14 * js::cast<double>(y.reduce([&](double s, double _u, double i) -> double { return (s + (((total + vbar)) / (js::logical_or<double>(js::get(Vk, js::ii(((i * k) + i))), [&]() { return js::Infinity; })))); }, 0.0))));  // rmaMv.ts:2414
   if (!follow) {
     for (double at : js::arg_copy(spatialAt)) {
-      auto __d202 = js::get(free, at);  // rmaMv.ts:2401
-      double term = js::deref(__d202, "term")->term;
-      js::Obj<::rs::meta::rmaMv::InnerTerm> t = js::get(innerTerms, term);  // rmaMv.ts:2401
-      double r = js::get(js::deref(js::opt_ref(opt), "theta")->theta, at);  // rmaMv.ts:2403
+      auto __d203 = js::get(free, at);  // rmaMv.ts:2416
+      double term = js::deref(__d203, "term")->term;
+      js::Obj<::rs::meta::rmaMv::InnerTerm> t = js::get(innerTerms, term);  // rmaMv.ts:2416
+      double r = js::get(js::deref(js::opt_ref(opt), "theta")->theta, at);  // rmaMv.ts:2418
       if (((r > 0.0) && js::Array_from_length<double>((js::length(js::deref(t, "pairs")->pairs) / 4.0), [&](js::Value _u, double z) -> double { return js::get(js::cast<js::Float64Array>(js::deref(t, "dist")->dist), ((js::get(js::deref(t, "pairs")->pairs, js::ii(((4.0 * z) + 2.0))) * js::deref(t, "J")->J) + js::get(js::deref(t, "pairs")->pairs, js::ii(((4.0 * z) + 3.0))))); }).every([&](double d) -> bool { return ((d == 0.0) || (::rs::meta::rmaMv::spatialCorr(js::arg_copy(js::deref(t, "struct")->struct_), d, r)[0] == (-1.0))); }))) {
-        js::Array<double> theta = js::cast<js::Array<double>>(js::deref(js::opt_ref(opt), "theta")->theta.map([&](double z, double i) -> double { return (((i == at) ? 0.0 : z)); }));  // rmaMv.ts:2405
-        js::Opt<js::Obj<::rs::_anon::evaluate_Result>> cur = js::deref(model, "evaluate")->evaluate(theta, false);  // rmaMv.ts:2405
+        js::Array<double> theta = js::cast<js::Array<double>>(js::deref(js::opt_ref(opt), "theta")->theta.map([&](double z, double i) -> double { return (((i == at) ? 0.0 : z)); }));  // rmaMv.ts:2420
+        js::Opt<js::Obj<::rs::_anon::evaluate_Result>> cur = js::deref(model, "evaluate")->evaluate(theta, false);  // rmaMv.ts:2420
         if (!js::is_null(cur)) {
-          (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>([&]() { auto __o203 = js::make<::rs::_anon::maximise_Result>(); js::spread_fields(__o203, opt); __o203->theta = theta; __o203->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(cur); return __o203; }()));  // rmaMv.ts:2406
-        }  // rmaMv.ts:2406
+          (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>([&]() { auto __o204 = js::make<::rs::_anon::maximise_Result>(); js::spread_fields(__o204, opt); __o204->theta = theta; __o204->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(cur); return __o204; }()));  // rmaMv.ts:2421
+        }  // rmaMv.ts:2421
         continue;
-      }  // rmaMv.ts:2404
-      double tau = free.findIndex([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "term")->term == term) && !js::fn_of(isRho, "isRho")(s)); });  // rmaMv.ts:2409
-      double longest = ::rs::meta::rmaMv::largestDistance(t);  // rmaMv.ts:2409
+      }  // rmaMv.ts:2419
+      double tau = free.findIndex([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "term")->term == term) && !js::fn_of(isRho, "isRho")(s)); });  // rmaMv.ts:2424
+      double longest = ::rs::meta::rmaMv::largestDistance(t);  // rmaMv.ts:2424
       auto moveTo = [&](double r) -> bool {
-  double by = js::pow(((r / js::get(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "theta")->theta, at))), ::rs::meta::rmaMv::growth(t));  // rmaMv.ts:2412
-  js::Array<double> start = js::cast<js::Array<double>>(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "theta")->theta.map([&](double z, double j) -> double { return (((j == at) ? r : ((j == tau) ? (z * by) : z))); }));  // rmaMv.ts:2412
-  js::Opt<js::Obj<::rs::meta::rmaMv::Found>> there = [&]() -> js::Opt<js::Obj<::rs::meta::rmaMv::Found>> { auto __arg204 = model; auto __arg205 = innerTerms; auto __arg206 = free; auto __arg207 = start; auto __arg208 = js::arg_copy(js::cast<js::Array<double>>(lowerB.map([&](double z, double j) -> double { return (((j == at) ? r : z)); }))); auto __arg209 = js::arg_copy(js::cast<js::Array<double>>(upperB.map([&](double z, double j) -> double { return (((j == at) ? r : z)); }))); auto __arg210 = total; auto __arg211 = (-1.0); auto __arg212 = 0.0; auto __arg213 = js::Infinity; auto __arg214 = 40.0; return ::rs::meta::rmaMv::settle(__arg204, __arg205, __arg206, __arg207, __arg208, __arg209, __arg210, __arg211, __arg212, __arg213, __arg214); }();  // rmaMv.ts:2413
-  js::Opt<js::Obj<::rs::_anon::evaluate_Result>> cur = ((js::is_undefined(there) || !js::fn_of(validG, "validG")(js::deref(js::opt_ref(there), "theta")->theta, js::hole<js::Opt<bool>>())) ? js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::Null{}) : js::deref(model, "evaluate")->evaluate(js::deref(js::opt_ref(there), "theta")->theta, false));  // rmaMv.ts:2414
+  double by = js::pow(((r / js::get(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "theta")->theta, at))), ::rs::meta::rmaMv::growth(t));  // rmaMv.ts:2427
+  js::Array<double> start = js::cast<js::Array<double>>(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "theta")->theta.map([&](double z, double j) -> double { return (((j == at) ? r : ((j == tau) ? (z * by) : z))); }));  // rmaMv.ts:2427
+  js::Opt<js::Obj<::rs::meta::rmaMv::Found>> there = [&]() -> js::Opt<js::Obj<::rs::meta::rmaMv::Found>> { auto __arg205 = model; auto __arg206 = innerTerms; auto __arg207 = free; auto __arg208 = start; auto __arg209 = js::arg_copy(js::cast<js::Array<double>>(lowerB.map([&](double z, double j) -> double { return (((j == at) ? r : z)); }))); auto __arg210 = js::arg_copy(js::cast<js::Array<double>>(upperB.map([&](double z, double j) -> double { return (((j == at) ? r : z)); }))); auto __arg211 = total; auto __arg212 = (-1.0); auto __arg213 = 0.0; auto __arg214 = js::Infinity; auto __arg215 = 40.0; return ::rs::meta::rmaMv::settle(__arg205, __arg206, __arg207, __arg208, __arg209, __arg210, __arg211, __arg212, __arg213, __arg214, __arg215); }();  // rmaMv.ts:2428
+  js::Opt<js::Obj<::rs::_anon::evaluate_Result>> cur = ((js::is_undefined(there) || !js::fn_of(validG, "validG")(js::deref(js::opt_ref(there), "theta")->theta, js::hole<js::Opt<bool>>())) ? js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::Null{}) : js::deref(model, "evaluate")->evaluate(js::deref(js::opt_ref(there), "theta")->theta, false));  // rmaMv.ts:2429
   if ((js::is_null(cur) || !((js::deref(js::opt_ref(cur), "ll")->ll > (js::deref(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "cur")->cur, "ll")->ll - same))))) {
-    return false;  // rmaMv.ts:2415
-  }  // rmaMv.ts:2415
+    return false;  // rmaMv.ts:2430
+  }  // rmaMv.ts:2430
   if (((tau >= 0.0) && !((js::get(js::deref(js::cast<js::Obj<::rs::meta::rmaMv::Found>>(there), "theta")->theta, tau) > (1e-8 * total))))) {
-    js::Array<double> theta = js::cast<js::Array<double>>(js::deref(js::cast<js::Obj<::rs::meta::rmaMv::Found>>(there), "theta")->theta.map([&](double z, double j) -> double { return ((((j == at) || (j == tau)) ? 0.0 : z)); }));  // rmaMv.ts:2418
-    js::Opt<js::Obj<::rs::_anon::evaluate_Result>> none = js::deref(model, "evaluate")->evaluate(theta, false);  // rmaMv.ts:2418
+    js::Array<double> theta = js::cast<js::Array<double>>(js::deref(js::cast<js::Obj<::rs::meta::rmaMv::Found>>(there), "theta")->theta.map([&](double z, double j) -> double { return ((((j == at) || (j == tau)) ? 0.0 : z)); }));  // rmaMv.ts:2433
+    js::Opt<js::Obj<::rs::_anon::evaluate_Result>> none = js::deref(model, "evaluate")->evaluate(theta, false);  // rmaMv.ts:2433
     if ((!js::is_null(none) && (js::deref(js::opt_ref(none), "ll")->ll > (js::deref(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "cur")->cur, "ll")->ll - same)))) {
-      (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>([&]() { auto __o215 = js::make<::rs::_anon::maximise_Result>(); js::spread_fields(__o215, js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt)); __o215->theta = theta; __o215->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(none); return __o215; }()));  // rmaMv.ts:2419
-    }  // rmaMv.ts:2419
-    return false;  // rmaMv.ts:2420
-  }  // rmaMv.ts:2417
-  (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>([&]() { auto __o216 = js::make<::rs::_anon::maximise_Result>(); js::spread_fields(__o216, js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt)); __o216->theta = js::deref(js::cast<js::Obj<::rs::meta::rmaMv::Found>>(there), "theta")->theta; __o216->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(cur); return __o216; }()));  // rmaMv.ts:2422
-  return true;  // rmaMv.ts:2423
-};  // rmaMv.ts:2411
-      bool hasVariance = ((((tau < 0.0) ? js::deref(js::cast<js::Obj<::rs::meta::rmaMv::ParamSpec>>(params.find([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (js::deref(s, "term")->term == term); })), "value")->value : js::get(js::deref(js::opt_ref(opt), "theta")->theta, tau))) > (1e-8 * total));  // rmaMv.ts:2425
+      (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>([&]() { auto __o216 = js::make<::rs::_anon::maximise_Result>(); js::spread_fields(__o216, js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt)); __o216->theta = theta; __o216->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(none); return __o216; }()));  // rmaMv.ts:2434
+    }  // rmaMv.ts:2434
+    return false;  // rmaMv.ts:2435
+  }  // rmaMv.ts:2432
+  (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>([&]() { auto __o217 = js::make<::rs::_anon::maximise_Result>(); js::spread_fields(__o217, js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt)); __o217->theta = js::deref(js::cast<js::Obj<::rs::meta::rmaMv::Found>>(there), "theta")->theta; __o217->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(cur); return __o217; }()));  // rmaMv.ts:2437
+  return true;  // rmaMv.ts:2438
+};  // rmaMv.ts:2426
+      bool hasVariance = ((((tau < 0.0) ? js::deref(js::cast<js::Obj<::rs::meta::rmaMv::ParamSpec>>(params.find([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (js::deref(s, "term")->term == term); })), "value")->value : js::get(js::deref(js::opt_ref(opt), "theta")->theta, tau))) > (1e-8 * total));  // rmaMv.ts:2440
       if ((!hasVariance && (tau >= 0.0))) {
-        js::Array<double> theta = js::cast<js::Array<double>>(js::deref(js::opt_ref(opt), "theta")->theta.map([&](double z, double i) -> double { return ((((i == at) || (i == tau)) ? 0.0 : z)); }));  // rmaMv.ts:2428
-        js::Opt<js::Obj<::rs::_anon::evaluate_Result>> cur = js::deref(model, "evaluate")->evaluate(theta, false);  // rmaMv.ts:2428
+        js::Array<double> theta = js::cast<js::Array<double>>(js::deref(js::opt_ref(opt), "theta")->theta.map([&](double z, double i) -> double { return ((((i == at) || (i == tau)) ? 0.0 : z)); }));  // rmaMv.ts:2443
+        js::Opt<js::Obj<::rs::_anon::evaluate_Result>> cur = js::deref(model, "evaluate")->evaluate(theta, false);  // rmaMv.ts:2443
         if ((!js::is_null(cur) && (js::deref(js::opt_ref(cur), "ll")->ll > (js::deref(js::deref(js::opt_ref(opt), "cur")->cur, "ll")->ll - same)))) {
-          (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>([&]() { auto __o217 = js::make<::rs::_anon::maximise_Result>(); js::spread_fields(__o217, opt); __o217->theta = theta; __o217->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(cur); return __o217; }()));  // rmaMv.ts:2429
-        }  // rmaMv.ts:2429
-      }  // rmaMv.ts:2427
+          (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>([&]() { auto __o218 = js::make<::rs::_anon::maximise_Result>(); js::spread_fields(__o218, opt); __o218->theta = theta; __o218->cur = js::cast<js::Obj<::rs::_anon::evaluate_Result>>(cur); return __o218; }()));  // rmaMv.ts:2444
+        }  // rmaMv.ts:2444
+      }  // rmaMv.ts:2442
       if ((!hasVariance || !((js::get(js::deref(js::opt_ref(opt), "theta")->theta, at) > ((((js::deref(t, "struct")->struct_ == std::string_view("SPLIN", 5)) ? (1.0 - 1e-9) : 10.0)) * longest))))) {
         continue;
-      }  // rmaMv.ts:2431
+      }  // rmaMv.ts:2446
       if (((js::get(js::deref(js::opt_ref(opt), "theta")->theta, at) >= (js::get(upperB, at) * ((1.0 - 1e-9)))) || js::fn_of(moveTo, "moveTo")(js::get(upperB, at)))) {
         if (((js::deref(t, "struct")->struct_ == std::string_view("SPLIN", 5)) && (tau >= 0.0))) {
-          js::fn_of(moveTo, "moveTo")(longest);  // rmaMv.ts:2433
-        }  // rmaMv.ts:2433
-        js::cast<js::Set<js::Obj<::rs::meta::rmaMv::InnerTerm>>>(flat.add(t));  // rmaMv.ts:2434
-      }  // rmaMv.ts:2432
-    }  // rmaMv.ts:2400
-  }  // rmaMv.ts:2400
+          js::fn_of(moveTo, "moveTo")(longest);  // rmaMv.ts:2448
+        }  // rmaMv.ts:2448
+        js::cast<js::Set<js::Obj<::rs::meta::rmaMv::InnerTerm>>>(flat.add(t));  // rmaMv.ts:2449
+      }  // rmaMv.ts:2447
+    }  // rmaMv.ts:2415
+  }  // rmaMv.ts:2415
   free.forEach([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double i) -> void {
   if ((!js::is_undefined(js::deref(s, "most")->most) && (js::get(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "theta")->theta, js::ii(i)) >= (js::cast<double>(js::deref(s, "most")->most) * ((1.0 - 1e-9)))))) {
-    js::cast<js::Set<js::Obj<::rs::meta::rmaMv::InnerTerm>>>(flat.add(js::get(innerTerms, js::deref(s, "term")->term)));  // rmaMv.ts:2438
-  }  // rmaMv.ts:2438
-});  // rmaMv.ts:2438
+    js::cast<js::Set<js::Obj<::rs::meta::rmaMv::InnerTerm>>>(flat.add(js::get(innerTerms, js::deref(s, "term")->term)));  // rmaMv.ts:2453
+  }  // rmaMv.ts:2453
+});  // rmaMv.ts:2453
   if (!follow) {
     for (js::Obj<::rs::meta::rmaMv::InnerTerm> t : js::arg_copy(flat)) {
-      warnings.push(js::concat(js::String("The likelihood is flat or still rising towards large values of the variance and range of the "), js::deref(t, "struct")->struct_, js::String(" structure. They have no definite estimates: those given are values at which the likelihood is close to its limit.")));  // rmaMv.ts:2440
-    }  // rmaMv.ts:2439
-  }  // rmaMv.ts:2439
-  for (std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>> __e218 : js::arg_copy(spaces)) {
-    double q = js::visit_as<double>(__e218, [&](const auto& __v219) { return __v219->q; });
-    js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = js::visit_as<js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>>>(__e218, [&](const auto& __v220) { return __v220->own; });
+      warnings.push(js::concat(js::String("The likelihood is flat or still rising towards large values of the variance and range of the "), js::deref(t, "struct")->struct_, js::String(" structure. They have no definite estimates: those given are values at which the likelihood is close to its limit.")));  // rmaMv.ts:2455
+    }  // rmaMv.ts:2454
+  }  // rmaMv.ts:2454
+  for (std::variant<js::Obj<::rs::_anon::rmaMv_spacesItem2>, js::Obj<::rs::_anon::rmaMv_spacesItem>> __e219 : js::arg_copy(spaces)) {
+    double q = js::visit_as<double>(__e219, [&](const auto& __v220) { return __v220->q; });
+    js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> own = js::visit_as<js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>>>(__e219, [&](const auto& __v221) { return __v221->own; });
     if (((q < 3.0) || !own.some([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (js::seq(js::deref(s, "inert")->inert, true) && !js::deref(s, "fixed")->fixed); }))) {
       continue;
-    }  // rmaMv.ts:2444
-    js::Array<js::Array<double>> R = ::rs::meta::rmaMv::filledIn(q, own, js::arg_copy(::rs::meta::rmaMv::correlationMatrix(q, js::arg_copy(js::cast<js::Array<double>>(own.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return ((js::deref(s, "fixed")->fixed ? js::deref(s, "value")->value : js::get(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "theta")->theta, free.indexOf(s)))); }))))));  // rmaMv.ts:2445
-    js::Array<double> theta = js::deref(js::opt_ref(opt), "theta")->theta.slice();  // rmaMv.ts:2445
+    }  // rmaMv.ts:2459
+    js::Array<js::Array<double>> R = ::rs::meta::rmaMv::filledIn(q, own, js::arg_copy(::rs::meta::rmaMv::correlationMatrix(q, js::arg_copy(js::cast<js::Array<double>>(own.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return ((js::deref(s, "fixed")->fixed ? js::deref(s, "value")->value : js::get(js::deref(js::cast<js::Obj<::rs::_anon::maximise_Result>>(opt), "theta")->theta, free.indexOf(s)))); }))))));  // rmaMv.ts:2460
+    js::Array<double> theta = js::deref(js::opt_ref(opt), "theta")->theta.slice();  // rmaMv.ts:2460
     own.forEach([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s, double c) -> void {
-  auto __d221 = ::rs::meta::rmaMv::pairOf(q, c);  // rmaMv.ts:2446
-  double i = __d221[0];
-  double j = __d221[1];
-  double v = js::get(js::get_row(R, i), j);  // rmaMv.ts:2446
+  auto __d222 = ::rs::meta::rmaMv::pairOf(q, c);  // rmaMv.ts:2461
+  double i = __d222[0];
+  double j = __d222[1];
+  double v = js::get(js::get_row(R, i), j);  // rmaMv.ts:2461
   if (((js::seq(js::deref(s, "inert")->inert, true) && !js::deref(s, "fixed")->fixed) && !js::Number::isNaN(v))) {
-    (js::ref(theta, free.indexOf(s)) = v);  // rmaMv.ts:2446
-  }  // rmaMv.ts:2446
-});  // rmaMv.ts:2446
-    (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>([&]() { auto __o222 = js::make<::rs::_anon::maximise_Result>(); js::spread_fields(__o222, opt); __o222->theta = theta; __o222->cur = js::nullish<js::Obj<::rs::_anon::evaluate_Result>>(js::deref(model, "evaluate")->evaluate(theta, false), [&]() { return js::deref(js::opt_ref(opt), "cur")->cur; }); return __o222; }()));  // rmaMv.ts:2447
-  }  // rmaMv.ts:2443
-  js::Opt<js::Array<js::Array<double>>> vvc = js::hole<js::Opt<js::Array<js::Array<double>>>>();  // rmaMv.ts:2451
-  js::Opt<js::Array<js::String>> vvcNames = js::hole<js::Opt<js::Array<js::String>>>();  // rmaMv.ts:2451
+    (js::ref(theta, free.indexOf(s)) = v);  // rmaMv.ts:2461
+  }  // rmaMv.ts:2461
+});  // rmaMv.ts:2461
+    (opt = js::cast<js::Opt<js::Obj<::rs::_anon::maximise_Result>>>([&]() { auto __o223 = js::make<::rs::_anon::maximise_Result>(); js::spread_fields(__o223, opt); __o223->theta = theta; __o223->cur = js::nullish<js::Obj<::rs::_anon::evaluate_Result>>(js::deref(model, "evaluate")->evaluate(theta, false), [&]() { return js::deref(js::opt_ref(opt), "cur")->cur; }); return __o223; }()));  // rmaMv.ts:2462
+  }  // rmaMv.ts:2458
+  js::Opt<js::Array<js::Array<double>>> vvc = js::hole<js::Opt<js::Array<js::Array<double>>>>();  // rmaMv.ts:2466
+  js::Opt<js::Array<js::String>> vvcNames = js::hole<js::Opt<js::Array<js::String>>>();  // rmaMv.ts:2466
   if ((!js::is_undefined(js::deref(options, "cvvc")->cvvc) && !js::seq(js::deref(options, "cvvc")->cvvc, false))) {
     if ((!js::seq(js::deref(options, "cvvc")->cvvc, true) && (js::cast<js::String>(js::deref(options, "cvvc")->cvvc) != js::String("varcor")))) {
-      throw js::RangeError(js::String("cvvc must be TRUE, FALSE or \"varcor\" (\"varcov\" is not available in rStats.js)."));  // rmaMv.ts:2453
-    }  // rmaMv.ts:2453
-    double nf = js::length(free);  // rmaMv.ts:2454
-    js::Array<double> th = js::deref(js::opt_ref(opt), "theta")->theta;  // rmaMv.ts:2455
-    js::Array<js::Array<double>> H = js::Array_from_length<js::Array<double>>(nf, [&]() -> js::Array<double> { return js::Array<double>::of_length(nf).fill(js::NaN); });  // rmaMv.ts:2456
-    bool ok = (nf > 0.0);  // rmaMv.ts:2457
-    for (double j = 0.0; (ok && (j < nf)); j++) {
-      double h = (0.00001 * js::Math::max(js::Math::abs(js::get(th, js::ii(j))), 0.001));  // rmaMv.ts:2459
-      js::Array<double> up = th.slice();  // rmaMv.ts:2460
-      js::Array<double> dn = th.slice();  // rmaMv.ts:2460
-      (js::ref(up, js::ii(j)) = (js::get(th, js::ii(j)) + h));  // rmaMv.ts:2461
-      (js::ref(dn, js::ii(j)) = (js::get(th, js::ii(j)) - h));  // rmaMv.ts:2461
-      js::Opt<js::Obj<::rs::_anon::evaluate_Result>> eu = (((js::get(dn, js::ii(j)) < js::get(lowerB, js::ii(j))) || (js::get(up, js::ii(j)) > js::get(upperB, js::ii(j)))) ? js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::Null{}) : js::deref(model, "evaluate")->evaluate(up, true));  // rmaMv.ts:2462
-      js::Opt<js::Obj<::rs::_anon::evaluate_Result>> ed = ((js::get(dn, js::ii(j)) < js::get(lowerB, js::ii(j))) ? js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::Null{}) : js::deref(model, "evaluate")->evaluate(dn, true));  // rmaMv.ts:2462
-      if ((((js::is_null(eu) || js::is_null(ed)) || !js::fn_of(validG, "validG")(up, js::hole<js::Opt<bool>>())) || !js::fn_of(validG, "validG")(dn, js::hole<js::Opt<bool>>()))) {
-        (ok = false);  // rmaMv.ts:2463
-        break;
-      }  // rmaMv.ts:2463
-      for (double i = 0.0; (i < nf); i++) {
-        (js::ref(js::ref_row(H, js::ii(i)), js::ii(j)) = ((-((js::get(js::deref(js::opt_ref(eu), "grad")->grad, js::ii(i)) - js::get(js::deref(js::opt_ref(ed), "grad")->grad, js::ii(i))))) / ((2.0 * h))));  // rmaMv.ts:2464
-      }  // rmaMv.ts:2464
-    }  // rmaMv.ts:2458
-    js::Opt<js::Array<js::Array<double>>> inv = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Null{});  // rmaMv.ts:2466
-    if (ok) {
-      js::Array<js::Array<double>> Hs = js::cast<js::Array<js::Array<double>>>(H.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (((v + js::get(js::get_row(H, js::ii(j)), js::ii(i)))) / 2.0); })); }));  // rmaMv.ts:2467
-      (inv = ::rs::meta::rmaMv::smallInverse(Hs));  // rmaMv.ts:2467
-    }  // rmaMv.ts:2467
-    if ((js::is_null(inv) || js::cast<js::Array<js::Array<double>>>(inv).some([&](js::Array<double> r) -> bool { return r.some([&](double v) -> bool { return !js::Number::isFinite(v); }); }))) {
-      warnings.push(js::String("Error when trying to invert the Hessian."));  // rmaMv.ts:2469
-      (vvc = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array_from_length<js::Array<double>>(nf, [&]() -> js::Array<double> { return js::Array<double>::of_length(nf).fill(js::NaN); })));  // rmaMv.ts:2470
+      throw js::RangeError(js::String("cvvc must be TRUE, FALSE or \"varcor\" (\"varcov\" is not available in rStats.js)."));  // rmaMv.ts:2468
     }  // rmaMv.ts:2468
+    double nf = js::length(free);  // rmaMv.ts:2469
+    js::Array<double> th = js::deref(js::opt_ref(opt), "theta")->theta;  // rmaMv.ts:2470
+    js::Array<js::Array<double>> H = js::Array_from_length<js::Array<double>>(nf, [&]() -> js::Array<double> { return js::Array<double>::of_length(nf).fill(js::NaN); });  // rmaMv.ts:2471
+    bool ok = (nf > 0.0);  // rmaMv.ts:2472
+    for (double j = 0.0; (ok && (j < nf)); j++) {
+      double h = (0.00001 * js::Math::max(js::Math::abs(js::get(th, js::ii(j))), 0.001));  // rmaMv.ts:2474
+      js::Array<double> up = th.slice();  // rmaMv.ts:2475
+      js::Array<double> dn = th.slice();  // rmaMv.ts:2475
+      (js::ref(up, js::ii(j)) = (js::get(th, js::ii(j)) + h));  // rmaMv.ts:2476
+      (js::ref(dn, js::ii(j)) = (js::get(th, js::ii(j)) - h));  // rmaMv.ts:2476
+      js::Opt<js::Obj<::rs::_anon::evaluate_Result>> eu = (((js::get(dn, js::ii(j)) < js::get(lowerB, js::ii(j))) || (js::get(up, js::ii(j)) > js::get(upperB, js::ii(j)))) ? js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::Null{}) : js::deref(model, "evaluate")->evaluate(up, true));  // rmaMv.ts:2477
+      js::Opt<js::Obj<::rs::_anon::evaluate_Result>> ed = ((js::get(dn, js::ii(j)) < js::get(lowerB, js::ii(j))) ? js::cast<js::Opt<js::Obj<::rs::_anon::evaluate_Result>>>(js::Null{}) : js::deref(model, "evaluate")->evaluate(dn, true));  // rmaMv.ts:2477
+      if ((((js::is_null(eu) || js::is_null(ed)) || !js::fn_of(validG, "validG")(up, js::hole<js::Opt<bool>>())) || !js::fn_of(validG, "validG")(dn, js::hole<js::Opt<bool>>()))) {
+        (ok = false);  // rmaMv.ts:2478
+        break;
+      }  // rmaMv.ts:2478
+      for (double i = 0.0; (i < nf); i++) {
+        (js::ref(js::ref_row(H, js::ii(i)), js::ii(j)) = ((-((js::get(js::deref(js::opt_ref(eu), "grad")->grad, js::ii(i)) - js::get(js::deref(js::opt_ref(ed), "grad")->grad, js::ii(i))))) / ((2.0 * h))));  // rmaMv.ts:2479
+      }  // rmaMv.ts:2479
+    }  // rmaMv.ts:2473
+    js::Opt<js::Array<js::Array<double>>> inv = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Null{});  // rmaMv.ts:2481
+    if (ok) {
+      js::Array<js::Array<double>> Hs = js::cast<js::Array<js::Array<double>>>(H.map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (((v + js::get(js::get_row(H, js::ii(j)), js::ii(i)))) / 2.0); })); }));  // rmaMv.ts:2482
+      (inv = ::rs::meta::rmaMv::smallInverse(Hs));  // rmaMv.ts:2482
+    }  // rmaMv.ts:2482
+    if ((js::is_null(inv) || js::cast<js::Array<js::Array<double>>>(inv).some([&](js::Array<double> r) -> bool { return r.some([&](double v) -> bool { return !js::Number::isFinite(v); }); }))) {
+      warnings.push(js::String("Error when trying to invert the Hessian."));  // rmaMv.ts:2484
+      (vvc = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array_from_length<js::Array<double>>(nf, [&]() -> js::Array<double> { return js::Array<double>::of_length(nf).fill(js::NaN); })));  // rmaMv.ts:2485
+    }  // rmaMv.ts:2483
     else {
-      (vvc = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(inv).map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return ((v * js::deref(js::get(free, js::ii(i)), "unit")->unit) * js::deref(js::get(free, js::ii(j)), "unit")->unit); })); }))));  // rmaMv.ts:2471
+      (vvc = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<js::Array<double>>>(inv).map([&](js::Array<double> r, double i) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return ((v * js::deref(js::get(free, js::ii(i)), "unit")->unit) * js::deref(js::get(free, js::ii(j)), "unit")->unit); })); }))));  // rmaMv.ts:2486
     }
-    js::Dict<js::String> sym = [&]() { js::Dict<js::String> __o224; js::ref(__o224, "sigma2") = js::String("sigma^2"); js::ref(__o224, "tau2") = js::String("tau^2"); js::ref(__o224, "rho") = js::String("rho"); js::ref(__o224, "gamma2") = js::String("gamma^2"); js::ref(__o224, "phi") = js::String("phi"); return __o224; }();  // rmaMv.ts:2472
-    auto count = [&](js::String g) -> double { return js::length(params.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> q) -> bool { return (js::deref(q, "group")->group == g); })); };  // rmaMv.ts:2473
-    (vvcNames = js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> q) -> js::String { return js::concat(js::get_opt(sym, js::deref(q, "group")->group), ((js::fn_of(count, "count")(js::deref(q, "group")->group) > 1.0) ? js::concat(js::String("."), (params.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> z) -> bool { return (js::deref(z, "group")->group == js::deref(q, "group")->group); }).indexOf(q) + 1.0)) : js::String(""))); }))));  // rmaMv.ts:2474
-  }  // rmaMv.ts:2452
-  js::Obj<::rs::_anon::evaluate_Result> ev = js::deref(js::opt_ref(opt), "cur")->cur;  // rmaMv.ts:2476
-  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> ps = js::deref(ev, "ps")->ps;  // rmaMv.ts:2477
-  js::Array<js::Array<double>> A = js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (((i == j) ? (((i == icol) ? 1.0 : (1.0 / js::get(xScale, js::ii(j))))) : ((i == icol) ? ((-js::get(xRef, js::ii(j))) / js::get(xScale, js::ii(j))) : 0.0))); }); });  // rmaMv.ts:2479
-  js::Array<double> beta = js::cast<js::Array<double>>((js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o225 = nearly; if (js::is_nullish(__o225)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::models::designBasis::DesignCoordinates>>(__o225), "beta")->beta(js::deref(ev, "beta")->beta)); }(), [&]() { return js::cast<js::Array<double>>(A.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double s, double a, double j) -> double { return (s + (a * js::get(js::deref(ev, "beta")->beta, js::ii(j)))); }, 0.0)); })); })).map([&](double b, double i) -> double { return ((b * c) + (((i == icol) ? yRef : 0.0))); }));  // rmaMv.ts:2480
-  js::Array<js::Array<double>> vb = js::nullish<js::Array<js::Array<double>>>([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o227 = [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o229 = nearly; if (js::is_nullish(__o229)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::designBasis::DesignCoordinates>>(__o229), "cov")->cov(js::deref(ev, "C")->C)); }(); if (js::is_nullish(__o227)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(__o227).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double z) -> double { return ((z * c) * c); })); })); }(), [&]() { return js::cast<js::Array<js::Array<double>>>(A.map([&](js::Array<double> ra) -> js::Array<double> { return js::cast<js::Array<double>>(A.map([&](js::Array<double> rb) -> double {
-  double s = 0.0;  // rmaMv.ts:2481
+    js::Dict<js::String> sym = [&]() { js::Dict<js::String> __o225; js::ref(__o225, "sigma2") = js::String("sigma^2"); js::ref(__o225, "tau2") = js::String("tau^2"); js::ref(__o225, "rho") = js::String("rho"); js::ref(__o225, "gamma2") = js::String("gamma^2"); js::ref(__o225, "phi") = js::String("phi"); return __o225; }();  // rmaMv.ts:2487
+    auto count = [&](js::String g) -> double { return js::length(params.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> q) -> bool { return (js::deref(q, "group")->group == g); })); };  // rmaMv.ts:2488
+    (vvcNames = js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(free.map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> q) -> js::String { return js::concat(js::get_opt(sym, js::deref(q, "group")->group), ((js::fn_of(count, "count")(js::deref(q, "group")->group) > 1.0) ? js::concat(js::String("."), (params.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> z) -> bool { return (js::deref(z, "group")->group == js::deref(q, "group")->group); }).indexOf(q) + 1.0)) : js::String(""))); }))));  // rmaMv.ts:2489
+  }  // rmaMv.ts:2467
+  js::Obj<::rs::_anon::evaluate_Result> ev = js::deref(js::opt_ref(opt), "cur")->cur;  // rmaMv.ts:2491
+  js::Array<js::Obj<::rs::meta::rmaMv::ParamSpec>> ps = js::deref(ev, "ps")->ps;  // rmaMv.ts:2492
+  js::Array<js::Array<double>> A = js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (((i == j) ? (((i == icol) ? 1.0 : (1.0 / js::get(xScale, js::ii(j))))) : ((i == icol) ? ((-js::get(xRef, js::ii(j))) / js::get(xScale, js::ii(j))) : 0.0))); }); });  // rmaMv.ts:2494
+  js::Array<double> beta = js::cast<js::Array<double>>((js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o226 = nearly; if (js::is_nullish(__o226)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::models::designBasis::DesignCoordinates>>(__o226), "beta")->beta(js::deref(ev, "beta")->beta)); }(), [&]() { return js::cast<js::Array<double>>(A.map([&](js::Array<double> row) -> double { return js::cast<double>(row.reduce([&](double s, double a, double j) -> double { return (s + (a * js::get(js::deref(ev, "beta")->beta, js::ii(j)))); }, 0.0)); })); })).map([&](double b, double i) -> double { return ((b * c) + (((i == icol) ? yRef : 0.0))); }));  // rmaMv.ts:2495
+  js::Array<js::Array<double>> vb = js::nullish<js::Array<js::Array<double>>>([&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o228 = [&]() -> js::Opt<js::Array<js::Array<double>>> { auto __o230 = nearly; if (js::is_nullish(__o230)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(js::cast<js::Obj<::rs::models::designBasis::DesignCoordinates>>(__o230), "cov")->cov(js::deref(ev, "C")->C)); }(); if (js::is_nullish(__o228)) return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::undefined); return js::cast<js::Opt<js::Array<js::Array<double>>>>(js::cast<js::Array<js::Array<double>>>(__o228).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double z) -> double { return ((z * c) * c); })); })); }(), [&]() { return js::cast<js::Array<js::Array<double>>>(A.map([&](js::Array<double> ra) -> js::Array<double> { return js::cast<js::Array<double>>(A.map([&](js::Array<double> rb) -> double {
+  double s = 0.0;  // rmaMv.ts:2496
   for (double a = 0.0; (a < p); a++) {
     for (double b = 0.0; (b < p); b++) {
-      (s += ((js::get(ra, js::ii(a)) * js::get(js::get_row(js::deref(ev, "C")->C, js::ii(a)), js::ii(b))) * js::get(rb, js::ii(b))));  // rmaMv.ts:2481
-    }  // rmaMv.ts:2481
-  }  // rmaMv.ts:2481
-  return ((s * c) * c);  // rmaMv.ts:2481
-})); })); });  // rmaMv.ts:2481
+      (s += ((js::get(ra, js::ii(a)) * js::get(js::get_row(js::deref(ev, "C")->C, js::ii(a)), js::ii(b))) * js::get(rb, js::ii(b))));  // rmaMv.ts:2496
+    }  // rmaMv.ts:2496
+  }  // rmaMv.ts:2496
+  return ((s * c) * c);  // rmaMv.ts:2496
+})); })); });  // rmaMv.ts:2496
   js::Array<double> se = js::cast<js::Array<double>>(A.map([&](js::Array<double> row, double i) -> double {
   if (!js::is_undefined(nearly)) {
-    return js::Math::sqrt(js::Math::max(0.0, js::get(js::get_row(vb, js::ii(i)), js::ii(i))));  // rmaMv.ts:2485
-  }  // rmaMv.ts:2485
-  double mx = js::logical_or<double>(js::cast<double>(row.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)), [&]() { return 1.0; });  // rmaMv.ts:2486
-  js::Array<double> a = js::cast<js::Array<double>>(row.map([&](double v) -> double { return (v / mx); }));  // rmaMv.ts:2487
-  double q = 0.0;  // rmaMv.ts:2488
+    return js::Math::sqrt(js::Math::max(0.0, js::get(js::get_row(vb, js::ii(i)), js::ii(i))));  // rmaMv.ts:2500
+  }  // rmaMv.ts:2500
+  double mx = js::logical_or<double>(js::cast<double>(row.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0)), [&]() { return 1.0; });  // rmaMv.ts:2501
+  js::Array<double> a = js::cast<js::Array<double>>(row.map([&](double v) -> double { return (v / mx); }));  // rmaMv.ts:2502
+  double q = 0.0;  // rmaMv.ts:2503
   for (double i = 0.0; (i < p); i++) {
     for (double j = 0.0; (j < p); j++) {
-      (q += ((js::get(a, js::ii(i)) * js::get(js::get_row(js::deref(ev, "C")->C, js::ii(i)), js::ii(j))) * js::get(a, js::ii(j))));  // rmaMv.ts:2488
-    }  // rmaMv.ts:2488
-  }  // rmaMv.ts:2488
-  return ((js::Math::sqrt(js::Math::max(0.0, q)) * mx) * c);  // rmaMv.ts:2489
-}));  // rmaMv.ts:2484
-  js::Array<double> ddf = js::hole<js::Array<double>>();  // rmaMv.ts:2492
+      (q += ((js::get(a, js::ii(i)) * js::get(js::get_row(js::deref(ev, "C")->C, js::ii(i)), js::ii(j))) * js::get(a, js::ii(j))));  // rmaMv.ts:2503
+    }  // rmaMv.ts:2503
+  }  // rmaMv.ts:2503
+  return ((js::Math::sqrt(js::Math::max(0.0, q)) * mx) * c);  // rmaMv.ts:2504
+}));  // rmaMv.ts:2499
+  js::Array<double> ddf = js::hole<js::Array<double>>();  // rmaMv.ts:2507
   if ((test == std::string_view("z", 1))) {
-    (ddf = js::Array<double>::of_length(p).fill(js::NaN));  // rmaMv.ts:2493
-  }  // rmaMv.ts:2493
+    (ddf = js::Array<double>::of_length(p).fill(js::NaN));  // rmaMv.ts:2508
+  }  // rmaMv.ts:2508
   else {
     if ((js::Array_isArray(dfsOpt) && (js::length_as<js::Array<js::Value>>(dfsOpt) == 1.0))) {
-      (ddf = js::Array_from_length<double>(p, [&]() -> double { return js::to_number(js::get_elem<js::Value>(dfsOpt, 0.0)); }));  // rmaMv.ts:2495
-    }  // rmaMv.ts:2495
+      (ddf = js::Array_from_length<double>(p, [&]() -> double { return js::to_number(js::get_elem<js::Value>(dfsOpt, 0.0)); }));  // rmaMv.ts:2510
+    }  // rmaMv.ts:2510
     else {
       if (js::Array_isArray(dfsOpt)) {
         if ((js::length_as<js::Array<js::Value>>(dfsOpt) != p)) {
-          throw js::RangeError(js::concat(js::String("Length of 'dfs' argument ("), js::length_as<js::Array<js::Value>>(dfsOpt), js::String(") does not match the number of model coefficient ("), p, js::String(").")));  // rmaMv.ts:2496
-        }  // rmaMv.ts:2496
-        (ddf = js::Array_from<double>(js::cast<js::Array<js::Value>>(dfsOpt), [](const auto& __v) { return js::to_number(__v); }));  // rmaMv.ts:2496
-      }  // rmaMv.ts:2496
+          throw js::RangeError(js::concat(js::String("Length of 'dfs' argument ("), js::length_as<js::Array<js::Value>>(dfsOpt), js::String(") does not match the number of model coefficient ("), p, js::String(").")));  // rmaMv.ts:2511
+        }  // rmaMv.ts:2511
+        (ddf = js::Array_from<double>(js::cast<js::Array<js::Value>>(dfsOpt), [](const auto& __v) { return js::to_number(__v); }));  // rmaMv.ts:2511
+      }  // rmaMv.ts:2511
       else {
         if (js::seq(dfsOpt, js::String("contain"))) {
-          js::Array<js::Array<double>> groupings = js::array_lit<js::Array<double>>{js::spread(js::cast<js::Array<js::Array<double>>>(sigma2Terms.map([&](js::Obj<::rs::meta::rmaMv::Sigma2Term> t) -> js::Array<double> { return js::deref(t, "groups")->groups; }))), js::spread(js::cast<js::Array<js::Array<double>>>(innerTerms.map([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t) -> js::Array<double> { return js::deref(t, "outer")->outer; })))}.a;  // rmaMv.ts:2499
+          js::Array<js::Array<double>> groupings = js::array_lit<js::Array<double>>{js::spread(js::cast<js::Array<js::Array<double>>>(sigma2Terms.map([&](js::Obj<::rs::meta::rmaMv::Sigma2Term> t) -> js::Array<double> { return js::deref(t, "groups")->groups; }))), js::spread(js::cast<js::Array<js::Array<double>>>(innerTerms.map([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t) -> js::Array<double> { return js::deref(t, "outer")->outer; })))}.a;  // rmaMv.ts:2514
           (ddf = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double {
-  double best = js::Infinity;  // rmaMv.ts:2501
+  double best = js::Infinity;  // rmaMv.ts:2516
   for (js::Array<double> g : js::arg_copy(groupings)) {
-    js::Map<double, double> seen = js::Map<double, double>();  // rmaMv.ts:2503
-    bool constant = true;  // rmaMv.ts:2503
+    js::Map<double, double> seen = js::Map<double, double>();  // rmaMv.ts:2518
+    bool constant = true;  // rmaMv.ts:2518
     for (double i = 0.0; ((i < k) && constant); i++) {
-      double v = js::get(js::get_row(Xraw, js::ii(i)), js::ii(j));  // rmaMv.ts:2504
-      js::Opt<double> prev = js::cast<js::Opt<double>>(seen.get(js::get(g, js::ii(i))));  // rmaMv.ts:2504
+      double v = js::get(js::get_row(Xraw, js::ii(i)), js::ii(j));  // rmaMv.ts:2519
+      js::Opt<double> prev = js::cast<js::Opt<double>>(seen.get(js::get(g, js::ii(i))));  // rmaMv.ts:2519
       if (js::is_undefined(prev)) {
-        js::cast<js::Map<double, double>>(seen.set(js::get(g, js::ii(i)), v));  // rmaMv.ts:2504
-      }  // rmaMv.ts:2504
+        js::cast<js::Map<double, double>>(seen.set(js::get(g, js::ii(i)), v));  // rmaMv.ts:2519
+      }  // rmaMv.ts:2519
       else {
         if ((js::cast<double>(prev) != v)) {
-          (constant = false);  // rmaMv.ts:2504
-        }  // rmaMv.ts:2504
+          (constant = false);  // rmaMv.ts:2519
+        }  // rmaMv.ts:2519
       }
-    }  // rmaMv.ts:2504
+    }  // rmaMv.ts:2519
     if ((constant && (seen.size() < best))) {
-      (best = seen.size());  // rmaMv.ts:2505
-    }  // rmaMv.ts:2505
-  }  // rmaMv.ts:2502
-  return (js::Number::isFinite(best) ? (best - p) : (k - p));  // rmaMv.ts:2507
-}));  // rmaMv.ts:2500
-        }  // rmaMv.ts:2497
+      (best = seen.size());  // rmaMv.ts:2520
+    }  // rmaMv.ts:2520
+  }  // rmaMv.ts:2517
+  return (js::Number::isFinite(best) ? (best - p) : (k - p));  // rmaMv.ts:2522
+}));  // rmaMv.ts:2515
+        }  // rmaMv.ts:2512
         else {
-          (ddf = js::Array<double>::of_length(p).fill((k - p)));  // rmaMv.ts:2509
+          (ddf = js::Array<double>::of_length(p).fill((k - p)));  // rmaMv.ts:2524
         }
       }
     }
   }
-  auto crit = [&](double df) -> double { return (((test == std::string_view("z", 1)) ? (js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (((1.0 - (level / 100.0))) / 2.0))))))) : ::rs::distributions::t::qt1((1.0 - (((1.0 - (level / 100.0))) / 2.0)), df, true, false))); };  // rmaMv.ts:2510
-  js::Array<double> zval = js::cast<js::Array<double>>(beta.map([&](double b, double i) -> double { return (b / js::get(se, js::ii(i))); }));  // rmaMv.ts:2511
-  js::Array<double> pval = js::cast<js::Array<double>>(zval.map([&](double z, double i) -> double { return (((test == std::string_view("z", 1)) ? (2.0 * (js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(z)))))))) : (2.0 * [&]() -> double { auto __arg230 = js::Math::abs(z); auto __arg231 = js::get(ddf, js::ii(i)); auto __arg232 = false; auto __arg233 = false; return ::rs::distributions::t::pt1(__arg230, __arg231, __arg232, __arg233); }()))); }));  // rmaMv.ts:2512
-  js::Array<double> ciLb = js::cast<js::Array<double>>(beta.map([&](double b, double i) -> double { return (b - (js::fn_of(crit, "crit")(js::get(ddf, js::ii(i))) * js::get(se, js::ii(i)))); }));  // rmaMv.ts:2513
-  js::Array<double> ciUb = js::cast<js::Array<double>>(beta.map([&](double b, double i) -> double { return (b + (js::fn_of(crit, "crit")(js::get(ddf, js::ii(i))) * js::get(se, js::ii(i)))); }));  // rmaMv.ts:2513
-  double qe = ::rs::meta::rmaMv::qeOf(y, Vk, X);  // rmaMv.ts:2515
+  auto crit = [&](double df) -> double { return (((test == std::string_view("z", 1)) ? (js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((1.0 - (((1.0 - (level / 100.0))) / 2.0))))))) : ::rs::distributions::t::qt1((1.0 - (((1.0 - (level / 100.0))) / 2.0)), df, true, false))); };  // rmaMv.ts:2525
+  js::Array<double> zval = js::cast<js::Array<double>>(beta.map([&](double b, double i) -> double { return (b / js::get(se, js::ii(i))); }));  // rmaMv.ts:2526
+  js::Array<double> pval = js::cast<js::Array<double>>(zval.map([&](double z, double i) -> double { return (((test == std::string_view("z", 1)) ? (2.0 * (js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((-js::Math::abs(z)))))))) : (2.0 * [&]() -> double { auto __arg231 = js::Math::abs(z); auto __arg232 = js::get(ddf, js::ii(i)); auto __arg233 = false; auto __arg234 = false; return ::rs::distributions::t::pt1(__arg231, __arg232, __arg233, __arg234); }()))); }));  // rmaMv.ts:2527
+  js::Array<double> ciLb = js::cast<js::Array<double>>(beta.map([&](double b, double i) -> double { return (b - (js::fn_of(crit, "crit")(js::get(ddf, js::ii(i))) * js::get(se, js::ii(i)))); }));  // rmaMv.ts:2528
+  js::Array<double> ciUb = js::cast<js::Array<double>>(beta.map([&](double b, double i) -> double { return (b + (js::fn_of(crit, "crit")(js::get(ddf, js::ii(i))) * js::get(se, js::ii(i)))); }));  // rmaMv.ts:2528
+  double qe = ::rs::meta::rmaMv::qeOf(y, Vk, X);  // rmaMv.ts:2530
   if (js::Number::isNaN(qe)) {
-    warnings.splice((warnings.indexOf(js::String("There are outcomes with non-positive sampling variances.")) + 1.0), js::cast<js::Opt<double>>(0.0), js::String("'V' appears to be not positive definite."));  // rmaMv.ts:2517
-  }  // rmaMv.ts:2517
-  double QE = (qe * 1.0);  // rmaMv.ts:2518
-  double QEdf = (k - p);  // rmaMv.ts:2518
-  double QEp = ((QEdf > 0.0) ? (js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(QE), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(QEdf), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o234 = js::make<::rs::_anon::pbetaScalar_options>(); __o234->lowerTail = js::cast<js::Opt<bool>>(false); return __o234; }())))) : 1.0);  // rmaMv.ts:2519
-  js::Array<double> btt = (!js::is_undefined(js::deref(options, "btt")->btt) ? js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "btt")->btt), [&](double b) -> double { return (b - 1.0); }) : js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return j; }).filter([&](double j) -> bool { return (((p == 1.0) || (j != icol)) || (icol < 0.0)); }));  // rmaMv.ts:2521
+    warnings.splice((warnings.indexOf(js::String("There are outcomes with non-positive sampling variances.")) + 1.0), js::cast<js::Opt<double>>(0.0), js::String("'V' appears to be not positive definite."));  // rmaMv.ts:2532
+  }  // rmaMv.ts:2532
+  double QE = (qe * 1.0);  // rmaMv.ts:2533
+  double QEdf = (k - p);  // rmaMv.ts:2533
+  double QEp = ((QEdf > 0.0) ? (js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(QE), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(QEdf), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o235 = js::make<::rs::_anon::pbetaScalar_options>(); __o235->lowerTail = js::cast<js::Opt<bool>>(false); return __o235; }())))) : 1.0);  // rmaMv.ts:2534
+  js::Array<double> btt = (!js::is_undefined(js::deref(options, "btt")->btt) ? js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "btt")->btt), [&](double b) -> double { return (b - 1.0); }) : js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return j; }).filter([&](double j) -> bool { return (((p == 1.0) || (j != icol)) || (icol < 0.0)); }));  // rmaMv.ts:2536
   if (btt.some([&](double j) -> bool { return !(((js::Number::isInteger(j) && (j >= 0.0)) && (j < p))); })) {
-    throw js::RangeError(js::String("Non-existent coefficient(s) specified via 'btt'."));  // rmaMv.ts:2523
-  }  // rmaMv.ts:2523
-  bool intOnly = ((p == 1.0) && (icol == 0.0));  // rmaMv.ts:2524
-  double QM = js::NaN;  // rmaMv.ts:2525
-  double QMp = js::NaN;  // rmaMv.ts:2525
-  double m = js::length(btt);  // rmaMv.ts:2525
-  std::array<double, 2> QMdf = std::array<double, 2>{m, ((test == std::string_view("t", 1)) ? ::rs::internal::extremes::minOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(btt.map([&](double j) -> double { return js::get(ddf, j); }))))) : js::NaN)};  // rmaMv.ts:2526
+    throw js::RangeError(js::String("Non-existent coefficient(s) specified via 'btt'."));  // rmaMv.ts:2538
+  }  // rmaMv.ts:2538
+  bool intOnly = ((p == 1.0) && (icol == 0.0));  // rmaMv.ts:2539
+  double QM = js::NaN;  // rmaMv.ts:2540
+  double QMp = js::NaN;  // rmaMv.ts:2540
+  double m = js::length(btt);  // rmaMv.ts:2540
+  std::array<double, 2> QMdf = std::array<double, 2>{m, ((test == std::string_view("t", 1)) ? ::rs::internal::extremes::minOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(btt.map([&](double j) -> double { return js::get(ddf, j); }))))) : js::NaN)};  // rmaMv.ts:2541
   if (((m > 0.0) && !intOnly)) {
-    bool internal = (js::is_undefined(nearly) ? !btt.includes(icol) : btt.every([&](double j) -> bool { return (j >= (p - js::Set<double>(btt).size())); }));  // rmaMv.ts:2531
-    js::Array<js::Array<double>> sub2 = (internal ? js::cast<js::Array<js::Array<double>>>(btt.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(btt.map([&](double j) -> double { return js::get(js::get_row(js::deref(ev, "C")->C, i), j); })); })) : js::cast<js::Array<js::Array<double>>>(btt.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(btt.map([&](double j) -> double { return (js::get(js::get_row(vb, i), j) / ((c * c))); })); })));  // rmaMv.ts:2532
-    js::Opt<js::Array<js::Array<double>>> inv = ::rs::meta::rmaMv::smallInverse(sub2);  // rmaMv.ts:2533
+    bool internal = (js::is_undefined(nearly) ? !btt.includes(icol) : btt.every([&](double j) -> bool { return (j >= (p - js::Set<double>(btt).size())); }));  // rmaMv.ts:2546
+    js::Array<js::Array<double>> sub2 = (internal ? js::cast<js::Array<js::Array<double>>>(btt.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(btt.map([&](double j) -> double { return js::get(js::get_row(js::deref(ev, "C")->C, i), j); })); })) : js::cast<js::Array<js::Array<double>>>(btt.map([&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(btt.map([&](double j) -> double { return (js::get(js::get_row(vb, i), j) / ((c * c))); })); })));  // rmaMv.ts:2547
+    js::Opt<js::Array<js::Array<double>>> inv = ::rs::meta::rmaMv::smallInverse(sub2);  // rmaMv.ts:2548
     if (!js::is_null(inv)) {
-      js::Array<double> bb = (internal ? js::cast<js::Array<double>>(btt.map([&](double i) -> double { return js::get(js::deref(ev, "beta")->beta, i); })) : js::cast<js::Array<double>>(btt.map([&](double i) -> double { return (js::get(beta, i) / c); })));  // rmaMv.ts:2535
-      (QM = js::cast<double>(bb.reduce([&](double s, double x, double a) -> double { return (s + (x * js::cast<double>(js::get_elem<js::Array<double>>(inv, a).reduce([&](double t, double v, double b) -> double { return (t + (v * js::get(bb, js::ii(b)))); }, 0.0)))); }, 0.0)));  // rmaMv.ts:2536
+      js::Array<double> bb = (internal ? js::cast<js::Array<double>>(btt.map([&](double i) -> double { return js::get(js::deref(ev, "beta")->beta, i); })) : js::cast<js::Array<double>>(btt.map([&](double i) -> double { return (js::get(beta, i) / c); })));  // rmaMv.ts:2550
+      (QM = js::cast<double>(bb.reduce([&](double s, double x, double a) -> double { return (s + (x * js::cast<double>(js::get_elem<js::Array<double>>(inv, a).reduce([&](double t, double v, double b) -> double { return (t + (v * js::get(bb, js::ii(b)))); }, 0.0)))); }, 0.0)));  // rmaMv.ts:2551
       if ((test == std::string_view("t", 1))) {
-        (QM /= m);  // rmaMv.ts:2537
-        (QMp = ::rs::distributions::f::pf1(QM, m, QMdf[1], false, false));  // rmaMv.ts:2537
-      }  // rmaMv.ts:2537
+        (QM /= m);  // rmaMv.ts:2552
+        (QMp = ::rs::distributions::f::pf1(QM, m, QMdf[1], false, false));  // rmaMv.ts:2552
+      }  // rmaMv.ts:2552
       else {
-        (QMp = js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(QM), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(m), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o235 = js::make<::rs::_anon::pbetaScalar_options>(); __o235->lowerTail = js::cast<js::Opt<bool>>(false); return __o235; }()))));  // rmaMv.ts:2537
+        (QMp = js::cast<double>(::rs::distributions::chisq::pchisq(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(QM), js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(m), js::cast<js::Opt<js::Obj<::rs::internal::recycle::Recycled_TailOptions_NoncentralOption>>>([&]() { auto __o236 = js::make<::rs::_anon::pbetaScalar_options>(); __o236->lowerTail = js::cast<js::Opt<bool>>(false); return __o236; }()))));  // rmaMv.ts:2552
       }
-    }  // rmaMv.ts:2534
-  }  // rmaMv.ts:2527
+    }  // rmaMv.ts:2549
+  }  // rmaMv.ts:2542
   else {
     if (intOnly) {
-      double z = js::get(zval, js::ii(0.0));  // rmaMv.ts:2539
-      (QM = ((test == std::string_view("t", 1)) ? (z * z) : (z * z)));  // rmaMv.ts:2539
-      (QMp = js::get(pval, js::ii(0.0)));  // rmaMv.ts:2539
-    }  // rmaMv.ts:2539
+      double z = js::get(zval, js::ii(0.0));  // rmaMv.ts:2554
+      (QM = ((test == std::string_view("t", 1)) ? (z * z) : (z * z)));  // rmaMv.ts:2554
+      (QMp = js::get(pval, js::ii(0.0)));  // rmaMv.ts:2554
+    }  // rmaMv.ts:2554
   }
-  double nPar = (p + js::length(free));  // rmaMv.ts:2541
-  double shift = (k * js::Math::log(c));  // rmaMv.ts:2542
-  js::Float64Array XtX = js::Float64Array((p * p));  // rmaMv.ts:2545
+  double nPar = (p + js::length(free));  // rmaMv.ts:2556
+  double shift = (k * js::Math::log(c));  // rmaMv.ts:2557
+  js::Float64Array XtX = js::Float64Array((p * p));  // rmaMv.ts:2560
   for (double a = 0.0; (a < p); a++) {
     for (double b = 0.0; (b < p); b++) {
-      double t = 0.0;  // rmaMv.ts:2546
+      double t = 0.0;  // rmaMv.ts:2561
       for (double i = 0.0; (i < k); i++) {
-        (t += (js::get(js::get_row(X, js::ii(i)), js::ii(a)) * js::get(js::get_row(X, js::ii(i)), js::ii(b))));  // rmaMv.ts:2546
-      }  // rmaMv.ts:2546
-      (js::ref(XtX, js::ii(((a * p) + b))) = t);  // rmaMv.ts:2546
-    }  // rmaMv.ts:2546
-  }  // rmaMv.ts:2546
-  double llML = (js::deref(ev, "llML")->llML - shift);  // rmaMv.ts:2547
-  double llREML = ((js::deref(ev, "llREML")->llREML - (((k - p)) * js::Math::log(c))) + (((p > 0.0) ? (0.5 * ::rs::meta::rmaMv::logDetSym(XtX, p)) : 0.0)));  // rmaMv.ts:2547
-  double logDetV = (::rs::meta::rmaMv::logDetSym(Vk, k) + ((2.0 * k) * js::Math::log(c)));  // rmaMv.ts:2548
-  double llSat = ((-0.5) * (((k * js::Math::log((2.0 * js::Math::PI))) + logDetV)));  // rmaMv.ts:2549
-  auto stats = [&](double ll, double n, double dev) -> js::Obj<::rs::meta::rmaMv::RmaMvFitStats> { return ([&]() { auto __o236 = js::make<::rs::meta::rmaMv::RmaMvFitStats>(); __o236->ll = ll; __o236->dev = dev; __o236->AIC = (((-2.0) * ll) + (2.0 * nPar)); __o236->BIC = (((-2.0) * ll) + (nPar * js::Math::log(n))); __o236->AICc = ((((-2.0) * ll) + (2.0 * nPar)) + ((((2.0 * nPar) * ((nPar + 1.0)))) / js::Math::max(((n - nPar) - 1.0), 1.0))); return __o236; }()); };  // rmaMv.ts:2552
-  js::Obj<::rs::_anon::RmaMvResult_fit_stats> fitStats = [&]() { auto __o237 = js::make<::rs::_anon::RmaMvResult_fit_stats>(); __o237->ML = js::fn_of(stats, "stats")(llML, k, ((-2.0) * ((llML - llSat)))); __o237->REML = js::fn_of(stats, "stats")(llREML, (k - p), ((-2.0) * llREML)); return __o237; }();  // rmaMv.ts:2553
-  auto comp = [&](js::String g, js::Opt<double> term) -> js::Array<double> { return js::cast<js::Array<double>>(ps.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "group")->group == g) && ((js::is_undefined(term) || (js::deref(s, "term")->term == js::cast<double>(term))))); }).map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return (js::deref(s, "value")->value * js::deref(s, "unit")->unit); })); };  // rmaMv.ts:2554
-  auto fixedOf = [&](js::String g) -> js::Array<bool> { return js::cast<js::Array<bool>>(ps.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (js::deref(s, "group")->group == g); }).map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return js::deref(s, "fixed")->fixed; })); };  // rmaMv.ts:2555
-  js::Obj<::rs::meta::rmaMv::RmaMvResult> res = [&]() { auto __o238 = js::make<::rs::meta::rmaMv::RmaMvResult>(); __o238->model = js::String("rma.mv"); __o238->names = js::deref(built, "names")->names; __o238->beta = beta; __o238->se = se; __o238->zval = zval; __o238->pval = pval; __o238->ci_lb = ciLb; __o238->ci_ub = ciUb; __o238->vb = vb; __o238->sigma2 = js::fn_of(comp, "comp")(js::String("sigma2"), js::cast<js::Opt<double>>(js::undefined)); __o238->tau2 = js::fn_of(comp, "comp")(js::String("tau2"), js::cast<js::Opt<double>>(js::undefined)); __o238->rho = js::fn_of(comp, "comp")(js::String("rho"), js::cast<js::Opt<double>>(js::undefined)); __o238->gamma2 = js::fn_of(comp, "comp")(js::String("gamma2"), js::cast<js::Opt<double>>(js::undefined)); __o238->phi = js::fn_of(comp, "comp")(js::String("phi"), js::cast<js::Opt<double>>(js::undefined)); __o238->fixed = [&]() { auto __o239 = js::make<::rs::_anon::RmaMvResult_fixed>(); __o239->sigma2 = js::fn_of(fixedOf, "fixedOf")(js::String("sigma2")); __o239->tau2 = js::fn_of(fixedOf, "fixedOf")(js::String("tau2")); __o239->rho = js::fn_of(fixedOf, "fixedOf")(js::String("rho")); __o239->gamma2 = js::fn_of(fixedOf, "fixedOf")(js::String("gamma2")); __o239->phi = js::fn_of(fixedOf, "fixedOf")(js::String("phi")); return __o239; }(); __o238->s_nlevels = js::cast<js::Array<double>>(sigma2Terms.map([&](js::Obj<::rs::meta::rmaMv::Sigma2Term> t) -> double { return js::deref(t, "nlevels")->nlevels; })); __o238->s_names = js::cast<js::Array<js::String>>(sigma2Terms.map([&](js::Obj<::rs::meta::rmaMv::Sigma2Term> t) -> js::String { return js::deref(t, "name")->name; })); __o238->g_names = ::rs::meta::rmaMv::termNames(js::arg_copy(js::get_opt(innerTerms, js::ii(0.0)))); __o238->g_levels = ::rs::meta::rmaMv::termLevels(js::arg_copy(js::get_opt(innerTerms, js::ii(0.0)))); __o238->g_nlevels = (js::truthy(js::get_opt(innerTerms, js::ii(0.0))) ? js::Array<double>{js::deref(js::get(innerTerms, js::ii(0.0)), "J")->J, js::deref(js::get(innerTerms, js::ii(0.0)), "nOuter")->nOuter} : js::Array<double>{}); __o238->h_names = ::rs::meta::rmaMv::termNames(js::arg_copy(js::get_opt(innerTerms, js::ii(1.0)))); __o238->h_levels = ::rs::meta::rmaMv::termLevels(js::arg_copy(js::get_opt(innerTerms, js::ii(1.0)))); __o238->h_nlevels = (js::truthy(js::get_opt(innerTerms, js::ii(1.0))) ? js::Array<double>{js::deref(js::get(innerTerms, js::ii(1.0)), "J")->J, js::deref(js::get(innerTerms, js::ii(1.0)), "nOuter")->nOuter} : js::Array<double>{}); __o238->struct_ = js::cast<js::Array<js::String>>(innerTerms.map([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t) -> js::String { return js::deref(t, "struct")->struct_; })); __o238->QE = QE; __o238->QEp = QEp; __o238->QM = QM; __o238->QMp = QMp; __o238->QMdf = QMdf; __o238->btt = js::cast<js::Array<double>>(btt.map([&](double j) -> double { return (j + 1.0); })); __o238->k = k; __o238->p = p; __o238->ddf = ddf; __o238->method = method; __o238->test = test; __o238->level = level; __o238->fit_stats = fitStats; __o238->iterations = js::deref(js::opt_ref(opt), "iterations")->iterations; __o238->yi = js::cast<js::Array<double>>(keepIdx.map([&](double i) -> double { return js::get(yAll, i); })); __o238->slab = js::cast<js::Array<js::String>>(keepIdx.map([&](double i) -> js::String { return js::get(slabAll, i); })); __o238->warnings = warnings; return __o238; }();  // rmaMv.ts:2556
+        (t += (js::get(js::get_row(X, js::ii(i)), js::ii(a)) * js::get(js::get_row(X, js::ii(i)), js::ii(b))));  // rmaMv.ts:2561
+      }  // rmaMv.ts:2561
+      (js::ref(XtX, js::ii(((a * p) + b))) = t);  // rmaMv.ts:2561
+    }  // rmaMv.ts:2561
+  }  // rmaMv.ts:2561
+  double llML = (js::deref(ev, "llML")->llML - shift);  // rmaMv.ts:2562
+  double llREML = ((js::deref(ev, "llREML")->llREML - (((k - p)) * js::Math::log(c))) + (((p > 0.0) ? (0.5 * ::rs::meta::rmaMv::logDetSym(XtX, p)) : 0.0)));  // rmaMv.ts:2562
+  double logDetV = (::rs::meta::rmaMv::logDetSym(Vk, k) + ((2.0 * k) * js::Math::log(c)));  // rmaMv.ts:2563
+  double llSat = ((-0.5) * (((k * js::Math::log((2.0 * js::Math::PI))) + logDetV)));  // rmaMv.ts:2564
+  auto stats = [&](double ll, double n, double dev) -> js::Obj<::rs::meta::rmaMv::RmaMvFitStats> { return ([&]() { auto __o237 = js::make<::rs::meta::rmaMv::RmaMvFitStats>(); __o237->ll = ll; __o237->dev = dev; __o237->AIC = (((-2.0) * ll) + (2.0 * nPar)); __o237->BIC = (((-2.0) * ll) + (nPar * js::Math::log(n))); __o237->AICc = ((((-2.0) * ll) + (2.0 * nPar)) + ((((2.0 * nPar) * ((nPar + 1.0)))) / js::Math::max(((n - nPar) - 1.0), 1.0))); return __o237; }()); };  // rmaMv.ts:2567
+  js::Obj<::rs::_anon::RmaMvResult_fit_stats> fitStats = [&]() { auto __o238 = js::make<::rs::_anon::RmaMvResult_fit_stats>(); __o238->ML = js::fn_of(stats, "stats")(llML, k, ((-2.0) * ((llML - llSat)))); __o238->REML = js::fn_of(stats, "stats")(llREML, (k - p), ((-2.0) * llREML)); return __o238; }();  // rmaMv.ts:2568
+  auto comp = [&](js::String g, js::Opt<double> term) -> js::Array<double> { return js::cast<js::Array<double>>(ps.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return ((js::deref(s, "group")->group == g) && ((js::is_undefined(term) || (js::deref(s, "term")->term == js::cast<double>(term))))); }).map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> double { return (js::deref(s, "value")->value * js::deref(s, "unit")->unit); })); };  // rmaMv.ts:2569
+  auto fixedOf = [&](js::String g) -> js::Array<bool> { return js::cast<js::Array<bool>>(ps.filter([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return (js::deref(s, "group")->group == g); }).map([&](js::Obj<::rs::meta::rmaMv::ParamSpec> s) -> bool { return js::deref(s, "fixed")->fixed; })); };  // rmaMv.ts:2570
+  js::Obj<::rs::meta::rmaMv::RmaMvResult> res = [&]() { auto __o239 = js::make<::rs::meta::rmaMv::RmaMvResult>(); __o239->model = js::String("rma.mv"); __o239->names = js::deref(built, "names")->names; __o239->beta = beta; __o239->se = se; __o239->zval = zval; __o239->pval = pval; __o239->ci_lb = ciLb; __o239->ci_ub = ciUb; __o239->vb = vb; __o239->sigma2 = js::fn_of(comp, "comp")(js::String("sigma2"), js::cast<js::Opt<double>>(js::undefined)); __o239->tau2 = js::fn_of(comp, "comp")(js::String("tau2"), js::cast<js::Opt<double>>(js::undefined)); __o239->rho = js::fn_of(comp, "comp")(js::String("rho"), js::cast<js::Opt<double>>(js::undefined)); __o239->gamma2 = js::fn_of(comp, "comp")(js::String("gamma2"), js::cast<js::Opt<double>>(js::undefined)); __o239->phi = js::fn_of(comp, "comp")(js::String("phi"), js::cast<js::Opt<double>>(js::undefined)); __o239->fixed = [&]() { auto __o240 = js::make<::rs::_anon::RmaMvResult_fixed>(); __o240->sigma2 = js::fn_of(fixedOf, "fixedOf")(js::String("sigma2")); __o240->tau2 = js::fn_of(fixedOf, "fixedOf")(js::String("tau2")); __o240->rho = js::fn_of(fixedOf, "fixedOf")(js::String("rho")); __o240->gamma2 = js::fn_of(fixedOf, "fixedOf")(js::String("gamma2")); __o240->phi = js::fn_of(fixedOf, "fixedOf")(js::String("phi")); return __o240; }(); __o239->s_nlevels = js::cast<js::Array<double>>(sigma2Terms.map([&](js::Obj<::rs::meta::rmaMv::Sigma2Term> t) -> double { return js::deref(t, "nlevels")->nlevels; })); __o239->s_names = js::cast<js::Array<js::String>>(sigma2Terms.map([&](js::Obj<::rs::meta::rmaMv::Sigma2Term> t) -> js::String { return js::deref(t, "name")->name; })); __o239->g_names = ::rs::meta::rmaMv::termNames(js::arg_copy(js::get_opt(innerTerms, js::ii(0.0)))); __o239->g_levels = ::rs::meta::rmaMv::termLevels(js::arg_copy(js::get_opt(innerTerms, js::ii(0.0)))); __o239->g_nlevels = (js::truthy(js::get_opt(innerTerms, js::ii(0.0))) ? js::Array<double>{js::deref(js::get(innerTerms, js::ii(0.0)), "J")->J, js::deref(js::get(innerTerms, js::ii(0.0)), "nOuter")->nOuter} : js::Array<double>{}); __o239->h_names = ::rs::meta::rmaMv::termNames(js::arg_copy(js::get_opt(innerTerms, js::ii(1.0)))); __o239->h_levels = ::rs::meta::rmaMv::termLevels(js::arg_copy(js::get_opt(innerTerms, js::ii(1.0)))); __o239->h_nlevels = (js::truthy(js::get_opt(innerTerms, js::ii(1.0))) ? js::Array<double>{js::deref(js::get(innerTerms, js::ii(1.0)), "J")->J, js::deref(js::get(innerTerms, js::ii(1.0)), "nOuter")->nOuter} : js::Array<double>{}); __o239->struct_ = js::cast<js::Array<js::String>>(innerTerms.map([&](js::Obj<::rs::meta::rmaMv::InnerTerm> t) -> js::String { return js::deref(t, "struct")->struct_; })); __o239->QE = QE; __o239->QEp = QEp; __o239->QM = QM; __o239->QMp = QMp; __o239->QMdf = QMdf; __o239->btt = js::cast<js::Array<double>>(btt.map([&](double j) -> double { return (j + 1.0); })); __o239->k = k; __o239->p = p; __o239->ddf = ddf; __o239->method = method; __o239->test = test; __o239->level = level; __o239->fit_stats = fitStats; __o239->iterations = js::deref(js::opt_ref(opt), "iterations")->iterations; __o239->yi = js::cast<js::Array<double>>(keepIdx.map([&](double i) -> double { return js::get(yAll, i); })); __o239->slab = js::cast<js::Array<js::String>>(keepIdx.map([&](double i) -> js::String { return js::get(slabAll, i); })); __o239->warnings = warnings; return __o239; }();  // rmaMv.ts:2571
   if (!js::is_undefined(vvc)) {
-    (js::deref(res, "vvc")->vvc = vvc);  // rmaMv.ts:2567
-    (js::deref(res, "vvcNames")->vvcNames = js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(vvcNames)));  // rmaMv.ts:2567
-  }  // rmaMv.ts:2567
-  (js::deref(res, "mvModel")->mvModel = js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::RmaMvModelData>>>(::rs::meta::rmaMv::modelData(js::arg_copy([&]() { auto __o240 = js::make<::rs::meta::rmaMv::RmaMvModel>(); __o240->yiInput = yi; __o240->VInput = V; __o240->y = y; __o240->V = Vk; __o240->X = X; __o240->names = js::deref(built, "names")->names; __o240->k = k; __o240->p = p; __o240->sigma2Terms = sigma2Terms; __o240->innerTerms = innerTerms; __o240->options = options; __o240->slab = js::deref(res, "slab")->slab; __o240->M = js::deref(model, "marginal")->marginal(ps); __o240->theta = js::deref(js::opt_ref(opt), "theta")->theta; __o240->params = ps; __o240->scale = c; __o240->ySd = c; __o240->xRef = xRef; __o240->xScale = xScale; __o240->icol = icol; __o240->yRef = yRef; if (js::is_undefined(nearly)) {  } else { __o240->given = js::cast<js::Opt<js::Obj<::rs::_anon::RmaMvModelData_given>>>([&]() { auto __o241 = js::make<::rs::_anon::RmaMvModelData_given>(); __o241->rows = Xraw; __o241->beta = js::deref(ev, "beta")->beta; __o241->C = js::deref(ev, "C")->C; return __o241; }()); } return __o240; }()))));  // rmaMv.ts:2568
-  return ::rs::models::metaAnalysis::withFormula<js::Obj<::rs::meta::rmaMv::RmaMvResult>>(js::cast<js::Obj<::rs::_anon::withFormula_built>>(built), ::rs::internal::warnings::reported<js::Obj<::rs::meta::rmaMv::RmaMvResult>>(js::arg_copy(js::String("rmaMv")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::meta::rmaMv::RmaMvResult>>(res, js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::studyUsage(kAll, keepIdx, js::cast<js::Opt<js::String>>(js::String("row")))))), js::Array<js::Value>{}));  // rmaMv.ts:2573
+    (js::deref(res, "vvc")->vvc = vvc);  // rmaMv.ts:2582
+    (js::deref(res, "vvcNames")->vvcNames = js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(vvcNames)));  // rmaMv.ts:2582
+  }  // rmaMv.ts:2582
+  (js::deref(res, "mvModel")->mvModel = js::cast<js::Opt<js::Obj<::rs::meta::rmaMv::RmaMvModelData>>>(::rs::meta::rmaMv::modelData(js::arg_copy([&]() { auto __o241 = js::make<::rs::meta::rmaMv::RmaMvModel>(); __o241->yiInput = yi; __o241->VInput = V; __o241->y = y; __o241->V = Vk; __o241->X = X; __o241->names = js::deref(built, "names")->names; __o241->k = k; __o241->p = p; __o241->sigma2Terms = sigma2Terms; __o241->innerTerms = innerTerms; __o241->options = options; __o241->slab = js::deref(res, "slab")->slab; __o241->M = js::deref(model, "marginal")->marginal(ps); __o241->theta = js::deref(js::opt_ref(opt), "theta")->theta; __o241->params = ps; __o241->scale = c; __o241->ySd = c; __o241->xRef = xRef; __o241->xScale = xScale; __o241->icol = icol; __o241->yRef = yRef; if (js::is_undefined(nearly)) {  } else { __o241->given = js::cast<js::Opt<js::Obj<::rs::_anon::RmaMvModelData_given>>>([&]() { auto __o242 = js::make<::rs::_anon::RmaMvModelData_given>(); __o242->rows = Xraw; __o242->beta = js::deref(ev, "beta")->beta; __o242->C = js::deref(ev, "C")->C; return __o242; }()); } return __o241; }()))));  // rmaMv.ts:2583
+  return ::rs::models::metaAnalysis::withFormula<js::Obj<::rs::meta::rmaMv::RmaMvResult>>(js::cast<js::Obj<::rs::_anon::withFormula_built>>(built), ::rs::internal::warnings::reported<js::Obj<::rs::meta::rmaMv::RmaMvResult>>(js::arg_copy(js::String("rmaMv")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::meta::rmaMv::RmaMvResult>>(res, js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::studyUsage(kAll, keepIdx, js::cast<js::Opt<js::String>>(js::String("row")))))), js::Array<js::Value>{}));  // rmaMv.ts:2588
 }
 
-// rmaMv.ts:2577
+// rmaMv.ts:2592
 js::Array<js::String> termNames(const js::Opt<js::Obj<::rs::meta::rmaMv::InnerTerm>>& t) {
-  return ((js::is_undefined(t) ? js::Array<js::String>{} : js::array_lit<js::String>{js::spread(js::deref(js::opt_ref(t), "innerNames")->innerNames), js::deref(js::opt_ref(t), "outerName")->outerName}.a));  // rmaMv.ts:2577
+  return ((js::is_undefined(t) ? js::Array<js::String>{} : js::array_lit<js::String>{js::spread(js::deref(js::opt_ref(t), "innerNames")->innerNames), js::deref(js::opt_ref(t), "outerName")->outerName}.a));  // rmaMv.ts:2592
 }
 
-// rmaMv.ts:2579
+// rmaMv.ts:2594
 js::Array<js::String> termLevels(const js::Opt<js::Obj<::rs::meta::rmaMv::InnerTerm>>& t) {
-  return (((js::is_undefined(t) || !::rs::meta::rmaMv::FACTOR_STRUCTS.has(js::deref(js::opt_ref(t), "struct")->struct_)) ? js::Array<js::String>{} : js::deref(js::opt_ref(t), "levels")->levels));  // rmaMv.ts:2579
+  return (((js::is_undefined(t) || !::rs::meta::rmaMv::FACTOR_STRUCTS.has(js::deref(js::opt_ref(t), "struct")->struct_)) ? js::Array<js::String>{} : js::deref(js::opt_ref(t), "levels")->levels));  // rmaMv.ts:2594
 }
 
-// rmaMv.ts:2582
+// rmaMv.ts:2597
 double logDetSym(const js::Float64Array& A, double n) {
-  js::Opt<js::Float64Array> L = ::rs::meta::rmaMv::cholesky(A, n);  // rmaMv.ts:2583
-  return (js::is_null(L) ? js::NaN : ::rs::meta::rmaMv::logDetChol(js::cast<js::Float64Array>(L), n));  // rmaMv.ts:2584
+  js::Opt<js::Float64Array> L = ::rs::meta::rmaMv::cholesky(A, n);  // rmaMv.ts:2598
+  return (js::is_null(L) ? js::NaN : ::rs::meta::rmaMv::logDetChol(js::cast<js::Float64Array>(L), n));  // rmaMv.ts:2599
 }
 
-// rmaMv.ts:2587
+// rmaMv.ts:2602
 double qeOf(const js::Array<double>& y, const js::Float64Array& V, const js::Array<js::Array<double>>& X) {
-  double k = js::length(y);  // rmaMv.ts:2588
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o242 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o242)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o242)); }(), [&]() { return 0.0; });  // rmaMv.ts:2588
-  js::Int32Array parent = js::Int32Array(js::Array_from_length<double>(k, [&](js::Value _u, double i) -> double { return i; }));  // rmaMv.ts:2590
+  double k = js::length(y);  // rmaMv.ts:2603
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o243 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o243)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o243)); }(), [&]() { return 0.0; });  // rmaMv.ts:2603
+  js::Int32Array parent = js::Int32Array(js::Array_from_length<double>(k, [&](js::Value _u, double i) -> double { return i; }));  // rmaMv.ts:2605
   auto find = [&](double i) -> double {
   while (!js::seq(js::get_opt(parent, i), i)) {
-    (js::ref(parent, i) = js::get(parent, js::get(parent, i)));  // rmaMv.ts:2591
-    (i = js::get(parent, i));  // rmaMv.ts:2591
-  }  // rmaMv.ts:2591
-  return i;  // rmaMv.ts:2591
-};  // rmaMv.ts:2591
+    (js::ref(parent, i) = js::get(parent, js::get(parent, i)));  // rmaMv.ts:2606
+    (i = js::get(parent, i));  // rmaMv.ts:2606
+  }  // rmaMv.ts:2606
+  return i;  // rmaMv.ts:2606
+};  // rmaMv.ts:2606
   for (double a = 0.0; (a < k); a++) {
     for (double c = (a + 1.0); (c < k); c++) {
       if (!js::seq(js::get_opt(V, js::ii(((a * k) + c))), 0.0)) {
-        double ra = js::fn_of(find, "find")(a);  // rmaMv.ts:2592
-        double rc = js::fn_of(find, "find")(c);  // rmaMv.ts:2592
+        double ra = js::fn_of(find, "find")(a);  // rmaMv.ts:2607
+        double rc = js::fn_of(find, "find")(c);  // rmaMv.ts:2607
         if ((ra != rc)) {
-          (js::ref(parent, ra) = rc);  // rmaMv.ts:2592
-        }  // rmaMv.ts:2592
-      }  // rmaMv.ts:2592
-    }  // rmaMv.ts:2592
-  }  // rmaMv.ts:2592
-  js::Map<double, js::Array<double>> groups = js::Map<double, js::Array<double>>();  // rmaMv.ts:2593
-  for (double i = 0.0; (i < k); i++) {
-    double r = js::fn_of(find, "find")(i);  // rmaMv.ts:2594
-    js::Opt<js::Array<double>> l = js::cast<js::Opt<js::Array<double>>>(groups.get(r));  // rmaMv.ts:2594
-    if (js::truthy(l)) {
-      js::cast<js::Array<double>>(l).push(i);  // rmaMv.ts:2594
-    }  // rmaMv.ts:2594
-    else {
-      js::cast<js::Map<double, js::Array<double>>>(groups.set(r, js::Array<double>{i}));  // rmaMv.ts:2594
-    }
-  }  // rmaMv.ts:2594
-  js::Float64Array W = js::Float64Array((k * k));  // rmaMv.ts:2595
-  for (js::Array<double> rows : js::arg_copy(js::cast<js::Iter<js::Array<double>>>(groups.values()))) {
-    double n = js::length(rows);  // rmaMv.ts:2597
-    js::Float64Array B = js::Float64Array((n * n));  // rmaMv.ts:2597
-    for (double a = 0.0; (a < n); a++) {
-      for (double c = 0.0; (c < n); c++) {
-        (js::ref(B, js::ii(((a * n) + c))) = js::get(V, ((js::get(rows, js::ii(a)) * k) + js::get(rows, js::ii(c)))));  // rmaMv.ts:2598
-      }  // rmaMv.ts:2598
-    }  // rmaMv.ts:2598
-    js::Opt<js::Float64Array> L = ::rs::meta::rmaMv::cholesky(B, n);  // rmaMv.ts:2599
-    if (js::is_null(L)) {
-      return js::NaN;  // rmaMv.ts:2600
-    }  // rmaMv.ts:2600
-    js::Float64Array Wi = ::rs::meta::rmaMv::cholInverse(js::cast<js::Float64Array>(L), n);  // rmaMv.ts:2601
-    for (double a = 0.0; (a < n); a++) {
-      for (double c = 0.0; (c < n); c++) {
-        (js::ref(W, ((js::get(rows, js::ii(a)) * k) + js::get(rows, js::ii(c)))) = js::get(Wi, js::ii(((a * n) + c))));  // rmaMv.ts:2602
-      }  // rmaMv.ts:2602
-    }  // rmaMv.ts:2602
-  }  // rmaMv.ts:2596
-  js::Array<js::Array<double>> WX = js::Array_from_length<js::Array<double>>(k, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double {
-  double s = 0.0;  // rmaMv.ts:2604
-  for (double q = 0.0; (q < k); q++) {
-    (s += (js::get(W, js::ii(((i * k) + q))) * js::get(js::get_row(X, js::ii(q)), js::ii(j))));  // rmaMv.ts:2604
-  }  // rmaMv.ts:2604
-  return s;  // rmaMv.ts:2604
-}); });  // rmaMv.ts:2604
-  js::Array<js::Array<double>> XWX = js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double a) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double b) -> double { return js::cast<double>(X.reduce([&](double s, js::Array<double> row, double q) -> double { return (s + (js::get(row, js::ii(a)) * js::get(js::get_row(WX, js::ii(q)), js::ii(b)))); }, 0.0)); }); });  // rmaMv.ts:2605
-  js::Opt<js::Array<js::Array<double>>> C = ((p > 0.0) ? ::rs::meta::rmaMv::smallInverse(XWX) : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array<js::Undefined>{}));  // rmaMv.ts:2606
-  if (js::is_null(C)) {
-    return js::NaN;  // rmaMv.ts:2607
+          (js::ref(parent, ra) = rc);  // rmaMv.ts:2607
+        }  // rmaMv.ts:2607
+      }  // rmaMv.ts:2607
+    }  // rmaMv.ts:2607
   }  // rmaMv.ts:2607
-  js::Array<double> XWy = js::Array_from_length<double>(p, [&](js::Value _u, double a) -> double { return js::cast<double>(WX.reduce([&](double s, js::Array<double> row, double q) -> double { return (s + (js::get(row, js::ii(a)) * js::get(y, js::ii(q)))); }, 0.0)); });  // rmaMv.ts:2608
-  js::Array<double> beta = js::cast<js::Array<double>>(js::cast<js::Array<js::Array<double>>>(C).map([&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double s, double v, double j) -> double { return (s + (v * js::get(XWy, js::ii(j)))); }, 0.0)); }));  // rmaMv.ts:2609
-  js::Array<double> r = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - js::cast<double>(js::get(X, js::ii(i)).reduce([&](double s, double x, double j) -> double { return (s + (x * js::get(beta, js::ii(j)))); }, 0.0))); }));  // rmaMv.ts:2610
-  double q = 0.0;  // rmaMv.ts:2611
+  js::Map<double, js::Array<double>> groups = js::Map<double, js::Array<double>>();  // rmaMv.ts:2608
   for (double i = 0.0; (i < k); i++) {
-    double s = 0.0;  // rmaMv.ts:2611
-    for (double j = 0.0; (j < k); j++) {
-      (s += (js::get(W, js::ii(((i * k) + j))) * js::get(r, js::ii(j))));  // rmaMv.ts:2611
-    }  // rmaMv.ts:2611
-    (q += (js::get(r, js::ii(i)) * s));  // rmaMv.ts:2611
+    double r = js::fn_of(find, "find")(i);  // rmaMv.ts:2609
+    js::Opt<js::Array<double>> l = js::cast<js::Opt<js::Array<double>>>(groups.get(r));  // rmaMv.ts:2609
+    if (js::truthy(l)) {
+      js::cast<js::Array<double>>(l).push(i);  // rmaMv.ts:2609
+    }  // rmaMv.ts:2609
+    else {
+      js::cast<js::Map<double, js::Array<double>>>(groups.set(r, js::Array<double>{i}));  // rmaMv.ts:2609
+    }
+  }  // rmaMv.ts:2609
+  js::Float64Array W = js::Float64Array((k * k));  // rmaMv.ts:2610
+  for (js::Array<double> rows : js::arg_copy(js::cast<js::Iter<js::Array<double>>>(groups.values()))) {
+    double n = js::length(rows);  // rmaMv.ts:2612
+    js::Float64Array B = js::Float64Array((n * n));  // rmaMv.ts:2612
+    for (double a = 0.0; (a < n); a++) {
+      for (double c = 0.0; (c < n); c++) {
+        (js::ref(B, js::ii(((a * n) + c))) = js::get(V, ((js::get(rows, js::ii(a)) * k) + js::get(rows, js::ii(c)))));  // rmaMv.ts:2613
+      }  // rmaMv.ts:2613
+    }  // rmaMv.ts:2613
+    js::Opt<js::Float64Array> L = ::rs::meta::rmaMv::cholesky(B, n);  // rmaMv.ts:2614
+    if (js::is_null(L)) {
+      return js::NaN;  // rmaMv.ts:2615
+    }  // rmaMv.ts:2615
+    js::Float64Array Wi = ::rs::meta::rmaMv::cholInverse(js::cast<js::Float64Array>(L), n);  // rmaMv.ts:2616
+    for (double a = 0.0; (a < n); a++) {
+      for (double c = 0.0; (c < n); c++) {
+        (js::ref(W, ((js::get(rows, js::ii(a)) * k) + js::get(rows, js::ii(c)))) = js::get(Wi, js::ii(((a * n) + c))));  // rmaMv.ts:2617
+      }  // rmaMv.ts:2617
+    }  // rmaMv.ts:2617
   }  // rmaMv.ts:2611
-  return q;  // rmaMv.ts:2612
+  js::Array<js::Array<double>> WX = js::Array_from_length<js::Array<double>>(k, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double {
+  double s = 0.0;  // rmaMv.ts:2619
+  for (double q = 0.0; (q < k); q++) {
+    (s += (js::get(W, js::ii(((i * k) + q))) * js::get(js::get_row(X, js::ii(q)), js::ii(j))));  // rmaMv.ts:2619
+  }  // rmaMv.ts:2619
+  return s;  // rmaMv.ts:2619
+}); });  // rmaMv.ts:2619
+  js::Array<js::Array<double>> XWX = js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double a) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double b) -> double { return js::cast<double>(X.reduce([&](double s, js::Array<double> row, double q) -> double { return (s + (js::get(row, js::ii(a)) * js::get(js::get_row(WX, js::ii(q)), js::ii(b)))); }, 0.0)); }); });  // rmaMv.ts:2620
+  js::Opt<js::Array<js::Array<double>>> C = ((p > 0.0) ? ::rs::meta::rmaMv::smallInverse(XWX) : js::cast<js::Opt<js::Array<js::Array<double>>>>(js::Array<js::Undefined>{}));  // rmaMv.ts:2621
+  if (js::is_null(C)) {
+    return js::NaN;  // rmaMv.ts:2622
+  }  // rmaMv.ts:2622
+  js::Array<double> XWy = js::Array_from_length<double>(p, [&](js::Value _u, double a) -> double { return js::cast<double>(WX.reduce([&](double s, js::Array<double> row, double q) -> double { return (s + (js::get(row, js::ii(a)) * js::get(y, js::ii(q)))); }, 0.0)); });  // rmaMv.ts:2623
+  js::Array<double> beta = js::cast<js::Array<double>>(js::cast<js::Array<js::Array<double>>>(C).map([&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double s, double v, double j) -> double { return (s + (v * js::get(XWy, js::ii(j)))); }, 0.0)); }));  // rmaMv.ts:2624
+  js::Array<double> r = js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - js::cast<double>(js::get(X, js::ii(i)).reduce([&](double s, double x, double j) -> double { return (s + (x * js::get(beta, js::ii(j)))); }, 0.0))); }));  // rmaMv.ts:2625
+  double q = 0.0;  // rmaMv.ts:2626
+  for (double i = 0.0; (i < k); i++) {
+    double s = 0.0;  // rmaMv.ts:2626
+    for (double j = 0.0; (j < k); j++) {
+      (s += (js::get(W, js::ii(((i * k) + j))) * js::get(r, js::ii(j))));  // rmaMv.ts:2626
+    }  // rmaMv.ts:2626
+    (q += (js::get(r, js::ii(i)) * s));  // rmaMv.ts:2626
+  }  // rmaMv.ts:2626
+  return q;  // rmaMv.ts:2627
 }
 
 }  // namespace rs::meta::rmaMv

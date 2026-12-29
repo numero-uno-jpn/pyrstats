@@ -31,8 +31,8 @@ extern double DESCENT_STEPS;
 js::Opt<js::Obj<::rs::_anon::MinimisationFailure_best>> descend(std::function<js::Opt<js::Obj<::rs::_anon::criterionOf_ResultRet>>(js::Array<double>, bool)> criterion, const js::Array<double>& start, const js::Array<js::Obj<::rs::_anon::MinimisationFailure_best>>& seen, std::function<js::Array<double>(js::Array<double>)> sameSign);
 js::Array<js::Array<double>> columnsOf(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s);
 js::Obj<::rs::models::mixedMinimiser::MinimiserProblem> problemOf(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, std::function<js::Opt<js::Obj<::rs::_anon::criterionOf_ResultRet>>(js::Array<double>, bool)> criterion, const js::Opt<js::String>& failure__arg = {});
-bool isEndless(std::function<double(js::Array<double>)> value, const js::Obj<::rs::_anon::isEndless_arg1>& __param1);
-js::Opt<js::Array<double>> lowerMinimum(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, bool reml, const js::Opt<js::Obj<::rs::_anon::isEndless_arg1>>& known, const js::Opt<js::Obj<::rs::_anon::lowerMinimum_options>>& options__arg = {});
+bool isEndless(std::function<double(js::Array<double>)> value, const js::Obj<::rs::_anon::MinimiserProblem_knownItem>& __param1);
+js::Opt<js::Array<double>> lowerMinimum(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, bool reml, const js::Opt<js::Obj<::rs::_anon::MinimiserProblem_knownItem>>& known, const js::Opt<js::Obj<::rs::_anon::lowerMinimum_options>>& options__arg = {});
 js::Opt<js::Obj<::rs::_anon::MinimisationFailure_best>> globalMinimum(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Opt<std::variant<js::Obj<::rs::_anon::criterionOf_target>, js::Obj<::rs::_anon::rowOf_target>>>& target, const js::Array<js::Array<double>>& starts, js::Opt<std::function<js::Opt<js::Obj<::rs::models::mixedCondensed::CriterionParts>>(js::Array<double>, js::Opt<std::function<double(double)>>)>> parts__arg = {});
 
 }  // namespace rs::models::mixedGlobal
