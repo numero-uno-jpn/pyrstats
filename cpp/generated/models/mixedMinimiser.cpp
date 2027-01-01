@@ -24,7 +24,7 @@ MinimisationFailure::MinimisationFailure(js::String message, js::Opt<js::Obj<::r
 
 double MAX_STALLS = js::module_init<double>([]() -> double { return 3.0; }, "mixedMinimiser.ts:142");  // mixedMinimiser.ts:142
 // mixedMinimiser.ts:145
-js::Obj<::rs::_anon::jacobiEigen_Result> symmetricEigen(const js::Array<js::Array<double>>& a0) {
+js::Obj<::rs::_anon::symmetricEigen_Result> symmetricEigen(const js::Array<js::Array<double>>& a0) {
   double mx = 0.0;  // mixedMinimiser.ts:148
   for (const js::Array<double>& row : js::elements_ref(a0)) {
     for (double v : js::arg_copy(row)) {
@@ -33,8 +33,8 @@ js::Obj<::rs::_anon::jacobiEigen_Result> symmetricEigen(const js::Array<js::Arra
   }  // mixedMinimiser.ts:149
   double k = ((((mx == 0.0) || !js::Number::isFinite(mx)) || (((mx >= js::pow(2.0, (-256.0))) && (mx <= js::pow(2.0, 256.0))))) ? 0.0 : js::Math::floor(js::Math::log2(mx)));  // mixedMinimiser.ts:150
   if ((k != 0.0)) {
-    js::Obj<::rs::_anon::jacobiEigen_Result> r = ::rs::models::mixedMinimiser::symmetricEigen(js::arg_copy(js::cast<js::Array<js::Array<double>>>(a0.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return ::rs::internal::summary::ldexp(v, (-k)); })); }))));  // mixedMinimiser.ts:152
-    return [&]() { auto __o2 = js::make<::rs::_anon::jacobiEigen_Result>(); __o2->values = js::cast<js::Array<double>>(js::deref(r, "values")->values.map([&](double v) -> double { return ::rs::internal::summary::ldexp(v, k); })); __o2->vectors = js::deref(r, "vectors")->vectors; return __o2; }();  // mixedMinimiser.ts:153
+    js::Obj<::rs::_anon::symmetricEigen_Result> r = ::rs::models::mixedMinimiser::symmetricEigen(js::arg_copy(js::cast<js::Array<js::Array<double>>>(a0.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return ::rs::internal::summary::ldexp(v, (-k)); })); }))));  // mixedMinimiser.ts:152
+    return [&]() { auto __o2 = js::make<::rs::_anon::symmetricEigen_Result>(); __o2->values = js::cast<js::Array<double>>(js::deref(r, "values")->values.map([&](double v) -> double { return ::rs::internal::summary::ldexp(v, k); })); __o2->vectors = js::deref(r, "vectors")->vectors; return __o2; }();  // mixedMinimiser.ts:153
   }  // mixedMinimiser.ts:151
   double m = js::length(a0);  // mixedMinimiser.ts:155
   js::Array<js::Array<double>> a = js::cast<js::Array<js::Array<double>>>(a0.map([&](js::Array<double> row) -> js::Array<double> { return row.slice(); }));  // mixedMinimiser.ts:156
@@ -84,12 +84,12 @@ js::Obj<::rs::_anon::jacobiEigen_Result> symmetricEigen(const js::Array<js::Arra
       }  // mixedMinimiser.ts:169
     }  // mixedMinimiser.ts:168
   }  // mixedMinimiser.ts:158
-  return [&]() { auto __o3 = js::make<::rs::_anon::jacobiEigen_Result>(); __o3->values = js::cast<js::Array<double>>(a.map([&](js::Array<double> row, double i) -> double { return js::get(row, js::ii(i)); })); __o3->vectors = js::cast<js::Array<js::Array<double>>>(a.map([&](js::Array<double> _u, double k) -> js::Array<double> { return js::cast<js::Array<double>>(v.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(k)); })); })); return __o3; }();  // mixedMinimiser.ts:197
+  return [&]() { auto __o3 = js::make<::rs::_anon::symmetricEigen_Result>(); __o3->values = js::cast<js::Array<double>>(a.map([&](js::Array<double> row, double i) -> double { return js::get(row, js::ii(i)); })); __o3->vectors = js::cast<js::Array<js::Array<double>>>(a.map([&](js::Array<double> _u, double k) -> js::Array<double> { return js::cast<js::Array<double>>(v.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(k)); })); })); return __o3; }();  // mixedMinimiser.ts:197
 }
 
 std::function<double(js::Array<double>)> norm = js::module_init<std::function<double(js::Array<double>)>>([]() -> std::function<double(js::Array<double>)> { return std::function<double(js::Array<double>)>(::rs::internal::summary::norm2); }, "mixedMinimiser.ts:201");  // mixedMinimiser.ts:201
 // mixedMinimiser.ts:209
-js::Obj<::rs::_anon::trustRegionStep_Result> trustRegionStep(const js::Array<double>& g, const js::Obj<::rs::_anon::jacobiEigen_Result>& eig, double radius, double zero, double gradientZero) {
+js::Obj<::rs::_anon::trustRegionStep_Result> trustRegionStep(const js::Array<double>& g, const js::Obj<::rs::_anon::symmetricEigen_Result>& eig, double radius, double zero, double gradientZero) {
   double m = js::length(g);  // mixedMinimiser.ts:216
   auto __d4 = eig;  // mixedMinimiser.ts:217
   js::Array<double> values = js::deref(__d4, "values")->values;
@@ -141,24 +141,24 @@ js::Obj<::rs::_anon::localMinimum_Result> localMinimum(const js::Obj<::rs::model
   bool robust = js::seq(js::deref(problem, "robust")->robust, true);  // mixedMinimiser.ts:263
   js::Array<double> theta = js::cast<js::Array<double>>(start.map([&](double v, double j) -> double { return ((held.has(j) ? 0.0 : v)); }));  // mixedMinimiser.ts:265
   js::Opt<js::Obj<::rs::_anon::MinimisationFailure_best>> best = js::hole<js::Opt<js::Obj<::rs::_anon::MinimisationFailure_best>>>();  // mixedMinimiser.ts:267
-  js::Opt<js::Map<js::String, js::Obj<::rs::_anon::lbfgsb_evaluateRet>>> done = (js::seq(js::deref(problem, "pure")->pure, true) ? js::cast<js::Opt<js::Map<js::String, js::Obj<::rs::_anon::lbfgsb_evaluateRet>>>>(js::Map<js::String, js::Obj<::rs::_anon::lbfgsb_evaluateRet>>()) : js::cast<js::Opt<js::Map<js::String, js::Obj<::rs::_anon::lbfgsb_evaluateRet>>>>(js::undefined));  // mixedMinimiser.ts:269
-  auto evaluate = [&](js::Array<double> x) -> js::Obj<::rs::_anon::lbfgsb_evaluateRet> {
-  js::Opt<js::Obj<::rs::_anon::lbfgsb_evaluateRet>> r = js::hole<js::Opt<js::Obj<::rs::_anon::lbfgsb_evaluateRet>>>();  // mixedMinimiser.ts:271
+  js::Opt<js::Map<js::String, js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>>> done = (js::seq(js::deref(problem, "pure")->pure, true) ? js::cast<js::Opt<js::Map<js::String, js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>>>>(js::Map<js::String, js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>>()) : js::cast<js::Opt<js::Map<js::String, js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>>>>(js::undefined));  // mixedMinimiser.ts:269
+  auto evaluate = [&](js::Array<double> x) -> js::Obj<::rs::_anon::MinimiserProblem_evaluateRet> {
+  js::Opt<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>> r = js::hole<js::Opt<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>>>();  // mixedMinimiser.ts:271
   if (js::is_undefined(done)) {
-    (r = js::cast<js::Opt<js::Obj<::rs::_anon::lbfgsb_evaluateRet>>>(js::deref(problem, "evaluate")->evaluate(x)));  // mixedMinimiser.ts:272
+    (r = js::cast<js::Opt<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>>>(js::deref(problem, "evaluate")->evaluate(x)));  // mixedMinimiser.ts:272
   }  // mixedMinimiser.ts:272
   else {
     js::String key = js::cast<js::Array<js::String>>(x.map([&](double v) -> js::String { return ((js::same_value(v, (-0.0)) ? js::String("-0") : js::to_string(v))); })).join(js::String(","));  // mixedMinimiser.ts:274
-    (r = js::cast<js::Opt<js::Obj<::rs::_anon::lbfgsb_evaluateRet>>>(js::cast<js::Map<js::String, js::Obj<::rs::_anon::lbfgsb_evaluateRet>>>(done).get(key)));  // mixedMinimiser.ts:275
+    (r = js::cast<js::Opt<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>>>(js::cast<js::Map<js::String, js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>>>(done).get(key)));  // mixedMinimiser.ts:275
     if (js::is_undefined(r)) {
-      (r = js::cast<js::Opt<js::Obj<::rs::_anon::lbfgsb_evaluateRet>>>(js::deref(problem, "evaluate")->evaluate(x)));  // mixedMinimiser.ts:277
-      js::cast<js::Map<js::String, js::Obj<::rs::_anon::lbfgsb_evaluateRet>>>(js::cast<js::Map<js::String, js::Obj<::rs::_anon::lbfgsb_evaluateRet>>>(done).set(key, js::cast<js::Obj<::rs::_anon::lbfgsb_evaluateRet>>(r)));  // mixedMinimiser.ts:278
+      (r = js::cast<js::Opt<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>>>(js::deref(problem, "evaluate")->evaluate(x)));  // mixedMinimiser.ts:277
+      js::cast<js::Map<js::String, js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>>>(js::cast<js::Map<js::String, js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>>>(done).set(key, js::cast<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>>(r)));  // mixedMinimiser.ts:278
     }  // mixedMinimiser.ts:276
   }
   if ((((robust && js::Number::isFinite(js::deref(js::opt_ref(r), "f")->f)) && js::deref(js::opt_ref(r), "g")->g.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))) && ((js::is_undefined(best) || (js::deref(js::opt_ref(r), "f")->f < js::deref(js::opt_ref(best), "f")->f))))) {
     (best = js::cast<js::Opt<js::Obj<::rs::_anon::MinimisationFailure_best>>>([&]() { auto __o9 = js::make<::rs::_anon::MinimisationFailure_best>(); __o9->theta = js::cast<js::Array<double>>(x.map([&](double v) -> double { return (((v == 0.0) ? 0.0 : v)); })); __o9->f = js::deref(js::opt_ref(r), "f")->f; return __o9; }()));  // mixedMinimiser.ts:282
   }  // mixedMinimiser.ts:281
-  return js::cast<js::Obj<::rs::_anon::lbfgsb_evaluateRet>>(r);  // mixedMinimiser.ts:284
+  return js::cast<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>>(r);  // mixedMinimiser.ts:284
 };  // mixedMinimiser.ts:270
   auto fail = [&]() -> void {
   js::rethrow((robust ? js::cast<js::Caught>(js::make<::rs::models::mixedMinimiser::MinimisationFailure>(js::deref(problem, "failure")->failure, best)) : js::cast<js::Caught>(js::Error(js::deref(problem, "failure")->failure))));  // mixedMinimiser.ts:287
@@ -221,7 +221,7 @@ js::Obj<::rs::_anon::localMinimum_Result> localMinimum(const js::Obj<::rs::model
   bool fresh = ((js::is_undefined(reusable) || (js::length(js::deref(js::opt_ref(reusable), "free")->free) != js::length(free))) || js::deref(js::opt_ref(reusable), "free")->free.some([&](double j, double a) -> bool { return !js::seq(j, js::get_opt(free, js::ii(a))); }));  // mixedMinimiser.ts:348
   js::Array<js::Array<double>> h = (fresh ? js::fn_of(hessian, "hessian")(free) : js::deref(js::cast<js::Obj<::rs::_anon::localMinimum_reusable>>(reusable), "h")->h);  // mixedMinimiser.ts:349
   (reusable = js::cast<js::Opt<js::Obj<::rs::_anon::localMinimum_reusable>>>(js::undefined));  // mixedMinimiser.ts:350
-  js::Obj<::rs::_anon::jacobiEigen_Result> eig = ::rs::models::mixedMinimiser::symmetricEigen(h);  // mixedMinimiser.ts:351
+  js::Obj<::rs::_anon::symmetricEigen_Result> eig = ::rs::models::mixedMinimiser::symmetricEigen(h);  // mixedMinimiser.ts:351
   if (!js::deref(eig, "values")->values.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))) {
     js::fn_of(fail, "fail")();  // mixedMinimiser.ts:354
   }  // mixedMinimiser.ts:354
@@ -255,7 +255,7 @@ js::Obj<::rs::_anon::localMinimum_Result> localMinimum(const js::Obj<::rs::model
   js::Array<double> trial = theta.slice();  // mixedMinimiser.ts:386
   free.forEach([&](double j, double a) -> double { return ((js::ref(trial, j) = (js::get(theta, j) + js::get(step, js::ii(a))))); });  // mixedMinimiser.ts:387
   double size = (::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(step.map(std::function<double(double)>([](double v) { return js::Math::abs(v); })))))) / js::fn_of(scaleOf, "scaleOf")());  // mixedMinimiser.ts:388
-  js::Obj<::rs::_anon::lbfgsb_evaluateRet> next = js::fn_of(evaluate, "evaluate")(trial);  // mixedMinimiser.ts:389
+  js::Obj<::rs::_anon::MinimiserProblem_evaluateRet> next = js::fn_of(evaluate, "evaluate")(trial);  // mixedMinimiser.ts:389
   double length = js::fn_of(::rs::models::mixedMinimiser::norm, "norm")(step);  // mixedMinimiser.ts:390
   auto stalled = [&]() -> bool {
   if ((!robust || !atFloor)) {
@@ -319,7 +319,7 @@ js::Obj<::rs::_anon::localMinimum_Result> localMinimum(const js::Obj<::rs::model
     return false;  // mixedMinimiser.ts:446
   }  // mixedMinimiser.ts:446
   js::Array<double> set = js::cast<js::Array<double>>(theta.map([&](double _u, double j) -> double { return j; })).filter([&](double j) -> bool { return !held.has(j); });  // mixedMinimiser.ts:447
-  js::Obj<::rs::_anon::jacobiEigen_Result> eig = ::rs::models::mixedMinimiser::symmetricEigen(js::arg_copy(js::fn_of(hessian, "hessian")(set)));  // mixedMinimiser.ts:448
+  js::Obj<::rs::_anon::symmetricEigen_Result> eig = ::rs::models::mixedMinimiser::symmetricEigen(js::arg_copy(js::fn_of(hessian, "hessian")(set)));  // mixedMinimiser.ts:448
   double zero = (::rs::models::mixedMinimiser::EIGENVALUE_TOLERANCE * ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::deref(eig, "values")->values.map(std::function<double(double)>([](double v) { return js::Math::abs(v); })))))));  // mixedMinimiser.ts:449
   double k = js::deref(eig, "values")->values.indexOf(::rs::internal::extremes::minOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(eig, "values")->values))));  // mixedMinimiser.ts:450
   if (!((js::get(js::deref(eig, "values")->values, k) < (-zero)))) {

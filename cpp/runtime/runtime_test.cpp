@@ -49,6 +49,70 @@ struct Opts {
   }
 };
 
+// ({ columns, means } | { columns, means: undefined } and the object literal it is made from)
+struct WithMeans {
+  static constexpr bool js_struct = true;
+  js::Array<double> columns{};
+  js::Array<double> means{};
+  std::vector<js::String> js_extra_keys;
+  js::Dict<js::Value> js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  template <class V>
+  void js_fields(V&& v) {
+    v("columns", columns);
+    v("means", means);
+  }
+  template <class V>
+  void js_fields(V&& v) const {
+    v("columns", columns);
+    v("means", means);
+  }
+};
+struct NoMeans {
+  static constexpr bool js_struct = true;
+  js::Array<double> columns{};
+  js::Undefined means{};
+  std::vector<js::String> js_extra_keys;
+  js::Dict<js::Value> js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  template <class V>
+  void js_fields(V&& v) {
+    v("columns", columns);
+    v("means", means);
+  }
+  template <class V>
+  void js_fields(V&& v) const {
+    v("columns", columns);
+    v("means", means);
+  }
+};
+struct AnyMeans {
+  static constexpr bool js_struct = true;
+  js::Value columns{};
+  js::Value means{};
+  std::vector<js::String> js_extra_keys;
+  js::Dict<js::Value> js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  template <class V>
+  void js_fields(V&& v) {
+    v("columns", columns);
+    v("means", means);
+  }
+  template <class V>
+  void js_fields(V&& v) const {
+    v("columns", columns);
+    v("means", means);
+  }
+};
+double plus_one(double x) { return x + 1; }
+double minus_one(double x) { return x - 1; }
+
 struct OptsA {
   static constexpr bool js_struct = true;
   js::Opt<double> a;
@@ -803,6 +867,29 @@ int main() {
       CHECK(cast<Rows>(Value(Array<Value>{})).index() == 0);
       CHECK((cast<std::variant<Array<double>, Array<String>>>(Value(Array<Value>{Value(true)})).index() == 0));
     }
+    {
+      // (a field without a value picks the struct type that says so, not the one that needs it: glmnet's means)
+      using Ways = std::variant<Obj<WithMeans>, Obj<NoMeans>>;
+      auto none = make<AnyMeans>();
+      none->columns = cast<Value>(Array<double>{1.0, 2.0});
+      Ways w = cast<Ways>(none);
+      CHECK(w.index() == 1 && std::get<1>(w)->columns.length() == 2);
+      auto some = make<AnyMeans>();
+      some->columns = cast<Value>(Array<double>{1.0});
+      some->means = cast<Value>(Array<double>{3.0});
+      Ways v = cast<Ways>(some);
+      CHECK(v.index() == 0 && std::get<0>(v)->means.length() == 1);
+      Dict<Value> d;
+      d.ref("columns") = Value(Array<Value>{Value(1.0)});
+      CHECK(cast<Ways>(Value(d)).index() == 1);
+    }
+    {
+      // (f === fn, a function of a module: clmm's map === fromSearch)
+      const std::function<double(double)> f(plus_one), g(minus_one), h = f;
+      const std::function<double(double)> made = [](double x) { return x + 1; };
+      CHECK(is_the_function(f, plus_one) && is_the_function(h, plus_one) && is_the_function(g, minus_one));
+      CHECK(!is_the_function(f, minus_one) && !is_the_function(made, plus_one) && !is_the_function(std::function<double(double)>(), plus_one));
+    }
     auto v = cast<std::variant<Array<Array<double>>, Obj<Opts>>>(Array<Undefined>{});
     CHECK(v.index() == 0 && std::get<0>(v).length() == 0);
     auto holes = cast<Array<Array<double>>>(Array<Value>::of_length(2));
@@ -957,6 +1044,28 @@ int main() {
     f(o);
     f(Obj<Opts>());
     CHECK(slow == 2);
+  }
+  // "" among numbers is a missing value; in an array of nothing but "" and beside text it is not
+  {
+    const Array<Value> w{Value(1.0), Value(String("")), Value(0.0)};
+    const auto a = from_value<Array<double>>(Value(w));
+    const auto b = cast<Array<double>>(w);
+    const auto c = from_value<Array<Opt<double>>>(Value(w));
+    const auto d = cast<Array<Opt<double>>>(w);
+    CHECK(a.length() == 3 && a.get(0) == 1 && is_null_nan(a.get(1)) && a.get(2) == 0);
+    CHECK(b.length() == 3 && b.get(0) == 1 && is_null_nan(b.get(1)) && b.get(2) == 0);
+    CHECK(c.length() == 3 && !c.vec()[1] && c.vec()[2] && *c.vec()[2] == 0);
+    CHECK(d.length() == 3 && !d.vec()[1] && d.vec()[2] && *d.vec()[2] == 0);
+    // in a union with a typed array: the array, as for a null
+    using Numbers = std::variant<Array<double>, Float64Array>;
+    for (const Value& gap : {Value(String("")), Value(Null{})}) {
+      const auto u = cast<Opt<Numbers>>(Opt<Array<Value>>(Array<Value>{Value(1.0), gap, Value(0.0)}));
+      CHECK(u && u->index() == 0 && std::get<0>(*u).get(0) == 1 && is_null_nan(std::get<0>(*u).get(1)) && std::get<0>(*u).get(2) == 0);
+    }
+    CHECK(Float64Array(w).get(1) == 0);  // (`new Float64Array([1, "", 0])` is ToNumber of each, as in the JS)
+    CHECK(!blank_is_missing(Array<Value>{Value(String("")), Value(String(""))}));
+    CHECK(!blank_is_missing(Array<Value>{Value(1.0), Value(String("")), Value(String("a"))}));
+    CHECK(!blank_is_missing(Array<Value>{Value(1.0), Value(2.0)}) && blank_is_missing(Array<Value>{Value(Null{}), Value(String(""))}));
   }
   // Errors
   try {

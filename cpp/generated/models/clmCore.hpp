@@ -28,7 +28,9 @@ js::Obj<::rs::models::clmCore::ClmEvaluation> evaluateProblem(const js::Obj<::rs
 double maxAbs(const js::Array<double>& v);
 js::Opt<js::Array<double>> cholSolve(const js::Array<js::Array<double>>& H, const js::Array<double>& b);
 js::Obj<::rs::_anon::eigenRange_Result> eigenRange(const js::Array<js::Array<double>>& H);
+js::Opt<js::Obj<::rs::_anon::slopeCoordinate_Result>> bulkScale(const js::Array<double>& c);
 js::Obj<::rs::models::clmCore::NewtonResult> newtonFit(std::function<js::Obj<::rs::models::clmCore::ClmEvaluation>(js::Array<double>)> evaluate, const js::Array<double>& start, const js::Opt<js::Obj<::rs::_anon::newtonFit_options>>& options__arg = {});
+js::Obj<::rs::models::clmCore::NewtonResult> highestFit(const js::Obj<::rs::models::clmCore::ClmProblem>& problem, const js::Array<double>& start, const js::Obj<::rs::models::clmCore::NewtonResult>& first, double ridge, js::Opt<bool> draw__arg = {});
 js::Array<bool> scaleInThresholds(const js::Obj<::rs::_anon::scaleInThresholds_p>& p);
 js::Array<double> thresholdsInScale(const js::Obj<::rs::models::clmCore::ClmProblem>& p, const js::Array<double>& psi);
 js::Array<double> withScale(const js::Obj<::rs::models::clmCore::ClmProblem>& p, const js::Array<double>& psi, const js::Array<double>& zeta, const js::Opt<js::Obj<::rs::models::clmCore::ClmProblem>>& of__arg = {});

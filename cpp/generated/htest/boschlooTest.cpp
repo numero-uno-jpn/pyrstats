@@ -6,7 +6,7 @@ js::Array<js::String> TS_METHODS = js::module_init<js::Array<js::String>>([]() -
 double MIN_GRID = js::module_init<double>([]() -> double { return 1000.0; }, "boschlooTest.ts:84");  // boschlooTest.ts:84
 double GRID_PER_SQRT_N = js::module_init<double>([]() -> double { return 32.0; }, "boschlooTest.ts:86");  // boschlooTest.ts:86
 double CANDIDATE_RATIO = js::module_init<double>([]() -> double { return 0.9; }, "boschlooTest.ts:88");  // boschlooTest.ts:88
-double SLACK = js::module_init<double>([]() -> double { return (1.0 + 1e-7); }, "boschlooTest.ts:90");  // boschlooTest.ts:90
+double SLACK = js::module_init<double>([]() -> double { return (1.0 + ::rs::htest::core::exactTies::TIE_SLACK); }, "boschlooTest.ts:90");  // boschlooTest.ts:90
 double MAX_TABLES = js::module_init<double>([]() -> double { return js::pow(2.0, 24.0); }, "boschlooTest.ts:92");  // boschlooTest.ts:92
 double MAX_WORK = js::module_init<double>([]() -> double { return 340000000.0; }, "boschlooTest.ts:98");  // boschlooTest.ts:98
 // boschlooTest.ts:133
@@ -75,332 +75,326 @@ js::Obj<::rs::htest::boschlooTest::BoschlooTestResult> boschlooTest(js::Array<st
   return js::cast<js::Obj<::rs::htest::boschlooTest::BoschlooTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::boschlooTest_Anon>>(js::arg_copy(js::String("boschlooTest")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::boschlooTest_Anon>>([&]() { auto __o7 = js::make<::rs::_anon::boschlooTest_Anon>(); __o7->method = js::String("Boschloo's Exact Test"); __o7->alternative = alternative; __o7->statistic = statistic; __o7->statisticName = js::String("test statistic"); __o7->pValue = pValue; __o7->estimate = estimate; __o7->estimateNames = js::String("difference in proportion"); __o7->nullValue = 0.0; __o7->nullValueName = js::String("difference in proportion"); __o7->nuisanceParameter = at; __o7->warnings = js::Array<js::Undefined>{}; return __o7; }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::cellUsage(js::cast<js::Value>(table))))), js::Array<js::Value>{}));  // boschlooTest.ts:171
 }
 
-// boschlooTest.ts:198
+// boschlooTest.ts:199
 js::Obj<::rs::htest::boschlooTest::Region> rejectionRegion(double n1, double n2, double x1, double x2, const js::String& kind) {
-  double N = (n1 + n2);  // boschlooTest.ts:199
-  js::Float64Array lf = js::Float64Array((N + 1.0));  // boschlooTest.ts:200
-  for (double k = 2.0; (k <= N); k++) {
-    (js::ref(lf, js::ii(k)) = ::rs::special::choose::lfactorial(k));  // boschlooTest.ts:201
-  }  // boschlooTest.ts:201
-  double w1 = (n2 + 1.0);  // boschlooTest.ts:202
-  js::Float64Array T = js::Float64Array((((n1 + 1.0)) * w1));  // boschlooTest.ts:204
-  double len = (js::Math::min(n1, n2) + 1.0);  // boschlooTest.ts:205
-  js::Float64Array d = js::Float64Array(len);  // boschlooTest.ts:206
-  js::Float64Array left = js::Float64Array(len);  // boschlooTest.ts:207
-  js::Float64Array right = js::Float64Array(len);  // boschlooTest.ts:208
+  double N = (n1 + n2);  // boschlooTest.ts:200
+  double w1 = (n2 + 1.0);  // boschlooTest.ts:201
+  js::Float64Array T = js::Float64Array((((n1 + 1.0)) * w1));  // boschlooTest.ts:203
+  double len = (js::Math::min(n1, n2) + 1.0);  // boschlooTest.ts:204
+  js::Float64Array d = js::Float64Array(len);  // boschlooTest.ts:205
+  js::Float64Array left = js::Float64Array(len);  // boschlooTest.ts:206
+  js::Float64Array right = js::Float64Array(len);  // boschlooTest.ts:207
   for (double s = 0.0; (s <= N); s++) {
-    double lo = js::Math::max(0.0, (s - n2));  // boschlooTest.ts:210
-    double hi = js::Math::min(s, n1);  // boschlooTest.ts:211
-    double m = ((hi - lo) + 1.0);  // boschlooTest.ts:212
-    double top = (-js::Infinity);  // boschlooTest.ts:213
-    for (double k = 0.0; (k < m); k++) {
-      double i = (lo + k);  // boschlooTest.ts:215
-      double v = ((((-js::get(lf, i)) - js::get(lf, (n1 - i))) - js::get(lf, (s - i))) - js::get(lf, ((n2 - s) + i)));  // boschlooTest.ts:216
-      (js::ref(d, js::ii(k)) = v);  // boschlooTest.ts:217
-      if ((v > top)) {
-        (top = v);  // boschlooTest.ts:218
-      }  // boschlooTest.ts:218
+    double lo = js::Math::max(0.0, (s - n2));  // boschlooTest.ts:209
+    double hi = js::Math::min(s, n1);  // boschlooTest.ts:210
+    double m = ((hi - lo) + 1.0);  // boschlooTest.ts:211
+    double peak = (js::Math::min(hi, js::Math::max(lo, js::Math::floor((((((s + 1.0)) * ((n1 + 1.0)))) / ((N + 2.0)))))) - lo);  // boschlooTest.ts:212
+    (js::ref(d, peak) = 1.0);  // boschlooTest.ts:213
+    for (double k = (peak + 1.0), i = (lo + peak); (k < m); (k++, i++)) {
+      (js::ref(d, k) = (((js::get(d, (k - 1.0)) * ((((n1 - i)) * ((s - i)))))) / ((((i + 1.0)) * ((((n2 - s) + i) + 1.0))))));  // boschlooTest.ts:214
     }  // boschlooTest.ts:214
-    double total = 0.0;  // boschlooTest.ts:220
+    for (double k = (peak - 1.0), i = (lo + peak); (k >= 0.0); (k--, i--)) {
+      (js::ref(d, k) = (((js::get(d, (k + 1.0)) * ((i * (((n2 - s) + i)))))) / (((((n1 - i) + 1.0)) * (((s - i) + 1.0))))));  // boschlooTest.ts:215
+    }  // boschlooTest.ts:215
+    double total = 0.0;  // boschlooTest.ts:216
     for (double k = 0.0; (k < m); k++) {
-      (js::ref(d, js::ii(k)) = js::Math::exp((js::get(d, js::ii(k)) - top)));  // boschlooTest.ts:222
-      (total += js::get(d, js::ii(k)));  // boschlooTest.ts:223
+      (total += js::get(d, js::ii(k)));  // boschlooTest.ts:217
+    }  // boschlooTest.ts:217
+    for (double k = 0.0; (k < m); k++) {
+      (js::ref(d, js::ii(k)) = (js::get(d, js::ii(k)) / total));  // boschlooTest.ts:218
+    }  // boschlooTest.ts:218
+    double acc = 0.0;  // boschlooTest.ts:220
+    for (double k = 0.0; (k < m); k++) {
+      (js::ref(left, js::ii(k)) = (acc += js::get(d, js::ii(k))));  // boschlooTest.ts:221
     }  // boschlooTest.ts:221
-    for (double k = 0.0; (k < m); k++) {
-      (js::ref(d, js::ii(k)) = (js::get(d, js::ii(k)) / total));  // boschlooTest.ts:225
-    }  // boschlooTest.ts:225
-    double acc = 0.0;  // boschlooTest.ts:227
-    for (double k = 0.0; (k < m); k++) {
-      (js::ref(left, js::ii(k)) = (acc += js::get(d, js::ii(k))));  // boschlooTest.ts:228
-    }  // boschlooTest.ts:228
-    (acc = 0.0);  // boschlooTest.ts:229
+    (acc = 0.0);  // boschlooTest.ts:222
     {
-      const double __start8 = (m - 1.0);  // boschlooTest.ts:230
+      const double __start8 = (m - 1.0);  // boschlooTest.ts:223
       if (js::Number::isInteger(__start8)) for (double k = __start8; (k >= 0.0); k--) {
-        (js::ref(right, js::ii(k)) = (acc += js::get(d, js::ii(k))));  // boschlooTest.ts:230
+        (js::ref(right, js::ii(k)) = (acc += js::get(d, js::ii(k))));  // boschlooTest.ts:223
       }
       else for (double k = __start8; (k >= 0.0); k--) {
-        (js::ref(right, k) = (acc += js::get(d, k)));  // boschlooTest.ts:230
+        (js::ref(right, k) = (acc += js::get(d, k)));  // boschlooTest.ts:223
       }
     }
     if ((kind == std::string_view("less", 4))) {
       for (double k = 0.0; (k < m); k++) {
-        (js::ref(T, ((((((lo + k)) * w1) + s) - lo) - k)) = js::get(left, js::ii(k)));  // boschlooTest.ts:231
-      }  // boschlooTest.ts:231
-    }  // boschlooTest.ts:231
+        (js::ref(T, ((((((lo + k)) * w1) + s) - lo) - k)) = js::get(left, js::ii(k)));  // boschlooTest.ts:224
+      }  // boschlooTest.ts:224
+    }  // boschlooTest.ts:224
     else {
       if ((kind == std::string_view("greater", 7))) {
         for (double k = 0.0; (k < m); k++) {
-          (js::ref(T, ((((((lo + k)) * w1) + s) - lo) - k)) = js::get(right, js::ii(k)));  // boschlooTest.ts:232
-        }  // boschlooTest.ts:232
-      }  // boschlooTest.ts:232
+          (js::ref(T, ((((((lo + k)) * w1) + s) - lo) - k)) = js::get(right, js::ii(k)));  // boschlooTest.ts:225
+        }  // boschlooTest.ts:225
+      }  // boschlooTest.ts:225
       else {
-        double mode = 0.0;  // boschlooTest.ts:235
+        double mode = 0.0;  // boschlooTest.ts:228
         for (double k = 1.0; (k < m); k++) {
           if ((js::get(d, js::ii(k)) > js::get(d, js::ii(mode)))) {
-            (mode = k);  // boschlooTest.ts:236
-          }  // boschlooTest.ts:236
-        }  // boschlooTest.ts:236
+            (mode = k);  // boschlooTest.ts:229
+          }  // boschlooTest.ts:229
+        }  // boschlooTest.ts:229
         for (double k = 0.0; (k < m); k++) {
-          double cut = (js::get(d, js::ii(k)) * ::rs::htest::boschlooTest::SLACK);  // boschlooTest.ts:238
-          double a0 = (-1.0);  // boschlooTest.ts:240
-          double a1 = mode;  // boschlooTest.ts:241
+          double cut = (js::get(d, js::ii(k)) * ::rs::htest::boschlooTest::SLACK);  // boschlooTest.ts:231
+          double a0 = (-1.0);  // boschlooTest.ts:233
+          double a1 = mode;  // boschlooTest.ts:234
           while (((a1 - a0) > 1.0)) {
-            double mid = js::sar(((a0 + a1)), 1.0);  // boschlooTest.ts:243
+            double mid = js::sar(((a0 + a1)), 1.0);  // boschlooTest.ts:236
             if ((js::get(d, js::ii(mid)) <= cut)) {
-              (a0 = mid);  // boschlooTest.ts:244
+              (a0 = mid);  // boschlooTest.ts:237
+            }  // boschlooTest.ts:237
+            else {
+              (a1 = mid);  // boschlooTest.ts:238
+            }
+          }  // boschlooTest.ts:235
+          double b0 = mode;  // boschlooTest.ts:240
+          double b1 = m;  // boschlooTest.ts:241
+          while (((b1 - b0) > 1.0)) {
+            double mid = js::sar(((b0 + b1)), 1.0);  // boschlooTest.ts:243
+            if ((js::get(d, js::ii(mid)) <= cut)) {
+              (b1 = mid);  // boschlooTest.ts:244
             }  // boschlooTest.ts:244
             else {
-              (a1 = mid);  // boschlooTest.ts:245
+              (b0 = mid);  // boschlooTest.ts:245
             }
           }  // boschlooTest.ts:242
-          double b0 = mode;  // boschlooTest.ts:247
-          double b1 = m;  // boschlooTest.ts:248
-          while (((b1 - b0) > 1.0)) {
-            double mid = js::sar(((b0 + b1)), 1.0);  // boschlooTest.ts:250
-            if ((js::get(d, js::ii(mid)) <= cut)) {
-              (b1 = mid);  // boschlooTest.ts:251
-            }  // boschlooTest.ts:251
-            else {
-              (b0 = mid);  // boschlooTest.ts:252
-            }
-          }  // boschlooTest.ts:249
-          double p = ((js::get(d, js::ii(mode)) <= cut) ? 1.0 : ((((a0 >= 0.0) ? js::get(left, js::ii(a0)) : 0.0)) + (((b1 < m) ? js::get(right, b1) : 0.0))));  // boschlooTest.ts:254
-          (js::ref(T, ((((((lo + k)) * w1) + s) - lo) - k)) = js::Math::min(1.0, p));  // boschlooTest.ts:255
-        }  // boschlooTest.ts:237
+          double p = ((js::get(d, js::ii(mode)) <= cut) ? 1.0 : ((((a0 >= 0.0) ? js::get(left, js::ii(a0)) : 0.0)) + (((b1 < m) ? js::get(right, b1) : 0.0))));  // boschlooTest.ts:247
+          (js::ref(T, ((((((lo + k)) * w1) + s) - lo) - k)) = js::Math::min(1.0, p));  // boschlooTest.ts:248
+        }  // boschlooTest.ts:230
       }
     }
-  }  // boschlooTest.ts:209
-  double cut = (js::get(T, ((x1 * w1) + x2)) * ::rs::htest::boschlooTest::SLACK);  // boschlooTest.ts:259
-  js::Int32Array starts = js::Int32Array((n1 + 2.0));  // boschlooTest.ts:261
-  js::Array<double> from = js::Array<double>{};  // boschlooTest.ts:262
-  js::Array<double> to = js::Array<double>{};  // boschlooTest.ts:263
+  }  // boschlooTest.ts:208
+  double cut = (js::get(T, ((x1 * w1) + x2)) * ::rs::htest::boschlooTest::SLACK);  // boschlooTest.ts:252
+  js::Int32Array starts = js::Int32Array((n1 + 2.0));  // boschlooTest.ts:254
+  js::Array<double> from = js::Array<double>{};  // boschlooTest.ts:255
+  js::Array<double> to = js::Array<double>{};  // boschlooTest.ts:256
   for (double i = 0.0; (i <= n1); i++) {
-    (js::ref(starts, js::ii(i)) = js::length(from));  // boschlooTest.ts:265
-    double j = 0.0;  // boschlooTest.ts:266
+    (js::ref(starts, js::ii(i)) = js::length(from));  // boschlooTest.ts:258
+    double j = 0.0;  // boschlooTest.ts:259
     while ((j <= n2)) {
       if ((js::get(T, ((i * w1) + j)) <= cut)) {
-        double begin = j;  // boschlooTest.ts:269
+        double begin = j;  // boschlooTest.ts:262
         while ((((j + 1.0) <= n2) && (js::get(T, (((i * w1) + j) + 1.0)) <= cut))) {
-          j++;  // boschlooTest.ts:270
-        }  // boschlooTest.ts:270
-        from.push(begin);  // boschlooTest.ts:271
-        to.push(j);  // boschlooTest.ts:272
-      }  // boschlooTest.ts:268
-      j++;  // boschlooTest.ts:274
-    }  // boschlooTest.ts:267
-  }  // boschlooTest.ts:264
-  (js::ref(starts, (n1 + 1.0)) = js::length(from));  // boschlooTest.ts:277
-  return [&]() { auto __o9 = js::make<::rs::htest::boschlooTest::Region>(); __o9->starts = starts; __o9->from = js::Int32Array(js::Array_from<double>(from)); __o9->to = js::Int32Array(js::Array_from<double>(to)); return __o9; }();  // boschlooTest.ts:278
+          j++;  // boschlooTest.ts:263
+        }  // boschlooTest.ts:263
+        from.push(begin);  // boschlooTest.ts:264
+        to.push(j);  // boschlooTest.ts:265
+      }  // boschlooTest.ts:261
+      j++;  // boschlooTest.ts:267
+    }  // boschlooTest.ts:260
+  }  // boschlooTest.ts:257
+  (js::ref(starts, (n1 + 1.0)) = js::length(from));  // boschlooTest.ts:270
+  return [&]() { auto __o9 = js::make<::rs::htest::boschlooTest::Region>(); __o9->starts = starts; __o9->from = js::Int32Array(js::Array_from<double>(from)); __o9->to = js::Int32Array(js::Array_from<double>(to)); return __o9; }();  // boschlooTest.ts:271
 }
 
-// boschlooTest.ts:289
+// boschlooTest.ts:282
 std::array<double, 2> binomialVector(double n, double p, const js::Float64Array& out) {
   if (((p == 0.0) || (p == 1.0))) {
-    double at = ((p == 0.0) ? 0.0 : n);  // boschlooTest.ts:291
-    (js::ref(out, at) = 1.0);  // boschlooTest.ts:292
-    return std::array<double, 2>{at, at};  // boschlooTest.ts:293
-  }  // boschlooTest.ts:290
-  double mode = js::Math::min(n, js::Math::floor((((n + 1.0)) * p)));  // boschlooTest.ts:295
-  (js::ref(out, mode) = ::rs::distributions::binomial::dbinom1(mode, n, p, false));  // boschlooTest.ts:296
-  std::array<double, 2> q = ::rs::special::dd::twoSum(1.0, (-p));  // boschlooTest.ts:297
-  std::array<double, 2> upDD = ::rs::special::dd::ddDiv(std::array<double, 2>{p, 0.0}, q);  // boschlooTest.ts:298
-  std::array<double, 2> downDD = ::rs::special::dd::ddDiv(q, std::array<double, 2>{p, 0.0});  // boschlooTest.ts:299
-  double up = upDD[0];  // boschlooTest.ts:300
-  double down = downDD[0];  // boschlooTest.ts:301
-  double hi = mode;  // boschlooTest.ts:302
+    double at = ((p == 0.0) ? 0.0 : n);  // boschlooTest.ts:284
+    (js::ref(out, at) = 1.0);  // boschlooTest.ts:285
+    return std::array<double, 2>{at, at};  // boschlooTest.ts:286
+  }  // boschlooTest.ts:283
+  double mode = js::Math::min(n, js::Math::floor((((n + 1.0)) * p)));  // boschlooTest.ts:288
+  (js::ref(out, mode) = ::rs::distributions::binomial::dbinom1(mode, n, p, false));  // boschlooTest.ts:289
+  std::array<double, 2> q = ::rs::special::dd::twoSum(1.0, (-p));  // boschlooTest.ts:290
+  std::array<double, 2> upDD = ::rs::special::dd::ddDiv(std::array<double, 2>{p, 0.0}, q);  // boschlooTest.ts:291
+  std::array<double, 2> downDD = ::rs::special::dd::ddDiv(q, std::array<double, 2>{p, 0.0});  // boschlooTest.ts:292
+  double up = upDD[0];  // boschlooTest.ts:293
+  double down = downDD[0];  // boschlooTest.ts:294
+  double hi = mode;  // boschlooTest.ts:295
   {
-    const double __start10 = (mode + 1.0);  // boschlooTest.ts:303
+    const double __start10 = (mode + 1.0);  // boschlooTest.ts:296
     if (js::Number::isInteger(__start10)) for (double i = __start10; (i <= n); i++) {
-      double v = (js::get(out, js::ii((i - 1.0))) * (((((((n - i) + 1.0)) / i)) * up)));  // boschlooTest.ts:304
+      double v = (js::get(out, js::ii((i - 1.0))) * (((((((n - i) + 1.0)) / i)) * up)));  // boschlooTest.ts:297
+      if ((v == 0.0)) {
+        break;
+      }  // boschlooTest.ts:298
+      (js::ref(out, js::ii(i)) = v);  // boschlooTest.ts:299
+      (hi = i);  // boschlooTest.ts:300
+    }
+    else for (double i = __start10; (i <= n); i++) {
+      double v = (js::get(out, (i - 1.0)) * (((((((n - i) + 1.0)) / i)) * up)));  // boschlooTest.ts:297
+      if ((v == 0.0)) {
+        break;
+      }  // boschlooTest.ts:298
+      (js::ref(out, i) = v);  // boschlooTest.ts:299
+      (hi = i);  // boschlooTest.ts:300
+    }
+  }
+  double lo = mode;  // boschlooTest.ts:302
+  {
+    const double __start11 = (mode - 1.0);  // boschlooTest.ts:303
+    if (js::Number::isInteger(__start11)) for (double i = __start11; (i >= 0.0); i--) {
+      double v = (js::get(out, js::ii((i + 1.0))) * ((((((i + 1.0)) / ((n - i)))) * down)));  // boschlooTest.ts:304
       if ((v == 0.0)) {
         break;
       }  // boschlooTest.ts:305
       (js::ref(out, js::ii(i)) = v);  // boschlooTest.ts:306
-      (hi = i);  // boschlooTest.ts:307
+      (lo = i);  // boschlooTest.ts:307
     }
-    else for (double i = __start10; (i <= n); i++) {
-      double v = (js::get(out, (i - 1.0)) * (((((((n - i) + 1.0)) / i)) * up)));  // boschlooTest.ts:304
+    else for (double i = __start11; (i >= 0.0); i--) {
+      double v = (js::get(out, (i + 1.0)) * ((((((i + 1.0)) / ((n - i)))) * down)));  // boschlooTest.ts:304
       if ((v == 0.0)) {
         break;
       }  // boschlooTest.ts:305
       (js::ref(out, i) = v);  // boschlooTest.ts:306
-      (hi = i);  // boschlooTest.ts:307
+      (lo = i);  // boschlooTest.ts:307
     }
   }
-  double lo = mode;  // boschlooTest.ts:309
+  double cu = (upDD[1] / up);  // boschlooTest.ts:309
+  double cd = (downDD[1] / down);  // boschlooTest.ts:310
   {
-    const double __start11 = (mode - 1.0);  // boschlooTest.ts:310
-    if (js::Number::isInteger(__start11)) for (double i = __start11; (i >= 0.0); i--) {
-      double v = (js::get(out, js::ii((i + 1.0))) * ((((((i + 1.0)) / ((n - i)))) * down)));  // boschlooTest.ts:311
-      if ((v == 0.0)) {
-        break;
-      }  // boschlooTest.ts:312
-      (js::ref(out, js::ii(i)) = v);  // boschlooTest.ts:313
-      (lo = i);  // boschlooTest.ts:314
-    }
-    else for (double i = __start11; (i >= 0.0); i--) {
-      double v = (js::get(out, (i + 1.0)) * ((((((i + 1.0)) / ((n - i)))) * down)));  // boschlooTest.ts:311
-      if ((v == 0.0)) {
-        break;
-      }  // boschlooTest.ts:312
-      (js::ref(out, i) = v);  // boschlooTest.ts:313
-      (lo = i);  // boschlooTest.ts:314
-    }
-  }
-  double cu = (upDD[1] / up);  // boschlooTest.ts:316
-  double cd = (downDD[1] / down);  // boschlooTest.ts:317
-  {
-    const double __start12 = (mode + 1.0);  // boschlooTest.ts:318
+    const double __start12 = (mode + 1.0);  // boschlooTest.ts:311
     if (js::Number::isInteger(__start12)) for (double i = __start12; (i <= hi); i++) {
-      (js::ref(out, js::ii(i)) = (js::get(out, js::ii(i)) * ((1.0 + (((i - mode)) * cu)))));  // boschlooTest.ts:318
+      (js::ref(out, js::ii(i)) = (js::get(out, js::ii(i)) * ((1.0 + (((i - mode)) * cu)))));  // boschlooTest.ts:311
     }
     else for (double i = __start12; (i <= hi); i++) {
-      (js::ref(out, i) = (js::get(out, i) * ((1.0 + (((i - mode)) * cu)))));  // boschlooTest.ts:318
+      (js::ref(out, i) = (js::get(out, i) * ((1.0 + (((i - mode)) * cu)))));  // boschlooTest.ts:311
     }
   }
   {
-    const double __start13 = lo;  // boschlooTest.ts:319
+    const double __start13 = lo;  // boschlooTest.ts:312
     if (js::Number::isInteger(__start13)) for (double i = __start13; (i < mode); i++) {
-      (js::ref(out, js::ii(i)) = (js::get(out, js::ii(i)) * ((1.0 + (((mode - i)) * cd)))));  // boschlooTest.ts:319
+      (js::ref(out, js::ii(i)) = (js::get(out, js::ii(i)) * ((1.0 + (((mode - i)) * cd)))));  // boschlooTest.ts:312
     }
     else for (double i = __start13; (i < mode); i++) {
-      (js::ref(out, i) = (js::get(out, i) * ((1.0 + (((mode - i)) * cd)))));  // boschlooTest.ts:319
+      (js::ref(out, i) = (js::get(out, i) * ((1.0 + (((mode - i)) * cd)))));  // boschlooTest.ts:312
     }
   }
-  return std::array<double, 2>{lo, hi};  // boschlooTest.ts:320
+  return std::array<double, 2>{lo, hi};  // boschlooTest.ts:313
 }
 
-// boschlooTest.ts:324
+// boschlooTest.ts:317
 js::Obj<::rs::_anon::supremum_Result> supremum(const js::Obj<::rs::htest::boschlooTest::Region>& region, double n1, double n2, double grid) {
-  auto __d14 = region;  // boschlooTest.ts:325
+  auto __d14 = region;  // boschlooTest.ts:318
   js::Int32Array starts = js::deref(__d14, "starts")->starts;
   js::Int32Array from = js::deref(__d14, "from")->from;
   js::Int32Array to = js::deref(__d14, "to")->to;
-  js::Float64Array b1 = js::Float64Array((n1 + 1.0));  // boschlooTest.ts:326
-  js::Float64Array b2 = ((n1 == n2) ? b1 : js::Float64Array((n2 + 1.0)));  // boschlooTest.ts:327
-  js::Float64Array below = js::Float64Array((n2 + 1.0));  // boschlooTest.ts:328
-  js::Float64Array above = js::Float64Array((n2 + 1.0));  // boschlooTest.ts:329
+  js::Float64Array b1 = js::Float64Array((n1 + 1.0));  // boschlooTest.ts:319
+  js::Float64Array b2 = ((n1 == n2) ? b1 : js::Float64Array((n2 + 1.0)));  // boschlooTest.ts:320
+  js::Float64Array below = js::Float64Array((n2 + 1.0));  // boschlooTest.ts:321
+  js::Float64Array above = js::Float64Array((n2 + 1.0));  // boschlooTest.ts:322
   auto probability = [&](double p) -> double {
-  auto __d15 = ::rs::htest::boschlooTest::binomialVector(n1, p, b1);  // boschlooTest.ts:332
+  auto __d15 = ::rs::htest::boschlooTest::binomialVector(n1, p, b1);  // boschlooTest.ts:325
   double lo1 = __d15[0];
   double hi1 = __d15[1];
-  auto __d16 = ((n1 == n2) ? std::array<double, 2>{lo1, hi1} : ::rs::htest::boschlooTest::binomialVector(n2, p, b2));  // boschlooTest.ts:333
+  auto __d16 = ((n1 == n2) ? std::array<double, 2>{lo1, hi1} : ::rs::htest::boschlooTest::binomialVector(n2, p, b2));  // boschlooTest.ts:326
   double lo2 = __d16[0];
   double hi2 = __d16[1];
-  double acc = 0.0;  // boschlooTest.ts:334
+  double acc = 0.0;  // boschlooTest.ts:327
   {
-    const double __start17 = lo2;  // boschlooTest.ts:335
+    const double __start17 = lo2;  // boschlooTest.ts:328
     if (js::Number::isInteger(__start17)) for (double j = __start17; (j <= hi2); j++) {
-      (js::ref(below, js::ii(j)) = (acc += js::get(b2, js::ii(j))));  // boschlooTest.ts:335
+      (js::ref(below, js::ii(j)) = (acc += js::get(b2, js::ii(j))));  // boschlooTest.ts:328
     }
     else for (double j = __start17; (j <= hi2); j++) {
-      (js::ref(below, j) = (acc += js::get(b2, j)));  // boschlooTest.ts:335
+      (js::ref(below, j) = (acc += js::get(b2, j)));  // boschlooTest.ts:328
     }
   }
-  (acc = 0.0);  // boschlooTest.ts:336
+  (acc = 0.0);  // boschlooTest.ts:329
   {
-    const double __start18 = hi2;  // boschlooTest.ts:337
+    const double __start18 = hi2;  // boschlooTest.ts:330
     if (js::Number::isInteger(__start18)) for (double j = __start18; (j >= lo2); j--) {
-      (js::ref(above, js::ii(j)) = (acc += js::get(b2, js::ii(j))));  // boschlooTest.ts:337
+      (js::ref(above, js::ii(j)) = (acc += js::get(b2, js::ii(j))));  // boschlooTest.ts:330
     }
     else for (double j = __start18; (j >= lo2); j--) {
-      (js::ref(above, j) = (acc += js::get(b2, j)));  // boschlooTest.ts:337
+      (js::ref(above, j) = (acc += js::get(b2, j)));  // boschlooTest.ts:330
     }
   }
-  double total = 0.0;  // boschlooTest.ts:338
+  double total = 0.0;  // boschlooTest.ts:331
   for (double i = lo1; (i <= hi1); i++) {
-    double w = js::get(b1, i);  // boschlooTest.ts:340
+    double w = js::get(b1, i);  // boschlooTest.ts:333
     if ((w == 0.0)) {
       continue;
-    }  // boschlooTest.ts:341
-    double row = 0.0;  // boschlooTest.ts:342
+    }  // boschlooTest.ts:334
+    double row = 0.0;  // boschlooTest.ts:335
     for (double r = js::get(starts, i); (r < js::get(starts, (i + 1.0))); r++) {
-      double f = js::get(from, r);  // boschlooTest.ts:344
-      double e = js::get(to, r);  // boschlooTest.ts:345
+      double f = js::get(from, r);  // boschlooTest.ts:337
+      double e = js::get(to, r);  // boschlooTest.ts:338
       if (((e < lo2) || (f > hi2))) {
         continue;
-      }  // boschlooTest.ts:346
+      }  // boschlooTest.ts:339
       if ((f == 0.0)) {
-        (row += js::get(below, js::Math::min(e, hi2)));  // boschlooTest.ts:347
-      }  // boschlooTest.ts:347
+        (row += js::get(below, js::Math::min(e, hi2)));  // boschlooTest.ts:340
+      }  // boschlooTest.ts:340
       else {
         if ((e == n2)) {
-          (row += js::get(above, js::Math::max(f, lo2)));  // boschlooTest.ts:348
-        }  // boschlooTest.ts:348
+          (row += js::get(above, js::Math::max(f, lo2)));  // boschlooTest.ts:341
+        }  // boschlooTest.ts:341
         else {
           {
-            const double __start19 = js::Math::max(f, lo2);  // boschlooTest.ts:349
+            const double __start19 = js::Math::max(f, lo2);  // boschlooTest.ts:342
             if (js::Number::isInteger(__start19)) for (double j = __start19; (j <= js::Math::min(e, hi2)); j++) {
-              (row += js::get(b2, js::ii(j)));  // boschlooTest.ts:349
+              (row += js::get(b2, js::ii(j)));  // boschlooTest.ts:342
             }
             else for (double j = __start19; (j <= js::Math::min(e, hi2)); j++) {
-              (row += js::get(b2, j));  // boschlooTest.ts:349
+              (row += js::get(b2, j));  // boschlooTest.ts:342
             }
           }
         }
       }
-    }  // boschlooTest.ts:343
-    (total += (w * row));  // boschlooTest.ts:351
-  }  // boschlooTest.ts:339
-  return js::Math::min(1.0, total);  // boschlooTest.ts:353
-};  // boschlooTest.ts:331
-  double half = (js::Math::PI / 2.0);  // boschlooTest.ts:355
-  auto piOf = [&](double theta) -> double { return (((theta <= 0.0) ? 0.0 : ((theta >= half) ? 1.0 : js::pow(js::Math::sin(theta), 2.0)))); };  // boschlooTest.ts:356
-  js::Float64Array values = js::Float64Array((grid + 2.0));  // boschlooTest.ts:359
-  double best = 0.0;  // boschlooTest.ts:360
+    }  // boschlooTest.ts:336
+    (total += (w * row));  // boschlooTest.ts:344
+  }  // boschlooTest.ts:332
+  return js::Math::min(1.0, total);  // boschlooTest.ts:346
+};  // boschlooTest.ts:324
+  double half = (js::Math::PI / 2.0);  // boschlooTest.ts:348
+  auto piOf = [&](double theta) -> double { return (((theta <= 0.0) ? 0.0 : ((theta >= half) ? 1.0 : js::pow(js::Math::sin(theta), 2.0)))); };  // boschlooTest.ts:349
+  js::Float64Array values = js::Float64Array((grid + 2.0));  // boschlooTest.ts:352
+  double best = 0.0;  // boschlooTest.ts:353
   for (double k = 0.0; (k <= (grid + 1.0)); k++) {
-    (js::ref(values, js::ii(k)) = js::fn_of(probability, "probability")(js::fn_of(piOf, "piOf")((((half * k)) / ((grid + 1.0))))));  // boschlooTest.ts:362
+    (js::ref(values, js::ii(k)) = js::fn_of(probability, "probability")(js::fn_of(piOf, "piOf")((((half * k)) / ((grid + 1.0))))));  // boschlooTest.ts:355
     if ((js::get(values, js::ii(k)) > js::get(values, js::ii(best)))) {
-      (best = k);  // boschlooTest.ts:363
-    }  // boschlooTest.ts:363
-  }  // boschlooTest.ts:361
-  double value = js::get(values, js::ii(best));  // boschlooTest.ts:365
-  double bestAt = js::fn_of(piOf, "piOf")((((half * best)) / ((grid + 1.0))));  // boschlooTest.ts:366
+      (best = k);  // boschlooTest.ts:356
+    }  // boschlooTest.ts:356
+  }  // boschlooTest.ts:354
+  double value = js::get(values, js::ii(best));  // boschlooTest.ts:358
+  double bestAt = js::fn_of(piOf, "piOf")((((half * best)) / ((grid + 1.0))));  // boschlooTest.ts:359
   if ((value >= 1.0)) {
-    return [&]() { auto __o20 = js::make<::rs::_anon::supremum_Result>(); __o20->value = 1.0; __o20->at = bestAt; return __o20; }();  // boschlooTest.ts:367
-  }  // boschlooTest.ts:367
-  double threshold = (::rs::htest::boschlooTest::CANDIDATE_RATIO * value);  // boschlooTest.ts:368
+    return [&]() { auto __o20 = js::make<::rs::_anon::supremum_Result>(); __o20->value = 1.0; __o20->at = bestAt; return __o20; }();  // boschlooTest.ts:360
+  }  // boschlooTest.ts:360
+  double threshold = (::rs::htest::boschlooTest::CANDIDATE_RATIO * value);  // boschlooTest.ts:361
   for (double k = 0.0; (k <= (grid + 1.0)); k++) {
-    double v = js::get(values, js::ii(k));  // boschlooTest.ts:370
+    double v = js::get(values, js::ii(k));  // boschlooTest.ts:363
     if ((v < threshold)) {
       continue;
-    }  // boschlooTest.ts:371
+    }  // boschlooTest.ts:364
     if (((((k > 0.0) && !((v > js::get(values, js::ii((k - 1.0))))))) || (((k <= grid) && !((v >= js::get(values, js::ii((k + 1.0))))))))) {
       continue;
-    }  // boschlooTest.ts:373
-    double lower = (((half * js::Math::max(0.0, (k - 1.0)))) / ((grid + 1.0)));  // boschlooTest.ts:374
-    double upper = (((half * js::Math::min((grid + 1.0), (k + 1.0)))) / ((grid + 1.0)));  // boschlooTest.ts:375
-    js::Obj<::rs::optim::localmin::LocalMinResult> m = ::rs::optim::localmin::localMin([&](double theta) -> double { return (-js::fn_of(probability, "probability")(js::fn_of(piOf, "piOf")(theta))); }, lower, upper, js::cast<js::Opt<double>>(1e-14));  // boschlooTest.ts:376
-    double theta = js::deref(m, "x")->x;  // boschlooTest.ts:377
-    double refined = js::fn_of(probability, "probability")(js::fn_of(piOf, "piOf")(theta));  // boschlooTest.ts:378
-    double h = (0.0001 / js::Math::sqrt((2.0 * ((n1 + n2)))));  // boschlooTest.ts:385
+    }  // boschlooTest.ts:366
+    double lower = (((half * js::Math::max(0.0, (k - 1.0)))) / ((grid + 1.0)));  // boschlooTest.ts:367
+    double upper = (((half * js::Math::min((grid + 1.0), (k + 1.0)))) / ((grid + 1.0)));  // boschlooTest.ts:368
+    js::Obj<::rs::optim::localmin::LocalMinResult> m = ::rs::optim::localmin::localMin([&](double theta) -> double { return (-js::fn_of(probability, "probability")(js::fn_of(piOf, "piOf")(theta))); }, lower, upper, js::cast<js::Opt<double>>(1e-14));  // boschlooTest.ts:369
+    double theta = js::deref(m, "x")->x;  // boschlooTest.ts:370
+    double refined = js::fn_of(probability, "probability")(js::fn_of(piOf, "piOf")(theta));  // boschlooTest.ts:371
+    double h = (0.0001 / js::Math::sqrt((2.0 * ((n1 + n2)))));  // boschlooTest.ts:378
     for (double step = 0.0; (step < 2.0); (step++, (h *= 0.01))) {
       if (!((((theta - h) > lower) && ((theta + h) < upper)))) {
         break;
-      }  // boschlooTest.ts:387
-      double vl = js::fn_of(probability, "probability")(js::fn_of(piOf, "piOf")((theta - h)));  // boschlooTest.ts:388
-      double vr = js::fn_of(probability, "probability")(js::fn_of(piOf, "piOf")((theta + h)));  // boschlooTest.ts:389
-      double den = ((vl - (2.0 * refined)) + vr);  // boschlooTest.ts:390
+      }  // boschlooTest.ts:380
+      double vl = js::fn_of(probability, "probability")(js::fn_of(piOf, "piOf")((theta - h)));  // boschlooTest.ts:381
+      double vr = js::fn_of(probability, "probability")(js::fn_of(piOf, "piOf")((theta + h)));  // boschlooTest.ts:382
+      double den = ((vl - (2.0 * refined)) + vr);  // boschlooTest.ts:383
       if (!((den < 0.0))) {
         break;
-      }  // boschlooTest.ts:391
-      double shift = (((h * ((vl - vr)))) / ((2.0 * den)));  // boschlooTest.ts:392
+      }  // boschlooTest.ts:384
+      double shift = (((h * ((vl - vr)))) / ((2.0 * den)));  // boschlooTest.ts:385
       if (!((js::Math::abs(shift) < h))) {
         break;
-      }  // boschlooTest.ts:393
-      double v = js::fn_of(probability, "probability")(js::fn_of(piOf, "piOf")((theta + shift)));  // boschlooTest.ts:394
+      }  // boschlooTest.ts:386
+      double v = js::fn_of(probability, "probability")(js::fn_of(piOf, "piOf")((theta + shift)));  // boschlooTest.ts:387
       if ((v > (refined * ((1.0 + js::pow(2.0, (-50.0))))))) {
-        (theta += shift);  // boschlooTest.ts:396
-        (refined = v);  // boschlooTest.ts:397
-      }  // boschlooTest.ts:395
-    }  // boschlooTest.ts:386
+        (theta += shift);  // boschlooTest.ts:389
+        (refined = v);  // boschlooTest.ts:390
+      }  // boschlooTest.ts:388
+    }  // boschlooTest.ts:379
     if ((refined > value)) {
-      (value = refined);  // boschlooTest.ts:401
-      (bestAt = js::fn_of(piOf, "piOf")(theta));  // boschlooTest.ts:402
-    }  // boschlooTest.ts:400
-  }  // boschlooTest.ts:369
-  return [&]() { auto __o21 = js::make<::rs::_anon::supremum_Result>(); __o21->value = value; __o21->at = bestAt; return __o21; }();  // boschlooTest.ts:405
+      (value = refined);  // boschlooTest.ts:394
+      (bestAt = js::fn_of(piOf, "piOf")(theta));  // boschlooTest.ts:395
+    }  // boschlooTest.ts:393
+  }  // boschlooTest.ts:362
+  return [&]() { auto __o21 = js::make<::rs::_anon::supremum_Result>(); __o21->value = value; __o21->at = bestAt; return __o21; }();  // boschlooTest.ts:398
 }
 
 }  // namespace rs::htest::boschlooTest

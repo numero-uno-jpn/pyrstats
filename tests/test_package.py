@@ -670,3 +670,36 @@ def test_leave_one_out_of_a_glmm(pooled):
         assert left_out.tau2[i] == step.tau2
     for i in range(1, 5):
         assert added.te[i] == getattr(rs.metaprop_glmm(event[:i + 1], n[:i + 1]), f"te_{pooled}")
+
+
+def test_blank_among_numbers_is_missing():
+    """An empty string in a column of numbers was read as 0 (0.3.0)"""
+    def curve(w):
+        return rs.survfit("Surv(t, d) ~ 1", {"t": [1, 2, 3, 4, 5, 6], "d": [1, 1, 1, 0, 1, 1], "w": w}, weights="w")
+
+    none, blank = curve([1, 2, None, 2, 1, 2]), curve([1, 2, "", 2, 1, 2])
+    assert list(blank.n) == list(none.n) == [5]
+    assert list(blank.time) == list(none.time) == [1, 2, 4, 5, 6]
+    assert list(blank.surv) == list(none.surv)
+
+    x1 = [((i * 7) % 13) / 3 + (i % 3) * 2 for i in range(40)]
+    x2 = [((i * 5) % 11) / 2 - (i % 3) for i in range(40)]
+    fit = rs.lda("g ~ x1 + x2", {"x1": x1, "x2": x2, "g": ["abc"[i % 3] for i in range(40)]})
+    for gap in (None, ""):
+        p = str(rs.lda_predict(fit, newdata={"x1": [1.0, 2.0], "x2": [1.0, gap]}).posterior)
+        assert p.count("NaN") == 3
+
+
+def test_clmm_random_slope_alone_in_other_units():
+    """The standard deviation of (0 + t | s) was wrong when t was in large or small units (0.3.0)"""
+    t = [i % 10 for i in range(60)]
+    s = [f"s{i // 10}" for i in range(60)]
+    y = [str(1 + min(2, int((v * 0.3 + (i // 10) * 0.4 + ((i * 7) % 5) * 0.5) // 1.6))) for i, v in enumerate(t)]
+
+    def sd(k):
+        fit = rs.clmm("y ~ t + (0 + t | s)", {"y": y, "t": [k * v for v in t], "s": s})
+        return fit.stDev[0] * k
+
+    assert sd(1) > 0.01
+    for k in (1000, 0.001):
+        assert abs(sd(k) / sd(1) - 1) < 1e-3

@@ -9940,8 +9940,8 @@
        "name": "at",
        "required": false,
        "nullable": false,
-       "type": "Record<string, readonly GridValue[]>",
-       "doc": "Values of variables: factor levels or covariate values (R's `at`)."
+       "type": "Record<string, GridValue | readonly GridValue[]>",
+       "doc": "Values of variables: factor levels or covariate values, one or several (R's `at`)."
       },
       {
        "name": "covReduce",
@@ -10119,8 +10119,8 @@
        "name": "at",
        "required": false,
        "nullable": false,
-       "type": "Record<string, readonly GridValue[]>",
-       "doc": "Values of variables: factor levels or covariate values (R's `at`)."
+       "type": "Record<string, GridValue | readonly GridValue[]>",
+       "doc": "Values of variables: factor levels or covariate values, one or several (R's `at`)."
       },
       {
        "name": "covReduce",
@@ -10495,8 +10495,8 @@
        "name": "at",
        "required": false,
        "nullable": false,
-       "type": "Record<string, readonly GridValue[]>",
-       "doc": "Values of variables: factor levels or covariate values (R's `at`)."
+       "type": "Record<string, GridValue | readonly GridValue[]>",
+       "doc": "Values of variables: factor levels or covariate values, one or several (R's `at`)."
       },
       {
        "name": "covReduce",
@@ -10660,8 +10660,8 @@
        "name": "at",
        "required": false,
        "nullable": false,
-       "type": "Record<string, readonly GridValue[]>",
-       "doc": "Values of variables: factor levels or covariate values (R's `at`)."
+       "type": "Record<string, GridValue | readonly GridValue[]>",
+       "doc": "Values of variables: factor levels or covariate values, one or several (R's `at`)."
       },
       {
        "name": "covReduce",
@@ -15512,7 +15512,7 @@
    "entry": "mixed",
    "name": "clmm",
    "id": "models/clmm/clmm",
-   "doc": "Fit a cumulative link mixed model: a cumulative link model with random effects `(lhs | group)` (intercepts and\nslopes, several terms crossed or nested), by the Laplace approximation (nAGQ = 1) or Gauss-Hermite quadrature\n(one scalar term: adaptive for nAGQ > 1, non-adaptive for nAGQ < −1, R's rule). Equivalent to R's `ordinal::clmm()`.\n\nThe conditional modes are found to |gradient| < 1e−13 (R's inner tolerance is 1e−4) and the parameters by L-BFGS-B\nand Newton steps on a numerical Hessian (R: nlminb, stopping near 1e−5 relative); the covariance comes from a\nRichardson-extrapolated numerical Hessian at the optimum (R's from a cruder one at its stopping point: its standard\nerrors move in the second digit with its tolerance).\n\nThe columns of a random slope that lie far from 0 for their spread (a year, a temperature in kelvin), or whose size is\nfar from 1, are centred (where the term has an intercept) and scaled for the search, and the variances, correlations,\nmodes and covariance are given for the columns as they are in the formula: the fit does not depend on the origin or the\nunit of the covariate (R stops there with \"optimizer nlminb failed to converge\"). A product (`x:z`) or square of a covariate\naway from 0 is fitted on the residuals of the columns on each other, for the same reason. Where a variance or a correlation\nends at its bound in a term of several columns, the search is repeated from strong correlations of either sign, and the\nhighest maximum is taken. A `convergence` of 1 is also in\n`warnings`.",
+   "doc": "Fit a cumulative link mixed model: a cumulative link model with random effects `(lhs | group)` (intercepts and\nslopes, several terms crossed or nested), by the Laplace approximation (nAGQ = 1) or Gauss-Hermite quadrature\n(one scalar term: adaptive for nAGQ > 1, non-adaptive for nAGQ < −1, R's rule). Equivalent to R's `ordinal::clmm()`.\n\nThe conditional modes are found to |gradient| < 1e−13 (R's inner tolerance is 1e−4) and the parameters by L-BFGS-B\nand Newton steps on a numerical Hessian (R: nlminb, stopping near 1e−5 relative); the covariance comes from a\nRichardson-extrapolated numerical Hessian at the optimum (R's from a cruder one at its stopping point: its standard\nerrors move in the second digit with its tolerance).\n\nThe columns of a random slope that lie far from 0 for their spread (a year, a temperature in kelvin), or whose size is\nfar from 1, are centred (where the term has an intercept) and scaled for the search, and the variances, correlations,\nmodes and covariance are given for the columns as they are in the formula: the fit does not depend on the origin or the\nunit of the covariate (R stops there with \"optimizer nlminb failed to converge\"). A product (`x:z`) or square of a covariate\naway from 0 is fitted on the residuals of the columns on each other, for the same reason. Where a variance or a correlation\nends at its bound in a term of several columns, the search is repeated from strong correlations of either sign, and the\nhighest maximum is taken. A `convergence` of 1 is also in\n`warnings`.\n\nWith the cauchit link the Laplace approximation can have a peak that the likelihood does not have. Where the search ends\non one, the fit uses the expected information in place of the observed one, and `warnings` says so.",
    "params": [
     {
      "name": "formula",
@@ -19465,8 +19465,8 @@
        "name": "at",
        "required": false,
        "nullable": false,
-       "type": "Record<string, readonly import(\"../models/emmGrid.js\").GridValue[]>",
-       "doc": "Values of variables: factor levels or covariate values (R's `at`)."
+       "type": "Record<string, import(\"../models/emmGrid.js\").GridValue | readonly import(\"../models/emmGrid.js\").GridValue[]>",
+       "doc": "Values of variables: factor levels or covariate values, one or several (R's `at`)."
       },
       {
        "name": "nesting",
@@ -21854,7 +21854,7 @@
        "name": "model",
        "required": false,
        "nullable": false,
-       "type": "{ formula: string; meanFormula: string; offsetTerms: string[]; offsetOptionColumn: string | undefined; hasExternalOffset: boolean; termAssign: number[]; termLabels: string[]; responseVariable: string; intercept: boolean; x: number[][]; y: number[]; ids: (number | string | boolean)[]; waves: number[]; weights: number[]; offset: number[]; family: GlmFamilyName | GlmFamilySpec; link: GlmLink | undefined; corstr: GeeCorrelation; scaleFix: boolean; scaleValue: number; epsilon: number; maxit: number; zcor: number[][] | undefined; data: DataFrame; factorLevels?: Record<string, readonly string[]>; }",
+       "type": "{ formula: string; meanFormula: string; offsetTerms: string[]; offsetOptionColumn: string | undefined; hasExternalOffset: boolean; termAssign: number[]; termLabels: string[]; responseVariable: string; intercept: boolean; x: number[][]; y: number[]; ids: (number | string | boolean)[]; waves: number[]; weights: number[]; offset: number[]; family: GlmFamilyName | GlmFamilySpec; link: GlmLink | undefined; corstr: GeeCorrelation; scaleFix: boolean; scaleValue: number; epsilon: number; maxit: number; zcor: number[][] | undefined; cic: number; data: DataFrame; factorLevels?: Record<string, readonly string[]>; }",
        "doc": "Model-frame, design, and cluster information retained for downstream methods."
       },
       {
@@ -24544,7 +24544,7 @@
        "required": false,
        "nullable": false,
        "type": "number",
-       "doc": "x values closer than this are one value. Default 1e-6 IQR(x)."
+       "doc": "The width of the bins about the mean of x: the x values in one bin are one value. Default 1e-6 IQR(x)."
       }
      ]
     }
@@ -26205,7 +26205,7 @@
    "entry": "tests",
    "name": "fisherTest",
    "id": "htest/fisherTest/fisherTest",
-   "doc": "Fisher's exact test for count data. Equivalent to R's `fisher.test()`.\n\nTests independence in an r x c contingency table with fixed margins. For 2 x 2 tables\nit also returns the conditional MLE of the odds ratio and its confidence interval,\nreproducing R's numbers (including R's root-finding tolerance). The two-sided p-value\nsums the probabilities of tables no more likely than the observed one (relative\ntolerance `1e-7`, as in R). Non-integer counts are rounded to the nearest integer\n(ties to even), with R's warning (\"'x' has been rounded to integer: Mean relative difference: 0.0625\", the text of\nR's `all.equal` of the counts and the rounded counts; none where they differ by less than about 1.5e-8).\n\nWith `simulatePValue: true`, the p-value of a table larger than 2 x 2 is computed from `B` random tables with the\nobserved margins, drawn from the random stream of {@link setSeed } exactly as in R.\n\nThe exact test of a table larger than 2 x 2 stops with a RangeError that suggests `simulatePValue` when it needs more\nthan 1e8 steps of the network algorithm (about 1.5 GB of memory and 9 s; a 4 x 4 table of n = 200 is beyond it),\nas R stops with \"FEXACT error\" when its `workspace` is too small.\n\nWith `midp: true` (2 x 2 only), the mid-p version of exact2x2's `fisher.exact()`: the p-value and the interval come\nfrom the mid-p tails (two-sided: the central test, twice the smaller tail, at most 1), the limits are the roots of\nthe mid-p tails to the precision of the doubles (exact2x2's search stops up to 1% from them), and `method` is\n`\"Central Fisher's Exact Test (mid-p version)\"` or `\"One-sided Fisher's Exact Test (mid-p version)\"`.\n\nNot implemented: R's `hybrid` option.",
+   "doc": "Fisher's exact test for count data. Equivalent to R's `fisher.test()`.\n\nTests independence in an r x c contingency table with fixed margins. For 2 x 2 tables\nit also returns the conditional MLE of the odds ratio and its confidence interval,\nreproducing R's numbers (including R's root-finding tolerance). The two-sided p-value\nsums the probabilities of tables no more likely than the observed one; close\nprobabilities are compared in whole numbers, without a tolerance (one of `1e-11` is left for an odds ratio `or` other\nthan 1 and for counts near 1e9 and above). R has a tolerance of `1e-7`, which can add tables that are slightly more likely, so that in rare\ncases its p-value is larger (0.0525 for 0.0430 with `[[82, 83], [177, 260]]`). Non-integer counts are rounded to the nearest integer\n(ties to even), with R's warning (\"'x' has been rounded to integer: Mean relative difference: 0.0625\", the text of\nR's `all.equal` of the counts and the rounded counts; none where they differ by less than about 1.5e-8).\n\nWith `simulatePValue: true`, the p-value of a table larger than 2 x 2 is computed from `B` random tables with the\nobserved margins, drawn from the random stream of {@link setSeed } exactly as in R.\n\nThe exact test of a table larger than 2 x 2 stops with a RangeError that suggests `simulatePValue` when it needs more\nthan 1e8 steps of the network algorithm (about 1.5 GB of memory and 9 s; a 4 x 4 table of n = 200 is beyond it),\nas R stops with \"FEXACT error\" when its `workspace` is too small.\n\nWith `midp: true` (2 x 2 only), the mid-p version of exact2x2's `fisher.exact()`: the p-value and the interval come\nfrom the mid-p tails (two-sided: the central test, twice the smaller tail, at most 1), the limits are the roots of\nthe mid-p tails to the precision of the doubles (exact2x2's search stops up to 1% from them), and `method` is\n`\"Central Fisher's Exact Test (mid-p version)\"` or `\"One-sided Fisher's Exact Test (mid-p version)\"`.\n\nNot implemented: R's `hybrid` option.",
    "params": [
     {
      "name": "x",
@@ -26502,7 +26502,7 @@
    "entry": "tests",
    "name": "binomTest",
    "id": "htest/binomTest/binomTest",
-   "doc": "Exact test of a simple null hypothesis about the probability of success in Bernoulli trials. Equivalent to R's\n`binom.test()`.",
+   "doc": "Exact test of a simple null hypothesis about the probability of success in Bernoulli trials. Equivalent to R's\n`binom.test()`.\n\nThe two-sided p-value sums the probabilities of the outcomes no more likely than the observed one, with a relative\ntolerance of `1e-11` for rounding. R's is `1e-7`, which can add one that is slightly more likely, so that in rare\ncases its p-value is larger (0.0517 for 0.0495 with `binomTest(1174, 3446, { p: 0.325 })`).",
    "params": [
     {
      "name": "x",
@@ -26555,7 +26555,7 @@
    "entry": "tests",
    "name": "poissonTest",
    "id": "htest/poissonTest/poissonTest",
-   "doc": "Exact test of a Poisson rate, or comparison of two Poisson rates. Equivalent to R's `poisson.test()`.",
+   "doc": "Exact test of a Poisson rate, or comparison of two Poisson rates. Equivalent to R's `poisson.test()`.\n\nThe two-sided p-value sums the probabilities of the counts no more likely than the observed one, with a relative\ntolerance of `1e-11` for rounding. R's is `1e-7`, which can add one that is slightly more likely, so that in rare\ncases its p-value is larger (0.0523 for 0.0471 with `poissonTest(96, { r: 117.3427 })`).",
    "params": [
     {
      "name": "x",
@@ -28260,7 +28260,7 @@
    "entry": "tests",
    "name": "mantelhaenTest",
    "id": "htest/mantelhaenTest/mantelhaenTest",
-   "doc": "Cochran-Mantel-Haenszel chi-squared test of conditional independence in a set of contingency tables, one per\nstratum. Equivalent to R's `mantelhaen.test()`. Takes the strata as R takes a three-dimensional array.",
+   "doc": "Cochran-Mantel-Haenszel chi-squared test of conditional independence in a set of contingency tables, one per\nstratum. Equivalent to R's `mantelhaen.test()`. Takes the strata as R takes a three-dimensional array.\n\nWith `exact: true` the two-sided p-value sums the probabilities of the outcomes no more likely than the observed one;\nclose probabilities are compared in whole numbers, without a tolerance (one of `1e-11` is left where that would take\ntoo long, as with two strata of 60,000). R has a tolerance of `1e-7`, which can add an outcome that is slightly more\nlikely, so that in rare cases its p-value is larger (0.0625 for 0.0450 in one table).",
    "params": [
     {
      "name": "strata",
@@ -29715,14 +29715,14 @@
        "required": false,
        "nullable": false,
        "type": "string | { lower?: string; upper?: string; }",
-       "doc": "The range of models: a one-sided formula for the largest (`\"~ x1 + x2 + f\"`), or `{ lower, upper }` (either may be\nleft out: lower default no terms, upper default the start model). Without a scope only terms of the start\nmodel can be dropped."
+       "doc": "The range of models: a one-sided formula for the largest (`\"~ x1 + x2 + f\"`), or `{ lower, upper }` (either may be\nleft out: lower default no terms, upper default the start model). Without a scope only terms of the start\nmodel can be dropped, and with `direction: \"both\"` a dropped one can come back; with a lower formula alone none does."
       },
       {
        "name": "direction",
        "required": false,
        "nullable": false,
        "type": "\"both\" | \"forward\" | \"backward\"",
-       "doc": "`\"both\"` (default), `\"backward\"` or `\"forward\"`."
+       "doc": "`\"both\"`, `\"backward\"` or `\"forward\"`. Default `\"both\"` with a `scope`, otherwise `\"backward\"`, as in R."
       },
       {
        "name": "k",
@@ -29782,14 +29782,14 @@
        "required": false,
        "nullable": false,
        "type": "string | { lower?: string; upper?: string; }",
-       "doc": "The range of models: a one-sided formula for the largest (`\"~ x1 + x2 + f\"`), or `{ lower, upper }` (either may be\nleft out: lower default no terms, upper default the start model). Without a scope only terms of the start\nmodel can be dropped."
+       "doc": "The range of models: a one-sided formula for the largest (`\"~ x1 + x2 + f\"`), or `{ lower, upper }` (either may be\nleft out: lower default no terms, upper default the start model). Without a scope only terms of the start\nmodel can be dropped, and with `direction: \"both\"` a dropped one can come back; with a lower formula alone none does."
       },
       {
        "name": "direction",
        "required": false,
        "nullable": false,
        "type": "\"both\" | \"forward\" | \"backward\"",
-       "doc": "`\"both\"` (default), `\"backward\"` or `\"forward\"`."
+       "doc": "`\"both\"`, `\"backward\"` or `\"forward\"`. Default `\"both\"` with a `scope`, otherwise `\"backward\"`, as in R."
       },
       {
        "name": "k",
@@ -47810,7 +47810,7 @@
    "entry": "timeseries",
    "name": "structTS",
    "id": "timeseries/structTS/structTS",
-   "doc": "Fits a basic structural model (local level, local linear trend, or with a dummy seasonal) by maximum likelihood.\nEquivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative where R's search\nreaches the maximum; without `init`, `fixed` and `optimControl` a point whose log-likelihood is higher by more than 0.01\nis looked for and returned.",
+   "doc": "Fits a basic structural model (local level, local linear trend, or with a dummy seasonal) by maximum likelihood.\nEquivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative where R's search\nreaches the maximum; without `init`, `fixed` and `optimControl` a point whose log-likelihood is higher by more than 1e-5\nis looked for and returned.",
    "params": [
     {
      "name": "x",

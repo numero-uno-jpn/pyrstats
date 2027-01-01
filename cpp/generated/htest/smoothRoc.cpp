@@ -7,204 +7,221 @@ bool onOneLine(const js::Array<double>& v) {
   return v.every([&](double t) -> bool { return js::seq(t, js::get_opt(v, js::ii(0.0))); });  // smoothRoc.ts:26
 }
 
-// smoothRoc.ts:114
+// smoothRoc.ts:117
 js::Obj<::rs::htest::smoothRoc::SmoothRocResult> smoothRoc(const js::Obj<::rs::htest::roc::RocResult>& curve, const js::Opt<js::Obj<::rs::htest::smoothRoc::SmoothRocOptions>>& options__arg) {
   js::Obj<::rs::htest::smoothRoc::SmoothRocOptions> options = js::defaulted<js::Obj<::rs::htest::smoothRoc::SmoothRocOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::htest::smoothRoc::SmoothRocOptions>();  return __o2; }(); });
-  if (!js::options_known(options, ::rs::htest::smoothRoc::SMOOTH_ROC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::smoothRoc::SMOOTH_ROC_KEYS), js::arg_copy(js::String("smoothRoc"))); }  // smoothRoc.ts:116
-  js::String method = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "method")->method)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 3>>(js::Array<js::String>{js::String("binormal"), js::String("density"), js::String("fitdistr")}))), js::cast<js::Opt<js::String>>(js::String("method")));  // smoothRoc.ts:119
+  if (!js::options_known(options, ::rs::htest::smoothRoc::SMOOTH_ROC_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::smoothRoc::SMOOTH_ROC_KEYS), js::arg_copy(js::String("smoothRoc"))); }  // smoothRoc.ts:119
+  js::String method = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "method")->method)), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 3>>(js::Array<js::String>{js::String("binormal"), js::String("density"), js::String("fitdistr")}))), js::cast<js::Opt<js::String>>(js::String("method")));  // smoothRoc.ts:122
   if ((method != std::string_view("fitdistr", 8))) {
     for (js::String k : js::arg_copy(js::Array_from<js::String>(std::array<js::String, 3>{js::String("density"), js::String("densityControls"), js::String("densityCases")}))) {
       if (!js::is_undefined(js::field_get<js::Opt<js::String>>(options, k))) {
-        throw js::RangeError(js::concat(js::String("'"), k, js::String("' applies only to the fitdistr method")));  // smoothRoc.ts:122
-      }  // smoothRoc.ts:122
-    }  // smoothRoc.ts:121
-  }  // smoothRoc.ts:120
-  double n = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "n")->n), [&]() { return 512.0; });  // smoothRoc.ts:125
+        throw js::RangeError(js::concat(js::String("'"), k, js::String("' applies only to the fitdistr method")));  // smoothRoc.ts:125
+      }  // smoothRoc.ts:125
+    }  // smoothRoc.ts:124
+  }  // smoothRoc.ts:123
+  double n = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "n")->n), [&]() { return 512.0; });  // smoothRoc.ts:128
   if (!(((js::Number::isInteger(n) && (n >= 2.0)) && (n <= js::pow(2.0, 24.0))))) {
-    throw js::RangeError(js::String("'n' must be an integer from 2 to 2^24"));  // smoothRoc.ts:126
-  }  // smoothRoc.ts:126
-  js::String direction = js::deref(curve, "direction")->direction;  // smoothRoc.ts:127
+    throw js::RangeError(js::String("'n' must be an integer from 2 to 2^24"));  // smoothRoc.ts:129
+  }  // smoothRoc.ts:129
+  js::String direction = js::deref(curve, "direction")->direction;  // smoothRoc.ts:130
   if ((method == std::string_view("binormal", 8))) {
     for (js::String k : js::arg_copy(js::Array_from<js::String>(std::array<js::String, 3>{js::String("bw"), js::String("adjust"), js::String("kernel")}))) {
       if (!js::is_undefined(js::field_get<js::Opt<std::variant<double, js::String>>>(options, k))) {
-        throw js::RangeError(js::concat(js::String("'"), k, js::String("' applies only to the density method")));  // smoothRoc.ts:130
-      }  // smoothRoc.ts:130
-    }  // smoothRoc.ts:129
-    js::Array<double> xs = js::Array<double>{};  // smoothRoc.ts:133
-    js::Array<double> ys = js::Array<double>{};  // smoothRoc.ts:134
+        throw js::RangeError(js::concat(js::String("'"), k, js::String("' applies only to the density method")));  // smoothRoc.ts:133
+      }  // smoothRoc.ts:133
+    }  // smoothRoc.ts:132
+    js::Array<double> xs = js::Array<double>{};  // smoothRoc.ts:136
+    js::Array<double> ys = js::Array<double>{};  // smoothRoc.ts:137
     js::deref(curve, "sensitivities")->sensitivities.forEach([&](double se, double i) -> void {
-  double sp = js::get(js::deref(curve, "specificities")->specificities, js::ii(i));  // smoothRoc.ts:136
-  double x = js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(se)));  // smoothRoc.ts:137
-  double y = js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(sp)));  // smoothRoc.ts:138
+  double sp = js::get(js::deref(curve, "specificities")->specificities, js::ii(i));  // smoothRoc.ts:139
+  double x = js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(se)));  // smoothRoc.ts:140
+  double y = js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(sp)));  // smoothRoc.ts:141
   if ((js::Number::isFinite(x) && js::Number::isFinite(y))) {
-    xs.push(x);  // smoothRoc.ts:140
-    ys.push(y);  // smoothRoc.ts:141
-  }  // smoothRoc.ts:139
-});  // smoothRoc.ts:135
+    xs.push(x);  // smoothRoc.ts:143
+    ys.push(y);  // smoothRoc.ts:144
+  }  // smoothRoc.ts:142
+});  // smoothRoc.ts:138
     if ((js::length(xs) < 2.0)) {
-      throw js::Error(js::String("ROC curve not smoothable (not enough points)."));  // smoothRoc.ts:144
-    }  // smoothRoc.ts:144
-    double mx = 0.0;  // smoothRoc.ts:145
-    double my = 0.0;  // smoothRoc.ts:146
-    for (double i = 0.0; (i < js::length(xs)); i++) {
-      (mx += js::get(xs, js::ii(i)));  // smoothRoc.ts:148
-      (my += js::get(ys, js::ii(i)));  // smoothRoc.ts:149
+      throw js::Error(js::String("ROC curve not smoothable (not enough points)."));  // smoothRoc.ts:147
     }  // smoothRoc.ts:147
-    (mx /= js::length(xs));  // smoothRoc.ts:151
-    (my /= js::length(xs));  // smoothRoc.ts:152
-    double sxx = 0.0;  // smoothRoc.ts:153
-    double sxy = 0.0;  // smoothRoc.ts:154
+    double mx = 0.0;  // smoothRoc.ts:148
+    double my = 0.0;  // smoothRoc.ts:149
     for (double i = 0.0; (i < js::length(xs)); i++) {
-      (sxx += js::pow(((js::get(xs, js::ii(i)) - mx)), 2.0));  // smoothRoc.ts:156
-      (sxy += (((js::get(xs, js::ii(i)) - mx)) * ((js::get(ys, js::ii(i)) - my))));  // smoothRoc.ts:157
-    }  // smoothRoc.ts:155
+      (mx += js::get(xs, js::ii(i)));  // smoothRoc.ts:151
+      (my += js::get(ys, js::ii(i)));  // smoothRoc.ts:152
+    }  // smoothRoc.ts:150
+    (mx /= js::length(xs));  // smoothRoc.ts:154
+    (my /= js::length(xs));  // smoothRoc.ts:155
+    double sxx = 0.0;  // smoothRoc.ts:156
+    double sxy = 0.0;  // smoothRoc.ts:157
+    for (double i = 0.0; (i < js::length(xs)); i++) {
+      (sxx += js::pow(((js::get(xs, js::ii(i)) - mx)), 2.0));  // smoothRoc.ts:159
+      (sxy += (((js::get(xs, js::ii(i)) - mx)) * ((js::get(ys, js::ii(i)) - my))));  // smoothRoc.ts:160
+    }  // smoothRoc.ts:158
     if (((::rs::htest::smoothRoc::onOneLine(xs) || ::rs::htest::smoothRoc::onOneLine(ys)) || !(((sxx > 0.0) && (sxy < 0.0))))) {
-      throw js::Error(js::String("ROC curve not smoothable (not enough points)."));  // smoothRoc.ts:162
-    }  // smoothRoc.ts:162
-    double b = (sxy / sxx);  // smoothRoc.ts:163
-    double a = (my - (b * mx));  // smoothRoc.ts:164
-    double by = (1.0 / ((n - 1.0)));  // smoothRoc.ts:165
-    js::Array<double> se = js::Array<double>{1.0};  // smoothRoc.ts:166
-    js::Array<double> sp = js::Array<double>{0.0};  // smoothRoc.ts:167
+      throw js::Error(js::String("ROC curve not smoothable (not enough points)."));  // smoothRoc.ts:165
+    }  // smoothRoc.ts:165
+    double b = (sxy / sxx);  // smoothRoc.ts:166
+    double a = (my - (b * mx));  // smoothRoc.ts:167
+    double by = (1.0 / ((n - 1.0)));  // smoothRoc.ts:168
+    js::Array<double> se = js::Array<double>{1.0};  // smoothRoc.ts:169
+    js::Array<double> sp = js::Array<double>{0.0};  // smoothRoc.ts:170
     for (double k = (n - 1.0); (k >= 0.0); k--) {
-      double z = js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(((k == (n - 1.0)) ? 1.0 : (k * by))))));  // smoothRoc.ts:170
-      se.push(js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(z))));  // smoothRoc.ts:171
-      sp.push(js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((a + (b * z)))))));  // smoothRoc.ts:172
-    }  // smoothRoc.ts:168
-    se.push(0.0);  // smoothRoc.ts:174
-    sp.push(1.0);  // smoothRoc.ts:175
-    return js::cast<js::Obj<::rs::htest::smoothRoc::SmoothRocResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::smoothRoc_Anon>>(js::arg_copy(js::String("smoothRoc")), ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::smoothRoc_Anon>>([&]() { auto __o3 = js::make<::rs::_anon::smoothRoc_Anon>(); __o3->sensitivities = se; __o3->specificities = sp; __o3->auc = js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((a / js::Math::sqrt((1.0 + (b * b)))))))); __o3->method = method; __o3->direction = direction; __o3->coefficients = std::array<double, 2>{a, b}; __o3->warnings = js::Array<js::Undefined>{}; return __o3; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::htest::roc::RocResult>>{curve}))), js::Array<js::Value>{}));  // smoothRoc.ts:176
-  }  // smoothRoc.ts:128
-  js::Array<double> all = js::array_lit<double>{js::spread(js::deref(curve, "controls")->controls), js::spread(js::deref(curve, "cases")->cases)}.a;  // smoothRoc.ts:187
+      double z = js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(((k == (n - 1.0)) ? 1.0 : (k * by))))));  // smoothRoc.ts:173
+      se.push(js::cast<double>(::rs::distributions::normal::pnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(z))));  // smoothRoc.ts:174
+      sp.push(js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((a + (b * z)))))));  // smoothRoc.ts:175
+    }  // smoothRoc.ts:171
+    se.push(0.0);  // smoothRoc.ts:177
+    sp.push(1.0);  // smoothRoc.ts:178
+    return js::cast<js::Obj<::rs::htest::smoothRoc::SmoothRocResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::smoothRoc_Anon>>(js::arg_copy(js::String("smoothRoc")), ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::smoothRoc_Anon>>([&]() { auto __o3 = js::make<::rs::_anon::smoothRoc_Anon>(); __o3->sensitivities = se; __o3->specificities = sp; __o3->auc = js::cast<double>(::rs::distributions::normal::pnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((a / js::Math::sqrt((1.0 + (b * b)))))))); __o3->method = method; __o3->direction = direction; __o3->coefficients = std::array<double, 2>{a, b}; __o3->warnings = js::Array<js::Undefined>{}; return __o3; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::htest::roc::RocResult>>{curve}))), js::Array<js::Value>{}));  // smoothRoc.ts:179
+  }  // smoothRoc.ts:131
+  js::Array<double> all = js::array_lit<double>{js::spread(js::deref(curve, "controls")->controls), js::spread(js::deref(curve, "cases")->cases)}.a;  // smoothRoc.ts:190
   if ((method == std::string_view("fitdistr", 8))) {
     for (js::String k : js::arg_copy(js::Array_from<js::String>(std::array<js::String, 3>{js::String("bw"), js::String("adjust"), js::String("kernel")}))) {
       if (!js::is_undefined(js::field_get<js::Opt<std::variant<double, js::String>>>(options, k))) {
-        throw js::RangeError(js::concat(js::String("'"), k, js::String("' applies only to the density method")));  // smoothRoc.ts:190
-      }  // smoothRoc.ts:190
-    }  // smoothRoc.ts:189
-    double lo = js::Infinity;  // smoothRoc.ts:194
-    double hi = (-js::Infinity);  // smoothRoc.ts:195
+        throw js::RangeError(js::concat(js::String("'"), k, js::String("' applies only to the density method")));  // smoothRoc.ts:193
+      }  // smoothRoc.ts:193
+    }  // smoothRoc.ts:192
+    double lo = js::Infinity;  // smoothRoc.ts:197
+    double hi = (-js::Infinity);  // smoothRoc.ts:198
     for (double v : js::arg_copy(all)) {
-      (lo = js::Math::min(lo, v));  // smoothRoc.ts:197
-      (hi = js::Math::max(hi, v));  // smoothRoc.ts:198
-    }  // smoothRoc.ts:196
-    js::String dcName = js::nullish<js::String>(js::nullish<js::Opt<js::String>>(js::deref(options, "densityControls")->densityControls, [&]() { return js::deref(options, "density")->density; }), [&]() { return js::String("normal"); });  // smoothRoc.ts:200
-    js::String dkName = js::nullish<js::String>(js::nullish<js::Opt<js::String>>(js::deref(options, "densityCases")->densityCases, [&]() { return js::deref(options, "density")->density; }), [&]() { return js::String("normal"); });  // smoothRoc.ts:201
-    js::Array<bool> discrete = js::cast<js::Array<bool>>(js::Array<js::String>{dcName, dkName}.map([&](js::String v) -> bool { return js::Array<js::String>{js::String("poisson"), js::String("geometric")}.includes(::rs::htest::power::matchChoice(js::cast<js::Opt<std::variant<js::Null, js::String>>>(v), js::arg_copy(js::cast<js::Array<js::String>>(::rs::htest::fitDensity::FIT_DENSITIES)), js::cast<js::Opt<js::String>>(js::String("density")))); }));  // smoothRoc.ts:205
+      (lo = js::Math::min(lo, v));  // smoothRoc.ts:200
+      (hi = js::Math::max(hi, v));  // smoothRoc.ts:201
+    }  // smoothRoc.ts:199
+    js::String dcName = js::nullish<js::String>(js::nullish<js::Opt<js::String>>(js::deref(options, "densityControls")->densityControls, [&]() { return js::deref(options, "density")->density; }), [&]() { return js::String("normal"); });  // smoothRoc.ts:203
+    js::String dkName = js::nullish<js::String>(js::nullish<js::Opt<js::String>>(js::deref(options, "densityCases")->densityCases, [&]() { return js::deref(options, "density")->density; }), [&]() { return js::String("normal"); });  // smoothRoc.ts:204
+    js::Array<bool> discrete = js::cast<js::Array<bool>>(js::Array<js::String>{dcName, dkName}.map([&](js::String v) -> bool { return js::Array<js::String>{js::String("poisson"), js::String("geometric")}.includes(::rs::htest::power::matchChoice(js::cast<js::Opt<std::variant<js::Null, js::String>>>(v), js::arg_copy(js::cast<js::Array<js::String>>(::rs::htest::fitDensity::FIT_DENSITIES)), js::cast<js::Opt<js::String>>(js::String("density")))); }));  // smoothRoc.ts:208
     if (!js::seq(js::get_opt(discrete, 0.0), js::get_opt(discrete, 1.0))) {
-      throw js::RangeError(js::String("a discrete density (poisson, geometric) cannot be combined with a continuous one"));  // smoothRoc.ts:206
-    }  // smoothRoc.ts:206
+      throw js::RangeError(js::String("a discrete density (poisson, geometric) cannot be combined with a continuous one"));  // smoothRoc.ts:209
+    }  // smoothRoc.ts:209
     if (js::truthy(js::logical_and<js::Opt<bool>>(js::get_opt(discrete, 0.0), [&]() { return js::cast<js::Opt<bool>>(!((all.every(std::function<bool(double)>([](double v) { return js::Number::isInteger(v); })) && ((hi - lo) < js::pow(2.0, 24.0))))); }))) {
-      throw js::RangeError(js::String("a discrete density needs integer observations spanning fewer than 2^24 values"));  // smoothRoc.ts:207
-    }  // smoothRoc.ts:207
-    double points = (js::truthy(js::get_opt(discrete, 0.0)) ? js::Math::max(2.0, ((hi - lo) + 1.0)) : n);  // smoothRoc.ts:208
-    js::Array<double> grid = js::Array_from_length<double>(points, [&](js::Value _u, double i) -> double { return (((i == (points - 1.0)) ? hi : (lo + (((i * ((hi - lo)))) / ((points - 1.0)))))); });  // smoothRoc.ts:209
-    js::Array<double> dc = js::fn_of(::rs::htest::fitDensity::fittedDensity(dcName, js::arg_copy(js::deref(curve, "controls")->controls)), "fittedDensity(dcName, curve.controls)")(grid);  // smoothRoc.ts:210
-    js::Array<double> dk = js::fn_of(::rs::htest::fitDensity::fittedDensity(dkName, js::arg_copy(js::deref(curve, "cases")->cases)), "fittedDensity(dkName, curve.cases)")(grid);  // smoothRoc.ts:211
+      throw js::RangeError(js::String("a discrete density needs integer observations spanning fewer than 2^24 values"));  // smoothRoc.ts:210
+    }  // smoothRoc.ts:210
+    double points = (js::truthy(js::get_opt(discrete, 0.0)) ? js::Math::max(2.0, ((hi - lo) + 1.0)) : n);  // smoothRoc.ts:211
+    js::Array<double> grid = js::Array_from_length<double>(points, [&](js::Value _u, double i) -> double { return (((i == (points - 1.0)) ? hi : (lo + (((i * ((hi - lo)))) / ((points - 1.0)))))); });  // smoothRoc.ts:212
+    js::Array<double> dc = js::fn_of(::rs::htest::fitDensity::fittedDensity(dcName, js::arg_copy(js::deref(curve, "controls")->controls)), "fittedDensity(dcName, curve.controls)")(grid);  // smoothRoc.ts:213
+    js::Array<double> dk = js::fn_of(::rs::htest::fitDensity::fittedDensity(dkName, js::arg_copy(js::deref(curve, "cases")->cases)), "fittedDensity(dkName, curve.cases)")(grid);  // smoothRoc.ts:214
     for (std::tuple<js::String, js::Array<double>, js::String> __e4 : js::arg_copy(js::Array_from<std::tuple<js::String, js::Array<double>, js::String>>(std::array<std::tuple<js::String, js::Array<double>, js::String>, 2>{std::tuple<js::String, js::Array<double>, js::String>{dcName, dc, js::String("controls")}, std::tuple<js::String, js::Array<double>, js::String>{dkName, dk, js::String("cases")}}))) {
       js::String name = std::get<0>(__e4);
       js::Array<double> d = std::get<1>(__e4);
       js::String who = std::get<2>(__e4);
-      double at = d.findIndex([&](double v) -> bool { return !js::Number::isFinite(v); });  // smoothRoc.ts:214
+      double at = d.findIndex([&](double v) -> bool { return !js::Number::isFinite(v); });  // smoothRoc.ts:217
       if ((at >= 0.0)) {
-        throw js::RangeError(js::concat(js::String("the "), name, js::String(" density fitted to the "), who, js::String(" is infinite at "), js::get_opt(grid, at), js::String(", a value of the data: the curve cannot be computed (use another density)")));  // smoothRoc.ts:215
-      }  // smoothRoc.ts:215
-    }  // smoothRoc.ts:212
-    return js::cast<js::Obj<::rs::htest::smoothRoc::SmoothRocResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::smoothRoc_Anon2>>(js::arg_copy(js::String("smoothRoc")), ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::smoothRoc_Anon2>>([&]() { auto __o5 = js::make<::rs::_anon::smoothRoc_Anon2>(); js::spread_fields(__o5, ::rs::htest::smoothRoc::cumulate(dc, dk, points, direction)); __o5->method = method; __o5->direction = direction; __o5->warnings = js::Array<js::Undefined>{}; return __o5; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::htest::roc::RocResult>>{curve}))), js::Array<js::Value>{}));  // smoothRoc.ts:217
-  }  // smoothRoc.ts:188
-  std::variant<double, js::String> bwIn = js::nullish<std::variant<double, js::String>>(::rs::internal::missing::naNumber<js::Opt<std::variant<double, js::String>>>(js::deref(options, "bw")->bw), [&]() { return js::cast<std::variant<double, js::String>>(js::String("nrd0")); });  // smoothRoc.ts:219
-  double bw = js::NaN;  // smoothRoc.ts:220
+        throw js::RangeError(js::concat(js::String("the "), name, js::String(" density fitted to the "), who, js::String(" is infinite at "), js::get_opt(grid, at), js::String(", a value of the data: the curve cannot be computed (use another density)")));  // smoothRoc.ts:218
+      }  // smoothRoc.ts:218
+    }  // smoothRoc.ts:215
+    js::Array<js::String> warnings = js::Array<js::String>{};  // smoothRoc.ts:222
+    if (!js::truthy(js::get_opt(discrete, 0.0))) {
+      for (std::tuple<js::String, js::Array<double>, js::String> __e5 : js::arg_copy(js::Array_from<std::tuple<js::String, js::Array<double>, js::String>>(std::array<std::tuple<js::String, js::Array<double>, js::String>, 2>{std::tuple<js::String, js::Array<double>, js::String>{dcName, dc, js::String("controls")}, std::tuple<js::String, js::Array<double>, js::String>{dkName, dk, js::String("cases")}}))) {
+        js::String name = std::get<0>(__e5);
+        js::Array<double> d = std::get<1>(__e5);
+        js::String who = std::get<2>(__e5);
+        double sum = 0.0;  // smoothRoc.ts:224
+        double most = 0.0;  // smoothRoc.ts:224
+        for (double v : js::arg_copy(d)) {
+          (sum += v);  // smoothRoc.ts:225
+          (most = js::Math::max(most, v));  // smoothRoc.ts:225
+        }  // smoothRoc.ts:225
+        if ((!((most <= (sum / 2.0))) || (sum == 0.0))) {
+          warnings.push(js::concat(js::String("the "), name, js::String(" density fitted to the "), who, js::String(" falls on one of the "), points, js::String(" points of the curve or between them (is an observation far from the others?): the curve and its area cannot be relied on")));  // smoothRoc.ts:226
+        }  // smoothRoc.ts:226
+      }  // smoothRoc.ts:223
+    }  // smoothRoc.ts:223
+    return js::cast<js::Obj<::rs::htest::smoothRoc::SmoothRocResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::smoothRoc_Anon2>>(js::arg_copy(js::String("smoothRoc")), ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::smoothRoc_Anon2>>([&]() { auto __o6 = js::make<::rs::_anon::smoothRoc_Anon2>(); js::spread_fields(__o6, ::rs::htest::smoothRoc::cumulate(dc, dk, points, direction)); __o6->method = method; __o6->direction = direction; __o6->warnings = warnings; return __o6; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::htest::roc::RocResult>>{curve}))), js::Array<js::Value>{}));  // smoothRoc.ts:228
+  }  // smoothRoc.ts:191
+  std::variant<double, js::String> bwIn = js::nullish<std::variant<double, js::String>>(::rs::internal::missing::naNumber<js::Opt<std::variant<double, js::String>>>(js::deref(options, "bw")->bw), [&]() { return js::cast<std::variant<double, js::String>>(js::String("nrd0")); });  // smoothRoc.ts:230
+  double bw = js::NaN;  // smoothRoc.ts:231
   if (js::is_number(bwIn)) {
     if (!(((js::cast<double>(bwIn) > 0.0) && (js::cast<double>(bwIn) < js::Infinity)))) {
-      throw js::RangeError(js::String("'bw' must be a positive finite number"));  // smoothRoc.ts:222
-    }  // smoothRoc.ts:222
-    (bw = js::cast<double>(bwIn));  // smoothRoc.ts:223
-  }  // smoothRoc.ts:221
-  else {
-    js::String rule = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::s_toLowerCase(js::cast<js::String>(bwIn)))), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 2>>(js::Array<js::String>{js::String("nrd0"), js::String("nrd")}))));  // smoothRoc.ts:225
-    (bw = ((rule == std::string_view("nrd0", 4)) ? ::rs::descriptive::density::bwNrd0(js::cast<std::variant<js::Array<double>, js::Float64Array>>(all)) : ::rs::descriptive::density::bwNrd(js::cast<std::variant<js::Array<double>, js::Float64Array>>(all))));  // smoothRoc.ts:226
-  }
-  double adjust = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "adjust")->adjust), [&]() { return 1.0; });  // smoothRoc.ts:228
-  if (js::Number::isNaN(adjust)) {
-    throw js::RangeError(js::String("'adjust' must be a number"));  // smoothRoc.ts:229
-  }  // smoothRoc.ts:229
-  double lo = js::Infinity;  // smoothRoc.ts:230
-  double hi = (-js::Infinity);  // smoothRoc.ts:231
-  for (double v : js::arg_copy(all)) {
-    (lo = js::Math::min(lo, v));  // smoothRoc.ts:233
-    (hi = js::Math::max(hi, v));  // smoothRoc.ts:234
+      throw js::RangeError(js::String("'bw' must be a positive finite number"));  // smoothRoc.ts:233
+    }  // smoothRoc.ts:233
+    (bw = js::cast<double>(bwIn));  // smoothRoc.ts:234
   }  // smoothRoc.ts:232
-  double from = (lo - ((3.0 * adjust) * bw));  // smoothRoc.ts:237
-  double to = (hi + ((3.0 * adjust) * bw));  // smoothRoc.ts:238
-  auto dens = [&](js::Array<double> x) -> js::Array<double> { return js::deref(::rs::internal::warnings::unreported<js::Obj<::rs::descriptive::density::KernelDensityResult>>([&]() -> js::Obj<::rs::descriptive::density::KernelDensityResult> { return ::rs::descriptive::density::density(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x), js::cast<js::Opt<js::Obj<::rs::descriptive::density::KernelDensityOptions>>>([&]() { auto __o6 = js::make<::rs::descriptive::density::KernelDensityOptions>(); __o6->bw = js::cast<js::Opt<std::variant<double, js::String>>>(bw); __o6->adjust = js::cast<js::Opt<double>>(adjust); __o6->n = js::cast<js::Opt<double>>(n); __o6->from = js::cast<js::Opt<double>>(from); __o6->to = js::cast<js::Opt<double>>(to); if (js::is_undefined(js::deref(options, "kernel")->kernel)) {  } else { __o6->kernel = js::deref(options, "kernel")->kernel; } return __o6; }())); }), "y")->y; };  // smoothRoc.ts:239
-  js::Array<double> dc = js::fn_of(dens, "dens")(js::deref(curve, "controls")->controls);  // smoothRoc.ts:241
-  js::Array<double> dk = js::fn_of(dens, "dens")(js::deref(curve, "cases")->cases);  // smoothRoc.ts:242
-  js::Obj<::rs::_anon::smoothRoc_Anon3> cum = ::rs::htest::smoothRoc::cumulate(dc, dk, n, direction);  // smoothRoc.ts:243
-  return js::cast<js::Obj<::rs::htest::smoothRoc::SmoothRocResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::smoothRoc_Anon5>>(js::arg_copy(js::String("smoothRoc")), ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::smoothRoc_Anon5>>([&]() { auto __o7 = js::make<::rs::_anon::smoothRoc_Anon5>(); js::spread_fields(__o7, cum); __o7->method = method; __o7->direction = direction; __o7->bw = bw; __o7->warnings = js::Array<js::Undefined>{}; return __o7; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::htest::roc::RocResult>>{curve}))), js::Array<js::Value>{}));  // smoothRoc.ts:244
+  else {
+    js::String rule = ::rs::htest::power::matchChoice(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::s_toLowerCase(js::cast<js::String>(bwIn)))), js::arg_copy(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 2>>(js::Array<js::String>{js::String("nrd0"), js::String("nrd")}))));  // smoothRoc.ts:236
+    (bw = ((rule == std::string_view("nrd0", 4)) ? ::rs::descriptive::density::bwNrd0(js::cast<std::variant<js::Array<double>, js::Float64Array>>(all)) : ::rs::descriptive::density::bwNrd(js::cast<std::variant<js::Array<double>, js::Float64Array>>(all))));  // smoothRoc.ts:237
+  }
+  double adjust = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "adjust")->adjust), [&]() { return 1.0; });  // smoothRoc.ts:239
+  if (js::Number::isNaN(adjust)) {
+    throw js::RangeError(js::String("'adjust' must be a number"));  // smoothRoc.ts:240
+  }  // smoothRoc.ts:240
+  double lo = js::Infinity;  // smoothRoc.ts:241
+  double hi = (-js::Infinity);  // smoothRoc.ts:242
+  for (double v : js::arg_copy(all)) {
+    (lo = js::Math::min(lo, v));  // smoothRoc.ts:244
+    (hi = js::Math::max(hi, v));  // smoothRoc.ts:245
+  }  // smoothRoc.ts:243
+  double from = (lo - ((3.0 * adjust) * bw));  // smoothRoc.ts:248
+  double to = (hi + ((3.0 * adjust) * bw));  // smoothRoc.ts:249
+  auto dens = [&](js::Array<double> x) -> js::Array<double> { return js::deref(::rs::internal::warnings::unreported<js::Obj<::rs::descriptive::density::KernelDensityResult>>([&]() -> js::Obj<::rs::descriptive::density::KernelDensityResult> { return ::rs::descriptive::density::density(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x), js::cast<js::Opt<js::Obj<::rs::descriptive::density::KernelDensityOptions>>>([&]() { auto __o7 = js::make<::rs::descriptive::density::KernelDensityOptions>(); __o7->bw = js::cast<js::Opt<std::variant<double, js::String>>>(bw); __o7->adjust = js::cast<js::Opt<double>>(adjust); __o7->n = js::cast<js::Opt<double>>(n); __o7->from = js::cast<js::Opt<double>>(from); __o7->to = js::cast<js::Opt<double>>(to); if (js::is_undefined(js::deref(options, "kernel")->kernel)) {  } else { __o7->kernel = js::deref(options, "kernel")->kernel; } return __o7; }())); }), "y")->y; };  // smoothRoc.ts:250
+  js::Array<double> dc = js::fn_of(dens, "dens")(js::deref(curve, "controls")->controls);  // smoothRoc.ts:252
+  js::Array<double> dk = js::fn_of(dens, "dens")(js::deref(curve, "cases")->cases);  // smoothRoc.ts:253
+  js::Obj<::rs::_anon::smoothRoc_Anon3> cum = ::rs::htest::smoothRoc::cumulate(dc, dk, n, direction);  // smoothRoc.ts:254
+  return js::cast<js::Obj<::rs::htest::smoothRoc::SmoothRocResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::smoothRoc_Anon5>>(js::arg_copy(js::String("smoothRoc")), ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::_anon::smoothRoc_Anon5>>([&]() { auto __o8 = js::make<::rs::_anon::smoothRoc_Anon5>(); js::spread_fields(__o8, cum); __o8->method = method; __o8->direction = direction; __o8->bw = bw; __o8->warnings = js::Array<js::Undefined>{}; return __o8; }(), js::arg_copy(js::cast<js::Array<js::Value>>(js::Array<js::Obj<::rs::htest::roc::RocResult>>{curve}))), js::Array<js::Value>{}));  // smoothRoc.ts:255
 }
 
-// smoothRoc.ts:248
+// smoothRoc.ts:259
 js::Obj<::rs::_anon::smoothRoc_Anon3> cumulate(const js::Array<double>& dc, const js::Array<double>& dk, double n, const js::String& direction) {
-  auto total = [&](js::Array<double> d) -> double { return js::cast<double>(d.reduce([&](double s, double v) -> double { return (s + v); }, 0.0)); };  // smoothRoc.ts:249
-  double tc = js::fn_of(total, "total")(dc);  // smoothRoc.ts:250
-  double tk = js::fn_of(total, "total")(dk);  // smoothRoc.ts:251
-  js::Array<double> se = js::Array<double>{1.0};  // smoothRoc.ts:252
-  js::Array<double> sp = js::Array<double>{0.0};  // smoothRoc.ts:253
+  auto total = [&](js::Array<double> d) -> double { return js::cast<double>(d.reduce([&](double s, double v) -> double { return (s + v); }, 0.0)); };  // smoothRoc.ts:260
+  double tc = js::fn_of(total, "total")(dc);  // smoothRoc.ts:261
+  double tk = js::fn_of(total, "total")(dk);  // smoothRoc.ts:262
+  js::Array<double> se = js::Array<double>{1.0};  // smoothRoc.ts:263
+  js::Array<double> sp = js::Array<double>{0.0};  // smoothRoc.ts:264
   if ((direction == std::string_view("<", 1))) {
-    js::Array<double> upC = js::Array<double>::of_length(n);  // smoothRoc.ts:256
-    js::Array<double> upK = js::Array<double>::of_length(n);  // smoothRoc.ts:257
-    double c = 0.0;  // smoothRoc.ts:258
-    double k = 0.0;  // smoothRoc.ts:259
+    js::Array<double> upC = js::Array<double>::of_length(n);  // smoothRoc.ts:267
+    js::Array<double> upK = js::Array<double>::of_length(n);  // smoothRoc.ts:268
+    double c = 0.0;  // smoothRoc.ts:269
+    double k = 0.0;  // smoothRoc.ts:270
     {
-      const double __start8 = (n - 1.0);  // smoothRoc.ts:260
-      if (js::Number::isInteger(__start8)) for (double i = __start8; (i >= 0.0); i--) {
-        (c += js::get(dc, js::ii(i)));  // smoothRoc.ts:261
-        (k += js::get(dk, js::ii(i)));  // smoothRoc.ts:262
-        (js::ref(upC, js::ii(i)) = c);  // smoothRoc.ts:263
-        (js::ref(upK, js::ii(i)) = k);  // smoothRoc.ts:264
+      const double __start9 = (n - 1.0);  // smoothRoc.ts:271
+      if (js::Number::isInteger(__start9)) for (double i = __start9; (i >= 0.0); i--) {
+        (c += js::get(dc, js::ii(i)));  // smoothRoc.ts:272
+        (k += js::get(dk, js::ii(i)));  // smoothRoc.ts:273
+        (js::ref(upC, js::ii(i)) = c);  // smoothRoc.ts:274
+        (js::ref(upK, js::ii(i)) = k);  // smoothRoc.ts:275
       }
-      else for (double i = __start8; (i >= 0.0); i--) {
-        (c += js::get(dc, i));  // smoothRoc.ts:261
-        (k += js::get(dk, i));  // smoothRoc.ts:262
-        (js::ref(upC, i) = c);  // smoothRoc.ts:263
-        (js::ref(upK, i) = k);  // smoothRoc.ts:264
+      else for (double i = __start9; (i >= 0.0); i--) {
+        (c += js::get(dc, i));  // smoothRoc.ts:272
+        (k += js::get(dk, i));  // smoothRoc.ts:273
+        (js::ref(upC, i) = c);  // smoothRoc.ts:274
+        (js::ref(upK, i) = k);  // smoothRoc.ts:275
       }
     }
     for (double i = 0.0; (i < n); i++) {
-      se.push((js::get(upK, js::ii(i)) / tk));  // smoothRoc.ts:267
-      sp.push((1.0 - (js::get(upC, js::ii(i)) / tc)));  // smoothRoc.ts:268
-    }  // smoothRoc.ts:266
-  }  // smoothRoc.ts:254
+      se.push((js::get(upK, js::ii(i)) / tk));  // smoothRoc.ts:278
+      sp.push((1.0 - (js::get(upC, js::ii(i)) / tc)));  // smoothRoc.ts:279
+    }  // smoothRoc.ts:277
+  }  // smoothRoc.ts:265
   else {
-    double c = 0.0;  // smoothRoc.ts:272
-    double k = 0.0;  // smoothRoc.ts:273
-    js::Array<double> downC = js::Array<double>::of_length(n);  // smoothRoc.ts:274
-    js::Array<double> downK = js::Array<double>::of_length(n);  // smoothRoc.ts:275
+    double c = 0.0;  // smoothRoc.ts:283
+    double k = 0.0;  // smoothRoc.ts:284
+    js::Array<double> downC = js::Array<double>::of_length(n);  // smoothRoc.ts:285
+    js::Array<double> downK = js::Array<double>::of_length(n);  // smoothRoc.ts:286
     for (double i = 0.0; (i < n); i++) {
-      (c += js::get(dc, js::ii(i)));  // smoothRoc.ts:277
-      (k += js::get(dk, js::ii(i)));  // smoothRoc.ts:278
-      (js::ref(downC, js::ii(i)) = c);  // smoothRoc.ts:279
-      (js::ref(downK, js::ii(i)) = k);  // smoothRoc.ts:280
-    }  // smoothRoc.ts:276
+      (c += js::get(dc, js::ii(i)));  // smoothRoc.ts:288
+      (k += js::get(dk, js::ii(i)));  // smoothRoc.ts:289
+      (js::ref(downC, js::ii(i)) = c);  // smoothRoc.ts:290
+      (js::ref(downK, js::ii(i)) = k);  // smoothRoc.ts:291
+    }  // smoothRoc.ts:287
     {
-      const double __start9 = (n - 1.0);  // smoothRoc.ts:282
-      if (js::Number::isInteger(__start9)) for (double i = __start9; (i >= 0.0); i--) {
-        se.push((js::get(downK, js::ii(i)) / tk));  // smoothRoc.ts:283
-        sp.push((1.0 - (js::get(downC, js::ii(i)) / tc)));  // smoothRoc.ts:284
+      const double __start10 = (n - 1.0);  // smoothRoc.ts:293
+      if (js::Number::isInteger(__start10)) for (double i = __start10; (i >= 0.0); i--) {
+        se.push((js::get(downK, js::ii(i)) / tk));  // smoothRoc.ts:294
+        sp.push((1.0 - (js::get(downC, js::ii(i)) / tc)));  // smoothRoc.ts:295
       }
-      else for (double i = __start9; (i >= 0.0); i--) {
-        se.push((js::get(downK, i) / tk));  // smoothRoc.ts:283
-        sp.push((1.0 - (js::get(downC, i) / tc)));  // smoothRoc.ts:284
+      else for (double i = __start10; (i >= 0.0); i--) {
+        se.push((js::get(downK, i) / tk));  // smoothRoc.ts:294
+        sp.push((1.0 - (js::get(downC, i) / tc)));  // smoothRoc.ts:295
       }
     }
   }
-  se.push(0.0);  // smoothRoc.ts:287
-  sp.push(1.0);  // smoothRoc.ts:288
-  double area = 0.0;  // smoothRoc.ts:290
+  se.push(0.0);  // smoothRoc.ts:298
+  sp.push(1.0);  // smoothRoc.ts:299
+  double area = 0.0;  // smoothRoc.ts:301
   for (double i = 0.0; ((i + 1.0) < js::length(se)); i++) {
-    (area += (((((js::get(sp, js::ii((i + 1.0))) - js::get(sp, js::ii(i)))) * ((js::get(se, js::ii(i)) + js::get(se, js::ii((i + 1.0))))))) / 2.0));  // smoothRoc.ts:291
-  }  // smoothRoc.ts:291
-  return [&]() { auto __o10 = js::make<::rs::_anon::smoothRoc_Anon3>(); __o10->sensitivities = se; __o10->specificities = sp; __o10->auc = area; return __o10; }();  // smoothRoc.ts:292
+    (area += (((((js::get(sp, js::ii((i + 1.0))) - js::get(sp, js::ii(i)))) * ((js::get(se, js::ii(i)) + js::get(se, js::ii((i + 1.0))))))) / 2.0));  // smoothRoc.ts:302
+  }  // smoothRoc.ts:302
+  return [&]() { auto __o11 = js::make<::rs::_anon::smoothRoc_Anon3>(); __o11->sensitivities = se; __o11->specificities = sp; __o11->auc = area; return __o11; }();  // smoothRoc.ts:303
 }
 
 }  // namespace rs::htest::smoothRoc

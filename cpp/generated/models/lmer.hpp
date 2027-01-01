@@ -19,16 +19,16 @@ extern js::String REML_HINT;
 extern js::String LOCAL_MESSAGE;
 extern js::String Z_SCALE_ERROR;
 js::Array<js::Array<double>> columnsOfTheta(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s);
-js::Obj<::rs::_anon::lbfgsb_evaluateRet> sparseCriterion(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta, bool reml);
-js::Obj<::rs::_anon::lbfgsb_evaluateRet> exactCriterion(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta, bool reml);
-js::Obj<::rs::models::mixedMinimiser::MinimiserProblem> lmerProblem(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, bool reml, std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion);
+js::Obj<::rs::_anon::MinimiserProblem_evaluateRet> sparseCriterion(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta, bool reml);
+js::Obj<::rs::_anon::MinimiserProblem_evaluateRet> exactCriterion(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta, bool reml);
+js::Obj<::rs::models::mixedMinimiser::MinimiserProblem> lmerProblem(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, bool reml, std::function<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion);
 js::Obj<::rs::_anon::thetaColumnExponents_Result> thetaColumnExponents(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s);
 js::Obj<::rs::models::mixedStructure::MixedModelStructure> zColumnsScaled(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Obj<::rs::_anon::zColumnsScaled_e>& e);
 bool onBoundary(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta);
 js::Opt<js::Array<double>> exchangedTerms(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta);
-js::Obj<::rs::_anon::minimiseCriterionScaled_Result> minimiseCriterionScaled(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, bool reml, std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion, const js::Opt<js::Array<double>>& start = {});
+js::Obj<::rs::_anon::minimiseCriterionScaled_Result> minimiseCriterionScaled(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, bool reml, std::function<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion, const js::Opt<js::Array<double>>& start = {});
 js::Opt<js::Array<double>> startTheta(const js::Value& start, double k);
-js::Obj<::rs::_anon::MinimisationFailure_best> minimiseCriterion(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, bool reml, std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion, const js::Opt<js::Array<double>>& start = {});
+js::Obj<::rs::_anon::MinimisationFailure_best> minimiseCriterion(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, bool reml, std::function<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion, const js::Opt<js::Array<double>>& start = {});
 void checkLmerOptions(const js::String& fn, const js::Value& options, const js::Array<js::String>& unsupported);
 bool logicalOption(const js::Value& value, bool defaultValue);
 extern js::Array<js::String> LMER_UNSUPPORTED;
@@ -42,6 +42,6 @@ js::Obj<::rs::models::lmer::PriorValues> priorValues(const js::String& formula, 
 js::Obj<::rs::_anon::weightedStructure_Result> weightedStructure(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Obj<::rs::models::lmer::PriorValues>& prior);
 js::Obj<::rs::models::mixedStructure::MixedModelStructure> withoutZeroWeightRows(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Opt<js::Array<double>>& weights);
 js::Obj<::rs::models::lmer::LmerResult> mlRefit(const js::String& caller, const js::Obj<::rs::models::lmer::LmerResult>& fit, const js::Opt<js::Array<double>>& extraStart = {});
-js::Obj<::rs::models::lmer::LmerResult> lmerWithCriterion(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, js::Opt<js::Obj<::rs::models::lmer::LmerOptions>> options, std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion, const js::Opt<js::Array<double>>& extraStart = {});
+js::Obj<::rs::models::lmer::LmerResult> lmerWithCriterion(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, js::Opt<js::Obj<::rs::models::lmer::LmerOptions>> options, std::function<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion, const js::Opt<js::Array<double>>& extraStart = {});
 
 }  // namespace rs::models::lmer

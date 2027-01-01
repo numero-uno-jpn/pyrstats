@@ -124,9 +124,21 @@ js::Array<std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs:
   return out;  // formula.ts:155
 }
 
-js::Dict<double> BINARY = js::module_init<js::Dict<double>>([]() -> js::Dict<double> { return []() { js::Dict<double> __o9; js::ref(__o9, "|") = 0.5; js::ref(__o9, "||") = 0.5; js::ref(__o9, "+") = 1.0; js::ref(__o9, "-") = 1.0; js::ref(__o9, "*") = 2.0; js::ref(__o9, "/") = 2.0; js::ref(__o9, "%in%") = 3.0; js::ref(__o9, ":") = 4.0; js::ref(__o9, "^") = 6.0; return __o9; }(); }, "formula.ts:159");  // formula.ts:159
-double UNARY = js::module_init<double>([]() -> double { return 5.0; }, "formula.ts:160");  // formula.ts:160
-// formula.ts:170
+double FORMULA_DEPTH = js::module_init<double>([]() -> double { return 2000.0; }, "formula.ts:159");  // formula.ts:159
+double LONG_SUM = js::module_init<double>([]() -> double { return 200.0; }, "formula.ts:161");  // formula.ts:161
+// formula.ts:167
+std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> sumOf(const js::Array<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>& nodes) {
+  auto add = [&](std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> left, std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> right) -> std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> { return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(([&]() { auto __o8 = js::make<::rs::_anon::ParsedFormula_rhs4>(); __o8->type = js::String("binary"); __o8->op = js::String("+"); __o8->left = left; __o8->right = right; return __o8; }())); };  // formula.ts:168
+  if ((js::length(nodes) <= ::rs::models::formula::LONG_SUM)) {
+    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(nodes.reduce(add));  // formula.ts:169
+  }  // formula.ts:169
+  std::function<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>(double, double)> half = [&](double from, double to) -> std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> { return ((((to - from) == 1.0) ? js::get(nodes, from) : js::fn_of(add, "add")(js::fn_of(half, "half")(from, js::sar(((from + to)), 1.0)), js::fn_of(half, "half")(js::sar(((from + to)), 1.0), to)))); };  // formula.ts:170
+  return js::fn_of(half, "half")(0.0, js::length(nodes));  // formula.ts:171
+}
+
+js::Dict<double> BINARY = js::module_init<js::Dict<double>>([]() -> js::Dict<double> { return []() { js::Dict<double> __o10; js::ref(__o10, "|") = 0.5; js::ref(__o10, "||") = 0.5; js::ref(__o10, "+") = 1.0; js::ref(__o10, "-") = 1.0; js::ref(__o10, "*") = 2.0; js::ref(__o10, "/") = 2.0; js::ref(__o10, "%in%") = 3.0; js::ref(__o10, ":") = 4.0; js::ref(__o10, "^") = 6.0; return __o10; }(); }, "formula.ts:175");  // formula.ts:175
+double UNARY = js::module_init<double>([]() -> double { return 5.0; }, "formula.ts:176");  // formula.ts:176
+// formula.ts:186
 js::Obj<::rs::models::formula::ParsedFormula> parseFormula(const js::String& formula, js::Opt<bool> allowError__arg, js::Opt<bool> allowBars__arg, js::Opt<bool> allowCbind__arg) {
   bool allowError = js::defaulted<bool>(allowError__arg, [&]() { return false; });
   bool allowBars = js::defaulted<bool>(allowBars__arg, [&]() { return false; });
@@ -134,483 +146,518 @@ js::Obj<::rs::models::formula::ParsedFormula> parseFormula(const js::String& for
   std::function<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>()> primary;
   std::function<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>(double)> expr;
   if (!js::is_string(formula)) {
-    throw js::TypeError(js::String("the formula must be a string"));  // formula.ts:171
-  }  // formula.ts:171
-  double tilde = ::rs::models::formula::tildeIndex(formula);  // formula.ts:172
+    throw js::TypeError(js::String("the formula must be a string"));  // formula.ts:187
+  }  // formula.ts:187
+  double tilde = ::rs::models::formula::tildeIndex(formula);  // formula.ts:188
   if ((tilde < 0.0)) {
-    js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("the response must be a variable name followed by '~'"))));  // formula.ts:173
-  }  // formula.ts:173
-  js::String lhsText = js::s_trim(js::s_slice(formula, 0.0, tilde));  // formula.ts:174
-  js::Array<std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>>> toks = ::rs::models::formula::tokenize(js::arg_copy(js::s_slice(formula, tilde)), allowBars, js::cast<js::Opt<bool>>(false), js::cast<js::Opt<bool>>(allowError));  // formula.ts:175
-  double pos = 0.0;  // formula.ts:176
-  auto peek = [&]() -> std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>> { return js::get(toks, js::ii(pos)); };  // formula.ts:177
-  auto next = [&]() -> std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>> { return js::get(toks, js::ii(pos++)); };  // formula.ts:178
-  expr = [&](double minBp) -> std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> {
-  std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> left = js::fn_of(primary, "primary")();  // formula.ts:214
-  for (; ; ) {
-    std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>> t = js::fn_of(peek, "peek")();  // formula.ts:216
-    if ((js::visit_ref<js::String>(t, [&](const auto& __v10) -> const js::String& { return __v10->kind; }) != std::string_view("op", 2))) {
-      break;
-    }  // formula.ts:217
-    js::Opt<double> bp = js::get_opt(::rs::models::formula::BINARY, js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text);  // formula.ts:218
-    if ((js::is_undefined(bp) || (js::cast<double>(bp) <= minBp))) {
-      break;
-    }  // formula.ts:219
-    js::fn_of(next, "next")();  // formula.ts:220
-    std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> right = js::fn_of(expr, "expr")(((js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == std::string_view("^", 1)) ? (js::cast<double>(bp) - 1.0) : js::cast<double>(bp)));  // formula.ts:222
-    (left = (((js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == std::string_view("|", 1)) || (js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == std::string_view("||", 2))) ? js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o11 = js::make<::rs::_anon::ParsedFormula_rhs8>(); __o11->type = js::String("bar"); __o11->double_ = (js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == std::string_view("||", 2)); __o11->lhs = left; __o11->group = right; return __o11; }()) : js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o12 = js::make<::rs::_anon::ParsedFormula_rhs4>(); __o12->type = js::String("binary"); __o12->op = js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text; __o12->left = left; __o12->right = right; return __o12; }())));  // formula.ts:223
-  }  // formula.ts:215
-  return left;  // formula.ts:225
-};  // formula.ts:213
-  auto isOp = [&](std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>> t, js::String text) -> bool { return ((js::visit_ref<js::String>(t, [&](const auto& __v13) -> const js::String& { return __v13->kind; }) == std::string_view("op", 2)) && (js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == text)); };  // formula.ts:179
+    js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("the response must be a variable name followed by '~'"))));  // formula.ts:189
+  }  // formula.ts:189
+  js::String lhsText = js::s_trim(js::s_slice(formula, 0.0, tilde));  // formula.ts:190
+  js::Array<std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>>> toks = ::rs::models::formula::tokenize(js::arg_copy(js::s_slice(formula, tilde)), allowBars, js::cast<js::Opt<bool>>(false), js::cast<js::Opt<bool>>(allowError));  // formula.ts:191
+  double pos = 0.0;  // formula.ts:192
+  auto peek = [&]() -> std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>> { return js::get(toks, js::ii(pos)); };  // formula.ts:193
+  auto next = [&]() -> std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>> { return js::get(toks, js::ii(pos++)); };  // formula.ts:194
+  auto isOp = [&](std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>> t, js::String text) -> bool { return ((js::visit_ref<js::String>(t, [&](const auto& __v11) -> const js::String& { return __v11->kind; }) == std::string_view("op", 2)) && (js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == text)); };  // formula.ts:195
+  js::Obj<::rs::models::formulaExpr::TreeDepth> depth = js::make<::rs::models::formulaExpr::TreeDepth>(::rs::models::formula::FORMULA_DEPTH, std::function<js::Caught(js::String)>(::rs::models::formula::invalid));  // formula.ts:197
   primary = [&]() -> std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> {
-  std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>> t = js::fn_of(next, "next")();  // formula.ts:182
-  if ((js::visit_ref<js::String>(t, [&](const auto& __v14) -> const js::String& { return __v14->kind; }) == std::string_view("call", 4))) {
-    js::Obj<::rs::_anon::parseExpr_Result5> e = js::alt_or_null<js::Obj<::rs::_anon::parseExpr_Result5>>(js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem2>>(t), "expr")->expr);  // formula.ts:184
+  std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>> t = js::fn_of(next, "next")();  // formula.ts:199
+  js::deref(depth, "leaf")->leaf();  // formula.ts:200
+  if ((js::visit_ref<js::String>(t, [&](const auto& __v12) -> const js::String& { return __v12->kind; }) == std::string_view("call", 4))) {
+    js::Obj<::rs::_anon::parseExpr_Result5> e = js::alt_or_null<js::Obj<::rs::_anon::parseExpr_Result5>>(js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem2>>(t), "expr")->expr);  // formula.ts:202
     if ((js::deref(e, "fn")->fn == std::string_view("Surv", 4))) {
-      js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("Surv() belongs on the left-hand side"))));  // formula.ts:185
-    }  // formula.ts:185
-    js::Opt<js::String> special = ((((js::deref(e, "fn")->fn == std::string_view("offset", 6)) || (js::deref(e, "fn")->fn == std::string_view("strata", 6))) || (js::deref(e, "fn")->fn == std::string_view("cluster", 7))) ? js::cast<js::Opt<js::String>>(js::deref(e, "fn")->fn) : ((((js::deref(e, "fn")->fn == std::string_view("frailty", 7)) || (js::deref(e, "fn")->fn == std::string_view("frailty.gamma", 13))) || (js::deref(e, "fn")->fn == std::string_view("frailty.gaussian", 16))) ? js::cast<js::Opt<js::String>>(js::String("frailty")) : js::cast<js::Opt<js::String>>(js::undefined)));  // formula.ts:186
-    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>((js::is_undefined(special) ? [&]() { auto __o15 = js::make<::rs::_anon::ParsedFormula_rhs>(); __o15->type = js::String("var"); __o15->name = ::rs::models::formulaExpr::deparseExpr(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(e)); __o15->expr = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(e); return __o15; }() : [&]() { auto __o16 = js::make<::rs::_anon::ParsedFormula_rhs>(); __o16->type = js::String("var"); __o16->name = ::rs::models::formulaExpr::deparseExpr(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(e)); __o16->expr = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(e); __o16->special = special; return __o16; }()));  // formula.ts:187
-  }  // formula.ts:183
-  if ((js::visit_ref<js::String>(t, [&](const auto& __v17) -> const js::String& { return __v17->kind; }) == std::string_view("name", 4))) {
+      js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("Surv() belongs on the left-hand side"))));  // formula.ts:203
+    }  // formula.ts:203
+    js::Opt<js::String> special = ((((js::deref(e, "fn")->fn == std::string_view("offset", 6)) || (js::deref(e, "fn")->fn == std::string_view("strata", 6))) || (js::deref(e, "fn")->fn == std::string_view("cluster", 7))) ? js::cast<js::Opt<js::String>>(js::deref(e, "fn")->fn) : ((((js::deref(e, "fn")->fn == std::string_view("frailty", 7)) || (js::deref(e, "fn")->fn == std::string_view("frailty.gamma", 13))) || (js::deref(e, "fn")->fn == std::string_view("frailty.gaussian", 16))) ? js::cast<js::Opt<js::String>>(js::String("frailty")) : js::cast<js::Opt<js::String>>(js::undefined)));  // formula.ts:204
+    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>((js::is_undefined(special) ? [&]() { auto __o13 = js::make<::rs::_anon::ParsedFormula_rhs>(); __o13->type = js::String("var"); __o13->name = ::rs::models::formulaExpr::deparseExpr(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(e)); __o13->expr = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(e); return __o13; }() : [&]() { auto __o14 = js::make<::rs::_anon::ParsedFormula_rhs>(); __o14->type = js::String("var"); __o14->name = ::rs::models::formulaExpr::deparseExpr(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(e)); __o14->expr = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(e); __o14->special = special; return __o14; }()));  // formula.ts:205
+  }  // formula.ts:201
+  if ((js::visit_ref<js::String>(t, [&](const auto& __v15) -> const js::String& { return __v15->kind; }) == std::string_view("name", 4))) {
     if (js::fn_of(isOp, "isOp")(js::fn_of(peek, "peek")(), js::String("("))) {
       if (((js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem>>(t), "text")->text != std::string_view("Error", 5)) || !allowError)) {
-        js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::concat(js::String("function calls are not supported ("), js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem>>(t), "text")->text, js::String(")")))));  // formula.ts:191
-      }  // formula.ts:191
-      js::fn_of(next, "next")();  // formula.ts:192
-      std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> arg = js::fn_of(expr, "expr")(0.0);  // formula.ts:193
+        js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::concat(js::String("function calls are not supported ("), js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem>>(t), "text")->text, js::String(")")))));  // formula.ts:209
+      }  // formula.ts:209
+      js::fn_of(next, "next")();  // formula.ts:210
+      std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> arg = js::fn_of(expr, "expr")(0.0);  // formula.ts:211
       if (!js::fn_of(isOp, "isOp")(js::fn_of(next, "next")(), js::String(")"))) {
-        js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("missing ')'"))));  // formula.ts:194
-      }  // formula.ts:194
-      return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o18 = js::make<::rs::_anon::ParsedFormula_rhs6>(); __o18->type = js::String("Error"); __o18->arg = arg; return __o18; }());  // formula.ts:195
-    }  // formula.ts:190
+        js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("missing ')'"))));  // formula.ts:212
+      }  // formula.ts:212
+      js::deref(depth, "over")->over(js::deref(depth, "height")->height);  // formula.ts:213
+      return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o16 = js::make<::rs::_anon::ParsedFormula_rhs6>(); __o16->type = js::String("Error"); __o16->arg = arg; return __o16; }());  // formula.ts:214
+    }  // formula.ts:208
     if ((js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem>>(t), "text")->text == std::string_view(".", 1))) {
-      return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o19 = js::make<::rs::_anon::ParsedFormula_rhs2>(); __o19->type = js::String("dot"); return __o19; }());  // formula.ts:197
-    }  // formula.ts:197
+      return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o17 = js::make<::rs::_anon::ParsedFormula_rhs2>(); __o17->type = js::String("dot"); return __o17; }());  // formula.ts:216
+    }  // formula.ts:216
     if (js::RegExp("^\\.[0-9]", "").test(js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem>>(t), "text")->text)) {
-      js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::concat(js::String("unexpected '"), js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem>>(t), "text")->text, js::String("'")))));  // formula.ts:198
-    }  // formula.ts:198
-    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o20 = js::make<::rs::_anon::ParsedFormula_rhs>(); __o20->type = js::String("var"); __o20->name = js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem>>(t), "text")->text; return __o20; }());  // formula.ts:199
-  }  // formula.ts:189
-  if ((js::visit_ref<js::String>(t, [&](const auto& __v21) -> const js::String& { return __v21->kind; }) == std::string_view("num", 3))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o22 = js::make<::rs::_anon::ParsedFormula_rhs3>(); __o22->type = js::String("num"); __o22->value = js::to_number(js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem3>>(t), "text")->text); __o22->text = js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem3>>(t), "text")->text; return __o22; }());  // formula.ts:201
-  }  // formula.ts:201
-  if (((js::visit_ref<js::String>(t, [&](const auto& __v23) -> const js::String& { return __v23->kind; }) == std::string_view("op", 2)) && (js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == std::string_view("(", 1)))) {
-    std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> arg = js::fn_of(expr, "expr")(0.0);  // formula.ts:203
-    if (!js::fn_of(isOp, "isOp")(js::fn_of(next, "next")(), js::String(")"))) {
-      js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("missing ')'"))));  // formula.ts:204
-    }  // formula.ts:204
-    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o24 = js::make<::rs::_anon::ParsedFormula_rhs6>(); __o24->type = js::String("paren"); __o24->arg = arg; return __o24; }());  // formula.ts:205
-  }  // formula.ts:202
-  if (((js::visit_ref<js::String>(t, [&](const auto& __v25) -> const js::String& { return __v25->kind; }) == std::string_view("op", 2)) && (((js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == std::string_view("-", 1)) || (js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == std::string_view("+", 1)))))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o26 = js::make<::rs::_anon::ParsedFormula_rhs5>(); __o26->type = js::String("unary"); __o26->op = js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text; __o26->arg = js::fn_of(expr, "expr")(::rs::models::formula::UNARY); return __o26; }());  // formula.ts:208
+      js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::concat(js::String("unexpected '"), js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem>>(t), "text")->text, js::String("'")))));  // formula.ts:217
+    }  // formula.ts:217
+    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o18 = js::make<::rs::_anon::ParsedFormula_rhs>(); __o18->type = js::String("var"); __o18->name = js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem>>(t), "text")->text; return __o18; }());  // formula.ts:218
   }  // formula.ts:207
-  js::rethrow(::rs::models::formula::invalid(js::arg_copy(((js::visit_ref<js::String>(t, [&](const auto& __v27) -> const js::String& { return __v27->kind; }) == std::string_view("end", 3)) ? js::String("unexpected end of input") : js::concat(js::String("unexpected '"), ((js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "kind")->kind == std::string_view("op", 2)) ? js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text : js::String("")), js::String("'"))))));  // formula.ts:210
-};  // formula.ts:181
-  js::Opt<js::String> response = js::hole<js::Opt<js::String>>();  // formula.ts:228
-  js::Opt<std::array<js::String, 2>> responseColumns = js::hole<js::Opt<std::array<js::String, 2>>>();  // formula.ts:229
-  js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> responseExpr = js::hole<js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>();  // formula.ts:230
-  js::Value cb = js::RegExp("^cbind\\s*\\(\\s*([^,()\\s]+)\\s*,\\s*([^,()\\s]+)\\s*\\)$", "").exec(lhsText);  // formula.ts:231
-  auto isName = [&](js::String t) -> bool { return ((js::seq([&]() -> js::Opt<js::String> { auto __o28 = ::rs::models::formula::NAME.exec(t); if (js::is_nullish(__o28)) return js::cast<js::Opt<js::String>>(js::undefined); return js::cast<js::Opt<js::String>>(js::prop(js::cast<js::Value>(__o28), 0.0)); }(), t) && (t != std::string_view(".", 1))) && !js::RegExp("^\\.[0-9]", "").test(t)); };  // formula.ts:232
+  if ((js::visit_ref<js::String>(t, [&](const auto& __v19) -> const js::String& { return __v19->kind; }) == std::string_view("num", 3))) {
+    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o20 = js::make<::rs::_anon::ParsedFormula_rhs3>(); __o20->type = js::String("num"); __o20->value = js::to_number(js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem3>>(t), "text")->text); __o20->text = js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem3>>(t), "text")->text; return __o20; }());  // formula.ts:220
+  }  // formula.ts:220
+  if (((js::visit_ref<js::String>(t, [&](const auto& __v21) -> const js::String& { return __v21->kind; }) == std::string_view("op", 2)) && (js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == std::string_view("(", 1)))) {
+    std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> arg = js::fn_of(expr, "expr")(0.0);  // formula.ts:222
+    if (!js::fn_of(isOp, "isOp")(js::fn_of(next, "next")(), js::String(")"))) {
+      js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("missing ')'"))));  // formula.ts:223
+    }  // formula.ts:223
+    js::deref(depth, "over")->over(js::deref(depth, "height")->height);  // formula.ts:224
+    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o22 = js::make<::rs::_anon::ParsedFormula_rhs6>(); __o22->type = js::String("paren"); __o22->arg = arg; return __o22; }());  // formula.ts:225
+  }  // formula.ts:221
+  if (((js::visit_ref<js::String>(t, [&](const auto& __v23) -> const js::String& { return __v23->kind; }) == std::string_view("op", 2)) && (((js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == std::string_view("-", 1)) || (js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == std::string_view("+", 1)))))) {
+    std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> arg = js::fn_of(expr, "expr")(::rs::models::formula::UNARY);  // formula.ts:228
+    js::deref(depth, "over")->over(js::deref(depth, "height")->height);  // formula.ts:229
+    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o24 = js::make<::rs::_anon::ParsedFormula_rhs5>(); __o24->type = js::String("unary"); __o24->op = js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text; __o24->arg = arg; return __o24; }());  // formula.ts:230
+  }  // formula.ts:227
+  js::rethrow(::rs::models::formula::invalid(js::arg_copy(((js::visit_ref<js::String>(t, [&](const auto& __v25) -> const js::String& { return __v25->kind; }) == std::string_view("end", 3)) ? js::String("unexpected end of input") : js::concat(js::String("unexpected '"), ((js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "kind")->kind == std::string_view("op", 2)) ? js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text : js::String("")), js::String("'"))))));  // formula.ts:232
+};  // formula.ts:198
+  expr = [&](double minBp) -> std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> {
+  js::deref(depth, "enter")->enter();  // formula.ts:236
+  std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> left = js::fn_of(primary, "primary")();  // formula.ts:237
+  double height = js::deref(depth, "height")->height;  // formula.ts:237
+  js::Array<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> added = js::Array<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>{};  // formula.ts:239
+  double highest = 0.0;  // formula.ts:239
+  auto settle = [&]() -> void {
+  if ((js::length(added) == 0.0)) {
+    return;  // formula.ts:241
+  }  // formula.ts:241
+  (left = ::rs::models::formula::sumOf(js::arg_copy(js::array_lit<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>{left, js::spread(added)}.a)));  // formula.ts:242
+  (js::deref(depth, "height")->height = highest);  // formula.ts:243
+  for (double k = ((js::length(added) <= ::rs::models::formula::LONG_SUM) ? js::length(added) : js::Math::ceil(js::Math::log2((js::length(added) + 1.0)))); (k > 0.0); k--) {
+    (height = js::deref(depth, "link")->link(height));  // formula.ts:244
+    (js::deref(depth, "height")->height = 0.0);  // formula.ts:244
+  }  // formula.ts:244
+  (added = js::Array<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>{});  // formula.ts:245
+  (highest = 0.0);  // formula.ts:246
+};  // formula.ts:240
+  for (; ; ) {
+    std::variant<js::Obj<::rs::_anon::tokenize_ResultItem2>, js::Obj<::rs::_anon::tokenize_ResultItem3>, js::Obj<::rs::_anon::tokenize_ResultItem4>, js::Obj<::rs::_anon::tokenize_ResultItem5>, js::Obj<::rs::_anon::tokenize_ResultItem>> t = js::fn_of(peek, "peek")();  // formula.ts:249
+    if ((js::visit_ref<js::String>(t, [&](const auto& __v26) -> const js::String& { return __v26->kind; }) != std::string_view("op", 2))) {
+      break;
+    }  // formula.ts:250
+    js::Opt<double> bp = js::get_opt(::rs::models::formula::BINARY, js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text);  // formula.ts:251
+    if ((js::is_undefined(bp) || (js::cast<double>(bp) <= minBp))) {
+      break;
+    }  // formula.ts:252
+    js::fn_of(next, "next")();  // formula.ts:253
+    std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> right = js::fn_of(expr, "expr")(((js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == std::string_view("^", 1)) ? (js::cast<double>(bp) - 1.0) : js::cast<double>(bp)));  // formula.ts:255
+    if ((js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == std::string_view("+", 1))) {
+      added.push(right);  // formula.ts:257
+      (highest = js::Math::max(highest, js::deref(depth, "height")->height));  // formula.ts:258
+      continue;
+    }  // formula.ts:256
+    double own = js::deref(depth, "height")->height;  // formula.ts:261
+    js::fn_of(settle, "settle")();  // formula.ts:262
+    (js::deref(depth, "height")->height = own);  // formula.ts:263
+    (height = js::deref(depth, "link")->link(height));  // formula.ts:264
+    (left = (((js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == std::string_view("|", 1)) || (js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == std::string_view("||", 2))) ? js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o27 = js::make<::rs::_anon::ParsedFormula_rhs8>(); __o27->type = js::String("bar"); __o27->double_ = (js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text == std::string_view("||", 2)); __o27->lhs = left; __o27->group = right; return __o27; }()) : js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o28 = js::make<::rs::_anon::ParsedFormula_rhs4>(); __o28->type = js::String("binary"); __o28->op = js::deref(js::alt<js::Obj<::rs::_anon::tokenize_ResultItem4>>(t), "text")->text; __o28->left = left; __o28->right = right; return __o28; }())));  // formula.ts:265
+  }  // formula.ts:248
+  js::fn_of(settle, "settle")();  // formula.ts:267
+  js::deref(depth, "leave")->leave();  // formula.ts:268
+  (js::deref(depth, "height")->height = height);  // formula.ts:269
+  return left;  // formula.ts:270
+};  // formula.ts:235
+  js::Opt<js::String> response = js::hole<js::Opt<js::String>>();  // formula.ts:273
+  js::Opt<std::array<js::String, 2>> responseColumns = js::hole<js::Opt<std::array<js::String, 2>>>();  // formula.ts:274
+  js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> responseExpr = js::hole<js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>();  // formula.ts:275
+  js::Value cb = js::RegExp("^cbind\\s*\\(\\s*([^,()\\s]+)\\s*,\\s*([^,()\\s]+)\\s*\\)$", "").exec(lhsText);  // formula.ts:276
+  auto isName = [&](js::String t) -> bool { return ((js::seq([&]() -> js::Opt<js::String> { auto __o29 = ::rs::models::formula::NAME.exec(t); if (js::is_nullish(__o29)) return js::cast<js::Opt<js::String>>(js::undefined); return js::cast<js::Opt<js::String>>(js::prop(js::cast<js::Value>(__o29), 0.0)); }(), t) && (t != std::string_view(".", 1))) && !js::RegExp("^\\.[0-9]", "").test(t)); };  // formula.ts:277
   if ((allowCbind && js::RegExp("^cbind\\s*\\(", "").test(lhsText))) {
     if (((js::is_null(cb) || !js::fn_of(isName, "isName")(js::cast<js::String>(js::prop(cb, 1.0)))) || !js::fn_of(isName, "isName")(js::cast<js::String>(js::prop(cb, 2.0))))) {
-      js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("the response cbind() must have two column names: cbind(successes, failures)"))));  // formula.ts:235
-    }  // formula.ts:235
-    (responseColumns = js::cast<js::Opt<std::array<js::String, 2>>>(std::array<js::String, 2>{js::cast<js::String>(js::prop(cb, 1.0)), js::cast<js::String>(js::prop(cb, 2.0))}));  // formula.ts:236
-    (response = js::cast<js::Opt<js::String>>(js::cast<std::array<js::String, 2>>(responseColumns)[0]));  // formula.ts:237
-  }  // formula.ts:233
+      js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("the response cbind() must have two column names: cbind(successes, failures)"))));  // formula.ts:280
+    }  // formula.ts:280
+    (responseColumns = js::cast<js::Opt<std::array<js::String, 2>>>(std::array<js::String, 2>{js::cast<js::String>(js::prop(cb, 1.0)), js::cast<js::String>(js::prop(cb, 2.0))}));  // formula.ts:281
+    (response = js::cast<js::Opt<js::String>>(js::cast<std::array<js::String, 2>>(responseColumns)[0]));  // formula.ts:282
+  }  // formula.ts:278
   else {
     if ((lhsText != std::string_view("", 0))) {
       if (js::fn_of(isName, "isName")(lhsText)) {
-        (response = js::cast<js::Opt<js::String>>(lhsText));  // formula.ts:239
-      }  // formula.ts:239
+        (response = js::cast<js::Opt<js::String>>(lhsText));  // formula.ts:284
+      }  // formula.ts:284
       else {
-        std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> e = ::rs::models::formulaExpr::parseExpr(lhsText);  // formula.ts:241
-        ::rs::models::formulaExpr::checkFunctions(e);  // formula.ts:242
-        if ((js::visit_ref<js::String>(e, [&](const auto& __v29) -> const js::String& { return __v29->t; }) == std::string_view("name", 4))) {
-          (response = js::cast<js::Opt<js::String>>(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result4>>(e), "v")->v));  // formula.ts:243
-        }  // formula.ts:243
+        std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> e = ::rs::models::formulaExpr::parseExpr(lhsText);  // formula.ts:286
+        ::rs::models::formulaExpr::checkFunctions(e);  // formula.ts:287
+        if ((js::visit_ref<js::String>(e, [&](const auto& __v30) -> const js::String& { return __v30->t; }) == std::string_view("name", 4))) {
+          (response = js::cast<js::Opt<js::String>>(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result4>>(e), "v")->v));  // formula.ts:288
+        }  // formula.ts:288
         else {
-          if ((((js::visit_ref<js::String>(e, [&](const auto& __v30) -> const js::String& { return __v30->t; }) == std::string_view("num", 3)) || (js::visit_ref<js::String>(e, [&](const auto& __v31) -> const js::String& { return __v31->t; }) == std::string_view("str", 3))) || (js::visit_ref<js::String>(e, [&](const auto& __v32) -> const js::String& { return __v32->t; }) == std::string_view("bool", 4)))) {
-            js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("the response must be a variable name followed by '~'"))));  // formula.ts:244
-          }  // formula.ts:244
+          if ((((js::visit_ref<js::String>(e, [&](const auto& __v31) -> const js::String& { return __v31->t; }) == std::string_view("num", 3)) || (js::visit_ref<js::String>(e, [&](const auto& __v32) -> const js::String& { return __v32->t; }) == std::string_view("str", 3))) || (js::visit_ref<js::String>(e, [&](const auto& __v33) -> const js::String& { return __v33->t; }) == std::string_view("bool", 4)))) {
+            js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("the response must be a variable name followed by '~'"))));  // formula.ts:289
+          }  // formula.ts:289
           else {
-            (responseExpr = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(e));  // formula.ts:246
-            (response = js::cast<js::Opt<js::String>>(::rs::models::formulaExpr::deparseExpr(e)));  // formula.ts:247
+            (responseExpr = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(e));  // formula.ts:291
+            (response = js::cast<js::Opt<js::String>>(::rs::models::formulaExpr::deparseExpr(e)));  // formula.ts:292
           }
         }
       }
-    }  // formula.ts:238
+    }  // formula.ts:283
   }
-  js::fn_of(next, "next")();  // formula.ts:251
-  std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> rhs = js::fn_of(expr, "expr")(0.0);  // formula.ts:252
-  if ((js::visit_as<js::String>(js::fn_of(peek, "peek")(), [&](const auto& __v33) { return __v33->kind; }) != std::string_view("end", 3))) {
-    js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("unexpected input after the formula"))));  // formula.ts:253
-  }  // formula.ts:253
-  js::Obj<::rs::models::formula::ParsedFormula> out = (js::is_undefined(responseColumns) ? [&]() { auto __o34 = js::make<::rs::models::formula::ParsedFormula>(); __o34->response = response; __o34->rhs = rhs; return __o34; }() : [&]() { auto __o35 = js::make<::rs::models::formula::ParsedFormula>(); __o35->response = response; __o35->responseColumns = responseColumns; __o35->rhs = rhs; return __o35; }());  // formula.ts:254
+  js::fn_of(next, "next")();  // formula.ts:296
+  std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> rhs = js::fn_of(expr, "expr")(0.0);  // formula.ts:297
+  if ((js::visit_as<js::String>(js::fn_of(peek, "peek")(), [&](const auto& __v34) { return __v34->kind; }) != std::string_view("end", 3))) {
+    js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("unexpected input after the formula"))));  // formula.ts:298
+  }  // formula.ts:298
+  js::Obj<::rs::models::formula::ParsedFormula> out = (js::is_undefined(responseColumns) ? [&]() { auto __o35 = js::make<::rs::models::formula::ParsedFormula>(); __o35->response = response; __o35->rhs = rhs; return __o35; }() : [&]() { auto __o36 = js::make<::rs::models::formula::ParsedFormula>(); __o36->response = response; __o36->responseColumns = responseColumns; __o36->rhs = rhs; return __o36; }());  // formula.ts:299
   if (!js::is_undefined(responseExpr)) {
-    (js::deref(out, "responseExpr")->responseExpr = responseExpr);  // formula.ts:255
-  }  // formula.ts:255
-  return out;  // formula.ts:256
+    (js::deref(out, "responseExpr")->responseExpr = responseExpr);  // formula.ts:300
+  }  // formula.ts:300
+  return out;  // formula.ts:301
 }
 
-// formula.ts:260
+// formula.ts:305
 js::Obj<::rs::_anon::splitErrorTerms_Result> splitErrorTerms(const std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>& rhs) {
-  js::Array<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> errors = js::Array<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>{};  // formula.ts:261
+  js::Array<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> errors = js::Array<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>{};  // formula.ts:306
   std::function<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>)> strip = [&](std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> n) -> js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> {
-  if ((js::visit_ref<js::String>(n, [&](const auto& __v36) -> const js::String& { return __v36->type; }) == std::string_view("Error", 5))) {
-    errors.push(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs7>>(n), "arg")->arg);  // formula.ts:264
-    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::undefined);  // formula.ts:265
-  }  // formula.ts:263
-  if ((js::visit_ref<js::String>(n, [&](const auto& __v37) -> const js::String& { return __v37->type; }) == std::string_view("paren", 5))) {
-    js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> a = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs6>>(n), "arg")->arg);  // formula.ts:269
-    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>((js::is_undefined(a) ? js::cast<js::Opt<js::Obj<::rs::_anon::splitErrorTerms_Anon>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::_anon::splitErrorTerms_Anon>>>([&]() { auto __o38 = js::make<::rs::_anon::ParsedFormula_rhs6>(); js::spread_fields(__o38, n); __o38->arg = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(a); return __o38; }())));  // formula.ts:270
-  }  // formula.ts:267
-  if (((js::visit_ref<js::String>(n, [&](const auto& __v39) -> const js::String& { return __v39->type; }) == std::string_view("binary", 6)) && (js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op == std::string_view("+", 1)))) {
-    js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> l = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // formula.ts:273
-    js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> r = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right);  // formula.ts:274
+  if ((js::visit_ref<js::String>(n, [&](const auto& __v37) -> const js::String& { return __v37->type; }) == std::string_view("Error", 5))) {
+    errors.push(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs7>>(n), "arg")->arg);  // formula.ts:309
+    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::undefined);  // formula.ts:310
+  }  // formula.ts:308
+  if ((js::visit_ref<js::String>(n, [&](const auto& __v38) -> const js::String& { return __v38->type; }) == std::string_view("paren", 5))) {
+    js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> a = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs6>>(n), "arg")->arg);  // formula.ts:314
+    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>((js::is_undefined(a) ? js::cast<js::Opt<js::Obj<::rs::_anon::splitErrorTerms_Anon>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::_anon::splitErrorTerms_Anon>>>([&]() { auto __o39 = js::make<::rs::_anon::ParsedFormula_rhs6>(); js::spread_fields(__o39, n); __o39->arg = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(a); return __o39; }())));  // formula.ts:315
+  }  // formula.ts:312
+  if (((js::visit_ref<js::String>(n, [&](const auto& __v40) -> const js::String& { return __v40->type; }) == std::string_view("binary", 6)) && (js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op == std::string_view("+", 1)))) {
+    js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> l = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // formula.ts:318
+    js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> r = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right);  // formula.ts:319
     if (js::is_undefined(l)) {
-      return r;  // formula.ts:275
-    }  // formula.ts:275
+      return r;  // formula.ts:320
+    }  // formula.ts:320
     if (js::is_undefined(r)) {
-      return l;  // formula.ts:276
-    }  // formula.ts:276
-    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>([&]() { auto __o40 = js::make<::rs::_anon::ParsedFormula_rhs4>(); js::spread_fields(__o40, n); __o40->left = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(l); __o40->right = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(r); return __o40; }());  // formula.ts:277
-  }  // formula.ts:272
-  if (((js::visit_ref<js::String>(n, [&](const auto& __v41) -> const js::String& { return __v41->type; }) == std::string_view("binary", 6)) && (js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op == std::string_view("-", 1)))) {
-    js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> l = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // formula.ts:281
+      return l;  // formula.ts:321
+    }  // formula.ts:321
+    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>([&]() { auto __o41 = js::make<::rs::_anon::ParsedFormula_rhs4>(); js::spread_fields(__o41, n); __o41->left = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(l); __o41->right = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(r); return __o41; }());  // formula.ts:322
+  }  // formula.ts:317
+  if (((js::visit_ref<js::String>(n, [&](const auto& __v42) -> const js::String& { return __v42->type; }) == std::string_view("binary", 6)) && (js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op == std::string_view("-", 1)))) {
+    js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> l = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // formula.ts:326
     if (js::is_undefined(l)) {
-      return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>([&]() { auto __o42 = js::make<::rs::_anon::ParsedFormula_rhs5>(); __o42->type = js::String("unary"); __o42->op = js::String("-"); __o42->arg = js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right; return __o42; }());  // formula.ts:282
-    }  // formula.ts:282
-    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>([&]() { auto __o43 = js::make<::rs::_anon::ParsedFormula_rhs4>(); js::spread_fields(__o43, n); __o43->left = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(l); return __o43; }());  // formula.ts:283
-  }  // formula.ts:279
-  return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(n);  // formula.ts:285
-};  // formula.ts:262
-  js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> treatment = js::fn_of(strip, "strip")(rhs);  // formula.ts:287
+      return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>([&]() { auto __o43 = js::make<::rs::_anon::ParsedFormula_rhs5>(); __o43->type = js::String("unary"); __o43->op = js::String("-"); __o43->arg = js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right; return __o43; }());  // formula.ts:327
+    }  // formula.ts:327
+    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>([&]() { auto __o44 = js::make<::rs::_anon::ParsedFormula_rhs4>(); js::spread_fields(__o44, n); __o44->left = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(l); return __o44; }());  // formula.ts:328
+  }  // formula.ts:324
+  return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(n);  // formula.ts:330
+};  // formula.ts:307
+  js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> treatment = js::fn_of(strip, "strip")(rhs);  // formula.ts:332
   std::function<void(std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>)> check = [&](std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> n) -> void {
-  if ((js::visit_ref<js::String>(n, [&](const auto& __v44) -> const js::String& { return __v44->type; }) == std::string_view("Error", 5))) {
-    js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("Error() must be a term of the right-hand side"))));  // formula.ts:289
-  }  // formula.ts:289
-  if ((js::visit_ref<js::String>(n, [&](const auto& __v45) -> const js::String& { return __v45->type; }) == std::string_view("binary", 6))) {
-    js::fn_of(check, "check")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // formula.ts:291
-    js::fn_of(check, "check")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right);  // formula.ts:292
-  }  // formula.ts:290
+  if ((js::visit_ref<js::String>(n, [&](const auto& __v45) -> const js::String& { return __v45->type; }) == std::string_view("Error", 5))) {
+    js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("Error() must be a term of the right-hand side"))));  // formula.ts:334
+  }  // formula.ts:334
+  if ((js::visit_ref<js::String>(n, [&](const auto& __v46) -> const js::String& { return __v46->type; }) == std::string_view("binary", 6))) {
+    js::fn_of(check, "check")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // formula.ts:336
+    js::fn_of(check, "check")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right);  // formula.ts:337
+  }  // formula.ts:335
   else {
-    if (((js::visit_ref<js::String>(n, [&](const auto& __v46) -> const js::String& { return __v46->type; }) == std::string_view("unary", 5)) || (js::visit_ref<js::String>(n, [&](const auto& __v47) -> const js::String& { return __v47->type; }) == std::string_view("paren", 5)))) {
-      js::fn_of(check, "check")(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>>>(n), [&](const auto& __v48) { return __v48->arg; }));  // formula.ts:293
-    }  // formula.ts:293
+    if (((js::visit_ref<js::String>(n, [&](const auto& __v47) -> const js::String& { return __v47->type; }) == std::string_view("unary", 5)) || (js::visit_ref<js::String>(n, [&](const auto& __v48) -> const js::String& { return __v48->type; }) == std::string_view("paren", 5)))) {
+      js::fn_of(check, "check")(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>>>(n), [&](const auto& __v49) { return __v49->arg; }));  // formula.ts:338
+    }  // formula.ts:338
   }
-};  // formula.ts:288
+};  // formula.ts:333
   if (!js::is_undefined(treatment)) {
-    js::fn_of(check, "check")(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(treatment));  // formula.ts:295
-  }  // formula.ts:295
-  errors.forEach(check);  // formula.ts:296
-  return [&]() { auto __o49 = js::make<::rs::_anon::splitErrorTerms_Result>(); __o49->treatment = treatment; __o49->errors = errors; return __o49; }();  // formula.ts:297
+    js::fn_of(check, "check")(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(treatment));  // formula.ts:340
+  }  // formula.ts:340
+  errors.forEach(check);  // formula.ts:341
+  return [&]() { auto __o50 = js::make<::rs::_anon::splitErrorTerms_Result>(); __o50->treatment = treatment; __o50->errors = errors; return __o50; }();  // formula.ts:342
 }
 
-// formula.ts:301
+// formula.ts:346
 js::Obj<::rs::_anon::splitBarTerms_Result> splitBarTerms(const std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>& rhs) {
-  js::Array<js::Obj<::rs::_anon::ParsedFormula_rhs8>> bars = js::Array<js::Obj<::rs::_anon::ParsedFormula_rhs8>>{};  // formula.ts:302
+  js::Array<js::Obj<::rs::_anon::ParsedFormula_rhs8>> bars = js::Array<js::Obj<::rs::_anon::ParsedFormula_rhs8>>{};  // formula.ts:347
   std::function<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>)> strip = [&](std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> n) -> js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> {
   {
-    int __case51 = [&](const auto& __s50) -> int { int __case51 = -1; if (__s50 == std::string_view("bar", 3)) __case51 = 0; else if (__s50 == std::string_view("paren", 5)) __case51 = 1; else if (__s50 == std::string_view("binary", 6)) __case51 = 2; return __case51; }(js::visit_ref<js::String>(n, [&](const auto& __v52) -> const js::String& { return __v52->type; }));
-    if (__case51 == -1) __case51 = 3;
-    switch (__case51) {
+    int __case52 = [&](const auto& __s51) -> int { int __case52 = -1; if (__s51 == std::string_view("bar", 3)) __case52 = 0; else if (__s51 == std::string_view("paren", 5)) __case52 = 1; else if (__s51 == std::string_view("binary", 6)) __case52 = 2; return __case52; }(js::visit_ref<js::String>(n, [&](const auto& __v53) -> const js::String& { return __v53->type; }));
+    if (__case52 == -1) __case52 = 3;
+    switch (__case52) {
       case 0: {
-        bars.push(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n));  // formula.ts:306
-        return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::undefined);  // formula.ts:307
+        bars.push(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n));  // formula.ts:351
+        return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::undefined);  // formula.ts:352
       }
       case 1: {
         {
-          js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> a = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs6>>(n), "arg")->arg);  // formula.ts:309
-          return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>((js::is_undefined(a) ? js::cast<js::Opt<js::Obj<::rs::_anon::splitErrorTerms_Anon>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::_anon::splitErrorTerms_Anon>>>([&]() { auto __o53 = js::make<::rs::_anon::ParsedFormula_rhs6>(); js::spread_fields(__o53, n); __o53->arg = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(a); return __o53; }())));  // formula.ts:310
+          js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> a = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs6>>(n), "arg")->arg);  // formula.ts:354
+          return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>((js::is_undefined(a) ? js::cast<js::Opt<js::Obj<::rs::_anon::splitErrorTerms_Anon>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::_anon::splitErrorTerms_Anon>>>([&]() { auto __o54 = js::make<::rs::_anon::ParsedFormula_rhs6>(); js::spread_fields(__o54, n); __o54->arg = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(a); return __o54; }())));  // formula.ts:355
         }
       }
       case 2: {
         if ((js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op == std::string_view("+", 1))) {
-          js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> l = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // formula.ts:314
-          js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> r = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right);  // formula.ts:315
+          js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> l = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // formula.ts:359
+          js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> r = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right);  // formula.ts:360
           if (js::is_undefined(l)) {
-            return r;  // formula.ts:316
-          }  // formula.ts:316
+            return r;  // formula.ts:361
+          }  // formula.ts:361
           if (js::is_undefined(r)) {
-            return l;  // formula.ts:317
-          }  // formula.ts:317
-          return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>([&]() { auto __o54 = js::make<::rs::_anon::ParsedFormula_rhs4>(); js::spread_fields(__o54, n); __o54->left = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(l); __o54->right = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(r); return __o54; }());  // formula.ts:318
-        }  // formula.ts:313
+            return l;  // formula.ts:362
+          }  // formula.ts:362
+          return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>([&]() { auto __o55 = js::make<::rs::_anon::ParsedFormula_rhs4>(); js::spread_fields(__o55, n); __o55->left = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(l); __o55->right = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(r); return __o55; }());  // formula.ts:363
+        }  // formula.ts:358
         if ((js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op == std::string_view("-", 1))) {
-          js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> l = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // formula.ts:322
+          js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> l = js::fn_of(strip, "strip")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // formula.ts:367
           if (js::is_undefined(l)) {
-            return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>([&]() { auto __o55 = js::make<::rs::_anon::ParsedFormula_rhs5>(); __o55->type = js::String("unary"); __o55->op = js::String("-"); __o55->arg = js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right; return __o55; }());  // formula.ts:323
-          }  // formula.ts:323
-          return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>([&]() { auto __o56 = js::make<::rs::_anon::ParsedFormula_rhs4>(); js::spread_fields(__o56, n); __o56->left = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(l); return __o56; }());  // formula.ts:324
-        }  // formula.ts:320
-        return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(n);  // formula.ts:326
+            return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>([&]() { auto __o56 = js::make<::rs::_anon::ParsedFormula_rhs5>(); __o56->type = js::String("unary"); __o56->op = js::String("-"); __o56->arg = js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right; return __o56; }());  // formula.ts:368
+          }  // formula.ts:368
+          return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>([&]() { auto __o57 = js::make<::rs::_anon::ParsedFormula_rhs4>(); js::spread_fields(__o57, n); __o57->left = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(l); return __o57; }());  // formula.ts:369
+        }  // formula.ts:365
+        return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(n);  // formula.ts:371
       }
       case 3: {
-        return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(n);  // formula.ts:328
+        return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(n);  // formula.ts:373
       }
     }
   }
   return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::undefined);  // (the end of the function)
-};  // formula.ts:303
-  js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> fixed = js::fn_of(strip, "strip")(rhs);  // formula.ts:331
+};  // formula.ts:348
+  js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> fixed = js::fn_of(strip, "strip")(rhs);  // formula.ts:376
   std::function<void(std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>)> check = [&](std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> n) -> void {
-  if ((js::visit_ref<js::String>(n, [&](const auto& __v57) -> const js::String& { return __v57->type; }) == std::string_view("bar", 3))) {
-    js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("a random-effects term (lhs | group) must be a term of the right-hand side"))));  // formula.ts:333
-  }  // formula.ts:333
-  if ((js::visit_ref<js::String>(n, [&](const auto& __v58) -> const js::String& { return __v58->type; }) == std::string_view("binary", 6))) {
-    js::fn_of(check, "check")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // formula.ts:335
-    js::fn_of(check, "check")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right);  // formula.ts:336
-  }  // formula.ts:334
+  if ((js::visit_ref<js::String>(n, [&](const auto& __v58) -> const js::String& { return __v58->type; }) == std::string_view("bar", 3))) {
+    js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("a random-effects term (lhs | group) must be a term of the right-hand side"))));  // formula.ts:378
+  }  // formula.ts:378
+  if ((js::visit_ref<js::String>(n, [&](const auto& __v59) -> const js::String& { return __v59->type; }) == std::string_view("binary", 6))) {
+    js::fn_of(check, "check")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // formula.ts:380
+    js::fn_of(check, "check")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right);  // formula.ts:381
+  }  // formula.ts:379
   else {
-    if ((((js::visit_ref<js::String>(n, [&](const auto& __v59) -> const js::String& { return __v59->type; }) == std::string_view("unary", 5)) || (js::visit_ref<js::String>(n, [&](const auto& __v60) -> const js::String& { return __v60->type; }) == std::string_view("paren", 5))) || (js::visit_ref<js::String>(n, [&](const auto& __v61) -> const js::String& { return __v61->type; }) == std::string_view("Error", 5)))) {
-      js::fn_of(check, "check")(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>>>(n), [&](const auto& __v62) { return __v62->arg; }));  // formula.ts:337
-    }  // formula.ts:337
+    if ((((js::visit_ref<js::String>(n, [&](const auto& __v60) -> const js::String& { return __v60->type; }) == std::string_view("unary", 5)) || (js::visit_ref<js::String>(n, [&](const auto& __v61) -> const js::String& { return __v61->type; }) == std::string_view("paren", 5))) || (js::visit_ref<js::String>(n, [&](const auto& __v62) -> const js::String& { return __v62->type; }) == std::string_view("Error", 5)))) {
+      js::fn_of(check, "check")(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>>>(n), [&](const auto& __v63) { return __v63->arg; }));  // formula.ts:382
+    }  // formula.ts:382
   }
-};  // formula.ts:332
+};  // formula.ts:377
   if (!js::is_undefined(fixed)) {
-    js::fn_of(check, "check")(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(fixed));  // formula.ts:339
-  }  // formula.ts:339
+    js::fn_of(check, "check")(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(fixed));  // formula.ts:384
+  }  // formula.ts:384
   for (js::Obj<::rs::_anon::ParsedFormula_rhs8> b : js::arg_copy(bars)) {
-    js::fn_of(check, "check")(js::deref(b, "lhs")->lhs);  // formula.ts:341
-    js::fn_of(check, "check")(js::deref(b, "group")->group);  // formula.ts:342
-  }  // formula.ts:340
-  return [&]() { auto __o63 = js::make<::rs::_anon::splitBarTerms_Result>(); __o63->fixed = fixed; __o63->bars = bars; return __o63; }();  // formula.ts:344
+    js::fn_of(check, "check")(js::deref(b, "lhs")->lhs);  // formula.ts:386
+    js::fn_of(check, "check")(js::deref(b, "group")->group);  // formula.ts:387
+  }  // formula.ts:385
+  return [&]() { auto __o64 = js::make<::rs::_anon::splitBarTerms_Result>(); __o64->fixed = fixed; __o64->bars = bars; return __o64; }();  // formula.ts:389
 }
 
-js::Set<js::String> SPACED = js::module_init<js::Set<js::String>>([]() -> js::Set<js::String> { return js::Set<js::String>(js::Array<js::String>{js::String("+"), js::String("-"), js::String("*"), js::String("%in%")}); }, "formula.ts:348");  // formula.ts:348
-// formula.ts:354
+js::Set<js::String> SPACED = js::module_init<js::Set<js::String>>([]() -> js::Set<js::String> { return js::Set<js::String>(js::Array<js::String>{js::String("+"), js::String("-"), js::String("*"), js::String("%in%")}); }, "formula.ts:393");  // formula.ts:393
+// formula.ts:399
 js::String deparseFormula(const std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>& n) {
   {
-    int __case65 = [&](const auto& __s64) -> int { int __case65 = -1; if (__s64 == std::string_view("var", 3)) __case65 = 0; else if (__s64 == std::string_view("dot", 3)) __case65 = 1; else if (__s64 == std::string_view("num", 3)) __case65 = 2; else if (__s64 == std::string_view("binary", 6)) __case65 = 3; else if (__s64 == std::string_view("unary", 5)) __case65 = 4; else if (__s64 == std::string_view("paren", 5)) __case65 = 5; else if (__s64 == std::string_view("Error", 5)) __case65 = 6; else if (__s64 == std::string_view("bar", 3)) __case65 = 7; return __case65; }(js::visit_ref<js::String>(n, [&](const auto& __v66) -> const js::String& { return __v66->type; }));
-    switch (__case65) {
+    int __case66 = [&](const auto& __s65) -> int { int __case66 = -1; if (__s65 == std::string_view("var", 3)) __case66 = 0; else if (__s65 == std::string_view("dot", 3)) __case66 = 1; else if (__s65 == std::string_view("num", 3)) __case66 = 2; else if (__s65 == std::string_view("binary", 6)) __case66 = 3; else if (__s65 == std::string_view("unary", 5)) __case66 = 4; else if (__s65 == std::string_view("paren", 5)) __case66 = 5; else if (__s65 == std::string_view("Error", 5)) __case66 = 6; else if (__s65 == std::string_view("bar", 3)) __case66 = 7; return __case66; }(js::visit_ref<js::String>(n, [&](const auto& __v67) -> const js::String& { return __v67->type; }));
+    switch (__case66) {
       case 0: {
-        return js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name;  // formula.ts:357
+        return js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name;  // formula.ts:402
       }
       case 1: {
-        return js::String(".");  // formula.ts:359
+        return js::String(".");  // formula.ts:404
       }
       case 2: {
-        return ::rs::htest::core::simulate::formatR(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs3>>(n), "value")->value);  // formula.ts:361
+        return ::rs::htest::core::simulate::formatR(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs3>>(n), "value")->value);  // formula.ts:406
       }
       case 3: {
         {
-          js::String l = ::rs::models::formula::deparseFormula(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left));  // formula.ts:363
-          js::String r = ::rs::models::formula::deparseFormula(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right));  // formula.ts:364
-          return (::rs::models::formula::SPACED.has(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op) ? js::concat(l, js::String(" "), js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op, js::String(" "), r) : js::concat(l, js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op, r));  // formula.ts:365
+          js::String l = ::rs::models::formula::deparseFormula(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left));  // formula.ts:408
+          js::String r = ::rs::models::formula::deparseFormula(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right));  // formula.ts:409
+          return (::rs::models::formula::SPACED.has(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op) ? js::concat(l, js::String(" "), js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op, js::String(" "), r) : js::concat(l, js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op, r));  // formula.ts:410
         }
       }
       case 4: {
-        return js::concat(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs5>>(n), "op")->op, ::rs::models::formula::deparseFormula(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs5>>(n), "arg")->arg)));  // formula.ts:368
+        return js::concat(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs5>>(n), "op")->op, ::rs::models::formula::deparseFormula(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs5>>(n), "arg")->arg)));  // formula.ts:413
       }
       case 5: {
-        return js::concat(js::String("("), ::rs::models::formula::deparseFormula(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs6>>(n), "arg")->arg)), js::String(")"));  // formula.ts:370
+        return js::concat(js::String("("), ::rs::models::formula::deparseFormula(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs6>>(n), "arg")->arg)), js::String(")"));  // formula.ts:415
       }
       case 6: {
-        return js::concat(js::String("Error("), ::rs::models::formula::deparseFormula(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs7>>(n), "arg")->arg)), js::String(")"));  // formula.ts:372
+        return js::concat(js::String("Error("), ::rs::models::formula::deparseFormula(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs7>>(n), "arg")->arg)), js::String(")"));  // formula.ts:417
       }
       case 7: {
-        return js::concat(::rs::models::formula::deparseFormula(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "lhs")->lhs)), js::String(" "), (js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "double")->double_ ? js::String("||") : js::String("|")), js::String(" "), ::rs::models::formula::deparseFormula(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "group")->group)));  // formula.ts:374
+        return js::concat(::rs::models::formula::deparseFormula(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "lhs")->lhs)), js::String(" "), (js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "double")->double_ ? js::String("||") : js::String("|")), js::String(" "), ::rs::models::formula::deparseFormula(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "group")->group)));  // formula.ts:419
       }
     }
   }
   return js::cast<js::String>(js::undefined);  // (the end of the function)
 }
 
-// formula.ts:403
+// formula.ts:448
 void collectVariables(const js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>& n, const js::Array<js::String>& dot, const js::Array<js::String>& out) {
   if (js::is_undefined(n)) {
-    return;  // formula.ts:404
-  }  // formula.ts:404
+    return;  // formula.ts:449
+  }  // formula.ts:449
   {
-    int __case68 = [&](const auto& __s67) -> int { int __case68 = -1; if (__s67 == std::string_view("var", 3)) __case68 = 0; else if (__s67 == std::string_view("dot", 3)) __case68 = 1; else if (__s67 == std::string_view("num", 3)) __case68 = 2; else if (__s67 == std::string_view("binary", 6)) __case68 = 3; else if (__s67 == std::string_view("unary", 5)) __case68 = 4; else if (__s67 == std::string_view("paren", 5)) __case68 = 5; else if (__s67 == std::string_view("Error", 5)) __case68 = 6; else if (__s67 == std::string_view("bar", 3)) __case68 = 7; return __case68; }(js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(n), [&](const auto& __v69) { return __v69->type; }));
-    switch (__case68) {
+    int __case69 = [&](const auto& __s68) -> int { int __case69 = -1; if (__s68 == std::string_view("var", 3)) __case69 = 0; else if (__s68 == std::string_view("dot", 3)) __case69 = 1; else if (__s68 == std::string_view("num", 3)) __case69 = 2; else if (__s68 == std::string_view("binary", 6)) __case69 = 3; else if (__s68 == std::string_view("unary", 5)) __case69 = 4; else if (__s68 == std::string_view("paren", 5)) __case69 = 5; else if (__s68 == std::string_view("Error", 5)) __case69 = 6; else if (__s68 == std::string_view("bar", 3)) __case69 = 7; return __case69; }(js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(n), [&](const auto& __v70) { return __v70->type; }));
+    switch (__case69) {
       case 0: {
         if (!out.includes(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name)) {
-          out.push(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name);  // formula.ts:407
-        }  // formula.ts:407
-        return;  // formula.ts:408
+          out.push(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name);  // formula.ts:452
+        }  // formula.ts:452
+        return;  // formula.ts:453
       }
       case 1: {
         for (js::String v : js::arg_copy(dot)) {
           if (!out.includes(v)) {
-            out.push(v);  // formula.ts:410
-          }  // formula.ts:410
-        }  // formula.ts:410
-        return;  // formula.ts:411
+            out.push(v);  // formula.ts:455
+          }  // formula.ts:455
+        }  // formula.ts:455
+        return;  // formula.ts:456
       }
       case 2: {
-        return;  // formula.ts:413
+        return;  // formula.ts:458
       }
       case 3: {
-        ::rs::models::formula::collectVariables(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left)), dot, out);  // formula.ts:415
+        ::rs::models::formula::collectVariables(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left)), dot, out);  // formula.ts:460
         if ((js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op != std::string_view("^", 1))) {
-          ::rs::models::formula::collectVariables(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right)), dot, out);  // formula.ts:417
-        }  // formula.ts:417
-        return;  // formula.ts:418
+          ::rs::models::formula::collectVariables(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right)), dot, out);  // formula.ts:462
+        }  // formula.ts:462
+        return;  // formula.ts:463
       }
       case 4: {
       }
       case 5: {
       }
       case 6: {
-        ::rs::models::formula::collectVariables(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>>>(n), [&](const auto& __v70) { return __v70->arg; }))), dot, out);  // formula.ts:422
-        return;  // formula.ts:423
+        ::rs::models::formula::collectVariables(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>>>(n), [&](const auto& __v71) { return __v71->arg; }))), dot, out);  // formula.ts:467
+        return;  // formula.ts:468
       }
       case 7: {
-        ::rs::models::formula::collectVariables(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "lhs")->lhs)), dot, out);  // formula.ts:425
-        ::rs::models::formula::collectVariables(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "group")->group)), dot, out);  // formula.ts:426
+        ::rs::models::formula::collectVariables(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "lhs")->lhs)), dot, out);  // formula.ts:470
+        ::rs::models::formula::collectVariables(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "group")->group)), dot, out);  // formula.ts:471
       }
     }
   }
 }
 
-// formula.ts:434
+// formula.ts:479
 js::Array<js::String> formulaVariables(const std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>& rhs, const js::Array<js::String>& dot) {
-  js::Array<js::String> out = js::Array<js::String>{};  // formula.ts:435
-  ::rs::models::formula::collectVariables(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(rhs), dot, out);  // formula.ts:436
-  return out;  // formula.ts:437
+  js::Array<js::String> out = js::Array<js::String>{};  // formula.ts:480
+  ::rs::models::formula::collectVariables(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(rhs), dot, out);  // formula.ts:481
+  return out;  // formula.ts:482
 }
 
-// formula.ts:440
+// formula.ts:485
 js::String keyOf(const js::Array<double>& t) {
-  return t.join(js::String(","));  // formula.ts:440
+  return t.join(js::String(","));  // formula.ts:485
 }
 
-// formula.ts:442
+// formula.ts:487
 js::Array<js::Array<double>> dedupe(const js::Array<js::Array<double>>& terms) {
-  js::Set<js::String> seen = js::Set<js::String>();  // formula.ts:443
+  js::Set<js::String> seen = js::Set<js::String>();  // formula.ts:488
   return terms.filter([&](js::Array<double> t) -> bool {
-  js::String k = ::rs::models::formula::keyOf(t);  // formula.ts:445
+  js::String k = ::rs::models::formula::keyOf(t);  // formula.ts:490
   if (seen.has(k)) {
-    return false;  // formula.ts:446
-  }  // formula.ts:446
-  js::cast<js::Set<js::String>>(seen.add(k));  // formula.ts:447
-  return true;  // formula.ts:448
-});  // formula.ts:444
+    return false;  // formula.ts:491
+  }  // formula.ts:491
+  js::cast<js::Set<js::String>>(seen.add(k));  // formula.ts:492
+  return true;  // formula.ts:493
+});  // formula.ts:489
 }
 
-// formula.ts:452
+// formula.ts:497
 js::Array<double> union_(const js::Array<double>& a, const js::Array<double>& b) {
-  return js::array_lit<double>{js::spread(js::Set<double>(js::array_lit<double>{js::spread(a), js::spread(b)}.a))}.a.sort([&](double x, double y) -> double { return (x - y); });  // formula.ts:452
+  return js::array_lit<double>{js::spread(js::Set<double>(js::array_lit<double>{js::spread(a), js::spread(b)}.a))}.a.sort([&](double x, double y) -> double { return (x - y); });  // formula.ts:497
 }
 
-// formula.ts:460
+// formula.ts:505
 js::Obj<::rs::_anon::expandRhs_Result> expandRhs(const js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>& rhs, std::function<double(js::String)> index, const js::Array<js::String>& dot) {
-  bool intercept = true;  // formula.ts:465
+  bool intercept = true;  // formula.ts:510
   std::function<js::Array<js::Array<double>>(std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>, bool)> L = [&](std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> n, bool negated) -> js::Array<js::Array<double>> {
   {
-    int __case72 = [&](const auto& __s71) -> int { int __case72 = -1; if (__s71 == std::string_view("var", 3)) __case72 = 0; else if (__s71 == std::string_view("dot", 3)) __case72 = 1; else if (__s71 == std::string_view("num", 3)) __case72 = 2; else if (__s71 == std::string_view("paren", 5)) __case72 = 3; else if (__s71 == std::string_view("Error", 5)) __case72 = 4; else if (__s71 == std::string_view("bar", 3)) __case72 = 5; else if (__s71 == std::string_view("unary", 5)) __case72 = 6; else if (__s71 == std::string_view("binary", 6)) __case72 = 7; return __case72; }(js::visit_ref<js::String>(n, [&](const auto& __v73) -> const js::String& { return __v73->type; }));
-    switch (__case72) {
+    int __case73 = [&](const auto& __s72) -> int { int __case73 = -1; if (__s72 == std::string_view("var", 3)) __case73 = 0; else if (__s72 == std::string_view("dot", 3)) __case73 = 1; else if (__s72 == std::string_view("num", 3)) __case73 = 2; else if (__s72 == std::string_view("paren", 5)) __case73 = 3; else if (__s72 == std::string_view("Error", 5)) __case73 = 4; else if (__s72 == std::string_view("bar", 3)) __case73 = 5; else if (__s72 == std::string_view("unary", 5)) __case73 = 6; else if (__s72 == std::string_view("binary", 6)) __case73 = 7; return __case73; }(js::visit_ref<js::String>(n, [&](const auto& __v74) -> const js::String& { return __v74->type; }));
+    switch (__case73) {
       case 0: {
-        return (js::seq(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "special")->special, js::String("offset")) ? js::Array<js::Array<double>>{} : js::Array<js::Array<double>>{js::Array<double>{js::fn_of(index, "index")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name)}});  // formula.ts:470
+        return (js::seq(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "special")->special, js::String("offset")) ? js::Array<js::Array<double>>{} : js::Array<js::Array<double>>{js::Array<double>{js::fn_of(index, "index")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name)}});  // formula.ts:515
       }
       case 1: {
-        return js::cast<js::Array<js::Array<double>>>(dot.map([&](js::String v) -> js::Array<double> { return js::Array<double>{js::fn_of(index, "index")(v)}; }));  // formula.ts:472
+        return js::cast<js::Array<js::Array<double>>>(dot.map([&](js::String v) -> js::Array<double> { return js::Array<double>{js::fn_of(index, "index")(v)}; }));  // formula.ts:517
       }
       case 2: {
         if ((js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs3>>(n), "value")->value == 1.0)) {
-          (intercept = !negated);  // formula.ts:474
-        }  // formula.ts:474
+          (intercept = !negated);  // formula.ts:519
+        }  // formula.ts:519
         else {
           if ((js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs3>>(n), "value")->value == 0.0)) {
-            (intercept = negated);  // formula.ts:475
-          }  // formula.ts:475
+            (intercept = negated);  // formula.ts:520
+          }  // formula.ts:520
           else {
-            js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::concat(js::String("a number ("), js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs3>>(n), "text")->text, js::String(") is not a term")))));  // formula.ts:476
+            js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::concat(js::String("a number ("), js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs3>>(n), "text")->text, js::String(") is not a term")))));  // formula.ts:521
           }
         }
-        return js::Array<js::Array<double>>{};  // formula.ts:477
+        return js::Array<js::Array<double>>{};  // formula.ts:522
       }
       case 3: {
-        return js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs6>>(n), "arg")->arg, negated);  // formula.ts:479
+        return js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs6>>(n), "arg")->arg, negated);  // formula.ts:524
       }
       case 4: {
-        js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("Error() must be a term of the right-hand side"))));  // formula.ts:481
+        js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("Error() must be a term of the right-hand side"))));  // formula.ts:526
       }
       case 5: {
-        js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("a random-effects term (lhs | group) must be a term of the right-hand side"))));  // formula.ts:483
+        js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("a random-effects term (lhs | group) must be a term of the right-hand side"))));  // formula.ts:528
       }
       case 6: {
         if ((js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs5>>(n), "op")->op == std::string_view("+", 1))) {
-          return js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs5>>(n), "arg")->arg, negated);  // formula.ts:485
-        }  // formula.ts:485
-        js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs5>>(n), "arg")->arg, !negated);  // formula.ts:486
-        return js::Array<js::Array<double>>{};  // formula.ts:487
+          return js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs5>>(n), "arg")->arg, negated);  // formula.ts:530
+        }  // formula.ts:530
+        js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs5>>(n), "arg")->arg, !negated);  // formula.ts:531
+        return js::Array<js::Array<double>>{};  // formula.ts:532
       }
       case 7: {
         {
           if ((js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op == std::string_view("^", 1))) {
-            js::Array<js::Array<double>> a = js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left, negated);  // formula.ts:490
-            std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> e = js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right;  // formula.ts:491
-            while ((js::visit_ref<js::String>(e, [&](const auto& __v74) -> const js::String& { return __v74->type; }) == std::string_view("paren", 5))) {
-              (e = js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs6>>(e), "arg")->arg);  // formula.ts:492
-            }  // formula.ts:492
-            double p = ((js::visit_ref<js::String>(e, [&](const auto& __v75) -> const js::String& { return __v75->type; }) == std::string_view("num", 3)) ? js::Math::trunc(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs3>>(e), "value")->value) : js::NaN);  // formula.ts:494
+            js::Array<js::Array<double>> a = js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left, negated);  // formula.ts:535
+            std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> e = js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right;  // formula.ts:536
+            while ((js::visit_ref<js::String>(e, [&](const auto& __v75) -> const js::String& { return __v75->type; }) == std::string_view("paren", 5))) {
+              (e = js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs6>>(e), "arg")->arg);  // formula.ts:537
+            }  // formula.ts:537
+            double p = ((js::visit_ref<js::String>(e, [&](const auto& __v76) -> const js::String& { return __v76->type; }) == std::string_view("num", 3)) ? js::Math::trunc(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs3>>(e), "value")->value) : js::NaN);  // formula.ts:539
             if (!(((p >= 2.0) && (p <= 2147483647.0)))) {
-              throw js::Error(js::String("invalid power in formula"));  // formula.ts:495
-            }  // formula.ts:495
-            js::Array<js::Array<double>> cur = a;  // formula.ts:496
+              throw js::Error(js::String("invalid power in formula"));  // formula.ts:540
+            }  // formula.ts:540
+            js::Array<js::Array<double>> cur = a;  // formula.ts:541
             for (double k = 1.0; (k < p); k++) {
-              js::Array<js::Array<double>> nxt = js::Array<js::Array<double>>{};  // formula.ts:498
+              js::Array<js::Array<double>> nxt = js::Array<js::Array<double>>{};  // formula.ts:543
               for (js::Array<double> s : js::arg_copy(a)) {
                 for (js::Array<double> t : js::arg_copy(cur)) {
-                  nxt.push(::rs::models::formula::union_(s, t));  // formula.ts:499
-                }  // formula.ts:499
-              }  // formula.ts:499
-              js::Array<js::Array<double>> next = ::rs::models::formula::dedupe(nxt);  // formula.ts:500
-              bool same = ((js::length(next) == js::length(cur)) && next.every([&](js::Array<double> t, double i) -> bool { return (::rs::models::formula::keyOf(t) == ::rs::models::formula::keyOf(js::arg_copy(js::get(cur, js::ii(i))))); }));  // formula.ts:503
-              (cur = next);  // formula.ts:504
+                  nxt.push(::rs::models::formula::union_(s, t));  // formula.ts:544
+                }  // formula.ts:544
+              }  // formula.ts:544
+              js::Array<js::Array<double>> next = ::rs::models::formula::dedupe(nxt);  // formula.ts:545
+              bool same = ((js::length(next) == js::length(cur)) && next.every([&](js::Array<double> t, double i) -> bool { return (::rs::models::formula::keyOf(t) == ::rs::models::formula::keyOf(js::arg_copy(js::get(cur, js::ii(i))))); }));  // formula.ts:548
+              (cur = next);  // formula.ts:549
               if (same) {
                 break;
-              }  // formula.ts:505
-            }  // formula.ts:497
-            return cur;  // formula.ts:507
-          }  // formula.ts:489
+              }  // formula.ts:550
+            }  // formula.ts:542
+            return cur;  // formula.ts:552
+          }  // formula.ts:534
           if ((js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op == std::string_view("-", 1))) {
-            js::Array<js::Array<double>> a = js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left, negated);  // formula.ts:510
-            js::Set<js::String> drop = js::Set<js::String>(js::cast<js::Array<js::String>>(js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right, !negated).map(std::function<js::String(js::Array<double>)>(::rs::models::formula::keyOf))));  // formula.ts:511
-            return a.filter([&](js::Array<double> t) -> bool { return !drop.has(::rs::models::formula::keyOf(t)); });  // formula.ts:512
-          }  // formula.ts:509
-          js::Array<js::Array<double>> a = js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left, negated);  // formula.ts:514
-          js::Array<js::Array<double>> b = js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right, negated);  // formula.ts:515
+            js::Array<js::Array<double>> a = js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left, negated);  // formula.ts:555
+            js::Set<js::String> drop = js::Set<js::String>(js::cast<js::Array<js::String>>(js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right, !negated).map(std::function<js::String(js::Array<double>)>(::rs::models::formula::keyOf))));  // formula.ts:556
+            return a.filter([&](js::Array<double> t) -> bool { return !drop.has(::rs::models::formula::keyOf(t)); });  // formula.ts:557
+          }  // formula.ts:554
+          js::Array<js::Array<double>> a = js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left, negated);  // formula.ts:559
+          js::Array<js::Array<double>> b = js::fn_of(L, "L")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right, negated);  // formula.ts:560
           if (((js::length(a) == 0.0) && (js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op != std::string_view("+", 1)))) {
-            return js::Array<js::Array<double>>{};  // formula.ts:518
-          }  // formula.ts:518
+            return js::Array<js::Array<double>>{};  // formula.ts:563
+          }  // formula.ts:563
           auto cross = [&]() -> js::Array<js::Array<double>> {
-  js::Array<js::Array<double>> out = js::Array<js::Array<double>>{};  // formula.ts:520
+  js::Array<js::Array<double>> out = js::Array<js::Array<double>>{};  // formula.ts:565
   for (js::Array<double> s : js::arg_copy(a)) {
     for (js::Array<double> t : js::arg_copy(b)) {
-      out.push(::rs::models::formula::union_(s, t));  // formula.ts:521
-    }  // formula.ts:521
-  }  // formula.ts:521
-  return out;  // formula.ts:522
-};  // formula.ts:519
-          auto allOf = [&](js::Array<js::Array<double>> ts) -> js::Array<double> { return js::cast<js::Array<double>>(ts.reduce([&](js::Array<double> acc, js::Array<double> t) -> js::Array<double> { return ::rs::models::formula::union_(acc, t); }, js::Array<double>{})); };  // formula.ts:524
+      out.push(::rs::models::formula::union_(s, t));  // formula.ts:566
+    }  // formula.ts:566
+  }  // formula.ts:566
+  return out;  // formula.ts:567
+};  // formula.ts:564
+          auto allOf = [&](js::Array<js::Array<double>> ts) -> js::Array<double> { return js::cast<js::Array<double>>(ts.reduce([&](js::Array<double> acc, js::Array<double> t) -> js::Array<double> { return ::rs::models::formula::union_(acc, t); }, js::Array<double>{})); };  // formula.ts:569
           {
-            int __case77 = [&](const auto& __s76) -> int { int __case77 = -1; if (__s76 == std::string_view("+", 1)) __case77 = 0; else if (__s76 == std::string_view(":", 1)) __case77 = 1; else if (__s76 == std::string_view("*", 1)) __case77 = 2; else if (__s76 == std::string_view("/", 1)) __case77 = 3; else if (__s76 == std::string_view("%in%", 4)) __case77 = 4; return __case77; }(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op);
-            switch (__case77) {
+            int __case78 = [&](const auto& __s77) -> int { int __case78 = -1; if (__s77 == std::string_view("+", 1)) __case78 = 0; else if (__s77 == std::string_view(":", 1)) __case78 = 1; else if (__s77 == std::string_view("*", 1)) __case78 = 2; else if (__s77 == std::string_view("/", 1)) __case78 = 3; else if (__s77 == std::string_view("%in%", 4)) __case78 = 4; return __case78; }(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op);
+            switch (__case78) {
               case 0: {
-                return ::rs::models::formula::dedupe(js::arg_copy(js::array_lit<js::Array<double>>{js::spread(a), js::spread(b)}.a));  // formula.ts:527
+                return ::rs::models::formula::dedupe(js::arg_copy(js::array_lit<js::Array<double>>{js::spread(a), js::spread(b)}.a));  // formula.ts:572
               }
               case 1: {
-                return ::rs::models::formula::dedupe(js::arg_copy(js::fn_of(cross, "cross")()));  // formula.ts:529
+                return ::rs::models::formula::dedupe(js::arg_copy(js::fn_of(cross, "cross")()));  // formula.ts:574
               }
               case 2: {
-                return ::rs::models::formula::dedupe(js::arg_copy(js::array_lit<js::Array<double>>{js::spread(a), js::spread(b), js::spread(js::fn_of(cross, "cross")())}.a));  // formula.ts:531
+                return ::rs::models::formula::dedupe(js::arg_copy(js::array_lit<js::Array<double>>{js::spread(a), js::spread(b), js::spread(js::fn_of(cross, "cross")())}.a));  // formula.ts:576
               }
               case 3: {
                 {
-                  js::Array<double> va = js::fn_of(allOf, "allOf")(a);  // formula.ts:533
-                  return ::rs::models::formula::dedupe(js::arg_copy(js::array_lit<js::Array<double>>{js::spread(a), js::spread(js::cast<js::Array<js::Array<double>>>(b.map([&](js::Array<double> t) -> js::Array<double> { return ::rs::models::formula::union_(t, va); })))}.a));  // formula.ts:534
+                  js::Array<double> va = js::fn_of(allOf, "allOf")(a);  // formula.ts:578
+                  return ::rs::models::formula::dedupe(js::arg_copy(js::array_lit<js::Array<double>>{js::spread(a), js::spread(js::cast<js::Array<js::Array<double>>>(b.map([&](js::Array<double> t) -> js::Array<double> { return ::rs::models::formula::union_(t, va); })))}.a));  // formula.ts:579
                 }
               }
               case 4: {
                 {
-                  js::Array<double> vb = js::fn_of(allOf, "allOf")(b);  // formula.ts:537
-                  return ::rs::models::formula::dedupe(js::arg_copy(js::cast<js::Array<js::Array<double>>>(a.map([&](js::Array<double> t) -> js::Array<double> { return ::rs::models::formula::union_(t, vb); }))));  // formula.ts:538
+                  js::Array<double> vb = js::fn_of(allOf, "allOf")(b);  // formula.ts:582
+                  return ::rs::models::formula::dedupe(js::arg_copy(js::cast<js::Array<js::Array<double>>>(a.map([&](js::Array<double> t) -> js::Array<double> { return ::rs::models::formula::union_(t, vb); }))));  // formula.ts:583
                 }
               }
             }
@@ -619,181 +666,181 @@ js::Obj<::rs::_anon::expandRhs_Result> expandRhs(const js::Opt<std::variant<js::
       }
     }
   }
-  js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("unsupported expression"))));  // formula.ts:543
-};  // formula.ts:466
-  js::Array<js::Array<double>> terms = (js::is_undefined(rhs) ? js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}) : js::fn_of(L, "L")(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(rhs), false));  // formula.ts:545
-  return [&]() { auto __o78 = js::make<::rs::_anon::expandRhs_Result>(); __o78->terms = terms; __o78->intercept = intercept; return __o78; }();  // formula.ts:546
+  js::rethrow(::rs::models::formula::invalid(js::arg_copy(js::String("unsupported expression"))));  // formula.ts:588
+};  // formula.ts:511
+  js::Array<js::Array<double>> terms = (js::is_undefined(rhs) ? js::cast<js::Array<js::Array<double>>>(js::Array<js::Undefined>{}) : js::fn_of(L, "L")(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(rhs), false));  // formula.ts:590
+  return [&]() { auto __o79 = js::make<::rs::_anon::expandRhs_Result>(); __o79->terms = terms; __o79->intercept = intercept; return __o79; }();  // formula.ts:591
 }
 
-// formula.ts:554
+// formula.ts:599
 js::Array<js::String> dotColumns(const js::Obj<::rs::models::formula::ParsedFormula>& parsed, const js::Array<js::String>& columns) {
-  auto __d79 = parsed;  // formula.ts:555
-  js::Opt<js::String> response = js::deref(__d79, "response")->response;
-  js::Opt<std::array<js::String, 2>> responseColumns = js::deref(__d79, "responseColumns")->responseColumns;
-  js::Array<js::String> lhsVars = (js::is_undefined(js::deref(parsed, "responseExpr")->responseExpr) ? js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}) : ::rs::models::formulaExpr::exprVariables(js::arg_copy(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::deref(parsed, "responseExpr")->responseExpr))));  // formula.ts:556
-  return columns.filter([&](js::String c) -> bool { return ((!js::seq(c, response) && !(js::nullish<bool>([&]() -> js::Opt<bool> { auto __o80 = responseColumns; if (js::is_nullish(__o80)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 2>>(__o80)).includes(c)); }(), [&]() { return false; }))) && !lhsVars.includes(c)); });  // formula.ts:557
+  auto __d80 = parsed;  // formula.ts:600
+  js::Opt<js::String> response = js::deref(__d80, "response")->response;
+  js::Opt<std::array<js::String, 2>> responseColumns = js::deref(__d80, "responseColumns")->responseColumns;
+  js::Array<js::String> lhsVars = (js::is_undefined(js::deref(parsed, "responseExpr")->responseExpr) ? js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}) : ::rs::models::formulaExpr::exprVariables(js::arg_copy(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::deref(parsed, "responseExpr")->responseExpr))));  // formula.ts:601
+  return columns.filter([&](js::String c) -> bool { return ((!js::seq(c, response) && !(js::nullish<bool>([&]() -> js::Opt<bool> { auto __o81 = responseColumns; if (js::is_nullish(__o81)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<js::String>>(js::cast<std::array<js::String, 2>>(__o81)).includes(c)); }(), [&]() { return false; }))) && !lhsVars.includes(c)); });  // formula.ts:602
 }
 
-// formula.ts:561
+// formula.ts:606
 std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> expandDot(const std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>& n, const js::Array<js::String>& dot) {
   {
-    int __case82 = [&](const auto& __s81) -> int { int __case82 = -1; if (__s81 == std::string_view("dot", 3)) __case82 = 0; else if (__s81 == std::string_view("binary", 6)) __case82 = 1; else if (__s81 == std::string_view("unary", 5)) __case82 = 2; else if (__s81 == std::string_view("paren", 5)) __case82 = 3; else if (__s81 == std::string_view("Error", 5)) __case82 = 4; else if (__s81 == std::string_view("bar", 3)) __case82 = 5; return __case82; }(js::visit_ref<js::String>(n, [&](const auto& __v83) -> const js::String& { return __v83->type; }));
-    if (__case82 == -1) __case82 = 6;
-    switch (__case82) {
+    int __case83 = [&](const auto& __s82) -> int { int __case83 = -1; if (__s82 == std::string_view("dot", 3)) __case83 = 0; else if (__s82 == std::string_view("binary", 6)) __case83 = 1; else if (__s82 == std::string_view("unary", 5)) __case83 = 2; else if (__s82 == std::string_view("paren", 5)) __case83 = 3; else if (__s82 == std::string_view("Error", 5)) __case83 = 4; else if (__s82 == std::string_view("bar", 3)) __case83 = 5; return __case83; }(js::visit_ref<js::String>(n, [&](const auto& __v84) -> const js::String& { return __v84->type; }));
+    if (__case83 == -1) __case83 = 6;
+    switch (__case83) {
       case 0: {
         {
-          js::Array<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> vars = js::cast<js::Array<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(dot.map([&](js::String name) -> std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> { return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(([&]() { auto __o84 = js::make<::rs::_anon::ParsedFormula_rhs>(); __o84->type = js::String("var"); __o84->name = name; return __o84; }())); }));  // formula.ts:564
+          js::Array<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> vars = js::cast<js::Array<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(dot.map([&](js::String name) -> std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> { return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(([&]() { auto __o85 = js::make<::rs::_anon::ParsedFormula_rhs>(); __o85->type = js::String("var"); __o85->name = name; return __o85; }())); }));  // formula.ts:609
           if ((js::length(vars) == 0.0)) {
-            return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o85 = js::make<::rs::_anon::ParsedFormula_rhs3>(); __o85->type = js::String("num"); __o85->value = 0.0; __o85->text = js::String("0"); return __o85; }());  // formula.ts:565
-          }  // formula.ts:565
-          return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o86 = js::make<::rs::_anon::ParsedFormula_rhs6>(); __o86->type = js::String("paren"); __o86->arg = js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(vars.reduce([&](std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> l, std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> r) -> js::Obj<::rs::_anon::parseFormula_Anon> { return js::cast<js::Obj<::rs::_anon::parseFormula_Anon>>(([&]() { auto __o87 = js::make<::rs::_anon::ParsedFormula_rhs4>(); __o87->type = js::String("binary"); __o87->op = js::String("+"); __o87->left = l; __o87->right = r; return __o87; }())); })); return __o86; }());  // formula.ts:566
+            return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o86 = js::make<::rs::_anon::ParsedFormula_rhs3>(); __o86->type = js::String("num"); __o86->value = 0.0; __o86->text = js::String("0"); return __o86; }());  // formula.ts:610
+          }  // formula.ts:610
+          return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o87 = js::make<::rs::_anon::ParsedFormula_rhs6>(); __o87->type = js::String("paren"); __o87->arg = ::rs::models::formula::sumOf(vars); return __o87; }());  // formula.ts:611
         }
       }
       case 1: {
-        return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o88 = js::make<::rs::_anon::ParsedFormula_rhs4>(); js::spread_fields(__o88, n); __o88->left = ::rs::models::formula::expandDot(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left), dot); __o88->right = ::rs::models::formula::expandDot(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right), dot); return __o88; }());  // formula.ts:569
+        return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o88 = js::make<::rs::_anon::ParsedFormula_rhs4>(); js::spread_fields(__o88, n); __o88->left = ::rs::models::formula::expandDot(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left), dot); __o88->right = ::rs::models::formula::expandDot(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right), dot); return __o88; }());  // formula.ts:614
       }
       case 2: {
       }
       case 3: {
       }
       case 4: {
-        return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::expandDot_Obj2>, js::Obj<::rs::_anon::expandDot_Obj>, js::Obj<::rs::_anon::splitErrorTerms_Anon>>>([&]() { js::Dict<js::Value> __o89; js::spread_fields(__o89, n); js::ref(__o89, "arg") = js::to_value(::rs::models::formula::expandDot(js::arg_copy(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>>>(n), [&](const auto& __v90) { return __v90->arg; })), dot)); return js::Value(__o89); }()));  // formula.ts:573
+        return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::expandDot_Obj2>, js::Obj<::rs::_anon::expandDot_Obj>, js::Obj<::rs::_anon::splitErrorTerms_Anon>>>([&]() { js::Dict<js::Value> __o89; js::spread_fields(__o89, n); js::ref(__o89, "arg") = js::to_value(::rs::models::formula::expandDot(js::arg_copy(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>>>(n), [&](const auto& __v90) { return __v90->arg; })), dot)); return js::Value(__o89); }()));  // formula.ts:618
       }
       case 5: {
-        return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o91 = js::make<::rs::_anon::ParsedFormula_rhs8>(); js::spread_fields(__o91, n); __o91->lhs = ::rs::models::formula::expandDot(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "lhs")->lhs), dot); __o91->group = ::rs::models::formula::expandDot(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "group")->group), dot); return __o91; }());  // formula.ts:575
+        return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o91 = js::make<::rs::_anon::ParsedFormula_rhs8>(); js::spread_fields(__o91, n); __o91->lhs = ::rs::models::formula::expandDot(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "lhs")->lhs), dot); __o91->group = ::rs::models::formula::expandDot(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "group")->group), dot); return __o91; }());  // formula.ts:620
       }
       case 6: {
-        return n;  // formula.ts:577
+        return n;  // formula.ts:622
       }
     }
   }
   return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::undefined);  // (the end of the function)
 }
 
-// formula.ts:587
+// formula.ts:632
 js::Obj<::rs::models::formula::Terms> termsOf(const js::Obj<::rs::models::formula::ParsedFormula>& parsed, const js::Array<js::String>& columns, const js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>& rhs__arg) {
   js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> rhs = js::defaulted<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(rhs__arg, [&]() { return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(parsed, "rhs")->rhs); });
-  auto __d92 = parsed;  // formula.ts:588
+  auto __d92 = parsed;  // formula.ts:633
   js::Opt<js::String> response = js::deref(__d92, "response")->response;
   js::Opt<std::array<js::String, 2>> responseColumns = js::deref(__d92, "responseColumns")->responseColumns;
-  js::Array<js::String> dot = ::rs::models::formula::dotColumns(parsed, columns);  // formula.ts:590
-  js::Array<js::String> variables = (js::is_undefined(response) ? js::Array<js::String>{} : js::Array<js::String>{js::cast<js::String>(response)});  // formula.ts:592
+  js::Array<js::String> dot = ::rs::models::formula::dotColumns(parsed, columns);  // formula.ts:635
+  js::Array<js::String> variables = (js::is_undefined(response) ? js::Array<js::String>{} : js::Array<js::String>{js::cast<js::String>(response)});  // formula.ts:637
   if ((!js::is_undefined(responseColumns) && !js::seq(js::cast<std::array<js::String, 2>>(responseColumns)[1], response))) {
-    variables.push(js::cast<std::array<js::String, 2>>(responseColumns)[1]);  // formula.ts:593
-  }  // formula.ts:593
-  ::rs::models::formula::collectVariables(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(parsed, "rhs")->rhs)), dot, variables);  // formula.ts:594
-  auto index = [&](js::String name) -> double { return variables.indexOf(name); };  // formula.ts:595
-  js::Obj<::rs::_anon::expandRhs_Result> expanded = ::rs::models::formula::expandRhs(rhs, index, dot);  // formula.ts:596
-  js::Array<js::Array<double>> terms = js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<std::tuple<js::Array<double>, double>>>(js::deref(expanded, "terms")->terms.map([&](js::Array<double> t, double i) -> std::tuple<js::Array<double>, double> { return std::tuple<js::Array<double>, double>{t, i}; })).sort([&](std::tuple<js::Array<double>, double> a, std::tuple<js::Array<double>, double> b) -> double { return js::logical_or<double>((js::length(std::get<0>(a)) - js::length(std::get<0>(b))), [&]() { return (std::get<1>(a) - std::get<1>(b)); }); }).map([&](std::tuple<js::Array<double>, double> __p93) -> js::Array<double> { js::Array<double> t = std::get<0>(__p93); return t; }));  // formula.ts:598
-  js::Array<js::String> warnings = js::Array<js::String>{};  // formula.ts:599
-  double responseTerm = (js::is_undefined(response) ? (-1.0) : terms.findIndex([&](js::Array<double> t) -> bool { return ((js::length(t) == 1.0) && js::seq(js::get_opt(t, js::ii(0.0)), 0.0)); }));  // formula.ts:600
+    variables.push(js::cast<std::array<js::String, 2>>(responseColumns)[1]);  // formula.ts:638
+  }  // formula.ts:638
+  ::rs::models::formula::collectVariables(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(parsed, "rhs")->rhs)), dot, variables);  // formula.ts:639
+  auto index = [&](js::String name) -> double { return variables.indexOf(name); };  // formula.ts:640
+  js::Obj<::rs::_anon::expandRhs_Result> expanded = ::rs::models::formula::expandRhs(rhs, index, dot);  // formula.ts:641
+  js::Array<js::Array<double>> terms = js::cast<js::Array<js::Array<double>>>(js::cast<js::Array<std::tuple<js::Array<double>, double>>>(js::deref(expanded, "terms")->terms.map([&](js::Array<double> t, double i) -> std::tuple<js::Array<double>, double> { return std::tuple<js::Array<double>, double>{t, i}; })).sort([&](std::tuple<js::Array<double>, double> a, std::tuple<js::Array<double>, double> b) -> double { return js::logical_or<double>((js::length(std::get<0>(a)) - js::length(std::get<0>(b))), [&]() { return (std::get<1>(a) - std::get<1>(b)); }); }).map([&](std::tuple<js::Array<double>, double> __p93) -> js::Array<double> { js::Array<double> t = std::get<0>(__p93); return t; }));  // formula.ts:643
+  js::Array<js::String> warnings = js::Array<js::String>{};  // formula.ts:644
+  double responseTerm = (js::is_undefined(response) ? (-1.0) : terms.findIndex([&](js::Array<double> t) -> bool { return ((js::length(t) == 1.0) && js::seq(js::get_opt(t, js::ii(0.0)), 0.0)); }));  // formula.ts:645
   if ((responseTerm >= 0.0)) {
-    warnings.push(js::String("the response appeared on the right-hand side and was dropped"));  // formula.ts:602
-    warnings.push(js::concat(js::String("problem with term "), (responseTerm + 1.0), js::String(" in model.matrix: no columns are assigned")));  // formula.ts:603
-  }  // formula.ts:601
-  js::Array<js::Array<double>> factors = js::cast<js::Array<js::Array<double>>>(variables.map([&]() -> js::Array<double> { return js::cast<js::Array<double>>(terms.map([&]() -> double { return 0.0; })); }));  // formula.ts:605
+    warnings.push(js::String("the response appeared on the right-hand side and was dropped"));  // formula.ts:647
+    warnings.push(js::concat(js::String("problem with term "), (responseTerm + 1.0), js::String(" in model.matrix: no columns are assigned")));  // formula.ts:648
+  }  // formula.ts:646
+  js::Array<js::Array<double>> factors = js::cast<js::Array<js::Array<double>>>(variables.map([&]() -> js::Array<double> { return js::cast<js::Array<double>>(terms.map([&]() -> double { return 0.0; })); }));  // formula.ts:650
   terms.forEach([&](js::Array<double> t, double j) -> void {
   for (double v : js::arg_copy(t)) {
-    js::Array<double> rest = t.filter([&](double u) -> bool { return (u != v); });  // formula.ts:608
-    bool byContrasts = ((js::length(rest) == 0.0) || terms.slice(0.0, js::cast<js::Opt<double>>(j)).some([&](js::Array<double> s) -> bool { return rest.every([&](double u) -> bool { return s.includes(u); }); }));  // formula.ts:609
-    (js::ref(js::ref_row(factors, v), js::ii(j)) = (byContrasts ? 1.0 : 2.0));  // formula.ts:610
-  }  // formula.ts:607
-});  // formula.ts:606
-  return [&]() { auto __o94 = js::make<::rs::models::formula::Terms>(); __o94->variables = variables; __o94->response = (js::is_undefined(response) ? (-1.0) : 0.0); __o94->terms = terms; __o94->termLabels = js::cast<js::Array<js::String>>(terms.map([&](js::Array<double> t) -> js::String { return js::cast<js::Array<js::String>>(t.map([&](double v) -> js::String { return js::get(variables, v); })).join(js::String(":")); })); __o94->order = js::cast<js::Array<double>>(terms.map([&](js::Array<double> t) -> double { return js::length(t); })); __o94->intercept = js::deref(expanded, "intercept")->intercept; __o94->factors = factors; __o94->responseTerm = responseTerm; __o94->warnings = warnings; __o94->offsets = js::cast<js::Array<double>>(::rs::models::formula::offsetVariables(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(parsed, "rhs")->rhs))).map(index)).filter([&](double i) -> bool { return (i >= 0.0); }); return __o94; }();  // formula.ts:613
+    js::Array<double> rest = t.filter([&](double u) -> bool { return (u != v); });  // formula.ts:653
+    bool byContrasts = ((js::length(rest) == 0.0) || terms.slice(0.0, js::cast<js::Opt<double>>(j)).some([&](js::Array<double> s) -> bool { return rest.every([&](double u) -> bool { return s.includes(u); }); }));  // formula.ts:654
+    (js::ref(js::ref_row(factors, v), js::ii(j)) = (byContrasts ? 1.0 : 2.0));  // formula.ts:655
+  }  // formula.ts:652
+});  // formula.ts:651
+  return [&]() { auto __o94 = js::make<::rs::models::formula::Terms>(); __o94->variables = variables; __o94->response = (js::is_undefined(response) ? (-1.0) : 0.0); __o94->terms = terms; __o94->termLabels = js::cast<js::Array<js::String>>(terms.map([&](js::Array<double> t) -> js::String { return js::cast<js::Array<js::String>>(t.map([&](double v) -> js::String { return js::get(variables, v); })).join(js::String(":")); })); __o94->order = js::cast<js::Array<double>>(terms.map([&](js::Array<double> t) -> double { return js::length(t); })); __o94->intercept = js::deref(expanded, "intercept")->intercept; __o94->factors = factors; __o94->responseTerm = responseTerm; __o94->warnings = warnings; __o94->offsets = js::cast<js::Array<double>>(::rs::models::formula::offsetVariables(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(parsed, "rhs")->rhs))).map(index)).filter([&](double i) -> bool { return (i >= 0.0); }); return __o94; }();  // formula.ts:658
 }
 
-// formula.ts:628
+// formula.ts:673
 js::Array<js::String> offsetVariables(const js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>& rhs) {
-  js::Array<js::String> out = js::Array<js::String>{};  // formula.ts:629
+  js::Array<js::String> out = js::Array<js::String>{};  // formula.ts:674
   std::function<void(js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>)> walk = [&](js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> n) -> void {
   if (js::is_undefined(n)) {
-    return;  // formula.ts:631
-  }  // formula.ts:631
+    return;  // formula.ts:676
+  }  // formula.ts:676
   {
     int __case96 = [&](const auto& __s95) -> int { int __case96 = -1; if (__s95 == std::string_view("var", 3)) __case96 = 0; else if (__s95 == std::string_view("binary", 6)) __case96 = 1; else if (__s95 == std::string_view("unary", 5)) __case96 = 2; else if (__s95 == std::string_view("paren", 5)) __case96 = 3; else if (__s95 == std::string_view("Error", 5)) __case96 = 4; else if (__s95 == std::string_view("bar", 3)) __case96 = 5; return __case96; }(js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(n), [&](const auto& __v97) { return __v97->type; }));
     if (__case96 == -1) __case96 = 6;
     switch (__case96) {
       case 0: {
         if ((js::seq(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "special")->special, js::String("offset")) && !out.includes(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name))) {
-          out.push(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name);  // formula.ts:634
-        }  // formula.ts:634
-        return;  // formula.ts:635
+          out.push(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name);  // formula.ts:679
+        }  // formula.ts:679
+        return;  // formula.ts:680
       }
       case 1: {
-        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left));  // formula.ts:637
-        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right));  // formula.ts:638
-        return;  // formula.ts:639
+        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left));  // formula.ts:682
+        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right));  // formula.ts:683
+        return;  // formula.ts:684
       }
       case 2: {
       }
       case 3: {
       }
       case 4: {
-        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>>>(n), [&](const auto& __v98) { return __v98->arg; })));  // formula.ts:643
-        return;  // formula.ts:644
+        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>>>(n), [&](const auto& __v98) { return __v98->arg; })));  // formula.ts:688
+        return;  // formula.ts:689
       }
       case 5: {
-        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "lhs")->lhs));  // formula.ts:646
-        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "group")->group));  // formula.ts:647
-        return;  // formula.ts:648
+        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "lhs")->lhs));  // formula.ts:691
+        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "group")->group));  // formula.ts:692
+        return;  // formula.ts:693
       }
       case 6: {
       }
     }
   }
-};  // formula.ts:630
-  js::fn_of(walk, "walk")(rhs);  // formula.ts:652
-  return out;  // formula.ts:653
+};  // formula.ts:675
+  js::fn_of(walk, "walk")(rhs);  // formula.ts:697
+  return out;  // formula.ts:698
 }
 
-// formula.ts:657
+// formula.ts:702
 js::Map<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> formulaCalls(const js::Obj<::rs::models::formula::ParsedFormula>& parsed, const js::Array<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>& rhss) {
-  js::Map<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> out = js::Map<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>();  // formula.ts:658
+  js::Map<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> out = js::Map<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>();  // formula.ts:703
   if ((!js::is_undefined(js::deref(parsed, "responseExpr")->responseExpr) && !js::is_undefined(js::deref(parsed, "response")->response))) {
-    js::cast<js::Map<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(out.set(js::cast<js::String>(js::deref(parsed, "response")->response), js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::deref(parsed, "responseExpr")->responseExpr)));  // formula.ts:659
-  }  // formula.ts:659
+    js::cast<js::Map<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(out.set(js::cast<js::String>(js::deref(parsed, "response")->response), js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::deref(parsed, "responseExpr")->responseExpr)));  // formula.ts:704
+  }  // formula.ts:704
   std::function<void(js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>)> walk = [&](js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> n) -> void {
   if (js::is_undefined(n)) {
-    return;  // formula.ts:661
-  }  // formula.ts:661
+    return;  // formula.ts:706
+  }  // formula.ts:706
   {
     int __case100 = [&](const auto& __s99) -> int { int __case100 = -1; if (__s99 == std::string_view("var", 3)) __case100 = 0; else if (__s99 == std::string_view("binary", 6)) __case100 = 1; else if (__s99 == std::string_view("unary", 5)) __case100 = 2; else if (__s99 == std::string_view("paren", 5)) __case100 = 3; else if (__s99 == std::string_view("Error", 5)) __case100 = 4; else if (__s99 == std::string_view("bar", 3)) __case100 = 5; return __case100; }(js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(n), [&](const auto& __v101) { return __v101->type; }));
     if (__case100 == -1) __case100 = 6;
     switch (__case100) {
       case 0: {
         if ((!js::is_undefined(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr) && !out.has(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name))) {
-          js::cast<js::Map<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(out.set(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name, js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr)));  // formula.ts:664
-        }  // formula.ts:664
-        return;  // formula.ts:665
+          js::cast<js::Map<js::String, std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(out.set(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name, js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr)));  // formula.ts:709
+        }  // formula.ts:709
+        return;  // formula.ts:710
       }
       case 1: {
-        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left));  // formula.ts:667
-        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right));  // formula.ts:668
-        return;  // formula.ts:669
+        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left));  // formula.ts:712
+        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right));  // formula.ts:713
+        return;  // formula.ts:714
       }
       case 2: {
       }
       case 3: {
       }
       case 4: {
-        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>>>(n), [&](const auto& __v102) { return __v102->arg; })));  // formula.ts:673
-        return;  // formula.ts:674
+        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>>>(n), [&](const auto& __v102) { return __v102->arg; })));  // formula.ts:718
+        return;  // formula.ts:719
       }
       case 5: {
-        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "lhs")->lhs));  // formula.ts:676
-        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "group")->group));  // formula.ts:677
-        return;  // formula.ts:678
+        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "lhs")->lhs));  // formula.ts:721
+        js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(js::cast<js::Obj<::rs::_anon::ParsedFormula_rhs8>>(n), "group")->group));  // formula.ts:722
+        return;  // formula.ts:723
       }
       case 6: {
       }
     }
   }
-};  // formula.ts:660
-  js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(parsed, "rhs")->rhs));  // formula.ts:682
+};  // formula.ts:705
+  js::fn_of(walk, "walk")(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(parsed, "rhs")->rhs));  // formula.ts:727
   for (js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> r : js::arg_copy(rhss)) {
-    js::fn_of(walk, "walk")(r);  // formula.ts:683
-  }  // formula.ts:683
-  return out;  // formula.ts:684
+    js::fn_of(walk, "walk")(r);  // formula.ts:728
+  }  // formula.ts:728
+  return out;  // formula.ts:729
 }
 
 }  // namespace rs::models::formula

@@ -13,6 +13,8 @@ js::Caught invalid(const js::String& why);
 extern js::Array<js::String> OPS;
 js::Array<std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>>> lex(const js::String& src);
 extern js::Dict<double> BIN;
+extern double NESTED;
+extern double EXPR_DEPTH;
 std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> parseExpr(const js::String& src);
 js::String deparseString(const js::String& s);
 extern js::Set<js::String> TIGHT;

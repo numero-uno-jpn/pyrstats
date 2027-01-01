@@ -237,6 +237,15 @@ struct predict_Anon2;
 struct predict_Anon3;
 struct predict_Anon4;
 struct predict_Anon5;
+struct MinimiserProblem_evaluateRet;
+struct MinimiserProblem_knownItem;
+struct MinimisationFailure_best;
+struct symmetricEigen_Result;
+struct trustRegionStep_Result;
+struct localMinimum_Result;
+struct localMinimum_reusable;
+struct minimiseWithRestarts_options;
+struct DRAWN_T;
 struct attachState_Obj;
 struct dcauchyScalar_options;
 struct pcauchyScalar_options;
@@ -298,6 +307,7 @@ struct irls_Anon;
 struct irls_Anon2;
 struct refit_Result;
 struct refit_control;
+struct refit_higher;
 struct glm_Anon;
 struct glm_Anon2;
 struct binomialLevels_Result;
@@ -360,7 +370,6 @@ struct rlnorm_options;
 struct rlogis_options;
 struct rweibull_options;
 struct laev2_Result;
-struct jacobiEigen_Result;
 struct prepare_Anon;
 struct prepare_Anon2;
 struct prepare_Anon3;
@@ -544,7 +553,6 @@ struct barylag_partsItem;
 struct barylag_termsItem;
 struct hermiteInterp_table;
 struct call_Result;
-struct lbfgsb_evaluateRet;
 struct backtrack_s;
 struct variableMetric_s;
 struct optim_Anon;
@@ -553,13 +561,13 @@ struct orderAndSignColumns_Result;
 struct orderAndSignColumns_Anon;
 struct orderAndSignColumns_Anon2;
 struct varimaxRotation_Result;
-struct factanal_Anon;
 struct factanal_startsItem;
 struct columnsOf_Result;
 struct modes_Result;
 struct scale_Result;
 struct minres_bounds;
 struct minres_Anon;
+struct minres_Anon2;
 struct quartimin_Result;
 struct oblimin_Result;
 struct oblimin_atRet;
@@ -714,12 +722,6 @@ struct glmerAgqDeviance_Anon2;
 struct glmerAgqDeviance_Anon3;
 struct glmerAgqDeviance_grad;
 struct gradientOfLevel_grad;
-struct MinimiserProblem_knownItem;
-struct MinimisationFailure_best;
-struct trustRegionStep_Result;
-struct localMinimum_Result;
-struct localMinimum_reusable;
-struct minimiseWithRestarts_options;
 struct CACHE_TValueValue;
 struct withSubset_Result;
 struct withSubset_Result_options;
@@ -856,6 +858,7 @@ struct clmSizes_Result;
 struct clmEvaluate_rest;
 struct eigenRange_Result;
 struct newtonFit_options;
+struct highestFit_partsItem;
 struct scaleInThresholds_p;
 struct basisRow_b;
 struct heldColumns_Result;
@@ -917,6 +920,7 @@ struct searchStructure_Result;
 struct searchStructure_Anon;
 struct searchStructure_Anon2;
 struct meanCoordinates_AnonItem;
+struct clmmFitExpected_Obj;
 struct clmmFit_Anon;
 struct EVAL_AT_T;
 struct clmmFit_o1;
@@ -924,6 +928,7 @@ struct clmmFit_Anon2;
 struct clmmFit_Anon3;
 struct clmmFit_Anon4;
 struct clmmFit_Anon5;
+struct clmmFit_Anon6;
 struct clmmSummary_Anon;
 struct __clmmLogLikAt__Result_;
 struct newtonPolish_Result;
@@ -942,6 +947,7 @@ struct ordinalParts_Result;
 struct ordinalParts_Result_termsItem;
 struct ordinalParts_Anon;
 struct ordinalParts_Anon2;
+struct ordinalParts_LambdaRet;
 struct ordinalParts_AnonRet;
 struct dataOfLocation_info;
 struct ordinalParts_p;
@@ -1122,33 +1128,33 @@ struct warningTemplates_T;
 struct WarningPattern_placeholdersItem;
 struct warningPatterns_AnonItem;
 struct warningPatterns_AnonItem_placeholdersItem;
+struct warningPatterns_AnonItem_placeholdersItem2;
 struct warningPatterns_AnonItem2;
-struct warningPatterns_AnonItem2_placeholdersItem;
 struct warningPatterns_AnonItem3;
-struct warningPatterns_AnonItem3_placeholdersItem;
 struct warningPatterns_AnonItem4;
+struct warningPatterns_AnonItem4_placeholdersItem;
 struct warningPatterns_AnonItem5;
 struct warningPatterns_AnonItem6;
 struct warningPatterns_AnonItem7;
 struct warningPatterns_AnonItem8;
 struct warningPatterns_AnonItem9;
-struct warningPatterns_AnonItem9_placeholdersItem;
 struct warningPatterns_AnonItem10;
 struct warningPatterns_AnonItem11;
 struct warningPatterns_AnonItem11_placeholdersItem;
 struct warningPatterns_AnonItem12;
-struct warningPatterns_AnonItem12_placeholdersItem;
 struct warningPatterns_AnonItem13;
+struct warningPatterns_AnonItem13_placeholdersItem;
 struct warningPatterns_AnonItem14;
+struct warningPatterns_AnonItem14_placeholdersItem;
 struct warningPatterns_AnonItem15;
 struct warningPatterns_AnonItem16;
 struct warningPatterns_AnonItem17;
-struct warningPatterns_AnonItem17_placeholdersItem;
 struct warningPatterns_AnonItem18;
 struct warningPatterns_AnonItem19;
 struct warningPatterns_AnonItem19_placeholdersItem;
 struct warningPatterns_AnonItem20;
 struct warningPatterns_AnonItem21;
+struct warningPatterns_AnonItem21_placeholdersItem;
 struct warningPatterns_AnonItem22;
 struct warningPatterns_AnonItem23;
 struct warningPatterns_AnonItem24;
@@ -1238,9 +1244,9 @@ struct warningPatterns_AnonItem107;
 struct warningPatterns_AnonItem108;
 struct warningPatterns_AnonItem109;
 struct warningPatterns_AnonItem110;
-struct warningPatterns_AnonItem110_placeholdersItem;
 struct warningPatterns_AnonItem111;
 struct warningPatterns_AnonItem112;
+struct warningPatterns_AnonItem112_placeholdersItem;
 struct warningPatterns_AnonItem113;
 struct warningPatterns_AnonItem114;
 struct warningPatterns_AnonItem115;
@@ -1311,6 +1317,8 @@ struct warningPatterns_AnonItem179;
 struct warningPatterns_AnonItem180;
 struct warningPatterns_AnonItem181;
 struct warningPatterns_AnonItem182;
+struct warningPatterns_AnonItem183;
+struct warningPatterns_AnonItem184;
 struct messages_T;
 struct validate_Anon;
 struct htest_Anon;
@@ -1353,6 +1361,8 @@ struct aovGroups_order;
 struct aovGroups_order_levels;
 struct zTest_Anon;
 struct binomCI_Anon;
+struct sumWeights_tablesItem;
+struct sumWeights_tItem;
 struct blandAltman_Anon;
 struct twoMode_Result;
 struct blandAltmanRegression_Anon;
@@ -2210,10 +2220,15 @@ struct GlmnetScalarResult_model;
 struct GlmnetMultinomialResult_model;
 struct glmnetLevels_Result;
 struct glmnetLevels_rest;
-struct scalarKktResidual_rounding;
+struct scalarKktResidual_units;
 struct KEPT_TValue;
 struct crossProducts_cross;
+struct CENTERED_TValue;
+struct centered_Result2;
 struct fitOne_Result;
+struct fitOne_Obj;
+struct fitOne_Anon;
+struct fitOne_units;
 struct fitMultinomialOne_Result;
 struct fitMultinomialOne_gradientAtRet;
 struct glmnet_coded;
@@ -2282,9 +2297,11 @@ struct profileOne_at;
 struct profileAt_control;
 struct MultinomModel_internal;
 struct evaluate_Result3;
-struct multinomFit_refined;
+struct leastSquares_Result;
+struct leastSquares_AnonItem;
 struct multinomFit_before;
 struct multinomFit_Anon;
+struct multinomFit_Anon2;
 struct multinomSummary_Anon;
 struct multinomVcov_Anon;
 struct multinomConfint_Anon;
@@ -3001,7 +3018,7 @@ struct mauchly_Obj;
 struct free1way_Anon2;
 struct free1way_Obj;
 struct free1way_Anon3;
-struct factanal_Anon2;
+struct factanal_Anon;
 struct factanal_Obj;
 struct MCR_T;
 struct TESTS_Anon;
@@ -3491,6 +3508,9 @@ struct autoArima_Anon7;
 struct autoArima_out;
 struct ProfileModel_fixed;
 struct profileFit_startsItem;
+struct profileFit_AnonItem;
+struct profileFit_halfValue;
+struct profileFit_e;
 struct profileFit_best;
 struct profileFit_Anon;
 struct LOWER_T;
@@ -3558,13 +3578,14 @@ struct spectrum_Anon2;
 struct spectrum_Anon3;
 struct NAMES_T2;
 struct structure_Result;
+struct score_Result;
 struct ratioStarts_pointsValue;
 struct ratioStarts_isLowestArg0;
 struct structTS_Anon;
 struct structTS_climbRet;
+struct structTS_AnonItem;
 struct structTS_Anon2;
 struct structTS_Anon3;
-struct structTS_Anon4;
 struct tsdiag_options;
 struct fullerP_Result;
 struct adfTest_Anon;
@@ -3646,6 +3667,7 @@ struct WeightSummaryGroup;
 struct WeightSummaryResult;
 }  // namespace rs::causal::weightit
 namespace rs::models::formulaExpr {
+struct TreeDepth;
 struct PolyCoefs;
 struct EvalContext;
 }  // namespace rs::models::formulaExpr
@@ -3777,6 +3799,12 @@ struct LmCore;
 struct ConfintOptions;
 struct PredictOptions;
 }  // namespace rs::models::lm
+namespace rs::models::mixedMinimiser {
+struct MinimiserSettings;
+struct MinimiserProblem;
+struct MinimiserResult;
+struct MinimisationFailure;
+}  // namespace rs::models::mixedMinimiser
 namespace rs::internal::discrete {
 struct DiscreteQuantileProblem;
 }  // namespace rs::internal::discrete
@@ -4232,12 +4260,6 @@ struct Point;
 struct GaussHermiteRule;
 struct GlmerAgqDeviance;
 }  // namespace rs::models::glmerDeviance
-namespace rs::models::mixedMinimiser {
-struct MinimiserSettings;
-struct MinimiserProblem;
-struct MinimiserResult;
-struct MinimisationFailure;
-}  // namespace rs::models::mixedMinimiser
 namespace rs::models::mixedCondensed {
 struct CriterionParts;
 }  // namespace rs::models::mixedCondensed
@@ -4344,6 +4366,7 @@ struct ClmmRanef;
 struct ClmmResult;
 struct ClmmState;
 struct Approximation;
+struct ClmmWay;
 struct ClmmSummaryResult;
 struct ClmmVcovResult;
 struct ClmmPredictOptions;
@@ -5824,6 +5847,7 @@ struct Spec;
 namespace rs::timeseries::etsProfile {
 struct ProfileModel;
 struct ProfileFit;
+struct Start;
 }  // namespace rs::timeseries::etsProfile
 namespace rs::timeseries::ets {
 struct EtsSpec;
@@ -7810,25 +7834,6 @@ struct tokenize_ResultItem5 {
 struct parseFormula_Anon {
   static constexpr bool js_struct = true;
   js::String type{};
-  js::String op{};
-  std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> left{};
-  std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> right{};
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("type", type); __visit("op", op); __visit("left", left); __visit("right", right); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("type", type); __visit("op", op); __visit("left", left); __visit("right", right); }
-};
-
-// parseFormula_Anon
-struct parseFormula_Anon2 {
-  static constexpr bool js_struct = true;
-  js::String type{};
   js::String name{};
   js::Obj<::rs::_anon::parseExpr_Result5> expr{};
   std::vector<js::String> js_extra_keys;
@@ -7844,7 +7849,7 @@ struct parseFormula_Anon2 {
 };
 
 // parseFormula_Anon
-struct parseFormula_Anon3 {
+struct parseFormula_Anon2 {
   static constexpr bool js_struct = true;
   js::String type{};
   js::String name{};
@@ -7860,6 +7865,25 @@ struct parseFormula_Anon3 {
   void js_fields(__V&& __visit) { __visit("type", type); __visit("name", name); __visit("expr", expr); __visit("special", special); }
   template <class __V>
   void js_fields(__V&& __visit) const { __visit("type", type); __visit("name", name); __visit("expr", expr); __visit("special", special); }
+};
+
+// parseFormula_Anon
+struct parseFormula_Anon3 {
+  static constexpr bool js_struct = true;
+  js::String type{};
+  js::String op{};
+  std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> left{};
+  std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> right{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("type", type); __visit("op", op); __visit("left", left); __visit("right", right); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("type", type); __visit("op", op); __visit("left", left); __visit("right", right); }
 };
 
 // parseFormula_Anon
@@ -11576,7 +11600,7 @@ struct nonEstimableRows_unitsItem {
 // recordNaAction_Anon
 struct recordNaAction_Anon {
   static constexpr bool js_struct = true;
-  js::Opt<js::Array<double>> ___ZERO_WEIGHT_ROWS_30939_{};
+  js::Opt<js::Array<double>> ___ZERO_WEIGHT_ROWS_30986_{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -11584,9 +11608,9 @@ struct recordNaAction_Anon {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("@@symbol:local:rstats.zeroWeightRows", ___ZERO_WEIGHT_ROWS_30939_); }
+  void js_fields(__V&& __visit) { __visit("@@symbol:local:rstats.zeroWeightRows", ___ZERO_WEIGHT_ROWS_30986_); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("@@symbol:local:rstats.zeroWeightRows", ___ZERO_WEIGHT_ROWS_30939_); }
+  void js_fields(__V&& __visit) const { __visit("@@symbol:local:rstats.zeroWeightRows", ___ZERO_WEIGHT_ROWS_30986_); }
 };
 
 // rowsUsed_f
@@ -11980,6 +12004,159 @@ struct predict_Anon5 {
   void js_fields(__V&& __visit) { __visit("warnings", warnings); __visit("nonEstimable", nonEstimable); __visit("fit", fit); __visit("seFit", seFit); __visit("lwr", lwr); __visit("upr", upr); }
   template <class __V>
   void js_fields(__V&& __visit) const { __visit("warnings", warnings); __visit("nonEstimable", nonEstimable); __visit("fit", fit); __visit("seFit", seFit); __visit("lwr", lwr); __visit("upr", upr); }
+};
+
+// MinimiserProblem_evaluateRet
+struct MinimiserProblem_evaluateRet {
+  static constexpr bool js_struct = true;
+  double f = js::NaN;
+  js::Array<double> g{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("f", f); __visit("g", g); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("f", f); __visit("g", g); }
+};
+
+// MinimiserProblem_knownItem
+struct MinimiserProblem_knownItem {
+  static constexpr bool js_struct = true;
+  js::Array<double> theta{};
+  double f = js::NaN;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("theta", theta); __visit("f", f); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("theta", theta); __visit("f", f); }
+};
+
+// MinimisationFailure_best
+struct MinimisationFailure_best {
+  static constexpr bool js_struct = true;
+  js::Array<double> theta{};
+  double f = js::NaN;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("theta", theta); __visit("f", f); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("theta", theta); __visit("f", f); }
+};
+
+// symmetricEigen_Result
+struct symmetricEigen_Result {
+  static constexpr bool js_struct = true;
+  js::Array<double> values{};
+  js::Array<js::Array<double>> vectors{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("values", values); __visit("vectors", vectors); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("values", values); __visit("vectors", vectors); }
+};
+
+// trustRegionStep_Result
+struct trustRegionStep_Result {
+  static constexpr bool js_struct = true;
+  js::Array<double> step{};
+  bool newton = false;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("step", step); __visit("newton", newton); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("step", step); __visit("newton", newton); }
+};
+
+// localMinimum_Result
+struct localMinimum_Result {
+  static constexpr bool js_struct = true;
+  js::Array<double> theta{};
+  double f = js::NaN;
+  js::Opt<bool> arrived{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("theta", theta); __visit("f", f); __visit("arrived", arrived); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("theta", theta); __visit("f", f); __visit("arrived", arrived); }
+};
+
+// localMinimum_reusable
+struct localMinimum_reusable {
+  static constexpr bool js_struct = true;
+  js::Array<double> free{};
+  js::Array<js::Array<double>> h{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("free", free); __visit("h", h); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("free", free); __visit("h", h); }
+};
+
+// minimiseWithRestarts_options
+struct minimiseWithRestarts_options {
+  static constexpr bool js_struct = true;
+  js::Opt<bool> bestOnFailure{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("bestOnFailure", bestOnFailure); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("bestOnFailure", bestOnFailure); }
+};
+
+// DRAWN_T
+struct DRAWN_T {
+  static constexpr bool js_struct = true;
+  double rows = js::NaN;
+  double samples = js::NaN;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("rows", rows); __visit("samples", samples); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("rows", rows); __visit("samples", samples); }
 };
 
 // attachState_Obj
@@ -13121,6 +13298,23 @@ struct refit_control {
   void js_fields(__V&& __visit) { __visit("epsilon", epsilon); __visit("maxit", maxit); __visit("etastart", etastart); __visit("start", start); __visit("extraOffset", extraOffset); __visit("untilCoefficients", untilCoefficients); __visit("qrTol", qrTol); }
   template <class __V>
   void js_fields(__V&& __visit) const { __visit("epsilon", epsilon); __visit("maxit", maxit); __visit("etastart", etastart); __visit("start", start); __visit("extraOffset", extraOffset); __visit("untilCoefficients", untilCoefficients); __visit("qrTol", qrTol); }
+};
+
+// refit_higher
+struct refit_higher {
+  static constexpr bool js_struct = true;
+  js::Obj<::rs::models::glm::IrlsFit> fit{};
+  js::Obj<::rs::internal::warnings::Warnings> warnings{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("fit", fit); __visit("warnings", warnings); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("fit", fit); __visit("warnings", warnings); }
 };
 
 // glm_Anon
@@ -14309,23 +14503,6 @@ struct laev2_Result {
   void js_fields(__V&& __visit) { __visit("rt1", rt1); __visit("rt2", rt2); __visit("cs1", cs1); __visit("sn1", sn1); }
   template <class __V>
   void js_fields(__V&& __visit) const { __visit("rt1", rt1); __visit("rt2", rt2); __visit("cs1", cs1); __visit("sn1", sn1); }
-};
-
-// jacobiEigen_Result
-struct jacobiEigen_Result {
-  static constexpr bool js_struct = true;
-  js::Array<double> values{};
-  js::Array<js::Array<double>> vectors{};
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("values", values); __visit("vectors", vectors); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("values", values); __visit("vectors", vectors); }
 };
 
 // prepare_Anon
@@ -17760,23 +17937,6 @@ struct call_Result {
   void js_fields(__V&& __visit) const { __visit("stp", stp); __visit("task", task); }
 };
 
-// lbfgsb_evaluateRet
-struct lbfgsb_evaluateRet {
-  static constexpr bool js_struct = true;
-  double f = js::NaN;
-  js::Array<double> g{};
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("f", f); __visit("g", g); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("f", f); __visit("g", g); }
-};
-
 // undefined.ts Pick
 struct backtrack_s {
   static constexpr bool js_struct = true;
@@ -17914,23 +18074,6 @@ struct varimaxRotation_Result {
   void js_fields(__V&& __visit) const { __visit("loadings", loadings); __visit("rotmat", rotmat); }
 };
 
-// factanal_Anon
-struct factanal_Anon {
-  static constexpr bool js_struct = true;
-  double fnscale = js::NaN;
-  js::Array<double> parscale{};
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("fnscale", fnscale); __visit("parscale", parscale); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("fnscale", fnscale); __visit("parscale", parscale); }
-};
-
 // factanal_startsItem
 struct factanal_startsItem {
   static constexpr bool js_struct = true;
@@ -18020,6 +18163,23 @@ struct minres_bounds {
 
 // minres_Anon
 struct minres_Anon {
+  static constexpr bool js_struct = true;
+  double fnscale = js::NaN;
+  js::Array<double> parscale{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("fnscale", fnscale); __visit("parscale", parscale); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("fnscale", fnscale); __visit("parscale", parscale); }
+};
+
+// minres_Anon
+struct minres_Anon2 {
   static constexpr bool js_struct = true;
   double fnscale = js::NaN;
   js::Array<double> parscale{};
@@ -18378,8 +18538,8 @@ struct ALLOWED_T2 {
   js::Opt<js::Array<js::String>> p{};
   js::Opt<js::Array<js::String>> u{};
   js::Opt<js::Array<js::String>> R{};
-  js::Opt<js::Array<js::String>> S{};
   js::Opt<js::Array<js::String>> g{};
+  js::Opt<js::Array<js::String>> S{};
   js::Opt<js::Array<js::String>> xbar{};
   js::Opt<js::Array<js::String>> xbar_one{};
   js::Opt<js::Array<js::String>> np{};
@@ -18390,9 +18550,9 @@ struct ALLOWED_T2 {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("c", c); __visit("p", p); __visit("u", u); __visit("R", R); __visit("S", S); __visit("g", g); __visit("xbar", xbar); __visit("xbar.one", xbar_one); __visit("np", np); }
+  void js_fields(__V&& __visit) { __visit("c", c); __visit("p", p); __visit("u", u); __visit("R", R); __visit("g", g); __visit("S", S); __visit("xbar", xbar); __visit("xbar.one", xbar_one); __visit("np", np); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("c", c); __visit("p", p); __visit("u", u); __visit("R", R); __visit("S", S); __visit("g", g); __visit("xbar", xbar); __visit("xbar.one", xbar_one); __visit("np", np); }
+  void js_fields(__V&& __visit) const { __visit("c", c); __visit("p", p); __visit("u", u); __visit("R", R); __visit("g", g); __visit("S", S); __visit("xbar", xbar); __visit("xbar.one", xbar_one); __visit("np", np); }
 };
 
 // shewhartRules_limits
@@ -20806,108 +20966,6 @@ struct gradientOfLevel_grad {
   void js_fields(__V&& __visit) { __visit("ww", ww); __visit("dww", dww); __visit("observed", observed); __visit("score", score); __visit("ge", ge); __visit("gc", gc); }
   template <class __V>
   void js_fields(__V&& __visit) const { __visit("ww", ww); __visit("dww", dww); __visit("observed", observed); __visit("score", score); __visit("ge", ge); __visit("gc", gc); }
-};
-
-// MinimiserProblem_knownItem
-struct MinimiserProblem_knownItem {
-  static constexpr bool js_struct = true;
-  js::Array<double> theta{};
-  double f = js::NaN;
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("theta", theta); __visit("f", f); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("theta", theta); __visit("f", f); }
-};
-
-// MinimisationFailure_best
-struct MinimisationFailure_best {
-  static constexpr bool js_struct = true;
-  js::Array<double> theta{};
-  double f = js::NaN;
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("theta", theta); __visit("f", f); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("theta", theta); __visit("f", f); }
-};
-
-// trustRegionStep_Result
-struct trustRegionStep_Result {
-  static constexpr bool js_struct = true;
-  js::Array<double> step{};
-  bool newton = false;
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("step", step); __visit("newton", newton); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("step", step); __visit("newton", newton); }
-};
-
-// localMinimum_Result
-struct localMinimum_Result {
-  static constexpr bool js_struct = true;
-  js::Array<double> theta{};
-  double f = js::NaN;
-  js::Opt<bool> arrived{};
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("theta", theta); __visit("f", f); __visit("arrived", arrived); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("theta", theta); __visit("f", f); __visit("arrived", arrived); }
-};
-
-// localMinimum_reusable
-struct localMinimum_reusable {
-  static constexpr bool js_struct = true;
-  js::Array<double> free{};
-  js::Array<js::Array<double>> h{};
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("free", free); __visit("h", h); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("free", free); __visit("h", h); }
-};
-
-// minimiseWithRestarts_options
-struct minimiseWithRestarts_options {
-  static constexpr bool js_struct = true;
-  js::Opt<bool> bestOnFailure{};
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("bestOnFailure", bestOnFailure); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("bestOnFailure", bestOnFailure); }
 };
 
 // CACHE_TValueValue
@@ -23425,6 +23483,23 @@ struct newtonFit_options {
   void js_fields(__V&& __visit) const { __visit("maxIter", maxIter); __visit("fixed", fixed); __visit("ridge", ridge); }
 };
 
+// highestFit_partsItem
+struct highestFit_partsItem {
+  static constexpr bool js_struct = true;
+  js::Array<double> rows{};
+  js::Array<double> times{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("rows", rows); __visit("times", times); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("rows", rows); __visit("times", times); }
+};
+
 // undefined.ts Pick
 struct scaleInThresholds_p {
   static constexpr bool js_struct = true;
@@ -23629,8 +23704,8 @@ struct clmFit_Anon {
 struct hessianRoot_s {
   static constexpr bool js_struct = true;
   js::Array<js::Array<double>> M{};
-  js::Obj<::rs::models::clmCore::ClmProblem> problem{};
   js::Array<double> psi{};
+  js::Obj<::rs::models::clmCore::ClmProblem> problem{};
   js::Array<double> exps{};
   js::Array<double> sExp{};
   double wExp = js::NaN;
@@ -23641,9 +23716,9 @@ struct hessianRoot_s {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("M", M); __visit("problem", problem); __visit("psi", psi); __visit("exps", exps); __visit("sExp", sExp); __visit("wExp", wExp); }
+  void js_fields(__V&& __visit) { __visit("M", M); __visit("psi", psi); __visit("problem", problem); __visit("exps", exps); __visit("sExp", sExp); __visit("wExp", wExp); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("M", M); __visit("problem", problem); __visit("psi", psi); __visit("exps", exps); __visit("sExp", sExp); __visit("wExp", wExp); }
+  void js_fields(__V&& __visit) const { __visit("M", M); __visit("psi", psi); __visit("problem", problem); __visit("exps", exps); __visit("sExp", sExp); __visit("wExp", wExp); }
 };
 
 // clmFit_Anon
@@ -24558,6 +24633,24 @@ struct meanCoordinates_AnonItem {
   void js_fields(__V&& __visit) const { __visit("centre", centre); __visit("exp", exp); __visit("active", active); }
 };
 
+// clmmFitExpected_Obj
+struct clmmFitExpected_Obj {
+  static constexpr bool js_struct = true;
+  js::Opt<bool> expected{};
+  js::Array<double> from{};
+  js::Opt<js::Array<double>> psi{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("expected", expected); __visit("from", from); __visit("psi", psi); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("expected", expected); __visit("from", from); __visit("psi", psi); }
+};
+
 // clmmFit_Anon
 struct clmmFit_Anon {
   static constexpr bool js_struct = true;
@@ -24620,6 +24713,7 @@ struct clmmFit_Anon2 {
   double factr = js::NaN;
   double pgtol = js::NaN;
   double maxit = js::NaN;
+  js::Array<double> parscale{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -24627,9 +24721,9 @@ struct clmmFit_Anon2 {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("factr", factr); __visit("pgtol", pgtol); __visit("maxit", maxit); }
+  void js_fields(__V&& __visit) { __visit("factr", factr); __visit("pgtol", pgtol); __visit("maxit", maxit); __visit("parscale", parscale); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("factr", factr); __visit("pgtol", pgtol); __visit("maxit", maxit); }
+  void js_fields(__V&& __visit) const { __visit("factr", factr); __visit("pgtol", pgtol); __visit("maxit", maxit); __visit("parscale", parscale); }
 };
 
 // clmmFit_Anon
@@ -24651,6 +24745,24 @@ struct clmmFit_Anon3 {
 
 // clmmFit_Anon
 struct clmmFit_Anon4 {
+  static constexpr bool js_struct = true;
+  double factr = js::NaN;
+  double pgtol = js::NaN;
+  double maxit = js::NaN;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("factr", factr); __visit("pgtol", pgtol); __visit("maxit", maxit); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("factr", factr); __visit("pgtol", pgtol); __visit("maxit", maxit); }
+};
+
+// clmmFit_Anon
+struct clmmFit_Anon5 {
   static constexpr bool js_struct = true;
   js::Opt<js::Obj<::rs::_anon::ClmmState_own>> own{};
   js::Obj<::rs::_anon::heldProblem_AnonRet> problem{};
@@ -24681,7 +24793,7 @@ struct clmmFit_Anon4 {
 };
 
 // clmmFit_Anon
-struct clmmFit_Anon5 {
+struct clmmFit_Anon6 {
   static constexpr bool js_struct = true;
   js::Obj<::rs::_anon::ClmmState_own> own{};
   std::vector<js::String> js_extra_keys;
@@ -25043,6 +25155,25 @@ struct ordinalParts_Anon2 {
   void js_fields(__V&& __visit) { __visit("latent", latent); }
   template <class __V>
   void js_fields(__V&& __visit) const { __visit("latent", latent); }
+};
+
+// ordinalParts_LambdaRet
+struct ordinalParts_LambdaRet {
+  static constexpr bool js_struct = true;
+  js::String type{};
+  js::String op{};
+  std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> left{};
+  std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> right{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("type", type); __visit("op", op); __visit("left", left); __visit("right", right); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("type", type); __visit("op", op); __visit("left", left); __visit("right", right); }
 };
 
 // ordinalParts_AnonRet
@@ -25929,7 +26060,7 @@ struct emmeans_rest {
   static constexpr bool js_struct = true;
   js::Opt<std::variant<js::Array<js::String>, js::String>> by{};
   js::Opt<std::variant<js::Array<double>, js::String>> weights{};
-  js::Opt<js::Dict<js::Array<std::variant<double, js::String>>>> at{};
+  js::Opt<js::Dict<std::variant<double, js::Array<std::variant<double, js::String>>, js::String>>> at{};
   js::Opt<std::variant<js::Dict<std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>>, js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>> covReduce{};
   js::Opt<std::variant<double, js::Array<std::variant<double, js::String>>>> covKeep{};
   js::Opt<std::variant<js::Array<js::String>, js::String>> nuisance{};
@@ -26761,7 +26892,7 @@ struct emtrends_rest {
   js::Opt<double> maxDegree{};
   js::Opt<std::variant<js::Array<js::String>, js::String>> by{};
   js::Opt<std::variant<js::Array<double>, js::String>> weights{};
-  js::Opt<js::Dict<js::Array<std::variant<double, js::String>>>> at{};
+  js::Opt<js::Dict<std::variant<double, js::Array<std::variant<double, js::String>>, js::String>>> at{};
   js::Opt<std::variant<js::Dict<std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>>, js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>> covReduce{};
   js::Opt<std::variant<double, js::Array<std::variant<double, js::String>>>> covKeep{};
   js::Opt<std::variant<js::Array<js::String>, js::String>> nuisance{};
@@ -26799,7 +26930,7 @@ struct emtrendsOf_restGiven {
   js::Opt<double> maxDegree{};
   js::Opt<std::variant<js::Array<js::String>, js::String>> by{};
   js::Opt<std::variant<js::Array<double>, js::String>> weights{};
-  js::Opt<js::Dict<js::Array<std::variant<double, js::String>>>> at{};
+  js::Opt<js::Dict<std::variant<double, js::Array<std::variant<double, js::String>>, js::String>>> at{};
   js::Opt<std::variant<js::Dict<std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>>, js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>> covReduce{};
   js::Opt<std::variant<double, js::Array<std::variant<double, js::String>>>> covKeep{};
   js::Opt<std::variant<js::Array<js::String>, js::String>> nuisance{};
@@ -26837,7 +26968,7 @@ struct emtrendsOf_rest {
   js::Opt<double> maxDegree{};
   js::Opt<std::variant<js::Array<js::String>, js::String>> by{};
   js::Opt<std::variant<js::Array<double>, js::String>> weights{};
-  js::Opt<js::Dict<js::Array<std::variant<double, js::String>>>> at{};
+  js::Opt<js::Dict<std::variant<double, js::Array<std::variant<double, js::String>>, js::String>>> at{};
   js::Opt<std::variant<js::Dict<std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>>, js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>> covReduce{};
   js::Opt<std::variant<double, js::Array<std::variant<double, js::String>>>> covKeep{};
   js::Opt<std::variant<js::Array<js::String>, js::String>> nuisance{};
@@ -29004,6 +29135,10 @@ struct warningTemplates_T {
   js::String timeseries_thetaf_nonpositive_additive{};
   js::String timeseries_na_kalman_all_equal{};
   js::String io_haven_ascii_read_as_utf8{};
+  js::String models_clmm_no_ordinary_maximum{};
+  js::String models_gee_independence_no_solution{};
+  js::String htest_smooth_roc_density_on_one_point_controls{};
+  js::String htest_smooth_roc_density_on_one_point_cases{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29011,9 +29146,9 @@ struct warningTemplates_T {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("timeseries.arima.fixed-parameters", timeseries_arima_fixed_parameters); __visit("optim.glm-fit.non-convergence", optim_glm_fit_non_convergence); __visit("optim.glm-fit.probabilities-boundary", optim_glm_fit_probabilities_boundary); __visit("optim.glm-fit.rates-zero", optim_glm_fit_rates_zero); __visit("models.fisher-scoring.non-convergence", models_fisher_scoring_non_convergence); __visit("models.newton-raphson.non-convergence", models_newton_raphson_non_convergence); __visit("multivariate.lda.collinear", multivariate_lda_collinear); __visit("multivariate.kmeans.empty-cluster", multivariate_kmeans_empty_cluster); __visit("numerics.non-finite-as-na", numerics_non_finite_as_na); __visit("meta.nan-produced", meta_nan_produced); __visit("statistics.zero-standard-deviation", statistics_zero_standard_deviation); __visit("timeseries.dm.negative-variance", timeseries_dm_negative_variance); __visit("timeseries.auto-arima.guerrero-positive", timeseries_auto_arima_guerrero_positive); __visit("timeseries.auto-arima.multiple-seasonal-differences", timeseries_auto_arima_multiple_seasonal_differences); __visit("timeseries.auto-arima.excessive-differences", timeseries_auto_arima_excessive_differences); __visit("timeseries.auto-arima.alpha-below-minimum", timeseries_auto_arima_alpha_below_minimum); __visit("timeseries.auto-arima.alpha-above-maximum", timeseries_auto_arima_alpha_above_maximum); __visit("causal.match.unequal-treated-control", causal_match_unequal_treated_control); __visit("causal.match.unequal-control-treated", causal_match_unequal_control_treated); __visit("causal.match.no-valid-matches", causal_match_no_valid_matches); __visit("causal.mediate.robust-se-ignored", causal_mediate_robust_se_ignored); __visit("io.delim.iso2022jp", io_delim_iso2022jp); __visit("io.delim.incomplete-final-line", io_delim_incomplete_final_line); __visit("io.delim.eof-in-quoted-string", io_delim_eof_in_quoted_string); __visit("io.delim.header-colnames-length", io_delim_header_colnames_length); __visit("io.delim.windows1252-fallback", io_delim_windows1252_fallback); __visit("io.delim.incomplete-header-line", io_delim_incomplete_header_line); __visit("io.readxl.date-before-1900", io_readxl_date_before_1900); __visit("io.readxl.impossible-1900-leap-day", io_readxl_impossible_1900_leap_day); __visit("io.readxl.date-out-of-range", io_readxl_date_out_of_range); __visit("io.haven.windows1252-fallback", io_haven_windows1252_fallback); __visit("multivariate.ckmeans.min-exceeds-unique", multivariate_ckmeans_min_exceeds_unique); __visit("multivariate.ckmeans.max-exceeds-unique", multivariate_ckmeans_max_exceeds_unique); __visit("multivariate.ckmeans.min-at-bound", multivariate_ckmeans_min_at_bound); __visit("multivariate.ckmeans.max-at-bound", multivariate_ckmeans_max_at_bound); __visit("multivariate.class-intervals.missing-values", multivariate_class_intervals_missing_values); __visit("multivariate.class-intervals.n-exceeds-distinct", multivariate_class_intervals_n_exceeds_distinct); __visit("multivariate.class-intervals.n-equals-distinct", multivariate_class_intervals_n_equals_distinct); __visit("multivariate.class-intervals.range-exceeds-breaks", multivariate_class_intervals_range_exceeds_breaks); __visit("multivariate.class-intervals.large-n-sampling", multivariate_class_intervals_large_n_sampling); __visit("smoothing.loess.span-and-enp-target", smoothing_loess_span_and_enp_target); __visit("smoothing.spline.cv-nonunique-x", smoothing_spline_cv_nonunique_x); __visit("optim.nlm.gradient-ignored", optim_nlm_gradient_ignored); __visit("optim.optim.bounds-method", optim_optim_bounds_method); __visit("optim.optim.nelder-mead-1d", optim_optim_nelder_mead_1d); __visit("optim.optim.lbfgsb-control-ignored", optim_optim_lbfgsb_control_ignored); __visit("optim.optim.integer-range-na", optim_optim_integer_range_na); __visit("causal.match.unequal-control-dropped", causal_match_unequal_control_dropped); __visit("meta.metabin.q-cochrane-ignored", meta_metabin_q_cochrane_ignored); __visit("meta.metabin.peto-no-continuity-correction", meta_metabin_peto_no_continuity_correction); __visit("meta.metacont.nonpositive-sd-e-c", meta_metacont_nonpositive_sd_e_c); __visit("meta.metamean.nonpositive-sd", meta_metamean_nonpositive_sd); __visit("meta.rma-glmm.na-studies-omitted", meta_rma_glmm_na_studies_omitted); __visit("meta.rma-glmm.umrs-nagq", meta_rma_glmm_umrs_nagq); __visit("meta.rma-glmm.saturated-model-failed", meta_rma_glmm_saturated_model_failed); __visit("meta.rma-mh.some-yi-vi-na", meta_rma_mh_some_yi_vi_na); __visit("meta.rma-mv.r-not-in-random", meta_rma_mv_r_not_in_random); __visit("meta.rma-mv.nonpositive-sampling-variance", meta_rma_mv_nonpositive_sampling_variance); __visit("meta.rma-mv.inner-factor-single-level", meta_rma_mv_inner_factor_single_level); __visit("meta.rma-mv.combinations-never-occurred", meta_rma_mv_combinations_never_occurred); __visit("meta.rma-mv.fixed-correlation-shrunk", meta_rma_mv_fixed_correlation_shrunk); __visit("meta.rma-mv.spatial-likelihood-flat", meta_rma_mv_spatial_likelihood_flat); __visit("meta.rma-robust.levels-ignored", meta_rma_robust_levels_ignored); __visit("optim.glm.irls-step-divergence", optim_glm_irls_step_divergence); __visit("optim.glm.irls-step-out-of-bounds", optim_glm_irls_step_out_of_bounds); __visit("optim.glm.irls-step-increasing-deviance", optim_glm_irls_step_increasing_deviance); __visit("optim.glm.irls-inner-loop-3", optim_glm_irls_inner_loop_3); __visit("optim.glm.separation-at-convergence", optim_glm_separation_at_convergence); __visit("optim.glm.boundary-stop", optim_glm_boundary_stop); __visit("optim.glm.null-deviance-nonconvergence", optim_glm_null_deviance_nonconvergence); __visit("htest.ansari.exact-p-ties", htest_ansari_exact_p_ties); __visit("htest.ansari.exact-ci-ties", htest_ansari_exact_ci_ties); __visit("htest.ansari.no-confidence-set", htest_ansari_no_confidence_set); __visit("htest.ansari.location-difference-no-set", htest_ansari_location_difference_no_set); __visit("htest.ansari.no-asymptotic-set-estimate", htest_ansari_no_asymptotic_set_estimate); __visit("htest.ansari.no-estimate", htest_ansari_no_estimate); __visit("htest.roc.ci-perfect-auc", htest_roc_ci_perfect_auc); __visit("htest.roc.bootstrap-na-ignored", htest_roc_bootstrap_na_ignored); __visit("htest.roc.test-perfect-auc", htest_roc_test_perfect_auc); __visit("htest.roc.curves-seem-paired", htest_roc_curves_seem_paired); __visit("htest.roc.delong-different-direction", htest_roc_delong_different_direction); __visit("htest.roc.venkatraman-different-direction", htest_roc_venkatraman_different_direction); __visit("htest.free1way.mu-length", htest_free1way_mu_length); __visit("htest.free1way.penalized-flat-unbounded", htest_free1way_penalized_flat_unbounded); __visit("htest.free1way.separated-groups", htest_free1way_separated_groups); __visit("htest.free1way.exact-permutation-unavailable", htest_free1way_exact_permutation_unavailable); __visit("htest.power.no-significance-level", htest_power_no_significance_level); __visit("htest.power.no-p1", htest_power_no_p1); __visit("htest.power.no-p2", htest_power_no_p2); __visit("htest.roc.variance-perfect-auc", htest_roc_variance_perfect_auc); __visit("htest.roc.unpaired-curves", htest_roc_unpaired_curves); __visit("htest.roc.cov-perfect-auc", htest_roc_cov_perfect_auc); __visit("models.glmnet.multinomial-measure", models_glmnet_multinomial_measure); __visit("models.glmnet.gaussian-measure", models_glmnet_gaussian_measure); __visit("models.glmnet.poisson-measure", models_glmnet_poisson_measure); __visit("models.glmnet.auc-fold-size", models_glmnet_auc_fold_size); __visit("models.mixed-confint.profile-na", models_mixed_confint_profile_na); __visit("models.mixed-confint.dispersion-profile-unavailable", models_mixed_confint_dispersion_profile_unavailable); __visit("models.aov.unbalanced-se", models_aov_unbalanced_se); __visit("models.aov.means-se-unimplemented", models_aov_means_se_unimplemented); __visit("models.clm.intercept-assumed", models_clm_intercept_assumed); __visit("models.clm.class-se-interval-disabled", models_clm_class_se_interval_disabled); __visit("models.clm.rank-deficient-prediction", models_clm_rank_deficient_prediction); __visit("models.coxph.cluster-ignored-robust-false", models_coxph_cluster_ignored_robust_false); __visit("models.coxph.no-events", models_coxph_no_events); __visit("models.survival.iteration-nonconvergence", models_survival_iteration_nonconvergence); __visit("models.coxph.infinite-coefficients", models_coxph_infinite_coefficients); __visit("models.meta-analysis.variance-ni-small", models_meta_analysis_variance_ni_small); __visit("models.meta-analysis.infinite-yi-vi-recoded", models_meta_analysis_infinite_yi_vi_recoded); __visit("models.splines.all-knots-left-boundary", models_splines_all_knots_left_boundary); __visit("models.splines.shoved-boundary-knots", models_splines_shoved_boundary_knots); __visit("models.splines.outside-boundary-knots", models_splines_outside_boundary_knots); __visit("models.survreg.invalid-status-na", models_survreg_invalid_status_na); __visit("models.survreg.invalid-interval-na", models_survreg_invalid_interval_na); __visit("models.bradley-terry.saturated-abilities", models_bradley_terry_saturated_abilities); __visit("models.bradley-terry.predictors-no-random-effects", models_bradley_terry_predictors_no_random_effects); __visit("models.glm-family.noninteger-binomial-counts", models_glm_family_noninteger_binomial_counts); __visit("models.glm-family.noninteger-binomial-successes", models_glm_family_noninteger_binomial_successes); __visit("models.lmer-anova.generic-names", models_lmer_anova_generic_names); __visit("models.lmer-anova.mixed-reml", models_lmer_anova_mixed_reml); __visit("models.multinom.separation-no-maximum", models_multinom_separation_no_maximum); __visit("models.multinom.newton-nonconvergence", models_multinom_newton_nonconvergence); __visit("descriptive.density.weights-not-normalized", descriptive_density_weights_not_normalized); __visit("descriptive.density.bandwidth-ignores-weights", descriptive_density_bandwidth_ignores_weights); __visit("descriptive.density.collapse-duplicate-grid", descriptive_density_collapse_duplicate_grid); __visit("descriptive.qcc.binomial-rounded-arl", descriptive_qcc_binomial_rounded_arl); __visit("descriptive.qcc.poisson-rounded-arl", descriptive_qcc_poisson_rounded_arl); __visit("descriptive.qcc.target-outside-specification", descriptive_qcc_target_outside_specification); __visit("descriptive.qcc.default-chart-type", descriptive_qcc_default_chart_type); __visit("causal.weightit.perfect-separation", causal_weightit_perfect_separation); __visit("io.delim.lossy-numeric-conversion", io_delim_lossy_numeric_conversion); __visit("models.gee.nonconvergence-iterations", models_gee_nonconvergence_iterations); __visit("models.nls.profile-limits-unavailable", models_nls_profile_limits_unavailable); __visit("models.nls.profile-limit-not-found", models_nls_profile_limit_not_found); __visit("models.rlm.nonconvergence-steps", models_rlm_nonconvergence_steps); __visit("models.aov.hf-epsilon-clamped", models_aov_hf_epsilon_clamped); __visit("models.aov-strata.singular-error-model", models_aov_strata_singular_error_model); __visit("models.car-anova.intercept-type3", models_car_anova_intercept_type3); __visit("models.clmm.variance-bound-zero", models_clmm_variance_bound_zero); __visit("models.coxme.integrated-likelihood-nonconvergence", models_coxme_integrated_likelihood_nonconvergence); __visit("models.formula.response-dropped", models_formula_response_dropped); __visit("models.glm-anova.theta-not-reestimated", models_glm_anova_theta_not_reestimated); __visit("models.lmer-test.rank-deficient-contrast", models_lmer_test_rank_deficient_contrast); __visit("models.mixed-simulate.parameters-unspecified", models_mixed_simulate_parameters_unspecified); __visit("models.mle.start-outside-constraints", models_mle_start_outside_constraints); __visit("models.rq.nonconvergence-limit", models_rq_nonconvergence_limit); __visit("models.step.perfect-fit-selection", models_step_perfect_fit_selection); __visit("models.nls.exact-fit-ci-unavailable", models_nls_exact_fit_ci_unavailable); __visit("models.rlm.majority-exact-fit", models_rlm_majority_exact_fit); __visit("htest.agreement.constant-item", htest_agreement_constant_item); __visit("htest.bland-altman.nonpositive-sd", htest_bland_altman_nonpositive_sd); __visit("htest.bland-altman.negative-between-variance", htest_bland_altman_negative_between_variance); __visit("htest.chisq.zero-marginal-simulation", htest_chisq_zero_marginal_simulation); __visit("htest.roc.coords-perfect-auc", htest_roc_coords_perfect_auc); __visit("htest.icc.perfect-fit", htest_icc_perfect_fit); __visit("htest.mcreg.passing-bablok-too-few-points", htest_mcreg_passing_bablok_too_few_points); __visit("htest.normality.pvalue-floor", htest_normality_pvalue_floor); __visit("io.delim.ambiguous-utf8-shift-jis", io_delim_ambiguous_utf8_shift_jis); __visit("io.haven.ambiguous-utf8-shift-jis", io_haven_ambiguous_utf8_shift_jis); __visit("htest.polycor.fewer-than-two-rows", htest_polycor_fewer_than_two_rows); __visit("htest.polycor.fewer-than-two-columns", htest_polycor_fewer_than_two_columns); __visit("htest.roc.response-more-than-two-levels", htest_roc_response_more_than_two_levels); __visit("htest.ttost.unequal-pairs", htest_ttost_unequal_pairs); __visit("htest.tost.equivalence-interval-excludes-zero", htest_tost_equivalence_interval_excludes_zero); __visit("htest.tost.met-higher-error-rate", htest_tost_met_higher_error_rate); __visit("htest.wilcox.zero-or-tied-ci-unavailable", htest_wilcox_zero_or_tied_ci_unavailable); __visit("htest.wilcox.conf-level-unachievable", htest_wilcox_conf_level_unachievable); __visit("htest.williams.two-sided-for-lookup", htest_williams_two_sided_for_lookup); __visit("htest.williams.two-sided-for-bootstrap", htest_williams_two_sided_for_bootstrap); __visit("io.readxl.coerce-boolean-to-numeric", io_readxl_coerce_boolean_to_numeric); __visit("io.readxl.expect-numeric-date", io_readxl_expect_numeric_date); __visit("io.readxl.expect-numeric-other", io_readxl_expect_numeric_other); __visit("io.readxl.coerce-text-to-numeric", io_readxl_coerce_text_to_numeric); __visit("io.readxl.coerce-numeric-to-date", io_readxl_coerce_numeric_to_date); __visit("io.readxl.expect-date-other", io_readxl_expect_date_other); __visit("io.readxl.expect-logical-other", io_readxl_expect_logical_other); __visit("meta.vcalc.nonpositive-definite-cluster", meta_vcalc_nonpositive_definite_cluster); __visit("meta.vcalc.rvars-ignored-arguments", meta_vcalc_rvars_ignored_arguments); __visit("meta.vcalc.missing-rvals-cluster", meta_vcalc_missing_rvals_cluster); __visit("io.delim.utf16-bom-encoding", io_delim_utf16_bom_encoding); __visit("io.delim.shift-jis-read-auto", io_delim_shift_jis_read_auto); __visit("io.delim.euc-jp-read-auto", io_delim_euc_jp_read_auto); __visit("meta.rma-mv.r-matrix-extra-levels", meta_rma_mv_r_matrix_extra_levels); __visit("meta.rma-mv.single-level-random-factor", meta_rma_mv_single_level_random_factor); __visit("meta.rma-mv.one-row-na-omitted", meta_rma_mv_one_row_na_omitted); __visit("meta.rma-mv.rows-na-omitted", meta_rma_mv_rows_na_omitted); __visit("meta.rma-mh.one-study-na-omitted", meta_rma_mh_one_study_na_omitted); __visit("meta.rma-mh.studies-na-omitted", meta_rma_mh_studies_na_omitted); __visit("models.aov-ez.missing-ids", models_aov_ez_missing_ids); __visit("models.aov-ez.hf-epsilon-undefined", models_aov_ez_hf_epsilon_undefined); __visit("models.aov-ez.hf-epsilon-undefined-corrected", models_aov_ez_hf_epsilon_undefined_corrected); __visit("models.aov-ez.error-ssp-singular", models_aov_ez_error_ssp_singular); __visit("models.aov-tables.non-factors-ignored", models_aov_tables_non_factors_ignored); __visit("models.clm.iteration-warning", models_clm_iteration_warning); __visit("models.clm.iteration-limit-warning", models_clm_iteration_limit_warning); __visit("models.clm.profile-upper-limit", models_clm_profile_upper_limit); __visit("models.clm.profile-lower-limit", models_clm_profile_lower_limit); __visit("models.multinom.empty-group", models_multinom_empty_group); __visit("models.multinom.zero-weight-group", models_multinom_zero_weight_group); __visit("models.multinom.rank-deficient-design", models_multinom_rank_deficient_design); __visit("models.step.combined-fit-rows", models_step_combined_fit_rows); __visit("models.step.drop1-quasi-family", models_step_drop1_quasi_family); __visit("models.step.add1-quasi-family", models_step_add1_quasi_family); __visit("causal.weightit.stabilize-unsupported-method", causal_weightit_stabilize_unsupported_method); __visit("causal.weightit.constant-weights", causal_weightit_constant_weights); __visit("causal.weightit.too-many-trim-focal-units", causal_weightit_too_many_trim_focal_units); __visit("multivariate.kmeans.quick-transfer-limit", multivariate_kmeans_quick_transfer_limit); __visit("multivariate.kmeans.nonconvergence-one", multivariate_kmeans_nonconvergence_one); __visit("multivariate.kmeans.nonconvergence-many", multivariate_kmeans_nonconvergence_many); __visit("multivariate.naive-bayes.type-mismatch", multivariate_naive_bayes_type_mismatch); __visit("smoothing.runmed.k-made-odd", smoothing_runmed_k_made_odd); __visit("smoothing.runmed.k-larger-than-n", smoothing_runmed_k_larger_than_n); __visit("io.stata.alias-variable-singular", io_stata_alias_variable_singular); __visit("io.stata.alias-variables-plural", io_stata_alias_variables_plural); __visit("io.stata.strl-format-release", io_stata_strl_format_release); __visit("io.haven.shift-jis-undeclared", io_haven_shift_jis_undeclared); __visit("io.haven.shift-jis-declared", io_haven_shift_jis_declared); __visit("io.haven.euc-jp-undeclared", io_haven_euc_jp_undeclared); __visit("io.haven.euc-jp-declared", io_haven_euc_jp_declared); __visit("io.haven.invalid-sequence-singular", io_haven_invalid_sequence_singular); __visit("io.haven.invalid-sequences-plural", io_haven_invalid_sequences_plural); __visit("models.coxph.infinite-coefficient-list", models_coxph_infinite_coefficient_list); __visit("models.coxph.infinite-coefficient-kind", models_coxph_infinite_coefficient_kind); __visit("models.glm.no-informative-observations", models_glm_no_informative_observations); __visit("models.glm.nonfinite-coefficients-iteration", models_glm_nonfinite_coefficients_iteration); __visit("models.glm-anova.model-nonconvergence", models_glm_anova_model_nonconvergence); __visit("models.glm-anova.f-test-family-inappropriate", models_glm_anova_f_test_family_inappropriate); __visit("models.formula.term-no-columns", models_formula_term_no_columns); __visit("models.formula-expr.df-too-small", models_formula_expr_df_too_small); __visit("models.glm-family.noninteger-poisson-response", models_glm_family_noninteger_poisson_response); __visit("htest.multiclass-roc.missing-decision-values", htest_multiclass_roc_missing_decision_values); __visit("htest.multiclass-roc.unknown-response-classes", htest_multiclass_roc_unknown_response_classes); __visit("htest.roc-var.bootstrap-na-count", htest_roc_var_bootstrap_na_count); __visit("htest.roc-var.ignored-arguments", htest_roc_var_ignored_arguments); __visit("htest.sample-size.optimal-near-nmax", htest_sample_size_optimal_near_nmax); __visit("htest.sample-size.too-few-designs", htest_sample_size_too_few_designs); __visit("descriptive.pivot.extra-pieces-discarded", descriptive_pivot_extra_pieces_discarded); __visit("descriptive.pivot.missing-pieces-filled", descriptive_pivot_missing_pieces_filled); __visit("timeseries.arima.optim-code", timeseries_arima_optim_code); __visit("plot.emmeans.comparison-discrepancy", plot_emmeans_comparison_discrepancy); __visit("smoothing.spline.invalid-df", smoothing_spline_invalid_df); __visit("models.anova-sequential.removed-responses", models_anova_sequential_removed_responses); __visit("models.competing-risks.omitted-cases", models_competing_risks_omitted_cases); __visit("models.mixed-confint.nothing-selected", models_mixed_confint_nothing_selected); __visit("htest.fisher.rounded-counts", htest_fisher_rounded_counts); __visit("models.warning.counted", models_warning_counted); __visit("models.mixed.predictor-scale-warning", models_mixed_predictor_scale_warning); __visit("htest.polycor.initial-correlation-bounded", htest_polycor_initial_correlation_bounded); __visit("htest.tost-extra.bootstrap-no-statistic", htest_tost_extra_bootstrap_no_statistic); __visit("io.delim.invalid-sequence-auto-one", io_delim_invalid_sequence_auto_one); __visit("io.delim.invalid-sequence-auto-many", io_delim_invalid_sequence_auto_many); __visit("io.delim.invalid-sequence-manual-one", io_delim_invalid_sequence_manual_one); __visit("io.delim.invalid-sequence-manual-many", io_delim_invalid_sequence_manual_many); __visit("io.delim.fullwidth-column-digits", io_delim_fullwidth_column_digits); __visit("io.delim.unclosed-quote-lines", io_delim_unclosed_quote_lines); __visit("io.delim.header-field-count", io_delim_header_field_count); __visit("io.delim.wide-record-one", io_delim_wide_record_one); __visit("io.delim.wide-record-many", io_delim_wide_record_many); __visit("io.delim.short-record-one", io_delim_short_record_one); __visit("io.delim.short-record-many", io_delim_short_record_many); __visit("io.delim.bad-column-value-one", io_delim_bad_column_value_one); __visit("io.delim.bad-column-values-many", io_delim_bad_column_values_many); __visit("io.delim.missing-row-names", io_delim_missing_row_names); __visit("io.delim.repeated-row-names-no-more", io_delim_repeated_row_names_no_more); __visit("io.delim.repeated-row-names-more", io_delim_repeated_row_names_more); __visit("io.delim.unicode-twin-column-names", io_delim_unicode_twin_column_names); __visit("io.delim.unicode-twin-column-values", io_delim_unicode_twin_column_values); __visit("models.splines.interior-knots-right-boundary", models_splines_interior_knots_right_boundary); __visit("causal.mediate.rank-deficient-prediction", causal_mediate_rank_deficient_prediction); __visit("io.haven.declared-utf8-invalid", io_haven_declared_utf8_invalid); __visit("multivariate.class-intervals.coarse-grid", multivariate_class_intervals_coarse_grid); __visit("models.emmeans.no-valid-sigma", models_emmeans_no_valid_sigma); __visit("models.emmeans.recycle-length", models_emmeans_recycle_length); __visit("models.lm.perfect-fit", models_lm_perfect_fit); __visit("models.lm.weighted-prediction-variance", models_lm_weighted_prediction_variance); __visit("models.mixed-bootstrap.extreme-order-statistics", models_mixed_bootstrap_extreme_order_statistics); __visit("models.glm-nb.no-overdispersion", models_glm_nb_no_overdispersion); __visit("models.glm-nb.truncated-at-zero", models_glm_nb_truncated_at_zero); __visit("models.glmer.vcov-fallback", models_glmer_vcov_fallback); __visit("models.glmer.separation-warning", models_glmer_separation_warning); __visit("models.glmnet.grouped-enforced", models_glmnet_grouped_enforced); __visit("models.glmnet.few-in-class", models_glmnet_few_in_class); __visit("htest.effect-size.missing-values", htest_effect_size_missing_values); __visit("htest.effect-size.two-unique-values", htest_effect_size_two_unique_values); __visit("htest.trend.not-exact", htest_trend_not_exact); __visit("htest.trend.ties", htest_trend_ties); __visit("descriptive.qcc.geometric-skew", descriptive_qcc_geometric_skew); __visit("htest.tost.smd-bound-warning", htest_tost_smd_bound_warning); __visit("models.survival.infinite-restricted-mean", models_survival_infinite_restricted_mean); __visit("causal.weightit.all-same-weights", causal_weightit_all_same_weights); __visit("causal.weightit.all-same-group-weights", causal_weightit_all_same_group_weights); __visit("causal.weightit.not-converged-glm", causal_weightit_not_converged_glm); __visit("causal.weightit.not-converged-cbps", causal_weightit_not_converged_cbps); __visit("causal.weightit.not-converged-ipt", causal_weightit_not_converged_ipt); __visit("causal.weightit.not-converged-ebal", causal_weightit_not_converged_ebal); __visit("causal.weightit.too-many-trim-units", causal_weightit_too_many_trim_units); __visit("models.glmnet.pmax-exceeded", models_glmnet_pmax_exceeded); __visit("htest.williams.ratio-outside-range", htest_williams_ratio_outside_range); __visit("models.mixed-predict.se-approximation", models_mixed_predict_se_approximation); __visit("models.rq.nonunique-solution", models_rq_nonunique_solution); __visit("htest.mcreg.nonconvergence-iterations", htest_mcreg_nonconvergence_iterations); __visit("htest.polycor.one-row-zero-marginal", htest_polycor_one_row_zero_marginal); __visit("htest.polycor.rows-zero-marginals", htest_polycor_rows_zero_marginals); __visit("htest.polycor.one-column-zero-marginal", htest_polycor_one_column_zero_marginal); __visit("htest.polycor.columns-zero-marginals", htest_polycor_columns_zero_marginals); __visit("htest.polycor.inadmissible-positive-correlation", htest_polycor_inadmissible_positive_correlation); __visit("htest.polycor.inadmissible-negative-correlation", htest_polycor_inadmissible_negative_correlation); __visit("models.clm.singular-hessian", models_clm_singular_hessian); __visit("models.clm.singular-hessian-relative-not-met", models_clm_singular_hessian_relative_not_met); __visit("models.glm-nb.alternation-limit", models_glm_nb_alternation_limit); __visit("models.clm.non-increasing-thresholds", models_clm_non_increasing_thresholds); __visit("models.clm.scale-gradient-nonconvergence", models_clm_scale_gradient_nonconvergence); __visit("models.levels.unknown-key", models_levels_unknown_key); __visit("htest.chisq.approximation-may-be-incorrect", htest_chisq_approximation_may_be_incorrect); __visit("htest.fisher.mean-relative-difference", htest_fisher_mean_relative_difference); __visit("htest.fisher.mean-absolute-difference", htest_fisher_mean_absolute_difference); __visit("models.mixed.bootstrap-runs-failed", models_mixed_bootstrap_runs_failed); __visit("linalg.lu.exact-singular-matrix", linalg_lu_exact_singular_matrix); __visit("linalg.matrix.length-rows", linalg_matrix_length_rows); __visit("linalg.matrix.length-columns", linalg_matrix_length_columns); __visit("linalg.matrix.length-dimensions", linalg_matrix_length_dimensions); __visit("linalg.bind.rows-length-mismatch", linalg_bind_rows_length_mismatch); __visit("linalg.bind.columns-length-mismatch", linalg_bind_columns_length_mismatch); __visit("models.contrasts.variable-absent", models_contrasts_variable_absent); __visit("models.warning.prefixed", models_warning_prefixed); __visit("models.clm.gradient-nonconvergence", models_clm_gradient_nonconvergence); __visit("models.clm.degenerate-hessian", models_clm_degenerate_hessian); __visit("models.sandwich.hc-singular-hat-values", models_sandwich_hc_singular_hat_values); __visit("models.sandwich.hc-unstable-hat-values", models_sandwich_hc_unstable_hat_values); __visit("models.lmer.zero-eigenvalues", models_lmer_zero_eigenvalues); __visit("models.lmer.zero-eigenvalue", models_lmer_zero_eigenvalue); __visit("models.rq.non-positive-fis", models_rq_non_positive_fis); __visit("models.rlm.deterministic-search-incomplete", models_rlm_deterministic_search_incomplete); __visit("meta.observations-dropped-missing", meta_observations_dropped_missing); __visit("linalg.chol.rank-deficient-not-positive", linalg_chol_rank_deficient_not_positive); __visit("multivariate.class-intervals.jittering", multivariate_class_intervals_jittering); __visit("meta.netmeta.missing-te", meta_netmeta_missing_te); __visit("multivariate.dist.na-coercion", multivariate_dist_na_coercion); __visit("timeseries.ets.frequency-too-high", timeseries_ets_frequency_too_high); __visit("timeseries.ets.not-enough-data-for-damping", timeseries_ets_not_enough_data_for_damping); __visit("timeseries.pvalue-greater-than-printed", timeseries_pvalue_greater_than_printed); __visit("timeseries.pvalue-smaller-than-printed", timeseries_pvalue_smaller_than_printed); __visit("timeseries.essentially-perfect-fit", timeseries_essentially_perfect_fit); __visit("htest.free1way.confidence-interval-failed", htest_free1way_confidence_interval_failed); __visit("models.glm.zero-weight-dispersion", models_glm_zero_weight_dispersion); __visit("linalg.kappa.one-norm-approximation", linalg_kappa_one_norm_approximation); __visit("htest.ks.approximate-pvalue-ties", htest_ks_approximate_pvalue_ties); __visit("htest.ks.ties-not-allowed-one-sample", htest_ks_ties_not_allowed_one_sample); __visit("htest.conover.ties-quantiles-corrected", htest_conover_ties_quantiles_corrected); __visit("htest.nemenyi.ties-pvalues-uncorrected", htest_nemenyi_ties_pvalues_uncorrected); __visit("htest.nemenyi.ties-chisq-corrected", htest_nemenyi_ties_chisq_corrected); __visit("htest.mcreg.resampling-x-identical", htest_mcreg_resampling_x_identical); __visit("htest.mcreg.resampling-x-or-y-identical", htest_mcreg_resampling_x_or_y_identical); __visit("htest.mcreg.analytical-intercept-undefined", htest_mcreg_analytical_intercept_undefined); __visit("htest.mcreg.analytical-slope-undefined", htest_mcreg_analytical_slope_undefined); __visit("htest.mcreg.resamples-zero-covariance", htest_mcreg_resamples_zero_covariance); __visit("htest.tost.standardized-difference-undefined", htest_tost_standardized_difference_undefined); __visit("models.loglin.nonconvergence", models_loglin_nonconvergence); __visit("htest.multiple-comparisons.ties-z-quantiles-corrected", htest_multiple_comparisons_ties_z_quantiles_corrected); __visit("multivariate.lda.empty-group", multivariate_lda_empty_group); __visit("linalg.matrix.nonempty-zero-extent", linalg_matrix_nonempty_zero_extent); __visit("models.aov-ez.singular-error-ssp", models_aov_ez_singular_error_ssp); __visit("timeseries.holt.damped-requires-optimal-init", timeseries_holt_damped_requires_optimal_init); __visit("linalg.kappa.norm-fallback", linalg_kappa_norm_fallback); __visit("models.aov-ez.multiple-observations-aggregated", models_aov_ez_multiple_observations_aggregated); __visit("optim.nlminb.na-function-evaluation", optim_nlminb_na_function_evaluation); __visit("timeseries.structts.optim-convergence-problem", timeseries_structts_optim_convergence_problem); __visit("descriptive.omega.ultra-heywood", descriptive_omega_ultra_heywood); __visit("descriptive.omega.one-factor-not-meaningful", descriptive_omega_one_factor_not_meaningful); __visit("meta.metagen.zero-seTE-replaced", meta_metagen_zero_seTE_replaced); __visit("models.nls.iteration-limit", models_nls_iteration_limit); __visit("models.nls.step-factor-minimum", models_nls_step_factor_minimum); __visit("multivariate.princomp.x-and-covmat", multivariate_princomp_x_and_covmat); __visit("models.polr.rank-deficient-design", models_polr_rank_deficient_design); __visit("meta.rma.mv.v-not-positive-definite", meta_rma_mv_v_not_positive_definite); __visit("models.survreg.exponential-fixed-scale", models_survreg_exponential_fixed_scale); __visit("distributions.multivariate.corr-and-sigma", distributions_multivariate_corr_and_sigma); __visit("htest.polyserial.y-fewer-than-two-levels", htest_polyserial_y_fewer_than_two_levels); __visit("io.sasxpt.trailing-blanks-padding", io_sasxpt_trailing_blanks_padding); __visit("models.rlm.minimum-c", models_rlm_minimum_c); __visit("meta.rma-glmm.model-not-relevant", meta_rma_glmm_model_not_relevant); __visit("meta.rma-glmm.experimental-measure", meta_rma_glmm_experimental_measure); __visit("descriptive.medpolish.nonconvergence-one-iteration", descriptive_medpolish_nonconvergence_one_iteration); __visit("descriptive.medpolish.nonconvergence-iterations", descriptive_medpolish_nonconvergence_iterations); __visit("meta.rma.redundant-predictors-dropped", meta_rma_redundant_predictors_dropped); __visit("meta.rma.intercept-coerced", meta_rma_intercept_coerced); __visit("htest.cronbach.items-negatively-correlated", htest_cronbach_items_negatively_correlated); __visit("htest.logtost.equivalence-interval-excludes-one", htest_logtost_equivalence_interval_excludes_one); __visit("timeseries.arima.na-delta-disabled", timeseries_arima_na_delta_disabled); __visit("timeseries.nsdiffs.frequency-too-low", timeseries_nsdiffs_frequency_too_low); __visit("smoothing.supsmu.nonfinite-observation-deleted", smoothing_supsmu_nonfinite_observation_deleted); __visit("multivariate.cmdscale.insufficient-positive-eigenvalues", multivariate_cmdscale_insufficient_positive_eigenvalues); __visit("meta.discomb.components-not-identifiable", meta_discomb_components_not_identifiable); __visit("numerics.integrate.nan-replaced-positive", numerics_integrate_nan_replaced_positive); __visit("numerics.integrate.inf-replaced-positive", numerics_integrate_inf_replaced_positive); __visit("numerics.integrate.neg-inf-replaced-negative", numerics_integrate_neg_inf_replaced_negative); __visit("numerics.integrate.not-converged-one-iteration", numerics_integrate_not_converged_one_iteration); __visit("numerics.integrate.not-converged-iterations", numerics_integrate_not_converged_iterations); __visit("smoothing.spline.endpoint-y-mismatch", smoothing_spline_endpoint_y_mismatch); __visit("models.lm.complete-loss-accuracy-modulus", models_lm_complete_loss_accuracy_modulus); __visit("htest.diagnostic.no-nonmissing-max", htest_diagnostic_no_nonmissing_max); __visit("linalg.cov2cor.nonfinite-diagonal", linalg_cov2cor_nonfinite_diagonal); __visit("htest.equivalence.true-difference-null-side", htest_equivalence_true_difference_null_side); __visit("meta.escalc.large-smd", meta_escalc_large_smd); __visit("htest.kendallw.coefficient-ties", htest_kendallw_coefficient_ties); __visit("models.anova.perfect-fit-unreliable", models_anova_perfect_fit_unreliable); __visit("smoothing.supsmu.nonfinite-observations-deleted", smoothing_supsmu_nonfinite_observations_deleted); __visit("models.coxph.tolerance-eps", models_coxph_tolerance_eps); __visit("models.survreg.rayleigh-fixed-scale", models_survreg_rayleigh_fixed_scale); __visit("timeseries.thetaf.missing-values-deleted", timeseries_thetaf_missing_values_deleted); __visit("models.lmer.reml-one-residual-df", models_lmer_reml_one_residual_df); __visit("timeseries.nsdiffs.test-failed", timeseries_nsdiffs_test_failed); __visit("models.mixed.single-level-grouping", models_mixed_single_level_grouping); __visit("models.mixed.levels-not-below-observations", models_mixed_levels_not_below_observations); __visit("models.lmer.observations-not-above-random-effects", models_lmer_observations_not_above_random_effects); __visit("models.glmer.observations-below-random-effects", models_glmer_observations_below_random_effects); __visit("models.mixed.few-grouping-levels", models_mixed_few_grouping_levels); __visit("models.lmer.observations-not-above-rank-z", models_lmer_observations_not_above_rank_z); __visit("models.glmer.observations-below-rank-z", models_glmer_observations_below_rank_z); __visit("models.mixed.rank-deficient-one-column", models_mixed_rank_deficient_one_column); __visit("models.mixed.rank-deficient-columns", models_mixed_rank_deficient_columns); __visit("models.mixed.predictor-scale-rescaled", models_mixed_predictor_scale_rescaled); __visit("models.mixed.boundary-singular-fit", models_mixed_boundary_singular_fit); __visit("models.glmer.response-constant", models_glmer_response_constant); __visit("htest.roc.ci-se-perfect-auc", htest_roc_ci_se_perfect_auc); __visit("htest.roc.ci-sp-perfect-auc", htest_roc_ci_sp_perfect_auc); __visit("htest.roc.ci-thresholds-perfect-auc", htest_roc_ci_thresholds_perfect_auc); __visit("meta.rma-mv.hessian-inversion-failed", meta_rma_mv_hessian_inversion_failed); __visit("models.simulate.prior-weights-ignored", models_simulate_prior_weights_ignored); __visit("timeseries.stlm.ets-seasonal-ignored", timeseries_stlm_ets_seasonal_ignored); __visit("models.lmer.negative-eigenvalues", models_lmer_negative_eigenvalues); __visit("models.lmer.negative-eigenvalue", models_lmer_negative_eigenvalue); __visit("models.survfit.offset-ignored", models_survfit_offset_ignored); __visit("htest.mcreg.jackknife-undefined", htest_mcreg_jackknife_undefined); __visit("models.mle.profile-higher-likelihood", models_mle_profile_higher_likelihood); __visit("multivariate.class-intervals.infinite-omitted", multivariate_class_intervals_infinite_omitted); __visit("smoothing.loess.no-positive-weight", smoothing_loess_no_positive_weight); __visit("smoothing.loess.unstable-interpolation", smoothing_loess_unstable_interpolation); __visit("smoothing.loess.few-values", smoothing_loess_few_values); __visit("smoothing.loess.robustness-weights", smoothing_loess_robustness_weights); __visit("smoothing.loess.uncertain-between", smoothing_loess_uncertain_between); __visit("htest.free1way.monte-carlo-permutation-unavailable", htest_free1way_monte_carlo_permutation_unavailable); __visit("htest.bland-altman.negative-between-variance-zou", htest_bland_altman_negative_between_variance_zou); __visit("descriptive.power-transform.two-values", descriptive_power_transform_two_values); __visit("descriptive.cusum.missing-statistic", descriptive_cusum_missing_statistic); __visit("descriptive.ewma.missing-statistic", descriptive_ewma_missing_statistic); __visit("htest.means.constant-groups", htest_means_constant_groups); __visit("htest.var-test.constant-groups", htest_var_test_constant_groups); __visit("htest.free1way.not-exchangeable", htest_free1way_not_exchangeable); __visit("htest.free1way.exact-permutation-unavailable-reason", htest_free1way_exact_permutation_unavailable_reason); __visit("htest.free1way.monte-carlo-permutation-unavailable-reason", htest_free1way_monte_carlo_permutation_unavailable_reason); __visit("htest.pairwise-prop.degenerate-pair", htest_pairwise_prop_degenerate_pair); __visit("htest.power-roc.partial-auc-ignored", htest_power_roc_partial_auc_ignored); __visit("models.clm.profile-upper-limit-not-followed", models_clm_profile_upper_limit_not_followed); __visit("models.clm.profile-lower-limit-not-followed", models_clm_profile_lower_limit_not_followed); __visit("models.clm.profile-upper-limit-jump", models_clm_profile_upper_limit_jump); __visit("models.clm.profile-lower-limit-jump", models_clm_profile_lower_limit_jump); __visit("models.clm.scale-origin-out-of-range", models_clm_scale_origin_out_of_range); __visit("models.rq.columns-alike", models_rq_columns_alike); __visit("models.clmm.design-rank-deficient-one", models_clmm_design_rank_deficient_one); __visit("models.clmm.design-rank-deficient", models_clmm_design_rank_deficient); __visit("models.clmm.standard-errors-unreliable", models_clmm_standard_errors_unreliable); __visit("models.design.duplicate-column-name", models_design_duplicate_column_name); __visit("models.design.duplicate-column-names", models_design_duplicate_column_names); __visit("models.emmeans.tukey-changed-to-sidak", models_emmeans_tukey_changed_to_sidak); __visit("models.rq.solution-not-verified", models_rq_solution_not_verified); __visit("multivariate.naive-bayes.no-standard-deviation", multivariate_naive_bayes_no_standard_deviation); __visit("timeseries.arima.no-standard-error", timeseries_arima_no_standard_error); __visit("timeseries.arima.unit-root-edge", timeseries_arima_unit_root_edge); __visit("timeseries.box-cox.negative-value-missing", timeseries_box_cox_negative_value_missing); __visit("timeseries.box-cox.negative-values-missing", timeseries_box_cox_negative_values_missing); __visit("timeseries.hw.damped-requires-optimal-init", timeseries_hw_damped_requires_optimal_init); __visit("timeseries.thetaf.nonpositive-additive", timeseries_thetaf_nonpositive_additive); __visit("timeseries.na-kalman.all-equal", timeseries_na_kalman_all_equal); __visit("io.haven.ascii-read-as-utf8", io_haven_ascii_read_as_utf8); }
+  void js_fields(__V&& __visit) { __visit("timeseries.arima.fixed-parameters", timeseries_arima_fixed_parameters); __visit("optim.glm-fit.non-convergence", optim_glm_fit_non_convergence); __visit("optim.glm-fit.probabilities-boundary", optim_glm_fit_probabilities_boundary); __visit("optim.glm-fit.rates-zero", optim_glm_fit_rates_zero); __visit("models.fisher-scoring.non-convergence", models_fisher_scoring_non_convergence); __visit("models.newton-raphson.non-convergence", models_newton_raphson_non_convergence); __visit("multivariate.lda.collinear", multivariate_lda_collinear); __visit("multivariate.kmeans.empty-cluster", multivariate_kmeans_empty_cluster); __visit("numerics.non-finite-as-na", numerics_non_finite_as_na); __visit("meta.nan-produced", meta_nan_produced); __visit("statistics.zero-standard-deviation", statistics_zero_standard_deviation); __visit("timeseries.dm.negative-variance", timeseries_dm_negative_variance); __visit("timeseries.auto-arima.guerrero-positive", timeseries_auto_arima_guerrero_positive); __visit("timeseries.auto-arima.multiple-seasonal-differences", timeseries_auto_arima_multiple_seasonal_differences); __visit("timeseries.auto-arima.excessive-differences", timeseries_auto_arima_excessive_differences); __visit("timeseries.auto-arima.alpha-below-minimum", timeseries_auto_arima_alpha_below_minimum); __visit("timeseries.auto-arima.alpha-above-maximum", timeseries_auto_arima_alpha_above_maximum); __visit("causal.match.unequal-treated-control", causal_match_unequal_treated_control); __visit("causal.match.unequal-control-treated", causal_match_unequal_control_treated); __visit("causal.match.no-valid-matches", causal_match_no_valid_matches); __visit("causal.mediate.robust-se-ignored", causal_mediate_robust_se_ignored); __visit("io.delim.iso2022jp", io_delim_iso2022jp); __visit("io.delim.incomplete-final-line", io_delim_incomplete_final_line); __visit("io.delim.eof-in-quoted-string", io_delim_eof_in_quoted_string); __visit("io.delim.header-colnames-length", io_delim_header_colnames_length); __visit("io.delim.windows1252-fallback", io_delim_windows1252_fallback); __visit("io.delim.incomplete-header-line", io_delim_incomplete_header_line); __visit("io.readxl.date-before-1900", io_readxl_date_before_1900); __visit("io.readxl.impossible-1900-leap-day", io_readxl_impossible_1900_leap_day); __visit("io.readxl.date-out-of-range", io_readxl_date_out_of_range); __visit("io.haven.windows1252-fallback", io_haven_windows1252_fallback); __visit("multivariate.ckmeans.min-exceeds-unique", multivariate_ckmeans_min_exceeds_unique); __visit("multivariate.ckmeans.max-exceeds-unique", multivariate_ckmeans_max_exceeds_unique); __visit("multivariate.ckmeans.min-at-bound", multivariate_ckmeans_min_at_bound); __visit("multivariate.ckmeans.max-at-bound", multivariate_ckmeans_max_at_bound); __visit("multivariate.class-intervals.missing-values", multivariate_class_intervals_missing_values); __visit("multivariate.class-intervals.n-exceeds-distinct", multivariate_class_intervals_n_exceeds_distinct); __visit("multivariate.class-intervals.n-equals-distinct", multivariate_class_intervals_n_equals_distinct); __visit("multivariate.class-intervals.range-exceeds-breaks", multivariate_class_intervals_range_exceeds_breaks); __visit("multivariate.class-intervals.large-n-sampling", multivariate_class_intervals_large_n_sampling); __visit("smoothing.loess.span-and-enp-target", smoothing_loess_span_and_enp_target); __visit("smoothing.spline.cv-nonunique-x", smoothing_spline_cv_nonunique_x); __visit("optim.nlm.gradient-ignored", optim_nlm_gradient_ignored); __visit("optim.optim.bounds-method", optim_optim_bounds_method); __visit("optim.optim.nelder-mead-1d", optim_optim_nelder_mead_1d); __visit("optim.optim.lbfgsb-control-ignored", optim_optim_lbfgsb_control_ignored); __visit("optim.optim.integer-range-na", optim_optim_integer_range_na); __visit("causal.match.unequal-control-dropped", causal_match_unequal_control_dropped); __visit("meta.metabin.q-cochrane-ignored", meta_metabin_q_cochrane_ignored); __visit("meta.metabin.peto-no-continuity-correction", meta_metabin_peto_no_continuity_correction); __visit("meta.metacont.nonpositive-sd-e-c", meta_metacont_nonpositive_sd_e_c); __visit("meta.metamean.nonpositive-sd", meta_metamean_nonpositive_sd); __visit("meta.rma-glmm.na-studies-omitted", meta_rma_glmm_na_studies_omitted); __visit("meta.rma-glmm.umrs-nagq", meta_rma_glmm_umrs_nagq); __visit("meta.rma-glmm.saturated-model-failed", meta_rma_glmm_saturated_model_failed); __visit("meta.rma-mh.some-yi-vi-na", meta_rma_mh_some_yi_vi_na); __visit("meta.rma-mv.r-not-in-random", meta_rma_mv_r_not_in_random); __visit("meta.rma-mv.nonpositive-sampling-variance", meta_rma_mv_nonpositive_sampling_variance); __visit("meta.rma-mv.inner-factor-single-level", meta_rma_mv_inner_factor_single_level); __visit("meta.rma-mv.combinations-never-occurred", meta_rma_mv_combinations_never_occurred); __visit("meta.rma-mv.fixed-correlation-shrunk", meta_rma_mv_fixed_correlation_shrunk); __visit("meta.rma-mv.spatial-likelihood-flat", meta_rma_mv_spatial_likelihood_flat); __visit("meta.rma-robust.levels-ignored", meta_rma_robust_levels_ignored); __visit("optim.glm.irls-step-divergence", optim_glm_irls_step_divergence); __visit("optim.glm.irls-step-out-of-bounds", optim_glm_irls_step_out_of_bounds); __visit("optim.glm.irls-step-increasing-deviance", optim_glm_irls_step_increasing_deviance); __visit("optim.glm.irls-inner-loop-3", optim_glm_irls_inner_loop_3); __visit("optim.glm.separation-at-convergence", optim_glm_separation_at_convergence); __visit("optim.glm.boundary-stop", optim_glm_boundary_stop); __visit("optim.glm.null-deviance-nonconvergence", optim_glm_null_deviance_nonconvergence); __visit("htest.ansari.exact-p-ties", htest_ansari_exact_p_ties); __visit("htest.ansari.exact-ci-ties", htest_ansari_exact_ci_ties); __visit("htest.ansari.no-confidence-set", htest_ansari_no_confidence_set); __visit("htest.ansari.location-difference-no-set", htest_ansari_location_difference_no_set); __visit("htest.ansari.no-asymptotic-set-estimate", htest_ansari_no_asymptotic_set_estimate); __visit("htest.ansari.no-estimate", htest_ansari_no_estimate); __visit("htest.roc.ci-perfect-auc", htest_roc_ci_perfect_auc); __visit("htest.roc.bootstrap-na-ignored", htest_roc_bootstrap_na_ignored); __visit("htest.roc.test-perfect-auc", htest_roc_test_perfect_auc); __visit("htest.roc.curves-seem-paired", htest_roc_curves_seem_paired); __visit("htest.roc.delong-different-direction", htest_roc_delong_different_direction); __visit("htest.roc.venkatraman-different-direction", htest_roc_venkatraman_different_direction); __visit("htest.free1way.mu-length", htest_free1way_mu_length); __visit("htest.free1way.penalized-flat-unbounded", htest_free1way_penalized_flat_unbounded); __visit("htest.free1way.separated-groups", htest_free1way_separated_groups); __visit("htest.free1way.exact-permutation-unavailable", htest_free1way_exact_permutation_unavailable); __visit("htest.power.no-significance-level", htest_power_no_significance_level); __visit("htest.power.no-p1", htest_power_no_p1); __visit("htest.power.no-p2", htest_power_no_p2); __visit("htest.roc.variance-perfect-auc", htest_roc_variance_perfect_auc); __visit("htest.roc.unpaired-curves", htest_roc_unpaired_curves); __visit("htest.roc.cov-perfect-auc", htest_roc_cov_perfect_auc); __visit("models.glmnet.multinomial-measure", models_glmnet_multinomial_measure); __visit("models.glmnet.gaussian-measure", models_glmnet_gaussian_measure); __visit("models.glmnet.poisson-measure", models_glmnet_poisson_measure); __visit("models.glmnet.auc-fold-size", models_glmnet_auc_fold_size); __visit("models.mixed-confint.profile-na", models_mixed_confint_profile_na); __visit("models.mixed-confint.dispersion-profile-unavailable", models_mixed_confint_dispersion_profile_unavailable); __visit("models.aov.unbalanced-se", models_aov_unbalanced_se); __visit("models.aov.means-se-unimplemented", models_aov_means_se_unimplemented); __visit("models.clm.intercept-assumed", models_clm_intercept_assumed); __visit("models.clm.class-se-interval-disabled", models_clm_class_se_interval_disabled); __visit("models.clm.rank-deficient-prediction", models_clm_rank_deficient_prediction); __visit("models.coxph.cluster-ignored-robust-false", models_coxph_cluster_ignored_robust_false); __visit("models.coxph.no-events", models_coxph_no_events); __visit("models.survival.iteration-nonconvergence", models_survival_iteration_nonconvergence); __visit("models.coxph.infinite-coefficients", models_coxph_infinite_coefficients); __visit("models.meta-analysis.variance-ni-small", models_meta_analysis_variance_ni_small); __visit("models.meta-analysis.infinite-yi-vi-recoded", models_meta_analysis_infinite_yi_vi_recoded); __visit("models.splines.all-knots-left-boundary", models_splines_all_knots_left_boundary); __visit("models.splines.shoved-boundary-knots", models_splines_shoved_boundary_knots); __visit("models.splines.outside-boundary-knots", models_splines_outside_boundary_knots); __visit("models.survreg.invalid-status-na", models_survreg_invalid_status_na); __visit("models.survreg.invalid-interval-na", models_survreg_invalid_interval_na); __visit("models.bradley-terry.saturated-abilities", models_bradley_terry_saturated_abilities); __visit("models.bradley-terry.predictors-no-random-effects", models_bradley_terry_predictors_no_random_effects); __visit("models.glm-family.noninteger-binomial-counts", models_glm_family_noninteger_binomial_counts); __visit("models.glm-family.noninteger-binomial-successes", models_glm_family_noninteger_binomial_successes); __visit("models.lmer-anova.generic-names", models_lmer_anova_generic_names); __visit("models.lmer-anova.mixed-reml", models_lmer_anova_mixed_reml); __visit("models.multinom.separation-no-maximum", models_multinom_separation_no_maximum); __visit("models.multinom.newton-nonconvergence", models_multinom_newton_nonconvergence); __visit("descriptive.density.weights-not-normalized", descriptive_density_weights_not_normalized); __visit("descriptive.density.bandwidth-ignores-weights", descriptive_density_bandwidth_ignores_weights); __visit("descriptive.density.collapse-duplicate-grid", descriptive_density_collapse_duplicate_grid); __visit("descriptive.qcc.binomial-rounded-arl", descriptive_qcc_binomial_rounded_arl); __visit("descriptive.qcc.poisson-rounded-arl", descriptive_qcc_poisson_rounded_arl); __visit("descriptive.qcc.target-outside-specification", descriptive_qcc_target_outside_specification); __visit("descriptive.qcc.default-chart-type", descriptive_qcc_default_chart_type); __visit("causal.weightit.perfect-separation", causal_weightit_perfect_separation); __visit("io.delim.lossy-numeric-conversion", io_delim_lossy_numeric_conversion); __visit("models.gee.nonconvergence-iterations", models_gee_nonconvergence_iterations); __visit("models.nls.profile-limits-unavailable", models_nls_profile_limits_unavailable); __visit("models.nls.profile-limit-not-found", models_nls_profile_limit_not_found); __visit("models.rlm.nonconvergence-steps", models_rlm_nonconvergence_steps); __visit("models.aov.hf-epsilon-clamped", models_aov_hf_epsilon_clamped); __visit("models.aov-strata.singular-error-model", models_aov_strata_singular_error_model); __visit("models.car-anova.intercept-type3", models_car_anova_intercept_type3); __visit("models.clmm.variance-bound-zero", models_clmm_variance_bound_zero); __visit("models.coxme.integrated-likelihood-nonconvergence", models_coxme_integrated_likelihood_nonconvergence); __visit("models.formula.response-dropped", models_formula_response_dropped); __visit("models.glm-anova.theta-not-reestimated", models_glm_anova_theta_not_reestimated); __visit("models.lmer-test.rank-deficient-contrast", models_lmer_test_rank_deficient_contrast); __visit("models.mixed-simulate.parameters-unspecified", models_mixed_simulate_parameters_unspecified); __visit("models.mle.start-outside-constraints", models_mle_start_outside_constraints); __visit("models.rq.nonconvergence-limit", models_rq_nonconvergence_limit); __visit("models.step.perfect-fit-selection", models_step_perfect_fit_selection); __visit("models.nls.exact-fit-ci-unavailable", models_nls_exact_fit_ci_unavailable); __visit("models.rlm.majority-exact-fit", models_rlm_majority_exact_fit); __visit("htest.agreement.constant-item", htest_agreement_constant_item); __visit("htest.bland-altman.nonpositive-sd", htest_bland_altman_nonpositive_sd); __visit("htest.bland-altman.negative-between-variance", htest_bland_altman_negative_between_variance); __visit("htest.chisq.zero-marginal-simulation", htest_chisq_zero_marginal_simulation); __visit("htest.roc.coords-perfect-auc", htest_roc_coords_perfect_auc); __visit("htest.icc.perfect-fit", htest_icc_perfect_fit); __visit("htest.mcreg.passing-bablok-too-few-points", htest_mcreg_passing_bablok_too_few_points); __visit("htest.normality.pvalue-floor", htest_normality_pvalue_floor); __visit("io.delim.ambiguous-utf8-shift-jis", io_delim_ambiguous_utf8_shift_jis); __visit("io.haven.ambiguous-utf8-shift-jis", io_haven_ambiguous_utf8_shift_jis); __visit("htest.polycor.fewer-than-two-rows", htest_polycor_fewer_than_two_rows); __visit("htest.polycor.fewer-than-two-columns", htest_polycor_fewer_than_two_columns); __visit("htest.roc.response-more-than-two-levels", htest_roc_response_more_than_two_levels); __visit("htest.ttost.unequal-pairs", htest_ttost_unequal_pairs); __visit("htest.tost.equivalence-interval-excludes-zero", htest_tost_equivalence_interval_excludes_zero); __visit("htest.tost.met-higher-error-rate", htest_tost_met_higher_error_rate); __visit("htest.wilcox.zero-or-tied-ci-unavailable", htest_wilcox_zero_or_tied_ci_unavailable); __visit("htest.wilcox.conf-level-unachievable", htest_wilcox_conf_level_unachievable); __visit("htest.williams.two-sided-for-lookup", htest_williams_two_sided_for_lookup); __visit("htest.williams.two-sided-for-bootstrap", htest_williams_two_sided_for_bootstrap); __visit("io.readxl.coerce-boolean-to-numeric", io_readxl_coerce_boolean_to_numeric); __visit("io.readxl.expect-numeric-date", io_readxl_expect_numeric_date); __visit("io.readxl.expect-numeric-other", io_readxl_expect_numeric_other); __visit("io.readxl.coerce-text-to-numeric", io_readxl_coerce_text_to_numeric); __visit("io.readxl.coerce-numeric-to-date", io_readxl_coerce_numeric_to_date); __visit("io.readxl.expect-date-other", io_readxl_expect_date_other); __visit("io.readxl.expect-logical-other", io_readxl_expect_logical_other); __visit("meta.vcalc.nonpositive-definite-cluster", meta_vcalc_nonpositive_definite_cluster); __visit("meta.vcalc.rvars-ignored-arguments", meta_vcalc_rvars_ignored_arguments); __visit("meta.vcalc.missing-rvals-cluster", meta_vcalc_missing_rvals_cluster); __visit("io.delim.utf16-bom-encoding", io_delim_utf16_bom_encoding); __visit("io.delim.shift-jis-read-auto", io_delim_shift_jis_read_auto); __visit("io.delim.euc-jp-read-auto", io_delim_euc_jp_read_auto); __visit("meta.rma-mv.r-matrix-extra-levels", meta_rma_mv_r_matrix_extra_levels); __visit("meta.rma-mv.single-level-random-factor", meta_rma_mv_single_level_random_factor); __visit("meta.rma-mv.one-row-na-omitted", meta_rma_mv_one_row_na_omitted); __visit("meta.rma-mv.rows-na-omitted", meta_rma_mv_rows_na_omitted); __visit("meta.rma-mh.one-study-na-omitted", meta_rma_mh_one_study_na_omitted); __visit("meta.rma-mh.studies-na-omitted", meta_rma_mh_studies_na_omitted); __visit("models.aov-ez.missing-ids", models_aov_ez_missing_ids); __visit("models.aov-ez.hf-epsilon-undefined", models_aov_ez_hf_epsilon_undefined); __visit("models.aov-ez.hf-epsilon-undefined-corrected", models_aov_ez_hf_epsilon_undefined_corrected); __visit("models.aov-ez.error-ssp-singular", models_aov_ez_error_ssp_singular); __visit("models.aov-tables.non-factors-ignored", models_aov_tables_non_factors_ignored); __visit("models.clm.iteration-warning", models_clm_iteration_warning); __visit("models.clm.iteration-limit-warning", models_clm_iteration_limit_warning); __visit("models.clm.profile-upper-limit", models_clm_profile_upper_limit); __visit("models.clm.profile-lower-limit", models_clm_profile_lower_limit); __visit("models.multinom.empty-group", models_multinom_empty_group); __visit("models.multinom.zero-weight-group", models_multinom_zero_weight_group); __visit("models.multinom.rank-deficient-design", models_multinom_rank_deficient_design); __visit("models.step.combined-fit-rows", models_step_combined_fit_rows); __visit("models.step.drop1-quasi-family", models_step_drop1_quasi_family); __visit("models.step.add1-quasi-family", models_step_add1_quasi_family); __visit("causal.weightit.stabilize-unsupported-method", causal_weightit_stabilize_unsupported_method); __visit("causal.weightit.constant-weights", causal_weightit_constant_weights); __visit("causal.weightit.too-many-trim-focal-units", causal_weightit_too_many_trim_focal_units); __visit("multivariate.kmeans.quick-transfer-limit", multivariate_kmeans_quick_transfer_limit); __visit("multivariate.kmeans.nonconvergence-one", multivariate_kmeans_nonconvergence_one); __visit("multivariate.kmeans.nonconvergence-many", multivariate_kmeans_nonconvergence_many); __visit("multivariate.naive-bayes.type-mismatch", multivariate_naive_bayes_type_mismatch); __visit("smoothing.runmed.k-made-odd", smoothing_runmed_k_made_odd); __visit("smoothing.runmed.k-larger-than-n", smoothing_runmed_k_larger_than_n); __visit("io.stata.alias-variable-singular", io_stata_alias_variable_singular); __visit("io.stata.alias-variables-plural", io_stata_alias_variables_plural); __visit("io.stata.strl-format-release", io_stata_strl_format_release); __visit("io.haven.shift-jis-undeclared", io_haven_shift_jis_undeclared); __visit("io.haven.shift-jis-declared", io_haven_shift_jis_declared); __visit("io.haven.euc-jp-undeclared", io_haven_euc_jp_undeclared); __visit("io.haven.euc-jp-declared", io_haven_euc_jp_declared); __visit("io.haven.invalid-sequence-singular", io_haven_invalid_sequence_singular); __visit("io.haven.invalid-sequences-plural", io_haven_invalid_sequences_plural); __visit("models.coxph.infinite-coefficient-list", models_coxph_infinite_coefficient_list); __visit("models.coxph.infinite-coefficient-kind", models_coxph_infinite_coefficient_kind); __visit("models.glm.no-informative-observations", models_glm_no_informative_observations); __visit("models.glm.nonfinite-coefficients-iteration", models_glm_nonfinite_coefficients_iteration); __visit("models.glm-anova.model-nonconvergence", models_glm_anova_model_nonconvergence); __visit("models.glm-anova.f-test-family-inappropriate", models_glm_anova_f_test_family_inappropriate); __visit("models.formula.term-no-columns", models_formula_term_no_columns); __visit("models.formula-expr.df-too-small", models_formula_expr_df_too_small); __visit("models.glm-family.noninteger-poisson-response", models_glm_family_noninteger_poisson_response); __visit("htest.multiclass-roc.missing-decision-values", htest_multiclass_roc_missing_decision_values); __visit("htest.multiclass-roc.unknown-response-classes", htest_multiclass_roc_unknown_response_classes); __visit("htest.roc-var.bootstrap-na-count", htest_roc_var_bootstrap_na_count); __visit("htest.roc-var.ignored-arguments", htest_roc_var_ignored_arguments); __visit("htest.sample-size.optimal-near-nmax", htest_sample_size_optimal_near_nmax); __visit("htest.sample-size.too-few-designs", htest_sample_size_too_few_designs); __visit("descriptive.pivot.extra-pieces-discarded", descriptive_pivot_extra_pieces_discarded); __visit("descriptive.pivot.missing-pieces-filled", descriptive_pivot_missing_pieces_filled); __visit("timeseries.arima.optim-code", timeseries_arima_optim_code); __visit("plot.emmeans.comparison-discrepancy", plot_emmeans_comparison_discrepancy); __visit("smoothing.spline.invalid-df", smoothing_spline_invalid_df); __visit("models.anova-sequential.removed-responses", models_anova_sequential_removed_responses); __visit("models.competing-risks.omitted-cases", models_competing_risks_omitted_cases); __visit("models.mixed-confint.nothing-selected", models_mixed_confint_nothing_selected); __visit("htest.fisher.rounded-counts", htest_fisher_rounded_counts); __visit("models.warning.counted", models_warning_counted); __visit("models.mixed.predictor-scale-warning", models_mixed_predictor_scale_warning); __visit("htest.polycor.initial-correlation-bounded", htest_polycor_initial_correlation_bounded); __visit("htest.tost-extra.bootstrap-no-statistic", htest_tost_extra_bootstrap_no_statistic); __visit("io.delim.invalid-sequence-auto-one", io_delim_invalid_sequence_auto_one); __visit("io.delim.invalid-sequence-auto-many", io_delim_invalid_sequence_auto_many); __visit("io.delim.invalid-sequence-manual-one", io_delim_invalid_sequence_manual_one); __visit("io.delim.invalid-sequence-manual-many", io_delim_invalid_sequence_manual_many); __visit("io.delim.fullwidth-column-digits", io_delim_fullwidth_column_digits); __visit("io.delim.unclosed-quote-lines", io_delim_unclosed_quote_lines); __visit("io.delim.header-field-count", io_delim_header_field_count); __visit("io.delim.wide-record-one", io_delim_wide_record_one); __visit("io.delim.wide-record-many", io_delim_wide_record_many); __visit("io.delim.short-record-one", io_delim_short_record_one); __visit("io.delim.short-record-many", io_delim_short_record_many); __visit("io.delim.bad-column-value-one", io_delim_bad_column_value_one); __visit("io.delim.bad-column-values-many", io_delim_bad_column_values_many); __visit("io.delim.missing-row-names", io_delim_missing_row_names); __visit("io.delim.repeated-row-names-no-more", io_delim_repeated_row_names_no_more); __visit("io.delim.repeated-row-names-more", io_delim_repeated_row_names_more); __visit("io.delim.unicode-twin-column-names", io_delim_unicode_twin_column_names); __visit("io.delim.unicode-twin-column-values", io_delim_unicode_twin_column_values); __visit("models.splines.interior-knots-right-boundary", models_splines_interior_knots_right_boundary); __visit("causal.mediate.rank-deficient-prediction", causal_mediate_rank_deficient_prediction); __visit("io.haven.declared-utf8-invalid", io_haven_declared_utf8_invalid); __visit("multivariate.class-intervals.coarse-grid", multivariate_class_intervals_coarse_grid); __visit("models.emmeans.no-valid-sigma", models_emmeans_no_valid_sigma); __visit("models.emmeans.recycle-length", models_emmeans_recycle_length); __visit("models.lm.perfect-fit", models_lm_perfect_fit); __visit("models.lm.weighted-prediction-variance", models_lm_weighted_prediction_variance); __visit("models.mixed-bootstrap.extreme-order-statistics", models_mixed_bootstrap_extreme_order_statistics); __visit("models.glm-nb.no-overdispersion", models_glm_nb_no_overdispersion); __visit("models.glm-nb.truncated-at-zero", models_glm_nb_truncated_at_zero); __visit("models.glmer.vcov-fallback", models_glmer_vcov_fallback); __visit("models.glmer.separation-warning", models_glmer_separation_warning); __visit("models.glmnet.grouped-enforced", models_glmnet_grouped_enforced); __visit("models.glmnet.few-in-class", models_glmnet_few_in_class); __visit("htest.effect-size.missing-values", htest_effect_size_missing_values); __visit("htest.effect-size.two-unique-values", htest_effect_size_two_unique_values); __visit("htest.trend.not-exact", htest_trend_not_exact); __visit("htest.trend.ties", htest_trend_ties); __visit("descriptive.qcc.geometric-skew", descriptive_qcc_geometric_skew); __visit("htest.tost.smd-bound-warning", htest_tost_smd_bound_warning); __visit("models.survival.infinite-restricted-mean", models_survival_infinite_restricted_mean); __visit("causal.weightit.all-same-weights", causal_weightit_all_same_weights); __visit("causal.weightit.all-same-group-weights", causal_weightit_all_same_group_weights); __visit("causal.weightit.not-converged-glm", causal_weightit_not_converged_glm); __visit("causal.weightit.not-converged-cbps", causal_weightit_not_converged_cbps); __visit("causal.weightit.not-converged-ipt", causal_weightit_not_converged_ipt); __visit("causal.weightit.not-converged-ebal", causal_weightit_not_converged_ebal); __visit("causal.weightit.too-many-trim-units", causal_weightit_too_many_trim_units); __visit("models.glmnet.pmax-exceeded", models_glmnet_pmax_exceeded); __visit("htest.williams.ratio-outside-range", htest_williams_ratio_outside_range); __visit("models.mixed-predict.se-approximation", models_mixed_predict_se_approximation); __visit("models.rq.nonunique-solution", models_rq_nonunique_solution); __visit("htest.mcreg.nonconvergence-iterations", htest_mcreg_nonconvergence_iterations); __visit("htest.polycor.one-row-zero-marginal", htest_polycor_one_row_zero_marginal); __visit("htest.polycor.rows-zero-marginals", htest_polycor_rows_zero_marginals); __visit("htest.polycor.one-column-zero-marginal", htest_polycor_one_column_zero_marginal); __visit("htest.polycor.columns-zero-marginals", htest_polycor_columns_zero_marginals); __visit("htest.polycor.inadmissible-positive-correlation", htest_polycor_inadmissible_positive_correlation); __visit("htest.polycor.inadmissible-negative-correlation", htest_polycor_inadmissible_negative_correlation); __visit("models.clm.singular-hessian", models_clm_singular_hessian); __visit("models.clm.singular-hessian-relative-not-met", models_clm_singular_hessian_relative_not_met); __visit("models.glm-nb.alternation-limit", models_glm_nb_alternation_limit); __visit("models.clm.non-increasing-thresholds", models_clm_non_increasing_thresholds); __visit("models.clm.scale-gradient-nonconvergence", models_clm_scale_gradient_nonconvergence); __visit("models.levels.unknown-key", models_levels_unknown_key); __visit("htest.chisq.approximation-may-be-incorrect", htest_chisq_approximation_may_be_incorrect); __visit("htest.fisher.mean-relative-difference", htest_fisher_mean_relative_difference); __visit("htest.fisher.mean-absolute-difference", htest_fisher_mean_absolute_difference); __visit("models.mixed.bootstrap-runs-failed", models_mixed_bootstrap_runs_failed); __visit("linalg.lu.exact-singular-matrix", linalg_lu_exact_singular_matrix); __visit("linalg.matrix.length-rows", linalg_matrix_length_rows); __visit("linalg.matrix.length-columns", linalg_matrix_length_columns); __visit("linalg.matrix.length-dimensions", linalg_matrix_length_dimensions); __visit("linalg.bind.rows-length-mismatch", linalg_bind_rows_length_mismatch); __visit("linalg.bind.columns-length-mismatch", linalg_bind_columns_length_mismatch); __visit("models.contrasts.variable-absent", models_contrasts_variable_absent); __visit("models.warning.prefixed", models_warning_prefixed); __visit("models.clm.gradient-nonconvergence", models_clm_gradient_nonconvergence); __visit("models.clm.degenerate-hessian", models_clm_degenerate_hessian); __visit("models.sandwich.hc-singular-hat-values", models_sandwich_hc_singular_hat_values); __visit("models.sandwich.hc-unstable-hat-values", models_sandwich_hc_unstable_hat_values); __visit("models.lmer.zero-eigenvalues", models_lmer_zero_eigenvalues); __visit("models.lmer.zero-eigenvalue", models_lmer_zero_eigenvalue); __visit("models.rq.non-positive-fis", models_rq_non_positive_fis); __visit("models.rlm.deterministic-search-incomplete", models_rlm_deterministic_search_incomplete); __visit("meta.observations-dropped-missing", meta_observations_dropped_missing); __visit("linalg.chol.rank-deficient-not-positive", linalg_chol_rank_deficient_not_positive); __visit("multivariate.class-intervals.jittering", multivariate_class_intervals_jittering); __visit("meta.netmeta.missing-te", meta_netmeta_missing_te); __visit("multivariate.dist.na-coercion", multivariate_dist_na_coercion); __visit("timeseries.ets.frequency-too-high", timeseries_ets_frequency_too_high); __visit("timeseries.ets.not-enough-data-for-damping", timeseries_ets_not_enough_data_for_damping); __visit("timeseries.pvalue-greater-than-printed", timeseries_pvalue_greater_than_printed); __visit("timeseries.pvalue-smaller-than-printed", timeseries_pvalue_smaller_than_printed); __visit("timeseries.essentially-perfect-fit", timeseries_essentially_perfect_fit); __visit("htest.free1way.confidence-interval-failed", htest_free1way_confidence_interval_failed); __visit("models.glm.zero-weight-dispersion", models_glm_zero_weight_dispersion); __visit("linalg.kappa.one-norm-approximation", linalg_kappa_one_norm_approximation); __visit("htest.ks.approximate-pvalue-ties", htest_ks_approximate_pvalue_ties); __visit("htest.ks.ties-not-allowed-one-sample", htest_ks_ties_not_allowed_one_sample); __visit("htest.conover.ties-quantiles-corrected", htest_conover_ties_quantiles_corrected); __visit("htest.nemenyi.ties-pvalues-uncorrected", htest_nemenyi_ties_pvalues_uncorrected); __visit("htest.nemenyi.ties-chisq-corrected", htest_nemenyi_ties_chisq_corrected); __visit("htest.mcreg.resampling-x-identical", htest_mcreg_resampling_x_identical); __visit("htest.mcreg.resampling-x-or-y-identical", htest_mcreg_resampling_x_or_y_identical); __visit("htest.mcreg.analytical-intercept-undefined", htest_mcreg_analytical_intercept_undefined); __visit("htest.mcreg.analytical-slope-undefined", htest_mcreg_analytical_slope_undefined); __visit("htest.mcreg.resamples-zero-covariance", htest_mcreg_resamples_zero_covariance); __visit("htest.tost.standardized-difference-undefined", htest_tost_standardized_difference_undefined); __visit("models.loglin.nonconvergence", models_loglin_nonconvergence); __visit("htest.multiple-comparisons.ties-z-quantiles-corrected", htest_multiple_comparisons_ties_z_quantiles_corrected); __visit("multivariate.lda.empty-group", multivariate_lda_empty_group); __visit("linalg.matrix.nonempty-zero-extent", linalg_matrix_nonempty_zero_extent); __visit("models.aov-ez.singular-error-ssp", models_aov_ez_singular_error_ssp); __visit("timeseries.holt.damped-requires-optimal-init", timeseries_holt_damped_requires_optimal_init); __visit("linalg.kappa.norm-fallback", linalg_kappa_norm_fallback); __visit("models.aov-ez.multiple-observations-aggregated", models_aov_ez_multiple_observations_aggregated); __visit("optim.nlminb.na-function-evaluation", optim_nlminb_na_function_evaluation); __visit("timeseries.structts.optim-convergence-problem", timeseries_structts_optim_convergence_problem); __visit("descriptive.omega.ultra-heywood", descriptive_omega_ultra_heywood); __visit("descriptive.omega.one-factor-not-meaningful", descriptive_omega_one_factor_not_meaningful); __visit("meta.metagen.zero-seTE-replaced", meta_metagen_zero_seTE_replaced); __visit("models.nls.iteration-limit", models_nls_iteration_limit); __visit("models.nls.step-factor-minimum", models_nls_step_factor_minimum); __visit("multivariate.princomp.x-and-covmat", multivariate_princomp_x_and_covmat); __visit("models.polr.rank-deficient-design", models_polr_rank_deficient_design); __visit("meta.rma.mv.v-not-positive-definite", meta_rma_mv_v_not_positive_definite); __visit("models.survreg.exponential-fixed-scale", models_survreg_exponential_fixed_scale); __visit("distributions.multivariate.corr-and-sigma", distributions_multivariate_corr_and_sigma); __visit("htest.polyserial.y-fewer-than-two-levels", htest_polyserial_y_fewer_than_two_levels); __visit("io.sasxpt.trailing-blanks-padding", io_sasxpt_trailing_blanks_padding); __visit("models.rlm.minimum-c", models_rlm_minimum_c); __visit("meta.rma-glmm.model-not-relevant", meta_rma_glmm_model_not_relevant); __visit("meta.rma-glmm.experimental-measure", meta_rma_glmm_experimental_measure); __visit("descriptive.medpolish.nonconvergence-one-iteration", descriptive_medpolish_nonconvergence_one_iteration); __visit("descriptive.medpolish.nonconvergence-iterations", descriptive_medpolish_nonconvergence_iterations); __visit("meta.rma.redundant-predictors-dropped", meta_rma_redundant_predictors_dropped); __visit("meta.rma.intercept-coerced", meta_rma_intercept_coerced); __visit("htest.cronbach.items-negatively-correlated", htest_cronbach_items_negatively_correlated); __visit("htest.logtost.equivalence-interval-excludes-one", htest_logtost_equivalence_interval_excludes_one); __visit("timeseries.arima.na-delta-disabled", timeseries_arima_na_delta_disabled); __visit("timeseries.nsdiffs.frequency-too-low", timeseries_nsdiffs_frequency_too_low); __visit("smoothing.supsmu.nonfinite-observation-deleted", smoothing_supsmu_nonfinite_observation_deleted); __visit("multivariate.cmdscale.insufficient-positive-eigenvalues", multivariate_cmdscale_insufficient_positive_eigenvalues); __visit("meta.discomb.components-not-identifiable", meta_discomb_components_not_identifiable); __visit("numerics.integrate.nan-replaced-positive", numerics_integrate_nan_replaced_positive); __visit("numerics.integrate.inf-replaced-positive", numerics_integrate_inf_replaced_positive); __visit("numerics.integrate.neg-inf-replaced-negative", numerics_integrate_neg_inf_replaced_negative); __visit("numerics.integrate.not-converged-one-iteration", numerics_integrate_not_converged_one_iteration); __visit("numerics.integrate.not-converged-iterations", numerics_integrate_not_converged_iterations); __visit("smoothing.spline.endpoint-y-mismatch", smoothing_spline_endpoint_y_mismatch); __visit("models.lm.complete-loss-accuracy-modulus", models_lm_complete_loss_accuracy_modulus); __visit("htest.diagnostic.no-nonmissing-max", htest_diagnostic_no_nonmissing_max); __visit("linalg.cov2cor.nonfinite-diagonal", linalg_cov2cor_nonfinite_diagonal); __visit("htest.equivalence.true-difference-null-side", htest_equivalence_true_difference_null_side); __visit("meta.escalc.large-smd", meta_escalc_large_smd); __visit("htest.kendallw.coefficient-ties", htest_kendallw_coefficient_ties); __visit("models.anova.perfect-fit-unreliable", models_anova_perfect_fit_unreliable); __visit("smoothing.supsmu.nonfinite-observations-deleted", smoothing_supsmu_nonfinite_observations_deleted); __visit("models.coxph.tolerance-eps", models_coxph_tolerance_eps); __visit("models.survreg.rayleigh-fixed-scale", models_survreg_rayleigh_fixed_scale); __visit("timeseries.thetaf.missing-values-deleted", timeseries_thetaf_missing_values_deleted); __visit("models.lmer.reml-one-residual-df", models_lmer_reml_one_residual_df); __visit("timeseries.nsdiffs.test-failed", timeseries_nsdiffs_test_failed); __visit("models.mixed.single-level-grouping", models_mixed_single_level_grouping); __visit("models.mixed.levels-not-below-observations", models_mixed_levels_not_below_observations); __visit("models.lmer.observations-not-above-random-effects", models_lmer_observations_not_above_random_effects); __visit("models.glmer.observations-below-random-effects", models_glmer_observations_below_random_effects); __visit("models.mixed.few-grouping-levels", models_mixed_few_grouping_levels); __visit("models.lmer.observations-not-above-rank-z", models_lmer_observations_not_above_rank_z); __visit("models.glmer.observations-below-rank-z", models_glmer_observations_below_rank_z); __visit("models.mixed.rank-deficient-one-column", models_mixed_rank_deficient_one_column); __visit("models.mixed.rank-deficient-columns", models_mixed_rank_deficient_columns); __visit("models.mixed.predictor-scale-rescaled", models_mixed_predictor_scale_rescaled); __visit("models.mixed.boundary-singular-fit", models_mixed_boundary_singular_fit); __visit("models.glmer.response-constant", models_glmer_response_constant); __visit("htest.roc.ci-se-perfect-auc", htest_roc_ci_se_perfect_auc); __visit("htest.roc.ci-sp-perfect-auc", htest_roc_ci_sp_perfect_auc); __visit("htest.roc.ci-thresholds-perfect-auc", htest_roc_ci_thresholds_perfect_auc); __visit("meta.rma-mv.hessian-inversion-failed", meta_rma_mv_hessian_inversion_failed); __visit("models.simulate.prior-weights-ignored", models_simulate_prior_weights_ignored); __visit("timeseries.stlm.ets-seasonal-ignored", timeseries_stlm_ets_seasonal_ignored); __visit("models.lmer.negative-eigenvalues", models_lmer_negative_eigenvalues); __visit("models.lmer.negative-eigenvalue", models_lmer_negative_eigenvalue); __visit("models.survfit.offset-ignored", models_survfit_offset_ignored); __visit("htest.mcreg.jackknife-undefined", htest_mcreg_jackknife_undefined); __visit("models.mle.profile-higher-likelihood", models_mle_profile_higher_likelihood); __visit("multivariate.class-intervals.infinite-omitted", multivariate_class_intervals_infinite_omitted); __visit("smoothing.loess.no-positive-weight", smoothing_loess_no_positive_weight); __visit("smoothing.loess.unstable-interpolation", smoothing_loess_unstable_interpolation); __visit("smoothing.loess.few-values", smoothing_loess_few_values); __visit("smoothing.loess.robustness-weights", smoothing_loess_robustness_weights); __visit("smoothing.loess.uncertain-between", smoothing_loess_uncertain_between); __visit("htest.free1way.monte-carlo-permutation-unavailable", htest_free1way_monte_carlo_permutation_unavailable); __visit("htest.bland-altman.negative-between-variance-zou", htest_bland_altman_negative_between_variance_zou); __visit("descriptive.power-transform.two-values", descriptive_power_transform_two_values); __visit("descriptive.cusum.missing-statistic", descriptive_cusum_missing_statistic); __visit("descriptive.ewma.missing-statistic", descriptive_ewma_missing_statistic); __visit("htest.means.constant-groups", htest_means_constant_groups); __visit("htest.var-test.constant-groups", htest_var_test_constant_groups); __visit("htest.free1way.not-exchangeable", htest_free1way_not_exchangeable); __visit("htest.free1way.exact-permutation-unavailable-reason", htest_free1way_exact_permutation_unavailable_reason); __visit("htest.free1way.monte-carlo-permutation-unavailable-reason", htest_free1way_monte_carlo_permutation_unavailable_reason); __visit("htest.pairwise-prop.degenerate-pair", htest_pairwise_prop_degenerate_pair); __visit("htest.power-roc.partial-auc-ignored", htest_power_roc_partial_auc_ignored); __visit("models.clm.profile-upper-limit-not-followed", models_clm_profile_upper_limit_not_followed); __visit("models.clm.profile-lower-limit-not-followed", models_clm_profile_lower_limit_not_followed); __visit("models.clm.profile-upper-limit-jump", models_clm_profile_upper_limit_jump); __visit("models.clm.profile-lower-limit-jump", models_clm_profile_lower_limit_jump); __visit("models.clm.scale-origin-out-of-range", models_clm_scale_origin_out_of_range); __visit("models.rq.columns-alike", models_rq_columns_alike); __visit("models.clmm.design-rank-deficient-one", models_clmm_design_rank_deficient_one); __visit("models.clmm.design-rank-deficient", models_clmm_design_rank_deficient); __visit("models.clmm.standard-errors-unreliable", models_clmm_standard_errors_unreliable); __visit("models.design.duplicate-column-name", models_design_duplicate_column_name); __visit("models.design.duplicate-column-names", models_design_duplicate_column_names); __visit("models.emmeans.tukey-changed-to-sidak", models_emmeans_tukey_changed_to_sidak); __visit("models.rq.solution-not-verified", models_rq_solution_not_verified); __visit("multivariate.naive-bayes.no-standard-deviation", multivariate_naive_bayes_no_standard_deviation); __visit("timeseries.arima.no-standard-error", timeseries_arima_no_standard_error); __visit("timeseries.arima.unit-root-edge", timeseries_arima_unit_root_edge); __visit("timeseries.box-cox.negative-value-missing", timeseries_box_cox_negative_value_missing); __visit("timeseries.box-cox.negative-values-missing", timeseries_box_cox_negative_values_missing); __visit("timeseries.hw.damped-requires-optimal-init", timeseries_hw_damped_requires_optimal_init); __visit("timeseries.thetaf.nonpositive-additive", timeseries_thetaf_nonpositive_additive); __visit("timeseries.na-kalman.all-equal", timeseries_na_kalman_all_equal); __visit("io.haven.ascii-read-as-utf8", io_haven_ascii_read_as_utf8); __visit("models.clmm.no-ordinary-maximum", models_clmm_no_ordinary_maximum); __visit("models.gee.independence-no-solution", models_gee_independence_no_solution); __visit("htest.smooth-roc.density-on-one-point-controls", htest_smooth_roc_density_on_one_point_controls); __visit("htest.smooth-roc.density-on-one-point-cases", htest_smooth_roc_density_on_one_point_cases); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("timeseries.arima.fixed-parameters", timeseries_arima_fixed_parameters); __visit("optim.glm-fit.non-convergence", optim_glm_fit_non_convergence); __visit("optim.glm-fit.probabilities-boundary", optim_glm_fit_probabilities_boundary); __visit("optim.glm-fit.rates-zero", optim_glm_fit_rates_zero); __visit("models.fisher-scoring.non-convergence", models_fisher_scoring_non_convergence); __visit("models.newton-raphson.non-convergence", models_newton_raphson_non_convergence); __visit("multivariate.lda.collinear", multivariate_lda_collinear); __visit("multivariate.kmeans.empty-cluster", multivariate_kmeans_empty_cluster); __visit("numerics.non-finite-as-na", numerics_non_finite_as_na); __visit("meta.nan-produced", meta_nan_produced); __visit("statistics.zero-standard-deviation", statistics_zero_standard_deviation); __visit("timeseries.dm.negative-variance", timeseries_dm_negative_variance); __visit("timeseries.auto-arima.guerrero-positive", timeseries_auto_arima_guerrero_positive); __visit("timeseries.auto-arima.multiple-seasonal-differences", timeseries_auto_arima_multiple_seasonal_differences); __visit("timeseries.auto-arima.excessive-differences", timeseries_auto_arima_excessive_differences); __visit("timeseries.auto-arima.alpha-below-minimum", timeseries_auto_arima_alpha_below_minimum); __visit("timeseries.auto-arima.alpha-above-maximum", timeseries_auto_arima_alpha_above_maximum); __visit("causal.match.unequal-treated-control", causal_match_unequal_treated_control); __visit("causal.match.unequal-control-treated", causal_match_unequal_control_treated); __visit("causal.match.no-valid-matches", causal_match_no_valid_matches); __visit("causal.mediate.robust-se-ignored", causal_mediate_robust_se_ignored); __visit("io.delim.iso2022jp", io_delim_iso2022jp); __visit("io.delim.incomplete-final-line", io_delim_incomplete_final_line); __visit("io.delim.eof-in-quoted-string", io_delim_eof_in_quoted_string); __visit("io.delim.header-colnames-length", io_delim_header_colnames_length); __visit("io.delim.windows1252-fallback", io_delim_windows1252_fallback); __visit("io.delim.incomplete-header-line", io_delim_incomplete_header_line); __visit("io.readxl.date-before-1900", io_readxl_date_before_1900); __visit("io.readxl.impossible-1900-leap-day", io_readxl_impossible_1900_leap_day); __visit("io.readxl.date-out-of-range", io_readxl_date_out_of_range); __visit("io.haven.windows1252-fallback", io_haven_windows1252_fallback); __visit("multivariate.ckmeans.min-exceeds-unique", multivariate_ckmeans_min_exceeds_unique); __visit("multivariate.ckmeans.max-exceeds-unique", multivariate_ckmeans_max_exceeds_unique); __visit("multivariate.ckmeans.min-at-bound", multivariate_ckmeans_min_at_bound); __visit("multivariate.ckmeans.max-at-bound", multivariate_ckmeans_max_at_bound); __visit("multivariate.class-intervals.missing-values", multivariate_class_intervals_missing_values); __visit("multivariate.class-intervals.n-exceeds-distinct", multivariate_class_intervals_n_exceeds_distinct); __visit("multivariate.class-intervals.n-equals-distinct", multivariate_class_intervals_n_equals_distinct); __visit("multivariate.class-intervals.range-exceeds-breaks", multivariate_class_intervals_range_exceeds_breaks); __visit("multivariate.class-intervals.large-n-sampling", multivariate_class_intervals_large_n_sampling); __visit("smoothing.loess.span-and-enp-target", smoothing_loess_span_and_enp_target); __visit("smoothing.spline.cv-nonunique-x", smoothing_spline_cv_nonunique_x); __visit("optim.nlm.gradient-ignored", optim_nlm_gradient_ignored); __visit("optim.optim.bounds-method", optim_optim_bounds_method); __visit("optim.optim.nelder-mead-1d", optim_optim_nelder_mead_1d); __visit("optim.optim.lbfgsb-control-ignored", optim_optim_lbfgsb_control_ignored); __visit("optim.optim.integer-range-na", optim_optim_integer_range_na); __visit("causal.match.unequal-control-dropped", causal_match_unequal_control_dropped); __visit("meta.metabin.q-cochrane-ignored", meta_metabin_q_cochrane_ignored); __visit("meta.metabin.peto-no-continuity-correction", meta_metabin_peto_no_continuity_correction); __visit("meta.metacont.nonpositive-sd-e-c", meta_metacont_nonpositive_sd_e_c); __visit("meta.metamean.nonpositive-sd", meta_metamean_nonpositive_sd); __visit("meta.rma-glmm.na-studies-omitted", meta_rma_glmm_na_studies_omitted); __visit("meta.rma-glmm.umrs-nagq", meta_rma_glmm_umrs_nagq); __visit("meta.rma-glmm.saturated-model-failed", meta_rma_glmm_saturated_model_failed); __visit("meta.rma-mh.some-yi-vi-na", meta_rma_mh_some_yi_vi_na); __visit("meta.rma-mv.r-not-in-random", meta_rma_mv_r_not_in_random); __visit("meta.rma-mv.nonpositive-sampling-variance", meta_rma_mv_nonpositive_sampling_variance); __visit("meta.rma-mv.inner-factor-single-level", meta_rma_mv_inner_factor_single_level); __visit("meta.rma-mv.combinations-never-occurred", meta_rma_mv_combinations_never_occurred); __visit("meta.rma-mv.fixed-correlation-shrunk", meta_rma_mv_fixed_correlation_shrunk); __visit("meta.rma-mv.spatial-likelihood-flat", meta_rma_mv_spatial_likelihood_flat); __visit("meta.rma-robust.levels-ignored", meta_rma_robust_levels_ignored); __visit("optim.glm.irls-step-divergence", optim_glm_irls_step_divergence); __visit("optim.glm.irls-step-out-of-bounds", optim_glm_irls_step_out_of_bounds); __visit("optim.glm.irls-step-increasing-deviance", optim_glm_irls_step_increasing_deviance); __visit("optim.glm.irls-inner-loop-3", optim_glm_irls_inner_loop_3); __visit("optim.glm.separation-at-convergence", optim_glm_separation_at_convergence); __visit("optim.glm.boundary-stop", optim_glm_boundary_stop); __visit("optim.glm.null-deviance-nonconvergence", optim_glm_null_deviance_nonconvergence); __visit("htest.ansari.exact-p-ties", htest_ansari_exact_p_ties); __visit("htest.ansari.exact-ci-ties", htest_ansari_exact_ci_ties); __visit("htest.ansari.no-confidence-set", htest_ansari_no_confidence_set); __visit("htest.ansari.location-difference-no-set", htest_ansari_location_difference_no_set); __visit("htest.ansari.no-asymptotic-set-estimate", htest_ansari_no_asymptotic_set_estimate); __visit("htest.ansari.no-estimate", htest_ansari_no_estimate); __visit("htest.roc.ci-perfect-auc", htest_roc_ci_perfect_auc); __visit("htest.roc.bootstrap-na-ignored", htest_roc_bootstrap_na_ignored); __visit("htest.roc.test-perfect-auc", htest_roc_test_perfect_auc); __visit("htest.roc.curves-seem-paired", htest_roc_curves_seem_paired); __visit("htest.roc.delong-different-direction", htest_roc_delong_different_direction); __visit("htest.roc.venkatraman-different-direction", htest_roc_venkatraman_different_direction); __visit("htest.free1way.mu-length", htest_free1way_mu_length); __visit("htest.free1way.penalized-flat-unbounded", htest_free1way_penalized_flat_unbounded); __visit("htest.free1way.separated-groups", htest_free1way_separated_groups); __visit("htest.free1way.exact-permutation-unavailable", htest_free1way_exact_permutation_unavailable); __visit("htest.power.no-significance-level", htest_power_no_significance_level); __visit("htest.power.no-p1", htest_power_no_p1); __visit("htest.power.no-p2", htest_power_no_p2); __visit("htest.roc.variance-perfect-auc", htest_roc_variance_perfect_auc); __visit("htest.roc.unpaired-curves", htest_roc_unpaired_curves); __visit("htest.roc.cov-perfect-auc", htest_roc_cov_perfect_auc); __visit("models.glmnet.multinomial-measure", models_glmnet_multinomial_measure); __visit("models.glmnet.gaussian-measure", models_glmnet_gaussian_measure); __visit("models.glmnet.poisson-measure", models_glmnet_poisson_measure); __visit("models.glmnet.auc-fold-size", models_glmnet_auc_fold_size); __visit("models.mixed-confint.profile-na", models_mixed_confint_profile_na); __visit("models.mixed-confint.dispersion-profile-unavailable", models_mixed_confint_dispersion_profile_unavailable); __visit("models.aov.unbalanced-se", models_aov_unbalanced_se); __visit("models.aov.means-se-unimplemented", models_aov_means_se_unimplemented); __visit("models.clm.intercept-assumed", models_clm_intercept_assumed); __visit("models.clm.class-se-interval-disabled", models_clm_class_se_interval_disabled); __visit("models.clm.rank-deficient-prediction", models_clm_rank_deficient_prediction); __visit("models.coxph.cluster-ignored-robust-false", models_coxph_cluster_ignored_robust_false); __visit("models.coxph.no-events", models_coxph_no_events); __visit("models.survival.iteration-nonconvergence", models_survival_iteration_nonconvergence); __visit("models.coxph.infinite-coefficients", models_coxph_infinite_coefficients); __visit("models.meta-analysis.variance-ni-small", models_meta_analysis_variance_ni_small); __visit("models.meta-analysis.infinite-yi-vi-recoded", models_meta_analysis_infinite_yi_vi_recoded); __visit("models.splines.all-knots-left-boundary", models_splines_all_knots_left_boundary); __visit("models.splines.shoved-boundary-knots", models_splines_shoved_boundary_knots); __visit("models.splines.outside-boundary-knots", models_splines_outside_boundary_knots); __visit("models.survreg.invalid-status-na", models_survreg_invalid_status_na); __visit("models.survreg.invalid-interval-na", models_survreg_invalid_interval_na); __visit("models.bradley-terry.saturated-abilities", models_bradley_terry_saturated_abilities); __visit("models.bradley-terry.predictors-no-random-effects", models_bradley_terry_predictors_no_random_effects); __visit("models.glm-family.noninteger-binomial-counts", models_glm_family_noninteger_binomial_counts); __visit("models.glm-family.noninteger-binomial-successes", models_glm_family_noninteger_binomial_successes); __visit("models.lmer-anova.generic-names", models_lmer_anova_generic_names); __visit("models.lmer-anova.mixed-reml", models_lmer_anova_mixed_reml); __visit("models.multinom.separation-no-maximum", models_multinom_separation_no_maximum); __visit("models.multinom.newton-nonconvergence", models_multinom_newton_nonconvergence); __visit("descriptive.density.weights-not-normalized", descriptive_density_weights_not_normalized); __visit("descriptive.density.bandwidth-ignores-weights", descriptive_density_bandwidth_ignores_weights); __visit("descriptive.density.collapse-duplicate-grid", descriptive_density_collapse_duplicate_grid); __visit("descriptive.qcc.binomial-rounded-arl", descriptive_qcc_binomial_rounded_arl); __visit("descriptive.qcc.poisson-rounded-arl", descriptive_qcc_poisson_rounded_arl); __visit("descriptive.qcc.target-outside-specification", descriptive_qcc_target_outside_specification); __visit("descriptive.qcc.default-chart-type", descriptive_qcc_default_chart_type); __visit("causal.weightit.perfect-separation", causal_weightit_perfect_separation); __visit("io.delim.lossy-numeric-conversion", io_delim_lossy_numeric_conversion); __visit("models.gee.nonconvergence-iterations", models_gee_nonconvergence_iterations); __visit("models.nls.profile-limits-unavailable", models_nls_profile_limits_unavailable); __visit("models.nls.profile-limit-not-found", models_nls_profile_limit_not_found); __visit("models.rlm.nonconvergence-steps", models_rlm_nonconvergence_steps); __visit("models.aov.hf-epsilon-clamped", models_aov_hf_epsilon_clamped); __visit("models.aov-strata.singular-error-model", models_aov_strata_singular_error_model); __visit("models.car-anova.intercept-type3", models_car_anova_intercept_type3); __visit("models.clmm.variance-bound-zero", models_clmm_variance_bound_zero); __visit("models.coxme.integrated-likelihood-nonconvergence", models_coxme_integrated_likelihood_nonconvergence); __visit("models.formula.response-dropped", models_formula_response_dropped); __visit("models.glm-anova.theta-not-reestimated", models_glm_anova_theta_not_reestimated); __visit("models.lmer-test.rank-deficient-contrast", models_lmer_test_rank_deficient_contrast); __visit("models.mixed-simulate.parameters-unspecified", models_mixed_simulate_parameters_unspecified); __visit("models.mle.start-outside-constraints", models_mle_start_outside_constraints); __visit("models.rq.nonconvergence-limit", models_rq_nonconvergence_limit); __visit("models.step.perfect-fit-selection", models_step_perfect_fit_selection); __visit("models.nls.exact-fit-ci-unavailable", models_nls_exact_fit_ci_unavailable); __visit("models.rlm.majority-exact-fit", models_rlm_majority_exact_fit); __visit("htest.agreement.constant-item", htest_agreement_constant_item); __visit("htest.bland-altman.nonpositive-sd", htest_bland_altman_nonpositive_sd); __visit("htest.bland-altman.negative-between-variance", htest_bland_altman_negative_between_variance); __visit("htest.chisq.zero-marginal-simulation", htest_chisq_zero_marginal_simulation); __visit("htest.roc.coords-perfect-auc", htest_roc_coords_perfect_auc); __visit("htest.icc.perfect-fit", htest_icc_perfect_fit); __visit("htest.mcreg.passing-bablok-too-few-points", htest_mcreg_passing_bablok_too_few_points); __visit("htest.normality.pvalue-floor", htest_normality_pvalue_floor); __visit("io.delim.ambiguous-utf8-shift-jis", io_delim_ambiguous_utf8_shift_jis); __visit("io.haven.ambiguous-utf8-shift-jis", io_haven_ambiguous_utf8_shift_jis); __visit("htest.polycor.fewer-than-two-rows", htest_polycor_fewer_than_two_rows); __visit("htest.polycor.fewer-than-two-columns", htest_polycor_fewer_than_two_columns); __visit("htest.roc.response-more-than-two-levels", htest_roc_response_more_than_two_levels); __visit("htest.ttost.unequal-pairs", htest_ttost_unequal_pairs); __visit("htest.tost.equivalence-interval-excludes-zero", htest_tost_equivalence_interval_excludes_zero); __visit("htest.tost.met-higher-error-rate", htest_tost_met_higher_error_rate); __visit("htest.wilcox.zero-or-tied-ci-unavailable", htest_wilcox_zero_or_tied_ci_unavailable); __visit("htest.wilcox.conf-level-unachievable", htest_wilcox_conf_level_unachievable); __visit("htest.williams.two-sided-for-lookup", htest_williams_two_sided_for_lookup); __visit("htest.williams.two-sided-for-bootstrap", htest_williams_two_sided_for_bootstrap); __visit("io.readxl.coerce-boolean-to-numeric", io_readxl_coerce_boolean_to_numeric); __visit("io.readxl.expect-numeric-date", io_readxl_expect_numeric_date); __visit("io.readxl.expect-numeric-other", io_readxl_expect_numeric_other); __visit("io.readxl.coerce-text-to-numeric", io_readxl_coerce_text_to_numeric); __visit("io.readxl.coerce-numeric-to-date", io_readxl_coerce_numeric_to_date); __visit("io.readxl.expect-date-other", io_readxl_expect_date_other); __visit("io.readxl.expect-logical-other", io_readxl_expect_logical_other); __visit("meta.vcalc.nonpositive-definite-cluster", meta_vcalc_nonpositive_definite_cluster); __visit("meta.vcalc.rvars-ignored-arguments", meta_vcalc_rvars_ignored_arguments); __visit("meta.vcalc.missing-rvals-cluster", meta_vcalc_missing_rvals_cluster); __visit("io.delim.utf16-bom-encoding", io_delim_utf16_bom_encoding); __visit("io.delim.shift-jis-read-auto", io_delim_shift_jis_read_auto); __visit("io.delim.euc-jp-read-auto", io_delim_euc_jp_read_auto); __visit("meta.rma-mv.r-matrix-extra-levels", meta_rma_mv_r_matrix_extra_levels); __visit("meta.rma-mv.single-level-random-factor", meta_rma_mv_single_level_random_factor); __visit("meta.rma-mv.one-row-na-omitted", meta_rma_mv_one_row_na_omitted); __visit("meta.rma-mv.rows-na-omitted", meta_rma_mv_rows_na_omitted); __visit("meta.rma-mh.one-study-na-omitted", meta_rma_mh_one_study_na_omitted); __visit("meta.rma-mh.studies-na-omitted", meta_rma_mh_studies_na_omitted); __visit("models.aov-ez.missing-ids", models_aov_ez_missing_ids); __visit("models.aov-ez.hf-epsilon-undefined", models_aov_ez_hf_epsilon_undefined); __visit("models.aov-ez.hf-epsilon-undefined-corrected", models_aov_ez_hf_epsilon_undefined_corrected); __visit("models.aov-ez.error-ssp-singular", models_aov_ez_error_ssp_singular); __visit("models.aov-tables.non-factors-ignored", models_aov_tables_non_factors_ignored); __visit("models.clm.iteration-warning", models_clm_iteration_warning); __visit("models.clm.iteration-limit-warning", models_clm_iteration_limit_warning); __visit("models.clm.profile-upper-limit", models_clm_profile_upper_limit); __visit("models.clm.profile-lower-limit", models_clm_profile_lower_limit); __visit("models.multinom.empty-group", models_multinom_empty_group); __visit("models.multinom.zero-weight-group", models_multinom_zero_weight_group); __visit("models.multinom.rank-deficient-design", models_multinom_rank_deficient_design); __visit("models.step.combined-fit-rows", models_step_combined_fit_rows); __visit("models.step.drop1-quasi-family", models_step_drop1_quasi_family); __visit("models.step.add1-quasi-family", models_step_add1_quasi_family); __visit("causal.weightit.stabilize-unsupported-method", causal_weightit_stabilize_unsupported_method); __visit("causal.weightit.constant-weights", causal_weightit_constant_weights); __visit("causal.weightit.too-many-trim-focal-units", causal_weightit_too_many_trim_focal_units); __visit("multivariate.kmeans.quick-transfer-limit", multivariate_kmeans_quick_transfer_limit); __visit("multivariate.kmeans.nonconvergence-one", multivariate_kmeans_nonconvergence_one); __visit("multivariate.kmeans.nonconvergence-many", multivariate_kmeans_nonconvergence_many); __visit("multivariate.naive-bayes.type-mismatch", multivariate_naive_bayes_type_mismatch); __visit("smoothing.runmed.k-made-odd", smoothing_runmed_k_made_odd); __visit("smoothing.runmed.k-larger-than-n", smoothing_runmed_k_larger_than_n); __visit("io.stata.alias-variable-singular", io_stata_alias_variable_singular); __visit("io.stata.alias-variables-plural", io_stata_alias_variables_plural); __visit("io.stata.strl-format-release", io_stata_strl_format_release); __visit("io.haven.shift-jis-undeclared", io_haven_shift_jis_undeclared); __visit("io.haven.shift-jis-declared", io_haven_shift_jis_declared); __visit("io.haven.euc-jp-undeclared", io_haven_euc_jp_undeclared); __visit("io.haven.euc-jp-declared", io_haven_euc_jp_declared); __visit("io.haven.invalid-sequence-singular", io_haven_invalid_sequence_singular); __visit("io.haven.invalid-sequences-plural", io_haven_invalid_sequences_plural); __visit("models.coxph.infinite-coefficient-list", models_coxph_infinite_coefficient_list); __visit("models.coxph.infinite-coefficient-kind", models_coxph_infinite_coefficient_kind); __visit("models.glm.no-informative-observations", models_glm_no_informative_observations); __visit("models.glm.nonfinite-coefficients-iteration", models_glm_nonfinite_coefficients_iteration); __visit("models.glm-anova.model-nonconvergence", models_glm_anova_model_nonconvergence); __visit("models.glm-anova.f-test-family-inappropriate", models_glm_anova_f_test_family_inappropriate); __visit("models.formula.term-no-columns", models_formula_term_no_columns); __visit("models.formula-expr.df-too-small", models_formula_expr_df_too_small); __visit("models.glm-family.noninteger-poisson-response", models_glm_family_noninteger_poisson_response); __visit("htest.multiclass-roc.missing-decision-values", htest_multiclass_roc_missing_decision_values); __visit("htest.multiclass-roc.unknown-response-classes", htest_multiclass_roc_unknown_response_classes); __visit("htest.roc-var.bootstrap-na-count", htest_roc_var_bootstrap_na_count); __visit("htest.roc-var.ignored-arguments", htest_roc_var_ignored_arguments); __visit("htest.sample-size.optimal-near-nmax", htest_sample_size_optimal_near_nmax); __visit("htest.sample-size.too-few-designs", htest_sample_size_too_few_designs); __visit("descriptive.pivot.extra-pieces-discarded", descriptive_pivot_extra_pieces_discarded); __visit("descriptive.pivot.missing-pieces-filled", descriptive_pivot_missing_pieces_filled); __visit("timeseries.arima.optim-code", timeseries_arima_optim_code); __visit("plot.emmeans.comparison-discrepancy", plot_emmeans_comparison_discrepancy); __visit("smoothing.spline.invalid-df", smoothing_spline_invalid_df); __visit("models.anova-sequential.removed-responses", models_anova_sequential_removed_responses); __visit("models.competing-risks.omitted-cases", models_competing_risks_omitted_cases); __visit("models.mixed-confint.nothing-selected", models_mixed_confint_nothing_selected); __visit("htest.fisher.rounded-counts", htest_fisher_rounded_counts); __visit("models.warning.counted", models_warning_counted); __visit("models.mixed.predictor-scale-warning", models_mixed_predictor_scale_warning); __visit("htest.polycor.initial-correlation-bounded", htest_polycor_initial_correlation_bounded); __visit("htest.tost-extra.bootstrap-no-statistic", htest_tost_extra_bootstrap_no_statistic); __visit("io.delim.invalid-sequence-auto-one", io_delim_invalid_sequence_auto_one); __visit("io.delim.invalid-sequence-auto-many", io_delim_invalid_sequence_auto_many); __visit("io.delim.invalid-sequence-manual-one", io_delim_invalid_sequence_manual_one); __visit("io.delim.invalid-sequence-manual-many", io_delim_invalid_sequence_manual_many); __visit("io.delim.fullwidth-column-digits", io_delim_fullwidth_column_digits); __visit("io.delim.unclosed-quote-lines", io_delim_unclosed_quote_lines); __visit("io.delim.header-field-count", io_delim_header_field_count); __visit("io.delim.wide-record-one", io_delim_wide_record_one); __visit("io.delim.wide-record-many", io_delim_wide_record_many); __visit("io.delim.short-record-one", io_delim_short_record_one); __visit("io.delim.short-record-many", io_delim_short_record_many); __visit("io.delim.bad-column-value-one", io_delim_bad_column_value_one); __visit("io.delim.bad-column-values-many", io_delim_bad_column_values_many); __visit("io.delim.missing-row-names", io_delim_missing_row_names); __visit("io.delim.repeated-row-names-no-more", io_delim_repeated_row_names_no_more); __visit("io.delim.repeated-row-names-more", io_delim_repeated_row_names_more); __visit("io.delim.unicode-twin-column-names", io_delim_unicode_twin_column_names); __visit("io.delim.unicode-twin-column-values", io_delim_unicode_twin_column_values); __visit("models.splines.interior-knots-right-boundary", models_splines_interior_knots_right_boundary); __visit("causal.mediate.rank-deficient-prediction", causal_mediate_rank_deficient_prediction); __visit("io.haven.declared-utf8-invalid", io_haven_declared_utf8_invalid); __visit("multivariate.class-intervals.coarse-grid", multivariate_class_intervals_coarse_grid); __visit("models.emmeans.no-valid-sigma", models_emmeans_no_valid_sigma); __visit("models.emmeans.recycle-length", models_emmeans_recycle_length); __visit("models.lm.perfect-fit", models_lm_perfect_fit); __visit("models.lm.weighted-prediction-variance", models_lm_weighted_prediction_variance); __visit("models.mixed-bootstrap.extreme-order-statistics", models_mixed_bootstrap_extreme_order_statistics); __visit("models.glm-nb.no-overdispersion", models_glm_nb_no_overdispersion); __visit("models.glm-nb.truncated-at-zero", models_glm_nb_truncated_at_zero); __visit("models.glmer.vcov-fallback", models_glmer_vcov_fallback); __visit("models.glmer.separation-warning", models_glmer_separation_warning); __visit("models.glmnet.grouped-enforced", models_glmnet_grouped_enforced); __visit("models.glmnet.few-in-class", models_glmnet_few_in_class); __visit("htest.effect-size.missing-values", htest_effect_size_missing_values); __visit("htest.effect-size.two-unique-values", htest_effect_size_two_unique_values); __visit("htest.trend.not-exact", htest_trend_not_exact); __visit("htest.trend.ties", htest_trend_ties); __visit("descriptive.qcc.geometric-skew", descriptive_qcc_geometric_skew); __visit("htest.tost.smd-bound-warning", htest_tost_smd_bound_warning); __visit("models.survival.infinite-restricted-mean", models_survival_infinite_restricted_mean); __visit("causal.weightit.all-same-weights", causal_weightit_all_same_weights); __visit("causal.weightit.all-same-group-weights", causal_weightit_all_same_group_weights); __visit("causal.weightit.not-converged-glm", causal_weightit_not_converged_glm); __visit("causal.weightit.not-converged-cbps", causal_weightit_not_converged_cbps); __visit("causal.weightit.not-converged-ipt", causal_weightit_not_converged_ipt); __visit("causal.weightit.not-converged-ebal", causal_weightit_not_converged_ebal); __visit("causal.weightit.too-many-trim-units", causal_weightit_too_many_trim_units); __visit("models.glmnet.pmax-exceeded", models_glmnet_pmax_exceeded); __visit("htest.williams.ratio-outside-range", htest_williams_ratio_outside_range); __visit("models.mixed-predict.se-approximation", models_mixed_predict_se_approximation); __visit("models.rq.nonunique-solution", models_rq_nonunique_solution); __visit("htest.mcreg.nonconvergence-iterations", htest_mcreg_nonconvergence_iterations); __visit("htest.polycor.one-row-zero-marginal", htest_polycor_one_row_zero_marginal); __visit("htest.polycor.rows-zero-marginals", htest_polycor_rows_zero_marginals); __visit("htest.polycor.one-column-zero-marginal", htest_polycor_one_column_zero_marginal); __visit("htest.polycor.columns-zero-marginals", htest_polycor_columns_zero_marginals); __visit("htest.polycor.inadmissible-positive-correlation", htest_polycor_inadmissible_positive_correlation); __visit("htest.polycor.inadmissible-negative-correlation", htest_polycor_inadmissible_negative_correlation); __visit("models.clm.singular-hessian", models_clm_singular_hessian); __visit("models.clm.singular-hessian-relative-not-met", models_clm_singular_hessian_relative_not_met); __visit("models.glm-nb.alternation-limit", models_glm_nb_alternation_limit); __visit("models.clm.non-increasing-thresholds", models_clm_non_increasing_thresholds); __visit("models.clm.scale-gradient-nonconvergence", models_clm_scale_gradient_nonconvergence); __visit("models.levels.unknown-key", models_levels_unknown_key); __visit("htest.chisq.approximation-may-be-incorrect", htest_chisq_approximation_may_be_incorrect); __visit("htest.fisher.mean-relative-difference", htest_fisher_mean_relative_difference); __visit("htest.fisher.mean-absolute-difference", htest_fisher_mean_absolute_difference); __visit("models.mixed.bootstrap-runs-failed", models_mixed_bootstrap_runs_failed); __visit("linalg.lu.exact-singular-matrix", linalg_lu_exact_singular_matrix); __visit("linalg.matrix.length-rows", linalg_matrix_length_rows); __visit("linalg.matrix.length-columns", linalg_matrix_length_columns); __visit("linalg.matrix.length-dimensions", linalg_matrix_length_dimensions); __visit("linalg.bind.rows-length-mismatch", linalg_bind_rows_length_mismatch); __visit("linalg.bind.columns-length-mismatch", linalg_bind_columns_length_mismatch); __visit("models.contrasts.variable-absent", models_contrasts_variable_absent); __visit("models.warning.prefixed", models_warning_prefixed); __visit("models.clm.gradient-nonconvergence", models_clm_gradient_nonconvergence); __visit("models.clm.degenerate-hessian", models_clm_degenerate_hessian); __visit("models.sandwich.hc-singular-hat-values", models_sandwich_hc_singular_hat_values); __visit("models.sandwich.hc-unstable-hat-values", models_sandwich_hc_unstable_hat_values); __visit("models.lmer.zero-eigenvalues", models_lmer_zero_eigenvalues); __visit("models.lmer.zero-eigenvalue", models_lmer_zero_eigenvalue); __visit("models.rq.non-positive-fis", models_rq_non_positive_fis); __visit("models.rlm.deterministic-search-incomplete", models_rlm_deterministic_search_incomplete); __visit("meta.observations-dropped-missing", meta_observations_dropped_missing); __visit("linalg.chol.rank-deficient-not-positive", linalg_chol_rank_deficient_not_positive); __visit("multivariate.class-intervals.jittering", multivariate_class_intervals_jittering); __visit("meta.netmeta.missing-te", meta_netmeta_missing_te); __visit("multivariate.dist.na-coercion", multivariate_dist_na_coercion); __visit("timeseries.ets.frequency-too-high", timeseries_ets_frequency_too_high); __visit("timeseries.ets.not-enough-data-for-damping", timeseries_ets_not_enough_data_for_damping); __visit("timeseries.pvalue-greater-than-printed", timeseries_pvalue_greater_than_printed); __visit("timeseries.pvalue-smaller-than-printed", timeseries_pvalue_smaller_than_printed); __visit("timeseries.essentially-perfect-fit", timeseries_essentially_perfect_fit); __visit("htest.free1way.confidence-interval-failed", htest_free1way_confidence_interval_failed); __visit("models.glm.zero-weight-dispersion", models_glm_zero_weight_dispersion); __visit("linalg.kappa.one-norm-approximation", linalg_kappa_one_norm_approximation); __visit("htest.ks.approximate-pvalue-ties", htest_ks_approximate_pvalue_ties); __visit("htest.ks.ties-not-allowed-one-sample", htest_ks_ties_not_allowed_one_sample); __visit("htest.conover.ties-quantiles-corrected", htest_conover_ties_quantiles_corrected); __visit("htest.nemenyi.ties-pvalues-uncorrected", htest_nemenyi_ties_pvalues_uncorrected); __visit("htest.nemenyi.ties-chisq-corrected", htest_nemenyi_ties_chisq_corrected); __visit("htest.mcreg.resampling-x-identical", htest_mcreg_resampling_x_identical); __visit("htest.mcreg.resampling-x-or-y-identical", htest_mcreg_resampling_x_or_y_identical); __visit("htest.mcreg.analytical-intercept-undefined", htest_mcreg_analytical_intercept_undefined); __visit("htest.mcreg.analytical-slope-undefined", htest_mcreg_analytical_slope_undefined); __visit("htest.mcreg.resamples-zero-covariance", htest_mcreg_resamples_zero_covariance); __visit("htest.tost.standardized-difference-undefined", htest_tost_standardized_difference_undefined); __visit("models.loglin.nonconvergence", models_loglin_nonconvergence); __visit("htest.multiple-comparisons.ties-z-quantiles-corrected", htest_multiple_comparisons_ties_z_quantiles_corrected); __visit("multivariate.lda.empty-group", multivariate_lda_empty_group); __visit("linalg.matrix.nonempty-zero-extent", linalg_matrix_nonempty_zero_extent); __visit("models.aov-ez.singular-error-ssp", models_aov_ez_singular_error_ssp); __visit("timeseries.holt.damped-requires-optimal-init", timeseries_holt_damped_requires_optimal_init); __visit("linalg.kappa.norm-fallback", linalg_kappa_norm_fallback); __visit("models.aov-ez.multiple-observations-aggregated", models_aov_ez_multiple_observations_aggregated); __visit("optim.nlminb.na-function-evaluation", optim_nlminb_na_function_evaluation); __visit("timeseries.structts.optim-convergence-problem", timeseries_structts_optim_convergence_problem); __visit("descriptive.omega.ultra-heywood", descriptive_omega_ultra_heywood); __visit("descriptive.omega.one-factor-not-meaningful", descriptive_omega_one_factor_not_meaningful); __visit("meta.metagen.zero-seTE-replaced", meta_metagen_zero_seTE_replaced); __visit("models.nls.iteration-limit", models_nls_iteration_limit); __visit("models.nls.step-factor-minimum", models_nls_step_factor_minimum); __visit("multivariate.princomp.x-and-covmat", multivariate_princomp_x_and_covmat); __visit("models.polr.rank-deficient-design", models_polr_rank_deficient_design); __visit("meta.rma.mv.v-not-positive-definite", meta_rma_mv_v_not_positive_definite); __visit("models.survreg.exponential-fixed-scale", models_survreg_exponential_fixed_scale); __visit("distributions.multivariate.corr-and-sigma", distributions_multivariate_corr_and_sigma); __visit("htest.polyserial.y-fewer-than-two-levels", htest_polyserial_y_fewer_than_two_levels); __visit("io.sasxpt.trailing-blanks-padding", io_sasxpt_trailing_blanks_padding); __visit("models.rlm.minimum-c", models_rlm_minimum_c); __visit("meta.rma-glmm.model-not-relevant", meta_rma_glmm_model_not_relevant); __visit("meta.rma-glmm.experimental-measure", meta_rma_glmm_experimental_measure); __visit("descriptive.medpolish.nonconvergence-one-iteration", descriptive_medpolish_nonconvergence_one_iteration); __visit("descriptive.medpolish.nonconvergence-iterations", descriptive_medpolish_nonconvergence_iterations); __visit("meta.rma.redundant-predictors-dropped", meta_rma_redundant_predictors_dropped); __visit("meta.rma.intercept-coerced", meta_rma_intercept_coerced); __visit("htest.cronbach.items-negatively-correlated", htest_cronbach_items_negatively_correlated); __visit("htest.logtost.equivalence-interval-excludes-one", htest_logtost_equivalence_interval_excludes_one); __visit("timeseries.arima.na-delta-disabled", timeseries_arima_na_delta_disabled); __visit("timeseries.nsdiffs.frequency-too-low", timeseries_nsdiffs_frequency_too_low); __visit("smoothing.supsmu.nonfinite-observation-deleted", smoothing_supsmu_nonfinite_observation_deleted); __visit("multivariate.cmdscale.insufficient-positive-eigenvalues", multivariate_cmdscale_insufficient_positive_eigenvalues); __visit("meta.discomb.components-not-identifiable", meta_discomb_components_not_identifiable); __visit("numerics.integrate.nan-replaced-positive", numerics_integrate_nan_replaced_positive); __visit("numerics.integrate.inf-replaced-positive", numerics_integrate_inf_replaced_positive); __visit("numerics.integrate.neg-inf-replaced-negative", numerics_integrate_neg_inf_replaced_negative); __visit("numerics.integrate.not-converged-one-iteration", numerics_integrate_not_converged_one_iteration); __visit("numerics.integrate.not-converged-iterations", numerics_integrate_not_converged_iterations); __visit("smoothing.spline.endpoint-y-mismatch", smoothing_spline_endpoint_y_mismatch); __visit("models.lm.complete-loss-accuracy-modulus", models_lm_complete_loss_accuracy_modulus); __visit("htest.diagnostic.no-nonmissing-max", htest_diagnostic_no_nonmissing_max); __visit("linalg.cov2cor.nonfinite-diagonal", linalg_cov2cor_nonfinite_diagonal); __visit("htest.equivalence.true-difference-null-side", htest_equivalence_true_difference_null_side); __visit("meta.escalc.large-smd", meta_escalc_large_smd); __visit("htest.kendallw.coefficient-ties", htest_kendallw_coefficient_ties); __visit("models.anova.perfect-fit-unreliable", models_anova_perfect_fit_unreliable); __visit("smoothing.supsmu.nonfinite-observations-deleted", smoothing_supsmu_nonfinite_observations_deleted); __visit("models.coxph.tolerance-eps", models_coxph_tolerance_eps); __visit("models.survreg.rayleigh-fixed-scale", models_survreg_rayleigh_fixed_scale); __visit("timeseries.thetaf.missing-values-deleted", timeseries_thetaf_missing_values_deleted); __visit("models.lmer.reml-one-residual-df", models_lmer_reml_one_residual_df); __visit("timeseries.nsdiffs.test-failed", timeseries_nsdiffs_test_failed); __visit("models.mixed.single-level-grouping", models_mixed_single_level_grouping); __visit("models.mixed.levels-not-below-observations", models_mixed_levels_not_below_observations); __visit("models.lmer.observations-not-above-random-effects", models_lmer_observations_not_above_random_effects); __visit("models.glmer.observations-below-random-effects", models_glmer_observations_below_random_effects); __visit("models.mixed.few-grouping-levels", models_mixed_few_grouping_levels); __visit("models.lmer.observations-not-above-rank-z", models_lmer_observations_not_above_rank_z); __visit("models.glmer.observations-below-rank-z", models_glmer_observations_below_rank_z); __visit("models.mixed.rank-deficient-one-column", models_mixed_rank_deficient_one_column); __visit("models.mixed.rank-deficient-columns", models_mixed_rank_deficient_columns); __visit("models.mixed.predictor-scale-rescaled", models_mixed_predictor_scale_rescaled); __visit("models.mixed.boundary-singular-fit", models_mixed_boundary_singular_fit); __visit("models.glmer.response-constant", models_glmer_response_constant); __visit("htest.roc.ci-se-perfect-auc", htest_roc_ci_se_perfect_auc); __visit("htest.roc.ci-sp-perfect-auc", htest_roc_ci_sp_perfect_auc); __visit("htest.roc.ci-thresholds-perfect-auc", htest_roc_ci_thresholds_perfect_auc); __visit("meta.rma-mv.hessian-inversion-failed", meta_rma_mv_hessian_inversion_failed); __visit("models.simulate.prior-weights-ignored", models_simulate_prior_weights_ignored); __visit("timeseries.stlm.ets-seasonal-ignored", timeseries_stlm_ets_seasonal_ignored); __visit("models.lmer.negative-eigenvalues", models_lmer_negative_eigenvalues); __visit("models.lmer.negative-eigenvalue", models_lmer_negative_eigenvalue); __visit("models.survfit.offset-ignored", models_survfit_offset_ignored); __visit("htest.mcreg.jackknife-undefined", htest_mcreg_jackknife_undefined); __visit("models.mle.profile-higher-likelihood", models_mle_profile_higher_likelihood); __visit("multivariate.class-intervals.infinite-omitted", multivariate_class_intervals_infinite_omitted); __visit("smoothing.loess.no-positive-weight", smoothing_loess_no_positive_weight); __visit("smoothing.loess.unstable-interpolation", smoothing_loess_unstable_interpolation); __visit("smoothing.loess.few-values", smoothing_loess_few_values); __visit("smoothing.loess.robustness-weights", smoothing_loess_robustness_weights); __visit("smoothing.loess.uncertain-between", smoothing_loess_uncertain_between); __visit("htest.free1way.monte-carlo-permutation-unavailable", htest_free1way_monte_carlo_permutation_unavailable); __visit("htest.bland-altman.negative-between-variance-zou", htest_bland_altman_negative_between_variance_zou); __visit("descriptive.power-transform.two-values", descriptive_power_transform_two_values); __visit("descriptive.cusum.missing-statistic", descriptive_cusum_missing_statistic); __visit("descriptive.ewma.missing-statistic", descriptive_ewma_missing_statistic); __visit("htest.means.constant-groups", htest_means_constant_groups); __visit("htest.var-test.constant-groups", htest_var_test_constant_groups); __visit("htest.free1way.not-exchangeable", htest_free1way_not_exchangeable); __visit("htest.free1way.exact-permutation-unavailable-reason", htest_free1way_exact_permutation_unavailable_reason); __visit("htest.free1way.monte-carlo-permutation-unavailable-reason", htest_free1way_monte_carlo_permutation_unavailable_reason); __visit("htest.pairwise-prop.degenerate-pair", htest_pairwise_prop_degenerate_pair); __visit("htest.power-roc.partial-auc-ignored", htest_power_roc_partial_auc_ignored); __visit("models.clm.profile-upper-limit-not-followed", models_clm_profile_upper_limit_not_followed); __visit("models.clm.profile-lower-limit-not-followed", models_clm_profile_lower_limit_not_followed); __visit("models.clm.profile-upper-limit-jump", models_clm_profile_upper_limit_jump); __visit("models.clm.profile-lower-limit-jump", models_clm_profile_lower_limit_jump); __visit("models.clm.scale-origin-out-of-range", models_clm_scale_origin_out_of_range); __visit("models.rq.columns-alike", models_rq_columns_alike); __visit("models.clmm.design-rank-deficient-one", models_clmm_design_rank_deficient_one); __visit("models.clmm.design-rank-deficient", models_clmm_design_rank_deficient); __visit("models.clmm.standard-errors-unreliable", models_clmm_standard_errors_unreliable); __visit("models.design.duplicate-column-name", models_design_duplicate_column_name); __visit("models.design.duplicate-column-names", models_design_duplicate_column_names); __visit("models.emmeans.tukey-changed-to-sidak", models_emmeans_tukey_changed_to_sidak); __visit("models.rq.solution-not-verified", models_rq_solution_not_verified); __visit("multivariate.naive-bayes.no-standard-deviation", multivariate_naive_bayes_no_standard_deviation); __visit("timeseries.arima.no-standard-error", timeseries_arima_no_standard_error); __visit("timeseries.arima.unit-root-edge", timeseries_arima_unit_root_edge); __visit("timeseries.box-cox.negative-value-missing", timeseries_box_cox_negative_value_missing); __visit("timeseries.box-cox.negative-values-missing", timeseries_box_cox_negative_values_missing); __visit("timeseries.hw.damped-requires-optimal-init", timeseries_hw_damped_requires_optimal_init); __visit("timeseries.thetaf.nonpositive-additive", timeseries_thetaf_nonpositive_additive); __visit("timeseries.na-kalman.all-equal", timeseries_na_kalman_all_equal); __visit("io.haven.ascii-read-as-utf8", io_haven_ascii_read_as_utf8); }
+  void js_fields(__V&& __visit) const { __visit("timeseries.arima.fixed-parameters", timeseries_arima_fixed_parameters); __visit("optim.glm-fit.non-convergence", optim_glm_fit_non_convergence); __visit("optim.glm-fit.probabilities-boundary", optim_glm_fit_probabilities_boundary); __visit("optim.glm-fit.rates-zero", optim_glm_fit_rates_zero); __visit("models.fisher-scoring.non-convergence", models_fisher_scoring_non_convergence); __visit("models.newton-raphson.non-convergence", models_newton_raphson_non_convergence); __visit("multivariate.lda.collinear", multivariate_lda_collinear); __visit("multivariate.kmeans.empty-cluster", multivariate_kmeans_empty_cluster); __visit("numerics.non-finite-as-na", numerics_non_finite_as_na); __visit("meta.nan-produced", meta_nan_produced); __visit("statistics.zero-standard-deviation", statistics_zero_standard_deviation); __visit("timeseries.dm.negative-variance", timeseries_dm_negative_variance); __visit("timeseries.auto-arima.guerrero-positive", timeseries_auto_arima_guerrero_positive); __visit("timeseries.auto-arima.multiple-seasonal-differences", timeseries_auto_arima_multiple_seasonal_differences); __visit("timeseries.auto-arima.excessive-differences", timeseries_auto_arima_excessive_differences); __visit("timeseries.auto-arima.alpha-below-minimum", timeseries_auto_arima_alpha_below_minimum); __visit("timeseries.auto-arima.alpha-above-maximum", timeseries_auto_arima_alpha_above_maximum); __visit("causal.match.unequal-treated-control", causal_match_unequal_treated_control); __visit("causal.match.unequal-control-treated", causal_match_unequal_control_treated); __visit("causal.match.no-valid-matches", causal_match_no_valid_matches); __visit("causal.mediate.robust-se-ignored", causal_mediate_robust_se_ignored); __visit("io.delim.iso2022jp", io_delim_iso2022jp); __visit("io.delim.incomplete-final-line", io_delim_incomplete_final_line); __visit("io.delim.eof-in-quoted-string", io_delim_eof_in_quoted_string); __visit("io.delim.header-colnames-length", io_delim_header_colnames_length); __visit("io.delim.windows1252-fallback", io_delim_windows1252_fallback); __visit("io.delim.incomplete-header-line", io_delim_incomplete_header_line); __visit("io.readxl.date-before-1900", io_readxl_date_before_1900); __visit("io.readxl.impossible-1900-leap-day", io_readxl_impossible_1900_leap_day); __visit("io.readxl.date-out-of-range", io_readxl_date_out_of_range); __visit("io.haven.windows1252-fallback", io_haven_windows1252_fallback); __visit("multivariate.ckmeans.min-exceeds-unique", multivariate_ckmeans_min_exceeds_unique); __visit("multivariate.ckmeans.max-exceeds-unique", multivariate_ckmeans_max_exceeds_unique); __visit("multivariate.ckmeans.min-at-bound", multivariate_ckmeans_min_at_bound); __visit("multivariate.ckmeans.max-at-bound", multivariate_ckmeans_max_at_bound); __visit("multivariate.class-intervals.missing-values", multivariate_class_intervals_missing_values); __visit("multivariate.class-intervals.n-exceeds-distinct", multivariate_class_intervals_n_exceeds_distinct); __visit("multivariate.class-intervals.n-equals-distinct", multivariate_class_intervals_n_equals_distinct); __visit("multivariate.class-intervals.range-exceeds-breaks", multivariate_class_intervals_range_exceeds_breaks); __visit("multivariate.class-intervals.large-n-sampling", multivariate_class_intervals_large_n_sampling); __visit("smoothing.loess.span-and-enp-target", smoothing_loess_span_and_enp_target); __visit("smoothing.spline.cv-nonunique-x", smoothing_spline_cv_nonunique_x); __visit("optim.nlm.gradient-ignored", optim_nlm_gradient_ignored); __visit("optim.optim.bounds-method", optim_optim_bounds_method); __visit("optim.optim.nelder-mead-1d", optim_optim_nelder_mead_1d); __visit("optim.optim.lbfgsb-control-ignored", optim_optim_lbfgsb_control_ignored); __visit("optim.optim.integer-range-na", optim_optim_integer_range_na); __visit("causal.match.unequal-control-dropped", causal_match_unequal_control_dropped); __visit("meta.metabin.q-cochrane-ignored", meta_metabin_q_cochrane_ignored); __visit("meta.metabin.peto-no-continuity-correction", meta_metabin_peto_no_continuity_correction); __visit("meta.metacont.nonpositive-sd-e-c", meta_metacont_nonpositive_sd_e_c); __visit("meta.metamean.nonpositive-sd", meta_metamean_nonpositive_sd); __visit("meta.rma-glmm.na-studies-omitted", meta_rma_glmm_na_studies_omitted); __visit("meta.rma-glmm.umrs-nagq", meta_rma_glmm_umrs_nagq); __visit("meta.rma-glmm.saturated-model-failed", meta_rma_glmm_saturated_model_failed); __visit("meta.rma-mh.some-yi-vi-na", meta_rma_mh_some_yi_vi_na); __visit("meta.rma-mv.r-not-in-random", meta_rma_mv_r_not_in_random); __visit("meta.rma-mv.nonpositive-sampling-variance", meta_rma_mv_nonpositive_sampling_variance); __visit("meta.rma-mv.inner-factor-single-level", meta_rma_mv_inner_factor_single_level); __visit("meta.rma-mv.combinations-never-occurred", meta_rma_mv_combinations_never_occurred); __visit("meta.rma-mv.fixed-correlation-shrunk", meta_rma_mv_fixed_correlation_shrunk); __visit("meta.rma-mv.spatial-likelihood-flat", meta_rma_mv_spatial_likelihood_flat); __visit("meta.rma-robust.levels-ignored", meta_rma_robust_levels_ignored); __visit("optim.glm.irls-step-divergence", optim_glm_irls_step_divergence); __visit("optim.glm.irls-step-out-of-bounds", optim_glm_irls_step_out_of_bounds); __visit("optim.glm.irls-step-increasing-deviance", optim_glm_irls_step_increasing_deviance); __visit("optim.glm.irls-inner-loop-3", optim_glm_irls_inner_loop_3); __visit("optim.glm.separation-at-convergence", optim_glm_separation_at_convergence); __visit("optim.glm.boundary-stop", optim_glm_boundary_stop); __visit("optim.glm.null-deviance-nonconvergence", optim_glm_null_deviance_nonconvergence); __visit("htest.ansari.exact-p-ties", htest_ansari_exact_p_ties); __visit("htest.ansari.exact-ci-ties", htest_ansari_exact_ci_ties); __visit("htest.ansari.no-confidence-set", htest_ansari_no_confidence_set); __visit("htest.ansari.location-difference-no-set", htest_ansari_location_difference_no_set); __visit("htest.ansari.no-asymptotic-set-estimate", htest_ansari_no_asymptotic_set_estimate); __visit("htest.ansari.no-estimate", htest_ansari_no_estimate); __visit("htest.roc.ci-perfect-auc", htest_roc_ci_perfect_auc); __visit("htest.roc.bootstrap-na-ignored", htest_roc_bootstrap_na_ignored); __visit("htest.roc.test-perfect-auc", htest_roc_test_perfect_auc); __visit("htest.roc.curves-seem-paired", htest_roc_curves_seem_paired); __visit("htest.roc.delong-different-direction", htest_roc_delong_different_direction); __visit("htest.roc.venkatraman-different-direction", htest_roc_venkatraman_different_direction); __visit("htest.free1way.mu-length", htest_free1way_mu_length); __visit("htest.free1way.penalized-flat-unbounded", htest_free1way_penalized_flat_unbounded); __visit("htest.free1way.separated-groups", htest_free1way_separated_groups); __visit("htest.free1way.exact-permutation-unavailable", htest_free1way_exact_permutation_unavailable); __visit("htest.power.no-significance-level", htest_power_no_significance_level); __visit("htest.power.no-p1", htest_power_no_p1); __visit("htest.power.no-p2", htest_power_no_p2); __visit("htest.roc.variance-perfect-auc", htest_roc_variance_perfect_auc); __visit("htest.roc.unpaired-curves", htest_roc_unpaired_curves); __visit("htest.roc.cov-perfect-auc", htest_roc_cov_perfect_auc); __visit("models.glmnet.multinomial-measure", models_glmnet_multinomial_measure); __visit("models.glmnet.gaussian-measure", models_glmnet_gaussian_measure); __visit("models.glmnet.poisson-measure", models_glmnet_poisson_measure); __visit("models.glmnet.auc-fold-size", models_glmnet_auc_fold_size); __visit("models.mixed-confint.profile-na", models_mixed_confint_profile_na); __visit("models.mixed-confint.dispersion-profile-unavailable", models_mixed_confint_dispersion_profile_unavailable); __visit("models.aov.unbalanced-se", models_aov_unbalanced_se); __visit("models.aov.means-se-unimplemented", models_aov_means_se_unimplemented); __visit("models.clm.intercept-assumed", models_clm_intercept_assumed); __visit("models.clm.class-se-interval-disabled", models_clm_class_se_interval_disabled); __visit("models.clm.rank-deficient-prediction", models_clm_rank_deficient_prediction); __visit("models.coxph.cluster-ignored-robust-false", models_coxph_cluster_ignored_robust_false); __visit("models.coxph.no-events", models_coxph_no_events); __visit("models.survival.iteration-nonconvergence", models_survival_iteration_nonconvergence); __visit("models.coxph.infinite-coefficients", models_coxph_infinite_coefficients); __visit("models.meta-analysis.variance-ni-small", models_meta_analysis_variance_ni_small); __visit("models.meta-analysis.infinite-yi-vi-recoded", models_meta_analysis_infinite_yi_vi_recoded); __visit("models.splines.all-knots-left-boundary", models_splines_all_knots_left_boundary); __visit("models.splines.shoved-boundary-knots", models_splines_shoved_boundary_knots); __visit("models.splines.outside-boundary-knots", models_splines_outside_boundary_knots); __visit("models.survreg.invalid-status-na", models_survreg_invalid_status_na); __visit("models.survreg.invalid-interval-na", models_survreg_invalid_interval_na); __visit("models.bradley-terry.saturated-abilities", models_bradley_terry_saturated_abilities); __visit("models.bradley-terry.predictors-no-random-effects", models_bradley_terry_predictors_no_random_effects); __visit("models.glm-family.noninteger-binomial-counts", models_glm_family_noninteger_binomial_counts); __visit("models.glm-family.noninteger-binomial-successes", models_glm_family_noninteger_binomial_successes); __visit("models.lmer-anova.generic-names", models_lmer_anova_generic_names); __visit("models.lmer-anova.mixed-reml", models_lmer_anova_mixed_reml); __visit("models.multinom.separation-no-maximum", models_multinom_separation_no_maximum); __visit("models.multinom.newton-nonconvergence", models_multinom_newton_nonconvergence); __visit("descriptive.density.weights-not-normalized", descriptive_density_weights_not_normalized); __visit("descriptive.density.bandwidth-ignores-weights", descriptive_density_bandwidth_ignores_weights); __visit("descriptive.density.collapse-duplicate-grid", descriptive_density_collapse_duplicate_grid); __visit("descriptive.qcc.binomial-rounded-arl", descriptive_qcc_binomial_rounded_arl); __visit("descriptive.qcc.poisson-rounded-arl", descriptive_qcc_poisson_rounded_arl); __visit("descriptive.qcc.target-outside-specification", descriptive_qcc_target_outside_specification); __visit("descriptive.qcc.default-chart-type", descriptive_qcc_default_chart_type); __visit("causal.weightit.perfect-separation", causal_weightit_perfect_separation); __visit("io.delim.lossy-numeric-conversion", io_delim_lossy_numeric_conversion); __visit("models.gee.nonconvergence-iterations", models_gee_nonconvergence_iterations); __visit("models.nls.profile-limits-unavailable", models_nls_profile_limits_unavailable); __visit("models.nls.profile-limit-not-found", models_nls_profile_limit_not_found); __visit("models.rlm.nonconvergence-steps", models_rlm_nonconvergence_steps); __visit("models.aov.hf-epsilon-clamped", models_aov_hf_epsilon_clamped); __visit("models.aov-strata.singular-error-model", models_aov_strata_singular_error_model); __visit("models.car-anova.intercept-type3", models_car_anova_intercept_type3); __visit("models.clmm.variance-bound-zero", models_clmm_variance_bound_zero); __visit("models.coxme.integrated-likelihood-nonconvergence", models_coxme_integrated_likelihood_nonconvergence); __visit("models.formula.response-dropped", models_formula_response_dropped); __visit("models.glm-anova.theta-not-reestimated", models_glm_anova_theta_not_reestimated); __visit("models.lmer-test.rank-deficient-contrast", models_lmer_test_rank_deficient_contrast); __visit("models.mixed-simulate.parameters-unspecified", models_mixed_simulate_parameters_unspecified); __visit("models.mle.start-outside-constraints", models_mle_start_outside_constraints); __visit("models.rq.nonconvergence-limit", models_rq_nonconvergence_limit); __visit("models.step.perfect-fit-selection", models_step_perfect_fit_selection); __visit("models.nls.exact-fit-ci-unavailable", models_nls_exact_fit_ci_unavailable); __visit("models.rlm.majority-exact-fit", models_rlm_majority_exact_fit); __visit("htest.agreement.constant-item", htest_agreement_constant_item); __visit("htest.bland-altman.nonpositive-sd", htest_bland_altman_nonpositive_sd); __visit("htest.bland-altman.negative-between-variance", htest_bland_altman_negative_between_variance); __visit("htest.chisq.zero-marginal-simulation", htest_chisq_zero_marginal_simulation); __visit("htest.roc.coords-perfect-auc", htest_roc_coords_perfect_auc); __visit("htest.icc.perfect-fit", htest_icc_perfect_fit); __visit("htest.mcreg.passing-bablok-too-few-points", htest_mcreg_passing_bablok_too_few_points); __visit("htest.normality.pvalue-floor", htest_normality_pvalue_floor); __visit("io.delim.ambiguous-utf8-shift-jis", io_delim_ambiguous_utf8_shift_jis); __visit("io.haven.ambiguous-utf8-shift-jis", io_haven_ambiguous_utf8_shift_jis); __visit("htest.polycor.fewer-than-two-rows", htest_polycor_fewer_than_two_rows); __visit("htest.polycor.fewer-than-two-columns", htest_polycor_fewer_than_two_columns); __visit("htest.roc.response-more-than-two-levels", htest_roc_response_more_than_two_levels); __visit("htest.ttost.unequal-pairs", htest_ttost_unequal_pairs); __visit("htest.tost.equivalence-interval-excludes-zero", htest_tost_equivalence_interval_excludes_zero); __visit("htest.tost.met-higher-error-rate", htest_tost_met_higher_error_rate); __visit("htest.wilcox.zero-or-tied-ci-unavailable", htest_wilcox_zero_or_tied_ci_unavailable); __visit("htest.wilcox.conf-level-unachievable", htest_wilcox_conf_level_unachievable); __visit("htest.williams.two-sided-for-lookup", htest_williams_two_sided_for_lookup); __visit("htest.williams.two-sided-for-bootstrap", htest_williams_two_sided_for_bootstrap); __visit("io.readxl.coerce-boolean-to-numeric", io_readxl_coerce_boolean_to_numeric); __visit("io.readxl.expect-numeric-date", io_readxl_expect_numeric_date); __visit("io.readxl.expect-numeric-other", io_readxl_expect_numeric_other); __visit("io.readxl.coerce-text-to-numeric", io_readxl_coerce_text_to_numeric); __visit("io.readxl.coerce-numeric-to-date", io_readxl_coerce_numeric_to_date); __visit("io.readxl.expect-date-other", io_readxl_expect_date_other); __visit("io.readxl.expect-logical-other", io_readxl_expect_logical_other); __visit("meta.vcalc.nonpositive-definite-cluster", meta_vcalc_nonpositive_definite_cluster); __visit("meta.vcalc.rvars-ignored-arguments", meta_vcalc_rvars_ignored_arguments); __visit("meta.vcalc.missing-rvals-cluster", meta_vcalc_missing_rvals_cluster); __visit("io.delim.utf16-bom-encoding", io_delim_utf16_bom_encoding); __visit("io.delim.shift-jis-read-auto", io_delim_shift_jis_read_auto); __visit("io.delim.euc-jp-read-auto", io_delim_euc_jp_read_auto); __visit("meta.rma-mv.r-matrix-extra-levels", meta_rma_mv_r_matrix_extra_levels); __visit("meta.rma-mv.single-level-random-factor", meta_rma_mv_single_level_random_factor); __visit("meta.rma-mv.one-row-na-omitted", meta_rma_mv_one_row_na_omitted); __visit("meta.rma-mv.rows-na-omitted", meta_rma_mv_rows_na_omitted); __visit("meta.rma-mh.one-study-na-omitted", meta_rma_mh_one_study_na_omitted); __visit("meta.rma-mh.studies-na-omitted", meta_rma_mh_studies_na_omitted); __visit("models.aov-ez.missing-ids", models_aov_ez_missing_ids); __visit("models.aov-ez.hf-epsilon-undefined", models_aov_ez_hf_epsilon_undefined); __visit("models.aov-ez.hf-epsilon-undefined-corrected", models_aov_ez_hf_epsilon_undefined_corrected); __visit("models.aov-ez.error-ssp-singular", models_aov_ez_error_ssp_singular); __visit("models.aov-tables.non-factors-ignored", models_aov_tables_non_factors_ignored); __visit("models.clm.iteration-warning", models_clm_iteration_warning); __visit("models.clm.iteration-limit-warning", models_clm_iteration_limit_warning); __visit("models.clm.profile-upper-limit", models_clm_profile_upper_limit); __visit("models.clm.profile-lower-limit", models_clm_profile_lower_limit); __visit("models.multinom.empty-group", models_multinom_empty_group); __visit("models.multinom.zero-weight-group", models_multinom_zero_weight_group); __visit("models.multinom.rank-deficient-design", models_multinom_rank_deficient_design); __visit("models.step.combined-fit-rows", models_step_combined_fit_rows); __visit("models.step.drop1-quasi-family", models_step_drop1_quasi_family); __visit("models.step.add1-quasi-family", models_step_add1_quasi_family); __visit("causal.weightit.stabilize-unsupported-method", causal_weightit_stabilize_unsupported_method); __visit("causal.weightit.constant-weights", causal_weightit_constant_weights); __visit("causal.weightit.too-many-trim-focal-units", causal_weightit_too_many_trim_focal_units); __visit("multivariate.kmeans.quick-transfer-limit", multivariate_kmeans_quick_transfer_limit); __visit("multivariate.kmeans.nonconvergence-one", multivariate_kmeans_nonconvergence_one); __visit("multivariate.kmeans.nonconvergence-many", multivariate_kmeans_nonconvergence_many); __visit("multivariate.naive-bayes.type-mismatch", multivariate_naive_bayes_type_mismatch); __visit("smoothing.runmed.k-made-odd", smoothing_runmed_k_made_odd); __visit("smoothing.runmed.k-larger-than-n", smoothing_runmed_k_larger_than_n); __visit("io.stata.alias-variable-singular", io_stata_alias_variable_singular); __visit("io.stata.alias-variables-plural", io_stata_alias_variables_plural); __visit("io.stata.strl-format-release", io_stata_strl_format_release); __visit("io.haven.shift-jis-undeclared", io_haven_shift_jis_undeclared); __visit("io.haven.shift-jis-declared", io_haven_shift_jis_declared); __visit("io.haven.euc-jp-undeclared", io_haven_euc_jp_undeclared); __visit("io.haven.euc-jp-declared", io_haven_euc_jp_declared); __visit("io.haven.invalid-sequence-singular", io_haven_invalid_sequence_singular); __visit("io.haven.invalid-sequences-plural", io_haven_invalid_sequences_plural); __visit("models.coxph.infinite-coefficient-list", models_coxph_infinite_coefficient_list); __visit("models.coxph.infinite-coefficient-kind", models_coxph_infinite_coefficient_kind); __visit("models.glm.no-informative-observations", models_glm_no_informative_observations); __visit("models.glm.nonfinite-coefficients-iteration", models_glm_nonfinite_coefficients_iteration); __visit("models.glm-anova.model-nonconvergence", models_glm_anova_model_nonconvergence); __visit("models.glm-anova.f-test-family-inappropriate", models_glm_anova_f_test_family_inappropriate); __visit("models.formula.term-no-columns", models_formula_term_no_columns); __visit("models.formula-expr.df-too-small", models_formula_expr_df_too_small); __visit("models.glm-family.noninteger-poisson-response", models_glm_family_noninteger_poisson_response); __visit("htest.multiclass-roc.missing-decision-values", htest_multiclass_roc_missing_decision_values); __visit("htest.multiclass-roc.unknown-response-classes", htest_multiclass_roc_unknown_response_classes); __visit("htest.roc-var.bootstrap-na-count", htest_roc_var_bootstrap_na_count); __visit("htest.roc-var.ignored-arguments", htest_roc_var_ignored_arguments); __visit("htest.sample-size.optimal-near-nmax", htest_sample_size_optimal_near_nmax); __visit("htest.sample-size.too-few-designs", htest_sample_size_too_few_designs); __visit("descriptive.pivot.extra-pieces-discarded", descriptive_pivot_extra_pieces_discarded); __visit("descriptive.pivot.missing-pieces-filled", descriptive_pivot_missing_pieces_filled); __visit("timeseries.arima.optim-code", timeseries_arima_optim_code); __visit("plot.emmeans.comparison-discrepancy", plot_emmeans_comparison_discrepancy); __visit("smoothing.spline.invalid-df", smoothing_spline_invalid_df); __visit("models.anova-sequential.removed-responses", models_anova_sequential_removed_responses); __visit("models.competing-risks.omitted-cases", models_competing_risks_omitted_cases); __visit("models.mixed-confint.nothing-selected", models_mixed_confint_nothing_selected); __visit("htest.fisher.rounded-counts", htest_fisher_rounded_counts); __visit("models.warning.counted", models_warning_counted); __visit("models.mixed.predictor-scale-warning", models_mixed_predictor_scale_warning); __visit("htest.polycor.initial-correlation-bounded", htest_polycor_initial_correlation_bounded); __visit("htest.tost-extra.bootstrap-no-statistic", htest_tost_extra_bootstrap_no_statistic); __visit("io.delim.invalid-sequence-auto-one", io_delim_invalid_sequence_auto_one); __visit("io.delim.invalid-sequence-auto-many", io_delim_invalid_sequence_auto_many); __visit("io.delim.invalid-sequence-manual-one", io_delim_invalid_sequence_manual_one); __visit("io.delim.invalid-sequence-manual-many", io_delim_invalid_sequence_manual_many); __visit("io.delim.fullwidth-column-digits", io_delim_fullwidth_column_digits); __visit("io.delim.unclosed-quote-lines", io_delim_unclosed_quote_lines); __visit("io.delim.header-field-count", io_delim_header_field_count); __visit("io.delim.wide-record-one", io_delim_wide_record_one); __visit("io.delim.wide-record-many", io_delim_wide_record_many); __visit("io.delim.short-record-one", io_delim_short_record_one); __visit("io.delim.short-record-many", io_delim_short_record_many); __visit("io.delim.bad-column-value-one", io_delim_bad_column_value_one); __visit("io.delim.bad-column-values-many", io_delim_bad_column_values_many); __visit("io.delim.missing-row-names", io_delim_missing_row_names); __visit("io.delim.repeated-row-names-no-more", io_delim_repeated_row_names_no_more); __visit("io.delim.repeated-row-names-more", io_delim_repeated_row_names_more); __visit("io.delim.unicode-twin-column-names", io_delim_unicode_twin_column_names); __visit("io.delim.unicode-twin-column-values", io_delim_unicode_twin_column_values); __visit("models.splines.interior-knots-right-boundary", models_splines_interior_knots_right_boundary); __visit("causal.mediate.rank-deficient-prediction", causal_mediate_rank_deficient_prediction); __visit("io.haven.declared-utf8-invalid", io_haven_declared_utf8_invalid); __visit("multivariate.class-intervals.coarse-grid", multivariate_class_intervals_coarse_grid); __visit("models.emmeans.no-valid-sigma", models_emmeans_no_valid_sigma); __visit("models.emmeans.recycle-length", models_emmeans_recycle_length); __visit("models.lm.perfect-fit", models_lm_perfect_fit); __visit("models.lm.weighted-prediction-variance", models_lm_weighted_prediction_variance); __visit("models.mixed-bootstrap.extreme-order-statistics", models_mixed_bootstrap_extreme_order_statistics); __visit("models.glm-nb.no-overdispersion", models_glm_nb_no_overdispersion); __visit("models.glm-nb.truncated-at-zero", models_glm_nb_truncated_at_zero); __visit("models.glmer.vcov-fallback", models_glmer_vcov_fallback); __visit("models.glmer.separation-warning", models_glmer_separation_warning); __visit("models.glmnet.grouped-enforced", models_glmnet_grouped_enforced); __visit("models.glmnet.few-in-class", models_glmnet_few_in_class); __visit("htest.effect-size.missing-values", htest_effect_size_missing_values); __visit("htest.effect-size.two-unique-values", htest_effect_size_two_unique_values); __visit("htest.trend.not-exact", htest_trend_not_exact); __visit("htest.trend.ties", htest_trend_ties); __visit("descriptive.qcc.geometric-skew", descriptive_qcc_geometric_skew); __visit("htest.tost.smd-bound-warning", htest_tost_smd_bound_warning); __visit("models.survival.infinite-restricted-mean", models_survival_infinite_restricted_mean); __visit("causal.weightit.all-same-weights", causal_weightit_all_same_weights); __visit("causal.weightit.all-same-group-weights", causal_weightit_all_same_group_weights); __visit("causal.weightit.not-converged-glm", causal_weightit_not_converged_glm); __visit("causal.weightit.not-converged-cbps", causal_weightit_not_converged_cbps); __visit("causal.weightit.not-converged-ipt", causal_weightit_not_converged_ipt); __visit("causal.weightit.not-converged-ebal", causal_weightit_not_converged_ebal); __visit("causal.weightit.too-many-trim-units", causal_weightit_too_many_trim_units); __visit("models.glmnet.pmax-exceeded", models_glmnet_pmax_exceeded); __visit("htest.williams.ratio-outside-range", htest_williams_ratio_outside_range); __visit("models.mixed-predict.se-approximation", models_mixed_predict_se_approximation); __visit("models.rq.nonunique-solution", models_rq_nonunique_solution); __visit("htest.mcreg.nonconvergence-iterations", htest_mcreg_nonconvergence_iterations); __visit("htest.polycor.one-row-zero-marginal", htest_polycor_one_row_zero_marginal); __visit("htest.polycor.rows-zero-marginals", htest_polycor_rows_zero_marginals); __visit("htest.polycor.one-column-zero-marginal", htest_polycor_one_column_zero_marginal); __visit("htest.polycor.columns-zero-marginals", htest_polycor_columns_zero_marginals); __visit("htest.polycor.inadmissible-positive-correlation", htest_polycor_inadmissible_positive_correlation); __visit("htest.polycor.inadmissible-negative-correlation", htest_polycor_inadmissible_negative_correlation); __visit("models.clm.singular-hessian", models_clm_singular_hessian); __visit("models.clm.singular-hessian-relative-not-met", models_clm_singular_hessian_relative_not_met); __visit("models.glm-nb.alternation-limit", models_glm_nb_alternation_limit); __visit("models.clm.non-increasing-thresholds", models_clm_non_increasing_thresholds); __visit("models.clm.scale-gradient-nonconvergence", models_clm_scale_gradient_nonconvergence); __visit("models.levels.unknown-key", models_levels_unknown_key); __visit("htest.chisq.approximation-may-be-incorrect", htest_chisq_approximation_may_be_incorrect); __visit("htest.fisher.mean-relative-difference", htest_fisher_mean_relative_difference); __visit("htest.fisher.mean-absolute-difference", htest_fisher_mean_absolute_difference); __visit("models.mixed.bootstrap-runs-failed", models_mixed_bootstrap_runs_failed); __visit("linalg.lu.exact-singular-matrix", linalg_lu_exact_singular_matrix); __visit("linalg.matrix.length-rows", linalg_matrix_length_rows); __visit("linalg.matrix.length-columns", linalg_matrix_length_columns); __visit("linalg.matrix.length-dimensions", linalg_matrix_length_dimensions); __visit("linalg.bind.rows-length-mismatch", linalg_bind_rows_length_mismatch); __visit("linalg.bind.columns-length-mismatch", linalg_bind_columns_length_mismatch); __visit("models.contrasts.variable-absent", models_contrasts_variable_absent); __visit("models.warning.prefixed", models_warning_prefixed); __visit("models.clm.gradient-nonconvergence", models_clm_gradient_nonconvergence); __visit("models.clm.degenerate-hessian", models_clm_degenerate_hessian); __visit("models.sandwich.hc-singular-hat-values", models_sandwich_hc_singular_hat_values); __visit("models.sandwich.hc-unstable-hat-values", models_sandwich_hc_unstable_hat_values); __visit("models.lmer.zero-eigenvalues", models_lmer_zero_eigenvalues); __visit("models.lmer.zero-eigenvalue", models_lmer_zero_eigenvalue); __visit("models.rq.non-positive-fis", models_rq_non_positive_fis); __visit("models.rlm.deterministic-search-incomplete", models_rlm_deterministic_search_incomplete); __visit("meta.observations-dropped-missing", meta_observations_dropped_missing); __visit("linalg.chol.rank-deficient-not-positive", linalg_chol_rank_deficient_not_positive); __visit("multivariate.class-intervals.jittering", multivariate_class_intervals_jittering); __visit("meta.netmeta.missing-te", meta_netmeta_missing_te); __visit("multivariate.dist.na-coercion", multivariate_dist_na_coercion); __visit("timeseries.ets.frequency-too-high", timeseries_ets_frequency_too_high); __visit("timeseries.ets.not-enough-data-for-damping", timeseries_ets_not_enough_data_for_damping); __visit("timeseries.pvalue-greater-than-printed", timeseries_pvalue_greater_than_printed); __visit("timeseries.pvalue-smaller-than-printed", timeseries_pvalue_smaller_than_printed); __visit("timeseries.essentially-perfect-fit", timeseries_essentially_perfect_fit); __visit("htest.free1way.confidence-interval-failed", htest_free1way_confidence_interval_failed); __visit("models.glm.zero-weight-dispersion", models_glm_zero_weight_dispersion); __visit("linalg.kappa.one-norm-approximation", linalg_kappa_one_norm_approximation); __visit("htest.ks.approximate-pvalue-ties", htest_ks_approximate_pvalue_ties); __visit("htest.ks.ties-not-allowed-one-sample", htest_ks_ties_not_allowed_one_sample); __visit("htest.conover.ties-quantiles-corrected", htest_conover_ties_quantiles_corrected); __visit("htest.nemenyi.ties-pvalues-uncorrected", htest_nemenyi_ties_pvalues_uncorrected); __visit("htest.nemenyi.ties-chisq-corrected", htest_nemenyi_ties_chisq_corrected); __visit("htest.mcreg.resampling-x-identical", htest_mcreg_resampling_x_identical); __visit("htest.mcreg.resampling-x-or-y-identical", htest_mcreg_resampling_x_or_y_identical); __visit("htest.mcreg.analytical-intercept-undefined", htest_mcreg_analytical_intercept_undefined); __visit("htest.mcreg.analytical-slope-undefined", htest_mcreg_analytical_slope_undefined); __visit("htest.mcreg.resamples-zero-covariance", htest_mcreg_resamples_zero_covariance); __visit("htest.tost.standardized-difference-undefined", htest_tost_standardized_difference_undefined); __visit("models.loglin.nonconvergence", models_loglin_nonconvergence); __visit("htest.multiple-comparisons.ties-z-quantiles-corrected", htest_multiple_comparisons_ties_z_quantiles_corrected); __visit("multivariate.lda.empty-group", multivariate_lda_empty_group); __visit("linalg.matrix.nonempty-zero-extent", linalg_matrix_nonempty_zero_extent); __visit("models.aov-ez.singular-error-ssp", models_aov_ez_singular_error_ssp); __visit("timeseries.holt.damped-requires-optimal-init", timeseries_holt_damped_requires_optimal_init); __visit("linalg.kappa.norm-fallback", linalg_kappa_norm_fallback); __visit("models.aov-ez.multiple-observations-aggregated", models_aov_ez_multiple_observations_aggregated); __visit("optim.nlminb.na-function-evaluation", optim_nlminb_na_function_evaluation); __visit("timeseries.structts.optim-convergence-problem", timeseries_structts_optim_convergence_problem); __visit("descriptive.omega.ultra-heywood", descriptive_omega_ultra_heywood); __visit("descriptive.omega.one-factor-not-meaningful", descriptive_omega_one_factor_not_meaningful); __visit("meta.metagen.zero-seTE-replaced", meta_metagen_zero_seTE_replaced); __visit("models.nls.iteration-limit", models_nls_iteration_limit); __visit("models.nls.step-factor-minimum", models_nls_step_factor_minimum); __visit("multivariate.princomp.x-and-covmat", multivariate_princomp_x_and_covmat); __visit("models.polr.rank-deficient-design", models_polr_rank_deficient_design); __visit("meta.rma.mv.v-not-positive-definite", meta_rma_mv_v_not_positive_definite); __visit("models.survreg.exponential-fixed-scale", models_survreg_exponential_fixed_scale); __visit("distributions.multivariate.corr-and-sigma", distributions_multivariate_corr_and_sigma); __visit("htest.polyserial.y-fewer-than-two-levels", htest_polyserial_y_fewer_than_two_levels); __visit("io.sasxpt.trailing-blanks-padding", io_sasxpt_trailing_blanks_padding); __visit("models.rlm.minimum-c", models_rlm_minimum_c); __visit("meta.rma-glmm.model-not-relevant", meta_rma_glmm_model_not_relevant); __visit("meta.rma-glmm.experimental-measure", meta_rma_glmm_experimental_measure); __visit("descriptive.medpolish.nonconvergence-one-iteration", descriptive_medpolish_nonconvergence_one_iteration); __visit("descriptive.medpolish.nonconvergence-iterations", descriptive_medpolish_nonconvergence_iterations); __visit("meta.rma.redundant-predictors-dropped", meta_rma_redundant_predictors_dropped); __visit("meta.rma.intercept-coerced", meta_rma_intercept_coerced); __visit("htest.cronbach.items-negatively-correlated", htest_cronbach_items_negatively_correlated); __visit("htest.logtost.equivalence-interval-excludes-one", htest_logtost_equivalence_interval_excludes_one); __visit("timeseries.arima.na-delta-disabled", timeseries_arima_na_delta_disabled); __visit("timeseries.nsdiffs.frequency-too-low", timeseries_nsdiffs_frequency_too_low); __visit("smoothing.supsmu.nonfinite-observation-deleted", smoothing_supsmu_nonfinite_observation_deleted); __visit("multivariate.cmdscale.insufficient-positive-eigenvalues", multivariate_cmdscale_insufficient_positive_eigenvalues); __visit("meta.discomb.components-not-identifiable", meta_discomb_components_not_identifiable); __visit("numerics.integrate.nan-replaced-positive", numerics_integrate_nan_replaced_positive); __visit("numerics.integrate.inf-replaced-positive", numerics_integrate_inf_replaced_positive); __visit("numerics.integrate.neg-inf-replaced-negative", numerics_integrate_neg_inf_replaced_negative); __visit("numerics.integrate.not-converged-one-iteration", numerics_integrate_not_converged_one_iteration); __visit("numerics.integrate.not-converged-iterations", numerics_integrate_not_converged_iterations); __visit("smoothing.spline.endpoint-y-mismatch", smoothing_spline_endpoint_y_mismatch); __visit("models.lm.complete-loss-accuracy-modulus", models_lm_complete_loss_accuracy_modulus); __visit("htest.diagnostic.no-nonmissing-max", htest_diagnostic_no_nonmissing_max); __visit("linalg.cov2cor.nonfinite-diagonal", linalg_cov2cor_nonfinite_diagonal); __visit("htest.equivalence.true-difference-null-side", htest_equivalence_true_difference_null_side); __visit("meta.escalc.large-smd", meta_escalc_large_smd); __visit("htest.kendallw.coefficient-ties", htest_kendallw_coefficient_ties); __visit("models.anova.perfect-fit-unreliable", models_anova_perfect_fit_unreliable); __visit("smoothing.supsmu.nonfinite-observations-deleted", smoothing_supsmu_nonfinite_observations_deleted); __visit("models.coxph.tolerance-eps", models_coxph_tolerance_eps); __visit("models.survreg.rayleigh-fixed-scale", models_survreg_rayleigh_fixed_scale); __visit("timeseries.thetaf.missing-values-deleted", timeseries_thetaf_missing_values_deleted); __visit("models.lmer.reml-one-residual-df", models_lmer_reml_one_residual_df); __visit("timeseries.nsdiffs.test-failed", timeseries_nsdiffs_test_failed); __visit("models.mixed.single-level-grouping", models_mixed_single_level_grouping); __visit("models.mixed.levels-not-below-observations", models_mixed_levels_not_below_observations); __visit("models.lmer.observations-not-above-random-effects", models_lmer_observations_not_above_random_effects); __visit("models.glmer.observations-below-random-effects", models_glmer_observations_below_random_effects); __visit("models.mixed.few-grouping-levels", models_mixed_few_grouping_levels); __visit("models.lmer.observations-not-above-rank-z", models_lmer_observations_not_above_rank_z); __visit("models.glmer.observations-below-rank-z", models_glmer_observations_below_rank_z); __visit("models.mixed.rank-deficient-one-column", models_mixed_rank_deficient_one_column); __visit("models.mixed.rank-deficient-columns", models_mixed_rank_deficient_columns); __visit("models.mixed.predictor-scale-rescaled", models_mixed_predictor_scale_rescaled); __visit("models.mixed.boundary-singular-fit", models_mixed_boundary_singular_fit); __visit("models.glmer.response-constant", models_glmer_response_constant); __visit("htest.roc.ci-se-perfect-auc", htest_roc_ci_se_perfect_auc); __visit("htest.roc.ci-sp-perfect-auc", htest_roc_ci_sp_perfect_auc); __visit("htest.roc.ci-thresholds-perfect-auc", htest_roc_ci_thresholds_perfect_auc); __visit("meta.rma-mv.hessian-inversion-failed", meta_rma_mv_hessian_inversion_failed); __visit("models.simulate.prior-weights-ignored", models_simulate_prior_weights_ignored); __visit("timeseries.stlm.ets-seasonal-ignored", timeseries_stlm_ets_seasonal_ignored); __visit("models.lmer.negative-eigenvalues", models_lmer_negative_eigenvalues); __visit("models.lmer.negative-eigenvalue", models_lmer_negative_eigenvalue); __visit("models.survfit.offset-ignored", models_survfit_offset_ignored); __visit("htest.mcreg.jackknife-undefined", htest_mcreg_jackknife_undefined); __visit("models.mle.profile-higher-likelihood", models_mle_profile_higher_likelihood); __visit("multivariate.class-intervals.infinite-omitted", multivariate_class_intervals_infinite_omitted); __visit("smoothing.loess.no-positive-weight", smoothing_loess_no_positive_weight); __visit("smoothing.loess.unstable-interpolation", smoothing_loess_unstable_interpolation); __visit("smoothing.loess.few-values", smoothing_loess_few_values); __visit("smoothing.loess.robustness-weights", smoothing_loess_robustness_weights); __visit("smoothing.loess.uncertain-between", smoothing_loess_uncertain_between); __visit("htest.free1way.monte-carlo-permutation-unavailable", htest_free1way_monte_carlo_permutation_unavailable); __visit("htest.bland-altman.negative-between-variance-zou", htest_bland_altman_negative_between_variance_zou); __visit("descriptive.power-transform.two-values", descriptive_power_transform_two_values); __visit("descriptive.cusum.missing-statistic", descriptive_cusum_missing_statistic); __visit("descriptive.ewma.missing-statistic", descriptive_ewma_missing_statistic); __visit("htest.means.constant-groups", htest_means_constant_groups); __visit("htest.var-test.constant-groups", htest_var_test_constant_groups); __visit("htest.free1way.not-exchangeable", htest_free1way_not_exchangeable); __visit("htest.free1way.exact-permutation-unavailable-reason", htest_free1way_exact_permutation_unavailable_reason); __visit("htest.free1way.monte-carlo-permutation-unavailable-reason", htest_free1way_monte_carlo_permutation_unavailable_reason); __visit("htest.pairwise-prop.degenerate-pair", htest_pairwise_prop_degenerate_pair); __visit("htest.power-roc.partial-auc-ignored", htest_power_roc_partial_auc_ignored); __visit("models.clm.profile-upper-limit-not-followed", models_clm_profile_upper_limit_not_followed); __visit("models.clm.profile-lower-limit-not-followed", models_clm_profile_lower_limit_not_followed); __visit("models.clm.profile-upper-limit-jump", models_clm_profile_upper_limit_jump); __visit("models.clm.profile-lower-limit-jump", models_clm_profile_lower_limit_jump); __visit("models.clm.scale-origin-out-of-range", models_clm_scale_origin_out_of_range); __visit("models.rq.columns-alike", models_rq_columns_alike); __visit("models.clmm.design-rank-deficient-one", models_clmm_design_rank_deficient_one); __visit("models.clmm.design-rank-deficient", models_clmm_design_rank_deficient); __visit("models.clmm.standard-errors-unreliable", models_clmm_standard_errors_unreliable); __visit("models.design.duplicate-column-name", models_design_duplicate_column_name); __visit("models.design.duplicate-column-names", models_design_duplicate_column_names); __visit("models.emmeans.tukey-changed-to-sidak", models_emmeans_tukey_changed_to_sidak); __visit("models.rq.solution-not-verified", models_rq_solution_not_verified); __visit("multivariate.naive-bayes.no-standard-deviation", multivariate_naive_bayes_no_standard_deviation); __visit("timeseries.arima.no-standard-error", timeseries_arima_no_standard_error); __visit("timeseries.arima.unit-root-edge", timeseries_arima_unit_root_edge); __visit("timeseries.box-cox.negative-value-missing", timeseries_box_cox_negative_value_missing); __visit("timeseries.box-cox.negative-values-missing", timeseries_box_cox_negative_values_missing); __visit("timeseries.hw.damped-requires-optimal-init", timeseries_hw_damped_requires_optimal_init); __visit("timeseries.thetaf.nonpositive-additive", timeseries_thetaf_nonpositive_additive); __visit("timeseries.na-kalman.all-equal", timeseries_na_kalman_all_equal); __visit("io.haven.ascii-read-as-utf8", io_haven_ascii_read_as_utf8); __visit("models.clmm.no-ordinary-maximum", models_clmm_no_ordinary_maximum); __visit("models.gee.independence-no-solution", models_gee_independence_no_solution); __visit("htest.smooth-roc.density-on-one-point-controls", htest_smooth_roc_density_on_one_point_controls); __visit("htest.smooth-roc.density-on-one-point-cases", htest_smooth_roc_density_on_one_point_cases); }
 };
 
 // WarningPattern_placeholdersItem
@@ -29038,7 +29173,7 @@ struct warningPatterns_AnonItem {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29068,26 +29203,8 @@ struct warningPatterns_AnonItem_placeholdersItem {
   void js_fields(__V&& __visit) const { __visit("name", name); __visit("kind", kind); }
 };
 
-// warningPatterns_AnonItem
-struct warningPatterns_AnonItem2 {
-  static constexpr bool js_struct = true;
-  js::String id{};
-  js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
-};
-
-// warningPatterns_AnonItem2_placeholdersItem
-struct warningPatterns_AnonItem2_placeholdersItem {
+// warningPatterns_AnonItem_placeholdersItem
+struct warningPatterns_AnonItem_placeholdersItem2 {
   static constexpr bool js_struct = true;
   js::String name{};
   js::String kind{};
@@ -29101,6 +29218,24 @@ struct warningPatterns_AnonItem2_placeholdersItem {
   void js_fields(__V&& __visit) { __visit("name", name); __visit("kind", kind); }
   template <class __V>
   void js_fields(__V&& __visit) const { __visit("name", name); __visit("kind", kind); }
+};
+
+// warningPatterns_AnonItem
+struct warningPatterns_AnonItem2 {
+  static constexpr bool js_struct = true;
+  js::String id{};
+  js::RegExp expression{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
 };
 
 // warningPatterns_AnonItem
@@ -29108,7 +29243,7 @@ struct warningPatterns_AnonItem3 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29121,8 +29256,26 @@ struct warningPatterns_AnonItem3 {
   void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
 };
 
-// warningPatterns_AnonItem3_placeholdersItem
-struct warningPatterns_AnonItem3_placeholdersItem {
+// warningPatterns_AnonItem
+struct warningPatterns_AnonItem4 {
+  static constexpr bool js_struct = true;
+  js::String id{};
+  js::RegExp expression{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
+};
+
+// warningPatterns_AnonItem4_placeholdersItem
+struct warningPatterns_AnonItem4_placeholdersItem {
   static constexpr bool js_struct = true;
   js::String name{};
   js::String kind{};
@@ -29139,29 +29292,11 @@ struct warningPatterns_AnonItem3_placeholdersItem {
 };
 
 // warningPatterns_AnonItem
-struct warningPatterns_AnonItem4 {
-  static constexpr bool js_struct = true;
-  js::String id{};
-  js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>> placeholders{};
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
-};
-
-// warningPatterns_AnonItem
 struct warningPatterns_AnonItem5 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29179,7 +29314,7 @@ struct warningPatterns_AnonItem6 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29197,7 +29332,7 @@ struct warningPatterns_AnonItem7 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29215,7 +29350,7 @@ struct warningPatterns_AnonItem8 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29233,7 +29368,7 @@ struct warningPatterns_AnonItem9 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem9_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29246,29 +29381,12 @@ struct warningPatterns_AnonItem9 {
   void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
 };
 
-// warningPatterns_AnonItem9_placeholdersItem
-struct warningPatterns_AnonItem9_placeholdersItem {
-  static constexpr bool js_struct = true;
-  js::String name{};
-  js::String kind{};
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("name", name); __visit("kind", kind); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("name", name); __visit("kind", kind); }
-};
-
 // warningPatterns_AnonItem
 struct warningPatterns_AnonItem10 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem9_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29286,7 +29404,7 @@ struct warningPatterns_AnonItem11 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem11_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem9_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem11_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29321,7 +29439,7 @@ struct warningPatterns_AnonItem12 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem9_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem11_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29334,8 +29452,26 @@ struct warningPatterns_AnonItem12 {
   void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
 };
 
-// warningPatterns_AnonItem12_placeholdersItem
-struct warningPatterns_AnonItem12_placeholdersItem {
+// warningPatterns_AnonItem
+struct warningPatterns_AnonItem13 {
+  static constexpr bool js_struct = true;
+  js::String id{};
+  js::RegExp expression{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem11_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem13_placeholdersItem>>> placeholders{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
+};
+
+// warningPatterns_AnonItem13_placeholdersItem
+struct warningPatterns_AnonItem13_placeholdersItem {
   static constexpr bool js_struct = true;
   js::String name{};
   js::String kind{};
@@ -29352,11 +29488,11 @@ struct warningPatterns_AnonItem12_placeholdersItem {
 };
 
 // warningPatterns_AnonItem
-struct warningPatterns_AnonItem13 {
+struct warningPatterns_AnonItem14 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem9_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem11_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29369,12 +29505,11 @@ struct warningPatterns_AnonItem13 {
   void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
 };
 
-// warningPatterns_AnonItem
-struct warningPatterns_AnonItem14 {
+// warningPatterns_AnonItem14_placeholdersItem
+struct warningPatterns_AnonItem14_placeholdersItem {
   static constexpr bool js_struct = true;
-  js::String id{};
-  js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem11_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem9_placeholdersItem>>> placeholders{};
+  js::String name{};
+  js::String kind{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29382,9 +29517,9 @@ struct warningPatterns_AnonItem14 {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
+  void js_fields(__V&& __visit) { __visit("name", name); __visit("kind", kind); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
+  void js_fields(__V&& __visit) const { __visit("name", name); __visit("kind", kind); }
 };
 
 // warningPatterns_AnonItem
@@ -29392,7 +29527,7 @@ struct warningPatterns_AnonItem15 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem11_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem9_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem11_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29410,7 +29545,7 @@ struct warningPatterns_AnonItem16 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem11_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem13_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29428,7 +29563,7 @@ struct warningPatterns_AnonItem17 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem11_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem13_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29439,23 +29574,6 @@ struct warningPatterns_AnonItem17 {
   void js_fields(__V&& __visit) { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
   template <class __V>
   void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
-};
-
-// warningPatterns_AnonItem17_placeholdersItem
-struct warningPatterns_AnonItem17_placeholdersItem {
-  static constexpr bool js_struct = true;
-  js::String name{};
-  js::String kind{};
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("name", name); __visit("kind", kind); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("name", name); __visit("kind", kind); }
 };
 
 // warningPatterns_AnonItem
@@ -29516,7 +29634,7 @@ struct warningPatterns_AnonItem20 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Undefined> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29534,7 +29652,7 @@ struct warningPatterns_AnonItem21 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Undefined> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem21_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29547,12 +29665,29 @@ struct warningPatterns_AnonItem21 {
   void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
 };
 
+// warningPatterns_AnonItem21_placeholdersItem
+struct warningPatterns_AnonItem21_placeholdersItem {
+  static constexpr bool js_struct = true;
+  js::String name{};
+  js::String kind{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("name", name); __visit("kind", kind); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("name", name); __visit("kind", kind); }
+};
+
 // warningPatterns_AnonItem
 struct warningPatterns_AnonItem22 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Undefined> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29570,7 +29705,7 @@ struct warningPatterns_AnonItem23 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Undefined> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29588,7 +29723,7 @@ struct warningPatterns_AnonItem24 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Undefined> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29606,7 +29741,7 @@ struct warningPatterns_AnonItem25 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29642,7 +29777,7 @@ struct warningPatterns_AnonItem27 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29660,7 +29795,7 @@ struct warningPatterns_AnonItem28 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<js::Undefined> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29678,7 +29813,7 @@ struct warningPatterns_AnonItem29 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29696,7 +29831,7 @@ struct warningPatterns_AnonItem30 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29732,7 +29867,7 @@ struct warningPatterns_AnonItem32 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29750,7 +29885,7 @@ struct warningPatterns_AnonItem33 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29768,7 +29903,7 @@ struct warningPatterns_AnonItem34 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29786,7 +29921,7 @@ struct warningPatterns_AnonItem35 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29804,7 +29939,7 @@ struct warningPatterns_AnonItem36 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29858,7 +29993,7 @@ struct warningPatterns_AnonItem39 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29876,7 +30011,7 @@ struct warningPatterns_AnonItem40 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29894,7 +30029,7 @@ struct warningPatterns_AnonItem41 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29912,7 +30047,7 @@ struct warningPatterns_AnonItem42 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29948,7 +30083,7 @@ struct warningPatterns_AnonItem44 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29966,7 +30101,7 @@ struct warningPatterns_AnonItem45 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -29984,7 +30119,7 @@ struct warningPatterns_AnonItem46 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Undefined> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30002,7 +30137,7 @@ struct warningPatterns_AnonItem47 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30020,7 +30155,7 @@ struct warningPatterns_AnonItem48 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Undefined> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30038,7 +30173,7 @@ struct warningPatterns_AnonItem49 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30056,7 +30191,7 @@ struct warningPatterns_AnonItem50 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30074,7 +30209,7 @@ struct warningPatterns_AnonItem51 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30092,7 +30227,7 @@ struct warningPatterns_AnonItem52 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30110,7 +30245,7 @@ struct warningPatterns_AnonItem53 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30128,7 +30263,7 @@ struct warningPatterns_AnonItem54 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Undefined> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30146,7 +30281,7 @@ struct warningPatterns_AnonItem55 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Undefined> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30200,7 +30335,7 @@ struct warningPatterns_AnonItem58 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>> placeholders{};
+  js::Array<js::Undefined> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30218,7 +30353,7 @@ struct warningPatterns_AnonItem59 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<js::Undefined> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30236,7 +30371,7 @@ struct warningPatterns_AnonItem60 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem21_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30254,7 +30389,7 @@ struct warningPatterns_AnonItem61 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem21_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30272,7 +30407,7 @@ struct warningPatterns_AnonItem62 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem21_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30290,7 +30425,7 @@ struct warningPatterns_AnonItem63 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem21_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30308,7 +30443,7 @@ struct warningPatterns_AnonItem64 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem21_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30326,7 +30461,7 @@ struct warningPatterns_AnonItem65 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem21_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30344,7 +30479,7 @@ struct warningPatterns_AnonItem66 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30362,7 +30497,7 @@ struct warningPatterns_AnonItem67 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30380,7 +30515,7 @@ struct warningPatterns_AnonItem68 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30398,7 +30533,7 @@ struct warningPatterns_AnonItem69 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30416,7 +30551,7 @@ struct warningPatterns_AnonItem70 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30434,7 +30569,7 @@ struct warningPatterns_AnonItem71 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30452,7 +30587,7 @@ struct warningPatterns_AnonItem72 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30470,7 +30605,7 @@ struct warningPatterns_AnonItem73 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30488,7 +30623,7 @@ struct warningPatterns_AnonItem74 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30506,7 +30641,7 @@ struct warningPatterns_AnonItem75 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30524,7 +30659,7 @@ struct warningPatterns_AnonItem76 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30542,7 +30677,7 @@ struct warningPatterns_AnonItem77 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30560,7 +30695,7 @@ struct warningPatterns_AnonItem78 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30578,7 +30713,7 @@ struct warningPatterns_AnonItem79 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30596,7 +30731,7 @@ struct warningPatterns_AnonItem80 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30614,7 +30749,7 @@ struct warningPatterns_AnonItem81 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30632,7 +30767,7 @@ struct warningPatterns_AnonItem82 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30650,7 +30785,7 @@ struct warningPatterns_AnonItem83 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30668,7 +30803,7 @@ struct warningPatterns_AnonItem84 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30686,7 +30821,7 @@ struct warningPatterns_AnonItem85 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30704,7 +30839,7 @@ struct warningPatterns_AnonItem86 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30722,7 +30857,7 @@ struct warningPatterns_AnonItem87 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30740,7 +30875,7 @@ struct warningPatterns_AnonItem88 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30758,7 +30893,7 @@ struct warningPatterns_AnonItem89 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30776,7 +30911,7 @@ struct warningPatterns_AnonItem90 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30794,7 +30929,7 @@ struct warningPatterns_AnonItem91 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30812,7 +30947,7 @@ struct warningPatterns_AnonItem92 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30830,7 +30965,7 @@ struct warningPatterns_AnonItem93 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30848,7 +30983,7 @@ struct warningPatterns_AnonItem94 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Undefined> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30866,7 +31001,7 @@ struct warningPatterns_AnonItem95 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Undefined> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30884,7 +31019,7 @@ struct warningPatterns_AnonItem96 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>> placeholders{};
+  js::Array<js::Undefined> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30902,7 +31037,7 @@ struct warningPatterns_AnonItem97 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>> placeholders{};
+  js::Array<js::Undefined> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30920,7 +31055,7 @@ struct warningPatterns_AnonItem98 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30938,7 +31073,7 @@ struct warningPatterns_AnonItem99 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30956,7 +31091,7 @@ struct warningPatterns_AnonItem100 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30974,7 +31109,7 @@ struct warningPatterns_AnonItem101 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -30992,7 +31127,7 @@ struct warningPatterns_AnonItem102 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31010,7 +31145,7 @@ struct warningPatterns_AnonItem103 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31028,7 +31163,7 @@ struct warningPatterns_AnonItem104 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31046,7 +31181,7 @@ struct warningPatterns_AnonItem105 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31064,7 +31199,7 @@ struct warningPatterns_AnonItem106 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31082,7 +31217,7 @@ struct warningPatterns_AnonItem107 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31100,7 +31235,7 @@ struct warningPatterns_AnonItem108 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31118,7 +31253,7 @@ struct warningPatterns_AnonItem109 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31136,7 +31271,7 @@ struct warningPatterns_AnonItem110 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem110_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31149,29 +31284,12 @@ struct warningPatterns_AnonItem110 {
   void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
 };
 
-// warningPatterns_AnonItem110_placeholdersItem
-struct warningPatterns_AnonItem110_placeholdersItem {
-  static constexpr bool js_struct = true;
-  js::String name{};
-  js::String kind{};
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("name", name); __visit("kind", kind); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("name", name); __visit("kind", kind); }
-};
-
 // warningPatterns_AnonItem
 struct warningPatterns_AnonItem111 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31189,7 +31307,7 @@ struct warningPatterns_AnonItem112 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem112_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31202,12 +31320,29 @@ struct warningPatterns_AnonItem112 {
   void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
 };
 
+// warningPatterns_AnonItem112_placeholdersItem
+struct warningPatterns_AnonItem112_placeholdersItem {
+  static constexpr bool js_struct = true;
+  js::String name{};
+  js::String kind{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("name", name); __visit("kind", kind); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("name", name); __visit("kind", kind); }
+};
+
 // warningPatterns_AnonItem
 struct warningPatterns_AnonItem113 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem110_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31225,7 +31360,7 @@ struct warningPatterns_AnonItem114 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31243,7 +31378,7 @@ struct warningPatterns_AnonItem115 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem112_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31261,7 +31396,7 @@ struct warningPatterns_AnonItem116 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31279,7 +31414,7 @@ struct warningPatterns_AnonItem117 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31297,7 +31432,7 @@ struct warningPatterns_AnonItem118 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31315,7 +31450,7 @@ struct warningPatterns_AnonItem119 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31333,7 +31468,7 @@ struct warningPatterns_AnonItem120 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31351,7 +31486,7 @@ struct warningPatterns_AnonItem121 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31369,7 +31504,7 @@ struct warningPatterns_AnonItem122 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31387,7 +31522,7 @@ struct warningPatterns_AnonItem123 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31405,7 +31540,7 @@ struct warningPatterns_AnonItem124 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31423,7 +31558,7 @@ struct warningPatterns_AnonItem125 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31441,7 +31576,7 @@ struct warningPatterns_AnonItem126 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem110_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31459,7 +31594,7 @@ struct warningPatterns_AnonItem127 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31477,7 +31612,7 @@ struct warningPatterns_AnonItem128 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem112_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31495,7 +31630,7 @@ struct warningPatterns_AnonItem129 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31513,7 +31648,7 @@ struct warningPatterns_AnonItem130 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31531,7 +31666,7 @@ struct warningPatterns_AnonItem131 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31549,7 +31684,7 @@ struct warningPatterns_AnonItem132 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31567,7 +31702,7 @@ struct warningPatterns_AnonItem133 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31585,7 +31720,7 @@ struct warningPatterns_AnonItem134 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31603,7 +31738,7 @@ struct warningPatterns_AnonItem135 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31621,7 +31756,7 @@ struct warningPatterns_AnonItem136 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31639,7 +31774,7 @@ struct warningPatterns_AnonItem137 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31675,7 +31810,7 @@ struct warningPatterns_AnonItem139 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31711,7 +31846,7 @@ struct warningPatterns_AnonItem141 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31729,7 +31864,7 @@ struct warningPatterns_AnonItem142 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31747,7 +31882,7 @@ struct warningPatterns_AnonItem143 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31765,7 +31900,7 @@ struct warningPatterns_AnonItem144 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31783,7 +31918,7 @@ struct warningPatterns_AnonItem145 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31801,7 +31936,7 @@ struct warningPatterns_AnonItem146 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31837,7 +31972,7 @@ struct warningPatterns_AnonItem148 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31873,7 +32008,7 @@ struct warningPatterns_AnonItem150 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31909,7 +32044,7 @@ struct warningPatterns_AnonItem152 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31927,7 +32062,7 @@ struct warningPatterns_AnonItem153 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31945,7 +32080,7 @@ struct warningPatterns_AnonItem154 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31963,7 +32098,7 @@ struct warningPatterns_AnonItem155 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31981,7 +32116,7 @@ struct warningPatterns_AnonItem156 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -31999,7 +32134,7 @@ struct warningPatterns_AnonItem157 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem2_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32017,7 +32152,7 @@ struct warningPatterns_AnonItem158 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32035,7 +32170,7 @@ struct warningPatterns_AnonItem159 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem4_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32053,7 +32188,7 @@ struct warningPatterns_AnonItem160 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32071,7 +32206,7 @@ struct warningPatterns_AnonItem161 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32089,7 +32224,7 @@ struct warningPatterns_AnonItem162 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32107,7 +32242,7 @@ struct warningPatterns_AnonItem163 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32125,7 +32260,7 @@ struct warningPatterns_AnonItem164 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32143,7 +32278,7 @@ struct warningPatterns_AnonItem165 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32161,7 +32296,7 @@ struct warningPatterns_AnonItem166 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32179,7 +32314,7 @@ struct warningPatterns_AnonItem167 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32197,7 +32332,7 @@ struct warningPatterns_AnonItem168 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32215,7 +32350,7 @@ struct warningPatterns_AnonItem169 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32233,7 +32368,7 @@ struct warningPatterns_AnonItem170 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32251,7 +32386,7 @@ struct warningPatterns_AnonItem171 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32269,7 +32404,7 @@ struct warningPatterns_AnonItem172 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32323,7 +32458,7 @@ struct warningPatterns_AnonItem175 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Undefined> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32341,7 +32476,7 @@ struct warningPatterns_AnonItem176 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32359,7 +32494,7 @@ struct warningPatterns_AnonItem177 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem12_placeholdersItem>> placeholders{};
+  js::Array<js::Undefined> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32377,7 +32512,7 @@ struct warningPatterns_AnonItem178 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32395,7 +32530,7 @@ struct warningPatterns_AnonItem179 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem14_placeholdersItem>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32413,7 +32548,7 @@ struct warningPatterns_AnonItem180 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32431,7 +32566,7 @@ struct warningPatterns_AnonItem181 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem17_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -32449,7 +32584,43 @@ struct warningPatterns_AnonItem182 {
   static constexpr bool js_struct = true;
   js::String id{};
   js::RegExp expression{};
-  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem3_placeholdersItem>> placeholders{};
+  js::Array<std::variant<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>, js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem>>> placeholders{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
+};
+
+// warningPatterns_AnonItem
+struct warningPatterns_AnonItem183 {
+  static constexpr bool js_struct = true;
+  js::String id{};
+  js::RegExp expression{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem19_placeholdersItem>> placeholders{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("id", id); __visit("expression", expression); __visit("placeholders", placeholders); }
+};
+
+// warningPatterns_AnonItem
+struct warningPatterns_AnonItem184 {
+  static constexpr bool js_struct = true;
+  js::String id{};
+  js::RegExp expression{};
+  js::Array<js::Obj<::rs::_anon::warningPatterns_AnonItem_placeholdersItem2>> placeholders{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -33313,6 +33484,43 @@ struct binomCI_Anon {
   void js_fields(__V&& __visit) const { __visit("estimate", estimate); __visit("confInt", confInt); __visit("confLevel", confLevel); __visit("method", method); __visit("sides", sides); __visit("warnings", warnings); }
 };
 
+// sumWeights_tablesItem
+struct sumWeights_tablesItem {
+  static constexpr bool js_struct = true;
+  double m = js::NaN;
+  double n = js::NaN;
+  double k = js::NaN;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("m", m); __visit("n", n); __visit("k", k); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("m", m); __visit("n", n); __visit("k", k); }
+};
+
+// sumWeights_tItem
+struct sumWeights_tItem {
+  static constexpr bool js_struct = true;
+  double size = js::NaN;
+  double m = js::NaN;
+  double n = js::NaN;
+  double k = js::NaN;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("size", size); __visit("m", m); __visit("n", n); __visit("k", k); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("size", size); __visit("m", m); __visit("n", n); __visit("k", k); }
+};
+
 // blandAltman_Anon
 struct blandAltman_Anon {
   static constexpr bool js_struct = true;
@@ -33648,6 +33856,7 @@ struct NetNode_edgesItem {
   js::Obj<::rs::htest::fisherTest::NetNode> to{};
   double hi = js::NaN;
   double lo = js::NaN;
+  double tag = js::NaN;
   double mult = js::NaN;
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
@@ -33656,9 +33865,9 @@ struct NetNode_edgesItem {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("to", to); __visit("hi", hi); __visit("lo", lo); __visit("mult", mult); }
+  void js_fields(__V&& __visit) { __visit("to", to); __visit("hi", hi); __visit("lo", lo); __visit("tag", tag); __visit("mult", mult); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("to", to); __visit("hi", hi); __visit("lo", lo); __visit("mult", mult); }
+  void js_fields(__V&& __visit) const { __visit("to", to); __visit("hi", hi); __visit("lo", lo); __visit("tag", tag); __visit("mult", mult); }
 };
 
 // NetNode_dist
@@ -33666,6 +33875,7 @@ struct NetNode_dist {
   static constexpr bool js_struct = true;
   js::Float64Array hi{};
   js::Float64Array lo{};
+  js::Float64Array tag{};
   js::Float64Array cum{};
   double vmax = js::NaN;
   std::array<double, 2> kv{};
@@ -33676,15 +33886,16 @@ struct NetNode_dist {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("hi", hi); __visit("lo", lo); __visit("cum", cum); __visit("vmax", vmax); __visit("kv", kv); }
+  void js_fields(__V&& __visit) { __visit("hi", hi); __visit("lo", lo); __visit("tag", tag); __visit("cum", cum); __visit("vmax", vmax); __visit("kv", kv); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("hi", hi); __visit("lo", lo); __visit("cum", cum); __visit("vmax", vmax); __visit("kv", kv); }
+  void js_fields(__V&& __visit) const { __visit("hi", hi); __visit("lo", lo); __visit("tag", tag); __visit("cum", cum); __visit("vmax", vmax); __visit("kv", kv); }
 };
 
 // fisherRxC_valsItem
 struct fisherRxC_valsItem {
   static constexpr bool js_struct = true;
   std::array<double, 2> v{};
+  double tag = js::NaN;
   double mult = js::NaN;
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
@@ -33693,9 +33904,9 @@ struct fisherRxC_valsItem {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("v", v); __visit("mult", mult); }
+  void js_fields(__V&& __visit) { __visit("v", v); __visit("tag", tag); __visit("mult", mult); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("v", v); __visit("mult", mult); }
+  void js_fields(__V&& __visit) const { __visit("v", v); __visit("tag", tag); __visit("mult", mult); }
 };
 
 // fisherRxC_Anon
@@ -33703,6 +33914,7 @@ struct fisherRxC_Anon {
   static constexpr bool js_struct = true;
   js::Float64Array hi{};
   js::Float64Array lo{};
+  js::Float64Array tag{};
   js::Float64Array cum{};
   double vmax = js::NaN;
   std::array<double, 2> kv{};
@@ -33713,9 +33925,9 @@ struct fisherRxC_Anon {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("hi", hi); __visit("lo", lo); __visit("cum", cum); __visit("vmax", vmax); __visit("kv", kv); }
+  void js_fields(__V&& __visit) { __visit("hi", hi); __visit("lo", lo); __visit("tag", tag); __visit("cum", cum); __visit("vmax", vmax); __visit("kv", kv); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("hi", hi); __visit("lo", lo); __visit("cum", cum); __visit("vmax", vmax); __visit("kv", kv); }
+  void js_fields(__V&& __visit) const { __visit("hi", hi); __visit("lo", lo); __visit("tag", tag); __visit("cum", cum); __visit("vmax", vmax); __visit("kv", kv); }
 };
 
 // supremum_Result
@@ -37902,7 +38114,7 @@ struct smoothRoc_Anon2 {
   static constexpr bool js_struct = true;
   js::String method{};
   js::String direction{};
-  js::Array<js::Undefined> warnings{};
+  js::Array<js::String> warnings{};
   js::Array<double> sensitivities{};
   js::Array<double> specificities{};
   double auc = js::NaN;
@@ -43305,7 +43517,7 @@ struct weightedFitCore_Anon {
 // tauEstimate_Anon
 struct tauEstimate_Anon {
   static constexpr bool js_struct = true;
-  js::Opt<bool> ___LAST_ITERATE_126131_{};
+  js::Opt<bool> ___LAST_ITERATE_127003_{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -43313,9 +43525,9 @@ struct tauEstimate_Anon {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("@@symbol:local:lastIterate", ___LAST_ITERATE_126131_); }
+  void js_fields(__V&& __visit) { __visit("@@symbol:local:lastIterate", ___LAST_ITERATE_127003_); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("@@symbol:local:lastIterate", ___LAST_ITERATE_126131_); }
+  void js_fields(__V&& __visit) const { __visit("@@symbol:local:lastIterate", ___LAST_ITERATE_127003_); }
 };
 
 // roundingOnly_columnsItem
@@ -47614,8 +47826,8 @@ struct refitAt_ctl {
   js::Opt<js::Array<double>> rhoInit{};
   js::Opt<js::Array<double>> gamma2Init{};
   js::Opt<js::Array<double>> phiInit{};
-  js::Opt<bool> ___SEARCH_ALL_134671_{};
-  js::Opt<js::Array<js::Array<double>>> ___FOLLOW_134672_{};
+  js::Opt<bool> ___SEARCH_ALL_135544_{};
+  js::Opt<js::Array<js::Array<double>>> ___FOLLOW_135545_{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -47623,9 +47835,9 @@ struct refitAt_ctl {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("maxiter", maxiter); __visit("sigma2Init", sigma2Init); __visit("tau2Init", tau2Init); __visit("rhoInit", rhoInit); __visit("gamma2Init", gamma2Init); __visit("phiInit", phiInit); __visit("@@symbol:local:searchAll", ___SEARCH_ALL_134671_); __visit("@@symbol:local:follow", ___FOLLOW_134672_); }
+  void js_fields(__V&& __visit) { __visit("maxiter", maxiter); __visit("sigma2Init", sigma2Init); __visit("tau2Init", tau2Init); __visit("rhoInit", rhoInit); __visit("gamma2Init", gamma2Init); __visit("phiInit", phiInit); __visit("@@symbol:local:searchAll", ___SEARCH_ALL_135544_); __visit("@@symbol:local:follow", ___FOLLOW_135545_); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("maxiter", maxiter); __visit("sigma2Init", sigma2Init); __visit("tau2Init", tau2Init); __visit("rhoInit", rhoInit); __visit("gamma2Init", gamma2Init); __visit("phiInit", phiInit); __visit("@@symbol:local:searchAll", ___SEARCH_ALL_134671_); __visit("@@symbol:local:follow", ___FOLLOW_134672_); }
+  void js_fields(__V&& __visit) const { __visit("maxiter", maxiter); __visit("sigma2Init", sigma2Init); __visit("tau2Init", tau2Init); __visit("rhoInit", rhoInit); __visit("gamma2Init", gamma2Init); __visit("phiInit", phiInit); __visit("@@symbol:local:searchAll", ___SEARCH_ALL_135544_); __visit("@@symbol:local:follow", ___FOLLOW_135545_); }
 };
 
 // curveOf_Result
@@ -49771,6 +49983,7 @@ struct GeeResult_model {
   double epsilon = js::NaN;
   double maxit = js::NaN;
   js::Opt<js::Array<js::Array<double>>> zcor{};
+  double cic = js::NaN;
   js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data{};
   js::Opt<js::Dict<js::Array<js::String>>> factorLevels{};
   std::vector<js::String> js_extra_keys;
@@ -49780,9 +49993,9 @@ struct GeeResult_model {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("formula", formula); __visit("meanFormula", meanFormula); __visit("offsetTerms", offsetTerms); __visit("offsetOptionColumn", offsetOptionColumn); __visit("hasExternalOffset", hasExternalOffset); __visit("termAssign", termAssign); __visit("termLabels", termLabels); __visit("responseVariable", responseVariable); __visit("intercept", intercept); __visit("x", x); __visit("y", y); __visit("ids", ids); __visit("waves", waves); __visit("weights", weights); __visit("offset", offset); __visit("family", family); __visit("link", link); __visit("corstr", corstr); __visit("scaleFix", scaleFix); __visit("scaleValue", scaleValue); __visit("epsilon", epsilon); __visit("maxit", maxit); __visit("zcor", zcor); __visit("data", data); __visit("factorLevels", factorLevels); }
+  void js_fields(__V&& __visit) { __visit("formula", formula); __visit("meanFormula", meanFormula); __visit("offsetTerms", offsetTerms); __visit("offsetOptionColumn", offsetOptionColumn); __visit("hasExternalOffset", hasExternalOffset); __visit("termAssign", termAssign); __visit("termLabels", termLabels); __visit("responseVariable", responseVariable); __visit("intercept", intercept); __visit("x", x); __visit("y", y); __visit("ids", ids); __visit("waves", waves); __visit("weights", weights); __visit("offset", offset); __visit("family", family); __visit("link", link); __visit("corstr", corstr); __visit("scaleFix", scaleFix); __visit("scaleValue", scaleValue); __visit("epsilon", epsilon); __visit("maxit", maxit); __visit("zcor", zcor); __visit("cic", cic); __visit("data", data); __visit("factorLevels", factorLevels); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("formula", formula); __visit("meanFormula", meanFormula); __visit("offsetTerms", offsetTerms); __visit("offsetOptionColumn", offsetOptionColumn); __visit("hasExternalOffset", hasExternalOffset); __visit("termAssign", termAssign); __visit("termLabels", termLabels); __visit("responseVariable", responseVariable); __visit("intercept", intercept); __visit("x", x); __visit("y", y); __visit("ids", ids); __visit("waves", waves); __visit("weights", weights); __visit("offset", offset); __visit("family", family); __visit("link", link); __visit("corstr", corstr); __visit("scaleFix", scaleFix); __visit("scaleValue", scaleValue); __visit("epsilon", epsilon); __visit("maxit", maxit); __visit("zcor", zcor); __visit("data", data); __visit("factorLevels", factorLevels); }
+  void js_fields(__V&& __visit) const { __visit("formula", formula); __visit("meanFormula", meanFormula); __visit("offsetTerms", offsetTerms); __visit("offsetOptionColumn", offsetOptionColumn); __visit("hasExternalOffset", hasExternalOffset); __visit("termAssign", termAssign); __visit("termLabels", termLabels); __visit("responseVariable", responseVariable); __visit("intercept", intercept); __visit("x", x); __visit("y", y); __visit("ids", ids); __visit("waves", waves); __visit("weights", weights); __visit("offset", offset); __visit("family", family); __visit("link", link); __visit("corstr", corstr); __visit("scaleFix", scaleFix); __visit("scaleValue", scaleValue); __visit("epsilon", epsilon); __visit("maxit", maxit); __visit("zcor", zcor); __visit("cic", cic); __visit("data", data); __visit("factorLevels", factorLevels); }
 };
 
 // GeeSummaryResult_correlation
@@ -49844,7 +50057,6 @@ struct geeStep_Result {
   static constexpr bool js_struct = true;
   js::Array<double> delta{};
   js::Array<js::Array<double>> bread{};
-  js::Array<js::Array<double>> meat{};
   js::Obj<::rs::_anon::evaluate_Result2> eval{};
   js::Array<js::Obj<::rs::_anon::geeStep_Result_localsItem>> locals{};
   std::vector<js::String> js_extra_keys;
@@ -49854,9 +50066,9 @@ struct geeStep_Result {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("delta", delta); __visit("bread", bread); __visit("meat", meat); __visit("eval", eval); __visit("locals", locals); }
+  void js_fields(__V&& __visit) { __visit("delta", delta); __visit("bread", bread); __visit("eval", eval); __visit("locals", locals); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("delta", delta); __visit("bread", bread); __visit("meat", meat); __visit("eval", eval); __visit("locals", locals); }
+  void js_fields(__V&& __visit) const { __visit("delta", delta); __visit("bread", bread); __visit("eval", eval); __visit("locals", locals); }
 };
 
 // geeStep_Result_localsItem
@@ -50005,6 +50217,7 @@ struct geeglmFit_Anon4 {
   js::Opt<js::Array<js::Array<double>>> zcor{};
   js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data{};
   js::Dict<js::Array<js::String>> factorLevels{};
+  double cic = js::NaN;
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -50012,9 +50225,9 @@ struct geeglmFit_Anon4 {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("formula", formula); __visit("meanFormula", meanFormula); __visit("offsetTerms", offsetTerms); __visit("offsetOptionColumn", offsetOptionColumn); __visit("hasExternalOffset", hasExternalOffset); __visit("termAssign", termAssign); __visit("termLabels", termLabels); __visit("responseVariable", responseVariable); __visit("intercept", intercept); __visit("x", x); __visit("y", y); __visit("ids", ids); __visit("waves", waves); __visit("weights", weights); __visit("offset", offset); __visit("family", family); __visit("link", link); __visit("corstr", corstr); __visit("scaleFix", scaleFix); __visit("scaleValue", scaleValue); __visit("epsilon", epsilon); __visit("maxit", maxit); __visit("zcor", zcor); __visit("data", data); __visit("factorLevels", factorLevels); }
+  void js_fields(__V&& __visit) { __visit("formula", formula); __visit("meanFormula", meanFormula); __visit("offsetTerms", offsetTerms); __visit("offsetOptionColumn", offsetOptionColumn); __visit("hasExternalOffset", hasExternalOffset); __visit("termAssign", termAssign); __visit("termLabels", termLabels); __visit("responseVariable", responseVariable); __visit("intercept", intercept); __visit("x", x); __visit("y", y); __visit("ids", ids); __visit("waves", waves); __visit("weights", weights); __visit("offset", offset); __visit("family", family); __visit("link", link); __visit("corstr", corstr); __visit("scaleFix", scaleFix); __visit("scaleValue", scaleValue); __visit("epsilon", epsilon); __visit("maxit", maxit); __visit("zcor", zcor); __visit("data", data); __visit("factorLevels", factorLevels); __visit("cic", cic); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("formula", formula); __visit("meanFormula", meanFormula); __visit("offsetTerms", offsetTerms); __visit("offsetOptionColumn", offsetOptionColumn); __visit("hasExternalOffset", hasExternalOffset); __visit("termAssign", termAssign); __visit("termLabels", termLabels); __visit("responseVariable", responseVariable); __visit("intercept", intercept); __visit("x", x); __visit("y", y); __visit("ids", ids); __visit("waves", waves); __visit("weights", weights); __visit("offset", offset); __visit("family", family); __visit("link", link); __visit("corstr", corstr); __visit("scaleFix", scaleFix); __visit("scaleValue", scaleValue); __visit("epsilon", epsilon); __visit("maxit", maxit); __visit("zcor", zcor); __visit("data", data); __visit("factorLevels", factorLevels); }
+  void js_fields(__V&& __visit) const { __visit("formula", formula); __visit("meanFormula", meanFormula); __visit("offsetTerms", offsetTerms); __visit("offsetOptionColumn", offsetOptionColumn); __visit("hasExternalOffset", hasExternalOffset); __visit("termAssign", termAssign); __visit("termLabels", termLabels); __visit("responseVariable", responseVariable); __visit("intercept", intercept); __visit("x", x); __visit("y", y); __visit("ids", ids); __visit("waves", waves); __visit("weights", weights); __visit("offset", offset); __visit("family", family); __visit("link", link); __visit("corstr", corstr); __visit("scaleFix", scaleFix); __visit("scaleValue", scaleValue); __visit("epsilon", epsilon); __visit("maxit", maxit); __visit("zcor", zcor); __visit("data", data); __visit("factorLevels", factorLevels); __visit("cic", cic); }
 };
 
 // geeSummary_Anon
@@ -51071,9 +51284,10 @@ struct glmnetLevels_rest {
   void js_fields(__V&& __visit) const { __visit("lowerLimits", lowerLimits); __visit("upperLimits", upperLimits); __visit("maxit", maxit); __visit("alpha", alpha); __visit("weights", weights); __visit("offset", offset); __visit("intercept", intercept); __visit("lambda", lambda); __visit("family", family); __visit("pmax", pmax); __visit("typeMultinomial", typeMultinomial); __visit("nlambda", nlambda); __visit("lambdaMinRatio", lambdaMinRatio); __visit("standardize", standardize); __visit("penaltyFactor", penaltyFactor); __visit("dfmax", dfmax); __visit("fdev", fdev); __visit("devmax", devmax); __visit("thresh", thresh); }
 };
 
-// scalarKktResidual_rounding
-struct scalarKktResidual_rounding {
+// scalarKktResidual_units
+struct scalarKktResidual_units {
   static constexpr bool js_struct = true;
+  std::variant<js::Array<double>, js::Float64Array> sizes{};
   double value = js::NaN;
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
@@ -51082,9 +51296,9 @@ struct scalarKktResidual_rounding {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("value", value); }
+  void js_fields(__V&& __visit) { __visit("sizes", sizes); __visit("value", value); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("value", value); }
+  void js_fields(__V&& __visit) const { __visit("sizes", sizes); __visit("value", value); }
 };
 
 // KEPT_TValue
@@ -51123,6 +51337,41 @@ struct crossProducts_cross {
   void js_fields(__V&& __visit) const { __visit("weights", weights); __visit("products", products); __visit("own", own); __visit("sums", sums); }
 };
 
+// CENTERED_TValue
+struct CENTERED_TValue {
+  static constexpr bool js_struct = true;
+  js::Array<double> weights{};
+  js::Array<js::Float64Array> columns{};
+  js::Float64Array means{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("weights", weights); __visit("columns", columns); __visit("means", means); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("weights", weights); __visit("columns", columns); __visit("means", means); }
+};
+
+// centered_Result
+struct centered_Result2 {
+  static constexpr bool js_struct = true;
+  js::Array<js::Float64Array> columns{};
+  js::Float64Array means{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("columns", columns); __visit("means", means); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("columns", columns); __visit("means", means); }
+};
+
 // fitOne_Result
 struct fitOne_Result {
   static constexpr bool js_struct = true;
@@ -51142,6 +51391,57 @@ struct fitOne_Result {
   void js_fields(__V&& __visit) { __visit("a0", a0); __visit("beta", beta); __visit("eta", eta); __visit("passes", passes); __visit("converged", converged); __visit("kkt", kkt); }
   template <class __V>
   void js_fields(__V&& __visit) const { __visit("a0", a0); __visit("beta", beta); __visit("eta", eta); __visit("passes", passes); __visit("converged", converged); __visit("kkt", kkt); }
+};
+
+// fitOne_Obj
+struct fitOne_Obj {
+  static constexpr bool js_struct = true;
+  js::Value columns{};
+  js::Value means{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("columns", columns); __visit("means", means); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("columns", columns); __visit("means", means); }
+};
+
+// fitOne_Anon
+struct fitOne_Anon {
+  static constexpr bool js_struct = true;
+  js::Array<js::Float64Array> columns{};
+  js::Undefined means{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("columns", columns); __visit("means", means); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("columns", columns); __visit("means", means); }
+};
+
+// fitOne_units
+struct fitOne_units {
+  static constexpr bool js_struct = true;
+  js::Float64Array sizes{};
+  double value = js::NaN;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("sizes", sizes); __visit("value", value); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("sizes", sizes); __visit("value", value); }
 };
 
 // fitMultinomialOne_Result
@@ -52416,11 +52716,11 @@ struct evaluate_Result3 {
   void js_fields(__V&& __visit) const { __visit("f", f); __visit("g", g); __visit("H", H); __visit("Hp", Hp); }
 };
 
-// multinomFit_refined
-struct multinomFit_refined {
+// leastSquares_Result
+struct leastSquares_Result {
   static constexpr bool js_struct = true;
-  js::Array<js::Array<double>> C{};
-  js::Array<js::Array<double>> V{};
+  js::Array<double> solution{};
+  js::Array<js::Array<double>> F{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -52428,9 +52728,26 @@ struct multinomFit_refined {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("C", C); __visit("V", V); }
+  void js_fields(__V&& __visit) { __visit("solution", solution); __visit("F", F); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("C", C); __visit("V", V); }
+  void js_fields(__V&& __visit) const { __visit("solution", solution); __visit("F", F); }
+};
+
+// leastSquares_AnonItem
+struct leastSquares_AnonItem {
+  static constexpr bool js_struct = true;
+  js::Array<double> row{};
+  double size = js::NaN;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("row", row); __visit("size", size); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("row", row); __visit("size", size); }
 };
 
 // multinomFit_before
@@ -52454,6 +52771,25 @@ struct multinomFit_before {
 
 // multinomFit_Anon
 struct multinomFit_Anon {
+  static constexpr bool js_struct = true;
+  js::Array<double> b{};
+  js::Obj<::rs::_anon::evaluate_Result3> cur{};
+  bool converged = false;
+  double iter = js::NaN;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("b", b); __visit("cur", cur); __visit("converged", converged); __visit("iter", iter); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("b", b); __visit("cur", cur); __visit("converged", converged); __visit("iter", iter); }
+};
+
+// multinomFit_Anon
+struct multinomFit_Anon2 {
   static constexpr bool js_struct = true;
   js::Array<js::String> levels{};
   js::Array<js::String> columnNames{};
@@ -57735,7 +58071,7 @@ struct histPlotData_Result_meta {
 // undefined.ts Omit
 struct EmmipDataOptions {
   static constexpr bool js_struct = true;
-  js::Opt<js::Dict<js::Array<std::variant<double, js::String>>>> at{};
+  js::Opt<js::Dict<std::variant<double, js::Array<std::variant<double, js::String>>, js::String>>> at{};
   js::Opt<std::variant<js::Array<js::String>, js::Dict<std::variant<js::Array<js::String>, js::String>>, js::Null, js::String>> nesting{};
   js::Opt<std::variant<js::Array<js::String>, js::String>> by{};
   js::Opt<double> df{};
@@ -65963,7 +66299,7 @@ struct free1way_Anon3 {
 };
 
 // factanal_Anon
-struct factanal_Anon2 {
+struct factanal_Anon {
   static constexpr bool js_struct = true;
   js::String covmat{};
   js::String nObs{};
@@ -65988,7 +66324,7 @@ struct factanal_Anon2 {
 struct factanal_Obj {
   static constexpr bool js_struct = true;
   double arity = js::NaN;
-  js::Obj<::rs::_anon::factanal_Anon2> options{};
+  js::Obj<::rs::_anon::factanal_Anon> options{};
   std::function<js::Opt<js::String>(js::Array<js::Value>, js::Obj<::rs::rcode::types::Draft>)> write{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
@@ -75154,6 +75490,61 @@ struct profileFit_startsItem {
   void js_fields(__V&& __visit) const { __visit("z", z); __visit("v", v); }
 };
 
+// profileFit_AnonItem
+struct profileFit_AnonItem {
+  static constexpr bool js_struct = true;
+  js::Array<double> u{};
+  js::Float64Array x{};
+  js::Array<double> lo{};
+  js::Array<double> hi{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("u", u); __visit("x", x); __visit("lo", lo); __visit("hi", hi); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("u", u); __visit("x", x); __visit("lo", lo); __visit("hi", hi); }
+};
+
+// profileFit_halfValue
+struct profileFit_halfValue {
+  static constexpr bool js_struct = true;
+  js::Array<double> c{};
+  double v = js::NaN;
+  js::Float64Array x{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("c", c); __visit("v", v); __visit("x", x); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("c", c); __visit("v", v); __visit("x", x); }
+};
+
+// profileFit_e
+struct profileFit_e {
+  static constexpr bool js_struct = true;
+  js::Array<double> c{};
+  double v = js::NaN;
+  js::Float64Array x{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("c", c); __visit("v", v); __visit("x", x); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("c", c); __visit("v", v); __visit("x", x); }
+};
+
 // profileFit_best
 struct profileFit_best {
   static constexpr bool js_struct = true;
@@ -76391,6 +76782,23 @@ struct structure_Result {
   void js_fields(__V&& __visit) const { __visit("p", p); __visit("T", T); __visit("Z", Z); }
 };
 
+// score_Result
+struct score_Result {
+  static constexpr bool js_struct = true;
+  std::array<double, 3> value{};
+  js::Array<double> gradient{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("value", value); __visit("gradient", gradient); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("value", value); __visit("gradient", gradient); }
+};
+
 // ratioStarts_pointsValue
 struct ratioStarts_pointsValue {
   static constexpr bool js_struct = true;
@@ -76459,11 +76867,11 @@ struct structTS_climbRet {
   void js_fields(__V&& __visit) const { __visit("th", th); __visit("value", value); }
 };
 
-// structTS_Anon
-struct structTS_Anon2 {
+// structTS_AnonItem
+struct structTS_AnonItem {
   static constexpr bool js_struct = true;
-  double reltol = js::NaN;
-  js::Array<double> ndeps{};
+  js::Array<double> at{};
+  double f = js::NaN;
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -76471,13 +76879,13 @@ struct structTS_Anon2 {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("reltol", reltol); __visit("ndeps", ndeps); }
+  void js_fields(__V&& __visit) { __visit("at", at); __visit("f", f); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("reltol", reltol); __visit("ndeps", ndeps); }
+  void js_fields(__V&& __visit) const { __visit("at", at); __visit("f", f); }
 };
 
 // structTS_Anon
-struct structTS_Anon3 {
+struct structTS_Anon2 {
   static constexpr bool js_struct = true;
   js::Array<double> par{};
   double value = js::NaN;
@@ -76499,7 +76907,7 @@ struct structTS_Anon3 {
 };
 
 // structTS_Anon
-struct structTS_Anon4 {
+struct structTS_Anon3 {
   static constexpr bool js_struct = true;
   js::Dict<double> coef{};
   double loglik = js::NaN;
@@ -77585,6 +77993,35 @@ struct WeightSummaryResult : ::rs::internal::dataUsage::DataUsageResult {
 }  // namespace rs::causal::weightit
 
 namespace rs::models::formulaExpr {
+
+// models/formulaExpr.ts TreeDepth
+struct TreeDepth : js::EnableRcFromThis<TreeDepth> {
+  static constexpr bool js_struct = true;
+  double level = js::NaN;
+  double height = js::NaN;
+  double most = js::NaN;
+  std::function<js::Caught(js::String)> fail{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("level", level); __visit("height", height); __visit("most", most); __visit("fail", fail); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("level", level); __visit("height", height); __visit("most", most); __visit("fail", fail); }
+  TreeDepth(double most, std::function<js::Caught(js::String)> fail);
+  TreeDepth() = default;
+  void check(double height);
+  void enter();
+  void leave();
+  void leaf();
+  void over(double height);
+  double link(double left);
+  template <class __V>
+  void js_methods(__V&& __visit) { __visit("check", std::function<void(double)>([__self = this->shared_from_this()](double __a0) { __self->check(__a0); })); __visit("enter", std::function<void()>([__self = this->shared_from_this()]() { __self->enter(); })); __visit("leave", std::function<void()>([__self = this->shared_from_this()]() { __self->leave(); })); __visit("leaf", std::function<void()>([__self = this->shared_from_this()]() { __self->leaf(); })); __visit("over", std::function<void(double)>([__self = this->shared_from_this()](double __a0) { __self->over(__a0); })); __visit("link", std::function<double(double)>([__self = this->shared_from_this()](double __a0) { return __self->link(__a0); })); }
+};
 
 // models/formulaExpr.ts PolyCoefs
 struct PolyCoefs {
@@ -79354,6 +79791,97 @@ struct PredictOptions {
 };
 
 }  // namespace rs::models::lm
+
+namespace rs::models::mixedMinimiser {
+
+// models/mixedMinimiser.ts MinimiserSettings
+struct MinimiserSettings {
+  static constexpr bool js_struct = true;
+  double hessianStep = js::NaN;
+  double hessianStepFloor = js::NaN;
+  double stepTolerance = js::NaN;
+  double stepFloor = js::NaN;
+  double gradientTolerance = js::NaN;
+  double releaseTolerance = js::NaN;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("hessianStep", hessianStep); __visit("hessianStepFloor", hessianStepFloor); __visit("stepTolerance", stepTolerance); __visit("stepFloor", stepFloor); __visit("gradientTolerance", gradientTolerance); __visit("releaseTolerance", releaseTolerance); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("hessianStep", hessianStep); __visit("hessianStepFloor", hessianStepFloor); __visit("stepTolerance", stepTolerance); __visit("stepFloor", stepFloor); __visit("gradientTolerance", gradientTolerance); __visit("releaseTolerance", releaseTolerance); }
+};
+
+// models/mixedMinimiser.ts MinimiserProblem
+struct MinimiserProblem {
+  static constexpr bool js_struct = true;
+  std::function<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>(js::Array<double>)> evaluate{};
+  js::Opt<std::function<js::Array<js::Array<double>>(js::Array<double>, js::Array<double>, double)>> hessian{};
+  js::Array<bool> diagonal{};
+  js::Array<js::Array<double>> columns{};
+  js::Obj<::rs::models::mixedMinimiser::MinimiserSettings> settings{};
+  bool rejectNonFinite = false;
+  js::String failure{};
+  js::Opt<bool> robust{};
+  js::Opt<bool> pure{};
+  js::Opt<js::Array<js::Obj<::rs::_anon::MinimiserProblem_knownItem>>> known{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("evaluate", evaluate); __visit("hessian", hessian); __visit("diagonal", diagonal); __visit("columns", columns); __visit("settings", settings); __visit("rejectNonFinite", rejectNonFinite); __visit("failure", failure); __visit("robust", robust); __visit("pure", pure); __visit("known", known); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("evaluate", evaluate); __visit("hessian", hessian); __visit("diagonal", diagonal); __visit("columns", columns); __visit("settings", settings); __visit("rejectNonFinite", rejectNonFinite); __visit("failure", failure); __visit("robust", robust); __visit("pure", pure); __visit("known", known); }
+};
+
+// models/mixedMinimiser.ts MinimiserResult
+struct MinimiserResult {
+  static constexpr bool js_struct = true;
+  js::Array<double> theta{};
+  double f = js::NaN;
+  bool converged = false;
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("theta", theta); __visit("f", f); __visit("converged", converged); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("theta", theta); __visit("f", f); __visit("converged", converged); }
+};
+
+// models/mixedMinimiser.ts MinimisationFailure
+struct MinimisationFailure : js::EnableRcFromThis<MinimisationFailure> {
+  static constexpr bool js_struct = true;
+  static constexpr const char* js_error_bases[] = {"MinimisationFailure", "Error"};
+  js::Opt<js::Obj<::rs::_anon::MinimisationFailure_best>> best{};
+  js::String name{};
+  js::String message{};
+  js::Opt<js::String> stack{};
+  js::Value cause{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("best", best); __visit("name", name); __visit("message", message); __visit("stack", stack); __visit("cause", cause); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("best", best); __visit("name", name); __visit("message", message); __visit("stack", stack); __visit("cause", cause); }
+  MinimisationFailure(js::String message, js::Opt<js::Obj<::rs::_anon::MinimisationFailure_best>> best);
+  MinimisationFailure() = default;
+};
+
+}  // namespace rs::models::mixedMinimiser
 
 namespace rs::internal::discrete {
 
@@ -85624,97 +86152,6 @@ struct GlmerAgqDeviance : ::rs::models::glmerDeviance::GlmerDeviance {
 
 }  // namespace rs::models::glmerDeviance
 
-namespace rs::models::mixedMinimiser {
-
-// models/mixedMinimiser.ts MinimiserSettings
-struct MinimiserSettings {
-  static constexpr bool js_struct = true;
-  double hessianStep = js::NaN;
-  double hessianStepFloor = js::NaN;
-  double stepTolerance = js::NaN;
-  double stepFloor = js::NaN;
-  double gradientTolerance = js::NaN;
-  double releaseTolerance = js::NaN;
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("hessianStep", hessianStep); __visit("hessianStepFloor", hessianStepFloor); __visit("stepTolerance", stepTolerance); __visit("stepFloor", stepFloor); __visit("gradientTolerance", gradientTolerance); __visit("releaseTolerance", releaseTolerance); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("hessianStep", hessianStep); __visit("hessianStepFloor", hessianStepFloor); __visit("stepTolerance", stepTolerance); __visit("stepFloor", stepFloor); __visit("gradientTolerance", gradientTolerance); __visit("releaseTolerance", releaseTolerance); }
-};
-
-// models/mixedMinimiser.ts MinimiserProblem
-struct MinimiserProblem {
-  static constexpr bool js_struct = true;
-  std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Array<double>)> evaluate{};
-  js::Opt<std::function<js::Array<js::Array<double>>(js::Array<double>, js::Array<double>, double)>> hessian{};
-  js::Array<bool> diagonal{};
-  js::Array<js::Array<double>> columns{};
-  js::Obj<::rs::models::mixedMinimiser::MinimiserSettings> settings{};
-  bool rejectNonFinite = false;
-  js::String failure{};
-  js::Opt<bool> robust{};
-  js::Opt<bool> pure{};
-  js::Opt<js::Array<js::Obj<::rs::_anon::MinimiserProblem_knownItem>>> known{};
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("evaluate", evaluate); __visit("hessian", hessian); __visit("diagonal", diagonal); __visit("columns", columns); __visit("settings", settings); __visit("rejectNonFinite", rejectNonFinite); __visit("failure", failure); __visit("robust", robust); __visit("pure", pure); __visit("known", known); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("evaluate", evaluate); __visit("hessian", hessian); __visit("diagonal", diagonal); __visit("columns", columns); __visit("settings", settings); __visit("rejectNonFinite", rejectNonFinite); __visit("failure", failure); __visit("robust", robust); __visit("pure", pure); __visit("known", known); }
-};
-
-// models/mixedMinimiser.ts MinimiserResult
-struct MinimiserResult {
-  static constexpr bool js_struct = true;
-  js::Array<double> theta{};
-  double f = js::NaN;
-  bool converged = false;
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("theta", theta); __visit("f", f); __visit("converged", converged); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("theta", theta); __visit("f", f); __visit("converged", converged); }
-};
-
-// models/mixedMinimiser.ts MinimisationFailure
-struct MinimisationFailure : js::EnableRcFromThis<MinimisationFailure> {
-  static constexpr bool js_struct = true;
-  static constexpr const char* js_error_bases[] = {"MinimisationFailure", "Error"};
-  js::Opt<js::Obj<::rs::_anon::MinimisationFailure_best>> best{};
-  js::String name{};
-  js::String message{};
-  js::Opt<js::String> stack{};
-  js::Value cause{};
-  std::vector<js::String> js_extra_keys;
-  js::ExtraDict js_extra;
-  js::Rc<void> js_origin;
-  const std::type_info* js_origin_type = nullptr;
-  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
-  std::vector<js::String> js_hidden;
-  template <class __V>
-  void js_fields(__V&& __visit) { __visit("best", best); __visit("name", name); __visit("message", message); __visit("stack", stack); __visit("cause", cause); }
-  template <class __V>
-  void js_fields(__V&& __visit) const { __visit("best", best); __visit("name", name); __visit("message", message); __visit("stack", stack); __visit("cause", cause); }
-  MinimisationFailure(js::String message, js::Opt<js::Obj<::rs::_anon::MinimisationFailure_best>> best);
-  MinimisationFailure() = default;
-};
-
-}  // namespace rs::models::mixedMinimiser
-
 namespace rs::models::mixedCondensed {
 
 // models/mixedCondensed.ts CriterionParts
@@ -85890,7 +86327,7 @@ struct LmerInternals {
   js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> snapshot{};
   js::Obj<::rs::models::lmer::LmerOptions> options{};
   bool reml = false;
-  std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion{};
+  std::function<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion{};
   js::Array<double> theta{};
   js::Array<double> fixef{};
   js::Array<double> b{};
@@ -87450,6 +87887,24 @@ struct Approximation {
   void js_fields(__V&& __visit) const { __visit("logLik", logLik); __visit("u", u); __visit("hInv", hInv); }
 };
 
+// models/clmm.ts ClmmWay
+struct ClmmWay {
+  static constexpr bool js_struct = true;
+  js::Opt<bool> expected{};
+  js::Opt<js::Array<double>> from{};
+  js::Opt<js::Array<double>> psi{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("expected", expected); __visit("from", from); __visit("psi", psi); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("expected", expected); __visit("from", from); __visit("psi", psi); }
+};
+
 // models/clmm.ts ClmmSummaryResult
 struct ClmmSummaryResult : ::rs::internal::dataUsage::DataUsageResult {
   static constexpr bool js_struct = true;
@@ -88041,7 +88496,7 @@ struct EmmGrid : ::rs::internal::dataUsage::DataUsageResult {
 // models/emmGrid.ts RefGridOptions
 struct RefGridOptions {
   static constexpr bool js_struct = true;
-  js::Opt<js::Dict<js::Array<std::variant<double, js::String>>>> at{};
+  js::Opt<js::Dict<std::variant<double, js::Array<std::variant<double, js::String>>, js::String>>> at{};
   js::Opt<std::variant<js::Dict<std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>>, js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>> covReduce{};
   js::Opt<std::variant<double, js::Array<std::variant<double, js::String>>>> covKeep{};
   js::Opt<std::variant<js::Array<js::String>, js::String>> nuisance{};
@@ -89455,12 +89910,13 @@ struct OddsRatioDistribution : js::EnableRcFromThis<OddsRatioDistribution> {
   void js_fields(__V&& __visit) const { __visit("lo", lo); __visit("hi", hi); __visit("logCentral", logCentral); __visit("m", m); __visit("n", n); __visit("k", k); }
   OddsRatioDistribution(double m, double n, double k);
   OddsRatioDistribution() = default;
+  double nullLogAt(double x);
   js::Float64Array density(double psi);
   double mean(double psi);
   double tail(double q, double psi, bool upper);
   double midTail(double q, double psi, bool upper);
   template <class __V>
-  void js_methods(__V&& __visit) { __visit("density", std::function<js::Float64Array(double)>([__self = this->shared_from_this()](double __a0) { return __self->density(__a0); })); __visit("mean", std::function<double(double)>([__self = this->shared_from_this()](double __a0) { return __self->mean(__a0); })); __visit("tail", std::function<double(double, double, bool)>([__self = this->shared_from_this()](double __a0, double __a1, bool __a2) { return __self->tail(__a0, __a1, __a2); })); __visit("midTail", std::function<double(double, double, bool)>([__self = this->shared_from_this()](double __a0, double __a1, bool __a2) { return __self->midTail(__a0, __a1, __a2); })); }
+  void js_methods(__V&& __visit) { __visit("nullLogAt", std::function<double(double)>([__self = this->shared_from_this()](double __a0) { return __self->nullLogAt(__a0); })); __visit("density", std::function<js::Float64Array(double)>([__self = this->shared_from_this()](double __a0) { return __self->density(__a0); })); __visit("mean", std::function<double(double)>([__self = this->shared_from_this()](double __a0) { return __self->mean(__a0); })); __visit("tail", std::function<double(double, double, bool)>([__self = this->shared_from_this()](double __a0, double __a1, bool __a2) { return __self->tail(__a0, __a1, __a2); })); __visit("midTail", std::function<double(double, double, bool)>([__self = this->shared_from_this()](double __a0, double __a1, bool __a2) { return __self->midTail(__a0, __a1, __a2); })); }
 };
 
 // htest/fisherTest.ts NetNode
@@ -89468,11 +89924,14 @@ struct NetNode {
   static constexpr bool js_struct = true;
   js::Array<double> R{};
   std::array<double, 2> KZ{};
-  double max_ = js::NaN;
-  double min_ = js::NaN;
+  std::array<double, 2> max_{};
+  std::array<double, 2> min_{};
+  double maxTag = js::NaN;
+  double minTag = js::NaN;
   js::Array<js::Obj<::rs::_anon::NetNode_edgesItem>> edges{};
   js::Array<double> pastHi{};
   js::Array<double> pastLo{};
+  js::Array<double> pastTag{};
   js::Array<double> count{};
   js::Map<double, double> index{};
   js::Opt<js::Obj<::rs::_anon::NetNode_dist>> dist{};
@@ -89483,9 +89942,9 @@ struct NetNode {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("R", R); __visit("KZ", KZ); __visit("max", max_); __visit("min", min_); __visit("edges", edges); __visit("pastHi", pastHi); __visit("pastLo", pastLo); __visit("count", count); __visit("index", index); __visit("dist", dist); }
+  void js_fields(__V&& __visit) { __visit("R", R); __visit("KZ", KZ); __visit("max", max_); __visit("min", min_); __visit("maxTag", maxTag); __visit("minTag", minTag); __visit("edges", edges); __visit("pastHi", pastHi); __visit("pastLo", pastLo); __visit("pastTag", pastTag); __visit("count", count); __visit("index", index); __visit("dist", dist); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("R", R); __visit("KZ", KZ); __visit("max", max_); __visit("min", min_); __visit("edges", edges); __visit("pastHi", pastHi); __visit("pastLo", pastLo); __visit("count", count); __visit("index", index); __visit("dist", dist); }
+  void js_fields(__V&& __visit) const { __visit("R", R); __visit("KZ", KZ); __visit("max", max_); __visit("min", min_); __visit("maxTag", maxTag); __visit("minTag", minTag); __visit("edges", edges); __visit("pastHi", pastHi); __visit("pastLo", pastLo); __visit("pastTag", pastTag); __visit("count", count); __visit("index", index); __visit("dist", dist); }
 };
 
 // htest/fisherTest.ts LogSum
@@ -99756,8 +100215,8 @@ struct Found {
 // meta/rmaMv.ts RefitControl
 struct RefitControl {
   static constexpr bool js_struct = true;
-  js::Opt<bool> ___SEARCH_ALL_134671_{};
-  js::Opt<js::Array<js::Array<double>>> ___FOLLOW_134672_{};
+  js::Opt<bool> ___SEARCH_ALL_135544_{};
+  js::Opt<js::Array<js::Array<double>>> ___FOLLOW_135545_{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -99765,9 +100224,9 @@ struct RefitControl {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("@@symbol:local:searchAll", ___SEARCH_ALL_134671_); __visit("@@symbol:local:follow", ___FOLLOW_134672_); }
+  void js_fields(__V&& __visit) { __visit("@@symbol:local:searchAll", ___SEARCH_ALL_135544_); __visit("@@symbol:local:follow", ___FOLLOW_135545_); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("@@symbol:local:searchAll", ___SEARCH_ALL_134671_); __visit("@@symbol:local:follow", ___FOLLOW_134672_); }
+  void js_fields(__V&& __visit) const { __visit("@@symbol:local:searchAll", ___SEARCH_ALL_135544_); __visit("@@symbol:local:follow", ___FOLLOW_135545_); }
 };
 
 }  // namespace rs::meta::rmaMv
@@ -103524,6 +103983,7 @@ struct ExpressionParser : js::EnableRcFromThis<ExpressionParser> {
   static constexpr bool js_struct = true;
   js::Array<js::Obj<::rs::models::nlsFormula::Token>> tokens{};
   double position = js::NaN;
+  js::Obj<::rs::models::formulaExpr::TreeDepth> depth{};
   std::vector<js::String> js_extra_keys;
   js::ExtraDict js_extra;
   js::Rc<void> js_origin;
@@ -103531,9 +103991,9 @@ struct ExpressionParser : js::EnableRcFromThis<ExpressionParser> {
   js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
   std::vector<js::String> js_hidden;
   template <class __V>
-  void js_fields(__V&& __visit) { __visit("tokens", tokens); __visit("position", position); }
+  void js_fields(__V&& __visit) { __visit("tokens", tokens); __visit("position", position); __visit("depth", depth); }
   template <class __V>
-  void js_fields(__V&& __visit) const { __visit("tokens", tokens); __visit("position", position); }
+  void js_fields(__V&& __visit) const { __visit("tokens", tokens); __visit("position", position); __visit("depth", depth); }
   ExpressionParser(js::String source);
   ExpressionParser() = default;
   js::Obj<::rs::models::nlsFormula::Token> peek();
@@ -110273,6 +110733,25 @@ struct ProfileFit {
   void js_fields(__V&& __visit) { __visit("alpha", alpha); __visit("beta", beta); __visit("gamma", gamma); __visit("phi", phi); __visit("l", l); __visit("b", b); __visit("s", s); }
   template <class __V>
   void js_fields(__V&& __visit) const { __visit("alpha", alpha); __visit("beta", beta); __visit("gamma", gamma); __visit("phi", phi); __visit("l", l); __visit("b", b); __visit("s", s); }
+};
+
+// timeseries/etsProfile.ts Start
+struct Start {
+  static constexpr bool js_struct = true;
+  js::Array<double> u{};
+  js::Float64Array x{};
+  js::Array<double> lo{};
+  js::Array<double> hi{};
+  std::vector<js::String> js_extra_keys;
+  js::ExtraDict js_extra;
+  js::Rc<void> js_origin;
+  const std::type_info* js_origin_type = nullptr;
+  js::Value (*js_origin_value)(const js::Rc<void>&) = nullptr;
+  std::vector<js::String> js_hidden;
+  template <class __V>
+  void js_fields(__V&& __visit) { __visit("u", u); __visit("x", x); __visit("lo", lo); __visit("hi", hi); }
+  template <class __V>
+  void js_fields(__V&& __visit) const { __visit("u", u); __visit("x", x); __visit("lo", lo); __visit("hi", hi); }
 };
 
 }  // namespace rs::timeseries::etsProfile

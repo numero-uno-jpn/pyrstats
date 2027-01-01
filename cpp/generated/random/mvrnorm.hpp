@@ -7,8 +7,8 @@ namespace rs::random::mvrnorm {
 
 extern std::array<js::String, 1> MVRNORM_KEYS;
 js::Obj<::rs::_anon::laev2_Result> laev2(double a, double b, double c);
-js::Obj<::rs::_anon::jacobiEigen_Result> jacobiEigen(const js::Array<js::Array<double>>& S);
-js::Obj<::rs::_anon::jacobiEigen_Result> symmetricEigen(const js::Array<js::Array<double>>& S);
+js::Obj<::rs::_anon::symmetricEigen_Result> jacobiEigen(const js::Array<js::Array<double>>& S);
+js::Obj<::rs::_anon::symmetricEigen_Result> symmetricEigen(const js::Array<js::Array<double>>& S);
 js::Array<js::Array<double>> symmetricSqrt(const js::Array<js::Array<double>>& S);
 void checkCovariance(const js::Array<js::Array<double>>& Sigma, double p);
 js::Array<js::Array<double>> mvrnorm(double n, js::Array<double> mu, js::Array<std::variant<js::Array<double>, js::Float64Array>> Sigma, const js::Opt<js::Obj<::rs::random::mvrnorm::MvrnormOptions>>& options__arg = {});

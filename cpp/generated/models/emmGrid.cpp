@@ -160,1193 +160,1200 @@ js::Obj<::rs::_anon::unscaledFromQR_Result2> unscaledFromQR(const js::Array<js::
   js::Array<double> e = js::deref(__d21, "e")->e;
   js::Array<js::Array<double>> cov = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // emmGrid.ts:339
   js::Array<double> covExp = js::Array<double>::of_length(p).fill(0.0);  // emmGrid.ts:340
+  js::Array<js::Array<double>> r = js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _b, double j) -> double { return (((i == j) ? 1.0 : 0.0)); }); });  // emmGrid.ts:345
+  js::Array<js::Array<double>> unit = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // emmGrid.ts:346
   for (double a = 0.0; (a < rank); a++) {
-    (js::ref(covExp, js::get(pivot, js::ii(a))) = (js::get(e, js::ii(a)) + (shift / 2.0)));  // emmGrid.ts:342
+    (js::ref(covExp, js::get(pivot, js::ii(a))) = (js::get(e, js::ii(a)) + (shift / 2.0)));  // emmGrid.ts:348
+    (js::ref(js::ref_row(unit, js::get(pivot, js::ii(a))), js::get(pivot, js::ii(a))) = 1.0);  // emmGrid.ts:349
     for (double b = 0.0; (b < rank); b++) {
-      (js::ref(js::ref_row(cov, js::get(pivot, js::ii(a))), js::get(pivot, js::ii(b))) = js::get(js::get_row(inv, js::ii(a)), js::ii(b)));  // emmGrid.ts:343
-    }  // emmGrid.ts:343
-  }  // emmGrid.ts:341
-  return [&]() { auto __o23 = js::make<::rs::_anon::unscaledFromQR_Result2>(); __o23->cov = cov; __o23->covExp = covExp; return __o23; }();  // emmGrid.ts:345
+      (js::ref(js::ref_row(cov, js::get(pivot, js::ii(a))), js::get(pivot, js::ii(b))) = js::get(js::get_row(inv, js::ii(a)), js::ii(b)));  // emmGrid.ts:351
+      (js::ref(js::ref_row(r, js::get(pivot, js::ii(a))), js::get(pivot, js::ii(b))) = ((b < a) ? 0.0 : ::rs::internal::summary::ldexp(js::get(js::get_row(R, js::ii(a)), js::ii(b)), (-js::get(e, js::ii(b))))));  // emmGrid.ts:352
+    }  // emmGrid.ts:350
+  }  // emmGrid.ts:347
+  if (pivot.slice(0.0, js::cast<js::Opt<double>>(rank)).every([&](double v, double k) -> bool { return ((k == 0.0) || (v > js::get(pivot, js::ii((k - 1.0))))); })) {
+    ::rs::internal::fitState::attachState<js::Obj<::rs::models::emmGrid::CovBasis>>(js::cast<js::Value>(cov), ::rs::models::emmGrid::COV_BASIS, [&]() { auto __o23 = js::make<::rs::models::emmGrid::CovBasis>(); __o23->r = r; __o23->unit = unit; return __o23; }());  // emmGrid.ts:355
+  }  // emmGrid.ts:355
+  return [&]() { auto __o24 = js::make<::rs::_anon::unscaledFromQR_Result2>(); __o24->cov = cov; __o24->covExp = covExp; return __o24; }();  // emmGrid.ts:356
 }
 
-// emmGrid.ts:349
+// emmGrid.ts:360
 js::Array<js::Obj<::rs::_anon::ordinalParts_Result_termsItem>> termsOf(const std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>& rhs, const js::Array<js::String>& labels) {
-  js::Map<js::String, js::Array<js::String>> varsByLabel = js::Map<js::String, js::Array<js::String>>();  // emmGrid.ts:350
+  js::Map<js::String, js::Array<js::String>> varsByLabel = js::Map<js::String, js::Array<js::String>>();  // emmGrid.ts:361
   std::function<void(std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>)> walk = [&](std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> n) -> void {
-  if ((js::visit_ref<js::String>(n, [&](const auto& __v24) -> const js::String& { return __v24->type; }) == std::string_view("var", 3))) {
-    js::cast<js::Map<js::String, js::Array<js::String>>>(varsByLabel.set(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name, (js::is_undefined(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr) ? js::Array<js::String>{js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name} : ::rs::models::formulaExpr::exprVariables(js::arg_copy(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr))))));  // emmGrid.ts:352
-  }  // emmGrid.ts:352
+  if ((js::visit_ref<js::String>(n, [&](const auto& __v25) -> const js::String& { return __v25->type; }) == std::string_view("var", 3))) {
+    js::cast<js::Map<js::String, js::Array<js::String>>>(varsByLabel.set(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name, (js::is_undefined(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr) ? js::Array<js::String>{js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name} : ::rs::models::formulaExpr::exprVariables(js::arg_copy(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr))))));  // emmGrid.ts:363
+  }  // emmGrid.ts:363
   else {
-    if ((js::visit_ref<js::String>(n, [&](const auto& __v25) -> const js::String& { return __v25->type; }) == std::string_view("binary", 6))) {
-      js::fn_of(walk, "walk")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // emmGrid.ts:354
-      js::fn_of(walk, "walk")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right);  // emmGrid.ts:355
-    }  // emmGrid.ts:353
+    if ((js::visit_ref<js::String>(n, [&](const auto& __v26) -> const js::String& { return __v26->type; }) == std::string_view("binary", 6))) {
+      js::fn_of(walk, "walk")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // emmGrid.ts:365
+      js::fn_of(walk, "walk")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right);  // emmGrid.ts:366
+    }  // emmGrid.ts:364
     else {
-      if ((((js::visit_ref<js::String>(n, [&](const auto& __v26) -> const js::String& { return __v26->type; }) == std::string_view("unary", 5)) || (js::visit_ref<js::String>(n, [&](const auto& __v27) -> const js::String& { return __v27->type; }) == std::string_view("paren", 5))) || (js::visit_ref<js::String>(n, [&](const auto& __v28) -> const js::String& { return __v28->type; }) == std::string_view("Error", 5)))) {
-        js::fn_of(walk, "walk")(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>>>(n), [&](const auto& __v29) { return __v29->arg; }));  // emmGrid.ts:356
-      }  // emmGrid.ts:356
+      if ((((js::visit_ref<js::String>(n, [&](const auto& __v27) -> const js::String& { return __v27->type; }) == std::string_view("unary", 5)) || (js::visit_ref<js::String>(n, [&](const auto& __v28) -> const js::String& { return __v28->type; }) == std::string_view("paren", 5))) || (js::visit_ref<js::String>(n, [&](const auto& __v29) -> const js::String& { return __v29->type; }) == std::string_view("Error", 5)))) {
+        js::fn_of(walk, "walk")(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>>>(n), [&](const auto& __v30) { return __v30->arg; }));  // emmGrid.ts:367
+      }  // emmGrid.ts:367
     }
   }
-};  // emmGrid.ts:351
-  js::fn_of(walk, "walk")(rhs);  // emmGrid.ts:358
+};  // emmGrid.ts:362
+  js::fn_of(walk, "walk")(rhs);  // emmGrid.ts:369
   return js::cast<js::Array<js::Obj<::rs::_anon::ordinalParts_Result_termsItem>>>(labels.map([&](js::String label) -> js::Obj<::rs::_anon::ordinalParts_Result_termsItem> {
-  js::Array<js::String> vars = js::Array<js::String>{};  // emmGrid.ts:360
+  js::Array<js::String> vars = js::Array<js::String>{};  // emmGrid.ts:371
   for (js::String part : js::arg_copy(js::s_split(label, js::String(":")))) {
     for (js::String v : js::arg_copy(js::nullish<js::Array<js::String>>(js::cast<js::Opt<js::Array<js::String>>>(varsByLabel.get(part)), [&]() { return js::Array<js::String>{part}; }))) {
       if (!vars.includes(v)) {
-        vars.push(v);  // emmGrid.ts:361
-      }  // emmGrid.ts:361
-    }  // emmGrid.ts:361
-  }  // emmGrid.ts:361
-  return [&]() { auto __o30 = js::make<::rs::_anon::ordinalParts_Result_termsItem>(); __o30->label = label; __o30->variables = vars; return __o30; }();  // emmGrid.ts:362
-}));  // emmGrid.ts:359
+        vars.push(v);  // emmGrid.ts:372
+      }  // emmGrid.ts:372
+    }  // emmGrid.ts:372
+  }  // emmGrid.ts:372
+  return [&]() { auto __o31 = js::make<::rs::_anon::ordinalParts_Result_termsItem>(); __o31->label = label; __o31->variables = vars; return __o31; }();  // emmGrid.ts:373
+}));  // emmGrid.ts:370
 }
 
-// emmGrid.ts:367
+// emmGrid.ts:378
 js::Opt<double> constantBase(const std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>& e) {
-  js::Opt<double> v = js::hole<js::Opt<double>>();  // emmGrid.ts:368
-  if ((js::visit_ref<js::String>(e, [&](const auto& __v31) -> const js::String& { return __v31->t; }) == std::string_view("paren", 5))) {
-    return ::rs::models::emmGrid::constantBase(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result8>>(e), "arg")->arg));  // emmGrid.ts:369
-  }  // emmGrid.ts:369
-  if ((js::visit_ref<js::String>(e, [&](const auto& __v32) -> const js::String& { return __v32->t; }) == std::string_view("num", 3))) {
-    (v = js::cast<js::Opt<double>>(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result>>(e), "v")->v));  // emmGrid.ts:370
-  }  // emmGrid.ts:370
+  js::Opt<double> v = js::hole<js::Opt<double>>();  // emmGrid.ts:379
+  if ((js::visit_ref<js::String>(e, [&](const auto& __v32) -> const js::String& { return __v32->t; }) == std::string_view("paren", 5))) {
+    return ::rs::models::emmGrid::constantBase(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result8>>(e), "arg")->arg));  // emmGrid.ts:380
+  }  // emmGrid.ts:380
+  if ((js::visit_ref<js::String>(e, [&](const auto& __v33) -> const js::String& { return __v33->t; }) == std::string_view("num", 3))) {
+    (v = js::cast<js::Opt<double>>(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result>>(e), "v")->v));  // emmGrid.ts:381
+  }  // emmGrid.ts:381
   else {
-    if (((((js::visit_ref<js::String>(e, [&](const auto& __v33) -> const js::String& { return __v33->t; }) == std::string_view("call", 4)) && (js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "fn")->fn == std::string_view("exp", 3))) && (js::length(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "args")->args) == 1.0)) && (js::visit_as<js::String>(js::deref(js::get(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "args")->args, js::ii(0.0)), "value")->value, [&](const auto& __v34) { return __v34->t; }) == std::string_view("num", 3)))) {
-      (v = js::cast<js::Opt<double>>(js::Math::exp(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result>>(js::deref(js::get(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "args")->args, js::ii(0.0)), "value")->value), "v")->v)));  // emmGrid.ts:371
-    }  // emmGrid.ts:371
+    if (((((js::visit_ref<js::String>(e, [&](const auto& __v34) -> const js::String& { return __v34->t; }) == std::string_view("call", 4)) && (js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "fn")->fn == std::string_view("exp", 3))) && (js::length(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "args")->args) == 1.0)) && (js::visit_as<js::String>(js::deref(js::get(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "args")->args, js::ii(0.0)), "value")->value, [&](const auto& __v35) { return __v35->t; }) == std::string_view("num", 3)))) {
+      (v = js::cast<js::Opt<double>>(js::Math::exp(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result>>(js::deref(js::get(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "args")->args, js::ii(0.0)), "value")->value), "v")->v)));  // emmGrid.ts:382
+    }  // emmGrid.ts:382
   }
-  return ((((!js::is_undefined(v) && (js::cast<double>(v) > 0.0)) && (js::cast<double>(v) != 1.0)) && js::Number_isFinite_value(v)) ? v : js::cast<js::Opt<double>>(js::undefined));  // emmGrid.ts:372
+  return ((((!js::is_undefined(v) && (js::cast<double>(v) > 0.0)) && (js::cast<double>(v) != 1.0)) && js::Number_isFinite_value(v)) ? v : js::cast<js::Opt<double>>(js::undefined));  // emmGrid.ts:383
 }
 
-// emmGrid.ts:376
+// emmGrid.ts:387
 js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>> responseTransformOf(const js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>& e) {
-  if ((js::is_undefined(e) || (js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(e), [&](const auto& __v35) { return __v35->t; }) != std::string_view("call", 4)))) {
-    return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:377
-  }  // emmGrid.ts:377
-  js::String name = js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "fn")->fn;  // emmGrid.ts:378
-  js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> args = js::cast<js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "args")->args.map([&](js::Obj<::rs::_anon::parseExpr_Result5_argsItem> a) -> std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> { return js::deref(a, "value")->value; }));  // emmGrid.ts:379
-  js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> arg = js::get_opt(args, js::ii(0.0));  // emmGrid.ts:380
+  if ((js::is_undefined(e) || (js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(e), [&](const auto& __v36) { return __v36->t; }) != std::string_view("call", 4)))) {
+    return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:388
+  }  // emmGrid.ts:388
+  js::String name = js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "fn")->fn;  // emmGrid.ts:389
+  js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> args = js::cast<js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "args")->args.map([&](js::Obj<::rs::_anon::parseExpr_Result5_argsItem> a) -> std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> { return js::deref(a, "value")->value; }));  // emmGrid.ts:390
+  js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> arg = js::get_opt(args, js::ii(0.0));  // emmGrid.ts:391
   if (js::is_undefined(arg)) {
-    return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:381
-  }  // emmGrid.ts:381
-  while ((js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(arg), [&](const auto& __v36) { return __v36->t; }) == std::string_view("paren", 5))) {
-    (arg = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result8>>(arg), "arg")->arg));  // emmGrid.ts:382
-  }  // emmGrid.ts:382
-  double c = 0.0;  // emmGrid.ts:384
-  if ((js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result>>>(arg), [&](const auto& __v37) { return __v37->t; }) != std::string_view("name", 4))) {
-    if (((js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result>>>(arg), [&](const auto& __v38) { return __v38->t; }) == std::string_view("bin", 3)) && (((js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result7>>(arg), "op")->op == std::string_view("+", 1)) || (js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result7>>(arg), "op")->op == std::string_view("-", 1)))))) {
-      auto __d39 = std::array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>, 2>{js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result7>>(arg), "l")->l, js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result7>>(arg), "r")->r};  // emmGrid.ts:387
-      std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> l = __d39[0];
-      std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> r = __d39[1];
-      if (((js::visit_ref<js::String>(l, [&](const auto& __v40) -> const js::String& { return __v40->t; }) == std::string_view("name", 4)) && (js::visit_ref<js::String>(r, [&](const auto& __v41) -> const js::String& { return __v41->t; }) == std::string_view("num", 3)))) {
-        (c = ((js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result7>>(arg), "op")->op == std::string_view("+", 1)) ? js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result>>(r), "v")->v : (-js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result>>(r), "v")->v)));  // emmGrid.ts:388
-      }  // emmGrid.ts:388
+    return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:392
+  }  // emmGrid.ts:392
+  while ((js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(arg), [&](const auto& __v37) { return __v37->t; }) == std::string_view("paren", 5))) {
+    (arg = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result8>>(arg), "arg")->arg));  // emmGrid.ts:393
+  }  // emmGrid.ts:393
+  double c = 0.0;  // emmGrid.ts:395
+  if ((js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result>>>(arg), [&](const auto& __v38) { return __v38->t; }) != std::string_view("name", 4))) {
+    if (((js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result>>>(arg), [&](const auto& __v39) { return __v39->t; }) == std::string_view("bin", 3)) && (((js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result7>>(arg), "op")->op == std::string_view("+", 1)) || (js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result7>>(arg), "op")->op == std::string_view("-", 1)))))) {
+      auto __d40 = std::array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>, 2>{js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result7>>(arg), "l")->l, js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result7>>(arg), "r")->r};  // emmGrid.ts:398
+      std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> l = __d40[0];
+      std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> r = __d40[1];
+      if (((js::visit_ref<js::String>(l, [&](const auto& __v41) -> const js::String& { return __v41->t; }) == std::string_view("name", 4)) && (js::visit_ref<js::String>(r, [&](const auto& __v42) -> const js::String& { return __v42->t; }) == std::string_view("num", 3)))) {
+        (c = ((js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result7>>(arg), "op")->op == std::string_view("+", 1)) ? js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result>>(r), "v")->v : (-js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result>>(r), "v")->v)));  // emmGrid.ts:399
+      }  // emmGrid.ts:399
       else {
-        if ((((js::visit_ref<js::String>(r, [&](const auto& __v42) -> const js::String& { return __v42->t; }) == std::string_view("name", 4)) && (js::visit_ref<js::String>(l, [&](const auto& __v43) -> const js::String& { return __v43->t; }) == std::string_view("num", 3))) && (js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result7>>(arg), "op")->op == std::string_view("+", 1)))) {
-          (c = js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result>>(l), "v")->v);  // emmGrid.ts:389
-        }  // emmGrid.ts:389
+        if ((((js::visit_ref<js::String>(r, [&](const auto& __v43) -> const js::String& { return __v43->t; }) == std::string_view("name", 4)) && (js::visit_ref<js::String>(l, [&](const auto& __v44) -> const js::String& { return __v44->t; }) == std::string_view("num", 3))) && (js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result7>>(arg), "op")->op == std::string_view("+", 1)))) {
+          (c = js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result>>(l), "v")->v);  // emmGrid.ts:400
+        }  // emmGrid.ts:400
         else {
           if ((name != std::string_view("I", 1))) {
-            return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:390
-          }  // emmGrid.ts:390
+            return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:401
+          }  // emmGrid.ts:401
         }
       }
-    }  // emmGrid.ts:386
+    }  // emmGrid.ts:397
     else {
       if ((name != std::string_view("I", 1))) {
-        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:391
-      }  // emmGrid.ts:391
+        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:402
+      }  // emmGrid.ts:402
     }
-  }  // emmGrid.ts:385
-  auto shifted = [&](js::String base) -> js::String { return (((c == 0.0) ? base : js::concat(base, js::String("(mu "), ((c > 0.0) ? js::String("+") : js::String("-")), js::String(" "), js::Math::abs(c), js::String(")")))); };  // emmGrid.ts:393
+  }  // emmGrid.ts:396
+  auto shifted = [&](js::String base) -> js::String { return (((c == 0.0) ? base : js::concat(base, js::String("(mu "), ((c > 0.0) ? js::String("+") : js::String("-")), js::String(" "), js::Math::abs(c), js::String(")")))); };  // emmGrid.ts:404
   auto logOf = [&](double base) -> js::Obj<::rs::models::emmGrid::EmmTransform> {
-  js::String label = ((base == js::Math::E) ? js::String("log") : ((base == 2.0) ? js::String("log2") : ((base == 10.0) ? js::String("log10") : js::concat(js::String("log(base "), base, js::String(")")))));  // emmGrid.ts:396
-  double ln = ((base == js::Math::E) ? 1.0 : ((base == 2.0) ? js::Math::LN2 : ((base == 10.0) ? js::Math::LN10 : js::Math::log(base))));  // emmGrid.ts:397
-  std::function<double(double)> pow = ((base == js::Math::E) ? std::function<double(double)>([](double v) { return js::Math::exp(v); }) : std::function<double(double)>([=](double x) mutable -> double { return js::pow(base, x); }));  // emmGrid.ts:398
-  return [&]() { auto __o44 = js::make<::rs::models::emmGrid::EmmTransform>(); __o44->name = ((c == 0.0) ? label : js::fn_of(shifted, "shifted")(label)); __o44->linkinv = [=](double x) mutable -> double { return (js::fn_of(pow, "pow")(x) - c); }; __o44->muEta = [=](double x) mutable -> double { return (ln * js::fn_of(pow, "pow")(x)); }; __o44->d2 = js::cast<js::Opt<std::function<double(double)>>>([=](double x) mutable -> double { return (js::pow(ln, 2.0) * js::fn_of(pow, "pow")(x)); }); __o44->d3 = js::cast<js::Opt<std::function<double(double)>>>([=](double x) mutable -> double { return (js::pow(ln, 3.0) * js::fn_of(pow, "pow")(x)); }); if ((c == 0.0)) { __o44->ratio = js::cast<js::Opt<js::String>>(js::String("ratio")); } __o44->logBase = js::cast<js::Opt<double>>(base); return __o44; }();  // emmGrid.ts:399
-};  // emmGrid.ts:395
+  js::String label = ((base == js::Math::E) ? js::String("log") : ((base == 2.0) ? js::String("log2") : ((base == 10.0) ? js::String("log10") : js::concat(js::String("log(base "), base, js::String(")")))));  // emmGrid.ts:407
+  double ln = ((base == js::Math::E) ? 1.0 : ((base == 2.0) ? js::Math::LN2 : ((base == 10.0) ? js::Math::LN10 : js::Math::log(base))));  // emmGrid.ts:408
+  std::function<double(double)> pow = ((base == js::Math::E) ? std::function<double(double)>([](double v) { return js::Math::exp(v); }) : std::function<double(double)>([=](double x) mutable -> double { return js::pow(base, x); }));  // emmGrid.ts:409
+  return [&]() { auto __o45 = js::make<::rs::models::emmGrid::EmmTransform>(); __o45->name = ((c == 0.0) ? label : js::fn_of(shifted, "shifted")(label)); __o45->linkinv = [=](double x) mutable -> double { return (js::fn_of(pow, "pow")(x) - c); }; __o45->muEta = [=](double x) mutable -> double { return (ln * js::fn_of(pow, "pow")(x)); }; __o45->d2 = js::cast<js::Opt<std::function<double(double)>>>([=](double x) mutable -> double { return (js::pow(ln, 2.0) * js::fn_of(pow, "pow")(x)); }); __o45->d3 = js::cast<js::Opt<std::function<double(double)>>>([=](double x) mutable -> double { return (js::pow(ln, 3.0) * js::fn_of(pow, "pow")(x)); }); if ((c == 0.0)) { __o45->ratio = js::cast<js::Opt<js::String>>(js::String("ratio")); } __o45->logBase = js::cast<js::Opt<double>>(base); return __o45; }();  // emmGrid.ts:410
+};  // emmGrid.ts:406
   {
-    int __case46 = [&](const auto& __s45) -> int { int __case46 = -1; if (__s45 == std::string_view("log", 3)) __case46 = 0; else if (__s45 == std::string_view("log2", 4)) __case46 = 1; else if (__s45 == std::string_view("log10", 5)) __case46 = 2; else if (__s45 == std::string_view("log1p", 5)) __case46 = 3; else if (__s45 == std::string_view("sqrt", 4)) __case46 = 4; else if (__s45 == std::string_view("exp", 3)) __case46 = 5; else if (__s45 == std::string_view("I", 1)) __case46 = 6; return __case46; }(name);
-    if (__case46 == -1) __case46 = 7;
-    switch (__case46) {
+    int __case47 = [&](const auto& __s46) -> int { int __case47 = -1; if (__s46 == std::string_view("log", 3)) __case47 = 0; else if (__s46 == std::string_view("log2", 4)) __case47 = 1; else if (__s46 == std::string_view("log10", 5)) __case47 = 2; else if (__s46 == std::string_view("log1p", 5)) __case47 = 3; else if (__s46 == std::string_view("sqrt", 4)) __case47 = 4; else if (__s46 == std::string_view("exp", 3)) __case47 = 5; else if (__s46 == std::string_view("I", 1)) __case47 = 6; return __case47; }(name);
+    if (__case47 == -1) __case47 = 7;
+    switch (__case47) {
       case 0: {
         {
           if ((js::length(args) == 1.0)) {
-            return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::fn_of(logOf, "logOf")(js::Math::E));  // emmGrid.ts:406
-          }  // emmGrid.ts:406
-          js::Opt<double> base = ((js::length(args) == 2.0) ? ::rs::models::emmGrid::constantBase(js::arg_copy(js::get(args, js::ii(1.0)))) : js::cast<js::Opt<double>>(js::undefined));  // emmGrid.ts:407
-          return (js::is_undefined(base) ? js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::fn_of(logOf, "logOf")(js::cast<double>(base))));  // emmGrid.ts:408
+            return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::fn_of(logOf, "logOf")(js::Math::E));  // emmGrid.ts:417
+          }  // emmGrid.ts:417
+          js::Opt<double> base = ((js::length(args) == 2.0) ? ::rs::models::emmGrid::constantBase(js::arg_copy(js::get(args, js::ii(1.0)))) : js::cast<js::Opt<double>>(js::undefined));  // emmGrid.ts:418
+          return (js::is_undefined(base) ? js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined) : js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::fn_of(logOf, "logOf")(js::cast<double>(base))));  // emmGrid.ts:419
         }
       }
       case 1: {
-        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::fn_of(logOf, "logOf")(2.0));  // emmGrid.ts:411
+        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::fn_of(logOf, "logOf")(2.0));  // emmGrid.ts:422
       }
       case 2: {
-        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::fn_of(logOf, "logOf")(10.0));  // emmGrid.ts:413
+        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::fn_of(logOf, "logOf")(10.0));  // emmGrid.ts:424
       }
       case 3: {
         if ((c != 0.0)) {
-          return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:415
-        }  // emmGrid.ts:415
-        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>([&]() { auto __o47 = js::make<::rs::models::emmGrid::EmmTransform>(); __o47->name = js::String("log1p"); __o47->linkinv = [=](double x) mutable -> double { return js::Math::expm1(x); }; __o47->muEta = [=](double x) mutable -> double { return js::Math::exp(x); }; __o47->d2 = js::cast<js::Opt<std::function<double(double)>>>(std::function<double(double)>([](double v) { return js::Math::exp(v); })); __o47->d3 = js::cast<js::Opt<std::function<double(double)>>>(std::function<double(double)>([](double v) { return js::Math::exp(v); })); return __o47; }());  // emmGrid.ts:416
+          return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:426
+        }  // emmGrid.ts:426
+        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>([&]() { auto __o48 = js::make<::rs::models::emmGrid::EmmTransform>(); __o48->name = js::String("log1p"); __o48->linkinv = [=](double x) mutable -> double { return js::Math::expm1(x); }; __o48->muEta = [=](double x) mutable -> double { return js::Math::exp(x); }; __o48->d2 = js::cast<js::Opt<std::function<double(double)>>>(std::function<double(double)>([](double v) { return js::Math::exp(v); })); __o48->d3 = js::cast<js::Opt<std::function<double(double)>>>(std::function<double(double)>([](double v) { return js::Math::exp(v); })); return __o48; }());  // emmGrid.ts:427
       }
       case 4: {
-        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>([&]() { auto __o48 = js::make<::rs::models::emmGrid::EmmTransform>(); __o48->name = ((c == 0.0) ? js::String("sqrt") : js::fn_of(shifted, "shifted")(js::String("sqrt"))); __o48->linkinv = [=](double x) mutable -> double { return ((((x > 0.0) ? (x * x) : ((x <= 0.0) ? 0.0 : js::NaN))) - c); }; __o48->muEta = [=](double x) mutable -> double { return (((x > 0.0) ? (2.0 * x) : ((x <= 0.0) ? 0.0 : js::NaN))); }; __o48->d2 = js::cast<js::Opt<std::function<double(double)>>>([=](double x) mutable -> double { return (((x > 0.0) ? 2.0 : ((x == 0.0) ? 1.0 : ((x < 0.0) ? 0.0 : js::NaN)))); }); __o48->d3 = js::cast<js::Opt<std::function<double(double)>>>([=]() mutable -> double { return 0.0; }); return __o48; }());  // emmGrid.ts:421
+        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>([&]() { auto __o49 = js::make<::rs::models::emmGrid::EmmTransform>(); __o49->name = ((c == 0.0) ? js::String("sqrt") : js::fn_of(shifted, "shifted")(js::String("sqrt"))); __o49->linkinv = [=](double x) mutable -> double { return ((((x > 0.0) ? (x * x) : ((x <= 0.0) ? 0.0 : js::NaN))) - c); }; __o49->muEta = [=](double x) mutable -> double { return (((x > 0.0) ? (2.0 * x) : ((x <= 0.0) ? 0.0 : js::NaN))); }; __o49->d2 = js::cast<js::Opt<std::function<double(double)>>>([=](double x) mutable -> double { return (((x > 0.0) ? 2.0 : ((x == 0.0) ? 1.0 : ((x < 0.0) ? 0.0 : js::NaN)))); }); __o49->d3 = js::cast<js::Opt<std::function<double(double)>>>([=]() mutable -> double { return 0.0; }); return __o49; }());  // emmGrid.ts:432
       }
       case 5: {
         if ((c != 0.0)) {
-          return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:426
-        }  // emmGrid.ts:426
-        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>([&]() { auto __o49 = js::make<::rs::models::emmGrid::EmmTransform>(); __o49->name = js::String("exp"); __o49->linkinv = [=](double x) mutable -> double { return js::Math::log(x); }; __o49->muEta = [=](double x) mutable -> double { return (1.0 / x); }; __o49->d2 = js::cast<js::Opt<std::function<double(double)>>>([=](double x) mutable -> double { return ((-1.0) / ((x * x))); }); __o49->d3 = js::cast<js::Opt<std::function<double(double)>>>([=](double x) mutable -> double { return (2.0 / (((x * x) * x))); }); return __o49; }());  // emmGrid.ts:427
+          return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:437
+        }  // emmGrid.ts:437
+        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>([&]() { auto __o50 = js::make<::rs::models::emmGrid::EmmTransform>(); __o50->name = js::String("exp"); __o50->linkinv = [=](double x) mutable -> double { return js::Math::log(x); }; __o50->muEta = [=](double x) mutable -> double { return (1.0 / x); }; __o50->d2 = js::cast<js::Opt<std::function<double(double)>>>([=](double x) mutable -> double { return ((-1.0) / ((x * x))); }); __o50->d3 = js::cast<js::Opt<std::function<double(double)>>>([=](double x) mutable -> double { return (2.0 / (((x * x) * x))); }); return __o50; }());  // emmGrid.ts:438
       }
       case 6: {
-        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>([&]() { auto __o50 = js::make<::rs::models::emmGrid::EmmTransform>(); __o50->name = js::String("identity"); __o50->linkinv = [=](double x) mutable -> double { return x; }; __o50->muEta = js::cast<std::function<double(double)>>([=]() mutable -> double { return 1.0; }); __o50->d2 = js::cast<js::Opt<std::function<double(double)>>>([=]() mutable -> double { return 0.0; }); __o50->d3 = js::cast<js::Opt<std::function<double(double)>>>([=]() mutable -> double { return 0.0; }); return __o50; }());  // emmGrid.ts:429
+        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>([&]() { auto __o51 = js::make<::rs::models::emmGrid::EmmTransform>(); __o51->name = js::String("identity"); __o51->linkinv = [=](double x) mutable -> double { return x; }; __o51->muEta = js::cast<std::function<double(double)>>([=]() mutable -> double { return 1.0; }); __o51->d2 = js::cast<js::Opt<std::function<double(double)>>>([=]() mutable -> double { return 0.0; }); __o51->d3 = js::cast<js::Opt<std::function<double(double)>>>([=]() mutable -> double { return 0.0; }); return __o51; }());  // emmGrid.ts:440
       }
       case 7: {
-        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:431
+        return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:442
       }
     }
   }
   return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // (the end of the function)
 }
 
-// emmGrid.ts:436
+// emmGrid.ts:447
 js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>> linkTransform(const js::String& name, std::function<double(double)> linkinv, std::function<double(double)> muEta) {
   if ((name == std::string_view("identity", 8))) {
-    return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:437
-  }  // emmGrid.ts:437
-  js::Obj<::rs::models::emmGrid::EmmTransform> t = [&]() { auto __o51 = js::make<::rs::models::emmGrid::EmmTransform>(); __o51->name = name; __o51->linkinv = linkinv; __o51->muEta = muEta; return __o51; }();  // emmGrid.ts:438
+    return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined);  // emmGrid.ts:448
+  }  // emmGrid.ts:448
+  js::Obj<::rs::models::emmGrid::EmmTransform> t = [&]() { auto __o52 = js::make<::rs::models::emmGrid::EmmTransform>(); __o52->name = name; __o52->linkinv = linkinv; __o52->muEta = muEta; return __o52; }();  // emmGrid.ts:449
   if ((name == std::string_view("log", 3))) {
-    (js::deref(t, "ratio")->ratio = js::cast<js::Opt<js::String>>(js::String("ratio")));  // emmGrid.ts:440
-    (js::deref(t, "logInv")->logInv = js::cast<js::Opt<std::function<double(double)>>>([=](double e) mutable -> double { return e; }));  // emmGrid.ts:441
-    (js::deref(t, "dLogInv")->dLogInv = js::cast<js::Opt<std::function<double(double)>>>([=]() mutable -> double { return 1.0; }));  // emmGrid.ts:442
-  }  // emmGrid.ts:439
+    (js::deref(t, "ratio")->ratio = js::cast<js::Opt<js::String>>(js::String("ratio")));  // emmGrid.ts:451
+    (js::deref(t, "logInv")->logInv = js::cast<js::Opt<std::function<double(double)>>>([=](double e) mutable -> double { return e; }));  // emmGrid.ts:452
+    (js::deref(t, "dLogInv")->dLogInv = js::cast<js::Opt<std::function<double(double)>>>([=]() mutable -> double { return 1.0; }));  // emmGrid.ts:453
+  }  // emmGrid.ts:450
   if ((name == std::string_view("logit", 5))) {
-    (js::deref(t, "ratio")->ratio = js::cast<js::Opt<js::String>>(js::String("odds.ratio")));  // emmGrid.ts:445
-    (js::deref(t, "logInv")->logInv = js::cast<js::Opt<std::function<double(double)>>>([=](double e) mutable -> double { return (((e > 0.0) ? (-js::Math::log1p(js::Math::exp((-e)))) : (e - js::Math::log1p(js::Math::exp(e))))); }));  // emmGrid.ts:447
-    (js::deref(t, "dLogInv")->dLogInv = js::cast<js::Opt<std::function<double(double)>>>([=](double e) mutable -> double { return (((e > 0.0) ? (js::Math::exp((-e)) / ((1.0 + js::Math::exp((-e))))) : (1.0 / ((1.0 + js::Math::exp(e)))))); }));  // emmGrid.ts:448
-    (js::deref(t, "logitInv")->logitInv = js::cast<js::Opt<std::function<double(double)>>>([=](double e) mutable -> double { return e; }));  // emmGrid.ts:449
-    (js::deref(t, "dLogitInv")->dLogitInv = js::cast<js::Opt<std::function<double(double)>>>([=]() mutable -> double { return 1.0; }));  // emmGrid.ts:450
-  }  // emmGrid.ts:444
+    (js::deref(t, "ratio")->ratio = js::cast<js::Opt<js::String>>(js::String("odds.ratio")));  // emmGrid.ts:456
+    (js::deref(t, "logInv")->logInv = js::cast<js::Opt<std::function<double(double)>>>([=](double e) mutable -> double { return (((e > 0.0) ? (-js::Math::log1p(js::Math::exp((-e)))) : (e - js::Math::log1p(js::Math::exp(e))))); }));  // emmGrid.ts:458
+    (js::deref(t, "dLogInv")->dLogInv = js::cast<js::Opt<std::function<double(double)>>>([=](double e) mutable -> double { return (((e > 0.0) ? (js::Math::exp((-e)) / ((1.0 + js::Math::exp((-e))))) : (1.0 / ((1.0 + js::Math::exp(e)))))); }));  // emmGrid.ts:459
+    (js::deref(t, "logitInv")->logitInv = js::cast<js::Opt<std::function<double(double)>>>([=](double e) mutable -> double { return e; }));  // emmGrid.ts:460
+    (js::deref(t, "dLogitInv")->dLogitInv = js::cast<js::Opt<std::function<double(double)>>>([=]() mutable -> double { return 1.0; }));  // emmGrid.ts:461
+  }  // emmGrid.ts:455
   if (((name == std::string_view("inverse", 7)) || (name == std::string_view("1/mu^2", 6)))) {
-    (js::deref(t, "decreasing")->decreasing = js::cast<js::Opt<bool>>(true));  // emmGrid.ts:452
-  }  // emmGrid.ts:452
-  js::Opt<std::array<std::function<double(double)>, 2>> d = js::get_opt(::rs::models::emmGrid::LINK_DERIVATIVES, name);  // emmGrid.ts:453
+    (js::deref(t, "decreasing")->decreasing = js::cast<js::Opt<bool>>(true));  // emmGrid.ts:463
+  }  // emmGrid.ts:463
+  js::Opt<std::array<std::function<double(double)>, 2>> d = js::get_opt(::rs::models::emmGrid::LINK_DERIVATIVES, name);  // emmGrid.ts:464
   if (!js::is_undefined(d)) {
-    (js::deref(t, "d2")->d2 = js::cast<js::Opt<std::function<double(double)>>>(js::cast<std::array<std::function<double(double)>, 2>>(d)[0]));  // emmGrid.ts:455
-    (js::deref(t, "d3")->d3 = js::cast<js::Opt<std::function<double(double)>>>(js::cast<std::array<std::function<double(double)>, 2>>(d)[1]));  // emmGrid.ts:456
-  }  // emmGrid.ts:454
-  return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(t);  // emmGrid.ts:458
+    (js::deref(t, "d2")->d2 = js::cast<js::Opt<std::function<double(double)>>>(js::cast<std::array<std::function<double(double)>, 2>>(d)[0]));  // emmGrid.ts:466
+    (js::deref(t, "d3")->d3 = js::cast<js::Opt<std::function<double(double)>>>(js::cast<std::array<std::function<double(double)>, 2>>(d)[1]));  // emmGrid.ts:467
+  }  // emmGrid.ts:465
+  return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(t);  // emmGrid.ts:469
 }
 
-// emmGrid.ts:461
+// emmGrid.ts:472
 double dnorm01(double x) {
-  return (js::Math::exp((((-0.5) * x) * x)) / js::Math::sqrt((2.0 * js::Math::PI)));  // emmGrid.ts:461
+  return (js::Math::exp((((-0.5) * x) * x)) / js::Math::sqrt((2.0 * js::Math::PI)));  // emmGrid.ts:472
 }
 
-// emmGrid.ts:463
+// emmGrid.ts:474
 std::array<double, 2> logistic2(double e) {
-  double q = js::Math::exp((-js::Math::abs(e)));  // emmGrid.ts:464
-  return ((e >= 0.0) ? std::array<double, 2>{(1.0 / ((1.0 + q))), (q / ((1.0 + q)))} : std::array<double, 2>{(q / ((1.0 + q))), (1.0 / ((1.0 + q)))});  // emmGrid.ts:465
+  double q = js::Math::exp((-js::Math::abs(e)));  // emmGrid.ts:475
+  return ((e >= 0.0) ? std::array<double, 2>{(1.0 / ((1.0 + q))), (q / ((1.0 + q)))} : std::array<double, 2>{(q / ((1.0 + q))), (1.0 / ((1.0 + q)))});  // emmGrid.ts:476
 }
 
-// emmGrid.ts:469
+// emmGrid.ts:480
 js::Obj<::rs::_anon::linkDerivatives_Result> linkDerivatives(const js::String& name) {
-  std::array<std::function<double(double)>, 2> d = js::get(::rs::models::emmGrid::LINK_DERIVATIVES, name);  // emmGrid.ts:470
-  return [&]() { auto __o52 = js::make<::rs::_anon::linkDerivatives_Result>(); __o52->d2 = d[0]; __o52->d3 = d[1]; return __o52; }();  // emmGrid.ts:471
+  std::array<std::function<double(double)>, 2> d = js::get(::rs::models::emmGrid::LINK_DERIVATIVES, name);  // emmGrid.ts:481
+  return [&]() { auto __o53 = js::make<::rs::_anon::linkDerivatives_Result>(); __o53->d2 = d[0]; __o53->d3 = d[1]; return __o53; }();  // emmGrid.ts:482
 }
 
-js::Dict<std::array<std::function<double(double)>, 2>> LINK_DERIVATIVES = js::module_init<js::Dict<std::array<std::function<double(double)>, 2>>>([]() -> js::Dict<std::array<std::function<double(double)>, 2>> { return []() { js::Dict<std::array<std::function<double(double)>, 2>> __o54; js::ref(__o54, "log") = std::array<std::function<double(double)>, 2>{std::function<double(double)>([](double v) { return js::Math::exp(v); }), std::function<double(double)>([](double v) { return js::Math::exp(v); })}; js::ref(__o54, "logit") = std::array<std::function<double(double)>, 2>{[](double e) mutable -> double {
-  auto __d55 = ::rs::models::emmGrid::logistic2(e);  // emmGrid.ts:479
-  double p = __d55[0];
-  double q = __d55[1];
-  return ((p * q) * ((q - p)));  // emmGrid.ts:480
-}, [](double e) mutable -> double {
-  auto __d56 = ::rs::models::emmGrid::logistic2(e);  // emmGrid.ts:483
+js::Dict<std::array<std::function<double(double)>, 2>> LINK_DERIVATIVES = js::module_init<js::Dict<std::array<std::function<double(double)>, 2>>>([]() -> js::Dict<std::array<std::function<double(double)>, 2>> { return []() { js::Dict<std::array<std::function<double(double)>, 2>> __o55; js::ref(__o55, "log") = std::array<std::function<double(double)>, 2>{std::function<double(double)>([](double v) { return js::Math::exp(v); }), std::function<double(double)>([](double v) { return js::Math::exp(v); })}; js::ref(__o55, "logit") = std::array<std::function<double(double)>, 2>{[](double e) mutable -> double {
+  auto __d56 = ::rs::models::emmGrid::logistic2(e);  // emmGrid.ts:490
   double p = __d56[0];
   double q = __d56[1];
-  return ((p * q) * ((1.0 - ((6.0 * p) * q))));  // emmGrid.ts:484
-}}; js::ref(__o54, "probit") = std::array<std::function<double(double)>, 2>{[](double e) mutable -> double { return ((-e) * ::rs::models::emmGrid::dnorm01(e)); }, [](double e) mutable -> double { return ((((e * e) - 1.0)) * ::rs::models::emmGrid::dnorm01(e)); }}; js::ref(__o54, "cauchit") = std::array<std::function<double(double)>, 2>{[](double e) mutable -> double { return ((((-2.0) * e)) / ((js::Math::PI * js::pow(((1.0 + (e * e))), 2.0)))); }, [](double e) mutable -> double { return (((((6.0 * e) * e) - 2.0)) / ((js::Math::PI * js::pow(((1.0 + (e * e))), 3.0)))); }}; js::ref(__o54, "cloglog") = std::array<std::function<double(double)>, 2>{[](double e) mutable -> double { return (js::Math::exp((e - js::Math::exp(e))) * ((1.0 - js::Math::exp(e)))); }, [](double e) mutable -> double { return (js::Math::exp((e - js::Math::exp(e))) * ((js::pow(((1.0 - js::Math::exp(e))), 2.0) - js::Math::exp(e)))); }}; js::ref(__o54, "inverse") = std::array<std::function<double(double)>, 2>{[](double e) mutable -> double { return (2.0 / (((e * e) * e))); }, [](double e) mutable -> double { return ((-6.0) / ((((e * e) * e) * e))); }}; js::ref(__o54, "1/mu^2") = std::array<std::function<double(double)>, 2>{[](double e) mutable -> double { return (0.75 * js::pow(e, (-2.5))); }, [](double e) mutable -> double { return ((-1.875) * js::pow(e, (-3.5))); }}; js::ref(__o54, "sqrt") = std::array<std::function<double(double)>, 2>{js::cast<std::function<double(double)>>([]() mutable -> double { return 2.0; }), js::cast<std::function<double(double)>>([]() mutable -> double { return 0.0; })}; return __o54; }(); }, "emmGrid.ts:475");  // emmGrid.ts:475
-// emmGrid.ts:498
+  return ((p * q) * ((q - p)));  // emmGrid.ts:491
+}, [](double e) mutable -> double {
+  auto __d57 = ::rs::models::emmGrid::logistic2(e);  // emmGrid.ts:494
+  double p = __d57[0];
+  double q = __d57[1];
+  return ((p * q) * ((1.0 - ((6.0 * p) * q))));  // emmGrid.ts:495
+}}; js::ref(__o55, "probit") = std::array<std::function<double(double)>, 2>{[](double e) mutable -> double { return ((-e) * ::rs::models::emmGrid::dnorm01(e)); }, [](double e) mutable -> double { return ((((e * e) - 1.0)) * ::rs::models::emmGrid::dnorm01(e)); }}; js::ref(__o55, "cauchit") = std::array<std::function<double(double)>, 2>{[](double e) mutable -> double { return ((((-2.0) * e)) / ((js::Math::PI * js::pow(((1.0 + (e * e))), 2.0)))); }, [](double e) mutable -> double { return (((((6.0 * e) * e) - 2.0)) / ((js::Math::PI * js::pow(((1.0 + (e * e))), 3.0)))); }}; js::ref(__o55, "cloglog") = std::array<std::function<double(double)>, 2>{[](double e) mutable -> double { return (js::Math::exp((e - js::Math::exp(e))) * ((1.0 - js::Math::exp(e)))); }, [](double e) mutable -> double { return (js::Math::exp((e - js::Math::exp(e))) * ((js::pow(((1.0 - js::Math::exp(e))), 2.0) - js::Math::exp(e)))); }}; js::ref(__o55, "inverse") = std::array<std::function<double(double)>, 2>{[](double e) mutable -> double { return (2.0 / (((e * e) * e))); }, [](double e) mutable -> double { return ((-6.0) / ((((e * e) * e) * e))); }}; js::ref(__o55, "1/mu^2") = std::array<std::function<double(double)>, 2>{[](double e) mutable -> double { return (0.75 * js::pow(e, (-2.5))); }, [](double e) mutable -> double { return ((-1.875) * js::pow(e, (-3.5))); }}; js::ref(__o55, "sqrt") = std::array<std::function<double(double)>, 2>{js::cast<std::function<double(double)>>([]() mutable -> double { return 2.0; }), js::cast<std::function<double(double)>>([]() mutable -> double { return 0.0; })}; return __o55; }(); }, "emmGrid.ts:486");  // emmGrid.ts:486
+// emmGrid.ts:509
 js::String labelOfFamily(const js::String& family) {
   if (((family == std::string_view("binomial", 8)) || (family == std::string_view("quasibinomial", 13)))) {
-    return js::String("prob");  // emmGrid.ts:499
-  }  // emmGrid.ts:499
+    return js::String("prob");  // emmGrid.ts:510
+  }  // emmGrid.ts:510
   if (((family == std::string_view("poisson", 7)) || (family == std::string_view("quasipoisson", 12)))) {
-    return js::String("rate");  // emmGrid.ts:500
-  }  // emmGrid.ts:500
-  return js::String("response");  // emmGrid.ts:501
+    return js::String("rate");  // emmGrid.ts:511
+  }  // emmGrid.ts:511
+  return js::String("response");  // emmGrid.ts:512
 }
 
-// emmGrid.ts:504
+// emmGrid.ts:515
 js::Obj<::rs::_anon::parsedRhs_Result> parsedRhs(const js::String& formula, bool mixed, js::Opt<bool> cbind__arg) {
   bool cbind = js::defaulted<bool>(cbind__arg, [&]() { return mixed; });
-  js::Obj<::rs::models::formula::ParsedFormula> parsed = ::rs::models::formula::parseFormula(formula, js::cast<js::Opt<bool>>(false), js::cast<js::Opt<bool>>(mixed), js::cast<js::Opt<bool>>(cbind));  // emmGrid.ts:505
-  js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> rhs = (mixed ? js::deref(::rs::models::formula::splitBarTerms(js::arg_copy(js::deref(parsed, "rhs")->rhs)), "fixed")->fixed : js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(parsed, "rhs")->rhs));  // emmGrid.ts:506
-  return [&]() { auto __o57 = js::make<::rs::_anon::parsedRhs_Result>(); __o57->rhs = js::nullish<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(rhs, [&]() { return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o58 = js::make<::rs::_anon::ParsedFormula_rhs3>(); __o58->type = js::String("num"); __o58->value = 1.0; __o58->text = js::String("1"); return __o58; }()); }); __o57->responseExpr = js::deref(parsed, "responseExpr")->responseExpr; return __o57; }();  // emmGrid.ts:507
+  js::Obj<::rs::models::formula::ParsedFormula> parsed = ::rs::models::formula::parseFormula(formula, js::cast<js::Opt<bool>>(false), js::cast<js::Opt<bool>>(mixed), js::cast<js::Opt<bool>>(cbind));  // emmGrid.ts:516
+  js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>> rhs = (mixed ? js::deref(::rs::models::formula::splitBarTerms(js::arg_copy(js::deref(parsed, "rhs")->rhs)), "fixed")->fixed : js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(js::deref(parsed, "rhs")->rhs));  // emmGrid.ts:517
+  return [&]() { auto __o58 = js::make<::rs::_anon::parsedRhs_Result>(); __o58->rhs = js::nullish<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(rhs, [&]() { return js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>([&]() { auto __o59 = js::make<::rs::_anon::ParsedFormula_rhs3>(); __o59->type = js::String("num"); __o59->value = 1.0; __o59->text = js::String("1"); return __o59; }()); }); __o58->responseExpr = js::deref(parsed, "responseExpr")->responseExpr; return __o58; }();  // emmGrid.ts:518
 }
 
-// emmGrid.ts:514
+// emmGrid.ts:525
 js::Obj<::rs::models::emmGrid::EmmModel> manovaModel(const js::String& fn, const js::Obj<::rs::multivariate::manova::ManovaFit>& fit, const js::Obj<::rs::models::formulaPredict::FormulaModelInfo>& info) {
-  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data = ::rs::models::emmGrid::dataAtRows(js::arg_copy(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::deref(info, "data")->data)), js::arg_copy(js::cast<js::Array<double>>(js::deref(info, "rows")->rows)));  // emmGrid.ts:515
-  js::Array<js::Array<double>> X = js::deref(::rs::models::formulaPredict::predictionMatrix(info, data), "x")->x;  // emmGrid.ts:516
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o59 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o59)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o59)); }(), [&]() { return 0.0; });  // emmGrid.ts:517
-  double k = js::length(js::deref(fit, "responseNames")->responseNames);  // emmGrid.ts:518
-  js::Array<double> scales = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return ::rs::models::emmLinalg::columnScale(js::arg_copy(js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })))); });  // emmGrid.ts:519
-  js::Array<js::Array<double>> Xs = js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v / js::get(scales, js::ii(j))); })); }));  // emmGrid.ts:520
-  js::Array<bool> aliased = js::Array_from_length<bool>(p, [&](js::Value _u, double a) -> bool { return js::Number::isNaN(js::get(js::get_row(js::deref(fit, "coefficients")->coefficients, js::ii(a)), js::ii(0.0))); });  // emmGrid.ts:523
-  js::Array<double> keep = js::cast<js::Array<double>>(aliased.map([&](bool al, double a) -> double { return ((al ? (-1.0) : a)); })).filter([&](double a) -> bool { return (a >= 0.0); });  // emmGrid.ts:524
-  js::Obj<::rs::models::designBasis::DesignBasis> own = ::rs::models::designBasis::designBasis(js::arg_copy(js::cast<js::Array<js::Array<double>>>(Xs.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(keep.map([&](double a) -> double { return js::get(r, a); })); }))));  // emmGrid.ts:526
-  js::Array<js::Array<double>> invK = (((js::deref(own, "smallest")->smallest < ::rs::models::designBasis::ILL_CONDITIONED) && (js::deref(own, "aliased")->aliased.size() == 0.0)) ? ::rs::models::designBasis::covarianceOfDesign(js::arg_copy(js::deref(own, "r")->r), js::arg_copy(js::cast<js::Array<js::Array<double>>>(keep.map([&](double _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(keep.map([&](double _b, double j) -> double { return (((i == j) ? (1.0 / js::length(X)) : 0.0)); })); })))) : ::rs::models::emmEstimable::symInv(js::arg_copy(js::cast<js::Array<js::Array<double>>>(keep.map([&](double a) -> js::Array<double> { return js::cast<js::Array<double>>(keep.map([&](double b) -> double { return js::cast<double>(Xs.reduce([&](double s, js::Array<double> r) -> double { return (s + (js::get(r, a) * js::get(r, b))); }, 0.0)); })); })))));  // emmGrid.ts:527
-  js::Array<js::Array<double>> inv = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // emmGrid.ts:532
+  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data = ::rs::models::emmGrid::dataAtRows(js::arg_copy(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::deref(info, "data")->data)), js::arg_copy(js::cast<js::Array<double>>(js::deref(info, "rows")->rows)));  // emmGrid.ts:526
+  js::Array<js::Array<double>> X = js::deref(::rs::models::formulaPredict::predictionMatrix(info, data), "x")->x;  // emmGrid.ts:527
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o60 = js::get_opt(X, js::ii(0.0)); if (js::is_nullish(__o60)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o60)); }(), [&]() { return 0.0; });  // emmGrid.ts:528
+  double k = js::length(js::deref(fit, "responseNames")->responseNames);  // emmGrid.ts:529
+  js::Array<double> scales = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return ::rs::models::emmLinalg::columnScale(js::arg_copy(js::cast<js::Array<double>>(X.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })))); });  // emmGrid.ts:530
+  js::Array<js::Array<double>> Xs = js::cast<js::Array<js::Array<double>>>(X.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (v / js::get(scales, js::ii(j))); })); }));  // emmGrid.ts:531
+  js::Array<bool> aliased = js::Array_from_length<bool>(p, [&](js::Value _u, double a) -> bool { return js::Number::isNaN(js::get(js::get_row(js::deref(fit, "coefficients")->coefficients, js::ii(a)), js::ii(0.0))); });  // emmGrid.ts:534
+  js::Array<double> keep = js::cast<js::Array<double>>(aliased.map([&](bool al, double a) -> double { return ((al ? (-1.0) : a)); })).filter([&](double a) -> bool { return (a >= 0.0); });  // emmGrid.ts:535
+  js::Obj<::rs::models::designBasis::DesignBasis> own = ::rs::models::designBasis::designBasis(js::arg_copy(js::cast<js::Array<js::Array<double>>>(Xs.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(keep.map([&](double a) -> double { return js::get(r, a); })); }))));  // emmGrid.ts:537
+  js::Array<js::Array<double>> invK = (((js::deref(own, "smallest")->smallest < ::rs::models::designBasis::ILL_CONDITIONED) && (js::deref(own, "aliased")->aliased.size() == 0.0)) ? ::rs::models::designBasis::covarianceOfDesign(js::arg_copy(js::deref(own, "r")->r), js::arg_copy(js::cast<js::Array<js::Array<double>>>(keep.map([&](double _u, double i) -> js::Array<double> { return js::cast<js::Array<double>>(keep.map([&](double _b, double j) -> double { return (((i == j) ? (1.0 / js::length(X)) : 0.0)); })); })))) : ::rs::models::emmEstimable::symInv(js::arg_copy(js::cast<js::Array<js::Array<double>>>(keep.map([&](double a) -> js::Array<double> { return js::cast<js::Array<double>>(keep.map([&](double b) -> double { return js::cast<double>(Xs.reduce([&](double s, js::Array<double> r) -> double { return (s + (js::get(r, a) * js::get(r, b))); }, 0.0)); })); })))));  // emmGrid.ts:538
+  js::Array<js::Array<double>> inv = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // emmGrid.ts:543
   keep.forEach([&](double a, double i) -> void { keep.forEach([&](double b, double j) -> void {
-  (js::ref(js::ref_row(inv, a), b) = js::get(js::get_row(invK, js::ii(i)), js::ii(j)));  // emmGrid.ts:534
-}); });  // emmGrid.ts:533
-  js::Array<double> covExp = js::Array_from_length<double>((k * p), [&](js::Value _u, double i) -> double { return js::Math::log2(js::get(scales, js::mod(i, p))); });  // emmGrid.ts:536
-  double df = js::deref(fit, "residualDf")->residualDf;  // emmGrid.ts:537
-  js::Array<js::Array<double>> sigma = js::cast<js::Array<js::Array<double>>>(js::deref(fit, "residualSSP")->residualSSP.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v / df); })); }));  // emmGrid.ts:538
-  js::Array<js::Array<double>> cov = js::Array_from_length<js::Array<double>>((k * p), [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>((k * p), [&](js::Value _u, double j) -> double { return (js::get(js::get(sigma, js::Math::floor((i / p))), js::Math::floor((j / p))) * js::get(js::get_row(inv, js::mod(i, p)), js::mod(j, p))); }); });  // emmGrid.ts:539
-  js::Array<double> bhat = js::Array<double>{};  // emmGrid.ts:540
+  (js::ref(js::ref_row(inv, a), b) = js::get(js::get_row(invK, js::ii(i)), js::ii(j)));  // emmGrid.ts:545
+}); });  // emmGrid.ts:544
+  js::Array<double> covExp = js::Array_from_length<double>((k * p), [&](js::Value _u, double i) -> double { return js::Math::log2(js::get(scales, js::mod(i, p))); });  // emmGrid.ts:547
+  double df = js::deref(fit, "residualDf")->residualDf;  // emmGrid.ts:548
+  js::Array<js::Array<double>> sigma = js::cast<js::Array<js::Array<double>>>(js::deref(fit, "residualSSP")->residualSSP.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v / df); })); }));  // emmGrid.ts:549
+  js::Array<js::Array<double>> cov = js::Array_from_length<js::Array<double>>((k * p), [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>((k * p), [&](js::Value _u, double j) -> double { return (js::get(js::get(sigma, js::Math::floor((i / p))), js::Math::floor((j / p))) * js::get(js::get_row(inv, js::mod(i, p)), js::mod(j, p))); }); });  // emmGrid.ts:550
+  js::Array<double> bhat = js::Array<double>{};  // emmGrid.ts:551
   for (double j = 0.0; (j < k); j++) {
     for (double a = 0.0; (a < p); a++) {
-      bhat.push((js::truthy(js::get_opt(aliased, a)) ? 0.0 : js::get(js::get_row(js::deref(fit, "coefficients")->coefficients, js::ii(a)), js::ii(j))));  // emmGrid.ts:541
-    }  // emmGrid.ts:541
-  }  // emmGrid.ts:541
-  js::Obj<::rs::models::emmEstimable::NullBasis> nullBasis = ::rs::models::emmEstimable::NO_NULL;  // emmGrid.ts:542
+      bhat.push((js::truthy(js::get_opt(aliased, a)) ? 0.0 : js::get(js::get_row(js::deref(fit, "coefficients")->coefficients, js::ii(a)), js::ii(j))));  // emmGrid.ts:552
+    }  // emmGrid.ts:552
+  }  // emmGrid.ts:552
+  js::Obj<::rs::models::emmEstimable::NullBasis> nullBasis = ::rs::models::emmEstimable::NO_NULL;  // emmGrid.ts:553
   if (aliased.some([](const auto& __v) { return js::truthy(__v); })) {
-    (nullBasis = ::rs::models::emmEstimable::stackedNullBasis(js::arg_copy(::rs::models::emmEstimable::nullBasisOf(X, aliased)), k));  // emmGrid.ts:545
-  }  // emmGrid.ts:543
-  js::Array<js::String> coefNames = js::cast<js::Array<js::String>>(js::deref(fit, "responseNames")->responseNames.flatMap([&](js::String r) -> js::Array<js::String> { return js::cast<js::Array<js::String>>(js::deref(fit, "coefficientNames")->coefficientNames.map([&](js::String c) -> js::String { return js::concat(r, js::String(":"), c); })); }));  // emmGrid.ts:547
-  return [&]() { auto __o60 = js::make<::rs::models::emmGrid::EmmModel>(); __o60->kind = js::String("lm"); __o60->fn = fn; __o60->bhat = bhat; __o60->coefNames = coefNames; __o60->cov = cov; __o60->covExp = covExp; __o60->sd = 1.0; __o60->nullBasis = nullBasis; __o60->data = data; __o60->rhs = js::deref(info, "rhs")->rhs; __o60->rowsOf = js::cast<std::function<js::Obj<::rs::_anon::mixedNewRows_fixedPart>(js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>)>>([=](js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> nd) mutable -> js::Obj<::rs::_anon::predictionMatrix_Result> { return ::rs::models::formulaPredict::predictionMatrix(js::arg_copy(info), nd); }); __o60->staticOffset = 0.0; __o60->df = js::cast<std::function<js::Array<double>(js::Array<js::Array<double>>, js::Opt<js::String>)>>([=](js::Array<js::Array<double>> rows) mutable -> js::Array<double> { return js::cast<js::Array<double>>(rows.map([&]() -> double { return df; })); }); __o60->covFor = js::cast<std::function<js::Obj<::rs::_anon::EmmModel_covForRet>(js::Opt<js::String>)>>([=]() mutable -> js::Obj<::rs::_anon::EmmModel_covForRet> { return ([&]() { auto __o61 = js::make<::rs::_anon::EmmModel_covForRet>(); __o61->cov = cov; __o61->sd = 1.0; __o61->covExp = covExp; return __o61; }()); }); __o60->invLabel = js::String("response"); __o60->terms = ::rs::models::emmGrid::termsOf(js::arg_copy(js::deref(info, "rhs")->rhs), js::arg_copy(js::deref(fit, "termNames")->termNames)); __o60->sigma = js::NaN; __o60->responses = js::cast<js::Opt<js::Array<js::String>>>(js::array_lit<js::String>{js::spread(js::deref(fit, "responseNames")->responseNames)}.a); __o60->xlevels = js::cast<js::Opt<js::Dict<js::Array<js::String>>>>(js::deref(info, "xlevels")->xlevels); return __o60; }();  // emmGrid.ts:548
+    (nullBasis = ::rs::models::emmEstimable::stackedNullBasis(js::arg_copy(::rs::models::emmEstimable::nullBasisOf(X, aliased)), k));  // emmGrid.ts:556
+  }  // emmGrid.ts:554
+  js::Array<js::String> coefNames = js::cast<js::Array<js::String>>(js::deref(fit, "responseNames")->responseNames.flatMap([&](js::String r) -> js::Array<js::String> { return js::cast<js::Array<js::String>>(js::deref(fit, "coefficientNames")->coefficientNames.map([&](js::String c) -> js::String { return js::concat(r, js::String(":"), c); })); }));  // emmGrid.ts:558
+  return [&]() { auto __o61 = js::make<::rs::models::emmGrid::EmmModel>(); __o61->kind = js::String("lm"); __o61->fn = fn; __o61->bhat = bhat; __o61->coefNames = coefNames; __o61->cov = cov; __o61->covExp = covExp; __o61->sd = 1.0; __o61->nullBasis = nullBasis; __o61->data = data; __o61->rhs = js::deref(info, "rhs")->rhs; __o61->rowsOf = js::cast<std::function<js::Obj<::rs::_anon::mixedNewRows_fixedPart>(js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>)>>([=](js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> nd) mutable -> js::Obj<::rs::_anon::predictionMatrix_Result> { return ::rs::models::formulaPredict::predictionMatrix(js::arg_copy(info), nd); }); __o61->staticOffset = 0.0; __o61->df = js::cast<std::function<js::Array<double>(js::Array<js::Array<double>>, js::Opt<js::String>)>>([=](js::Array<js::Array<double>> rows) mutable -> js::Array<double> { return js::cast<js::Array<double>>(rows.map([&]() -> double { return df; })); }); __o61->covFor = js::cast<std::function<js::Obj<::rs::_anon::EmmModel_covForRet>(js::Opt<js::String>)>>([=]() mutable -> js::Obj<::rs::_anon::EmmModel_covForRet> { return ([&]() { auto __o62 = js::make<::rs::_anon::EmmModel_covForRet>(); __o62->cov = cov; __o62->sd = 1.0; __o62->covExp = covExp; return __o62; }()); }); __o61->invLabel = js::String("response"); __o61->terms = ::rs::models::emmGrid::termsOf(js::arg_copy(js::deref(info, "rhs")->rhs), js::arg_copy(js::deref(fit, "termNames")->termNames)); __o61->sigma = js::NaN; __o61->responses = js::cast<js::Opt<js::Array<js::String>>>(js::array_lit<js::String>{js::spread(js::deref(fit, "responseNames")->responseNames)}.a); __o61->xlevels = js::cast<js::Opt<js::Dict<js::Array<js::String>>>>(js::deref(info, "xlevels")->xlevels); return __o61; }();  // emmGrid.ts:559
 }
 
-// emmGrid.ts:571
+// emmGrid.ts:582
 js::Obj<::rs::models::emmGrid::EmmModel> lmModel(const js::String& fn, const js::Obj<::rs::models::lm::LmFormulaResult>& fit, const js::Obj<::rs::models::formulaPredict::FormulaModelInfo>& info) {
-  double p = js::length(js::deref(fit, "coefNames")->coefNames);  // emmGrid.ts:572
-  js::Array<bool> aliased = js::cast<js::Array<bool>>(js::deref(fit, "coefficients")->coefficients.map([&](double b) -> bool { return js::Number::isNaN(b); }));  // emmGrid.ts:573
-  double shift = ::rs::models::lm::qrWeightExponent(js::arg_copy(js::deref(fit, "qr")->qr));  // emmGrid.ts:574
-  auto __d62 = ::rs::models::emmGrid::unscaledFromQR(js::arg_copy(js::deref(js::deref(fit, "qr")->qr, "qr")->qr), js::arg_copy(js::deref(js::deref(fit, "qr")->qr, "pivot")->pivot), js::deref(fit, "rank")->rank, p, shift);  // emmGrid.ts:575
-  js::Array<js::Array<double>> cov = js::deref(__d62, "cov")->cov;
-  js::Array<double> covExp = js::deref(__d62, "covExp")->covExp;
-  auto __d63 = ::rs::models::emmGrid::parsedRhs(js::arg_copy(js::deref(fit, "formula")->formula), false);  // emmGrid.ts:576
-  js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> responseExpr = js::deref(__d63, "responseExpr")->responseExpr;
-  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data = ::rs::models::emmGrid::dataAtRows(js::arg_copy(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::deref(info, "data")->data)), js::arg_copy(js::cast<js::Array<double>>(js::deref(info, "rows")->rows)));  // emmGrid.ts:577
-  double df = js::deref(fit, "dfResidual")->dfResidual;  // emmGrid.ts:578
-  return [&]() { auto __o64 = js::make<::rs::models::emmGrid::EmmModel>(); __o64->kind = js::String("lm"); __o64->fn = fn; __o64->bhat = js::cast<js::Array<double>>(js::deref(fit, "coefficients")->coefficients.map([&](double b) -> double { return ((js::Number::isNaN(b) ? 0.0 : b)); })); __o64->coefNames = js::deref(fit, "coefNames")->coefNames; __o64->cov = cov; __o64->covExp = covExp; __o64->sd = js::deref(fit, "sigma")->sigma; __o64->nullBasis = (aliased.some([](const auto& __v) { return js::truthy(__v); }) ? ::rs::models::emmEstimable::nullBasisOf(js::arg_copy(::rs::models::emmGrid::weighted(js::arg_copy(js::deref(fit, "x")->x), js::arg_copy(js::deref(fit, "weights")->weights))), aliased) : ::rs::models::emmEstimable::NO_NULL); __o64->data = data; if (js::is_undefined(js::deref(fit, "weights")->weights)) {  } else { __o64->rowWeights = js::deref(fit, "weights")->weights; } __o64->rhs = js::deref(info, "rhs")->rhs; __o64->rowsOf = js::cast<std::function<js::Obj<::rs::_anon::mixedNewRows_fixedPart>(js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>)>>([=](js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> nd) mutable -> js::Obj<::rs::_anon::predictionMatrix_Result> { return ::rs::models::formulaPredict::predictionMatrix(js::arg_copy(info), nd); }); __o64->staticOffset = 0.0; __o64->df = js::cast<std::function<js::Array<double>(js::Array<js::Array<double>>, js::Opt<js::String>)>>([=](js::Array<js::Array<double>> rows) mutable -> js::Array<double> { return js::cast<js::Array<double>>(rows.map([&]() -> double { return df; })); }); __o64->covFor = js::cast<std::function<js::Obj<::rs::_anon::EmmModel_covForRet>(js::Opt<js::String>)>>([=]() mutable -> js::Obj<::rs::_anon::EmmModel_covForRet> { return ([&]() { auto __o65 = js::make<::rs::_anon::EmmModel_covForRet>(); __o65->cov = cov; __o65->sd = js::deref(fit, "sigma")->sigma; __o65->covExp = covExp; return __o65; }()); }); if (js::is_undefined(::rs::models::emmGrid::responseTransformOf(responseExpr))) {  } else { __o64->responseTransform = js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::cast<js::Obj<::rs::models::emmGrid::EmmTransform>>(::rs::models::emmGrid::responseTransformOf(responseExpr))); } __o64->invLabel = js::String("response"); __o64->terms = ::rs::models::emmGrid::termsOf(js::arg_copy(js::deref(info, "rhs")->rhs), js::arg_copy(js::deref(fit, "termLabels")->termLabels)); __o64->sigma = js::deref(fit, "sigma")->sigma; __o64->xlevels = js::cast<js::Opt<js::Dict<js::Array<js::String>>>>(js::deref(info, "xlevels")->xlevels); return __o64; }();  // emmGrid.ts:579
+  double p = js::length(js::deref(fit, "coefNames")->coefNames);  // emmGrid.ts:583
+  js::Array<bool> aliased = js::cast<js::Array<bool>>(js::deref(fit, "coefficients")->coefficients.map([&](double b) -> bool { return js::Number::isNaN(b); }));  // emmGrid.ts:584
+  double shift = ::rs::models::lm::qrWeightExponent(js::arg_copy(js::deref(fit, "qr")->qr));  // emmGrid.ts:585
+  auto __d63 = ::rs::models::emmGrid::unscaledFromQR(js::arg_copy(js::deref(js::deref(fit, "qr")->qr, "qr")->qr), js::arg_copy(js::deref(js::deref(fit, "qr")->qr, "pivot")->pivot), js::deref(fit, "rank")->rank, p, shift);  // emmGrid.ts:586
+  js::Array<js::Array<double>> cov = js::deref(__d63, "cov")->cov;
+  js::Array<double> covExp = js::deref(__d63, "covExp")->covExp;
+  auto __d64 = ::rs::models::emmGrid::parsedRhs(js::arg_copy(js::deref(fit, "formula")->formula), false);  // emmGrid.ts:587
+  js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> responseExpr = js::deref(__d64, "responseExpr")->responseExpr;
+  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data = ::rs::models::emmGrid::dataAtRows(js::arg_copy(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::deref(info, "data")->data)), js::arg_copy(js::cast<js::Array<double>>(js::deref(info, "rows")->rows)));  // emmGrid.ts:588
+  double df = js::deref(fit, "dfResidual")->dfResidual;  // emmGrid.ts:589
+  return [&]() { auto __o65 = js::make<::rs::models::emmGrid::EmmModel>(); __o65->kind = js::String("lm"); __o65->fn = fn; __o65->bhat = js::cast<js::Array<double>>(js::deref(fit, "coefficients")->coefficients.map([&](double b) -> double { return ((js::Number::isNaN(b) ? 0.0 : b)); })); __o65->coefNames = js::deref(fit, "coefNames")->coefNames; __o65->cov = cov; __o65->covExp = covExp; __o65->sd = js::deref(fit, "sigma")->sigma; __o65->nullBasis = (aliased.some([](const auto& __v) { return js::truthy(__v); }) ? ::rs::models::emmEstimable::nullBasisOf(js::arg_copy(::rs::models::emmGrid::weighted(js::arg_copy(js::deref(fit, "x")->x), js::arg_copy(js::deref(fit, "weights")->weights))), aliased) : ::rs::models::emmEstimable::NO_NULL); __o65->data = data; if (js::is_undefined(js::deref(fit, "weights")->weights)) {  } else { __o65->rowWeights = js::deref(fit, "weights")->weights; } __o65->rhs = js::deref(info, "rhs")->rhs; __o65->rowsOf = js::cast<std::function<js::Obj<::rs::_anon::mixedNewRows_fixedPart>(js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>)>>([=](js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> nd) mutable -> js::Obj<::rs::_anon::predictionMatrix_Result> { return ::rs::models::formulaPredict::predictionMatrix(js::arg_copy(info), nd); }); __o65->staticOffset = 0.0; __o65->df = js::cast<std::function<js::Array<double>(js::Array<js::Array<double>>, js::Opt<js::String>)>>([=](js::Array<js::Array<double>> rows) mutable -> js::Array<double> { return js::cast<js::Array<double>>(rows.map([&]() -> double { return df; })); }); __o65->covFor = js::cast<std::function<js::Obj<::rs::_anon::EmmModel_covForRet>(js::Opt<js::String>)>>([=]() mutable -> js::Obj<::rs::_anon::EmmModel_covForRet> { return ([&]() { auto __o66 = js::make<::rs::_anon::EmmModel_covForRet>(); __o66->cov = cov; __o66->sd = js::deref(fit, "sigma")->sigma; __o66->covExp = covExp; return __o66; }()); }); if (js::is_undefined(::rs::models::emmGrid::responseTransformOf(responseExpr))) {  } else { __o65->responseTransform = js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::cast<js::Obj<::rs::models::emmGrid::EmmTransform>>(::rs::models::emmGrid::responseTransformOf(responseExpr))); } __o65->invLabel = js::String("response"); __o65->terms = ::rs::models::emmGrid::termsOf(js::arg_copy(js::deref(info, "rhs")->rhs), js::arg_copy(js::deref(fit, "termLabels")->termLabels)); __o65->sigma = js::deref(fit, "sigma")->sigma; __o65->xlevels = js::cast<js::Opt<js::Dict<js::Array<js::String>>>>(js::deref(info, "xlevels")->xlevels); return __o65; }();  // emmGrid.ts:590
 }
 
-// emmGrid.ts:603
+// emmGrid.ts:614
 js::Obj<::rs::models::emmGrid::EmmModel> glmModel(const js::String& fn, const js::Obj<::rs::models::glm::GlmResult>& fit, const js::Obj<::rs::models::formulaPredict::FormulaModelInfo>& info) {
-  double p = js::length(js::deref(fit, "coefficients")->coefficients);  // emmGrid.ts:604
-  js::Array<bool> aliased = js::cast<js::Array<bool>>(js::deref(fit, "coefficients")->coefficients.map([&](double b) -> bool { return js::Number::isNaN(b); }));  // emmGrid.ts:605
-  js::Obj<::rs::models::glm::GlmSummary> sum = ::rs::internal::warnings::unreported<js::Obj<::rs::models::glm::GlmSummary>>([&]() -> js::Obj<::rs::models::glm::GlmSummary> { return ::rs::models::glm::glmSummary(js::arg_copy(fit)); });  // emmGrid.ts:606
-  js::Obj<::rs::models::glm::GlmResult> scaled = js::deref(::rs::models::glm::scaledView(fit), "fit")->fit;  // emmGrid.ts:611
-  auto __d66 = (js::is_undefined(js::deref(scaled, "qr")->qr) ? js::cast<js::Obj<::rs::_anon::unscaledFromQR_Result2>>([&]() { auto __o67 = js::make<::rs::_anon::glmModel_Obj>(); __o67->cov = js::cast<js::Value>(js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); })); __o67->covExp = js::cast<js::Value>(js::Array<double>::of_length(p).fill(0.0)); return __o67; }()) : ::rs::models::emmGrid::unscaledFromQR(js::arg_copy(js::deref(js::cast<js::Obj<::rs::linalg::qr::QR>>(js::deref(scaled, "qr")->qr), "qr")->qr), js::arg_copy(js::deref(js::cast<js::Obj<::rs::linalg::qr::QR>>(js::deref(scaled, "qr")->qr), "pivot")->pivot), js::deref(scaled, "rank")->rank, p, 0.0));  // emmGrid.ts:612
-  js::Array<js::Array<double>> cov = js::deref(__d66, "cov")->cov;
-  js::Array<double> covExp = js::deref(__d66, "covExp")->covExp;
-  double sd = js::Math::sqrt(js::deref(sum, "dispersion")->dispersion);  // emmGrid.ts:613
-  js::Obj<::rs::models::glmFamily::Family> fam = ::rs::models::glm::familyOf(fit);  // emmGrid.ts:614
-  auto __d68 = ::rs::models::emmGrid::parsedRhs(js::arg_copy(js::deref((js::cast<js::Obj<::rs::_anon::glmModel_Anon>>(fit)), "formula")->formula), false, js::cast<js::Opt<bool>>(true));  // emmGrid.ts:615
-  js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> responseExpr = js::deref(__d68, "responseExpr")->responseExpr;
-  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data = ::rs::models::emmGrid::dataAtRows(js::arg_copy(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::deref(info, "data")->data)), js::arg_copy(js::cast<js::Array<double>>(js::deref(info, "rows")->rows)));  // emmGrid.ts:616
-  bool tFamily = ((js::deref(fit, "family")->family == std::string_view("gaussian", 8)) || (js::deref(fit, "family")->family == std::string_view("Gamma", 5)));  // emmGrid.ts:619
-  double df = (tFamily ? js::deref(fit, "dfResidual")->dfResidual : js::Infinity);  // emmGrid.ts:620
-  js::Array<double> formulaOffset = js::deref(::rs::models::formulaPredict::predictionMatrix(info, data), "offset")->offset;  // emmGrid.ts:622
-  js::Array<double> total = js::deref(js::deref(fit, "model")->model, "offset")->offset;  // emmGrid.ts:623
-  double staticOffset = 0.0;  // emmGrid.ts:624
-  js::Array<double> rowOffsets = js::cast<js::Array<double>>(total.map([&](double o, double i) -> double { return (o - (js::nullish<double>(js::get_opt(formulaOffset, js::ii(i)), [&]() { return 0.0; }))); }));  // emmGrid.ts:625
+  double p = js::length(js::deref(fit, "coefficients")->coefficients);  // emmGrid.ts:615
+  js::Array<bool> aliased = js::cast<js::Array<bool>>(js::deref(fit, "coefficients")->coefficients.map([&](double b) -> bool { return js::Number::isNaN(b); }));  // emmGrid.ts:616
+  js::Obj<::rs::models::glm::GlmSummary> sum = ::rs::internal::warnings::unreported<js::Obj<::rs::models::glm::GlmSummary>>([&]() -> js::Obj<::rs::models::glm::GlmSummary> { return ::rs::models::glm::glmSummary(js::arg_copy(fit)); });  // emmGrid.ts:617
+  js::Obj<::rs::models::glm::GlmResult> scaled = js::deref(::rs::models::glm::scaledView(fit), "fit")->fit;  // emmGrid.ts:622
+  auto __d67 = (js::is_undefined(js::deref(scaled, "qr")->qr) ? js::cast<js::Obj<::rs::_anon::unscaledFromQR_Result2>>([&]() { auto __o68 = js::make<::rs::_anon::glmModel_Obj>(); __o68->cov = js::cast<js::Value>(js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); })); __o68->covExp = js::cast<js::Value>(js::Array<double>::of_length(p).fill(0.0)); return __o68; }()) : ::rs::models::emmGrid::unscaledFromQR(js::arg_copy(js::deref(js::cast<js::Obj<::rs::linalg::qr::QR>>(js::deref(scaled, "qr")->qr), "qr")->qr), js::arg_copy(js::deref(js::cast<js::Obj<::rs::linalg::qr::QR>>(js::deref(scaled, "qr")->qr), "pivot")->pivot), js::deref(scaled, "rank")->rank, p, 0.0));  // emmGrid.ts:623
+  js::Array<js::Array<double>> cov = js::deref(__d67, "cov")->cov;
+  js::Array<double> covExp = js::deref(__d67, "covExp")->covExp;
+  double sd = js::Math::sqrt(js::deref(sum, "dispersion")->dispersion);  // emmGrid.ts:624
+  js::Obj<::rs::models::glmFamily::Family> fam = ::rs::models::glm::familyOf(fit);  // emmGrid.ts:625
+  auto __d69 = ::rs::models::emmGrid::parsedRhs(js::arg_copy(js::deref((js::cast<js::Obj<::rs::_anon::glmModel_Anon>>(fit)), "formula")->formula), false, js::cast<js::Opt<bool>>(true));  // emmGrid.ts:626
+  js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> responseExpr = js::deref(__d69, "responseExpr")->responseExpr;
+  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data = ::rs::models::emmGrid::dataAtRows(js::arg_copy(js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::deref(info, "data")->data)), js::arg_copy(js::cast<js::Array<double>>(js::deref(info, "rows")->rows)));  // emmGrid.ts:627
+  bool tFamily = ((js::deref(fit, "family")->family == std::string_view("gaussian", 8)) || (js::deref(fit, "family")->family == std::string_view("Gamma", 5)));  // emmGrid.ts:630
+  double df = (tFamily ? js::deref(fit, "dfResidual")->dfResidual : js::Infinity);  // emmGrid.ts:631
+  js::Array<double> formulaOffset = js::deref(::rs::models::formulaPredict::predictionMatrix(info, data), "offset")->offset;  // emmGrid.ts:633
+  js::Array<double> total = js::deref(js::deref(fit, "model")->model, "offset")->offset;  // emmGrid.ts:634
+  double staticOffset = 0.0;  // emmGrid.ts:635
+  js::Array<double> rowOffsets = js::cast<js::Array<double>>(total.map([&](double o, double i) -> double { return (o - (js::nullish<double>(js::get_opt(formulaOffset, js::ii(i)), [&]() { return 0.0; }))); }));  // emmGrid.ts:636
   if ((js::length(total) > 0.0)) {
-    double s = 0.0;  // emmGrid.ts:628
-    double count = 0.0;  // emmGrid.ts:628
+    double s = 0.0;  // emmGrid.ts:639
+    double count = 0.0;  // emmGrid.ts:639
     rowOffsets.forEach([&](double v, double i) -> void {
   if (!js::seq(js::get_opt(js::deref(fit, "priorWeights")->priorWeights, js::ii(i)), 0.0)) {
-    (s += v);  // emmGrid.ts:629
-    count++;  // emmGrid.ts:629
-  }  // emmGrid.ts:629
-});  // emmGrid.ts:629
-    (staticOffset = ((count > 0.0) ? (s / count) : 0.0));  // emmGrid.ts:630
-  }  // emmGrid.ts:626
-  js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>> link = ::rs::models::emmGrid::linkTransform(js::arg_copy(js::deref(fit, "link")->link), [=](double e) mutable -> double { return js::deref(fam, "linkinv")->linkinv(e); }, [=](double e) mutable -> double { return js::deref(fam, "muEta")->muEta(e); });  // emmGrid.ts:632
-  js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>> rt = ::rs::models::emmGrid::responseTransformOf(responseExpr);  // emmGrid.ts:633
-  return [&]() { auto __o69 = js::make<::rs::models::emmGrid::EmmModel>(); __o69->kind = js::String("glm"); __o69->fn = fn; __o69->bhat = js::cast<js::Array<double>>(js::deref(fit, "coefficients")->coefficients.map([&](double b) -> double { return ((js::Number::isNaN(b) ? 0.0 : b)); })); __o69->coefNames = js::deref(js::deref(fit, "model")->model, "columnNames")->columnNames; __o69->cov = cov; __o69->covExp = covExp; __o69->sd = sd; __o69->nullBasis = (aliased.some([](const auto& __v) { return js::truthy(__v); }) ? ::rs::models::emmEstimable::nullBasisOf(js::arg_copy(::rs::models::emmGrid::weighted(js::arg_copy(js::deref(js::deref(fit, "model")->model, "x")->x), js::arg_copy(js::cast<js::Opt<js::Array<double>>>(js::deref(fit, "priorWeights")->priorWeights)))), aliased) : ::rs::models::emmEstimable::NO_NULL); __o69->data = data; if ((js::length(js::deref(fit, "priorWeights")->priorWeights) == (js::nullish<double>([&]() -> js::Opt<double> { auto __o70 = js::get_opt(data.values(), js::ii(0.0)); if (js::is_nullish(__o70)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o70))); }(), [&]() { return (-1.0); })))) { __o69->rowWeights = js::cast<js::Opt<js::Array<double>>>(js::deref(fit, "priorWeights")->priorWeights); } __o69->rhs = js::deref(info, "rhs")->rhs; __o69->rowsOf = js::cast<std::function<js::Obj<::rs::_anon::mixedNewRows_fixedPart>(js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>)>>([=](js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> nd) mutable -> js::Obj<::rs::_anon::predictionMatrix_Result> { return ::rs::models::formulaPredict::predictionMatrix(js::arg_copy(info), nd); }); __o69->staticOffset = staticOffset; if (js::deref(js::deref(fit, "model")->model, "hasOffset")->hasOffset) { __o69->rowOffsets = js::cast<js::Opt<js::Array<double>>>(rowOffsets); } __o69->df = js::cast<std::function<js::Array<double>(js::Array<js::Array<double>>, js::Opt<js::String>)>>([=](js::Array<js::Array<double>> rows) mutable -> js::Array<double> { return js::cast<js::Array<double>>(rows.map([&]() -> double { return df; })); }); __o69->covFor = js::cast<std::function<js::Obj<::rs::_anon::EmmModel_covForRet>(js::Opt<js::String>)>>([=]() mutable -> js::Obj<::rs::_anon::EmmModel_covForRet> { return ([&]() { auto __o71 = js::make<::rs::_anon::EmmModel_covForRet>(); __o71->cov = cov; __o71->sd = sd; __o71->covExp = covExp; return __o71; }()); }); if (js::is_undefined(link)) {  } else { __o69->link = link; } if (js::is_undefined(rt)) {  } else { __o69->responseTransform = rt; } __o69->invLabel = ::rs::models::emmGrid::labelOfFamily(js::arg_copy(js::deref(fit, "family")->family)); __o69->terms = ::rs::models::emmGrid::termsOf(js::arg_copy(js::deref(info, "rhs")->rhs), js::arg_copy(::rs::models::emmGrid::termLabelsOf(js::arg_copy(js::deref(info, "rhs")->rhs), data))); __o69->sigma = ((js::deref(fit, "family")->family == std::string_view("gaussian", 8)) ? sd : js::NaN); __o69->xlevels = js::cast<js::Opt<js::Dict<js::Array<js::String>>>>(js::deref(info, "xlevels")->xlevels); return __o69; }();  // emmGrid.ts:634
+    (s += v);  // emmGrid.ts:640
+    count++;  // emmGrid.ts:640
+  }  // emmGrid.ts:640
+});  // emmGrid.ts:640
+    (staticOffset = ((count > 0.0) ? (s / count) : 0.0));  // emmGrid.ts:641
+  }  // emmGrid.ts:637
+  js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>> link = ::rs::models::emmGrid::linkTransform(js::arg_copy(js::deref(fit, "link")->link), [=](double e) mutable -> double { return js::deref(fam, "linkinv")->linkinv(e); }, [=](double e) mutable -> double { return js::deref(fam, "muEta")->muEta(e); });  // emmGrid.ts:643
+  js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>> rt = ::rs::models::emmGrid::responseTransformOf(responseExpr);  // emmGrid.ts:644
+  return [&]() { auto __o70 = js::make<::rs::models::emmGrid::EmmModel>(); __o70->kind = js::String("glm"); __o70->fn = fn; __o70->bhat = js::cast<js::Array<double>>(js::deref(fit, "coefficients")->coefficients.map([&](double b) -> double { return ((js::Number::isNaN(b) ? 0.0 : b)); })); __o70->coefNames = js::deref(js::deref(fit, "model")->model, "columnNames")->columnNames; __o70->cov = cov; __o70->covExp = covExp; __o70->sd = sd; __o70->nullBasis = (aliased.some([](const auto& __v) { return js::truthy(__v); }) ? ::rs::models::emmEstimable::nullBasisOf(js::arg_copy(::rs::models::emmGrid::weighted(js::arg_copy(js::deref(js::deref(fit, "model")->model, "x")->x), js::arg_copy(js::cast<js::Opt<js::Array<double>>>(js::deref(fit, "priorWeights")->priorWeights)))), aliased) : ::rs::models::emmEstimable::NO_NULL); __o70->data = data; if ((js::length(js::deref(fit, "priorWeights")->priorWeights) == (js::nullish<double>([&]() -> js::Opt<double> { auto __o71 = js::get_opt(data.values(), js::ii(0.0)); if (js::is_nullish(__o71)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o71))); }(), [&]() { return (-1.0); })))) { __o70->rowWeights = js::cast<js::Opt<js::Array<double>>>(js::deref(fit, "priorWeights")->priorWeights); } __o70->rhs = js::deref(info, "rhs")->rhs; __o70->rowsOf = js::cast<std::function<js::Obj<::rs::_anon::mixedNewRows_fixedPart>(js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>)>>([=](js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> nd) mutable -> js::Obj<::rs::_anon::predictionMatrix_Result> { return ::rs::models::formulaPredict::predictionMatrix(js::arg_copy(info), nd); }); __o70->staticOffset = staticOffset; if (js::deref(js::deref(fit, "model")->model, "hasOffset")->hasOffset) { __o70->rowOffsets = js::cast<js::Opt<js::Array<double>>>(rowOffsets); } __o70->df = js::cast<std::function<js::Array<double>(js::Array<js::Array<double>>, js::Opt<js::String>)>>([=](js::Array<js::Array<double>> rows) mutable -> js::Array<double> { return js::cast<js::Array<double>>(rows.map([&]() -> double { return df; })); }); __o70->covFor = js::cast<std::function<js::Obj<::rs::_anon::EmmModel_covForRet>(js::Opt<js::String>)>>([=]() mutable -> js::Obj<::rs::_anon::EmmModel_covForRet> { return ([&]() { auto __o72 = js::make<::rs::_anon::EmmModel_covForRet>(); __o72->cov = cov; __o72->sd = sd; __o72->covExp = covExp; return __o72; }()); }); if (js::is_undefined(link)) {  } else { __o70->link = link; } if (js::is_undefined(rt)) {  } else { __o70->responseTransform = rt; } __o70->invLabel = ::rs::models::emmGrid::labelOfFamily(js::arg_copy(js::deref(fit, "family")->family)); __o70->terms = ::rs::models::emmGrid::termsOf(js::arg_copy(js::deref(info, "rhs")->rhs), js::arg_copy(::rs::models::emmGrid::termLabelsOf(js::arg_copy(js::deref(info, "rhs")->rhs), data))); __o70->sigma = ((js::deref(fit, "family")->family == std::string_view("gaussian", 8)) ? sd : js::NaN); __o70->xlevels = js::cast<js::Opt<js::Dict<js::Array<js::String>>>>(js::deref(info, "xlevels")->xlevels); return __o70; }();  // emmGrid.ts:645
 }
 
-// emmGrid.ts:662
+// emmGrid.ts:673
 js::Array<js::String> termLabelsOf(const std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>& rhs, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data) {
-  js::Array<js::String> d = ::rs::models::emmGrid::modelTerms(rhs, data);  // emmGrid.ts:663
-  return d;  // emmGrid.ts:664
+  js::Array<js::String> d = ::rs::models::emmGrid::modelTerms(rhs, data);  // emmGrid.ts:674
+  return d;  // emmGrid.ts:675
 }
 
-js::Set<js::String> REF_GRID_KEYS = js::module_init<js::Set<js::String>>([]() -> js::Set<js::String> { return js::Set<js::String>(js::Array<js::String>{js::String("at"), js::String("covReduce"), js::String("covKeep"), js::String("nuisance"), js::String("wtNuis"), js::String("offset"), js::String("lmerDf"), js::String("df"), js::String("type"), js::String("regrid"), js::String("multName"), js::String("mode"), js::String("rescale"), js::String("nesting"), js::String("sigma"), js::String("biasAdjust"), js::String("multLevs"), js::String("counterfactuals")}); }, "emmGrid.ts:676");  // emmGrid.ts:676
-std::array<js::String, 2> REF_GRID_WT_NUIS_VALUES = js::module_init<std::array<js::String, 2>>([]() -> std::array<js::String, 2> { return std::array<js::String, 2>{js::String("equal"), js::String("proportional")}; }, "emmGrid.ts:680");  // emmGrid.ts:680
-std::array<js::String, 3> REF_GRID_LMER_DF_VALUES = js::module_init<std::array<js::String, 3>>([]() -> std::array<js::String, 3> { return std::array<js::String, 3>{js::String("asymptotic"), js::String("kenward-roger"), js::String("satterthwaite")}; }, "emmGrid.ts:681");  // emmGrid.ts:681
-std::array<js::String, 2> REF_GRID_TYPE_VALUES = js::module_init<std::array<js::String, 2>>([]() -> std::array<js::String, 2> { return std::array<js::String, 2>{js::String("link"), js::String("response")}; }, "emmGrid.ts:682");  // emmGrid.ts:682
-// emmGrid.ts:685
+js::Set<js::String> REF_GRID_KEYS = js::module_init<js::Set<js::String>>([]() -> js::Set<js::String> { return js::Set<js::String>(js::Array<js::String>{js::String("at"), js::String("covReduce"), js::String("covKeep"), js::String("nuisance"), js::String("wtNuis"), js::String("offset"), js::String("lmerDf"), js::String("df"), js::String("type"), js::String("regrid"), js::String("multName"), js::String("mode"), js::String("rescale"), js::String("nesting"), js::String("sigma"), js::String("biasAdjust"), js::String("multLevs"), js::String("counterfactuals")}); }, "emmGrid.ts:687");  // emmGrid.ts:687
+std::array<js::String, 2> REF_GRID_WT_NUIS_VALUES = js::module_init<std::array<js::String, 2>>([]() -> std::array<js::String, 2> { return std::array<js::String, 2>{js::String("equal"), js::String("proportional")}; }, "emmGrid.ts:691");  // emmGrid.ts:691
+std::array<js::String, 3> REF_GRID_LMER_DF_VALUES = js::module_init<std::array<js::String, 3>>([]() -> std::array<js::String, 3> { return std::array<js::String, 3>{js::String("asymptotic"), js::String("kenward-roger"), js::String("satterthwaite")}; }, "emmGrid.ts:692");  // emmGrid.ts:692
+std::array<js::String, 2> REF_GRID_TYPE_VALUES = js::module_init<std::array<js::String, 2>>([]() -> std::array<js::String, 2> { return std::array<js::String, 2>{js::String("link"), js::String("response")}; }, "emmGrid.ts:693");  // emmGrid.ts:693
+// emmGrid.ts:696
 js::Array<js::String> modelTerms(const std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>& rhs, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data) {
-  js::Obj<::rs::models::formula::Terms> t = ::rs::models::formula::termsOf(js::arg_copy([&]() { auto __o72 = js::make<::rs::models::formula::ParsedFormula>(); __o72->response = js::cast<js::Opt<js::String>>(js::undefined); js::note_key(__o72, "response"); __o72->rhs = rhs; return __o72; }()), js::arg_copy(js::Object_keys(data)), js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(rhs));  // emmGrid.ts:686
-  return js::deref(t, "termLabels")->termLabels;  // emmGrid.ts:687
+  js::Obj<::rs::models::formula::Terms> t = ::rs::models::formula::termsOf(js::arg_copy([&]() { auto __o73 = js::make<::rs::models::formula::ParsedFormula>(); __o73->response = js::cast<js::Opt<js::String>>(js::undefined); js::note_key(__o73, "response"); __o73->rhs = rhs; return __o73; }()), js::arg_copy(js::Object_keys(data)), js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>>(rhs));  // emmGrid.ts:697
+  return js::deref(t, "termLabels")->termLabels;  // emmGrid.ts:698
 }
 
-// emmGrid.ts:690
+// emmGrid.ts:701
 js::Obj<::rs::models::emmGrid::EmmModel> mixedModel(const js::String& fn, const std::variant<js::Obj<::rs::models::glmer::GlmerResult>, js::Obj<::rs::models::lmer::LmerResult>>& fit, bool generalised) {
   auto krCache__cell = js::make_rc<js::Opt<js::Obj<::rs::models::kenwardRoger::KenwardRoger>>>(js::hole<js::Opt<js::Obj<::rs::models::kenwardRoger::KenwardRoger>>>());
   std::function<js::Obj<::rs::_anon::mixedModelParts_Result>()> mixedModelParts;
-  std::variant<js::Obj<::rs::models::glmer::GlmerInternals>, js::Obj<::rs::models::lmer::LmerInternals>> internals = (generalised ? js::cast<std::variant<js::Obj<::rs::models::glmer::GlmerInternals>, js::Obj<::rs::models::lmer::LmerInternals>>>(::rs::models::glmer::glmerInternals(js::alt_or_null<js::Obj<::rs::models::glmer::GlmerResult>>(fit))) : js::cast<std::variant<js::Obj<::rs::models::glmer::GlmerInternals>, js::Obj<::rs::models::lmer::LmerInternals>>>(::rs::models::lmer::lmerInternals(js::alt_or_null<js::Obj<::rs::models::lmer::LmerResult>>(fit))));  // emmGrid.ts:691
-  std::variant<js::Obj<::rs::models::glmerStructure::GlmerStructure>, js::Obj<::rs::models::mixedStructure::MixedModelStructure>> s = js::visit_as<std::variant<js::Obj<::rs::models::glmerStructure::GlmerStructure>, js::Obj<::rs::models::mixedStructure::MixedModelStructure>>>(internals, [&](const auto& __v73) { return __v73->structure; });  // emmGrid.ts:692
-  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data = [&]() -> js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> { auto __arg77 = js::arg_copy(::rs::models::emmGrid::dataAtRows(js::arg_copy(js::visit_ref<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(internals, [&](const auto& __v74) -> const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& { return __v74->snapshot; })), js::arg_copy(js::visit_ref<js::Array<double>>(s, [&](const auto& __v75) -> const js::Array<double>& { return __v75->rows; })))); auto __arg78 = js::arg_copy(js::visit_ref<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(internals, [&](const auto& __v76) -> const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& { return __v76->snapshot; })); return ::rs::models::wholeData::subsetOf(__arg77, __arg78); }();  // emmGrid.ts:693
-  auto __d79 = ::rs::models::emmGrid::parsedRhs(js::arg_copy(js::visit_ref<js::String>(fit, [&](const auto& __v80) -> const js::String& { return __v80->formula; })), true);  // emmGrid.ts:694
-  std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> rhs = js::deref(__d79, "rhs")->rhs;
-  js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> responseExpr = js::deref(__d79, "responseExpr")->responseExpr;
-  double p = js::length(js::visit_ref<js::Array<js::String>>(fit, [&](const auto& __v81) -> const js::Array<js::String>& { return __v81->fixefNames; }));  // emmGrid.ts:695
-  double sigma = (generalised ? 1.0 : js::visit_ref<double>(fit, [&](const auto& __v82) -> const double& { return __v82->sigma; }));  // emmGrid.ts:697
-  double sd = sigma;  // emmGrid.ts:698
-  js::Opt<js::Obj<::rs::_anon::GlmerInternals_fixedBasis>> onBasis = (generalised ? js::deref((js::alt_or_null<js::Obj<::rs::models::glmer::GlmerInternals>>(internals)), "fixedBasis")->fixedBasis : js::cast<js::Opt<js::Obj<::rs::_anon::GlmerInternals_fixedBasis>>>(js::undefined));  // emmGrid.ts:700
-  js::Array<js::Array<double>> cov = js::cast<js::Array<js::Array<double>>>(js::visit_ref<js::Array<js::Array<double>>>(fit, [&](const auto& __v83) -> const js::Array<js::Array<double>>& { return __v83->vcov; }).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v / ((sd * sd))); })); }));  // emmGrid.ts:701
+  std::variant<js::Obj<::rs::models::glmer::GlmerInternals>, js::Obj<::rs::models::lmer::LmerInternals>> internals = (generalised ? js::cast<std::variant<js::Obj<::rs::models::glmer::GlmerInternals>, js::Obj<::rs::models::lmer::LmerInternals>>>(::rs::models::glmer::glmerInternals(js::alt_or_null<js::Obj<::rs::models::glmer::GlmerResult>>(fit))) : js::cast<std::variant<js::Obj<::rs::models::glmer::GlmerInternals>, js::Obj<::rs::models::lmer::LmerInternals>>>(::rs::models::lmer::lmerInternals(js::alt_or_null<js::Obj<::rs::models::lmer::LmerResult>>(fit))));  // emmGrid.ts:702
+  std::variant<js::Obj<::rs::models::glmerStructure::GlmerStructure>, js::Obj<::rs::models::mixedStructure::MixedModelStructure>> s = js::visit_as<std::variant<js::Obj<::rs::models::glmerStructure::GlmerStructure>, js::Obj<::rs::models::mixedStructure::MixedModelStructure>>>(internals, [&](const auto& __v74) { return __v74->structure; });  // emmGrid.ts:703
+  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data = [&]() -> js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> { auto __arg78 = js::arg_copy(::rs::models::emmGrid::dataAtRows(js::arg_copy(js::visit_ref<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(internals, [&](const auto& __v75) -> const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& { return __v75->snapshot; })), js::arg_copy(js::visit_ref<js::Array<double>>(s, [&](const auto& __v76) -> const js::Array<double>& { return __v76->rows; })))); auto __arg79 = js::arg_copy(js::visit_ref<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(internals, [&](const auto& __v77) -> const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& { return __v77->snapshot; })); return ::rs::models::wholeData::subsetOf(__arg78, __arg79); }();  // emmGrid.ts:704
+  auto __d80 = ::rs::models::emmGrid::parsedRhs(js::arg_copy(js::visit_ref<js::String>(fit, [&](const auto& __v81) -> const js::String& { return __v81->formula; })), true);  // emmGrid.ts:705
+  std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> rhs = js::deref(__d80, "rhs")->rhs;
+  js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> responseExpr = js::deref(__d80, "responseExpr")->responseExpr;
+  double p = js::length(js::visit_ref<js::Array<js::String>>(fit, [&](const auto& __v82) -> const js::Array<js::String>& { return __v82->fixefNames; }));  // emmGrid.ts:706
+  double sigma = (generalised ? 1.0 : js::visit_ref<double>(fit, [&](const auto& __v83) -> const double& { return __v83->sigma; }));  // emmGrid.ts:708
+  double sd = sigma;  // emmGrid.ts:709
+  js::Opt<js::Obj<::rs::_anon::GlmerInternals_fixedBasis>> onBasis = (generalised ? js::deref((js::alt_or_null<js::Obj<::rs::models::glmer::GlmerInternals>>(internals)), "fixedBasis")->fixedBasis : js::cast<js::Opt<js::Obj<::rs::_anon::GlmerInternals_fixedBasis>>>(js::undefined));  // emmGrid.ts:711
+  js::Array<js::Array<double>> cov = js::cast<js::Array<js::Array<double>>>(js::visit_ref<js::Array<js::Array<double>>>(fit, [&](const auto& __v84) -> const js::Array<js::Array<double>>& { return __v84->vcov; }).map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v / ((sd * sd))); })); }));  // emmGrid.ts:712
   if (!js::is_undefined(onBasis)) {
-    ::rs::internal::fitState::attachState<js::Obj<::rs::models::emmGrid::CovBasis>>(js::cast<js::Value>(cov), ::rs::models::emmGrid::COV_BASIS, [&]() { auto __o84 = js::make<::rs::models::emmGrid::CovBasis>(); __o84->r = js::deref(js::opt_ref(onBasis), "r")->r; __o84->unit = js::deref(js::opt_ref(onBasis), "vcov")->vcov; return __o84; }());  // emmGrid.ts:702
-  }  // emmGrid.ts:702
-  js::Obj<::rs::models::lmer::LmerResult> lfit = js::alt_or_null<js::Obj<::rs::models::lmer::LmerResult>>(fit);  // emmGrid.ts:703
-  auto kr = [=]() mutable -> js::Obj<::rs::models::kenwardRoger::KenwardRoger> { return js::cast<js::Obj<::rs::models::kenwardRoger::KenwardRoger>>(((js::is_unset((*krCache__cell)) ? ((*krCache__cell) = js::cast<js::Opt<js::Obj<::rs::models::kenwardRoger::KenwardRoger>>>(::rs::internal::warnings::unreported<js::Obj<::rs::models::kenwardRoger::KenwardRoger>>([&]() -> js::Obj<::rs::models::kenwardRoger::KenwardRoger> { return ::rs::models::kenwardRoger::kenwardRoger(lfit); }))) : (*krCache__cell)))); };  // emmGrid.ts:705
+    ::rs::internal::fitState::attachState<js::Obj<::rs::models::emmGrid::CovBasis>>(js::cast<js::Value>(cov), ::rs::models::emmGrid::COV_BASIS, [&]() { auto __o85 = js::make<::rs::models::emmGrid::CovBasis>(); __o85->r = js::deref(js::opt_ref(onBasis), "r")->r; __o85->unit = js::deref(js::opt_ref(onBasis), "vcov")->vcov; return __o85; }());  // emmGrid.ts:713
+  }  // emmGrid.ts:713
+  js::Obj<::rs::models::lmer::LmerResult> lfit = js::alt_or_null<js::Obj<::rs::models::lmer::LmerResult>>(fit);  // emmGrid.ts:714
+  auto kr = [=]() mutable -> js::Obj<::rs::models::kenwardRoger::KenwardRoger> { return js::cast<js::Obj<::rs::models::kenwardRoger::KenwardRoger>>(((js::is_unset((*krCache__cell)) ? ((*krCache__cell) = js::cast<js::Opt<js::Obj<::rs::models::kenwardRoger::KenwardRoger>>>(::rs::internal::warnings::unreported<js::Obj<::rs::models::kenwardRoger::KenwardRoger>>([&]() -> js::Obj<::rs::models::kenwardRoger::KenwardRoger> { return ::rs::models::kenwardRoger::kenwardRoger(lfit); }))) : (*krCache__cell)))); };  // emmGrid.ts:716
   auto df = [=](js::Array<js::Array<double>> rows, js::Opt<js::String> method__arg) mutable -> js::Array<double> {
   js::String method = js::defaulted<js::String>(method__arg, [&]() { return js::String("kenward-roger"); });
   if ((generalised || (method == std::string_view("asymptotic", 10)))) {
-    return js::cast<js::Array<double>>(rows.map([&]() -> double { return js::Infinity; }));  // emmGrid.ts:707
-  }  // emmGrid.ts:707
+    return js::cast<js::Array<double>>(rows.map([&]() -> double { return js::Infinity; }));  // emmGrid.ts:718
+  }  // emmGrid.ts:718
   if ((method == std::string_view("kenward-roger", 13))) {
-    return js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return ((r.every([&](double v) -> bool { return (v == 0.0); }) ? js::NaN : js::deref(js::fn_of(kr, "kr")(), "ddf")->ddf(js::Array<js::Array<double>>{r}))); }));  // emmGrid.ts:708
-  }  // emmGrid.ts:708
-  js::Obj<::rs::models::lmerTest::LmerSatterthwaite> sat = ::rs::models::lmerTest::lmerSatterthwaite(lfit);  // emmGrid.ts:709
-  return js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return ((r.every([&](double v) -> bool { return (v == 0.0); }) ? js::NaN : js::deref(::rs::models::lmerTest::tTestOf(sat, r, 0.0), "df")->df)); }));  // emmGrid.ts:710
-};  // emmGrid.ts:706
-  js::Array<double> zeroExp = js::Array<double>::of_length(p).fill(0.0);  // emmGrid.ts:712
+    return js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return ((r.every([&](double v) -> bool { return (v == 0.0); }) ? js::NaN : js::deref(js::fn_of(kr, "kr")(), "ddf")->ddf(js::Array<js::Array<double>>{r}))); }));  // emmGrid.ts:719
+  }  // emmGrid.ts:719
+  js::Obj<::rs::models::lmerTest::LmerSatterthwaite> sat = ::rs::models::lmerTest::lmerSatterthwaite(lfit);  // emmGrid.ts:720
+  return js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return ((r.every([&](double v) -> bool { return (v == 0.0); }) ? js::NaN : js::deref(::rs::models::lmerTest::tTestOf(sat, r, 0.0), "df")->df)); }));  // emmGrid.ts:721
+};  // emmGrid.ts:717
+  js::Array<double> zeroExp = js::Array<double>::of_length(p).fill(0.0);  // emmGrid.ts:723
   auto covFor = [=](js::Opt<js::String> method__arg) mutable -> js::Obj<::rs::_anon::EmmModel_covForRet> {
   js::String method = js::defaulted<js::String>(method__arg, [&]() { return js::String("kenward-roger"); });
   if ((generalised || (method != std::string_view("kenward-roger", 13)))) {
-    return [&]() { auto __o85 = js::make<::rs::_anon::EmmModel_covForRet>(); __o85->cov = cov; __o85->sd = sd; __o85->covExp = zeroExp; return __o85; }();  // emmGrid.ts:714
-  }  // emmGrid.ts:714
-  return [&]() { auto __o86 = js::make<::rs::_anon::EmmModel_covForRet>(); __o86->cov = js::cast<js::Array<js::Array<double>>>(js::deref(js::fn_of(kr, "kr")(), "vcovAdj")->vcovAdj.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v / ((sd * sd))); })); })); __o86->sd = sd; __o86->covExp = zeroExp; return __o86; }();  // emmGrid.ts:715
-};  // emmGrid.ts:713
-  js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>> link = js::hole<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>();  // emmGrid.ts:717
-  js::String invLabel = js::String("response");  // emmGrid.ts:718
+    return [&]() { auto __o86 = js::make<::rs::_anon::EmmModel_covForRet>(); __o86->cov = cov; __o86->sd = sd; __o86->covExp = zeroExp; return __o86; }();  // emmGrid.ts:725
+  }  // emmGrid.ts:725
+  return [&]() { auto __o87 = js::make<::rs::_anon::EmmModel_covForRet>(); __o87->cov = js::cast<js::Array<js::Array<double>>>(js::deref(js::fn_of(kr, "kr")(), "vcovAdj")->vcovAdj.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v) -> double { return (v / ((sd * sd))); })); })); __o87->sd = sd; __o87->covExp = zeroExp; return __o87; }();  // emmGrid.ts:726
+};  // emmGrid.ts:724
+  js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>> link = js::hole<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>();  // emmGrid.ts:728
+  js::String invLabel = js::String("response");  // emmGrid.ts:729
   if (generalised) {
-    js::Obj<::rs::models::glmer::GlmerResult> g = js::alt_or_null<js::Obj<::rs::models::glmer::GlmerResult>>(fit);  // emmGrid.ts:720
-    js::Obj<::rs::models::glmerFamily::GlmerFamily> fam = js::deref(js::deref(::rs::models::glmer::glmerInternals(g), "structure")->structure, "family")->family;  // emmGrid.ts:721
-    (link = ::rs::models::emmGrid::linkTransform(js::arg_copy(js::deref(g, "link")->link), [=](double e) mutable -> double { return js::deref(fam, "linkinv")->linkinv(e); }, [=](double e) mutable -> double { return js::deref(fam, "muEta")->muEta(e); }));  // emmGrid.ts:722
-    (invLabel = ::rs::models::emmGrid::labelOfFamily(js::arg_copy(js::deref(g, "family")->family)));  // emmGrid.ts:723
-  }  // emmGrid.ts:719
-  js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>> rt = ::rs::models::emmGrid::responseTransformOf(responseExpr);  // emmGrid.ts:725
-  js::Opt<js::Array<double>> priorWeights = (generalised ? js::cast<js::Opt<js::Array<double>>>(js::deref((js::alt_or_null<js::Obj<::rs::models::glmerStructure::GlmerStructure>>(js::visit_as<std::variant<js::Obj<::rs::models::glmerStructure::GlmerStructure>, js::Obj<::rs::models::mixedStructure::MixedModelStructure>>>(internals, [&](const auto& __v88) { return __v88->structure; }))), "weights")->weights) : js::deref((js::alt_or_null<js::Obj<::rs::models::lmer::LmerInternals>>(internals)), "weights")->weights);  // emmGrid.ts:728
-  js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> levelOpt = js::visit_as<js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>>>(js::visit_as<std::variant<js::Obj<::rs::models::glmer::GlmerOptions>, js::Obj<::rs::models::lmer::LmerOptions>>>(internals, [&](const auto& __v89) { return __v89->options; }), [&](const auto& __v90) { return __v90->levels; });  // emmGrid.ts:730
-  js::Obj<::rs::models::modelMatrix::Design> fd = js::deref(::rs::models::mixedStructure::fixedPartDesign(js::arg_copy(js::visit_ref<js::String>(fit, [&](const auto& __v91) -> const js::String& { return __v91->formula; })), data, js::cast<js::Opt<js::Obj<::rs::models::mixedStructure::MixedModelStructureOptions>>>((js::is_undefined(levelOpt) ? [&]() { auto __o92 = js::make<::rs::models::mixedStructure::MixedModelStructureOptions>();  return __o92; }() : [&]() { auto __o93 = js::make<::rs::models::mixedStructure::MixedModelStructureOptions>(); __o93->levels = levelOpt; return __o93; }())), js::cast<js::Opt<bool>>(generalised)), "fixedDesign")->fixedDesign;  // emmGrid.ts:731
-  js::Dict<js::Array<js::String>> xlevels = [&]() { js::Dict<js::Array<js::String>> __o95;  return __o95; }();  // emmGrid.ts:732
+    js::Obj<::rs::models::glmer::GlmerResult> g = js::alt_or_null<js::Obj<::rs::models::glmer::GlmerResult>>(fit);  // emmGrid.ts:731
+    js::Obj<::rs::models::glmerFamily::GlmerFamily> fam = js::deref(js::deref(::rs::models::glmer::glmerInternals(g), "structure")->structure, "family")->family;  // emmGrid.ts:732
+    (link = ::rs::models::emmGrid::linkTransform(js::arg_copy(js::deref(g, "link")->link), [=](double e) mutable -> double { return js::deref(fam, "linkinv")->linkinv(e); }, [=](double e) mutable -> double { return js::deref(fam, "muEta")->muEta(e); }));  // emmGrid.ts:733
+    (invLabel = ::rs::models::emmGrid::labelOfFamily(js::arg_copy(js::deref(g, "family")->family)));  // emmGrid.ts:734
+  }  // emmGrid.ts:730
+  js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>> rt = ::rs::models::emmGrid::responseTransformOf(responseExpr);  // emmGrid.ts:736
+  js::Opt<js::Array<double>> priorWeights = (generalised ? js::cast<js::Opt<js::Array<double>>>(js::deref((js::alt_or_null<js::Obj<::rs::models::glmerStructure::GlmerStructure>>(js::visit_as<std::variant<js::Obj<::rs::models::glmerStructure::GlmerStructure>, js::Obj<::rs::models::mixedStructure::MixedModelStructure>>>(internals, [&](const auto& __v89) { return __v89->structure; }))), "weights")->weights) : js::deref((js::alt_or_null<js::Obj<::rs::models::lmer::LmerInternals>>(internals)), "weights")->weights);  // emmGrid.ts:739
+  js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>> levelOpt = js::visit_as<js::Opt<js::Dict<js::Array<std::variant<bool, double, js::String>>>>>(js::visit_as<std::variant<js::Obj<::rs::models::glmer::GlmerOptions>, js::Obj<::rs::models::lmer::LmerOptions>>>(internals, [&](const auto& __v90) { return __v90->options; }), [&](const auto& __v91) { return __v91->levels; });  // emmGrid.ts:741
+  js::Obj<::rs::models::modelMatrix::Design> fd = js::deref(::rs::models::mixedStructure::fixedPartDesign(js::arg_copy(js::visit_ref<js::String>(fit, [&](const auto& __v92) -> const js::String& { return __v92->formula; })), data, js::cast<js::Opt<js::Obj<::rs::models::mixedStructure::MixedModelStructureOptions>>>((js::is_undefined(levelOpt) ? [&]() { auto __o93 = js::make<::rs::models::mixedStructure::MixedModelStructureOptions>();  return __o93; }() : [&]() { auto __o94 = js::make<::rs::models::mixedStructure::MixedModelStructureOptions>(); __o94->levels = levelOpt; return __o94; }())), js::cast<js::Opt<bool>>(generalised)), "fixedDesign")->fixedDesign;  // emmGrid.ts:742
+  js::Dict<js::Array<js::String>> xlevels = [&]() { js::Dict<js::Array<js::String>> __o96;  return __o96; }();  // emmGrid.ts:743
   js::deref(js::deref(fd, "terms")->terms, "variables")->variables.forEach([&](js::String v, double i) -> void {
-  js::Opt<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>> fv = js::get_opt(js::deref(js::deref(fd, "frame")->frame, "variables")->variables, js::ii(i));  // emmGrid.ts:734
-  if (((i != js::deref(js::deref(fd, "terms")->terms, "response")->response) && js::seq([&]() -> js::Opt<js::String> { auto __o96 = fv; if (js::is_nullish(__o96)) return js::cast<js::Opt<js::String>>(js::undefined); return js::visit_as<js::Opt<js::String>>(js::cast<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>>(__o96), [&](const auto& __v97) { return __v97->kind; }); }(), js::String("factor")))) {
-    (js::ref(xlevels, v) = js::deref(js::cast<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(fv), "levels")->levels);  // emmGrid.ts:735
-  }  // emmGrid.ts:735
-});  // emmGrid.ts:733
-  js::Opt<std::variant<js::Array<js::Opt<double>>, js::Float64Array, js::String>> givenOffset = js::deref((js::cast<js::Obj<::rs::_anon::mixedModel_Anon>>(js::visit_as<std::variant<js::Obj<::rs::models::glmer::GlmerOptions>, js::Obj<::rs::models::lmer::LmerOptions>>>(internals, [&](const auto& __v99) { return __v99->options; }))), "offset")->offset;  // emmGrid.ts:740
-  double staticOffset = 0.0;  // emmGrid.ts:741
-  js::Opt<js::Array<double>> rowOffsets = js::hole<js::Opt<js::Array<double>>>();  // emmGrid.ts:742
+  js::Opt<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>> fv = js::get_opt(js::deref(js::deref(fd, "frame")->frame, "variables")->variables, js::ii(i));  // emmGrid.ts:745
+  if (((i != js::deref(js::deref(fd, "terms")->terms, "response")->response) && js::seq([&]() -> js::Opt<js::String> { auto __o97 = fv; if (js::is_nullish(__o97)) return js::cast<js::Opt<js::String>>(js::undefined); return js::visit_as<js::Opt<js::String>>(js::cast<std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>>>(__o97), [&](const auto& __v98) { return __v98->kind; }); }(), js::String("factor")))) {
+    (js::ref(xlevels, v) = js::deref(js::cast<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(fv), "levels")->levels);  // emmGrid.ts:746
+  }  // emmGrid.ts:746
+});  // emmGrid.ts:744
+  js::Opt<std::variant<js::Array<js::Opt<double>>, js::Float64Array, js::String>> givenOffset = js::deref((js::cast<js::Obj<::rs::_anon::mixedModel_Anon>>(js::visit_as<std::variant<js::Obj<::rs::models::glmer::GlmerOptions>, js::Obj<::rs::models::lmer::LmerOptions>>>(internals, [&](const auto& __v100) { return __v100->options; }))), "offset")->offset;  // emmGrid.ts:751
+  double staticOffset = 0.0;  // emmGrid.ts:752
+  js::Opt<js::Array<double>> rowOffsets = js::hole<js::Opt<js::Array<double>>>();  // emmGrid.ts:753
   mixedModelParts = [&]() -> js::Obj<::rs::_anon::mixedModelParts_Result> {
-  return [&]() { auto __o100 = js::make<::rs::_anon::mixedModelParts_Result>(); __o100->kind = (generalised ? js::String("glmer") : js::String("lmer")); __o100->fn = fn; __o100->sd = sd; __o100->data = data; if ((js::is_undefined(priorWeights) || (js::length_as<js::Array<double>>(priorWeights) != js::length(js::visit_ref<js::Array<double>>(s, [&](const auto& __v101) -> const js::Array<double>& { return __v101->rows; }))))) {  } else { __o100->rowWeights = js::cast<js::Opt<js::Array<double>>>(js::array_lit<double>{js::spread(js::cast<js::Array<double>>(priorWeights))}.a); } __o100->rhs = rhs; __o100->staticOffset = staticOffset; if (js::is_undefined(rowOffsets)) {  } else { __o100->rowOffsets = rowOffsets; } if (js::is_undefined(link)) {  } else { __o100->link = link; } if (js::is_undefined(rt)) {  } else { __o100->responseTransform = rt; } __o100->invLabel = invLabel; __o100->terms = ::rs::models::emmGrid::termsOf(rhs, js::arg_copy(js::visit_ref<js::Array<js::String>>(s, [&](const auto& __v102) -> const js::Array<js::String>& { return __v102->xTermLabels; }))); __o100->sigma = (generalised ? js::NaN : js::visit_ref<double>(fit, [&](const auto& __v103) -> const double& { return __v103->sigma; })); __o100->xlevels = js::cast<js::Opt<js::Dict<js::Array<js::String>>>>(xlevels); return __o100; }();  // emmGrid.ts:831
-};  // emmGrid.ts:830
-  js::Opt<js::String> offsetColumn = js::hole<js::Opt<js::String>>();  // emmGrid.ts:743
-  double offsetMean = 0.0;  // emmGrid.ts:744
+  return [&]() { auto __o101 = js::make<::rs::_anon::mixedModelParts_Result>(); __o101->kind = (generalised ? js::String("glmer") : js::String("lmer")); __o101->fn = fn; __o101->sd = sd; __o101->data = data; if ((js::is_undefined(priorWeights) || (js::length_as<js::Array<double>>(priorWeights) != js::length(js::visit_ref<js::Array<double>>(s, [&](const auto& __v102) -> const js::Array<double>& { return __v102->rows; }))))) {  } else { __o101->rowWeights = js::cast<js::Opt<js::Array<double>>>(js::array_lit<double>{js::spread(js::cast<js::Array<double>>(priorWeights))}.a); } __o101->rhs = rhs; __o101->staticOffset = staticOffset; if (js::is_undefined(rowOffsets)) {  } else { __o101->rowOffsets = rowOffsets; } if (js::is_undefined(link)) {  } else { __o101->link = link; } if (js::is_undefined(rt)) {  } else { __o101->responseTransform = rt; } __o101->invLabel = invLabel; __o101->terms = ::rs::models::emmGrid::termsOf(rhs, js::arg_copy(js::visit_ref<js::Array<js::String>>(s, [&](const auto& __v103) -> const js::Array<js::String>& { return __v103->xTermLabels; }))); __o101->sigma = (generalised ? js::NaN : js::visit_ref<double>(fit, [&](const auto& __v104) -> const double& { return __v104->sigma; })); __o101->xlevels = js::cast<js::Opt<js::Dict<js::Array<js::String>>>>(xlevels); return __o101; }();  // emmGrid.ts:842
+};  // emmGrid.ts:841
+  js::Opt<js::String> offsetColumn = js::hole<js::Opt<js::String>>();  // emmGrid.ts:754
+  double offsetMean = 0.0;  // emmGrid.ts:755
   if (!js::is_undefined(givenOffset)) {
-    double nAll = js::nullish<double>([&]() -> js::Opt<double> { auto __o105 = js::get_opt(js::visit_ref<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(internals, [&](const auto& __v104) -> const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& { return __v104->snapshot; }).values(), js::ii(0.0)); if (js::is_nullish(__o105)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o105))); }(), [&]() { return 0.0; });  // emmGrid.ts:746
-    js::Array<double> all = ::rs::models::glmerStructure::rowValues(js::cast<std::variant<js::Array<js::Opt<double>>, js::Float64Array, js::String>>(givenOffset), js::arg_copy(js::visit_ref<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(internals, [&](const auto& __v106) -> const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& { return __v106->snapshot; })), nAll, js::arg_copy(js::String("offset")));  // emmGrid.ts:747
-    double sum = 0.0;  // emmGrid.ts:749
-    double count = 0.0;  // emmGrid.ts:749
-    js::visit_ref<js::Array<double>>(s, [&](const auto& __v107) -> const js::Array<double>& { return __v107->rows; }).forEach([&](double row, double i) -> void {
-  if (!js::seq([&]() -> js::Opt<double> { auto __o108 = priorWeights; if (js::is_nullish(__o108)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o108), js::ii(i)); }(), 0.0)) {
-    (sum += js::get(all, row));  // emmGrid.ts:750
-    count++;  // emmGrid.ts:750
-  }  // emmGrid.ts:750
-});  // emmGrid.ts:750
-    double mean = ((count > 0.0) ? (sum / count) : 0.0);  // emmGrid.ts:751
+    double nAll = js::nullish<double>([&]() -> js::Opt<double> { auto __o106 = js::get_opt(js::visit_ref<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(internals, [&](const auto& __v105) -> const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& { return __v105->snapshot; }).values(), js::ii(0.0)); if (js::is_nullish(__o106)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o106))); }(), [&]() { return 0.0; });  // emmGrid.ts:757
+    js::Array<double> all = ::rs::models::glmerStructure::rowValues(js::cast<std::variant<js::Array<js::Opt<double>>, js::Float64Array, js::String>>(givenOffset), js::arg_copy(js::visit_ref<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(internals, [&](const auto& __v107) -> const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& { return __v107->snapshot; })), nAll, js::arg_copy(js::String("offset")));  // emmGrid.ts:758
+    double sum = 0.0;  // emmGrid.ts:760
+    double count = 0.0;  // emmGrid.ts:760
+    js::visit_ref<js::Array<double>>(s, [&](const auto& __v108) -> const js::Array<double>& { return __v108->rows; }).forEach([&](double row, double i) -> void {
+  if (!js::seq([&]() -> js::Opt<double> { auto __o109 = priorWeights; if (js::is_nullish(__o109)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o109), js::ii(i)); }(), 0.0)) {
+    (sum += js::get(all, row));  // emmGrid.ts:761
+    count++;  // emmGrid.ts:761
+  }  // emmGrid.ts:761
+});  // emmGrid.ts:761
+    double mean = ((count > 0.0) ? (sum / count) : 0.0);  // emmGrid.ts:762
     if (js::is_string(givenOffset)) {
-      (offsetColumn = js::cast<js::Opt<js::String>>(givenOffset));  // emmGrid.ts:753
-      (offsetMean = mean);  // emmGrid.ts:754
-    }  // emmGrid.ts:752
+      (offsetColumn = js::cast<js::Opt<js::String>>(givenOffset));  // emmGrid.ts:764
+      (offsetMean = mean);  // emmGrid.ts:765
+    }  // emmGrid.ts:763
     else {
-      (staticOffset = mean);  // emmGrid.ts:756
-      (rowOffsets = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::visit_ref<js::Array<double>>(s, [&](const auto& __v109) -> const js::Array<double>& { return __v109->rows; }).map([&](double i) -> double { return js::get(all, i); }))));  // emmGrid.ts:757
+      (staticOffset = mean);  // emmGrid.ts:767
+      (rowOffsets = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::visit_ref<js::Array<double>>(s, [&](const auto& __v110) -> const js::Array<double>& { return __v110->rows; }).map([&](double i) -> double { return js::get(all, i); }))));  // emmGrid.ts:768
     }
-  }  // emmGrid.ts:745
+  }  // emmGrid.ts:756
   auto fixedRows = [=](js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> nd) mutable -> js::Obj<::rs::_anon::mixedFixedRows_Result> {
   if ((js::is_undefined(offsetColumn) || js::has_in(nd, js::cast<js::String>(offsetColumn)))) {
-    return ::rs::models::mixedPredict::mixedFixedRows(js::arg_copy(fit), generalised, nd);  // emmGrid.ts:761
-  }  // emmGrid.ts:761
-  double nRows = js::nullish<double>([&]() -> js::Opt<double> { auto __o110 = js::get_opt(nd.values(), js::ii(0.0)); if (js::is_nullish(__o110)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o110))); }(), [&]() { return 0.0; });  // emmGrid.ts:762
-  return ::rs::models::mixedPredict::mixedFixedRows(js::arg_copy(fit), generalised, js::arg_copy([&]() { js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> __o112; js::spread_fields(__o112, nd); js::ref(__o112, js::cast<js::String>(offsetColumn)) = js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(js::Array<double>::of_length(nRows).fill(offsetMean)); return __o112; }()));  // emmGrid.ts:763
-};  // emmGrid.ts:760
-  js::Opt<js::Obj<::rs::_anon::mixedFixedRows_Result>> probe = (js::visit_ref<js::Array<js::String>>(s, [&](const auto& __v113) -> const js::Array<js::String>& { return __v113->messages; }).some([&](js::String m) -> bool { return js::s_includes(m, js::String("rank deficient")); }) ? js::cast<js::Opt<js::Obj<::rs::_anon::mixedFixedRows_Result>>>(js::fn_of(fixedRows, "fixedRows")(data)) : js::cast<js::Opt<js::Obj<::rs::_anon::mixedFixedRows_Result>>>(js::undefined));  // emmGrid.ts:768
-  double pf = js::nullish<double>([&]() -> js::Opt<double> { auto __o115 = [&]() -> js::Opt<js::Array<js::String>> { auto __o114 = probe; if (js::is_nullish(__o114)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::cast<js::Opt<js::Array<js::String>>>(js::deref(js::cast<js::Obj<::rs::_anon::mixedFixedRows_Result>>(__o114), "fullNames")->fullNames); }(); if (js::is_nullish(__o115)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<js::String>>(__o115)); }(), [&]() { return p; });  // emmGrid.ts:769
+    return ::rs::models::mixedPredict::mixedFixedRows(js::arg_copy(fit), generalised, nd);  // emmGrid.ts:772
+  }  // emmGrid.ts:772
+  double nRows = js::nullish<double>([&]() -> js::Opt<double> { auto __o111 = js::get_opt(nd.values(), js::ii(0.0)); if (js::is_nullish(__o111)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o111))); }(), [&]() { return 0.0; });  // emmGrid.ts:773
+  return ::rs::models::mixedPredict::mixedFixedRows(js::arg_copy(fit), generalised, js::arg_copy([&]() { js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> __o113; js::spread_fields(__o113, nd); js::ref(__o113, js::cast<js::String>(offsetColumn)) = js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(js::Array<double>::of_length(nRows).fill(offsetMean)); return __o113; }()));  // emmGrid.ts:774
+};  // emmGrid.ts:771
+  js::Opt<js::Obj<::rs::_anon::mixedFixedRows_Result>> probe = (js::visit_ref<js::Array<js::String>>(s, [&](const auto& __v114) -> const js::Array<js::String>& { return __v114->messages; }).some([&](js::String m) -> bool { return js::s_includes(m, js::String("rank deficient")); }) ? js::cast<js::Opt<js::Obj<::rs::_anon::mixedFixedRows_Result>>>(js::fn_of(fixedRows, "fixedRows")(data)) : js::cast<js::Opt<js::Obj<::rs::_anon::mixedFixedRows_Result>>>(js::undefined));  // emmGrid.ts:779
+  double pf = js::nullish<double>([&]() -> js::Opt<double> { auto __o116 = [&]() -> js::Opt<js::Array<js::String>> { auto __o115 = probe; if (js::is_nullish(__o115)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::cast<js::Opt<js::Array<js::String>>>(js::deref(js::cast<js::Obj<::rs::_anon::mixedFixedRows_Result>>(__o115), "fullNames")->fullNames); }(); if (js::is_nullish(__o116)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<js::String>>(__o116)); }(), [&]() { return p; });  // emmGrid.ts:780
   if ((!js::is_undefined(probe) && (pf > p))) {
-    js::Array<double> keptIdx = js::deref(js::opt_ref(probe), "kept")->kept;  // emmGrid.ts:771
-    js::Array<bool> aliased = js::cast<js::Array<bool>>(js::deref(js::opt_ref(probe), "fullNames")->fullNames.map([&](js::String _u, double j) -> bool { return !keptIdx.includes(j); }));  // emmGrid.ts:772
+    js::Array<double> keptIdx = js::deref(js::opt_ref(probe), "kept")->kept;  // emmGrid.ts:782
+    js::Array<bool> aliased = js::cast<js::Array<bool>>(js::deref(js::opt_ref(probe), "fullNames")->fullNames.map([&](js::String _u, double j) -> bool { return !keptIdx.includes(j); }));  // emmGrid.ts:783
     auto widen = [&](js::Array<double> v) -> js::Array<double> {
-  js::Array<double> out = js::Array<double>::of_length(pf).fill(0.0);  // emmGrid.ts:774
+  js::Array<double> out = js::Array<double>::of_length(pf).fill(0.0);  // emmGrid.ts:785
   keptIdx.forEach([&](double j, double k) -> void {
-  (js::ref(out, j) = js::get(v, js::ii(k)));  // emmGrid.ts:776
-});  // emmGrid.ts:775
-  return out;  // emmGrid.ts:778
-};  // emmGrid.ts:773
+  (js::ref(out, j) = js::get(v, js::ii(k)));  // emmGrid.ts:787
+});  // emmGrid.ts:786
+  return out;  // emmGrid.ts:789
+};  // emmGrid.ts:784
     auto widenCov = [=](js::Array<js::Array<double>> c) mutable -> js::Array<js::Array<double>> {
-  js::Array<js::Array<double>> out = js::Array_from_length<js::Array<double>>(pf, [&]() -> js::Array<double> { return js::Array<double>::of_length(pf).fill(0.0); });  // emmGrid.ts:781
+  js::Array<js::Array<double>> out = js::Array_from_length<js::Array<double>>(pf, [&]() -> js::Array<double> { return js::Array<double>::of_length(pf).fill(0.0); });  // emmGrid.ts:792
   keptIdx.forEach([&](double a, double i) -> void { keptIdx.forEach([&](double b, double j) -> void {
-  (js::ref(js::ref_row(out, a), b) = js::get(js::get_row(c, js::ii(i)), js::ii(j)));  // emmGrid.ts:783
-}); });  // emmGrid.ts:782
-  return out;  // emmGrid.ts:785
-};  // emmGrid.ts:780
+  (js::ref(js::ref_row(out, a), b) = js::get(js::get_row(c, js::ii(i)), js::ii(j)));  // emmGrid.ts:794
+}); });  // emmGrid.ts:793
+  return out;  // emmGrid.ts:796
+};  // emmGrid.ts:791
     auto widenAll = [=](js::Array<js::Array<double>> c) mutable -> js::Array<js::Array<double>> {
-  js::Array<js::Array<double>> out = js::fn_of(widenCov, "widenCov")(c);  // emmGrid.ts:788
-  js::Opt<js::Obj<::rs::models::emmGrid::CovBasis>> own = ::rs::internal::fitState::stateOf<js::Obj<::rs::models::emmGrid::CovBasis>>(js::cast<js::Value>(c), ::rs::models::emmGrid::COV_BASIS);  // emmGrid.ts:789
+  js::Array<js::Array<double>> out = js::fn_of(widenCov, "widenCov")(c);  // emmGrid.ts:799
+  js::Opt<js::Obj<::rs::models::emmGrid::CovBasis>> own = ::rs::internal::fitState::stateOf<js::Obj<::rs::models::emmGrid::CovBasis>>(js::cast<js::Value>(c), ::rs::models::emmGrid::COV_BASIS);  // emmGrid.ts:800
   if (!js::is_undefined(own)) {
-    js::Array<js::Array<double>> r = js::fn_of(widenCov, "widenCov")(js::deref(js::opt_ref(own), "r")->r);  // emmGrid.ts:791
-    aliased.forEach([&](bool a, double j) -> std::variant<bool, double> { return js::logical_and<std::variant<bool, double>>(a, [&]() { return js::cast<std::variant<bool, double>>(((js::ref(js::ref_row(r, js::ii(j)), js::ii(j)) = 1.0))); }); });  // emmGrid.ts:792
-    ::rs::internal::fitState::attachState<js::Obj<::rs::models::emmGrid::CovBasis>>(js::cast<js::Value>(out), ::rs::models::emmGrid::COV_BASIS, [&]() { auto __o116 = js::make<::rs::models::emmGrid::CovBasis>(); __o116->r = r; __o116->unit = js::fn_of(widenCov, "widenCov")(js::deref(js::opt_ref(own), "unit")->unit); return __o116; }());  // emmGrid.ts:793
-  }  // emmGrid.ts:790
-  return out;  // emmGrid.ts:795
-};  // emmGrid.ts:787
-    auto narrow = [=](js::Array<double> r) mutable -> js::Array<double> { return js::cast<js::Array<double>>(keptIdx.map([&](double j) -> double { return js::get(r, j); })); };  // emmGrid.ts:797
-    js::Array<double> fullExp = js::Array<double>::of_length(pf).fill(0.0);  // emmGrid.ts:798
-    return [&]() { auto __o117 = js::make<::rs::models::emmGrid::EmmModel>(); js::spread_fields(__o117, js::fn_of(mixedModelParts, "mixedModelParts")()); __o117->bhat = js::fn_of(widen, "widen")(js::visit_ref<js::Array<double>>(fit, [&](const auto& __v118) -> const js::Array<double>& { return __v118->fixef; })); __o117->coefNames = js::array_lit<js::String>{js::spread(js::deref(js::opt_ref(probe), "fullNames")->fullNames)}.a; __o117->cov = js::fn_of(widenAll, "widenAll")(cov); __o117->covExp = fullExp; __o117->nullBasis = ::rs::models::emmEstimable::nullBasisOf(js::arg_copy((js::seq([&]() -> js::Opt<double> { auto __o119 = priorWeights; if (js::is_nullish(__o119)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o119)); }(), js::length(js::deref(js::opt_ref(probe), "xFull")->xFull)) ? ::rs::models::emmGrid::weighted(js::arg_copy(js::deref(js::opt_ref(probe), "xFull")->xFull), js::arg_copy(js::cast<js::Opt<js::Array<double>>>(js::array_lit<double>{js::spread(js::cast<js::Array<double>>(priorWeights))}.a))) : js::deref(js::opt_ref(probe), "xFull")->xFull)), aliased); __o117->rowsOf = [=](js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> nd) mutable -> js::Obj<::rs::_anon::mixedNewRows_fixedPart> {
-  js::Obj<::rs::_anon::mixedFixedRows_Result> r = js::fn_of(fixedRows, "fixedRows")(nd);  // emmGrid.ts:808
-  return [&]() { auto __o120 = js::make<::rs::_anon::mixedNewRows_fixedPart>(); __o120->x = js::deref(r, "xFull")->xFull; __o120->offset = js::deref(r, "offset")->offset; return __o120; }();  // emmGrid.ts:809
-}; __o117->df = [=](js::Array<js::Array<double>> rows, js::Opt<js::String> method) mutable -> js::Array<double> { return js::fn_of(df, "df")(js::cast<js::Array<js::Array<double>>>(rows.map(narrow)), method); }; __o117->covFor = [=](js::Opt<js::String> method) mutable -> js::Obj<::rs::_anon::EmmModel_covForRet> {
-  js::Obj<::rs::_anon::EmmModel_covForRet> c = js::fn_of(covFor, "covFor")(method);  // emmGrid.ts:813
-  return [&]() { auto __o121 = js::make<::rs::_anon::EmmModel_covForRet>(); __o121->cov = js::fn_of(widenAll, "widenAll")(js::deref(c, "cov")->cov); __o121->sd = js::deref(c, "sd")->sd; __o121->covExp = fullExp; return __o121; }();  // emmGrid.ts:814
-}; return __o117; }();  // emmGrid.ts:799
-  }  // emmGrid.ts:770
-  return [&]() { auto __o122 = js::make<::rs::models::emmGrid::EmmModel>(); js::spread_fields(__o122, js::fn_of(mixedModelParts, "mixedModelParts")()); __o122->bhat = js::array_lit<double>{js::spread(js::visit_ref<js::Array<double>>(fit, [&](const auto& __v123) -> const js::Array<double>& { return __v123->fixef; }))}.a; __o122->coefNames = js::visit_ref<js::Array<js::String>>(fit, [&](const auto& __v124) -> const js::Array<js::String>& { return __v124->fixefNames; }); __o122->cov = cov; __o122->covExp = zeroExp; __o122->nullBasis = ::rs::models::emmEstimable::NO_NULL; __o122->rowsOf = js::cast<std::function<js::Obj<::rs::_anon::mixedNewRows_fixedPart>(js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>)>>([=](js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> nd) mutable -> js::Obj<::rs::_anon::mixedFixedRows_Result> { return js::fn_of(fixedRows, "fixedRows")(nd); }); __o122->df = df; __o122->covFor = covFor; return __o122; }();  // emmGrid.ts:818
+    js::Array<js::Array<double>> r = js::fn_of(widenCov, "widenCov")(js::deref(js::opt_ref(own), "r")->r);  // emmGrid.ts:802
+    aliased.forEach([&](bool a, double j) -> std::variant<bool, double> { return js::logical_and<std::variant<bool, double>>(a, [&]() { return js::cast<std::variant<bool, double>>(((js::ref(js::ref_row(r, js::ii(j)), js::ii(j)) = 1.0))); }); });  // emmGrid.ts:803
+    ::rs::internal::fitState::attachState<js::Obj<::rs::models::emmGrid::CovBasis>>(js::cast<js::Value>(out), ::rs::models::emmGrid::COV_BASIS, [&]() { auto __o117 = js::make<::rs::models::emmGrid::CovBasis>(); __o117->r = r; __o117->unit = js::fn_of(widenCov, "widenCov")(js::deref(js::opt_ref(own), "unit")->unit); return __o117; }());  // emmGrid.ts:804
+  }  // emmGrid.ts:801
+  return out;  // emmGrid.ts:806
+};  // emmGrid.ts:798
+    auto narrow = [=](js::Array<double> r) mutable -> js::Array<double> { return js::cast<js::Array<double>>(keptIdx.map([&](double j) -> double { return js::get(r, j); })); };  // emmGrid.ts:808
+    js::Array<double> fullExp = js::Array<double>::of_length(pf).fill(0.0);  // emmGrid.ts:809
+    return [&]() { auto __o118 = js::make<::rs::models::emmGrid::EmmModel>(); js::spread_fields(__o118, js::fn_of(mixedModelParts, "mixedModelParts")()); __o118->bhat = js::fn_of(widen, "widen")(js::visit_ref<js::Array<double>>(fit, [&](const auto& __v119) -> const js::Array<double>& { return __v119->fixef; })); __o118->coefNames = js::array_lit<js::String>{js::spread(js::deref(js::opt_ref(probe), "fullNames")->fullNames)}.a; __o118->cov = js::fn_of(widenAll, "widenAll")(cov); __o118->covExp = fullExp; __o118->nullBasis = ::rs::models::emmEstimable::nullBasisOf(js::arg_copy((js::seq([&]() -> js::Opt<double> { auto __o120 = priorWeights; if (js::is_nullish(__o120)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o120)); }(), js::length(js::deref(js::opt_ref(probe), "xFull")->xFull)) ? ::rs::models::emmGrid::weighted(js::arg_copy(js::deref(js::opt_ref(probe), "xFull")->xFull), js::arg_copy(js::cast<js::Opt<js::Array<double>>>(js::array_lit<double>{js::spread(js::cast<js::Array<double>>(priorWeights))}.a))) : js::deref(js::opt_ref(probe), "xFull")->xFull)), aliased); __o118->rowsOf = [=](js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> nd) mutable -> js::Obj<::rs::_anon::mixedNewRows_fixedPart> {
+  js::Obj<::rs::_anon::mixedFixedRows_Result> r = js::fn_of(fixedRows, "fixedRows")(nd);  // emmGrid.ts:819
+  return [&]() { auto __o121 = js::make<::rs::_anon::mixedNewRows_fixedPart>(); __o121->x = js::deref(r, "xFull")->xFull; __o121->offset = js::deref(r, "offset")->offset; return __o121; }();  // emmGrid.ts:820
+}; __o118->df = [=](js::Array<js::Array<double>> rows, js::Opt<js::String> method) mutable -> js::Array<double> { return js::fn_of(df, "df")(js::cast<js::Array<js::Array<double>>>(rows.map(narrow)), method); }; __o118->covFor = [=](js::Opt<js::String> method) mutable -> js::Obj<::rs::_anon::EmmModel_covForRet> {
+  js::Obj<::rs::_anon::EmmModel_covForRet> c = js::fn_of(covFor, "covFor")(method);  // emmGrid.ts:824
+  return [&]() { auto __o122 = js::make<::rs::_anon::EmmModel_covForRet>(); __o122->cov = js::fn_of(widenAll, "widenAll")(js::deref(c, "cov")->cov); __o122->sd = js::deref(c, "sd")->sd; __o122->covExp = fullExp; return __o122; }();  // emmGrid.ts:825
+}; return __o118; }();  // emmGrid.ts:810
+  }  // emmGrid.ts:781
+  return [&]() { auto __o123 = js::make<::rs::models::emmGrid::EmmModel>(); js::spread_fields(__o123, js::fn_of(mixedModelParts, "mixedModelParts")()); __o123->bhat = js::array_lit<double>{js::spread(js::visit_ref<js::Array<double>>(fit, [&](const auto& __v124) -> const js::Array<double>& { return __v124->fixef; }))}.a; __o123->coefNames = js::visit_ref<js::Array<js::String>>(fit, [&](const auto& __v125) -> const js::Array<js::String>& { return __v125->fixefNames; }); __o123->cov = cov; __o123->covExp = zeroExp; __o123->nullBasis = ::rs::models::emmEstimable::NO_NULL; __o123->rowsOf = js::cast<std::function<js::Obj<::rs::_anon::mixedNewRows_fixedPart>(js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>)>>([=](js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> nd) mutable -> js::Obj<::rs::_anon::mixedFixedRows_Result> { return js::fn_of(fixedRows, "fixedRows")(nd); }); __o123->df = df; __o123->covFor = covFor; return __o123; }();  // emmGrid.ts:829
   return js::cast<js::Obj<::rs::models::emmGrid::EmmModel>>(js::undefined);  // (the end of the function)
 }
 
-// emmGrid.ts:1083
+// emmGrid.ts:1094
 double levelIndex(const js::Obj<::rs::_anon::levelIndex_v>& v, const std::variant<double, js::String>& value) {
-  return (((js::length(js::deref(v, "levels")->levels) == 1.0) ? 0.0 : js::deref(v, "levels")->levels.indexOf(value)));  // emmGrid.ts:1083
+  return (((js::length(js::deref(v, "levels")->levels) == 1.0) ? 0.0 : js::deref(v, "levels")->levels.indexOf(value)));  // emmGrid.ts:1094
 }
 
-// emmGrid.ts:1086
+// emmGrid.ts:1097
 js::Array<js::Obj<::rs::_anon::gridVariables_ResultItem>> gridVariables(const std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>& rhs) {
-  js::Array<js::Obj<::rs::_anon::gridVariables_ResultItem>> out = js::Array<js::Obj<::rs::_anon::gridVariables_ResultItem>>{};  // emmGrid.ts:1087
+  js::Array<js::Obj<::rs::_anon::gridVariables_ResultItem>> out = js::Array<js::Obj<::rs::_anon::gridVariables_ResultItem>>{};  // emmGrid.ts:1098
   auto add = [&](js::String name, bool factorCall) -> void {
-  js::Opt<js::Obj<::rs::_anon::gridVariables_ResultItem>> e = out.find([&](js::Obj<::rs::_anon::gridVariables_ResultItem> v) -> bool { return (js::deref(v, "name")->name == name); });  // emmGrid.ts:1089
+  js::Opt<js::Obj<::rs::_anon::gridVariables_ResultItem>> e = out.find([&](js::Obj<::rs::_anon::gridVariables_ResultItem> v) -> bool { return (js::deref(v, "name")->name == name); });  // emmGrid.ts:1100
   if (js::is_undefined(e)) {
-    out.push([&]() { auto __o125 = js::make<::rs::_anon::gridVariables_ResultItem>(); __o125->name = name; __o125->factorCall = factorCall; return __o125; }());  // emmGrid.ts:1090
-  }  // emmGrid.ts:1090
+    out.push([&]() { auto __o126 = js::make<::rs::_anon::gridVariables_ResultItem>(); __o126->name = name; __o126->factorCall = factorCall; return __o126; }());  // emmGrid.ts:1101
+  }  // emmGrid.ts:1101
   else {
     if (factorCall) {
-      (js::deref(js::cast<js::Obj<::rs::_anon::gridVariables_ResultItem>>(e), "factorCall")->factorCall = true);  // emmGrid.ts:1091
-    }  // emmGrid.ts:1091
+      (js::deref(js::cast<js::Obj<::rs::_anon::gridVariables_ResultItem>>(e), "factorCall")->factorCall = true);  // emmGrid.ts:1102
+    }  // emmGrid.ts:1102
   }
-};  // emmGrid.ts:1088
+};  // emmGrid.ts:1099
   std::function<void(std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>)> walk = [&](std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>> n) -> void {
-  if ((js::visit_ref<js::String>(n, [&](const auto& __v126) -> const js::String& { return __v126->type; }) == std::string_view("var", 3))) {
+  if ((js::visit_ref<js::String>(n, [&](const auto& __v127) -> const js::String& { return __v127->type; }) == std::string_view("var", 3))) {
     if (js::is_undefined(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr)) {
-      js::fn_of(add, "add")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name, false);  // emmGrid.ts:1095
-    }  // emmGrid.ts:1095
+      js::fn_of(add, "add")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "name")->name, false);  // emmGrid.ts:1106
+    }  // emmGrid.ts:1106
     else {
-      bool isFactor = ((js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr), [&](const auto& __v127) { return __v127->t; }) == std::string_view("call", 4)) && ((((js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result5>>(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr), "fn")->fn == std::string_view("factor", 6)) || (js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result5>>(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr), "fn")->fn == std::string_view("as.factor", 9))) || (js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result5>>(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr), "fn")->fn == std::string_view("ordered", 7)))));  // emmGrid.ts:1097
+      bool isFactor = ((js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr), [&](const auto& __v128) { return __v128->t; }) == std::string_view("call", 4)) && ((((js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result5>>(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr), "fn")->fn == std::string_view("factor", 6)) || (js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result5>>(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr), "fn")->fn == std::string_view("as.factor", 9))) || (js::deref(js::cast<js::Obj<::rs::_anon::parseExpr_Result5>>(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr), "fn")->fn == std::string_view("ordered", 7)))));  // emmGrid.ts:1108
       for (js::String v : js::arg_copy(::rs::models::formulaExpr::exprVariables(js::arg_copy(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs>>(n), "expr")->expr))))) {
-        js::fn_of(add, "add")(v, isFactor);  // emmGrid.ts:1098
-      }  // emmGrid.ts:1098
+        js::fn_of(add, "add")(v, isFactor);  // emmGrid.ts:1109
+      }  // emmGrid.ts:1109
     }
-  }  // emmGrid.ts:1094
+  }  // emmGrid.ts:1105
   else {
-    if ((js::visit_ref<js::String>(n, [&](const auto& __v128) -> const js::String& { return __v128->type; }) == std::string_view("binary", 6))) {
-      js::fn_of(walk, "walk")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // emmGrid.ts:1101
+    if ((js::visit_ref<js::String>(n, [&](const auto& __v129) -> const js::String& { return __v129->type; }) == std::string_view("binary", 6))) {
+      js::fn_of(walk, "walk")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "left")->left);  // emmGrid.ts:1112
       if ((js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "op")->op != std::string_view("^", 1))) {
-        js::fn_of(walk, "walk")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right);  // emmGrid.ts:1102
-      }  // emmGrid.ts:1102
-    }  // emmGrid.ts:1100
+        js::fn_of(walk, "walk")(js::deref(js::alt<js::Obj<::rs::_anon::ParsedFormula_rhs4>>(n), "right")->right);  // emmGrid.ts:1113
+      }  // emmGrid.ts:1113
+    }  // emmGrid.ts:1111
     else {
-      if ((((js::visit_ref<js::String>(n, [&](const auto& __v129) -> const js::String& { return __v129->type; }) == std::string_view("unary", 5)) || (js::visit_ref<js::String>(n, [&](const auto& __v130) -> const js::String& { return __v130->type; }) == std::string_view("paren", 5))) || (js::visit_ref<js::String>(n, [&](const auto& __v131) -> const js::String& { return __v131->type; }) == std::string_view("Error", 5)))) {
-        js::fn_of(walk, "walk")(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>>>(n), [&](const auto& __v132) { return __v132->arg; }));  // emmGrid.ts:1103
-      }  // emmGrid.ts:1103
+      if ((((js::visit_ref<js::String>(n, [&](const auto& __v130) -> const js::String& { return __v130->type; }) == std::string_view("unary", 5)) || (js::visit_ref<js::String>(n, [&](const auto& __v131) -> const js::String& { return __v131->type; }) == std::string_view("paren", 5))) || (js::visit_ref<js::String>(n, [&](const auto& __v132) -> const js::String& { return __v132->type; }) == std::string_view("Error", 5)))) {
+        js::fn_of(walk, "walk")(js::visit_as<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>>>(n), [&](const auto& __v133) { return __v133->arg; }));  // emmGrid.ts:1114
+      }  // emmGrid.ts:1114
     }
   }
-};  // emmGrid.ts:1093
-  js::fn_of(walk, "walk")(rhs);  // emmGrid.ts:1105
-  return out;  // emmGrid.ts:1106
+};  // emmGrid.ts:1104
+  js::fn_of(walk, "walk")(rhs);  // emmGrid.ts:1116
+  return out;  // emmGrid.ts:1117
 }
 
-// emmGrid.ts:1110
+// emmGrid.ts:1121
 double accurateMean(const js::Array<double>& x) {
-  double n = js::length(x);  // emmGrid.ts:1111
+  double n = js::length(x);  // emmGrid.ts:1122
   if ((n == 0.0)) {
-    return js::NaN;  // emmGrid.ts:1112
-  }  // emmGrid.ts:1112
-  double top = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(x.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))))));  // emmGrid.ts:1114
-  double k = ((js::Number::isFinite(top) && (top > js::pow(2.0, 1000.0))) ? (js::Math::ceil(js::Math::log2(top)) - 1000.0) : 0.0);  // emmGrid.ts:1115
-  double s = 0.0;  // emmGrid.ts:1116
+    return js::NaN;  // emmGrid.ts:1123
+  }  // emmGrid.ts:1123
+  double top = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(x.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))))));  // emmGrid.ts:1125
+  double k = ((js::Number::isFinite(top) && (top > js::pow(2.0, 1000.0))) ? (js::Math::ceil(js::Math::log2(top)) - 1000.0) : 0.0);  // emmGrid.ts:1126
+  double s = 0.0;  // emmGrid.ts:1127
   for (double v : js::arg_copy(x)) {
-    (s += ::rs::internal::summary::ldexp(v, (-k)));  // emmGrid.ts:1117
-  }  // emmGrid.ts:1117
-  double m = (s / n);  // emmGrid.ts:1118
-  double r = 0.0;  // emmGrid.ts:1119
+    (s += ::rs::internal::summary::ldexp(v, (-k)));  // emmGrid.ts:1128
+  }  // emmGrid.ts:1128
+  double m = (s / n);  // emmGrid.ts:1129
+  double r = 0.0;  // emmGrid.ts:1130
   for (double v : js::arg_copy(x)) {
-    (r += (::rs::internal::summary::ldexp(v, (-k)) - m));  // emmGrid.ts:1120
-  }  // emmGrid.ts:1120
-  (m += (r / n));  // emmGrid.ts:1121
-  return ::rs::internal::summary::ldexp(m, k);  // emmGrid.ts:1122
+    (r += (::rs::internal::summary::ldexp(v, (-k)) - m));  // emmGrid.ts:1131
+  }  // emmGrid.ts:1131
+  (m += (r / n));  // emmGrid.ts:1132
+  return ::rs::internal::summary::ldexp(m, k);  // emmGrid.ts:1133
 }
 
-// emmGrid.ts:1125
+// emmGrid.ts:1136
 js::Array<double> reduce(const js::String& name, const js::Array<double>& values, const std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>& how) {
   if (js::is_function_value(how)) {
-    std::variant<double, js::Array<double>> r = js::fn_of(js::cast<std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>(how), "how")(values);  // emmGrid.ts:1127
-    return (js::Array_isArray(r) ? js::cast<js::Array<double>>(r) : js::Array<double>{js::cast<double>(r)});  // emmGrid.ts:1128
-  }  // emmGrid.ts:1126
+    std::variant<double, js::Array<double>> r = js::fn_of(js::cast<std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>(how), "how")(values);  // emmGrid.ts:1138
+    return (js::Array_isArray(r) ? js::cast<js::Array<double>>(r) : js::Array<double>{js::cast<double>(r)});  // emmGrid.ts:1139
+  }  // emmGrid.ts:1137
   if ((js::cast<js::String>(how) == js::String("mean"))) {
-    return js::Array<double>{::rs::models::emmGrid::accurateMean(values)};  // emmGrid.ts:1130
-  }  // emmGrid.ts:1130
-  if ((js::cast<js::String>(how) == js::String("median"))) {
-    return js::Array<double>{::rs::internal::denseHelpers::median(values)};  // emmGrid.ts:1131
-  }  // emmGrid.ts:1131
-  if ((js::cast<js::String>(how) == js::String("range"))) {
-    return js::Array<double>{::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(values)), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(values))};  // emmGrid.ts:1132
-  }  // emmGrid.ts:1132
-  throw js::RangeError(js::concat(js::String("invalid covReduce for '"), name, js::String("': "), js::to_string(how)));  // emmGrid.ts:1133
-}
-
-// emmGrid.ts:1137
-js::Array<js::String> factorLevels(const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::String& name, const js::Opt<js::Array<js::String>>& fitLevels) {
-  js::Obj<::rs::models::modelFrame::ModelFrame> mf = ::rs::models::modelFrame::modelFrame(data, js::arg_copy(js::Array<js::String>{name}), js::cast<js::Opt<js::Obj<::rs::models::modelFrame::ModelFrameOptions>>>([&]() { auto __o133 = js::make<::rs::models::modelFrame::ModelFrameOptions>();  return __o133; }()));  // emmGrid.ts:1138
-  std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>> v = js::get(js::deref(mf, "variables")->variables, js::ii(0.0));  // emmGrid.ts:1139
-  if (((js::visit_ref<js::String>(v, [&](const auto& __v134) -> const js::String& { return __v134->kind; }) == std::string_view("factor", 6)) && !js::is_undefined(fitLevels))) {
-    return js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(fitLevels).filter([&](js::String l) -> bool { return js::deref(js::alt<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(v), "levels")->levels.includes(l); })), js::spread(js::deref(js::alt<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(v), "levels")->levels.filter([&](js::String l) -> bool { return !js::cast<js::Array<js::String>>(fitLevels).includes(l); }))}.a;  // emmGrid.ts:1141
+    return js::Array<double>{::rs::models::emmGrid::accurateMean(values)};  // emmGrid.ts:1141
   }  // emmGrid.ts:1141
-  if ((js::visit_ref<js::String>(v, [&](const auto& __v135) -> const js::String& { return __v135->kind; }) == std::string_view("factor", 6))) {
-    return js::deref(js::alt<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(v), "levels")->levels;  // emmGrid.ts:1142
+  if ((js::cast<js::String>(how) == js::String("median"))) {
+    return js::Array<double>{::rs::internal::denseHelpers::median(values)};  // emmGrid.ts:1142
   }  // emmGrid.ts:1142
-  js::Array<js::String> present = js::cast<js::Array<js::String>>(js::array_lit<double>{js::spread(js::Set<double>(js::Array_from<double>(js::get(data, name), [&](js::Opt<std::variant<bool, double, js::String>> x) -> double { return js::cast<double>(x); }).filter([&](double x) -> bool { return (!js::is_null_value(x) && !js::Number::isNaN(x)); })))}.a.sort([&](double a, double b) -> double { return (a - b); }).map([](const auto& __v) { return js::to_string(__v); }));  // emmGrid.ts:1145
-  return (js::is_undefined(fitLevels) ? present : js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(fitLevels).filter([&](js::String l) -> bool { return present.includes(l); })), js::spread(present.filter([&](js::String l) -> bool { return !js::cast<js::Array<js::String>>(fitLevels).includes(l); }))}.a);  // emmGrid.ts:1146
+  if ((js::cast<js::String>(how) == js::String("range"))) {
+    return js::Array<double>{::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(values)), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(values))};  // emmGrid.ts:1143
+  }  // emmGrid.ts:1143
+  throw js::RangeError(js::concat(js::String("invalid covReduce for '"), name, js::String("': "), js::to_string(how)));  // emmGrid.ts:1144
 }
 
-// emmGrid.ts:1149
+// emmGrid.ts:1148
+js::Array<js::String> factorLevels(const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::String& name, const js::Opt<js::Array<js::String>>& fitLevels) {
+  js::Obj<::rs::models::modelFrame::ModelFrame> mf = ::rs::models::modelFrame::modelFrame(data, js::arg_copy(js::Array<js::String>{name}), js::cast<js::Opt<js::Obj<::rs::models::modelFrame::ModelFrameOptions>>>([&]() { auto __o134 = js::make<::rs::models::modelFrame::ModelFrameOptions>();  return __o134; }()));  // emmGrid.ts:1149
+  std::variant<js::Obj<::rs::_anon::ModelFrame_variablesItem2>, js::Obj<::rs::_anon::ModelFrame_variablesItem3>, js::Obj<::rs::_anon::ModelFrame_variablesItem>> v = js::get(js::deref(mf, "variables")->variables, js::ii(0.0));  // emmGrid.ts:1150
+  if (((js::visit_ref<js::String>(v, [&](const auto& __v135) -> const js::String& { return __v135->kind; }) == std::string_view("factor", 6)) && !js::is_undefined(fitLevels))) {
+    return js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(fitLevels).filter([&](js::String l) -> bool { return js::deref(js::alt<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(v), "levels")->levels.includes(l); })), js::spread(js::deref(js::alt<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(v), "levels")->levels.filter([&](js::String l) -> bool { return !js::cast<js::Array<js::String>>(fitLevels).includes(l); }))}.a;  // emmGrid.ts:1152
+  }  // emmGrid.ts:1152
+  if ((js::visit_ref<js::String>(v, [&](const auto& __v136) -> const js::String& { return __v136->kind; }) == std::string_view("factor", 6))) {
+    return js::deref(js::alt<js::Obj<::rs::_anon::ModelFrame_variablesItem2>>(v), "levels")->levels;  // emmGrid.ts:1153
+  }  // emmGrid.ts:1153
+  js::Array<js::String> present = js::cast<js::Array<js::String>>(js::array_lit<double>{js::spread(js::Set<double>(js::Array_from<double>(js::get(data, name), [&](js::Opt<std::variant<bool, double, js::String>> x) -> double { return js::cast<double>(x); }).filter([&](double x) -> bool { return (!js::is_null_value(x) && !js::Number::isNaN(x)); })))}.a.sort([&](double a, double b) -> double { return (a - b); }).map([](const auto& __v) { return js::to_string(__v); }));  // emmGrid.ts:1156
+  return (js::is_undefined(fitLevels) ? present : js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(fitLevels).filter([&](js::String l) -> bool { return present.includes(l); })), js::spread(present.filter([&](js::String l) -> bool { return !js::cast<js::Array<js::String>>(fitLevels).includes(l); }))}.a);  // emmGrid.ts:1157
+}
+
+// emmGrid.ts:1160
 bool isNumericColumn(const std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>& col) {
   if (js::is_float64array(col)) {
-    return true;  // emmGrid.ts:1150
-  }  // emmGrid.ts:1150
-  return js::cast<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(col).every([&](js::Opt<std::variant<bool, double, js::String>> v) -> bool { return (js::is_null(v) || js::is_number(v)); });  // emmGrid.ts:1151
+    return true;  // emmGrid.ts:1161
+  }  // emmGrid.ts:1161
+  return js::cast<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(col).every([&](js::Opt<std::variant<bool, double, js::String>> v) -> bool { return (js::is_null(v) || js::is_number(v)); });  // emmGrid.ts:1162
 }
 
-// emmGrid.ts:1174
+// emmGrid.ts:1185
 js::Obj<::rs::models::emmGrid::EmmGrid> refGrid(const js::Value& fit, const js::Opt<js::Obj<::rs::models::emmGrid::RefGridOptions>>& options__arg) {
-  js::Obj<::rs::models::emmGrid::RefGridOptions> options = js::defaulted<js::Obj<::rs::models::emmGrid::RefGridOptions>>(options__arg, [&]() { return [&]() { auto __o137 = js::make<::rs::models::emmGrid::RefGridOptions>();  return __o137; }(); });
-  if (!js::options_known(options, ::rs::models::emmGrid::REF_GRID_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::emmGrid::REF_GRID_KEYS), js::arg_copy(js::String("refGrid"))); }  // emmGrid.ts:1176
-  if (js::Value __c138 = js::string_option(options, js::String("wtNuis")); !js::is_undefined(__c138)) { ::rs::internal::checkOptions::checkOptionChoice(__c138, js::arg_copy(js::String("wtNuis")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::emmGrid::REF_GRID_WT_NUIS_VALUES), js::arg_copy(js::String("refGrid"))); }  // emmGrid.ts:1177
-  if (js::Value __c139 = js::string_option(options, js::String("lmerDf")); !js::is_undefined(__c139)) { ::rs::internal::checkOptions::checkOptionChoice(__c139, js::arg_copy(js::String("lmerDf")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::emmGrid::REF_GRID_LMER_DF_VALUES), js::arg_copy(js::String("refGrid")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // emmGrid.ts:1178
-  if (js::Value __c140 = js::string_option(options, js::String("type")); !js::is_undefined(__c140)) { ::rs::internal::checkOptions::checkOptionChoice(__c140, js::arg_copy(js::String("type")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::emmGrid::REF_GRID_TYPE_VALUES), js::arg_copy(js::String("refGrid")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // emmGrid.ts:1179
-  (options = js::na_options(options, {"rescale"}, [&]() -> js::Obj<::rs::models::emmGrid::RefGridOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::emmGrid::RefGridOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("rescale")})); }));  // emmGrid.ts:1180
-  js::Obj<::rs::models::emmGrid::EmmGrid> g = ::rs::models::emmGrid::buildGrid(js::arg_copy(js::String("refGrid")), fit, options);  // emmGrid.ts:1181
-  js::cast<js::Set<js::Obj<::rs::models::emmGrid::EmmGrid>>>(::rs::models::emmGrid::REFERENCE_GRIDS.add(g));  // emmGrid.ts:1182
-  return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::models::emmGrid::EmmGrid>>(g, js::arg_copy(js::Array<js::Value>{fit}));  // emmGrid.ts:1183
+  js::Obj<::rs::models::emmGrid::RefGridOptions> options = js::defaulted<js::Obj<::rs::models::emmGrid::RefGridOptions>>(options__arg, [&]() { return [&]() { auto __o138 = js::make<::rs::models::emmGrid::RefGridOptions>();  return __o138; }(); });
+  if (!js::options_known(options, ::rs::models::emmGrid::REF_GRID_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::emmGrid::REF_GRID_KEYS), js::arg_copy(js::String("refGrid"))); }  // emmGrid.ts:1187
+  if (js::Value __c139 = js::string_option(options, js::String("wtNuis")); !js::is_undefined(__c139)) { ::rs::internal::checkOptions::checkOptionChoice(__c139, js::arg_copy(js::String("wtNuis")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::emmGrid::REF_GRID_WT_NUIS_VALUES), js::arg_copy(js::String("refGrid"))); }  // emmGrid.ts:1188
+  if (js::Value __c140 = js::string_option(options, js::String("lmerDf")); !js::is_undefined(__c140)) { ::rs::internal::checkOptions::checkOptionChoice(__c140, js::arg_copy(js::String("lmerDf")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::emmGrid::REF_GRID_LMER_DF_VALUES), js::arg_copy(js::String("refGrid")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // emmGrid.ts:1189
+  if (js::Value __c141 = js::string_option(options, js::String("type")); !js::is_undefined(__c141)) { ::rs::internal::checkOptions::checkOptionChoice(__c141, js::arg_copy(js::String("type")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::emmGrid::REF_GRID_TYPE_VALUES), js::arg_copy(js::String("refGrid")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::Undefined>{}))); }  // emmGrid.ts:1190
+  (options = js::na_options(options, {"rescale"}, [&]() -> js::Obj<::rs::models::emmGrid::RefGridOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::emmGrid::RefGridOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("rescale")})); }));  // emmGrid.ts:1191
+  js::Obj<::rs::models::emmGrid::EmmGrid> g = ::rs::models::emmGrid::buildGrid(js::arg_copy(js::String("refGrid")), fit, options);  // emmGrid.ts:1192
+  js::cast<js::Set<js::Obj<::rs::models::emmGrid::EmmGrid>>>(::rs::models::emmGrid::REFERENCE_GRIDS.add(g));  // emmGrid.ts:1193
+  return ::rs::internal::dataUsage::inheritUsage<js::Obj<::rs::models::emmGrid::EmmGrid>>(g, js::arg_copy(js::Array<js::Value>{fit}));  // emmGrid.ts:1194
 }
 
-js::Set<js::Obj<::rs::models::emmGrid::EmmGrid>> REFERENCE_GRIDS = js::module_init<js::Set<js::Obj<::rs::models::emmGrid::EmmGrid>>>([]() -> js::Set<js::Obj<::rs::models::emmGrid::EmmGrid>> { return js::Set<js::Obj<::rs::models::emmGrid::EmmGrid>>(); }, "emmGrid.ts:1190");  // emmGrid.ts:1190
-js::Obj<::rs::_anon::gridHooks_T> gridHooks = js::module_init<js::Obj<::rs::_anon::gridHooks_T>>([]() -> js::Obj<::rs::_anon::gridHooks_T> { return []() { auto __o141 = js::make<::rs::_anon::gridHooks_T>();  return __o141; }(); }, "emmGrid.ts:1197");  // emmGrid.ts:1197
-// emmGrid.ts:1211
+js::Set<js::Obj<::rs::models::emmGrid::EmmGrid>> REFERENCE_GRIDS = js::module_init<js::Set<js::Obj<::rs::models::emmGrid::EmmGrid>>>([]() -> js::Set<js::Obj<::rs::models::emmGrid::EmmGrid>> { return js::Set<js::Obj<::rs::models::emmGrid::EmmGrid>>(); }, "emmGrid.ts:1201");  // emmGrid.ts:1201
+js::Obj<::rs::_anon::gridHooks_T> gridHooks = js::module_init<js::Obj<::rs::_anon::gridHooks_T>>([]() -> js::Obj<::rs::_anon::gridHooks_T> { return []() { auto __o142 = js::make<::rs::_anon::gridHooks_T>();  return __o142; }(); }, "emmGrid.ts:1208");  // emmGrid.ts:1208
+// emmGrid.ts:1222
 js::Array<js::String> fitWarnings(const js::Value& fit) {
-  js::Value w = js::prop(js::to_value(fit), js::String("warnings"));  // emmGrid.ts:1212
-  return (js::Array_isArray(w) ? js::array_lit<js::String>{js::spread(js::Set<js::String>(js::cast<js::Array<js::String>>(js::cast<js::Array<js::Value>>(w).filter([&](js::Value m) -> bool { return js::is_string(m); }))))}.a : js::Array<js::String>{});  // emmGrid.ts:1213
+  js::Value w = js::prop(js::to_value(fit), js::String("warnings"));  // emmGrid.ts:1223
+  return (js::Array_isArray(w) ? js::array_lit<js::String>{js::spread(js::Set<js::String>(js::cast<js::Array<js::String>>(js::cast<js::Array<js::Value>>(w).filter([&](js::Value m) -> bool { return js::is_string(m); }))))}.a : js::Array<js::String>{});  // emmGrid.ts:1224
 }
 
-// emmGrid.ts:1217
+// emmGrid.ts:1228
 js::Obj<::rs::models::emmGrid::EmmGrid> buildGrid(const js::String& fn, const js::Value& fit, const js::Obj<::rs::models::emmGrid::RefGridOptions>& options, const js::Opt<js::Obj<::rs::_anon::buildGrid_extra>>& extra__arg) {
-  js::Obj<::rs::_anon::buildGrid_extra> extra = js::defaulted<js::Obj<::rs::_anon::buildGrid_extra>>(extra__arg, [&]() { return [&]() { auto __o143 = js::make<::rs::_anon::buildGrid_extra>();  return __o143; }(); });
-  js::Obj<::rs::models::emmGrid::EmmModel> fitted = ::rs::models::emmGrid::emmModelOf(fn, fit);  // emmGrid.ts:1218
-  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data = js::deref(fitted, "data")->data;  // emmGrid.ts:1219
-  auto isConstant = [&](js::String v) -> bool { return ((((v == std::string_view("T", 1)) || (v == std::string_view("F", 1)))) && !js::has_in(data, v)); };  // emmGrid.ts:1221
-  js::Obj<::rs::models::emmGrid::EmmModel> model = (js::deref(fitted, "terms")->terms.some([&](js::Obj<::rs::_anon::ordinalParts_Result_termsItem> t) -> bool { return js::deref(t, "variables")->variables.some(isConstant); }) ? js::cast<js::Obj<::rs::models::emmGrid::EmmModel>>([&]() { auto __o144 = js::make<::rs::_anon::buildGrid_Obj>(); js::spread_fields(__o144, js::rest_of<js::Dict<js::Value>>(fitted, {"terms"})); __o144->terms = js::cast<js::Array<js::Obj<::rs::_anon::buildGrid_Obj_termsItem>>>(js::deref(fitted, "terms")->terms.map([&](js::Obj<::rs::_anon::ordinalParts_Result_termsItem> t) -> js::Obj<::rs::_anon::buildGrid_Obj_termsItem> { return ([&]() { auto __o145 = js::make<::rs::_anon::buildGrid_Obj_termsItem>(); js::spread_fields(__o145, t); __o145->variables = js::deref(t, "variables")->variables.filter([&](js::String v) -> bool { return !js::fn_of(isConstant, "isConstant")(v); }); return __o145; }()); })); return __o144; }()) : fitted);  // emmGrid.ts:1222
-  js::Opt<js::Obj<::rs::models::emmOrdinal::OrdinalInfo>> ord = js::deref(model, "ordinal")->ordinal;  // emmGrid.ts:1225
+  js::Obj<::rs::_anon::buildGrid_extra> extra = js::defaulted<js::Obj<::rs::_anon::buildGrid_extra>>(extra__arg, [&]() { return [&]() { auto __o144 = js::make<::rs::_anon::buildGrid_extra>();  return __o144; }(); });
+  js::Obj<::rs::models::emmGrid::EmmModel> fitted = ::rs::models::emmGrid::emmModelOf(fn, fit);  // emmGrid.ts:1229
+  js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> data = js::deref(fitted, "data")->data;  // emmGrid.ts:1230
+  auto isConstant = [&](js::String v) -> bool { return ((((v == std::string_view("T", 1)) || (v == std::string_view("F", 1)))) && !js::has_in(data, v)); };  // emmGrid.ts:1232
+  js::Obj<::rs::models::emmGrid::EmmModel> model = (js::deref(fitted, "terms")->terms.some([&](js::Obj<::rs::_anon::ordinalParts_Result_termsItem> t) -> bool { return js::deref(t, "variables")->variables.some(isConstant); }) ? js::cast<js::Obj<::rs::models::emmGrid::EmmModel>>([&]() { auto __o145 = js::make<::rs::_anon::buildGrid_Obj>(); js::spread_fields(__o145, js::rest_of<js::Dict<js::Value>>(fitted, {"terms"})); __o145->terms = js::cast<js::Array<js::Obj<::rs::_anon::buildGrid_Obj_termsItem>>>(js::deref(fitted, "terms")->terms.map([&](js::Obj<::rs::_anon::ordinalParts_Result_termsItem> t) -> js::Obj<::rs::_anon::buildGrid_Obj_termsItem> { return ([&]() { auto __o146 = js::make<::rs::_anon::buildGrid_Obj_termsItem>(); js::spread_fields(__o146, t); __o146->variables = js::deref(t, "variables")->variables.filter([&](js::String v) -> bool { return !js::fn_of(isConstant, "isConstant")(v); }); return __o146; }()); })); return __o145; }()) : fitted);  // emmGrid.ts:1233
+  js::Opt<js::Obj<::rs::models::emmOrdinal::OrdinalInfo>> ord = js::deref(model, "ordinal")->ordinal;  // emmGrid.ts:1236
   if ((js::is_undefined(ord) && ((!js::is_undefined(js::deref(options, "mode")->mode) || !js::is_undefined(js::deref(options, "rescale")->rescale))))) {
-    throw js::RangeError(js::concat(fn, js::String(": 'mode' and 'rescale' are for ordinal fits (clm, clmm, polr)")));  // emmGrid.ts:1226
-  }  // emmGrid.ts:1226
-  js::String mode = js::nullish<js::String>(js::deref(options, "mode")->mode, [&]() { return js::String("latent"); });  // emmGrid.ts:1227
+    throw js::RangeError(js::concat(fn, js::String(": 'mode' and 'rescale' are for ordinal fits (clm, clmm, polr)")));  // emmGrid.ts:1237
+  }  // emmGrid.ts:1237
+  js::String mode = js::nullish<js::String>(js::deref(options, "mode")->mode, [&]() { return js::String("latent"); });  // emmGrid.ts:1238
   if ((!js::is_undefined(ord) && !::rs::models::emmOrdinal::ORDINAL_MODES.includes(mode))) {
-    throw js::RangeError(js::concat(fn, js::String(": 'mode' should be one of "), js::cast<js::Array<js::String>>(::rs::models::emmOrdinal::ORDINAL_MODES.map([&](js::String m) -> js::String { return js::concat(js::String("\""), m, js::String("\"")); })).join(js::String(", "))));  // emmGrid.ts:1228
-  }  // emmGrid.ts:1228
+    throw js::RangeError(js::concat(fn, js::String(": 'mode' should be one of "), js::cast<js::Array<js::String>>(::rs::models::emmOrdinal::ORDINAL_MODES.map([&](js::String m) -> js::String { return js::concat(js::String("\""), m, js::String("\"")); })).join(js::String(", "))));  // emmGrid.ts:1239
+  }  // emmGrid.ts:1239
   if (((!js::is_undefined(ord) && (mode == std::string_view("scale", 5))) && js::is_undefined(js::deref(js::opt_ref(ord), "scaleRhs")->scaleRhs))) {
-    throw js::RangeError(js::concat(fn, js::String(": mode \"scale\" needs a clm fit with a scale model")));  // emmGrid.ts:1229
-  }  // emmGrid.ts:1229
-  std::array<double, 2> rescale = js::nullish<std::array<double, 2>>(js::deref(options, "rescale")->rescale, [&]() { return std::array<double, 2>{0.0, 1.0}; });  // emmGrid.ts:1230
+    throw js::RangeError(js::concat(fn, js::String(": mode \"scale\" needs a clm fit with a scale model")));  // emmGrid.ts:1240
+  }  // emmGrid.ts:1240
+  std::array<double, 2> rescale = js::nullish<std::array<double, 2>>(js::deref(options, "rescale")->rescale, [&]() { return std::array<double, 2>{0.0, 1.0}; });  // emmGrid.ts:1241
   if (((js::length(rescale) != 2.0) || !js::cast<js::Array<double>>(rescale).every([&](double v) -> bool { return js::Number::isFinite(v); }))) {
-    throw js::RangeError(js::concat(fn, js::String(": 'rescale' must be two finite numbers")));  // emmGrid.ts:1231
-  }  // emmGrid.ts:1231
-  js::Opt<js::String> pseudoName = (js::is_undefined(ord) ? js::cast<js::Opt<js::String>>(js::undefined) : ((((mode == std::string_view("linear.predictor", 16)) || (mode == std::string_view("cum.prob", 8))) || (mode == std::string_view("exc.prob", 8))) ? js::cast<js::Opt<js::String>>(js::String("cut")) : ((mode == std::string_view("prob", 4)) ? js::cast<js::Opt<js::String>>(js::deref(js::opt_ref(ord), "response")->response) : js::cast<js::Opt<js::String>>(js::undefined))));  // emmGrid.ts:1233
-  js::Array<js::Obj<::rs::_anon::gridVariables_ResultItem>> vars = ::rs::models::emmGrid::gridVariables(js::arg_copy(((!js::is_undefined(ord) && (mode == std::string_view("scale", 5))) ? js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::deref(js::opt_ref(ord), "scaleRhs")->scaleRhs) : js::deref(model, "rhs")->rhs))).filter([&](js::Obj<::rs::_anon::gridVariables_ResultItem> v) -> bool { return !js::fn_of(isConstant, "isConstant")(js::deref(v, "name")->name); });  // emmGrid.ts:1234
-  js::Dict<js::Array<std::variant<double, js::String>>> at = js::nullish<js::Dict<js::Array<std::variant<double, js::String>>>>(js::deref(options, "at")->at, [&]() { return [&]() { js::Dict<js::Array<std::variant<double, js::String>>> __o147;  return __o147; }(); });  // emmGrid.ts:1235
+    throw js::RangeError(js::concat(fn, js::String(": 'rescale' must be two finite numbers")));  // emmGrid.ts:1242
+  }  // emmGrid.ts:1242
+  js::Opt<js::String> pseudoName = (js::is_undefined(ord) ? js::cast<js::Opt<js::String>>(js::undefined) : ((((mode == std::string_view("linear.predictor", 16)) || (mode == std::string_view("cum.prob", 8))) || (mode == std::string_view("exc.prob", 8))) ? js::cast<js::Opt<js::String>>(js::String("cut")) : ((mode == std::string_view("prob", 4)) ? js::cast<js::Opt<js::String>>(js::deref(js::opt_ref(ord), "response")->response) : js::cast<js::Opt<js::String>>(js::undefined))));  // emmGrid.ts:1244
+  js::Array<js::Obj<::rs::_anon::gridVariables_ResultItem>> vars = ::rs::models::emmGrid::gridVariables(js::arg_copy(((!js::is_undefined(ord) && (mode == std::string_view("scale", 5))) ? js::cast<std::variant<js::Obj<::rs::_anon::ParsedFormula_rhs2>, js::Obj<::rs::_anon::ParsedFormula_rhs3>, js::Obj<::rs::_anon::ParsedFormula_rhs4>, js::Obj<::rs::_anon::ParsedFormula_rhs5>, js::Obj<::rs::_anon::ParsedFormula_rhs6>, js::Obj<::rs::_anon::ParsedFormula_rhs7>, js::Obj<::rs::_anon::ParsedFormula_rhs8>, js::Obj<::rs::_anon::ParsedFormula_rhs>>>(js::deref(js::opt_ref(ord), "scaleRhs")->scaleRhs) : js::deref(model, "rhs")->rhs))).filter([&](js::Obj<::rs::_anon::gridVariables_ResultItem> v) -> bool { return !js::fn_of(isConstant, "isConstant")(js::deref(v, "name")->name); });  // emmGrid.ts:1245
+  js::Dict<js::Array<std::variant<double, js::String>>> at = js::Object_fromEntries<js::Dict<js::Array<std::variant<double, js::String>>>>(js::cast<js::Array<std::tuple<js::String, js::Array<std::variant<double, js::String>>>>>(js::nullish<js::Dict<std::variant<double, js::Array<std::variant<double, js::String>>, js::String>>>(js::deref(options, "at")->at, [&]() { return js::cast<js::Dict<std::variant<double, js::Array<std::variant<double, js::String>>, js::String>>>(std::variant<js::Array<std::variant<double, js::Array<std::variant<double, js::String>>, js::String>>, js::Dict<std::variant<double, js::Array<std::variant<double, js::String>>, js::String>>>(js::Dict<std::variant<double, js::Array<std::variant<double, js::String>>, js::String>>())); }).entries().map([&](std::tuple<js::String, std::variant<double, js::Array<std::variant<double, js::String>>, js::String>> __p148) -> std::tuple<js::String, js::Array<std::variant<double, js::String>>> { js::String k = std::get<0>(__p148); std::variant<double, js::Array<std::variant<double, js::String>>, js::String> v = std::get<1>(__p148); return std::tuple<js::String, js::Array<std::variant<double, js::String>>>{k, ((js::is_object(v) && !js::is_null_value(v)) ? (js::cast<js::Array<std::variant<double, js::String>>>(v)) : js::Array<std::variant<double, js::String>>{js::cast<std::variant<double, js::String>>(v)})}; })));  // emmGrid.ts:1247
   for (js::String name : js::arg_copy(js::Object_keys(at))) {
     if (js::seq(name, pseudoName)) {
       continue;
-    }  // emmGrid.ts:1237
+    }  // emmGrid.ts:1249
     if (!vars.some([&](js::Obj<::rs::_anon::gridVariables_ResultItem> v) -> bool { return (js::deref(v, "name")->name == name); })) {
-      throw js::RangeError(js::concat(fn, js::String(": '"), name, js::String("' in 'at' is not a variable of the model")));  // emmGrid.ts:1238
-    }  // emmGrid.ts:1238
-  }  // emmGrid.ts:1236
-  double keepN = (js::is_number(js::deref(options, "covKeep")->covKeep) ? js::cast<double>(js::deref(options, "covKeep")->covKeep) : 2.0);  // emmGrid.ts:1240
-  js::Array<js::String> keepNames = (js::Array_isArray(js::deref(options, "covKeep")->covKeep) ? js::cast<js::Array<js::String>>(js::cast<js::Array<js::Value>>(js::deref(options, "covKeep")->covKeep).filter([&](js::Value v) -> bool { return js::is_string(v); })) : js::cast<js::Array<js::String>>(js::Array<js::Value>{}));  // emmGrid.ts:1241
-  js::Array<double> keepNumbers = (js::Array_isArray(js::deref(options, "covKeep")->covKeep) ? js::cast<js::Array<double>>(js::cast<js::Array<js::Value>>(js::deref(options, "covKeep")->covKeep).filter([&](js::Value v) -> bool { return js::is_number(v); })) : js::cast<js::Array<double>>(js::Array<js::Value>{}));  // emmGrid.ts:1242
-  double keepThreshold = (js::Array_isArray(js::deref(options, "covKeep")->covKeep) ? (((js::length(keepNumbers) > 0.0) ? ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(keepNumbers)) : 0.0)) : keepN);  // emmGrid.ts:1243
-  js::Array<js::String> nuisance = (js::is_string(js::deref(options, "nuisance")->nuisance) ? js::Array<js::String>{js::cast<js::String>(js::deref(options, "nuisance")->nuisance)} : js::nullish<js::Array<js::String>>(js::deref(options, "nuisance")->nuisance, [&]() { return js::cast<js::Array<js::String>>(js::Array<js::Value>{}); }));  // emmGrid.ts:1244
-  js::Array<js::Obj<::rs::_anon::buildGrid_gvarsItem>> gvars = js::Array<js::Obj<::rs::_anon::buildGrid_gvarsItem>>{};  // emmGrid.ts:1245
-  auto __d148 = model;  // emmGrid.ts:1247
-  js::Opt<js::Array<double>> rowWeights = js::deref(__d148, "rowWeights")->rowWeights;
-  bool zeroWeights = (((!js::is_undefined(rowWeights) && (js::length_as<js::Array<double>>(rowWeights) == (js::nullish<double>([&]() -> js::Opt<double> { auto __o149 = js::get_opt(data.values(), js::ii(0.0)); if (js::is_nullish(__o149)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o149))); }(), [&]() { return 0.0; })))) && js::cast<js::Array<double>>(rowWeights).some([&](double w) -> bool { return (w == 0.0); })) && js::cast<js::Array<double>>(rowWeights).some([&](double w) -> bool { return (w > 0.0); }));  // emmGrid.ts:1248
-  auto counts = [&](double i) -> bool { return (!zeroWeights || !js::seq(js::get_opt(js::cast<js::Array<double>>(rowWeights), i), 0.0)); };  // emmGrid.ts:1249
+      throw js::RangeError(js::concat(fn, js::String(": '"), name, js::String("' in 'at' is not a variable of the model")));  // emmGrid.ts:1250
+    }  // emmGrid.ts:1250
+  }  // emmGrid.ts:1248
+  double keepN = (js::is_number(js::deref(options, "covKeep")->covKeep) ? js::cast<double>(js::deref(options, "covKeep")->covKeep) : 2.0);  // emmGrid.ts:1252
+  js::Array<js::String> keepNames = (js::Array_isArray(js::deref(options, "covKeep")->covKeep) ? js::cast<js::Array<js::String>>(js::cast<js::Array<js::Value>>(js::deref(options, "covKeep")->covKeep).filter([&](js::Value v) -> bool { return js::is_string(v); })) : js::cast<js::Array<js::String>>(js::Array<js::Value>{}));  // emmGrid.ts:1253
+  js::Array<double> keepNumbers = (js::Array_isArray(js::deref(options, "covKeep")->covKeep) ? js::cast<js::Array<double>>(js::cast<js::Array<js::Value>>(js::deref(options, "covKeep")->covKeep).filter([&](js::Value v) -> bool { return js::is_number(v); })) : js::cast<js::Array<double>>(js::Array<js::Value>{}));  // emmGrid.ts:1254
+  double keepThreshold = (js::Array_isArray(js::deref(options, "covKeep")->covKeep) ? (((js::length(keepNumbers) > 0.0) ? ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(keepNumbers)) : 0.0)) : keepN);  // emmGrid.ts:1255
+  js::Array<js::String> nuisance = (js::is_string(js::deref(options, "nuisance")->nuisance) ? js::Array<js::String>{js::cast<js::String>(js::deref(options, "nuisance")->nuisance)} : js::nullish<js::Array<js::String>>(js::deref(options, "nuisance")->nuisance, [&]() { return js::cast<js::Array<js::String>>(js::Array<js::Value>{}); }));  // emmGrid.ts:1256
+  js::Array<js::Obj<::rs::_anon::buildGrid_gvarsItem>> gvars = js::Array<js::Obj<::rs::_anon::buildGrid_gvarsItem>>{};  // emmGrid.ts:1257
+  auto __d149 = model;  // emmGrid.ts:1259
+  js::Opt<js::Array<double>> rowWeights = js::deref(__d149, "rowWeights")->rowWeights;
+  bool zeroWeights = (((!js::is_undefined(rowWeights) && (js::length_as<js::Array<double>>(rowWeights) == (js::nullish<double>([&]() -> js::Opt<double> { auto __o150 = js::get_opt(data.values(), js::ii(0.0)); if (js::is_nullish(__o150)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o150))); }(), [&]() { return 0.0; })))) && js::cast<js::Array<double>>(rowWeights).some([&](double w) -> bool { return (w == 0.0); })) && js::cast<js::Array<double>>(rowWeights).some([&](double w) -> bool { return (w > 0.0); }));  // emmGrid.ts:1260
+  auto counts = [&](double i) -> bool { return (!zeroWeights || !js::seq(js::get_opt(js::cast<js::Array<double>>(rowWeights), i), 0.0)); };  // emmGrid.ts:1261
   for (js::Obj<::rs::_anon::gridVariables_ResultItem> v : js::arg_copy(vars)) {
-    js::Opt<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> col = js::get_opt(data, js::deref(v, "name")->name);  // emmGrid.ts:1251
+    js::Opt<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> col = js::get_opt(data, js::deref(v, "name")->name);  // emmGrid.ts:1263
     if (js::is_undefined(col)) {
-      throw js::RangeError(js::concat(fn, js::String(": variable '"), js::deref(v, "name")->name, js::String("' not found in the fit's data")));  // emmGrid.ts:1252
-    }  // emmGrid.ts:1252
-    bool numeric = ((::rs::models::emmGrid::isNumericColumn(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(col)) && !js::deref(v, "factorCall")->factorCall) && js::is_undefined([&]() -> js::Opt<js::Array<js::String>> { auto __o150 = js::deref(model, "xlevels")->xlevels; if (js::is_nullish(__o150)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::get_opt(js::cast<js::Dict<js::Array<js::String>>>(__o150), js::deref(v, "name")->name); }()));  // emmGrid.ts:1255
+      throw js::RangeError(js::concat(fn, js::String(": variable '"), js::deref(v, "name")->name, js::String("' not found in the fit's data")));  // emmGrid.ts:1264
+    }  // emmGrid.ts:1264
+    bool numeric = ((::rs::models::emmGrid::isNumericColumn(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(col)) && !js::deref(v, "factorCall")->factorCall) && js::is_undefined([&]() -> js::Opt<js::Array<js::String>> { auto __o151 = js::deref(model, "xlevels")->xlevels; if (js::is_nullish(__o151)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::get_opt(js::cast<js::Dict<js::Array<js::String>>>(__o151), js::deref(v, "name")->name); }()));  // emmGrid.ts:1267
     if (!numeric) {
-      js::Array<js::String> levels = ::rs::models::emmGrid::factorLevels(data, js::arg_copy(js::deref(v, "name")->name), js::arg_copy([&]() -> js::Opt<js::Array<js::String>> { auto __o151 = js::deref(model, "xlevels")->xlevels; if (js::is_nullish(__o151)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::get_opt(js::cast<js::Dict<js::Array<js::String>>>(__o151), js::deref(v, "name")->name); }()));  // emmGrid.ts:1257
-      js::Array<std::variant<double, js::String>> lv = js::cast<js::Array<std::variant<double, js::String>>>((js::has_in(at, js::deref(v, "name")->name) ? js::cast<std::variant<js::Array<double>, js::Array<js::String>>>(js::cast<js::Array<js::String>>(js::get(at, js::deref(v, "name")->name).map([&](std::variant<double, js::String> x) -> js::String { return js::to_string(x); }))) : (::rs::models::emmGrid::isNumericColumn(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(col)) ? js::cast<std::variant<js::Array<double>, js::Array<js::String>>>(js::cast<js::Array<double>>(levels.map([](const auto& __v) { return js::to_number(__v); }))) : js::cast<std::variant<js::Array<double>, js::Array<js::String>>>(levels))));  // emmGrid.ts:1258
+      js::Array<js::String> levels = ::rs::models::emmGrid::factorLevels(data, js::arg_copy(js::deref(v, "name")->name), js::arg_copy([&]() -> js::Opt<js::Array<js::String>> { auto __o152 = js::deref(model, "xlevels")->xlevels; if (js::is_nullish(__o152)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::get_opt(js::cast<js::Dict<js::Array<js::String>>>(__o152), js::deref(v, "name")->name); }()));  // emmGrid.ts:1269
+      js::Array<std::variant<double, js::String>> lv = js::cast<js::Array<std::variant<double, js::String>>>((js::has_in(at, js::deref(v, "name")->name) ? js::cast<std::variant<js::Array<double>, js::Array<js::String>>>(js::cast<js::Array<js::String>>(js::get(at, js::deref(v, "name")->name).map([&](std::variant<double, js::String> x) -> js::String { return js::to_string(x); }))) : (::rs::models::emmGrid::isNumericColumn(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(col)) ? js::cast<std::variant<js::Array<double>, js::Array<js::String>>>(js::cast<js::Array<double>>(levels.map([](const auto& __v) { return js::to_number(__v); }))) : js::cast<std::variant<js::Array<double>, js::Array<js::String>>>(levels))));  // emmGrid.ts:1270
       if (js::has_in(at, js::deref(v, "name")->name)) {
         for (std::variant<double, js::String> l : js::arg_copy(lv)) {
           if (!levels.includes(js::to_string(l))) {
-            throw js::RangeError(js::concat(fn, js::String(": '"), js::to_string(l), js::String("' is not a level of '"), js::deref(v, "name")->name, js::String("'")));  // emmGrid.ts:1259
-          }  // emmGrid.ts:1259
-        }  // emmGrid.ts:1259
-      }  // emmGrid.ts:1259
-      gvars.push([&]() { auto __o152 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o152->name = js::deref(v, "name")->name; __o152->levels = ((::rs::models::emmGrid::isNumericColumn(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(col)) && js::has_in(at, js::deref(v, "name")->name)) ? js::cast<js::Array<std::variant<double, js::String>>>(js::cast<js::Array<double>>(lv.map([](const auto& __v) { return js::to_number(__v); }))) : lv); __o152->counted = true; __o152->numeric = ::rs::models::emmGrid::isNumericColumn(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(col)); __o152->factor = js::cast<js::Opt<bool>>(true); return __o152; }());  // emmGrid.ts:1260
-      continue;
-    }  // emmGrid.ts:1256
-    js::Array<double> values = js::cast<js::Array<double>>(js::Array_from<js::Opt<double>>(js::cast<js::Array<js::Opt<double>>>(col)).filter([&](js::Opt<double> x, double i) -> bool { return ((!js::is_null(x) && !js::Number_isNaN_value(x)) && js::fn_of(counts, "counts")(i)); }));  // emmGrid.ts:1263
-    if ((!js::is_undefined(js::deref(extra, "covAt")->covAt) && js::has_in(js::deref(extra, "covAt")->covAt, js::deref(v, "name")->name))) {
-      gvars.push([&]() { auto __o153 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o153->name = js::deref(v, "name")->name; __o153->levels = js::cast<js::Array<std::variant<double, js::String>>>(js::get(js::cast<js::Dict<js::Array<double>>>(js::deref(extra, "covAt")->covAt), js::deref(v, "name")->name)); __o153->counted = false; __o153->numeric = true; return __o153; }());  // emmGrid.ts:1265
-      continue;
-    }  // emmGrid.ts:1264
-    if (js::has_in(at, js::deref(v, "name")->name)) {
-      gvars.push([&]() { auto __o154 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o154->name = js::deref(v, "name")->name; __o154->levels = js::cast<js::Array<std::variant<double, js::String>>>(js::cast<js::Array<double>>(js::get(at, js::deref(v, "name")->name).map([](const auto& __v) { return js::to_number(__v); }))); __o154->counted = false; __o154->numeric = true; return __o154; }());  // emmGrid.ts:1269
+            throw js::RangeError(js::concat(fn, js::String(": '"), js::to_string(l), js::String("' is not a level of '"), js::deref(v, "name")->name, js::String("'")));  // emmGrid.ts:1271
+          }  // emmGrid.ts:1271
+        }  // emmGrid.ts:1271
+      }  // emmGrid.ts:1271
+      gvars.push([&]() { auto __o153 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o153->name = js::deref(v, "name")->name; __o153->levels = ((::rs::models::emmGrid::isNumericColumn(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(col)) && js::has_in(at, js::deref(v, "name")->name)) ? js::cast<js::Array<std::variant<double, js::String>>>(js::cast<js::Array<double>>(lv.map([](const auto& __v) { return js::to_number(__v); }))) : lv); __o153->counted = true; __o153->numeric = ::rs::models::emmGrid::isNumericColumn(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(col)); __o153->factor = js::cast<js::Opt<bool>>(true); return __o153; }());  // emmGrid.ts:1272
       continue;
     }  // emmGrid.ts:1268
-    js::Array<double> distinct = js::array_lit<double>{js::spread(js::Set<double>(values))}.a.sort([&](double a, double b) -> double { return (a - b); });  // emmGrid.ts:1272
-    if ((keepNames.includes(js::deref(v, "name")->name) || (((js::length(distinct) <= keepThreshold) && !(((!js::is_undefined(js::deref(options, "covReduce")->covReduce) && js::is_object(js::deref(options, "covReduce")->covReduce)) && js::has_in(js::deref(options, "covReduce")->covReduce, js::deref(v, "name")->name))))))) {
-      gvars.push([&]() { auto __o155 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o155->name = js::deref(v, "name")->name; __o155->levels = js::cast<js::Array<std::variant<double, js::String>>>(distinct); __o155->counted = true; __o155->numeric = true; return __o155; }());  // emmGrid.ts:1274
+    js::Array<double> values = js::cast<js::Array<double>>(js::Array_from<js::Opt<double>>(js::cast<js::Array<js::Opt<double>>>(col)).filter([&](js::Opt<double> x, double i) -> bool { return ((!js::is_null(x) && !js::Number_isNaN_value(x)) && js::fn_of(counts, "counts")(i)); }));  // emmGrid.ts:1275
+    if ((!js::is_undefined(js::deref(extra, "covAt")->covAt) && js::has_in(js::deref(extra, "covAt")->covAt, js::deref(v, "name")->name))) {
+      gvars.push([&]() { auto __o154 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o154->name = js::deref(v, "name")->name; __o154->levels = js::cast<js::Array<std::variant<double, js::String>>>(js::get(js::cast<js::Dict<js::Array<double>>>(js::deref(extra, "covAt")->covAt), js::deref(v, "name")->name)); __o154->counted = false; __o154->numeric = true; return __o154; }());  // emmGrid.ts:1277
       continue;
-    }  // emmGrid.ts:1273
-    std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>> how = (js::is_undefined(js::deref(options, "covReduce")->covReduce) ? js::cast<std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>>(js::String("mean")) : (js::is_object(js::deref(options, "covReduce")->covReduce) ? (js::nullish<std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>>(js::get_opt(js::cast<js::Dict<std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>>>(js::deref(options, "covReduce")->covReduce), js::deref(v, "name")->name), [&]() { return js::cast<std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>>(js::String("mean")); })) : js::cast<std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>>(js::deref(options, "covReduce")->covReduce)));  // emmGrid.ts:1277
-    if ((js::is_string(how) && js::s_includes(js::cast<js::String>(how), js::String("~")))) {
-      js::Array<js::String> parts = js::s_split(js::cast<js::String>(how), js::String("~"));  // emmGrid.ts:1281
-      if ((((js::length(parts) != 2.0) || (js::s_trim(js::get(parts, js::ii(0.0))) == std::string_view("", 0))) || (js::s_trim(js::get(parts, js::ii(1.0))) == std::string_view("", 0)))) {
-        throw js::RangeError(js::concat(fn, js::String(": formulas in 'covReduce' must be two-sided, as \"z ~ B\"")));  // emmGrid.ts:1282
-      }  // emmGrid.ts:1282
-      gvars.push([&]() { auto __o156 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o156->name = js::deref(v, "name")->name; __o156->levels = js::cast<js::Array<std::variant<double, js::String>>>(js::Array<double>{::rs::models::emmGrid::accurateMean(values)}); __o156->counted = false; __o156->numeric = true; __o156->regressOn = js::cast<js::Opt<js::String>>(how); return __o156; }());  // emmGrid.ts:1283
+    }  // emmGrid.ts:1276
+    if (js::has_in(at, js::deref(v, "name")->name)) {
+      gvars.push([&]() { auto __o155 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o155->name = js::deref(v, "name")->name; __o155->levels = js::cast<js::Array<std::variant<double, js::String>>>(js::cast<js::Array<double>>(js::get(at, js::deref(v, "name")->name).map([](const auto& __v) { return js::to_number(__v); }))); __o155->counted = false; __o155->numeric = true; return __o155; }());  // emmGrid.ts:1281
       continue;
     }  // emmGrid.ts:1280
-    gvars.push([&]() { auto __o157 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o157->name = js::deref(v, "name")->name; __o157->levels = js::cast<js::Array<std::variant<double, js::String>>>(::rs::models::emmGrid::reduce(js::arg_copy(js::deref(v, "name")->name), values, how)); __o157->counted = false; __o157->numeric = true; return __o157; }());  // emmGrid.ts:1286
-  }  // emmGrid.ts:1250
-  js::Opt<js::Array<js::String>> multVars = js::hole<js::Opt<js::Array<js::String>>>();  // emmGrid.ts:1289
+    js::Array<double> distinct = js::array_lit<double>{js::spread(js::Set<double>(values))}.a.sort([&](double a, double b) -> double { return (a - b); });  // emmGrid.ts:1284
+    if ((keepNames.includes(js::deref(v, "name")->name) || (((js::length(distinct) <= keepThreshold) && !(((!js::is_undefined(js::deref(options, "covReduce")->covReduce) && js::is_object(js::deref(options, "covReduce")->covReduce)) && js::has_in(js::deref(options, "covReduce")->covReduce, js::deref(v, "name")->name))))))) {
+      gvars.push([&]() { auto __o156 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o156->name = js::deref(v, "name")->name; __o156->levels = js::cast<js::Array<std::variant<double, js::String>>>(distinct); __o156->counted = true; __o156->numeric = true; return __o156; }());  // emmGrid.ts:1286
+      continue;
+    }  // emmGrid.ts:1285
+    std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>> how = (js::is_undefined(js::deref(options, "covReduce")->covReduce) ? js::cast<std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>>(js::String("mean")) : (js::is_object(js::deref(options, "covReduce")->covReduce) ? (js::nullish<std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>>(js::get_opt(js::cast<js::Dict<std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>>>(js::deref(options, "covReduce")->covReduce), js::deref(v, "name")->name), [&]() { return js::cast<std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>>(js::String("mean")); })) : js::cast<std::variant<js::String, std::function<std::variant<double, js::Array<double>>(js::Array<double>)>>>(js::deref(options, "covReduce")->covReduce)));  // emmGrid.ts:1289
+    if ((js::is_string(how) && js::s_includes(js::cast<js::String>(how), js::String("~")))) {
+      js::Array<js::String> parts = js::s_split(js::cast<js::String>(how), js::String("~"));  // emmGrid.ts:1293
+      if ((((js::length(parts) != 2.0) || (js::s_trim(js::get(parts, js::ii(0.0))) == std::string_view("", 0))) || (js::s_trim(js::get(parts, js::ii(1.0))) == std::string_view("", 0)))) {
+        throw js::RangeError(js::concat(fn, js::String(": formulas in 'covReduce' must be two-sided, as \"z ~ B\"")));  // emmGrid.ts:1294
+      }  // emmGrid.ts:1294
+      gvars.push([&]() { auto __o157 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o157->name = js::deref(v, "name")->name; __o157->levels = js::cast<js::Array<std::variant<double, js::String>>>(js::Array<double>{::rs::models::emmGrid::accurateMean(values)}); __o157->counted = false; __o157->numeric = true; __o157->regressOn = js::cast<js::Opt<js::String>>(how); return __o157; }());  // emmGrid.ts:1295
+      continue;
+    }  // emmGrid.ts:1292
+    gvars.push([&]() { auto __o158 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o158->name = js::deref(v, "name")->name; __o158->levels = js::cast<js::Array<std::variant<double, js::String>>>(::rs::models::emmGrid::reduce(js::arg_copy(js::deref(v, "name")->name), values, how)); __o158->counted = false; __o158->numeric = true; return __o158; }());  // emmGrid.ts:1298
+  }  // emmGrid.ts:1262
+  js::Opt<js::Array<js::String>> multVars = js::hole<js::Opt<js::Array<js::String>>>();  // emmGrid.ts:1301
   if (!js::is_undefined(js::deref(model, "responses")->responses)) {
     if (!js::is_undefined(js::deref(options, "multLevs")->multLevs)) {
       if (!js::is_undefined(js::deref(options, "multName")->multName)) {
-        throw js::RangeError(js::concat(fn, js::String(": give either 'multName' or 'multLevs', not both")));  // emmGrid.ts:1292
-      }  // emmGrid.ts:1292
-      js::Array<std::tuple<js::String, js::Array<std::variant<double, js::String>>>> entries = js::cast<js::Array<std::tuple<js::String, js::Array<std::variant<double, js::String>>>>>(js::Object_entries(js::deref(options, "multLevs")->multLevs));  // emmGrid.ts:1293
-      if (((js::length(entries) == 0.0) || entries.some([&](std::tuple<js::String, js::Array<std::variant<double, js::String>>> __p158) -> bool { js::Array<std::variant<double, js::String>> lv = std::get<1>(__p158); return (!js::Array_isArray(lv) || (js::length_as<js::Array<js::Value>>(lv) == 0.0)); }))) {
-        throw js::RangeError(js::concat(fn, js::String(": 'multLevs' must name one or more factors, each with its levels")));  // emmGrid.ts:1294
-      }  // emmGrid.ts:1294
-      for (std::tuple<js::String, js::Array<std::variant<double, js::String>>> __e159 : js::arg_copy(entries)) {
-        js::String nm = std::get<0>(__e159);
-        js::Array<std::variant<double, js::String>> lv = std::get<1>(__e159);
+        throw js::RangeError(js::concat(fn, js::String(": give either 'multName' or 'multLevs', not both")));  // emmGrid.ts:1304
+      }  // emmGrid.ts:1304
+      js::Array<std::tuple<js::String, js::Array<std::variant<double, js::String>>>> entries = js::cast<js::Array<std::tuple<js::String, js::Array<std::variant<double, js::String>>>>>(js::Object_entries(js::deref(options, "multLevs")->multLevs));  // emmGrid.ts:1305
+      if (((js::length(entries) == 0.0) || entries.some([&](std::tuple<js::String, js::Array<std::variant<double, js::String>>> __p159) -> bool { js::Array<std::variant<double, js::String>> lv = std::get<1>(__p159); return (!js::Array_isArray(lv) || (js::length_as<js::Array<js::Value>>(lv) == 0.0)); }))) {
+        throw js::RangeError(js::concat(fn, js::String(": 'multLevs' must name one or more factors, each with its levels")));  // emmGrid.ts:1306
+      }  // emmGrid.ts:1306
+      for (std::tuple<js::String, js::Array<std::variant<double, js::String>>> __e160 : js::arg_copy(entries)) {
+        js::String nm = std::get<0>(__e160);
+        js::Array<std::variant<double, js::String>> lv = std::get<1>(__e160);
         if (gvars.some([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return (js::deref(v, "name")->name == nm); })) {
-          throw js::RangeError(js::concat(fn, js::String(": the factor '"), nm, js::String("' of 'multLevs' is a variable of the model")));  // emmGrid.ts:1296
-        }  // emmGrid.ts:1296
+          throw js::RangeError(js::concat(fn, js::String(": the factor '"), nm, js::String("' of 'multLevs' is a variable of the model")));  // emmGrid.ts:1308
+        }  // emmGrid.ts:1308
         if ((js::Set<js::String>(js::cast<js::Array<js::String>>(lv.map([](const auto& __v) { return js::to_string(__v); }))).size() != js::length(lv))) {
-          throw js::RangeError(js::concat(fn, js::String(": the levels of '"), nm, js::String("' in 'multLevs' must be distinct")));  // emmGrid.ts:1297
-        }  // emmGrid.ts:1297
-      }  // emmGrid.ts:1295
-      double total = js::cast<double>(entries.reduce([&](double k, std::tuple<js::String, js::Array<std::variant<double, js::String>>> __p160) -> double { js::Array<std::variant<double, js::String>> lv = std::get<1>(__p160); return (k * js::length(lv)); }, 1.0));  // emmGrid.ts:1299
+          throw js::RangeError(js::concat(fn, js::String(": the levels of '"), nm, js::String("' in 'multLevs' must be distinct")));  // emmGrid.ts:1309
+        }  // emmGrid.ts:1309
+      }  // emmGrid.ts:1307
+      double total = js::cast<double>(entries.reduce([&](double k, std::tuple<js::String, js::Array<std::variant<double, js::String>>> __p161) -> double { js::Array<std::variant<double, js::String>> lv = std::get<1>(__p161); return (k * js::length(lv)); }, 1.0));  // emmGrid.ts:1311
       if ((total != js::length_as<js::Array<js::String>>(js::deref(model, "responses")->responses))) {
-        throw js::RangeError(js::concat(fn, js::String(": 'multLevs' has "), total, js::String(" combinations of levels, the response "), js::length_as<js::Array<js::String>>(js::deref(model, "responses")->responses), js::String(" columns")));  // emmGrid.ts:1300
-      }  // emmGrid.ts:1300
-      for (std::tuple<js::String, js::Array<std::variant<double, js::String>>> __e161 : js::arg_copy(entries)) {
-        js::String nm = std::get<0>(__e161);
-        js::Array<std::variant<double, js::String>> lv = std::get<1>(__e161);
-        gvars.push([&]() { auto __o162 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o162->name = nm; __o162->levels = js::array_lit<std::variant<double, js::String>>{js::spread(lv)}.a; __o162->counted = true; __o162->numeric = false; return __o162; }());  // emmGrid.ts:1301
-      }  // emmGrid.ts:1301
-      (multVars = js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(entries.map([&](std::tuple<js::String, js::Array<std::variant<double, js::String>>> __p163) -> js::String { js::String nm = std::get<0>(__p163); return nm; }))));  // emmGrid.ts:1302
-    }  // emmGrid.ts:1291
+        throw js::RangeError(js::concat(fn, js::String(": 'multLevs' has "), total, js::String(" combinations of levels, the response "), js::length_as<js::Array<js::String>>(js::deref(model, "responses")->responses), js::String(" columns")));  // emmGrid.ts:1312
+      }  // emmGrid.ts:1312
+      for (std::tuple<js::String, js::Array<std::variant<double, js::String>>> __e162 : js::arg_copy(entries)) {
+        js::String nm = std::get<0>(__e162);
+        js::Array<std::variant<double, js::String>> lv = std::get<1>(__e162);
+        gvars.push([&]() { auto __o163 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o163->name = nm; __o163->levels = js::array_lit<std::variant<double, js::String>>{js::spread(lv)}.a; __o163->counted = true; __o163->numeric = false; return __o163; }());  // emmGrid.ts:1313
+      }  // emmGrid.ts:1313
+      (multVars = js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(entries.map([&](std::tuple<js::String, js::Array<std::variant<double, js::String>>> __p164) -> js::String { js::String nm = std::get<0>(__p164); return nm; }))));  // emmGrid.ts:1314
+    }  // emmGrid.ts:1303
     else {
-      js::String nm = js::nullish<js::String>(js::deref(options, "multName")->multName, [&]() { return js::String("rep.meas"); });  // emmGrid.ts:1304
-      gvars.push([&]() { auto __o164 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o164->name = nm; __o164->levels = js::cast<js::Array<std::variant<double, js::String>>>(js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(js::deref(model, "responses")->responses))}.a); __o164->counted = true; __o164->numeric = false; return __o164; }());  // emmGrid.ts:1305
-      (multVars = js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{nm}));  // emmGrid.ts:1306
+      js::String nm = js::nullish<js::String>(js::deref(options, "multName")->multName, [&]() { return js::String("rep.meas"); });  // emmGrid.ts:1316
+      gvars.push([&]() { auto __o165 = js::make<::rs::_anon::buildGrid_gvarsItem>(); __o165->name = nm; __o165->levels = js::cast<js::Array<std::variant<double, js::String>>>(js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(js::deref(model, "responses")->responses))}.a); __o165->counted = true; __o165->numeric = false; return __o165; }());  // emmGrid.ts:1317
+      (multVars = js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{nm}));  // emmGrid.ts:1318
     }
-  }  // emmGrid.ts:1290
+  }  // emmGrid.ts:1302
   else {
     if (!js::is_undefined(js::deref(options, "multLevs")->multLevs)) {
-      throw js::RangeError(js::concat(fn, js::String(": 'multLevs' is for multivariate responses (manova fits)")));  // emmGrid.ts:1308
-    }  // emmGrid.ts:1308
+      throw js::RangeError(js::concat(fn, js::String(": 'multLevs' is for multivariate responses (manova fits)")));  // emmGrid.ts:1320
+    }  // emmGrid.ts:1320
   }
   if (!js::is_undefined(pseudoName)) {
-    js::Array<js::String> all = ((js::cast<js::String>(pseudoName) == js::String("cut")) ? js::deref(js::cast<js::Obj<::rs::models::emmOrdinal::OrdinalInfo>>(ord), "cuts")->cuts : js::deref(js::cast<js::Obj<::rs::models::emmOrdinal::OrdinalInfo>>(ord), "categories")->categories);  // emmGrid.ts:1310
-    js::Opt<js::Array<std::variant<double, js::String>>> given = js::get_opt(at, js::cast<js::String>(pseudoName));  // emmGrid.ts:1311
+    js::Array<js::String> all = ((js::cast<js::String>(pseudoName) == js::String("cut")) ? js::deref(js::cast<js::Obj<::rs::models::emmOrdinal::OrdinalInfo>>(ord), "cuts")->cuts : js::deref(js::cast<js::Obj<::rs::models::emmOrdinal::OrdinalInfo>>(ord), "categories")->categories);  // emmGrid.ts:1322
+    js::Opt<js::Array<std::variant<double, js::String>>> given = js::get_opt(at, js::cast<js::String>(pseudoName));  // emmGrid.ts:1323
     if (!js::is_undefined(given)) {
       for (std::variant<double, js::String> l : js::arg_copy(js::cast<js::Array<std::variant<double, js::String>>>(given))) {
         if (!all.includes(js::to_string(l))) {
-          throw js::RangeError(js::concat(fn, js::String(": '"), js::to_string(l), js::String("' is not a level of '"), pseudoName, js::String("'")));  // emmGrid.ts:1312
-        }  // emmGrid.ts:1312
-      }  // emmGrid.ts:1312
-    }  // emmGrid.ts:1312
-    js::Obj<::rs::_anon::buildGrid_pv> pv = [&]() { auto __o165 = js::make<::rs::_anon::buildGrid_pv>(); __o165->name = js::cast<js::String>(pseudoName); __o165->levels = js::cast<js::Array<std::variant<double, js::String>>>(js::cast<js::Array<js::String>>((js::nullish<js::Array<std::variant<double, js::String>>>(given, [&]() { return js::cast<js::Array<std::variant<double, js::String>>>(all); })).map([](const auto& __v) { return js::to_string(__v); }))); __o165->counted = true; __o165->numeric = false; return __o165; }();  // emmGrid.ts:1313
+          throw js::RangeError(js::concat(fn, js::String(": '"), js::to_string(l), js::String("' is not a level of '"), pseudoName, js::String("'")));  // emmGrid.ts:1324
+        }  // emmGrid.ts:1324
+      }  // emmGrid.ts:1324
+    }  // emmGrid.ts:1324
+    js::Obj<::rs::_anon::buildGrid_pv> pv = [&]() { auto __o166 = js::make<::rs::_anon::buildGrid_pv>(); __o166->name = js::cast<js::String>(pseudoName); __o166->levels = js::cast<js::Array<std::variant<double, js::String>>>(js::cast<js::Array<js::String>>((js::nullish<js::Array<std::variant<double, js::String>>>(given, [&]() { return js::cast<js::Array<std::variant<double, js::String>>>(all); })).map([](const auto& __v) { return js::to_string(__v); }))); __o166->counted = true; __o166->numeric = false; return __o166; }();  // emmGrid.ts:1325
     if ((js::cast<js::String>(pseudoName) == js::String("cut"))) {
-      gvars.push(js::cast<js::Obj<::rs::_anon::buildGrid_gvarsItem>>(pv));  // emmGrid.ts:1315
-    }  // emmGrid.ts:1315
-    else {
-      gvars.unshift(js::cast<js::Obj<::rs::_anon::buildGrid_gvarsItem>>(pv));  // emmGrid.ts:1316
-    }
-  }  // emmGrid.ts:1309
-  for (js::String nm : js::arg_copy(nuisance)) {
-    js::Opt<js::Obj<::rs::_anon::buildGrid_gvarsItem>> g = gvars.find([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return (js::deref(v, "name")->name == nm); });  // emmGrid.ts:1319
-    if ((js::is_undefined(g) || !js::deref(js::opt_ref(g), "counted")->counted)) {
-      throw js::RangeError(js::concat(fn, js::String(": nuisance '"), nm, js::String("' must be a factor of the model")));  // emmGrid.ts:1320
-    }  // emmGrid.ts:1320
-  }  // emmGrid.ts:1318
-  if (!js::is_undefined(js::deref(options, "counterfactuals")->counterfactuals)) {
-    js::Array<js::String> cfNames = (js::is_string(js::deref(options, "counterfactuals")->counterfactuals) ? js::Array<js::String>{js::cast<js::String>(js::deref(options, "counterfactuals")->counterfactuals)} : js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(js::deref(options, "counterfactuals")->counterfactuals))}.a);  // emmGrid.ts:1324
-    if ((js::length(cfNames) == 0.0)) {
-      throw js::RangeError(js::concat(fn, js::String(": 'counterfactuals' names no variable")));  // emmGrid.ts:1325
-    }  // emmGrid.ts:1325
-    if ((!js::is_undefined(ord) || !js::is_undefined(js::deref(model, "responses")->responses))) {
-      throw js::RangeError(js::concat(fn, js::String(": 'counterfactuals' is not supported for ordinal and multivariate fits")));  // emmGrid.ts:1326
-    }  // emmGrid.ts:1326
-    if ((((js::length(nuisance) > 0.0) || ((!js::is_undefined(js::deref(options, "nesting")->nesting) && !js::is_null(js::deref(options, "nesting")->nesting)))) || !js::is_undefined(js::deref(options, "regrid")->regrid))) {
-      throw js::RangeError(js::concat(fn, js::String(": 'counterfactuals' cannot be combined with 'nuisance', 'nesting' or 'regrid'")));  // emmGrid.ts:1327
+      gvars.push(js::cast<js::Obj<::rs::_anon::buildGrid_gvarsItem>>(pv));  // emmGrid.ts:1327
     }  // emmGrid.ts:1327
-    js::Array<js::Obj<::rs::models::emmGrid::CounterfactualVar>> cfVars = js::cast<js::Array<js::Obj<::rs::models::emmGrid::CounterfactualVar>>>(cfNames.map([&](js::String nm) -> js::Obj<::rs::models::emmGrid::CounterfactualVar> {
-  js::Opt<js::Obj<::rs::_anon::buildGrid_gvarsItem>> v = gvars.find([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> x) -> bool { return (js::deref(x, "name")->name == nm); });  // emmGrid.ts:1329
-  if (js::is_undefined(v)) {
-    throw js::RangeError(js::concat(fn, js::String(": counterfactual '"), nm, js::String("' is not a variable of the model")));  // emmGrid.ts:1330
+    else {
+      gvars.unshift(js::cast<js::Obj<::rs::_anon::buildGrid_gvarsItem>>(pv));  // emmGrid.ts:1328
+    }
+  }  // emmGrid.ts:1321
+  for (js::String nm : js::arg_copy(nuisance)) {
+    js::Opt<js::Obj<::rs::_anon::buildGrid_gvarsItem>> g = gvars.find([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return (js::deref(v, "name")->name == nm); });  // emmGrid.ts:1331
+    if ((js::is_undefined(g) || !js::deref(js::opt_ref(g), "counted")->counted)) {
+      throw js::RangeError(js::concat(fn, js::String(": nuisance '"), nm, js::String("' must be a factor of the model")));  // emmGrid.ts:1332
+    }  // emmGrid.ts:1332
   }  // emmGrid.ts:1330
-  return [&]() { auto __o166 = js::make<::rs::models::emmGrid::CounterfactualVar>(); __o166->name = nm; __o166->levels = js::deref(js::opt_ref(v), "levels")->levels; __o166->numeric = js::deref(js::opt_ref(v), "numeric")->numeric; if (js::deref(js::opt_ref(v), "counted")->counted) { __o166->actual = js::cast<js::Opt<js::Array<std::variant<double, js::String>>>>(js::deref(js::opt_ref(v), "levels")->levels); } return __o166; }();  // emmGrid.ts:1333
-}));  // emmGrid.ts:1328
-    js::Array<js::String> unused = js::Object_keys(at).filter([&](js::String nm) -> bool { return !cfNames.includes(nm); });  // emmGrid.ts:1336
-    if ((js::length(unused) > 0.0)) {
-      throw js::RangeError(js::concat(fn, js::String(": 'at' has no effect on "), js::cast<js::Array<js::String>>(unused.map([&](js::String nm) -> js::String { return js::concat(js::String("'"), nm, js::String("'")); })).join(js::String(", ")), js::String(" with 'counterfactuals': variables that are not counterfactuals keep their observed values")));  // emmGrid.ts:1337
+  if (!js::is_undefined(js::deref(options, "counterfactuals")->counterfactuals)) {
+    js::Array<js::String> cfNames = (js::is_string(js::deref(options, "counterfactuals")->counterfactuals) ? js::Array<js::String>{js::cast<js::String>(js::deref(options, "counterfactuals")->counterfactuals)} : js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(js::deref(options, "counterfactuals")->counterfactuals))}.a);  // emmGrid.ts:1336
+    if ((js::length(cfNames) == 0.0)) {
+      throw js::RangeError(js::concat(fn, js::String(": 'counterfactuals' names no variable")));  // emmGrid.ts:1337
     }  // emmGrid.ts:1337
-    if (js::is_undefined(js::deref(::rs::models::emmGrid::gridHooks, "counterfactuals")->counterfactuals)) {
-      throw js::Error(js::concat(fn, js::String(": 'counterfactuals' needs src/models/emmeans.ts")));  // emmGrid.ts:1338
+    if ((!js::is_undefined(ord) || !js::is_undefined(js::deref(model, "responses")->responses))) {
+      throw js::RangeError(js::concat(fn, js::String(": 'counterfactuals' is not supported for ordinal and multivariate fits")));  // emmGrid.ts:1338
     }  // emmGrid.ts:1338
-    js::Obj<::rs::models::emmGrid::EmmGrid> g = js::cast<std::function<js::Obj<::rs::models::emmGrid::EmmGrid>(js::String, js::Obj<::rs::models::emmGrid::EmmModel>, js::Array<js::Obj<::rs::models::emmGrid::CounterfactualVar>>, js::Array<js::String>, js::Obj<::rs::models::emmGrid::RefGridOptions>, js::Array<js::String>)>>(js::deref(::rs::models::emmGrid::gridHooks, "counterfactuals")->counterfactuals)(fn, model, cfVars, js::cast<js::Array<js::String>>(gvars.map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; })), options, ::rs::models::emmGrid::fitWarnings(fit));  // emmGrid.ts:1339
+    if ((((js::length(nuisance) > 0.0) || ((!js::is_undefined(js::deref(options, "nesting")->nesting) && !js::is_null(js::deref(options, "nesting")->nesting)))) || !js::is_undefined(js::deref(options, "regrid")->regrid))) {
+      throw js::RangeError(js::concat(fn, js::String(": 'counterfactuals' cannot be combined with 'nuisance', 'nesting' or 'regrid'")));  // emmGrid.ts:1339
+    }  // emmGrid.ts:1339
+    js::Array<js::Obj<::rs::models::emmGrid::CounterfactualVar>> cfVars = js::cast<js::Array<js::Obj<::rs::models::emmGrid::CounterfactualVar>>>(cfNames.map([&](js::String nm) -> js::Obj<::rs::models::emmGrid::CounterfactualVar> {
+  js::Opt<js::Obj<::rs::_anon::buildGrid_gvarsItem>> v = gvars.find([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> x) -> bool { return (js::deref(x, "name")->name == nm); });  // emmGrid.ts:1341
+  if (js::is_undefined(v)) {
+    throw js::RangeError(js::concat(fn, js::String(": counterfactual '"), nm, js::String("' is not a variable of the model")));  // emmGrid.ts:1342
+  }  // emmGrid.ts:1342
+  return [&]() { auto __o167 = js::make<::rs::models::emmGrid::CounterfactualVar>(); __o167->name = nm; __o167->levels = js::deref(js::opt_ref(v), "levels")->levels; __o167->numeric = js::deref(js::opt_ref(v), "numeric")->numeric; if (js::deref(js::opt_ref(v), "counted")->counted) { __o167->actual = js::cast<js::Opt<js::Array<std::variant<double, js::String>>>>(js::deref(js::opt_ref(v), "levels")->levels); } return __o167; }();  // emmGrid.ts:1345
+}));  // emmGrid.ts:1340
+    js::Array<js::String> unused = js::Object_keys(at).filter([&](js::String nm) -> bool { return !cfNames.includes(nm); });  // emmGrid.ts:1348
+    if ((js::length(unused) > 0.0)) {
+      throw js::RangeError(js::concat(fn, js::String(": 'at' has no effect on "), js::cast<js::Array<js::String>>(unused.map([&](js::String nm) -> js::String { return js::concat(js::String("'"), nm, js::String("'")); })).join(js::String(", ")), js::String(" with 'counterfactuals': variables that are not counterfactuals keep their observed values")));  // emmGrid.ts:1349
+    }  // emmGrid.ts:1349
+    if (js::is_undefined(js::deref(::rs::models::emmGrid::gridHooks, "counterfactuals")->counterfactuals)) {
+      throw js::Error(js::concat(fn, js::String(": 'counterfactuals' needs src/models/emmeans.ts")));  // emmGrid.ts:1350
+    }  // emmGrid.ts:1350
+    js::Obj<::rs::models::emmGrid::EmmGrid> g = js::cast<std::function<js::Obj<::rs::models::emmGrid::EmmGrid>(js::String, js::Obj<::rs::models::emmGrid::EmmModel>, js::Array<js::Obj<::rs::models::emmGrid::CounterfactualVar>>, js::Array<js::String>, js::Obj<::rs::models::emmGrid::RefGridOptions>, js::Array<js::String>)>>(js::deref(::rs::models::emmGrid::gridHooks, "counterfactuals")->counterfactuals)(fn, model, cfVars, js::cast<js::Array<js::String>>(gvars.map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; })), options, ::rs::models::emmGrid::fitWarnings(fit));  // emmGrid.ts:1351
     if (!js::is_undefined(js::deref(options, "df")->df)) {
-      (js::deref(g, "df")->df = js::deref(options, "df")->df);  // emmGrid.ts:1340
-    }  // emmGrid.ts:1340
-    return g;  // emmGrid.ts:1341
-  }  // emmGrid.ts:1323
-  js::Array<js::String> factorNames = js::cast<js::Array<js::String>>(gvars.filter([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return js::seq(js::deref(v, "factor")->factor, true); }).map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; }));  // emmGrid.ts:1345
-  js::Array<js::String> covNames = js::cast<js::Array<js::String>>(gvars.filter([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return ((!js::seq(js::deref(v, "factor")->factor, true) && js::deref(v, "numeric")->numeric) && (js::length(js::deref(v, "levels")->levels) > 1.0)); }).map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; }));  // emmGrid.ts:1348
-  js::Array<js::String> keptNames = js::cast<js::Array<js::String>>(gvars.filter([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return (((!js::seq(js::deref(v, "factor")->factor, true) && js::deref(v, "counted")->counted) && js::deref(v, "numeric")->numeric) && (js::length(js::deref(v, "levels")->levels) > 1.0)); }).map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; }));  // emmGrid.ts:1354
+      (js::deref(g, "df")->df = js::deref(options, "df")->df);  // emmGrid.ts:1352
+    }  // emmGrid.ts:1352
+    return g;  // emmGrid.ts:1353
+  }  // emmGrid.ts:1335
+  js::Array<js::String> factorNames = js::cast<js::Array<js::String>>(gvars.filter([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return js::seq(js::deref(v, "factor")->factor, true); }).map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; }));  // emmGrid.ts:1357
+  js::Array<js::String> covNames = js::cast<js::Array<js::String>>(gvars.filter([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return ((!js::seq(js::deref(v, "factor")->factor, true) && js::deref(v, "numeric")->numeric) && (js::length(js::deref(v, "levels")->levels) > 1.0)); }).map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; }));  // emmGrid.ts:1360
+  js::Array<js::String> keptNames = js::cast<js::Array<js::String>>(gvars.filter([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return (((!js::seq(js::deref(v, "factor")->factor, true) && js::deref(v, "counted")->counted) && js::deref(v, "numeric")->numeric) && (js::length(js::deref(v, "levels")->levels) > 1.0)); }).map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; }));  // emmGrid.ts:1366
   auto keptNesting = [&]() -> js::Dict<js::Array<js::String>> {
   if ((js::length(keptNames) == 0.0)) {
-    return [&]() { js::Dict<js::Array<js::String>> __o168;  return __o168; }();  // emmGrid.ts:1356
-  }  // emmGrid.ts:1356
-  js::Array<js::String> names = js::array_lit<js::String>{js::spread(factorNames.filter([&](js::String n) -> bool { return !nuisance.includes(n); })), js::spread(keptNames)}.a;  // emmGrid.ts:1357
-  js::Dict<js::Array<js::String>> nest = ::rs::models::emmGrid::detectNesting(model, data, names, js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(gvars.map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; })).filter([&](js::String n) -> bool { return names.includes(n); })));  // emmGrid.ts:1358
-  return js::Object_fromEntries<js::Dict<js::Array<js::String>>>(nest.entries().filter([&](std::tuple<js::String, js::Array<js::String>> __p169) -> bool { js::String n = std::get<0>(__p169); return keptNames.includes(n); }));  // emmGrid.ts:1359
-};  // emmGrid.ts:1355
-  bool nestGiven = !js::is_undefined(js::deref(options, "nesting")->nesting);  // emmGrid.ts:1361
-  js::Dict<js::Array<js::String>> nesting = (js::is_null(js::deref(options, "nesting")->nesting) ? js::cast<js::Dict<js::Array<js::String>>>(js::Value(js::Dict<js::Value>())) : (nestGiven ? ::rs::models::emmGrid::parseNesting(fn, js::arg_copy(js::cast<std::variant<js::Array<js::String>, js::Dict<std::variant<js::Array<js::String>, js::String>>, js::String>>(js::deref(options, "nesting")->nesting)), js::arg_copy(js::cast<js::Array<js::String>>(gvars.map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; })))) : [&]() { js::Dict<js::Array<js::String>> __o171; js::spread_fields(__o171, ::rs::models::emmGrid::detectNesting(model, data, factorNames, js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(gvars.map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; })).filter([&](js::String n) -> bool { return (factorNames.includes(n) || covNames.includes(n)); })))); js::spread_fields(__o171, js::fn_of(keptNesting, "keptNesting")()); return __o171; }()));  // emmGrid.ts:1362
+    return [&]() { js::Dict<js::Array<js::String>> __o169;  return __o169; }();  // emmGrid.ts:1368
+  }  // emmGrid.ts:1368
+  js::Array<js::String> names = js::array_lit<js::String>{js::spread(factorNames.filter([&](js::String n) -> bool { return !nuisance.includes(n); })), js::spread(keptNames)}.a;  // emmGrid.ts:1369
+  js::Dict<js::Array<js::String>> nest = ::rs::models::emmGrid::detectNesting(model, data, names, js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(gvars.map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; })).filter([&](js::String n) -> bool { return names.includes(n); })));  // emmGrid.ts:1370
+  return js::Object_fromEntries<js::Dict<js::Array<js::String>>>(nest.entries().filter([&](std::tuple<js::String, js::Array<js::String>> __p170) -> bool { js::String n = std::get<0>(__p170); return keptNames.includes(n); }));  // emmGrid.ts:1371
+};  // emmGrid.ts:1367
+  bool nestGiven = !js::is_undefined(js::deref(options, "nesting")->nesting);  // emmGrid.ts:1373
+  js::Dict<js::Array<js::String>> nesting = (js::is_null(js::deref(options, "nesting")->nesting) ? js::cast<js::Dict<js::Array<js::String>>>(js::Value(js::Dict<js::Value>())) : (nestGiven ? ::rs::models::emmGrid::parseNesting(fn, js::arg_copy(js::cast<std::variant<js::Array<js::String>, js::Dict<std::variant<js::Array<js::String>, js::String>>, js::String>>(js::deref(options, "nesting")->nesting)), js::arg_copy(js::cast<js::Array<js::String>>(gvars.map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; })))) : [&]() { js::Dict<js::Array<js::String>> __o172; js::spread_fields(__o172, ::rs::models::emmGrid::detectNesting(model, data, factorNames, js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(gvars.map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; })).filter([&](js::String n) -> bool { return (factorNames.includes(n) || covNames.includes(n)); })))); js::spread_fields(__o172, js::fn_of(keptNesting, "keptNesting")()); return __o172; }()));  // emmGrid.ts:1374
   for (js::String nm : js::arg_copy(nuisance)) {
     if ((js::has_in(nesting, nm) || nesting.values().some([&](js::Array<js::String> gs) -> bool { return gs.includes(nm); }))) {
-      throw js::RangeError(js::concat(fn, js::String(": nuisance '"), nm, js::String("' cannot be a nested or a grouping factor")));  // emmGrid.ts:1364
-    }  // emmGrid.ts:1364
-  }  // emmGrid.ts:1363
-  js::Array<js::Obj<::rs::_anon::buildGrid_nestSetsItem>> nestSets = js::cast<js::Array<js::Obj<::rs::_anon::buildGrid_nestSetsItem>>>(nesting.entries().filter([&](std::tuple<js::String, js::Array<js::String>> __p172) -> bool { js::String n = std::get<0>(__p172); js::Array<js::String> gs = std::get<1>(__p172); return !js::array_lit<js::String>{n, js::spread(gs)}.a.some([&](js::String x) -> bool { return (covNames.includes(x) && !keptNames.includes(x)); }); }).map([&](std::tuple<js::String, js::Array<js::String>> __p173) -> js::Obj<::rs::_anon::buildGrid_nestSetsItem> {
-  js::String n = std::get<0>(__p173);
-  js::Array<js::String> gs = std::get<1>(__p173);
-  js::Array<js::String> vs = js::array_lit<js::String>{n, js::spread(gs)}.a;  // emmGrid.ts:1369
-  js::Set<js::String> set = js::Set<js::String>();  // emmGrid.ts:1370
-  double nD = js::nullish<double>([&]() -> js::Opt<double> { auto __o174 = js::get_opt(data.values(), js::ii(0.0)); if (js::is_nullish(__o174)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o174))); }(), [&]() { return 0.0; });  // emmGrid.ts:1371
+      throw js::RangeError(js::concat(fn, js::String(": nuisance '"), nm, js::String("' cannot be a nested or a grouping factor")));  // emmGrid.ts:1376
+    }  // emmGrid.ts:1376
+  }  // emmGrid.ts:1375
+  js::Array<js::Obj<::rs::_anon::buildGrid_nestSetsItem>> nestSets = js::cast<js::Array<js::Obj<::rs::_anon::buildGrid_nestSetsItem>>>(nesting.entries().filter([&](std::tuple<js::String, js::Array<js::String>> __p173) -> bool { js::String n = std::get<0>(__p173); js::Array<js::String> gs = std::get<1>(__p173); return !js::array_lit<js::String>{n, js::spread(gs)}.a.some([&](js::String x) -> bool { return (covNames.includes(x) && !keptNames.includes(x)); }); }).map([&](std::tuple<js::String, js::Array<js::String>> __p174) -> js::Obj<::rs::_anon::buildGrid_nestSetsItem> {
+  js::String n = std::get<0>(__p174);
+  js::Array<js::String> gs = std::get<1>(__p174);
+  js::Array<js::String> vs = js::array_lit<js::String>{n, js::spread(gs)}.a;  // emmGrid.ts:1381
+  js::Set<js::String> set = js::Set<js::String>();  // emmGrid.ts:1382
+  double nD = js::nullish<double>([&]() -> js::Opt<double> { auto __o175 = js::get_opt(data.values(), js::ii(0.0)); if (js::is_nullish(__o175)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o175))); }(), [&]() { return 0.0; });  // emmGrid.ts:1383
   for (double i = 0.0; (i < nD); i++) {
-    js::cast<js::Set<js::String>>(set.add(js::cast<js::Array<js::String>>(vs.map([&](js::String x) -> js::String { return ::rs::models::emmGrid::keyText(js::arg_copy(js::cast<js::Value>(js::visit_as<js::Opt<std::variant<bool, double, js::Null, js::String>>>(js::get(data, x), [&](const auto& __v175) { return js::get(__v175, i); })))); })).join(js::String("\x00""", 1))));  // emmGrid.ts:1372
-  }  // emmGrid.ts:1372
-  return [&]() { auto __o176 = js::make<::rs::_anon::buildGrid_nestSetsItem>(); __o176->vs = vs; __o176->set = set; return __o176; }();  // emmGrid.ts:1373
-}));  // emmGrid.ts:1368
-  double nAll = js::cast<double>(gvars.reduce([&](double n, js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> double { return (n * js::length(js::deref(v, "levels")->levels)); }, 1.0));  // emmGrid.ts:1377
-  js::Dict<js::Array<std::variant<double, js::String>>> grid = js::Object_fromEntries<js::Dict<js::Array<std::variant<double, js::String>>>>(js::cast<js::Array<std::tuple<js::String, js::Array<std::variant<double, js::String>>>>>(gvars.map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> std::tuple<js::String, js::Array<std::variant<double, js::String>>> { return std::tuple<js::String, js::Array<std::variant<double, js::String>>>{js::deref(v, "name")->name, js::Array<std::variant<double, js::String>>{}}; })));  // emmGrid.ts:1378
-  js::Array<js::Array<double>> codes = js::Array<js::Array<double>>{};  // emmGrid.ts:1379
+    js::cast<js::Set<js::String>>(set.add(js::cast<js::Array<js::String>>(vs.map([&](js::String x) -> js::String { return ::rs::models::emmGrid::keyText(js::arg_copy(js::cast<js::Value>(js::visit_as<js::Opt<std::variant<bool, double, js::Null, js::String>>>(js::get(data, x), [&](const auto& __v176) { return js::get(__v176, i); })))); })).join(js::String("\x00""", 1))));  // emmGrid.ts:1384
+  }  // emmGrid.ts:1384
+  return [&]() { auto __o177 = js::make<::rs::_anon::buildGrid_nestSetsItem>(); __o177->vs = vs; __o177->set = set; return __o177; }();  // emmGrid.ts:1385
+}));  // emmGrid.ts:1380
+  double nAll = js::cast<double>(gvars.reduce([&](double n, js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> double { return (n * js::length(js::deref(v, "levels")->levels)); }, 1.0));  // emmGrid.ts:1389
+  js::Dict<js::Array<std::variant<double, js::String>>> grid = js::Object_fromEntries<js::Dict<js::Array<std::variant<double, js::String>>>>(js::cast<js::Array<std::tuple<js::String, js::Array<std::variant<double, js::String>>>>>(gvars.map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> std::tuple<js::String, js::Array<std::variant<double, js::String>>> { return std::tuple<js::String, js::Array<std::variant<double, js::String>>>{js::deref(v, "name")->name, js::Array<std::variant<double, js::String>>{}}; })));  // emmGrid.ts:1390
+  js::Array<js::Array<double>> codes = js::Array<js::Array<double>>{};  // emmGrid.ts:1391
   for (double r = 0.0; (r < nAll); r++) {
-    double k = r;  // emmGrid.ts:1381
+    double k = r;  // emmGrid.ts:1393
     js::Array<double> c = js::cast<js::Array<double>>(gvars.map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> double {
-  double ci = js::mod(k, js::length(js::deref(v, "levels")->levels));  // emmGrid.ts:1383
-  (k = js::Math::floor((k / js::length(js::deref(v, "levels")->levels))));  // emmGrid.ts:1384
-  return ci;  // emmGrid.ts:1385
-}));  // emmGrid.ts:1382
+  double ci = js::mod(k, js::length(js::deref(v, "levels")->levels));  // emmGrid.ts:1395
+  (k = js::Math::floor((k / js::length(js::deref(v, "levels")->levels))));  // emmGrid.ts:1396
+  return ci;  // emmGrid.ts:1397
+}));  // emmGrid.ts:1394
     if ((js::length(nestSets) > 0.0)) {
-      auto val = [&](js::String x) -> js::String { return js::to_string(js::get_opt(js::deref(js::cast<js::Obj<::rs::_anon::buildGrid_gvarsItem>>(gvars.find([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return (js::deref(v, "name")->name == x); })), "levels")->levels, js::get(c, gvars.findIndex([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return (js::deref(v, "name")->name == x); })))); };  // emmGrid.ts:1388
+      auto val = [&](js::String x) -> js::String { return js::to_string(js::get_opt(js::deref(js::cast<js::Obj<::rs::_anon::buildGrid_gvarsItem>>(gvars.find([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return (js::deref(v, "name")->name == x); })), "levels")->levels, js::get(c, gvars.findIndex([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return (js::deref(v, "name")->name == x); })))); };  // emmGrid.ts:1400
       if (!nestSets.every([&](js::Obj<::rs::_anon::buildGrid_nestSetsItem> ns) -> bool { return js::deref(ns, "set")->set.has(js::cast<js::Array<js::String>>(js::deref(ns, "vs")->vs.map(val)).join(js::String("\x00""", 1))); })) {
         continue;
-      }  // emmGrid.ts:1389
-    }  // emmGrid.ts:1387
-    codes.push(c);  // emmGrid.ts:1391
-    gvars.forEach([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v, double j) -> double { return js::get(grid, js::deref(v, "name")->name).push(js::get(js::deref(v, "levels")->levels, js::get(c, js::ii(j)))); });  // emmGrid.ts:1392
-  }  // emmGrid.ts:1380
-  double nRows = js::length(codes);  // emmGrid.ts:1394
-  js::Array<js::String> excludedNames = js::nullish<js::Array<js::String>>(multVars, [&]() { return ((js::is_undefined(pseudoName) ? js::cast<js::Array<js::String>>(js::Array<js::Value>{}) : js::Array<js::String>{js::cast<js::String>(pseudoName)})); });  // emmGrid.ts:1396
-  js::Array<double> counted = js::cast<js::Array<double>>(gvars.map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v, double j) -> double { return (((js::deref(v, "counted")->counted && !excludedNames.includes(js::deref(v, "name")->name)) ? j : (-1.0))); })).filter([&](double j) -> bool { return (j >= 0.0); });  // emmGrid.ts:1397
-  js::Map<js::String, double> freq = js::Map<js::String, double>();  // emmGrid.ts:1398
-  double nData = js::nullish<double>([&]() -> js::Opt<double> { auto __o177 = js::get_opt(data.values(), js::ii(0.0)); if (js::is_nullish(__o177)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o177))); }(), [&]() { return 0.0; });  // emmGrid.ts:1399
+      }  // emmGrid.ts:1401
+    }  // emmGrid.ts:1399
+    codes.push(c);  // emmGrid.ts:1403
+    gvars.forEach([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v, double j) -> double { return js::get(grid, js::deref(v, "name")->name).push(js::get(js::deref(v, "levels")->levels, js::get(c, js::ii(j)))); });  // emmGrid.ts:1404
+  }  // emmGrid.ts:1392
+  double nRows = js::length(codes);  // emmGrid.ts:1406
+  js::Array<js::String> excludedNames = js::nullish<js::Array<js::String>>(multVars, [&]() { return ((js::is_undefined(pseudoName) ? js::cast<js::Array<js::String>>(js::Array<js::Value>{}) : js::Array<js::String>{js::cast<js::String>(pseudoName)})); });  // emmGrid.ts:1408
+  js::Array<double> counted = js::cast<js::Array<double>>(gvars.map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v, double j) -> double { return (((js::deref(v, "counted")->counted && !excludedNames.includes(js::deref(v, "name")->name)) ? j : (-1.0))); })).filter([&](double j) -> bool { return (j >= 0.0); });  // emmGrid.ts:1409
+  js::Map<js::String, double> freq = js::Map<js::String, double>();  // emmGrid.ts:1410
+  double nData = js::nullish<double>([&]() -> js::Opt<double> { auto __o178 = js::get_opt(data.values(), js::ii(0.0)); if (js::is_nullish(__o178)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o178))); }(), [&]() { return 0.0; });  // emmGrid.ts:1411
   for (double i = 0.0; (i < nData); i++) {
     js::String key = js::cast<js::Array<js::String>>(counted.map([&](double j) -> js::String {
-  js::Opt<std::variant<bool, double, js::Null, js::String>> val = js::visit_as<js::Opt<std::variant<bool, double, js::Null, js::String>>>(js::get(data, js::deref(js::get(gvars, j), "name")->name), [&](const auto& __v178) { return js::get(__v178, i); });  // emmGrid.ts:1402
-  return (js::is_boolean(val) ? ((js::truthy(val) ? js::String("TRUE") : js::String("FALSE"))) : js::to_string(val));  // emmGrid.ts:1403
-})).join(js::String("\x00""", 1));  // emmGrid.ts:1401
-    js::cast<js::Map<js::String, double>>(freq.set(key, ((js::nullish<double>(js::cast<js::Opt<double>>(freq.get(key)), [&]() { return 0.0; })) + (js::nullish<double>([&]() -> js::Opt<double> { auto __o179 = js::deref(model, "rowWeights")->rowWeights; if (js::is_nullish(__o179)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o179), js::ii(i)); }(), [&]() { return 1.0; })))));  // emmGrid.ts:1405
-  }  // emmGrid.ts:1400
-  js::Array<double> weights = js::cast<js::Array<double>>(codes.map([&](js::Array<double> c) -> double { return js::nullish<double>(js::cast<js::Opt<double>>(freq.get(js::cast<js::Array<js::String>>(counted.map([&](double j) -> js::String { return js::to_string(js::get_opt(js::deref(js::get(gvars, j), "levels")->levels, js::get(c, j))); })).join(js::String("\x00""", 1)))), [&]() { return 0.0; }); }));  // emmGrid.ts:1407
+  js::Opt<std::variant<bool, double, js::Null, js::String>> val = js::visit_as<js::Opt<std::variant<bool, double, js::Null, js::String>>>(js::get(data, js::deref(js::get(gvars, j), "name")->name), [&](const auto& __v179) { return js::get(__v179, i); });  // emmGrid.ts:1414
+  return (js::is_boolean(val) ? ((js::truthy(val) ? js::String("TRUE") : js::String("FALSE"))) : js::to_string(val));  // emmGrid.ts:1415
+})).join(js::String("\x00""", 1));  // emmGrid.ts:1413
+    js::cast<js::Map<js::String, double>>(freq.set(key, ((js::nullish<double>(js::cast<js::Opt<double>>(freq.get(key)), [&]() { return 0.0; })) + (js::nullish<double>([&]() -> js::Opt<double> { auto __o180 = js::deref(model, "rowWeights")->rowWeights; if (js::is_nullish(__o180)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o180), js::ii(i)); }(), [&]() { return 1.0; })))));  // emmGrid.ts:1417
+  }  // emmGrid.ts:1412
+  js::Array<double> weights = js::cast<js::Array<double>>(codes.map([&](js::Array<double> c) -> double { return js::nullish<double>(js::cast<js::Opt<double>>(freq.get(js::cast<js::Array<js::String>>(counted.map([&](double j) -> js::String { return js::to_string(js::get_opt(js::deref(js::get(gvars, j), "levels")->levels, js::get(c, j))); })).join(js::String("\x00""", 1)))), [&]() { return 0.0; }); }));  // emmGrid.ts:1419
   js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> newdata = js::cast<js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>>(js::Object_fromEntries<js::Value>(js::cast<js::Array<std::variant<std::tuple<js::String, js::Array<double>>, std::tuple<js::String, std::variant<js::Array<bool>, js::Array<js::String>>>>>>(gvars.filter([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return !excludedNames.includes(js::deref(v, "name")->name); }).map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> std::variant<std::tuple<js::String, js::Array<double>>, std::tuple<js::String, std::variant<js::Array<bool>, js::Array<js::String>>>> {
-  js::Array<std::variant<double, js::String>> col = js::get(grid, js::deref(v, "name")->name);  // emmGrid.ts:1410
+  js::Array<std::variant<double, js::String>> col = js::get(grid, js::deref(v, "name")->name);  // emmGrid.ts:1422
   if (js::deref(v, "numeric")->numeric) {
-    return js::cast<std::variant<std::tuple<js::String, js::Array<double>>, std::tuple<js::String, std::variant<js::Array<bool>, js::Array<js::String>>>>>(std::tuple<js::String, js::Array<double>>{js::deref(v, "name")->name, js::cast<js::Array<double>>(col.map([](const auto& __v) { return js::to_number(__v); }))});  // emmGrid.ts:1411
-  }  // emmGrid.ts:1411
-  std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array> orig = js::get(data, js::deref(v, "name")->name);  // emmGrid.ts:1412
-  bool isBool = (!(js::is_float64array(orig)) && js::cast<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(orig).some([&](js::Opt<std::variant<bool, double, js::String>> x) -> bool { return js::is_boolean(x); }));  // emmGrid.ts:1413
-  return js::cast<std::variant<std::tuple<js::String, js::Array<double>>, std::tuple<js::String, std::variant<js::Array<bool>, js::Array<js::String>>>>>(std::tuple<js::String, std::variant<js::Array<bool>, js::Array<js::String>>>{js::deref(v, "name")->name, js::cast<std::variant<js::Array<bool>, js::Array<js::String>>>((isBool ? js::cast<std::variant<js::Array<bool>, js::Array<double>, js::Array<js::String>>>(js::cast<js::Array<bool>>(col.map([&](std::variant<double, js::String> x) -> bool { return js::seq(x, js::String("TRUE")); }))) : js::cast<std::variant<js::Array<bool>, js::Array<double>, js::Array<js::String>>>(js::cast<js::Array<js::String>>(col.map([](const auto& __v) { return js::to_string(__v); })))))});  // emmGrid.ts:1414
-}))));  // emmGrid.ts:1409
+    return js::cast<std::variant<std::tuple<js::String, js::Array<double>>, std::tuple<js::String, std::variant<js::Array<bool>, js::Array<js::String>>>>>(std::tuple<js::String, js::Array<double>>{js::deref(v, "name")->name, js::cast<js::Array<double>>(col.map([](const auto& __v) { return js::to_number(__v); }))});  // emmGrid.ts:1423
+  }  // emmGrid.ts:1423
+  std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array> orig = js::get(data, js::deref(v, "name")->name);  // emmGrid.ts:1424
+  bool isBool = (!(js::is_float64array(orig)) && js::cast<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(orig).some([&](js::Opt<std::variant<bool, double, js::String>> x) -> bool { return js::is_boolean(x); }));  // emmGrid.ts:1425
+  return js::cast<std::variant<std::tuple<js::String, js::Array<double>>, std::tuple<js::String, std::variant<js::Array<bool>, js::Array<js::String>>>>>(std::tuple<js::String, std::variant<js::Array<bool>, js::Array<js::String>>>{js::deref(v, "name")->name, js::cast<std::variant<js::Array<bool>, js::Array<js::String>>>((isBool ? js::cast<std::variant<js::Array<bool>, js::Array<double>, js::Array<js::String>>>(js::cast<js::Array<bool>>(col.map([&](std::variant<double, js::String> x) -> bool { return js::seq(x, js::String("TRUE")); }))) : js::cast<std::variant<js::Array<bool>, js::Array<double>, js::Array<js::String>>>(js::cast<js::Array<js::String>>(col.map([](const auto& __v) { return js::to_string(__v); })))))});  // emmGrid.ts:1426
+}))));  // emmGrid.ts:1421
   for (js::Obj<::rs::_anon::buildGrid_gvarsItem> v : js::arg_copy(gvars)) {
     if (js::is_undefined(js::deref(v, "regressOn")->regressOn)) {
       continue;
-    }  // emmGrid.ts:1419
-    js::String rhs = js::s_trim(js::get(js::s_split(js::cast<js::String>(js::deref(v, "regressOn")->regressOn), js::String("~")), js::ii(1.0)));  // emmGrid.ts:1420
-    js::Array<js::String> used = js::cast<js::Array<js::String>>(js::array_lit<js::Value>{js::spread(js::s_matchAll(rhs, js::RegExp(::rs::models::formulaExpr::nameSource, js::String("gu"))))}.a.map([&](js::Value m) -> js::String { return js::cast<js::String>(js::prop(m, 0.0)); }));  // emmGrid.ts:1421
+    }  // emmGrid.ts:1431
+    js::String rhs = js::s_trim(js::get(js::s_split(js::cast<js::String>(js::deref(v, "regressOn")->regressOn), js::String("~")), js::ii(1.0)));  // emmGrid.ts:1432
+    js::Array<js::String> used = js::cast<js::Array<js::String>>(js::array_lit<js::Value>{js::spread(js::s_matchAll(rhs, js::RegExp(::rs::models::formulaExpr::nameSource, js::String("gu"))))}.a.map([&](js::Value m) -> js::String { return js::cast<js::String>(js::prop(m, 0.0)); }));  // emmGrid.ts:1433
     for (js::String u : js::arg_copy(used)) {
       if ((js::is_undefined(js::get_opt(data, u)) || js::is_undefined(js::get_opt(newdata, u)))) {
-        throw js::RangeError(js::concat(fn, js::String(": the variable '"), u, js::String("' in the 'covReduce' formula of '"), js::deref(v, "name")->name, js::String("' is not a variable of the grid")));  // emmGrid.ts:1422
-      }  // emmGrid.ts:1422
-    }  // emmGrid.ts:1422
-    js::Obj<::rs::models::lm::LmFormulaResult> fit = js::alt<js::Obj<::rs::models::lm::LmFormulaResult>>(::rs::models::lm::lm(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(js::concat(js::deref(v, "name")->name, js::String(" ~ "), rhs)), js::cast<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(data), js::cast<js::Opt<std::variant<js::Obj<::rs::models::lm::LmFormulaOptions>, js::Obj<::rs::models::lm::LmOptions>>>>((!zeroWeights ? [&]() { auto __o180 = js::make<::rs::models::lm::LmFormulaOptions>();  return __o180; }() : [&]() { auto __o181 = js::make<::rs::models::lm::LmFormulaOptions>(); __o181->weights = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array, js::String>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(rowWeights).map([&](double w) -> double { return (((w == 0.0) ? 0.0 : 1.0)); }))); return __o181; }()))));  // emmGrid.ts:1423
-    js::Array<double> values = js::deref(::rs::models::lm::predict(js::cast<js::Obj<::rs::models::lm::LmResult>>(fit), js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(newdata)), "fit")->fit;  // emmGrid.ts:1425
-    (js::ref(newdata, js::deref(v, "name")->name) = js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(values));  // emmGrid.ts:1426
-    (js::ref(grid, js::deref(v, "name")->name) = js::cast<js::Array<std::variant<double, js::String>>>(values));  // emmGrid.ts:1427
-  }  // emmGrid.ts:1418
-  for (std::tuple<js::String, double> __e183 : js::arg_copy(js::nullish<js::Dict<double>>(js::deref(extra, "covShift")->covShift, [&]() { return js::cast<js::Dict<double>>(std::variant<js::Array<double>, js::Dict<double>, js::Float64Array>(js::Dict<double>())); }).entries())) {
-    js::String name = std::get<0>(__e183);
-    double step = std::get<1>(__e183);
-    js::Array<double> values = js::cast<js::Array<double>>((js::cast<js::Array<double>>(js::get_opt(grid, name))).map([&](double x) -> double { return (x + step); }));  // emmGrid.ts:1431
-    (js::ref(newdata, name) = js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(values));  // emmGrid.ts:1432
-    (js::ref(grid, name) = js::cast<js::Array<std::variant<double, js::String>>>(values));  // emmGrid.ts:1433
-    js::Obj<::rs::_anon::buildGrid_gvarsItem> v = js::cast<js::Obj<::rs::_anon::buildGrid_gvarsItem>>(gvars.find([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> x) -> bool { return (js::deref(x, "name")->name == name); }));  // emmGrid.ts:1434
-    if (js::is_undefined(js::deref(v, "regressOn")->regressOn)) {
-      (js::deref(v, "levels")->levels = js::cast<js::Array<std::variant<double, js::String>>>(js::cast<js::Array<double>>((js::cast<js::Array<double>>(js::deref(v, "levels")->levels)).map([&](double x) -> double { return (x + step); }))));  // emmGrid.ts:1435
-    }  // emmGrid.ts:1435
+        throw js::RangeError(js::concat(fn, js::String(": the variable '"), u, js::String("' in the 'covReduce' formula of '"), js::deref(v, "name")->name, js::String("' is not a variable of the grid")));  // emmGrid.ts:1434
+      }  // emmGrid.ts:1434
+    }  // emmGrid.ts:1434
+    js::Obj<::rs::models::lm::LmFormulaResult> fit = js::alt<js::Obj<::rs::models::lm::LmFormulaResult>>(::rs::models::lm::lm(js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String>>(js::concat(js::deref(v, "name")->name, js::String(" ~ "), rhs)), js::cast<std::variant<js::Array<double>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(data), js::cast<js::Opt<std::variant<js::Obj<::rs::models::lm::LmFormulaOptions>, js::Obj<::rs::models::lm::LmOptions>>>>((!zeroWeights ? [&]() { auto __o181 = js::make<::rs::models::lm::LmFormulaOptions>();  return __o181; }() : [&]() { auto __o182 = js::make<::rs::models::lm::LmFormulaOptions>(); __o182->weights = js::cast<js::Opt<std::variant<js::Array<double>, js::Float64Array, js::String>>>(js::cast<js::Array<double>>(js::cast<js::Array<double>>(rowWeights).map([&](double w) -> double { return (((w == 0.0) ? 0.0 : 1.0)); }))); return __o182; }()))));  // emmGrid.ts:1435
+    js::Array<double> values = js::deref(::rs::models::lm::predict(js::cast<js::Obj<::rs::models::lm::LmResult>>(fit), js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array>>(newdata)), "fit")->fit;  // emmGrid.ts:1437
+    (js::ref(newdata, js::deref(v, "name")->name) = js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(values));  // emmGrid.ts:1438
+    (js::ref(grid, js::deref(v, "name")->name) = js::cast<js::Array<std::variant<double, js::String>>>(values));  // emmGrid.ts:1439
   }  // emmGrid.ts:1430
-  auto __d184 = (js::is_undefined(ord) ? js::deref(model, "rowsOf")->rowsOf(newdata) : js::cast<js::Obj<::rs::_anon::mixedNewRows_fixedPart>>([&]() { auto __o185 = js::make<::rs::_anon::buildGrid_Obj2>(); __o185->x = js::cast<js::Value>(js::Array<js::Array<double>>{}); __o185->offset = js::cast<js::Value>(js::Array<double>::of_length(nRows).fill(0.0)); return __o185; }()));  // emmGrid.ts:1437
-  js::Array<js::Array<double>> x = js::deref(__d184, "x")->x;
-  js::Array<double> rowOffset = js::deref(__d184, "offset")->offset;
-  bool replacesOrdinalOffset = ((!js::is_undefined(ord) && !js::is_undefined(js::deref(options, "offset")->offset)) && (((mode == std::string_view("latent", 6)) || (mode == std::string_view("linear.predictor", 16)))));  // emmGrid.ts:1440
+  for (std::tuple<js::String, double> __e184 : js::arg_copy(js::nullish<js::Dict<double>>(js::deref(extra, "covShift")->covShift, [&]() { return js::cast<js::Dict<double>>(std::variant<js::Array<double>, js::Dict<double>, js::Float64Array>(js::Dict<double>())); }).entries())) {
+    js::String name = std::get<0>(__e184);
+    double step = std::get<1>(__e184);
+    js::Array<double> values = js::cast<js::Array<double>>((js::cast<js::Array<double>>(js::get_opt(grid, name))).map([&](double x) -> double { return (x + step); }));  // emmGrid.ts:1443
+    (js::ref(newdata, name) = js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(values));  // emmGrid.ts:1444
+    (js::ref(grid, name) = js::cast<js::Array<std::variant<double, js::String>>>(values));  // emmGrid.ts:1445
+    js::Obj<::rs::_anon::buildGrid_gvarsItem> v = js::cast<js::Obj<::rs::_anon::buildGrid_gvarsItem>>(gvars.find([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> x) -> bool { return (js::deref(x, "name")->name == name); }));  // emmGrid.ts:1446
+    if (js::is_undefined(js::deref(v, "regressOn")->regressOn)) {
+      (js::deref(v, "levels")->levels = js::cast<js::Array<std::variant<double, js::String>>>(js::cast<js::Array<double>>((js::cast<js::Array<double>>(js::deref(v, "levels")->levels)).map([&](double x) -> double { return (x + step); }))));  // emmGrid.ts:1447
+    }  // emmGrid.ts:1447
+  }  // emmGrid.ts:1442
+  auto __d185 = (js::is_undefined(ord) ? js::deref(model, "rowsOf")->rowsOf(newdata) : js::cast<js::Obj<::rs::_anon::mixedNewRows_fixedPart>>([&]() { auto __o186 = js::make<::rs::_anon::buildGrid_Obj2>(); __o186->x = js::cast<js::Value>(js::Array<js::Array<double>>{}); __o186->offset = js::cast<js::Value>(js::Array<double>::of_length(nRows).fill(0.0)); return __o186; }()));  // emmGrid.ts:1449
+  js::Array<js::Array<double>> x = js::deref(__d185, "x")->x;
+  js::Array<double> rowOffset = js::deref(__d185, "offset")->offset;
+  bool replacesOrdinalOffset = ((!js::is_undefined(ord) && !js::is_undefined(js::deref(options, "offset")->offset)) && (((mode == std::string_view("latent", 6)) || (mode == std::string_view("linear.predictor", 16)))));  // emmGrid.ts:1452
   if (!js::is_undefined(multVars)) {
-    double k = js::length_as<js::Array<js::String>>(js::deref(model, "responses")->responses);  // emmGrid.ts:1444
-    double p0 = js::nullish<double>([&]() -> js::Opt<double> { auto __o186 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o186)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o186)); }(), [&]() { return 0.0; });  // emmGrid.ts:1445
-    js::Array<js::Obj<::rs::_anon::buildGrid_gvarsItem>> mv = js::cast<js::Array<js::Obj<::rs::_anon::buildGrid_gvarsItem>>>(js::cast<js::Array<js::String>>(multVars).map([&](js::String nm) -> js::Obj<::rs::_anon::buildGrid_gvarsItem> { return js::cast<js::Obj<::rs::_anon::buildGrid_gvarsItem>>(gvars.find([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return (js::deref(v, "name")->name == nm); })); }));  // emmGrid.ts:1446
+    double k = js::length_as<js::Array<js::String>>(js::deref(model, "responses")->responses);  // emmGrid.ts:1456
+    double p0 = js::nullish<double>([&]() -> js::Opt<double> { auto __o187 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o187)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o187)); }(), [&]() { return 0.0; });  // emmGrid.ts:1457
+    js::Array<js::Obj<::rs::_anon::buildGrid_gvarsItem>> mv = js::cast<js::Array<js::Obj<::rs::_anon::buildGrid_gvarsItem>>>(js::cast<js::Array<js::String>>(multVars).map([&](js::String nm) -> js::Obj<::rs::_anon::buildGrid_gvarsItem> { return js::cast<js::Obj<::rs::_anon::buildGrid_gvarsItem>>(gvars.find([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return (js::deref(v, "name")->name == nm); })); }));  // emmGrid.ts:1458
     (x = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row, double r) -> js::Array<double> {
-  double j = 0.0;  // emmGrid.ts:1448
-  double mult = 1.0;  // emmGrid.ts:1449
+  double j = 0.0;  // emmGrid.ts:1460
+  double mult = 1.0;  // emmGrid.ts:1461
   for (js::Obj<::rs::_anon::buildGrid_gvarsItem> v : js::arg_copy(mv)) {
-    (j += (js::deref(v, "levels")->levels.indexOf(js::get(js::get_row(grid, js::deref(v, "name")->name), js::ii(r))) * mult));  // emmGrid.ts:1451
-    (mult *= js::length(js::deref(v, "levels")->levels));  // emmGrid.ts:1452
-  }  // emmGrid.ts:1450
-  js::Array<double> out = js::Array<double>::of_length((k * p0)).fill(0.0);  // emmGrid.ts:1454
+    (j += (js::deref(v, "levels")->levels.indexOf(js::get(js::get_row(grid, js::deref(v, "name")->name), js::ii(r))) * mult));  // emmGrid.ts:1463
+    (mult *= js::length(js::deref(v, "levels")->levels));  // emmGrid.ts:1464
+  }  // emmGrid.ts:1462
+  js::Array<double> out = js::Array<double>::of_length((k * p0)).fill(0.0);  // emmGrid.ts:1466
   row.forEach([&](double v, double a) -> void {
-  (js::ref(out, ((j * p0) + a)) = v);  // emmGrid.ts:1456
-});  // emmGrid.ts:1455
-  return out;  // emmGrid.ts:1458
-})));  // emmGrid.ts:1447
-    (rowOffset = js::cast<js::Array<double>>(rowOffset.map([&]() -> double { return 0.0; })));  // emmGrid.ts:1460
-  }  // emmGrid.ts:1441
-  js::Opt<std::variant<js::Obj<::rs::_anon::ordinalRowsFor_Result2>, js::Obj<::rs::_anon::ordinalRowsFor_Result>>> ordinalResult = js::hole<js::Opt<std::variant<js::Obj<::rs::_anon::ordinalRowsFor_Result2>, js::Obj<::rs::_anon::ordinalRowsFor_Result>>>>();  // emmGrid.ts:1462
+  (js::ref(out, ((j * p0) + a)) = v);  // emmGrid.ts:1468
+});  // emmGrid.ts:1467
+  return out;  // emmGrid.ts:1470
+})));  // emmGrid.ts:1459
+    (rowOffset = js::cast<js::Array<double>>(rowOffset.map([&]() -> double { return 0.0; })));  // emmGrid.ts:1472
+  }  // emmGrid.ts:1453
+  js::Opt<std::variant<js::Obj<::rs::_anon::ordinalRowsFor_Result2>, js::Obj<::rs::_anon::ordinalRowsFor_Result>>> ordinalResult = js::hole<js::Opt<std::variant<js::Obj<::rs::_anon::ordinalRowsFor_Result2>, js::Obj<::rs::_anon::ordinalRowsFor_Result>>>>();  // emmGrid.ts:1474
   if (!js::is_undefined(ord)) {
-    js::Obj<::rs::models::emmOrdinal::OrdinalRows> ordRows = js::deref(js::cast<js::Obj<::rs::models::emmOrdinal::OrdinalInfo>>(ord), "rows")->rows(newdata, js::cast<js::Opt<bool>>((mode == std::string_view("scale", 5))));  // emmGrid.ts:1464
+    js::Obj<::rs::models::emmOrdinal::OrdinalRows> ordRows = js::deref(js::cast<js::Obj<::rs::models::emmOrdinal::OrdinalInfo>>(ord), "rows")->rows(newdata, js::cast<js::Opt<bool>>((mode == std::string_view("scale", 5))));  // emmGrid.ts:1476
     if (((replacesOrdinalOffset && js::seq(js::deref(js::opt_ref(ord), "centredScale")->centredScale, true)) && !js::seq(js::deref(options, "offset")->offset, 0.0))) {
-      throw js::RangeError(js::String("emmeans: 'offset' is not supported for a clm fit whose scale covariate lies far from 0; subtract its origin in the data"));  // emmGrid.ts:1465
-    }  // emmGrid.ts:1465
+      throw js::RangeError(js::String("emmeans: 'offset' is not supported for a clm fit whose scale covariate lies far from 0; subtract its origin in the data"));  // emmGrid.ts:1477
+    }  // emmGrid.ts:1477
     if (replacesOrdinalOffset) {
-      (js::deref(ordRows, "offset")->offset = js::cast<js::Array<double>>(js::deref(ordRows, "offset")->offset.map([&]() -> double { return js::cast<double>(js::deref(options, "offset")->offset); })));  // emmGrid.ts:1466
-    }  // emmGrid.ts:1466
-    (ordinalResult = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ordinalRowsFor_Result2>, js::Obj<::rs::_anon::ordinalRowsFor_Result>>>>(::rs::models::emmOrdinal::ordinalRowsFor(js::cast<js::Obj<::rs::models::emmOrdinal::OrdinalInfo>>(ord), mode, js::arg_copy(js::deref(model, "bhat")->bhat), ordRows, js::arg_copy(js::cast<js::Array<js::Opt<js::String>>>((js::is_undefined(pseudoName) ? js::cast<js::Array<js::String>>(js::Array<js::Opt<js::String>>{}) : (js::cast<js::Array<js::String>>(js::get(grid, js::cast<js::String>(pseudoName))))))), rescale)));  // emmGrid.ts:1467
-    if (js::visit_as<bool>(js::cast<std::variant<js::Obj<::rs::_anon::ordinalRowsFor_Result2>, js::Obj<::rs::_anon::ordinalRowsFor_Result>>>(ordinalResult), [&](const auto& __v187) { return __v187->linear; })) {
-      (x = js::deref(js::cast<js::Obj<::rs::_anon::ordinalRowsFor_Result>>(ordinalResult), "linfct")->linfct);  // emmGrid.ts:1468
-      (rowOffset = js::deref(js::cast<js::Obj<::rs::_anon::ordinalRowsFor_Result>>(ordinalResult), "offset")->offset);  // emmGrid.ts:1468
-    }  // emmGrid.ts:1468
+      (js::deref(ordRows, "offset")->offset = js::cast<js::Array<double>>(js::deref(ordRows, "offset")->offset.map([&]() -> double { return js::cast<double>(js::deref(options, "offset")->offset); })));  // emmGrid.ts:1478
+    }  // emmGrid.ts:1478
+    (ordinalResult = js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ordinalRowsFor_Result2>, js::Obj<::rs::_anon::ordinalRowsFor_Result>>>>(::rs::models::emmOrdinal::ordinalRowsFor(js::cast<js::Obj<::rs::models::emmOrdinal::OrdinalInfo>>(ord), mode, js::arg_copy(js::deref(model, "bhat")->bhat), ordRows, js::arg_copy(js::cast<js::Array<js::Opt<js::String>>>((js::is_undefined(pseudoName) ? js::cast<js::Array<js::String>>(js::Array<js::Opt<js::String>>{}) : (js::cast<js::Array<js::String>>(js::get(grid, js::cast<js::String>(pseudoName))))))), rescale)));  // emmGrid.ts:1479
+    if (js::visit_as<bool>(js::cast<std::variant<js::Obj<::rs::_anon::ordinalRowsFor_Result2>, js::Obj<::rs::_anon::ordinalRowsFor_Result>>>(ordinalResult), [&](const auto& __v188) { return __v188->linear; })) {
+      (x = js::deref(js::cast<js::Obj<::rs::_anon::ordinalRowsFor_Result>>(ordinalResult), "linfct")->linfct);  // emmGrid.ts:1480
+      (rowOffset = js::deref(js::cast<js::Obj<::rs::_anon::ordinalRowsFor_Result>>(ordinalResult), "offset")->offset);  // emmGrid.ts:1480
+    }  // emmGrid.ts:1480
     else {
-      (x = js::deref(js::cast<js::Obj<::rs::_anon::ordinalRowsFor_Result2>>(ordinalResult), "jac")->jac);  // emmGrid.ts:1469
-      (rowOffset = js::cast<js::Array<double>>(rowOffset.map([&]() -> double { return 0.0; })));  // emmGrid.ts:1469
+      (x = js::deref(js::cast<js::Obj<::rs::_anon::ordinalRowsFor_Result2>>(ordinalResult), "jac")->jac);  // emmGrid.ts:1481
+      (rowOffset = js::cast<js::Array<double>>(rowOffset.map([&]() -> double { return 0.0; })));  // emmGrid.ts:1481
     }
-  }  // emmGrid.ts:1463
-  js::Array<double> offset = js::cast<js::Array<double>>(rowOffset.map([&](double o) -> double { return (o + js::deref(model, "staticOffset")->staticOffset); }));  // emmGrid.ts:1471
+  }  // emmGrid.ts:1475
+  js::Array<double> offset = js::cast<js::Array<double>>(rowOffset.map([&](double o) -> double { return (o + js::deref(model, "staticOffset")->staticOffset); }));  // emmGrid.ts:1483
   if ((!js::is_undefined(js::deref(options, "offset")->offset) && !replacesOrdinalOffset)) {
-    (offset = js::cast<js::Array<double>>(offset.map([&]() -> double { return js::cast<double>(js::deref(options, "offset")->offset); })));  // emmGrid.ts:1473
-  }  // emmGrid.ts:1473
-  js::Obj<::rs::models::emmGrid::EmmGrid> g = [&]() { auto __o188 = js::make<::rs::models::emmGrid::EmmGrid>(); __o188->emmGrid = true; __o188->variables = js::cast<js::Array<js::Obj<::rs::_anon::EmmGrid_variablesItem>>>(gvars.map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::Obj<::rs::_anon::EmmGrid_variablesItem> { return ([&]() { auto __o189 = js::make<::rs::_anon::EmmGrid_variablesItem>(); __o189->name = js::deref(v, "name")->name; __o189->levels = js::deref(v, "levels")->levels; return __o189; }()); })); __o188->grid = grid; __o188->weights = weights; __o188->offset = offset; __o188->linfct = x; __o188->by = js::Array<js::String>{}; __o188->estName = js::String("prediction"); __o188->estType = js::String("prediction"); __o188->adjust = js::String("none"); __o188->famSize = nRows; __o188->invLabel = js::deref(model, "invLabel")->invLabel; __o188->avgdOver = js::Array<js::String>{}; __o188->lmerDf = js::nullish<js::String>(js::deref(options, "lmerDf")->lmerDf, [&]() { return js::String("kenward-roger"); }); __o188->level = 0.95; __o188->notes = js::Array<js::String>{}; __o188->warnings = ::rs::models::emmGrid::fitWarnings(fit); __o188->model = model; __o188->bhat = js::deref(model, "bhat")->bhat; js::spread_fields(__o188, js::deref(model, "covFor")->covFor(js::deref(options, "lmerDf")->lmerDf)); __o188->nullBasis = js::cast<js::Obj<::rs::_anon::nullComponents_of>>(js::deref(model, "nullBasis")->nullBasis); __o188->regridded = false; __o188->sigma = js::nullish<double>(js::deref(options, "sigma")->sigma, [&]() { return js::deref(model, "sigma")->sigma; }); __o188->factorVars = js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(gvars.filter([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return (js::deref(v, "counted")->counted && !((js::seq(js::deref(v, "name")->name, pseudoName) && (js::length(js::deref(v, "levels")->levels) == 1.0)))); }).map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; }))); return __o188; }();  // emmGrid.ts:1474
-  js::Array<js::String> predicted = js::cast<js::Array<js::String>>(gvars.filter([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return !js::is_undefined(js::deref(v, "regressOn")->regressOn); }).map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; }));  // emmGrid.ts:1502
+    (offset = js::cast<js::Array<double>>(offset.map([&]() -> double { return js::cast<double>(js::deref(options, "offset")->offset); })));  // emmGrid.ts:1485
+  }  // emmGrid.ts:1485
+  js::Obj<::rs::models::emmGrid::EmmGrid> g = [&]() { auto __o189 = js::make<::rs::models::emmGrid::EmmGrid>(); __o189->emmGrid = true; __o189->variables = js::cast<js::Array<js::Obj<::rs::_anon::EmmGrid_variablesItem>>>(gvars.map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::Obj<::rs::_anon::EmmGrid_variablesItem> { return ([&]() { auto __o190 = js::make<::rs::_anon::EmmGrid_variablesItem>(); __o190->name = js::deref(v, "name")->name; __o190->levels = js::deref(v, "levels")->levels; return __o190; }()); })); __o189->grid = grid; __o189->weights = weights; __o189->offset = offset; __o189->linfct = x; __o189->by = js::Array<js::String>{}; __o189->estName = js::String("prediction"); __o189->estType = js::String("prediction"); __o189->adjust = js::String("none"); __o189->famSize = nRows; __o189->invLabel = js::deref(model, "invLabel")->invLabel; __o189->avgdOver = js::Array<js::String>{}; __o189->lmerDf = js::nullish<js::String>(js::deref(options, "lmerDf")->lmerDf, [&]() { return js::String("kenward-roger"); }); __o189->level = 0.95; __o189->notes = js::Array<js::String>{}; __o189->warnings = ::rs::models::emmGrid::fitWarnings(fit); __o189->model = model; __o189->bhat = js::deref(model, "bhat")->bhat; js::spread_fields(__o189, js::deref(model, "covFor")->covFor(js::deref(options, "lmerDf")->lmerDf)); __o189->nullBasis = js::cast<js::Obj<::rs::_anon::nullComponents_of>>(js::deref(model, "nullBasis")->nullBasis); __o189->regridded = false; __o189->sigma = js::nullish<double>(js::deref(options, "sigma")->sigma, [&]() { return js::deref(model, "sigma")->sigma; }); __o189->factorVars = js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(gvars.filter([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return (js::deref(v, "counted")->counted && !((js::seq(js::deref(v, "name")->name, pseudoName) && (js::length(js::deref(v, "levels")->levels) == 1.0)))); }).map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; }))); return __o189; }();  // emmGrid.ts:1486
+  js::Array<js::String> predicted = js::cast<js::Array<js::String>>(gvars.filter([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> bool { return !js::is_undefined(js::deref(v, "regressOn")->regressOn); }).map([&](js::Obj<::rs::_anon::buildGrid_gvarsItem> v) -> js::String { return js::deref(v, "name")->name; }));  // emmGrid.ts:1514
   if ((js::length(predicted) > 0.0)) {
-    (js::deref(g, "predicted")->predicted = js::cast<js::Opt<js::Array<js::String>>>(predicted));  // emmGrid.ts:1503
-  }  // emmGrid.ts:1503
+    (js::deref(g, "predicted")->predicted = js::cast<js::Opt<js::Array<js::String>>>(predicted));  // emmGrid.ts:1515
+  }  // emmGrid.ts:1515
   if ((js::length(js::Object_keys(nesting)) > 0.0)) {
-    (js::deref(g, "nesting")->nesting = js::cast<js::Opt<js::Dict<js::Array<js::String>>>>(nesting));  // emmGrid.ts:1505
+    (js::deref(g, "nesting")->nesting = js::cast<js::Opt<js::Dict<js::Array<js::String>>>>(nesting));  // emmGrid.ts:1517
     if (!nestGiven) {
-      (js::deref(g, "messages")->messages = js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::concat(js::String("NOTE: A nesting structure was detected in the fitted model:\n    "), ::rs::models::emmGrid::nestingText(nesting))}));  // emmGrid.ts:1507
-    }  // emmGrid.ts:1507
-  }  // emmGrid.ts:1504
-  js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>> tran = ::rs::models::emmGrid::combinedTransform(model);  // emmGrid.ts:1509
+      (js::deref(g, "messages")->messages = js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::concat(js::String("NOTE: A nesting structure was detected in the fitted model:\n    "), ::rs::models::emmGrid::nestingText(nesting))}));  // emmGrid.ts:1519
+    }  // emmGrid.ts:1519
+  }  // emmGrid.ts:1516
+  js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>> tran = ::rs::models::emmGrid::combinedTransform(model);  // emmGrid.ts:1521
   if (!js::is_undefined(tran)) {
-    (js::deref(g, "tran")->tran = tran);  // emmGrid.ts:1510
-  }  // emmGrid.ts:1510
+    (js::deref(g, "tran")->tran = tran);  // emmGrid.ts:1522
+  }  // emmGrid.ts:1522
   if ((!js::is_undefined(ord) && !js::is_undefined(ordinalResult))) {
-    (g = ::rs::models::emmGrid::ordinalGrid(g, js::cast<js::Obj<::rs::models::emmOrdinal::OrdinalInfo>>(ord), mode, js::cast<std::variant<js::Obj<::rs::_anon::ordinalRowsFor_Result2>, js::Obj<::rs::_anon::ordinalRowsFor_Result>>>(ordinalResult)));  // emmGrid.ts:1512
-    js::Opt<js::Array<bool>> nonEst = ((mode == std::string_view("scale", 5)) ? js::cast<js::Opt<js::Array<bool>>>(js::undefined) : [&]() -> js::Opt<js::Array<bool>> { auto __o190 = js::deref(js::opt_ref(ord), "nonEstimable")->nonEstimable; if (js::is_nullish(__o190)) return js::cast<js::Opt<js::Array<bool>>>(js::undefined); return js::cast<js::Opt<js::Array<bool>>>(js::cast<std::function<js::Array<bool>(js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>)>>(__o190)(newdata)); }());  // emmGrid.ts:1514
-    if (js::truthy([&]() -> js::Opt<bool> { auto __o191 = nonEst; if (js::is_nullish(__o191)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<bool>>(__o191).some([](const auto& __v) { return js::truthy(__v); })); }())) {
-      (g = [&]() { auto __o192 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o192, g); __o192->linfct = js::cast<js::Array<js::Array<double>>>(js::deref(g, "linfct")->linfct.map([&](js::Array<double> l, double i) -> js::Array<double> { return ((js::truthy(js::get_opt(js::cast<js::Array<bool>>(nonEst), i)) ? js::cast<js::Array<double>>(l.map([&]() -> double { return js::NaN; })) : l)); })); return __o192; }());  // emmGrid.ts:1515
-    }  // emmGrid.ts:1515
-  }  // emmGrid.ts:1511
+    (g = ::rs::models::emmGrid::ordinalGrid(g, js::cast<js::Obj<::rs::models::emmOrdinal::OrdinalInfo>>(ord), mode, js::cast<std::variant<js::Obj<::rs::_anon::ordinalRowsFor_Result2>, js::Obj<::rs::_anon::ordinalRowsFor_Result>>>(ordinalResult)));  // emmGrid.ts:1524
+    js::Opt<js::Array<bool>> nonEst = ((mode == std::string_view("scale", 5)) ? js::cast<js::Opt<js::Array<bool>>>(js::undefined) : [&]() -> js::Opt<js::Array<bool>> { auto __o191 = js::deref(js::opt_ref(ord), "nonEstimable")->nonEstimable; if (js::is_nullish(__o191)) return js::cast<js::Opt<js::Array<bool>>>(js::undefined); return js::cast<js::Opt<js::Array<bool>>>(js::cast<std::function<js::Array<bool>(js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>)>>(__o191)(newdata)); }());  // emmGrid.ts:1526
+    if (js::truthy([&]() -> js::Opt<bool> { auto __o192 = nonEst; if (js::is_nullish(__o192)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<bool>>(__o192).some([](const auto& __v) { return js::truthy(__v); })); }())) {
+      (g = [&]() { auto __o193 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o193, g); __o193->linfct = js::cast<js::Array<js::Array<double>>>(js::deref(g, "linfct")->linfct.map([&](js::Array<double> l, double i) -> js::Array<double> { return ((js::truthy(js::get_opt(js::cast<js::Array<bool>>(nonEst), i)) ? js::cast<js::Array<double>>(l.map([&]() -> double { return js::NaN; })) : l)); })); return __o193; }());  // emmGrid.ts:1527
+    }  // emmGrid.ts:1527
+  }  // emmGrid.ts:1523
   if (!js::is_undefined(js::deref(options, "df")->df)) {
-    (js::deref(g, "df")->df = js::deref(options, "df")->df);  // emmGrid.ts:1517
-  }  // emmGrid.ts:1517
+    (js::deref(g, "df")->df = js::deref(options, "df")->df);  // emmGrid.ts:1529
+  }  // emmGrid.ts:1529
   if (!js::is_undefined(js::deref(options, "type")->type)) {
-    (js::deref(g, "type")->type = js::deref(options, "type")->type);  // emmGrid.ts:1518
-  }  // emmGrid.ts:1518
+    (js::deref(g, "type")->type = js::deref(options, "type")->type);  // emmGrid.ts:1530
+  }  // emmGrid.ts:1530
   if (!js::is_undefined(js::deref(options, "biasAdjust")->biasAdjust)) {
-    (js::deref(g, "biasAdjust")->biasAdjust = js::deref(options, "biasAdjust")->biasAdjust);  // emmGrid.ts:1519
-  }  // emmGrid.ts:1519
+    (js::deref(g, "biasAdjust")->biasAdjust = js::deref(options, "biasAdjust")->biasAdjust);  // emmGrid.ts:1531
+  }  // emmGrid.ts:1531
   if (!js::is_undefined(multVars)) {
-    (js::deref(g, "multVars")->multVars = multVars);  // emmGrid.ts:1520
-  }  // emmGrid.ts:1520
+    (js::deref(g, "multVars")->multVars = multVars);  // emmGrid.ts:1532
+  }  // emmGrid.ts:1532
   if ((js::length(nuisance) > 0.0)) {
-    (g = ::rs::models::emmGrid::averageOut(g, nuisance, js::arg_copy(js::nullish<js::String>(js::deref(options, "wtNuis")->wtNuis, [&]() { return js::String("equal"); }))));  // emmGrid.ts:1521
-  }  // emmGrid.ts:1521
+    (g = ::rs::models::emmGrid::averageOut(g, nuisance, js::arg_copy(js::nullish<js::String>(js::deref(options, "wtNuis")->wtNuis, [&]() { return js::String("equal"); }))));  // emmGrid.ts:1533
+  }  // emmGrid.ts:1533
   if (!js::is_undefined(js::deref(options, "regrid")->regrid)) {
     if (js::is_undefined(js::deref(::rs::models::emmGrid::gridHooks, "regrid")->regrid)) {
-      throw js::Error(js::concat(fn, js::String(": 'regrid' needs src/models/emmeans.ts")));  // emmGrid.ts:1525
-    }  // emmGrid.ts:1525
-    js::Obj<::rs::models::emmGrid::EmmGrid> before = g;  // emmGrid.ts:1526
-    (g = js::cast<std::function<js::Obj<::rs::models::emmGrid::EmmGrid>(js::Obj<::rs::models::emmGrid::EmmGrid>, js::String, js::Opt<bool>)>>(js::deref(::rs::models::emmGrid::gridHooks, "regrid")->regrid)(g, js::cast<js::String>(js::deref(options, "regrid")->regrid), js::deref(options, "biasAdjust")->biasAdjust));  // emmGrid.ts:1527
-    bool adjusted = (((!js::is_undefined(js::deref(before, "tran")->tran) && js::seq(js::deref(options, "biasAdjust")->biasAdjust, true)) && js::Number::isFinite(js::deref(before, "sigma")->sigma)) && (js::deref(before, "sigma")->sigma >= 0.0));  // emmGrid.ts:1534
-    (g = (adjusted ? [&]() { auto __o193 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o193, g); __o193->biasAdjust = js::cast<js::Opt<bool>>(false); return __o193; }() : [&]() { auto __o194 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o194, g); __o194->sigma = js::deref(before, "sigma")->sigma; return __o194; }()));  // emmGrid.ts:1535
-  }  // emmGrid.ts:1524
-  return g;  // emmGrid.ts:1537
+      throw js::Error(js::concat(fn, js::String(": 'regrid' needs src/models/emmeans.ts")));  // emmGrid.ts:1537
+    }  // emmGrid.ts:1537
+    js::Obj<::rs::models::emmGrid::EmmGrid> before = g;  // emmGrid.ts:1538
+    (g = js::cast<std::function<js::Obj<::rs::models::emmGrid::EmmGrid>(js::Obj<::rs::models::emmGrid::EmmGrid>, js::String, js::Opt<bool>)>>(js::deref(::rs::models::emmGrid::gridHooks, "regrid")->regrid)(g, js::cast<js::String>(js::deref(options, "regrid")->regrid), js::deref(options, "biasAdjust")->biasAdjust));  // emmGrid.ts:1539
+    bool adjusted = (((!js::is_undefined(js::deref(before, "tran")->tran) && js::seq(js::deref(options, "biasAdjust")->biasAdjust, true)) && js::Number::isFinite(js::deref(before, "sigma")->sigma)) && (js::deref(before, "sigma")->sigma >= 0.0));  // emmGrid.ts:1546
+    (g = (adjusted ? [&]() { auto __o194 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o194, g); __o194->biasAdjust = js::cast<js::Opt<bool>>(false); return __o194; }() : [&]() { auto __o195 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o195, g); __o195->sigma = js::deref(before, "sigma")->sigma; return __o195; }()));  // emmGrid.ts:1547
+  }  // emmGrid.ts:1536
+  return g;  // emmGrid.ts:1549
 }
 
-// emmGrid.ts:1541
+// emmGrid.ts:1553
 js::Obj<::rs::models::emmGrid::EmmGrid> ordinalGrid(const js::Obj<::rs::models::emmGrid::EmmGrid>& g, const js::Obj<::rs::models::emmOrdinal::OrdinalInfo>& ord, const js::String& mode, const std::variant<js::Obj<::rs::_anon::ordinalRowsFor_Result2>, js::Obj<::rs::_anon::ordinalRowsFor_Result>>& r) {
-  js::Obj<::rs::models::emmGrid::EmmTransform> linkTran = [&]() { auto __o195 = js::make<::rs::models::emmGrid::EmmTransform>(); __o195->name = ::rs::models::emmOrdinal::ordinalLinkName(js::arg_copy(js::deref(ord, "link")->link)); __o195->linkinv = [=](double e) mutable -> double { return ::rs::models::clmCore::linkCdf(e, js::arg_copy(js::deref(ord, "link")->link)); }; __o195->muEta = [=](double e) mutable -> double { return js::Math::exp(::rs::models::clmCore::linkLogDensity(e, js::arg_copy(js::deref(ord, "link")->link))); }; return __o195; }();  // emmGrid.ts:1542
-  if (js::visit_ref<bool>(r, [&](const auto& __v196) -> const bool& { return __v196->linear; })) {
+  js::Obj<::rs::models::emmGrid::EmmTransform> linkTran = [&]() { auto __o196 = js::make<::rs::models::emmGrid::EmmTransform>(); __o196->name = ::rs::models::emmOrdinal::ordinalLinkName(js::arg_copy(js::deref(ord, "link")->link)); __o196->linkinv = [=](double e) mutable -> double { return ::rs::models::clmCore::linkCdf(e, js::arg_copy(js::deref(ord, "link")->link)); }; __o196->muEta = [=](double e) mutable -> double { return js::Math::exp(::rs::models::clmCore::linkLogDensity(e, js::arg_copy(js::deref(ord, "link")->link))); }; return __o196; }();  // emmGrid.ts:1554
+  if (js::visit_ref<bool>(r, [&](const auto& __v197) -> const bool& { return __v197->linear; })) {
     if ((mode == std::string_view("linear.predictor", 16))) {
-      return [&]() { auto __o197 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o197, g); __o197->tran = js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(linkTran); __o197->invLabel = js::String("cum.prob"); return __o197; }();  // emmGrid.ts:1544
-    }  // emmGrid.ts:1544
+      return [&]() { auto __o198 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o198, g); __o198->tran = js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(linkTran); __o198->invLabel = js::String("cum.prob"); return __o198; }();  // emmGrid.ts:1556
+    }  // emmGrid.ts:1556
     if ((mode == std::string_view("scale", 5))) {
-      return [&]() { auto __o198 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o198, g); __o198->tran = js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>([&]() { auto __o199 = js::make<::rs::models::emmGrid::EmmTransform>(); __o199->name = js::String("log"); __o199->linkinv = std::function<double(double)>([](double v) { return js::Math::exp(v); }); __o199->muEta = std::function<double(double)>([](double v) { return js::Math::exp(v); }); __o199->ratio = js::cast<js::Opt<js::String>>(js::String("ratio")); return __o199; }()); __o198->invLabel = js::String("response"); return __o198; }();  // emmGrid.ts:1545
-    }  // emmGrid.ts:1545
-    return g;  // emmGrid.ts:1546
-  }  // emmGrid.ts:1543
-  double n = js::length(js::deref(js::alt<js::Obj<::rs::_anon::ordinalRowsFor_Result2>>(r), "values")->values);  // emmGrid.ts:1548
-  js::Obj<::rs::models::emmGrid::EmmGrid> out = [&]() { auto __o200 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o200, g); __o200->linfct = js::Array_from_length<js::Array<double>>(n, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(n, [&](js::Value _u, double j) -> double { return (((i == j) ? 1.0 : 0.0)); }); }); __o200->offset = js::Array<double>::of_length(n).fill(0.0); __o200->bhat = js::deref(js::alt<js::Obj<::rs::_anon::ordinalRowsFor_Result2>>(r), "values")->values.slice(); __o200->cov = [&]() -> js::Array<js::Array<double>> { auto __arg201 = js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ordinalRowsFor_Result2>>(r), "jac")->jac); auto __arg202 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(g, "cov")->cov.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return ((v * js::deref(g, "sd")->sd) * js::deref(g, "sd")->sd); })); }))); auto __arg203 = js::arg_copy(js::deref(g, "covExp")->covExp); return ::rs::models::emmOrdinal::jacobianCovariance(__arg201, __arg202, __arg203); }(); __o200->covExp = js::Array<double>::of_length(n).fill(0.0); __o200->sd = 1.0; __o200->nullBasis = [&]() -> const js::Obj<::rs::_anon::nullComponents_of>& { static const js::Obj<::rs::_anon::nullComponents_of> __view = js::cast<js::Obj<::rs::_anon::nullComponents_of>>(::rs::models::emmEstimable::NO_NULL); return __view; }(); __o200->regridded = true; __o200->rowDf = js::cast<js::Opt<js::Array<double>>>(js::Array<double>::of_length(n).fill(js::Infinity)); __o200->estName = ((mode == std::string_view("latent", 6)) ? js::String("prediction") : ((mode == std::string_view("linear.predictor", 16)) ? js::String("prediction") : mode)); __o200->valueBase = js::cast<js::Opt<js::Obj<::rs::_anon::EmmGrid_valueBase>>>([&]() { auto __o204 = js::make<::rs::_anon::EmmGrid_valueBase>(); __o204->bhat = js::deref(g, "bhat")->bhat; __o204->jac = js::deref(js::alt<js::Obj<::rs::_anon::ordinalRowsFor_Result2>>(r), "jac")->jac; __o204->cov = js::deref(g, "cov")->cov; __o204->covExp = js::deref(g, "covExp")->covExp; __o204->sd = js::deref(g, "sd")->sd; __o204->nullBasis = js::deref(g, "nullBasis")->nullBasis; return __o204; }()); return __o200; }();  // emmGrid.ts:1549
-  (js::deref(out, "tran")->tran = js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined), true);  // emmGrid.ts:1564
+      return [&]() { auto __o199 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o199, g); __o199->tran = js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>([&]() { auto __o200 = js::make<::rs::models::emmGrid::EmmTransform>(); __o200->name = js::String("log"); __o200->linkinv = std::function<double(double)>([](double v) { return js::Math::exp(v); }); __o200->muEta = std::function<double(double)>([](double v) { return js::Math::exp(v); }); __o200->ratio = js::cast<js::Opt<js::String>>(js::String("ratio")); return __o200; }()); __o199->invLabel = js::String("response"); return __o199; }();  // emmGrid.ts:1557
+    }  // emmGrid.ts:1557
+    return g;  // emmGrid.ts:1558
+  }  // emmGrid.ts:1555
+  double n = js::length(js::deref(js::alt<js::Obj<::rs::_anon::ordinalRowsFor_Result2>>(r), "values")->values);  // emmGrid.ts:1560
+  js::Obj<::rs::models::emmGrid::EmmGrid> out = [&]() { auto __o201 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o201, g); __o201->linfct = js::Array_from_length<js::Array<double>>(n, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(n, [&](js::Value _u, double j) -> double { return (((i == j) ? 1.0 : 0.0)); }); }); __o201->offset = js::Array<double>::of_length(n).fill(0.0); __o201->bhat = js::deref(js::alt<js::Obj<::rs::_anon::ordinalRowsFor_Result2>>(r), "values")->values.slice(); __o201->cov = [&]() -> js::Array<js::Array<double>> { auto __arg202 = js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ordinalRowsFor_Result2>>(r), "jac")->jac); auto __arg203 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::deref(g, "cov")->cov.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return ((v * js::deref(g, "sd")->sd) * js::deref(g, "sd")->sd); })); }))); auto __arg204 = js::arg_copy(js::deref(g, "covExp")->covExp); return ::rs::models::emmOrdinal::jacobianCovariance(__arg202, __arg203, __arg204); }(); __o201->covExp = js::Array<double>::of_length(n).fill(0.0); __o201->sd = 1.0; __o201->nullBasis = [&]() -> const js::Obj<::rs::_anon::nullComponents_of>& { static const js::Obj<::rs::_anon::nullComponents_of> __view = js::cast<js::Obj<::rs::_anon::nullComponents_of>>(::rs::models::emmEstimable::NO_NULL); return __view; }(); __o201->regridded = true; __o201->rowDf = js::cast<js::Opt<js::Array<double>>>(js::Array<double>::of_length(n).fill(js::Infinity)); __o201->estName = ((mode == std::string_view("latent", 6)) ? js::String("prediction") : ((mode == std::string_view("linear.predictor", 16)) ? js::String("prediction") : mode)); __o201->valueBase = js::cast<js::Opt<js::Obj<::rs::_anon::EmmGrid_valueBase>>>([&]() { auto __o205 = js::make<::rs::_anon::EmmGrid_valueBase>(); __o205->bhat = js::deref(g, "bhat")->bhat; __o205->jac = js::deref(js::alt<js::Obj<::rs::_anon::ordinalRowsFor_Result2>>(r), "jac")->jac; __o205->cov = js::deref(g, "cov")->cov; __o205->covExp = js::deref(g, "covExp")->covExp; __o205->sd = js::deref(g, "sd")->sd; __o205->nullBasis = js::deref(g, "nullBasis")->nullBasis; return __o205; }()); return __o201; }();  // emmGrid.ts:1561
+  (js::deref(out, "tran")->tran = js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::undefined), true);  // emmGrid.ts:1576
   if ((mode == std::string_view("linear.predictor", 16))) {
-    (js::deref(out, "tran")->tran = js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(linkTran));  // emmGrid.ts:1565
-    (js::deref(out, "invLabel")->invLabel = js::String("cum.prob"));  // emmGrid.ts:1565
-  }  // emmGrid.ts:1565
-  return out;  // emmGrid.ts:1566
+    (js::deref(out, "tran")->tran = js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(linkTran));  // emmGrid.ts:1577
+    (js::deref(out, "invLabel")->invLabel = js::String("cum.prob"));  // emmGrid.ts:1577
+  }  // emmGrid.ts:1577
+  return out;  // emmGrid.ts:1578
 }
 
-// emmGrid.ts:1570
+// emmGrid.ts:1582
 js::String keyText(const js::Value& val) {
-  return ((js::is_boolean(val) ? ((js::truthy(val) ? js::String("TRUE") : js::String("FALSE"))) : js::to_string(val)));  // emmGrid.ts:1570
-}
-
-// emmGrid.ts:1573
-js::String nestingText(const js::Dict<js::Array<js::String>>& nest) {
-  return js::cast<js::Array<js::String>>(nest.entries().map([&](std::tuple<js::String, js::Array<js::String>> __p205) -> js::String { js::String n = std::get<0>(__p205); js::Array<js::String> gs = std::get<1>(__p205); return js::concat(n, js::String(" %in% "), ((js::length(gs) > 1.0) ? js::cast<js::Opt<js::String>>(js::concat(js::String("("), gs.join(js::String("*")), js::String(")"))) : js::get_opt(gs, js::ii(0.0)))); })).join(js::String(", "));  // emmGrid.ts:1574
-}
-
-// emmGrid.ts:1578
-js::Dict<js::Array<js::String>> orderedNesting(const js::Dict<js::Set<js::String>>& nest, const js::Array<js::String>& names) {
-  js::Dict<js::Array<js::String>> out = [&]() { js::Dict<js::Array<js::String>> __o207;  return __o207; }();  // emmGrid.ts:1579
-  for (js::String n : js::arg_copy(names)) {
-    if ((!js::is_undefined(js::get_opt(nest, n)) && (js::get(nest, n).size() > 0.0))) {
-      (js::ref(out, n) = names.filter([&](js::String x) -> bool { return js::get(nest, n).has(x); }));  // emmGrid.ts:1580
-    }  // emmGrid.ts:1580
-  }  // emmGrid.ts:1580
-  return out;  // emmGrid.ts:1581
+  return ((js::is_boolean(val) ? ((js::truthy(val) ? js::String("TRUE") : js::String("FALSE"))) : js::to_string(val)));  // emmGrid.ts:1582
 }
 
 // emmGrid.ts:1585
+js::String nestingText(const js::Dict<js::Array<js::String>>& nest) {
+  return js::cast<js::Array<js::String>>(nest.entries().map([&](std::tuple<js::String, js::Array<js::String>> __p206) -> js::String { js::String n = std::get<0>(__p206); js::Array<js::String> gs = std::get<1>(__p206); return js::concat(n, js::String(" %in% "), ((js::length(gs) > 1.0) ? js::cast<js::Opt<js::String>>(js::concat(js::String("("), gs.join(js::String("*")), js::String(")"))) : js::get_opt(gs, js::ii(0.0)))); })).join(js::String(", "));  // emmGrid.ts:1586
+}
+
+// emmGrid.ts:1590
+js::Dict<js::Array<js::String>> orderedNesting(const js::Dict<js::Set<js::String>>& nest, const js::Array<js::String>& names) {
+  js::Dict<js::Array<js::String>> out = [&]() { js::Dict<js::Array<js::String>> __o208;  return __o208; }();  // emmGrid.ts:1591
+  for (js::String n : js::arg_copy(names)) {
+    if ((!js::is_undefined(js::get_opt(nest, n)) && (js::get(nest, n).size() > 0.0))) {
+      (js::ref(out, n) = names.filter([&](js::String x) -> bool { return js::get(nest, n).has(x); }));  // emmGrid.ts:1592
+    }  // emmGrid.ts:1592
+  }  // emmGrid.ts:1592
+  return out;  // emmGrid.ts:1593
+}
+
+// emmGrid.ts:1597
 js::Dict<js::Array<js::String>> parseNesting(const js::String& fn, const std::variant<js::Array<js::String>, js::Dict<std::variant<js::Array<js::String>, js::String>>, js::String>& given, const js::Array<js::String>& names) {
-  js::Dict<js::Set<js::String>> nest = [&]() { js::Dict<js::Set<js::String>> __o209;  return __o209; }();  // emmGrid.ts:1586
+  js::Dict<js::Set<js::String>> nest = [&]() { js::Dict<js::Set<js::String>> __o210;  return __o210; }();  // emmGrid.ts:1598
   auto add = [&](js::String n, js::Array<js::String> gs) -> void {
   for (js::String x : js::arg_copy(js::array_lit<js::String>{n, js::spread(gs)}.a)) {
     if (!names.includes(x)) {
-      throw js::RangeError(js::concat(fn, js::String(": nonexistent variable '"), x, js::String("' in 'nesting'")));  // emmGrid.ts:1588
-    }  // emmGrid.ts:1588
-  }  // emmGrid.ts:1588
+      throw js::RangeError(js::concat(fn, js::String(": nonexistent variable '"), x, js::String("' in 'nesting'")));  // emmGrid.ts:1600
+    }  // emmGrid.ts:1600
+  }  // emmGrid.ts:1600
   for (js::String x : js::arg_copy(gs)) {
     if ((x == n)) {
-      throw js::RangeError(js::concat(fn, js::String(": '"), n, js::String("' cannot be nested in itself")));  // emmGrid.ts:1589
-    }  // emmGrid.ts:1589
-  }  // emmGrid.ts:1589
-  if ((js::length(gs) == 0.0)) {
-    throw js::RangeError(js::concat(fn, js::String(": no grouping factor for '"), n, js::String("' in 'nesting'")));  // emmGrid.ts:1590
-  }  // emmGrid.ts:1590
-  for (js::String x : js::arg_copy(gs)) {
-    js::cast<js::Set<js::String>>(((js::is_unset(js::ref(nest, n)) ? (js::ref(nest, n) = js::Set<js::String>()) : js::ref(nest, n))).add(x));  // emmGrid.ts:1591
-  }  // emmGrid.ts:1591
-};  // emmGrid.ts:1587
-  if ((js::is_string(given) || js::Array_isArray(given))) {
-    js::Array<js::String> parts = js::cast<js::Array<js::String>>(((js::is_string(given) ? js::Array<js::String>{js::cast<js::String>(given)} : js::array_lit<js::String>{js::spread((js::cast<js::Array<js::String>>(given)))}.a)).flatMap([&](js::String t) -> js::Array<js::String> { return js::s_split(t, js::String(",")); }));  // emmGrid.ts:1594
-    for (js::String part : js::arg_copy(parts)) {
-      js::Value m = js::RegExp("^\\s*([^\\s%]+)\\s*%in%\\s*\\(?([^()]*)\\)?\\s*$", "").exec(part);  // emmGrid.ts:1596
-      if (js::is_null(m)) {
-        throw js::RangeError(js::concat(fn, js::String(": 'nesting' must be of the form \"A %in% B\" or \"A %in% (B*C)\": '"), js::s_trim(part), js::String("'")));  // emmGrid.ts:1597
-      }  // emmGrid.ts:1597
-      js::fn_of(add, "add")(js::cast<js::String>(js::prop(m, 1.0)), js::cast<js::Array<js::String>>(js::s_split(js::cast<js::String>(js::prop(m, 2.0)), js::RegExp("[*:+]", "")).map([&](js::String x) -> js::String { return js::s_trim(x); })).filter([&](js::String x) -> bool { return (x != std::string_view("", 0)); }));  // emmGrid.ts:1598
-    }  // emmGrid.ts:1595
-  }  // emmGrid.ts:1593
-  else {
-    for (std::tuple<js::String, std::variant<js::Array<js::String>, js::String>> __e210 : js::arg_copy(js::cast<js::Array<std::tuple<js::String, std::variant<js::Array<js::String>, js::String>>>>(js::Object_entries(given)))) {
-      js::String n = std::get<0>(__e210);
-      std::variant<js::Array<js::String>, js::String> gs = std::get<1>(__e210);
-      js::fn_of(add, "add")(n, (js::is_string(gs) ? js::Array<js::String>{js::cast<js::String>(gs)} : js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(gs))}.a));  // emmGrid.ts:1601
+      throw js::RangeError(js::concat(fn, js::String(": '"), n, js::String("' cannot be nested in itself")));  // emmGrid.ts:1601
     }  // emmGrid.ts:1601
+  }  // emmGrid.ts:1601
+  if ((js::length(gs) == 0.0)) {
+    throw js::RangeError(js::concat(fn, js::String(": no grouping factor for '"), n, js::String("' in 'nesting'")));  // emmGrid.ts:1602
+  }  // emmGrid.ts:1602
+  for (js::String x : js::arg_copy(gs)) {
+    js::cast<js::Set<js::String>>(((js::is_unset(js::ref(nest, n)) ? (js::ref(nest, n) = js::Set<js::String>()) : js::ref(nest, n))).add(x));  // emmGrid.ts:1603
+  }  // emmGrid.ts:1603
+};  // emmGrid.ts:1599
+  if ((js::is_string(given) || js::Array_isArray(given))) {
+    js::Array<js::String> parts = js::cast<js::Array<js::String>>(((js::is_string(given) ? js::Array<js::String>{js::cast<js::String>(given)} : js::array_lit<js::String>{js::spread((js::cast<js::Array<js::String>>(given)))}.a)).flatMap([&](js::String t) -> js::Array<js::String> { return js::s_split(t, js::String(",")); }));  // emmGrid.ts:1606
+    for (js::String part : js::arg_copy(parts)) {
+      js::Value m = js::RegExp("^\\s*([^\\s%]+)\\s*%in%\\s*\\(?([^()]*)\\)?\\s*$", "").exec(part);  // emmGrid.ts:1608
+      if (js::is_null(m)) {
+        throw js::RangeError(js::concat(fn, js::String(": 'nesting' must be of the form \"A %in% B\" or \"A %in% (B*C)\": '"), js::s_trim(part), js::String("'")));  // emmGrid.ts:1609
+      }  // emmGrid.ts:1609
+      js::fn_of(add, "add")(js::cast<js::String>(js::prop(m, 1.0)), js::cast<js::Array<js::String>>(js::s_split(js::cast<js::String>(js::prop(m, 2.0)), js::RegExp("[*:+]", "")).map([&](js::String x) -> js::String { return js::s_trim(x); })).filter([&](js::String x) -> bool { return (x != std::string_view("", 0)); }));  // emmGrid.ts:1610
+    }  // emmGrid.ts:1607
+  }  // emmGrid.ts:1605
+  else {
+    for (std::tuple<js::String, std::variant<js::Array<js::String>, js::String>> __e211 : js::arg_copy(js::cast<js::Array<std::tuple<js::String, std::variant<js::Array<js::String>, js::String>>>>(js::Object_entries(given)))) {
+      js::String n = std::get<0>(__e211);
+      std::variant<js::Array<js::String>, js::String> gs = std::get<1>(__e211);
+      js::fn_of(add, "add")(n, (js::is_string(gs) ? js::Array<js::String>{js::cast<js::String>(gs)} : js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(gs))}.a));  // emmGrid.ts:1613
+    }  // emmGrid.ts:1613
   }
-  return ::rs::models::emmGrid::orderedNesting(nest, names);  // emmGrid.ts:1603
+  return ::rs::models::emmGrid::orderedNesting(nest, names);  // emmGrid.ts:1615
 }
 
-// emmGrid.ts:1613
+// emmGrid.ts:1625
 js::Dict<js::Array<js::String>> detectNesting(const js::Obj<::rs::models::emmGrid::EmmModel>& m, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Array<js::String>& factors, const js::Opt<js::Array<js::String>>& termVars__arg) {
   js::Array<js::String> termVars = js::defaulted<js::Array<js::String>>(termVars__arg, [&]() { return factors; });
-  js::Dict<js::Set<js::String>> nest = [&]() { js::Dict<js::Set<js::String>> __o212;  return __o212; }();  // emmGrid.ts:1614
-  double nD = js::nullish<double>([&]() -> js::Opt<double> { auto __o213 = js::get_opt(data.values(), js::ii(0.0)); if (js::is_nullish(__o213)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o213))); }(), [&]() { return 0.0; });  // emmGrid.ts:1615
-  auto col = [&](js::String x) -> js::Array<js::String> { return js::Array_from_length<js::String>(nD, [&](js::Value _u, double i) -> js::String { return js::to_string(js::visit_as<js::Opt<std::variant<bool, double, js::Null, js::String>>>(js::get(data, x), [&](const auto& __v214) { return js::get(__v214, i); })); }); };  // emmGrid.ts:1616
-  js::Dict<js::Array<js::String>> cols = js::Object_fromEntries<js::Dict<js::Array<js::String>>>(js::cast<js::Array<std::tuple<js::String, js::Array<js::String>>>>(factors.map([&](js::String f) -> std::tuple<js::String, js::Array<js::String>> { return std::tuple<js::String, js::Array<js::String>>{f, js::fn_of(col, "col")(f)}; })));  // emmGrid.ts:1617
+  js::Dict<js::Set<js::String>> nest = [&]() { js::Dict<js::Set<js::String>> __o213;  return __o213; }();  // emmGrid.ts:1626
+  double nD = js::nullish<double>([&]() -> js::Opt<double> { auto __o214 = js::get_opt(data.values(), js::ii(0.0)); if (js::is_nullish(__o214)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length(js::cast<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>(__o214))); }(), [&]() { return 0.0; });  // emmGrid.ts:1627
+  auto col = [&](js::String x) -> js::Array<js::String> { return js::Array_from_length<js::String>(nD, [&](js::Value _u, double i) -> js::String { return js::to_string(js::visit_as<js::Opt<std::variant<bool, double, js::Null, js::String>>>(js::get(data, x), [&](const auto& __v215) { return js::get(__v215, i); })); }); };  // emmGrid.ts:1628
+  js::Dict<js::Array<js::String>> cols = js::Object_fromEntries<js::Dict<js::Array<js::String>>>(js::cast<js::Array<std::tuple<js::String, js::Array<js::String>>>>(factors.map([&](js::String f) -> std::tuple<js::String, js::Array<js::String>> { return std::tuple<js::String, js::Array<js::String>>{f, js::fn_of(col, "col")(f)}; })));  // emmGrid.ts:1629
   for (js::String a : js::arg_copy(factors)) {
     for (js::String b : js::arg_copy(factors)) {
-      if (js::truthy(js::logical_or<js::Opt<bool>>((a == b), [&]() { return [&]() -> js::Opt<bool> { auto __o215 = js::get_opt(nest, b); if (js::is_nullish(__o215)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Set<js::String>>(__o215).has(a)); }(); }))) {
+      if (js::truthy(js::logical_or<js::Opt<bool>>((a == b), [&]() { return [&]() -> js::Opt<bool> { auto __o216 = js::get_opt(nest, b); if (js::is_nullish(__o216)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Set<js::String>>(__o216).has(a)); }(); }))) {
         continue;
-      }  // emmGrid.ts:1620
-      js::Map<js::String, js::Set<js::String>> with1 = js::Map<js::String, js::Set<js::String>>();  // emmGrid.ts:1621
-      js::get(cols, a).forEach([&](js::String la, double i) -> js::Set<js::String> { return js::cast<js::Set<js::String>>((js::nullish<js::Set<js::String>>(js::cast<js::Opt<js::Set<js::String>>>(with1.get(la)), [&]() { return js::cast<js::Set<js::String>>(js::cast<js::Opt<js::Set<js::String>>>(js::cast<js::Map<js::String, js::Set<js::String>>>(with1.set(la, js::Set<js::String>())).get(la))); })).add(js::get(js::get_row(cols, b), js::ii(i)))); });  // emmGrid.ts:1622
+      }  // emmGrid.ts:1632
+      js::Map<js::String, js::Set<js::String>> with1 = js::Map<js::String, js::Set<js::String>>();  // emmGrid.ts:1633
+      js::get(cols, a).forEach([&](js::String la, double i) -> js::Set<js::String> { return js::cast<js::Set<js::String>>((js::nullish<js::Set<js::String>>(js::cast<js::Opt<js::Set<js::String>>>(with1.get(la)), [&]() { return js::cast<js::Set<js::String>>(js::cast<js::Opt<js::Set<js::String>>>(js::cast<js::Map<js::String, js::Set<js::String>>>(with1.set(la, js::Set<js::String>())).get(la))); })).add(js::get(js::get_row(cols, b), js::ii(i)))); });  // emmGrid.ts:1634
       if ((js::Set<js::String>(js::get_opt(cols, b)).size() < 2.0)) {
         continue;
-      }  // emmGrid.ts:1623
+      }  // emmGrid.ts:1635
       if (js::array_lit<js::Set<js::String>>{js::spread(js::cast<js::Iter<js::Set<js::String>>>(with1.values()))}.a.every([&](js::Set<js::String> s) -> bool { return (s.size() == 1.0); })) {
-        js::cast<js::Set<js::String>>(((js::is_unset(js::ref(nest, a)) ? (js::ref(nest, a) = js::Set<js::String>()) : js::ref(nest, a))).add(b));  // emmGrid.ts:1624
-      }  // emmGrid.ts:1624
-    }  // emmGrid.ts:1619
-  }  // emmGrid.ts:1618
-  js::Set<js::String> mains = js::Set<js::String>(js::cast<js::Array<js::String>>(js::deref(m, "terms")->terms.filter([&](js::Obj<::rs::_anon::ordinalParts_Result_termsItem> t) -> bool { return (js::length(js::deref(t, "variables")->variables) == 1.0); }).map([&](js::Obj<::rs::_anon::ordinalParts_Result_termsItem> t) -> js::String { return js::get(js::deref(t, "variables")->variables, js::ii(0.0)); })));  // emmGrid.ts:1627
+        js::cast<js::Set<js::String>>(((js::is_unset(js::ref(nest, a)) ? (js::ref(nest, a) = js::Set<js::String>()) : js::ref(nest, a))).add(b));  // emmGrid.ts:1636
+      }  // emmGrid.ts:1636
+    }  // emmGrid.ts:1631
+  }  // emmGrid.ts:1630
+  js::Set<js::String> mains = js::Set<js::String>(js::cast<js::Array<js::String>>(js::deref(m, "terms")->terms.filter([&](js::Obj<::rs::_anon::ordinalParts_Result_termsItem> t) -> bool { return (js::length(js::deref(t, "variables")->variables) == 1.0); }).map([&](js::Obj<::rs::_anon::ordinalParts_Result_termsItem> t) -> js::String { return js::get(js::deref(t, "variables")->variables, js::ii(0.0)); })));  // emmGrid.ts:1639
   for (js::Obj<::rs::_anon::ordinalParts_Result_termsItem> t : js::arg_copy(js::deref(m, "terms")->terms)) {
-    js::Array<js::String> fv = js::deref(t, "variables")->variables.filter([&](js::String v) -> bool { return termVars.includes(v); });  // emmGrid.ts:1629
+    js::Array<js::String> fv = js::deref(t, "variables")->variables.filter([&](js::String v) -> bool { return termVars.includes(v); });  // emmGrid.ts:1641
     if ((js::length(fv) < 2.0)) {
       continue;
-    }  // emmGrid.ts:1630
-    js::Array<js::String> present = fv.filter([&](js::String v) -> bool { return mains.has(v); });  // emmGrid.ts:1631
-    js::Array<js::String> absent = fv.filter([&](js::String v) -> bool { return !mains.has(v); });  // emmGrid.ts:1632
+    }  // emmGrid.ts:1642
+    js::Array<js::String> present = fv.filter([&](js::String v) -> bool { return mains.has(v); });  // emmGrid.ts:1643
+    js::Array<js::String> absent = fv.filter([&](js::String v) -> bool { return !mains.has(v); });  // emmGrid.ts:1644
     if (((js::length(present) == 0.0) || (js::length(absent) == 0.0))) {
       continue;
-    }  // emmGrid.ts:1633
+    }  // emmGrid.ts:1645
     for (js::String a : js::arg_copy(absent)) {
       for (js::String b : js::arg_copy(present)) {
-        js::cast<js::Set<js::String>>(((js::is_unset(js::ref(nest, a)) ? (js::ref(nest, a) = js::Set<js::String>()) : js::ref(nest, a))).add(b));  // emmGrid.ts:1634
-      }  // emmGrid.ts:1634
-    }  // emmGrid.ts:1634
-  }  // emmGrid.ts:1628
-  return ::rs::models::emmGrid::orderedNesting(nest, termVars);  // emmGrid.ts:1636
+        js::cast<js::Set<js::String>>(((js::is_unset(js::ref(nest, a)) ? (js::ref(nest, a) = js::Set<js::String>()) : js::ref(nest, a))).add(b));  // emmGrid.ts:1646
+      }  // emmGrid.ts:1646
+    }  // emmGrid.ts:1646
+  }  // emmGrid.ts:1640
+  return ::rs::models::emmGrid::orderedNesting(nest, termVars);  // emmGrid.ts:1648
 }
 
-// emmGrid.ts:1640
+// emmGrid.ts:1652
 js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>> combinedTransform(const js::Obj<::rs::models::emmGrid::EmmModel>& m) {
   if ((!js::is_undefined(js::deref(m, "link")->link) && !js::is_undefined(js::deref(m, "responseTransform")->responseTransform))) {
-    js::Obj<::rs::models::emmGrid::EmmTransform> a = js::cast<js::Obj<::rs::models::emmGrid::EmmTransform>>(js::deref(m, "link")->link);  // emmGrid.ts:1642
-    js::Obj<::rs::models::emmGrid::EmmTransform> b = js::cast<js::Obj<::rs::models::emmGrid::EmmTransform>>(js::deref(m, "responseTransform")->responseTransform);  // emmGrid.ts:1643
-    auto __d216 = ::rs::models::emmGrid::transformDerivatives(a);  // emmGrid.ts:1644
-    std::function<double(double)> a2 = __d216[0];
-    std::function<double(double)> a3 = __d216[1];
-    auto __d217 = ::rs::models::emmGrid::transformDerivatives(b);  // emmGrid.ts:1645
-    std::function<double(double)> b2 = __d217[0];
-    std::function<double(double)> b3 = __d217[1];
-    return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>([&]() { auto __o218 = js::make<::rs::models::emmGrid::EmmTransform>(); __o218->name = js::deref(a, "name")->name; __o218->linkinv = [=](double e) mutable -> double { return js::deref(b, "linkinv")->linkinv(js::deref(a, "linkinv")->linkinv(e)); }; __o218->muEta = [=](double e) mutable -> double { return (js::deref(b, "muEta")->muEta(js::deref(a, "linkinv")->linkinv(e)) * js::deref(a, "muEta")->muEta(e)); }; __o218->d2 = js::cast<js::Opt<std::function<double(double)>>>([=](double e) mutable -> double {
-  double u = js::deref(a, "linkinv")->linkinv(e);  // emmGrid.ts:1652
-  double a1 = js::deref(a, "muEta")->muEta(e);  // emmGrid.ts:1653
-  return (((js::fn_of(b2, "b2")(u) * a1) * a1) + (js::deref(b, "muEta")->muEta(u) * js::fn_of(a2, "a2")(e)));  // emmGrid.ts:1654
-}); __o218->d3 = js::cast<js::Opt<std::function<double(double)>>>([=](double e) mutable -> double {
-  double u = js::deref(a, "linkinv")->linkinv(e);  // emmGrid.ts:1657
-  double a1 = js::deref(a, "muEta")->muEta(e);  // emmGrid.ts:1658
-  return (((js::fn_of(b3, "b3")(u) * js::pow(a1, 3.0)) + (((3.0 * js::fn_of(b2, "b2")(u)) * a1) * js::fn_of(a2, "a2")(e))) + (js::deref(b, "muEta")->muEta(u) * js::fn_of(a3, "a3")(e)));  // emmGrid.ts:1659
-}); if (js::is_undefined(js::deref(a, "decreasing")->decreasing)) {  } else { __o218->decreasing = js::deref(a, "decreasing")->decreasing; } return __o218; }());  // emmGrid.ts:1646
-  }  // emmGrid.ts:1641
-  return js::nullish<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::deref(m, "link")->link, [&]() { return js::deref(m, "responseTransform")->responseTransform; });  // emmGrid.ts:1664
+    js::Obj<::rs::models::emmGrid::EmmTransform> a = js::cast<js::Obj<::rs::models::emmGrid::EmmTransform>>(js::deref(m, "link")->link);  // emmGrid.ts:1654
+    js::Obj<::rs::models::emmGrid::EmmTransform> b = js::cast<js::Obj<::rs::models::emmGrid::EmmTransform>>(js::deref(m, "responseTransform")->responseTransform);  // emmGrid.ts:1655
+    auto __d217 = ::rs::models::emmGrid::transformDerivatives(a);  // emmGrid.ts:1656
+    std::function<double(double)> a2 = __d217[0];
+    std::function<double(double)> a3 = __d217[1];
+    auto __d218 = ::rs::models::emmGrid::transformDerivatives(b);  // emmGrid.ts:1657
+    std::function<double(double)> b2 = __d218[0];
+    std::function<double(double)> b3 = __d218[1];
+    return js::cast<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>([&]() { auto __o219 = js::make<::rs::models::emmGrid::EmmTransform>(); __o219->name = js::deref(a, "name")->name; __o219->linkinv = [=](double e) mutable -> double { return js::deref(b, "linkinv")->linkinv(js::deref(a, "linkinv")->linkinv(e)); }; __o219->muEta = [=](double e) mutable -> double { return (js::deref(b, "muEta")->muEta(js::deref(a, "linkinv")->linkinv(e)) * js::deref(a, "muEta")->muEta(e)); }; __o219->d2 = js::cast<js::Opt<std::function<double(double)>>>([=](double e) mutable -> double {
+  double u = js::deref(a, "linkinv")->linkinv(e);  // emmGrid.ts:1664
+  double a1 = js::deref(a, "muEta")->muEta(e);  // emmGrid.ts:1665
+  return (((js::fn_of(b2, "b2")(u) * a1) * a1) + (js::deref(b, "muEta")->muEta(u) * js::fn_of(a2, "a2")(e)));  // emmGrid.ts:1666
+}); __o219->d3 = js::cast<js::Opt<std::function<double(double)>>>([=](double e) mutable -> double {
+  double u = js::deref(a, "linkinv")->linkinv(e);  // emmGrid.ts:1669
+  double a1 = js::deref(a, "muEta")->muEta(e);  // emmGrid.ts:1670
+  return (((js::fn_of(b3, "b3")(u) * js::pow(a1, 3.0)) + (((3.0 * js::fn_of(b2, "b2")(u)) * a1) * js::fn_of(a2, "a2")(e))) + (js::deref(b, "muEta")->muEta(u) * js::fn_of(a3, "a3")(e)));  // emmGrid.ts:1671
+}); if (js::is_undefined(js::deref(a, "decreasing")->decreasing)) {  } else { __o219->decreasing = js::deref(a, "decreasing")->decreasing; } return __o219; }());  // emmGrid.ts:1658
+  }  // emmGrid.ts:1653
+  return js::nullish<js::Opt<js::Obj<::rs::models::emmGrid::EmmTransform>>>(js::deref(m, "link")->link, [&]() { return js::deref(m, "responseTransform")->responseTransform; });  // emmGrid.ts:1676
 }
 
-// emmGrid.ts:1672
+// emmGrid.ts:1684
 std::array<std::function<double(double)>, 2> transformDerivatives(const js::Obj<::rs::models::emmGrid::EmmTransform>& t) {
   if ((!js::is_undefined(js::deref(t, "d2")->d2) && !js::is_undefined(js::deref(t, "d3")->d3))) {
-    return std::array<std::function<double(double)>, 2>{js::cast<std::function<double(double)>>(js::deref(t, "d2")->d2), js::cast<std::function<double(double)>>(js::deref(t, "d3")->d3)};  // emmGrid.ts:1673
-  }  // emmGrid.ts:1673
-  auto step = [=](double e) mutable -> double { return (0.0001 * js::Math::max(1.0, js::Math::abs(e))); };  // emmGrid.ts:1674
+    return std::array<std::function<double(double)>, 2>{js::cast<std::function<double(double)>>(js::deref(t, "d2")->d2), js::cast<std::function<double(double)>>(js::deref(t, "d3")->d3)};  // emmGrid.ts:1685
+  }  // emmGrid.ts:1685
+  auto step = [=](double e) mutable -> double { return (0.0001 * js::Math::max(1.0, js::Math::abs(e))); };  // emmGrid.ts:1686
   auto d2 = [=](double e) mutable -> double {
-  double h = js::fn_of(step, "step")(e);  // emmGrid.ts:1676
-  return (((js::deref(t, "muEta")->muEta((e + h)) - js::deref(t, "muEta")->muEta((e - h)))) / ((2.0 * h)));  // emmGrid.ts:1677
-};  // emmGrid.ts:1675
+  double h = js::fn_of(step, "step")(e);  // emmGrid.ts:1688
+  return (((js::deref(t, "muEta")->muEta((e + h)) - js::deref(t, "muEta")->muEta((e - h)))) / ((2.0 * h)));  // emmGrid.ts:1689
+};  // emmGrid.ts:1687
   auto d3 = [=](double e) mutable -> double {
-  double h = (10.0 * js::fn_of(step, "step")(e));  // emmGrid.ts:1680
-  return ((((js::deref(t, "muEta")->muEta((e + h)) - (2.0 * js::deref(t, "muEta")->muEta(e))) + js::deref(t, "muEta")->muEta((e - h)))) / ((h * h)));  // emmGrid.ts:1681
-};  // emmGrid.ts:1679
-  return std::array<std::function<double(double)>, 2>{d2, d3};  // emmGrid.ts:1683
+  double h = (10.0 * js::fn_of(step, "step")(e));  // emmGrid.ts:1692
+  return ((((js::deref(t, "muEta")->muEta((e + h)) - (2.0 * js::deref(t, "muEta")->muEta(e))) + js::deref(t, "muEta")->muEta((e - h)))) / ((h * h)));  // emmGrid.ts:1693
+};  // emmGrid.ts:1691
+  return std::array<std::function<double(double)>, 2>{d2, d3};  // emmGrid.ts:1695
 }
 
-// emmGrid.ts:1687
+// emmGrid.ts:1699
 js::Obj<::rs::models::emmGrid::EmmGrid> averageOut(const js::Obj<::rs::models::emmGrid::EmmGrid>& g, const js::Array<js::String>& drop, const js::String& wt) {
-  js::Array<js::Obj<::rs::_anon::EmmGrid_variablesItem>> keep = js::deref(g, "variables")->variables.filter([&](js::Obj<::rs::_anon::EmmGrid_variablesItem> v) -> bool { return (!drop.includes(js::deref(v, "name")->name) && !js::seq([&]() -> js::Opt<bool> { auto __o219 = js::deref(g, "predicted")->predicted; if (js::is_nullish(__o219)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<js::String>>(__o219).includes(js::deref(v, "name")->name)); }(), true)); });  // emmGrid.ts:1689
-  double nKeep = js::cast<double>(keep.reduce([&](double n, js::Obj<::rs::_anon::EmmGrid_variablesItem> v) -> double { return (n * js::length(js::deref(v, "levels")->levels)); }, 1.0));  // emmGrid.ts:1690
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o220 = js::get_opt(js::deref(g, "linfct")->linfct, js::ii(0.0)); if (js::is_nullish(__o220)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o220)); }(), [&]() { return 0.0; });  // emmGrid.ts:1691
-  js::Array<js::Array<double>> lin = js::Array_from_length<js::Array<double>>(nKeep, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // emmGrid.ts:1692
-  js::Array<double> off = js::Array<double>::of_length(nKeep).fill(0.0);  // emmGrid.ts:1693
-  js::Array<double> wsum = js::Array<double>::of_length(nKeep).fill(0.0);  // emmGrid.ts:1694
-  js::Array<double> wts = js::Array<double>::of_length(nKeep).fill(0.0);  // emmGrid.ts:1695
-  auto dropKey = [&](double r) -> js::String { return js::cast<js::Array<js::String>>(drop.map([&](js::String d) -> js::String { return js::to_string(js::get_opt(js::get(js::deref(g, "grid")->grid, d), r)); })).join(js::String("\x00""", 1)); };  // emmGrid.ts:1697
+  js::Array<js::Obj<::rs::_anon::EmmGrid_variablesItem>> keep = js::deref(g, "variables")->variables.filter([&](js::Obj<::rs::_anon::EmmGrid_variablesItem> v) -> bool { return (!drop.includes(js::deref(v, "name")->name) && !js::seq([&]() -> js::Opt<bool> { auto __o220 = js::deref(g, "predicted")->predicted; if (js::is_nullish(__o220)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<js::String>>(__o220).includes(js::deref(v, "name")->name)); }(), true)); });  // emmGrid.ts:1701
+  double nKeep = js::cast<double>(keep.reduce([&](double n, js::Obj<::rs::_anon::EmmGrid_variablesItem> v) -> double { return (n * js::length(js::deref(v, "levels")->levels)); }, 1.0));  // emmGrid.ts:1702
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o221 = js::get_opt(js::deref(g, "linfct")->linfct, js::ii(0.0)); if (js::is_nullish(__o221)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o221)); }(), [&]() { return 0.0; });  // emmGrid.ts:1703
+  js::Array<js::Array<double>> lin = js::Array_from_length<js::Array<double>>(nKeep, [&]() -> js::Array<double> { return js::Array<double>::of_length(p).fill(0.0); });  // emmGrid.ts:1704
+  js::Array<double> off = js::Array<double>::of_length(nKeep).fill(0.0);  // emmGrid.ts:1705
+  js::Array<double> wsum = js::Array<double>::of_length(nKeep).fill(0.0);  // emmGrid.ts:1706
+  js::Array<double> wts = js::Array<double>::of_length(nKeep).fill(0.0);  // emmGrid.ts:1707
+  auto dropKey = [&](double r) -> js::String { return js::cast<js::Array<js::String>>(drop.map([&](js::String d) -> js::String { return js::to_string(js::get_opt(js::get(js::deref(g, "grid")->grid, d), r)); })).join(js::String("\x00""", 1)); };  // emmGrid.ts:1709
   auto keepIndex = [&](double r) -> double {
-  double idx = 0.0;  // emmGrid.ts:1699
-  double mult = 1.0;  // emmGrid.ts:1700
+  double idx = 0.0;  // emmGrid.ts:1711
+  double mult = 1.0;  // emmGrid.ts:1712
   for (js::Obj<::rs::_anon::EmmGrid_variablesItem> v : js::arg_copy(keep)) {
-    (idx += (::rs::models::emmGrid::levelIndex(js::cast<js::Obj<::rs::_anon::levelIndex_v>>(v), js::arg_copy(js::get(js::get_row(js::deref(g, "grid")->grid, js::deref(v, "name")->name), r))) * mult));  // emmGrid.ts:1702
-    (mult *= js::length(js::deref(v, "levels")->levels));  // emmGrid.ts:1703
-  }  // emmGrid.ts:1701
-  return idx;  // emmGrid.ts:1705
-};  // emmGrid.ts:1698
-  js::Map<js::String, double> marg = js::Map<js::String, double>();  // emmGrid.ts:1707
-  double wTop = js::Math::max(0.0, ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(g, "weights")->weights.filter(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))))));  // emmGrid.ts:1709
-  double wShift = ((wTop > 0.0) ? (-js::Math::floor(js::Math::log2(wTop))) : 0.0);  // emmGrid.ts:1710
-  js::deref(g, "linfct")->linfct.forEach([&](js::Array<double> _u, double r) -> js::Map<js::String, double> { return js::cast<js::Map<js::String, double>>(marg.set(js::fn_of(dropKey, "dropKey")(r), ((js::nullish<double>(js::cast<js::Opt<double>>(marg.get(js::fn_of(dropKey, "dropKey")(r))), [&]() { return 0.0; })) + ::rs::internal::summary::ldexp(js::get(js::deref(g, "weights")->weights, js::ii(r)), wShift)))); });  // emmGrid.ts:1711
+    (idx += (::rs::models::emmGrid::levelIndex(js::cast<js::Obj<::rs::_anon::levelIndex_v>>(v), js::arg_copy(js::get(js::get_row(js::deref(g, "grid")->grid, js::deref(v, "name")->name), r))) * mult));  // emmGrid.ts:1714
+    (mult *= js::length(js::deref(v, "levels")->levels));  // emmGrid.ts:1715
+  }  // emmGrid.ts:1713
+  return idx;  // emmGrid.ts:1717
+};  // emmGrid.ts:1710
+  js::Map<js::String, double> marg = js::Map<js::String, double>();  // emmGrid.ts:1719
+  double wTop = js::Math::max(0.0, ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(g, "weights")->weights.filter(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); }))))));  // emmGrid.ts:1721
+  double wShift = ((wTop > 0.0) ? (-js::Math::floor(js::Math::log2(wTop))) : 0.0);  // emmGrid.ts:1722
+  js::deref(g, "linfct")->linfct.forEach([&](js::Array<double> _u, double r) -> js::Map<js::String, double> { return js::cast<js::Map<js::String, double>>(marg.set(js::fn_of(dropKey, "dropKey")(r), ((js::nullish<double>(js::cast<js::Opt<double>>(marg.get(js::fn_of(dropKey, "dropKey")(r))), [&]() { return 0.0; })) + ::rs::internal::summary::ldexp(js::get(js::deref(g, "weights")->weights, js::ii(r)), wShift)))); });  // emmGrid.ts:1723
   js::deref(g, "linfct")->linfct.forEach([&](js::Array<double> row, double r) -> void {
-  double k = js::fn_of(keepIndex, "keepIndex")(r);  // emmGrid.ts:1713
-  double w = ((wt == std::string_view("equal", 5)) ? 1.0 : js::cast<double>(js::cast<js::Opt<double>>(marg.get(js::fn_of(dropKey, "dropKey")(r)))));  // emmGrid.ts:1714
+  double k = js::fn_of(keepIndex, "keepIndex")(r);  // emmGrid.ts:1725
+  double w = ((wt == std::string_view("equal", 5)) ? 1.0 : js::cast<double>(js::cast<js::Opt<double>>(marg.get(js::fn_of(dropKey, "dropKey")(r)))));  // emmGrid.ts:1726
   row.forEach([&](double v, double j) -> void {
-  (js::ref(js::ref_row(lin, k), js::ii(j)) += (w * v));  // emmGrid.ts:1716
-});  // emmGrid.ts:1715
-  (js::ref(off, k) += (w * js::get(js::deref(g, "offset")->offset, js::ii(r))));  // emmGrid.ts:1718
-  (js::ref(wsum, k) += w);  // emmGrid.ts:1719
-  (js::ref(wts, k) += js::get(js::deref(g, "weights")->weights, js::ii(r)));  // emmGrid.ts:1720
-});  // emmGrid.ts:1712
-  js::Dict<js::Array<std::variant<double, js::String>>> grid = js::Object_fromEntries<js::Dict<js::Array<std::variant<double, js::String>>>>(js::cast<js::Array<std::tuple<js::String, js::Array<std::variant<double, js::String>>>>>(keep.map([&](js::Obj<::rs::_anon::EmmGrid_variablesItem> v) -> std::tuple<js::String, js::Array<std::variant<double, js::String>>> { return std::tuple<js::String, js::Array<std::variant<double, js::String>>>{js::deref(v, "name")->name, js::Array<std::variant<double, js::String>>::of_length(nKeep)}; })));  // emmGrid.ts:1722
+  (js::ref(js::ref_row(lin, k), js::ii(j)) += (w * v));  // emmGrid.ts:1728
+});  // emmGrid.ts:1727
+  (js::ref(off, k) += (w * js::get(js::deref(g, "offset")->offset, js::ii(r))));  // emmGrid.ts:1730
+  (js::ref(wsum, k) += w);  // emmGrid.ts:1731
+  (js::ref(wts, k) += js::get(js::deref(g, "weights")->weights, js::ii(r)));  // emmGrid.ts:1732
+});  // emmGrid.ts:1724
+  js::Dict<js::Array<std::variant<double, js::String>>> grid = js::Object_fromEntries<js::Dict<js::Array<std::variant<double, js::String>>>>(js::cast<js::Array<std::tuple<js::String, js::Array<std::variant<double, js::String>>>>>(keep.map([&](js::Obj<::rs::_anon::EmmGrid_variablesItem> v) -> std::tuple<js::String, js::Array<std::variant<double, js::String>>> { return std::tuple<js::String, js::Array<std::variant<double, js::String>>>{js::deref(v, "name")->name, js::Array<std::variant<double, js::String>>::of_length(nKeep)}; })));  // emmGrid.ts:1734
   for (double r = 0.0; (r < nKeep); r++) {
-    double k = r;  // emmGrid.ts:1724
+    double k = r;  // emmGrid.ts:1736
     for (js::Obj<::rs::_anon::EmmGrid_variablesItem> v : js::arg_copy(keep)) {
-      (js::ref(js::ref_row(grid, js::deref(v, "name")->name), js::ii(r)) = js::get(js::deref(v, "levels")->levels, js::mod(k, js::length(js::deref(v, "levels")->levels))));  // emmGrid.ts:1726
-      (k = js::Math::floor((k / js::length(js::deref(v, "levels")->levels))));  // emmGrid.ts:1727
-    }  // emmGrid.ts:1725
-  }  // emmGrid.ts:1723
-  js::Obj<::rs::models::emmGrid::EmmGrid> out = [&]() { auto __o221 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o221, g); __o221->variables = keep; __o221->grid = grid; __o221->weights = wts; __o221->offset = js::cast<js::Array<double>>(off.map([&](double o, double k) -> double { return (o / js::get(wsum, js::ii(k))); })); __o221->linfct = js::cast<js::Array<js::Array<double>>>(lin.map([&](js::Array<double> row, double k) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return (v / js::get(wsum, js::ii(k))); })); })); __o221->avgdOver = js::array_lit<js::String>{js::spread(js::deref(g, "avgdOver")->avgdOver), js::spread(drop)}.a; __o221->nuisance = js::cast<js::Opt<js::Array<js::String>>>(js::array_lit<js::String>{js::spread((js::nullish<js::Array<js::String>>(js::deref(g, "nuisance")->nuisance, [&]() { return js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}); }))), js::spread(drop)}.a); return __o221; }();  // emmGrid.ts:1730
-  (js::deref(out, "predicted")->predicted = js::cast<js::Opt<js::Array<js::String>>>(js::undefined), true);  // emmGrid.ts:1740
+      (js::ref(js::ref_row(grid, js::deref(v, "name")->name), js::ii(r)) = js::get(js::deref(v, "levels")->levels, js::mod(k, js::length(js::deref(v, "levels")->levels))));  // emmGrid.ts:1738
+      (k = js::Math::floor((k / js::length(js::deref(v, "levels")->levels))));  // emmGrid.ts:1739
+    }  // emmGrid.ts:1737
+  }  // emmGrid.ts:1735
+  js::Obj<::rs::models::emmGrid::EmmGrid> out = [&]() { auto __o222 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o222, g); __o222->variables = keep; __o222->grid = grid; __o222->weights = wts; __o222->offset = js::cast<js::Array<double>>(off.map([&](double o, double k) -> double { return (o / js::get(wsum, js::ii(k))); })); __o222->linfct = js::cast<js::Array<js::Array<double>>>(lin.map([&](js::Array<double> row, double k) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v) -> double { return (v / js::get(wsum, js::ii(k))); })); })); __o222->avgdOver = js::array_lit<js::String>{js::spread(js::deref(g, "avgdOver")->avgdOver), js::spread(drop)}.a; __o222->nuisance = js::cast<js::Opt<js::Array<js::String>>>(js::array_lit<js::String>{js::spread((js::nullish<js::Array<js::String>>(js::deref(g, "nuisance")->nuisance, [&]() { return js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}); }))), js::spread(drop)}.a); return __o222; }();  // emmGrid.ts:1742
+  (js::deref(out, "predicted")->predicted = js::cast<js::Opt<js::Array<js::String>>>(js::undefined), true);  // emmGrid.ts:1752
   if (js::is_undefined(js::deref(g, "nesting")->nesting)) {
-    return out;  // emmGrid.ts:1741
-  }  // emmGrid.ts:1741
-  js::Array<double> kept = js::cast<js::Array<double>>(wsum.map([&](double v, double k) -> double { return (((v > 0.0) ? k : (-1.0))); })).filter([&](double k) -> bool { return (k >= 0.0); });  // emmGrid.ts:1743
-  return [&]() { auto __o222 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o222, out); __o222->grid = js::Object_fromEntries<js::Dict<js::Array<std::variant<double, js::String>>>>(js::cast<js::Array<std::tuple<js::String, js::Array<std::variant<double, js::String>>>>>(js::deref(out, "grid")->grid.entries().map([&](std::tuple<js::String, js::Array<std::variant<double, js::String>>> __p223) -> std::tuple<js::String, js::Array<std::variant<double, js::String>>> { js::String n = std::get<0>(__p223); js::Array<std::variant<double, js::String>> c = std::get<1>(__p223); return std::tuple<js::String, js::Array<std::variant<double, js::String>>>{n, js::cast<js::Array<std::variant<double, js::String>>>(kept.map([&](double k) -> std::variant<double, js::String> { return js::get(c, k); }))}; }))); __o222->weights = js::cast<js::Array<double>>(kept.map([&](double k) -> double { return js::get(js::deref(out, "weights")->weights, k); })); __o222->offset = js::cast<js::Array<double>>(kept.map([&](double k) -> double { return js::get(js::deref(out, "offset")->offset, k); })); __o222->linfct = js::cast<js::Array<js::Array<double>>>(kept.map([&](double k) -> js::Array<double> { return js::get(js::deref(out, "linfct")->linfct, k); })); return __o222; }();  // emmGrid.ts:1744
+    return out;  // emmGrid.ts:1753
+  }  // emmGrid.ts:1753
+  js::Array<double> kept = js::cast<js::Array<double>>(wsum.map([&](double v, double k) -> double { return (((v > 0.0) ? k : (-1.0))); })).filter([&](double k) -> bool { return (k >= 0.0); });  // emmGrid.ts:1755
+  return [&]() { auto __o223 = js::make<::rs::models::emmGrid::EmmGrid>(); js::spread_fields(__o223, out); __o223->grid = js::Object_fromEntries<js::Dict<js::Array<std::variant<double, js::String>>>>(js::cast<js::Array<std::tuple<js::String, js::Array<std::variant<double, js::String>>>>>(js::deref(out, "grid")->grid.entries().map([&](std::tuple<js::String, js::Array<std::variant<double, js::String>>> __p224) -> std::tuple<js::String, js::Array<std::variant<double, js::String>>> { js::String n = std::get<0>(__p224); js::Array<std::variant<double, js::String>> c = std::get<1>(__p224); return std::tuple<js::String, js::Array<std::variant<double, js::String>>>{n, js::cast<js::Array<std::variant<double, js::String>>>(kept.map([&](double k) -> std::variant<double, js::String> { return js::get(c, k); }))}; }))); __o223->weights = js::cast<js::Array<double>>(kept.map([&](double k) -> double { return js::get(js::deref(out, "weights")->weights, k); })); __o223->offset = js::cast<js::Array<double>>(kept.map([&](double k) -> double { return js::get(js::deref(out, "offset")->offset, k); })); __o223->linfct = js::cast<js::Array<js::Array<double>>>(kept.map([&](double k) -> js::Array<double> { return js::get(js::deref(out, "linfct")->linfct, k); })); return __o223; }();  // emmGrid.ts:1756
 }
 
 }  // namespace rs::models::emmGrid

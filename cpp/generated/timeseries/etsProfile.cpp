@@ -8,636 +8,704 @@ double PHI_HI = js::module_init<double>([]() -> double { return 0.98; }, "etsPro
 js::Array<double> ALPHA = js::module_init<js::Array<double>>([]() -> js::Array<double> { return js::Array<double>{0.0001, 0.003, 0.015, 0.05, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 0.95, 0.9999}; }, "etsProfile.ts:19");  // etsProfile.ts:19
 js::Array<double> SHARE = js::module_init<js::Array<double>>([]() -> js::Array<double> { return js::Array<double>{0.0, 0.02, 0.1, 0.35, 0.7, 1.0}; }, "etsProfile.ts:19");  // etsProfile.ts:19
 js::Array<double> PHI = js::module_init<js::Array<double>>([]() -> js::Array<double> { return js::Array<double>{0.8, 0.9, 0.98}; }, "etsProfile.ts:19");  // etsProfile.ts:19
-double KEEP = js::module_init<double>([]() -> double { return 6.0; }, "etsProfile.ts:21");  // etsProfile.ts:21
-// etsProfile.ts:44
+double KEEP = js::module_init<double>([]() -> double { return 12.0; }, "etsProfile.ts:21");  // etsProfile.ts:21
+double HALVED = js::module_init<double>([]() -> double { return 8.0; }, "etsProfile.ts:23");  // etsProfile.ts:23
+double FURTHER = js::module_init<double>([]() -> double { return 3.0; }, "etsProfile.ts:23");  // etsProfile.ts:23
+// etsProfile.ts:46
 bool stable(double m, bool trend, double al, double be, double ga, double ph, const js::Float64Array& p, const js::Float64Array& q) {
-  double q0 = (trend ? (ph * ((1.0 - al))) : (al - 1.0));  // etsProfile.ts:45
-  double q1 = (trend ? (((al - 1.0) - ph) + (ph * be)) : 1.0);  // etsProfile.ts:45
-  double dq = (trend ? 2.0 : 1.0);  // etsProfile.ts:45
-  double d = dq;  // etsProfile.ts:46
+  double q0 = (trend ? (ph * ((1.0 - al))) : (al - 1.0));  // etsProfile.ts:47
+  double q1 = (trend ? (((al - 1.0) - ph) + (ph * be)) : 1.0);  // etsProfile.ts:47
+  double dq = (trend ? 2.0 : 1.0);  // etsProfile.ts:47
+  double d = dq;  // etsProfile.ts:48
   if ((m > 1.0)) {
-    double N = (m + dq);  // etsProfile.ts:48
-    p.fill(0.0, 0.0, js::cast<js::Opt<double>>((N + 1.0)));  // etsProfile.ts:48
-    (js::ref(p, js::ii(0.0)) -= q0);  // etsProfile.ts:49
-    (js::ref(p, js::ii(1.0)) -= q1);  // etsProfile.ts:49
+    double N = (m + dq);  // etsProfile.ts:50
+    p.fill(0.0, 0.0, js::cast<js::Opt<double>>((N + 1.0)));  // etsProfile.ts:50
+    (js::ref(p, js::ii(0.0)) -= q0);  // etsProfile.ts:51
+    (js::ref(p, js::ii(1.0)) -= q1);  // etsProfile.ts:51
     if (trend) {
-      (js::ref(p, js::ii(2.0)) -= 1.0);  // etsProfile.ts:49
-    }  // etsProfile.ts:49
-    (js::ref(p, m) += q0);  // etsProfile.ts:50
-    (js::ref(p, (m + 1.0)) += q1);  // etsProfile.ts:50
-    if (trend) {
-      (js::ref(p, (m + 2.0)) += 1.0);  // etsProfile.ts:50
-    }  // etsProfile.ts:50
-    if (trend) {
-      (js::ref(p, js::ii(0.0)) += (ga * ph));  // etsProfile.ts:51
-      (js::ref(p, js::ii(1.0)) -= (ga * ((1.0 + ph))));  // etsProfile.ts:51
-      (js::ref(p, js::ii(2.0)) += ga);  // etsProfile.ts:51
+      (js::ref(p, js::ii(2.0)) -= 1.0);  // etsProfile.ts:51
     }  // etsProfile.ts:51
+    (js::ref(p, m) += q0);  // etsProfile.ts:52
+    (js::ref(p, (m + 1.0)) += q1);  // etsProfile.ts:52
+    if (trend) {
+      (js::ref(p, (m + 2.0)) += 1.0);  // etsProfile.ts:52
+    }  // etsProfile.ts:52
+    if (trend) {
+      (js::ref(p, js::ii(0.0)) += (ga * ph));  // etsProfile.ts:53
+      (js::ref(p, js::ii(1.0)) -= (ga * ((1.0 + ph))));  // etsProfile.ts:53
+      (js::ref(p, js::ii(2.0)) += ga);  // etsProfile.ts:53
+    }  // etsProfile.ts:53
     else {
-      (js::ref(p, js::ii(0.0)) -= ga);  // etsProfile.ts:51
-      (js::ref(p, js::ii(1.0)) += ga);  // etsProfile.ts:51
+      (js::ref(p, js::ii(0.0)) -= ga);  // etsProfile.ts:53
+      (js::ref(p, js::ii(1.0)) += ga);  // etsProfile.ts:53
     }
-    double r = js::get(p, N);  // etsProfile.ts:52
+    double r = js::get(p, N);  // etsProfile.ts:54
     {
-      const double __start1 = (N - 1.0);  // etsProfile.ts:52
+      const double __start1 = (N - 1.0);  // etsProfile.ts:54
       if (js::Number::isInteger(__start1)) for (double k = __start1; (k >= 0.0); k--) {
-        double v = js::get(p, js::ii(k));  // etsProfile.ts:52
-        (js::ref(p, js::ii(k)) = r);  // etsProfile.ts:52
-        (r += v);  // etsProfile.ts:52
+        double v = js::get(p, js::ii(k));  // etsProfile.ts:54
+        (js::ref(p, js::ii(k)) = r);  // etsProfile.ts:54
+        (r += v);  // etsProfile.ts:54
       }
       else for (double k = __start1; (k >= 0.0); k--) {
-        double v = js::get(p, k);  // etsProfile.ts:52
-        (js::ref(p, k) = r);  // etsProfile.ts:52
-        (r += v);  // etsProfile.ts:52
+        double v = js::get(p, k);  // etsProfile.ts:54
+        (js::ref(p, k) = r);  // etsProfile.ts:54
+        (r += v);  // etsProfile.ts:54
       }
     }
-    (d = (N - 1.0));  // etsProfile.ts:53
-  }  // etsProfile.ts:47
+    (d = (N - 1.0));  // etsProfile.ts:55
+  }  // etsProfile.ts:49
   else {
-    (js::ref(p, js::ii(0.0)) = q0);  // etsProfile.ts:54
-    (js::ref(p, js::ii(1.0)) = q1);  // etsProfile.ts:54
+    (js::ref(p, js::ii(0.0)) = q0);  // etsProfile.ts:56
+    (js::ref(p, js::ii(1.0)) = q1);  // etsProfile.ts:56
     if (trend) {
-      (js::ref(p, js::ii(2.0)) = 1.0);  // etsProfile.ts:54
-    }  // etsProfile.ts:54
+      (js::ref(p, js::ii(2.0)) = 1.0);  // etsProfile.ts:56
+    }  // etsProfile.ts:56
   }
-  double f = 1.0;  // etsProfile.ts:55
+  double f = 1.0;  // etsProfile.ts:57
   for (double k = 0.0; (k <= d); k++) {
-    (js::ref(p, js::ii(k)) *= f);  // etsProfile.ts:55
-    (f *= (1.0 - 1e-10));  // etsProfile.ts:55
-  }  // etsProfile.ts:55
+    (js::ref(p, js::ii(k)) *= f);  // etsProfile.ts:57
+    (f *= (1.0 - 1e-10));  // etsProfile.ts:57
+  }  // etsProfile.ts:57
   for (; (d > 0.0); d--) {
-    double lead = js::get(p, d);  // etsProfile.ts:57
-    double c0 = js::get(p, js::ii(0.0));  // etsProfile.ts:57
+    double lead = js::get(p, d);  // etsProfile.ts:59
+    double c0 = js::get(p, js::ii(0.0));  // etsProfile.ts:59
     if (!((js::Math::abs(c0) < js::Math::abs(lead)))) {
-      return false;  // etsProfile.ts:58
-    }  // etsProfile.ts:58
-    for (double k = 0.0; (k < d); k++) {
-      (js::ref(q, js::ii(k)) = ((lead * js::get(p, js::ii((k + 1.0)))) - (c0 * js::get(p, ((d - k) - 1.0)))));  // etsProfile.ts:59
-    }  // etsProfile.ts:59
-    double top = js::get(q, (d - 1.0));  // etsProfile.ts:60
-    for (double k = 0.0; (k < d); k++) {
-      (js::ref(p, js::ii(k)) = (js::get(q, js::ii(k)) / top));  // etsProfile.ts:60
+      return false;  // etsProfile.ts:60
     }  // etsProfile.ts:60
-  }  // etsProfile.ts:56
-  return true;  // etsProfile.ts:62
+    for (double k = 0.0; (k < d); k++) {
+      (js::ref(q, js::ii(k)) = ((lead * js::get(p, js::ii((k + 1.0)))) - (c0 * js::get(p, ((d - k) - 1.0)))));  // etsProfile.ts:61
+    }  // etsProfile.ts:61
+    double top = js::get(q, (d - 1.0));  // etsProfile.ts:62
+    for (double k = 0.0; (k < d); k++) {
+      (js::ref(p, js::ii(k)) = (js::get(q, js::ii(k)) / top));  // etsProfile.ts:62
+    }  // etsProfile.ts:62
+  }  // etsProfile.ts:58
+  return true;  // etsProfile.ts:64
 }
 
-// etsProfile.ts:66
+// etsProfile.ts:68
 js::Opt<js::Obj<::rs::timeseries::etsProfile::ProfileFit>> profileFit(const js::Float64Array& y, const js::Obj<::rs::timeseries::etsProfile::ProfileModel>& model) {
   auto rows__cell = js::make_rc<double>(js::NaN);
   auto halvings__cell = js::make_rc<double>(js::NaN);
-  auto __d2 = model;  // etsProfile.ts:67
+  auto __d2 = model;  // etsProfile.ts:69
   bool trend = js::deref(__d2, "trend")->trend;
   double m = js::deref(__d2, "m")->m;
   js::Obj<::rs::_anon::ProfileModel_fixed> fixed = js::deref(__d2, "fixed")->fixed;
-  double n = js::length(y);  // etsProfile.ts:67
-  bool season = (m > 1.0);  // etsProfile.ts:67
-  bool newton = (js::deref(model, "mult")->mult && (js::deref(model, "criterion")->criterion == std::string_view("lik", 3)));  // etsProfile.ts:67
-  js::Float64Array sorted = y.filter([&](double v) -> bool { return !js::Number::isNaN(v); }).sort();  // etsProfile.ts:68
+  double n = js::length(y);  // etsProfile.ts:69
+  bool season = (m > 1.0);  // etsProfile.ts:69
+  bool newton = (js::deref(model, "mult")->mult && (js::deref(model, "criterion")->criterion == std::string_view("lik", 3)));  // etsProfile.ts:69
+  js::Float64Array sorted = y.filter([&](double v) -> bool { return !js::Number::isNaN(v); }).sort();  // etsProfile.ts:70
   if ((js::length(sorted) == 0.0)) {
-    return js::cast<js::Opt<js::Obj<::rs::timeseries::etsProfile::ProfileFit>>>(js::Null{});  // etsProfile.ts:69
-  }  // etsProfile.ts:69
-  double middle = js::get(sorted, js::ii(js::sar(js::length(sorted), 1.0)));  // etsProfile.ts:70
-  js::Float64Array zero = js::cast<js::Float64Array>(y.map([&](double v) -> double { return ((js::Number::isNaN(v) ? js::NaN : 0.0)); }));  // etsProfile.ts:70
-  bool wide = (newton && (js::get(sorted, js::ii((js::length(sorted) - 1.0))) > (2.0 * middle)));  // etsProfile.ts:72
-  double jump = y.findIndex([&](double v) -> bool { return (v > (2.0 * middle)); });  // etsProfile.ts:72
-  double floor = ((n * 1e-31) * js::cast<double>(sorted.reduce([&](double a, double v) -> double { return js::Math::max(a, (v * v)); }, 0.0)));  // etsProfile.ts:74
-  double least = (newton ? (n * 1e-31) : floor);  // etsProfile.ts:74
-  double js_ = (trend ? 2.0 : 1.0);  // etsProfile.ts:75
-  double k = (js_ + ((season ? (m - 1.0) : 0.0)));  // etsProfile.ts:75
-  js::Float64Array a = js::Float64Array(n);  // etsProfile.ts:76
-  js::Array<js::Float64Array> W = js::Array_from_length<js::Float64Array>(k, [&]() -> js::Float64Array { return js::Float64Array(n); });  // etsProfile.ts:76
-  js::Float64Array buf = js::Float64Array(m);  // etsProfile.ts:76
-  js::Float64Array mu = js::Float64Array(n);  // etsProfile.ts:77
-  js::Float64Array x = js::Float64Array(k);  // etsProfile.ts:77
-  js::Float64Array other = js::Float64Array(n);  // etsProfile.ts:77
-  (*rows__cell) = n;  // etsProfile.ts:78
+    return js::cast<js::Opt<js::Obj<::rs::timeseries::etsProfile::ProfileFit>>>(js::Null{});  // etsProfile.ts:71
+  }  // etsProfile.ts:71
+  double middle = js::get(sorted, js::ii(js::sar(js::length(sorted), 1.0)));  // etsProfile.ts:72
+  js::Float64Array zero = js::cast<js::Float64Array>(y.map([&](double v) -> double { return ((js::Number::isNaN(v) ? js::NaN : 0.0)); }));  // etsProfile.ts:72
+  bool wide = (newton && (js::get(sorted, js::ii((js::length(sorted) - 1.0))) > (2.0 * middle)));  // etsProfile.ts:74
+  double jump = y.findIndex([&](double v) -> bool { return (v > (2.0 * middle)); });  // etsProfile.ts:74
+  double floor = ((n * 1e-31) * js::cast<double>(sorted.reduce([&](double a, double v) -> double { return js::Math::max(a, (v * v)); }, 0.0)));  // etsProfile.ts:76
+  double least = (newton ? (n * 1e-31) : floor);  // etsProfile.ts:76
+  double js_ = (trend ? 2.0 : 1.0);  // etsProfile.ts:77
+  double k = (js_ + ((season ? (m - 1.0) : 0.0)));  // etsProfile.ts:77
+  js::Float64Array a = js::Float64Array(n);  // etsProfile.ts:78
+  js::Array<js::Float64Array> W = js::Array_from_length<js::Float64Array>(k, [&]() -> js::Float64Array { return js::Float64Array(n); });  // etsProfile.ts:78
+  js::Float64Array buf = js::Float64Array(m);  // etsProfile.ts:78
+  js::Float64Array mu = js::Float64Array(n);  // etsProfile.ts:79
+  js::Float64Array x = js::Float64Array(k);  // etsProfile.ts:79
+  js::Float64Array other = js::Float64Array(n);  // etsProfile.ts:79
+  (*rows__cell) = n;  // etsProfile.ts:80
   auto means = [=](js::Float64Array z, js::Array<double> th, std::variant<js::Array<double>, js::Float64Array> x0, js::Float64Array out, double small_) mutable -> double {
-  double al = js::get(th, js::ii(0.0));  // etsProfile.ts:82
-  double be = js::get(th, js::ii(1.0));  // etsProfile.ts:82
-  double ga = js::get(th, js::ii(2.0));  // etsProfile.ts:82
-  double ph = js::get(th, js::ii(3.0));  // etsProfile.ts:82
-  double l = js::visit_as<double>(x0, [&](const auto& __v3) { return js::get(__v3, js::ii(0.0)); });  // etsProfile.ts:83
-  double b = (trend ? js::visit_as<double>(x0, [&](const auto& __v4) { return js::get(__v4, js::ii(1.0)); }) : 0.0);  // etsProfile.ts:83
-  double head = 0.0;  // etsProfile.ts:83
-  double end = 0.0;  // etsProfile.ts:83
+  double al = js::get(th, js::ii(0.0));  // etsProfile.ts:84
+  double be = js::get(th, js::ii(1.0));  // etsProfile.ts:84
+  double ga = js::get(th, js::ii(2.0));  // etsProfile.ts:84
+  double ph = js::get(th, js::ii(3.0));  // etsProfile.ts:84
+  double l = js::visit_as<double>(x0, [&](const auto& __v3) { return js::get(__v3, js::ii(0.0)); });  // etsProfile.ts:85
+  double b = (trend ? js::visit_as<double>(x0, [&](const auto& __v4) { return js::get(__v4, js::ii(1.0)); }) : 0.0);  // etsProfile.ts:85
+  double head = 0.0;  // etsProfile.ts:85
+  double end = 0.0;  // etsProfile.ts:85
   if (season) {
-    double sum = 0.0;  // etsProfile.ts:84
+    double sum = 0.0;  // etsProfile.ts:86
     for (double i = 0.0; (i < (m - 1.0)); i++) {
-      (js::ref(buf, js::ii(i)) = js::visit_as<double>(x0, [&](const auto& __v5) { return js::get(__v5, js::ii((js_ + i))); }));  // etsProfile.ts:84
-      (sum += js::get(buf, js::ii(i)));  // etsProfile.ts:84
-    }  // etsProfile.ts:84
-    (js::ref(buf, (m - 1.0)) = (-sum));  // etsProfile.ts:84
-  }  // etsProfile.ts:84
+      (js::ref(buf, js::ii(i)) = js::visit_as<double>(x0, [&](const auto& __v5) { return js::get(__v5, js::ii((js_ + i))); }));  // etsProfile.ts:86
+      (sum += js::get(buf, js::ii(i)));  // etsProfile.ts:86
+    }  // etsProfile.ts:86
+    (js::ref(buf, (m - 1.0)) = (-sum));  // etsProfile.ts:86
+  }  // etsProfile.ts:86
   for (double t = 0.0; (t < n); t++) {
-    double T = (trend ? (l + (ph * b)) : l);  // etsProfile.ts:86
-    double old = 0.0;  // etsProfile.ts:87
-    double s = 0.0;  // etsProfile.ts:87
+    double T = (trend ? (l + (ph * b)) : l);  // etsProfile.ts:88
+    double old = 0.0;  // etsProfile.ts:89
+    double s = 0.0;  // etsProfile.ts:89
     if (season) {
-      (old = ((head == 0.0) ? (m - 1.0) : (head - 1.0)));  // etsProfile.ts:88
-      (s = js::get(buf, old));  // etsProfile.ts:88
-    }  // etsProfile.ts:88
-    double mt = (T + s);  // etsProfile.ts:89
-    double zt = js::get(z, js::ii(t));  // etsProfile.ts:89
-    double e = (js::Number::isNaN(zt) ? 0.0 : (zt - mt));  // etsProfile.ts:89
-    (js::ref(out, js::ii(t)) = mt);  // etsProfile.ts:90
-    if ((js::Math::abs(mt) > small_)) {
-      (end = (t + 1.0));  // etsProfile.ts:90
+      (old = ((head == 0.0) ? (m - 1.0) : (head - 1.0)));  // etsProfile.ts:90
+      (s = js::get(buf, old));  // etsProfile.ts:90
     }  // etsProfile.ts:90
-    (l = (T + (al * e)));  // etsProfile.ts:91
-    if (trend) {
-      (b = ((ph * b) + (be * e)));  // etsProfile.ts:91
-    }  // etsProfile.ts:91
-    if (season) {
-      (js::ref(buf, old) = (s + (ga * e)));  // etsProfile.ts:92
-      (head = old);  // etsProfile.ts:92
+    double mt = (T + s);  // etsProfile.ts:91
+    double zt = js::get(z, js::ii(t));  // etsProfile.ts:91
+    double e = (js::Number::isNaN(zt) ? 0.0 : (zt - mt));  // etsProfile.ts:91
+    (js::ref(out, js::ii(t)) = mt);  // etsProfile.ts:92
+    if ((js::Math::abs(mt) > small_)) {
+      (end = (t + 1.0));  // etsProfile.ts:92
     }  // etsProfile.ts:92
-  }  // etsProfile.ts:85
-  return end;  // etsProfile.ts:94
-};  // etsProfile.ts:81
+    (l = (T + (al * e)));  // etsProfile.ts:93
+    if (trend) {
+      (b = ((ph * b) + (be * e)));  // etsProfile.ts:93
+    }  // etsProfile.ts:93
+    if (season) {
+      (js::ref(buf, old) = (s + (ga * e)));  // etsProfile.ts:94
+      (head = old);  // etsProfile.ts:94
+    }  // etsProfile.ts:94
+  }  // etsProfile.ts:87
+  return end;  // etsProfile.ts:96
+};  // etsProfile.ts:83
   auto criterion = [=](js::Float64Array mm) mutable -> double {
-  double S = 0.0;  // etsProfile.ts:98
-  double L = 0.0;  // etsProfile.ts:98
+  double S = 0.0;  // etsProfile.ts:100
+  double L = 0.0;  // etsProfile.ts:100
   if (newton) {
     for (double t = 0.0; (t < n); t++) {
-      double v = js::get(mm, js::ii(t));  // etsProfile.ts:100
-      double z = js::get(y, js::ii(t));  // etsProfile.ts:100
+      double v = js::get(mm, js::ii(t));  // etsProfile.ts:102
+      double z = js::get(y, js::ii(t));  // etsProfile.ts:102
       if (!((v > 0.0))) {
-        return js::Infinity;  // etsProfile.ts:101
-      }  // etsProfile.ts:101
-      (L += js::Math::log(v));  // etsProfile.ts:102
+        return js::Infinity;  // etsProfile.ts:103
+      }  // etsProfile.ts:103
+      (L += js::Math::log(v));  // etsProfile.ts:104
       if (!js::Number::isNaN(z)) {
-        double r = (((z - v)) / v);  // etsProfile.ts:102
-        (S += (r * r));  // etsProfile.ts:102
-      }  // etsProfile.ts:102
-    }  // etsProfile.ts:99
-  }  // etsProfile.ts:99
+        double r = (((z - v)) / v);  // etsProfile.ts:104
+        (S += (r * r));  // etsProfile.ts:104
+      }  // etsProfile.ts:104
+    }  // etsProfile.ts:101
+  }  // etsProfile.ts:101
   else {
     for (double t = 0.0; (t < n); t++) {
-      double z = js::get(y, js::ii(t));  // etsProfile.ts:103
+      double z = js::get(y, js::ii(t));  // etsProfile.ts:105
       if (!js::Number::isNaN(z)) {
-        double r = (z - js::get(mm, js::ii(t)));  // etsProfile.ts:103
-        (S += (r * r));  // etsProfile.ts:103
-      }  // etsProfile.ts:103
-    }  // etsProfile.ts:103
+        double r = (z - js::get(mm, js::ii(t)));  // etsProfile.ts:105
+        (S += (r * r));  // etsProfile.ts:105
+      }  // etsProfile.ts:105
+    }  // etsProfile.ts:105
   }
-  return ((n * js::Math::log(js::Math::max(S, least, js::Number::MIN_VALUE))) + (2.0 * L));  // etsProfile.ts:104
-};  // etsProfile.ts:97
-  js::Float64Array H = js::Float64Array((k * k));  // etsProfile.ts:106
-  js::Float64Array C = js::Float64Array((k * k));  // etsProfile.ts:106
-  js::Float64Array g = js::Float64Array(k);  // etsProfile.ts:106
-  js::Float64Array d = js::Float64Array(k);  // etsProfile.ts:106
-  js::Float64Array D = js::Float64Array(k);  // etsProfile.ts:106
-  js::Float64Array w1 = js::Float64Array(n);  // etsProfile.ts:107
-  js::Float64Array w2 = js::Float64Array(n);  // etsProfile.ts:107
-  js::Float64Array col = js::Float64Array(n);  // etsProfile.ts:107
+  return ((n * js::Math::log(js::Math::max(S, least, js::Number::MIN_VALUE))) + (2.0 * L));  // etsProfile.ts:106
+};  // etsProfile.ts:99
+  js::Float64Array H = js::Float64Array((k * k));  // etsProfile.ts:108
+  js::Float64Array C = js::Float64Array((k * k));  // etsProfile.ts:108
+  js::Float64Array g = js::Float64Array(k);  // etsProfile.ts:108
+  js::Float64Array d = js::Float64Array(k);  // etsProfile.ts:108
+  js::Float64Array D = js::Float64Array(k);  // etsProfile.ts:108
+  js::Float64Array w1 = js::Float64Array(n);  // etsProfile.ts:109
+  js::Float64Array w2 = js::Float64Array(n);  // etsProfile.ts:109
+  js::Float64Array col = js::Float64Array(n);  // etsProfile.ts:109
   auto solve = [=](double ridge) mutable -> bool {
   for (double i = 0.0; (i < k); i++) {
-    double v = js::get(H, ((i * k) + i));  // etsProfile.ts:110
+    double v = js::get(H, ((i * k) + i));  // etsProfile.ts:112
     if ((!((v > 0.0)) && (ridge == 0.0))) {
-      return false;  // etsProfile.ts:110
-    }  // etsProfile.ts:110
-    (js::ref(D, js::ii(i)) = ((v > 0.0) ? (1.0 / js::Math::sqrt(v)) : 1.0));  // etsProfile.ts:110
-  }  // etsProfile.ts:110
+      return false;  // etsProfile.ts:112
+    }  // etsProfile.ts:112
+    (js::ref(D, js::ii(i)) = ((v > 0.0) ? (1.0 / js::Math::sqrt(v)) : 1.0));  // etsProfile.ts:112
+  }  // etsProfile.ts:112
   for (double i = 0.0; (i < k); i++) {
     for (double j = 0.0; (j <= i); j++) {
-      double v = (((js::get(H, ((i * k) + j)) * js::get(D, js::ii(i))) * js::get(D, js::ii(j))) + (((i == j) ? ridge : 0.0)));  // etsProfile.ts:112
+      double v = (((js::get(H, ((i * k) + j)) * js::get(D, js::ii(i))) * js::get(D, js::ii(j))) + (((i == j) ? ridge : 0.0)));  // etsProfile.ts:114
       for (double q = 0.0; (q < j); q++) {
-        (v -= (js::get(C, ((i * k) + q)) * js::get(C, ((j * k) + q))));  // etsProfile.ts:113
-      }  // etsProfile.ts:113
+        (v -= (js::get(C, ((i * k) + q)) * js::get(C, ((j * k) + q))));  // etsProfile.ts:115
+      }  // etsProfile.ts:115
       if ((i != j)) {
-        (js::ref(C, ((i * k) + j)) = (v / js::get(C, ((j * k) + j))));  // etsProfile.ts:114
-      }  // etsProfile.ts:114
+        (js::ref(C, ((i * k) + j)) = (v / js::get(C, ((j * k) + j))));  // etsProfile.ts:116
+      }  // etsProfile.ts:116
       else {
         if (!((v > 1e-13))) {
-          return false;  // etsProfile.ts:115
-        }  // etsProfile.ts:115
-        (js::ref(C, ((i * k) + i)) = js::Math::sqrt(v));  // etsProfile.ts:115
+          return false;  // etsProfile.ts:117
+        }  // etsProfile.ts:117
+        (js::ref(C, ((i * k) + i)) = js::Math::sqrt(v));  // etsProfile.ts:117
       }
-    }  // etsProfile.ts:111
-  }  // etsProfile.ts:111
+    }  // etsProfile.ts:113
+  }  // etsProfile.ts:113
   for (double i = 0.0; (i < k); i++) {
-    double v = (js::get(g, js::ii(i)) * js::get(D, js::ii(i)));  // etsProfile.ts:117
+    double v = (js::get(g, js::ii(i)) * js::get(D, js::ii(i)));  // etsProfile.ts:119
     for (double q = 0.0; (q < i); q++) {
-      (v -= (js::get(C, ((i * k) + q)) * js::get(d, js::ii(q))));  // etsProfile.ts:117
-    }  // etsProfile.ts:117
-    (js::ref(d, js::ii(i)) = (v / js::get(C, ((i * k) + i))));  // etsProfile.ts:117
-  }  // etsProfile.ts:117
+      (v -= (js::get(C, ((i * k) + q)) * js::get(d, js::ii(q))));  // etsProfile.ts:119
+    }  // etsProfile.ts:119
+    (js::ref(d, js::ii(i)) = (v / js::get(C, ((i * k) + i))));  // etsProfile.ts:119
+  }  // etsProfile.ts:119
   for (double i = (k - 1.0); (i >= 0.0); i--) {
-    double v = js::get(d, i);  // etsProfile.ts:118
+    double v = js::get(d, i);  // etsProfile.ts:120
     {
-      const double __start6 = (i + 1.0);  // etsProfile.ts:118
+      const double __start6 = (i + 1.0);  // etsProfile.ts:120
       if (js::Number::isInteger(__start6)) for (double q = __start6; (q < k); q++) {
-        (v -= (js::get(C, ((q * k) + i)) * js::get(d, js::ii(q))));  // etsProfile.ts:118
+        (v -= (js::get(C, ((q * k) + i)) * js::get(d, js::ii(q))));  // etsProfile.ts:120
       }
       else for (double q = __start6; (q < k); q++) {
-        (v -= (js::get(C, ((q * k) + i)) * js::get(d, q)));  // etsProfile.ts:118
+        (v -= (js::get(C, ((q * k) + i)) * js::get(d, q)));  // etsProfile.ts:120
       }
     }
-    (js::ref(d, i) = (v / js::get(C, ((i * k) + i))));  // etsProfile.ts:118
-  }  // etsProfile.ts:118
+    (js::ref(d, i) = (v / js::get(C, ((i * k) + i))));  // etsProfile.ts:120
+  }  // etsProfile.ts:120
   for (double i = 0.0; (i < k); i++) {
-    (js::ref(d, js::ii(i)) *= js::get(D, js::ii(i)));  // etsProfile.ts:119
-  }  // etsProfile.ts:119
-  return true;  // etsProfile.ts:120
-};  // etsProfile.ts:109
-  auto solveRidged = [=]() mutable -> bool { return js::Array<double>{0.0, 1e-10, 0.000001, 0.01}.some(solve); };  // etsProfile.ts:122
+    (js::ref(d, js::ii(i)) *= js::get(D, js::ii(i)));  // etsProfile.ts:121
+  }  // etsProfile.ts:121
+  return true;  // etsProfile.ts:122
+};  // etsProfile.ts:111
+  auto solveRidged = [=]() mutable -> bool { return js::Array<double>{0.0, 1e-10, 0.000001, 0.01}.some(solve); };  // etsProfile.ts:124
   auto normal = [=](bool matrix) mutable -> void {
   for (double i = 0.0; (i < k); i++) {
-    js::Float64Array wi = js::get(W, js::ii(i));  // etsProfile.ts:126
-    double s = 0.0;  // etsProfile.ts:126
+    js::Float64Array wi = js::get(W, js::ii(i));  // etsProfile.ts:128
+    double s = 0.0;  // etsProfile.ts:128
     for (double t = 0.0; (t < (*rows__cell)); t++) {
-      (s += (js::get(wi, js::ii(t)) * js::get(w1, js::ii(t))));  // etsProfile.ts:126
-    }  // etsProfile.ts:126
-    (js::ref(g, js::ii(i)) = s);  // etsProfile.ts:126
+      (s += (js::get(wi, js::ii(t)) * js::get(w1, js::ii(t))));  // etsProfile.ts:128
+    }  // etsProfile.ts:128
+    (js::ref(g, js::ii(i)) = s);  // etsProfile.ts:128
     if (!matrix) {
       continue;
-    }  // etsProfile.ts:127
-    for (double t = 0.0; (t < (*rows__cell)); t++) {
-      (js::ref(col, js::ii(t)) = (js::get(wi, js::ii(t)) * js::get(w2, js::ii(t))));  // etsProfile.ts:128
-    }  // etsProfile.ts:128
-    for (double j = 0.0; (j <= i); j++) {
-      js::Float64Array wj = js::get(W, js::ii(j));  // etsProfile.ts:129
-      double v = 0.0;  // etsProfile.ts:129
-      for (double t = 0.0; (t < (*rows__cell)); t++) {
-        (v += (js::get(col, js::ii(t)) * js::get(wj, js::ii(t))));  // etsProfile.ts:129
-      }  // etsProfile.ts:129
-      (js::ref(H, ((i * k) + j)) = v);  // etsProfile.ts:129
-      (js::ref(H, ((j * k) + i)) = v);  // etsProfile.ts:129
     }  // etsProfile.ts:129
-  }  // etsProfile.ts:125
-};  // etsProfile.ts:124
+    for (double t = 0.0; (t < (*rows__cell)); t++) {
+      (js::ref(col, js::ii(t)) = (js::get(wi, js::ii(t)) * js::get(w2, js::ii(t))));  // etsProfile.ts:130
+    }  // etsProfile.ts:130
+    for (double j = 0.0; (j <= i); j++) {
+      js::Float64Array wj = js::get(W, js::ii(j));  // etsProfile.ts:131
+      double v = 0.0;  // etsProfile.ts:131
+      for (double t = 0.0; (t < (*rows__cell)); t++) {
+        (v += (js::get(col, js::ii(t)) * js::get(wj, js::ii(t))));  // etsProfile.ts:131
+      }  // etsProfile.ts:131
+      (js::ref(H, ((i * k) + j)) = v);  // etsProfile.ts:131
+      (js::ref(H, ((j * k) + i)) = v);  // etsProfile.ts:131
+    }  // etsProfile.ts:131
+  }  // etsProfile.ts:127
+};  // etsProfile.ts:126
   auto line = [=](std::variant<js::Array<double>, js::Float64Array> x0) mutable -> void {
-  mu.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(a));  // etsProfile.ts:134
+  mu.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(a));  // etsProfile.ts:136
   for (double j = 0.0; (j < k); j++) {
-    js::Float64Array wj = js::get(W, js::ii(j));  // etsProfile.ts:135
-    double c = js::visit_as<double>(x0, [&](const auto& __v7) { return js::get(__v7, js::ii(j)); });  // etsProfile.ts:135
+    js::Float64Array wj = js::get(W, js::ii(j));  // etsProfile.ts:137
+    double c = js::visit_as<double>(x0, [&](const auto& __v7) { return js::get(__v7, js::ii(j)); });  // etsProfile.ts:137
     for (double t = 0.0; (t < (*rows__cell)); t++) {
-      (js::ref(mu, js::ii(t)) += (c * js::get(wj, js::ii(t))));  // etsProfile.ts:135
-    }  // etsProfile.ts:135
-  }  // etsProfile.ts:135
-};  // etsProfile.ts:133
+      (js::ref(mu, js::ii(t)) += (c * js::get(wj, js::ii(t))));  // etsProfile.ts:137
+    }  // etsProfile.ts:137
+  }  // etsProfile.ts:137
+};  // etsProfile.ts:135
   auto leastSquares = [=](std::function<double(double)> weight) mutable -> bool {
-  x.fill(0.0);  // etsProfile.ts:139
+  x.fill(0.0);  // etsProfile.ts:141
   for (double r = 0.0; (r < 2.0); r++) {
-    js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:141
+    js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:143
     for (double t = 0.0; (t < (*rows__cell)); t++) {
-      double z = js::get(y, js::ii(t));  // etsProfile.ts:142
-      double q = (js::Number::isNaN(z) ? 0.0 : js::fn_of(weight, "weight")(t));  // etsProfile.ts:142
-      (js::ref(w1, js::ii(t)) = ((q == 0.0) ? 0.0 : (q * ((z - js::get(mu, js::ii(t)))))));  // etsProfile.ts:142
-      (js::ref(w2, js::ii(t)) = q);  // etsProfile.ts:142
-    }  // etsProfile.ts:142
-    js::fn_of(normal, "normal")((r == 0.0));  // etsProfile.ts:143
-    if (!js::fn_of(solveRidged, "solveRidged")()) {
-      return false;  // etsProfile.ts:143
-    }  // etsProfile.ts:143
-    for (double j = 0.0; (j < k); j++) {
-      (js::ref(x, js::ii(j)) += js::get(d, js::ii(j)));  // etsProfile.ts:144
+      double z = js::get(y, js::ii(t));  // etsProfile.ts:144
+      double q = (js::Number::isNaN(z) ? 0.0 : js::fn_of(weight, "weight")(t));  // etsProfile.ts:144
+      (js::ref(w1, js::ii(t)) = ((q == 0.0) ? 0.0 : (q * ((z - js::get(mu, js::ii(t)))))));  // etsProfile.ts:144
+      (js::ref(w2, js::ii(t)) = q);  // etsProfile.ts:144
     }  // etsProfile.ts:144
-  }  // etsProfile.ts:140
-  js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:146
-  return true;  // etsProfile.ts:146
-};  // etsProfile.ts:138
+    js::fn_of(normal, "normal")((r == 0.0));  // etsProfile.ts:145
+    if (!js::fn_of(solveRidged, "solveRidged")()) {
+      return false;  // etsProfile.ts:145
+    }  // etsProfile.ts:145
+    for (double j = 0.0; (j < k); j++) {
+      (js::ref(x, js::ii(j)) += js::get(d, js::ii(j)));  // etsProfile.ts:146
+    }  // etsProfile.ts:146
+  }  // etsProfile.ts:142
+  js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:148
+  return true;  // etsProfile.ts:148
+};  // etsProfile.ts:140
   auto newtonFrom = [=](double v, double iterations) mutable -> double {
-  js::Float64Array dS = js::Float64Array(n);  // etsProfile.ts:150
-  js::Float64Array u = js::Float64Array(k);  // etsProfile.ts:150
-  js::Float64Array next = js::Float64Array(k);  // etsProfile.ts:150
+  js::Float64Array dS = js::Float64Array(n);  // etsProfile.ts:152
+  js::Float64Array u = js::Float64Array(k);  // etsProfile.ts:152
+  js::Float64Array next = js::Float64Array(k);  // etsProfile.ts:152
   for (double it = 0.0; (it < iterations); it++) {
-    double S = 0.0;  // etsProfile.ts:152
+    double S = 0.0;  // etsProfile.ts:154
     for (double t = 0.0; (t < n); t++) {
-      double z = js::get(y, js::ii(t));  // etsProfile.ts:152
+      double z = js::get(y, js::ii(t));  // etsProfile.ts:154
       if (!js::Number::isNaN(z)) {
-        double r = (((z - js::get(mu, js::ii(t)))) / js::get(mu, js::ii(t)));  // etsProfile.ts:152
-        (S += (r * r));  // etsProfile.ts:152
-      }  // etsProfile.ts:152
-    }  // etsProfile.ts:152
+        double r = (((z - js::get(mu, js::ii(t)))) / js::get(mu, js::ii(t)));  // etsProfile.ts:154
+        (S += (r * r));  // etsProfile.ts:154
+      }  // etsProfile.ts:154
+    }  // etsProfile.ts:154
     if (!((S > least))) {
       break;
-    }  // etsProfile.ts:153
-    double c = (((2.0 * n)) / S);  // etsProfile.ts:154
-    for (double t = 0.0; (t < (*rows__cell)); t++) {
-      double q = (1.0 / js::get(mu, js::ii(t)));  // etsProfile.ts:156
-      double z = js::get(y, js::ii(t));  // etsProfile.ts:156
-      bool seen = !js::Number::isNaN(z);  // etsProfile.ts:156
-      double r = (seen ? ((z * q) - 1.0) : 0.0);  // etsProfile.ts:156
-      double p = (seen ? (((-z) * q) * q) : 0.0);  // etsProfile.ts:156
-      (js::ref(dS, js::ii(t)) = (r * p));  // etsProfile.ts:157
-      (js::ref(w1, js::ii(t)) = (-((((c * r) * p) + (2.0 * q)))));  // etsProfile.ts:157
-      (js::ref(w2, js::ii(t)) = (((seen ? (c * (((p * p) + (((((2.0 * r) * z) * q) * q) * q)))) : 0.0)) - ((2.0 * q) * q)));  // etsProfile.ts:157
     }  // etsProfile.ts:155
-    js::fn_of(normal, "normal")(true);  // etsProfile.ts:159
+    double c = (((2.0 * n)) / S);  // etsProfile.ts:156
+    for (double t = 0.0; (t < (*rows__cell)); t++) {
+      double q = (1.0 / js::get(mu, js::ii(t)));  // etsProfile.ts:158
+      double z = js::get(y, js::ii(t));  // etsProfile.ts:158
+      bool seen = !js::Number::isNaN(z);  // etsProfile.ts:158
+      double r = (seen ? ((z * q) - 1.0) : 0.0);  // etsProfile.ts:158
+      double p = (seen ? (((-z) * q) * q) : 0.0);  // etsProfile.ts:158
+      (js::ref(dS, js::ii(t)) = (r * p));  // etsProfile.ts:159
+      (js::ref(w1, js::ii(t)) = (-((((c * r) * p) + (2.0 * q)))));  // etsProfile.ts:159
+      (js::ref(w2, js::ii(t)) = (((seen ? (c * (((p * p) + (((((2.0 * r) * z) * q) * q) * q)))) : 0.0)) - ((2.0 * q) * q)));  // etsProfile.ts:159
+    }  // etsProfile.ts:157
+    js::fn_of(normal, "normal")(true);  // etsProfile.ts:161
     for (double j = 0.0; (j < k); j++) {
-      js::Float64Array wj = js::get(W, js::ii(j));  // etsProfile.ts:160
-      double s = 0.0;  // etsProfile.ts:160
+      js::Float64Array wj = js::get(W, js::ii(j));  // etsProfile.ts:162
+      double s = 0.0;  // etsProfile.ts:162
       for (double t = 0.0; (t < (*rows__cell)); t++) {
-        (s += (js::get(wj, js::ii(t)) * js::get(dS, js::ii(t))));  // etsProfile.ts:160
-      }  // etsProfile.ts:160
-      (js::ref(u, js::ii(j)) = s);  // etsProfile.ts:160
-    }  // etsProfile.ts:160
-    double rank1 = (((4.0 * n)) / ((S * S)));  // etsProfile.ts:161
+        (s += (js::get(wj, js::ii(t)) * js::get(dS, js::ii(t))));  // etsProfile.ts:162
+      }  // etsProfile.ts:162
+      (js::ref(u, js::ii(j)) = s);  // etsProfile.ts:162
+    }  // etsProfile.ts:162
+    double rank1 = (((4.0 * n)) / ((S * S)));  // etsProfile.ts:163
     for (double i = 0.0; (i < k); i++) {
       for (double j = 0.0; (j < k); j++) {
-        (js::ref(H, ((i * k) + j)) -= ((rank1 * js::get(u, js::ii(i))) * js::get(u, js::ii(j))));  // etsProfile.ts:162
-      }  // etsProfile.ts:162
-    }  // etsProfile.ts:162
+        (js::ref(H, ((i * k) + j)) -= ((rank1 * js::get(u, js::ii(i))) * js::get(u, js::ii(j))));  // etsProfile.ts:164
+      }  // etsProfile.ts:164
+    }  // etsProfile.ts:164
     if (!js::fn_of(solve, "solve")(0.0)) {
       for (double t = 0.0; (t < (*rows__cell)); t++) {
-        double q = (1.0 / js::get(mu, js::ii(t)));  // etsProfile.ts:164
-        (js::ref(w2, js::ii(t)) = (((((js::Number::isNaN(js::get(y, js::ii(t))) ? 0.0 : c)) * q) * q) + ((2.0 * q) * q)));  // etsProfile.ts:164
-      }  // etsProfile.ts:164
-      js::fn_of(normal, "normal")(true);  // etsProfile.ts:165
+        double q = (1.0 / js::get(mu, js::ii(t)));  // etsProfile.ts:166
+        (js::ref(w2, js::ii(t)) = (((((js::Number::isNaN(js::get(y, js::ii(t))) ? 0.0 : c)) * q) * q) + ((2.0 * q) * q)));  // etsProfile.ts:166
+      }  // etsProfile.ts:166
+      js::fn_of(normal, "normal")(true);  // etsProfile.ts:167
       if (!js::fn_of(solveRidged, "solveRidged")()) {
         break;
-      }  // etsProfile.ts:165
-    }  // etsProfile.ts:163
-    double slope = 0.0;  // etsProfile.ts:167
+      }  // etsProfile.ts:167
+    }  // etsProfile.ts:165
+    double slope = 0.0;  // etsProfile.ts:169
     for (double j = 0.0; (j < k); j++) {
-      (slope -= (js::get(g, js::ii(j)) * js::get(d, js::ii(j))));  // etsProfile.ts:167
-    }  // etsProfile.ts:167
+      (slope -= (js::get(g, js::ii(j)) * js::get(d, js::ii(j))));  // etsProfile.ts:169
+    }  // etsProfile.ts:169
     if (!((slope < 0.0))) {
       break;
-    }  // etsProfile.ts:168
-    bool gained = false;  // etsProfile.ts:169
+    }  // etsProfile.ts:170
+    bool gained = false;  // etsProfile.ts:171
     for (double step = 1.0, h = 0.0; (h < 30.0); (h++, (step /= 2.0))) {
       for (double j = 0.0; (j < k); j++) {
-        (js::ref(next, js::ii(j)) = (js::get(x, js::ii(j)) + (step * js::get(d, js::ii(j)))));  // etsProfile.ts:171
-      }  // etsProfile.ts:171
-      js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(next));  // etsProfile.ts:172
-      double f = js::fn_of(criterion, "criterion")(mu);  // etsProfile.ts:172
-      if ((f < (v + ((0.0001 * step) * slope)))) {
-        (gained = ((v - f) > (1e-11 * js::Math::max(1.0, js::Math::abs(v)))));  // etsProfile.ts:173
-        (v = f);  // etsProfile.ts:173
-        x.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(next));  // etsProfile.ts:173
-        break;
+        (js::ref(next, js::ii(j)) = (js::get(x, js::ii(j)) + (step * js::get(d, js::ii(j)))));  // etsProfile.ts:173
       }  // etsProfile.ts:173
-    }  // etsProfile.ts:170
-    js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:175
+      js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(next));  // etsProfile.ts:174
+      double f = js::fn_of(criterion, "criterion")(mu);  // etsProfile.ts:174
+      if ((f < (v + ((0.0001 * step) * slope)))) {
+        (gained = ((v - f) > (1e-11 * js::Math::max(1.0, js::Math::abs(v)))));  // etsProfile.ts:175
+        (v = f);  // etsProfile.ts:175
+        x.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(next));  // etsProfile.ts:175
+        break;
+      }  // etsProfile.ts:175
+    }  // etsProfile.ts:172
+    js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:177
     if (!gained) {
       break;
-    }  // etsProfile.ts:176
-  }  // etsProfile.ts:151
-  return v;  // etsProfile.ts:178
-};  // etsProfile.ts:149
+    }  // etsProfile.ts:178
+  }  // etsProfile.ts:153
+  return v;  // etsProfile.ts:180
+};  // etsProfile.ts:151
   auto states = [=](js::Array<double> th, js::Array<js::Float64Array> warm, double iterations, js::Opt<bool> several__arg) mutable -> double {
   bool several = js::defaulted<bool>(several__arg, [&]() { return false; });
-  js::Float64Array e0 = js::Float64Array(k);  // etsProfile.ts:182
-  js::fn_of(means, "means")(y, th, js::cast<std::variant<js::Array<double>, js::Float64Array>>(e0), a, 0.0);  // etsProfile.ts:182
-  ((*rows__cell) = 0.0);  // etsProfile.ts:183
+  js::Float64Array e0 = js::Float64Array(k);  // etsProfile.ts:184
+  js::fn_of(means, "means")(y, th, js::cast<std::variant<js::Array<double>, js::Float64Array>>(e0), a, 0.0);  // etsProfile.ts:184
+  ((*rows__cell) = 0.0);  // etsProfile.ts:185
   for (double j = 0.0; (j < k); j++) {
-    e0.fill(0.0);  // etsProfile.ts:183
-    (js::ref(e0, js::ii(j)) = 1.0);  // etsProfile.ts:183
-    ((*rows__cell) = js::Math::max((*rows__cell), js::fn_of(means, "means")(zero, th, js::cast<std::variant<js::Array<double>, js::Float64Array>>(e0), js::get(W, js::ii(j)), 1e-19)));  // etsProfile.ts:183
-  }  // etsProfile.ts:183
+    e0.fill(0.0);  // etsProfile.ts:185
+    (js::ref(e0, js::ii(j)) = 1.0);  // etsProfile.ts:185
+    ((*rows__cell) = js::Math::max((*rows__cell), js::fn_of(means, "means")(zero, th, js::cast<std::variant<js::Array<double>, js::Float64Array>>(e0), js::get(W, js::ii(j)), 1e-19)));  // etsProfile.ts:185
+  }  // etsProfile.ts:185
   if (!newton) {
-    return (js::fn_of(leastSquares, "leastSquares")(js::cast<std::function<double(double)>>([&]() -> double { return 1.0; })) ? js::fn_of(criterion, "criterion")(mu) : js::Infinity);  // etsProfile.ts:184
-  }  // etsProfile.ts:184
-  js::Array<js::Obj<::rs::_anon::profileFit_startsItem>> starts = js::Array<js::Obj<::rs::_anon::profileFit_startsItem>>{};  // etsProfile.ts:185
-  auto consider = [&](js::Float64Array z) -> void {
-  js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(z));  // etsProfile.ts:186
-  double v = js::fn_of(criterion, "criterion")(mu);  // etsProfile.ts:186
-  if ((v < js::Infinity)) {
-    starts.push([&]() { auto __o8 = js::make<::rs::_anon::profileFit_startsItem>(); __o8->z = z.slice(); __o8->v = v; return __o8; }());  // etsProfile.ts:186
+    return (js::fn_of(leastSquares, "leastSquares")(js::cast<std::function<double(double)>>([&]() -> double { return 1.0; })) ? js::fn_of(criterion, "criterion")(mu) : js::Infinity);  // etsProfile.ts:186
   }  // etsProfile.ts:186
-};  // etsProfile.ts:186
-  auto relative = [&](double t) -> double { return (1.0 / js::Math::max(((0.000001 * middle) * middle), (js::get(y, t) * js::get(y, t)))); };  // etsProfile.ts:187
-  for (js::Float64Array z : js::arg_copy(warm)) {
-    js::fn_of(consider, "consider")(z);  // etsProfile.ts:188
+  js::Array<js::Obj<::rs::_anon::profileFit_startsItem>> starts = js::Array<js::Obj<::rs::_anon::profileFit_startsItem>>{};  // etsProfile.ts:187
+  auto consider = [&](js::Float64Array z) -> void {
+  js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(z));  // etsProfile.ts:188
+  double v = js::fn_of(criterion, "criterion")(mu);  // etsProfile.ts:188
+  if ((v < js::Infinity)) {
+    starts.push([&]() { auto __o8 = js::make<::rs::_anon::profileFit_startsItem>(); __o8->z = z.slice(); __o8->v = v; return __o8; }());  // etsProfile.ts:188
   }  // etsProfile.ts:188
+};  // etsProfile.ts:188
+  auto relative = [&](double t) -> double { return (1.0 / js::Math::max(((0.000001 * middle) * middle), (js::get(y, t) * js::get(y, t)))); };  // etsProfile.ts:189
+  for (js::Float64Array z : js::arg_copy(warm)) {
+    js::fn_of(consider, "consider")(z);  // etsProfile.ts:190
+  }  // etsProfile.ts:190
   if ((several || (js::length(starts) == 0.0))) {
     if (js::fn_of(leastSquares, "leastSquares")(js::cast<std::function<double(double)>>([&]() -> double { return 1.0; }))) {
-      js::fn_of(consider, "consider")(x);  // etsProfile.ts:190
-    }  // etsProfile.ts:190
+      js::fn_of(consider, "consider")(x);  // etsProfile.ts:192
+    }  // etsProfile.ts:192
     if (js::fn_of(leastSquares, "leastSquares")(relative)) {
-      js::fn_of(consider, "consider")(x);  // etsProfile.ts:191
-    }  // etsProfile.ts:191
+      js::fn_of(consider, "consider")(x);  // etsProfile.ts:193
+    }  // etsProfile.ts:193
     if ((wide && (jump > 0.0))) {
       for (double end : js::arg_copy(js::Array<double>{jump, (jump + 1.0)})) {
         if (js::fn_of(leastSquares, "leastSquares")([&](double t) -> double { return ((((t < end) ? 1.0 : 1e-8)) * js::fn_of(relative, "relative")(t)); })) {
-          js::fn_of(consider, "consider")(x);  // etsProfile.ts:193
-        }  // etsProfile.ts:193
-      }  // etsProfile.ts:193
-    }  // etsProfile.ts:193
+          js::fn_of(consider, "consider")(x);  // etsProfile.ts:195
+        }  // etsProfile.ts:195
+      }  // etsProfile.ts:195
+    }  // etsProfile.ts:195
     if ((several || (js::length(starts) == 0.0))) {
       for (double level : js::arg_copy((wide ? js::Array<double>{js::cast<double>(js::cast<js::Opt<double>>(y.find([&](double v) -> bool { return !js::Number::isNaN(v); }))), middle, (3.0 * middle), (0.05 * middle), (0.002 * middle)} : js::Array<double>{middle, (3.0 * middle)}))) {
-        js::Float64Array z = js::Float64Array(k);  // etsProfile.ts:195
-        (js::ref(z, js::ii(0.0)) = level);  // etsProfile.ts:195
-        js::fn_of(consider, "consider")(z);  // etsProfile.ts:195
-      }  // etsProfile.ts:194
-    }  // etsProfile.ts:194
-  }  // etsProfile.ts:189
+        js::Float64Array z = js::Float64Array(k);  // etsProfile.ts:197
+        (js::ref(z, js::ii(0.0)) = level);  // etsProfile.ts:197
+        js::fn_of(consider, "consider")(z);  // etsProfile.ts:197
+      }  // etsProfile.ts:196
+    }  // etsProfile.ts:196
+  }  // etsProfile.ts:191
   if (several) {
     for (js::Obj<::rs::_anon::profileFit_startsItem> e : js::arg_copy(starts)) {
-      x.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(e, "z")->z));  // etsProfile.ts:199
-      js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:199
-      (js::deref(e, "v")->v = js::fn_of(newtonFrom, "newtonFrom")(js::deref(e, "v")->v, 3.0));  // etsProfile.ts:199
-      js::deref(e, "z")->z.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:199
-    }  // etsProfile.ts:199
-  }  // etsProfile.ts:199
-  starts.sort([&](js::Obj<::rs::_anon::profileFit_startsItem> p, js::Obj<::rs::_anon::profileFit_startsItem> q) -> double { return (js::deref(p, "v")->v - js::deref(q, "v")->v); });  // etsProfile.ts:200
-  starts.set_length(js::Math::min(js::length(starts), (!several ? 1.0 : ((k <= 2.0) ? js::length(starts) : 3.0))));  // etsProfile.ts:200
-  double top = js::Infinity;  // etsProfile.ts:201
-  js::Float64Array best = js::Float64Array(k);  // etsProfile.ts:201
+      x.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(e, "z")->z));  // etsProfile.ts:201
+      js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:201
+      (js::deref(e, "v")->v = js::fn_of(newtonFrom, "newtonFrom")(js::deref(e, "v")->v, 3.0));  // etsProfile.ts:201
+      js::deref(e, "z")->z.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:201
+    }  // etsProfile.ts:201
+  }  // etsProfile.ts:201
+  starts.sort([&](js::Obj<::rs::_anon::profileFit_startsItem> p, js::Obj<::rs::_anon::profileFit_startsItem> q) -> double { return (js::deref(p, "v")->v - js::deref(q, "v")->v); });  // etsProfile.ts:202
+  starts.set_length(js::Math::min(js::length(starts), (!several ? 1.0 : ((k <= 2.0) ? js::length(starts) : 3.0))));  // etsProfile.ts:202
+  double top = js::Infinity;  // etsProfile.ts:203
+  js::Float64Array best = js::Float64Array(k);  // etsProfile.ts:203
   for (js::Obj<::rs::_anon::profileFit_startsItem> e : js::arg_copy(starts)) {
-    x.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(e, "z")->z));  // etsProfile.ts:202
-    js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:202
-    double v = js::fn_of(newtonFrom, "newtonFrom")(js::deref(e, "v")->v, iterations);  // etsProfile.ts:202
+    x.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::deref(e, "z")->z));  // etsProfile.ts:204
+    js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:204
+    double v = js::fn_of(newtonFrom, "newtonFrom")(js::deref(e, "v")->v, iterations);  // etsProfile.ts:204
     if ((v < top)) {
-      (top = v);  // etsProfile.ts:202
-      best.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:202
-    }  // etsProfile.ts:202
-  }  // etsProfile.ts:202
-  x.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(best));  // etsProfile.ts:203
-  js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:203
-  return top;  // etsProfile.ts:204
-};  // etsProfile.ts:181
-  js::Array<js::String> names = js::cast<js::Array<js::String>>((std::array<js::String, 4>{js::String("alpha"), js::String("beta"), js::String("gamma"), js::String("phi")})).filter([&](js::String v) -> bool { return (js::is_undefined(js::field_get<js::Opt<double>>(fixed, v)) && (((((v == std::string_view("alpha", 5)) || (((v == std::string_view("beta", 4)) && trend))) || (((v == std::string_view("gamma", 5)) && season))) || (((v == std::string_view("phi", 3)) && js::deref(model, "damped")->damped))))); });  // etsProfile.ts:209
-  auto at = [&](js::String v) -> double { return names.indexOf(v); };  // etsProfile.ts:210
-  double ia = js::fn_of(at, "at")(js::String("alpha"));  // etsProfile.ts:210
-  double ib = js::fn_of(at, "at")(js::String("beta"));  // etsProfile.ts:210
-  double ig = js::fn_of(at, "at")(js::String("gamma"));  // etsProfile.ts:210
-  double ip = js::fn_of(at, "at")(js::String("phi"));  // etsProfile.ts:210
-  double alphaLo = js::Math::max(::rs::timeseries::etsProfile::LO, (trend ? js::nullish<double>(js::deref(fixed, "beta")->beta, [&]() { return 0.0; }) : 0.0));  // etsProfile.ts:211
-  double alphaHi = js::Math::min(::rs::timeseries::etsProfile::HI, (season ? (1.0 - (js::nullish<double>(js::deref(fixed, "gamma")->gamma, [&]() { return 0.0; }))) : 1.0));  // etsProfile.ts:211
-  js::Float64Array p1 = js::Float64Array((m + 3.0));  // etsProfile.ts:212
-  js::Float64Array p2 = js::Float64Array((m + 3.0));  // etsProfile.ts:212
-  (*halvings__cell) = 10.0;  // etsProfile.ts:212
-  auto inside = [=](double al, double be, double ga, double ph) mutable -> bool { return ::rs::timeseries::etsProfile::stable(m, trend, al, be, ga, ph, p1, p2); };  // etsProfile.ts:213
+      (top = v);  // etsProfile.ts:204
+      best.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:204
+    }  // etsProfile.ts:204
+  }  // etsProfile.ts:204
+  x.set(js::cast<std::variant<js::Array<double>, js::Float64Array>>(best));  // etsProfile.ts:205
+  js::fn_of(line, "line")(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // etsProfile.ts:205
+  return top;  // etsProfile.ts:206
+};  // etsProfile.ts:183
+  js::Array<js::String> names = js::cast<js::Array<js::String>>((std::array<js::String, 4>{js::String("alpha"), js::String("beta"), js::String("gamma"), js::String("phi")})).filter([&](js::String v) -> bool { return (js::is_undefined(js::field_get<js::Opt<double>>(fixed, v)) && (((((v == std::string_view("alpha", 5)) || (((v == std::string_view("beta", 4)) && trend))) || (((v == std::string_view("gamma", 5)) && season))) || (((v == std::string_view("phi", 3)) && js::deref(model, "damped")->damped))))); });  // etsProfile.ts:211
+  auto at = [&](js::String v) -> double { return names.indexOf(v); };  // etsProfile.ts:212
+  double ia = js::fn_of(at, "at")(js::String("alpha"));  // etsProfile.ts:212
+  double ib = js::fn_of(at, "at")(js::String("beta"));  // etsProfile.ts:212
+  double ig = js::fn_of(at, "at")(js::String("gamma"));  // etsProfile.ts:212
+  double ip = js::fn_of(at, "at")(js::String("phi"));  // etsProfile.ts:212
+  double alphaLo = js::Math::max(::rs::timeseries::etsProfile::LO, (trend ? js::nullish<double>(js::deref(fixed, "beta")->beta, [&]() { return 0.0; }) : 0.0));  // etsProfile.ts:213
+  double alphaHi = js::Math::min(::rs::timeseries::etsProfile::HI, (season ? (1.0 - (js::nullish<double>(js::deref(fixed, "gamma")->gamma, [&]() { return 0.0; }))) : 1.0));  // etsProfile.ts:213
+  js::Float64Array p1 = js::Float64Array((m + 3.0));  // etsProfile.ts:214
+  js::Float64Array p2 = js::Float64Array((m + 3.0));  // etsProfile.ts:214
+  (*halvings__cell) = 10.0;  // etsProfile.ts:214
+  auto inside = [=](double al, double be, double ga, double ph) mutable -> bool { return ::rs::timeseries::etsProfile::stable(m, trend, al, be, ga, ph, p1, p2); };  // etsProfile.ts:215
   auto largestBeta = [=](double al, double ga, double ph) mutable -> double {
   if (js::fn_of(inside, "inside")(al, al, ga, ph)) {
-    return al;  // etsProfile.ts:215
-  }  // etsProfile.ts:215
-  double lo = ::rs::timeseries::etsProfile::LO;  // etsProfile.ts:216
-  double hi = al;  // etsProfile.ts:216
-  if (!js::fn_of(inside, "inside")(al, lo, ga, ph)) {
-    return lo;  // etsProfile.ts:217
+    return al;  // etsProfile.ts:217
   }  // etsProfile.ts:217
+  double lo = ::rs::timeseries::etsProfile::LO;  // etsProfile.ts:218
+  double hi = al;  // etsProfile.ts:218
+  if (!js::fn_of(inside, "inside")(al, lo, ga, ph)) {
+    return lo;  // etsProfile.ts:219
+  }  // etsProfile.ts:219
   for (double i = (*halvings__cell); (i > 0.0); i--) {
-    double c = (((lo + hi)) / 2.0);  // etsProfile.ts:218
+    double c = (((lo + hi)) / 2.0);  // etsProfile.ts:220
     if (js::fn_of(inside, "inside")(al, c, ga, ph)) {
-      (lo = c);  // etsProfile.ts:218
-    }  // etsProfile.ts:218
+      (lo = c);  // etsProfile.ts:220
+    }  // etsProfile.ts:220
     else {
-      (hi = c);  // etsProfile.ts:218
+      (hi = c);  // etsProfile.ts:220
     }
-  }  // etsProfile.ts:218
-  return js::Math::max(::rs::timeseries::etsProfile::LO, (lo * ((1.0 - 1e-9))));  // etsProfile.ts:219
-};  // etsProfile.ts:214
+  }  // etsProfile.ts:220
+  return js::Math::max(::rs::timeseries::etsProfile::LO, (lo * ((1.0 - 1e-9))));  // etsProfile.ts:221
+};  // etsProfile.ts:216
   auto theta = [=](js::Array<double> u) mutable -> std::array<double, 4> {
-  double al = ((ia < 0.0) ? js::cast<double>(js::deref(fixed, "alpha")->alpha) : js::get(u, ia));  // etsProfile.ts:222
-  double ph = (!js::deref(model, "damped")->damped ? 1.0 : ((ip < 0.0) ? js::cast<double>(js::deref(fixed, "phi")->phi) : js::get(u, ip)));  // etsProfile.ts:222
-  double ga = (!season ? 0.0 : ((ig < 0.0) ? js::cast<double>(js::deref(fixed, "gamma")->gamma) : (::rs::timeseries::etsProfile::LO + (js::get(u, ig) * js::Math::max(0.0, ((1.0 - al) - ::rs::timeseries::etsProfile::LO))))));  // etsProfile.ts:223
-  return std::array<double, 4>{al, (!trend ? 0.0 : ((ib < 0.0) ? js::cast<double>(js::deref(fixed, "beta")->beta) : (::rs::timeseries::etsProfile::LO + (js::get(u, ib) * js::Math::max(0.0, (js::fn_of(largestBeta, "largestBeta")(al, ga, ph) - ::rs::timeseries::etsProfile::LO)))))), ga, ph};  // etsProfile.ts:224
-};  // etsProfile.ts:221
+  double al = ((ia < 0.0) ? js::cast<double>(js::deref(fixed, "alpha")->alpha) : js::get(u, ia));  // etsProfile.ts:224
+  double ph = (!js::deref(model, "damped")->damped ? 1.0 : ((ip < 0.0) ? js::cast<double>(js::deref(fixed, "phi")->phi) : js::get(u, ip)));  // etsProfile.ts:224
+  double ga = (!season ? 0.0 : ((ig < 0.0) ? js::cast<double>(js::deref(fixed, "gamma")->gamma) : (::rs::timeseries::etsProfile::LO + (js::get(u, ig) * js::Math::max(0.0, ((1.0 - al) - ::rs::timeseries::etsProfile::LO))))));  // etsProfile.ts:225
+  return std::array<double, 4>{al, (!trend ? 0.0 : ((ib < 0.0) ? js::cast<double>(js::deref(fixed, "beta")->beta) : (::rs::timeseries::etsProfile::LO + (js::get(u, ib) * js::Math::max(0.0, (js::fn_of(largestBeta, "largestBeta")(al, ga, ph) - ::rs::timeseries::etsProfile::LO)))))), ga, ph};  // etsProfile.ts:226
+};  // etsProfile.ts:223
   auto allowed = [=](std::array<double, 4> th) mutable -> bool {
-  auto __d9 = th;  // etsProfile.ts:227
+  auto __d9 = th;  // etsProfile.ts:229
   double al = __d9[0];
   double be = __d9[1];
   double ga = __d9[2];
   double ph = __d9[3];
-  return ((((!trend || (be <= al))) && ((!season || (ga <= ((1.0 - al) + 1e-12))))) && js::fn_of(inside, "inside")(al, be, ga, ph));  // etsProfile.ts:228
-};  // etsProfile.ts:226
-  js::Array<double> lower = js::cast<js::Array<double>>(names.map([&](js::String v) -> double { return (((v == std::string_view("alpha", 5)) ? alphaLo : ((v == std::string_view("phi", 3)) ? ::rs::timeseries::etsProfile::PHI_LO : 0.0))); }));  // etsProfile.ts:230
-  js::Array<double> upper = js::cast<js::Array<double>>(names.map([&](js::String v) -> double { return (((v == std::string_view("alpha", 5)) ? alphaHi : ((v == std::string_view("phi", 3)) ? ::rs::timeseries::etsProfile::PHI_HI : 1.0))); }));  // etsProfile.ts:230
-  js::Array<js::Array<double>> levels = js::cast<js::Array<js::Array<double>>>(names.map([&](js::String v) -> js::Array<double> { return (((v == std::string_view("phi", 3)) ? ::rs::timeseries::etsProfile::PHI : ((v != std::string_view("alpha", 5)) ? ::rs::timeseries::etsProfile::SHARE : js::cast<js::Array<double>>(::rs::timeseries::etsProfile::ALPHA.map([&](double q) -> double { return (alphaLo + (((((alphaHi - alphaLo)) * ((q - ::rs::timeseries::etsProfile::LO)))) / ((::rs::timeseries::etsProfile::HI - ::rs::timeseries::etsProfile::LO)))); }))))); }));  // etsProfile.ts:231
-  js::Array<double> size = js::cast<js::Array<double>>(levels.map([&](js::Array<double> l) -> double { return js::length(l); }));  // etsProfile.ts:234
-  double total = js::cast<double>(size.reduce([&](double p, double q) -> double { return (p * q); }, 1.0));  // etsProfile.ts:234
+  return ((((!trend || (be <= al))) && ((!season || (ga <= ((1.0 - al) + 1e-12))))) && js::fn_of(inside, "inside")(al, be, ga, ph));  // etsProfile.ts:230
+};  // etsProfile.ts:228
+  js::Array<double> lower = js::cast<js::Array<double>>(names.map([&](js::String v) -> double { return (((v == std::string_view("alpha", 5)) ? alphaLo : ((v == std::string_view("phi", 3)) ? ::rs::timeseries::etsProfile::PHI_LO : 0.0))); }));  // etsProfile.ts:232
+  js::Array<double> upper = js::cast<js::Array<double>>(names.map([&](js::String v) -> double { return (((v == std::string_view("alpha", 5)) ? alphaHi : ((v == std::string_view("phi", 3)) ? ::rs::timeseries::etsProfile::PHI_HI : 1.0))); }));  // etsProfile.ts:232
+  js::Array<js::Array<double>> levels = js::cast<js::Array<js::Array<double>>>(names.map([&](js::String v) -> js::Array<double> { return (((v == std::string_view("phi", 3)) ? ::rs::timeseries::etsProfile::PHI : ((v != std::string_view("alpha", 5)) ? ::rs::timeseries::etsProfile::SHARE : js::cast<js::Array<double>>(::rs::timeseries::etsProfile::ALPHA.map([&](double q) -> double { return (alphaLo + (((((alphaHi - alphaLo)) * ((q - ::rs::timeseries::etsProfile::LO)))) / ((::rs::timeseries::etsProfile::HI - ::rs::timeseries::etsProfile::LO)))); }))))); }));  // etsProfile.ts:233
+  js::Array<double> size = js::cast<js::Array<double>>(levels.map([&](js::Array<double> l) -> double { return js::length(l); }));  // etsProfile.ts:236
+  double total = js::cast<double>(size.reduce([&](double p, double q) -> double { return (p * q); }, 1.0));  // etsProfile.ts:236
   auto indices = [&](double i) -> js::Array<double> { return js::cast<js::Array<double>>(size.map([&](double s) -> double {
-  double r = js::mod(i, s);  // etsProfile.ts:235
-  (i = js::Math::floor((i / s)));  // etsProfile.ts:235
-  return r;  // etsProfile.ts:235
-})); };  // etsProfile.ts:235
-  js::Float64Array value = js::Float64Array(total).fill(js::Infinity);  // etsProfile.ts:236
-  js::Array<js::Opt<js::Float64Array>> found = js::Array<js::Opt<js::Float64Array>>::of_length(total).fill(js::cast<js::Opt<js::Float64Array>>(js::Null{}));  // etsProfile.ts:236
-  bool split = (wide && (k > 2.0));  // etsProfile.ts:239
-  auto even = [&](double i) -> bool { return js::fn_of(indices, "indices")(i).every([&](double q, double j) -> bool { return (js::seq(js::get_opt(names, js::ii(j)), js::String("phi")) || (js::mod(q, 2.0) == 0.0)); }); };  // etsProfile.ts:239
+  double r = js::mod(i, s);  // etsProfile.ts:237
+  (i = js::Math::floor((i / s)));  // etsProfile.ts:237
+  return r;  // etsProfile.ts:237
+})); };  // etsProfile.ts:237
+  js::Float64Array value = js::Float64Array(total).fill(js::Infinity);  // etsProfile.ts:238
+  js::Array<js::Opt<js::Float64Array>> found = js::Array<js::Opt<js::Float64Array>>::of_length(total).fill(js::cast<js::Opt<js::Float64Array>>(js::Null{}));  // etsProfile.ts:238
+  bool split = (wide && (k > 2.0));  // etsProfile.ts:241
+  auto even = [&](double i) -> bool { return js::fn_of(indices, "indices")(i).every([&](double q, double j) -> bool { return (js::seq(js::get_opt(names, js::ii(j)), js::String("phi")) || (js::mod(q, 2.0) == 0.0)); }); };  // etsProfile.ts:241
   for (bool first : js::arg_copy((split ? js::Array<bool>{true, false} : js::Array<bool>{wide}))) {
-    js::Opt<js::Float64Array> last = js::cast<js::Opt<js::Float64Array>>(js::Null{});  // etsProfile.ts:241
+    js::Opt<js::Float64Array> last = js::cast<js::Opt<js::Float64Array>>(js::Null{});  // etsProfile.ts:243
     for (double i = 0.0; (i < total); i++) {
       if ((split && (js::fn_of(even, "even")(i) != first))) {
         continue;
-      }  // etsProfile.ts:243
-      js::Array<double> c = js::fn_of(indices, "indices")(i);  // etsProfile.ts:244
-      std::array<double, 4> th = js::fn_of(theta, "theta")(js::cast<js::Array<double>>(c.map([&](double q, double j) -> double { return js::get(js::get_row(levels, js::ii(j)), q); })));  // etsProfile.ts:244
+      }  // etsProfile.ts:245
+      js::Array<double> c = js::fn_of(indices, "indices")(i);  // etsProfile.ts:246
+      std::array<double, 4> th = js::fn_of(theta, "theta")(js::cast<js::Array<double>>(c.map([&](double q, double j) -> double { return js::get(js::get_row(levels, js::ii(j)), q); })));  // etsProfile.ts:246
       if (!js::fn_of(allowed, "allowed")(th)) {
         continue;
-      }  // etsProfile.ts:245
-      js::Array<js::Float64Array> warm = (js::truthy(last) ? js::Array<js::Float64Array>{js::cast<js::Float64Array>(last)} : js::Array<js::Float64Array>{});  // etsProfile.ts:246
+      }  // etsProfile.ts:247
+      js::Array<js::Float64Array> warm = (js::truthy(last) ? js::Array<js::Float64Array>{js::cast<js::Float64Array>(last)} : js::Array<js::Float64Array>{});  // etsProfile.ts:248
       if ((split && !first)) {
         for (double up : js::arg_copy(js::Array<double>{(-1.0), 1.0})) {
-          double stride = 1.0;  // etsProfile.ts:248
-          double o = 0.0;  // etsProfile.ts:248
+          double stride = 1.0;  // etsProfile.ts:250
+          double o = 0.0;  // etsProfile.ts:250
           c.forEach([&](double q, double j) -> void {
-  (o += ((((js::seq(js::get_opt(names, js::ii(j)), js::String("phi")) || (js::mod(q, 2.0) == 0.0)) ? q : js::Math::min((js::get(size, js::ii(j)) - 1.0), (q + up)))) * stride));  // etsProfile.ts:248
-  (stride *= js::get(size, js::ii(j)));  // etsProfile.ts:248
-});  // etsProfile.ts:248
+  (o += ((((js::seq(js::get_opt(names, js::ii(j)), js::String("phi")) || (js::mod(q, 2.0) == 0.0)) ? q : js::Math::min((js::get(size, js::ii(j)) - 1.0), (q + up)))) * stride));  // etsProfile.ts:250
+  (stride *= js::get(size, js::ii(j)));  // etsProfile.ts:250
+});  // etsProfile.ts:250
           if (js::truthy(js::get(found, o))) {
-            warm.push(js::cast<js::Float64Array>(js::get(found, o)));  // etsProfile.ts:249
-          }  // etsProfile.ts:249
-        }  // etsProfile.ts:247
-      }  // etsProfile.ts:247
-      double v = js::fn_of(states, "states")(js::cast<js::Array<double>>(th), warm, (!wide ? 3.0 : ((k <= 2.0) ? 25.0 : 5.0)), js::cast<js::Opt<bool>>(first));  // etsProfile.ts:251
+            warm.push(js::cast<js::Float64Array>(js::get(found, o)));  // etsProfile.ts:251
+          }  // etsProfile.ts:251
+        }  // etsProfile.ts:249
+      }  // etsProfile.ts:249
+      double v = js::fn_of(states, "states")(js::cast<js::Array<double>>(th), warm, (!wide ? 3.0 : ((k <= 2.0) ? 25.0 : 5.0)), js::cast<js::Opt<bool>>(first));  // etsProfile.ts:253
       if (!((v < js::Infinity))) {
         continue;
-      }  // etsProfile.ts:252
-      (js::ref(value, js::ii(i)) = v);  // etsProfile.ts:253
-      (js::ref(found, js::ii(i)) = js::cast<js::Opt<js::Float64Array>>(x.slice()));  // etsProfile.ts:253
+      }  // etsProfile.ts:254
+      (js::ref(value, js::ii(i)) = v);  // etsProfile.ts:255
+      (js::ref(found, js::ii(i)) = js::cast<js::Opt<js::Float64Array>>(x.slice()));  // etsProfile.ts:255
       if (newton) {
-        (last = js::get(found, js::ii(i)));  // etsProfile.ts:253
-      }  // etsProfile.ts:253
-    }  // etsProfile.ts:242
-  }  // etsProfile.ts:240
+        (last = js::get(found, js::ii(i)));  // etsProfile.ts:255
+      }  // etsProfile.ts:255
+    }  // etsProfile.ts:244
+  }  // etsProfile.ts:242
   auto lowest = [&](double i) -> bool {
-  double stride = 1.0;  // etsProfile.ts:257
+  double stride = 1.0;  // etsProfile.ts:259
   return js::fn_of(indices, "indices")(i).every([&](double q, double j) -> bool {
-  bool ok = (!(((q > 0.0) && (js::get(value, (i - stride)) < js::get(value, i)))) && !(((q < (js::get(size, js::ii(j)) - 1.0)) && (js::get(value, (i + stride)) < js::get(value, i)))));  // etsProfile.ts:259
-  (stride *= js::get(size, js::ii(j)));  // etsProfile.ts:260
-  return ok;  // etsProfile.ts:260
-});  // etsProfile.ts:258
-};  // etsProfile.ts:256
-  js::Array<double> minima = js::array_lit<double>{js::spread(js::cast<js::Iter<double>>(value.keys()))}.a.filter([&](double i) -> bool { return ((js::get(value, i) < js::Infinity) && js::fn_of(lowest, "lowest")(i)); }).sort([&](double p, double q) -> double { return (js::get(value, p) - js::get(value, q)); }).slice(0.0, js::cast<js::Opt<double>>(::rs::timeseries::etsProfile::KEEP));  // etsProfile.ts:263
-  ((*halvings__cell) = 45.0);  // etsProfile.ts:266
-  js::Opt<js::Obj<::rs::_anon::profileFit_best>> best = js::cast<js::Opt<js::Obj<::rs::_anon::profileFit_best>>>(js::Null{});  // etsProfile.ts:267
-  for (double i : js::arg_copy(minima)) {
-    auto warm__cell = js::make_rc<js::Float64Array>(js::hole<js::Float64Array>());
-    (*warm__cell) = js::cast<js::Float64Array>(js::get(found, i));  // etsProfile.ts:269
-    js::Obj<::rs::_anon::profileFit_best> end = [&]() { auto __o10 = js::make<::rs::_anon::profileFit_best>(); __o10->u = js::cast<js::Array<double>>(js::fn_of(indices, "indices")(i).map([&](double q, double j) -> double { return js::get(js::get_row(levels, js::ii(j)), q); })); __o10->x = (*warm__cell); __o10->v = js::Infinity; return __o10; }();  // etsProfile.ts:269
-    auto f = [=](js::Array<double> u) mutable -> double {
-  std::array<double, 4> th = js::fn_of(theta, "theta")(u);  // etsProfile.ts:271
-  if (!js::fn_of(allowed, "allowed")(th)) {
-    return 10000000000.0;  // etsProfile.ts:271
+  bool ok = (!(((q > 0.0) && (js::get(value, (i - stride)) < js::get(value, i)))) && !(((q < (js::get(size, js::ii(j)) - 1.0)) && (js::get(value, (i + stride)) < js::get(value, i)))));  // etsProfile.ts:261
+  (stride *= js::get(size, js::ii(j)));  // etsProfile.ts:262
+  return ok;  // etsProfile.ts:262
+});  // etsProfile.ts:260
+};  // etsProfile.ts:258
+  js::Array<double> order = js::array_lit<double>{js::spread(js::cast<js::Iter<double>>(value.keys()))}.a.filter([&](double i) -> bool { return (js::get(value, i) < js::Infinity); }).sort([&](double p, double q) -> double { return (js::get(value, p) - js::get(value, q)); });  // etsProfile.ts:265
+  auto same = [&](js::Array<double> u, double v) -> js::String { return js::array_lit<std::variant<double, js::String>>{js::spread(js::fn_of(theta, "theta")(u)), js::cast<std::variant<double, js::String>>(js::toPrecision(v, js::cast<js::Opt<double>>(9.0)))}.a.join(); };  // etsProfile.ts:268
+  auto first = [&](js::Array<double> list, double count, bool twins) -> js::Array<double> {
+  js::Set<js::String> seen = js::Set<js::String>();  // etsProfile.ts:270
+  js::Array<double> out = js::Array<double>{};  // etsProfile.ts:270
+  for (double i : js::arg_copy(list)) {
+    js::String key = js::fn_of(same, "same")(js::cast<js::Array<double>>(js::fn_of(indices, "indices")(i).map([&](double q, double j) -> double { return js::get(js::get_row(levels, js::ii(j)), q); })), js::get(value, i));  // etsProfile.ts:272
+    if (!seen.has(key)) {
+      if ((seen.size() == count)) {
+        break;
+      }  // etsProfile.ts:273
+      js::cast<js::Set<js::String>>(seen.add(key));  // etsProfile.ts:273
+    }  // etsProfile.ts:273
+    else {
+      if (!twins) {
+        continue;
+      }  // etsProfile.ts:273
+    }
+    out.push(i);  // etsProfile.ts:274
   }  // etsProfile.ts:271
-  double v = js::fn_of(states, "states")(js::cast<js::Array<double>>(th), js::Array<js::Float64Array>{(*warm__cell)}, 30.0, js::hole<js::Opt<bool>>());  // etsProfile.ts:272
+  return out;  // etsProfile.ts:276
+};  // etsProfile.ts:269
+  js::Array<double> kept = js::fn_of(first, "first")(order.filter(lowest), ::rs::timeseries::etsProfile::KEEP, false);  // etsProfile.ts:280
+  js::Array<js::Obj<::rs::timeseries::etsProfile::Start>> starts = js::cast<js::Array<js::Obj<::rs::timeseries::etsProfile::Start>>>(js::cast<js::Array<js::Obj<::rs::_anon::profileFit_AnonItem>>>(kept.map([&](double i) -> js::Obj<::rs::_anon::profileFit_AnonItem> {
+  js::Array<double> c = js::fn_of(indices, "indices")(i);  // etsProfile.ts:282
+  return [&]() { auto __o10 = js::make<::rs::_anon::profileFit_AnonItem>(); __o10->u = js::cast<js::Array<double>>(c.map([&](double q, double j) -> double { return js::get(js::get_row(levels, js::ii(j)), q); })); __o10->x = js::cast<js::Float64Array>(js::get(found, i)); __o10->lo = js::cast<js::Array<double>>(c.map([&](double q, double j) -> double { return js::get(js::get(levels, js::ii(j)), js::Math::max(0.0, (q - 1.0))); })); __o10->hi = js::cast<js::Array<double>>(c.map([&](double q, double j) -> double { return js::get(js::get(levels, js::ii(j)), js::Math::min((js::get(size, js::ii(j)) - 1.0), (q + 1.0))); })); return __o10; }();  // etsProfile.ts:283
+})));  // etsProfile.ts:281
+  auto level = [&](double j, double q) -> double { return (((js::get(js::get_row(levels, j), js::ii(js::sar(q, 1.0))) + js::get(js::get_row(levels, j), js::ii(js::sar(((q + 1.0)), 1.0))))) / 2.0); };  // etsProfile.ts:288
+  js::Map<js::String, js::Obj<::rs::_anon::profileFit_halfValue>> half = js::Map<js::String, js::Obj<::rs::_anon::profileFit_halfValue>>();  // etsProfile.ts:289
+  for (double i : js::arg_copy(order)) {
+    js::cast<js::Map<js::String, js::Obj<::rs::_anon::profileFit_halfValue>>>(half.set(js::cast<js::Array<double>>(js::fn_of(indices, "indices")(i).map([&](double q) -> double { return (2.0 * q); })).join(), [&]() { auto __o11 = js::make<::rs::_anon::profileFit_halfValue>(); __o11->c = js::cast<js::Array<double>>(js::fn_of(indices, "indices")(i).map([&](double q) -> double { return (2.0 * q); })); __o11->v = js::get(value, i); __o11->x = js::cast<js::Float64Array>(js::get(found, i)); return __o11; }()));  // etsProfile.ts:290
+  }  // etsProfile.ts:290
+  auto beside = [&](js::Array<double> c) -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(c.reduce([&](js::Array<js::Array<double>> all, double q, double j) -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(all.flatMap([&](js::Array<double> e) -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(js::Array<double>{(q - 1.0), q, (q + 1.0)}.filter([&](double p) -> bool { return ((p >= 0.0) && (p <= (2.0 * ((js::get(size, js::ii(j)) - 1.0))))); }).map([&](double p) -> js::Array<double> { return js::array_lit<double>{js::spread(e), p}.a; })); })); }, js::cast<js::Array<js::Array<double>>>(js::Array<js::Array<js::Undefined>>{js::cast<js::Array<js::Undefined>>(js::Array<double>{})}))); };  // etsProfile.ts:291
+  js::Array<js::Obj<::rs::_anon::profileFit_halfValue>> added = js::Array<js::Obj<::rs::_anon::profileFit_halfValue>>{};  // etsProfile.ts:293
+  js::Array<double> halved = ((js::length(names) > 0.0) ? js::fn_of(first, "first")(order, ::rs::timeseries::etsProfile::HALVED, true) : js::cast<js::Array<double>>(js::Array<js::Undefined>{}));  // etsProfile.ts:294
+  for (double i : js::arg_copy(halved)) {
+    for (js::Array<double> c : js::arg_copy(js::fn_of(beside, "beside")(js::cast<js::Array<double>>(js::fn_of(indices, "indices")(i).map([&](double q) -> double { return (2.0 * q); }))))) {
+      if (half.has(c.join())) {
+        continue;
+      }  // etsProfile.ts:296
+      std::array<double, 4> th = js::fn_of(theta, "theta")(js::cast<js::Array<double>>(c.map([&](double q, double j) -> double { return js::fn_of(level, "level")(j, q); })));  // etsProfile.ts:297
+      double v = (js::fn_of(allowed, "allowed")(th) ? js::fn_of(states, "states")(js::cast<js::Array<double>>(th), js::Array<js::Float64Array>{js::cast<js::Float64Array>(js::get(found, i))}, (!wide ? 3.0 : ((k <= 2.0) ? 25.0 : 5.0)), js::cast<js::Opt<bool>>((wide && (k <= 2.0)))) : js::Infinity);  // etsProfile.ts:297
+      js::Obj<::rs::_anon::profileFit_e> e = [&]() { auto __o12 = js::make<::rs::_anon::profileFit_e>(); __o12->c = c; __o12->v = v; __o12->x = x.slice(); return __o12; }();  // etsProfile.ts:298
+      js::cast<js::Map<js::String, js::Obj<::rs::_anon::profileFit_halfValue>>>(half.set(c.join(), js::cast<js::Obj<::rs::_anon::profileFit_halfValue>>(e)));  // etsProfile.ts:298
+      if ((v < js::Infinity)) {
+        added.push(js::cast<js::Obj<::rs::_anon::profileFit_halfValue>>(e));  // etsProfile.ts:298
+      }  // etsProfile.ts:298
+    }  // etsProfile.ts:295
+  }  // etsProfile.ts:295
+  js::Array<js::Obj<::rs::_anon::profileFit_halfValue>> again = js::cast<js::Array<js::Obj<::rs::_anon::profileFit_halfValue>>>(halved.filter([&](double i) -> bool { return !kept.includes(i); }).map([&](double i) -> js::Obj<::rs::_anon::profileFit_halfValue> { return js::cast<js::Obj<::rs::_anon::profileFit_halfValue>>(js::cast<js::Opt<js::Obj<::rs::_anon::profileFit_halfValue>>>(half.get(js::cast<js::Array<double>>(js::fn_of(indices, "indices")(i).map([&](double q) -> double { return (2.0 * q); })).join()))); }));  // etsProfile.ts:300
+  js::Array<js::Obj<::rs::_anon::profileFit_halfValue>> tops = js::array_lit<js::Obj<::rs::_anon::profileFit_halfValue>>{js::spread(added), js::spread(again)}.a.filter([&](js::Obj<::rs::_anon::profileFit_halfValue> e) -> bool { return js::fn_of(beside, "beside")(js::deref(e, "c")->c).every([&](js::Array<double> c) -> bool { return !((js::truthy(js::cast<js::Obj<::rs::_anon::profileFit_halfValue>>(js::cast<js::Opt<js::Obj<::rs::_anon::profileFit_halfValue>>>(half.get(c.join())))) && (js::deref(js::cast<js::Obj<::rs::_anon::profileFit_halfValue>>(js::cast<js::Opt<js::Obj<::rs::_anon::profileFit_halfValue>>>(half.get(c.join()))), "v")->v < js::deref(e, "v")->v))); }); }).sort([&](js::Obj<::rs::_anon::profileFit_halfValue> p, js::Obj<::rs::_anon::profileFit_halfValue> q) -> double { return (js::deref(p, "v")->v - js::deref(q, "v")->v); });  // etsProfile.ts:301
+  js::Set<js::String> taken = js::Set<js::String>(js::cast<js::Array<js::String>>(kept.map([&](double i) -> js::String { return js::fn_of(same, "same")(js::cast<js::Array<double>>(js::fn_of(indices, "indices")(i).map([&](double q, double j) -> double { return js::get(js::get_row(levels, js::ii(j)), q); })), js::get(value, i)); })));  // etsProfile.ts:304
+  js::Array<js::Obj<::rs::_anon::profileFit_halfValue>> others = tops.filter([&](js::Obj<::rs::_anon::profileFit_halfValue> e) -> bool {
+  js::String key = js::fn_of(same, "same")(js::cast<js::Array<double>>(js::deref(e, "c")->c.map([&](double q, double j) -> double { return js::fn_of(level, "level")(j, q); })), js::deref(e, "v")->v);  // etsProfile.ts:305
+  bool other = !taken.has(key);  // etsProfile.ts:305
+  js::cast<js::Set<js::String>>(taken.add(key));  // etsProfile.ts:305
+  return other;  // etsProfile.ts:305
+}).slice(0.0, js::cast<js::Opt<double>>(::rs::timeseries::etsProfile::FURTHER));  // etsProfile.ts:305
+  js::Array<js::Obj<::rs::_anon::profileFit_halfValue>> further = js::array_lit<js::Obj<::rs::_anon::profileFit_halfValue>>{js::spread(js::Set<js::Obj<::rs::_anon::profileFit_halfValue>>(js::array_lit<js::Obj<::rs::_anon::profileFit_halfValue>>{js::spread(tops.filter([&](js::Obj<::rs::_anon::profileFit_halfValue> e) -> bool { return added.includes(e); }).slice(0.0, js::cast<js::Opt<double>>(::rs::timeseries::etsProfile::FURTHER))), js::spread(others)}.a))}.a;  // etsProfile.ts:306
+  for (js::Obj<::rs::_anon::profileFit_halfValue> __e13 : js::arg_copy(further)) {
+    js::Array<double> c = js::deref(__e13, "c")->c;
+    js::Float64Array from = js::deref(__e13, "x")->x;
+    starts.push([&]() { auto __o14 = js::make<::rs::timeseries::etsProfile::Start>(); __o14->u = js::cast<js::Array<double>>(c.map([&](double q, double j) -> double { return js::fn_of(level, "level")(j, q); })); __o14->x = from; __o14->lo = js::cast<js::Array<double>>(c.map([&](double q, double j) -> double { return js::fn_of(level, "level")(j, js::Math::max(0.0, (q - 1.0))); })); __o14->hi = js::cast<js::Array<double>>(c.map([&](double q, double j) -> double { return js::fn_of(level, "level")(j, js::Math::min((2.0 * ((js::get(size, js::ii(j)) - 1.0))), (q + 1.0))); })); return __o14; }());  // etsProfile.ts:307
+  }  // etsProfile.ts:307
+  ((*halvings__cell) = 45.0);  // etsProfile.ts:310
+  js::Opt<js::Obj<::rs::_anon::profileFit_best>> best = js::cast<js::Opt<js::Obj<::rs::_anon::profileFit_best>>>(js::Null{});  // etsProfile.ts:311
+  for (js::Obj<::rs::timeseries::etsProfile::Start> start : js::arg_copy(starts)) {
+    auto warm__cell = js::make_rc<js::Float64Array>(js::hole<js::Float64Array>());
+    (*warm__cell) = js::deref(start, "x")->x;  // etsProfile.ts:313
+    js::Obj<::rs::_anon::profileFit_best> end = [&]() { auto __o15 = js::make<::rs::_anon::profileFit_best>(); __o15->u = js::deref(start, "u")->u; __o15->x = (*warm__cell); __o15->v = js::Infinity; return __o15; }();  // etsProfile.ts:313
+    auto f = [=](js::Array<double> u) mutable -> double {
+  std::array<double, 4> th = js::fn_of(theta, "theta")(u);  // etsProfile.ts:315
+  if (!js::fn_of(allowed, "allowed")(th)) {
+    return 10000000000.0;  // etsProfile.ts:315
+  }  // etsProfile.ts:315
+  double v = js::fn_of(states, "states")(js::cast<js::Array<double>>(th), js::Array<js::Float64Array>{(*warm__cell)}, 30.0, js::hole<js::Opt<bool>>());  // etsProfile.ts:316
   if ((v < js::deref(end, "v")->v)) {
-    (js::deref(end, "v")->v = v);  // etsProfile.ts:273
-    (js::deref(end, "u")->u = u.slice());  // etsProfile.ts:273
-    (js::deref(end, "x")->x = x.slice());  // etsProfile.ts:273
-  }  // etsProfile.ts:273
-  return ((v < js::Infinity) ? v : 10000000000.0);  // etsProfile.ts:274
-};  // etsProfile.ts:270
-    js::fn_of(f, "f")(js::deref(end, "u")->u);  // etsProfile.ts:276
+    (js::deref(end, "v")->v = v);  // etsProfile.ts:317
+    (js::deref(end, "u")->u = u.slice());  // etsProfile.ts:317
+    (js::deref(end, "x")->x = x.slice());  // etsProfile.ts:317
+  }  // etsProfile.ts:317
+  return ((v < js::Infinity) ? v : 10000000000.0);  // etsProfile.ts:318
+};  // etsProfile.ts:314
+    js::fn_of(f, "f")(js::deref(end, "u")->u);  // etsProfile.ts:320
     if ((js::length(names) > 0.0)) {
       auto gr = [=](js::Array<double> u) mutable -> js::Array<double> {
-  js::fn_of(states, "states")(js::cast<js::Array<double>>(js::fn_of(theta, "theta")(u)), js::Array<js::Float64Array>{(*warm__cell)}, 30.0, js::hole<js::Opt<bool>>());  // etsProfile.ts:279
-  js::Float64Array x0 = x.slice();  // etsProfile.ts:279
-  ((*warm__cell) = x0);  // etsProfile.ts:279
+  js::fn_of(states, "states")(js::cast<js::Array<double>>(js::fn_of(theta, "theta")(u)), js::Array<js::Float64Array>{(*warm__cell)}, 30.0, js::hole<js::Opt<bool>>());  // etsProfile.ts:323
+  js::Float64Array x0 = x.slice();  // etsProfile.ts:323
+  ((*warm__cell) = x0);  // etsProfile.ts:323
   return js::cast<js::Array<double>>(u.map([&](double c, double j) -> double {
-  double h = 0.000001;  // etsProfile.ts:281
+  double h = 0.000001;  // etsProfile.ts:325
   auto side = [&](double v) -> double {
-  js::Array<double> w = u.slice();  // etsProfile.ts:281
-  (js::ref(w, js::ii(j)) = v);  // etsProfile.ts:281
-  js::fn_of(means, "means")(y, js::cast<js::Array<double>>(js::fn_of(theta, "theta")(w)), js::cast<std::variant<js::Array<double>, js::Float64Array>>(x0), other, 0.0);  // etsProfile.ts:281
-  return js::fn_of(criterion, "criterion")(other);  // etsProfile.ts:281
-};  // etsProfile.ts:281
-  double slope = (((js::fn_of(side, "side")((c + h)) - js::fn_of(side, "side")((c - h)))) / ((2.0 * h)));  // etsProfile.ts:282
-  return (js::Number::isFinite(slope) ? slope : 0.0);  // etsProfile.ts:282
-}));  // etsProfile.ts:280
-};  // etsProfile.ts:278
-      auto bfgs = [&]() -> void {
+  js::Array<double> w = u.slice();  // etsProfile.ts:325
+  (js::ref(w, js::ii(j)) = v);  // etsProfile.ts:325
+  js::fn_of(means, "means")(y, js::cast<js::Array<double>>(js::fn_of(theta, "theta")(w)), js::cast<std::variant<js::Array<double>, js::Float64Array>>(x0), other, 0.0);  // etsProfile.ts:325
+  return js::fn_of(criterion, "criterion")(other);  // etsProfile.ts:325
+};  // etsProfile.ts:325
+  double slope = (((js::fn_of(side, "side")((c + h)) - js::fn_of(side, "side")((c - h)))) / ((2.0 * h)));  // etsProfile.ts:326
+  return (js::Number::isFinite(slope) ? slope : 0.0);  // etsProfile.ts:326
+}));  // etsProfile.ts:324
+};  // etsProfile.ts:322
+      auto bfgs = [&](js::Opt<js::Array<double>> lo__arg, js::Opt<js::Array<double>> hi__arg) -> void {
+  js::Array<double> lo = js::defaulted<js::Array<double>>(lo__arg, [&]() { return lower; });
+  js::Array<double> hi = js::defaulted<js::Array<double>>(hi__arg, [&]() { return upper; });
   try {
-    ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(js::deref(end, "u")->u, f, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o11 = js::make<::rs::optim::optim::OptimOptions>(); __o11->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o11->gr = js::cast<js::Opt<std::function<js::Array<double>(js::Array<double>)>>>(gr); __o11->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(lower); __o11->upper = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(upper); __o11->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o12 = js::make<::rs::optim::optim::OptimControl>(); __o12->factr = js::cast<js::Opt<double>>(10.0); return __o12; }()); return __o11; }())); });  // etsProfile.ts:285
+    ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(js::deref(end, "u")->u, f, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o16 = js::make<::rs::optim::optim::OptimOptions>(); __o16->method = js::cast<js::Opt<js::String>>(js::String("L-BFGS-B")); __o16->gr = js::cast<js::Opt<std::function<js::Array<double>(js::Array<double>)>>>(gr); __o16->lower = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(lo); __o16->upper = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(hi); __o16->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o17 = js::make<::rs::optim::optim::OptimControl>(); __o17->factr = js::cast<js::Opt<double>>(10.0); return __o17; }()); return __o16; }())); });  // etsProfile.ts:329
   }
   catch (...) {
 
   }
-  ((*warm__cell) = js::deref(end, "x")->x);  // etsProfile.ts:285
-};  // etsProfile.ts:285
+  ((*warm__cell) = js::deref(end, "x")->x);  // etsProfile.ts:329
+};  // etsProfile.ts:329
+      js::fn_of(bfgs, "bfgs")(js::cast<js::Opt<js::Array<double>>>(js::deref(start, "lo")->lo), js::cast<js::Opt<js::Array<double>>>(js::deref(start, "hi")->hi));  // etsProfile.ts:330
       for (double round = 0.0; (round < 3.0); round++) {
-        double before = js::deref(end, "v")->v;  // etsProfile.ts:286
-        js::fn_of(bfgs, "bfgs")();  // etsProfile.ts:286
+        double before = js::deref(end, "v")->v;  // etsProfile.ts:331
+        js::fn_of(bfgs, "bfgs")(js::hole<js::Opt<js::Array<double>>>(), js::hole<js::Opt<js::Array<double>>>());  // etsProfile.ts:331
         if (!(((before - js::deref(end, "v")->v) > 1e-9))) {
           break;
-        }  // etsProfile.ts:286
-      }  // etsProfile.ts:286
+        }  // etsProfile.ts:331
+      }  // etsProfile.ts:331
       if ((!js::truthy(best) || (js::deref(end, "v")->v < (js::deref(js::opt_ref(best), "v")->v + 1.0)))) {
         for (double round = 0.0; (round < 6.0); round++) {
-          double before = js::deref(end, "v")->v;  // etsProfile.ts:289
+          double before = js::deref(end, "v")->v;  // etsProfile.ts:334
           try {
-            ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(js::deref(end, "u")->u, [=](js::Array<double> u) mutable -> double { return ((u.every([&](double c, double j) -> bool { return ((c >= js::get(lower, js::ii(j))) && (c <= js::get(upper, js::ii(j)))); }) ? js::fn_of(f, "f")(u) : 10000000000.0)); }, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o13 = js::make<::rs::optim::optim::OptimOptions>(); __o13->method = js::cast<js::Opt<js::String>>(js::String("Nelder-Mead")); __o13->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o14 = js::make<::rs::optim::optim::OptimControl>(); __o14->maxit = js::cast<js::Opt<double>>((60.0 * js::length(names))); __o14->reltol = js::cast<js::Opt<double>>(1e-10); return __o14; }()); return __o13; }())); });  // etsProfile.ts:290
+            ::rs::internal::warnings::unreported<js::Obj<::rs::optim::optim::OptimResult>>([&]() -> js::Obj<::rs::optim::optim::OptimResult> { return ::rs::optim::optim::optim(js::deref(end, "u")->u, [=](js::Array<double> u) mutable -> double { return ((u.every([&](double c, double j) -> bool { return ((c >= js::get(lower, js::ii(j))) && (c <= js::get(upper, js::ii(j)))); }) ? js::fn_of(f, "f")(u) : 10000000000.0)); }, js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimOptions>>>([&]() { auto __o18 = js::make<::rs::optim::optim::OptimOptions>(); __o18->method = js::cast<js::Opt<js::String>>(js::String("Nelder-Mead")); __o18->control = js::cast<js::Opt<js::Obj<::rs::optim::optim::OptimControl>>>([&]() { auto __o19 = js::make<::rs::optim::optim::OptimControl>(); __o19->maxit = js::cast<js::Opt<double>>((60.0 * js::length(names))); __o19->reltol = js::cast<js::Opt<double>>(1e-10); return __o19; }()); return __o18; }())); });  // etsProfile.ts:335
           }
           catch (...) {
 
           }
-          ((*warm__cell) = js::deref(end, "x")->x);  // etsProfile.ts:291
+          ((*warm__cell) = js::deref(end, "x")->x);  // etsProfile.ts:336
           if (!(((before - js::deref(end, "v")->v) > 1e-7))) {
             break;
-          }  // etsProfile.ts:291
-          js::fn_of(bfgs, "bfgs")();  // etsProfile.ts:292
-        }  // etsProfile.ts:288
-      }  // etsProfile.ts:288
-    }  // etsProfile.ts:277
+          }  // etsProfile.ts:336
+          js::fn_of(bfgs, "bfgs")(js::hole<js::Opt<js::Array<double>>>(), js::hole<js::Opt<js::Array<double>>>());  // etsProfile.ts:337
+        }  // etsProfile.ts:333
+      }  // etsProfile.ts:333
+    }  // etsProfile.ts:321
     if (((js::deref(end, "v")->v < js::Infinity) && ((!js::truthy(best) || (js::deref(end, "v")->v < js::deref(js::opt_ref(best), "v")->v))))) {
-      (best = js::cast<js::Opt<js::Obj<::rs::_anon::profileFit_best>>>(end));  // etsProfile.ts:295
-    }  // etsProfile.ts:295
-  }  // etsProfile.ts:268
+      (best = js::cast<js::Opt<js::Obj<::rs::_anon::profileFit_best>>>(end));  // etsProfile.ts:340
+    }  // etsProfile.ts:340
+  }  // etsProfile.ts:312
   if (!js::truthy(best)) {
-    return js::cast<js::Opt<js::Obj<::rs::timeseries::etsProfile::ProfileFit>>>(js::Null{});  // etsProfile.ts:297
-  }  // etsProfile.ts:297
-  auto __d15 = js::fn_of(theta, "theta")(js::deref(js::opt_ref(best), "u")->u);  // etsProfile.ts:298
-  double alpha = __d15[0];
-  double beta = __d15[1];
-  double gamma = __d15[2];
-  double phi = __d15[3];
-  return js::cast<js::Opt<js::Obj<::rs::timeseries::etsProfile::ProfileFit>>>([&]() { auto __o16 = js::make<::rs::timeseries::etsProfile::ProfileFit>(); __o16->alpha = alpha; __o16->beta = beta; __o16->gamma = gamma; __o16->phi = phi; __o16->l = js::get(js::deref(js::opt_ref(best), "x")->x, js::ii(0.0)); __o16->b = (trend ? js::get(js::deref(js::opt_ref(best), "x")->x, js::ii(1.0)) : 0.0); __o16->s = js::array_lit<double>{js::spread(js::deref(js::opt_ref(best), "x")->x.slice(js_))}.a; return __o16; }());  // etsProfile.ts:299
+    return js::cast<js::Opt<js::Obj<::rs::timeseries::etsProfile::ProfileFit>>>(js::Null{});  // etsProfile.ts:342
+  }  // etsProfile.ts:342
+  auto __d20 = js::fn_of(theta, "theta")(js::deref(js::opt_ref(best), "u")->u);  // etsProfile.ts:343
+  double alpha = __d20[0];
+  double beta = __d20[1];
+  double gamma = __d20[2];
+  double phi = __d20[3];
+  return js::cast<js::Opt<js::Obj<::rs::timeseries::etsProfile::ProfileFit>>>([&]() { auto __o21 = js::make<::rs::timeseries::etsProfile::ProfileFit>(); __o21->alpha = alpha; __o21->beta = beta; __o21->gamma = gamma; __o21->phi = phi; __o21->l = js::get(js::deref(js::opt_ref(best), "x")->x, js::ii(0.0)); __o21->b = (trend ? js::get(js::deref(js::opt_ref(best), "x")->x, js::ii(1.0)) : 0.0); __o21->s = js::array_lit<double>{js::spread(js::deref(js::opt_ref(best), "x")->x.slice(js_))}.a; return __o21; }());  // etsProfile.ts:344
 }
 
 }  // namespace rs::timeseries::etsProfile

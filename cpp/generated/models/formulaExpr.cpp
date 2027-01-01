@@ -74,141 +74,189 @@ js::Array<std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_ano
 }
 
 js::Dict<double> BIN = js::module_init<js::Dict<double>>([]() -> js::Dict<double> { return []() { js::Dict<double> __o7; js::ref(__o7, "^") = 14.0; js::ref(__o7, "%%") = 11.0; js::ref(__o7, "%/%") = 11.0; js::ref(__o7, "*") = 10.0; js::ref(__o7, "/") = 10.0; js::ref(__o7, "+") = 9.0; js::ref(__o7, "-") = 9.0; js::ref(__o7, "==") = 8.0; js::ref(__o7, "!=") = 8.0; js::ref(__o7, "<") = 8.0; js::ref(__o7, ">") = 8.0; js::ref(__o7, "<=") = 8.0; js::ref(__o7, ">=") = 8.0; js::ref(__o7, "&") = 6.0; js::ref(__o7, "&&") = 6.0; js::ref(__o7, "|") = 5.0; js::ref(__o7, "||") = 5.0; return __o7; }(); }, "formulaExpr.ts:94");  // formulaExpr.ts:94
-// formulaExpr.ts:100
+// formulaExpr.ts:104 class TreeDepth
+TreeDepth::TreeDepth(double most, std::function<js::Caught(js::String)> fail) {
+  this->most = most;
+  this->fail = fail;
+  this->level = 0.0;
+  this->height = 0.0;
+}
+
+void TreeDepth::check(double height) {
+  if ((height > this->most)) {
+    js::rethrow(this->fail(js::concat(js::String("too many operations or parentheses within one another (at most "), ::rs::models::formulaExpr::NESTED, js::String(" parentheses or calls, or "), this->most, js::String(" operators in a row)"))));  // formulaExpr.ts:110
+  }  // formulaExpr.ts:110
+}
+
+void TreeDepth::enter() {
+  this->check((((++this->level / ::rs::models::formulaExpr::NESTED)) * this->most));  // formulaExpr.ts:112
+}
+
+void TreeDepth::leave() {
+  this->level--;  // formulaExpr.ts:113
+}
+
+void TreeDepth::leaf() {
+  (this->height = 0.0);  // formulaExpr.ts:115
+}
+
+void TreeDepth::over(double height) {
+  this->check(((this->height = (height + (this->most / ::rs::models::formulaExpr::NESTED)))));  // formulaExpr.ts:116
+}
+
+double TreeDepth::link(double left) {
+  double h = (js::Math::max(left, this->height) + 1.0);  // formulaExpr.ts:118
+  this->check(h);  // formulaExpr.ts:118
+  return h;  // formulaExpr.ts:118
+}
+
+double NESTED = js::module_init<double>([]() -> double { return 1000.0; }, "formulaExpr.ts:121");  // formulaExpr.ts:121
+double EXPR_DEPTH = js::module_init<double>([]() -> double { return 4000.0; }, "formulaExpr.ts:123");  // formulaExpr.ts:123
+// formulaExpr.ts:126
 std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> parseExpr(const js::String& src) {
   std::function<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>()> primary;
   std::function<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>(double)> expr;
-  js::Array<std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>>> toks = ::rs::models::formulaExpr::lex(src);  // formulaExpr.ts:101
-  double p = 0.0;  // formulaExpr.ts:102
-  auto peek = [&]() -> std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>> { return js::get(toks, js::ii(p)); };  // formulaExpr.ts:103
-  auto next = [&]() -> std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>> { return js::get(toks, js::ii(p++)); };  // formulaExpr.ts:104
+  js::Obj<::rs::models::formulaExpr::TreeDepth> depth = js::make<::rs::models::formulaExpr::TreeDepth>(::rs::models::formulaExpr::EXPR_DEPTH, std::function<js::Caught(js::String)>(::rs::models::formulaExpr::invalid));  // formulaExpr.ts:127
+  js::Array<std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>>> toks = ::rs::models::formulaExpr::lex(src);  // formulaExpr.ts:128
+  double p = 0.0;  // formulaExpr.ts:129
+  auto peek = [&]() -> std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>> { return js::get(toks, js::ii(p)); };  // formulaExpr.ts:130
+  auto next = [&]() -> std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>> { return js::get(toks, js::ii(p++)); };  // formulaExpr.ts:131
   expr = [&](double min_) -> std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> {
-  std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> l = js::fn_of(primary, "primary")();  // formulaExpr.ts:148
+  js::deref(depth, "enter")->enter();  // formulaExpr.ts:183
+  std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> l = js::fn_of(primary, "primary")();  // formulaExpr.ts:184
+  double height = js::deref(depth, "height")->height;  // formulaExpr.ts:184
   for (; ; ) {
-    std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>> t = js::fn_of(peek, "peek")();  // formulaExpr.ts:150
+    std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>> t = js::fn_of(peek, "peek")();  // formulaExpr.ts:186
     if ((js::visit_ref<js::String>(t, [&](const auto& __v8) -> const js::String& { return __v8->k; }) != std::string_view("op", 2))) {
       break;
-    }  // formulaExpr.ts:151
-    js::Opt<double> bp = js::get_opt(::rs::models::formulaExpr::BIN, js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s);  // formulaExpr.ts:152
+    }  // formulaExpr.ts:187
+    js::Opt<double> bp = js::get_opt(::rs::models::formulaExpr::BIN, js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s);  // formulaExpr.ts:188
     if ((js::is_undefined(bp) || (js::cast<double>(bp) <= min_))) {
       break;
-    }  // formulaExpr.ts:153
-    js::fn_of(next, "next")();  // formulaExpr.ts:154
-    std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> r = js::fn_of(expr, "expr")(((js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s == std::string_view("^", 1)) ? (js::cast<double>(bp) - 1.0) : js::cast<double>(bp)));  // formulaExpr.ts:155
-    (l = js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o9 = js::make<::rs::_anon::parseExpr_Result7>(); __o9->t = js::String("bin"); __o9->op = js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s; __o9->l = l; __o9->r = r; return __o9; }()));  // formulaExpr.ts:156
-  }  // formulaExpr.ts:149
-  return l;  // formulaExpr.ts:158
-};  // formulaExpr.ts:147
-  auto isOp = [&](std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>> t, js::String s) -> bool { return ((js::visit_ref<js::String>(t, [&](const auto& __v10) -> const js::String& { return __v10->k; }) == std::string_view("op", 2)) && (js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s == s)); };  // formulaExpr.ts:105
+    }  // formulaExpr.ts:189
+    js::fn_of(next, "next")();  // formulaExpr.ts:190
+    std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> r = js::fn_of(expr, "expr")(((js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s == std::string_view("^", 1)) ? (js::cast<double>(bp) - 1.0) : js::cast<double>(bp)));  // formulaExpr.ts:191
+    (l = js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o9 = js::make<::rs::_anon::parseExpr_Result7>(); __o9->t = js::String("bin"); __o9->op = js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s; __o9->l = l; __o9->r = r; return __o9; }()));  // formulaExpr.ts:192
+    (height = js::deref(depth, "link")->link(height));  // formulaExpr.ts:193
+  }  // formulaExpr.ts:185
+  js::deref(depth, "leave")->leave();  // formulaExpr.ts:195
+  (js::deref(depth, "height")->height = height);  // formulaExpr.ts:196
+  return l;  // formulaExpr.ts:197
+};  // formulaExpr.ts:182
+  auto isOp = [&](std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>> t, js::String s) -> bool { return ((js::visit_ref<js::String>(t, [&](const auto& __v10) -> const js::String& { return __v10->k; }) == std::string_view("op", 2)) && (js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s == s)); };  // formulaExpr.ts:132
   primary = [&]() -> std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> {
-  std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>> t = js::fn_of(next, "next")();  // formulaExpr.ts:107
+  std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>> t = js::fn_of(next, "next")();  // formulaExpr.ts:134
+  js::deref(depth, "leaf")->leaf();  // formulaExpr.ts:135
   if ((js::visit_ref<js::String>(t, [&](const auto& __v11) -> const js::String& { return __v11->k; }) == std::string_view("num", 3))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o12 = js::make<::rs::_anon::parseExpr_Result>(); __o12->t = js::String("num"); __o12->v = js::cast<double>(js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "v")->v); return __o12; }());  // formulaExpr.ts:108
-  }  // formulaExpr.ts:108
+    return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o12 = js::make<::rs::_anon::parseExpr_Result>(); __o12->t = js::String("num"); __o12->v = js::cast<double>(js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "v")->v); return __o12; }());  // formulaExpr.ts:136
+  }  // formulaExpr.ts:136
   if ((js::visit_ref<js::String>(t, [&](const auto& __v13) -> const js::String& { return __v13->k; }) == std::string_view("str", 3))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o14 = js::make<::rs::_anon::parseExpr_Result2>(); __o14->t = js::String("str"); __o14->v = js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s; return __o14; }());  // formulaExpr.ts:109
-  }  // formulaExpr.ts:109
+    return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o14 = js::make<::rs::_anon::parseExpr_Result2>(); __o14->t = js::String("str"); __o14->v = js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s; return __o14; }());  // formulaExpr.ts:137
+  }  // formulaExpr.ts:137
   if ((js::visit_ref<js::String>(t, [&](const auto& __v15) -> const js::String& { return __v15->k; }) == std::string_view("name", 4))) {
     if (js::fn_of(isOp, "isOp")(js::fn_of(peek, "peek")(), js::String("("))) {
-      js::fn_of(next, "next")();  // formulaExpr.ts:112
-      js::Array<js::Obj<::rs::_anon::parseExpr_Result5_argsItem>> args = js::Array<js::Obj<::rs::_anon::parseExpr_Result5_argsItem>>{};  // formulaExpr.ts:113
+      js::fn_of(next, "next")();  // formulaExpr.ts:140
+      js::Array<js::Obj<::rs::_anon::parseExpr_Result5_argsItem>> args = js::Array<js::Obj<::rs::_anon::parseExpr_Result5_argsItem>>{};  // formulaExpr.ts:141
+      double highest = 0.0;  // formulaExpr.ts:142
       if (!js::fn_of(isOp, "isOp")(js::fn_of(peek, "peek")(), js::String(")"))) {
         for (; ; ) {
-          std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>> a = js::fn_of(peek, "peek")();  // formulaExpr.ts:116
-          std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>> b = js::get(toks, js::ii((p + 1.0)));  // formulaExpr.ts:117
+          std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>> a = js::fn_of(peek, "peek")();  // formulaExpr.ts:145
+          std::variant<js::Obj<::rs::_anon::lex_ResultItem2>, js::Obj<::rs::_anon::lex_ResultItem>> b = js::get(toks, js::ii((p + 1.0)));  // formulaExpr.ts:146
           if ((((((js::visit_ref<js::String>(a, [&](const auto& __v16) -> const js::String& { return __v16->k; }) == std::string_view("name", 4)) || (js::visit_ref<js::String>(a, [&](const auto& __v17) -> const js::String& { return __v17->k; }) == std::string_view("str", 3)))) && js::fn_of(isOp, "isOp")(b, js::String("="))) && !js::fn_of(isOp, "isOp")(js::get(toks, js::ii((p + 2.0))), js::String("=")))) {
-            (p += 2.0);  // formulaExpr.ts:119
-            args.push([&]() { auto __o18 = js::make<::rs::_anon::parseExpr_Result5_argsItem>(); __o18->name = js::cast<js::Opt<js::String>>(js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(a), "s")->s); __o18->value = js::fn_of(expr, "expr")(0.0); return __o18; }());  // formulaExpr.ts:120
-          }  // formulaExpr.ts:118
+            (p += 2.0);  // formulaExpr.ts:148
+            args.push([&]() { auto __o18 = js::make<::rs::_anon::parseExpr_Result5_argsItem>(); __o18->name = js::cast<js::Opt<js::String>>(js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(a), "s")->s); __o18->value = js::fn_of(expr, "expr")(0.0); return __o18; }());  // formulaExpr.ts:149
+          }  // formulaExpr.ts:147
           else {
-            args.push([&]() { auto __o19 = js::make<::rs::_anon::parseExpr_Result5_argsItem>(); __o19->value = js::fn_of(expr, "expr")(0.0); return __o19; }());  // formulaExpr.ts:121
+            args.push([&]() { auto __o19 = js::make<::rs::_anon::parseExpr_Result5_argsItem>(); __o19->value = js::fn_of(expr, "expr")(0.0); return __o19; }());  // formulaExpr.ts:150
           }
+          (highest = js::Math::max(highest, js::deref(depth, "height")->height));  // formulaExpr.ts:151
           if (js::fn_of(isOp, "isOp")(js::fn_of(peek, "peek")(), js::String(","))) {
-            js::fn_of(next, "next")();  // formulaExpr.ts:123
+            js::fn_of(next, "next")();  // formulaExpr.ts:153
             continue;
-          }  // formulaExpr.ts:122
+          }  // formulaExpr.ts:152
           break;
-        }  // formulaExpr.ts:115
-      }  // formulaExpr.ts:114
+        }  // formulaExpr.ts:144
+      }  // formulaExpr.ts:143
       if (!js::fn_of(isOp, "isOp")(js::fn_of(next, "next")(), js::String(")"))) {
-        js::rethrow(::rs::models::formulaExpr::invalid(js::arg_copy(js::concat(js::String("missing ')' in the call "), js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s, js::String("()")))));  // formulaExpr.ts:129
-      }  // formulaExpr.ts:129
-      return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o20 = js::make<::rs::_anon::parseExpr_Result5>(); __o20->t = js::String("call"); __o20->fn = js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s; __o20->args = args; return __o20; }());  // formulaExpr.ts:130
-    }  // formulaExpr.ts:111
+        js::rethrow(::rs::models::formulaExpr::invalid(js::arg_copy(js::concat(js::String("missing ')' in the call "), js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s, js::String("()")))));  // formulaExpr.ts:159
+      }  // formulaExpr.ts:159
+      js::deref(depth, "over")->over(highest);  // formulaExpr.ts:160
+      return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o20 = js::make<::rs::_anon::parseExpr_Result5>(); __o20->t = js::String("call"); __o20->fn = js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s; __o20->args = args; return __o20; }());  // formulaExpr.ts:161
+    }  // formulaExpr.ts:139
     if ((js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s == std::string_view("TRUE", 4))) {
-      return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o21 = js::make<::rs::_anon::parseExpr_Result3>(); __o21->t = js::String("bool"); __o21->v = true; return __o21; }());  // formulaExpr.ts:132
-    }  // formulaExpr.ts:132
+      return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o21 = js::make<::rs::_anon::parseExpr_Result3>(); __o21->t = js::String("bool"); __o21->v = true; return __o21; }());  // formulaExpr.ts:163
+    }  // formulaExpr.ts:163
     if ((js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s == std::string_view("FALSE", 5))) {
-      return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o22 = js::make<::rs::_anon::parseExpr_Result3>(); __o22->t = js::String("bool"); __o22->v = false; return __o22; }());  // formulaExpr.ts:133
-    }  // formulaExpr.ts:133
+      return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o22 = js::make<::rs::_anon::parseExpr_Result3>(); __o22->t = js::String("bool"); __o22->v = false; return __o22; }());  // formulaExpr.ts:164
+    }  // formulaExpr.ts:164
     if ((js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s == std::string_view("pi", 2))) {
-      return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o23 = js::make<::rs::_anon::parseExpr_Result2>(); __o23->t = js::String("name"); __o23->v = js::String("pi"); return __o23; }());  // formulaExpr.ts:135
-    }  // formulaExpr.ts:135
-    return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o24 = js::make<::rs::_anon::parseExpr_Result2>(); __o24->t = js::String("name"); __o24->v = js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s; return __o24; }());  // formulaExpr.ts:136
-  }  // formulaExpr.ts:110
-  if (js::fn_of(isOp, "isOp")(t, js::String("("))) {
-    std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> arg = js::fn_of(expr, "expr")(0.0);  // formulaExpr.ts:139
-    if (!js::fn_of(isOp, "isOp")(js::fn_of(next, "next")(), js::String(")"))) {
-      js::rethrow(::rs::models::formulaExpr::invalid(js::arg_copy(js::String("missing ')'"))));  // formulaExpr.ts:140
-    }  // formulaExpr.ts:140
-    return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o25 = js::make<::rs::_anon::parseExpr_Result8>(); __o25->t = js::String("paren"); __o25->arg = arg; return __o25; }());  // formulaExpr.ts:141
+      return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o23 = js::make<::rs::_anon::parseExpr_Result2>(); __o23->t = js::String("name"); __o23->v = js::String("pi"); return __o23; }());  // formulaExpr.ts:166
+    }  // formulaExpr.ts:166
+    return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o24 = js::make<::rs::_anon::parseExpr_Result2>(); __o24->t = js::String("name"); __o24->v = js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s; return __o24; }());  // formulaExpr.ts:167
   }  // formulaExpr.ts:138
-  if ((js::fn_of(isOp, "isOp")(t, js::String("-")) || js::fn_of(isOp, "isOp")(t, js::String("+")))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o26 = js::make<::rs::_anon::parseExpr_Result6>(); __o26->t = js::String("un"); __o26->op = js::visit_ref<js::String>(t, [&](const auto& __v27) -> const js::String& { return __v27->s; }); __o26->arg = js::fn_of(expr, "expr")(13.0); return __o26; }());  // formulaExpr.ts:143
-  }  // formulaExpr.ts:143
-  if (js::fn_of(isOp, "isOp")(t, js::String("!"))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o28 = js::make<::rs::_anon::parseExpr_Result6>(); __o28->t = js::String("un"); __o28->op = js::String("!"); __o28->arg = js::fn_of(expr, "expr")(7.0); return __o28; }());  // formulaExpr.ts:144
-  }  // formulaExpr.ts:144
-  js::rethrow(::rs::models::formulaExpr::invalid(js::arg_copy(((js::visit_ref<js::String>(t, [&](const auto& __v29) -> const js::String& { return __v29->k; }) == std::string_view("end", 3)) ? js::String("unexpected end of input") : js::concat(js::String("unexpected '"), js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s, js::String("'"))))));  // formulaExpr.ts:145
-};  // formulaExpr.ts:106
-  std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> e = js::fn_of(expr, "expr")(0.0);  // formulaExpr.ts:160
+  if (js::fn_of(isOp, "isOp")(t, js::String("("))) {
+    std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> arg = js::fn_of(expr, "expr")(0.0);  // formulaExpr.ts:170
+    if (!js::fn_of(isOp, "isOp")(js::fn_of(next, "next")(), js::String(")"))) {
+      js::rethrow(::rs::models::formulaExpr::invalid(js::arg_copy(js::String("missing ')'"))));  // formulaExpr.ts:171
+    }  // formulaExpr.ts:171
+    js::deref(depth, "over")->over(js::deref(depth, "height")->height);  // formulaExpr.ts:172
+    return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o25 = js::make<::rs::_anon::parseExpr_Result8>(); __o25->t = js::String("paren"); __o25->arg = arg; return __o25; }());  // formulaExpr.ts:173
+  }  // formulaExpr.ts:169
+  if (((js::fn_of(isOp, "isOp")(t, js::String("-")) || js::fn_of(isOp, "isOp")(t, js::String("+"))) || js::fn_of(isOp, "isOp")(t, js::String("!")))) {
+    std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> arg = js::fn_of(expr, "expr")(((js::visit_ref<js::String>(t, [&](const auto& __v26) -> const js::String& { return __v26->s; }) == std::string_view("!", 1)) ? 7.0 : 13.0));  // formulaExpr.ts:176
+    js::deref(depth, "over")->over(js::deref(depth, "height")->height);  // formulaExpr.ts:177
+    return js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>([&]() { auto __o27 = js::make<::rs::_anon::parseExpr_Result6>(); __o27->t = js::String("un"); __o27->op = js::visit_ref<js::String>(t, [&](const auto& __v28) -> const js::String& { return __v28->s; }); __o27->arg = arg; return __o27; }());  // formulaExpr.ts:178
+  }  // formulaExpr.ts:175
+  js::rethrow(::rs::models::formulaExpr::invalid(js::arg_copy(((js::visit_ref<js::String>(t, [&](const auto& __v29) -> const js::String& { return __v29->k; }) == std::string_view("end", 3)) ? js::String("unexpected end of input") : js::concat(js::String("unexpected '"), js::deref(js::alt<js::Obj<::rs::_anon::lex_ResultItem>>(t), "s")->s, js::String("'"))))));  // formulaExpr.ts:180
+};  // formulaExpr.ts:133
+  std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> e = js::fn_of(expr, "expr")(0.0);  // formulaExpr.ts:199
   if ((js::visit_as<js::String>(js::fn_of(peek, "peek")(), [&](const auto& __v30) { return __v30->k; }) != std::string_view("end", 3))) {
-    js::rethrow(::rs::models::formulaExpr::invalid(js::arg_copy(js::concat(js::String("unexpected '"), js::visit_as<js::String>(js::fn_of(peek, "peek")(), [&](const auto& __v31) { return __v31->s; }), js::String("'")))));  // formulaExpr.ts:161
-  }  // formulaExpr.ts:161
-  return e;  // formulaExpr.ts:162
+    js::rethrow(::rs::models::formulaExpr::invalid(js::arg_copy(js::concat(js::String("unexpected '"), js::visit_as<js::String>(js::fn_of(peek, "peek")(), [&](const auto& __v31) { return __v31->s; }), js::String("'")))));  // formulaExpr.ts:200
+  }  // formulaExpr.ts:200
+  return e;  // formulaExpr.ts:201
 }
 
-// formulaExpr.ts:166
+// formulaExpr.ts:205
 js::String deparseString(const js::String& s) {
-  return js::concat(js::String("\""), js::s_replace(js::s_replace(js::s_replace(js::s_replace(s, js::RegExp("\\\\", "g"), js::String("\\\\")), js::RegExp("\"", "g"), js::String("\\\"")), js::RegExp("\\n", "g"), js::String("\\n")), js::RegExp("\\t", "g"), js::String("\\t")), js::String("\""));  // formulaExpr.ts:167
+  return js::concat(js::String("\""), js::s_replace(js::s_replace(js::s_replace(js::s_replace(s, js::RegExp("\\\\", "g"), js::String("\\\\")), js::RegExp("\"", "g"), js::String("\\\"")), js::RegExp("\\n", "g"), js::String("\\n")), js::RegExp("\\t", "g"), js::String("\\t")), js::String("\""));  // formulaExpr.ts:206
 }
 
-js::Set<js::String> TIGHT = js::module_init<js::Set<js::String>>([]() -> js::Set<js::String> { return js::Set<js::String>(js::Array<js::String>{js::String("/"), js::String("^"), js::String("%%"), js::String("%/%")}); }, "formulaExpr.ts:170");  // formulaExpr.ts:170
-// formulaExpr.ts:173
+js::Set<js::String> TIGHT = js::module_init<js::Set<js::String>>([]() -> js::Set<js::String> { return js::Set<js::String>(js::Array<js::String>{js::String("/"), js::String("^"), js::String("%%"), js::String("%/%")}); }, "formulaExpr.ts:209");  // formulaExpr.ts:209
+// formulaExpr.ts:212
 js::String deparseExpr(const std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>& e) {
   {
     int __case33 = [&](const auto& __s32) -> int { int __case33 = -1; if (__s32 == std::string_view("num", 3)) __case33 = 0; else if (__s32 == std::string_view("str", 3)) __case33 = 1; else if (__s32 == std::string_view("bool", 4)) __case33 = 2; else if (__s32 == std::string_view("name", 4)) __case33 = 3; else if (__s32 == std::string_view("paren", 5)) __case33 = 4; else if (__s32 == std::string_view("un", 2)) __case33 = 5; else if (__s32 == std::string_view("bin", 3)) __case33 = 6; else if (__s32 == std::string_view("call", 4)) __case33 = 7; return __case33; }(js::visit_ref<js::String>(e, [&](const auto& __v34) -> const js::String& { return __v34->t; }));
     switch (__case33) {
       case 0: {
-        return ::rs::htest::core::simulate::formatR(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result>>(e), "v")->v);  // formulaExpr.ts:176
+        return ::rs::htest::core::simulate::formatR(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result>>(e), "v")->v);  // formulaExpr.ts:215
       }
       case 1: {
-        return ::rs::models::formulaExpr::deparseString(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result2>>(e), "v")->v));  // formulaExpr.ts:178
+        return ::rs::models::formulaExpr::deparseString(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result2>>(e), "v")->v));  // formulaExpr.ts:217
       }
       case 2: {
-        return (js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result3>>(e), "v")->v ? js::String("TRUE") : js::String("FALSE"));  // formulaExpr.ts:180
+        return (js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result3>>(e), "v")->v ? js::String("TRUE") : js::String("FALSE"));  // formulaExpr.ts:219
       }
       case 3: {
-        return js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result4>>(e), "v")->v;  // formulaExpr.ts:182
+        return js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result4>>(e), "v")->v;  // formulaExpr.ts:221
       }
       case 4: {
-        return js::concat(js::String("("), ::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result8>>(e), "arg")->arg)), js::String(")"));  // formulaExpr.ts:184
+        return js::concat(js::String("("), ::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result8>>(e), "arg")->arg)), js::String(")"));  // formulaExpr.ts:223
       }
       case 5: {
-        return js::concat(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result6>>(e), "op")->op, ::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result6>>(e), "arg")->arg)));  // formulaExpr.ts:186
+        return js::concat(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result6>>(e), "op")->op, ::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result6>>(e), "arg")->arg)));  // formulaExpr.ts:225
       }
       case 6: {
-        return (::rs::models::formulaExpr::TIGHT.has(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "op")->op) ? js::concat(::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "l")->l)), js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "op")->op, ::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "r")->r))) : js::concat(::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "l")->l)), js::String(" "), js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "op")->op, js::String(" "), ::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "r")->r))));  // formulaExpr.ts:188
+        return (::rs::models::formulaExpr::TIGHT.has(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "op")->op) ? js::concat(::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "l")->l)), js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "op")->op, ::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "r")->r))) : js::concat(::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "l")->l)), js::String(" "), js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "op")->op, js::String(" "), ::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "r")->r))));  // formulaExpr.ts:227
       }
       case 7: {
-        return js::concat(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "fn")->fn, js::String("("), js::cast<js::Array<js::String>>(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "args")->args.map([&](js::Obj<::rs::_anon::parseExpr_Result5_argsItem> a) -> js::String { return ((js::is_undefined(js::deref(a, "name")->name) ? ::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(a, "value")->value)) : js::concat(js::deref(a, "name")->name, js::String(" = "), ::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(a, "value")->value))))); })).join(js::String(", ")), js::String(")"));  // formulaExpr.ts:190
+        return js::concat(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "fn")->fn, js::String("("), js::cast<js::Array<js::String>>(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "args")->args.map([&](js::Obj<::rs::_anon::parseExpr_Result5_argsItem> a) -> js::String { return ((js::is_undefined(js::deref(a, "name")->name) ? ::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(a, "value")->value)) : js::concat(js::deref(a, "name")->name, js::String(" = "), ::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(a, "value")->value))))); })).join(js::String(", ")), js::String(")"));  // formulaExpr.ts:229
       }
     }
   }
   return js::cast<js::String>(js::undefined);  // (the end of the function)
 }
 
-// formulaExpr.ts:195
+// formulaExpr.ts:234
 js::Array<js::String> exprVariables(const std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>& e, const js::Opt<js::Array<js::String>>& out__arg) {
   js::Array<js::String> out = js::defaulted<js::Array<js::String>>(out__arg, [&]() { return js::Array<js::String>{}; });
   {
@@ -217,382 +265,382 @@ js::Array<js::String> exprVariables(const std::variant<js::Obj<::rs::_anon::pars
     switch (__case36) {
       case 0: {
         if (((js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result4>>(e), "v")->v != std::string_view("pi", 2)) && !out.includes(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result4>>(e), "v")->v))) {
-          out.push(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result4>>(e), "v")->v);  // formulaExpr.ts:198
-        }  // formulaExpr.ts:198
+          out.push(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result4>>(e), "v")->v);  // formulaExpr.ts:237
+        }  // formulaExpr.ts:237
         break;
       }
       case 1: {
       }
       case 2: {
-        ::rs::models::formulaExpr::exprVariables(js::arg_copy(js::visit_as<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result8>>>(e), [&](const auto& __v38) { return __v38->arg; })), js::cast<js::Opt<js::Array<js::String>>>(out));  // formulaExpr.ts:202
+        ::rs::models::formulaExpr::exprVariables(js::arg_copy(js::visit_as<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result8>>>(e), [&](const auto& __v38) { return __v38->arg; })), js::cast<js::Opt<js::Array<js::String>>>(out));  // formulaExpr.ts:241
         break;
       }
       case 3: {
-        ::rs::models::formulaExpr::exprVariables(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "l")->l), js::cast<js::Opt<js::Array<js::String>>>(out));  // formulaExpr.ts:205
-        ::rs::models::formulaExpr::exprVariables(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "r")->r), js::cast<js::Opt<js::Array<js::String>>>(out));  // formulaExpr.ts:206
+        ::rs::models::formulaExpr::exprVariables(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "l")->l), js::cast<js::Opt<js::Array<js::String>>>(out));  // formulaExpr.ts:244
+        ::rs::models::formulaExpr::exprVariables(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "r")->r), js::cast<js::Opt<js::Array<js::String>>>(out));  // formulaExpr.ts:245
         break;
       }
       case 4: {
         for (js::Obj<::rs::_anon::parseExpr_Result5_argsItem> a : js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "args")->args)) {
           if (!(((!js::is_undefined(js::deref(a, "name")->name) && (js::visit_as<js::String>(js::deref(a, "value")->value, [&](const auto& __v39) { return __v39->t; }) == std::string_view("name", 4))) && (((js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result4>>(js::deref(a, "value")->value), "v")->v == std::string_view("T", 1)) || (js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result4>>(js::deref(a, "value")->value), "v")->v == std::string_view("F", 1))))))) {
-            ::rs::models::formulaExpr::exprVariables(js::arg_copy(js::deref(a, "value")->value), js::cast<js::Opt<js::Array<js::String>>>(out));  // formulaExpr.ts:210
-          }  // formulaExpr.ts:210
-        }  // formulaExpr.ts:210
+            ::rs::models::formulaExpr::exprVariables(js::arg_copy(js::deref(a, "value")->value), js::cast<js::Opt<js::Array<js::String>>>(out));  // formulaExpr.ts:249
+          }  // formulaExpr.ts:249
+        }  // formulaExpr.ts:249
         break;
       }
       case 5: {
       }
     }
   }
-  return out;  // formulaExpr.ts:214
+  return out;  // formulaExpr.ts:253
 }
 
-// formulaExpr.ts:271
+// formulaExpr.ts:310
 void warnOnce(const js::Obj<::rs::models::formulaExpr::EvalContext>& ctx, const js::String& w) {
   if (!js::deref(ctx, "warnings")->warnings.includes(w)) {
-    js::deref(ctx, "warnings")->warnings.push(w);  // formulaExpr.ts:272
-  }  // formulaExpr.ts:272
+    js::deref(ctx, "warnings")->warnings.push(w);  // formulaExpr.ts:311
+  }  // formulaExpr.ts:311
 }
 
-// formulaExpr.ts:275
+// formulaExpr.ts:314
 std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> columnValue(const js::String& name, const js::Obj<::rs::models::formulaExpr::EvalContext>& ctx) {
   if (((name == std::string_view("pi", 2)) && !js::has_in(js::deref(ctx, "data")->data, js::String("pi")))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o40 = js::make<::rs::_anon::columnValue_Result>(); __o40->k = js::String("num"); __o40->v = js::Array<double>{js::Math::PI}; return __o40; }());  // formulaExpr.ts:276
-  }  // formulaExpr.ts:276
+    return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o40 = js::make<::rs::_anon::columnValue_Result>(); __o40->k = js::String("num"); __o40->v = js::Array<double>{js::Math::PI}; return __o40; }());  // formulaExpr.ts:315
+  }  // formulaExpr.ts:315
   if (((((name == std::string_view("T", 1)) || (name == std::string_view("F", 1)))) && !js::has_in(js::deref(ctx, "data")->data, name))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o41 = js::make<::rs::_anon::columnValue_Result2>(); __o41->k = js::String("lgl"); __o41->v = js::cast<js::Array<js::Opt<bool>>>(js::Array<bool>{(name == std::string_view("T", 1))}); return __o41; }());  // formulaExpr.ts:277
-  }  // formulaExpr.ts:277
-  js::Opt<js::Array<js::Value>> col = (js::has_in(js::deref(ctx, "data")->data, name) ? js::get_opt(js::deref(ctx, "data")->data, name) : js::cast<js::Opt<js::Array<js::Value>>>(js::undefined));  // formulaExpr.ts:278
+    return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o41 = js::make<::rs::_anon::columnValue_Result2>(); __o41->k = js::String("lgl"); __o41->v = js::cast<js::Array<js::Opt<bool>>>(js::Array<bool>{(name == std::string_view("T", 1))}); return __o41; }());  // formulaExpr.ts:316
+  }  // formulaExpr.ts:316
+  js::Opt<js::Array<js::Value>> col = (js::has_in(js::deref(ctx, "data")->data, name) ? js::get_opt(js::deref(ctx, "data")->data, name) : js::cast<js::Opt<js::Array<js::Value>>>(js::undefined));  // formulaExpr.ts:317
   if (js::is_undefined(col)) {
-    throw js::RangeError(js::concat(js::String("object '"), name, js::String("' not found")));  // formulaExpr.ts:279
-  }  // formulaExpr.ts:279
-  js::Array<js::Value> vals = js::Array_from<js::Value>(js::cast<js::Array<js::Value>>(col));  // formulaExpr.ts:280
+    throw js::RangeError(js::concat(js::String("object '"), name, js::String("' not found")));  // formulaExpr.ts:318
+  }  // formulaExpr.ts:318
+  js::Array<js::Value> vals = js::Array_from<js::Value>(js::cast<js::Array<js::Value>>(col));  // formulaExpr.ts:319
   if (vals.includes(js::cast<js::Value>(js::String("")))) {
-    (vals = ::rs::internal::missing::naLabels<js::Array<js::Value>>(vals));  // formulaExpr.ts:282
-  }  // formulaExpr.ts:282
-  js::Opt<js::Array<std::variant<bool, double, js::String>>> given = ((!js::is_undefined(js::deref(ctx, "levels")->levels) && js::has_in(js::deref(ctx, "levels")->levels, name)) ? js::get_opt(js::cast<js::Dict<js::Array<std::variant<bool, double, js::String>>>>(js::deref(ctx, "levels")->levels), name) : js::cast<js::Opt<js::Array<std::variant<bool, double, js::String>>>>(js::undefined));  // formulaExpr.ts:283
+    (vals = ::rs::internal::missing::naLabels<js::Array<js::Value>>(vals));  // formulaExpr.ts:321
+  }  // formulaExpr.ts:321
+  js::Opt<js::Array<std::variant<bool, double, js::String>>> given = ((!js::is_undefined(js::deref(ctx, "levels")->levels) && js::has_in(js::deref(ctx, "levels")->levels, name)) ? js::get_opt(js::cast<js::Dict<js::Array<std::variant<bool, double, js::String>>>>(js::deref(ctx, "levels")->levels), name) : js::cast<js::Opt<js::Array<std::variant<bool, double, js::String>>>>(js::undefined));  // formulaExpr.ts:322
   if (!js::is_undefined(given)) {
-    return ::rs::models::formulaExpr::givenFactor(name, vals, js::cast<js::Array<std::variant<bool, double, js::String>>>(given));  // formulaExpr.ts:284
-  }  // formulaExpr.ts:284
-  js::Set<js::String> kinds = js::Set<js::String>(js::cast<js::Array<js::String>>(vals.filter([&](js::Value x) -> bool { return ((!js::is_null(x) && !js::is_undefined(x)) && !((js::is_number(x) && js::Number_isNaN_value(x)))); }).map([&](js::Value x) -> js::String { return js::typeof_(x); })));  // formulaExpr.ts:285
+    return ::rs::models::formulaExpr::givenFactor(name, vals, js::cast<js::Array<std::variant<bool, double, js::String>>>(given));  // formulaExpr.ts:323
+  }  // formulaExpr.ts:323
+  js::Set<js::String> kinds = js::Set<js::String>(js::cast<js::Array<js::String>>(vals.filter([&](js::Value x) -> bool { return ((!js::is_null(x) && !js::is_undefined(x)) && !((js::is_number(x) && js::Number_isNaN_value(x)))); }).map([&](js::Value x) -> js::String { return js::typeof_(x); })));  // formulaExpr.ts:324
   if ((kinds.size() > 1.0)) {
-    throw js::TypeError(js::concat(js::String("column '"), name, js::String("' mixes "), js::array_lit<js::String>{js::spread(kinds)}.a.join(js::String(" and ")), js::String(" values")));  // formulaExpr.ts:286
-  }  // formulaExpr.ts:286
-  js::String kind = js::nullish<js::String>(js::get_opt(js::array_lit<js::String>{js::spread(kinds)}.a, js::ii(0.0)), [&]() { return js::String("number"); });  // formulaExpr.ts:287
+    throw js::TypeError(js::concat(js::String("column '"), name, js::String("' mixes "), js::array_lit<js::String>{js::spread(kinds)}.a.join(js::String(" and ")), js::String(" values")));  // formulaExpr.ts:325
+  }  // formulaExpr.ts:325
+  js::String kind = js::nullish<js::String>(js::get_opt(js::array_lit<js::String>{js::spread(kinds)}.a, js::ii(0.0)), [&]() { return js::String("number"); });  // formulaExpr.ts:326
   if ((kind == std::string_view("number", 6))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o42 = js::make<::rs::_anon::columnValue_Result>(); __o42->k = js::String("num"); __o42->v = js::cast<js::Array<double>>(vals.map([&](js::Value x) -> double { return (((js::is_null(x) || js::is_undefined(x)) ? js::NaN : (js::cast<double>(x)))); })); return __o42; }());  // formulaExpr.ts:288
-  }  // formulaExpr.ts:288
+    return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o42 = js::make<::rs::_anon::columnValue_Result>(); __o42->k = js::String("num"); __o42->v = js::cast<js::Array<double>>(vals.map([&](js::Value x) -> double { return (((js::is_null(x) || js::is_undefined(x)) ? js::NaN : (js::cast<double>(x)))); })); return __o42; }());  // formulaExpr.ts:327
+  }  // formulaExpr.ts:327
   if ((kind == std::string_view("boolean", 7))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o43 = js::make<::rs::_anon::columnValue_Result2>(); __o43->k = js::String("lgl"); __o43->v = js::cast<js::Array<js::Opt<bool>>>(vals.map([&](js::Value x) -> js::Opt<bool> { return ((js::is_boolean(x) ? js::cast<js::Opt<bool>>(x) : js::cast<js::Opt<bool>>(js::Null{}))); })); return __o43; }());  // formulaExpr.ts:289
-  }  // formulaExpr.ts:289
+    return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o43 = js::make<::rs::_anon::columnValue_Result2>(); __o43->k = js::String("lgl"); __o43->v = js::cast<js::Array<js::Opt<bool>>>(vals.map([&](js::Value x) -> js::Opt<bool> { return ((js::is_boolean(x) ? js::cast<js::Opt<bool>>(x) : js::cast<js::Opt<bool>>(js::Null{}))); })); return __o43; }());  // formulaExpr.ts:328
+  }  // formulaExpr.ts:328
   if ((kind == std::string_view("string", 6))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o44 = js::make<::rs::_anon::columnValue_Result3>(); __o44->k = js::String("str"); __o44->v = js::cast<js::Array<js::Opt<js::String>>>(vals.map([&](js::Value x) -> js::Opt<js::String> { return ((js::is_string(x) ? js::cast<js::Opt<js::String>>(x) : js::cast<js::Opt<js::String>>(js::Null{}))); })); return __o44; }());  // formulaExpr.ts:290
-  }  // formulaExpr.ts:290
-  throw js::TypeError(js::concat(js::String("column '"), name, js::String("' has values of an unsupported type")));  // formulaExpr.ts:291
+    return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o44 = js::make<::rs::_anon::columnValue_Result3>(); __o44->k = js::String("str"); __o44->v = js::cast<js::Array<js::Opt<js::String>>>(vals.map([&](js::Value x) -> js::Opt<js::String> { return ((js::is_string(x) ? js::cast<js::Opt<js::String>>(x) : js::cast<js::Opt<js::String>>(js::Null{}))); })); return __o44; }());  // formulaExpr.ts:329
+  }  // formulaExpr.ts:329
+  throw js::TypeError(js::concat(js::String("column '"), name, js::String("' has values of an unsupported type")));  // formulaExpr.ts:330
 }
 
-// formulaExpr.ts:295
+// formulaExpr.ts:334
 std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> givenFactor(const js::String& name, const js::Array<js::Value>& vals, const js::Array<std::variant<bool, double, js::String>>& given) {
   if (!js::Array_isArray(given)) {
-    throw js::TypeError(js::concat(js::String("levels of '"), name, js::String("' must be an array")));  // formulaExpr.ts:296
-  }  // formulaExpr.ts:296
-  bool emptyIsMissing = ::rs::internal::levels::emptyIsMissingIn(js::cast<js::Value>(given));  // formulaExpr.ts:297
+    throw js::TypeError(js::concat(js::String("levels of '"), name, js::String("' must be an array")));  // formulaExpr.ts:335
+  }  // formulaExpr.ts:335
+  bool emptyIsMissing = ::rs::internal::levels::emptyIsMissingIn(js::cast<js::Value>(given));  // formulaExpr.ts:336
   js::Array<js::String> levels = js::cast<js::Array<js::String>>(js::cast<js::Array<js::Value>>(given).map([&](js::Value l) -> js::String {
-  js::Opt<std::variant<js::Null, js::String>> t = ::rs::internal::levels::levelKey(l, js::cast<js::Opt<bool>>(emptyIsMissing));  // formulaExpr.ts:299
+  js::Opt<std::variant<js::Null, js::String>> t = ::rs::internal::levels::levelKey(l, js::cast<js::Opt<bool>>(emptyIsMissing));  // formulaExpr.ts:338
   if (js::is_undefined(t)) {
-    throw js::TypeError(js::concat(js::String("levels of '"), name, js::String("' must be numbers, strings or booleans")));  // formulaExpr.ts:300
-  }  // formulaExpr.ts:300
+    throw js::TypeError(js::concat(js::String("levels of '"), name, js::String("' must be numbers, strings or booleans")));  // formulaExpr.ts:339
+  }  // formulaExpr.ts:339
   if (js::is_null(t)) {
-    throw js::RangeError(js::concat(js::String("levels of '"), name, js::String("' cannot contain a missing value (null, NaN or the empty string \"\")")));  // formulaExpr.ts:301
-  }  // formulaExpr.ts:301
-  return js::cast<js::String>(t);  // formulaExpr.ts:302
-}));  // formulaExpr.ts:298
-  js::Set<js::String> seen = js::Set<js::String>();  // formulaExpr.ts:304
-  double dup = levels.findIndex([&](js::String l) -> bool { return (seen.size() == js::cast<js::Set<js::String>>(seen.add(l)).size()); });  // formulaExpr.ts:305
+    throw js::RangeError(js::concat(js::String("levels of '"), name, js::String("' cannot contain a missing value (null, NaN or the empty string \"\")")));  // formulaExpr.ts:340
+  }  // formulaExpr.ts:340
+  return js::cast<js::String>(t);  // formulaExpr.ts:341
+}));  // formulaExpr.ts:337
+  js::Set<js::String> seen = js::Set<js::String>();  // formulaExpr.ts:343
+  double dup = levels.findIndex([&](js::String l) -> bool { return (seen.size() == js::cast<js::Set<js::String>>(seen.add(l)).size()); });  // formulaExpr.ts:344
   if ((dup >= 0.0)) {
-    throw js::RangeError(js::concat(js::String("factor level ["), (dup + 1.0), js::String("] is duplicated")));  // formulaExpr.ts:306
-  }  // formulaExpr.ts:306
-  js::Set<js::String> kinds = js::Set<js::String>(js::cast<js::Array<js::String>>(vals.filter([&](js::Value x) -> bool { return !js::is_null(::rs::internal::levels::levelKey(x, js::cast<js::Opt<bool>>(emptyIsMissing))); }).map([&](js::Value x) -> js::String { return js::typeof_(x); })));  // formulaExpr.ts:307
+    throw js::RangeError(js::concat(js::String("factor level ["), (dup + 1.0), js::String("] is duplicated")));  // formulaExpr.ts:345
+  }  // formulaExpr.ts:345
+  js::Set<js::String> kinds = js::Set<js::String>(js::cast<js::Array<js::String>>(vals.filter([&](js::Value x) -> bool { return !js::is_null(::rs::internal::levels::levelKey(x, js::cast<js::Opt<bool>>(emptyIsMissing))); }).map([&](js::Value x) -> js::String { return js::typeof_(x); })));  // formulaExpr.ts:346
   if ((kinds.size() > 1.0)) {
-    throw js::TypeError(js::concat(js::String("column '"), name, js::String("' mixes "), js::array_lit<js::String>{js::spread(kinds)}.a.join(js::String(" and ")), js::String(" values")));  // formulaExpr.ts:308
-  }  // formulaExpr.ts:308
-  js::Map<js::String, double> pos = js::Map<js::String, double>(js::Array_from<std::tuple<js::String, double>>(js::cast<js::Array<std::tuple<js::String, double>>>(levels.map([&](js::String l, double i) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{l, i}; }))));  // formulaExpr.ts:309
-  js::Array<bool> unlisted = js::Array<bool>::of_length(js::length(vals)).fill(false);  // formulaExpr.ts:312
+    throw js::TypeError(js::concat(js::String("column '"), name, js::String("' mixes "), js::array_lit<js::String>{js::spread(kinds)}.a.join(js::String(" and ")), js::String(" values")));  // formulaExpr.ts:347
+  }  // formulaExpr.ts:347
+  js::Map<js::String, double> pos = js::Map<js::String, double>(js::Array_from<std::tuple<js::String, double>>(js::cast<js::Array<std::tuple<js::String, double>>>(levels.map([&](js::String l, double i) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{l, i}; }))));  // formulaExpr.ts:348
+  js::Array<bool> unlisted = js::Array<bool>::of_length(js::length(vals)).fill(false);  // formulaExpr.ts:351
   js::Array<double> codes = js::cast<js::Array<double>>(vals.map([&](js::Value x, double i) -> double {
-  js::Opt<std::variant<js::Null, js::String>> t = ::rs::internal::levels::levelKey(x, js::cast<js::Opt<bool>>(emptyIsMissing));  // formulaExpr.ts:314
+  js::Opt<std::variant<js::Null, js::String>> t = ::rs::internal::levels::levelKey(x, js::cast<js::Opt<bool>>(emptyIsMissing));  // formulaExpr.ts:353
   if (js::is_undefined(t)) {
-    throw js::TypeError(js::concat(js::String("column '"), name, js::String("' has values of an unsupported type")));  // formulaExpr.ts:315
-  }  // formulaExpr.ts:315
+    throw js::TypeError(js::concat(js::String("column '"), name, js::String("' has values of an unsupported type")));  // formulaExpr.ts:354
+  }  // formulaExpr.ts:354
   if (js::is_null(t)) {
-    return (-1.0);  // formulaExpr.ts:316
-  }  // formulaExpr.ts:316
-  js::Opt<double> c = js::cast<js::Opt<double>>(pos.get(js::cast<js::String>(t)));  // formulaExpr.ts:317
+    return (-1.0);  // formulaExpr.ts:355
+  }  // formulaExpr.ts:355
+  js::Opt<double> c = js::cast<js::Opt<double>>(pos.get(js::cast<js::String>(t)));  // formulaExpr.ts:356
   if (js::is_undefined(c)) {
-    (js::ref(unlisted, i) = true);  // formulaExpr.ts:318
-  }  // formulaExpr.ts:318
-  return js::nullish<double>(c, [&]() { return (-1.0); });  // formulaExpr.ts:319
-}));  // formulaExpr.ts:313
-  return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o45 = js::make<::rs::_anon::columnValue_Result4>(); __o45->k = js::String("fac"); __o45->levels = levels; __o45->codes = codes; __o45->unlisted = js::cast<js::Opt<js::Array<bool>>>(unlisted); return __o45; }());  // formulaExpr.ts:321
+    (js::ref(unlisted, i) = true);  // formulaExpr.ts:357
+  }  // formulaExpr.ts:357
+  return js::nullish<double>(c, [&]() { return (-1.0); });  // formulaExpr.ts:358
+}));  // formulaExpr.ts:352
+  return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o45 = js::make<::rs::_anon::columnValue_Result4>(); __o45->k = js::String("fac"); __o45->levels = levels; __o45->codes = codes; __o45->unlisted = js::cast<js::Opt<js::Array<bool>>>(unlisted); return __o45; }());  // formulaExpr.ts:360
 }
 
-// formulaExpr.ts:324
+// formulaExpr.ts:363
 double lengthOf(const std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>& v) {
-  return (((js::visit_ref<js::String>(v, [&](const auto& __v46) -> const js::String& { return __v46->k; }) == std::string_view("mat", 3)) ? (js::nullish<double>([&]() -> js::Opt<double> { auto __o47 = js::get_opt(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result5>>(v), "cols")->cols, js::ii(0.0)); if (js::is_nullish(__o47)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o47)); }(), [&]() { return 0.0; })) : ((js::visit_ref<js::String>(v, [&](const auto& __v48) -> const js::String& { return __v48->k; }) == std::string_view("fac", 3)) ? js::length(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result4>>(v), "codes")->codes) : js::length(js::visit_as<std::variant<js::Array<double>, js::Array<js::Opt<bool>>, js::Array<js::Opt<js::String>>>>(js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result>>>(v), [&](const auto& __v49) { return __v49->v; })))));  // formulaExpr.ts:324
+  return (((js::visit_ref<js::String>(v, [&](const auto& __v46) -> const js::String& { return __v46->k; }) == std::string_view("mat", 3)) ? (js::nullish<double>([&]() -> js::Opt<double> { auto __o47 = js::get_opt(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result5>>(v), "cols")->cols, js::ii(0.0)); if (js::is_nullish(__o47)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o47)); }(), [&]() { return 0.0; })) : ((js::visit_ref<js::String>(v, [&](const auto& __v48) -> const js::String& { return __v48->k; }) == std::string_view("fac", 3)) ? js::length(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result4>>(v), "codes")->codes) : js::length(js::visit_as<std::variant<js::Array<double>, js::Array<js::Opt<bool>>, js::Array<js::Opt<js::String>>>>(js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result>>>(v), [&](const auto& __v49) { return __v49->v; })))));  // formulaExpr.ts:363
 }
 
-// formulaExpr.ts:326
+// formulaExpr.ts:365
 js::Array<double> asNumbers(const std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>& v, const js::String& what) {
   {
     int __case51 = [&](const auto& __s50) -> int { int __case51 = -1; if (__s50 == std::string_view("num", 3)) __case51 = 0; else if (__s50 == std::string_view("lgl", 3)) __case51 = 1; else if (__s50 == std::string_view("mat", 3)) __case51 = 2; return __case51; }(js::visit_ref<js::String>(v, [&](const auto& __v52) -> const js::String& { return __v52->k; }));
     if (__case51 == -1) __case51 = 3;
     switch (__case51) {
       case 0: {
-        return js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result>>(v), "v")->v;  // formulaExpr.ts:329
+        return js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result>>(v), "v")->v;  // formulaExpr.ts:368
       }
       case 1: {
-        return js::cast<js::Array<double>>(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result2>>(v), "v")->v.map([&](js::Opt<bool> b) -> double { return ((js::is_null(b) ? js::NaN : (js::truthy(b) ? 1.0 : 0.0))); }));  // formulaExpr.ts:331
+        return js::cast<js::Array<double>>(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result2>>(v), "v")->v.map([&](js::Opt<bool> b) -> double { return ((js::is_null(b) ? js::NaN : (js::truthy(b) ? 1.0 : 0.0))); }));  // formulaExpr.ts:370
       }
       case 2: {
         if ((js::length(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result5>>(v), "cols")->cols) == 1.0)) {
-          return js::get(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result5>>(v), "cols")->cols, js::ii(0.0));  // formulaExpr.ts:333
-        }  // formulaExpr.ts:333
-        throw js::TypeError(js::concat(what, js::String(": a matrix of "), js::length(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result5>>(v), "cols")->cols), js::String(" columns cannot be used here")));  // formulaExpr.ts:334
+          return js::get(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result5>>(v), "cols")->cols, js::ii(0.0));  // formulaExpr.ts:372
+        }  // formulaExpr.ts:372
+        throw js::TypeError(js::concat(what, js::String(": a matrix of "), js::length(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result5>>(v), "cols")->cols), js::String(" columns cannot be used here")));  // formulaExpr.ts:373
       }
       case 3: {
-        throw js::TypeError(js::concat(js::String("non-numeric argument to "), what));  // formulaExpr.ts:336
+        throw js::TypeError(js::concat(js::String("non-numeric argument to "), what));  // formulaExpr.ts:375
       }
     }
   }
   return js::cast<js::Array<double>>(js::undefined);  // (the end of the function)
 }
 
-// formulaExpr.ts:341
+// formulaExpr.ts:380
 template <class T>
 js::Array<T> recycle(const js::Array<T>& a, double n, const js::String& what) {
   if ((js::length(a) == n)) {
-    return a;  // formulaExpr.ts:342
-  }  // formulaExpr.ts:342
+    return a;  // formulaExpr.ts:381
+  }  // formulaExpr.ts:381
   if ((js::length(a) == 1.0)) {
-    return js::Array<T>::of_length(n).fill(js::get(a, js::ii(0.0)));  // formulaExpr.ts:343
-  }  // formulaExpr.ts:343
+    return js::Array<T>::of_length(n).fill(js::get(a, js::ii(0.0)));  // formulaExpr.ts:382
+  }  // formulaExpr.ts:382
   if ((js::length(a) == 0.0)) {
-    return js::Array<T>{};  // formulaExpr.ts:344
-  }  // formulaExpr.ts:344
-  throw js::RangeError(js::concat(what, js::String(": lengths "), js::length(a), js::String(" and "), n, js::String(" differ")));  // formulaExpr.ts:345
+    return js::Array<T>{};  // formulaExpr.ts:383
+  }  // formulaExpr.ts:383
+  throw js::RangeError(js::concat(what, js::String(": lengths "), js::length(a), js::String(" and "), n, js::String(" differ")));  // formulaExpr.ts:384
 }
 
-// formulaExpr.ts:348
+// formulaExpr.ts:387
 std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> mathFn(const js::String& name, std::function<double(double)> f, const std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>& arg, const js::Obj<::rs::models::formulaExpr::EvalContext>& ctx) {
-  js::Array<double> x = ::rs::models::formulaExpr::asNumbers(arg, js::arg_copy(js::concat(name, js::String("()"))));  // formulaExpr.ts:349
-  js::Array<double> y = js::cast<js::Array<double>>(x.map(f));  // formulaExpr.ts:350
+  js::Array<double> x = ::rs::models::formulaExpr::asNumbers(arg, js::arg_copy(js::concat(name, js::String("()"))));  // formulaExpr.ts:388
+  js::Array<double> y = js::cast<js::Array<double>>(x.map(f));  // formulaExpr.ts:389
   if (y.some([&](double v, double i) -> bool { return (js::Number::isNaN(v) && !js::Number::isNaN(js::get(x, js::ii(i)))); })) {
-    ::rs::models::formulaExpr::warnOnce(ctx, js::arg_copy(js::String("NaNs produced")));  // formulaExpr.ts:351
-  }  // formulaExpr.ts:351
-  return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o53 = js::make<::rs::_anon::columnValue_Result>(); __o53->k = js::String("num"); __o53->v = y; return __o53; }());  // formulaExpr.ts:352
+    ::rs::models::formulaExpr::warnOnce(ctx, js::arg_copy(js::String("NaNs produced")));  // formulaExpr.ts:390
+  }  // formulaExpr.ts:390
+  return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o53 = js::make<::rs::_anon::columnValue_Result>(); __o53->k = js::String("num"); __o53->v = y; return __o53; }());  // formulaExpr.ts:391
 }
 
-// formulaExpr.ts:355
+// formulaExpr.ts:394
 std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> arith(const js::String& op, const std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>& a, const std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>& b, const js::Obj<::rs::models::formulaExpr::EvalContext>& ctx) {
   if (js::Array<js::String>{js::String("=="), js::String("!="), js::String("<"), js::String(">"), js::String("<="), js::String(">=")}.includes(op)) {
     if ((((op != std::string_view("==", 2)) && (op != std::string_view("!=", 2))) && (((js::visit_ref<js::String>(a, [&](const auto& __v54) -> const js::String& { return __v54->k; }) == std::string_view("fac", 3)) || (js::visit_ref<js::String>(b, [&](const auto& __v55) -> const js::String& { return __v55->k; }) == std::string_view("fac", 3)))))) {
-      throw js::RangeError(js::concat(js::String("'"), op, js::String("' is not meaningful for factors")));  // formulaExpr.ts:358
-    }  // formulaExpr.ts:358
+      throw js::RangeError(js::concat(js::String("'"), op, js::String("' is not meaningful for factors")));  // formulaExpr.ts:397
+    }  // formulaExpr.ts:397
     auto cmp = [&](std::variant<double, js::String> x, std::variant<double, js::String> y) -> bool {
   {
     int __case57 = [&](const auto& __s56) -> int { int __case57 = -1; if (__s56 == std::string_view("==", 2)) __case57 = 0; else if (__s56 == std::string_view("!=", 2)) __case57 = 1; else if (__s56 == std::string_view("<", 1)) __case57 = 2; else if (__s56 == std::string_view(">", 1)) __case57 = 3; else if (__s56 == std::string_view("<=", 2)) __case57 = 4; return __case57; }(op);
     if (__case57 == -1) __case57 = 5;
     switch (__case57) {
       case 0: {
-        return js::seq(x, y);  // formulaExpr.ts:361
+        return js::seq(x, y);  // formulaExpr.ts:400
       }
       case 1: {
-        return !js::seq(x, y);  // formulaExpr.ts:362
+        return !js::seq(x, y);  // formulaExpr.ts:401
       }
       case 2: {
-        return js::rel_lt(x, y);  // formulaExpr.ts:363
+        return js::rel_lt(x, y);  // formulaExpr.ts:402
       }
       case 3: {
-        return js::rel_gt(x, y);  // formulaExpr.ts:364
+        return js::rel_gt(x, y);  // formulaExpr.ts:403
       }
       case 4: {
-        return js::rel_le(x, y);  // formulaExpr.ts:365
+        return js::rel_le(x, y);  // formulaExpr.ts:404
       }
       case 5: {
-        return js::rel_ge(x, y);  // formulaExpr.ts:366
+        return js::rel_ge(x, y);  // formulaExpr.ts:405
       }
     }
   }
   return js::cast<bool>(js::undefined);  // (the end of the function)
-};  // formulaExpr.ts:359
-    auto textual = [&](std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> v) -> bool { return ((js::visit_ref<js::String>(v, [&](const auto& __v58) -> const js::String& { return __v58->k; }) == std::string_view("str", 3)) || (js::visit_ref<js::String>(v, [&](const auto& __v59) -> const js::String& { return __v59->k; }) == std::string_view("fac", 3))); };  // formulaExpr.ts:369
+};  // formulaExpr.ts:398
+    auto textual = [&](std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> v) -> bool { return ((js::visit_ref<js::String>(v, [&](const auto& __v58) -> const js::String& { return __v58->k; }) == std::string_view("str", 3)) || (js::visit_ref<js::String>(v, [&](const auto& __v59) -> const js::String& { return __v59->k; }) == std::string_view("fac", 3))); };  // formulaExpr.ts:408
     auto asCmp = [&](std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> v, std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> other) -> js::Array<js::Opt<std::variant<double, js::String>>> {
   if (((js::visit_ref<js::String>(v, [&](const auto& __v60) -> const js::String& { return __v60->k; }) == std::string_view("lgl", 3)) && js::fn_of(textual, "textual")(other))) {
-    return js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(js::cast<js::Array<js::Opt<js::String>>>(::rs::models::formulaExpr::asNumbers(v, js::arg_copy(op)).map([&](double x) -> js::Opt<js::String> { return ((js::Number::isNaN(x) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>(((x != 0.0) ? js::String("TRUE") : js::String("FALSE"))))); })));  // formulaExpr.ts:372
-  }  // formulaExpr.ts:372
+    return js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(js::cast<js::Array<js::Opt<js::String>>>(::rs::models::formulaExpr::asNumbers(v, js::arg_copy(op)).map([&](double x) -> js::Opt<js::String> { return ((js::Number::isNaN(x) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>(((x != 0.0) ? js::String("TRUE") : js::String("FALSE"))))); })));  // formulaExpr.ts:411
+  }  // formulaExpr.ts:411
   if ((js::visit_ref<js::String>(v, [&](const auto& __v61) -> const js::String& { return __v61->k; }) == std::string_view("str", 3))) {
-    return js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result3>>(v), "v")->v);  // formulaExpr.ts:373
-  }  // formulaExpr.ts:373
+    return js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result3>>(v), "v")->v);  // formulaExpr.ts:412
+  }  // formulaExpr.ts:412
   if ((js::visit_ref<js::String>(v, [&](const auto& __v62) -> const js::String& { return __v62->k; }) == std::string_view("fac", 3))) {
-    return js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(js::cast<js::Array<js::Opt<js::String>>>(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result4>>(v), "codes")->codes.map([&](double c) -> js::Opt<js::String> { return (((c < 0.0) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>(js::get(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result4>>(v), "levels")->levels, c)))); })));  // formulaExpr.ts:374
-  }  // formulaExpr.ts:374
-  return js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(js::cast<js::Array<js::Opt<double>>>(::rs::models::formulaExpr::asNumbers(v, js::arg_copy(op)).map([&](double x) -> js::Opt<double> { return ((js::Number::isNaN(x) ? js::cast<js::Opt<double>>(js::Null{}) : js::cast<js::Opt<double>>(x))); })));  // formulaExpr.ts:375
-};  // formulaExpr.ts:370
-    js::Array<js::Opt<std::variant<double, js::String>>> xa = js::fn_of(asCmp, "asCmp")(a, b);  // formulaExpr.ts:377
-    js::Array<js::Opt<std::variant<double, js::String>>> xb = js::fn_of(asCmp, "asCmp")(b, a);  // formulaExpr.ts:378
+    return js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(js::cast<js::Array<js::Opt<js::String>>>(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result4>>(v), "codes")->codes.map([&](double c) -> js::Opt<js::String> { return (((c < 0.0) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>(js::get(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result4>>(v), "levels")->levels, c)))); })));  // formulaExpr.ts:413
+  }  // formulaExpr.ts:413
+  return js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(js::cast<js::Array<js::Opt<double>>>(::rs::models::formulaExpr::asNumbers(v, js::arg_copy(op)).map([&](double x) -> js::Opt<double> { return ((js::Number::isNaN(x) ? js::cast<js::Opt<double>>(js::Null{}) : js::cast<js::Opt<double>>(x))); })));  // formulaExpr.ts:414
+};  // formulaExpr.ts:409
+    js::Array<js::Opt<std::variant<double, js::String>>> xa = js::fn_of(asCmp, "asCmp")(a, b);  // formulaExpr.ts:416
+    js::Array<js::Opt<std::variant<double, js::String>>> xb = js::fn_of(asCmp, "asCmp")(b, a);  // formulaExpr.ts:417
     if ((xa.some([&](js::Opt<std::variant<double, js::String>> x) -> bool { return js::is_string(x); }) != xb.some([&](js::Opt<std::variant<double, js::String>> x) -> bool { return js::is_string(x); }))) {
-      auto s = [&](js::Opt<std::variant<double, js::String>> x) -> js::Opt<js::String> { return ((js::is_null(x) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>((js::is_number(x) ? ::rs::htest::core::simulate::formatR(js::cast<double>(x)) : js::cast<js::String>(x))))); };  // formulaExpr.ts:381
-      (xa = js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(js::cast<js::Array<js::Opt<js::String>>>(xa.map(s))));  // formulaExpr.ts:382
-      (xb = js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(js::cast<js::Array<js::Opt<js::String>>>(xb.map(s))));  // formulaExpr.ts:383
-    }  // formulaExpr.ts:380
-    double n = js::Math::max(js::length(xa), js::length(xb));  // formulaExpr.ts:385
-    js::Array<js::Opt<std::variant<double, js::String>>> ra = ::rs::models::formulaExpr::recycle<js::Opt<std::variant<double, js::String>>>(xa, n, op);  // formulaExpr.ts:386
-    js::Array<js::Opt<std::variant<double, js::String>>> rb = ::rs::models::formulaExpr::recycle<js::Opt<std::variant<double, js::String>>>(xb, n, op);  // formulaExpr.ts:387
-    return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o63 = js::make<::rs::_anon::columnValue_Result2>(); __o63->k = js::String("lgl"); __o63->v = js::cast<js::Array<js::Opt<bool>>>(ra.map([&](js::Opt<std::variant<double, js::String>> x, double i) -> js::Opt<bool> { return (((js::is_null(x) || js::is_null(js::get(rb, js::ii(i)))) ? js::cast<js::Opt<bool>>(js::Null{}) : js::cast<js::Opt<bool>>(js::fn_of(cmp, "cmp")(js::cast<std::variant<double, js::String>>(x), js::cast<std::variant<double, js::String>>(js::get(rb, js::ii(i))))))); })); return __o63; }());  // formulaExpr.ts:388
-  }  // formulaExpr.ts:356
+      auto s = [&](js::Opt<std::variant<double, js::String>> x) -> js::Opt<js::String> { return ((js::is_null(x) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>((js::is_number(x) ? ::rs::htest::core::simulate::formatR(js::cast<double>(x)) : js::cast<js::String>(x))))); };  // formulaExpr.ts:420
+      (xa = js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(js::cast<js::Array<js::Opt<js::String>>>(xa.map(s))));  // formulaExpr.ts:421
+      (xb = js::cast<js::Array<js::Opt<std::variant<double, js::String>>>>(js::cast<js::Array<js::Opt<js::String>>>(xb.map(s))));  // formulaExpr.ts:422
+    }  // formulaExpr.ts:419
+    double n = js::Math::max(js::length(xa), js::length(xb));  // formulaExpr.ts:424
+    js::Array<js::Opt<std::variant<double, js::String>>> ra = ::rs::models::formulaExpr::recycle<js::Opt<std::variant<double, js::String>>>(xa, n, op);  // formulaExpr.ts:425
+    js::Array<js::Opt<std::variant<double, js::String>>> rb = ::rs::models::formulaExpr::recycle<js::Opt<std::variant<double, js::String>>>(xb, n, op);  // formulaExpr.ts:426
+    return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o63 = js::make<::rs::_anon::columnValue_Result2>(); __o63->k = js::String("lgl"); __o63->v = js::cast<js::Array<js::Opt<bool>>>(ra.map([&](js::Opt<std::variant<double, js::String>> x, double i) -> js::Opt<bool> { return (((js::is_null(x) || js::is_null(js::get(rb, js::ii(i)))) ? js::cast<js::Opt<bool>>(js::Null{}) : js::cast<js::Opt<bool>>(js::fn_of(cmp, "cmp")(js::cast<std::variant<double, js::String>>(x), js::cast<std::variant<double, js::String>>(js::get(rb, js::ii(i))))))); })); return __o63; }());  // formulaExpr.ts:427
+  }  // formulaExpr.ts:395
   if (js::Array<js::String>{js::String("&"), js::String("&&"), js::String("|"), js::String("||")}.includes(op)) {
-    js::Array<js::Opt<bool>> la = js::cast<js::Array<js::Opt<bool>>>(::rs::models::formulaExpr::asNumbers(a, op).map([&](double x) -> js::Opt<bool> { return ((js::Number::isNaN(x) ? js::cast<js::Opt<bool>>(js::Null{}) : js::cast<js::Opt<bool>>((x != 0.0)))); }));  // formulaExpr.ts:391
-    js::Array<js::Opt<bool>> lb = js::cast<js::Array<js::Opt<bool>>>(::rs::models::formulaExpr::asNumbers(b, op).map([&](double x) -> js::Opt<bool> { return ((js::Number::isNaN(x) ? js::cast<js::Opt<bool>>(js::Null{}) : js::cast<js::Opt<bool>>((x != 0.0)))); }));  // formulaExpr.ts:392
-    double n = js::Math::max(js::length(la), js::length(lb));  // formulaExpr.ts:393
-    js::Array<js::Opt<bool>> ra = ::rs::models::formulaExpr::recycle<js::Opt<bool>>(la, n, op);  // formulaExpr.ts:394
-    js::Array<js::Opt<bool>> rb = ::rs::models::formulaExpr::recycle<js::Opt<bool>>(lb, n, op);  // formulaExpr.ts:395
-    bool and_ = js::seq(js::get_opt(op, 0.0), js::String("&"));  // formulaExpr.ts:396
+    js::Array<js::Opt<bool>> la = js::cast<js::Array<js::Opt<bool>>>(::rs::models::formulaExpr::asNumbers(a, op).map([&](double x) -> js::Opt<bool> { return ((js::Number::isNaN(x) ? js::cast<js::Opt<bool>>(js::Null{}) : js::cast<js::Opt<bool>>((x != 0.0)))); }));  // formulaExpr.ts:430
+    js::Array<js::Opt<bool>> lb = js::cast<js::Array<js::Opt<bool>>>(::rs::models::formulaExpr::asNumbers(b, op).map([&](double x) -> js::Opt<bool> { return ((js::Number::isNaN(x) ? js::cast<js::Opt<bool>>(js::Null{}) : js::cast<js::Opt<bool>>((x != 0.0)))); }));  // formulaExpr.ts:431
+    double n = js::Math::max(js::length(la), js::length(lb));  // formulaExpr.ts:432
+    js::Array<js::Opt<bool>> ra = ::rs::models::formulaExpr::recycle<js::Opt<bool>>(la, n, op);  // formulaExpr.ts:433
+    js::Array<js::Opt<bool>> rb = ::rs::models::formulaExpr::recycle<js::Opt<bool>>(lb, n, op);  // formulaExpr.ts:434
+    bool and_ = js::seq(js::get_opt(op, 0.0), js::String("&"));  // formulaExpr.ts:435
     return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o64 = js::make<::rs::_anon::columnValue_Result2>(); __o64->k = js::String("lgl"); __o64->v = js::cast<js::Array<js::Opt<bool>>>(ra.map([&](js::Opt<bool> x, double i) -> js::Opt<bool> {
-  bool y = js::cast<bool>(js::get(rb, js::ii(i)));  // formulaExpr.ts:400
+  bool y = js::cast<bool>(js::get(rb, js::ii(i)));  // formulaExpr.ts:439
   if (and_) {
-    return ((js::seq(x, false) || (y == false)) ? js::cast<js::Opt<bool>>(false) : ((js::is_null(x) || js::is_null_value(y)) ? js::cast<js::Opt<bool>>(js::Null{}) : js::cast<js::Opt<bool>>(true)));  // formulaExpr.ts:401
-  }  // formulaExpr.ts:401
-  return ((js::seq(x, true) || (y == true)) ? js::cast<js::Opt<bool>>(true) : ((js::is_null(x) || js::is_null_value(y)) ? js::cast<js::Opt<bool>>(js::Null{}) : js::cast<js::Opt<bool>>(false)));  // formulaExpr.ts:402
-})); return __o64; }());  // formulaExpr.ts:397
-  }  // formulaExpr.ts:390
-  js::Array<double> xa = ::rs::models::formulaExpr::asNumbers(a, op);  // formulaExpr.ts:406
-  js::Array<double> xb = ::rs::models::formulaExpr::asNumbers(b, op);  // formulaExpr.ts:407
-  double n = js::Math::max(js::length(xa), js::length(xb));  // formulaExpr.ts:408
-  js::Array<double> ra = ::rs::models::formulaExpr::recycle<double>(xa, n, op);  // formulaExpr.ts:409
-  js::Array<double> rb = ::rs::models::formulaExpr::recycle<double>(xb, n, op);  // formulaExpr.ts:410
+    return ((js::seq(x, false) || (y == false)) ? js::cast<js::Opt<bool>>(false) : ((js::is_null(x) || js::is_null_value(y)) ? js::cast<js::Opt<bool>>(js::Null{}) : js::cast<js::Opt<bool>>(true)));  // formulaExpr.ts:440
+  }  // formulaExpr.ts:440
+  return ((js::seq(x, true) || (y == true)) ? js::cast<js::Opt<bool>>(true) : ((js::is_null(x) || js::is_null_value(y)) ? js::cast<js::Opt<bool>>(js::Null{}) : js::cast<js::Opt<bool>>(false)));  // formulaExpr.ts:441
+})); return __o64; }());  // formulaExpr.ts:436
+  }  // formulaExpr.ts:429
+  js::Array<double> xa = ::rs::models::formulaExpr::asNumbers(a, op);  // formulaExpr.ts:445
+  js::Array<double> xb = ::rs::models::formulaExpr::asNumbers(b, op);  // formulaExpr.ts:446
+  double n = js::Math::max(js::length(xa), js::length(xb));  // formulaExpr.ts:447
+  js::Array<double> ra = ::rs::models::formulaExpr::recycle<double>(xa, n, op);  // formulaExpr.ts:448
+  js::Array<double> rb = ::rs::models::formulaExpr::recycle<double>(xb, n, op);  // formulaExpr.ts:449
   std::function<double(double, double)> f = ((op == std::string_view("+", 1)) ? std::function<double(double, double)>([&](double x, double y) -> double { return (x + y); }) : ((op == std::string_view("-", 1)) ? std::function<double(double, double)>([&](double x, double y) -> double { return (x - y); }) : ((op == std::string_view("*", 1)) ? std::function<double(double, double)>([&](double x, double y) -> double { return (x * y); }) : ((op == std::string_view("/", 1)) ? std::function<double(double, double)>([&](double x, double y) -> double { return (x / y); }) : ((op == std::string_view("^", 1)) ? std::function<double(double, double)>([&](double x, double y) -> double { return ((((x == 1.0) || (y == 0.0)) ? 1.0 : js::pow(x, y))); }) : ((op == std::string_view("%%", 2)) ? std::function<double(double, double)>([&](double x, double y) -> double { return (((y == 0.0) ? js::NaN : (x - (js::Math::floor((x / y)) * y)))); }) : ((op == std::string_view("%/%", 3)) ? std::function<double(double, double)>([&](double x, double y) -> double { return js::Math::floor((x / y)); }) : std::function<double(double, double)>(js::cast<std::function<double(double, double)>>([&]() -> void {
-  js::rethrow(::rs::models::formulaExpr::invalid(js::arg_copy(js::concat(js::String("unsupported operator "), op))));  // formulaExpr.ts:420
-})))))))));  // formulaExpr.ts:411
-  js::Array<double> out = js::cast<js::Array<double>>(ra.map([&](double x, double i) -> double { return js::fn_of(f, "f")(x, js::get(rb, js::ii(i))); }));  // formulaExpr.ts:422
+  js::rethrow(::rs::models::formulaExpr::invalid(js::arg_copy(js::concat(js::String("unsupported operator "), op))));  // formulaExpr.ts:459
+})))))))));  // formulaExpr.ts:450
+  js::Array<double> out = js::cast<js::Array<double>>(ra.map([&](double x, double i) -> double { return js::fn_of(f, "f")(x, js::get(rb, js::ii(i))); }));  // formulaExpr.ts:461
   if (((op == std::string_view("%%", 2)) && ra.some([&](double x, double i) -> bool { return ((js::Math::abs((x / js::get(rb, js::ii(i)))) * js::Number::EPSILON) > 1.0); }))) {
-    ::rs::models::formulaExpr::warnOnce(ctx, js::arg_copy(js::String("probable complete loss of accuracy in modulus")));  // formulaExpr.ts:424
-  }  // formulaExpr.ts:424
+    ::rs::models::formulaExpr::warnOnce(ctx, js::arg_copy(js::String("probable complete loss of accuracy in modulus")));  // formulaExpr.ts:463
+  }  // formulaExpr.ts:463
   if (((op == std::string_view("^", 1)) && out.some([&](double v, double i) -> bool { return ((js::Number::isNaN(v) && !js::Number::isNaN(js::get(ra, js::ii(i)))) && !js::Number::isNaN(js::get(rb, js::ii(i)))); }))) {
-    ::rs::models::formulaExpr::warnOnce(ctx, js::arg_copy(js::String("NaNs produced")));  // formulaExpr.ts:425
-  }  // formulaExpr.ts:425
-  return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o65 = js::make<::rs::_anon::columnValue_Result>(); __o65->k = js::String("num"); __o65->v = out; return __o65; }());  // formulaExpr.ts:426
+    ::rs::models::formulaExpr::warnOnce(ctx, js::arg_copy(js::String("NaNs produced")));  // formulaExpr.ts:464
+  }  // formulaExpr.ts:464
+  return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o65 = js::make<::rs::_anon::columnValue_Result>(); __o65->k = js::String("num"); __o65->v = out; return __o65; }());  // formulaExpr.ts:465
 }
 
-// formulaExpr.ts:430
+// formulaExpr.ts:469
 js::Obj<::rs::_anon::matchArgs_Result> matchArgs(const js::Obj<::rs::_anon::parseExpr_Result5>& e, const js::Array<js::String>& formals, js::Opt<bool> dots__arg) {
   bool dots = js::defaulted<bool>(dots__arg, [&]() { return false; });
-  js::Dict<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> named = [&]() { js::Dict<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> __o67;  return __o67; }();  // formulaExpr.ts:431
-  js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> positional = js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>{};  // formulaExpr.ts:432
+  js::Dict<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> named = [&]() { js::Dict<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> __o67;  return __o67; }();  // formulaExpr.ts:470
+  js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> positional = js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>{};  // formulaExpr.ts:471
   for (js::Obj<::rs::_anon::parseExpr_Result5_argsItem> a : js::arg_copy(js::deref(e, "args")->args)) {
     if (js::is_undefined(js::deref(a, "name")->name)) {
-      positional.push(js::deref(a, "value")->value);  // formulaExpr.ts:435
+      positional.push(js::deref(a, "value")->value);  // formulaExpr.ts:474
       continue;
-    }  // formulaExpr.ts:434
-    js::Opt<js::String> exact = formals.find([&](js::String f) -> bool { return js::seq(f, js::deref(a, "name")->name); });  // formulaExpr.ts:438
-    js::Array<js::String> partial = formals.filter([&](js::String f) -> bool { return js::s_startsWith(f, js::cast<js::String>(js::deref(a, "name")->name)); });  // formulaExpr.ts:439
-    js::Opt<js::String> f = js::nullish<js::Opt<js::String>>(exact, [&]() { return (((js::length(partial) == 1.0) ? js::get_opt(partial, js::ii(0.0)) : js::cast<js::Opt<js::String>>(js::undefined))); });  // formulaExpr.ts:440
+    }  // formulaExpr.ts:473
+    js::Opt<js::String> exact = formals.find([&](js::String f) -> bool { return js::seq(f, js::deref(a, "name")->name); });  // formulaExpr.ts:477
+    js::Array<js::String> partial = formals.filter([&](js::String f) -> bool { return js::s_startsWith(f, js::cast<js::String>(js::deref(a, "name")->name)); });  // formulaExpr.ts:478
+    js::Opt<js::String> f = js::nullish<js::Opt<js::String>>(exact, [&]() { return (((js::length(partial) == 1.0) ? js::get_opt(partial, js::ii(0.0)) : js::cast<js::Opt<js::String>>(js::undefined))); });  // formulaExpr.ts:479
     if (js::is_undefined(f)) {
-      throw js::RangeError(js::concat(js::String("unused argument ("), js::deref(a, "name")->name, js::String(" = "), ::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(a, "value")->value)), js::String(") in "), js::deref(e, "fn")->fn, js::String("()")));  // formulaExpr.ts:441
-    }  // formulaExpr.ts:441
+      throw js::RangeError(js::concat(js::String("unused argument ("), js::deref(a, "name")->name, js::String(" = "), ::rs::models::formulaExpr::deparseExpr(js::arg_copy(js::deref(a, "value")->value)), js::String(") in "), js::deref(e, "fn")->fn, js::String("()")));  // formulaExpr.ts:480
+    }  // formulaExpr.ts:480
     if (!js::is_undefined(js::get_opt(named, js::cast<js::String>(f)))) {
-      throw js::RangeError(js::concat(js::String("formal argument \""), f, js::String("\" matched by multiple actual arguments in "), js::deref(e, "fn")->fn, js::String("()")));  // formulaExpr.ts:442
-    }  // formulaExpr.ts:442
-    (js::ref(named, js::cast<js::String>(f)) = js::deref(a, "value")->value);  // formulaExpr.ts:443
-  }  // formulaExpr.ts:433
-  js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> rest = js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>{};  // formulaExpr.ts:445
+      throw js::RangeError(js::concat(js::String("formal argument \""), f, js::String("\" matched by multiple actual arguments in "), js::deref(e, "fn")->fn, js::String("()")));  // formulaExpr.ts:481
+    }  // formulaExpr.ts:481
+    (js::ref(named, js::cast<js::String>(f)) = js::deref(a, "value")->value);  // formulaExpr.ts:482
+  }  // formulaExpr.ts:472
+  js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> rest = js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>{};  // formulaExpr.ts:484
   for (std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> v : js::arg_copy(positional)) {
-    js::Opt<js::String> f = formals.find([&](js::String g) -> bool { return js::is_undefined(js::get_opt(named, g)); });  // formulaExpr.ts:447
+    js::Opt<js::String> f = formals.find([&](js::String g) -> bool { return js::is_undefined(js::get_opt(named, g)); });  // formulaExpr.ts:486
     if ((!js::is_undefined(f) && !((dots && !js::seq(f, js::get_opt(formals, js::ii(0.0))))))) {
-      (js::ref(named, js::cast<js::String>(f)) = v);  // formulaExpr.ts:448
-    }  // formulaExpr.ts:448
+      (js::ref(named, js::cast<js::String>(f)) = v);  // formulaExpr.ts:487
+    }  // formulaExpr.ts:487
     else {
       if (dots) {
-        rest.push(v);  // formulaExpr.ts:449
-      }  // formulaExpr.ts:449
+        rest.push(v);  // formulaExpr.ts:488
+      }  // formulaExpr.ts:488
       else {
-        throw js::RangeError(js::concat(js::String("unused argument ("), ::rs::models::formulaExpr::deparseExpr(v), js::String(") in "), js::deref(e, "fn")->fn, js::String("()")));  // formulaExpr.ts:450
+        throw js::RangeError(js::concat(js::String("unused argument ("), ::rs::models::formulaExpr::deparseExpr(v), js::String(") in "), js::deref(e, "fn")->fn, js::String("()")));  // formulaExpr.ts:489
       }
     }
-  }  // formulaExpr.ts:446
-  return [&]() { auto __o68 = js::make<::rs::_anon::matchArgs_Result>(); __o68->named = named; __o68->rest = rest; return __o68; }();  // formulaExpr.ts:452
+  }  // formulaExpr.ts:485
+  return [&]() { auto __o68 = js::make<::rs::_anon::matchArgs_Result>(); __o68->named = named; __o68->rest = rest; return __o68; }();  // formulaExpr.ts:491
 }
 
-// formulaExpr.ts:456
+// formulaExpr.ts:495
 js::Opt<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>> constant(const js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>& e, const js::Obj<::rs::models::formulaExpr::EvalContext>& ctx) {
   if (js::is_undefined(e)) {
-    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>>(js::undefined);  // formulaExpr.ts:457
-  }  // formulaExpr.ts:457
-  std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> v = ::rs::models::formulaExpr::evalExpr(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(e), js::arg_copy([&]() { auto __o69 = js::make<::rs::models::formulaExpr::EvalContext>(); js::spread_fields(__o69, ctx); __o69->data = [&]() { js::Dict<js::Array<js::Value>> __o71;  return __o71; }(); __o69->n = 1.0; return __o69; }()));  // formulaExpr.ts:458
-  return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>>(v);  // formulaExpr.ts:459
+    return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>>(js::undefined);  // formulaExpr.ts:496
+  }  // formulaExpr.ts:496
+  std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> v = ::rs::models::formulaExpr::evalExpr(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(e), js::arg_copy([&]() { auto __o69 = js::make<::rs::models::formulaExpr::EvalContext>(); js::spread_fields(__o69, ctx); __o69->data = [&]() { js::Dict<js::Array<js::Value>> __o71;  return __o71; }(); __o69->n = 1.0; return __o69; }()));  // formulaExpr.ts:497
+  return js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>>(v);  // formulaExpr.ts:498
 }
 
-// formulaExpr.ts:462
+// formulaExpr.ts:501
 js::Opt<js::Array<double>> numberArg(const js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>& e, const js::Obj<::rs::models::formulaExpr::EvalContext>& ctx, const js::String& what) {
-  js::Opt<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>> v = ::rs::models::formulaExpr::constant(e, ctx);  // formulaExpr.ts:463
-  return (js::is_undefined(v) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(::rs::models::formulaExpr::asNumbers(js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>(v), what)));  // formulaExpr.ts:464
+  js::Opt<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>> v = ::rs::models::formulaExpr::constant(e, ctx);  // formulaExpr.ts:502
+  return (js::is_undefined(v) ? js::cast<js::Opt<js::Array<double>>>(js::undefined) : js::cast<js::Opt<js::Array<double>>>(::rs::models::formulaExpr::asNumbers(js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>(v), what)));  // formulaExpr.ts:503
 }
 
-// formulaExpr.ts:467
+// formulaExpr.ts:506
 bool boolArg(const js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>& e, const js::Obj<::rs::models::formulaExpr::EvalContext>& ctx, bool def, const js::String& what) {
-  js::Opt<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>> v = ::rs::models::formulaExpr::constant(e, ctx);  // formulaExpr.ts:468
+  js::Opt<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>> v = ::rs::models::formulaExpr::constant(e, ctx);  // formulaExpr.ts:507
   if (js::is_undefined(v)) {
-    return def;  // formulaExpr.ts:469
-  }  // formulaExpr.ts:469
-  js::Array<double> x = ::rs::models::formulaExpr::asNumbers(js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>(v), what);  // formulaExpr.ts:470
+    return def;  // formulaExpr.ts:508
+  }  // formulaExpr.ts:508
+  js::Array<double> x = ::rs::models::formulaExpr::asNumbers(js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>(v), what);  // formulaExpr.ts:509
   if (((js::length(x) != 1.0) || js::Number::isNaN(js::get(x, js::ii(0.0))))) {
-    throw js::TypeError(js::concat(what, js::String(" must be TRUE or FALSE")));  // formulaExpr.ts:471
-  }  // formulaExpr.ts:471
-  return !js::seq(js::get_opt(x, js::ii(0.0)), 0.0);  // formulaExpr.ts:472
+    throw js::TypeError(js::concat(what, js::String(" must be TRUE or FALSE")));  // formulaExpr.ts:510
+  }  // formulaExpr.ts:510
+  return !js::seq(js::get_opt(x, js::ii(0.0)), 0.0);  // formulaExpr.ts:511
 }
 
-// formulaExpr.ts:476
+// formulaExpr.ts:515
 std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> evalExpr(const std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>& e, const js::Obj<::rs::models::formulaExpr::EvalContext>& ctx) {
   {
     int __case73 = [&](const auto& __s72) -> int { int __case73 = -1; if (__s72 == std::string_view("num", 3)) __case73 = 0; else if (__s72 == std::string_view("str", 3)) __case73 = 1; else if (__s72 == std::string_view("bool", 4)) __case73 = 2; else if (__s72 == std::string_view("name", 4)) __case73 = 3; else if (__s72 == std::string_view("paren", 5)) __case73 = 4; else if (__s72 == std::string_view("un", 2)) __case73 = 5; else if (__s72 == std::string_view("bin", 3)) __case73 = 6; else if (__s72 == std::string_view("call", 4)) __case73 = 7; return __case73; }(js::visit_ref<js::String>(e, [&](const auto& __v74) -> const js::String& { return __v74->t; }));
     switch (__case73) {
       case 0: {
-        return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o75 = js::make<::rs::_anon::columnValue_Result>(); __o75->k = js::String("num"); __o75->v = js::Array<double>{js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result>>(e), "v")->v}; return __o75; }());  // formulaExpr.ts:479
+        return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o75 = js::make<::rs::_anon::columnValue_Result>(); __o75->k = js::String("num"); __o75->v = js::Array<double>{js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result>>(e), "v")->v}; return __o75; }());  // formulaExpr.ts:518
       }
       case 1: {
-        return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o76 = js::make<::rs::_anon::columnValue_Result3>(); __o76->k = js::String("str"); __o76->v = js::cast<js::Array<js::Opt<js::String>>>(js::Array<js::String>{js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result2>>(e), "v")->v}); return __o76; }());  // formulaExpr.ts:481
+        return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o76 = js::make<::rs::_anon::columnValue_Result3>(); __o76->k = js::String("str"); __o76->v = js::cast<js::Array<js::Opt<js::String>>>(js::Array<js::String>{js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result2>>(e), "v")->v}); return __o76; }());  // formulaExpr.ts:520
       }
       case 2: {
-        return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o77 = js::make<::rs::_anon::columnValue_Result2>(); __o77->k = js::String("lgl"); __o77->v = js::cast<js::Array<js::Opt<bool>>>(js::Array<bool>{js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result3>>(e), "v")->v}); return __o77; }());  // formulaExpr.ts:483
+        return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o77 = js::make<::rs::_anon::columnValue_Result2>(); __o77->k = js::String("lgl"); __o77->v = js::cast<js::Array<js::Opt<bool>>>(js::Array<bool>{js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result3>>(e), "v")->v}); return __o77; }());  // formulaExpr.ts:522
       }
       case 3: {
-        return ::rs::models::formulaExpr::columnValue(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result4>>(e), "v")->v), ctx);  // formulaExpr.ts:485
+        return ::rs::models::formulaExpr::columnValue(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result4>>(e), "v")->v), ctx);  // formulaExpr.ts:524
       }
       case 4: {
-        return ::rs::models::formulaExpr::evalExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result8>>(e), "arg")->arg), ctx);  // formulaExpr.ts:487
+        return ::rs::models::formulaExpr::evalExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result8>>(e), "arg")->arg), ctx);  // formulaExpr.ts:526
       }
       case 5: {
         {
-          std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> a = ::rs::models::formulaExpr::evalExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result6>>(e), "arg")->arg), ctx);  // formulaExpr.ts:489
+          std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> a = ::rs::models::formulaExpr::evalExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result6>>(e), "arg")->arg), ctx);  // formulaExpr.ts:528
           if ((js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result6>>(e), "op")->op == std::string_view("!", 1))) {
-            return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o78 = js::make<::rs::_anon::columnValue_Result2>(); __o78->k = js::String("lgl"); __o78->v = js::cast<js::Array<js::Opt<bool>>>(::rs::models::formulaExpr::asNumbers(a, js::arg_copy(js::String("!"))).map([&](double x) -> js::Opt<bool> { return ((js::Number::isNaN(x) ? js::cast<js::Opt<bool>>(js::Null{}) : js::cast<js::Opt<bool>>((x == 0.0)))); })); return __o78; }());  // formulaExpr.ts:490
-          }  // formulaExpr.ts:490
-          js::Array<double> x = ::rs::models::formulaExpr::asNumbers(a, js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result6>>(e), "op")->op));  // formulaExpr.ts:491
-          return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o79 = js::make<::rs::_anon::columnValue_Result>(); __o79->k = js::String("num"); __o79->v = ((js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result6>>(e), "op")->op == std::string_view("-", 1)) ? js::cast<js::Array<double>>(x.map([&](double t) -> double { return (-t); })) : x); return __o79; }());  // formulaExpr.ts:492
+            return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o78 = js::make<::rs::_anon::columnValue_Result2>(); __o78->k = js::String("lgl"); __o78->v = js::cast<js::Array<js::Opt<bool>>>(::rs::models::formulaExpr::asNumbers(a, js::arg_copy(js::String("!"))).map([&](double x) -> js::Opt<bool> { return ((js::Number::isNaN(x) ? js::cast<js::Opt<bool>>(js::Null{}) : js::cast<js::Opt<bool>>((x == 0.0)))); })); return __o78; }());  // formulaExpr.ts:529
+          }  // formulaExpr.ts:529
+          js::Array<double> x = ::rs::models::formulaExpr::asNumbers(a, js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result6>>(e), "op")->op));  // formulaExpr.ts:530
+          return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o79 = js::make<::rs::_anon::columnValue_Result>(); __o79->k = js::String("num"); __o79->v = ((js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result6>>(e), "op")->op == std::string_view("-", 1)) ? js::cast<js::Array<double>>(x.map([&](double t) -> double { return (-t); })) : x); return __o79; }());  // formulaExpr.ts:531
         }
       }
       case 6: {
-        return [&]() -> std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> { auto __arg80 = js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "op")->op); auto __arg81 = js::arg_copy(::rs::models::formulaExpr::evalExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "l")->l), ctx)); auto __arg82 = js::arg_copy(::rs::models::formulaExpr::evalExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "r")->r), ctx)); auto __arg83 = ctx; return ::rs::models::formulaExpr::arith(__arg80, __arg81, __arg82, __arg83); }();  // formulaExpr.ts:495
+        return [&]() -> std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> { auto __arg80 = js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "op")->op); auto __arg81 = js::arg_copy(::rs::models::formulaExpr::evalExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "l")->l), ctx)); auto __arg82 = js::arg_copy(::rs::models::formulaExpr::evalExpr(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "r")->r), ctx)); auto __arg83 = ctx; return ::rs::models::formulaExpr::arith(__arg80, __arg81, __arg82, __arg83); }();  // formulaExpr.ts:534
       }
       case 7: {
-        return ::rs::models::formulaExpr::evalCall(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), ctx);  // formulaExpr.ts:497
+        return ::rs::models::formulaExpr::evalCall(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), ctx);  // formulaExpr.ts:536
       }
     }
   }
   return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>(js::undefined);  // (the end of the function)
 }
 
-js::Dict<std::function<double(double)>> MATH = js::module_init<js::Dict<std::function<double(double)>>>([]() -> js::Dict<std::function<double(double)>> { return []() { js::Dict<std::function<double(double)>> __o85; js::ref(__o85, "log2") = std::function<double(double)>([](double v) { return js::Math::log2(v); }); js::ref(__o85, "log10") = std::function<double(double)>([](double v) { return js::Math::log10(v); }); js::ref(__o85, "log1p") = std::function<double(double)>([](double v) { return js::Math::log1p(v); }); js::ref(__o85, "exp") = std::function<double(double)>([](double v) { return js::Math::exp(v); }); js::ref(__o85, "sqrt") = std::function<double(double)>([](double v) { return js::Math::sqrt(v); }); js::ref(__o85, "abs") = std::function<double(double)>([](double v) { return js::Math::abs(v); }); js::ref(__o85, "expm1") = std::function<double(double)>([](double v) { return js::Math::expm1(v); }); return __o85; }(); }, "formulaExpr.ts:501");  // formulaExpr.ts:501
-js::Set<js::String> KNOWN_FUNCTIONS = js::module_init<js::Set<js::String>>([]() -> js::Set<js::String> { return js::Set<js::String>(js::Array<js::String>{js::String("log"), js::String("log2"), js::String("log10"), js::String("log1p"), js::String("exp"), js::String("expm1"), js::String("sqrt"), js::String("abs"), js::String("I"), js::String("c"), js::String("factor"), js::String("as.factor"), js::String("scale"), js::String("poly"), js::String("ns"), js::String("bs"), js::String("offset"), js::String("strata"), js::String("cluster"), js::String("Surv"), js::String("tt"), js::String("frailty"), js::String("frailty.gamma"), js::String("frailty.gaussian")}); }, "formulaExpr.ts:507");  // formulaExpr.ts:507
-// formulaExpr.ts:513
+js::Dict<std::function<double(double)>> MATH = js::module_init<js::Dict<std::function<double(double)>>>([]() -> js::Dict<std::function<double(double)>> { return []() { js::Dict<std::function<double(double)>> __o85; js::ref(__o85, "log2") = std::function<double(double)>([](double v) { return js::Math::log2(v); }); js::ref(__o85, "log10") = std::function<double(double)>([](double v) { return js::Math::log10(v); }); js::ref(__o85, "log1p") = std::function<double(double)>([](double v) { return js::Math::log1p(v); }); js::ref(__o85, "exp") = std::function<double(double)>([](double v) { return js::Math::exp(v); }); js::ref(__o85, "sqrt") = std::function<double(double)>([](double v) { return js::Math::sqrt(v); }); js::ref(__o85, "abs") = std::function<double(double)>([](double v) { return js::Math::abs(v); }); js::ref(__o85, "expm1") = std::function<double(double)>([](double v) { return js::Math::expm1(v); }); return __o85; }(); }, "formulaExpr.ts:540");  // formulaExpr.ts:540
+js::Set<js::String> KNOWN_FUNCTIONS = js::module_init<js::Set<js::String>>([]() -> js::Set<js::String> { return js::Set<js::String>(js::Array<js::String>{js::String("log"), js::String("log2"), js::String("log10"), js::String("log1p"), js::String("exp"), js::String("expm1"), js::String("sqrt"), js::String("abs"), js::String("I"), js::String("c"), js::String("factor"), js::String("as.factor"), js::String("scale"), js::String("poly"), js::String("ns"), js::String("bs"), js::String("offset"), js::String("strata"), js::String("cluster"), js::String("Surv"), js::String("tt"), js::String("frailty"), js::String("frailty.gamma"), js::String("frailty.gaussian")}); }, "formulaExpr.ts:546");  // formulaExpr.ts:546
+// formulaExpr.ts:552
 void checkFunctions(const std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>& e) {
   {
     int __case87 = [&](const auto& __s86) -> int { int __case87 = -1; if (__s86 == std::string_view("call", 4)) __case87 = 0; else if (__s86 == std::string_view("paren", 5)) __case87 = 1; else if (__s86 == std::string_view("un", 2)) __case87 = 2; else if (__s86 == std::string_view("bin", 3)) __case87 = 3; return __case87; }(js::visit_ref<js::String>(e, [&](const auto& __v88) -> const js::String& { return __v88->t; }));
@@ -600,23 +648,23 @@ void checkFunctions(const std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, 
     switch (__case87) {
       case 0: {
         if (!::rs::models::formulaExpr::KNOWN_FUNCTIONS.has(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "fn")->fn)) {
-          js::rethrow(::rs::models::formulaExpr::invalid(js::arg_copy(js::concat(js::String("the function "), js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "fn")->fn, js::String("() is not supported in a formula")))));  // formulaExpr.ts:516
-        }  // formulaExpr.ts:516
+          js::rethrow(::rs::models::formulaExpr::invalid(js::arg_copy(js::concat(js::String("the function "), js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "fn")->fn, js::String("() is not supported in a formula")))));  // formulaExpr.ts:555
+        }  // formulaExpr.ts:555
         for (js::Obj<::rs::_anon::parseExpr_Result5_argsItem> a : js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "args")->args)) {
-          ::rs::models::formulaExpr::checkFunctions(js::arg_copy(js::deref(a, "value")->value));  // formulaExpr.ts:517
-        }  // formulaExpr.ts:517
-        return;  // formulaExpr.ts:518
+          ::rs::models::formulaExpr::checkFunctions(js::arg_copy(js::deref(a, "value")->value));  // formulaExpr.ts:556
+        }  // formulaExpr.ts:556
+        return;  // formulaExpr.ts:557
       }
       case 1: {
       }
       case 2: {
-        ::rs::models::formulaExpr::checkFunctions(js::arg_copy(js::visit_as<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result8>>>(e), [&](const auto& __v89) { return __v89->arg; })));  // formulaExpr.ts:521
-        return;  // formulaExpr.ts:522
+        ::rs::models::formulaExpr::checkFunctions(js::arg_copy(js::visit_as<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result8>>>(e), [&](const auto& __v89) { return __v89->arg; })));  // formulaExpr.ts:560
+        return;  // formulaExpr.ts:561
       }
       case 3: {
-        ::rs::models::formulaExpr::checkFunctions(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "l")->l));  // formulaExpr.ts:524
-        ::rs::models::formulaExpr::checkFunctions(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "r")->r));  // formulaExpr.ts:525
-        return;  // formulaExpr.ts:526
+        ::rs::models::formulaExpr::checkFunctions(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "l")->l));  // formulaExpr.ts:563
+        ::rs::models::formulaExpr::checkFunctions(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "r")->r));  // formulaExpr.ts:564
+        return;  // formulaExpr.ts:565
       }
       case 4: {
       }
@@ -624,36 +672,36 @@ void checkFunctions(const std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, 
   }
 }
 
-js::Set<js::String> SPECIALS = js::module_init<js::Set<js::String>>([]() -> js::Set<js::String> { return js::Set<js::String>(js::Array<js::String>{js::String("offset"), js::String("strata"), js::String("cluster"), js::String("Surv")}); }, "formulaExpr.ts:532");  // formulaExpr.ts:532
-// formulaExpr.ts:534
+js::Set<js::String> SPECIALS = js::module_init<js::Set<js::String>>([]() -> js::Set<js::String> { return js::Set<js::String>(js::Array<js::String>{js::String("offset"), js::String("strata"), js::String("cluster"), js::String("Surv")}); }, "formulaExpr.ts:571");  // formulaExpr.ts:571
+// formulaExpr.ts:573
 std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> evalCall(const js::Obj<::rs::_anon::parseExpr_Result5>& e, const js::Obj<::rs::models::formulaExpr::EvalContext>& ctx) {
-  js::String label = ::rs::models::formulaExpr::deparseExpr(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(e));  // formulaExpr.ts:535
+  js::String label = ::rs::models::formulaExpr::deparseExpr(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(e));  // formulaExpr.ts:574
   auto one = [&]() -> std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> {
   if (((js::length(js::deref(e, "args")->args) != 1.0) || !js::is_undefined(js::deref(js::get(js::deref(e, "args")->args, js::ii(0.0)), "name")->name))) {
-    throw js::RangeError(js::concat(js::deref(e, "fn")->fn, js::String("() takes one argument")));  // formulaExpr.ts:537
-  }  // formulaExpr.ts:537
-  return ::rs::models::formulaExpr::evalExpr(js::arg_copy(js::deref(js::get(js::deref(e, "args")->args, js::ii(0.0)), "value")->value), js::arg_copy(ctx));  // formulaExpr.ts:538
-};  // formulaExpr.ts:536
+    throw js::RangeError(js::concat(js::deref(e, "fn")->fn, js::String("() takes one argument")));  // formulaExpr.ts:576
+  }  // formulaExpr.ts:576
+  return ::rs::models::formulaExpr::evalExpr(js::arg_copy(js::deref(js::get(js::deref(e, "args")->args, js::ii(0.0)), "value")->value), js::arg_copy(ctx));  // formulaExpr.ts:577
+};  // formulaExpr.ts:575
   if (js::has_in(::rs::models::formulaExpr::MATH, js::deref(e, "fn")->fn)) {
-    return ::rs::models::formulaExpr::mathFn(js::arg_copy(js::deref(e, "fn")->fn), js::get(::rs::models::formulaExpr::MATH, js::deref(e, "fn")->fn), js::arg_copy(js::fn_of(one, "one")()), ctx);  // formulaExpr.ts:540
-  }  // formulaExpr.ts:540
+    return ::rs::models::formulaExpr::mathFn(js::arg_copy(js::deref(e, "fn")->fn), js::get(::rs::models::formulaExpr::MATH, js::deref(e, "fn")->fn), js::arg_copy(js::fn_of(one, "one")()), ctx);  // formulaExpr.ts:579
+  }  // formulaExpr.ts:579
   {
     int __case91 = [&](const auto& __s90) -> int { int __case91 = -1; if (__s90 == std::string_view("log", 3)) __case91 = 0; else if (__s90 == std::string_view("I", 1)) __case91 = 1; else if (__s90 == std::string_view("offset", 6)) __case91 = 2; else if (__s90 == std::string_view("tt", 2)) __case91 = 3; else if (__s90 == std::string_view("c", 1)) __case91 = 4; else if (__s90 == std::string_view("factor", 6)) __case91 = 5; else if (__s90 == std::string_view("as.factor", 9)) __case91 = 6; else if (__s90 == std::string_view("scale", 5)) __case91 = 7; else if (__s90 == std::string_view("poly", 4)) __case91 = 8; else if (__s90 == std::string_view("ns", 2)) __case91 = 9; else if (__s90 == std::string_view("bs", 2)) __case91 = 10; else if (__s90 == std::string_view("cluster", 7)) __case91 = 11; else if (__s90 == std::string_view("strata", 6)) __case91 = 12; else if (__s90 == std::string_view("Surv", 4)) __case91 = 13; return __case91; }(js::deref(e, "fn")->fn);
     if (__case91 == -1) __case91 = 14;
     switch (__case91) {
       case 0: {
         {
-          auto __d92 = ::rs::models::formulaExpr::matchArgs(e, js::arg_copy(js::Array<js::String>{js::String("x"), js::String("base")}));  // formulaExpr.ts:543
+          auto __d92 = ::rs::models::formulaExpr::matchArgs(e, js::arg_copy(js::Array<js::String>{js::String("x"), js::String("base")}));  // formulaExpr.ts:582
           js::Dict<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> named = js::deref(__d92, "named")->named;
           if (js::is_undefined(js::get_opt(named, js::String("x")))) {
-            throw js::RangeError(js::String("argument \"x\" is missing, with no default in log()"));  // formulaExpr.ts:544
-          }  // formulaExpr.ts:544
-          js::Opt<js::Array<double>> base = ::rs::models::formulaExpr::numberArg(js::arg_copy(js::get_opt(named, js::String("base"))), ctx, js::arg_copy(js::String("log()'s base")));  // formulaExpr.ts:545
+            throw js::RangeError(js::String("argument \"x\" is missing, with no default in log()"));  // formulaExpr.ts:583
+          }  // formulaExpr.ts:583
+          js::Opt<js::Array<double>> base = ::rs::models::formulaExpr::numberArg(js::arg_copy(js::get_opt(named, js::String("base"))), ctx, js::arg_copy(js::String("log()'s base")));  // formulaExpr.ts:584
           if ((!js::is_undefined(base) && (js::length_as<js::Array<double>>(base) != 1.0))) {
-            throw js::RangeError(js::String("log()'s base must be one number"));  // formulaExpr.ts:546
-          }  // formulaExpr.ts:546
-          double lb = (js::is_undefined(base) ? 1.0 : js::Math::log(js::get_elem<double>(base, 0.0)));  // formulaExpr.ts:547
-          return ::rs::models::formulaExpr::mathFn(js::arg_copy(js::String("log")), [&](double x) -> double { return (js::Math::log(x) / lb); }, js::arg_copy(::rs::models::formulaExpr::evalExpr(js::arg_copy(js::get(named, js::String("x"))), ctx)), ctx);  // formulaExpr.ts:548
+            throw js::RangeError(js::String("log()'s base must be one number"));  // formulaExpr.ts:585
+          }  // formulaExpr.ts:585
+          double lb = (js::is_undefined(base) ? 1.0 : js::Math::log(js::get_elem<double>(base, 0.0)));  // formulaExpr.ts:586
+          return ::rs::models::formulaExpr::mathFn(js::arg_copy(js::String("log")), [&](double x) -> double { return (js::Math::log(x) / lb); }, js::arg_copy(::rs::models::formulaExpr::evalExpr(js::arg_copy(js::get(named, js::String("x"))), ctx)), ctx);  // formulaExpr.ts:587
         }
       }
       case 1: {
@@ -661,553 +709,553 @@ std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::col
       case 2: {
       }
       case 3: {
-        return js::fn_of(one, "one")();  // formulaExpr.ts:554
+        return js::fn_of(one, "one")();  // formulaExpr.ts:593
       }
       case 4: {
         {
-          js::Array<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>> parts = js::cast<js::Array<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>>(js::deref(e, "args")->args.map([&](js::Obj<::rs::_anon::parseExpr_Result5_argsItem> a) -> std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> { return ::rs::models::formulaExpr::evalExpr(js::arg_copy(js::deref(a, "value")->value), js::arg_copy(ctx)); }));  // formulaExpr.ts:556
+          js::Array<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>> parts = js::cast<js::Array<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>>(js::deref(e, "args")->args.map([&](js::Obj<::rs::_anon::parseExpr_Result5_argsItem> a) -> std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> { return ::rs::models::formulaExpr::evalExpr(js::arg_copy(js::deref(a, "value")->value), js::arg_copy(ctx)); }));  // formulaExpr.ts:595
           if (parts.some([&](std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> p) -> bool { return (js::visit_ref<js::String>(p, [&](const auto& __v93) -> const js::String& { return __v93->k; }) == std::string_view("str", 3)); })) {
-            return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o94 = js::make<::rs::_anon::columnValue_Result3>(); __o94->k = js::String("str"); __o94->v = js::cast<js::Array<js::Opt<js::String>>>(parts.flatMap([&](std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> p) -> js::Array<js::Opt<js::String>> { return (((js::visit_ref<js::String>(p, [&](const auto& __v95) -> const js::String& { return __v95->k; }) == std::string_view("str", 3)) ? js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result3>>(p), "v")->v : ((js::visit_ref<js::String>(p, [&](const auto& __v96) -> const js::String& { return __v96->k; }) == std::string_view("lgl", 3)) ? js::cast<js::Array<js::Opt<js::String>>>(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result2>>(p), "v")->v.map([&](js::Opt<bool> b) -> js::Opt<js::String> { return ((js::is_null(b) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>((js::truthy(b) ? js::String("TRUE") : js::String("FALSE"))))); })) : js::cast<js::Array<js::Opt<js::String>>>(::rs::models::formulaExpr::asNumbers(p, js::arg_copy(js::String("c()"))).map([&](double x) -> js::Opt<js::String> { return ((js::Number::isNaN(x) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>(::rs::htest::core::simulate::formatR(x)))); }))))); })); return __o94; }());  // formulaExpr.ts:558
-          }  // formulaExpr.ts:557
+            return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o94 = js::make<::rs::_anon::columnValue_Result3>(); __o94->k = js::String("str"); __o94->v = js::cast<js::Array<js::Opt<js::String>>>(parts.flatMap([&](std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> p) -> js::Array<js::Opt<js::String>> { return (((js::visit_ref<js::String>(p, [&](const auto& __v95) -> const js::String& { return __v95->k; }) == std::string_view("str", 3)) ? js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result3>>(p), "v")->v : ((js::visit_ref<js::String>(p, [&](const auto& __v96) -> const js::String& { return __v96->k; }) == std::string_view("lgl", 3)) ? js::cast<js::Array<js::Opt<js::String>>>(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result2>>(p), "v")->v.map([&](js::Opt<bool> b) -> js::Opt<js::String> { return ((js::is_null(b) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>((js::truthy(b) ? js::String("TRUE") : js::String("FALSE"))))); })) : js::cast<js::Array<js::Opt<js::String>>>(::rs::models::formulaExpr::asNumbers(p, js::arg_copy(js::String("c()"))).map([&](double x) -> js::Opt<js::String> { return ((js::Number::isNaN(x) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>(::rs::htest::core::simulate::formatR(x)))); }))))); })); return __o94; }());  // formulaExpr.ts:597
+          }  // formulaExpr.ts:596
           if (parts.every([&](std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> p) -> bool { return (js::visit_ref<js::String>(p, [&](const auto& __v97) -> const js::String& { return __v97->k; }) == std::string_view("lgl", 3)); })) {
-            return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o98 = js::make<::rs::_anon::columnValue_Result2>(); __o98->k = js::String("lgl"); __o98->v = js::cast<js::Array<js::Opt<bool>>>(js::cast<js::Array<js::Obj<::rs::_anon::columnValue_Result2>>>(parts).flatMap([&](js::Obj<::rs::_anon::columnValue_Result2> p) -> js::Array<js::Opt<bool>> { return js::deref((js::cast<js::Obj<::rs::_anon::evalCall_Anon>>(p)), "v")->v; })); return __o98; }());  // formulaExpr.ts:560
-          }  // formulaExpr.ts:560
-          return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o99 = js::make<::rs::_anon::columnValue_Result>(); __o99->k = js::String("num"); __o99->v = js::cast<js::Array<double>>(parts.flatMap([&](std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> p) -> js::Array<double> { return ::rs::models::formulaExpr::asNumbers(p, js::arg_copy(js::String("c()"))); })); return __o99; }());  // formulaExpr.ts:561
+            return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o98 = js::make<::rs::_anon::columnValue_Result2>(); __o98->k = js::String("lgl"); __o98->v = js::cast<js::Array<js::Opt<bool>>>(js::cast<js::Array<js::Obj<::rs::_anon::columnValue_Result2>>>(parts).flatMap([&](js::Obj<::rs::_anon::columnValue_Result2> p) -> js::Array<js::Opt<bool>> { return js::deref((js::cast<js::Obj<::rs::_anon::evalCall_Anon>>(p)), "v")->v; })); return __o98; }());  // formulaExpr.ts:599
+          }  // formulaExpr.ts:599
+          return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o99 = js::make<::rs::_anon::columnValue_Result>(); __o99->k = js::String("num"); __o99->v = js::cast<js::Array<double>>(parts.flatMap([&](std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> p) -> js::Array<double> { return ::rs::models::formulaExpr::asNumbers(p, js::arg_copy(js::String("c()"))); })); return __o99; }());  // formulaExpr.ts:600
         }
       }
       case 5: {
       }
       case 6: {
-        return ::rs::models::formulaExpr::evalFactor(e, label, ctx);  // formulaExpr.ts:565
+        return ::rs::models::formulaExpr::evalFactor(e, label, ctx);  // formulaExpr.ts:604
       }
       case 7: {
-        return ::rs::models::formulaExpr::evalScale(e, label, ctx);  // formulaExpr.ts:567
+        return ::rs::models::formulaExpr::evalScale(e, label, ctx);  // formulaExpr.ts:606
       }
       case 8: {
-        return ::rs::models::formulaExpr::evalPoly(e, label, ctx);  // formulaExpr.ts:569
+        return ::rs::models::formulaExpr::evalPoly(e, label, ctx);  // formulaExpr.ts:608
       }
       case 9: {
       }
       case 10: {
-        return ::rs::models::formulaExpr::evalSpline(e, label, ctx);  // formulaExpr.ts:572
+        return ::rs::models::formulaExpr::evalSpline(e, label, ctx);  // formulaExpr.ts:611
       }
       case 11: {
-        throw js::RangeError(js::String("cluster() is only allowed as a term of coxph and survreg"));  // formulaExpr.ts:574
+        throw js::RangeError(js::String("cluster() is only allowed as a term of coxph and survreg"));  // formulaExpr.ts:613
       }
       case 12: {
       }
       case 13: {
-        throw js::RangeError(js::concat(js::deref(e, "fn")->fn, js::String("() is only allowed as a term of the survival functions (coxph, survfit, survreg)")));  // formulaExpr.ts:577
+        throw js::RangeError(js::concat(js::deref(e, "fn")->fn, js::String("() is only allowed as a term of the survival functions (coxph, survfit, survreg)")));  // formulaExpr.ts:616
       }
       case 14: {
-        throw js::RangeError(js::concat(js::String("the function "), js::deref(e, "fn")->fn, js::String("() is not supported in a formula")));  // formulaExpr.ts:579
+        throw js::RangeError(js::concat(js::String("the function "), js::deref(e, "fn")->fn, js::String("() is not supported in a formula")));  // formulaExpr.ts:618
       }
     }
   }
   return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>(js::undefined);  // (the end of the function)
 }
 
-// formulaExpr.ts:586
+// formulaExpr.ts:625
 js::Obj<::rs::_anon::levelLabels_Result> levelLabels(const std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>& v) {
   if ((js::visit_ref<js::String>(v, [&](const auto& __v100) -> const js::String& { return __v100->k; }) == std::string_view("fac", 3))) {
-    return [&]() { auto __o101 = js::make<::rs::_anon::levelLabels_Result>(); __o101->labels = js::cast<js::Array<js::Opt<js::String>>>(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result4>>(v), "codes")->codes.map([&](double c) -> js::Opt<js::String> { return (((c < 0.0) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>(js::get(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result4>>(v), "levels")->levels, c)))); })); __o101->sorted = js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result4>>(v), "levels")->levels.slice(); return __o101; }();  // formulaExpr.ts:587
-  }  // formulaExpr.ts:587
+    return [&]() { auto __o101 = js::make<::rs::_anon::levelLabels_Result>(); __o101->labels = js::cast<js::Array<js::Opt<js::String>>>(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result4>>(v), "codes")->codes.map([&](double c) -> js::Opt<js::String> { return (((c < 0.0) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>(js::get(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result4>>(v), "levels")->levels, c)))); })); __o101->sorted = js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result4>>(v), "levels")->levels.slice(); return __o101; }();  // formulaExpr.ts:626
+  }  // formulaExpr.ts:626
   if ((js::visit_ref<js::String>(v, [&](const auto& __v102) -> const js::String& { return __v102->k; }) == std::string_view("str", 3))) {
-    js::Array<js::String> sorted = js::array_lit<js::String>{js::spread(js::Set<js::String>(js::cast<js::Array<js::String>>(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result3>>(v), "v")->v.filter([&](js::Opt<js::String> s) -> bool { return !js::is_null(s); }))))}.a.sort(js::cast<js::Opt<std::function<double(js::String, js::String)>>>(std::function<double(js::String, js::String)>(::rs::models::modelFrame::compareCodePoints)));  // formulaExpr.ts:590
-    return [&]() { auto __o103 = js::make<::rs::_anon::levelLabels_Result>(); __o103->labels = js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result3>>(v), "v")->v; __o103->sorted = sorted; return __o103; }();  // formulaExpr.ts:591
-  }  // formulaExpr.ts:588
+    js::Array<js::String> sorted = js::array_lit<js::String>{js::spread(js::Set<js::String>(js::cast<js::Array<js::String>>(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result3>>(v), "v")->v.filter([&](js::Opt<js::String> s) -> bool { return !js::is_null(s); }))))}.a.sort(js::cast<js::Opt<std::function<double(js::String, js::String)>>>(std::function<double(js::String, js::String)>(::rs::models::modelFrame::compareCodePoints)));  // formulaExpr.ts:629
+    return [&]() { auto __o103 = js::make<::rs::_anon::levelLabels_Result>(); __o103->labels = js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result3>>(v), "v")->v; __o103->sorted = sorted; return __o103; }();  // formulaExpr.ts:630
+  }  // formulaExpr.ts:627
   if ((js::visit_ref<js::String>(v, [&](const auto& __v104) -> const js::String& { return __v104->k; }) == std::string_view("lgl", 3))) {
-    js::Array<js::Opt<js::String>> labels = js::cast<js::Array<js::Opt<js::String>>>(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result2>>(v), "v")->v.map([&](js::Opt<bool> b) -> js::Opt<js::String> { return ((js::is_null(b) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>((js::truthy(b) ? js::String("TRUE") : js::String("FALSE"))))); }));  // formulaExpr.ts:594
-    return [&]() { auto __o105 = js::make<::rs::_anon::levelLabels_Result>(); __o105->labels = labels; __o105->sorted = js::Array<js::String>{js::String("FALSE"), js::String("TRUE")}.filter([&](js::String l) -> bool { return labels.includes(js::cast<js::Opt<js::String>>(l)); }); return __o105; }();  // formulaExpr.ts:595
-  }  // formulaExpr.ts:593
-  js::Array<double> x = ::rs::internal::levels::numberLevels<double>(js::arg_copy(::rs::models::formulaExpr::asNumbers(v, js::arg_copy(js::String("factor()")))));  // formulaExpr.ts:597
-  js::Array<double> distinct = js::array_lit<double>{js::spread(js::Set<double>(x.filter([&](double t) -> bool { return !js::Number::isNaN(t); })))}.a.sort([&](double a, double b) -> double { return (a - b); });  // formulaExpr.ts:598
-  return [&]() { auto __o106 = js::make<::rs::_anon::levelLabels_Result>(); __o106->labels = js::cast<js::Array<js::Opt<js::String>>>(x.map([&](double t) -> js::Opt<js::String> { return ((js::Number::isNaN(t) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>(::rs::htest::core::simulate::formatR(t)))); })); __o106->sorted = js::cast<js::Array<js::String>>(distinct.map(std::function<js::String(double)>(::rs::htest::core::simulate::formatR))); return __o106; }();  // formulaExpr.ts:599
+    js::Array<js::Opt<js::String>> labels = js::cast<js::Array<js::Opt<js::String>>>(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result2>>(v), "v")->v.map([&](js::Opt<bool> b) -> js::Opt<js::String> { return ((js::is_null(b) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>((js::truthy(b) ? js::String("TRUE") : js::String("FALSE"))))); }));  // formulaExpr.ts:633
+    return [&]() { auto __o105 = js::make<::rs::_anon::levelLabels_Result>(); __o105->labels = labels; __o105->sorted = js::Array<js::String>{js::String("FALSE"), js::String("TRUE")}.filter([&](js::String l) -> bool { return labels.includes(js::cast<js::Opt<js::String>>(l)); }); return __o105; }();  // formulaExpr.ts:634
+  }  // formulaExpr.ts:632
+  js::Array<double> x = ::rs::internal::levels::numberLevels<double>(js::arg_copy(::rs::models::formulaExpr::asNumbers(v, js::arg_copy(js::String("factor()")))));  // formulaExpr.ts:636
+  js::Array<double> distinct = js::array_lit<double>{js::spread(js::Set<double>(x.filter([&](double t) -> bool { return !js::Number::isNaN(t); })))}.a.sort([&](double a, double b) -> double { return (a - b); });  // formulaExpr.ts:637
+  return [&]() { auto __o106 = js::make<::rs::_anon::levelLabels_Result>(); __o106->labels = js::cast<js::Array<js::Opt<js::String>>>(x.map([&](double t) -> js::Opt<js::String> { return ((js::Number::isNaN(t) ? js::cast<js::Opt<js::String>>(js::Null{}) : js::cast<js::Opt<js::String>>(::rs::htest::core::simulate::formatR(t)))); })); __o106->sorted = js::cast<js::Array<js::String>>(distinct.map(std::function<js::String(double)>(::rs::htest::core::simulate::formatR))); return __o106; }();  // formulaExpr.ts:638
 }
 
-// formulaExpr.ts:602
+// formulaExpr.ts:641
 std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> evalFactor(const js::Obj<::rs::_anon::parseExpr_Result5>& e, const js::String& label, const js::Obj<::rs::models::formulaExpr::EvalContext>& ctx) {
-  auto __d107 = ::rs::models::formulaExpr::matchArgs(e, js::arg_copy(js::Array<js::String>{js::String("x"), js::String("levels")}));  // formulaExpr.ts:603
+  auto __d107 = ::rs::models::formulaExpr::matchArgs(e, js::arg_copy(js::Array<js::String>{js::String("x"), js::String("levels")}));  // formulaExpr.ts:642
   js::Dict<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> named = js::deref(__d107, "named")->named;
   if (js::is_undefined(js::get_opt(named, js::String("x")))) {
-    throw js::RangeError(js::concat(js::String("argument \"x\" is missing in "), js::deref(e, "fn")->fn, js::String("()")));  // formulaExpr.ts:604
-  }  // formulaExpr.ts:604
-  auto __d108 = ::rs::models::formulaExpr::levelLabels(js::arg_copy(::rs::models::formulaExpr::evalExpr(js::arg_copy(js::get(named, js::String("x"))), ctx)));  // formulaExpr.ts:605
+    throw js::RangeError(js::concat(js::String("argument \"x\" is missing in "), js::deref(e, "fn")->fn, js::String("()")));  // formulaExpr.ts:643
+  }  // formulaExpr.ts:643
+  auto __d108 = ::rs::models::formulaExpr::levelLabels(js::arg_copy(::rs::models::formulaExpr::evalExpr(js::arg_copy(js::get(named, js::String("x"))), ctx)));  // formulaExpr.ts:644
   js::Array<js::Opt<js::String>> labels = js::deref(__d108, "labels")->labels;
   js::Array<js::String> sorted = js::deref(__d108, "sorted")->sorted;
-  js::Opt<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>> prior = js::get_opt(js::deref(ctx, "state")->state, label);  // formulaExpr.ts:606
-  js::Array<js::String> levels = js::hole<js::Array<js::String>>();  // formulaExpr.ts:607
-  bool given = false;  // formulaExpr.ts:608
+  js::Opt<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>> prior = js::get_opt(js::deref(ctx, "state")->state, label);  // formulaExpr.ts:645
+  js::Array<js::String> levels = js::hole<js::Array<js::String>>();  // formulaExpr.ts:646
+  bool given = false;  // formulaExpr.ts:647
   if ((js::seq([&]() -> js::Opt<js::String> { auto __o109 = prior; if (js::is_nullish(__o109)) return js::cast<js::Opt<js::String>>(js::undefined); return js::visit_as<js::Opt<js::String>>(js::cast<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>>(__o109), [&](const auto& __v110) { return __v110->kind; }); }(), js::String("factor")) && js::deref(ctx, "predicting")->predicting)) {
-    (levels = js::deref(js::cast<js::Obj<::rs::_anon::EvalContext_stateValue4>>(prior), "levels")->levels);  // formulaExpr.ts:610
-    (given = js::deref(js::cast<js::Obj<::rs::_anon::EvalContext_stateValue4>>(prior), "given")->given);  // formulaExpr.ts:611
-  }  // formulaExpr.ts:609
+    (levels = js::deref(js::cast<js::Obj<::rs::_anon::EvalContext_stateValue4>>(prior), "levels")->levels);  // formulaExpr.ts:649
+    (given = js::deref(js::cast<js::Obj<::rs::_anon::EvalContext_stateValue4>>(prior), "given")->given);  // formulaExpr.ts:650
+  }  // formulaExpr.ts:648
   else {
     if (!js::is_undefined(js::get_opt(named, js::String("levels")))) {
-      std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> lv = js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>(::rs::models::formulaExpr::constant(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(js::get(named, js::String("levels")))), ctx));  // formulaExpr.ts:613
-      (levels = js::cast<js::Array<js::String>>(js::deref(::rs::models::formulaExpr::levelLabels(lv), "labels")->labels.filter([&](js::Opt<js::String> s) -> bool { return !js::is_null(s); })));  // formulaExpr.ts:614
+      std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> lv = js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>(::rs::models::formulaExpr::constant(js::arg_copy(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>>(js::get(named, js::String("levels")))), ctx));  // formulaExpr.ts:652
+      (levels = js::cast<js::Array<js::String>>(js::deref(::rs::models::formulaExpr::levelLabels(lv), "labels")->labels.filter([&](js::Opt<js::String> s) -> bool { return !js::is_null(s); })));  // formulaExpr.ts:653
       if ((js::visit_ref<js::String>(lv, [&](const auto& __v111) -> const js::String& { return __v111->k; }) == std::string_view("num", 3))) {
-        (levels = js::cast<js::Array<js::String>>(::rs::models::formulaExpr::asNumbers(lv, js::arg_copy(js::String("levels"))).map(std::function<js::String(double)>(::rs::htest::core::simulate::formatR))));  // formulaExpr.ts:615
-      }  // formulaExpr.ts:615
-      (given = true);  // formulaExpr.ts:616
-    }  // formulaExpr.ts:612
+        (levels = js::cast<js::Array<js::String>>(::rs::models::formulaExpr::asNumbers(lv, js::arg_copy(js::String("levels"))).map(std::function<js::String(double)>(::rs::htest::core::simulate::formatR))));  // formulaExpr.ts:654
+      }  // formulaExpr.ts:654
+      (given = true);  // formulaExpr.ts:655
+    }  // formulaExpr.ts:651
     else {
-      (levels = sorted);  // formulaExpr.ts:617
+      (levels = sorted);  // formulaExpr.ts:656
     }
   }
-  js::Map<js::String, double> pos = js::Map<js::String, double>(js::Array_from<std::tuple<js::String, double>>(js::cast<js::Array<std::tuple<js::String, double>>>(levels.map([&](js::String l, double i) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{l, i}; }))));  // formulaExpr.ts:618
+  js::Map<js::String, double> pos = js::Map<js::String, double>(js::Array_from<std::tuple<js::String, double>>(js::cast<js::Array<std::tuple<js::String, double>>>(levels.map([&](js::String l, double i) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{l, i}; }))));  // formulaExpr.ts:657
   js::Array<double> codes = js::cast<js::Array<double>>(labels.map([&](js::Opt<js::String> l) -> double {
   if (js::is_null(l)) {
-    return (-1.0);  // formulaExpr.ts:620
-  }  // formulaExpr.ts:620
-  js::Opt<double> c = js::cast<js::Opt<double>>(pos.get(js::cast<js::String>(l)));  // formulaExpr.ts:621
+    return (-1.0);  // formulaExpr.ts:659
+  }  // formulaExpr.ts:659
+  js::Opt<double> c = js::cast<js::Opt<double>>(pos.get(js::cast<js::String>(l)));  // formulaExpr.ts:660
   if (((js::is_undefined(c) && js::deref(ctx, "predicting")->predicting) && !given)) {
-    throw js::RangeError(js::concat(js::String("factor "), label, js::String(" has new level "), l));  // formulaExpr.ts:622
-  }  // formulaExpr.ts:622
-  return js::nullish<double>(c, [&]() { return (-1.0); });  // formulaExpr.ts:623
-}));  // formulaExpr.ts:619
+    throw js::RangeError(js::concat(js::String("factor "), label, js::String(" has new level "), l));  // formulaExpr.ts:661
+  }  // formulaExpr.ts:661
+  return js::nullish<double>(c, [&]() { return (-1.0); });  // formulaExpr.ts:662
+}));  // formulaExpr.ts:658
   if (!js::deref(ctx, "predicting")->predicting) {
-    (js::ref(js::deref(ctx, "state")->state, label) = js::cast<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>>([&]() { auto __o112 = js::make<::rs::_anon::EvalContext_stateValue4>(); __o112->kind = js::String("factor"); __o112->levels = levels; __o112->given = given; return __o112; }()));  // formulaExpr.ts:625
-  }  // formulaExpr.ts:625
-  return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o113 = js::make<::rs::_anon::columnValue_Result4>(); __o113->k = js::String("fac"); __o113->levels = levels; __o113->codes = codes; return __o113; }());  // formulaExpr.ts:626
+    (js::ref(js::deref(ctx, "state")->state, label) = js::cast<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>>([&]() { auto __o112 = js::make<::rs::_anon::EvalContext_stateValue4>(); __o112->kind = js::String("factor"); __o112->levels = levels; __o112->given = given; return __o112; }()));  // formulaExpr.ts:664
+  }  // formulaExpr.ts:664
+  return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o113 = js::make<::rs::_anon::columnValue_Result4>(); __o113->k = js::String("fac"); __o113->levels = levels; __o113->codes = codes; return __o113; }());  // formulaExpr.ts:665
 }
 
-// formulaExpr.ts:630
+// formulaExpr.ts:669
 bool hasBasis(const std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>& e) {
   if ((js::visit_ref<js::String>(e, [&](const auto& __v114) -> const js::String& { return __v114->t; }) == std::string_view("call", 4))) {
-    return (js::Array<js::String>{js::String("scale"), js::String("poly"), js::String("ns"), js::String("bs")}.includes(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "fn")->fn) || js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "args")->args.some([&](js::Obj<::rs::_anon::parseExpr_Result5_argsItem> a) -> bool { return ::rs::models::formulaExpr::hasBasis(js::arg_copy(js::deref(a, "value")->value)); }));  // formulaExpr.ts:631
-  }  // formulaExpr.ts:631
-  return (((js::has_in(e, js::String("arg")) && ::rs::models::formulaExpr::hasBasis(js::arg_copy(js::visit_as<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result8>>>(e), [&](const auto& __v115) { return __v115->arg; }))))) || ((js::has_in(e, js::String("l")) && ((::rs::models::formulaExpr::hasBasis(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "l")->l)) || ::rs::models::formulaExpr::hasBasis(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "r")->r)))))));  // formulaExpr.ts:632
+    return (js::Array<js::String>{js::String("scale"), js::String("poly"), js::String("ns"), js::String("bs")}.includes(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "fn")->fn) || js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result5>>(e), "args")->args.some([&](js::Obj<::rs::_anon::parseExpr_Result5_argsItem> a) -> bool { return ::rs::models::formulaExpr::hasBasis(js::arg_copy(js::deref(a, "value")->value)); }));  // formulaExpr.ts:670
+  }  // formulaExpr.ts:670
+  return (((js::has_in(e, js::String("arg")) && ::rs::models::formulaExpr::hasBasis(js::arg_copy(js::visit_as<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>(js::cast<std::variant<js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result8>>>(e), [&](const auto& __v115) { return __v115->arg; }))))) || ((js::has_in(e, js::String("l")) && ((::rs::models::formulaExpr::hasBasis(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "l")->l)) || ::rs::models::formulaExpr::hasBasis(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::parseExpr_Result7>>(e), "r")->r)))))));  // formulaExpr.ts:671
 }
 
-// formulaExpr.ts:638
+// formulaExpr.ts:677
 std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> evalScale(const js::Obj<::rs::_anon::parseExpr_Result5>& e, const js::String& label, const js::Obj<::rs::models::formulaExpr::EvalContext>& ctx) {
-  auto __d116 = ::rs::models::formulaExpr::matchArgs(e, js::arg_copy(js::Array<js::String>{js::String("x"), js::String("center"), js::String("scale")}));  // formulaExpr.ts:639
+  auto __d116 = ::rs::models::formulaExpr::matchArgs(e, js::arg_copy(js::Array<js::String>{js::String("x"), js::String("center"), js::String("scale")}));  // formulaExpr.ts:678
   js::Dict<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> named = js::deref(__d116, "named")->named;
   if (js::is_undefined(js::get_opt(named, js::String("x")))) {
-    throw js::RangeError(js::String("argument \"x\" is missing in scale()"));  // formulaExpr.ts:640
-  }  // formulaExpr.ts:640
-  std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> v = ::rs::models::formulaExpr::evalExpr(js::arg_copy(js::get(named, js::String("x"))), ctx);  // formulaExpr.ts:641
+    throw js::RangeError(js::String("argument \"x\" is missing in scale()"));  // formulaExpr.ts:679
+  }  // formulaExpr.ts:679
+  std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> v = ::rs::models::formulaExpr::evalExpr(js::arg_copy(js::get(named, js::String("x"))), ctx);  // formulaExpr.ts:680
   if (((js::visit_ref<js::String>(v, [&](const auto& __v117) -> const js::String& { return __v117->k; }) == std::string_view("mat", 3)) && (js::length(js::deref(js::alt<js::Obj<::rs::_anon::columnValue_Result5>>(v), "cols")->cols) != 1.0))) {
-    throw js::TypeError(js::String("scale() of a matrix of several columns is not supported in a formula"));  // formulaExpr.ts:642
-  }  // formulaExpr.ts:642
-  js::Array<double> x = ::rs::models::formulaExpr::asNumbers(v, js::arg_copy(js::String("scale()")));  // formulaExpr.ts:643
-  js::Opt<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>> prior = js::get_opt(js::deref(ctx, "state")->state, label);  // formulaExpr.ts:644
-  js::Opt<double> center = js::hole<js::Opt<double>>();  // formulaExpr.ts:645
-  js::Opt<double> scale = js::hole<js::Opt<double>>();  // formulaExpr.ts:646
-  double origin = 0.0;  // formulaExpr.ts:647
-  double offset = 0.0;  // formulaExpr.ts:648
+    throw js::TypeError(js::String("scale() of a matrix of several columns is not supported in a formula"));  // formulaExpr.ts:681
+  }  // formulaExpr.ts:681
+  js::Array<double> x = ::rs::models::formulaExpr::asNumbers(v, js::arg_copy(js::String("scale()")));  // formulaExpr.ts:682
+  js::Opt<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>> prior = js::get_opt(js::deref(ctx, "state")->state, label);  // formulaExpr.ts:683
+  js::Opt<double> center = js::hole<js::Opt<double>>();  // formulaExpr.ts:684
+  js::Opt<double> scale = js::hole<js::Opt<double>>();  // formulaExpr.ts:685
+  double origin = 0.0;  // formulaExpr.ts:686
+  double offset = 0.0;  // formulaExpr.ts:687
   if (js::truthy(js::logical_and<js::Opt<bool>>(js::seq([&]() -> js::Opt<js::String> { auto __o118 = prior; if (js::is_nullish(__o118)) return js::cast<js::Opt<js::String>>(js::undefined); return js::visit_as<js::Opt<js::String>>(js::cast<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>>(__o118), [&](const auto& __v119) { return __v119->kind; }); }(), js::String("scale")), [&]() { return (js::logical_or<js::Opt<bool>>(js::deref(ctx, "predicting")->predicting, [&]() { return js::deref(ctx, "subset")->subset; })); }))) {
-    ([&]() { auto __d120 = js::cast<js::Obj<::rs::_anon::EvalContext_stateValue2>>(prior); center = js::deref(__d120, "center")->center; scale = js::deref(__d120, "scale")->scale; }());  // formulaExpr.ts:650
-    (origin = js::nullish<double>(js::deref(js::cast<js::Obj<::rs::_anon::EvalContext_stateValue2>>(prior), "origin")->origin, [&]() { return 0.0; }));  // formulaExpr.ts:651
-    (offset = js::nullish<double>(js::nullish<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::_anon::EvalContext_stateValue2>>(prior), "offset")->offset, [&]() { return center; }), [&]() { return 0.0; }));  // formulaExpr.ts:652
-  }  // formulaExpr.ts:649
+    ([&]() { auto __d120 = js::cast<js::Obj<::rs::_anon::EvalContext_stateValue2>>(prior); center = js::deref(__d120, "center")->center; scale = js::deref(__d120, "scale")->scale; }());  // formulaExpr.ts:689
+    (origin = js::nullish<double>(js::deref(js::cast<js::Obj<::rs::_anon::EvalContext_stateValue2>>(prior), "origin")->origin, [&]() { return 0.0; }));  // formulaExpr.ts:690
+    (offset = js::nullish<double>(js::nullish<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::_anon::EvalContext_stateValue2>>(prior), "offset")->offset, [&]() { return center; }), [&]() { return 0.0; }));  // formulaExpr.ts:691
+  }  // formulaExpr.ts:688
   else {
-    js::Array<double> ok = x.filter([&](double t) -> bool { return !js::Number::isNaN(t); });  // formulaExpr.ts:654
-    js::Opt<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>> c = ::rs::models::formulaExpr::constant(js::arg_copy(js::get_opt(named, js::String("center"))), ctx);  // formulaExpr.ts:655
-    js::Opt<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>> s = ::rs::models::formulaExpr::constant(js::arg_copy(js::get_opt(named, js::String("scale"))), ctx);  // formulaExpr.ts:656
+    js::Array<double> ok = x.filter([&](double t) -> bool { return !js::Number::isNaN(t); });  // formulaExpr.ts:693
+    js::Opt<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>> c = ::rs::models::formulaExpr::constant(js::arg_copy(js::get_opt(named, js::String("center"))), ctx);  // formulaExpr.ts:694
+    js::Opt<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>> s = ::rs::models::formulaExpr::constant(js::arg_copy(js::get_opt(named, js::String("scale"))), ctx);  // formulaExpr.ts:695
     auto opt = [&](js::Opt<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>> w) -> std::variant<bool, double> {
   if (js::is_undefined(w)) {
-    return js::cast<std::variant<bool, double>>(true);  // formulaExpr.ts:658
-  }  // formulaExpr.ts:658
-  js::Array<double> t = ::rs::models::formulaExpr::asNumbers(js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>(w), js::arg_copy(js::String("scale()")));  // formulaExpr.ts:659
+    return js::cast<std::variant<bool, double>>(true);  // formulaExpr.ts:697
+  }  // formulaExpr.ts:697
+  js::Array<double> t = ::rs::models::formulaExpr::asNumbers(js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>(w), js::arg_copy(js::String("scale()")));  // formulaExpr.ts:698
   if ((js::length(t) != 1.0)) {
-    throw js::RangeError(js::String("scale(): center and scale must be one value each for one column"));  // formulaExpr.ts:660
-  }  // formulaExpr.ts:660
-  return ((js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>(w), [&](const auto& __v121) { return __v121->k; }) == std::string_view("lgl", 3)) ? js::cast<std::variant<bool, double>>(!js::seq(js::get_opt(t, js::ii(0.0)), 0.0)) : js::cast<std::variant<bool, double>>(js::get(t, js::ii(0.0))));  // formulaExpr.ts:661
-};  // formulaExpr.ts:657
-    std::variant<bool, double> co = js::fn_of(opt, "opt")(c);  // formulaExpr.ts:663
-    std::variant<bool, double> so = js::fn_of(opt, "opt")(s);  // formulaExpr.ts:664
+    throw js::RangeError(js::String("scale(): center and scale must be one value each for one column"));  // formulaExpr.ts:699
+  }  // formulaExpr.ts:699
+  return ((js::visit_as<js::String>(js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>(w), [&](const auto& __v121) { return __v121->k; }) == std::string_view("lgl", 3)) ? js::cast<std::variant<bool, double>>(!js::seq(js::get_opt(t, js::ii(0.0)), 0.0)) : js::cast<std::variant<bool, double>>(js::get(t, js::ii(0.0))));  // formulaExpr.ts:700
+};  // formulaExpr.ts:696
+    std::variant<bool, double> co = js::fn_of(opt, "opt")(c);  // formulaExpr.ts:702
+    std::variant<bool, double> so = js::fn_of(opt, "opt")(s);  // formulaExpr.ts:703
     if (js::seq(co, true)) {
-      (origin = js::cast<double>(ok.reduce([&](double m, double t) -> double { return js::Math::min(m, t); }, js::Infinity)));  // formulaExpr.ts:670
-      (offset = ::rs::models::formulaExpr::accurateMean(js::arg_copy(js::cast<js::Array<double>>(ok.map([&](double t) -> double { return (t - origin); })))));  // formulaExpr.ts:671
-      (center = js::cast<js::Opt<double>>((origin + offset)));  // formulaExpr.ts:672
-    }  // formulaExpr.ts:669
+      (origin = js::cast<double>(ok.reduce([&](double m, double t) -> double { return js::Math::min(m, t); }, js::Infinity)));  // formulaExpr.ts:709
+      (offset = ::rs::models::formulaExpr::accurateMean(js::arg_copy(js::cast<js::Array<double>>(ok.map([&](double t) -> double { return (t - origin); })))));  // formulaExpr.ts:710
+      (center = js::cast<js::Opt<double>>((origin + offset)));  // formulaExpr.ts:711
+    }  // formulaExpr.ts:708
     else {
-      (center = (js::seq(co, false) ? js::cast<js::Opt<double>>(js::Null{}) : js::cast<js::Opt<double>>(co)));  // formulaExpr.ts:674
-      (offset = js::nullish<double>(center, [&]() { return 0.0; }));  // formulaExpr.ts:675
+      (center = (js::seq(co, false) ? js::cast<js::Opt<double>>(js::Null{}) : js::cast<js::Opt<double>>(co)));  // formulaExpr.ts:713
+      (offset = js::nullish<double>(center, [&]() { return 0.0; }));  // formulaExpr.ts:714
     }
-    js::Array<double> centred = js::cast<js::Array<double>>(ok.map([&](double t) -> double { return ((t - origin) - offset); }));  // formulaExpr.ts:677
-    double top = js::cast<double>(centred.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0));  // formulaExpr.ts:678
-    (scale = (js::seq(so, true) ? js::cast<js::Opt<double>>((((top == 0.0) ? 0.0 : (top * js::Math::sqrt((js::cast<double>(centred.reduce([&](double a, double b) -> double { return (a + js::pow(((b / top)), 2.0)); }, 0.0)) / ((js::length(ok) - 1.0)))))))) : (js::seq(so, false) ? js::cast<js::Opt<double>>(js::Null{}) : js::cast<js::Opt<double>>(so))));  // formulaExpr.ts:679
-    (js::ref(js::deref(ctx, "state")->state, label) = js::cast<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>>([&]() { auto __o122 = js::make<::rs::_anon::EvalContext_stateValue2>(); __o122->kind = js::String("scale"); __o122->center = center; __o122->scale = scale; __o122->origin = js::cast<js::Opt<double>>(origin); __o122->offset = js::cast<js::Opt<double>>(offset); return __o122; }()));  // formulaExpr.ts:680
+    js::Array<double> centred = js::cast<js::Array<double>>(ok.map([&](double t) -> double { return ((t - origin) - offset); }));  // formulaExpr.ts:716
+    double top = js::cast<double>(centred.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs(v)); }, 0.0));  // formulaExpr.ts:717
+    (scale = (js::seq(so, true) ? js::cast<js::Opt<double>>((((top == 0.0) ? 0.0 : (top * js::Math::sqrt((js::cast<double>(centred.reduce([&](double a, double b) -> double { return (a + js::pow(((b / top)), 2.0)); }, 0.0)) / ((js::length(ok) - 1.0)))))))) : (js::seq(so, false) ? js::cast<js::Opt<double>>(js::Null{}) : js::cast<js::Opt<double>>(so))));  // formulaExpr.ts:718
+    (js::ref(js::deref(ctx, "state")->state, label) = js::cast<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>>([&]() { auto __o122 = js::make<::rs::_anon::EvalContext_stateValue2>(); __o122->kind = js::String("scale"); __o122->center = center; __o122->scale = scale; __o122->origin = js::cast<js::Opt<double>>(origin); __o122->offset = js::cast<js::Opt<double>>(offset); return __o122; }()));  // formulaExpr.ts:719
   }
-  return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o123 = js::make<::rs::_anon::columnValue_Result>(); __o123->k = js::String("num"); __o123->v = js::cast<js::Array<double>>(x.map([&](double t) -> double { return ((((t - origin) - offset)) / (js::nullish<double>(scale, [&]() { return 1.0; }))); })); return __o123; }());  // formulaExpr.ts:682
+  return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o123 = js::make<::rs::_anon::columnValue_Result>(); __o123->k = js::String("num"); __o123->v = js::cast<js::Array<double>>(x.map([&](double t) -> double { return ((((t - origin) - offset)) / (js::nullish<double>(scale, [&]() { return 1.0; }))); })); return __o123; }());  // formulaExpr.ts:721
 }
 
-// formulaExpr.ts:689
+// formulaExpr.ts:728
 double accurateMean(const js::Array<double>& x) {
-  double n = js::length(x);  // formulaExpr.ts:690
-  double m = 0.0;  // formulaExpr.ts:691
+  double n = js::length(x);  // formulaExpr.ts:729
+  double m = 0.0;  // formulaExpr.ts:730
   for (double v : js::arg_copy(x)) {
-    (m += (v / n));  // formulaExpr.ts:692
-  }  // formulaExpr.ts:692
-  double c = 0.0;  // formulaExpr.ts:693
-  for (double v : js::arg_copy(x)) {
-    (c += (((v - m)) / n));  // formulaExpr.ts:694
-  }  // formulaExpr.ts:694
-  return (m + c);  // formulaExpr.ts:695
-}
-
-// formulaExpr.ts:702
-js::Obj<::rs::_anon::polyOrthogonal_Result> polyOrthogonal(const js::Array<double>& x, double degree, const js::Opt<js::Obj<::rs::models::formulaExpr::PolyCoefs>>& coefs) {
-  js::Array<double> alpha = js::hole<js::Array<double>>();  // formulaExpr.ts:703
-  js::Array<double> norm2 = js::hole<js::Array<double>>();  // formulaExpr.ts:704
-  double center = js::NaN;  // formulaExpr.ts:705
-  double scale = js::NaN;  // formulaExpr.ts:706
-  if (js::is_undefined(coefs)) {
-    (center = ::rs::models::formulaExpr::accurateMean(x));  // formulaExpr.ts:708
-    (scale = js::logical_or<double>(js::cast<double>(x.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs((v - center))); }, 0.0)), [&]() { return 1.0; }));  // formulaExpr.ts:709
-    js::Array<double> u = js::cast<js::Array<double>>(x.map([&](double v) -> double { return (((v - center)) / scale); }));  // formulaExpr.ts:710
-    (alpha = js::Array<double>{});  // formulaExpr.ts:711
-    (norm2 = js::Array<double>{1.0, js::length(u)});  // formulaExpr.ts:712
-    js::Array<double> prev = js::cast<js::Array<double>>(u.map([&]() -> double { return 1.0; }));  // formulaExpr.ts:713
-    js::Opt<js::Array<double>> cur = js::hole<js::Opt<js::Array<double>>>();  // formulaExpr.ts:714
-    for (double d = 0.0; (d < degree); d++) {
-      js::Array<double> p = js::nullish<js::Array<double>>(cur, [&]() { return prev; });  // formulaExpr.ts:716
-      double s2 = js::cast<double>(p.reduce([&](double a, double v) -> double { return (a + (v * v)); }, 0.0));  // formulaExpr.ts:717
-      alpha.push((js::cast<double>(u.reduce([&](double a, double v, double i) -> double { return (a + ((v * js::get(p, js::ii(i))) * js::get(p, js::ii(i)))); }, 0.0)) / s2));  // formulaExpr.ts:718
-      js::Array<double> nxt = js::cast<js::Array<double>>(u.map([&](double v, double i) -> double { return ((((v - js::get(alpha, js::ii(d)))) * js::get(p, js::ii(i))) - ((js::is_undefined(cur) ? 0.0 : (((js::get(norm2, js::ii((d + 1.0))) / js::get(norm2, js::ii(d)))) * js::get(prev, js::ii(i)))))); }));  // formulaExpr.ts:719
-      norm2.push(js::cast<double>(nxt.reduce([&](double a, double v) -> double { return (a + (v * v)); }, 0.0)));  // formulaExpr.ts:720
-      if (!js::is_undefined(cur)) {
-        (prev = js::cast<js::Array<double>>(cur));  // formulaExpr.ts:721
-      }  // formulaExpr.ts:721
-      (cur = js::cast<js::Opt<js::Array<double>>>(nxt));  // formulaExpr.ts:722
-    }  // formulaExpr.ts:715
-  }  // formulaExpr.ts:707
-  else {
-    ([&]() { auto __d124 = js::cast<js::Obj<::rs::models::formulaExpr::PolyCoefs>>(coefs); alpha = js::deref(__d124, "alpha")->alpha; norm2 = js::deref(__d124, "norm2")->norm2; center = js::deref(__d124, "center")->center; scale = js::deref(__d124, "scale")->scale; }());  // formulaExpr.ts:724
-  }
-  js::Array<js::Array<double>> cols = js::Array_from_length<js::Array<double>>(degree, [&]() -> js::Array<double> { return js::Array<double>::of_length(js::length(x)); });  // formulaExpr.ts:725
-  x.forEach([&](double xv, double i) -> void {
-  double u = (((xv - center)) / scale);  // formulaExpr.ts:727
-  double pm = 1.0;  // formulaExpr.ts:728
-  double p = (u - js::get(alpha, js::ii(0.0)));  // formulaExpr.ts:729
-  (js::ref(js::ref_row(cols, js::ii(0.0)), js::ii(i)) = (p / js::Math::sqrt(js::get(norm2, js::ii(2.0)))));  // formulaExpr.ts:730
-  for (double d = 1.0; (d < degree); d++) {
-    double pn = ((((u - js::get(alpha, js::ii(d)))) * p) - (((js::get(norm2, js::ii((d + 1.0))) / js::get(norm2, js::ii(d)))) * pm));  // formulaExpr.ts:732
-    (pm = p);  // formulaExpr.ts:733
-    (p = pn);  // formulaExpr.ts:734
-    (js::ref(js::ref_row(cols, js::ii(d)), js::ii(i)) = (p / js::Math::sqrt(js::get(norm2, js::ii((d + 2.0))))));  // formulaExpr.ts:735
+    (m += (v / n));  // formulaExpr.ts:731
   }  // formulaExpr.ts:731
-});  // formulaExpr.ts:726
-  return [&]() { auto __o125 = js::make<::rs::_anon::polyOrthogonal_Result>(); __o125->cols = cols; __o125->coefs = [&]() { auto __o126 = js::make<::rs::models::formulaExpr::PolyCoefs>(); __o126->alpha = alpha; __o126->norm2 = norm2; __o126->center = center; __o126->scale = scale; return __o126; }(); return __o125; }();  // formulaExpr.ts:738
+  double c = 0.0;  // formulaExpr.ts:732
+  for (double v : js::arg_copy(x)) {
+    (c += (((v - m)) / n));  // formulaExpr.ts:733
+  }  // formulaExpr.ts:733
+  return (m + c);  // formulaExpr.ts:734
 }
 
 // formulaExpr.ts:741
+js::Obj<::rs::_anon::polyOrthogonal_Result> polyOrthogonal(const js::Array<double>& x, double degree, const js::Opt<js::Obj<::rs::models::formulaExpr::PolyCoefs>>& coefs) {
+  js::Array<double> alpha = js::hole<js::Array<double>>();  // formulaExpr.ts:742
+  js::Array<double> norm2 = js::hole<js::Array<double>>();  // formulaExpr.ts:743
+  double center = js::NaN;  // formulaExpr.ts:744
+  double scale = js::NaN;  // formulaExpr.ts:745
+  if (js::is_undefined(coefs)) {
+    (center = ::rs::models::formulaExpr::accurateMean(x));  // formulaExpr.ts:747
+    (scale = js::logical_or<double>(js::cast<double>(x.reduce([&](double m, double v) -> double { return js::Math::max(m, js::Math::abs((v - center))); }, 0.0)), [&]() { return 1.0; }));  // formulaExpr.ts:748
+    js::Array<double> u = js::cast<js::Array<double>>(x.map([&](double v) -> double { return (((v - center)) / scale); }));  // formulaExpr.ts:749
+    (alpha = js::Array<double>{});  // formulaExpr.ts:750
+    (norm2 = js::Array<double>{1.0, js::length(u)});  // formulaExpr.ts:751
+    js::Array<double> prev = js::cast<js::Array<double>>(u.map([&]() -> double { return 1.0; }));  // formulaExpr.ts:752
+    js::Opt<js::Array<double>> cur = js::hole<js::Opt<js::Array<double>>>();  // formulaExpr.ts:753
+    for (double d = 0.0; (d < degree); d++) {
+      js::Array<double> p = js::nullish<js::Array<double>>(cur, [&]() { return prev; });  // formulaExpr.ts:755
+      double s2 = js::cast<double>(p.reduce([&](double a, double v) -> double { return (a + (v * v)); }, 0.0));  // formulaExpr.ts:756
+      alpha.push((js::cast<double>(u.reduce([&](double a, double v, double i) -> double { return (a + ((v * js::get(p, js::ii(i))) * js::get(p, js::ii(i)))); }, 0.0)) / s2));  // formulaExpr.ts:757
+      js::Array<double> nxt = js::cast<js::Array<double>>(u.map([&](double v, double i) -> double { return ((((v - js::get(alpha, js::ii(d)))) * js::get(p, js::ii(i))) - ((js::is_undefined(cur) ? 0.0 : (((js::get(norm2, js::ii((d + 1.0))) / js::get(norm2, js::ii(d)))) * js::get(prev, js::ii(i)))))); }));  // formulaExpr.ts:758
+      norm2.push(js::cast<double>(nxt.reduce([&](double a, double v) -> double { return (a + (v * v)); }, 0.0)));  // formulaExpr.ts:759
+      if (!js::is_undefined(cur)) {
+        (prev = js::cast<js::Array<double>>(cur));  // formulaExpr.ts:760
+      }  // formulaExpr.ts:760
+      (cur = js::cast<js::Opt<js::Array<double>>>(nxt));  // formulaExpr.ts:761
+    }  // formulaExpr.ts:754
+  }  // formulaExpr.ts:746
+  else {
+    ([&]() { auto __d124 = js::cast<js::Obj<::rs::models::formulaExpr::PolyCoefs>>(coefs); alpha = js::deref(__d124, "alpha")->alpha; norm2 = js::deref(__d124, "norm2")->norm2; center = js::deref(__d124, "center")->center; scale = js::deref(__d124, "scale")->scale; }());  // formulaExpr.ts:763
+  }
+  js::Array<js::Array<double>> cols = js::Array_from_length<js::Array<double>>(degree, [&]() -> js::Array<double> { return js::Array<double>::of_length(js::length(x)); });  // formulaExpr.ts:764
+  x.forEach([&](double xv, double i) -> void {
+  double u = (((xv - center)) / scale);  // formulaExpr.ts:766
+  double pm = 1.0;  // formulaExpr.ts:767
+  double p = (u - js::get(alpha, js::ii(0.0)));  // formulaExpr.ts:768
+  (js::ref(js::ref_row(cols, js::ii(0.0)), js::ii(i)) = (p / js::Math::sqrt(js::get(norm2, js::ii(2.0)))));  // formulaExpr.ts:769
+  for (double d = 1.0; (d < degree); d++) {
+    double pn = ((((u - js::get(alpha, js::ii(d)))) * p) - (((js::get(norm2, js::ii((d + 1.0))) / js::get(norm2, js::ii(d)))) * pm));  // formulaExpr.ts:771
+    (pm = p);  // formulaExpr.ts:772
+    (p = pn);  // formulaExpr.ts:773
+    (js::ref(js::ref_row(cols, js::ii(d)), js::ii(i)) = (p / js::Math::sqrt(js::get(norm2, js::ii((d + 2.0))))));  // formulaExpr.ts:774
+  }  // formulaExpr.ts:770
+});  // formulaExpr.ts:765
+  return [&]() { auto __o125 = js::make<::rs::_anon::polyOrthogonal_Result>(); __o125->cols = cols; __o125->coefs = [&]() { auto __o126 = js::make<::rs::models::formulaExpr::PolyCoefs>(); __o126->alpha = alpha; __o126->norm2 = norm2; __o126->center = center; __o126->scale = scale; return __o126; }(); return __o125; }();  // formulaExpr.ts:777
+}
+
+// formulaExpr.ts:780
 std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> evalPoly(const js::Obj<::rs::_anon::parseExpr_Result5>& e, const js::String& label, const js::Obj<::rs::models::formulaExpr::EvalContext>& ctx) {
-  auto __d127 = ::rs::models::formulaExpr::matchArgs(e, js::arg_copy(js::Array<js::String>{js::String("x"), js::String("degree"), js::String("coefs"), js::String("raw")}), js::cast<js::Opt<bool>>(true));  // formulaExpr.ts:742
+  auto __d127 = ::rs::models::formulaExpr::matchArgs(e, js::arg_copy(js::Array<js::String>{js::String("x"), js::String("degree"), js::String("coefs"), js::String("raw")}), js::cast<js::Opt<bool>>(true));  // formulaExpr.ts:781
   js::Dict<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> named = js::deref(__d127, "named")->named;
   js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> rest = js::deref(__d127, "rest")->rest;
   if (!js::is_undefined(js::get_opt(named, js::String("coefs")))) {
-    throw js::RangeError(js::String("poly()'s coefs argument is not supported in a formula"));  // formulaExpr.ts:743
-  }  // formulaExpr.ts:743
+    throw js::RangeError(js::String("poly()'s coefs argument is not supported in a formula"));  // formulaExpr.ts:782
+  }  // formulaExpr.ts:782
   if (js::is_undefined(js::get_opt(named, js::String("x")))) {
-    throw js::RangeError(js::String("argument \"x\" is missing in poly()"));  // formulaExpr.ts:744
-  }  // formulaExpr.ts:744
-  js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> degExpr = js::get_opt(named, js::String("degree"));  // formulaExpr.ts:745
-  js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> varExprs = js::array_lit<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>{js::get(named, js::String("x")), js::spread(rest)}.a;  // formulaExpr.ts:746
+    throw js::RangeError(js::String("argument \"x\" is missing in poly()"));  // formulaExpr.ts:783
+  }  // formulaExpr.ts:783
+  js::Opt<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> degExpr = js::get_opt(named, js::String("degree"));  // formulaExpr.ts:784
+  js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> varExprs = js::array_lit<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>{js::get(named, js::String("x")), js::spread(rest)}.a;  // formulaExpr.ts:785
   if (((js::is_undefined(degExpr) && (js::length(rest) == 1.0)) && (js::length(::rs::models::formulaExpr::exprVariables(js::arg_copy(js::get(rest, js::ii(0.0))))) == 0.0))) {
-    (degExpr = js::get_opt(rest, js::ii(0.0)));  // formulaExpr.ts:749
-    (varExprs = js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>{js::get(named, js::String("x"))});  // formulaExpr.ts:750
-  }  // formulaExpr.ts:748
-  js::Array<double> degree = js::nullish<js::Array<double>>(::rs::models::formulaExpr::numberArg(degExpr, ctx, js::arg_copy(js::String("poly()'s degree"))), [&]() { return js::Array<double>{1.0}; });  // formulaExpr.ts:752
-  bool raw = ::rs::models::formulaExpr::boolArg(js::arg_copy(js::get_opt(named, js::String("raw"))), ctx, false, js::arg_copy(js::String("poly()'s raw")));  // formulaExpr.ts:753
+    (degExpr = js::get_opt(rest, js::ii(0.0)));  // formulaExpr.ts:788
+    (varExprs = js::Array<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>>{js::get(named, js::String("x"))});  // formulaExpr.ts:789
+  }  // formulaExpr.ts:787
+  js::Array<double> degree = js::nullish<js::Array<double>>(::rs::models::formulaExpr::numberArg(degExpr, ctx, js::arg_copy(js::String("poly()'s degree"))), [&]() { return js::Array<double>{1.0}; });  // formulaExpr.ts:791
+  bool raw = ::rs::models::formulaExpr::boolArg(js::arg_copy(js::get_opt(named, js::String("raw"))), ctx, false, js::arg_copy(js::String("poly()'s raw")));  // formulaExpr.ts:792
   if ((((js::length(degree) != 1.0) || !((js::get(degree, js::ii(0.0)) >= 1.0))) || !js::Number::isInteger(js::get(degree, js::ii(0.0))))) {
-    throw js::RangeError(js::String("'degree' must be at least 1"));  // formulaExpr.ts:754
-  }  // formulaExpr.ts:754
-  double D = js::get(degree, js::ii(0.0));  // formulaExpr.ts:755
-  js::Array<js::Array<double>> xs = js::cast<js::Array<js::Array<double>>>(varExprs.map([&](std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> v) -> js::Array<double> { return ::rs::models::formulaExpr::asNumbers(js::arg_copy(::rs::models::formulaExpr::evalExpr(v, js::arg_copy(ctx))), js::arg_copy(js::String("poly()"))); }));  // formulaExpr.ts:756
+    throw js::RangeError(js::String("'degree' must be at least 1"));  // formulaExpr.ts:793
+  }  // formulaExpr.ts:793
+  double D = js::get(degree, js::ii(0.0));  // formulaExpr.ts:794
+  js::Array<js::Array<double>> xs = js::cast<js::Array<js::Array<double>>>(varExprs.map([&](std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>> v) -> js::Array<double> { return ::rs::models::formulaExpr::asNumbers(js::arg_copy(::rs::models::formulaExpr::evalExpr(v, js::arg_copy(ctx))), js::arg_copy(js::String("poly()"))); }));  // formulaExpr.ts:795
   if (xs.some([&](js::Array<double> x) -> bool { return (js::length(x) != js::length(js::get(xs, js::ii(0.0)))); })) {
-    throw js::RangeError(js::String("poly(): the variables' lengths differ (with several variables, give the degree by name: degree = 2)"));  // formulaExpr.ts:758
-  }  // formulaExpr.ts:758
-  js::Opt<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>> prior = js::get_opt(js::deref(ctx, "state")->state, label);  // formulaExpr.ts:759
-  bool predicting = (js::seq([&]() -> js::Opt<js::String> { auto __o128 = prior; if (js::is_nullish(__o128)) return js::cast<js::Opt<js::String>>(js::undefined); return js::visit_as<js::Opt<js::String>>(js::cast<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>>(__o128), [&](const auto& __v129) { return __v129->kind; }); }(), js::String("poly")) && ((js::deref(ctx, "predicting")->predicting || js::seq(js::deref(ctx, "subset")->subset, true))));  // formulaExpr.ts:760
+    throw js::RangeError(js::String("poly(): the variables' lengths differ (with several variables, give the degree by name: degree = 2)"));  // formulaExpr.ts:797
+  }  // formulaExpr.ts:797
+  js::Opt<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>> prior = js::get_opt(js::deref(ctx, "state")->state, label);  // formulaExpr.ts:798
+  bool predicting = (js::seq([&]() -> js::Opt<js::String> { auto __o128 = prior; if (js::is_nullish(__o128)) return js::cast<js::Opt<js::String>>(js::undefined); return js::visit_as<js::Opt<js::String>>(js::cast<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>>(__o128), [&](const auto& __v129) { return __v129->kind; }); }(), js::String("poly")) && ((js::deref(ctx, "predicting")->predicting || js::seq(js::deref(ctx, "subset")->subset, true))));  // formulaExpr.ts:799
   if ((!predicting && xs.some([&](js::Array<double> x) -> bool { return x.some([&](double t) -> bool { return js::Number::isNaN(t); }); }))) {
-    throw js::RangeError(js::String("missing values are not allowed in 'poly'"));  // formulaExpr.ts:761
-  }  // formulaExpr.ts:761
-  js::Array<js::Array<js::Array<double>>> bases = js::Array<js::Array<js::Array<double>>>{};  // formulaExpr.ts:762
-  js::Array<js::Obj<::rs::models::formulaExpr::PolyCoefs>> coefs = js::Array<js::Obj<::rs::models::formulaExpr::PolyCoefs>>{};  // formulaExpr.ts:763
+    throw js::RangeError(js::String("missing values are not allowed in 'poly'"));  // formulaExpr.ts:800
+  }  // formulaExpr.ts:800
+  js::Array<js::Array<js::Array<double>>> bases = js::Array<js::Array<js::Array<double>>>{};  // formulaExpr.ts:801
+  js::Array<js::Obj<::rs::models::formulaExpr::PolyCoefs>> coefs = js::Array<js::Obj<::rs::models::formulaExpr::PolyCoefs>>{};  // formulaExpr.ts:802
   xs.forEach([&](js::Array<double> x, double k) -> void {
   if (raw) {
-    bases.push(js::Array_from_length<js::Array<double>>(D, [&](js::Value _u, double d) -> js::Array<double> { return js::cast<js::Array<double>>(x.map([&](double t) -> double { return js::pow(t, ((d + 1.0))); })); }));  // formulaExpr.ts:766
-    return;  // formulaExpr.ts:767
-  }  // formulaExpr.ts:765
+    bases.push(js::Array_from_length<js::Array<double>>(D, [&](js::Value _u, double d) -> js::Array<double> { return js::cast<js::Array<double>>(x.map([&](double t) -> double { return js::pow(t, ((d + 1.0))); })); }));  // formulaExpr.ts:805
+    return;  // formulaExpr.ts:806
+  }  // formulaExpr.ts:804
   if ((!predicting && (js::Set<double>(x).size() <= D))) {
-    throw js::RangeError(js::String("'degree' must be less than number of unique points"));  // formulaExpr.ts:769
-  }  // formulaExpr.ts:769
-  js::Obj<::rs::_anon::polyOrthogonal_Result> r = ::rs::models::formulaExpr::polyOrthogonal(x, D, js::arg_copy((predicting ? js::get_opt(js::deref((js::cast<js::Obj<::rs::_anon::evalPoly_Anon>>(prior)), "coefs")->coefs, js::ii(k)) : js::cast<js::Opt<js::Obj<::rs::models::formulaExpr::PolyCoefs>>>(js::undefined))));  // formulaExpr.ts:770
-  bases.push(js::deref(r, "cols")->cols);  // formulaExpr.ts:771
-  coefs.push(js::deref(r, "coefs")->coefs);  // formulaExpr.ts:772
-});  // formulaExpr.ts:764
+    throw js::RangeError(js::String("'degree' must be less than number of unique points"));  // formulaExpr.ts:808
+  }  // formulaExpr.ts:808
+  js::Obj<::rs::_anon::polyOrthogonal_Result> r = ::rs::models::formulaExpr::polyOrthogonal(x, D, js::arg_copy((predicting ? js::get_opt(js::deref((js::cast<js::Obj<::rs::_anon::evalPoly_Anon>>(prior)), "coefs")->coefs, js::ii(k)) : js::cast<js::Opt<js::Obj<::rs::models::formulaExpr::PolyCoefs>>>(js::undefined))));  // formulaExpr.ts:809
+  bases.push(js::deref(r, "cols")->cols);  // formulaExpr.ts:810
+  coefs.push(js::deref(r, "coefs")->coefs);  // formulaExpr.ts:811
+});  // formulaExpr.ts:803
   if (!predicting) {
-    (js::ref(js::deref(ctx, "state")->state, label) = js::cast<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>>((raw ? [&]() { auto __o130 = js::make<::rs::_anon::EvalContext_stateValue>(); __o130->kind = js::String("poly"); __o130->raw = raw; __o130->degree = js::Array<double>{D}; return __o130; }() : [&]() { auto __o131 = js::make<::rs::_anon::EvalContext_stateValue>(); __o131->kind = js::String("poly"); __o131->raw = raw; __o131->degree = js::Array<double>{D}; __o131->coefs = js::cast<js::Opt<js::Array<js::Obj<::rs::models::formulaExpr::PolyCoefs>>>>(coefs); return __o131; }())));  // formulaExpr.ts:774
-  }  // formulaExpr.ts:774
+    (js::ref(js::deref(ctx, "state")->state, label) = js::cast<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>>((raw ? [&]() { auto __o130 = js::make<::rs::_anon::EvalContext_stateValue>(); __o130->kind = js::String("poly"); __o130->raw = raw; __o130->degree = js::Array<double>{D}; return __o130; }() : [&]() { auto __o131 = js::make<::rs::_anon::EvalContext_stateValue>(); __o131->kind = js::String("poly"); __o131->raw = raw; __o131->degree = js::Array<double>{D}; __o131->coefs = js::cast<js::Opt<js::Array<js::Obj<::rs::models::formulaExpr::PolyCoefs>>>>(coefs); return __o131; }())));  // formulaExpr.ts:813
+  }  // formulaExpr.ts:813
   if ((js::length(xs) == 1.0)) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o132 = js::make<::rs::_anon::columnValue_Result5>(); __o132->k = js::String("mat"); __o132->cols = js::get(bases, js::ii(0.0)); __o132->names = js::cast<js::Array<js::String>>(js::get(bases, js::ii(0.0)).map([&](js::Array<double> _u, double d) -> js::String { return js::to_string((d + 1.0)); })); return __o132; }());  // formulaExpr.ts:775
-  }  // formulaExpr.ts:775
-  double n = js::length(js::get(xs, js::ii(0.0)));  // formulaExpr.ts:777
-  js::Array<js::Array<double>> order = js::Array<js::Array<double>>{};  // formulaExpr.ts:779
+    return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o132 = js::make<::rs::_anon::columnValue_Result5>(); __o132->k = js::String("mat"); __o132->cols = js::get(bases, js::ii(0.0)); __o132->names = js::cast<js::Array<js::String>>(js::get(bases, js::ii(0.0)).map([&](js::Array<double> _u, double d) -> js::String { return js::to_string((d + 1.0)); })); return __o132; }());  // formulaExpr.ts:814
+  }  // formulaExpr.ts:814
+  double n = js::length(js::get(xs, js::ii(0.0)));  // formulaExpr.ts:816
+  js::Array<js::Array<double>> order = js::Array<js::Array<double>>{};  // formulaExpr.ts:818
   std::function<void(double, js::Array<double>)> rec = [&](double k, js::Array<double> acc) -> void {
   if ((k == js::length(xs))) {
-    double tot = js::cast<double>(acc.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // formulaExpr.ts:782
+    double tot = js::cast<double>(acc.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // formulaExpr.ts:821
     if (((tot >= 1.0) && (tot <= D))) {
-      order.push(acc.slice());  // formulaExpr.ts:783
-    }  // formulaExpr.ts:783
-    return;  // formulaExpr.ts:784
-  }  // formulaExpr.ts:781
+      order.push(acc.slice());  // formulaExpr.ts:822
+    }  // formulaExpr.ts:822
+    return;  // formulaExpr.ts:823
+  }  // formulaExpr.ts:820
   for (double d = 0.0; (d <= D); d++) {
-    js::fn_of(rec, "rec")((k + 1.0), js::array_lit<double>{js::spread(acc), d}.a);  // formulaExpr.ts:786
-  }  // formulaExpr.ts:786
-};  // formulaExpr.ts:780
-  js::fn_of(rec, "rec")(0.0, js::Array<double>{});  // formulaExpr.ts:788
+    js::fn_of(rec, "rec")((k + 1.0), js::array_lit<double>{js::spread(acc), d}.a);  // formulaExpr.ts:825
+  }  // formulaExpr.ts:825
+};  // formulaExpr.ts:819
+  js::fn_of(rec, "rec")(0.0, js::Array<double>{});  // formulaExpr.ts:827
   order.sort([&](js::Array<double> a, js::Array<double> b) -> double {
   for (double k = (js::length(a) - 1.0); (k >= 0.0); k--) {
     if (!js::seq(js::get_opt(a, js::ii(k)), js::get_opt(b, js::ii(k)))) {
-      return (js::get(a, js::ii(k)) - js::get(b, js::ii(k)));  // formulaExpr.ts:791
-    }  // formulaExpr.ts:791
-  }  // formulaExpr.ts:791
-  return 0.0;  // formulaExpr.ts:792
-});  // formulaExpr.ts:790
-  js::Array<js::Array<double>> cols = js::cast<js::Array<js::Array<double>>>(order.map([&](js::Array<double> ds) -> js::Array<double> { return js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return js::cast<double>(ds.reduce([&](double p, double d, double k) -> double { return (((d == 0.0) ? p : (p * js::get(js::get_row(js::get_row(bases, js::ii(k)), (d - 1.0)), js::ii(i))))); }, 1.0)); }); }));  // formulaExpr.ts:794
-  return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o133 = js::make<::rs::_anon::columnValue_Result5>(); __o133->k = js::String("mat"); __o133->cols = cols; __o133->names = js::cast<js::Array<js::String>>(order.map([&](js::Array<double> ds) -> js::String { return ds.join(js::String(".")); })); return __o133; }());  // formulaExpr.ts:795
+      return (js::get(a, js::ii(k)) - js::get(b, js::ii(k)));  // formulaExpr.ts:830
+    }  // formulaExpr.ts:830
+  }  // formulaExpr.ts:830
+  return 0.0;  // formulaExpr.ts:831
+});  // formulaExpr.ts:829
+  js::Array<js::Array<double>> cols = js::cast<js::Array<js::Array<double>>>(order.map([&](js::Array<double> ds) -> js::Array<double> { return js::Array_from_length<double>(n, [&](js::Value _u, double i) -> double { return js::cast<double>(ds.reduce([&](double p, double d, double k) -> double { return (((d == 0.0) ? p : (p * js::get(js::get_row(js::get_row(bases, js::ii(k)), (d - 1.0)), js::ii(i))))); }, 1.0)); }); }));  // formulaExpr.ts:833
+  return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o133 = js::make<::rs::_anon::columnValue_Result5>(); __o133->k = js::String("mat"); __o133->cols = cols; __o133->names = js::cast<js::Array<js::String>>(order.map([&](js::Array<double> ds) -> js::String { return ds.join(js::String(".")); })); return __o133; }());  // formulaExpr.ts:834
 }
 
-// formulaExpr.ts:802
+// formulaExpr.ts:841
 double quantile7(const js::Array<double>& sorted, double p) {
-  double h = (((js::length(sorted) - 1.0)) * p);  // formulaExpr.ts:803
-  double lo = js::Math::floor(h);  // formulaExpr.ts:804
-  double a = js::get(sorted, lo);  // formulaExpr.ts:805
-  double b = js::get(sorted, js::Math::min((lo + 1.0), (js::length(sorted) - 1.0)));  // formulaExpr.ts:806
-  return ((h == lo) ? a : (a + (((h - lo)) * ((b - a)))));  // formulaExpr.ts:807
+  double h = (((js::length(sorted) - 1.0)) * p);  // formulaExpr.ts:842
+  double lo = js::Math::floor(h);  // formulaExpr.ts:843
+  double a = js::get(sorted, lo);  // formulaExpr.ts:844
+  double b = js::get(sorted, js::Math::min((lo + 1.0), (js::length(sorted) - 1.0)));  // formulaExpr.ts:845
+  return ((h == lo) ? a : (a + (((h - lo)) * ((b - a)))));  // formulaExpr.ts:846
 }
 
-// formulaExpr.ts:814
+// formulaExpr.ts:853
 js::Array<double> bsplineValues(const js::Array<double>& t, double ord, double u, js::Opt<double> deriv__arg) {
   double deriv = js::defaulted<double>(deriv__arg, [&]() { return 0.0; });
-  double ncol = (js::length(t) - ord);  // formulaExpr.ts:815
-  double i = (ord - 1.0);  // formulaExpr.ts:816
+  double ncol = (js::length(t) - ord);  // formulaExpr.ts:854
+  double i = (ord - 1.0);  // formulaExpr.ts:855
   while (((i < (ncol - 1.0)) && (u >= js::get(t, (i + 1.0))))) {
-    i++;  // formulaExpr.ts:817
-  }  // formulaExpr.ts:817
-  double m = (js::length(t) - 1.0);  // formulaExpr.ts:818
-  js::Array<double> N = js::Array<double>::of_length(m).fill(0.0);  // formulaExpr.ts:819
-  (js::ref(N, i) = 1.0);  // formulaExpr.ts:820
-  double low = (ord - deriv);  // formulaExpr.ts:821
+    i++;  // formulaExpr.ts:856
+  }  // formulaExpr.ts:856
+  double m = (js::length(t) - 1.0);  // formulaExpr.ts:857
+  js::Array<double> N = js::Array<double>::of_length(m).fill(0.0);  // formulaExpr.ts:858
+  (js::ref(N, i) = 1.0);  // formulaExpr.ts:859
+  double low = (ord - deriv);  // formulaExpr.ts:860
   for (double k = 2.0; (k <= low); k++) {
-    js::Array<double> nx = js::Array<double>::of_length(((m - k) + 1.0)).fill(0.0);  // formulaExpr.ts:823
+    js::Array<double> nx = js::Array<double>::of_length(((m - k) + 1.0)).fill(0.0);  // formulaExpr.ts:862
     for (double j = 0.0; (j < js::length(nx)); j++) {
-      double d1 = (js::get(t, js::ii(((j + k) - 1.0))) - js::get(t, js::ii(j)));  // formulaExpr.ts:825
-      double d2 = (js::get(t, js::ii((j + k))) - js::get(t, js::ii((j + 1.0))));  // formulaExpr.ts:826
-      (js::ref(nx, js::ii(j)) = ((((d1 > 0.0) ? (((((u - js::get(t, js::ii(j)))) / d1)) * js::get(N, js::ii(j))) : 0.0)) + (((d2 > 0.0) ? (((((js::get(t, js::ii((j + k))) - u)) / d2)) * js::get(N, js::ii((j + 1.0)))) : 0.0))));  // formulaExpr.ts:827
-    }  // formulaExpr.ts:824
-    (N = nx);  // formulaExpr.ts:829
-  }  // formulaExpr.ts:822
+      double d1 = (js::get(t, js::ii(((j + k) - 1.0))) - js::get(t, js::ii(j)));  // formulaExpr.ts:864
+      double d2 = (js::get(t, js::ii((j + k))) - js::get(t, js::ii((j + 1.0))));  // formulaExpr.ts:865
+      (js::ref(nx, js::ii(j)) = ((((d1 > 0.0) ? (((((u - js::get(t, js::ii(j)))) / d1)) * js::get(N, js::ii(j))) : 0.0)) + (((d2 > 0.0) ? (((((js::get(t, js::ii((j + k))) - u)) / d2)) * js::get(N, js::ii((j + 1.0)))) : 0.0))));  // formulaExpr.ts:866
+    }  // formulaExpr.ts:863
+    (N = nx);  // formulaExpr.ts:868
+  }  // formulaExpr.ts:861
   for (double k = js::Math::max((low + 1.0), 2.0); (k <= ord); k++) {
-    js::Array<double> nx = js::Array<double>::of_length(((m - k) + 1.0)).fill(0.0);  // formulaExpr.ts:832
+    js::Array<double> nx = js::Array<double>::of_length(((m - k) + 1.0)).fill(0.0);  // formulaExpr.ts:871
     for (double j = 0.0; (j < js::length(nx)); j++) {
-      double d1 = (js::get(t, ((j + k) - 1.0)) - js::get(t, js::ii(j)));  // formulaExpr.ts:834
-      double d2 = (js::get(t, (j + k)) - js::get(t, js::ii((j + 1.0))));  // formulaExpr.ts:835
-      (js::ref(nx, js::ii(j)) = (((k - 1.0)) * (((((d1 > 0.0) ? (js::get(N, js::ii(j)) / d1) : 0.0)) - (((d2 > 0.0) ? (js::get(N, js::ii((j + 1.0))) / d2) : 0.0))))));  // formulaExpr.ts:836
-    }  // formulaExpr.ts:833
-    (N = nx);  // formulaExpr.ts:838
-  }  // formulaExpr.ts:831
+      double d1 = (js::get(t, ((j + k) - 1.0)) - js::get(t, js::ii(j)));  // formulaExpr.ts:873
+      double d2 = (js::get(t, (j + k)) - js::get(t, js::ii((j + 1.0))));  // formulaExpr.ts:874
+      (js::ref(nx, js::ii(j)) = (((k - 1.0)) * (((((d1 > 0.0) ? (js::get(N, js::ii(j)) / d1) : 0.0)) - (((d2 > 0.0) ? (js::get(N, js::ii((j + 1.0))) / d2) : 0.0))))));  // formulaExpr.ts:875
+    }  // formulaExpr.ts:872
+    (N = nx);  // formulaExpr.ts:877
+  }  // formulaExpr.ts:870
   if ((deriv >= ord)) {
-    return js::Array<double>::of_length(ncol).fill(0.0);  // formulaExpr.ts:840
-  }  // formulaExpr.ts:840
-  return N.slice(0.0, js::cast<js::Opt<double>>(ncol));  // formulaExpr.ts:841
+    return js::Array<double>::of_length(ncol).fill(0.0);  // formulaExpr.ts:879
+  }  // formulaExpr.ts:879
+  return N.slice(0.0, js::cast<js::Opt<double>>(ncol));  // formulaExpr.ts:880
 }
 
-// formulaExpr.ts:845
+// formulaExpr.ts:884
 js::Array<double> basisAt(const js::Array<double>& t, double ord, double u, double lo, double hi, double order) {
   if (((u >= lo) && (u <= hi))) {
-    return ::rs::models::formulaExpr::bsplineValues(t, ord, u);  // formulaExpr.ts:846
-  }  // formulaExpr.ts:846
-  double b = ((u < lo) ? lo : hi);  // formulaExpr.ts:847
-  double h = (u - b);  // formulaExpr.ts:848
-  js::Array<double> out = ::rs::models::formulaExpr::bsplineValues(t, ord, b);  // formulaExpr.ts:849
-  double f = 1.0;  // formulaExpr.ts:850
+    return ::rs::models::formulaExpr::bsplineValues(t, ord, u);  // formulaExpr.ts:885
+  }  // formulaExpr.ts:885
+  double b = ((u < lo) ? lo : hi);  // formulaExpr.ts:886
+  double h = (u - b);  // formulaExpr.ts:887
+  js::Array<double> out = ::rs::models::formulaExpr::bsplineValues(t, ord, b);  // formulaExpr.ts:888
+  double f = 1.0;  // formulaExpr.ts:889
   for (double d = 1.0; (d <= order); d++) {
-    (f *= (h / d));  // formulaExpr.ts:852
-    js::Array<double> dv = ::rs::models::formulaExpr::bsplineValues(t, ord, b, js::cast<js::Opt<double>>(d));  // formulaExpr.ts:853
+    (f *= (h / d));  // formulaExpr.ts:891
+    js::Array<double> dv = ::rs::models::formulaExpr::bsplineValues(t, ord, b, js::cast<js::Opt<double>>(d));  // formulaExpr.ts:892
     for (double c = 0.0; (c < js::length(out)); c++) {
-      (js::ref(out, js::ii(c)) += (f * js::get(dv, js::ii(c))));  // formulaExpr.ts:854
-    }  // formulaExpr.ts:854
-  }  // formulaExpr.ts:851
-  return out;  // formulaExpr.ts:856
+      (js::ref(out, js::ii(c)) += (f * js::get(dv, js::ii(c))));  // formulaExpr.ts:893
+    }  // formulaExpr.ts:893
+  }  // formulaExpr.ts:890
+  return out;  // formulaExpr.ts:895
 }
 
-// formulaExpr.ts:860
+// formulaExpr.ts:899
 js::Array<js::Array<double>> nullSpaceQ(const js::Array<double>& c1, const js::Array<double>& c2) {
-  double n = js::length(c1);  // formulaExpr.ts:861
-  js::Array<js::Array<double>> X = js::cast<js::Array<js::Array<double>>>(c1.map([&](double v, double i) -> js::Array<double> { return js::Array<double>{v, js::get(c2, js::ii(i))}; }));  // formulaExpr.ts:862
-  js::Array<double> qraux = js::Array<double>{};  // formulaExpr.ts:863
+  double n = js::length(c1);  // formulaExpr.ts:900
+  js::Array<js::Array<double>> X = js::cast<js::Array<js::Array<double>>>(c1.map([&](double v, double i) -> js::Array<double> { return js::Array<double>{v, js::get(c2, js::ii(i))}; }));  // formulaExpr.ts:901
+  js::Array<double> qraux = js::Array<double>{};  // formulaExpr.ts:902
   for (double l = 0.0; (l < 2.0); l++) {
-    double nrm = 0.0;  // formulaExpr.ts:865
+    double nrm = 0.0;  // formulaExpr.ts:904
     for (double i = l; (i < n); i++) {
-      (nrm += js::pow(js::get(js::get_row(X, js::ii(i)), js::ii(l)), 2.0));  // formulaExpr.ts:866
-    }  // formulaExpr.ts:866
-    (nrm = js::Math::sqrt(nrm));  // formulaExpr.ts:867
+      (nrm += js::pow(js::get(js::get_row(X, js::ii(i)), js::ii(l)), 2.0));  // formulaExpr.ts:905
+    }  // formulaExpr.ts:905
+    (nrm = js::Math::sqrt(nrm));  // formulaExpr.ts:906
     if ((nrm == 0.0)) {
-      (js::ref(qraux, js::ii(l)) = 0.0);  // formulaExpr.ts:869
+      (js::ref(qraux, js::ii(l)) = 0.0);  // formulaExpr.ts:908
       continue;
-    }  // formulaExpr.ts:868
+    }  // formulaExpr.ts:907
     if (!js::seq(js::get_opt(js::get(X, js::ii(l)), js::ii(l)), 0.0)) {
-      (nrm = (js::Math::sign(js::get(js::get_row(X, js::ii(l)), js::ii(l))) * nrm));  // formulaExpr.ts:872
-    }  // formulaExpr.ts:872
+      (nrm = (js::Math::sign(js::get(js::get_row(X, js::ii(l)), js::ii(l))) * nrm));  // formulaExpr.ts:911
+    }  // formulaExpr.ts:911
     for (double i = l; (i < n); i++) {
-      (js::ref(js::ref_row(X, js::ii(i)), js::ii(l)) /= nrm);  // formulaExpr.ts:873
-    }  // formulaExpr.ts:873
-    (js::ref(js::ref_row(X, js::ii(l)), js::ii(l)) += 1.0);  // formulaExpr.ts:874
+      (js::ref(js::ref_row(X, js::ii(i)), js::ii(l)) /= nrm);  // formulaExpr.ts:912
+    }  // formulaExpr.ts:912
+    (js::ref(js::ref_row(X, js::ii(l)), js::ii(l)) += 1.0);  // formulaExpr.ts:913
     for (double j = (l + 1.0); (j < 2.0); j++) {
-      double s = 0.0;  // formulaExpr.ts:876
+      double s = 0.0;  // formulaExpr.ts:915
       for (double i = l; (i < n); i++) {
-        (s += (js::get(js::get_row(X, js::ii(i)), js::ii(l)) * js::get(js::get_row(X, js::ii(i)), js::ii(j))));  // formulaExpr.ts:877
-      }  // formulaExpr.ts:877
-      double tt = ((-s) / js::get(js::get_row(X, js::ii(l)), js::ii(l)));  // formulaExpr.ts:878
+        (s += (js::get(js::get_row(X, js::ii(i)), js::ii(l)) * js::get(js::get_row(X, js::ii(i)), js::ii(j))));  // formulaExpr.ts:916
+      }  // formulaExpr.ts:916
+      double tt = ((-s) / js::get(js::get_row(X, js::ii(l)), js::ii(l)));  // formulaExpr.ts:917
       for (double i = l; (i < n); i++) {
-        (js::ref(js::ref_row(X, js::ii(i)), js::ii(j)) += (tt * js::get(js::get_row(X, js::ii(i)), js::ii(l))));  // formulaExpr.ts:879
-      }  // formulaExpr.ts:879
-    }  // formulaExpr.ts:875
-    (js::ref(qraux, js::ii(l)) = js::get(js::get_row(X, js::ii(l)), js::ii(l)));  // formulaExpr.ts:881
-    (js::ref(js::ref_row(X, js::ii(l)), js::ii(l)) = (-nrm));  // formulaExpr.ts:882
-  }  // formulaExpr.ts:864
-  js::Array<js::Array<double>> out = js::Array<js::Array<double>>{};  // formulaExpr.ts:884
+        (js::ref(js::ref_row(X, js::ii(i)), js::ii(j)) += (tt * js::get(js::get_row(X, js::ii(i)), js::ii(l))));  // formulaExpr.ts:918
+      }  // formulaExpr.ts:918
+    }  // formulaExpr.ts:914
+    (js::ref(qraux, js::ii(l)) = js::get(js::get_row(X, js::ii(l)), js::ii(l)));  // formulaExpr.ts:920
+    (js::ref(js::ref_row(X, js::ii(l)), js::ii(l)) = (-nrm));  // formulaExpr.ts:921
+  }  // formulaExpr.ts:903
+  js::Array<js::Array<double>> out = js::Array<js::Array<double>>{};  // formulaExpr.ts:923
   for (double jc = 2.0; (jc < n); jc++) {
-    js::Array<double> v = js::Array<double>::of_length(n).fill(0.0);  // formulaExpr.ts:886
-    (js::ref(v, js::ii(jc)) = 1.0);  // formulaExpr.ts:887
+    js::Array<double> v = js::Array<double>::of_length(n).fill(0.0);  // formulaExpr.ts:925
+    (js::ref(v, js::ii(jc)) = 1.0);  // formulaExpr.ts:926
     for (double l = 1.0; (l >= 0.0); l--) {
       if (js::seq(js::get_opt(qraux, js::ii(l)), 0.0)) {
         continue;
-      }  // formulaExpr.ts:889
-      js::Array<double> u = js::Array<double>::of_length(n).fill(0.0);  // formulaExpr.ts:890
-      (js::ref(u, js::ii(l)) = js::get(qraux, js::ii(l)));  // formulaExpr.ts:891
+      }  // formulaExpr.ts:928
+      js::Array<double> u = js::Array<double>::of_length(n).fill(0.0);  // formulaExpr.ts:929
+      (js::ref(u, js::ii(l)) = js::get(qraux, js::ii(l)));  // formulaExpr.ts:930
       for (double i = (l + 1.0); (i < n); i++) {
-        (js::ref(u, js::ii(i)) = js::get(js::get_row(X, js::ii(i)), js::ii(l)));  // formulaExpr.ts:892
-      }  // formulaExpr.ts:892
-      double s = 0.0;  // formulaExpr.ts:893
+        (js::ref(u, js::ii(i)) = js::get(js::get_row(X, js::ii(i)), js::ii(l)));  // formulaExpr.ts:931
+      }  // formulaExpr.ts:931
+      double s = 0.0;  // formulaExpr.ts:932
       for (double i = l; (i < n); i++) {
-        (s += (js::get(u, js::ii(i)) * js::get(v, js::ii(i))));  // formulaExpr.ts:894
-      }  // formulaExpr.ts:894
-      double tt = ((-s) / js::get(u, js::ii(l)));  // formulaExpr.ts:895
+        (s += (js::get(u, js::ii(i)) * js::get(v, js::ii(i))));  // formulaExpr.ts:933
+      }  // formulaExpr.ts:933
+      double tt = ((-s) / js::get(u, js::ii(l)));  // formulaExpr.ts:934
       for (double i = l; (i < n); i++) {
-        (js::ref(v, js::ii(i)) += (tt * js::get(u, js::ii(i))));  // formulaExpr.ts:896
-      }  // formulaExpr.ts:896
-    }  // formulaExpr.ts:888
-    out.push(v);  // formulaExpr.ts:898
-  }  // formulaExpr.ts:885
-  return out;  // formulaExpr.ts:900
+        (js::ref(v, js::ii(i)) += (tt * js::get(u, js::ii(i))));  // formulaExpr.ts:935
+      }  // formulaExpr.ts:935
+    }  // formulaExpr.ts:927
+    out.push(v);  // formulaExpr.ts:937
+  }  // formulaExpr.ts:924
+  return out;  // formulaExpr.ts:939
 }
 
-// formulaExpr.ts:904
+// formulaExpr.ts:943
 js::Obj<::rs::_anon::splineBasis_Result> splineBasis(const js::String& kind, const js::Array<double>& xGiven, const js::Obj<::rs::_anon::splineBasis_s>& s) {
-  double ord = ((kind == std::string_view("ns", 2)) ? 4.0 : (js::deref(s, "degree")->degree + 1.0));  // formulaExpr.ts:905
-  double origin = js::nullish<double>(js::deref(s, "origin")->origin, [&]() { return 0.0; });  // formulaExpr.ts:910
-  auto __d134 = js::nullish<std::array<double, 2>>(js::deref(s, "relBoundary")->relBoundary, [&]() { return js::deref(s, "boundary")->boundary; });  // formulaExpr.ts:911
+  double ord = ((kind == std::string_view("ns", 2)) ? 4.0 : (js::deref(s, "degree")->degree + 1.0));  // formulaExpr.ts:944
+  double origin = js::nullish<double>(js::deref(s, "origin")->origin, [&]() { return 0.0; });  // formulaExpr.ts:949
+  auto __d134 = js::nullish<std::array<double, 2>>(js::deref(s, "relBoundary")->relBoundary, [&]() { return js::deref(s, "boundary")->boundary; });  // formulaExpr.ts:950
   double lo0 = __d134[0];
   double hi0 = __d134[1];
-  js::Array<double> knots0 = js::nullish<js::Array<double>>(js::deref(s, "relKnots")->relKnots, [&]() { return js::deref(s, "knots")->knots; });  // formulaExpr.ts:912
-  double width = js::logical_or<double>((hi0 - lo0), [&]() { return 1.0; });  // formulaExpr.ts:913
-  auto map = [&](double v) -> double { return ((((v - origin) - lo0)) / width); };  // formulaExpr.ts:914
-  double lo = 0.0;  // formulaExpr.ts:915
-  double hi = (((hi0 - lo0)) / width);  // formulaExpr.ts:916
-  js::Array<double> t = js::array_lit<double>{js::spread(js::Array<double>::of_length(ord).fill(lo)), js::spread(js::cast<js::Array<double>>(knots0.map([&](double k) -> double { return (((k - lo0)) / width); }))), js::spread(js::Array<double>::of_length(ord).fill(hi))}.a;  // formulaExpr.ts:917
-  js::Array<double> x = js::cast<js::Array<double>>(xGiven.map(map));  // formulaExpr.ts:918
-  auto drop = [&](js::Array<double> r) -> js::Array<double> { return ((js::deref(s, "intercept")->intercept ? r : r.slice(1.0))); };  // formulaExpr.ts:919
-  bool outside = false;  // formulaExpr.ts:920
-  js::Array<js::Array<double>> rows = js::hole<js::Array<js::Array<double>>>();  // formulaExpr.ts:921
+  js::Array<double> knots0 = js::nullish<js::Array<double>>(js::deref(s, "relKnots")->relKnots, [&]() { return js::deref(s, "knots")->knots; });  // formulaExpr.ts:951
+  double width = js::logical_or<double>((hi0 - lo0), [&]() { return 1.0; });  // formulaExpr.ts:952
+  auto map = [&](double v) -> double { return ((((v - origin) - lo0)) / width); };  // formulaExpr.ts:953
+  double lo = 0.0;  // formulaExpr.ts:954
+  double hi = (((hi0 - lo0)) / width);  // formulaExpr.ts:955
+  js::Array<double> t = js::array_lit<double>{js::spread(js::Array<double>::of_length(ord).fill(lo)), js::spread(js::cast<js::Array<double>>(knots0.map([&](double k) -> double { return (((k - lo0)) / width); }))), js::spread(js::Array<double>::of_length(ord).fill(hi))}.a;  // formulaExpr.ts:956
+  js::Array<double> x = js::cast<js::Array<double>>(xGiven.map(map));  // formulaExpr.ts:957
+  auto drop = [&](js::Array<double> r) -> js::Array<double> { return ((js::deref(s, "intercept")->intercept ? r : r.slice(1.0))); };  // formulaExpr.ts:958
+  bool outside = false;  // formulaExpr.ts:959
+  js::Array<js::Array<double>> rows = js::hole<js::Array<js::Array<double>>>();  // formulaExpr.ts:960
   if ((kind == std::string_view("bs", 2))) {
     (rows = js::cast<js::Array<js::Array<double>>>(x.map([&](double u) -> js::Array<double> {
   if (js::Number::isNaN(u)) {
-    return js::Array<double>{};  // formulaExpr.ts:924
-  }  // formulaExpr.ts:924
+    return js::Array<double>{};  // formulaExpr.ts:963
+  }  // formulaExpr.ts:963
   if (((u < lo) || (u > hi))) {
-    (outside = true);  // formulaExpr.ts:925
-  }  // formulaExpr.ts:925
-  return js::fn_of(drop, "drop")(::rs::models::formulaExpr::basisAt(t, ord, u, lo, hi, (ord - 1.0)));  // formulaExpr.ts:926
-})));  // formulaExpr.ts:923
-  }  // formulaExpr.ts:922
+    (outside = true);  // formulaExpr.ts:964
+  }  // formulaExpr.ts:964
+  return js::fn_of(drop, "drop")(::rs::models::formulaExpr::basisAt(t, ord, u, lo, hi, (ord - 1.0)));  // formulaExpr.ts:965
+})));  // formulaExpr.ts:962
+  }  // formulaExpr.ts:961
   else {
-    js::Array<js::Array<double>> q = ::rs::models::formulaExpr::nullSpaceQ(js::arg_copy(js::fn_of(drop, "drop")(::rs::models::formulaExpr::bsplineValues(t, ord, lo, js::cast<js::Opt<double>>(2.0)))), js::arg_copy(js::fn_of(drop, "drop")(::rs::models::formulaExpr::bsplineValues(t, ord, hi, js::cast<js::Opt<double>>(2.0)))));  // formulaExpr.ts:929
+    js::Array<js::Array<double>> q = ::rs::models::formulaExpr::nullSpaceQ(js::arg_copy(js::fn_of(drop, "drop")(::rs::models::formulaExpr::bsplineValues(t, ord, lo, js::cast<js::Opt<double>>(2.0)))), js::arg_copy(js::fn_of(drop, "drop")(::rs::models::formulaExpr::bsplineValues(t, ord, hi, js::cast<js::Opt<double>>(2.0)))));  // formulaExpr.ts:968
     (rows = js::cast<js::Array<js::Array<double>>>(x.map([&](double u) -> js::Array<double> {
   if (js::Number::isNaN(u)) {
-    return js::Array<double>{};  // formulaExpr.ts:931
-  }  // formulaExpr.ts:931
-  js::Array<double> b = js::fn_of(drop, "drop")(::rs::models::formulaExpr::basisAt(t, ord, u, lo, hi, 1.0));  // formulaExpr.ts:932
-  return js::cast<js::Array<double>>(q.map([&](js::Array<double> qc) -> double { return js::cast<double>(b.reduce([&](double a, double v, double r) -> double { return (a + (v * js::get(qc, js::ii(r)))); }, 0.0)); }));  // formulaExpr.ts:933
-})));  // formulaExpr.ts:930
+    return js::Array<double>{};  // formulaExpr.ts:970
+  }  // formulaExpr.ts:970
+  js::Array<double> b = js::fn_of(drop, "drop")(::rs::models::formulaExpr::basisAt(t, ord, u, lo, hi, 1.0));  // formulaExpr.ts:971
+  return js::cast<js::Array<double>>(q.map([&](js::Array<double> qc) -> double { return js::cast<double>(b.reduce([&](double a, double v, double r) -> double { return (a + (v * js::get(qc, js::ii(r)))); }, 0.0)); }));  // formulaExpr.ts:972
+})));  // formulaExpr.ts:969
   }
-  double ncol = js::nullish<double>([&]() -> js::Opt<double> { auto __o135 = rows.find([&](js::Array<double> r) -> bool { return (js::length(r) > 0.0); }); if (js::is_nullish(__o135)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o135)); }(), [&]() { return (((kind == std::string_view("ns", 2)) ? (js::length(js::deref(s, "knots")->knots) + ((js::deref(s, "intercept")->intercept ? 2.0 : 1.0))) : ((js::length(js::deref(s, "knots")->knots) + js::deref(s, "degree")->degree) + ((js::deref(s, "intercept")->intercept ? 1.0 : 0.0))))); });  // formulaExpr.ts:936
-  js::Array<js::Array<double>> cols = js::Array_from_length<js::Array<double>>(ncol, [&](js::Value _u, double c) -> js::Array<double> { return js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return (((js::length(r) == 0.0) ? js::NaN : js::get(r, js::ii(c)))); })); });  // formulaExpr.ts:937
-  return [&]() { auto __o136 = js::make<::rs::_anon::splineBasis_Result>(); __o136->cols = cols; __o136->outside = outside; return __o136; }();  // formulaExpr.ts:938
+  double ncol = js::nullish<double>([&]() -> js::Opt<double> { auto __o135 = rows.find([&](js::Array<double> r) -> bool { return (js::length(r) > 0.0); }); if (js::is_nullish(__o135)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o135)); }(), [&]() { return (((kind == std::string_view("ns", 2)) ? (js::length(js::deref(s, "knots")->knots) + ((js::deref(s, "intercept")->intercept ? 2.0 : 1.0))) : ((js::length(js::deref(s, "knots")->knots) + js::deref(s, "degree")->degree) + ((js::deref(s, "intercept")->intercept ? 1.0 : 0.0))))); });  // formulaExpr.ts:975
+  js::Array<js::Array<double>> cols = js::Array_from_length<js::Array<double>>(ncol, [&](js::Value _u, double c) -> js::Array<double> { return js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return (((js::length(r) == 0.0) ? js::NaN : js::get(r, js::ii(c)))); })); });  // formulaExpr.ts:976
+  return [&]() { auto __o136 = js::make<::rs::_anon::splineBasis_Result>(); __o136->cols = cols; __o136->outside = outside; return __o136; }();  // formulaExpr.ts:977
 }
 
-// formulaExpr.ts:941
+// formulaExpr.ts:980
 std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>> evalSpline(const js::Obj<::rs::_anon::parseExpr_Result5>& e, const js::String& label, const js::Obj<::rs::models::formulaExpr::EvalContext>& ctx) {
-  js::String kind = js::deref(e, "fn")->fn;  // formulaExpr.ts:942
-  js::Array<js::String> formals = ((kind == std::string_view("ns", 2)) ? js::Array<js::String>{js::String("x"), js::String("df"), js::String("knots"), js::String("intercept"), js::String("Boundary.knots")} : js::Array<js::String>{js::String("x"), js::String("df"), js::String("knots"), js::String("degree"), js::String("intercept"), js::String("Boundary.knots")});  // formulaExpr.ts:943
-  auto __d137 = ::rs::models::formulaExpr::matchArgs(e, formals);  // formulaExpr.ts:944
+  js::String kind = js::deref(e, "fn")->fn;  // formulaExpr.ts:981
+  js::Array<js::String> formals = ((kind == std::string_view("ns", 2)) ? js::Array<js::String>{js::String("x"), js::String("df"), js::String("knots"), js::String("intercept"), js::String("Boundary.knots")} : js::Array<js::String>{js::String("x"), js::String("df"), js::String("knots"), js::String("degree"), js::String("intercept"), js::String("Boundary.knots")});  // formulaExpr.ts:982
+  auto __d137 = ::rs::models::formulaExpr::matchArgs(e, formals);  // formulaExpr.ts:983
   js::Dict<std::variant<js::Obj<::rs::_anon::parseExpr_Result2>, js::Obj<::rs::_anon::parseExpr_Result3>, js::Obj<::rs::_anon::parseExpr_Result4>, js::Obj<::rs::_anon::parseExpr_Result5>, js::Obj<::rs::_anon::parseExpr_Result6>, js::Obj<::rs::_anon::parseExpr_Result7>, js::Obj<::rs::_anon::parseExpr_Result8>, js::Obj<::rs::_anon::parseExpr_Result>>> named = js::deref(__d137, "named")->named;
   if (js::is_undefined(js::get_opt(named, js::String("x")))) {
-    throw js::RangeError(js::concat(js::String("argument \"x\" is missing in "), kind, js::String("()")));  // formulaExpr.ts:945
-  }  // formulaExpr.ts:945
-  js::Array<double> x = ::rs::models::formulaExpr::asNumbers(js::arg_copy(::rs::models::formulaExpr::evalExpr(js::arg_copy(js::get(named, js::String("x"))), ctx)), js::arg_copy(js::concat(kind, js::String("()"))));  // formulaExpr.ts:946
-  js::Opt<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>> prior = js::get_opt(js::deref(ctx, "state")->state, label);  // formulaExpr.ts:947
-  js::Obj<::rs::_anon::splineBasis_s> s = js::hole<js::Obj<::rs::_anon::splineBasis_s>>();  // formulaExpr.ts:948
+    throw js::RangeError(js::concat(js::String("argument \"x\" is missing in "), kind, js::String("()")));  // formulaExpr.ts:984
+  }  // formulaExpr.ts:984
+  js::Array<double> x = ::rs::models::formulaExpr::asNumbers(js::arg_copy(::rs::models::formulaExpr::evalExpr(js::arg_copy(js::get(named, js::String("x"))), ctx)), js::arg_copy(js::concat(kind, js::String("()"))));  // formulaExpr.ts:985
+  js::Opt<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>> prior = js::get_opt(js::deref(ctx, "state")->state, label);  // formulaExpr.ts:986
+  js::Obj<::rs::_anon::splineBasis_s> s = js::hole<js::Obj<::rs::_anon::splineBasis_s>>();  // formulaExpr.ts:987
   if (js::truthy(js::logical_and<js::Opt<bool>>(((js::seq([&]() -> js::Opt<js::String> { auto __o138 = prior; if (js::is_nullish(__o138)) return js::cast<js::Opt<js::String>>(js::undefined); return js::visit_as<js::Opt<js::String>>(js::cast<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>>(__o138), [&](const auto& __v139) { return __v139->kind; }); }(), js::String("ns")) || js::seq([&]() -> js::Opt<js::String> { auto __o140 = prior; if (js::is_nullish(__o140)) return js::cast<js::Opt<js::String>>(js::undefined); return js::visit_as<js::Opt<js::String>>(js::cast<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>>(__o140), [&](const auto& __v141) { return __v141->kind; }); }(), js::String("bs")))), [&]() { return (js::logical_or<js::Opt<bool>>(js::deref(ctx, "predicting")->predicting, [&]() { return js::deref(ctx, "subset")->subset; })); }))) {
-    (s = js::cast<js::Obj<::rs::_anon::splineBasis_s>>(prior));  // formulaExpr.ts:949
-  }  // formulaExpr.ts:949
+    (s = js::cast<js::Obj<::rs::_anon::splineBasis_s>>(prior));  // formulaExpr.ts:988
+  }  // formulaExpr.ts:988
   else {
-    double degree = ((kind == std::string_view("ns", 2)) ? 3.0 : (js::nullish<double>([&]() -> js::Opt<double> { auto __o142 = ::rs::models::formulaExpr::numberArg(js::arg_copy(js::get_opt(named, js::String("degree"))), ctx, js::arg_copy(js::String("bs()'s degree"))); if (js::is_nullish(__o142)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o142), js::ii(0.0)); }(), [&]() { return 3.0; })));  // formulaExpr.ts:951
+    double degree = ((kind == std::string_view("ns", 2)) ? 3.0 : (js::nullish<double>([&]() -> js::Opt<double> { auto __o142 = ::rs::models::formulaExpr::numberArg(js::arg_copy(js::get_opt(named, js::String("degree"))), ctx, js::arg_copy(js::String("bs()'s degree"))); if (js::is_nullish(__o142)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o142), js::ii(0.0)); }(), [&]() { return 3.0; })));  // formulaExpr.ts:990
     if ((!((degree >= 1.0)) || !js::Number::isInteger(degree))) {
-      throw js::RangeError(js::String("'degree' must be integer >= 1"));  // formulaExpr.ts:952
-    }  // formulaExpr.ts:952
-    bool intercept = ::rs::models::formulaExpr::boolArg(js::arg_copy(js::get_opt(named, js::String("intercept"))), ctx, false, js::arg_copy(js::concat(kind, js::String("()'s intercept"))));  // formulaExpr.ts:953
-    js::Array<double> ok = x.filter([&](double t) -> bool { return !js::Number::isNaN(t); }).sort([&](double a, double b) -> double { return (a - b); });  // formulaExpr.ts:954
+      throw js::RangeError(js::String("'degree' must be integer >= 1"));  // formulaExpr.ts:991
+    }  // formulaExpr.ts:991
+    bool intercept = ::rs::models::formulaExpr::boolArg(js::arg_copy(js::get_opt(named, js::String("intercept"))), ctx, false, js::arg_copy(js::concat(kind, js::String("()'s intercept"))));  // formulaExpr.ts:992
+    js::Array<double> ok = x.filter([&](double t) -> bool { return !js::Number::isNaN(t); }).sort([&](double a, double b) -> double { return (a - b); });  // formulaExpr.ts:993
     if ((js::length(ok) == 0.0)) {
-      throw js::RangeError(js::concat(kind, js::String("(): no non-missing values of x")));  // formulaExpr.ts:955
-    }  // formulaExpr.ts:955
-    js::Opt<js::Array<double>> bk = ::rs::models::formulaExpr::numberArg(js::arg_copy(js::get_opt(named, js::String("Boundary.knots"))), ctx, js::arg_copy(js::String("Boundary.knots")));  // formulaExpr.ts:956
-    std::array<double, 2> boundary = (js::is_undefined(bk) ? std::array<double, 2>{js::get(ok, js::ii(0.0)), js::get(ok, js::ii((js::length(ok) - 1.0)))} : std::array<double, 2>{::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(bk)), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(bk))});  // formulaExpr.ts:957
-    double origin = js::get(ok, js::ii(0.0));  // formulaExpr.ts:960
-    std::array<double, 2> relBoundary = std::array<double, 2>{(boundary[0] - origin), (boundary[1] - origin)};  // formulaExpr.ts:961
-    js::Opt<js::Array<double>> knots = ::rs::models::formulaExpr::numberArg(js::arg_copy(js::get_opt(named, js::String("knots"))), ctx, js::arg_copy(js::String("knots")));  // formulaExpr.ts:962
-    js::Array<double> relKnots = js::hole<js::Array<double>>();  // formulaExpr.ts:963
-    js::Opt<double> df = [&]() -> js::Opt<double> { auto __o143 = ::rs::models::formulaExpr::numberArg(js::arg_copy(js::get_opt(named, js::String("df"))), ctx, js::arg_copy(js::String("df"))); if (js::is_nullish(__o143)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o143), js::ii(0.0)); }();  // formulaExpr.ts:964
+      throw js::RangeError(js::concat(kind, js::String("(): no non-missing values of x")));  // formulaExpr.ts:994
+    }  // formulaExpr.ts:994
+    js::Opt<js::Array<double>> bk = ::rs::models::formulaExpr::numberArg(js::arg_copy(js::get_opt(named, js::String("Boundary.knots"))), ctx, js::arg_copy(js::String("Boundary.knots")));  // formulaExpr.ts:995
+    std::array<double, 2> boundary = (js::is_undefined(bk) ? std::array<double, 2>{js::get(ok, js::ii(0.0)), js::get(ok, js::ii((js::length(ok) - 1.0)))} : std::array<double, 2>{::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(bk)), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(bk))});  // formulaExpr.ts:996
+    double origin = js::get(ok, js::ii(0.0));  // formulaExpr.ts:999
+    std::array<double, 2> relBoundary = std::array<double, 2>{(boundary[0] - origin), (boundary[1] - origin)};  // formulaExpr.ts:1000
+    js::Opt<js::Array<double>> knots = ::rs::models::formulaExpr::numberArg(js::arg_copy(js::get_opt(named, js::String("knots"))), ctx, js::arg_copy(js::String("knots")));  // formulaExpr.ts:1001
+    js::Array<double> relKnots = js::hole<js::Array<double>>();  // formulaExpr.ts:1002
+    js::Opt<double> df = [&]() -> js::Opt<double> { auto __o143 = ::rs::models::formulaExpr::numberArg(js::arg_copy(js::get_opt(named, js::String("df"))), ctx, js::arg_copy(js::String("df"))); if (js::is_nullish(__o143)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o143), js::ii(0.0)); }();  // formulaExpr.ts:1003
     if (js::is_undefined(knots)) {
-      double nk = 0.0;  // formulaExpr.ts:966
+      double nk = 0.0;  // formulaExpr.ts:1005
       if (!js::is_undefined(df)) {
-        (nk = ((kind == std::string_view("ns", 2)) ? ((js::cast<double>(df) - 1.0) - ((intercept ? 1.0 : 0.0))) : ((js::cast<double>(df) - degree) - ((intercept ? 1.0 : 0.0)))));  // formulaExpr.ts:968
+        (nk = ((kind == std::string_view("ns", 2)) ? ((js::cast<double>(df) - 1.0) - ((intercept ? 1.0 : 0.0))) : ((js::cast<double>(df) - degree) - ((intercept ? 1.0 : 0.0)))));  // formulaExpr.ts:1007
         if ((nk < 0.0)) {
-          double used = ((kind == std::string_view("ns", 2)) ? (1.0 + ((intercept ? 1.0 : 0.0))) : (degree + ((intercept ? 1.0 : 0.0))));  // formulaExpr.ts:970
-          js::deref(ctx, "warnings")->warnings.push(js::concat(js::String("'df' was too small; have used "), used));  // formulaExpr.ts:971
-          (nk = 0.0);  // formulaExpr.ts:972
-        }  // formulaExpr.ts:969
-        (nk = js::Math::trunc(nk));  // formulaExpr.ts:974
-      }  // formulaExpr.ts:967
-      js::Array<double> inside = js::cast<js::Array<double>>(ok.filter([&](double t) -> bool { return ((t >= boundary[0]) && (t <= boundary[1])); }).map([&](double t) -> double { return (t - origin); }));  // formulaExpr.ts:977
-      (relKnots = js::Array_from_length<double>(nk, [&](js::Value _u, double i) -> double { return ::rs::models::formulaExpr::quantile7(inside, (((i + 1.0)) / ((nk + 1.0)))); }));  // formulaExpr.ts:978
-      (knots = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(relKnots.map([&](double k) -> double { return (origin + k); }))));  // formulaExpr.ts:979
-    }  // formulaExpr.ts:965
+          double used = ((kind == std::string_view("ns", 2)) ? (1.0 + ((intercept ? 1.0 : 0.0))) : (degree + ((intercept ? 1.0 : 0.0))));  // formulaExpr.ts:1009
+          js::deref(ctx, "warnings")->warnings.push(js::concat(js::String("'df' was too small; have used "), used));  // formulaExpr.ts:1010
+          (nk = 0.0);  // formulaExpr.ts:1011
+        }  // formulaExpr.ts:1008
+        (nk = js::Math::trunc(nk));  // formulaExpr.ts:1013
+      }  // formulaExpr.ts:1006
+      js::Array<double> inside = js::cast<js::Array<double>>(ok.filter([&](double t) -> bool { return ((t >= boundary[0]) && (t <= boundary[1])); }).map([&](double t) -> double { return (t - origin); }));  // formulaExpr.ts:1016
+      (relKnots = js::Array_from_length<double>(nk, [&](js::Value _u, double i) -> double { return ::rs::models::formulaExpr::quantile7(inside, (((i + 1.0)) / ((nk + 1.0)))); }));  // formulaExpr.ts:1017
+      (knots = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(relKnots.map([&](double k) -> double { return (origin + k); }))));  // formulaExpr.ts:1018
+    }  // formulaExpr.ts:1004
     else {
-      (knots = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(knots).slice().sort([&](double a, double b) -> double { return (a - b); })));  // formulaExpr.ts:981
-      (relKnots = js::cast<js::Array<double>>(js::cast<js::Array<double>>(knots).map([&](double k) -> double { return (k - origin); })));  // formulaExpr.ts:982
+      (knots = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(knots).slice().sort([&](double a, double b) -> double { return (a - b); })));  // formulaExpr.ts:1020
+      (relKnots = js::cast<js::Array<double>>(js::cast<js::Array<double>>(knots).map([&](double k) -> double { return (k - origin); })));  // formulaExpr.ts:1021
     }
-    (s = [&]() { auto __o144 = js::make<::rs::_anon::splineBasis_s>(); __o144->knots = js::cast<js::Array<double>>(knots); __o144->boundary = boundary; __o144->degree = degree; __o144->intercept = intercept; __o144->origin = js::cast<js::Opt<double>>(origin); __o144->relKnots = js::cast<js::Opt<js::Array<double>>>(relKnots); __o144->relBoundary = js::cast<js::Opt<std::array<double, 2>>>(relBoundary); return __o144; }());  // formulaExpr.ts:984
-    (js::ref(js::deref(ctx, "state")->state, label) = js::cast<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>>([&]() { auto __o145 = js::make<::rs::_anon::EvalContext_stateValue3>(); __o145->kind = kind; js::spread_fields(__o145, s); return __o145; }()));  // formulaExpr.ts:985
+    (s = [&]() { auto __o144 = js::make<::rs::_anon::splineBasis_s>(); __o144->knots = js::cast<js::Array<double>>(knots); __o144->boundary = boundary; __o144->degree = degree; __o144->intercept = intercept; __o144->origin = js::cast<js::Opt<double>>(origin); __o144->relKnots = js::cast<js::Opt<js::Array<double>>>(relKnots); __o144->relBoundary = js::cast<js::Opt<std::array<double, 2>>>(relBoundary); return __o144; }());  // formulaExpr.ts:1023
+    (js::ref(js::deref(ctx, "state")->state, label) = js::cast<std::variant<js::Obj<::rs::_anon::EvalContext_stateValue2>, js::Obj<::rs::_anon::EvalContext_stateValue3>, js::Obj<::rs::_anon::EvalContext_stateValue4>, js::Obj<::rs::_anon::EvalContext_stateValue>>>([&]() { auto __o145 = js::make<::rs::_anon::EvalContext_stateValue3>(); __o145->kind = kind; js::spread_fields(__o145, s); return __o145; }()));  // formulaExpr.ts:1024
   }
-  auto __d146 = ::rs::models::formulaExpr::splineBasis(kind, x, s);  // formulaExpr.ts:987
+  auto __d146 = ::rs::models::formulaExpr::splineBasis(kind, x, s);  // formulaExpr.ts:1026
   js::Array<js::Array<double>> cols = js::deref(__d146, "cols")->cols;
   bool outside = js::deref(__d146, "outside")->outside;
   if (((kind == std::string_view("bs", 2)) && outside)) {
-    ::rs::models::formulaExpr::warnOnce(ctx, js::arg_copy(js::String("some 'x' values beyond boundary knots may cause ill-conditioned bases")));  // formulaExpr.ts:988
-  }  // formulaExpr.ts:988
-  return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o147 = js::make<::rs::_anon::columnValue_Result5>(); __o147->k = js::String("mat"); __o147->cols = cols; __o147->names = js::cast<js::Array<js::String>>(cols.map([&](js::Array<double> _u, double c) -> js::String { return js::to_string((c + 1.0)); })); return __o147; }());  // formulaExpr.ts:989
+    ::rs::models::formulaExpr::warnOnce(ctx, js::arg_copy(js::String("some 'x' values beyond boundary knots may cause ill-conditioned bases")));  // formulaExpr.ts:1027
+  }  // formulaExpr.ts:1027
+  return js::cast<std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>>([&]() { auto __o147 = js::make<::rs::_anon::columnValue_Result5>(); __o147->k = js::String("mat"); __o147->cols = cols; __o147->names = js::cast<js::Array<js::String>>(cols.map([&](js::Array<double> _u, double c) -> js::String { return js::to_string((c + 1.0)); })); return __o147; }());  // formulaExpr.ts:1028
 }
 
-// formulaExpr.ts:993
+// formulaExpr.ts:1032
 double valueLength(const std::variant<js::Obj<::rs::_anon::columnValue_Result2>, js::Obj<::rs::_anon::columnValue_Result3>, js::Obj<::rs::_anon::columnValue_Result4>, js::Obj<::rs::_anon::columnValue_Result5>, js::Obj<::rs::_anon::columnValue_Result>>& v) {
-  return ::rs::models::formulaExpr::lengthOf(v);  // formulaExpr.ts:994
+  return ::rs::models::formulaExpr::lengthOf(v);  // formulaExpr.ts:1033
 }
 
 }  // namespace rs::models::formulaExpr

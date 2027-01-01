@@ -536,6 +536,12 @@ bool variant_any_fits(const V& v, std::index_sequence<I...>) {
   return (value_fits<std::variant_alternative_t<I, T>>(v) || ...);
 }
 
+// Whether an object must have a field of type DV to be of a struct type. A field whose type is undefined itself says that
+// the object has no value there (`c ? centered(x) : { columns, means: undefined }`, glmnet without an intercept): counted
+// as a required one it ruled out its own alternative, and the object became the other one with an empty array for means
+template <class DV>
+inline constexpr bool required_field_v = !is_optional_v<DV> && !std::is_same_v<DV, Value> && !std::is_same_v<DV, Undefined> && !is_function_v<DV>;
+
 // Whether struct D has a field for every (defined) key of the record d that takes its value, and d a key for every
 // required field of D
 template <class D>
@@ -555,7 +561,7 @@ bool dict_covers(const Dict<Value>& d) {
   probe.js_fields([&](const char* dk, auto& dv) {
     using DV = bare_t<decltype(dv)>;
     if (!ok) return;
-    if constexpr (!is_optional_v<DV> && !std::is_same_v<DV, Value> && !is_function_v<DV>) {
+    if constexpr (required_field_v<DV>) {
       if (!d.has(dk) || is_undefined(d.get(dk))) ok = false;
     }
   });
@@ -600,7 +606,7 @@ bool fields_covered(const Obj<FS>& f) {
   probe.js_fields([&](const char* dk, auto& dv) {
     using DV = bare_t<decltype(dv)>;
     if (!ok) return;
-    if constexpr (!is_optional_v<DV> && !std::is_same_v<DV, Value> && !is_function_v<DV>) {
+    if constexpr (required_field_v<DV>) {
       bool found = false;
       f->js_fields([&](const char* sk, const auto& sv) {
         if (!found && std::strcmp(sk, dk) == 0 && !is_undefined(sv)) found = true;
@@ -628,7 +634,7 @@ int fields_shared(const Obj<FS>& f) {
   });
   probe.js_fields([&](const char* dk, auto& dv) {
     using DV = bare_t<decltype(dv)>;
-    if constexpr (!is_optional_v<DV> && !std::is_same_v<DV, Value> && !is_function_v<DV>) {
+    if constexpr (required_field_v<DV>) {
       bool found = false;
       f->js_fields([&](const char* sk, const auto& sv) {
         if (!found && std::strcmp(sk, dk) == 0 && !is_undefined(sv)) found = true;
@@ -655,7 +661,7 @@ int dict_shared(const Dict<Value>& d) {
   }
   probe.js_fields([&](const char* dk, auto& dv) {
     using DV = bare_t<decltype(dv)>;
-    if constexpr (!is_optional_v<DV> && !std::is_same_v<DV, Value> && !is_function_v<DV>) {
+    if constexpr (required_field_v<DV>) {
       if (!d.has(dk) || is_undefined(d.get(dk))) n -= 1000;
     }
   });
@@ -727,6 +733,20 @@ template <class F>
 struct holds_value_elems : std::false_type {};
 template <class E>
 struct holds_value_elems<Array<E>> : union_with_value<E> {};
+// Whether "" is a missing number among these values, as isNumeric of missing.ts has it: a value that is no text beside
+// it, and no other string or object. An array of nothing but "" may be of labels
+inline bool blank_is_missing(const Array<Value>& a) {
+  bool blank = false, other = false;
+  for (const Value& e : a.vec()) {
+    if (e.is<String>()) {
+      if (e.as<String>().size() != 0) return false;
+      blank = true;
+    } else if (e.is<double>() || e.is<bool>() || e.is<Null>() || e.is<Undefined>()) other = true;
+    else return false;
+  }
+  return blank && other;
+}
+
 // Whether the values are strings where the array type A has numbers: "1" and "10" convert, but the labels of a factor
 // given as number[] | string[] are to stay strings (balTab)
 template <class A>
@@ -810,6 +830,10 @@ To variant_pick(const From& f, const std::source_location& loc, const TypeError*
     if constexpr (castable_v<A, From>) {
       if constexpr (is_array_v<A> && std::is_same_v<bare_t<From>, Array<Value>>) {
         if (strict && (strings_as_numbers<A>(f) || booleans_as_numbers<To, A>(f))) return variant_pick<To, I + 1>(f, loc, first, strict);
+      }
+      // (an array is no typed array, whose constructor makes 0 of "": the weights of survfit, (number[] | Float64Array))
+      if constexpr (is_typed_array_v<A> && std::is_same_v<bare_t<From>, Array<Value>>) {
+        if (strict && blank_is_missing(f)) return variant_pick<To, I + 1>(f, loc, first, strict);
       }
       if constexpr (obj_castable<A, From>::value) {
         if (strict && !fields_covered<typename A::element_type>(f)) return variant_pick<To, I + 1>(f, loc, first, strict);
@@ -1100,7 +1124,17 @@ T from_value(const Value& v, std::source_location loc) {
     using E = typename T::value_type;
     std::vector<E> out;
     out.reserve(v.as<Array<Value>>().vec().size());
+    constexpr bool numbers = std::is_same_v<E, double> || std::is_same_v<E, std::optional<double>>;
+    const bool blanks = numbers && blank_is_missing(v.as<Array<Value>>());
     for (const auto& e : v.as<Array<Value>>().vec()) {
+      // ("" among numbers is a missing value, not Number(""): a row of survfit with the weight "" stayed, with the weight 0)
+      if constexpr (numbers) {
+        if (blanks && e.is<String>()) {
+          if constexpr (std::is_same_v<E, double>) out.push_back(null_nan());
+          else out.push_back(std::nullopt);
+          continue;
+        }
+      }
       if constexpr (!is_optional_v<E> && !std::is_same_v<E, Value> && !std::is_same_v<E, Undefined>) {
         if (e.is<Undefined>()) {
           out.push_back(hole<E>());  // (a hole of `new Array(n)`)
@@ -1260,6 +1294,13 @@ bool seq(const A& a, const B& b) {
   } else {
     return false;
   }
+}
+// f === fn, where fn is a function of a module (clmm's `map === fromSearch`, lmer's `criterion === exactCriterion`): a
+// std::function cannot be compared, but it gives back the function it was made from
+template <class S, class F>
+bool is_the_function(const std::function<S>& f, F* fn) {
+  F* const* p = f.template target<F*>();
+  return p && *p == fn;
 }
 template <class T>
 bool strict_equals(const T& a, const T& b) {
@@ -1619,7 +1660,18 @@ std::vector<E> elements_of(const S& src, std::source_location loc) {
   } else if constexpr (is_array_v<X>) {
     using XE = bare_t<typename X::value_type>;
     out.reserve(src.vec().size());
+    constexpr bool numbers = std::is_same_v<XE, Value> && (std::is_same_v<E, double> || std::is_same_v<E, std::optional<double>>);
+    bool blanks = false;
+    if constexpr (numbers) blanks = blank_is_missing(src);
     for (const auto& e : src.vec()) {
+      // (as in from_value: "" among numbers is a missing value, not Number(""))
+      if constexpr (numbers) {
+        if (blanks && e.template is<String>()) {
+          if constexpr (std::is_same_v<E, double>) out.push_back(null_nan());
+          else out.push_back(std::nullopt);
+          continue;
+        }
+      }
       if constexpr (!is_optional_v<E> && !std::is_same_v<E, Value> && !std::is_same_v<E, Undefined>) {
         // (a hole of `new Array(n)`, or an element of `[]` typed by its use: the hole of E, as reading it gives in JS)
         if constexpr (std::is_same_v<XE, Undefined>) {

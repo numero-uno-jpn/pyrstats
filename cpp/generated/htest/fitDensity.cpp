@@ -79,127 +79,128 @@ std::function<js::Array<double>(js::Array<double>)> fittedDensity(const js::Stri
     throw js::RangeError(js::concat(js::String("the "), d, js::String(" density cannot be fitted: "), what));  // fitDensity.ts:93
   }  // fitDensity.ts:93
 };  // fitDensity.ts:92
+  bool varied = x.some([&](double v) -> bool { return !js::seq(v, js::get_opt(x, js::ii(0.0))); });  // fitDensity.ts:96
   if ((n < 2.0)) {
-    throw js::RangeError(js::String("the density cannot be fitted to fewer than two observations"));  // fitDensity.ts:95
-  }  // fitDensity.ts:95
+    throw js::RangeError(js::String("the density cannot be fitted to fewer than two observations"));  // fitDensity.ts:97
+  }  // fitDensity.ts:97
   {
     int __case11 = [&](const auto& __s10) -> int { int __case11 = -1; if (__s10 == std::string_view("normal", 6)) __case11 = 0; else if (__s10 == std::string_view("lognormal", 9)) __case11 = 1; else if (__s10 == std::string_view("log-normal", 10)) __case11 = 2; else if (__s10 == std::string_view("exponential", 11)) __case11 = 3; else if (__s10 == std::string_view("geometric", 9)) __case11 = 4; else if (__s10 == std::string_view("poisson", 7)) __case11 = 5; else if (__s10 == std::string_view("logistic", 8)) __case11 = 6; else if (__s10 == std::string_view("cauchy", 6)) __case11 = 7; else if (__s10 == std::string_view("gamma", 5)) __case11 = 8; else if (__s10 == std::string_view("weibull", 7)) __case11 = 9; return __case11; }(d);
     switch (__case11) {
       case 0: {
         {
-          double m = ::rs::htest::fitDensity::mean(x);  // fitDensity.ts:98
-          double s = ::rs::htest::fitDensity::sdMle(x);  // fitDensity.ts:99
-          js::fn_of(need, "need")((s > 0.0), js::String("the observations are all equal"));  // fitDensity.ts:100
-          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return (js::Math::exp(((-0.5) * js::pow(((((t - m)) / s)), 2.0))) / ((s * js::Math::sqrt((2.0 * js::Math::PI))))); })); };  // fitDensity.ts:101
+          double m = ::rs::htest::fitDensity::mean(x);  // fitDensity.ts:100
+          double s = ::rs::htest::fitDensity::sdMle(x);  // fitDensity.ts:101
+          js::fn_of(need, "need")((varied && (s > 0.0)), js::String("the observations are all equal"));  // fitDensity.ts:102
+          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return (js::Math::exp(((-0.5) * js::pow(((((t - m)) / s)), 2.0))) / ((s * js::Math::sqrt((2.0 * js::Math::PI))))); })); };  // fitDensity.ts:103
         }
       }
       case 1: {
       }
       case 2: {
         {
-          js::fn_of(need, "need")(x.every([&](double v) -> bool { return (v > 0.0); }), js::String("the observations must be positive"));  // fitDensity.ts:105
-          js::Array<double> l = js::cast<js::Array<double>>(x.map(std::function<double(double)>([](double v) { return js::Math::log(v); })));  // fitDensity.ts:106
-          double m = ::rs::htest::fitDensity::mean(l);  // fitDensity.ts:107
-          double s = ::rs::htest::fitDensity::sdMle(l);  // fitDensity.ts:108
-          js::fn_of(need, "need")((s > 0.0), js::String("the observations are all equal"));  // fitDensity.ts:109
-          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::lognormal::dlnorm1(t, m, s, false); })); };  // fitDensity.ts:110
+          js::fn_of(need, "need")(x.every([&](double v) -> bool { return (v > 0.0); }), js::String("the observations must be positive"));  // fitDensity.ts:107
+          js::Array<double> l = js::cast<js::Array<double>>(x.map(std::function<double(double)>([](double v) { return js::Math::log(v); })));  // fitDensity.ts:108
+          double m = ::rs::htest::fitDensity::mean(l);  // fitDensity.ts:109
+          double s = ::rs::htest::fitDensity::sdMle(l);  // fitDensity.ts:110
+          js::fn_of(need, "need")((varied && (s > 0.0)), js::String("the observations are all equal"));  // fitDensity.ts:111
+          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::lognormal::dlnorm1(t, m, s, false); })); };  // fitDensity.ts:112
         }
       }
       case 3: {
         {
-          js::fn_of(need, "need")(x.every([&](double v) -> bool { return (v >= 0.0); }), js::String("the observations must not be negative"));  // fitDensity.ts:113
-          double rate = (1.0 / ::rs::htest::fitDensity::mean(x));  // fitDensity.ts:114
-          js::fn_of(need, "need")(js::Number::isFinite(rate), js::String("the mean is 0"));  // fitDensity.ts:115
-          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::exponential::dexp1(t, rate, false); })); };  // fitDensity.ts:116
+          js::fn_of(need, "need")(x.every([&](double v) -> bool { return (v >= 0.0); }), js::String("the observations must not be negative"));  // fitDensity.ts:115
+          double rate = (1.0 / ::rs::htest::fitDensity::mean(x));  // fitDensity.ts:116
+          js::fn_of(need, "need")(js::Number::isFinite(rate), js::String("the mean is 0"));  // fitDensity.ts:117
+          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::exponential::dexp1(t, rate, false); })); };  // fitDensity.ts:118
         }
       }
       case 4: {
         {
-          js::fn_of(need, "need")(x.every([&](double v) -> bool { return ((v >= 0.0) && js::Number::isInteger(v)); }), js::String("the observations must be non-negative integers"));  // fitDensity.ts:119
-          double p = (1.0 / ((1.0 + ::rs::htest::fitDensity::mean(x))));  // fitDensity.ts:120
-          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::geometric::dgeom1(t, p, false); })); };  // fitDensity.ts:121
+          js::fn_of(need, "need")(x.every([&](double v) -> bool { return ((v >= 0.0) && js::Number::isInteger(v)); }), js::String("the observations must be non-negative integers"));  // fitDensity.ts:121
+          double p = (1.0 / ((1.0 + ::rs::htest::fitDensity::mean(x))));  // fitDensity.ts:122
+          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::geometric::dgeom1(t, p, false); })); };  // fitDensity.ts:123
         }
       }
       case 5: {
         {
-          js::fn_of(need, "need")(x.every([&](double v) -> bool { return ((v >= 0.0) && js::Number::isInteger(v)); }), js::String("the observations must be non-negative integers"));  // fitDensity.ts:124
-          double lambda = ::rs::htest::fitDensity::mean(x);  // fitDensity.ts:125
-          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::poisson::dpois1(t, lambda, false); })); };  // fitDensity.ts:126
+          js::fn_of(need, "need")(x.every([&](double v) -> bool { return ((v >= 0.0) && js::Number::isInteger(v)); }), js::String("the observations must be non-negative integers"));  // fitDensity.ts:126
+          double lambda = ::rs::htest::fitDensity::mean(x);  // fitDensity.ts:127
+          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::poisson::dpois1(t, lambda, false); })); };  // fitDensity.ts:128
         }
       }
       case 6: {
         {
-          auto __d12 = ::rs::htest::fitDensity::locationScale(x, need, [&](js::Array<double> z) -> std::array<double, 2> { return std::array<double, 2>{::rs::htest::fitDensity::mean(z), (((js::Math::sqrt(3.0) * ::rs::htest::fitDensity::sdMle(z))) / js::Math::PI)}; }, std::function<double(double, double, double, bool)>(::rs::distributions::logistic::dlogis1));  // fitDensity.ts:129
+          auto __d12 = ::rs::htest::fitDensity::locationScale(x, need, [&](js::Array<double> z) -> std::array<double, 2> { return std::array<double, 2>{::rs::htest::fitDensity::mean(z), (((js::Math::sqrt(3.0) * ::rs::htest::fitDensity::sdMle(z))) / js::Math::PI)}; }, std::function<double(double, double, double, bool)>(::rs::distributions::logistic::dlogis1));  // fitDensity.ts:131
           double location = js::deref(__d12, "location")->location;
           double scale = js::deref(__d12, "scale")->scale;
-          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::logistic::dlogis1(t, location, scale, false); })); };  // fitDensity.ts:130
+          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::logistic::dlogis1(t, location, scale, false); })); };  // fitDensity.ts:132
         }
       }
       case 7: {
         {
           auto __d13 = ::rs::htest::fitDensity::locationScale(x, need, [&](js::Array<double> z) -> std::array<double, 2> {
-  js::Array<double> q = js::array_lit<double>{js::spread(z)}.a.sort([&](double a, double b) -> double { return (a - b); });  // fitDensity.ts:134
-  double iqr = (js::get(q, js::Math::ceil((0.75 * ((n - 1.0))))) - js::get(q, js::Math::floor((0.25 * ((n - 1.0))))));  // fitDensity.ts:135
-  return std::array<double, 2>{::rs::htest::fitDensity::median(z), js::Math::max((iqr / 2.0), 1e-8)};  // fitDensity.ts:136
-}, std::function<double(double, double, double, bool)>(::rs::distributions::cauchy::dcauchy1));  // fitDensity.ts:133
+  js::Array<double> q = js::array_lit<double>{js::spread(z)}.a.sort([&](double a, double b) -> double { return (a - b); });  // fitDensity.ts:136
+  double iqr = (js::get(q, js::Math::ceil((0.75 * ((n - 1.0))))) - js::get(q, js::Math::floor((0.25 * ((n - 1.0))))));  // fitDensity.ts:137
+  return std::array<double, 2>{::rs::htest::fitDensity::median(z), js::Math::max((iqr / 2.0), 1e-8)};  // fitDensity.ts:138
+}, std::function<double(double, double, double, bool)>(::rs::distributions::cauchy::dcauchy1));  // fitDensity.ts:135
           double location = js::deref(__d13, "location")->location;
           double scale = js::deref(__d13, "scale")->scale;
-          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::cauchy::dcauchy1(t, location, scale, false); })); };  // fitDensity.ts:138
+          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::cauchy::dcauchy1(t, location, scale, false); })); };  // fitDensity.ts:140
         }
       }
       case 8: {
         {
-          js::fn_of(need, "need")(x.every([&](double v) -> bool { return (v > 0.0); }), js::String("the observations must be positive"));  // fitDensity.ts:141
-          double m = ::rs::htest::fitDensity::mean(x);  // fitDensity.ts:142
-          double v = (js::cast<double>(x.reduce([&](double s, double t) -> double { return (s + js::pow(((t - m)), 2.0)); }, 0.0)) / n);  // fitDensity.ts:143
-          js::fn_of(need, "need")((v > 0.0), js::String("the observations are all equal"));  // fitDensity.ts:144
-          auto __d14 = ::rs::htest::fitDensity::fit(js::arg_copy(js::Array<double>{js::Math::log((((m * m)) / v)), js::Math::log((v / m))}), [&](js::Array<double> p) -> double { return (-js::cast<double>(x.reduce([&](double s, double t) -> double { return (s + [&]() -> double { auto __arg15 = t; auto __arg16 = js::Math::exp(js::get(p, js::ii(0.0))); auto __arg17 = js::Math::exp(js::get(p, js::ii(1.0))); auto __arg18 = true; return ::rs::distributions::gamma::dgamma1(__arg15, __arg16, __arg17, __arg18); }()); }, 0.0))); });  // fitDensity.ts:145
+          js::fn_of(need, "need")(x.every([&](double v) -> bool { return (v > 0.0); }), js::String("the observations must be positive"));  // fitDensity.ts:143
+          double m = ::rs::htest::fitDensity::mean(x);  // fitDensity.ts:144
+          double v = (js::cast<double>(x.reduce([&](double s, double t) -> double { return (s + js::pow(((t - m)), 2.0)); }, 0.0)) / n);  // fitDensity.ts:145
+          js::fn_of(need, "need")((varied && (v > 0.0)), js::String("the observations are all equal"));  // fitDensity.ts:146
+          auto __d14 = ::rs::htest::fitDensity::fit(js::arg_copy(js::Array<double>{js::Math::log((((m * m)) / v)), js::Math::log((v / m))}), [&](js::Array<double> p) -> double { return (-js::cast<double>(x.reduce([&](double s, double t) -> double { return (s + [&]() -> double { auto __arg15 = t; auto __arg16 = js::Math::exp(js::get(p, js::ii(0.0))); auto __arg17 = js::Math::exp(js::get(p, js::ii(1.0))); auto __arg18 = true; return ::rs::distributions::gamma::dgamma1(__arg15, __arg16, __arg17, __arg18); }()); }, 0.0))); });  // fitDensity.ts:147
           js::Opt<double> lsh = __d14.get_opt(0.0);
           js::Opt<double> lsc = __d14.get_opt(1.0);
-          double shape = js::Math::exp(js::cast<double>(lsh));  // fitDensity.ts:146
-          double scale = js::Math::exp(js::cast<double>(lsc));  // fitDensity.ts:147
-          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::gamma::dgamma1(t, shape, scale, false); })); };  // fitDensity.ts:148
+          double shape = js::Math::exp(js::cast<double>(lsh));  // fitDensity.ts:148
+          double scale = js::Math::exp(js::cast<double>(lsc));  // fitDensity.ts:149
+          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::gamma::dgamma1(t, shape, scale, false); })); };  // fitDensity.ts:150
         }
       }
       case 9: {
         {
-          js::fn_of(need, "need")(x.every([&](double v) -> bool { return (v > 0.0); }), js::String("the observations must be positive"));  // fitDensity.ts:151
-          js::Array<double> l = js::cast<js::Array<double>>(x.map(std::function<double(double)>([](double v) { return js::Math::log(v); })));  // fitDensity.ts:152
-          double sl = ::rs::htest::fitDensity::sdMle(l);  // fitDensity.ts:153
-          js::fn_of(need, "need")((sl > 0.0), js::String("the observations are all equal"));  // fitDensity.ts:154
-          double m = ::rs::htest::fitDensity::median(x);  // fitDensity.ts:159
-          js::Array<double> lm = js::cast<js::Array<double>>(x.map([&](double v) -> double { return (((js::Math::abs((v - m)) < (m / 2.0)) ? js::Math::log1p((((v - m)) / m)) : js::Math::log((v / m)))); }));  // fitDensity.ts:160
-          double centre = ::rs::htest::fitDensity::mean(lm);  // fitDensity.ts:161
-          double unit = ::rs::htest::fitDensity::sdMle(lm);  // fitDensity.ts:162
-          js::Array<double> z = js::cast<js::Array<double>>(lm.map([&](double v) -> double { return (((v - centre)) / unit); }));  // fitDensity.ts:163
-          double top = ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(z));  // fitDensity.ts:164
+          js::fn_of(need, "need")(x.every([&](double v) -> bool { return (v > 0.0); }), js::String("the observations must be positive"));  // fitDensity.ts:153
+          js::Array<double> l = js::cast<js::Array<double>>(x.map(std::function<double(double)>([](double v) { return js::Math::log(v); })));  // fitDensity.ts:154
+          double sl = ::rs::htest::fitDensity::sdMle(l);  // fitDensity.ts:155
+          js::fn_of(need, "need")((varied && (sl > 0.0)), js::String("the observations are all equal"));  // fitDensity.ts:156
+          double m = ::rs::htest::fitDensity::median(x);  // fitDensity.ts:161
+          js::Array<double> lm = js::cast<js::Array<double>>(x.map([&](double v) -> double { return (((js::Math::abs((v - m)) < (m / 2.0)) ? js::Math::log1p((((v - m)) / m)) : js::Math::log((v / m)))); }));  // fitDensity.ts:162
+          double centre = ::rs::htest::fitDensity::mean(lm);  // fitDensity.ts:163
+          double unit = ::rs::htest::fitDensity::sdMle(lm);  // fitDensity.ts:164
+          js::Array<double> z = js::cast<js::Array<double>>(lm.map([&](double v) -> double { return (((v - centre)) / unit); }));  // fitDensity.ts:165
+          double top = ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(z));  // fitDensity.ts:166
           auto g = [&](double c) -> double {
-  double sw = 0.0;  // fitDensity.ts:166
-  double sz = 0.0;  // fitDensity.ts:167
+  double sw = 0.0;  // fitDensity.ts:168
+  double sz = 0.0;  // fitDensity.ts:169
   for (double v : js::arg_copy(z)) {
-    double w = js::Math::exp((c * ((v - top))));  // fitDensity.ts:169
-    (sw += w);  // fitDensity.ts:170
-    (sz += (w * v));  // fitDensity.ts:171
-  }  // fitDensity.ts:168
-  return ((sz / sw) - (1.0 / c));  // fitDensity.ts:173
-};  // fitDensity.ts:165
-          auto __d19 = std::array<double, 2>{0.0, 1.0};  // fitDensity.ts:175
+    double w = js::Math::exp((c * ((v - top))));  // fitDensity.ts:171
+    (sw += w);  // fitDensity.ts:172
+    (sz += (w * v));  // fitDensity.ts:173
+  }  // fitDensity.ts:170
+  return ((sz / sw) - (1.0 / c));  // fitDensity.ts:175
+};  // fitDensity.ts:167
+          auto __d19 = std::array<double, 2>{0.0, 1.0};  // fitDensity.ts:177
           double lo = __d19[0];
           double hi = __d19[1];
           while ((js::fn_of(g, "g")(hi) < 0.0)) {
-            [&]() { auto __d20 = std::make_tuple(hi, (2.0 * hi)); lo = js::cast<double>(std::get<0>(__d20)); hi = js::cast<double>(std::get<1>(__d20)); }();  // fitDensity.ts:176
-          }  // fitDensity.ts:176
+            [&]() { auto __d20 = std::make_tuple(hi, (2.0 * hi)); lo = js::cast<double>(std::get<0>(__d20)); hi = js::cast<double>(std::get<1>(__d20)); }();  // fitDensity.ts:178
+          }  // fitDensity.ts:178
           for (double c = (((lo + hi)) / 2.0); ((c > lo) && (c < hi)); (c = (((lo + hi)) / 2.0))) {
             if ((js::fn_of(g, "g")(c) < 0.0)) {
-              (lo = c);  // fitDensity.ts:178
-            }  // fitDensity.ts:178
+              (lo = c);  // fitDensity.ts:180
+            }  // fitDensity.ts:180
             else {
-              (hi = c);  // fitDensity.ts:179
+              (hi = c);  // fitDensity.ts:181
             }
-          }  // fitDensity.ts:177
-          double shape = (hi / unit);  // fitDensity.ts:181
-          double scale = (m * js::Math::exp((centre + (unit * ((top + (js::Math::log(::rs::htest::fitDensity::mean(js::arg_copy(js::cast<js::Array<double>>(z.map([&](double v) -> double { return js::Math::exp((hi * ((v - top)))); }))))) / hi)))))));  // fitDensity.ts:182
-          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::weibull::dweibull1(t, shape, scale, false); })); };  // fitDensity.ts:183
+          }  // fitDensity.ts:179
+          double shape = (hi / unit);  // fitDensity.ts:183
+          double scale = (m * js::Math::exp((centre + (unit * ((top + (js::Math::log(::rs::htest::fitDensity::mean(js::arg_copy(js::cast<js::Array<double>>(z.map([&](double v) -> double { return js::Math::exp((hi * ((v - top)))); }))))) / hi)))))));  // fitDensity.ts:184
+          return [=](js::Array<double> g) mutable -> js::Array<double> { return js::cast<js::Array<double>>(g.map([&](double t) -> double { return ::rs::distributions::weibull::dweibull1(t, shape, scale, false); })); };  // fitDensity.ts:185
         }
       }
     }

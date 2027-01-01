@@ -219,7 +219,7 @@ double deviance(const js::Array<double>& y, const js::Array<double>& eta, const 
 }
 
 // glmnet.ts:438
-double scalarKktResidual(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, const js::Array<double>& eta, const js::String& family, double alpha, double lambda, const js::Array<double>& beta, bool intercept, const js::Array<double>& penalty, const js::Array<double>& lower, const js::Array<double>& upper, const js::Opt<js::Array<double>>& ridgePenalty__arg, const js::Opt<js::Obj<::rs::_anon::scalarKktResidual_rounding>>& rounding) {
+double scalarKktResidual(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, const js::Array<double>& eta, const js::String& family, double alpha, double lambda, const js::Array<double>& beta, bool intercept, const js::Array<double>& penalty, const js::Array<double>& lower, const js::Array<double>& upper, const js::Opt<js::Array<double>>& ridgePenalty__arg, const js::Opt<js::Obj<::rs::_anon::scalarKktResidual_units>>& units) {
   js::Array<double> ridgePenalty = js::defaulted<js::Array<double>>(ridgePenalty__arg, [&]() { return penalty; });
   double n = js::length(y);  // glmnet.ts:445
   double p = js::length(beta);  // glmnet.ts:445
@@ -236,1603 +236,1752 @@ double scalarKktResidual(const js::Array<js::Array<double>>& x, const js::Array<
       (js::ref(size, js::ii(j)) = (js::get(size, js::ii(j)) + js::Math::abs((residual * js::get(js::get_row(x, js::ii(i)), js::ii(j))))));  // glmnet.ts:454
     }  // glmnet.ts:452
   }  // glmnet.ts:448
-  if (!js::is_undefined(rounding)) {
-    (js::deref(js::cast<js::Obj<::rs::_anon::scalarKktResidual_rounding>>(rounding), "value")->value = (((4.0 * n) * js::Number::EPSILON) * js::Math::max((intercept ? interceptSize : 0.0), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(size)))));  // glmnet.ts:458
-  }  // glmnet.ts:458
-  double maximum = (intercept ? js::Math::abs(interceptGradient) : 0.0);  // glmnet.ts:459
+  double maximum = (intercept ? js::Math::abs(interceptGradient) : 0.0);  // glmnet.ts:457
+  double within = ((4.0 * n) * js::Number::EPSILON);  // glmnet.ts:460
+  if (!js::is_undefined(units)) {
+    (js::deref(js::cast<js::Obj<::rs::_anon::scalarKktResidual_units>>(units), "value")->value = ((maximum > (within * interceptSize)) ? maximum : 0.0));  // glmnet.ts:461
+  }  // glmnet.ts:461
   for (double j = 0.0; (j < p); j++) {
-    double value = js::get(beta, js::ii(j));  // glmnet.ts:461
-    double smooth = (js::get(gradient, js::ii(j)) + (((lambda * ((1.0 - alpha))) * js::get(ridgePenalty, js::ii(j))) * value));  // glmnet.ts:461
-    double l1 = ((lambda * alpha) * js::get(penalty, js::ii(j)));  // glmnet.ts:462
-    double violation = 0.0;  // glmnet.ts:463
-    double width = (js::get(upper, js::ii(j)) - js::get(lower, js::ii(j)));  // glmnet.ts:467
-    double near_ = (js::Number::isFinite(width) ? (1e-12 * js::Math::min(1.0, width)) : 1e-12);  // glmnet.ts:467
-    bool atLower = (value <= (js::get(lower, js::ii(j)) + near_));  // glmnet.ts:468
-    bool atUpper = (value >= (js::get(upper, js::ii(j)) - near_));  // glmnet.ts:468
+    double value = js::get(beta, js::ii(j));  // glmnet.ts:463
+    double smooth = (js::get(gradient, js::ii(j)) + (((lambda * ((1.0 - alpha))) * js::get(ridgePenalty, js::ii(j))) * value));  // glmnet.ts:463
+    double l1 = ((lambda * alpha) * js::get(penalty, js::ii(j)));  // glmnet.ts:464
+    double violation = 0.0;  // glmnet.ts:465
+    double width = (js::get(upper, js::ii(j)) - js::get(lower, js::ii(j)));  // glmnet.ts:469
+    double near_ = (js::Number::isFinite(width) ? (1e-12 * js::Math::min(1.0, width)) : 1e-12);  // glmnet.ts:469
+    bool atLower = (value <= (js::get(lower, js::ii(j)) + near_));  // glmnet.ts:470
+    bool atUpper = (value >= (js::get(upper, js::ii(j)) - near_));  // glmnet.ts:470
     if ((js::seq(js::get_opt(lower, js::ii(j)), js::get_opt(upper, js::ii(j))) || ((atLower && atUpper)))) {
-      (violation = 0.0);  // glmnet.ts:469
-    }  // glmnet.ts:469
+      (violation = 0.0);  // glmnet.ts:471
+    }  // glmnet.ts:471
     else {
       if (atLower) {
-        (violation = js::Math::max(0.0, (-((smooth + (((value < 0.0) ? (-l1) : l1)))))));  // glmnet.ts:470
-      }  // glmnet.ts:470
+        (violation = js::Math::max(0.0, (-((smooth + (((value < 0.0) ? (-l1) : l1)))))));  // glmnet.ts:472
+      }  // glmnet.ts:472
       else {
         if (atUpper) {
-          (violation = js::Math::max(0.0, (smooth + (((value > 0.0) ? l1 : (-l1))))));  // glmnet.ts:471
-        }  // glmnet.ts:471
+          (violation = js::Math::max(0.0, (smooth + (((value > 0.0) ? l1 : (-l1))))));  // glmnet.ts:473
+        }  // glmnet.ts:473
         else {
           if ((value > 0.0)) {
-            (violation = js::Math::abs((smooth + l1)));  // glmnet.ts:472
-          }  // glmnet.ts:472
+            (violation = js::Math::abs((smooth + l1)));  // glmnet.ts:474
+          }  // glmnet.ts:474
           else {
             if ((value < 0.0)) {
-              (violation = js::Math::abs((smooth - l1)));  // glmnet.ts:473
-            }  // glmnet.ts:473
+              (violation = js::Math::abs((smooth - l1)));  // glmnet.ts:475
+            }  // glmnet.ts:475
             else {
-              (violation = js::Math::max(0.0, (js::Math::abs(smooth) - l1)));  // glmnet.ts:474
+              (violation = js::Math::max(0.0, (js::Math::abs(smooth) - l1)));  // glmnet.ts:476
             }
           }
         }
       }
     }
-    (maximum = js::Math::max(maximum, violation));  // glmnet.ts:475
-  }  // glmnet.ts:460
-  return maximum;  // glmnet.ts:477
+    (maximum = js::Math::max(maximum, violation));  // glmnet.ts:477
+    if ((!js::is_undefined(units) && (violation > (within * js::get(size, js::ii(j)))))) {
+      (js::deref(js::cast<js::Obj<::rs::_anon::scalarKktResidual_units>>(units), "value")->value = js::Math::max(js::deref(js::opt_ref(units), "value")->value, (violation / js::visit_as<double>(js::deref(js::opt_ref(units), "sizes")->sizes, [&](const auto& __v6) { return js::get(__v6, js::ii(j)); }))));  // glmnet.ts:478
+    }  // glmnet.ts:478
+  }  // glmnet.ts:462
+  return maximum;  // glmnet.ts:480
 }
 
-js::Map<js::Value, js::Obj<::rs::_anon::KEPT_TValue>> KEPT = js::module_init<js::Map<js::Value, js::Obj<::rs::_anon::KEPT_TValue>>>([]() -> js::Map<js::Value, js::Obj<::rs::_anon::KEPT_TValue>> { return js::Map<js::Value, js::Obj<::rs::_anon::KEPT_TValue>>(); }, "glmnet.ts:482");  // glmnet.ts:482
-// glmnet.ts:488
+js::Map<js::Value, js::Obj<::rs::_anon::KEPT_TValue>> KEPT = js::module_init<js::Map<js::Value, js::Obj<::rs::_anon::KEPT_TValue>>>([]() -> js::Map<js::Value, js::Obj<::rs::_anon::KEPT_TValue>> { return js::Map<js::Value, js::Obj<::rs::_anon::KEPT_TValue>>(); }, "glmnet.ts:485");  // glmnet.ts:485
+// glmnet.ts:491
 js::Opt<js::Obj<::rs::models::glmnet::CrossProducts>> crossProducts(const js::Value& x, const js::Array<js::Float64Array>& columns, const js::Array<double>& weights, const js::Opt<js::Array<double>>& kept) {
-  js::Opt<js::Obj<::rs::_anon::KEPT_TValue>> known = js::logical_and<js::Opt<js::Obj<::rs::_anon::KEPT_TValue>>>(kept, [&]() { return js::cast<js::Opt<js::Obj<::rs::_anon::KEPT_TValue>>>(::rs::models::glmnet::KEPT.get(x)); });  // glmnet.ts:489
+  js::Opt<js::Obj<::rs::_anon::KEPT_TValue>> known = js::logical_and<js::Opt<js::Obj<::rs::_anon::KEPT_TValue>>>(kept, [&]() { return js::cast<js::Opt<js::Obj<::rs::_anon::KEPT_TValue>>>(::rs::models::glmnet::KEPT.get(x)); });  // glmnet.ts:492
   if (js::truthy(js::logical_and<js::Opt<bool>>(known, [&]() { return js::cast<js::Opt<bool>>(js::seq(js::deref(js::opt_ref(known), "weights")->weights, kept)); }))) {
-    return js::deref(js::opt_ref(known), "cross")->cross;  // glmnet.ts:490
-  }  // glmnet.ts:490
-  double p = js::length(columns);  // glmnet.ts:491
-  double n = js::length(weights);  // glmnet.ts:491
-  js::Float64Array products = js::Float64Array((p * p));  // glmnet.ts:491
-  js::Float64Array sums = js::Float64Array(p);  // glmnet.ts:491
-  js::Float64Array own = js::Float64Array(p);  // glmnet.ts:491
-  js::Float64Array weighted = js::Float64Array(n);  // glmnet.ts:491
-  double total = 0.0;  // glmnet.ts:492
-  bool usable = true;  // glmnet.ts:492
-  for (double w : js::arg_copy(weights)) {
-    (total += w);  // glmnet.ts:493
+    return js::deref(js::opt_ref(known), "cross")->cross;  // glmnet.ts:493
   }  // glmnet.ts:493
+  double p = js::length(columns);  // glmnet.ts:494
+  double n = js::length(weights);  // glmnet.ts:494
+  js::Float64Array products = js::Float64Array((p * p));  // glmnet.ts:494
+  js::Float64Array sums = js::Float64Array(p);  // glmnet.ts:494
+  js::Float64Array own = js::Float64Array(p);  // glmnet.ts:494
+  js::Float64Array weighted = js::Float64Array(n);  // glmnet.ts:494
+  double total = 0.0;  // glmnet.ts:495
+  bool usable = true;  // glmnet.ts:495
+  for (double w : js::arg_copy(weights)) {
+    (total += w);  // glmnet.ts:496
+  }  // glmnet.ts:496
   for (double j = 0.0; ((j < p) && usable); j++) {
-    js::Float64Array c = js::get(columns, js::ii(j));  // glmnet.ts:495
+    js::Float64Array c = js::get(columns, js::ii(j));  // glmnet.ts:498
     for (double i = 0.0; (i < n); i++) {
-      (js::ref(weighted, js::ii(i)) = (js::get(weights, js::ii(i)) * js::get(c, js::ii(i))));  // glmnet.ts:496
-      (js::ref(sums, js::ii(j)) += js::get(weighted, js::ii(i)));  // glmnet.ts:496
-    }  // glmnet.ts:496
+      (js::ref(weighted, js::ii(i)) = (js::get(weights, js::ii(i)) * js::get(c, js::ii(i))));  // glmnet.ts:499
+      (js::ref(sums, js::ii(j)) += js::get(weighted, js::ii(i)));  // glmnet.ts:499
+    }  // glmnet.ts:499
     for (double k = j; (k < p); k++) {
-      js::Float64Array d = js::get(columns, js::ii(k));  // glmnet.ts:497
-      double v = 0.0;  // glmnet.ts:497
+      js::Float64Array d = js::get(columns, js::ii(k));  // glmnet.ts:500
+      double v = 0.0;  // glmnet.ts:500
       for (double i = 0.0; (i < n); i++) {
-        (v += (js::get(weighted, js::ii(i)) * js::get(d, js::ii(i))));  // glmnet.ts:497
-      }  // glmnet.ts:497
-      (js::ref(products, js::ii(((j * p) + k))) = v);  // glmnet.ts:497
-      (js::ref(products, js::ii(((k * p) + j))) = v);  // glmnet.ts:497
-    }  // glmnet.ts:497
-    (js::ref(own, js::ii(j)) = js::get(products, js::ii(((j * p) + j))));  // glmnet.ts:498
-    (usable = (js::Number::isFinite(js::get(own, js::ii(j))) && ((js::seq(js::get_opt(own, js::ii(j)), 0.0) || (((js::get(own, js::ii(j)) > 1e-200) && ((js::pow(js::get(sums, js::ii(j)), 2.0) / total) < (0.999 * js::get(own, js::ii(j))))))))));  // glmnet.ts:499
-  }  // glmnet.ts:494
-  js::Opt<js::Obj<::rs::_anon::crossProducts_cross>> cross = (usable ? js::cast<js::Opt<js::Obj<::rs::_anon::crossProducts_cross>>>([&]() { auto __o6 = js::make<::rs::_anon::crossProducts_cross>(); __o6->weights = weights; __o6->products = products; __o6->own = own; __o6->sums = sums; return __o6; }()) : js::cast<js::Opt<js::Obj<::rs::_anon::crossProducts_cross>>>(js::undefined));  // glmnet.ts:501
+        (v += (js::get(weighted, js::ii(i)) * js::get(d, js::ii(i))));  // glmnet.ts:500
+      }  // glmnet.ts:500
+      (js::ref(products, js::ii(((j * p) + k))) = v);  // glmnet.ts:500
+      (js::ref(products, js::ii(((k * p) + j))) = v);  // glmnet.ts:500
+    }  // glmnet.ts:500
+    (js::ref(own, js::ii(j)) = js::get(products, js::ii(((j * p) + j))));  // glmnet.ts:501
+    (usable = (js::Number::isFinite(js::get(own, js::ii(j))) && ((js::seq(js::get_opt(own, js::ii(j)), 0.0) || (((js::get(own, js::ii(j)) > 1e-200) && ((js::pow(js::get(sums, js::ii(j)), 2.0) / total) < (0.999 * js::get(own, js::ii(j))))))))));  // glmnet.ts:502
+  }  // glmnet.ts:497
+  js::Opt<js::Obj<::rs::_anon::crossProducts_cross>> cross = (usable ? js::cast<js::Opt<js::Obj<::rs::_anon::crossProducts_cross>>>([&]() { auto __o7 = js::make<::rs::_anon::crossProducts_cross>(); __o7->weights = weights; __o7->products = products; __o7->own = own; __o7->sums = sums; return __o7; }()) : js::cast<js::Opt<js::Obj<::rs::_anon::crossProducts_cross>>>(js::undefined));  // glmnet.ts:504
   if (js::truthy(kept)) {
-    js::cast<js::Map<js::Value, js::Obj<::rs::_anon::KEPT_TValue>>>(::rs::models::glmnet::KEPT.set(x, [&]() { auto __o7 = js::make<::rs::_anon::KEPT_TValue>(); __o7->weights = js::cast<js::Array<double>>(kept); __o7->cross = js::cast<js::Opt<js::Obj<::rs::models::glmnet::CrossProducts>>>(cross); return __o7; }()));  // glmnet.ts:502
-  }  // glmnet.ts:502
-  return js::cast<js::Opt<js::Obj<::rs::models::glmnet::CrossProducts>>>(cross);  // glmnet.ts:503
+    js::cast<js::Map<js::Value, js::Obj<::rs::_anon::KEPT_TValue>>>(::rs::models::glmnet::KEPT.set(x, [&]() { auto __o8 = js::make<::rs::_anon::KEPT_TValue>(); __o8->weights = js::cast<js::Array<double>>(kept); __o8->cross = js::cast<js::Opt<js::Obj<::rs::models::glmnet::CrossProducts>>>(cross); return __o8; }()));  // glmnet.ts:505
+  }  // glmnet.ts:505
+  return js::cast<js::Opt<js::Obj<::rs::models::glmnet::CrossProducts>>>(cross);  // glmnet.ts:506
 }
 
-// glmnet.ts:506
+js::Map<js::Value, js::Obj<::rs::_anon::CENTERED_TValue>> CENTERED = js::module_init<js::Map<js::Value, js::Obj<::rs::_anon::CENTERED_TValue>>>([]() -> js::Map<js::Value, js::Obj<::rs::_anon::CENTERED_TValue>> { return js::Map<js::Value, js::Obj<::rs::_anon::CENTERED_TValue>>(); }, "glmnet.ts:510");  // glmnet.ts:510
+// glmnet.ts:511
+js::Obj<::rs::_anon::centered_Result2> centered(const js::Value& x, const js::Array<js::Float64Array>& given, const js::Array<double>& weights, const js::Opt<js::Array<double>>& kept) {
+  js::Opt<js::Obj<::rs::_anon::CENTERED_TValue>> known = js::logical_and<js::Opt<js::Obj<::rs::_anon::CENTERED_TValue>>>(kept, [&]() { return js::cast<js::Opt<js::Obj<::rs::_anon::CENTERED_TValue>>>(::rs::models::glmnet::CENTERED.get(x)); });  // glmnet.ts:512
+  if (js::truthy(js::logical_and<js::Opt<bool>>(known, [&]() { return js::cast<js::Opt<bool>>(js::seq(js::deref(js::opt_ref(known), "weights")->weights, kept)); }))) {
+    return js::cast<js::Obj<::rs::_anon::centered_Result2>>(known);  // glmnet.ts:513
+  }  // glmnet.ts:513
+  double total = ::rs::models::glmnet::sum(weights);  // glmnet.ts:514
+  js::Float64Array means = js::Float64Array(js::length(given));  // glmnet.ts:514
+  js::Array<js::Float64Array> columns = js::cast<js::Array<js::Float64Array>>(given.map([&](js::Float64Array c, double j) -> js::Float64Array {
+  double m = 0.0;  // glmnet.ts:516
+  for (double i = 0.0; (i < js::length(c)); i++) {
+    (m += ((js::get(weights, js::ii(i)) / total) * js::get(c, js::ii(i))));  // glmnet.ts:517
+  }  // glmnet.ts:517
+  (js::ref(means, js::ii(j)) = m);  // glmnet.ts:518
+  return js::cast<js::Float64Array>(c.map([&](double v) -> double { return (v - m); }));  // glmnet.ts:519
+}));  // glmnet.ts:515
+  if (js::truthy(kept)) {
+    js::cast<js::Map<js::Value, js::Obj<::rs::_anon::CENTERED_TValue>>>(::rs::models::glmnet::CENTERED.set(x, [&]() { auto __o9 = js::make<::rs::_anon::CENTERED_TValue>(); __o9->weights = js::cast<js::Array<double>>(kept); __o9->columns = columns; __o9->means = means; return __o9; }()));  // glmnet.ts:521
+  }  // glmnet.ts:521
+  return [&]() { auto __o10 = js::make<::rs::_anon::centered_Result2>(); __o10->columns = columns; __o10->means = means; return __o10; }();  // glmnet.ts:522
+}
+
+// glmnet.ts:529
+js::Array<double> activeStep(const js::Array<double>& active, const js::Array<double>& slope, std::function<double(double, double)> entry) {
+  double m = js::length(active);  // glmnet.ts:530
+  js::Array<double> unit = js::cast<js::Array<double>>(active.map([&](double j) -> double { return (1.0 / js::Math::sqrt(js::fn_of(entry, "entry")(j, j))); }));  // glmnet.ts:530
+  js::Array<js::Float64Array> L = js::Array<js::Float64Array>{};  // glmnet.ts:530
+  js::Array<double> z = js::Array<double>{};  // glmnet.ts:530
+  js::Array<double> used = js::Array<double>{};  // glmnet.ts:530
+  for (double k = 0.0; (k < m); k++) {
+    js::Float64Array row = js::Float64Array((js::length(used) + 1.0));  // glmnet.ts:532
+    double rest = 1.0;  // glmnet.ts:533
+    double v = (js::get(slope, js::ii(k)) * js::get(unit, js::ii(k)));  // glmnet.ts:533
+    for (double a = 0.0; (a < js::length(used)); a++) {
+      double e = ((js::fn_of(entry, "entry")(js::get(active, js::ii(k)), js::get(active, js::get(used, js::ii(a)))) * js::get(unit, js::ii(k))) * js::get(unit, js::get(used, js::ii(a))));  // glmnet.ts:535
+      for (double b = 0.0; (b < a); b++) {
+        (e -= (js::get(row, js::ii(b)) * js::get(js::get_row(L, js::ii(a)), js::ii(b))));  // glmnet.ts:536
+      }  // glmnet.ts:536
+      (e /= js::get(js::get_row(L, js::ii(a)), js::ii(a)));  // glmnet.ts:537
+      (js::ref(row, js::ii(a)) = e);  // glmnet.ts:538
+      (rest -= (e * e));  // glmnet.ts:538
+      (v -= (e * js::get(z, js::ii(a))));  // glmnet.ts:538
+    }  // glmnet.ts:534
+    if (!((rest > ((50.0 * js::Number::EPSILON) * m)))) {
+      continue;
+    }  // glmnet.ts:540
+    (js::ref(row, js::ii(js::length(used))) = js::Math::sqrt(rest));  // glmnet.ts:541
+    z.push((v / js::get(row, js::ii(js::length(used)))));  // glmnet.ts:542
+    L.push(row);  // glmnet.ts:542
+    used.push(k);  // glmnet.ts:542
+  }  // glmnet.ts:531
+  js::Array<double> step = js::Array<double>::of_length(m).fill(0.0);  // glmnet.ts:544
+  for (double a = (js::length(used) - 1.0); (a >= 0.0); a--) {
+    double v = js::get(z, js::ii(a));  // glmnet.ts:546
+    for (double b = (a + 1.0); (b < js::length(used)); b++) {
+      (v -= (js::get(js::get_row(L, js::ii(b)), js::ii(a)) * js::get(z, js::ii(b))));  // glmnet.ts:547
+    }  // glmnet.ts:547
+    (js::ref(z, js::ii(a)) = (v / js::get(js::get_row(L, js::ii(a)), js::ii(a))));  // glmnet.ts:548
+    (js::ref(step, js::get(used, js::ii(a))) = (js::get(z, js::ii(a)) * js::get(unit, js::get(used, js::ii(a)))));  // glmnet.ts:549
+  }  // glmnet.ts:545
+  return (step.every(std::function<bool(double)>([](double v) { return js::Number::isFinite(v); })) ? step : js::Array<double>::of_length(m).fill(0.0));  // glmnet.ts:551
+}
+
+// glmnet.ts:554
 js::Obj<::rs::_anon::fitOne_Result> fitOne(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, const js::Array<double>& offset, const js::String& family, double alpha, double lambda, const js::Array<double>& start, bool intercept, const js::Array<double>& penalty, const js::Array<double>& lower, const js::Array<double>& upper, double maxit, double thresh, const js::Opt<js::Array<double>>& ridgePenalty__arg) {
   js::Array<double> ridgePenalty = js::defaulted<js::Array<double>>(ridgePenalty__arg, [&]() { return penalty; });
-  double n = js::length(y);  // glmnet.ts:512
-  double p = js::length(penalty);  // glmnet.ts:512
-  double a0 = js::nullish<double>(js::get_opt(start, js::ii(0.0)), [&]() { return 0.0; });  // glmnet.ts:513
-  js::Array<double> beta = start.slice(1.0);  // glmnet.ts:514
-  js::Array<double> eta = js::cast<js::Array<double>>(y.map([&](double _u, double i) -> double { return ((a0 + js::get(offset, js::ii(i))) + js::cast<double>(js::get(x, js::ii(i)).reduce([&](double v, double z, double j) -> double { return (v + (z * js::get(beta, js::ii(j)))); }, 0.0))); }));  // glmnet.ts:515
-  js::Array<js::Float64Array> columns = js::Array_from_length<js::Float64Array>(p, [&](js::Value _u, double j) -> js::Float64Array { return js::Float64Array(js::Array_from<double>(x, [&](js::Array<double> row) -> double { return js::get(row, js::ii(j)); })); });  // glmnet.ts:516
-  bool converged = false;  // glmnet.ts:517
-  double passes = 0.0;  // glmnet.ts:517
-  double maxSweeps = js::Math::min(2000.0, maxit);  // glmnet.ts:518
-  bool atRounding = false;  // glmnet.ts:519
+  double n = js::length(y);  // glmnet.ts:560
+  double p = js::length(penalty);  // glmnet.ts:560
+  double a0 = js::nullish<double>(js::get_opt(start, js::ii(0.0)), [&]() { return 0.0; });  // glmnet.ts:561
+  js::Array<double> beta = start.slice(1.0);  // glmnet.ts:562
+  js::Array<double> eta = js::cast<js::Array<double>>(y.map([&](double _u, double i) -> double { return ((a0 + js::get(offset, js::ii(i))) + js::cast<double>(js::get(x, js::ii(i)).reduce([&](double v, double z, double j) -> double { return (v + (z * js::get(beta, js::ii(j)))); }, 0.0))); }));  // glmnet.ts:563
+  js::Array<js::Float64Array> given = js::Array_from_length<js::Float64Array>(p, [&](js::Value _u, double j) -> js::Float64Array { return js::Float64Array(js::Array_from<double>(x, [&](js::Array<double> row) -> double { return js::get(row, js::ii(j)); })); });  // glmnet.ts:564
+  bool converged = false;  // glmnet.ts:565
+  double passes = 0.0;  // glmnet.ts:565
+  double maxSweeps = js::Math::min(2000.0, maxit);  // glmnet.ts:566
+  bool atRounding = false;  // glmnet.ts:567
   for (double outer = 0.0; ((outer < maxit) && (passes < maxit)); outer++) {
-    double oldA = a0;  // glmnet.ts:524
-    js::Array<double> oldB = beta.slice();  // glmnet.ts:524
-    js::Array<double> workWeight = js::Array<double>::of_length(n);  // glmnet.ts:525
-    js::Array<double> working = js::Array<double>::of_length(n);  // glmnet.ts:525
+    double oldA = a0;  // glmnet.ts:572
+    js::Array<double> oldB = beta.slice();  // glmnet.ts:572
+    js::Array<double> workWeight = js::Array<double>::of_length(n);  // glmnet.ts:573
+    js::Array<double> working = js::Array<double>::of_length(n);  // glmnet.ts:573
     for (double i = 0.0; (i < n); i++) {
-      double mu = ::rs::models::glmnet::inverseLink(js::get(eta, js::ii(i)), family);  // glmnet.ts:527
-      double derivative = ((family == std::string_view("gaussian", 8)) ? 1.0 : ((family == std::string_view("binomial", 8)) ? js::Math::max(1e-12, (mu * ((1.0 - mu)))) : js::Math::max(1e-12, mu)));  // glmnet.ts:528
-      (js::ref(workWeight, js::ii(i)) = (js::get(weights, js::ii(i)) * derivative));  // glmnet.ts:530
-      (js::ref(working, js::ii(i)) = (((js::get(y, js::ii(i)) - mu)) / derivative));  // glmnet.ts:531
-    }  // glmnet.ts:526
-    js::Float64Array r = js::Float64Array(js::Array_from<double>(working));  // glmnet.ts:537
-    js::Opt<js::Obj<::rs::models::glmnet::CrossProducts>> cross = (((n > (2.0 * p)) && !atRounding) ? ::rs::models::glmnet::crossProducts(js::cast<js::Value>(x), columns, workWeight, js::arg_copy(((family == std::string_view("gaussian", 8)) ? js::cast<js::Opt<js::Array<double>>>(weights) : js::cast<js::Opt<js::Array<double>>>(js::undefined)))) : js::cast<js::Opt<js::Obj<::rs::models::glmnet::CrossProducts>>>(js::undefined));  // glmnet.ts:537
-    js::Float64Array own = js::hole<js::Float64Array>();  // glmnet.ts:538
-    double total = 0.0;  // glmnet.ts:538
-    double g0 = 0.0;  // glmnet.ts:538
-    js::Float64Array g = js::Float64Array(p);  // glmnet.ts:539
+      double mu = ::rs::models::glmnet::inverseLink(js::get(eta, js::ii(i)), family);  // glmnet.ts:575
+      double derivative = ((family == std::string_view("gaussian", 8)) ? 1.0 : ((family == std::string_view("binomial", 8)) ? js::Math::max(1e-12, (mu * ((1.0 - mu)))) : js::Math::max(1e-12, mu)));  // glmnet.ts:576
+      (js::ref(workWeight, js::ii(i)) = (js::get(weights, js::ii(i)) * derivative));  // glmnet.ts:578
+      (js::ref(working, js::ii(i)) = (((js::get(y, js::ii(i)) - mu)) / derivative));  // glmnet.ts:579
+    }  // glmnet.ts:574
+    auto __d11 = (intercept ? js::cast<std::variant<js::Obj<::rs::_anon::centered_Result2>, js::Obj<::rs::_anon::fitOne_Anon>>>(::rs::models::glmnet::centered(js::cast<js::Value>(x), given, workWeight, js::arg_copy(((family == std::string_view("gaussian", 8)) ? js::cast<js::Opt<js::Array<double>>>(weights) : js::cast<js::Opt<js::Array<double>>>(js::undefined))))) : js::cast<std::variant<js::Obj<::rs::_anon::centered_Result2>, js::Obj<::rs::_anon::fitOne_Anon>>>([&]() { auto __o12 = js::make<::rs::_anon::fitOne_Obj>(); __o12->columns = js::cast<js::Value>(given); __o12->means = js::cast<js::Value>(js::undefined); js::note_key(__o12, "means"); return __o12; }()));  // glmnet.ts:583
+    js::Array<js::Float64Array> columns = js::visit_as<js::Array<js::Float64Array>>(__d11, [&](const auto& __v13) { return __v13->columns; });
+    js::Opt<js::Float64Array> means = js::visit_as<js::Opt<js::Float64Array>>(__d11, [&](const auto& __v14) { return __v14->means; });
+    if (js::truthy(means)) {
+      for (double j = 0.0; (j < p); j++) {
+        (a0 += (js::get(js::cast<js::Float64Array>(means), js::ii(j)) * js::get(beta, js::ii(j))));  // glmnet.ts:584
+      }  // glmnet.ts:584
+    }  // glmnet.ts:584
+    js::Float64Array r = js::Float64Array(js::Array_from<double>(working));  // glmnet.ts:589
+    js::Opt<js::Obj<::rs::models::glmnet::CrossProducts>> cross = (((n > (2.0 * p)) && !atRounding) ? ::rs::models::glmnet::crossProducts(js::cast<js::Value>(columns), columns, workWeight, js::arg_copy(((family == std::string_view("gaussian", 8)) ? js::cast<js::Opt<js::Array<double>>>(weights) : js::cast<js::Opt<js::Array<double>>>(js::undefined)))) : js::cast<js::Opt<js::Obj<::rs::models::glmnet::CrossProducts>>>(js::undefined));  // glmnet.ts:589
+    js::Float64Array own = js::hole<js::Float64Array>();  // glmnet.ts:590
+    double total = 0.0;  // glmnet.ts:590
+    double g0 = 0.0;  // glmnet.ts:590
+    js::Float64Array g = js::Float64Array(p);  // glmnet.ts:591
     auto dot = [&](js::Float64Array c) -> double {
-  double v = 0.0;  // glmnet.ts:539
+  double v = 0.0;  // glmnet.ts:591
   for (double i = 0.0; (i < n); i++) {
-    (v += ((js::get(workWeight, js::ii(i)) * js::get(c, js::ii(i))) * js::get(r, js::ii(i))));  // glmnet.ts:539
-  }  // glmnet.ts:539
-  return v;  // glmnet.ts:539
-};  // glmnet.ts:539
+    (v += ((js::get(workWeight, js::ii(i)) * js::get(c, js::ii(i))) * js::get(r, js::ii(i))));  // glmnet.ts:591
+  }  // glmnet.ts:591
+  return v;  // glmnet.ts:591
+};  // glmnet.ts:591
     for (double i = 0.0; (i < n); i++) {
-      (total += js::get(workWeight, js::ii(i)));  // glmnet.ts:540
-      (g0 += (js::get(workWeight, js::ii(i)) * js::get(r, js::ii(i))));  // glmnet.ts:540
-    }  // glmnet.ts:540
+      (total += js::get(workWeight, js::ii(i)));  // glmnet.ts:592
+      (g0 += (js::get(workWeight, js::ii(i)) * js::get(r, js::ii(i))));  // glmnet.ts:592
+    }  // glmnet.ts:592
     if (js::truthy(cross)) {
-      (own = js::deref(js::opt_ref(cross), "own")->own);  // glmnet.ts:541
+      (own = js::deref(js::opt_ref(cross), "own")->own);  // glmnet.ts:593
       columns.forEach([&](js::Float64Array c, double j) -> void {
-  (js::ref(g, js::ii(j)) = js::fn_of(dot, "dot")(c));  // glmnet.ts:541
-});  // glmnet.ts:541
-    }  // glmnet.ts:541
+  (js::ref(g, js::ii(j)) = js::fn_of(dot, "dot")(c));  // glmnet.ts:593
+});  // glmnet.ts:593
+    }  // glmnet.ts:593
     else {
       (own = js::Float64Array(js::Array_from<double>(columns, [&](js::Float64Array c) -> double {
-  double v = 0.0;  // glmnet.ts:541
+  double v = 0.0;  // glmnet.ts:593
   for (double i = 0.0; (i < n); i++) {
-    (v += ((js::get(workWeight, js::ii(i)) * js::get(c, js::ii(i))) * js::get(c, js::ii(i))));  // glmnet.ts:541
-  }  // glmnet.ts:541
-  return v;  // glmnet.ts:541
-})));  // glmnet.ts:541
+    (v += ((js::get(workWeight, js::ii(i)) * js::get(c, js::ii(i))) * js::get(c, js::ii(i))));  // glmnet.ts:593
+  }  // glmnet.ts:593
+  return v;  // glmnet.ts:593
+})));  // glmnet.ts:593
     }
-    bool innerConverged = false;  // glmnet.ts:542
+    js::Float64Array sizes = js::Float64Array(js::Array_from<double>(own, [&](double v) -> double { return js::Math::sqrt((v / n)); }));  // glmnet.ts:595
+    double size0 = js::Math::sqrt((total / n));  // glmnet.ts:595
+    auto move = [&](double j, double value) -> void {
+  double step = (value - js::get(beta, j));  // glmnet.ts:597
+  js::Float64Array c = js::get(columns, j);  // glmnet.ts:597
+  (js::ref(beta, j) = value);  // glmnet.ts:598
+  if (js::truthy(cross)) {
+    double o = (j * p);  // glmnet.ts:599
+    (g0 -= (step * js::get(js::deref(js::opt_ref(cross), "sums")->sums, j)));  // glmnet.ts:599
+    for (double k = 0.0; (k < p); k++) {
+      (js::ref(g, js::ii(k)) -= (step * js::get(js::deref(js::opt_ref(cross), "products")->products, (o + k))));  // glmnet.ts:599
+    }  // glmnet.ts:599
+  }  // glmnet.ts:599
+  else {
+    for (double i = 0.0; (i < n); i++) {
+      (js::ref(r, js::ii(i)) -= (step * js::get(c, js::ii(i))));  // glmnet.ts:599
+    }  // glmnet.ts:599
+  }
+};  // glmnet.ts:596
+    bool innerConverged = false;  // glmnet.ts:601
+    double change = 0.0;  // glmnet.ts:601
+    double spent = 0.0;  // glmnet.ts:601
     for (double sweep = 0.0; ((sweep < maxSweeps) && (passes < maxit)); sweep++) {
-      passes++;  // glmnet.ts:544
-      double change = 0.0;  // glmnet.ts:545
-      double scale = 0.0;  // glmnet.ts:545
+      passes++;  // glmnet.ts:603
+      (change = 0.0);  // glmnet.ts:604
       if ((intercept && (total > 0.0))) {
         if (!js::truthy(cross)) {
-          (g0 = 0.0);  // glmnet.ts:547
+          (g0 = 0.0);  // glmnet.ts:606
           for (double i = 0.0; (i < n); i++) {
-            (g0 += (js::get(workWeight, js::ii(i)) * js::get(r, js::ii(i))));  // glmnet.ts:547
-          }  // glmnet.ts:547
-        }  // glmnet.ts:547
-        double step = (g0 / total);  // glmnet.ts:548
-        (a0 += step);  // glmnet.ts:549
+            (g0 += (js::get(workWeight, js::ii(i)) * js::get(r, js::ii(i))));  // glmnet.ts:606
+          }  // glmnet.ts:606
+        }  // glmnet.ts:606
+        double step = (g0 / total);  // glmnet.ts:607
+        (a0 += step);  // glmnet.ts:608
         if ((step != 0.0)) {
           if (js::truthy(cross)) {
-            (g0 = 0.0);  // glmnet.ts:551
+            (g0 = 0.0);  // glmnet.ts:610
             for (double j = 0.0; (j < p); j++) {
-              (js::ref(g, js::ii(j)) -= (step * js::get(js::deref(js::opt_ref(cross), "sums")->sums, js::ii(j))));  // glmnet.ts:551
-            }  // glmnet.ts:551
-          }  // glmnet.ts:551
+              (js::ref(g, js::ii(j)) -= (step * js::get(js::deref(js::opt_ref(cross), "sums")->sums, js::ii(j))));  // glmnet.ts:610
+            }  // glmnet.ts:610
+          }  // glmnet.ts:610
           else {
             for (double i = 0.0; (i < n); i++) {
-              (js::ref(r, js::ii(i)) -= step);  // glmnet.ts:551
-            }  // glmnet.ts:551
+              (js::ref(r, js::ii(i)) -= step);  // glmnet.ts:610
+            }  // glmnet.ts:610
           }
-        }  // glmnet.ts:550
-        (change = js::Math::abs(step));  // glmnet.ts:553
-      }  // glmnet.ts:546
-      (scale = js::Math::abs(a0));  // glmnet.ts:555
+        }  // glmnet.ts:609
+        (change = (js::Math::abs(step) * size0));  // glmnet.ts:612
+      }  // glmnet.ts:605
+      double scale = (js::Math::abs(a0) * size0);  // glmnet.ts:614
       for (double j = 0.0; (j < p); j++) {
-        js::Float64Array c = js::get(columns, js::ii(j));  // glmnet.ts:557
-        double old = js::get(beta, js::ii(j));  // glmnet.ts:557
-        double curvature = ((js::get(own, js::ii(j)) / n) + ((lambda * ((1.0 - alpha))) * js::get(ridgePenalty, js::ii(j))));  // glmnet.ts:557
-        double gradient = (((js::truthy(cross) ? js::get(g, js::ii(j)) : js::fn_of(dot, "dot")(c))) + (((old == 0.0) ? 0.0 : (js::get(own, js::ii(j)) * old))));  // glmnet.ts:559
-        double value = js::Math::max(js::get(lower, js::ii(j)), js::Math::min(js::get(upper, js::ii(j)), ((curvature > 0.0) ? (::rs::models::glmnet::soft((gradient / n), ((lambda * alpha) * js::get(penalty, js::ii(j)))) / curvature) : 0.0)));  // glmnet.ts:560
-        double step = (value - old);  // glmnet.ts:561
-        if ((step != 0.0)) {
-          (js::ref(beta, js::ii(j)) = value);  // glmnet.ts:563
-          if (js::truthy(cross)) {
-            double o = (j * p);  // glmnet.ts:564
-            (g0 -= (step * js::get(js::deref(js::opt_ref(cross), "sums")->sums, js::ii(j))));  // glmnet.ts:564
-            for (double k = 0.0; (k < p); k++) {
-              (js::ref(g, js::ii(k)) -= (step * js::get(js::deref(js::opt_ref(cross), "products")->products, js::ii((o + k)))));  // glmnet.ts:564
-            }  // glmnet.ts:564
-          }  // glmnet.ts:564
-          else {
-            for (double i = 0.0; (i < n); i++) {
-              (js::ref(r, js::ii(i)) -= (step * js::get(c, js::ii(i))));  // glmnet.ts:564
-            }  // glmnet.ts:564
-          }
-        }  // glmnet.ts:562
-        (change = js::Math::max(change, js::Math::abs(step)));  // glmnet.ts:567
-        (scale = js::Math::max(scale, js::Math::abs(value)));  // glmnet.ts:568
-      }  // glmnet.ts:556
+        double old = js::get(beta, js::ii(j));  // glmnet.ts:616
+        double curvature = ((js::get(own, js::ii(j)) / n) + ((lambda * ((1.0 - alpha))) * js::get(ridgePenalty, js::ii(j))));  // glmnet.ts:616
+        double gradient = (((js::truthy(cross) ? js::get(g, js::ii(j)) : js::fn_of(dot, "dot")(js::get(columns, js::ii(j))))) + (((old == 0.0) ? 0.0 : (js::get(own, js::ii(j)) * old))));  // glmnet.ts:618
+        double value = js::Math::max(js::get(lower, js::ii(j)), js::Math::min(js::get(upper, js::ii(j)), ((curvature > 0.0) ? (::rs::models::glmnet::soft((gradient / n), ((lambda * alpha) * js::get(penalty, js::ii(j)))) / curvature) : 0.0)));  // glmnet.ts:619
+        if ((value != old)) {
+          js::fn_of(move, "move")(j, value);  // glmnet.ts:620
+        }  // glmnet.ts:620
+        (change = js::Math::max(change, (js::Math::abs((value - old)) * js::get(sizes, js::ii(j)))));  // glmnet.ts:622
+        (scale = js::Math::max(scale, (js::Math::abs(value) * js::get(sizes, js::ii(j)))));  // glmnet.ts:623
+      }  // glmnet.ts:615
       if ((change <= js::Math::max((thresh * 0.001), ((js::Number::EPSILON * 4.0) * ((1.0 + scale)))))) {
-        (innerConverged = true);  // glmnet.ts:570
+        (innerConverged = true);  // glmnet.ts:625
         break;
-      }  // glmnet.ts:570
-    }  // glmnet.ts:543
-    js::Array<double> oldEta = eta;  // glmnet.ts:572
-    (eta = js::cast<js::Array<double>>(y.map([&](double _u, double i) -> double { return ((a0 + js::get(offset, js::ii(i))) + js::cast<double>(js::get(x, js::ii(i)).reduce([&](double v, double z, double j) -> double { return (v + (z * js::get(beta, js::ii(j)))); }, 0.0))); })));  // glmnet.ts:573
+      }  // glmnet.ts:625
+      js::Array<double> active = js::Array<double>{};  // glmnet.ts:630
+      for (double j = 0.0; (j < p); j++) {
+        if ((((!js::seq(js::get_opt(beta, js::ii(j)), 0.0) && (js::get(beta, js::ii(j)) > js::get(lower, js::ii(j)))) && (js::get(beta, js::ii(j)) < js::get(upper, js::ii(j)))) && (js::get(own, js::ii(j)) > 0.0))) {
+          active.push(j);  // glmnet.ts:631
+        }  // glmnet.ts:631
+      }  // glmnet.ts:631
+      double m = js::length(active);  // glmnet.ts:632
+      (spent += (js::truthy(cross) ? (m * p) : ((2.0 * n) * p)));  // glmnet.ts:633
+      if (((m > 1.0) && (spent >= ((js::pow(m, 3.0) / 3.0) + ((js::truthy(cross) ? 0.0 : (((n * m) * m) / 2.0))))))) {
+        (spent = 0.0);  // glmnet.ts:635
+        js::Array<double> slope = js::cast<js::Array<double>>(active.map([&](double j) -> double { return ((((js::truthy(cross) ? js::get(g, j) : js::fn_of(dot, "dot")(js::get(columns, j)))) / n) - (lambda * ((((((1.0 - alpha)) * js::get(ridgePenalty, j)) * js::get(beta, j)) + ((alpha * js::get(penalty, j)) * js::Math::sign(js::get(beta, j))))))); }));  // glmnet.ts:636
+        js::Array<double> step = ::rs::models::glmnet::activeStep(active, slope, [&](double a, double b) -> double {
+  double v = 0.0;  // glmnet.ts:638
+  if (js::truthy(cross)) {
+    (v = js::get(js::deref(js::opt_ref(cross), "products")->products, ((a * p) + b)));  // glmnet.ts:639
+  }  // glmnet.ts:639
+  else {
+    js::Float64Array c = js::get(columns, a);  // glmnet.ts:640
+    js::Float64Array d = js::get(columns, b);  // glmnet.ts:640
+    for (double i = 0.0; (i < n); i++) {
+      (v += ((js::get(workWeight, js::ii(i)) * js::get(c, js::ii(i))) * js::get(d, js::ii(i))));  // glmnet.ts:640
+    }  // glmnet.ts:640
+  }
+  return ((v / n) + (((a == b) ? ((lambda * ((1.0 - alpha))) * js::get(ridgePenalty, a)) : 0.0)));  // glmnet.ts:641
+});  // glmnet.ts:637
+        double t = 1.0;  // glmnet.ts:643
+        double first = (-1.0);  // glmnet.ts:643
+        active.forEach([&](double j, double k) -> void {
+  double from = js::get(beta, j);  // glmnet.ts:645
+  double end = ((js::get(step, js::ii(k)) < 0.0) ? (((from > 0.0) ? js::Math::max(0.0, js::get(lower, j)) : js::get(lower, j))) : ((from < 0.0) ? js::Math::min(0.0, js::get(upper, j)) : js::get(upper, j)));  // glmnet.ts:645
+  double reach = (js::seq(js::get_opt(step, js::ii(k)), 0.0) ? js::Infinity : (((end - from)) / js::get(step, js::ii(k))));  // glmnet.ts:646
+  if ((reach < t)) {
+    (t = reach);  // glmnet.ts:647
+    (first = k);  // glmnet.ts:647
+  }  // glmnet.ts:647
+});  // glmnet.ts:644
+        active.forEach([&](double j, double k) -> void {
+  double from = js::get(beta, j);  // glmnet.ts:650
+  if (!js::seq(js::get_opt(step, js::ii(k)), 0.0)) {
+    js::fn_of(move, "move")(j, ((k == first) ? (((js::get(step, js::ii(k)) < 0.0) ? (((from > 0.0) ? js::Math::max(0.0, js::get(lower, j)) : js::get(lower, j))) : ((from < 0.0) ? js::Math::min(0.0, js::get(upper, j)) : js::get(upper, j)))) : (from + (t * js::get(step, js::ii(k))))));  // glmnet.ts:651
+  }  // glmnet.ts:651
+});  // glmnet.ts:649
+      }  // glmnet.ts:634
+    }  // glmnet.ts:602
+    if (js::truthy(means)) {
+      for (double j = 0.0; (j < p); j++) {
+        (a0 -= (js::get(js::cast<js::Float64Array>(means), js::ii(j)) * js::get(beta, js::ii(j))));  // glmnet.ts:655
+      }  // glmnet.ts:655
+    }  // glmnet.ts:655
+    js::Array<double> oldEta = eta;  // glmnet.ts:656
+    (eta = js::cast<js::Array<double>>(y.map([&](double _u, double i) -> double { return ((a0 + js::get(offset, js::ii(i))) + js::cast<double>(js::get(x, js::ii(i)).reduce([&](double v, double z, double j) -> double { return (v + (z * js::get(beta, js::ii(j)))); }, 0.0))); })));  // glmnet.ts:657
     if ((family != std::string_view("gaussian", 8))) {
       auto objective = [&](js::Array<double> e, js::Array<double> b) -> double {
-  double value = ::rs::models::glmnet::loss(js::arg_copy(y), e, js::arg_copy(weights), js::arg_copy(family));  // glmnet.ts:580
+  double value = ::rs::models::glmnet::loss(js::arg_copy(y), e, js::arg_copy(weights), js::arg_copy(family));  // glmnet.ts:664
   for (double j = 0.0; (j < p); j++) {
     if (!js::seq(js::get_opt(b, js::ii(j)), 0.0)) {
-      (value += (lambda * ((((alpha * js::get(penalty, js::ii(j))) * js::Math::abs(js::get(b, js::ii(j)))) + (((((1.0 - alpha)) * js::get(ridgePenalty, js::ii(j))) * js::pow(js::get(b, js::ii(j)), 2.0)) / 2.0)))));  // glmnet.ts:581
-    }  // glmnet.ts:581
-  }  // glmnet.ts:581
-  return value;  // glmnet.ts:582
-};  // glmnet.ts:579
-      double before = js::fn_of(objective, "objective")(oldEta, oldB);  // glmnet.ts:584
-      double newA = a0;  // glmnet.ts:585
-      js::Array<double> newB = beta.slice();  // glmnet.ts:585
-      double t = 1.0;  // glmnet.ts:586
-      for (double halving = 0.0; ((halving < 60.0) && !((js::fn_of(objective, "objective")(eta, beta) <= (before + (1e-12 * js::Math::max(1.0, js::Math::abs(before))))))); halving++) {
-        (t /= 2.0);  // glmnet.ts:588
-        (a0 = (oldA + (t * ((newA - oldA)))));  // glmnet.ts:589
-        for (double j = 0.0; (j < p); j++) {
-          (js::ref(beta, js::ii(j)) = (js::get(oldB, js::ii(j)) + (t * ((js::get(newB, js::ii(j)) - js::get(oldB, js::ii(j)))))));  // glmnet.ts:590
-        }  // glmnet.ts:590
-        (eta = js::cast<js::Array<double>>(y.map([&](double _u, double i) -> double { return ((a0 + js::get(offset, js::ii(i))) + js::cast<double>(js::get(x, js::ii(i)).reduce([&](double v, double z, double j) -> double { return (v + (z * js::get(beta, js::ii(j)))); }, 0.0))); })));  // glmnet.ts:591
-      }  // glmnet.ts:587
-    }  // glmnet.ts:578
-    double change = js::Math::abs((a0 - oldA));  // glmnet.ts:594
-    double scale = js::Math::abs(a0);  // glmnet.ts:594
-    for (double j = 0.0; (j < p); j++) {
-      (change = js::Math::max(change, js::Math::abs((js::get(beta, js::ii(j)) - js::get(oldB, js::ii(j))))));  // glmnet.ts:596
-      (scale = js::Math::max(scale, js::Math::abs(js::get(beta, js::ii(j)))));  // glmnet.ts:597
-    }  // glmnet.ts:595
-    if (js::Number::isNaN(change)) {
-      break;
-    }  // glmnet.ts:600
-    if ((!innerConverged && (change <= (1e-8 * ((1.0 + scale)))))) {
-      (atRounding = true);  // glmnet.ts:602
-    }  // glmnet.ts:602
-    if (((change <= (thresh * ((1.0 + scale)))) && innerConverged)) {
-      js::Obj<::rs::_anon::scalarKktResidual_rounding> rounding = [&]() { auto __o8 = js::make<::rs::_anon::scalarKktResidual_rounding>(); __o8->value = 0.0; return __o8; }();  // glmnet.ts:606
-      double kkt = ::rs::models::glmnet::scalarKktResidual(x, y, weights, eta, family, alpha, lambda, beta, intercept, penalty, lower, upper, js::cast<js::Opt<js::Array<double>>>(ridgePenalty), js::cast<js::Opt<js::Obj<::rs::_anon::scalarKktResidual_rounding>>>(rounding));  // glmnet.ts:607
-      if ((kkt <= js::Math::max((thresh * ((1.0 + scale))), js::deref(rounding, "value")->value))) {
-        (converged = true);  // glmnet.ts:608
-        break;
-      }  // glmnet.ts:608
-    }  // glmnet.ts:603
-  }  // glmnet.ts:523
-  double kkt = ::rs::models::glmnet::scalarKktResidual(x, y, weights, eta, family, alpha, lambda, beta, intercept, penalty, lower, upper, js::cast<js::Opt<js::Array<double>>>(ridgePenalty));  // glmnet.ts:611
-  return [&]() { auto __o9 = js::make<::rs::_anon::fitOne_Result>(); __o9->a0 = a0; __o9->beta = beta; __o9->eta = eta; __o9->passes = passes; __o9->converged = converged; __o9->kkt = kkt; return __o9; }();  // glmnet.ts:612
-}
-
-js::String GROUPED_ENFORCED = js::module_init<js::String>([]() -> js::String { return js::String("Option grouped=FALSE enforced in cv.glmnet, since < 3 observations per fold"); }, "glmnet.ts:615");  // glmnet.ts:615
-double MIN_PATH_POINTS = js::module_init<double>([]() -> double { return 5.0; }, "glmnet.ts:618");  // glmnet.ts:618
-// glmnet.ts:626
-js::String pmaxWarning(double pmax, double m) {
-  return js::concat(js::String("from glmnet C++ code (error code -"), (10000.0 + m), js::String("); Number of nonzero coefficients along the path exceeds pmax="), pmax, js::String(" at "), m, js::String("th lambda value; solutions for larger lambdas returned"));  // glmnet.ts:627
-}
-
-js::String FEW_IN_CLASS = js::module_init<js::String>([]() -> js::String { return js::String("one multinomial or binomial class has fewer than 8  observations; dangerous ground"); }, "glmnet.ts:629");  // glmnet.ts:629
-js::String ONE_IN_CLASS = js::module_init<js::String>([]() -> js::String { return js::String("one multinomial or binomial class has 1 or 0 observations; not allowed"); }, "glmnet.ts:631");  // glmnet.ts:631
-js::String ALL_CONSTANT = js::module_init<js::String>([]() -> js::String { return js::String("All used predictors have zero variance"); }, "glmnet.ts:633");  // glmnet.ts:633
-// glmnet.ts:635
-js::Obj<::rs::models::glmnet::GlmnetScalarResult> glmnetScalar(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Opt<js::Obj<::rs::models::glmnet::GlmnetOptions>>& options__arg) {
-  js::Obj<::rs::models::glmnet::GlmnetOptions> options = js::defaulted<js::Obj<::rs::models::glmnet::GlmnetOptions>>(options__arg, [&]() { return [&]() { auto __o11 = js::make<::rs::models::glmnet::GlmnetOptions>();  return __o11; }(); });
-  double n = js::length(y);  // glmnet.ts:636
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o12 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o12)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o12)); }(), [&]() { return 0.0; });  // glmnet.ts:636
-  if (((((n < 2.0) || (p < 2.0)) || (js::length(x) != n)) || x.some([&](js::Array<double> r) -> bool { return (js::length(r) != p); }))) {
-    throw js::RangeError(js::String("x must be a rectangular matrix with at least two columns and two rows"));  // glmnet.ts:637
-  }  // glmnet.ts:637
-  if ((y.some([&](double v) -> bool { return !js::Number::isFinite(v); }) || x.some([&](js::Array<double> r) -> bool { return r.some([&](double v) -> bool { return !js::Number::isFinite(v); }); }))) {
-    throw js::RangeError(js::String("x and y must contain only finite values"));  // glmnet.ts:638
-  }  // glmnet.ts:638
-  js::String family = (js::nullish<js::String>(js::deref(options, "family")->family, [&]() { return js::String("gaussian"); }));  // glmnet.ts:639
-  double alpha = js::nullish<double>(js::deref(options, "alpha")->alpha, [&]() { return 1.0; });  // glmnet.ts:639
-  if (!js::Array<js::String>{js::String("gaussian"), js::String("binomial"), js::String("poisson")}.includes(family)) {
-    throw js::RangeError(js::String("unsupported family"));  // glmnet.ts:640
-  }  // glmnet.ts:640
-  if (!(((alpha >= 0.0) && (alpha <= 1.0)))) {
-    throw js::RangeError(js::String("alpha must be in [0, 1]"));  // glmnet.ts:641
-  }  // glmnet.ts:641
-  if (((family == std::string_view("binomial", 8)) && y.some([&](double v) -> bool { return ((v < 0.0) || (v > 1.0)); }))) {
-    throw js::RangeError(js::String("binomial y must be in [0, 1]"));  // glmnet.ts:642
-  }  // glmnet.ts:642
-  if (((family == std::string_view("poisson", 7)) && y.some([&](double v) -> bool { return (v < 0.0); }))) {
-    throw js::RangeError(js::String("poisson y must be non-negative"));  // glmnet.ts:643
-  }  // glmnet.ts:643
-  if (((family == std::string_view("gaussian", 8)) && y.every([&](double v) -> bool { return js::seq(v, js::get_opt(y, js::ii(0.0))); }))) {
-    throw js::RangeError(js::String("y is constant"));  // glmnet.ts:644
-  }  // glmnet.ts:644
-  if (((family == std::string_view("binomial", 8)) && y.every([&](double v) -> bool { return ((v == 0.0) || (v == 1.0)); }))) {
-    double ones = js::length(y.filter([&](double v) -> bool { return (v == 1.0); }));  // glmnet.ts:648
-    if ((js::Math::min(ones, (n - ones)) <= 1.0)) {
-      throw js::Error(::rs::models::glmnet::ONE_IN_CLASS);  // glmnet.ts:649
-    }  // glmnet.ts:649
-  }  // glmnet.ts:647
-  if (((family == std::string_view("poisson", 7)) && y.every([&](double v) -> bool { return (v == 0.0); }))) {
-    throw js::Error(js::String("poisson y is all 0: the intercept has no finite estimate"));  // glmnet.ts:651
-  }  // glmnet.ts:651
-  bool intercept = js::nullish<bool>(js::deref(options, "intercept")->intercept, [&]() { return true; });  // glmnet.ts:652
-  js::Array<double> weights = (js::truthy(js::deref(options, "weights")->weights) ? js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "weights")->weights)) : js::Array<double>::of_length(n).fill(1.0));  // glmnet.ts:653
-  js::Array<double> offset = (js::truthy(js::deref(options, "offset")->offset) ? js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "offset")->offset)) : js::Array<double>::of_length(n).fill(0.0));  // glmnet.ts:654
-  if ((((js::length(weights) != n) || weights.some([&](double v) -> bool { return (!((v >= 0.0)) || !js::Number::isFinite(v)); })) || (::rs::models::glmnet::sum(weights) <= 0.0))) {
-    throw js::RangeError(js::String("invalid weights"));  // glmnet.ts:655
-  }  // glmnet.ts:655
-  if (((js::length(offset) != n) || offset.some([&](double v) -> bool { return !js::Number::isFinite(v); }))) {
-    throw js::RangeError(js::String("invalid offset"));  // glmnet.ts:656
-  }  // glmnet.ts:656
-  double wsum = ::rs::models::glmnet::sum(weights);  // glmnet.ts:657
-  js::Array<double> w = js::cast<js::Array<double>>(weights.map([&](double v) -> double { return ((v * n) / wsum); }));  // glmnet.ts:657
-  js::Array<double> factors = ::rs::models::glmnet::normalizeVector(js::arg_copy(js::cast<js::Opt<std::variant<double, js::Array<double>>>>(js::deref(options, "penaltyFactor")->penaltyFactor)), p, 1.0);  // glmnet.ts:663
-  js::Array<bool> excluded = js::cast<js::Array<bool>>(factors.map([&](double v) -> bool { return (v == js::Infinity); }));  // glmnet.ts:663
-  js::Array<double> penalty = js::cast<js::Array<double>>(factors.map([&](double v) -> double { return ((v == js::Infinity) ? 1.0 : v); }));  // glmnet.ts:664
-  if ((penalty.some([&](double v) -> bool { return (!((v >= 0.0)) || !js::Number::isFinite(v)); }) || (::rs::models::glmnet::sum(penalty) <= 0.0))) {
-    throw js::RangeError(js::String("invalid penalty.factor"));  // glmnet.ts:665
+      (value += (lambda * ((((alpha * js::get(penalty, js::ii(j))) * js::Math::abs(js::get(b, js::ii(j)))) + (((((1.0 - alpha)) * js::get(ridgePenalty, js::ii(j))) * js::pow(js::get(b, js::ii(j)), 2.0)) / 2.0)))));  // glmnet.ts:665
+    }  // glmnet.ts:665
   }  // glmnet.ts:665
-  js::Array<double> pfColumns = js::cast<js::Array<double>>(penalty.map([&](double v) -> double { return ((v * p) / ::rs::models::glmnet::sum(penalty)); }));  // glmnet.ts:666
-  js::Array<double> xMean = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (intercept ? ::rs::models::glmnet::mean(js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }))), w) : 0.0); });  // glmnet.ts:667
-  js::Array<bool> constant = js::Array_from_length<bool>(p, [&](js::Value _u, double j) -> bool { return (js::get(excluded, j) || x.every([&](js::Array<double> r) -> bool { return js::seq(js::get_opt(r, js::ii(j)), js::get_opt(js::get(x, js::ii(0.0)), js::ii(j))); })); });  // glmnet.ts:670
+  return value;  // glmnet.ts:666
+};  // glmnet.ts:663
+      double before = js::fn_of(objective, "objective")(oldEta, oldB);  // glmnet.ts:668
+      double newA = a0;  // glmnet.ts:669
+      js::Array<double> newB = beta.slice();  // glmnet.ts:669
+      double t = 1.0;  // glmnet.ts:670
+      for (double halving = 0.0; ((halving < 60.0) && !((js::fn_of(objective, "objective")(eta, beta) <= (before + (1e-12 * js::Math::max(1.0, js::Math::abs(before))))))); halving++) {
+        (t /= 2.0);  // glmnet.ts:672
+        (a0 = (oldA + (t * ((newA - oldA)))));  // glmnet.ts:673
+        for (double j = 0.0; (j < p); j++) {
+          (js::ref(beta, js::ii(j)) = (js::get(oldB, js::ii(j)) + (t * ((js::get(newB, js::ii(j)) - js::get(oldB, js::ii(j)))))));  // glmnet.ts:674
+        }  // glmnet.ts:674
+        (eta = js::cast<js::Array<double>>(y.map([&](double _u, double i) -> double { return ((a0 + js::get(offset, js::ii(i))) + js::cast<double>(js::get(x, js::ii(i)).reduce([&](double v, double z, double j) -> double { return (v + (z * js::get(beta, js::ii(j)))); }, 0.0))); })));  // glmnet.ts:675
+      }  // glmnet.ts:671
+    }  // glmnet.ts:662
+    double moved = 0.0;  // glmnet.ts:678
+    double scale = 0.0;  // glmnet.ts:678
+    for (double i = 0.0; (i < n); i++) {
+      (moved += ((js::get(workWeight, js::ii(i)) / n) * js::pow(((js::get(eta, js::ii(i)) - js::get(oldEta, js::ii(i)))), 2.0)));  // glmnet.ts:679
+      (scale += ((js::get(workWeight, js::ii(i)) / n) * js::pow(js::get(eta, js::ii(i)), 2.0)));  // glmnet.ts:679
+    }  // glmnet.ts:679
+    (moved = js::Math::sqrt(moved));  // glmnet.ts:680
+    (scale = js::Math::sqrt(scale));  // glmnet.ts:680
+    if (js::Number::isNaN(moved)) {
+      break;
+    }  // glmnet.ts:682
+    if ((!innerConverged && (change <= (1e-8 * ((1.0 + scale)))))) {
+      (atRounding = true);  // glmnet.ts:684
+    }  // glmnet.ts:684
+    if (((moved <= (thresh * ((1.0 + scale)))) && innerConverged)) {
+      js::Obj<::rs::_anon::fitOne_units> units = [&]() { auto __o15 = js::make<::rs::_anon::fitOne_units>(); __o15->sizes = sizes; __o15->value = 0.0; return __o15; }();  // glmnet.ts:688
+      [&]() { auto __wb16 = js::cast<js::Obj<::rs::_anon::scalarKktResidual_units>>(units); auto __r = ::rs::models::glmnet::scalarKktResidual(x, y, weights, eta, family, alpha, lambda, beta, intercept, penalty, lower, upper, js::cast<js::Opt<js::Array<double>>>(ridgePenalty), __wb16); js::assign_fields(units, __wb16); return __r; }();  // glmnet.ts:689
+      if ((js::deref(units, "value")->value <= (thresh * ((1.0 + scale))))) {
+        (converged = true);  // glmnet.ts:690
+        break;
+      }  // glmnet.ts:690
+    }  // glmnet.ts:687
+  }  // glmnet.ts:571
+  double kkt = ::rs::models::glmnet::scalarKktResidual(x, y, weights, eta, family, alpha, lambda, beta, intercept, penalty, lower, upper, js::cast<js::Opt<js::Array<double>>>(ridgePenalty));  // glmnet.ts:693
+  return [&]() { auto __o17 = js::make<::rs::_anon::fitOne_Result>(); __o17->a0 = a0; __o17->beta = beta; __o17->eta = eta; __o17->passes = passes; __o17->converged = converged; __o17->kkt = kkt; return __o17; }();  // glmnet.ts:694
+}
+
+js::String GROUPED_ENFORCED = js::module_init<js::String>([]() -> js::String { return js::String("Option grouped=FALSE enforced in cv.glmnet, since < 3 observations per fold"); }, "glmnet.ts:697");  // glmnet.ts:697
+double MIN_PATH_POINTS = js::module_init<double>([]() -> double { return 5.0; }, "glmnet.ts:700");  // glmnet.ts:700
+// glmnet.ts:708
+bool pathEnds(const js::Array<double>& devRatio, const js::String& family, double fdev, double devmax) {
+  double m = js::length(devRatio);  // glmnet.ts:709
+  double last = js::get(devRatio, js::ii((m - 1.0)));  // glmnet.ts:709
+  if ((m < ::rs::models::glmnet::MIN_PATH_POINTS)) {
+    return false;  // glmnet.ts:710
+  }  // glmnet.ts:710
+  if ((last >= devmax)) {
+    return true;  // glmnet.ts:711
+  }  // glmnet.ts:711
+  if (!((fdev > 0.0))) {
+    return false;  // glmnet.ts:712
+  }  // glmnet.ts:712
+  if ((family == std::string_view("poisson", 7))) {
+    return ((last - js::get(devRatio, js::ii((m - ::rs::models::glmnet::MIN_PATH_POINTS)))) < ((10.0 * fdev) * last));  // glmnet.ts:713
+  }  // glmnet.ts:713
+  return ((last - js::get(devRatio, js::ii((m - 2.0)))) < (((family == std::string_view("gaussian", 8)) ? (fdev * last) : fdev)));  // glmnet.ts:714
+}
+
+// glmnet.ts:723
+js::String pmaxWarning(double pmax, double m) {
+  return js::concat(js::String("from glmnet C++ code (error code -"), (10000.0 + m), js::String("); Number of nonzero coefficients along the path exceeds pmax="), pmax, js::String(" at "), m, js::String("th lambda value; solutions for larger lambdas returned"));  // glmnet.ts:724
+}
+
+js::String FEW_IN_CLASS = js::module_init<js::String>([]() -> js::String { return js::String("one multinomial or binomial class has fewer than 8  observations; dangerous ground"); }, "glmnet.ts:726");  // glmnet.ts:726
+js::String ONE_IN_CLASS = js::module_init<js::String>([]() -> js::String { return js::String("one multinomial or binomial class has 1 or 0 observations; not allowed"); }, "glmnet.ts:728");  // glmnet.ts:728
+js::String ALL_CONSTANT = js::module_init<js::String>([]() -> js::String { return js::String("All used predictors have zero variance"); }, "glmnet.ts:730");  // glmnet.ts:730
+// glmnet.ts:732
+js::Obj<::rs::models::glmnet::GlmnetScalarResult> glmnetScalar(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Opt<js::Obj<::rs::models::glmnet::GlmnetOptions>>& options__arg) {
+  js::Obj<::rs::models::glmnet::GlmnetOptions> options = js::defaulted<js::Obj<::rs::models::glmnet::GlmnetOptions>>(options__arg, [&]() { return [&]() { auto __o19 = js::make<::rs::models::glmnet::GlmnetOptions>();  return __o19; }(); });
+  double n = js::length(y);  // glmnet.ts:733
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o20 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o20)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o20)); }(), [&]() { return 0.0; });  // glmnet.ts:733
+  if (((((n < 2.0) || (p < 2.0)) || (js::length(x) != n)) || x.some([&](js::Array<double> r) -> bool { return (js::length(r) != p); }))) {
+    throw js::RangeError(js::String("x must be a rectangular matrix with at least two columns and two rows"));  // glmnet.ts:734
+  }  // glmnet.ts:734
+  if ((y.some([&](double v) -> bool { return !js::Number::isFinite(v); }) || x.some([&](js::Array<double> r) -> bool { return r.some([&](double v) -> bool { return !js::Number::isFinite(v); }); }))) {
+    throw js::RangeError(js::String("x and y must contain only finite values"));  // glmnet.ts:735
+  }  // glmnet.ts:735
+  js::String family = (js::nullish<js::String>(js::deref(options, "family")->family, [&]() { return js::String("gaussian"); }));  // glmnet.ts:736
+  double alpha = js::nullish<double>(js::deref(options, "alpha")->alpha, [&]() { return 1.0; });  // glmnet.ts:736
+  if (!js::Array<js::String>{js::String("gaussian"), js::String("binomial"), js::String("poisson")}.includes(family)) {
+    throw js::RangeError(js::String("unsupported family"));  // glmnet.ts:737
+  }  // glmnet.ts:737
+  if (!(((alpha >= 0.0) && (alpha <= 1.0)))) {
+    throw js::RangeError(js::String("alpha must be in [0, 1]"));  // glmnet.ts:738
+  }  // glmnet.ts:738
+  if (((family == std::string_view("binomial", 8)) && y.some([&](double v) -> bool { return ((v < 0.0) || (v > 1.0)); }))) {
+    throw js::RangeError(js::String("binomial y must be in [0, 1]"));  // glmnet.ts:739
+  }  // glmnet.ts:739
+  if (((family == std::string_view("poisson", 7)) && y.some([&](double v) -> bool { return (v < 0.0); }))) {
+    throw js::RangeError(js::String("poisson y must be non-negative"));  // glmnet.ts:740
+  }  // glmnet.ts:740
+  if (((family == std::string_view("gaussian", 8)) && y.every([&](double v) -> bool { return js::seq(v, js::get_opt(y, js::ii(0.0))); }))) {
+    throw js::RangeError(js::String("y is constant"));  // glmnet.ts:741
+  }  // glmnet.ts:741
+  if (((family == std::string_view("binomial", 8)) && y.every([&](double v) -> bool { return ((v == 0.0) || (v == 1.0)); }))) {
+    double ones = js::length(y.filter([&](double v) -> bool { return (v == 1.0); }));  // glmnet.ts:745
+    if ((js::Math::min(ones, (n - ones)) <= 1.0)) {
+      throw js::Error(::rs::models::glmnet::ONE_IN_CLASS);  // glmnet.ts:746
+    }  // glmnet.ts:746
+  }  // glmnet.ts:744
+  if (((family == std::string_view("poisson", 7)) && y.every([&](double v) -> bool { return (v == 0.0); }))) {
+    throw js::Error(js::String("poisson y is all 0: the intercept has no finite estimate"));  // glmnet.ts:748
+  }  // glmnet.ts:748
+  bool intercept = js::nullish<bool>(js::deref(options, "intercept")->intercept, [&]() { return true; });  // glmnet.ts:749
+  js::Array<double> weights = (js::truthy(js::deref(options, "weights")->weights) ? js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "weights")->weights)) : js::Array<double>::of_length(n).fill(1.0));  // glmnet.ts:750
+  js::Array<double> offset = (js::truthy(js::deref(options, "offset")->offset) ? js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "offset")->offset)) : js::Array<double>::of_length(n).fill(0.0));  // glmnet.ts:751
+  if ((((js::length(weights) != n) || weights.some([&](double v) -> bool { return (!((v >= 0.0)) || !js::Number::isFinite(v)); })) || (::rs::models::glmnet::sum(weights) <= 0.0))) {
+    throw js::RangeError(js::String("invalid weights"));  // glmnet.ts:752
+  }  // glmnet.ts:752
+  if (((js::length(offset) != n) || offset.some([&](double v) -> bool { return !js::Number::isFinite(v); }))) {
+    throw js::RangeError(js::String("invalid offset"));  // glmnet.ts:753
+  }  // glmnet.ts:753
+  double wsum = ::rs::models::glmnet::sum(weights);  // glmnet.ts:754
+  js::Array<double> w = js::cast<js::Array<double>>(weights.map([&](double v) -> double { return ((v * n) / wsum); }));  // glmnet.ts:754
+  js::Array<double> factors = ::rs::models::glmnet::normalizeVector(js::arg_copy(js::cast<js::Opt<std::variant<double, js::Array<double>>>>(js::deref(options, "penaltyFactor")->penaltyFactor)), p, 1.0);  // glmnet.ts:760
+  js::Array<bool> excluded = js::cast<js::Array<bool>>(factors.map([&](double v) -> bool { return (v == js::Infinity); }));  // glmnet.ts:760
+  js::Array<double> penalty = js::cast<js::Array<double>>(factors.map([&](double v) -> double { return ((v == js::Infinity) ? 1.0 : v); }));  // glmnet.ts:761
+  if ((penalty.some([&](double v) -> bool { return (!((v >= 0.0)) || !js::Number::isFinite(v)); }) || (::rs::models::glmnet::sum(penalty) <= 0.0))) {
+    throw js::RangeError(js::String("invalid penalty.factor"));  // glmnet.ts:762
+  }  // glmnet.ts:762
+  js::Array<double> pfColumns = js::cast<js::Array<double>>(penalty.map([&](double v) -> double { return ((v * p) / ::rs::models::glmnet::sum(penalty)); }));  // glmnet.ts:763
+  js::Array<double> xMean = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (intercept ? ::rs::models::glmnet::mean(js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }))), w) : 0.0); });  // glmnet.ts:764
+  js::Array<bool> constant = js::Array_from_length<bool>(p, [&](js::Value _u, double j) -> bool { return (js::get(excluded, j) || x.every([&](js::Array<double> r) -> bool { return js::seq(js::get_opt(r, js::ii(j)), js::get_opt(js::get(x, js::ii(0.0)), js::ii(j))); })); });  // glmnet.ts:767
   js::Array<double> xScale = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double {
-  double s = [&]() -> double { auto __arg13 = js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }))); auto __arg14 = (intercept ? js::get(xMean, js::ii(j)) : ::rs::models::glmnet::mean(js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }))), w)); auto __arg15 = w; auto __arg16 = n; return ::rs::models::glmnet::rootMeanSquare(__arg13, __arg14, __arg15, __arg16); }();  // glmnet.ts:675
+  double s = [&]() -> double { auto __arg21 = js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }))); auto __arg22 = (intercept ? js::get(xMean, js::ii(j)) : ::rs::models::glmnet::mean(js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }))), w)); auto __arg23 = w; auto __arg24 = n; return ::rs::models::glmnet::rootMeanSquare(__arg21, __arg22, __arg23, __arg24); }();  // glmnet.ts:772
   if (!((s > 0.0))) {
-    (js::ref(constant, j) = true);  // glmnet.ts:676
-  }  // glmnet.ts:676
-  return (js::truthy(js::logical_or<js::Opt<bool>>(js::seq(js::deref(options, "standardize")->standardize, false), [&]() { return js::get_opt(constant, j); })) ? 1.0 : s);  // glmnet.ts:677
-});  // glmnet.ts:671
+    (js::ref(constant, j) = true);  // glmnet.ts:773
+  }  // glmnet.ts:773
+  return (js::truthy(js::logical_or<js::Opt<bool>>(js::seq(js::deref(options, "standardize")->standardize, false), [&]() { return js::get_opt(constant, j); })) ? 1.0 : s);  // glmnet.ts:774
+});  // glmnet.ts:768
   if (constant.every([](const auto& __v) { return js::truthy(__v); })) {
-    throw js::RangeError(::rs::models::glmnet::ALL_CONSTANT);  // glmnet.ts:679
-  }  // glmnet.ts:679
+    throw js::RangeError(::rs::models::glmnet::ALL_CONSTANT);  // glmnet.ts:776
+  }  // glmnet.ts:776
   js::Array<double> columnPower = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double {
-  double largest = 0.0;  // glmnet.ts:685
+  double largest = 0.0;  // glmnet.ts:782
   for (double i = 0.0; (i < n); i++) {
-    (largest = js::Math::max(largest, (js::truthy(js::get_opt(constant, j)) ? 0.0 : js::Math::abs((((js::get(js::get_row(x, js::ii(i)), js::ii(j)) - js::get(xMean, js::ii(j)))) / js::get(xScale, js::ii(j)))))));  // glmnet.ts:686
-  }  // glmnet.ts:686
-  return (((largest > js::pow(2.0, 400.0)) || (((largest > 0.0) && (largest < js::pow(2.0, (-400.0)))))) ? js::pow(2.0, js::Math::floor(js::Math::log2(largest))) : 1.0);  // glmnet.ts:687
-});  // glmnet.ts:684
-  js::Array<js::Array<double>> xs = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (js::truthy(js::get_opt(constant, j)) ? 0.0 : ((((v - js::get(xMean, js::ii(j)))) / js::get(xScale, js::ii(j))) / js::get(columnPower, js::ii(j)))); })); }));  // glmnet.ts:689
-  js::Array<double> pf = js::cast<js::Array<double>>(pfColumns.map([&](double v, double j) -> double { return (v / js::get(columnPower, js::ii(j))); }));  // glmnet.ts:690
-  js::Array<double> pfRidge = js::cast<js::Array<double>>(pfColumns.map([&](double v, double j) -> double { return js::Math::min(js::Number::MAX_VALUE, ((v / js::get(columnPower, js::ii(j))) / js::get(columnPower, js::ii(j)))); }));  // glmnet.ts:691
-  js::Array<double> lower = ::rs::models::glmnet::normalizeVector(js::arg_copy(js::deref(options, "lowerLimits")->lowerLimits), p, (-js::Infinity));  // glmnet.ts:692
-  js::Array<double> upper = ::rs::models::glmnet::normalizeVector(js::arg_copy(js::deref(options, "upperLimits")->upperLimits), p, js::Infinity);  // glmnet.ts:693
+    (largest = js::Math::max(largest, (js::truthy(js::get_opt(constant, j)) ? 0.0 : js::Math::abs((((js::get(js::get_row(x, js::ii(i)), js::ii(j)) - js::get(xMean, js::ii(j)))) / js::get(xScale, js::ii(j)))))));  // glmnet.ts:783
+  }  // glmnet.ts:783
+  return (((largest > js::pow(2.0, 400.0)) || (((largest > 0.0) && (largest < js::pow(2.0, (-400.0)))))) ? js::pow(2.0, js::Math::floor(js::Math::log2(largest))) : 1.0);  // glmnet.ts:784
+});  // glmnet.ts:781
+  js::Array<js::Array<double>> xs = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map([&](double v, double j) -> double { return (js::truthy(js::get_opt(constant, j)) ? 0.0 : ((((v - js::get(xMean, js::ii(j)))) / js::get(xScale, js::ii(j))) / js::get(columnPower, js::ii(j)))); })); }));  // glmnet.ts:786
+  js::Array<double> pf = js::cast<js::Array<double>>(pfColumns.map([&](double v, double j) -> double { return (v / js::get(columnPower, js::ii(j))); }));  // glmnet.ts:787
+  js::Array<double> pfRidge = js::cast<js::Array<double>>(pfColumns.map([&](double v, double j) -> double { return js::Math::min(js::Number::MAX_VALUE, ((v / js::get(columnPower, js::ii(j))) / js::get(columnPower, js::ii(j)))); }));  // glmnet.ts:788
+  js::Array<double> lower = ::rs::models::glmnet::normalizeVector(js::arg_copy(js::deref(options, "lowerLimits")->lowerLimits), p, (-js::Infinity));  // glmnet.ts:789
+  js::Array<double> upper = ::rs::models::glmnet::normalizeVector(js::arg_copy(js::deref(options, "upperLimits")->upperLimits), p, js::Infinity);  // glmnet.ts:790
   for (double j = 0.0; (j < p); j++) {
     if ((js::Number_isNaN_value(js::get_opt(lower, js::ii(j))) || js::Number_isNaN_value(js::get_opt(upper, js::ii(j))))) {
-      throw js::RangeError(::rs::models::glmnet::MISSING_LIMIT);  // glmnet.ts:696
-    }  // glmnet.ts:696
+      throw js::RangeError(::rs::models::glmnet::MISSING_LIMIT);  // glmnet.ts:793
+    }  // glmnet.ts:793
     if ((js::get(lower, js::ii(j)) > 0.0)) {
-      throw js::RangeError(js::String("Lower limits should be non-positive"));  // glmnet.ts:698
-    }  // glmnet.ts:698
+      throw js::RangeError(js::String("Lower limits should be non-positive"));  // glmnet.ts:795
+    }  // glmnet.ts:795
     if ((js::get(upper, js::ii(j)) < 0.0)) {
-      throw js::RangeError(js::String("Upper limits should be non-negative"));  // glmnet.ts:699
-    }  // glmnet.ts:699
-    (js::ref(lower, js::ii(j)) = ((js::get(lower, js::ii(j)) * js::get(xScale, js::ii(j))) * js::get(columnPower, js::ii(j))));  // glmnet.ts:700
-    (js::ref(upper, js::ii(j)) = ((js::get(upper, js::ii(j)) * js::get(xScale, js::ii(j))) * js::get(columnPower, js::ii(j))));  // glmnet.ts:701
-  }  // glmnet.ts:694
-  double maxit = js::nullish<double>(js::deref(options, "maxit")->maxit, [&]() { return 100000.0; });  // glmnet.ts:703
-  double thresh = js::nullish<double>(js::deref(options, "thresh")->thresh, [&]() { return 1e-7; });  // glmnet.ts:703
+      throw js::RangeError(js::String("Upper limits should be non-negative"));  // glmnet.ts:796
+    }  // glmnet.ts:796
+    (js::ref(lower, js::ii(j)) = ((js::get(lower, js::ii(j)) * js::get(xScale, js::ii(j))) * js::get(columnPower, js::ii(j))));  // glmnet.ts:797
+    (js::ref(upper, js::ii(j)) = ((js::get(upper, js::ii(j)) * js::get(xScale, js::ii(j))) * js::get(columnPower, js::ii(j))));  // glmnet.ts:798
+  }  // glmnet.ts:791
+  double maxit = js::nullish<double>(js::deref(options, "maxit")->maxit, [&]() { return 100000.0; });  // glmnet.ts:800
+  double thresh = js::nullish<double>(js::deref(options, "thresh")->thresh, [&]() { return 1e-7; });  // glmnet.ts:800
   if (((!js::Number::isInteger(maxit) || (maxit < 1.0)) || !((thresh > 0.0)))) {
-    throw js::RangeError(js::String("invalid convergence controls"));  // glmnet.ts:704
-  }  // glmnet.ts:704
-  double y0 = ::rs::models::glmnet::nullIntercept(y, w, offset, family, intercept);  // glmnet.ts:705
-  double nullA = y0;  // glmnet.ts:706
-  js::Array<double> nullBeta = js::Array<double>::of_length(p).fill(0.0);  // glmnet.ts:707
+    throw js::RangeError(js::String("invalid convergence controls"));  // glmnet.ts:801
+  }  // glmnet.ts:801
+  double y0 = ::rs::models::glmnet::nullIntercept(y, w, offset, family, intercept);  // glmnet.ts:802
+  double nullA = y0;  // glmnet.ts:803
+  js::Array<double> nullBeta = js::Array<double>::of_length(p).fill(0.0);  // glmnet.ts:804
   if (pf.some([&](double v) -> bool { return (v == 0.0); })) {
-    js::Array<double> nullLower = js::cast<js::Array<double>>(lower.map([&](double v, double j) -> double { return (js::seq(js::get_opt(pf, js::ii(j)), 0.0) ? v : 0.0); }));  // glmnet.ts:709
-    js::Array<double> nullUpper = js::cast<js::Array<double>>(upper.map([&](double v, double j) -> double { return (js::seq(js::get_opt(pf, js::ii(j)), 0.0) ? v : 0.0); }));  // glmnet.ts:710
-    js::Obj<::rs::_anon::fitOne_Result> nullFit = ::rs::models::glmnet::fitOne(xs, y, w, offset, family, alpha, 0.0, js::arg_copy(js::array_lit<double>{y0, js::spread(nullBeta)}.a), intercept, pf, nullLower, nullUpper, maxit, thresh, js::cast<js::Opt<js::Array<double>>>(pfRidge));  // glmnet.ts:711
-    (nullA = js::deref(nullFit, "a0")->a0);  // glmnet.ts:713
-    (nullBeta = js::deref(nullFit, "beta")->beta);  // glmnet.ts:714
-  }  // glmnet.ts:708
-  js::Array<double> eta0 = js::cast<js::Array<double>>(y.map([&](double _u, double i) -> double { return ((nullA + js::get(offset, js::ii(i))) + js::cast<double>(js::get(xs, js::ii(i)).reduce([&](double value, double predictor, double j) -> double { return (value + (predictor * js::get(nullBeta, js::ii(j)))); }, 0.0))); }));  // glmnet.ts:716
+    js::Array<double> nullLower = js::cast<js::Array<double>>(lower.map([&](double v, double j) -> double { return (js::seq(js::get_opt(pf, js::ii(j)), 0.0) ? v : 0.0); }));  // glmnet.ts:806
+    js::Array<double> nullUpper = js::cast<js::Array<double>>(upper.map([&](double v, double j) -> double { return (js::seq(js::get_opt(pf, js::ii(j)), 0.0) ? v : 0.0); }));  // glmnet.ts:807
+    js::Obj<::rs::_anon::fitOne_Result> nullFit = ::rs::models::glmnet::fitOne(xs, y, w, offset, family, alpha, 0.0, js::arg_copy(js::array_lit<double>{y0, js::spread(nullBeta)}.a), intercept, pf, nullLower, nullUpper, maxit, thresh, js::cast<js::Opt<js::Array<double>>>(pfRidge));  // glmnet.ts:808
+    (nullA = js::deref(nullFit, "a0")->a0);  // glmnet.ts:810
+    (nullBeta = js::deref(nullFit, "beta")->beta);  // glmnet.ts:811
+  }  // glmnet.ts:805
+  js::Array<double> eta0 = js::cast<js::Array<double>>(y.map([&](double _u, double i) -> double { return ((nullA + js::get(offset, js::ii(i))) + js::cast<double>(js::get(xs, js::ii(i)).reduce([&](double value, double predictor, double j) -> double { return (value + (predictor * js::get(nullBeta, js::ii(j)))); }, 0.0))); }));  // glmnet.ts:813
   js::Array<double> residualGradient = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double {
-  double g = 0.0;  // glmnet.ts:719
+  double g = 0.0;  // glmnet.ts:816
   for (double i = 0.0; (i < n); i++) {
-    (g += ((js::get(w, js::ii(i)) * ((::rs::models::glmnet::inverseLink(js::get(eta0, js::ii(i)), family) - js::get(y, js::ii(i))))) * js::get(js::get_row(xs, js::ii(i)), js::ii(j))));  // glmnet.ts:719
-  }  // glmnet.ts:719
-  return js::Math::abs((g / n));  // glmnet.ts:720
-});  // glmnet.ts:718
-  double alphaForMax = ((alpha == 0.0) ? 0.001 : alpha);  // glmnet.ts:722
-  double lambdaMax = 0.0;  // glmnet.ts:723
+    (g += ((js::get(w, js::ii(i)) * ((::rs::models::glmnet::inverseLink(js::get(eta0, js::ii(i)), family) - js::get(y, js::ii(i))))) * js::get(js::get_row(xs, js::ii(i)), js::ii(j))));  // glmnet.ts:816
+  }  // glmnet.ts:816
+  return js::Math::abs((g / n));  // glmnet.ts:817
+});  // glmnet.ts:815
+  double alphaForMax = ((alpha == 0.0) ? 0.001 : alpha);  // glmnet.ts:819
+  double lambdaMax = 0.0;  // glmnet.ts:820
   for (double j = 0.0; (j < p); j++) {
     if ((js::get(pf, js::ii(j)) > 0.0)) {
-      (lambdaMax = js::Math::max(lambdaMax, (js::get(residualGradient, js::ii(j)) / ((alphaForMax * js::get(pf, js::ii(j)))))));  // glmnet.ts:723
-    }  // glmnet.ts:723
-  }  // glmnet.ts:723
-  double nlambda = js::nullish<double>(js::deref(options, "nlambda")->nlambda, [&]() { return 100.0; });  // glmnet.ts:724
+      (lambdaMax = js::Math::max(lambdaMax, (js::get(residualGradient, js::ii(j)) / ((alphaForMax * js::get(pf, js::ii(j)))))));  // glmnet.ts:820
+    }  // glmnet.ts:820
+  }  // glmnet.ts:820
+  double nlambda = js::nullish<double>(js::deref(options, "nlambda")->nlambda, [&]() { return 100.0; });  // glmnet.ts:821
   if ((!js::Number::isInteger(nlambda) || (nlambda < 1.0))) {
-    throw js::RangeError(js::String("nlambda must be a positive integer"));  // glmnet.ts:725
-  }  // glmnet.ts:725
-  double minRatio = js::nullish<double>(js::deref(options, "lambdaMinRatio")->lambdaMinRatio, [&]() { return (((n > p) ? 0.0001 : 0.01)); });  // glmnet.ts:726
+    throw js::RangeError(js::String("nlambda must be a positive integer"));  // glmnet.ts:822
+  }  // glmnet.ts:822
+  double minRatio = js::nullish<double>(js::deref(options, "lambdaMinRatio")->lambdaMinRatio, [&]() { return (((n > p) ? 0.0001 : 0.01)); });  // glmnet.ts:823
   if (!(((minRatio > 0.0) && (minRatio <= 1.0)))) {
-    throw js::RangeError(js::String("lambdaMinRatio must be in (0, 1]"));  // glmnet.ts:727
-  }  // glmnet.ts:727
-  js::Array<double> lambdas = (js::truthy(js::deref(options, "lambda")->lambda) ? js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "lambda")->lambda)).sort([&](double a, double b) -> double { return (b - a); }) : js::Array_from_length<double>(nlambda, [&](js::Value _u, double i) -> double { return (lambdaMax * js::Math::exp(((js::Math::log(minRatio) * i) / js::Math::max(1.0, (nlambda - 1.0))))); }));  // glmnet.ts:729
+    throw js::RangeError(js::String("lambdaMinRatio must be in (0, 1]"));  // glmnet.ts:824
+  }  // glmnet.ts:824
+  js::Array<double> lambdas = (js::truthy(js::deref(options, "lambda")->lambda) ? js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "lambda")->lambda)).sort([&](double a, double b) -> double { return (b - a); }) : js::Array_from_length<double>(nlambda, [&](js::Value _u, double i) -> double { return (lambdaMax * js::Math::exp(((js::Math::log(minRatio) * i) / js::Math::max(1.0, (nlambda - 1.0))))); }));  // glmnet.ts:826
   if (((js::length(lambdas) == 0.0) || lambdas.some([&](double v, double i) -> bool { return (!((v > 0.0)) || (((i > 0.0) && (v > js::get(lambdas, js::ii((i - 1.0))))))); }))) {
-    throw js::RangeError(js::String("lambda must be a decreasing positive sequence"));  // glmnet.ts:731
-  }  // glmnet.ts:731
-  double dfmax = js::nullish<double>(js::deref(options, "dfmax")->dfmax, [&]() { return (p + 1.0); });  // glmnet.ts:732
-  double pmax = js::nullish<double>(js::deref(options, "pmax")->pmax, [&]() { return p; });  // glmnet.ts:732
-  double fdev = js::nullish<double>(js::deref(options, "fdev")->fdev, [&]() { return 0.00001; });  // glmnet.ts:733
-  double devmax = js::nullish<double>(js::deref(options, "devmax")->devmax, [&]() { return 0.999; });  // glmnet.ts:733
+    throw js::RangeError(js::String("lambda must be a decreasing positive sequence"));  // glmnet.ts:828
+  }  // glmnet.ts:828
+  double dfmax = js::nullish<double>(js::deref(options, "dfmax")->dfmax, [&]() { return (p + 1.0); });  // glmnet.ts:829
+  double pmax = js::nullish<double>(js::deref(options, "pmax")->pmax, [&]() { return p; });  // glmnet.ts:829
+  double fdev = js::nullish<double>(js::deref(options, "fdev")->fdev, [&]() { return 0.00001; });  // glmnet.ts:830
+  double devmax = js::nullish<double>(js::deref(options, "devmax")->devmax, [&]() { return 0.999; });  // glmnet.ts:830
   if ((((!js::Number::isInteger(dfmax) || (dfmax < 1.0)) || !js::Number::isInteger(pmax)) || (pmax < 1.0))) {
-    throw js::RangeError(js::String("dfmax and pmax must be positive integers"));  // glmnet.ts:734
-  }  // glmnet.ts:734
+    throw js::RangeError(js::String("dfmax and pmax must be positive integers"));  // glmnet.ts:831
+  }  // glmnet.ts:831
   if (((!((fdev >= 0.0)) || !js::Number::isFinite(fdev)) || !(((devmax > 0.0) && (devmax <= 1.0))))) {
-    throw js::RangeError(js::String("invalid fdev or devmax"));  // glmnet.ts:735
-  }  // glmnet.ts:735
-  js::Array<double> a0 = js::Array<double>{};  // glmnet.ts:736
-  js::Array<js::Array<double>> beta = js::Array<js::Array<double>>{};  // glmnet.ts:736
-  js::Array<double> df = js::Array<double>{};  // glmnet.ts:736
-  js::Array<double> devRatio = js::Array<double>{};  // glmnet.ts:736
-  js::Array<bool> converged = js::Array<bool>{};  // glmnet.ts:736
-  js::Array<double> kktResidual = js::Array<double>{};  // glmnet.ts:736
-  double nullDev = ::rs::models::glmnet::deviance(y, js::arg_copy((pf.some([&](double v) -> bool { return (v == 0.0); }) ? js::cast<js::Array<double>>(offset.map([&](double v) -> double { return (y0 + v); })) : eta0)), w, family);  // glmnet.ts:739
-  double reportedNullDev = ((((family == std::string_view("gaussian", 8)) ? (nullDev * n) : nullDev)) * ((wsum / n)));  // glmnet.ts:742
-  double yScale = 1.0;  // glmnet.ts:747
+    throw js::RangeError(js::String("invalid fdev or devmax"));  // glmnet.ts:832
+  }  // glmnet.ts:832
+  js::Array<double> a0 = js::Array<double>{};  // glmnet.ts:833
+  js::Array<js::Array<double>> beta = js::Array<js::Array<double>>{};  // glmnet.ts:833
+  js::Array<double> df = js::Array<double>{};  // glmnet.ts:833
+  js::Array<double> devRatio = js::Array<double>{};  // glmnet.ts:833
+  js::Array<bool> converged = js::Array<bool>{};  // glmnet.ts:833
+  js::Array<double> kktResidual = js::Array<double>{};  // glmnet.ts:833
+  double nullDev = ::rs::models::glmnet::deviance(y, js::arg_copy((pf.some([&](double v) -> bool { return (v == 0.0); }) ? js::cast<js::Array<double>>(offset.map([&](double v) -> double { return (y0 + v); })) : eta0)), w, family);  // glmnet.ts:836
+  double reportedNullDev = ((((family == std::string_view("gaussian", 8)) ? (nullDev * n) : nullDev)) * ((wsum / n)));  // glmnet.ts:839
+  double yScale = 1.0;  // glmnet.ts:844
   if ((family == std::string_view("gaussian", 8))) {
-    double yMean = (intercept ? ::rs::models::glmnet::mean(js::arg_copy(js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - js::get(offset, js::ii(i))); }))), w) : 0.0);  // glmnet.ts:749
-    (yScale = ::rs::models::glmnet::rootMeanSquare(js::arg_copy(js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - js::get(offset, js::ii(i))); }))), yMean, w, ::rs::models::glmnet::sum(w)));  // glmnet.ts:750
+    double yMean = (intercept ? ::rs::models::glmnet::mean(js::arg_copy(js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - js::get(offset, js::ii(i))); }))), w) : 0.0);  // glmnet.ts:846
+    (yScale = ::rs::models::glmnet::rootMeanSquare(js::arg_copy(js::cast<js::Array<double>>(y.map([&](double v, double i) -> double { return (v - js::get(offset, js::ii(i))); }))), yMean, w, ::rs::models::glmnet::sum(w)));  // glmnet.ts:847
     if ((!((yScale > 0.0)) || !js::Number::isFinite(yScale))) {
-      (yScale = 1.0);  // glmnet.ts:751
-    }  // glmnet.ts:751
-  }  // glmnet.ts:748
-  js::Array<double> yFit = js::cast<js::Array<double>>(y.map([&](double v) -> double { return (v / yScale); }));  // glmnet.ts:753
-  js::Array<double> offsetFit = js::cast<js::Array<double>>(offset.map([&](double v) -> double { return (v / yScale); }));  // glmnet.ts:753
-  js::Array<double> lowerFit = js::cast<js::Array<double>>(lower.map([&](double v) -> double { return (v / yScale); }));  // glmnet.ts:754
-  js::Array<double> upperFit = js::cast<js::Array<double>>(upper.map([&](double v) -> double { return (v / yScale); }));  // glmnet.ts:754
-  js::Array<double> start = js::array_lit<double>{(nullA / yScale), js::spread(js::cast<js::Array<double>>(nullBeta.map([&](double v) -> double { return (v / yScale); })))}.a;  // glmnet.ts:755
-  double npasses = 0.0;  // glmnet.ts:755
-  js::Set<double> everActive = js::Set<double>();  // glmnet.ts:756
-  js::Opt<js::String> pastPmax = js::hole<js::Opt<js::String>>();  // glmnet.ts:757
-  for (std::array<double, 2> __e17 : js::arg_copy(js::cast<js::Iter<std::array<double, 2>>>(lambdas.entries()))) {
-    double m = __e17[0];
-    double lambda = __e17[1];
-    double fitAlpha = (((!js::truthy(js::deref(options, "lambda")->lambda) && (alpha == 0.0)) && (lambda == lambdaMax)) ? 0.001 : alpha);  // glmnet.ts:759
-    js::Obj<::rs::_anon::fitOne_Result> scaled = ::rs::models::glmnet::fitOne(xs, yFit, w, offsetFit, family, fitAlpha, (lambda / yScale), start, intercept, pf, lowerFit, upperFit, maxit, thresh, js::cast<js::Opt<js::Array<double>>>(pfRidge));  // glmnet.ts:760
-    js::Obj<::rs::_anon::fitOne_Result> fit = [&]() { auto __o18 = js::make<::rs::_anon::fitOne_Result>(); js::spread_fields(__o18, scaled); __o18->a0 = (js::deref(scaled, "a0")->a0 * yScale); __o18->beta = js::cast<js::Array<double>>(js::deref(scaled, "beta")->beta.map([&](double v, double j) -> double { return ((v * yScale) / js::get(columnPower, js::ii(j))); })); __o18->eta = js::cast<js::Array<double>>(js::deref(scaled, "eta")->eta.map([&](double v) -> double { return (v * yScale); })); return __o18; }();  // glmnet.ts:761
-    js::Array<double> fitted = js::cast<js::Array<double>>(js::deref(scaled, "beta")->beta.map([&](double v) -> double { return (v * yScale); }));  // glmnet.ts:763
-    double betaScale = 0.0;  // glmnet.ts:764
+      (yScale = 1.0);  // glmnet.ts:848
+    }  // glmnet.ts:848
+  }  // glmnet.ts:845
+  js::Array<double> yFit = js::cast<js::Array<double>>(y.map([&](double v) -> double { return (v / yScale); }));  // glmnet.ts:850
+  js::Array<double> offsetFit = js::cast<js::Array<double>>(offset.map([&](double v) -> double { return (v / yScale); }));  // glmnet.ts:850
+  js::Array<double> lowerFit = js::cast<js::Array<double>>(lower.map([&](double v) -> double { return (v / yScale); }));  // glmnet.ts:851
+  js::Array<double> upperFit = js::cast<js::Array<double>>(upper.map([&](double v) -> double { return (v / yScale); }));  // glmnet.ts:851
+  js::Array<double> start = js::array_lit<double>{(nullA / yScale), js::spread(js::cast<js::Array<double>>(nullBeta.map([&](double v) -> double { return (v / yScale); })))}.a;  // glmnet.ts:852
+  double npasses = 0.0;  // glmnet.ts:852
+  js::Set<double> everActive = js::Set<double>();  // glmnet.ts:853
+  js::Opt<js::String> pastPmax = js::hole<js::Opt<js::String>>();  // glmnet.ts:854
+  for (std::array<double, 2> __e25 : js::arg_copy(js::cast<js::Iter<std::array<double, 2>>>(lambdas.entries()))) {
+    double m = __e25[0];
+    double lambda = __e25[1];
+    double fitAlpha = (((!js::truthy(js::deref(options, "lambda")->lambda) && (alpha == 0.0)) && (lambda == lambdaMax)) ? 0.001 : alpha);  // glmnet.ts:856
+    js::Obj<::rs::_anon::fitOne_Result> scaled = ::rs::models::glmnet::fitOne(xs, yFit, w, offsetFit, family, fitAlpha, (lambda / yScale), start, intercept, pf, lowerFit, upperFit, maxit, thresh, js::cast<js::Opt<js::Array<double>>>(pfRidge));  // glmnet.ts:857
+    js::Obj<::rs::_anon::fitOne_Result> fit = [&]() { auto __o26 = js::make<::rs::_anon::fitOne_Result>(); js::spread_fields(__o26, scaled); __o26->a0 = (js::deref(scaled, "a0")->a0 * yScale); __o26->beta = js::cast<js::Array<double>>(js::deref(scaled, "beta")->beta.map([&](double v, double j) -> double { return ((v * yScale) / js::get(columnPower, js::ii(j))); })); __o26->eta = js::cast<js::Array<double>>(js::deref(scaled, "eta")->eta.map([&](double v) -> double { return (v * yScale); })); return __o26; }();  // glmnet.ts:858
+    js::Array<double> fitted = js::cast<js::Array<double>>(js::deref(scaled, "beta")->beta.map([&](double v) -> double { return (v * yScale); }));  // glmnet.ts:860
+    double betaScale = 0.0;  // glmnet.ts:861
     for (double value : js::arg_copy(fitted)) {
-      (betaScale = js::Math::max(betaScale, js::Math::abs(value)));  // glmnet.ts:765
-    }  // glmnet.ts:765
-    double zeroCut = ((4.0 * js::Number::EPSILON) * betaScale);  // glmnet.ts:766
-    bool automaticZeroLambda = (((((js::is_undefined(js::deref(options, "lambda")->lambda) && (alpha > 0.0)) && (lambda == lambdaMax)) && pf.every([&](double value) -> bool { return (value > 0.0); })) && lower.every([&](double value) -> bool { return (value <= 0.0); })) && upper.every([&](double value) -> bool { return (value >= 0.0); }));  // glmnet.ts:767
-    js::Array<bool> activeMask = js::cast<js::Array<bool>>(fitted.map([&](double value) -> bool { return (!automaticZeroLambda && (js::Math::abs(value) > zeroCut)); }));  // glmnet.ts:769
-    double active = js::length(activeMask.filter([](const auto& __v) { return js::truthy(__v); }));  // glmnet.ts:770
+      (betaScale = js::Math::max(betaScale, js::Math::abs(value)));  // glmnet.ts:862
+    }  // glmnet.ts:862
+    double zeroCut = ((4.0 * js::Number::EPSILON) * betaScale);  // glmnet.ts:863
+    bool automaticZeroLambda = (((((js::is_undefined(js::deref(options, "lambda")->lambda) && (alpha > 0.0)) && (lambda == lambdaMax)) && pf.every([&](double value) -> bool { return (value > 0.0); })) && lower.every([&](double value) -> bool { return (value <= 0.0); })) && upper.every([&](double value) -> bool { return (value >= 0.0); }));  // glmnet.ts:864
+    js::Array<bool> activeMask = js::cast<js::Array<bool>>(fitted.map([&](double value) -> bool { return (!automaticZeroLambda && (js::Math::abs(value) > zeroCut)); }));  // glmnet.ts:866
+    double active = js::length(activeMask.filter([](const auto& __v) { return js::truthy(__v); }));  // glmnet.ts:867
     for (double j = 0.0; (j < p); j++) {
       if (js::truthy(js::get_opt(activeMask, j))) {
-        js::cast<js::Set<double>>(everActive.add(j));  // glmnet.ts:771
-      }  // glmnet.ts:771
-    }  // glmnet.ts:771
+        js::cast<js::Set<double>>(everActive.add(j));  // glmnet.ts:868
+      }  // glmnet.ts:868
+    }  // glmnet.ts:868
     if ((everActive.size() > pmax)) {
-      (pastPmax = js::cast<js::Opt<js::String>>(::rs::models::glmnet::pmaxWarning(pmax, (m + 1.0))));  // glmnet.ts:773
+      (pastPmax = js::cast<js::Opt<js::String>>(::rs::models::glmnet::pmaxWarning(pmax, (m + 1.0))));  // glmnet.ts:870
       break;
-    }  // glmnet.ts:772
-    (start = js::array_lit<double>{js::deref(scaled, "a0")->a0, js::spread(js::deref(scaled, "beta")->beta)}.a);  // glmnet.ts:776
-    (npasses += js::deref(fit, "passes")->passes);  // glmnet.ts:776
-    js::Array<double> originalBeta = js::cast<js::Array<double>>(js::deref(fit, "beta")->beta.map([&](double v, double j) -> double { return (js::truthy(js::get_opt(activeMask, j)) ? (v / js::get(xScale, js::ii(j))) : 0.0); }));  // glmnet.ts:779
-    double originalIntercept = js::deref(fit, "a0")->a0;  // glmnet.ts:780
+    }  // glmnet.ts:869
+    (start = js::array_lit<double>{js::deref(scaled, "a0")->a0, js::spread(js::deref(scaled, "beta")->beta)}.a);  // glmnet.ts:873
+    (npasses += js::deref(fit, "passes")->passes);  // glmnet.ts:873
+    js::Array<double> originalBeta = js::cast<js::Array<double>>(js::deref(fit, "beta")->beta.map([&](double v, double j) -> double { return (js::truthy(js::get_opt(activeMask, j)) ? (v / js::get(xScale, js::ii(j))) : 0.0); }));  // glmnet.ts:876
+    double originalIntercept = js::deref(fit, "a0")->a0;  // glmnet.ts:877
     if ((intercept && (family == std::string_view("gaussian", 8)))) {
-      double numerator = 0.0;  // glmnet.ts:782
-      double denominator = 0.0;  // glmnet.ts:782
+      double numerator = 0.0;  // glmnet.ts:879
+      double denominator = 0.0;  // glmnet.ts:879
       for (double i = 0.0; (i < n); i++) {
-        double fitted = js::get(offset, js::ii(i));  // glmnet.ts:784
+        double fitted = js::get(offset, js::ii(i));  // glmnet.ts:881
         for (double j = 0.0; (j < p); j++) {
-          (fitted += (js::get(js::get_row(x, js::ii(i)), js::ii(j)) * js::get(originalBeta, js::ii(j))));  // glmnet.ts:785
-        }  // glmnet.ts:785
-        (numerator += (js::get(w, js::ii(i)) * ((js::get(y, js::ii(i)) - fitted))));  // glmnet.ts:786
-        (denominator += js::get(w, js::ii(i)));  // glmnet.ts:787
-      }  // glmnet.ts:783
-      (originalIntercept = (numerator / denominator));  // glmnet.ts:789
-    }  // glmnet.ts:781
+          (fitted += (js::get(js::get_row(x, js::ii(i)), js::ii(j)) * js::get(originalBeta, js::ii(j))));  // glmnet.ts:882
+        }  // glmnet.ts:882
+        (numerator += (js::get(w, js::ii(i)) * ((js::get(y, js::ii(i)) - fitted))));  // glmnet.ts:883
+        (denominator += js::get(w, js::ii(i)));  // glmnet.ts:884
+      }  // glmnet.ts:880
+      (originalIntercept = (numerator / denominator));  // glmnet.ts:886
+    }  // glmnet.ts:878
     else {
       if (intercept) {
         for (double j = 0.0; (j < p); j++) {
-          (originalIntercept -= (js::get(xMean, js::ii(j)) * js::get(originalBeta, js::ii(j))));  // glmnet.ts:791
-        }  // glmnet.ts:791
-      }  // glmnet.ts:790
+          (originalIntercept -= (js::get(xMean, js::ii(j)) * js::get(originalBeta, js::ii(j))));  // glmnet.ts:888
+        }  // glmnet.ts:888
+      }  // glmnet.ts:887
     }
-    a0.push(originalIntercept);  // glmnet.ts:793
-    beta.push(originalBeta);  // glmnet.ts:794
-    df.push(active);  // glmnet.ts:795
-    double currentDevRatio = (js::deref(fit, "beta")->beta.every([&](double v) -> bool { return (v == 0.0); }) ? 0.0 : ((nullDev == 0.0) ? 0.0 : (1.0 - (::rs::models::glmnet::deviance(y, js::arg_copy(js::deref(fit, "eta")->eta), w, family) / nullDev))));  // glmnet.ts:797
-    js::Opt<double> previousDevRatio = (js::truthy(js::length(devRatio)) ? js::cast<js::Opt<double>>(js::get(devRatio, js::ii((js::length(devRatio) - 1.0)))) : js::cast<js::Opt<double>>(js::undefined));  // glmnet.ts:798
-    devRatio.push(currentDevRatio);  // glmnet.ts:799
-    converged.push(js::deref(fit, "converged")->converged);  // glmnet.ts:800
-    kktResidual.push(js::deref(fit, "kkt")->kkt);  // glmnet.ts:801
-    if (((js::length(devRatio) >= ::rs::models::glmnet::MIN_PATH_POINTS) && (((currentDevRatio >= devmax) || ((((fdev > 0.0) && !js::is_undefined(previousDevRatio)) && ((currentDevRatio - js::cast<double>(previousDevRatio)) < (fdev * currentDevRatio)))))))) {
+    a0.push(originalIntercept);  // glmnet.ts:890
+    beta.push(originalBeta);  // glmnet.ts:891
+    df.push(active);  // glmnet.ts:892
+    double currentDevRatio = (js::deref(fit, "beta")->beta.every([&](double v) -> bool { return (v == 0.0); }) ? 0.0 : ((nullDev == 0.0) ? 0.0 : (1.0 - (::rs::models::glmnet::deviance(y, js::arg_copy(js::deref(fit, "eta")->eta), w, family) / nullDev))));  // glmnet.ts:894
+    devRatio.push(currentDevRatio);  // glmnet.ts:895
+    converged.push(js::deref(fit, "converged")->converged);  // glmnet.ts:896
+    kktResidual.push(js::deref(fit, "kkt")->kkt);  // glmnet.ts:897
+    if (::rs::models::glmnet::pathEnds(devRatio, family, fdev, devmax)) {
       break;
-    }  // glmnet.ts:805
+    }  // glmnet.ts:901
     if (((js::is_undefined(js::deref(options, "lambda")->lambda) && (js::length(devRatio) >= ::rs::models::glmnet::MIN_PATH_POINTS)) && (active > dfmax))) {
       break;
-    }  // glmnet.ts:807
-  }  // glmnet.ts:758
+    }  // glmnet.ts:902
+  }  // glmnet.ts:855
   if ((js::length(a0) == 0.0)) {
-    throw js::RangeError(js::String("no lambda values satisfy dfmax and pmax"));  // glmnet.ts:809
-  }  // glmnet.ts:809
-  double ones = js::length(y.filter([&](double v) -> bool { return (v == 1.0); }));  // glmnet.ts:811
-  js::Array<js::String> warnings = ((((family == std::string_view("binomial", 8)) && y.every([&](double v) -> bool { return ((v == 0.0) || (v == 1.0)); })) && (js::Math::min(ones, (n - ones)) < 8.0)) ? js::Array<js::String>{::rs::models::glmnet::FEW_IN_CLASS} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}));  // glmnet.ts:812
+    throw js::RangeError(js::String("no lambda values satisfy dfmax and pmax"));  // glmnet.ts:904
+  }  // glmnet.ts:904
+  double ones = js::length(y.filter([&](double v) -> bool { return (v == 1.0); }));  // glmnet.ts:906
+  js::Array<js::String> warnings = ((((family == std::string_view("binomial", 8)) && y.every([&](double v) -> bool { return ((v == 0.0) || (v == 1.0)); })) && (js::Math::min(ones, (n - ones)) < 8.0)) ? js::Array<js::String>{::rs::models::glmnet::FEW_IN_CLASS} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}));  // glmnet.ts:907
   if (!js::is_undefined(pastPmax)) {
-    warnings.push(js::cast<js::String>(pastPmax));  // glmnet.ts:813
-  }  // glmnet.ts:813
-  return [&]() { auto __o19 = js::make<::rs::models::glmnet::GlmnetScalarResult>(); __o19->family = family; __o19->alpha = alpha; __o19->lambda = lambdas.slice(0.0, js::cast<js::Opt<double>>(js::length(a0))); __o19->a0 = a0; __o19->beta = beta; __o19->df = df; __o19->devRatio = devRatio; __o19->nullDev = reportedNullDev; __o19->npasses = npasses; __o19->converged = converged; __o19->kktResidual = kktResidual; __o19->warnings = warnings; __o19->model = [&]() { auto __o20 = js::make<::rs::_anon::GlmnetScalarResult_model>(); __o20->x = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> r) -> js::Array<double> { return js::Array_from<double>(r); })); __o20->y = js::Array_from<double>(y); __o20->weights = w; __o20->offset = offset; __o20->xMean = xMean; __o20->xScale = xScale; __o20->intercept = intercept; __o20->columns = p; return __o20; }(); return __o19; }();  // glmnet.ts:814
+    warnings.push(js::cast<js::String>(pastPmax));  // glmnet.ts:908
+  }  // glmnet.ts:908
+  return [&]() { auto __o27 = js::make<::rs::models::glmnet::GlmnetScalarResult>(); __o27->family = family; __o27->alpha = alpha; __o27->lambda = lambdas.slice(0.0, js::cast<js::Opt<double>>(js::length(a0))); __o27->a0 = a0; __o27->beta = beta; __o27->df = df; __o27->devRatio = devRatio; __o27->nullDev = reportedNullDev; __o27->npasses = npasses; __o27->converged = converged; __o27->kktResidual = kktResidual; __o27->warnings = warnings; __o27->model = [&]() { auto __o28 = js::make<::rs::_anon::GlmnetScalarResult_model>(); __o28->x = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> r) -> js::Array<double> { return js::Array_from<double>(r); })); __o28->y = js::Array_from<double>(y); __o28->weights = w; __o28->offset = offset; __o28->xMean = xMean; __o28->xScale = xScale; __o28->intercept = intercept; __o28->columns = p; return __o28; }(); return __o27; }();  // glmnet.ts:909
 }
 
-// glmnet.ts:819
+// glmnet.ts:914
 double multinomialObjective(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, const js::Array<double>& a0, const js::Array<js::Array<double>>& beta, double lambda, double alpha, const js::Array<double>& penalty, bool grouped, const js::Opt<js::Array<double>>& ridgePenalty__arg) {
   js::Array<double> ridgePenalty = js::defaulted<js::Array<double>>(ridgePenalty__arg, [&]() { return penalty; });
-  double n = js::length(y);  // glmnet.ts:824
-  double p = js::length(penalty);  // glmnet.ts:824
-  double kCount = js::length(a0);  // glmnet.ts:824
-  double value = 0.0;  // glmnet.ts:825
+  double n = js::length(y);  // glmnet.ts:919
+  double p = js::length(penalty);  // glmnet.ts:919
+  double kCount = js::length(a0);  // glmnet.ts:919
+  double value = 0.0;  // glmnet.ts:920
   for (double i = 0.0; (i < n); i++) {
-    double maxEta = (-js::Infinity);  // glmnet.ts:827
-    js::Array<double> eta = js::Array<double>::of_length(kCount);  // glmnet.ts:828
+    double maxEta = (-js::Infinity);  // glmnet.ts:922
+    js::Array<double> eta = js::Array<double>::of_length(kCount);  // glmnet.ts:923
     for (double k = 0.0; (k < kCount); k++) {
-      double v = js::get(a0, js::ii(k));  // glmnet.ts:830
+      double v = js::get(a0, js::ii(k));  // glmnet.ts:925
       for (double j = 0.0; (j < p); j++) {
-        (v += (js::get(js::get_row(x, js::ii(i)), js::ii(j)) * js::get(js::get_row(beta, js::ii(j)), js::ii(k))));  // glmnet.ts:831
-      }  // glmnet.ts:831
-      (js::ref(eta, js::ii(k)) = v);  // glmnet.ts:832
-      (maxEta = js::Math::max(maxEta, v));  // glmnet.ts:833
-    }  // glmnet.ts:829
-    double denominator = 0.0;  // glmnet.ts:835
+        (v += (js::get(js::get_row(x, js::ii(i)), js::ii(j)) * js::get(js::get_row(beta, js::ii(j)), js::ii(k))));  // glmnet.ts:926
+      }  // glmnet.ts:926
+      (js::ref(eta, js::ii(k)) = v);  // glmnet.ts:927
+      (maxEta = js::Math::max(maxEta, v));  // glmnet.ts:928
+    }  // glmnet.ts:924
+    double denominator = 0.0;  // glmnet.ts:930
     for (double k = 0.0; (k < kCount); k++) {
-      (denominator += js::Math::exp((js::get(eta, js::ii(k)) - maxEta)));  // glmnet.ts:836
-    }  // glmnet.ts:836
-    (value += (js::get(weights, js::ii(i)) * (((js::Math::log(denominator) + maxEta) - js::get(eta, js::get(y, js::ii(i)))))));  // glmnet.ts:837
-  }  // glmnet.ts:826
-  (value /= n);  // glmnet.ts:839
+      (denominator += js::Math::exp((js::get(eta, js::ii(k)) - maxEta)));  // glmnet.ts:931
+    }  // glmnet.ts:931
+    (value += (js::get(weights, js::ii(i)) * (((js::Math::log(denominator) + maxEta) - js::get(eta, js::get(y, js::ii(i)))))));  // glmnet.ts:932
+  }  // glmnet.ts:921
+  (value /= n);  // glmnet.ts:934
   for (double j = 0.0; (j < p); j++) {
     if (grouped) {
-      double norm = 0.0;  // glmnet.ts:842
+      double norm = 0.0;  // glmnet.ts:937
       for (double k = 0.0; (k < kCount); k++) {
-        (norm += js::pow(js::get(js::get_row(beta, js::ii(j)), js::ii(k)), 2.0));  // glmnet.ts:843
-      }  // glmnet.ts:843
-      (norm = js::Math::sqrt(norm));  // glmnet.ts:844
-      (value += (lambda * ((((js::get(penalty, js::ii(j)) * alpha) * norm) + ((((js::get(ridgePenalty, js::ii(j)) * ((1.0 - alpha))) * norm) * norm) / 2.0)))));  // glmnet.ts:845
-    }  // glmnet.ts:841
+        (norm += js::pow(js::get(js::get_row(beta, js::ii(j)), js::ii(k)), 2.0));  // glmnet.ts:938
+      }  // glmnet.ts:938
+      (norm = js::Math::sqrt(norm));  // glmnet.ts:939
+      (value += (lambda * ((((js::get(penalty, js::ii(j)) * alpha) * norm) + ((((js::get(ridgePenalty, js::ii(j)) * ((1.0 - alpha))) * norm) * norm) / 2.0)))));  // glmnet.ts:940
+    }  // glmnet.ts:936
     else {
       for (double k = 0.0; (k < kCount); k++) {
-        double v = js::get(js::get_row(beta, js::ii(j)), js::ii(k));  // glmnet.ts:848
-        (value += (lambda * ((((js::get(penalty, js::ii(j)) * alpha) * js::Math::abs(v)) + (((v == 0.0) ? 0.0 : ((((js::get(ridgePenalty, js::ii(j)) * ((1.0 - alpha))) * v) * v) / 2.0)))))));  // glmnet.ts:849
-      }  // glmnet.ts:847
+        double v = js::get(js::get_row(beta, js::ii(j)), js::ii(k));  // glmnet.ts:943
+        (value += (lambda * ((((js::get(penalty, js::ii(j)) * alpha) * js::Math::abs(v)) + (((v == 0.0) ? 0.0 : ((((js::get(ridgePenalty, js::ii(j)) * ((1.0 - alpha))) * v) * v) / 2.0)))))));  // glmnet.ts:944
+      }  // glmnet.ts:942
     }
-  }  // glmnet.ts:840
-  return value;  // glmnet.ts:853
+  }  // glmnet.ts:935
+  return value;  // glmnet.ts:948
 }
 
-// glmnet.ts:864
+// glmnet.ts:959
 js::Array<double> groupProximal(const js::Array<double>& z, double shrink, double ridge, double lower, double upper) {
-  auto clip = [&](double v) -> double { return js::Math::max(lower, js::Math::min(upper, v)); };  // glmnet.ts:865
+  auto clip = [&](double v) -> double { return js::Math::max(lower, js::Math::min(upper, v)); };  // glmnet.ts:960
   if ((!js::Number::isFinite(lower) && !js::Number::isFinite(upper))) {
-    double center = 0.0;  // glmnet.ts:867
+    double center = 0.0;  // glmnet.ts:962
     for (double v : js::arg_copy(z)) {
-      (center += v);  // glmnet.ts:867
-    }  // glmnet.ts:867
-    (center /= js::length(z));  // glmnet.ts:867
-    js::Array<double> projected = js::cast<js::Array<double>>(z.map([&](double v) -> double { return (v - center); }));  // glmnet.ts:868
-    double norm = 0.0;  // glmnet.ts:869
+      (center += v);  // glmnet.ts:962
+    }  // glmnet.ts:962
+    (center /= js::length(z));  // glmnet.ts:962
+    js::Array<double> projected = js::cast<js::Array<double>>(z.map([&](double v) -> double { return (v - center); }));  // glmnet.ts:963
+    double norm = 0.0;  // glmnet.ts:964
     for (double v : js::arg_copy(projected)) {
-      (norm += (v * v));  // glmnet.ts:869
-    }  // glmnet.ts:869
-    (norm = js::Math::sqrt(norm));  // glmnet.ts:869
-    double factor = ((norm > 0.0) ? (js::Math::max(0.0, (1.0 - (shrink / norm))) / ridge) : 0.0);  // glmnet.ts:870
-    return js::cast<js::Array<double>>(projected.map([&](double v) -> double { return (v * factor); }));  // glmnet.ts:871
-  }  // glmnet.ts:866
+      (norm += (v * v));  // glmnet.ts:964
+    }  // glmnet.ts:964
+    (norm = js::Math::sqrt(norm));  // glmnet.ts:964
+    double factor = ((norm > 0.0) ? (js::Math::max(0.0, (1.0 - (shrink / norm))) / ridge) : 0.0);  // glmnet.ts:965
+    return js::cast<js::Array<double>>(projected.map([&](double v) -> double { return (v * factor); }));  // glmnet.ts:966
+  }  // glmnet.ts:961
   if (!((shrink > 0.0))) {
-    return js::cast<js::Array<double>>(z.map([&](double v) -> double { return js::fn_of(clip, "clip")((v / ridge)); }));  // glmnet.ts:873
-  }  // glmnet.ts:873
-  double allowed = 0.0;  // glmnet.ts:874
+    return js::cast<js::Array<double>>(z.map([&](double v) -> double { return js::fn_of(clip, "clip")((v / ridge)); }));  // glmnet.ts:968
+  }  // glmnet.ts:968
+  double allowed = 0.0;  // glmnet.ts:969
   for (double v : js::arg_copy(z)) {
-    double d = (((lower < 0.0) && (upper > 0.0)) ? v : ((upper > 0.0) ? js::Math::max(v, 0.0) : ((lower < 0.0) ? js::Math::min(v, 0.0) : 0.0)));  // glmnet.ts:876
-    (allowed += (d * d));  // glmnet.ts:877
-  }  // glmnet.ts:875
+    double d = (((lower < 0.0) && (upper > 0.0)) ? v : ((upper > 0.0) ? js::Math::max(v, 0.0) : ((lower < 0.0) ? js::Math::min(v, 0.0) : 0.0)));  // glmnet.ts:971
+    (allowed += (d * d));  // glmnet.ts:972
+  }  // glmnet.ts:970
   if ((js::Math::sqrt(allowed) <= shrink)) {
-    return js::cast<js::Array<double>>(z.map([&]() -> double { return 0.0; }));  // glmnet.ts:879
-  }  // glmnet.ts:879
-  auto at = [&](double v) -> js::Array<double> { return js::cast<js::Array<double>>(z.map([&](double e) -> double { return js::fn_of(clip, "clip")((e / ((ridge + (shrink / v))))); })); };  // glmnet.ts:880
-  auto norm = [&](js::Array<double> b) -> double { return js::Math::sqrt(js::cast<double>(b.reduce([&](double a, double e) -> double { return (a + (e * e)); }, 0.0))); };  // glmnet.ts:881
-  double lo = 0.0;  // glmnet.ts:882
-  double hi = js::fn_of(norm, "norm")(js::cast<js::Array<double>>(z.map([&](double e) -> double { return js::fn_of(clip, "clip")((e / ridge)); })));  // glmnet.ts:882
+    return js::cast<js::Array<double>>(z.map([&]() -> double { return 0.0; }));  // glmnet.ts:974
+  }  // glmnet.ts:974
+  auto at = [&](double v) -> js::Array<double> { return js::cast<js::Array<double>>(z.map([&](double e) -> double { return js::fn_of(clip, "clip")((e / ((ridge + (shrink / v))))); })); };  // glmnet.ts:975
+  auto norm = [&](js::Array<double> b) -> double { return js::Math::sqrt(js::cast<double>(b.reduce([&](double a, double e) -> double { return (a + (e * e)); }, 0.0))); };  // glmnet.ts:976
+  double lo = 0.0;  // glmnet.ts:977
+  double hi = js::fn_of(norm, "norm")(js::cast<js::Array<double>>(z.map([&](double e) -> double { return js::fn_of(clip, "clip")((e / ridge)); })));  // glmnet.ts:977
   for (double it = 0.0; ((it < 200.0) && ((hi - lo) > (1e-15 * hi))); it++) {
-    double mid = (((lo + hi)) / 2.0);  // glmnet.ts:884
+    double mid = (((lo + hi)) / 2.0);  // glmnet.ts:979
     if ((js::fn_of(norm, "norm")(js::fn_of(at, "at")(mid)) > mid)) {
-      (lo = mid);  // glmnet.ts:885
-    }  // glmnet.ts:885
+      (lo = mid);  // glmnet.ts:980
+    }  // glmnet.ts:980
     else {
-      (hi = mid);  // glmnet.ts:885
+      (hi = mid);  // glmnet.ts:980
     }
-  }  // glmnet.ts:883
-  return js::fn_of(at, "at")(hi);  // glmnet.ts:887
+  }  // glmnet.ts:978
+  return js::fn_of(at, "at")(hi);  // glmnet.ts:982
 }
 
-// glmnet.ts:890
+// glmnet.ts:985
 double multinomialKktResidual(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, const js::Array<double>& a0, const js::Array<js::Array<double>>& beta, double lambda, double alpha, const js::Array<double>& penalty, bool grouped, bool intercept, const js::Array<double>& lower, const js::Array<double>& upper, const js::Opt<js::Array<double>>& ridgePenalty__arg) {
   js::Array<double> ridgePenalty = js::defaulted<js::Array<double>>(ridgePenalty__arg, [&]() { return penalty; });
-  double n = js::length(y);  // glmnet.ts:896
-  double p = js::length(penalty);  // glmnet.ts:896
-  double kCount = js::length(a0);  // glmnet.ts:896
-  js::Array<double> gradA = js::Array<double>::of_length(kCount).fill(0.0);  // glmnet.ts:897
-  js::Array<js::Array<double>> gradB = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(kCount).fill(0.0); });  // glmnet.ts:898
+  double n = js::length(y);  // glmnet.ts:991
+  double p = js::length(penalty);  // glmnet.ts:991
+  double kCount = js::length(a0);  // glmnet.ts:991
+  js::Array<double> gradA = js::Array<double>::of_length(kCount).fill(0.0);  // glmnet.ts:992
+  js::Array<js::Array<double>> gradB = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(kCount).fill(0.0); });  // glmnet.ts:993
   for (double i = 0.0; (i < n); i++) {
     js::Array<double> eta = js::cast<js::Array<double>>(a0.map([&](double v, double k) -> double {
-  double out = v;  // glmnet.ts:901
+  double out = v;  // glmnet.ts:996
   for (double j = 0.0; (j < p); j++) {
-    (out += (js::get(js::get_row(x, js::ii(i)), js::ii(j)) * js::get(js::get_row(beta, js::ii(j)), js::ii(k))));  // glmnet.ts:902
-  }  // glmnet.ts:902
-  return out;  // glmnet.ts:903
-}));  // glmnet.ts:900
-    double maxEta = (-js::Infinity);  // glmnet.ts:905
+    (out += (js::get(js::get_row(x, js::ii(i)), js::ii(j)) * js::get(js::get_row(beta, js::ii(j)), js::ii(k))));  // glmnet.ts:997
+  }  // glmnet.ts:997
+  return out;  // glmnet.ts:998
+}));  // glmnet.ts:995
+    double maxEta = (-js::Infinity);  // glmnet.ts:1000
     for (double v : js::arg_copy(eta)) {
-      (maxEta = js::Math::max(maxEta, v));  // glmnet.ts:905
-    }  // glmnet.ts:905
-    double denominator = 0.0;  // glmnet.ts:906
+      (maxEta = js::Math::max(maxEta, v));  // glmnet.ts:1000
+    }  // glmnet.ts:1000
+    double denominator = 0.0;  // glmnet.ts:1001
     for (double v : js::arg_copy(eta)) {
-      (denominator += js::Math::exp((v - maxEta)));  // glmnet.ts:906
-    }  // glmnet.ts:906
+      (denominator += js::Math::exp((v - maxEta)));  // glmnet.ts:1001
+    }  // glmnet.ts:1001
     for (double k = 0.0; (k < kCount); k++) {
-      double residual = ((js::get(weights, js::ii(i)) * (((js::Math::exp((js::get(eta, js::ii(k)) - maxEta)) / denominator) - ((js::seq(js::get_opt(y, js::ii(i)), k) ? 1.0 : 0.0))))) / n);  // glmnet.ts:908
-      (js::ref(gradA, js::ii(k)) = (js::get(gradA, js::ii(k)) + residual));  // glmnet.ts:909
+      double residual = ((js::get(weights, js::ii(i)) * (((js::Math::exp((js::get(eta, js::ii(k)) - maxEta)) / denominator) - ((js::seq(js::get_opt(y, js::ii(i)), k) ? 1.0 : 0.0))))) / n);  // glmnet.ts:1003
+      (js::ref(gradA, js::ii(k)) = (js::get(gradA, js::ii(k)) + residual));  // glmnet.ts:1004
       for (double j = 0.0; (j < p); j++) {
-        (js::ref(js::ref_row(gradB, js::ii(j)), js::ii(k)) = (js::get(js::get_row(gradB, js::ii(j)), js::ii(k)) + (residual * js::get(js::get_row(x, js::ii(i)), js::ii(j)))));  // glmnet.ts:910
-      }  // glmnet.ts:910
-    }  // glmnet.ts:907
-  }  // glmnet.ts:899
-  double maximum = 0.0;  // glmnet.ts:913
+        (js::ref(js::ref_row(gradB, js::ii(j)), js::ii(k)) = (js::get(js::get_row(gradB, js::ii(j)), js::ii(k)) + (residual * js::get(js::get_row(x, js::ii(i)), js::ii(j)))));  // glmnet.ts:1005
+      }  // glmnet.ts:1005
+    }  // glmnet.ts:1002
+  }  // glmnet.ts:994
+  double maximum = 0.0;  // glmnet.ts:1008
   if (intercept) {
     for (double value : js::arg_copy(gradA)) {
-      (maximum = js::Math::max(maximum, js::Math::abs(value)));  // glmnet.ts:914
-    }  // glmnet.ts:914
-  }  // glmnet.ts:914
+      (maximum = js::Math::max(maximum, js::Math::abs(value)));  // glmnet.ts:1009
+    }  // glmnet.ts:1009
+  }  // glmnet.ts:1009
   for (double j = 0.0; (j < p); j++) {
-    double l1 = ((lambda * alpha) * js::get(penalty, js::ii(j)));  // glmnet.ts:916
-    double ridge = ((lambda * ((1.0 - alpha))) * js::get(ridgePenalty, js::ii(j)));  // glmnet.ts:916
-    double width = (js::get(upper, js::ii(j)) - js::get(lower, js::ii(j)));  // glmnet.ts:921
-    double near_ = (js::Number::isFinite(width) ? (1e-12 * js::Math::min(1.0, width)) : 1e-12);  // glmnet.ts:921
-    js::Array<bool> atLower = js::cast<js::Array<bool>>(js::get(beta, js::ii(j)).map([&](double v) -> bool { return (v <= (js::get(lower, js::ii(j)) + near_)); }));  // glmnet.ts:922
-    js::Array<bool> atUpper = js::cast<js::Array<bool>>(js::get(beta, js::ii(j)).map([&](double v) -> bool { return (v >= (js::get(upper, js::ii(j)) - near_)); }));  // glmnet.ts:922
+    double l1 = ((lambda * alpha) * js::get(penalty, js::ii(j)));  // glmnet.ts:1011
+    double ridge = ((lambda * ((1.0 - alpha))) * js::get(ridgePenalty, js::ii(j)));  // glmnet.ts:1011
+    double width = (js::get(upper, js::ii(j)) - js::get(lower, js::ii(j)));  // glmnet.ts:1016
+    double near_ = (js::Number::isFinite(width) ? (1e-12 * js::Math::min(1.0, width)) : 1e-12);  // glmnet.ts:1016
+    js::Array<bool> atLower = js::cast<js::Array<bool>>(js::get(beta, js::ii(j)).map([&](double v) -> bool { return (v <= (js::get(lower, js::ii(j)) + near_)); }));  // glmnet.ts:1017
+    js::Array<bool> atUpper = js::cast<js::Array<bool>>(js::get(beta, js::ii(j)).map([&](double v) -> bool { return (v >= (js::get(upper, js::ii(j)) - near_)); }));  // glmnet.ts:1017
     if (js::seq(js::get_opt(lower, js::ii(j)), js::get_opt(upper, js::ii(j)))) {
       continue;
-    }  // glmnet.ts:923
+    }  // glmnet.ts:1018
     if ((grouped && js::get(beta, js::ii(j)).some([&](double _u, double k) -> js::Opt<bool> { return js::logical_or<js::Opt<bool>>(js::get_opt(atLower, k), [&]() { return js::get_opt(atUpper, k); }); }))) {
-      js::Array<double> next = [&]() -> js::Array<double> { auto __arg21 = js::arg_copy(js::cast<js::Array<double>>(js::get(beta, js::ii(j)).map([&](double v, double k) -> double { return (v - js::get(js::get_row(gradB, js::ii(j)), js::ii(k))); }))); auto __arg22 = l1; auto __arg23 = (1.0 + ridge); auto __arg24 = js::get(lower, js::ii(j)); auto __arg25 = js::get(upper, js::ii(j)); return ::rs::models::glmnet::groupProximal(__arg21, __arg22, __arg23, __arg24, __arg25); }();  // glmnet.ts:927
-      double residualNorm = 0.0;  // glmnet.ts:928
+      js::Array<double> next = [&]() -> js::Array<double> { auto __arg29 = js::arg_copy(js::cast<js::Array<double>>(js::get(beta, js::ii(j)).map([&](double v, double k) -> double { return (v - js::get(js::get_row(gradB, js::ii(j)), js::ii(k))); }))); auto __arg30 = l1; auto __arg31 = (1.0 + ridge); auto __arg32 = js::get(lower, js::ii(j)); auto __arg33 = js::get(upper, js::ii(j)); return ::rs::models::glmnet::groupProximal(__arg29, __arg30, __arg31, __arg32, __arg33); }();  // glmnet.ts:1022
+      double residualNorm = 0.0;  // glmnet.ts:1023
       for (double k = 0.0; (k < kCount); k++) {
-        (residualNorm += js::pow(((js::get(js::get_row(beta, js::ii(j)), js::ii(k)) - js::get(next, js::ii(k)))), 2.0));  // glmnet.ts:929
-      }  // glmnet.ts:929
-      (maximum = js::Math::max(maximum, js::Math::sqrt(residualNorm)));  // glmnet.ts:930
+        (residualNorm += js::pow(((js::get(js::get_row(beta, js::ii(j)), js::ii(k)) - js::get(next, js::ii(k)))), 2.0));  // glmnet.ts:1024
+      }  // glmnet.ts:1024
+      (maximum = js::Math::max(maximum, js::Math::sqrt(residualNorm)));  // glmnet.ts:1025
       continue;
-    }  // glmnet.ts:924
+    }  // glmnet.ts:1019
     if (grouped) {
-      double norm = 0.0;  // glmnet.ts:934
-      double gradientNorm = 0.0;  // glmnet.ts:934
-      double residualNorm = 0.0;  // glmnet.ts:934
+      double norm = 0.0;  // glmnet.ts:1029
+      double gradientNorm = 0.0;  // glmnet.ts:1029
+      double residualNorm = 0.0;  // glmnet.ts:1029
       for (double k = 0.0; (k < kCount); k++) {
-        (norm += js::pow(js::get(js::get_row(beta, js::ii(j)), js::ii(k)), 2.0));  // glmnet.ts:935
-      }  // glmnet.ts:935
-      (norm = js::Math::sqrt(norm));  // glmnet.ts:936
+        (norm += js::pow(js::get(js::get_row(beta, js::ii(j)), js::ii(k)), 2.0));  // glmnet.ts:1030
+      }  // glmnet.ts:1030
+      (norm = js::Math::sqrt(norm));  // glmnet.ts:1031
       if ((norm == 0.0)) {
         for (double k = 0.0; (k < kCount); k++) {
-          (gradientNorm += js::pow(js::get(js::get_row(gradB, js::ii(j)), js::ii(k)), 2.0));  // glmnet.ts:938
-        }  // glmnet.ts:938
-        (maximum = js::Math::max(maximum, js::Math::max(0.0, (js::Math::sqrt(gradientNorm) - l1))));  // glmnet.ts:939
-      }  // glmnet.ts:937
+          (gradientNorm += js::pow(js::get(js::get_row(gradB, js::ii(j)), js::ii(k)), 2.0));  // glmnet.ts:1033
+        }  // glmnet.ts:1033
+        (maximum = js::Math::max(maximum, js::Math::max(0.0, (js::Math::sqrt(gradientNorm) - l1))));  // glmnet.ts:1034
+      }  // glmnet.ts:1032
       else {
         for (double k = 0.0; (k < kCount); k++) {
-          double residual = ((js::get(js::get_row(gradB, js::ii(j)), js::ii(k)) + (ridge * js::get(js::get_row(beta, js::ii(j)), js::ii(k)))) + ((l1 * js::get(js::get_row(beta, js::ii(j)), js::ii(k))) / norm));  // glmnet.ts:942
-          (residualNorm += (residual * residual));  // glmnet.ts:943
-        }  // glmnet.ts:941
-        (maximum = js::Math::max(maximum, js::Math::sqrt(residualNorm)));  // glmnet.ts:945
+          double residual = ((js::get(js::get_row(gradB, js::ii(j)), js::ii(k)) + (ridge * js::get(js::get_row(beta, js::ii(j)), js::ii(k)))) + ((l1 * js::get(js::get_row(beta, js::ii(j)), js::ii(k))) / norm));  // glmnet.ts:1037
+          (residualNorm += (residual * residual));  // glmnet.ts:1038
+        }  // glmnet.ts:1036
+        (maximum = js::Math::max(maximum, js::Math::sqrt(residualNorm)));  // glmnet.ts:1040
       }
-    }  // glmnet.ts:933
+    }  // glmnet.ts:1028
     else {
       for (double k = 0.0; (k < kCount); k++) {
-        double value = js::get(js::get_row(beta, js::ii(j)), js::ii(k));  // glmnet.ts:949
-        double smooth = (js::get(js::get_row(gradB, js::ii(j)), js::ii(k)) + (ridge * value));  // glmnet.ts:949
-        double residual = (js::truthy(js::logical_and<js::Opt<bool>>(js::get_opt(atLower, k), [&]() { return js::get_opt(atUpper, k); })) ? 0.0 : (js::truthy(js::get_opt(atLower, k)) ? js::Math::max(0.0, (-((smooth + (((value < 0.0) ? (-l1) : l1)))))) : (js::truthy(js::get_opt(atUpper, k)) ? js::Math::max(0.0, (smooth + (((value > 0.0) ? l1 : (-l1))))) : ((value > 0.0) ? js::Math::abs((smooth + l1)) : ((value < 0.0) ? js::Math::abs((smooth - l1)) : js::Math::max(0.0, (js::Math::abs(smooth) - l1)))))));  // glmnet.ts:950
-        (maximum = js::Math::max(maximum, residual));  // glmnet.ts:955
-      }  // glmnet.ts:948
+        double value = js::get(js::get_row(beta, js::ii(j)), js::ii(k));  // glmnet.ts:1044
+        double smooth = (js::get(js::get_row(gradB, js::ii(j)), js::ii(k)) + (ridge * value));  // glmnet.ts:1044
+        double residual = (js::truthy(js::logical_and<js::Opt<bool>>(js::get_opt(atLower, k), [&]() { return js::get_opt(atUpper, k); })) ? 0.0 : (js::truthy(js::get_opt(atLower, k)) ? js::Math::max(0.0, (-((smooth + (((value < 0.0) ? (-l1) : l1)))))) : (js::truthy(js::get_opt(atUpper, k)) ? js::Math::max(0.0, (smooth + (((value > 0.0) ? l1 : (-l1))))) : ((value > 0.0) ? js::Math::abs((smooth + l1)) : ((value < 0.0) ? js::Math::abs((smooth - l1)) : js::Math::max(0.0, (js::Math::abs(smooth) - l1)))))));  // glmnet.ts:1045
+        (maximum = js::Math::max(maximum, residual));  // glmnet.ts:1050
+      }  // glmnet.ts:1043
     }
-  }  // glmnet.ts:915
-  return maximum;  // glmnet.ts:959
+  }  // glmnet.ts:1010
+  return maximum;  // glmnet.ts:1054
 }
 
-// glmnet.ts:962
+// glmnet.ts:1057
 js::Obj<::rs::_anon::fitMultinomialOne_Result> fitMultinomialOne(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& weights, const js::Array<double>& startA, const js::Array<js::Array<double>>& startB, double lambda, double alpha, const js::Array<double>& penalty, bool grouped, const js::Array<double>& lower, const js::Array<double>& upper, double maxit, double thresh, bool intercept, const js::Opt<js::Array<double>>& ridgePenalty__arg) {
   js::Array<double> ridgePenalty = js::defaulted<js::Array<double>>(ridgePenalty__arg, [&]() { return penalty; });
-  double n = js::length(y);  // glmnet.ts:969
-  double p = js::length(penalty);  // glmnet.ts:969
-  double kCount = js::length(startA);  // glmnet.ts:969
-  js::Array<double> a0 = js::Array_from<double>(startA);  // glmnet.ts:970
-  js::Array<js::Array<double>> beta = js::cast<js::Array<js::Array<double>>>(startB.map([&](js::Array<double> row) -> js::Array<double> { return js::Array_from<double>(row); }));  // glmnet.ts:970
-  js::Array<double> extrapA = a0.slice();  // glmnet.ts:971
-  js::Array<js::Array<double>> extrapB = js::cast<js::Array<js::Array<double>>>(beta.map([&](js::Array<double> row) -> js::Array<double> { return row.slice(); }));  // glmnet.ts:971
-  double acceleration = 1.0;  // glmnet.ts:971
+  double n = js::length(y);  // glmnet.ts:1064
+  double p = js::length(penalty);  // glmnet.ts:1064
+  double kCount = js::length(startA);  // glmnet.ts:1064
+  js::Array<double> a0 = js::Array_from<double>(startA);  // glmnet.ts:1065
+  js::Array<js::Array<double>> beta = js::cast<js::Array<js::Array<double>>>(startB.map([&](js::Array<double> row) -> js::Array<double> { return js::Array_from<double>(row); }));  // glmnet.ts:1065
+  js::Array<double> extrapA = a0.slice();  // glmnet.ts:1066
+  js::Array<js::Array<double>> extrapB = js::cast<js::Array<js::Array<double>>>(beta.map([&](js::Array<double> row) -> js::Array<double> { return row.slice(); }));  // glmnet.ts:1066
+  double acceleration = 1.0;  // glmnet.ts:1066
   js::Array<js::Array<double>> eta = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(a0.map([&](double v, double k) -> double {
-  double out = v;  // glmnet.ts:973
+  double out = v;  // glmnet.ts:1068
   for (double j = 0.0; (j < p); j++) {
-    (out += (js::get(row, js::ii(j)) * js::get(js::get_row(beta, js::ii(j)), js::ii(k))));  // glmnet.ts:974
-  }  // glmnet.ts:974
-  return out;  // glmnet.ts:975
-})); }));  // glmnet.ts:972
-  double current = ::rs::models::glmnet::multinomialObjective(x, y, weights, a0, beta, lambda, alpha, penalty, grouped, js::cast<js::Opt<js::Array<double>>>(ridgePenalty));  // glmnet.ts:977
-  double step = (2.0 / ((p + 1.0)));  // glmnet.ts:978
-  bool converged = false;  // glmnet.ts:978
-  double passes = 0.0;  // glmnet.ts:978
+    (out += (js::get(row, js::ii(j)) * js::get(js::get_row(beta, js::ii(j)), js::ii(k))));  // glmnet.ts:1069
+  }  // glmnet.ts:1069
+  return out;  // glmnet.ts:1070
+})); }));  // glmnet.ts:1067
+  double current = ::rs::models::glmnet::multinomialObjective(x, y, weights, a0, beta, lambda, alpha, penalty, grouped, js::cast<js::Opt<js::Array<double>>>(ridgePenalty));  // glmnet.ts:1072
+  double step = (2.0 / ((p + 1.0)));  // glmnet.ts:1073
+  bool converged = false;  // glmnet.ts:1073
+  double passes = 0.0;  // glmnet.ts:1073
   auto gradientAt = [&](js::Array<double> a, js::Array<js::Array<double>> b) -> js::Obj<::rs::_anon::fitMultinomialOne_gradientAtRet> {
-  js::Array<double> gradA = js::Array<double>::of_length(kCount).fill(0.0);  // glmnet.ts:980
-  js::Array<js::Array<double>> gradB = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(kCount).fill(0.0); });  // glmnet.ts:981
+  js::Array<double> gradA = js::Array<double>::of_length(kCount).fill(0.0);  // glmnet.ts:1075
+  js::Array<js::Array<double>> gradB = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(kCount).fill(0.0); });  // glmnet.ts:1076
   for (double i = 0.0; (i < n); i++) {
     js::Array<double> rowEta = js::cast<js::Array<double>>(a.map([&](double v, double k) -> double {
-  double out = v;  // glmnet.ts:984
+  double out = v;  // glmnet.ts:1079
   for (double j = 0.0; (j < p); j++) {
-    (out += (js::get(js::get_row(x, js::ii(i)), js::ii(j)) * js::get(js::get_row(b, js::ii(j)), js::ii(k))));  // glmnet.ts:985
-  }  // glmnet.ts:985
-  return out;  // glmnet.ts:986
-}));  // glmnet.ts:983
-    double maxEta = (-js::Infinity);  // glmnet.ts:988
+    (out += (js::get(js::get_row(x, js::ii(i)), js::ii(j)) * js::get(js::get_row(b, js::ii(j)), js::ii(k))));  // glmnet.ts:1080
+  }  // glmnet.ts:1080
+  return out;  // glmnet.ts:1081
+}));  // glmnet.ts:1078
+    double maxEta = (-js::Infinity);  // glmnet.ts:1083
     for (double v : js::arg_copy(rowEta)) {
-      (maxEta = js::Math::max(maxEta, v));  // glmnet.ts:988
-    }  // glmnet.ts:988
-    double denominator = 0.0;  // glmnet.ts:989
+      (maxEta = js::Math::max(maxEta, v));  // glmnet.ts:1083
+    }  // glmnet.ts:1083
+    double denominator = 0.0;  // glmnet.ts:1084
     for (double v : js::arg_copy(rowEta)) {
-      (denominator += js::Math::exp((v - maxEta)));  // glmnet.ts:989
-    }  // glmnet.ts:989
+      (denominator += js::Math::exp((v - maxEta)));  // glmnet.ts:1084
+    }  // glmnet.ts:1084
     for (double k = 0.0; (k < kCount); k++) {
-      double residual = ((js::get(weights, js::ii(i)) * (((js::Math::exp((js::get(rowEta, js::ii(k)) - maxEta)) / denominator) - ((js::seq(js::get_opt(y, js::ii(i)), k) ? 1.0 : 0.0))))) / n);  // glmnet.ts:991
-      (js::ref(gradA, js::ii(k)) = (js::get(gradA, js::ii(k)) + residual));  // glmnet.ts:992
+      double residual = ((js::get(weights, js::ii(i)) * (((js::Math::exp((js::get(rowEta, js::ii(k)) - maxEta)) / denominator) - ((js::seq(js::get_opt(y, js::ii(i)), k) ? 1.0 : 0.0))))) / n);  // glmnet.ts:1086
+      (js::ref(gradA, js::ii(k)) = (js::get(gradA, js::ii(k)) + residual));  // glmnet.ts:1087
       for (double j = 0.0; (j < p); j++) {
-        (js::ref(js::ref_row(gradB, js::ii(j)), js::ii(k)) = (js::get(js::get_row(gradB, js::ii(j)), js::ii(k)) + (residual * js::get(js::get_row(x, js::ii(i)), js::ii(j)))));  // glmnet.ts:993
-      }  // glmnet.ts:993
-    }  // glmnet.ts:990
-  }  // glmnet.ts:982
-  return [&]() { auto __o26 = js::make<::rs::_anon::fitMultinomialOne_gradientAtRet>(); __o26->gradA = gradA; __o26->gradB = gradB; return __o26; }();  // glmnet.ts:996
-};  // glmnet.ts:979
+        (js::ref(js::ref_row(gradB, js::ii(j)), js::ii(k)) = (js::get(js::get_row(gradB, js::ii(j)), js::ii(k)) + (residual * js::get(js::get_row(x, js::ii(i)), js::ii(j)))));  // glmnet.ts:1088
+      }  // glmnet.ts:1088
+    }  // glmnet.ts:1085
+  }  // glmnet.ts:1077
+  return [&]() { auto __o34 = js::make<::rs::_anon::fitMultinomialOne_gradientAtRet>(); __o34->gradA = gradA; __o34->gradB = gradB; return __o34; }();  // glmnet.ts:1091
+};  // glmnet.ts:1074
   for (double iteration = 0.0; (iteration < maxit); iteration++) {
-    js::Obj<::rs::_anon::fitMultinomialOne_gradientAtRet> gradients = js::fn_of(gradientAt, "gradientAt")(extrapA, extrapB);  // glmnet.ts:999
-    js::Array<double> candidateA = js::Array<double>{};  // glmnet.ts:1000
-    js::Array<js::Array<double>> candidateB = js::Array<js::Array<double>>{};  // glmnet.ts:1000
-    js::Array<js::Array<double>> candidateEta = js::Array<js::Array<double>>{};  // glmnet.ts:1000
-    double candidateObjective = js::Infinity;  // glmnet.ts:1001
-    bool accepted = false;  // glmnet.ts:1001
+    js::Obj<::rs::_anon::fitMultinomialOne_gradientAtRet> gradients = js::fn_of(gradientAt, "gradientAt")(extrapA, extrapB);  // glmnet.ts:1094
+    js::Array<double> candidateA = js::Array<double>{};  // glmnet.ts:1095
+    js::Array<js::Array<double>> candidateB = js::Array<js::Array<double>>{};  // glmnet.ts:1095
+    js::Array<js::Array<double>> candidateEta = js::Array<js::Array<double>>{};  // glmnet.ts:1095
+    double candidateObjective = js::Infinity;  // glmnet.ts:1096
+    bool accepted = false;  // glmnet.ts:1096
     for (double restart = 0.0; (restart < 20.0); restart++) {
-      (candidateA = (intercept ? js::cast<js::Array<double>>(extrapA.map([&](double v, double k) -> double { return (v - (step * js::get(js::deref(gradients, "gradA")->gradA, js::ii(k)))); })) : extrapA.slice()));  // glmnet.ts:1003
+      (candidateA = (intercept ? js::cast<js::Array<double>>(extrapA.map([&](double v, double k) -> double { return (v - (step * js::get(js::deref(gradients, "gradA")->gradA, js::ii(k)))); })) : extrapA.slice()));  // glmnet.ts:1098
       if (intercept) {
-        double centerA = 0.0;  // glmnet.ts:1005
+        double centerA = 0.0;  // glmnet.ts:1100
         for (double v : js::arg_copy(candidateA)) {
-          (centerA += v);  // glmnet.ts:1005
-        }  // glmnet.ts:1005
-        (centerA /= kCount);  // glmnet.ts:1005
+          (centerA += v);  // glmnet.ts:1100
+        }  // glmnet.ts:1100
+        (centerA /= kCount);  // glmnet.ts:1100
         for (double k = 0.0; (k < kCount); k++) {
-          (js::ref(candidateA, js::ii(k)) = (js::get(candidateA, js::ii(k)) - centerA));  // glmnet.ts:1006
-        }  // glmnet.ts:1006
-      }  // glmnet.ts:1004
+          (js::ref(candidateA, js::ii(k)) = (js::get(candidateA, js::ii(k)) - centerA));  // glmnet.ts:1101
+        }  // glmnet.ts:1101
+      }  // glmnet.ts:1099
       (candidateB = js::cast<js::Array<js::Array<double>>>(extrapB.map([&](js::Array<double> row, double j) -> js::Array<double> {
-  js::Array<double> z = js::cast<js::Array<double>>(row.map([&](double v, double k) -> double { return (v - (step * js::get(js::get_row(js::deref(gradients, "gradB")->gradB, js::ii(j)), js::ii(k)))); }));  // glmnet.ts:1009
-  double penaltyWeight = (((step * lambda) * alpha) * js::get(penalty, js::ii(j)));  // glmnet.ts:1010
-  double ridge = (1.0 + (((step * lambda) * ((1.0 - alpha))) * js::get(ridgePenalty, js::ii(j))));  // glmnet.ts:1011
+  js::Array<double> z = js::cast<js::Array<double>>(row.map([&](double v, double k) -> double { return (v - (step * js::get(js::get_row(js::deref(gradients, "gradB")->gradB, js::ii(j)), js::ii(k)))); }));  // glmnet.ts:1104
+  double penaltyWeight = (((step * lambda) * alpha) * js::get(penalty, js::ii(j)));  // glmnet.ts:1105
+  double ridge = (1.0 + (((step * lambda) * ((1.0 - alpha))) * js::get(ridgePenalty, js::ii(j))));  // glmnet.ts:1106
   if (grouped) {
-    return ::rs::models::glmnet::groupProximal(z, penaltyWeight, ridge, js::get(lower, js::ii(j)), js::get(upper, js::ii(j)));  // glmnet.ts:1012
-  }  // glmnet.ts:1012
-  return js::cast<js::Array<double>>(z.map([&](double value) -> double { return js::Math::max(js::get(lower, js::ii(j)), js::Math::min(js::get(upper, js::ii(j)), (::rs::models::glmnet::soft(value, penaltyWeight) / ridge))); }));  // glmnet.ts:1013
-})));  // glmnet.ts:1008
+    return ::rs::models::glmnet::groupProximal(z, penaltyWeight, ridge, js::get(lower, js::ii(j)), js::get(upper, js::ii(j)));  // glmnet.ts:1107
+  }  // glmnet.ts:1107
+  return js::cast<js::Array<double>>(z.map([&](double value) -> double { return js::Math::max(js::get(lower, js::ii(j)), js::Math::min(js::get(upper, js::ii(j)), (::rs::models::glmnet::soft(value, penaltyWeight) / ridge))); }));  // glmnet.ts:1108
+})));  // glmnet.ts:1103
       (candidateEta = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(candidateA.map([&](double v, double k) -> double {
-  double out = v;  // glmnet.ts:1017
+  double out = v;  // glmnet.ts:1112
   for (double j = 0.0; (j < p); j++) {
-    (out += (js::get(row, js::ii(j)) * js::get(js::get_row(candidateB, js::ii(j)), js::ii(k))));  // glmnet.ts:1018
-  }  // glmnet.ts:1018
-  return out;  // glmnet.ts:1019
-})); })));  // glmnet.ts:1016
-      (candidateObjective = ::rs::models::glmnet::multinomialObjective(x, y, weights, candidateA, candidateB, lambda, alpha, penalty, grouped, js::cast<js::Opt<js::Array<double>>>(ridgePenalty)));  // glmnet.ts:1021
+    (out += (js::get(row, js::ii(j)) * js::get(js::get_row(candidateB, js::ii(j)), js::ii(k))));  // glmnet.ts:1113
+  }  // glmnet.ts:1113
+  return out;  // glmnet.ts:1114
+})); })));  // glmnet.ts:1111
+      (candidateObjective = ::rs::models::glmnet::multinomialObjective(x, y, weights, candidateA, candidateB, lambda, alpha, penalty, grouped, js::cast<js::Opt<js::Array<double>>>(ridgePenalty)));  // glmnet.ts:1116
       if ((js::Number::isFinite(candidateObjective) && (candidateObjective <= (current + 1e-13)))) {
-        (accepted = true);  // glmnet.ts:1023
+        (accepted = true);  // glmnet.ts:1118
         break;
-      }  // glmnet.ts:1022
+      }  // glmnet.ts:1117
       if ((restart == 0.0)) {
-        (extrapA = a0.slice());  // glmnet.ts:1027
-        (extrapB = js::cast<js::Array<js::Array<double>>>(beta.map([&](js::Array<double> row) -> js::Array<double> { return row.slice(); })));  // glmnet.ts:1027
-        (acceleration = 1.0);  // glmnet.ts:1027
-        (gradients = js::fn_of(gradientAt, "gradientAt")(extrapA, extrapB));  // glmnet.ts:1028
-      }  // glmnet.ts:1026
+        (extrapA = a0.slice());  // glmnet.ts:1122
+        (extrapB = js::cast<js::Array<js::Array<double>>>(beta.map([&](js::Array<double> row) -> js::Array<double> { return row.slice(); })));  // glmnet.ts:1122
+        (acceleration = 1.0);  // glmnet.ts:1122
+        (gradients = js::fn_of(gradientAt, "gradientAt")(extrapA, extrapB));  // glmnet.ts:1123
+      }  // glmnet.ts:1121
       else {
-        (step *= 0.5);  // glmnet.ts:1029
+        (step *= 0.5);  // glmnet.ts:1124
       }
-    }  // glmnet.ts:1002
-    passes++;  // glmnet.ts:1031
+    }  // glmnet.ts:1097
+    passes++;  // glmnet.ts:1126
     if (!accepted) {
-      double scale = 1.0;  // glmnet.ts:1033
+      double scale = 1.0;  // glmnet.ts:1128
       for (double value : js::arg_copy(a0)) {
-        (scale = js::Math::max(scale, js::Math::abs(value)));  // glmnet.ts:1034
-      }  // glmnet.ts:1034
+        (scale = js::Math::max(scale, js::Math::abs(value)));  // glmnet.ts:1129
+      }  // glmnet.ts:1129
       for (const js::Array<double>& row : js::elements_ref(beta)) {
         for (double value : js::arg_copy(row)) {
-          (scale = js::Math::max(scale, js::Math::abs(value)));  // glmnet.ts:1035
-        }  // glmnet.ts:1035
-      }  // glmnet.ts:1035
-      double residual = ::rs::models::glmnet::multinomialKktResidual(x, y, weights, a0, beta, lambda, alpha, penalty, grouped, intercept, lower, upper, js::cast<js::Opt<js::Array<double>>>(ridgePenalty));  // glmnet.ts:1036
+          (scale = js::Math::max(scale, js::Math::abs(value)));  // glmnet.ts:1130
+        }  // glmnet.ts:1130
+      }  // glmnet.ts:1130
+      double residual = ::rs::models::glmnet::multinomialKktResidual(x, y, weights, a0, beta, lambda, alpha, penalty, grouped, intercept, lower, upper, js::cast<js::Opt<js::Array<double>>>(ridgePenalty));  // glmnet.ts:1131
       if ((residual <= (thresh * ((1.0 + scale))))) {
-        (converged = true);  // glmnet.ts:1037
-      }  // glmnet.ts:1037
+        (converged = true);  // glmnet.ts:1132
+      }  // glmnet.ts:1132
       break;
-    }  // glmnet.ts:1032
-    js::Array<double> oldA = a0;  // glmnet.ts:1040
-    js::Array<js::Array<double>> oldB = beta;  // glmnet.ts:1040
-    (a0 = candidateA);  // glmnet.ts:1041
-    (beta = candidateB);  // glmnet.ts:1041
-    (eta = candidateEta);  // glmnet.ts:1041
-    (current = candidateObjective);  // glmnet.ts:1041
-    double nextAcceleration = (((1.0 + js::Math::sqrt((1.0 + ((4.0 * acceleration) * acceleration))))) / 2.0);  // glmnet.ts:1042
-    double momentum = (((acceleration - 1.0)) / nextAcceleration);  // glmnet.ts:1043
-    (extrapA = js::cast<js::Array<double>>(a0.map([&](double v, double k) -> double { return (v + (momentum * ((v - js::get(oldA, js::ii(k)))))); })));  // glmnet.ts:1044
-    (extrapB = js::cast<js::Array<js::Array<double>>>(beta.map([&](js::Array<double> row, double j) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double k) -> double { return (v + (momentum * ((v - js::get(js::get_row(oldB, js::ii(j)), js::ii(k)))))); })); })));  // glmnet.ts:1045
-    (acceleration = nextAcceleration);  // glmnet.ts:1046
-    double change = 0.0;  // glmnet.ts:1047
-    double scale = 0.0;  // glmnet.ts:1047
+    }  // glmnet.ts:1127
+    js::Array<double> oldA = a0;  // glmnet.ts:1135
+    js::Array<js::Array<double>> oldB = beta;  // glmnet.ts:1135
+    (a0 = candidateA);  // glmnet.ts:1136
+    (beta = candidateB);  // glmnet.ts:1136
+    (eta = candidateEta);  // glmnet.ts:1136
+    (current = candidateObjective);  // glmnet.ts:1136
+    double nextAcceleration = (((1.0 + js::Math::sqrt((1.0 + ((4.0 * acceleration) * acceleration))))) / 2.0);  // glmnet.ts:1137
+    double momentum = (((acceleration - 1.0)) / nextAcceleration);  // glmnet.ts:1138
+    (extrapA = js::cast<js::Array<double>>(a0.map([&](double v, double k) -> double { return (v + (momentum * ((v - js::get(oldA, js::ii(k)))))); })));  // glmnet.ts:1139
+    (extrapB = js::cast<js::Array<js::Array<double>>>(beta.map([&](js::Array<double> row, double j) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double k) -> double { return (v + (momentum * ((v - js::get(js::get_row(oldB, js::ii(j)), js::ii(k)))))); })); })));  // glmnet.ts:1140
+    (acceleration = nextAcceleration);  // glmnet.ts:1141
+    double change = 0.0;  // glmnet.ts:1142
+    double scale = 0.0;  // glmnet.ts:1142
     for (double k = 0.0; (k < kCount); k++) {
-      (change = js::Math::max(change, js::Math::abs((js::get(a0, js::ii(k)) - js::get(oldA, js::ii(k))))));  // glmnet.ts:1049
-      (scale = js::Math::max(scale, js::Math::abs(js::get(a0, js::ii(k)))));  // glmnet.ts:1050
-    }  // glmnet.ts:1048
+      (change = js::Math::max(change, js::Math::abs((js::get(a0, js::ii(k)) - js::get(oldA, js::ii(k))))));  // glmnet.ts:1144
+      (scale = js::Math::max(scale, js::Math::abs(js::get(a0, js::ii(k)))));  // glmnet.ts:1145
+    }  // glmnet.ts:1143
     for (double j = 0.0; (j < p); j++) {
       for (double k = 0.0; (k < kCount); k++) {
-        (change = js::Math::max(change, js::Math::abs((js::get(js::get_row(beta, js::ii(j)), js::ii(k)) - js::get(js::get_row(oldB, js::ii(j)), js::ii(k))))));  // glmnet.ts:1053
-        (scale = js::Math::max(scale, js::Math::abs(js::get(js::get_row(beta, js::ii(j)), js::ii(k)))));  // glmnet.ts:1054
-      }  // glmnet.ts:1052
-    }  // glmnet.ts:1052
-    double kkt = ::rs::models::glmnet::multinomialKktResidual(x, y, weights, a0, beta, lambda, alpha, penalty, grouped, intercept, lower, upper, js::cast<js::Opt<js::Array<double>>>(ridgePenalty));  // glmnet.ts:1056
+        (change = js::Math::max(change, js::Math::abs((js::get(js::get_row(beta, js::ii(j)), js::ii(k)) - js::get(js::get_row(oldB, js::ii(j)), js::ii(k))))));  // glmnet.ts:1148
+        (scale = js::Math::max(scale, js::Math::abs(js::get(js::get_row(beta, js::ii(j)), js::ii(k)))));  // glmnet.ts:1149
+      }  // glmnet.ts:1147
+    }  // glmnet.ts:1147
+    double kkt = ::rs::models::glmnet::multinomialKktResidual(x, y, weights, a0, beta, lambda, alpha, penalty, grouped, intercept, lower, upper, js::cast<js::Opt<js::Array<double>>>(ridgePenalty));  // glmnet.ts:1151
     if ((kkt <= (thresh * ((1.0 + scale))))) {
-      (converged = true);  // glmnet.ts:1057
+      (converged = true);  // glmnet.ts:1152
       break;
-    }  // glmnet.ts:1057
-  }  // glmnet.ts:998
-  double kkt = ::rs::models::glmnet::multinomialKktResidual(x, y, weights, a0, beta, lambda, alpha, penalty, grouped, intercept, lower, upper, js::cast<js::Opt<js::Array<double>>>(ridgePenalty));  // glmnet.ts:1059
-  return [&]() { auto __o27 = js::make<::rs::_anon::fitMultinomialOne_Result>(); __o27->a0 = a0; __o27->beta = beta; __o27->eta = eta; __o27->passes = passes; __o27->converged = converged; __o27->kkt = kkt; return __o27; }();  // glmnet.ts:1060
+    }  // glmnet.ts:1152
+  }  // glmnet.ts:1093
+  double kkt = ::rs::models::glmnet::multinomialKktResidual(x, y, weights, a0, beta, lambda, alpha, penalty, grouped, intercept, lower, upper, js::cast<js::Opt<js::Array<double>>>(ridgePenalty));  // glmnet.ts:1154
+  return [&]() { auto __o35 = js::make<::rs::_anon::fitMultinomialOne_Result>(); __o35->a0 = a0; __o35->beta = beta; __o35->eta = eta; __o35->passes = passes; __o35->converged = converged; __o35->kkt = kkt; return __o35; }();  // glmnet.ts:1155
 }
 
-// glmnet.ts:1063
+// glmnet.ts:1158
 js::Obj<::rs::models::glmnet::GlmnetMultinomialResult> glmnetMultinomial(const js::Array<js::Array<double>>& x, const js::Array<js::String>& labels, const js::Obj<::rs::models::glmnet::GlmnetOptions>& options, js::Opt<bool> numericClasses__arg, const js::Opt<js::Array<js::String>>& order) {
   bool numericClasses = js::defaulted<bool>(numericClasses__arg, [&]() { return false; });
-  double n = js::length(labels);  // glmnet.ts:1067
-  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o28 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o28)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o28)); }(), [&]() { return 0.0; });  // glmnet.ts:1067
-  js::String multiType = js::nullish<js::String>(js::deref(options, "typeMultinomial")->typeMultinomial, [&]() { return js::String("ungrouped"); });  // glmnet.ts:1068
+  double n = js::length(labels);  // glmnet.ts:1162
+  double p = js::nullish<double>([&]() -> js::Opt<double> { auto __o36 = js::get_opt(x, js::ii(0.0)); if (js::is_nullish(__o36)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::length_as<js::Array<double>>(__o36)); }(), [&]() { return 0.0; });  // glmnet.ts:1162
+  js::String multiType = js::nullish<js::String>(js::deref(options, "typeMultinomial")->typeMultinomial, [&]() { return js::String("ungrouped"); });  // glmnet.ts:1163
   if (((multiType != std::string_view("ungrouped", 9)) && (multiType != std::string_view("grouped", 7)))) {
-    throw js::RangeError(js::String("typeMultinomial must be ungrouped or grouped"));  // glmnet.ts:1069
-  }  // glmnet.ts:1069
+    throw js::RangeError(js::String("typeMultinomial must be ungrouped or grouped"));  // glmnet.ts:1164
+  }  // glmnet.ts:1164
   if (((((n < 2.0) || (p < 2.0)) || (js::length(x) != n)) || x.some([&](js::Array<double> row) -> bool { return (js::length(row) != p); }))) {
-    throw js::RangeError(js::String("x must be a rectangular matrix with at least two columns and two rows"));  // glmnet.ts:1070
-  }  // glmnet.ts:1070
+    throw js::RangeError(js::String("x must be a rectangular matrix with at least two columns and two rows"));  // glmnet.ts:1165
+  }  // glmnet.ts:1165
   if (x.some([&](js::Array<double> row) -> bool { return row.some([&](double v) -> bool { return !js::Number::isFinite(v); }); })) {
-    throw js::RangeError(js::String("x must contain only finite values"));  // glmnet.ts:1071
-  }  // glmnet.ts:1071
-  js::Array<js::String> classes = (!js::is_undefined(order) ? js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(order))}.a : js::Array_from<js::String>(js::Set<js::String>(labels)).sort((numericClasses ? js::cast<js::Opt<std::function<double(js::String, js::String)>>>([&](js::String a, js::String b) -> double { return (js::to_number(a) - js::to_number(b)); }) : js::cast<js::Opt<std::function<double(js::String, js::String)>>>(js::undefined))));  // glmnet.ts:1075
+    throw js::RangeError(js::String("x must contain only finite values"));  // glmnet.ts:1166
+  }  // glmnet.ts:1166
+  js::Array<js::String> classes = (!js::is_undefined(order) ? js::array_lit<js::String>{js::spread(js::cast<js::Array<js::String>>(order))}.a : js::Array_from<js::String>(js::Set<js::String>(labels)).sort((numericClasses ? js::cast<js::Opt<std::function<double(js::String, js::String)>>>([&](js::String a, js::String b) -> double { return (js::to_number(a) - js::to_number(b)); }) : js::cast<js::Opt<std::function<double(js::String, js::String)>>>(js::undefined))));  // glmnet.ts:1170
   if ((js::length(classes) < 2.0)) {
-    throw js::RangeError(js::String("multinomial y must contain at least two classes"));  // glmnet.ts:1076
-  }  // glmnet.ts:1076
-  js::Map<js::String, double> classIndex = js::Map<js::String, double>(js::Array_from<std::tuple<js::String, double>>(js::cast<js::Array<std::tuple<js::String, double>>>(classes.map([&](js::String value, double index) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{value, index}; }))));  // glmnet.ts:1077
-  js::Array<double> y = js::cast<js::Array<double>>(labels.map([&](js::String value) -> double { return js::cast<double>(js::cast<js::Opt<double>>(classIndex.get(value))); }));  // glmnet.ts:1078
+    throw js::RangeError(js::String("multinomial y must contain at least two classes"));  // glmnet.ts:1171
+  }  // glmnet.ts:1171
+  js::Map<js::String, double> classIndex = js::Map<js::String, double>(js::Array_from<std::tuple<js::String, double>>(js::cast<js::Array<std::tuple<js::String, double>>>(classes.map([&](js::String value, double index) -> std::tuple<js::String, double> { return std::tuple<js::String, double>{value, index}; }))));  // glmnet.ts:1172
+  js::Array<double> y = js::cast<js::Array<double>>(labels.map([&](js::String value) -> double { return js::cast<double>(js::cast<js::Opt<double>>(classIndex.get(value))); }));  // glmnet.ts:1173
   if (classes.some([&](js::String _u, double k) -> bool { return (js::length(y.filter([&](double v) -> bool { return (v == k); })) <= 1.0); })) {
-    throw js::Error(::rs::models::glmnet::ONE_IN_CLASS);  // glmnet.ts:1079
-  }  // glmnet.ts:1079
-  double kCount = js::length(classes);  // glmnet.ts:1080
-  double alpha = js::nullish<double>(js::deref(options, "alpha")->alpha, [&]() { return 1.0; });  // glmnet.ts:1080
-  bool grouped = (multiType == std::string_view("grouped", 7));  // glmnet.ts:1080
+    throw js::Error(::rs::models::glmnet::ONE_IN_CLASS);  // glmnet.ts:1174
+  }  // glmnet.ts:1174
+  double kCount = js::length(classes);  // glmnet.ts:1175
+  double alpha = js::nullish<double>(js::deref(options, "alpha")->alpha, [&]() { return 1.0; });  // glmnet.ts:1175
+  bool grouped = (multiType == std::string_view("grouped", 7));  // glmnet.ts:1175
   if (!(((alpha >= 0.0) && (alpha <= 1.0)))) {
-    throw js::RangeError(js::String("alpha must be in [0, 1]"));  // glmnet.ts:1081
-  }  // glmnet.ts:1081
+    throw js::RangeError(js::String("alpha must be in [0, 1]"));  // glmnet.ts:1176
+  }  // glmnet.ts:1176
   if ((!js::is_undefined(js::deref(options, "offset")->offset) && (js::length_as<js::Array<double>>(js::deref(options, "offset")->offset) != n))) {
-    throw js::RangeError(js::String("invalid offset"));  // glmnet.ts:1084
-  }  // glmnet.ts:1084
-  if (js::truthy([&]() -> js::Opt<bool> { auto __o29 = js::deref(options, "offset")->offset; if (js::is_nullish(__o29)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(__o29).some([&](double v) -> bool { return (v != 0.0); })); }())) {
-    throw js::RangeError(js::String("multinomial offsets must be class-specific and are not supported"));  // glmnet.ts:1085
-  }  // glmnet.ts:1085
-  bool intercept = js::nullish<bool>(js::deref(options, "intercept")->intercept, [&]() { return true; });  // glmnet.ts:1086
-  js::Array<double> weights = (js::truthy(js::deref(options, "weights")->weights) ? js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "weights")->weights)) : js::Array<double>::of_length(n).fill(1.0));  // glmnet.ts:1087
+    throw js::RangeError(js::String("invalid offset"));  // glmnet.ts:1179
+  }  // glmnet.ts:1179
+  if (js::truthy([&]() -> js::Opt<bool> { auto __o37 = js::deref(options, "offset")->offset; if (js::is_nullish(__o37)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(__o37).some([&](double v) -> bool { return (v != 0.0); })); }())) {
+    throw js::RangeError(js::String("multinomial offsets must be class-specific and are not supported"));  // glmnet.ts:1180
+  }  // glmnet.ts:1180
+  bool intercept = js::nullish<bool>(js::deref(options, "intercept")->intercept, [&]() { return true; });  // glmnet.ts:1181
+  js::Array<double> weights = (js::truthy(js::deref(options, "weights")->weights) ? js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "weights")->weights)) : js::Array<double>::of_length(n).fill(1.0));  // glmnet.ts:1182
   if ((((js::length(weights) != n) || weights.some([&](double v) -> bool { return (!((v >= 0.0)) || !js::Number::isFinite(v)); })) || (::rs::models::glmnet::sum(weights) <= 0.0))) {
-    throw js::RangeError(js::String("invalid weights"));  // glmnet.ts:1088
-  }  // glmnet.ts:1088
-  js::Array<double> w = js::cast<js::Array<double>>(weights.map([&](double v) -> double { return ((v * n) / ::rs::models::glmnet::sum(weights)); }));  // glmnet.ts:1089
-  js::Array<double> factors = ::rs::models::glmnet::normalizeVector(js::arg_copy(js::cast<js::Opt<std::variant<double, js::Array<double>>>>(js::deref(options, "penaltyFactor")->penaltyFactor)), p, 1.0);  // glmnet.ts:1091
-  js::Array<bool> excluded = js::cast<js::Array<bool>>(factors.map([&](double v) -> bool { return (v == js::Infinity); }));  // glmnet.ts:1091
-  js::Array<double> penaltyRaw = js::cast<js::Array<double>>(factors.map([&](double v) -> double { return ((v == js::Infinity) ? 1.0 : v); }));  // glmnet.ts:1092
+    throw js::RangeError(js::String("invalid weights"));  // glmnet.ts:1183
+  }  // glmnet.ts:1183
+  js::Array<double> w = js::cast<js::Array<double>>(weights.map([&](double v) -> double { return ((v * n) / ::rs::models::glmnet::sum(weights)); }));  // glmnet.ts:1184
+  js::Array<double> factors = ::rs::models::glmnet::normalizeVector(js::arg_copy(js::cast<js::Opt<std::variant<double, js::Array<double>>>>(js::deref(options, "penaltyFactor")->penaltyFactor)), p, 1.0);  // glmnet.ts:1186
+  js::Array<bool> excluded = js::cast<js::Array<bool>>(factors.map([&](double v) -> bool { return (v == js::Infinity); }));  // glmnet.ts:1186
+  js::Array<double> penaltyRaw = js::cast<js::Array<double>>(factors.map([&](double v) -> double { return ((v == js::Infinity) ? 1.0 : v); }));  // glmnet.ts:1187
   if ((penaltyRaw.some([&](double v) -> bool { return (!((v >= 0.0)) || !js::Number::isFinite(v)); }) || (::rs::models::glmnet::sum(penaltyRaw) <= 0.0))) {
-    throw js::RangeError(js::String("invalid penalty.factor"));  // glmnet.ts:1093
-  }  // glmnet.ts:1093
-  js::Array<double> penaltyGiven = js::cast<js::Array<double>>(penaltyRaw.map([&](double v) -> double { return ((v * p) / ::rs::models::glmnet::sum(penaltyRaw)); }));  // glmnet.ts:1094
-  js::Array<double> xMean = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (intercept ? ::rs::models::glmnet::mean(js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(j)); }))), w) : 0.0); });  // glmnet.ts:1095
-  js::Array<bool> constant = js::Array_from_length<bool>(p, [&](js::Value _u, double j) -> bool { return (js::get(excluded, j) || x.every([&](js::Array<double> r) -> bool { return js::seq(js::get_opt(r, js::ii(j)), js::get_opt(js::get(x, js::ii(0.0)), js::ii(j))); })); });  // glmnet.ts:1097
+    throw js::RangeError(js::String("invalid penalty.factor"));  // glmnet.ts:1188
+  }  // glmnet.ts:1188
+  js::Array<double> penaltyGiven = js::cast<js::Array<double>>(penaltyRaw.map([&](double v) -> double { return ((v * p) / ::rs::models::glmnet::sum(penaltyRaw)); }));  // glmnet.ts:1189
+  js::Array<double> xMean = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (intercept ? ::rs::models::glmnet::mean(js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(j)); }))), w) : 0.0); });  // glmnet.ts:1190
+  js::Array<bool> constant = js::Array_from_length<bool>(p, [&](js::Value _u, double j) -> bool { return (js::get(excluded, j) || x.every([&](js::Array<double> r) -> bool { return js::seq(js::get_opt(r, js::ii(j)), js::get_opt(js::get(x, js::ii(0.0)), js::ii(j))); })); });  // glmnet.ts:1192
   js::Array<double> xScale = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double {
-  double scale = [&]() -> double { auto __arg30 = js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }))); auto __arg31 = (intercept ? js::get(xMean, js::ii(j)) : ::rs::models::glmnet::mean(js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }))), w)); auto __arg32 = w; auto __arg33 = n; return ::rs::models::glmnet::rootMeanSquare(__arg30, __arg31, __arg32, __arg33); }();  // glmnet.ts:1100
+  double scale = [&]() -> double { auto __arg38 = js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }))); auto __arg39 = (intercept ? js::get(xMean, js::ii(j)) : ::rs::models::glmnet::mean(js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }))), w)); auto __arg40 = w; auto __arg41 = n; return ::rs::models::glmnet::rootMeanSquare(__arg38, __arg39, __arg40, __arg41); }();  // glmnet.ts:1195
   if (!((scale > 0.0))) {
-    (js::ref(constant, j) = true);  // glmnet.ts:1101
-  }  // glmnet.ts:1101
-  return ((js::truthy(js::logical_or<js::Opt<bool>>(js::seq(js::deref(options, "standardize")->standardize, false), [&]() { return js::get_opt(constant, j); })) || !js::Number::isFinite(scale)) ? 1.0 : scale);  // glmnet.ts:1102
-});  // glmnet.ts:1099
+    (js::ref(constant, j) = true);  // glmnet.ts:1196
+  }  // glmnet.ts:1196
+  return ((js::truthy(js::logical_or<js::Opt<bool>>(js::seq(js::deref(options, "standardize")->standardize, false), [&]() { return js::get_opt(constant, j); })) || !js::Number::isFinite(scale)) ? 1.0 : scale);  // glmnet.ts:1197
+});  // glmnet.ts:1194
   if (constant.every([](const auto& __v) { return js::truthy(__v); })) {
-    throw js::RangeError(::rs::models::glmnet::ALL_CONSTANT);  // glmnet.ts:1104
-  }  // glmnet.ts:1104
+    throw js::RangeError(::rs::models::glmnet::ALL_CONSTANT);  // glmnet.ts:1199
+  }  // glmnet.ts:1199
   js::Array<double> fitScale = js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double {
-  double scale = (js::truthy(js::get_opt(constant, j)) ? 1.0 : [&]() -> double { auto __arg34 = js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }))); auto __arg35 = js::get(xMean, js::ii(j)); auto __arg36 = w; auto __arg37 = n; return ::rs::models::glmnet::rootMeanSquare(__arg34, __arg35, __arg36, __arg37); }());  // glmnet.ts:1112
-  return (((scale > 0.0) && js::Number::isFinite(scale)) ? scale : 1.0);  // glmnet.ts:1113
-});  // glmnet.ts:1111
-  js::Array<js::Array<double>> xs = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (js::truthy(js::get_opt(constant, j)) ? 0.0 : (((v - js::get(xMean, js::ii(j)))) / js::get(fitScale, js::ii(j)))); })); }));  // glmnet.ts:1115
-  js::Array<double> penalty = js::cast<js::Array<double>>(penaltyGiven.map([&](double v, double j) -> double { return ((v * js::get(xScale, js::ii(j))) / js::get(fitScale, js::ii(j))); }));  // glmnet.ts:1116
-  js::Array<double> ridgePenalty = js::cast<js::Array<double>>(penaltyGiven.map([&](double v, double j) -> double { return js::Math::min(js::Number::MAX_VALUE, (v * js::pow(((js::get(xScale, js::ii(j)) / js::get(fitScale, js::ii(j)))), 2.0))); }));  // glmnet.ts:1117
-  js::Array<double> classWeight = js::cast<js::Array<double>>(classes.map([&](js::String _u, double k) -> double { return js::cast<double>(y.reduce([&](double v, double cls, double i) -> double { return (v + (((cls == k) ? js::get(w, js::ii(i)) : 0.0))); }, 0.0)); }));  // glmnet.ts:1118
-  js::Array<double> initialA = js::cast<js::Array<double>>(classWeight.map([&](double v) -> double { return js::Math::log(js::Math::max((v / n), 1e-15)); }));  // glmnet.ts:1119
-  double center = 0.0;  // glmnet.ts:1120
+  double scale = (js::truthy(js::get_opt(constant, j)) ? 1.0 : [&]() -> double { auto __arg42 = js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); }))); auto __arg43 = js::get(xMean, js::ii(j)); auto __arg44 = w; auto __arg45 = n; return ::rs::models::glmnet::rootMeanSquare(__arg42, __arg43, __arg44, __arg45); }());  // glmnet.ts:1207
+  return (((scale > 0.0) && js::Number::isFinite(scale)) ? scale : 1.0);  // glmnet.ts:1208
+});  // glmnet.ts:1206
+  js::Array<js::Array<double>> xs = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (js::truthy(js::get_opt(constant, j)) ? 0.0 : (((v - js::get(xMean, js::ii(j)))) / js::get(fitScale, js::ii(j)))); })); }));  // glmnet.ts:1210
+  js::Array<double> penalty = js::cast<js::Array<double>>(penaltyGiven.map([&](double v, double j) -> double { return ((v * js::get(xScale, js::ii(j))) / js::get(fitScale, js::ii(j))); }));  // glmnet.ts:1211
+  js::Array<double> ridgePenalty = js::cast<js::Array<double>>(penaltyGiven.map([&](double v, double j) -> double { return js::Math::min(js::Number::MAX_VALUE, (v * js::pow(((js::get(xScale, js::ii(j)) / js::get(fitScale, js::ii(j)))), 2.0))); }));  // glmnet.ts:1212
+  js::Array<double> classWeight = js::cast<js::Array<double>>(classes.map([&](js::String _u, double k) -> double { return js::cast<double>(y.reduce([&](double v, double cls, double i) -> double { return (v + (((cls == k) ? js::get(w, js::ii(i)) : 0.0))); }, 0.0)); }));  // glmnet.ts:1213
+  js::Array<double> initialA = js::cast<js::Array<double>>(classWeight.map([&](double v) -> double { return js::Math::log(js::Math::max((v / n), 1e-15)); }));  // glmnet.ts:1214
+  double center = 0.0;  // glmnet.ts:1215
   for (double v : js::arg_copy(initialA)) {
-    (center += v);  // glmnet.ts:1120
-  }  // glmnet.ts:1120
-  (center /= kCount);  // glmnet.ts:1120
-  js::Array<double> aNull = (intercept ? js::cast<js::Array<double>>(initialA.map([&](double v) -> double { return (v - center); })) : js::Array<double>::of_length(kCount).fill(0.0));  // glmnet.ts:1121
-  double nullDev = (2.0 * ::rs::models::glmnet::multinomialObjective(xs, y, w, aNull, js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::get(xs, js::ii(0.0)).map([&]() -> js::Array<double> { return js::Array<double>::of_length(kCount).fill(0.0); }))), 0.0, alpha, penalty, grouped, js::cast<js::Opt<js::Array<double>>>(ridgePenalty)));  // glmnet.ts:1122
-  double maxit = js::nullish<double>(js::deref(options, "maxit")->maxit, [&]() { return 100000.0; });  // glmnet.ts:1123
-  double thresh = js::nullish<double>(js::deref(options, "thresh")->thresh, [&]() { return 1e-7; });  // glmnet.ts:1123
+    (center += v);  // glmnet.ts:1215
+  }  // glmnet.ts:1215
+  (center /= kCount);  // glmnet.ts:1215
+  js::Array<double> aNull = (intercept ? js::cast<js::Array<double>>(initialA.map([&](double v) -> double { return (v - center); })) : js::Array<double>::of_length(kCount).fill(0.0));  // glmnet.ts:1216
+  double nullDev = (2.0 * ::rs::models::glmnet::multinomialObjective(xs, y, w, aNull, js::arg_copy(js::cast<js::Array<js::Array<double>>>(js::get(xs, js::ii(0.0)).map([&]() -> js::Array<double> { return js::Array<double>::of_length(kCount).fill(0.0); }))), 0.0, alpha, penalty, grouped, js::cast<js::Opt<js::Array<double>>>(ridgePenalty)));  // glmnet.ts:1217
+  double maxit = js::nullish<double>(js::deref(options, "maxit")->maxit, [&]() { return 100000.0; });  // glmnet.ts:1218
+  double thresh = js::nullish<double>(js::deref(options, "thresh")->thresh, [&]() { return 1e-7; });  // glmnet.ts:1218
   if ((((!js::Number::isInteger(maxit) || (maxit < 1.0)) || !((thresh > 0.0))) || !js::Number::isFinite(thresh))) {
-    throw js::RangeError(js::String("maxit and thresh must be positive"));  // glmnet.ts:1124
-  }  // glmnet.ts:1124
-  js::Array<double> lower = ::rs::models::glmnet::normalizeVector(js::arg_copy(js::deref(options, "lowerLimits")->lowerLimits), p, (-js::Infinity));  // glmnet.ts:1125
-  js::Array<double> upper = ::rs::models::glmnet::normalizeVector(js::arg_copy(js::deref(options, "upperLimits")->upperLimits), p, js::Infinity);  // glmnet.ts:1125
+    throw js::RangeError(js::String("maxit and thresh must be positive"));  // glmnet.ts:1219
+  }  // glmnet.ts:1219
+  js::Array<double> lower = ::rs::models::glmnet::normalizeVector(js::arg_copy(js::deref(options, "lowerLimits")->lowerLimits), p, (-js::Infinity));  // glmnet.ts:1220
+  js::Array<double> upper = ::rs::models::glmnet::normalizeVector(js::arg_copy(js::deref(options, "upperLimits")->upperLimits), p, js::Infinity);  // glmnet.ts:1220
   for (double j = 0.0; (j < p); j++) {
     if ((js::Number_isNaN_value(js::get_opt(lower, js::ii(j))) || js::Number_isNaN_value(js::get_opt(upper, js::ii(j))))) {
-      throw js::RangeError(::rs::models::glmnet::MISSING_LIMIT);  // glmnet.ts:1127
-    }  // glmnet.ts:1127
+      throw js::RangeError(::rs::models::glmnet::MISSING_LIMIT);  // glmnet.ts:1222
+    }  // glmnet.ts:1222
     if ((js::get(lower, js::ii(j)) > 0.0)) {
-      throw js::RangeError(js::String("Lower limits should be non-positive"));  // glmnet.ts:1128
-    }  // glmnet.ts:1128
+      throw js::RangeError(js::String("Lower limits should be non-positive"));  // glmnet.ts:1223
+    }  // glmnet.ts:1223
     if ((js::get(upper, js::ii(j)) < 0.0)) {
-      throw js::RangeError(js::String("Upper limits should be non-negative"));  // glmnet.ts:1129
-    }  // glmnet.ts:1129
-    (js::ref(lower, js::ii(j)) = (js::get(lower, js::ii(j)) * js::get(fitScale, js::ii(j))));  // glmnet.ts:1130
-    (js::ref(upper, js::ii(j)) = (js::get(upper, js::ii(j)) * js::get(fitScale, js::ii(j))));  // glmnet.ts:1130
-  }  // glmnet.ts:1126
-  js::Array<double> startA = aNull.slice();  // glmnet.ts:1134
-  js::Array<js::Array<double>> startB = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(kCount).fill(0.0); });  // glmnet.ts:1134
-  js::Opt<js::Array<js::Array<double>>> etaNull = js::hole<js::Opt<js::Array<js::Array<double>>>>();  // glmnet.ts:1135
+      throw js::RangeError(js::String("Upper limits should be non-negative"));  // glmnet.ts:1224
+    }  // glmnet.ts:1224
+    (js::ref(lower, js::ii(j)) = (js::get(lower, js::ii(j)) * js::get(fitScale, js::ii(j))));  // glmnet.ts:1225
+    (js::ref(upper, js::ii(j)) = (js::get(upper, js::ii(j)) * js::get(fitScale, js::ii(j))));  // glmnet.ts:1225
+  }  // glmnet.ts:1221
+  js::Array<double> startA = aNull.slice();  // glmnet.ts:1229
+  js::Array<js::Array<double>> startB = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(kCount).fill(0.0); });  // glmnet.ts:1229
+  js::Opt<js::Array<js::Array<double>>> etaNull = js::hole<js::Opt<js::Array<js::Array<double>>>>();  // glmnet.ts:1230
   if (penalty.some([&](double v, double j) -> bool { return ((v == 0.0) && !js::truthy(js::get_opt(constant, j))); })) {
-    js::Array<js::Array<double>> own = js::cast<js::Array<js::Array<double>>>(xs.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (js::seq(js::get_opt(penalty, js::ii(j)), 0.0) ? v : 0.0); })); }));  // glmnet.ts:1137
-    js::Obj<::rs::_anon::fitMultinomialOne_Result> nullFit = ::rs::models::glmnet::fitMultinomialOne(own, y, w, startA, startB, 0.0, alpha, penalty, grouped, lower, upper, maxit, thresh, intercept, js::cast<js::Opt<js::Array<double>>>(ridgePenalty));  // glmnet.ts:1138
-    (startA = js::deref(nullFit, "a0")->a0);  // glmnet.ts:1139
-    (startB = js::deref(nullFit, "beta")->beta);  // glmnet.ts:1139
-    (etaNull = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(nullFit, "eta")->eta));  // glmnet.ts:1139
-  }  // glmnet.ts:1136
-  js::Array<js::Array<double>> gradient = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(kCount).fill(0.0); });  // glmnet.ts:1141
-  double nullDenominator = 0.0;  // glmnet.ts:1142
+    js::Array<js::Array<double>> own = js::cast<js::Array<js::Array<double>>>(xs.map([&](js::Array<double> row) -> js::Array<double> { return js::cast<js::Array<double>>(row.map([&](double v, double j) -> double { return (js::seq(js::get_opt(penalty, js::ii(j)), 0.0) ? v : 0.0); })); }));  // glmnet.ts:1232
+    js::Obj<::rs::_anon::fitMultinomialOne_Result> nullFit = ::rs::models::glmnet::fitMultinomialOne(own, y, w, startA, startB, 0.0, alpha, penalty, grouped, lower, upper, maxit, thresh, intercept, js::cast<js::Opt<js::Array<double>>>(ridgePenalty));  // glmnet.ts:1233
+    (startA = js::deref(nullFit, "a0")->a0);  // glmnet.ts:1234
+    (startB = js::deref(nullFit, "beta")->beta);  // glmnet.ts:1234
+    (etaNull = js::cast<js::Opt<js::Array<js::Array<double>>>>(js::deref(nullFit, "eta")->eta));  // glmnet.ts:1234
+  }  // glmnet.ts:1231
+  js::Array<js::Array<double>> gradient = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(kCount).fill(0.0); });  // glmnet.ts:1236
+  double nullDenominator = 0.0;  // glmnet.ts:1237
   for (double v : js::arg_copy(aNull)) {
-    (nullDenominator += js::Math::exp(v));  // glmnet.ts:1142
-  }  // glmnet.ts:1142
+    (nullDenominator += js::Math::exp(v));  // glmnet.ts:1237
+  }  // glmnet.ts:1237
   for (double i = 0.0; (i < n); i++) {
-    js::Opt<js::Array<double>> own = [&]() -> js::Opt<js::Array<double>> { auto __o38 = etaNull; if (js::is_nullish(__o38)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::get_opt(js::cast<js::Array<js::Array<double>>>(__o38), js::ii(i)); }();  // glmnet.ts:1144
-    double largest = (js::is_undefined(own) ? 0.0 : ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(own)));  // glmnet.ts:1145
-    double denominator = (js::is_undefined(own) ? nullDenominator : js::cast<double>(js::cast<js::Array<double>>(own).reduce([&](double v, double e) -> double { return (v + js::Math::exp((e - largest))); }, 0.0)));  // glmnet.ts:1146
+    js::Opt<js::Array<double>> own = [&]() -> js::Opt<js::Array<double>> { auto __o46 = etaNull; if (js::is_nullish(__o46)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::get_opt(js::cast<js::Array<js::Array<double>>>(__o46), js::ii(i)); }();  // glmnet.ts:1239
+    double largest = (js::is_undefined(own) ? 0.0 : ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(own)));  // glmnet.ts:1240
+    double denominator = (js::is_undefined(own) ? nullDenominator : js::cast<double>(js::cast<js::Array<double>>(own).reduce([&](double v, double e) -> double { return (v + js::Math::exp((e - largest))); }, 0.0)));  // glmnet.ts:1241
     for (double k = 0.0; (k < kCount); k++) {
-      double prob = (js::Math::exp((js::is_undefined(own) ? js::get(aNull, js::ii(k)) : (js::get_elem<double>(own, k) - largest))) / denominator);  // glmnet.ts:1148
-      double residual = ((js::get(w, js::ii(i)) * ((prob - ((js::seq(js::get_opt(y, js::ii(i)), k) ? 1.0 : 0.0))))) / n);  // glmnet.ts:1149
+      double prob = (js::Math::exp((js::is_undefined(own) ? js::get(aNull, js::ii(k)) : (js::get_elem<double>(own, k) - largest))) / denominator);  // glmnet.ts:1243
+      double residual = ((js::get(w, js::ii(i)) * ((prob - ((js::seq(js::get_opt(y, js::ii(i)), k) ? 1.0 : 0.0))))) / n);  // glmnet.ts:1244
       for (double j = 0.0; (j < p); j++) {
-        (js::ref(js::ref_row(gradient, js::ii(j)), js::ii(k)) = (js::get(js::get_row(gradient, js::ii(j)), js::ii(k)) + (residual * js::get(js::get_row(xs, js::ii(i)), js::ii(j)))));  // glmnet.ts:1150
-      }  // glmnet.ts:1150
-    }  // glmnet.ts:1147
-  }  // glmnet.ts:1143
-  double alphaForMax = ((alpha == 0.0) ? 0.001 : alpha);  // glmnet.ts:1153
-  double lambdaMax = 0.0;  // glmnet.ts:1154
+        (js::ref(js::ref_row(gradient, js::ii(j)), js::ii(k)) = (js::get(js::get_row(gradient, js::ii(j)), js::ii(k)) + (residual * js::get(js::get_row(xs, js::ii(i)), js::ii(j)))));  // glmnet.ts:1245
+      }  // glmnet.ts:1245
+    }  // glmnet.ts:1242
+  }  // glmnet.ts:1238
+  double alphaForMax = ((alpha == 0.0) ? 0.001 : alpha);  // glmnet.ts:1248
+  double lambdaMax = 0.0;  // glmnet.ts:1249
   for (double j = 0.0; (j < p); j++) {
-    double norm = 0.0;  // glmnet.ts:1156
+    double norm = 0.0;  // glmnet.ts:1251
     if (grouped) {
       for (double k = 0.0; (k < kCount); k++) {
-        (norm += js::pow(js::get(js::get_row(gradient, js::ii(j)), js::ii(k)), 2.0));  // glmnet.ts:1158
-      }  // glmnet.ts:1158
-      (norm = js::Math::sqrt(norm));  // glmnet.ts:1159
-    }  // glmnet.ts:1157
+        (norm += js::pow(js::get(js::get_row(gradient, js::ii(j)), js::ii(k)), 2.0));  // glmnet.ts:1253
+      }  // glmnet.ts:1253
+      (norm = js::Math::sqrt(norm));  // glmnet.ts:1254
+    }  // glmnet.ts:1252
     else {
       for (double k = 0.0; (k < kCount); k++) {
-        (norm = js::Math::max(norm, js::Math::abs(js::get(js::get_row(gradient, js::ii(j)), js::ii(k)))));  // glmnet.ts:1161
-      }  // glmnet.ts:1161
+        (norm = js::Math::max(norm, js::Math::abs(js::get(js::get_row(gradient, js::ii(j)), js::ii(k)))));  // glmnet.ts:1256
+      }  // glmnet.ts:1256
     }
     if ((js::get(penalty, js::ii(j)) > 0.0)) {
-      (lambdaMax = js::Math::max(lambdaMax, (norm / ((alphaForMax * js::get(penalty, js::ii(j)))))));  // glmnet.ts:1163
-    }  // glmnet.ts:1163
-  }  // glmnet.ts:1155
-  double nlambda = js::nullish<double>(js::deref(options, "nlambda")->nlambda, [&]() { return 100.0; });  // glmnet.ts:1165
-  double minRatio = js::nullish<double>(js::deref(options, "lambdaMinRatio")->lambdaMinRatio, [&]() { return (((n > p) ? 0.0001 : 0.01)); });  // glmnet.ts:1165
+      (lambdaMax = js::Math::max(lambdaMax, (norm / ((alphaForMax * js::get(penalty, js::ii(j)))))));  // glmnet.ts:1258
+    }  // glmnet.ts:1258
+  }  // glmnet.ts:1250
+  double nlambda = js::nullish<double>(js::deref(options, "nlambda")->nlambda, [&]() { return 100.0; });  // glmnet.ts:1260
+  double minRatio = js::nullish<double>(js::deref(options, "lambdaMinRatio")->lambdaMinRatio, [&]() { return (((n > p) ? 0.0001 : 0.01)); });  // glmnet.ts:1260
   if (((!js::Number::isInteger(nlambda) || (nlambda < 1.0)) || !(((minRatio > 0.0) && (minRatio <= 1.0))))) {
-    throw js::RangeError(js::String("invalid lambda path controls"));  // glmnet.ts:1166
-  }  // glmnet.ts:1166
-  js::Array<double> lambdas = (js::truthy(js::deref(options, "lambda")->lambda) ? js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "lambda")->lambda)).sort([&](double a, double b) -> double { return (b - a); }) : js::Array_from_length<double>(nlambda, [&](js::Value _u, double i) -> double { return (lambdaMax * js::Math::exp(((js::Math::log(minRatio) * i) / js::Math::max(1.0, (nlambda - 1.0))))); }));  // glmnet.ts:1167
+    throw js::RangeError(js::String("invalid lambda path controls"));  // glmnet.ts:1261
+  }  // glmnet.ts:1261
+  js::Array<double> lambdas = (js::truthy(js::deref(options, "lambda")->lambda) ? js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "lambda")->lambda)).sort([&](double a, double b) -> double { return (b - a); }) : js::Array_from_length<double>(nlambda, [&](js::Value _u, double i) -> double { return (lambdaMax * js::Math::exp(((js::Math::log(minRatio) * i) / js::Math::max(1.0, (nlambda - 1.0))))); }));  // glmnet.ts:1262
   if ((!js::truthy(js::length(lambdas)) || lambdas.some([&](double v, double i) -> bool { return (!((v > 0.0)) || (((i > 0.0) && (v > js::get(lambdas, js::ii((i - 1.0))))))); }))) {
-    throw js::RangeError(js::String("lambda must be a decreasing positive sequence"));  // glmnet.ts:1169
-  }  // glmnet.ts:1169
-  double fdev = js::nullish<double>(js::deref(options, "fdev")->fdev, [&]() { return 0.00001; });  // glmnet.ts:1170
-  double devmax = js::nullish<double>(js::deref(options, "devmax")->devmax, [&]() { return 0.999; });  // glmnet.ts:1170
+    throw js::RangeError(js::String("lambda must be a decreasing positive sequence"));  // glmnet.ts:1264
+  }  // glmnet.ts:1264
+  double fdev = js::nullish<double>(js::deref(options, "fdev")->fdev, [&]() { return 0.00001; });  // glmnet.ts:1265
+  double devmax = js::nullish<double>(js::deref(options, "devmax")->devmax, [&]() { return 0.999; });  // glmnet.ts:1265
   if (((!((fdev >= 0.0)) || !js::Number::isFinite(fdev)) || !(((devmax > 0.0) && (devmax <= 1.0))))) {
-    throw js::RangeError(js::String("invalid fdev or devmax"));  // glmnet.ts:1171
-  }  // glmnet.ts:1171
-  js::Array<js::Array<double>> a0 = js::cast<js::Array<js::Array<double>>>(classes.map([&]() -> js::Array<double> { return js::Array<double>{}; }));  // glmnet.ts:1172
-  js::Dict<js::Array<js::Array<double>>> betaByClass = js::Object_fromEntries<js::Dict<js::Array<js::Array<double>>>>(js::cast<js::Array<std::tuple<js::String, js::Array<js::Array<double>>>>>(classes.map([&](js::String name) -> std::tuple<js::String, js::Array<js::Array<double>>> { return std::tuple<js::String, js::Array<js::Array<double>>>{name, js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>{}; })}; })));  // glmnet.ts:1172
-  js::Array<js::Array<double>> dfmat = js::cast<js::Array<js::Array<double>>>(classes.map([&]() -> js::Array<double> { return js::Array<double>{}; }));  // glmnet.ts:1173
-  js::Array<double> devRatio = js::Array<double>{};  // glmnet.ts:1173
-  js::Array<bool> converged = js::Array<bool>{};  // glmnet.ts:1173
-  js::Array<double> kktResidual = js::Array<double>{};  // glmnet.ts:1173
-  double npasses = 0.0;  // glmnet.ts:1174
-  js::Set<double> everActive = js::Set<double>();  // glmnet.ts:1175
-  js::Opt<js::String> pastPmax = js::hole<js::Opt<js::String>>();  // glmnet.ts:1176
-  double dfmax = js::nullish<double>(js::deref(options, "dfmax")->dfmax, [&]() { return (p + 1.0); });  // glmnet.ts:1177
-  double pmax = js::nullish<double>(js::deref(options, "pmax")->pmax, [&]() { return p; });  // glmnet.ts:1177
-  for (std::array<double, 2> __e39 : js::arg_copy(js::cast<js::Iter<std::array<double, 2>>>(lambdas.entries()))) {
-    double m = __e39[0];
-    double lambda = __e39[1];
-    js::Obj<::rs::_anon::fitMultinomialOne_Result> fit = ::rs::models::glmnet::fitMultinomialOne(xs, y, w, startA, startB, lambda, alpha, penalty, grouped, lower, upper, maxit, thresh, intercept, js::cast<js::Opt<js::Array<double>>>(ridgePenalty));  // glmnet.ts:1179
-    js::Array<double> classDf = js::Array<double>::of_length(kCount).fill(0.0);  // glmnet.ts:1180
+    throw js::RangeError(js::String("invalid fdev or devmax"));  // glmnet.ts:1266
+  }  // glmnet.ts:1266
+  js::Array<js::Array<double>> a0 = js::cast<js::Array<js::Array<double>>>(classes.map([&]() -> js::Array<double> { return js::Array<double>{}; }));  // glmnet.ts:1267
+  js::Dict<js::Array<js::Array<double>>> betaByClass = js::Object_fromEntries<js::Dict<js::Array<js::Array<double>>>>(js::cast<js::Array<std::tuple<js::String, js::Array<js::Array<double>>>>>(classes.map([&](js::String name) -> std::tuple<js::String, js::Array<js::Array<double>>> { return std::tuple<js::String, js::Array<js::Array<double>>>{name, js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>{}; })}; })));  // glmnet.ts:1267
+  js::Array<js::Array<double>> dfmat = js::cast<js::Array<js::Array<double>>>(classes.map([&]() -> js::Array<double> { return js::Array<double>{}; }));  // glmnet.ts:1268
+  js::Array<double> devRatio = js::Array<double>{};  // glmnet.ts:1268
+  js::Array<bool> converged = js::Array<bool>{};  // glmnet.ts:1268
+  js::Array<double> kktResidual = js::Array<double>{};  // glmnet.ts:1268
+  double npasses = 0.0;  // glmnet.ts:1269
+  js::Set<double> everActive = js::Set<double>();  // glmnet.ts:1270
+  js::Opt<js::String> pastPmax = js::hole<js::Opt<js::String>>();  // glmnet.ts:1271
+  double dfmax = js::nullish<double>(js::deref(options, "dfmax")->dfmax, [&]() { return (p + 1.0); });  // glmnet.ts:1272
+  double pmax = js::nullish<double>(js::deref(options, "pmax")->pmax, [&]() { return p; });  // glmnet.ts:1272
+  for (std::array<double, 2> __e47 : js::arg_copy(js::cast<js::Iter<std::array<double, 2>>>(lambdas.entries()))) {
+    double m = __e47[0];
+    double lambda = __e47[1];
+    js::Obj<::rs::_anon::fitMultinomialOne_Result> fit = ::rs::models::glmnet::fitMultinomialOne(xs, y, w, startA, startB, lambda, alpha, penalty, grouped, lower, upper, maxit, thresh, intercept, js::cast<js::Opt<js::Array<double>>>(ridgePenalty));  // glmnet.ts:1274
+    js::Array<double> classDf = js::Array<double>::of_length(kCount).fill(0.0);  // glmnet.ts:1275
     for (double j = 0.0; (j < p); j++) {
       for (double k = 0.0; (k < kCount); k++) {
         if (!js::seq(js::get_opt(js::get(js::deref(fit, "beta")->beta, js::ii(j)), js::ii(k)), 0.0)) {
-          (js::ref(classDf, js::ii(k)) = (js::get(classDf, js::ii(k)) + 1.0));  // glmnet.ts:1181
-          js::cast<js::Set<double>>(everActive.add(j));  // glmnet.ts:1181
-        }  // glmnet.ts:1181
-      }  // glmnet.ts:1181
-    }  // glmnet.ts:1181
+          (js::ref(classDf, js::ii(k)) = (js::get(classDf, js::ii(k)) + 1.0));  // glmnet.ts:1276
+          js::cast<js::Set<double>>(everActive.add(j));  // glmnet.ts:1276
+        }  // glmnet.ts:1276
+      }  // glmnet.ts:1276
+    }  // glmnet.ts:1276
     if ((everActive.size() > pmax)) {
-      (pastPmax = js::cast<js::Opt<js::String>>(::rs::models::glmnet::pmaxWarning(pmax, (m + 1.0))));  // glmnet.ts:1183
+      (pastPmax = js::cast<js::Opt<js::String>>(::rs::models::glmnet::pmaxWarning(pmax, (m + 1.0))));  // glmnet.ts:1278
       break;
-    }  // glmnet.ts:1182
-    (startA = js::deref(fit, "a0")->a0.slice());  // glmnet.ts:1186
-    (startB = js::cast<js::Array<js::Array<double>>>(js::deref(fit, "beta")->beta.map([&](js::Array<double> row) -> js::Array<double> { return row.slice(); })));  // glmnet.ts:1186
-    (npasses += js::deref(fit, "passes")->passes);  // glmnet.ts:1186
+    }  // glmnet.ts:1277
+    (startA = js::deref(fit, "a0")->a0.slice());  // glmnet.ts:1281
+    (startB = js::cast<js::Array<js::Array<double>>>(js::deref(fit, "beta")->beta.map([&](js::Array<double> row) -> js::Array<double> { return row.slice(); })));  // glmnet.ts:1281
+    (npasses += js::deref(fit, "passes")->passes);  // glmnet.ts:1281
     js::Array<js::Array<double>> originalByClass = js::cast<js::Array<js::Array<double>>>(classes.map([&](js::String _u, double k) -> js::Array<double> {
-  js::Array<double> row = js::cast<js::Array<double>>(js::deref(fit, "beta")->beta.map([&](js::Array<double> v, double j) -> double { return (js::get(v, js::ii(k)) / js::get(fitScale, js::ii(j))); }));  // glmnet.ts:1188
-  double interceptValue = js::get(js::deref(fit, "a0")->a0, js::ii(k));  // glmnet.ts:1189
+  js::Array<double> row = js::cast<js::Array<double>>(js::deref(fit, "beta")->beta.map([&](js::Array<double> v, double j) -> double { return (js::get(v, js::ii(k)) / js::get(fitScale, js::ii(j))); }));  // glmnet.ts:1283
+  double interceptValue = js::get(js::deref(fit, "a0")->a0, js::ii(k));  // glmnet.ts:1284
   if (intercept) {
     for (double j = 0.0; (j < p); j++) {
-      (interceptValue -= (js::get(xMean, js::ii(j)) * js::get(row, js::ii(j))));  // glmnet.ts:1190
-    }  // glmnet.ts:1190
-  }  // glmnet.ts:1190
-  return js::array_lit<double>{interceptValue, js::spread(row)}.a;  // glmnet.ts:1191
-}));  // glmnet.ts:1187
-    double interceptMean = (intercept ? (js::cast<double>(originalByClass.reduce([&](double sum, js::Array<double> row) -> double { return (sum + js::get(row, js::ii(0.0))); }, 0.0)) / kCount) : 0.0);  // glmnet.ts:1196
+      (interceptValue -= (js::get(xMean, js::ii(j)) * js::get(row, js::ii(j))));  // glmnet.ts:1285
+    }  // glmnet.ts:1285
+  }  // glmnet.ts:1285
+  return js::array_lit<double>{interceptValue, js::spread(row)}.a;  // glmnet.ts:1286
+}));  // glmnet.ts:1282
+    double interceptMean = (intercept ? (js::cast<double>(originalByClass.reduce([&](double sum, js::Array<double> row) -> double { return (sum + js::get(row, js::ii(0.0))); }, 0.0)) / kCount) : 0.0);  // glmnet.ts:1291
     for (double k = 0.0; (k < kCount); k++) {
-      js::get(a0, js::ii(k)).push((js::get(js::get_row(originalByClass, js::ii(k)), js::ii(0.0)) - interceptMean));  // glmnet.ts:1197
-    }  // glmnet.ts:1197
+      js::get(a0, js::ii(k)).push((js::get(js::get_row(originalByClass, js::ii(k)), js::ii(0.0)) - interceptMean));  // glmnet.ts:1292
+    }  // glmnet.ts:1292
     for (double k = 0.0; (k < kCount); k++) {
       for (double j = 0.0; (j < p); j++) {
-        js::get(js::get_row(betaByClass, js::get(classes, js::ii(k))), js::ii(j)).push(js::get(js::get_row(originalByClass, js::ii(k)), js::ii((j + 1.0))));  // glmnet.ts:1198
-      }  // glmnet.ts:1198
-    }  // glmnet.ts:1198
+        js::get(js::get_row(betaByClass, js::get(classes, js::ii(k))), js::ii(j)).push(js::get(js::get_row(originalByClass, js::ii(k)), js::ii((j + 1.0))));  // glmnet.ts:1293
+      }  // glmnet.ts:1293
+    }  // glmnet.ts:1293
     for (double k = 0.0; (k < kCount); k++) {
-      js::get(dfmat, js::ii(k)).push(js::get(classDf, js::ii(k)));  // glmnet.ts:1199
-    }  // glmnet.ts:1199
-    double fittedDev = (2.0 * ::rs::models::glmnet::multinomialObjective(xs, y, w, js::arg_copy(js::deref(fit, "a0")->a0), js::arg_copy(js::deref(fit, "beta")->beta), 0.0, alpha, penalty, grouped, js::cast<js::Opt<js::Array<double>>>(ridgePenalty)));  // glmnet.ts:1200
-    double currentDevRatio = ((nullDev == 0.0) ? 0.0 : (1.0 - (fittedDev / nullDev)));  // glmnet.ts:1201
-    js::Opt<double> previousDevRatio = (js::truthy(js::length(devRatio)) ? js::cast<js::Opt<double>>(js::get(devRatio, js::ii((js::length(devRatio) - 1.0)))) : js::cast<js::Opt<double>>(js::undefined));  // glmnet.ts:1202
-    devRatio.push(currentDevRatio);  // glmnet.ts:1203
-    converged.push(js::deref(fit, "converged")->converged);  // glmnet.ts:1204
-    kktResidual.push(js::deref(fit, "kkt")->kkt);  // glmnet.ts:1205
-    if (((js::length(devRatio) >= ::rs::models::glmnet::MIN_PATH_POINTS) && (((currentDevRatio >= devmax) || ((((fdev > 0.0) && !js::is_undefined(previousDevRatio)) && ((currentDevRatio - js::cast<double>(previousDevRatio)) < (fdev * currentDevRatio)))))))) {
+      js::get(dfmat, js::ii(k)).push(js::get(classDf, js::ii(k)));  // glmnet.ts:1294
+    }  // glmnet.ts:1294
+    double fittedDev = (2.0 * ::rs::models::glmnet::multinomialObjective(xs, y, w, js::arg_copy(js::deref(fit, "a0")->a0), js::arg_copy(js::deref(fit, "beta")->beta), 0.0, alpha, penalty, grouped, js::cast<js::Opt<js::Array<double>>>(ridgePenalty)));  // glmnet.ts:1295
+    double currentDevRatio = ((nullDev == 0.0) ? 0.0 : (1.0 - (fittedDev / nullDev)));  // glmnet.ts:1296
+    devRatio.push(currentDevRatio);  // glmnet.ts:1297
+    converged.push(js::deref(fit, "converged")->converged);  // glmnet.ts:1298
+    kktResidual.push(js::deref(fit, "kkt")->kkt);  // glmnet.ts:1299
+    if (::rs::models::glmnet::pathEnds(devRatio, js::arg_copy(js::String("multinomial")), fdev, devmax)) {
       break;
-    }  // glmnet.ts:1209
+    }  // glmnet.ts:1303
     if (((js::is_undefined(js::deref(options, "lambda")->lambda) && (js::length(devRatio) >= ::rs::models::glmnet::MIN_PATH_POINTS)) && classDf.some([&](double v) -> bool { return (v > dfmax); }))) {
       break;
-    }  // glmnet.ts:1211
-  }  // glmnet.ts:1178
+    }  // glmnet.ts:1304
+  }  // glmnet.ts:1273
   if (!js::truthy(js::length(devRatio))) {
-    throw js::RangeError(js::String("no lambda values satisfy dfmax and pmax"));  // glmnet.ts:1213
-  }  // glmnet.ts:1213
-  js::Array<js::String> warnings = (classes.some([&](js::String _u, double k) -> bool { return (js::length(y.filter([&](double v) -> bool { return (v == k); })) < 8.0); }) ? js::Array<js::String>{::rs::models::glmnet::FEW_IN_CLASS} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}));  // glmnet.ts:1214
+    throw js::RangeError(js::String("no lambda values satisfy dfmax and pmax"));  // glmnet.ts:1306
+  }  // glmnet.ts:1306
+  js::Array<js::String> warnings = (classes.some([&](js::String _u, double k) -> bool { return (js::length(y.filter([&](double v) -> bool { return (v == k); })) < 8.0); }) ? js::Array<js::String>{::rs::models::glmnet::FEW_IN_CLASS} : js::cast<js::Array<js::String>>(js::Array<js::Undefined>{}));  // glmnet.ts:1307
   if (!js::is_undefined(pastPmax)) {
-    warnings.push(js::cast<js::String>(pastPmax));  // glmnet.ts:1215
-  }  // glmnet.ts:1215
-  return [&]() { auto __o40 = js::make<::rs::models::glmnet::GlmnetMultinomialResult>(); __o40->family = js::String("multinomial"); __o40->alpha = alpha; __o40->lambda = lambdas.slice(0.0, js::cast<js::Opt<double>>(js::length(devRatio))); __o40->a0 = a0; __o40->beta = betaByClass; __o40->dfmat = dfmat; __o40->devRatio = devRatio; __o40->nullDev = (nullDev * ::rs::models::glmnet::sum(weights)); __o40->npasses = npasses; __o40->converged = converged; __o40->kktResidual = kktResidual; __o40->warnings = warnings; __o40->model = [&]() { auto __o41 = js::make<::rs::_anon::GlmnetMultinomialResult_model>(); __o41->x = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row) -> js::Array<double> { return js::Array_from<double>(row); })); __o41->y = js::Array_from<js::String>(labels); __o41->weights = w; __o41->offset = js::Array<double>::of_length(n).fill(0.0); __o41->xMean = xMean; __o41->xScale = xScale; __o41->intercept = intercept; __o41->columns = p; __o41->classes = classes; __o41->typeMultinomial = multiType; return __o41; }(); return __o40; }();  // glmnet.ts:1216
+    warnings.push(js::cast<js::String>(pastPmax));  // glmnet.ts:1308
+  }  // glmnet.ts:1308
+  return [&]() { auto __o48 = js::make<::rs::models::glmnet::GlmnetMultinomialResult>(); __o48->family = js::String("multinomial"); __o48->alpha = alpha; __o48->lambda = lambdas.slice(0.0, js::cast<js::Opt<double>>(js::length(devRatio))); __o48->a0 = a0; __o48->beta = betaByClass; __o48->dfmat = dfmat; __o48->devRatio = devRatio; __o48->nullDev = (nullDev * ::rs::models::glmnet::sum(weights)); __o48->npasses = npasses; __o48->converged = converged; __o48->kktResidual = kktResidual; __o48->warnings = warnings; __o48->model = [&]() { auto __o49 = js::make<::rs::_anon::GlmnetMultinomialResult_model>(); __o49->x = js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> row) -> js::Array<double> { return js::Array_from<double>(row); })); __o49->y = js::Array_from<js::String>(labels); __o49->weights = w; __o49->offset = js::Array<double>::of_length(n).fill(0.0); __o49->xMean = xMean; __o49->xScale = xScale; __o49->intercept = intercept; __o49->columns = p; __o49->classes = classes; __o49->typeMultinomial = multiType; return __o49; }(); return __o48; }();  // glmnet.ts:1309
 }
 
-// glmnet.ts:1247
+// glmnet.ts:1340
 std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>> glmnet(js::Array<js::Array<double>> x, js::Array<js::Opt<std::variant<bool, double, js::String>>> y, const js::Opt<js::Obj<::rs::models::glmnet::GlmnetOptions>>& options__arg) {
-  js::Obj<::rs::models::glmnet::GlmnetOptions> options = js::defaulted<js::Obj<::rs::models::glmnet::GlmnetOptions>>(options__arg, [&]() { return [&]() { auto __o43 = js::make<::rs::models::glmnet::GlmnetOptions>();  return __o43; }(); });
-  if (!js::options_known(options, ::rs::models::glmnet::GLMNET_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmnet::GLMNET_KEYS), js::arg_copy(js::String("glmnet"))); }  // glmnet.ts:1249
-  if (js::Value __c44 = js::string_option(options, js::String("typeMultinomial")); !js::is_undefined(__c44)) { ::rs::internal::checkOptions::checkOptionChoice(__c44, js::arg_copy(js::String("typeMultinomial")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmnet::GLMNET_TYPE_MULTINOMIAL_VALUES), js::arg_copy(js::String("glmnet"))); }  // glmnet.ts:1250
-  (x = js::na_numbers(x, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x); }));  // glmnet.ts:1251
-  (options = js::na_options(options, {"lambda", "weights", "offset", "penaltyFactor", "lowerLimits", "upperLimits"}, [&]() -> js::Obj<::rs::models::glmnet::GlmnetOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::glmnet::GlmnetOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("lambda"), js::String("weights"), js::String("offset"), js::String("penaltyFactor"), js::String("lowerLimits"), js::String("upperLimits")})); }));  // glmnet.ts:1252
-  (y = ::rs::internal::missing::naLabels<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(y));  // glmnet.ts:1253
-  js::String family = js::nullish<js::String>(js::deref(options, "family")->family, [&]() { return js::String("gaussian"); });  // glmnet.ts:1254
-  (y = ::rs::internal::typed::plainArrays<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(y));  // glmnet.ts:1255
-  js::Opt<js::Obj<::rs::_anon::glmnet_coded>> coded = js::cast<js::Opt<js::Obj<::rs::_anon::glmnet_coded>>>(::rs::models::glmnet::glmnetLevels(js::cast<js::Array<js::Value>>(y), options, js::arg_copy(js::String("glmnet"))));  // glmnet.ts:1256
+  js::Obj<::rs::models::glmnet::GlmnetOptions> options = js::defaulted<js::Obj<::rs::models::glmnet::GlmnetOptions>>(options__arg, [&]() { return [&]() { auto __o51 = js::make<::rs::models::glmnet::GlmnetOptions>();  return __o51; }(); });
+  if (!js::options_known(options, ::rs::models::glmnet::GLMNET_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmnet::GLMNET_KEYS), js::arg_copy(js::String("glmnet"))); }  // glmnet.ts:1342
+  if (js::Value __c52 = js::string_option(options, js::String("typeMultinomial")); !js::is_undefined(__c52)) { ::rs::internal::checkOptions::checkOptionChoice(__c52, js::arg_copy(js::String("typeMultinomial")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmnet::GLMNET_TYPE_MULTINOMIAL_VALUES), js::arg_copy(js::String("glmnet"))); }  // glmnet.ts:1343
+  (x = js::na_numbers(x, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x); }));  // glmnet.ts:1344
+  (options = js::na_options(options, {"lambda", "weights", "offset", "penaltyFactor", "lowerLimits", "upperLimits"}, [&]() -> js::Obj<::rs::models::glmnet::GlmnetOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::glmnet::GlmnetOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("lambda"), js::String("weights"), js::String("offset"), js::String("penaltyFactor"), js::String("lowerLimits"), js::String("upperLimits")})); }));  // glmnet.ts:1345
+  (y = ::rs::internal::missing::naLabels<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(y));  // glmnet.ts:1346
+  js::String family = js::nullish<js::String>(js::deref(options, "family")->family, [&]() { return js::String("gaussian"); });  // glmnet.ts:1347
+  (y = ::rs::internal::typed::plainArrays<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(y));  // glmnet.ts:1348
+  js::Opt<js::Obj<::rs::_anon::glmnet_coded>> coded = js::cast<js::Opt<js::Obj<::rs::_anon::glmnet_coded>>>(::rs::models::glmnet::glmnetLevels(js::cast<js::Array<js::Value>>(y), options, js::arg_copy(js::String("glmnet"))));  // glmnet.ts:1349
   if (!js::is_undefined(coded)) {
     if (js::is_undefined(js::deref(js::opt_ref(coded), "order")->order)) {
-      return js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(js::arg_copy(js::String("glmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(::rs::models::glmnet::glmnetScalar(x, js::arg_copy(js::cast<js::Array<double>>(js::deref(js::opt_ref(coded), "y")->y)), js::cast<js::Opt<js::Obj<::rs::models::glmnet::GlmnetOptions>>>(js::deref(js::opt_ref(coded), "options")->options)), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // glmnet.ts:1258
-    }  // glmnet.ts:1258
-    return js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(js::arg_copy(js::String("glmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(::rs::models::glmnet::glmnetMultinomial(x, js::arg_copy(js::cast<js::Array<js::String>>(js::deref(js::opt_ref(coded), "y")->y)), js::arg_copy(js::deref(js::opt_ref(coded), "options")->options), js::cast<js::Opt<bool>>(false), js::arg_copy(js::deref(js::opt_ref(coded), "order")->order)), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // glmnet.ts:1259
-  }  // glmnet.ts:1257
+      return js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(js::arg_copy(js::String("glmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(::rs::models::glmnet::glmnetScalar(x, js::arg_copy(js::cast<js::Array<double>>(js::deref(js::opt_ref(coded), "y")->y)), js::cast<js::Opt<js::Obj<::rs::models::glmnet::GlmnetOptions>>>(js::deref(js::opt_ref(coded), "options")->options)), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // glmnet.ts:1351
+    }  // glmnet.ts:1351
+    return js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(js::arg_copy(js::String("glmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(::rs::models::glmnet::glmnetMultinomial(x, js::arg_copy(js::cast<js::Array<js::String>>(js::deref(js::opt_ref(coded), "y")->y)), js::arg_copy(js::deref(js::opt_ref(coded), "options")->options), js::cast<js::Opt<bool>>(false), js::arg_copy(js::deref(js::opt_ref(coded), "order")->order)), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // glmnet.ts:1352
+  }  // glmnet.ts:1350
   if (((((family == std::string_view("multinomial", 11)) || y.some([&](js::Opt<std::variant<bool, double, js::String>> v) -> bool { return !js::is_number(v); }))) && ::rs::models::glmnet::hasMissingLabel(js::cast<js::Array<js::Value>>(y)))) {
-    throw js::RangeError(::rs::models::glmnet::MISSING_Y);  // glmnet.ts:1262
-  }  // glmnet.ts:1262
+    throw js::RangeError(::rs::models::glmnet::MISSING_Y);  // glmnet.ts:1355
+  }  // glmnet.ts:1355
   if ((family == std::string_view("multinomial", 11))) {
-    return js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(js::arg_copy(js::String("glmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>([&]() -> js::Obj<::rs::models::glmnet::GlmnetMultinomialResult> { auto __arg45 = x; auto __arg46 = js::arg_copy(js::cast<js::Array<js::String>>(y.map([](const auto& __v) { return js::to_string(__v); }))); auto __arg47 = options; auto __arg48 = js::cast<js::Opt<bool>>(y.every([&](js::Opt<std::variant<bool, double, js::String>> v) -> bool { return js::is_number(v); })); return ::rs::models::glmnet::glmnetMultinomial(__arg45, __arg46, __arg47, __arg48); }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // glmnet.ts:1263
-  }  // glmnet.ts:1263
+    return js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(js::arg_copy(js::String("glmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>([&]() -> js::Obj<::rs::models::glmnet::GlmnetMultinomialResult> { auto __arg53 = x; auto __arg54 = js::arg_copy(js::cast<js::Array<js::String>>(y.map([](const auto& __v) { return js::to_string(__v); }))); auto __arg55 = options; auto __arg56 = js::cast<js::Opt<bool>>(y.every([&](js::Opt<std::variant<bool, double, js::String>> v) -> bool { return js::is_number(v); })); return ::rs::models::glmnet::glmnetMultinomial(__arg53, __arg54, __arg55, __arg56); }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // glmnet.ts:1356
+  }  // glmnet.ts:1356
   if (y.some([&](js::Opt<std::variant<bool, double, js::String>> v) -> bool { return !js::is_number(v); })) {
     if ((family != std::string_view("binomial", 8))) {
-      throw js::TypeError(js::String("non-numeric y is supported only for binomial or multinomial families"));  // glmnet.ts:1265
-    }  // glmnet.ts:1265
-    js::Array<js::String> classes = js::Array_from<js::String>(js::Set<js::String>(js::cast<js::Array<js::String>>(y.map([](const auto& __v) { return js::to_string(__v); })))).sort();  // glmnet.ts:1266
+      throw js::TypeError(js::String("non-numeric y is supported only for binomial or multinomial families"));  // glmnet.ts:1358
+    }  // glmnet.ts:1358
+    js::Array<js::String> classes = js::Array_from<js::String>(js::Set<js::String>(js::cast<js::Array<js::String>>(y.map([](const auto& __v) { return js::to_string(__v); })))).sort();  // glmnet.ts:1359
     if ((js::length(classes) != 2.0)) {
-      throw js::RangeError(js::String("binomial factor y must have exactly two classes"));  // glmnet.ts:1267
-    }  // glmnet.ts:1267
-    return js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(js::arg_copy(js::String("glmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(::rs::models::glmnet::glmnetScalar(x, js::arg_copy(js::cast<js::Array<double>>(y.map([&](js::Opt<std::variant<bool, double, js::String>> v) -> double { return (js::seq(js::to_string(v), js::get_opt(classes, js::ii(1.0))) ? 1.0 : 0.0); }))), js::cast<js::Opt<js::Obj<::rs::models::glmnet::GlmnetOptions>>>(options)), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // glmnet.ts:1268
-  }  // glmnet.ts:1264
-  return js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(js::arg_copy(js::String("glmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(::rs::models::glmnet::glmnetScalar(x, js::cast<js::Array<double>>(y), js::cast<js::Opt<js::Obj<::rs::models::glmnet::GlmnetOptions>>>(options)), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // glmnet.ts:1270
+      throw js::RangeError(js::String("binomial factor y must have exactly two classes"));  // glmnet.ts:1360
+    }  // glmnet.ts:1360
+    return js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(js::arg_copy(js::String("glmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(::rs::models::glmnet::glmnetScalar(x, js::arg_copy(js::cast<js::Array<double>>(y.map([&](js::Opt<std::variant<bool, double, js::String>> v) -> double { return (js::seq(js::to_string(v), js::get_opt(classes, js::ii(1.0))) ? 1.0 : 0.0); }))), js::cast<js::Opt<js::Obj<::rs::models::glmnet::GlmnetOptions>>>(options)), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // glmnet.ts:1361
+  }  // glmnet.ts:1357
+  return js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(::rs::internal::warnings::reported<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(js::arg_copy(js::String("glmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(::rs::models::glmnet::glmnetScalar(x, js::cast<js::Array<double>>(y), js::cast<js::Opt<js::Obj<::rs::models::glmnet::GlmnetOptions>>>(options)), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // glmnet.ts:1363
 }
 
-// glmnet.ts:1273
+// glmnet.ts:1366
 js::Obj<::rs::_anon::interpolate_Result> interpolate(const js::Obj<::rs::models::glmnet::GlmnetScalarResult>& fit, double s) {
-  js::Array<double> path = js::deref(fit, "lambda")->lambda;  // glmnet.ts:1274
+  js::Array<double> path = js::deref(fit, "lambda")->lambda;  // glmnet.ts:1367
   if ((s >= js::get(path, js::ii(0.0)))) {
-    return [&]() { auto __o49 = js::make<::rs::_anon::interpolate_Result>(); __o49->a0 = js::get(js::deref(fit, "a0")->a0, js::ii(0.0)); __o49->beta = js::get(js::deref(fit, "beta")->beta, js::ii(0.0)).slice(); return __o49; }();  // glmnet.ts:1275
-  }  // glmnet.ts:1275
+    return [&]() { auto __o57 = js::make<::rs::_anon::interpolate_Result>(); __o57->a0 = js::get(js::deref(fit, "a0")->a0, js::ii(0.0)); __o57->beta = js::get(js::deref(fit, "beta")->beta, js::ii(0.0)).slice(); return __o57; }();  // glmnet.ts:1368
+  }  // glmnet.ts:1368
   if ((s <= js::get(path, js::ii((js::length(path) - 1.0))))) {
-    return [&]() { auto __o50 = js::make<::rs::_anon::interpolate_Result>(); __o50->a0 = js::get(js::deref(fit, "a0")->a0, js::ii((js::length(path) - 1.0))); __o50->beta = js::get(js::deref(fit, "beta")->beta, js::ii((js::length(path) - 1.0))).slice(); return __o50; }();  // glmnet.ts:1276
-  }  // glmnet.ts:1276
-  double k = 0.0;  // glmnet.ts:1277
+    return [&]() { auto __o58 = js::make<::rs::_anon::interpolate_Result>(); __o58->a0 = js::get(js::deref(fit, "a0")->a0, js::ii((js::length(path) - 1.0))); __o58->beta = js::get(js::deref(fit, "beta")->beta, js::ii((js::length(path) - 1.0))).slice(); return __o58; }();  // glmnet.ts:1369
+  }  // glmnet.ts:1369
+  double k = 0.0;  // glmnet.ts:1370
   while ((((k + 1.0) < js::length(path)) && (js::get(path, js::ii((k + 1.0))) > s))) {
-    k++;  // glmnet.ts:1277
-  }  // glmnet.ts:1277
-  double t = (((s - js::get(path, js::ii(k)))) / ((js::get(path, js::ii((k + 1.0))) - js::get(path, js::ii(k)))));  // glmnet.ts:1278
-  return [&]() { auto __o51 = js::make<::rs::_anon::interpolate_Result>(); __o51->a0 = ((js::get(js::deref(fit, "a0")->a0, js::ii(k)) * ((1.0 - t))) + (js::get(js::deref(fit, "a0")->a0, js::ii((k + 1.0))) * t)); __o51->beta = js::cast<js::Array<double>>(js::get(js::deref(fit, "beta")->beta, js::ii(k)).map([&](double v, double j) -> double { return ((v * ((1.0 - t))) + (js::get(js::get_row(js::deref(fit, "beta")->beta, js::ii((k + 1.0))), js::ii(j)) * t)); })); return __o51; }();  // glmnet.ts:1279
+    k++;  // glmnet.ts:1370
+  }  // glmnet.ts:1370
+  double t = (((s - js::get(path, js::ii(k)))) / ((js::get(path, js::ii((k + 1.0))) - js::get(path, js::ii(k)))));  // glmnet.ts:1371
+  return [&]() { auto __o59 = js::make<::rs::_anon::interpolate_Result>(); __o59->a0 = ((js::get(js::deref(fit, "a0")->a0, js::ii(k)) * ((1.0 - t))) + (js::get(js::deref(fit, "a0")->a0, js::ii((k + 1.0))) * t)); __o59->beta = js::cast<js::Array<double>>(js::get(js::deref(fit, "beta")->beta, js::ii(k)).map([&](double v, double j) -> double { return ((v * ((1.0 - t))) + (js::get(js::get_row(js::deref(fit, "beta")->beta, js::ii((k + 1.0))), js::ii(j)) * t)); })); return __o59; }();  // glmnet.ts:1372
 }
 
-// glmnet.ts:1283
+// glmnet.ts:1376
 js::Obj<::rs::_anon::interpolateMultinomial_Result> interpolateMultinomial(const js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>& fit, double s) {
-  js::Array<double> path = js::deref(fit, "lambda")->lambda;  // glmnet.ts:1284
-  double p = js::deref(js::deref(fit, "model")->model, "columns")->columns;  // glmnet.ts:1284
-  double kCount = js::length(js::deref(js::deref(fit, "model")->model, "classes")->classes);  // glmnet.ts:1284
-  double left = 0.0;  // glmnet.ts:1285
-  double t = 0.0;  // glmnet.ts:1285
+  js::Array<double> path = js::deref(fit, "lambda")->lambda;  // glmnet.ts:1377
+  double p = js::deref(js::deref(fit, "model")->model, "columns")->columns;  // glmnet.ts:1377
+  double kCount = js::length(js::deref(js::deref(fit, "model")->model, "classes")->classes);  // glmnet.ts:1377
+  double left = 0.0;  // glmnet.ts:1378
+  double t = 0.0;  // glmnet.ts:1378
   if ((s >= js::get(path, js::ii(0.0)))) {
-    (left = 0.0);  // glmnet.ts:1286
-  }  // glmnet.ts:1286
+    (left = 0.0);  // glmnet.ts:1379
+  }  // glmnet.ts:1379
   else {
     if ((s <= js::get(path, js::ii((js::length(path) - 1.0))))) {
-      (left = (js::length(path) - 1.0));  // glmnet.ts:1287
-    }  // glmnet.ts:1287
+      (left = (js::length(path) - 1.0));  // glmnet.ts:1380
+    }  // glmnet.ts:1380
     else {
       while ((((left + 1.0) < js::length(path)) && (js::get(path, js::ii((left + 1.0))) > s))) {
-        left++;  // glmnet.ts:1289
-      }  // glmnet.ts:1289
-      (t = (((s - js::get(path, js::ii(left)))) / ((js::get(path, js::ii((left + 1.0))) - js::get(path, js::ii(left))))));  // glmnet.ts:1290
+        left++;  // glmnet.ts:1382
+      }  // glmnet.ts:1382
+      (t = (((s - js::get(path, js::ii(left)))) / ((js::get(path, js::ii((left + 1.0))) - js::get(path, js::ii(left))))));  // glmnet.ts:1383
     }
   }
-  double right = js::Math::min((js::length(path) - 1.0), (left + 1.0));  // glmnet.ts:1292
-  js::Array<double> a0 = js::Array<double>::of_length(kCount);  // glmnet.ts:1293
-  js::Array<js::Array<double>> beta = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(kCount); });  // glmnet.ts:1294
+  double right = js::Math::min((js::length(path) - 1.0), (left + 1.0));  // glmnet.ts:1385
+  js::Array<double> a0 = js::Array<double>::of_length(kCount);  // glmnet.ts:1386
+  js::Array<js::Array<double>> beta = js::Array_from_length<js::Array<double>>(p, [&]() -> js::Array<double> { return js::Array<double>::of_length(kCount); });  // glmnet.ts:1387
   for (double k = 0.0; (k < kCount); k++) {
-    (js::ref(a0, js::ii(k)) = ((js::get(js::get_row(js::deref(fit, "a0")->a0, js::ii(k)), js::ii(left)) * ((1.0 - t))) + (js::get(js::get_row(js::deref(fit, "a0")->a0, js::ii(k)), js::ii(right)) * t)));  // glmnet.ts:1296
+    (js::ref(a0, js::ii(k)) = ((js::get(js::get_row(js::deref(fit, "a0")->a0, js::ii(k)), js::ii(left)) * ((1.0 - t))) + (js::get(js::get_row(js::deref(fit, "a0")->a0, js::ii(k)), js::ii(right)) * t)));  // glmnet.ts:1389
     for (double j = 0.0; (j < p); j++) {
-      (js::ref(js::ref_row(beta, js::ii(j)), js::ii(k)) = ((js::get(js::get_row(js::get_row(js::deref(fit, "beta")->beta, js::get(js::deref(js::deref(fit, "model")->model, "classes")->classes, js::ii(k))), js::ii(j)), js::ii(left)) * ((1.0 - t))) + (js::get(js::get_row(js::get_row(js::deref(fit, "beta")->beta, js::get(js::deref(js::deref(fit, "model")->model, "classes")->classes, js::ii(k))), js::ii(j)), js::ii(right)) * t)));  // glmnet.ts:1298
-    }  // glmnet.ts:1297
-  }  // glmnet.ts:1295
-  return [&]() { auto __o52 = js::make<::rs::_anon::interpolateMultinomial_Result>(); __o52->a0 = a0; __o52->beta = beta; return __o52; }();  // glmnet.ts:1302
+      (js::ref(js::ref_row(beta, js::ii(j)), js::ii(k)) = ((js::get(js::get_row(js::get_row(js::deref(fit, "beta")->beta, js::get(js::deref(js::deref(fit, "model")->model, "classes")->classes, js::ii(k))), js::ii(j)), js::ii(left)) * ((1.0 - t))) + (js::get(js::get_row(js::get_row(js::deref(fit, "beta")->beta, js::get(js::deref(js::deref(fit, "model")->model, "classes")->classes, js::ii(k))), js::ii(j)), js::ii(right)) * t)));  // glmnet.ts:1391
+    }  // glmnet.ts:1390
+  }  // glmnet.ts:1388
+  return [&]() { auto __o60 = js::make<::rs::_anon::interpolateMultinomial_Result>(); __o60->a0 = a0; __o60->beta = beta; return __o60; }();  // glmnet.ts:1395
 }
 
-// glmnet.ts:1318
+// glmnet.ts:1411
 std::variant<js::Array<js::Array<double>>, js::Dict<js::Array<js::Array<double>>>> glmnetCoef(const std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>& fit, js::Opt<std::variant<double, js::Array<double>>> s) {
-  (s = ::rs::internal::missing::naVectorized<js::Opt<std::variant<double, js::Array<double>>>>(s));  // glmnet.ts:1319
-  js::Array<double> values = (js::is_undefined(s) ? js::visit_ref<js::Array<double>>(fit, [&](const auto& __v53) -> const js::Array<double>& { return __v53->lambda; }) : (js::is_number(s) ? js::Array<double>{js::cast<double>(s)} : js::Array_from<double>(js::cast<js::Array<double>>(s))));  // glmnet.ts:1320
+  (s = ::rs::internal::missing::naVectorized<js::Opt<std::variant<double, js::Array<double>>>>(s));  // glmnet.ts:1412
+  js::Array<double> values = (js::is_undefined(s) ? js::visit_ref<js::Array<double>>(fit, [&](const auto& __v61) -> const js::Array<double>& { return __v61->lambda; }) : (js::is_number(s) ? js::Array<double>{js::cast<double>(s)} : js::Array_from<double>(js::cast<js::Array<double>>(s))));  // glmnet.ts:1413
   if (values.some([&](double v) -> bool { return (!((v > 0.0)) || !js::Number::isFinite(v)); })) {
-    throw js::RangeError(js::String("s must contain positive finite lambda values"));  // glmnet.ts:1321
-  }  // glmnet.ts:1321
-  if ((js::visit_ref<js::String>(fit, [&](const auto& __v54) -> const js::String& { return __v54->family; }) == std::string_view("multinomial", 11))) {
-    js::Dict<js::Array<js::Array<double>>> out = [&]() { js::Dict<js::Array<js::Array<double>>> __o56;  return __o56; }();  // glmnet.ts:1323
+    throw js::RangeError(js::String("s must contain positive finite lambda values"));  // glmnet.ts:1414
+  }  // glmnet.ts:1414
+  if ((js::visit_ref<js::String>(fit, [&](const auto& __v62) -> const js::String& { return __v62->family; }) == std::string_view("multinomial", 11))) {
+    js::Dict<js::Array<js::Array<double>>> out = [&]() { js::Dict<js::Array<js::Array<double>>> __o64;  return __o64; }();  // glmnet.ts:1416
     for (double k = 0.0; (k < js::length(js::deref(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit), "model")->model, "classes")->classes)); k++) {
-      js::String name = js::get(js::deref(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit), "model")->model, "classes")->classes, js::ii(k));  // glmnet.ts:1325
-      (js::ref(out, name) = js::array_lit<js::Array<double>>{js::cast<js::Array<double>>(values.map([&](double value) -> double { return js::get(js::deref(::rs::models::glmnet::interpolateMultinomial(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit)), value), "a0")->a0, js::ii(k)); })), js::spread(js::Array_from_length<js::Array<double>>(js::deref(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit), "model")->model, "columns")->columns, [&](js::Value _u, double j) -> js::Array<double> { return js::cast<js::Array<double>>(values.map([&](double value) -> double { return js::get(js::get_row(js::deref(::rs::models::glmnet::interpolateMultinomial(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit)), value), "beta")->beta, js::ii(j)), js::ii(k)); })); }))}.a);  // glmnet.ts:1326
-    }  // glmnet.ts:1324
-    return js::cast<std::variant<js::Array<js::Array<double>>, js::Dict<js::Array<js::Array<double>>>>>(out);  // glmnet.ts:1332
-  }  // glmnet.ts:1322
+      js::String name = js::get(js::deref(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit), "model")->model, "classes")->classes, js::ii(k));  // glmnet.ts:1418
+      (js::ref(out, name) = js::array_lit<js::Array<double>>{js::cast<js::Array<double>>(values.map([&](double value) -> double { return js::get(js::deref(::rs::models::glmnet::interpolateMultinomial(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit)), value), "a0")->a0, js::ii(k)); })), js::spread(js::Array_from_length<js::Array<double>>(js::deref(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit), "model")->model, "columns")->columns, [&](js::Value _u, double j) -> js::Array<double> { return js::cast<js::Array<double>>(values.map([&](double value) -> double { return js::get(js::get_row(js::deref(::rs::models::glmnet::interpolateMultinomial(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit)), value), "beta")->beta, js::ii(j)), js::ii(k)); })); }))}.a);  // glmnet.ts:1419
+    }  // glmnet.ts:1417
+    return js::cast<std::variant<js::Array<js::Array<double>>, js::Dict<js::Array<js::Array<double>>>>>(out);  // glmnet.ts:1425
+  }  // glmnet.ts:1415
   return js::cast<std::variant<js::Array<js::Array<double>>, js::Dict<js::Array<js::Array<double>>>>>(js::cast<js::Array<js::Array<double>>>(values.map([&](double v) -> js::Array<double> {
-  js::Obj<::rs::_anon::interpolate_Result> result = ::rs::models::glmnet::interpolate(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(fit)), v);  // glmnet.ts:1334
-  return js::array_lit<double>{js::deref(result, "a0")->a0, js::spread(js::deref(result, "beta")->beta)}.a;  // glmnet.ts:1334
-})));  // glmnet.ts:1334
+  js::Obj<::rs::_anon::interpolate_Result> result = ::rs::models::glmnet::interpolate(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(fit)), v);  // glmnet.ts:1427
+  return js::array_lit<double>{js::deref(result, "a0")->a0, js::spread(js::deref(result, "beta")->beta)}.a;  // glmnet.ts:1427
+})));  // glmnet.ts:1427
 }
 
-// glmnet.ts:1367
+// glmnet.ts:1460
 std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>, js::Array<js::Array<js::String>>> glmnetPredict(const std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>& fit, js::Array<js::Array<double>> newx, const js::Opt<js::Obj<::rs::models::glmnet::GlmnetPredictOptions>>& options__arg) {
-  js::Obj<::rs::models::glmnet::GlmnetPredictOptions> options = js::defaulted<js::Obj<::rs::models::glmnet::GlmnetPredictOptions>>(options__arg, [&]() { return [&]() { auto __o58 = js::make<::rs::models::glmnet::GlmnetPredictOptions>();  return __o58; }(); });
-  if (!js::options_known(options, ::rs::models::glmnet::GLMNET_PREDICT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmnet::GLMNET_PREDICT_KEYS), js::arg_copy(js::String("glmnetPredict"))); }  // glmnet.ts:1371
-  if (js::Value __c59 = js::string_option(options, js::String("type")); !js::is_undefined(__c59)) { ::rs::internal::checkOptions::checkOptionChoice(__c59, js::arg_copy(js::String("type")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmnet::GLMNET_PREDICT_TYPE_VALUES), js::arg_copy(js::String("glmnetPredict")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("link"), js::String("response"), js::String("class")}))); }  // glmnet.ts:1372
-  (newx = js::na_numbers(newx, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(newx); }));  // glmnet.ts:1373
-  (options = js::na_options(options, {"s", "offset"}, [&]() -> js::Obj<::rs::models::glmnet::GlmnetPredictOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::glmnet::GlmnetPredictOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("s"), js::String("offset")})); }));  // glmnet.ts:1374
-  (newx = ::rs::internal::missing::naCells<js::Array<js::Array<double>>>(newx));  // glmnet.ts:1375
-  if (newx.some([&](js::Array<double> r) -> bool { return ((js::length(r) != js::visit_as<double>(js::visit_as<std::variant<js::Obj<::rs::_anon::GlmnetMultinomialResult_model>, js::Obj<::rs::_anon::GlmnetScalarResult_model>>>(fit, [&](const auto& __v60) { return __v60->model; }), [&](const auto& __v61) { return __v61->columns; })) || r.some([&](double v) -> bool { return !js::Number::isFinite(v); })); })) {
-    throw js::RangeError(js::String("newx must be finite and have the fitted number of columns"));  // glmnet.ts:1376
-  }  // glmnet.ts:1376
-  js::Array<double> values = (js::is_undefined(js::deref(options, "s")->s) ? js::visit_ref<js::Array<double>>(fit, [&](const auto& __v62) -> const js::Array<double>& { return __v62->lambda; }).slice() : (js::is_number(js::deref(options, "s")->s) ? js::Array<double>{js::cast<double>(js::deref(options, "s")->s)} : js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "s")->s))));  // glmnet.ts:1377
-  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("link"); });  // glmnet.ts:1379
+  js::Obj<::rs::models::glmnet::GlmnetPredictOptions> options = js::defaulted<js::Obj<::rs::models::glmnet::GlmnetPredictOptions>>(options__arg, [&]() { return [&]() { auto __o66 = js::make<::rs::models::glmnet::GlmnetPredictOptions>();  return __o66; }(); });
+  if (!js::options_known(options, ::rs::models::glmnet::GLMNET_PREDICT_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmnet::GLMNET_PREDICT_KEYS), js::arg_copy(js::String("glmnetPredict"))); }  // glmnet.ts:1464
+  if (js::Value __c67 = js::string_option(options, js::String("type")); !js::is_undefined(__c67)) { ::rs::internal::checkOptions::checkOptionChoice(__c67, js::arg_copy(js::String("type")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmnet::GLMNET_PREDICT_TYPE_VALUES), js::arg_copy(js::String("glmnetPredict")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("link"), js::String("response"), js::String("class")}))); }  // glmnet.ts:1465
+  (newx = js::na_numbers(newx, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(newx); }));  // glmnet.ts:1466
+  (options = js::na_options(options, {"s", "offset"}, [&]() -> js::Obj<::rs::models::glmnet::GlmnetPredictOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::glmnet::GlmnetPredictOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("s"), js::String("offset")})); }));  // glmnet.ts:1467
+  (newx = ::rs::internal::missing::naCells<js::Array<js::Array<double>>>(newx));  // glmnet.ts:1468
+  if (newx.some([&](js::Array<double> r) -> bool { return ((js::length(r) != js::visit_as<double>(js::visit_as<std::variant<js::Obj<::rs::_anon::GlmnetMultinomialResult_model>, js::Obj<::rs::_anon::GlmnetScalarResult_model>>>(fit, [&](const auto& __v68) { return __v68->model; }), [&](const auto& __v69) { return __v69->columns; })) || r.some([&](double v) -> bool { return !js::Number::isFinite(v); })); })) {
+    throw js::RangeError(js::String("newx must be finite and have the fitted number of columns"));  // glmnet.ts:1469
+  }  // glmnet.ts:1469
+  js::Array<double> values = (js::is_undefined(js::deref(options, "s")->s) ? js::visit_ref<js::Array<double>>(fit, [&](const auto& __v70) -> const js::Array<double>& { return __v70->lambda; }).slice() : (js::is_number(js::deref(options, "s")->s) ? js::Array<double>{js::cast<double>(js::deref(options, "s")->s)} : js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "s")->s))));  // glmnet.ts:1470
+  js::String type = js::nullish<js::String>(js::deref(options, "type")->type, [&]() { return js::String("link"); });  // glmnet.ts:1472
   if (values.some([&](double v) -> bool { return (!((v > 0.0)) || !js::Number::isFinite(v)); })) {
-    throw js::RangeError(js::String("s must contain positive finite lambda values"));  // glmnet.ts:1380
-  }  // glmnet.ts:1380
-  if ((((js::visit_ref<js::String>(fit, [&](const auto& __v63) -> const js::String& { return __v63->family; }) != std::string_view("multinomial", 11)) && (type == std::string_view("class", 5))) && (js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(fit), "family")->family != std::string_view("binomial", 8)))) {
-    throw js::RangeError(js::String("type=class is available only for binomial and multinomial models"));  // glmnet.ts:1381
-  }  // glmnet.ts:1381
-  if ((js::visit_ref<js::String>(fit, [&](const auto& __v64) -> const js::String& { return __v64->family; }) == std::string_view("multinomial", 11))) {
+    throw js::RangeError(js::String("s must contain positive finite lambda values"));  // glmnet.ts:1473
+  }  // glmnet.ts:1473
+  if ((((js::visit_ref<js::String>(fit, [&](const auto& __v71) -> const js::String& { return __v71->family; }) != std::string_view("multinomial", 11)) && (type == std::string_view("class", 5))) && (js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(fit), "family")->family != std::string_view("binomial", 8)))) {
+    throw js::RangeError(js::String("type=class is available only for binomial and multinomial models"));  // glmnet.ts:1474
+  }  // glmnet.ts:1474
+  if ((js::visit_ref<js::String>(fit, [&](const auto& __v72) -> const js::String& { return __v72->family; }) == std::string_view("multinomial", 11))) {
     if (js::truthy(js::logical_and<js::Opt<bool>>(js::deref(options, "offset")->offset, [&]() { return js::cast<js::Opt<bool>>((js::length_as<js::Array<double>>(js::deref(options, "offset")->offset) != js::length(newx))); }))) {
-      throw js::RangeError(js::String("offset length must match newx"));  // glmnet.ts:1383
-    }  // glmnet.ts:1383
-    if (js::truthy([&]() -> js::Opt<bool> { auto __o65 = js::deref(options, "offset")->offset; if (js::is_nullish(__o65)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(__o65).some([&](double v) -> bool { return (v != 0.0); })); }())) {
-      throw js::RangeError(js::String("multinomial offsets must be class-specific"));  // glmnet.ts:1384
-    }  // glmnet.ts:1384
+      throw js::RangeError(js::String("offset length must match newx"));  // glmnet.ts:1476
+    }  // glmnet.ts:1476
+    if (js::truthy([&]() -> js::Opt<bool> { auto __o73 = js::deref(options, "offset")->offset; if (js::is_nullish(__o73)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::cast<js::Array<double>>(__o73).some([&](double v) -> bool { return (v != 0.0); })); }())) {
+      throw js::RangeError(js::String("multinomial offsets must be class-specific"));  // glmnet.ts:1477
+    }  // glmnet.ts:1477
     if ((type == std::string_view("nonzero", 7))) {
       return js::cast<std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>, js::Array<js::Array<js::String>>>>(js::cast<js::Array<js::Array<js::Array<double>>>>(values.map([&](double s) -> js::Array<js::Array<double>> {
-  js::Obj<::rs::_anon::interpolateMultinomial_Result> result = ::rs::models::glmnet::interpolateMultinomial(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit)), s);  // glmnet.ts:1386
-  return js::cast<js::Array<js::Array<double>>>(js::deref(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit), "model")->model, "classes")->classes.map([&](js::String _u, double k) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(result, "beta")->beta.map([&](js::Array<double> row, double j) -> double { return (!js::seq(js::get_opt(row, js::ii(k)), 0.0) ? (j + 1.0) : 0.0); })).filter([&](double v) -> bool { return (v != 0.0); }); }));  // glmnet.ts:1387
-})));  // glmnet.ts:1385
-    }  // glmnet.ts:1385
+  js::Obj<::rs::_anon::interpolateMultinomial_Result> result = ::rs::models::glmnet::interpolateMultinomial(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit)), s);  // glmnet.ts:1479
+  return js::cast<js::Array<js::Array<double>>>(js::deref(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit), "model")->model, "classes")->classes.map([&](js::String _u, double k) -> js::Array<double> { return js::cast<js::Array<double>>(js::deref(result, "beta")->beta.map([&](js::Array<double> row, double j) -> double { return (!js::seq(js::get_opt(row, js::ii(k)), 0.0) ? (j + 1.0) : 0.0); })).filter([&](double v) -> bool { return (v != 0.0); }); }));  // glmnet.ts:1480
+})));  // glmnet.ts:1478
+    }  // glmnet.ts:1478
     if ((type == std::string_view("class", 5))) {
       return js::cast<std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>, js::Array<js::Array<js::String>>>>(js::cast<js::Array<js::Array<js::String>>>(values.map([&](double s) -> js::Array<js::String> { return js::cast<js::Array<js::String>>(newx.map([&](js::Array<double> row) -> js::String {
-  js::Obj<::rs::_anon::interpolateMultinomial_Result> result = ::rs::models::glmnet::interpolateMultinomial(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit)), s);  // glmnet.ts:1390
-  double best = 0.0;  // glmnet.ts:1391
-  double bestEta = (-js::Infinity);  // glmnet.ts:1391
+  js::Obj<::rs::_anon::interpolateMultinomial_Result> result = ::rs::models::glmnet::interpolateMultinomial(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit)), s);  // glmnet.ts:1483
+  double best = 0.0;  // glmnet.ts:1484
+  double bestEta = (-js::Infinity);  // glmnet.ts:1484
   for (double k = 0.0; (k < js::length(js::deref(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit), "model")->model, "classes")->classes)); k++) {
-    double eta = js::get(js::deref(result, "a0")->a0, js::ii(k));  // glmnet.ts:1393
+    double eta = js::get(js::deref(result, "a0")->a0, js::ii(k));  // glmnet.ts:1486
     for (double j = 0.0; (j < js::deref(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit), "model")->model, "columns")->columns); j++) {
-      (eta += (js::get(row, js::ii(j)) * js::get(js::get_row(js::deref(result, "beta")->beta, js::ii(j)), js::ii(k))));  // glmnet.ts:1394
-    }  // glmnet.ts:1394
+      (eta += (js::get(row, js::ii(j)) * js::get(js::get_row(js::deref(result, "beta")->beta, js::ii(j)), js::ii(k))));  // glmnet.ts:1487
+    }  // glmnet.ts:1487
     if ((eta > bestEta)) {
-      (bestEta = eta);  // glmnet.ts:1395
-      (best = k);  // glmnet.ts:1395
-    }  // glmnet.ts:1395
-  }  // glmnet.ts:1392
-  return js::get(js::deref(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit), "model")->model, "classes")->classes, js::ii(best));  // glmnet.ts:1397
-})); })));  // glmnet.ts:1389
-    }  // glmnet.ts:1389
+      (bestEta = eta);  // glmnet.ts:1488
+      (best = k);  // glmnet.ts:1488
+    }  // glmnet.ts:1488
+  }  // glmnet.ts:1485
+  return js::get(js::deref(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit), "model")->model, "classes")->classes, js::ii(best));  // glmnet.ts:1490
+})); })));  // glmnet.ts:1482
+    }  // glmnet.ts:1482
     return js::cast<std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>, js::Array<js::Array<js::String>>>>(js::cast<js::Array<js::Array<js::Array<double>>>>(values.map([&](double s) -> js::Array<js::Array<double>> { return js::cast<js::Array<js::Array<double>>>(newx.map([&](js::Array<double> row) -> js::Array<double> {
-  js::Obj<::rs::_anon::interpolateMultinomial_Result> result = ::rs::models::glmnet::interpolateMultinomial(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit)), s);  // glmnet.ts:1400
+  js::Obj<::rs::_anon::interpolateMultinomial_Result> result = ::rs::models::glmnet::interpolateMultinomial(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit)), s);  // glmnet.ts:1493
   js::Array<double> eta = js::cast<js::Array<double>>(js::deref(result, "a0")->a0.map([&](double v, double k) -> double {
-  double out = v;  // glmnet.ts:1402
+  double out = v;  // glmnet.ts:1495
   for (double j = 0.0; (j < js::deref(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>>(fit), "model")->model, "columns")->columns); j++) {
-    (out += (js::get(row, js::ii(j)) * js::get(js::get_row(js::deref(result, "beta")->beta, js::ii(j)), js::ii(k))));  // glmnet.ts:1403
-  }  // glmnet.ts:1403
-  return out;  // glmnet.ts:1404
-}));  // glmnet.ts:1401
-  double maxEta = (-js::Infinity);  // glmnet.ts:1406
+    (out += (js::get(row, js::ii(j)) * js::get(js::get_row(js::deref(result, "beta")->beta, js::ii(j)), js::ii(k))));  // glmnet.ts:1496
+  }  // glmnet.ts:1496
+  return out;  // glmnet.ts:1497
+}));  // glmnet.ts:1494
+  double maxEta = (-js::Infinity);  // glmnet.ts:1499
   for (double v : js::arg_copy(eta)) {
-    (maxEta = js::Math::max(maxEta, v));  // glmnet.ts:1406
-  }  // glmnet.ts:1406
-  double denominator = 0.0;  // glmnet.ts:1407
+    (maxEta = js::Math::max(maxEta, v));  // glmnet.ts:1499
+  }  // glmnet.ts:1499
+  double denominator = 0.0;  // glmnet.ts:1500
   for (double v : js::arg_copy(eta)) {
-    (denominator += js::Math::exp((v - maxEta)));  // glmnet.ts:1407
-  }  // glmnet.ts:1407
-  js::Array<double> probabilities = js::cast<js::Array<double>>(eta.map([&](double v) -> double { return (js::Math::exp((v - maxEta)) / denominator); }));  // glmnet.ts:1408
-  return ((type == std::string_view("response", 8)) ? probabilities : eta);  // glmnet.ts:1409
-})); })));  // glmnet.ts:1399
-  }  // glmnet.ts:1382
+    (denominator += js::Math::exp((v - maxEta)));  // glmnet.ts:1500
+  }  // glmnet.ts:1500
+  js::Array<double> probabilities = js::cast<js::Array<double>>(eta.map([&](double v) -> double { return (js::Math::exp((v - maxEta)) / denominator); }));  // glmnet.ts:1501
+  return ((type == std::string_view("response", 8)) ? probabilities : eta);  // glmnet.ts:1502
+})); })));  // glmnet.ts:1492
+  }  // glmnet.ts:1475
   if ((type == std::string_view("nonzero", 7))) {
     return js::cast<std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>, js::Array<js::Array<js::String>>>>(js::cast<js::Array<js::Array<double>>>(values.map([&](double s) -> js::Array<double> {
-  js::Obj<::rs::_anon::interpolate_Result> result = ::rs::models::glmnet::interpolate(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(fit)), s);  // glmnet.ts:1413
-  js::Array<double> indices = js::Array<double>{};  // glmnet.ts:1413
+  js::Obj<::rs::_anon::interpolate_Result> result = ::rs::models::glmnet::interpolate(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(fit)), s);  // glmnet.ts:1506
+  js::Array<double> indices = js::Array<double>{};  // glmnet.ts:1506
   for (double j = 0.0; (j < js::length(js::deref(result, "beta")->beta)); j++) {
     if (!js::seq(js::get_opt(js::deref(result, "beta")->beta, js::ii(j)), 0.0)) {
-      indices.push((j + 1.0));  // glmnet.ts:1414
-    }  // glmnet.ts:1414
-  }  // glmnet.ts:1414
-  return indices;  // glmnet.ts:1415
-})));  // glmnet.ts:1412
-  }  // glmnet.ts:1412
+      indices.push((j + 1.0));  // glmnet.ts:1507
+    }  // glmnet.ts:1507
+  }  // glmnet.ts:1507
+  return indices;  // glmnet.ts:1508
+})));  // glmnet.ts:1505
+  }  // glmnet.ts:1505
   if ((js::is_undefined(js::deref(options, "offset")->offset) && js::deref(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(fit), "model")->model, "offset")->offset.some([&](double v) -> bool { return (v != 0.0); }))) {
-    throw js::RangeError(js::String("the fit used an offset: give the offset of the rows of newx (option offset)"));  // glmnet.ts:1419
-  }  // glmnet.ts:1418
-  js::Array<double> offset = js::nullish<js::Array<double>>(js::deref(options, "offset")->offset, [&]() { return js::Array<double>::of_length(js::length(newx)).fill(0.0); });  // glmnet.ts:1421
+    throw js::RangeError(js::String("the fit used an offset: give the offset of the rows of newx (option offset)"));  // glmnet.ts:1512
+  }  // glmnet.ts:1511
+  js::Array<double> offset = js::nullish<js::Array<double>>(js::deref(options, "offset")->offset, [&]() { return js::Array<double>::of_length(js::length(newx)).fill(0.0); });  // glmnet.ts:1514
   if ((js::length(offset) != js::length(newx))) {
-    throw js::RangeError(js::String("offset length must match newx"));  // glmnet.ts:1422
-  }  // glmnet.ts:1422
+    throw js::RangeError(js::String("offset length must match newx"));  // glmnet.ts:1515
+  }  // glmnet.ts:1515
   return js::cast<std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>, js::Array<js::Array<js::String>>>>(js::cast<js::Array<js::Array<double>>>(values.map([&](double s) -> js::Array<double> {
-  js::Obj<::rs::_anon::interpolate_Result> result = ::rs::models::glmnet::interpolate(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(fit)), s);  // glmnet.ts:1424
+  js::Obj<::rs::_anon::interpolate_Result> result = ::rs::models::glmnet::interpolate(js::arg_copy(js::alt<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(fit)), s);  // glmnet.ts:1517
   return js::cast<js::Array<double>>(newx.map([&](js::Array<double> row, double i) -> double {
-  double eta = ((js::deref(result, "a0")->a0 + js::get(offset, js::ii(i))) + js::cast<double>(row.reduce([&](double v, double z, double j) -> double { return (v + (z * js::get(js::deref(result, "beta")->beta, js::ii(j)))); }, 0.0)));  // glmnet.ts:1426
+  double eta = ((js::deref(result, "a0")->a0 + js::get(offset, js::ii(i))) + js::cast<double>(row.reduce([&](double v, double z, double j) -> double { return (v + (z * js::get(js::deref(result, "beta")->beta, js::ii(j)))); }, 0.0)));  // glmnet.ts:1519
   if ((type == std::string_view("response", 8))) {
-    return ::rs::models::glmnet::inverseLink(eta, js::arg_copy(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(fit), "family")->family));  // glmnet.ts:1427
-  }  // glmnet.ts:1427
+    return ::rs::models::glmnet::inverseLink(eta, js::arg_copy(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(fit), "family")->family));  // glmnet.ts:1520
+  }  // glmnet.ts:1520
   if ((type == std::string_view("class", 5))) {
-    return ((::rs::models::glmnet::inverseLink(eta, js::arg_copy(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(fit), "family")->family)) > 0.5) ? 1.0 : 0.0);  // glmnet.ts:1428
-  }  // glmnet.ts:1428
-  return eta;  // glmnet.ts:1429
-}));  // glmnet.ts:1425
-})));  // glmnet.ts:1423
+    return ((::rs::models::glmnet::inverseLink(eta, js::arg_copy(js::deref(js::alt<js::Obj<::rs::models::glmnet::GlmnetScalarResult>>(fit), "family")->family)) > 0.5) ? 1.0 : 0.0);  // glmnet.ts:1521
+  }  // glmnet.ts:1521
+  return eta;  // glmnet.ts:1522
+}));  // glmnet.ts:1518
+})));  // glmnet.ts:1516
 }
 
-// glmnet.ts:1438
+// glmnet.ts:1531
 js::Obj<::rs::models::glmnet::CvGlmnetResult> cvGlmnetMultinomial(const js::Array<js::Array<double>>& x, const js::Array<js::String>& y, const js::Obj<::rs::models::glmnet::CvGlmnetOptions>& options, js::Opt<bool> numericClasses__arg, const js::Opt<js::Array<js::String>>& order) {
   bool numericClasses = js::defaulted<bool>(numericClasses__arg, [&]() { return false; });
   if ((!js::truthy(js::deref(options, "foldid")->foldid) || (js::length(js::deref(options, "foldid")->foldid) != js::length(y)))) {
-    throw js::RangeError(js::String("foldid is required and must match y"));  // glmnet.ts:1442
-  }  // glmnet.ts:1442
-  js::Array<double> foldid = js::Array_from<double>(js::deref(options, "foldid")->foldid);  // glmnet.ts:1443
-  js::Array<double> folds = js::Array_from<double>(js::Set<double>(foldid)).sort([&](double a, double b) -> double { return (a - b); });  // glmnet.ts:1443
+    throw js::RangeError(js::String("foldid is required and must match y"));  // glmnet.ts:1535
+  }  // glmnet.ts:1535
+  js::Array<double> foldid = js::Array_from<double>(js::deref(options, "foldid")->foldid);  // glmnet.ts:1536
+  js::Array<double> folds = js::Array_from<double>(js::Set<double>(foldid)).sort([&](double a, double b) -> double { return (a - b); });  // glmnet.ts:1536
   if (foldid.some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); }))) {
-    throw js::RangeError(::rs::models::glmnet::MISSING_FOLD);  // glmnet.ts:1444
-  }  // glmnet.ts:1444
+    throw js::RangeError(::rs::models::glmnet::MISSING_FOLD);  // glmnet.ts:1537
+  }  // glmnet.ts:1537
   if ((js::length(folds) < 3.0)) {
-    throw js::RangeError(js::String("at least three folds are required"));  // glmnet.ts:1445
-  }  // glmnet.ts:1445
-  js::Obj<::rs::models::glmnet::GlmnetMultinomialResult> fit = ::rs::models::glmnet::glmnetMultinomial(x, y, js::cast<js::Obj<::rs::models::glmnet::GlmnetOptions>>(options), js::cast<js::Opt<bool>>(numericClasses), order);  // glmnet.ts:1446
-  js::Array<js::String> classes = js::deref(js::deref(fit, "model")->model, "classes")->classes;  // glmnet.ts:1446
-  js::Array<js::String> warnings = js::deref(fit, "warnings")->warnings.slice();  // glmnet.ts:1448
-  js::String measure = js::nullish<js::String>(js::deref(options, "typeMeasure")->typeMeasure, [&]() { return js::String("deviance"); });  // glmnet.ts:1451
+    throw js::RangeError(js::String("at least three folds are required"));  // glmnet.ts:1538
+  }  // glmnet.ts:1538
+  js::Obj<::rs::models::glmnet::GlmnetMultinomialResult> fit = ::rs::models::glmnet::glmnetMultinomial(x, y, js::cast<js::Obj<::rs::models::glmnet::GlmnetOptions>>(options), js::cast<js::Opt<bool>>(numericClasses), order);  // glmnet.ts:1539
+  js::Array<js::String> classes = js::deref(js::deref(fit, "model")->model, "classes")->classes;  // glmnet.ts:1539
+  js::Array<js::String> warnings = js::deref(fit, "warnings")->warnings.slice();  // glmnet.ts:1541
+  js::String measure = js::nullish<js::String>(js::deref(options, "typeMeasure")->typeMeasure, [&]() { return js::String("deviance"); });  // glmnet.ts:1544
   if ((measure == std::string_view("auc", 3))) {
-    warnings.push(js::String("Only deviance, class, mse, mae available as type.measure for Multinomial models; deviance used instead"));  // glmnet.ts:1453
-    (measure = js::String("deviance"));  // glmnet.ts:1454
-  }  // glmnet.ts:1452
-  js::Array<js::Obj<::rs::_anon::cvGlmnetMultinomial_foldFitsItem>> foldFits = js::Array<js::Obj<::rs::_anon::cvGlmnetMultinomial_foldFitsItem>>{};  // glmnet.ts:1456
+    warnings.push(js::String("Only deviance, class, mse, mae available as type.measure for Multinomial models; deviance used instead"));  // glmnet.ts:1546
+    (measure = js::String("deviance"));  // glmnet.ts:1547
+  }  // glmnet.ts:1545
+  js::Array<js::Obj<::rs::_anon::cvGlmnetMultinomial_foldFitsItem>> foldFits = js::Array<js::Obj<::rs::_anon::cvGlmnetMultinomial_foldFitsItem>>{};  // glmnet.ts:1549
   for (double fold : js::arg_copy(folds)) {
-    js::Array<double> train = js::cast<js::Array<double>>(y.map([&](js::String _u, double i) -> double { return i; })).filter([&](double i) -> bool { return !js::seq(js::get_opt(foldid, i), fold); });  // glmnet.ts:1462
-    js::Array<double> test = js::cast<js::Array<double>>(y.map([&](js::String _u, double i) -> double { return i; })).filter([&](double i) -> bool { return js::seq(js::get_opt(foldid, i), fold); });  // glmnet.ts:1463
-    js::Obj<::rs::models::glmnet::GlmnetOptions> subOptions = [&]() { auto __o66 = js::make<::rs::models::glmnet::GlmnetOptions>(); js::spread_fields(__o66, options); if (js::is_undefined(js::deref(options, "weights")->weights)) {  } else { __o66->weights = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(train.map([&](double i) -> double { return js::get_elem<double>(js::deref(options, "weights")->weights, i); }))); } return __o66; }();  // glmnet.ts:1464
-    js::Obj<::rs::models::glmnet::GlmnetMultinomialResult> sub = [&]() -> js::Obj<::rs::models::glmnet::GlmnetMultinomialResult> { auto __arg68 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(train.map([&](double i) -> js::Array<double> { return js::get(x, i); }))); auto __arg69 = js::arg_copy(js::cast<js::Array<js::String>>(train.map([&](double i) -> js::String { return js::get(y, i); }))); auto __arg70 = subOptions; auto __arg71 = js::cast<js::Opt<bool>>(numericClasses); auto __arg72 = js::arg_copy([&]() -> js::Opt<js::Array<js::String>> { auto __o67 = order; if (js::is_nullish(__o67)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(__o67).filter([&](js::String c) -> bool { return train.some([&](double i) -> bool { return js::seq(js::get_opt(y, i), c); }); })); }()); return ::rs::models::glmnet::glmnetMultinomial(__arg68, __arg69, __arg70, __arg71, __arg72); }();  // glmnet.ts:1467
+    js::Array<double> train = js::cast<js::Array<double>>(y.map([&](js::String _u, double i) -> double { return i; })).filter([&](double i) -> bool { return !js::seq(js::get_opt(foldid, i), fold); });  // glmnet.ts:1555
+    js::Array<double> test = js::cast<js::Array<double>>(y.map([&](js::String _u, double i) -> double { return i; })).filter([&](double i) -> bool { return js::seq(js::get_opt(foldid, i), fold); });  // glmnet.ts:1556
+    js::Obj<::rs::models::glmnet::GlmnetOptions> subOptions = [&]() { auto __o74 = js::make<::rs::models::glmnet::GlmnetOptions>(); js::spread_fields(__o74, options); if (js::is_undefined(js::deref(options, "weights")->weights)) {  } else { __o74->weights = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(train.map([&](double i) -> double { return js::get_elem<double>(js::deref(options, "weights")->weights, i); }))); } return __o74; }();  // glmnet.ts:1557
+    js::Obj<::rs::models::glmnet::GlmnetMultinomialResult> sub = [&]() -> js::Obj<::rs::models::glmnet::GlmnetMultinomialResult> { auto __arg76 = js::arg_copy(js::cast<js::Array<js::Array<double>>>(train.map([&](double i) -> js::Array<double> { return js::get(x, i); }))); auto __arg77 = js::arg_copy(js::cast<js::Array<js::String>>(train.map([&](double i) -> js::String { return js::get(y, i); }))); auto __arg78 = subOptions; auto __arg79 = js::cast<js::Opt<bool>>(numericClasses); auto __arg80 = js::arg_copy([&]() -> js::Opt<js::Array<js::String>> { auto __o75 = order; if (js::is_nullish(__o75)) return js::cast<js::Opt<js::Array<js::String>>>(js::undefined); return js::cast<js::Opt<js::Array<js::String>>>(js::cast<js::Array<js::String>>(__o75).filter([&](js::String c) -> bool { return train.some([&](double i) -> bool { return js::seq(js::get_opt(y, i), c); }); })); }()); return ::rs::models::glmnet::glmnetMultinomial(__arg76, __arg77, __arg78, __arg79, __arg80); }();  // glmnet.ts:1560
     for (js::String w : js::arg_copy(js::deref(sub, "warnings")->warnings)) {
       if (!warnings.includes(w)) {
-        warnings.push(w);  // glmnet.ts:1469
-      }  // glmnet.ts:1469
-    }  // glmnet.ts:1469
-    foldFits.push([&]() { auto __o73 = js::make<::rs::_anon::cvGlmnetMultinomial_foldFitsItem>(); __o73->test = test; __o73->fit = sub; return __o73; }());  // glmnet.ts:1470
-  }  // glmnet.ts:1461
-  js::Array<double> lambda = js::deref(fit, "lambda")->lambda.slice();  // glmnet.ts:1472
-  js::Array<js::Array<js::Array<double>>> predictions = js::Array_from_length<js::Array<js::Array<double>>>(js::length(y), [&]() -> js::Array<js::Array<double>> { return js::Array_from_length<js::Array<double>>(js::length(lambda), [&]() -> js::Array<double> { return js::Array<double>::of_length(js::length(classes)).fill(js::NaN); }); });  // glmnet.ts:1473
+        warnings.push(w);  // glmnet.ts:1562
+      }  // glmnet.ts:1562
+    }  // glmnet.ts:1562
+    foldFits.push([&]() { auto __o81 = js::make<::rs::_anon::cvGlmnetMultinomial_foldFitsItem>(); __o81->test = test; __o81->fit = sub; return __o81; }());  // glmnet.ts:1563
+  }  // glmnet.ts:1554
+  js::Array<double> lambda = js::deref(fit, "lambda")->lambda.slice();  // glmnet.ts:1565
+  js::Array<js::Array<js::Array<double>>> predictions = js::Array_from_length<js::Array<js::Array<double>>>(js::length(y), [&]() -> js::Array<js::Array<double>> { return js::Array_from_length<js::Array<double>>(js::length(lambda), [&]() -> js::Array<double> { return js::Array<double>::of_length(js::length(classes)).fill(js::NaN); }); });  // glmnet.ts:1566
   for (js::Obj<::rs::_anon::cvGlmnetMultinomial_foldFitsItem> foldFit : js::arg_copy(foldFits)) {
-    js::Array<js::Array<js::Array<double>>> pred = js::cast<js::Array<js::Array<js::Array<double>>>>(::rs::models::glmnet::glmnetPredict(js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(js::deref(foldFit, "fit")->fit)), js::cast<js::Array<js::Array<double>>>(js::deref(foldFit, "test")->test.map([&](double i) -> js::Array<double> { return js::get(x, i); })), js::cast<js::Opt<js::Obj<::rs::models::glmnet::GlmnetPredictOptions>>>([&]() { auto __o74 = js::make<::rs::_anon::cvGlmnetMultinomial_Obj>(); __o74->s = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(lambda); __o74->type = js::cast<js::Opt<js::String>>(js::String("response")); return __o74; }())));  // glmnet.ts:1476
+    js::Array<js::Array<js::Array<double>>> pred = js::cast<js::Array<js::Array<js::Array<double>>>>(::rs::models::glmnet::glmnetPredict(js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(js::deref(foldFit, "fit")->fit)), js::cast<js::Array<js::Array<double>>>(js::deref(foldFit, "test")->test.map([&](double i) -> js::Array<double> { return js::get(x, i); })), js::cast<js::Opt<js::Obj<::rs::models::glmnet::GlmnetPredictOptions>>>([&]() { auto __o82 = js::make<::rs::_anon::cvGlmnetMultinomial_Obj>(); __o82->s = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(lambda); __o82->type = js::cast<js::Opt<js::String>>(js::String("response")); return __o82; }())));  // glmnet.ts:1569
     for (double i = 0.0; (i < js::length(js::deref(foldFit, "test")->test)); i++) {
       for (double k = 0.0; (k < js::length(lambda)); k++) {
-        (js::ref(js::ref_row(predictions, js::get(js::deref(foldFit, "test")->test, js::ii(i))), js::ii(k)) = js::get(js::get_row(pred, js::ii(k)), js::ii(i)).slice());  // glmnet.ts:1478
-      }  // glmnet.ts:1477
-    }  // glmnet.ts:1477
-  }  // glmnet.ts:1475
-  bool grouped = js::nullish<bool>(js::deref(options, "grouped")->grouped, [&]() { return true; });  // glmnet.ts:1480
+        (js::ref(js::ref_row(predictions, js::get(js::deref(foldFit, "test")->test, js::ii(i))), js::ii(k)) = js::get(js::get_row(pred, js::ii(k)), js::ii(i)).slice());  // glmnet.ts:1571
+      }  // glmnet.ts:1570
+    }  // glmnet.ts:1570
+  }  // glmnet.ts:1568
+  bool grouped = js::nullish<bool>(js::deref(options, "grouped")->grouped, [&]() { return true; });  // glmnet.ts:1573
   if ((grouped && ((js::length(y) / js::length(folds)) < 3.0))) {
-    warnings.push(::rs::models::glmnet::GROUPED_ENFORCED);  // glmnet.ts:1482
-    (grouped = false);  // glmnet.ts:1483
-  }  // glmnet.ts:1481
+    warnings.push(::rs::models::glmnet::GROUPED_ENFORCED);  // glmnet.ts:1575
+    (grouped = false);  // glmnet.ts:1576
+  }  // glmnet.ts:1574
   auto observationLoss = [&](double i, double lambdaIndex) -> double {
-  js::Array<double> probs = js::get(js::get_row(predictions, i), lambdaIndex);  // glmnet.ts:1486
-  double observed = classes.indexOf(js::get(y, i));  // glmnet.ts:1486
+  js::Array<double> probs = js::get(js::get_row(predictions, i), lambdaIndex);  // glmnet.ts:1579
+  double observed = classes.indexOf(js::get(y, i));  // glmnet.ts:1579
   if ((measure == std::string_view("class", 5))) {
-    double best = 0.0;  // glmnet.ts:1488
+    double best = 0.0;  // glmnet.ts:1581
     for (double k = 1.0; (k < js::length(probs)); k++) {
       if ((js::get(probs, js::ii(k)) > js::get(probs, js::ii(best)))) {
-        (best = k);  // glmnet.ts:1488
-      }  // glmnet.ts:1488
-    }  // glmnet.ts:1488
-    return ((best == observed) ? 0.0 : 1.0);  // glmnet.ts:1489
-  }  // glmnet.ts:1487
+        (best = k);  // glmnet.ts:1581
+      }  // glmnet.ts:1581
+    }  // glmnet.ts:1581
+    return ((best == observed) ? 0.0 : 1.0);  // glmnet.ts:1582
+  }  // glmnet.ts:1580
   if (((measure == std::string_view("mae", 3)) || (measure == std::string_view("mse", 3)))) {
-    double total = 0.0;  // glmnet.ts:1492
+    double total = 0.0;  // glmnet.ts:1585
     for (double k = 0.0; (k < js::length(probs)); k++) {
-      double d = (js::get(probs, js::ii(k)) - (((k == observed) ? 1.0 : 0.0)));  // glmnet.ts:1494
-      (total += ((measure == std::string_view("mae", 3)) ? js::Math::abs(d) : (d * d)));  // glmnet.ts:1495
-    }  // glmnet.ts:1493
-    return total;  // glmnet.ts:1499
-  }  // glmnet.ts:1491
-  return ((-2.0) * js::Math::log(js::Math::max(1e-15, js::get(probs, observed))));  // glmnet.ts:1501
-};  // glmnet.ts:1485
-  js::Array<double> caseWeights = (js::is_undefined(js::deref(options, "weights")->weights) ? js::cast<js::Array<double>>(y.map([&]() -> double { return 1.0; })) : js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "weights")->weights)));  // glmnet.ts:1504
+      double d = (js::get(probs, js::ii(k)) - (((k == observed) ? 1.0 : 0.0)));  // glmnet.ts:1587
+      (total += ((measure == std::string_view("mae", 3)) ? js::Math::abs(d) : (d * d)));  // glmnet.ts:1588
+    }  // glmnet.ts:1586
+    return total;  // glmnet.ts:1592
+  }  // glmnet.ts:1584
+  return ((-2.0) * js::Math::log(js::Math::max(1e-15, js::get(probs, observed))));  // glmnet.ts:1594
+};  // glmnet.ts:1578
+  js::Array<double> caseWeights = (js::is_undefined(js::deref(options, "weights")->weights) ? js::cast<js::Array<double>>(y.map([&]() -> double { return 1.0; })) : js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "weights")->weights)));  // glmnet.ts:1597
   auto weightedMean = [&](js::Array<double> values, js::Array<double> weights) -> double {
-  double total = 0.0;  // glmnet.ts:1506
-  double wsum = 0.0;  // glmnet.ts:1506
+  double total = 0.0;  // glmnet.ts:1599
+  double wsum = 0.0;  // glmnet.ts:1599
   for (double i = 0.0; (i < js::length(values)); i++) {
     if (!js::seq(js::get_opt(weights, js::ii(i)), 0.0)) {
-      (total += (js::get(weights, js::ii(i)) * js::get(values, js::ii(i))));  // glmnet.ts:1508
-      (wsum += js::get(weights, js::ii(i)));  // glmnet.ts:1508
-    }  // glmnet.ts:1508
-  }  // glmnet.ts:1508
-  return (total / wsum);  // glmnet.ts:1509
-};  // glmnet.ts:1505
-  js::Array<js::Array<double>> foldRows = js::cast<js::Array<js::Array<double>>>(folds.map([&](double fold) -> js::Array<double> { return js::cast<js::Array<double>>(y.map([&](js::String _u, double i) -> double { return i; })).filter([&](double i) -> bool { return js::seq(js::get_opt(foldid, i), fold); }); }));  // glmnet.ts:1511
-  js::Array<double> foldWeights = js::cast<js::Array<double>>(foldRows.map([&](js::Array<double> rows) -> double { return ::rs::models::glmnet::sum(js::arg_copy(js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(caseWeights, i); })))); }));  // glmnet.ts:1512
-  js::Array<double> cvm = js::Array<double>{};  // glmnet.ts:1513
-  js::Array<double> cvsd = js::Array<double>{};  // glmnet.ts:1513
+      (total += (js::get(weights, js::ii(i)) * js::get(values, js::ii(i))));  // glmnet.ts:1601
+      (wsum += js::get(weights, js::ii(i)));  // glmnet.ts:1601
+    }  // glmnet.ts:1601
+  }  // glmnet.ts:1601
+  return (total / wsum);  // glmnet.ts:1602
+};  // glmnet.ts:1598
+  js::Array<js::Array<double>> foldRows = js::cast<js::Array<js::Array<double>>>(folds.map([&](double fold) -> js::Array<double> { return js::cast<js::Array<double>>(y.map([&](js::String _u, double i) -> double { return i; })).filter([&](double i) -> bool { return js::seq(js::get_opt(foldid, i), fold); }); }));  // glmnet.ts:1604
+  js::Array<double> foldWeights = js::cast<js::Array<double>>(foldRows.map([&](js::Array<double> rows) -> double { return ::rs::models::glmnet::sum(js::arg_copy(js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(caseWeights, i); })))); }));  // glmnet.ts:1605
+  js::Array<double> cvm = js::Array<double>{};  // glmnet.ts:1606
+  js::Array<double> cvsd = js::Array<double>{};  // glmnet.ts:1606
   for (double k = 0.0; (k < js::length(lambda)); k++) {
     if (grouped) {
-      js::Array<double> values = js::cast<js::Array<double>>(foldRows.map([&](js::Array<double> rows) -> double { return js::fn_of(weightedMean, "weightedMean")(js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::fn_of(observationLoss, "observationLoss")(i, k); })), js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(caseWeights, i); }))); }));  // glmnet.ts:1516
-      double m = js::fn_of(weightedMean, "weightedMean")(values, foldWeights);  // glmnet.ts:1517
-      cvm.push(m);  // glmnet.ts:1518
-      cvsd.push(js::Math::sqrt((js::fn_of(weightedMean, "weightedMean")(js::cast<js::Array<double>>(values.map([&](double v) -> double { return js::pow(((v - m)), 2.0); })), foldWeights) / ((js::length(foldWeights.filter([&](double v) -> bool { return (v > 0.0); })) - 1.0)))));  // glmnet.ts:1519
-    }  // glmnet.ts:1515
+      js::Array<double> values = js::cast<js::Array<double>>(foldRows.map([&](js::Array<double> rows) -> double { return js::fn_of(weightedMean, "weightedMean")(js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::fn_of(observationLoss, "observationLoss")(i, k); })), js::cast<js::Array<double>>(rows.map([&](double i) -> double { return js::get(caseWeights, i); }))); }));  // glmnet.ts:1609
+      double m = js::fn_of(weightedMean, "weightedMean")(values, foldWeights);  // glmnet.ts:1610
+      cvm.push(m);  // glmnet.ts:1611
+      cvsd.push(js::Math::sqrt((js::fn_of(weightedMean, "weightedMean")(js::cast<js::Array<double>>(values.map([&](double v) -> double { return js::pow(((v - m)), 2.0); })), foldWeights) / ((js::length(foldWeights.filter([&](double v) -> bool { return (v > 0.0); })) - 1.0)))));  // glmnet.ts:1612
+    }  // glmnet.ts:1608
     else {
-      js::Array<double> values = js::cast<js::Array<double>>(y.map([&](js::String _u, double i) -> double { return js::fn_of(observationLoss, "observationLoss")(i, k); }));  // glmnet.ts:1521
-      double m = js::fn_of(weightedMean, "weightedMean")(values, caseWeights);  // glmnet.ts:1522
-      cvm.push(m);  // glmnet.ts:1523
-      cvsd.push(js::Math::sqrt((js::fn_of(weightedMean, "weightedMean")(js::cast<js::Array<double>>(values.map([&](double v) -> double { return js::pow(((v - m)), 2.0); })), caseWeights) / ((js::length(values) - 1.0)))));  // glmnet.ts:1524
+      js::Array<double> values = js::cast<js::Array<double>>(y.map([&](js::String _u, double i) -> double { return js::fn_of(observationLoss, "observationLoss")(i, k); }));  // glmnet.ts:1614
+      double m = js::fn_of(weightedMean, "weightedMean")(values, caseWeights);  // glmnet.ts:1615
+      cvm.push(m);  // glmnet.ts:1616
+      cvsd.push(js::Math::sqrt((js::fn_of(weightedMean, "weightedMean")(js::cast<js::Array<double>>(values.map([&](double v) -> double { return js::pow(((v - m)), 2.0); })), caseWeights) / ((js::length(values) - 1.0)))));  // glmnet.ts:1617
     }
-  }  // glmnet.ts:1514
-  double min_ = 0.0;  // glmnet.ts:1527
+  }  // glmnet.ts:1607
+  double min_ = 0.0;  // glmnet.ts:1620
   for (double k = 1.0; (k < js::length(cvm)); k++) {
     if ((js::get(cvm, js::ii(k)) < js::get(cvm, js::ii(min_)))) {
-      (min_ = k);  // glmnet.ts:1527
-    }  // glmnet.ts:1527
-  }  // glmnet.ts:1527
-  double cutoff = (js::get(cvm, js::ii(min_)) + js::get(cvsd, js::ii(min_)));  // glmnet.ts:1528
-  double one = min_;  // glmnet.ts:1531
+      (min_ = k);  // glmnet.ts:1620
+    }  // glmnet.ts:1620
+  }  // glmnet.ts:1620
+  double cutoff = (js::get(cvm, js::ii(min_)) + js::get(cvsd, js::ii(min_)));  // glmnet.ts:1621
+  double one = min_;  // glmnet.ts:1624
   for (double k = (js::length(lambda) - 1.0); (k >= 0.0); k--) {
     if ((js::get(cvm, js::ii(k)) <= cutoff)) {
-      (one = k);  // glmnet.ts:1531
-    }  // glmnet.ts:1531
-  }  // glmnet.ts:1531
+      (one = k);  // glmnet.ts:1624
+    }  // glmnet.ts:1624
+  }  // glmnet.ts:1624
   js::Array<double> nzero = js::cast<js::Array<double>>(lambda.map([&](double _u, double k) -> double {
   if ((js::deref(js::deref(fit, "model")->model, "typeMultinomial")->typeMultinomial != std::string_view("ungrouped", 9))) {
-    js::Array<js::String> classes = js::Object_keys(js::deref(fit, "beta")->beta);  // glmnet.ts:1539
-    double columns = js::deref(js::deref(fit, "model")->model, "columns")->columns;  // glmnet.ts:1540
-    double count = (js::deref(fit, "a0")->a0.some([&](js::Array<double> row) -> bool { return !js::seq(js::get_opt(row, js::ii(k)), 0.0); }) ? 1.0 : 0.0);  // glmnet.ts:1541
+    js::Array<js::String> classes = js::Object_keys(js::deref(fit, "beta")->beta);  // glmnet.ts:1632
+    double columns = js::deref(js::deref(fit, "model")->model, "columns")->columns;  // glmnet.ts:1633
+    double count = (js::deref(fit, "a0")->a0.some([&](js::Array<double> row) -> bool { return !js::seq(js::get_opt(row, js::ii(k)), 0.0); }) ? 1.0 : 0.0);  // glmnet.ts:1634
     for (double j = 0.0; (j < columns); j++) {
       if (classes.some([&](js::String c) -> bool { return !js::seq(js::get_opt(js::get(js::get_row(js::deref(fit, "beta")->beta, c), js::ii(j)), js::ii(k)), 0.0); })) {
-        count++;  // glmnet.ts:1542
-      }  // glmnet.ts:1542
-    }  // glmnet.ts:1542
-    return count;  // glmnet.ts:1543
-  }  // glmnet.ts:1538
-  return ::rs::internal::denseHelpers::median(js::arg_copy(js::cast<js::Array<double>>(js::deref(fit, "dfmat")->dfmat.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(k)); }))));  // glmnet.ts:1545
-}));  // glmnet.ts:1537
-  return [&]() { auto __o75 = js::make<::rs::models::glmnet::CvGlmnetResult>(); __o75->fit = js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(fit); __o75->lambda = lambda; __o75->cvm = cvm; __o75->cvsd = cvsd; __o75->cvup = js::cast<js::Array<double>>(cvm.map([&](double v, double i) -> double { return (v + js::get(cvsd, js::ii(i))); })); __o75->cvlo = js::cast<js::Array<double>>(cvm.map([&](double v, double i) -> double { return (v - js::get(cvsd, js::ii(i))); })); __o75->nzero = nzero; __o75->lambdaMin = js::get(lambda, js::ii(min_)); __o75->lambda1se = js::get(lambda, js::ii(one)); __o75->foldid = foldid; __o75->name = js::cast<js::Opt<js::String>>(measure); __o75->warnings = warnings; if (js::truthy(js::deref(options, "keep")->keep)) { __o75->fitPreval = js::cast<js::Opt<std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>>>>(predictions); } return __o75; }();  // glmnet.ts:1547
+        count++;  // glmnet.ts:1635
+      }  // glmnet.ts:1635
+    }  // glmnet.ts:1635
+    return count;  // glmnet.ts:1636
+  }  // glmnet.ts:1631
+  return ::rs::internal::denseHelpers::median(js::arg_copy(js::cast<js::Array<double>>(js::deref(fit, "dfmat")->dfmat.map([&](js::Array<double> row) -> double { return js::get(row, js::ii(k)); }))));  // glmnet.ts:1638
+}));  // glmnet.ts:1630
+  return [&]() { auto __o83 = js::make<::rs::models::glmnet::CvGlmnetResult>(); __o83->fit = js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(fit); __o83->lambda = lambda; __o83->cvm = cvm; __o83->cvsd = cvsd; __o83->cvup = js::cast<js::Array<double>>(cvm.map([&](double v, double i) -> double { return (v + js::get(cvsd, js::ii(i))); })); __o83->cvlo = js::cast<js::Array<double>>(cvm.map([&](double v, double i) -> double { return (v - js::get(cvsd, js::ii(i))); })); __o83->nzero = nzero; __o83->lambdaMin = js::get(lambda, js::ii(min_)); __o83->lambda1se = js::get(lambda, js::ii(one)); __o83->foldid = foldid; __o83->name = js::cast<js::Opt<js::String>>(measure); __o83->warnings = warnings; if (js::truthy(js::deref(options, "keep")->keep)) { __o83->fitPreval = js::cast<js::Opt<std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>>>>(predictions); } return __o83; }();  // glmnet.ts:1640
 }
 
-// glmnet.ts:1567
+// glmnet.ts:1660
 js::Obj<::rs::models::glmnet::CvGlmnetResult> cvGlmnet(js::Array<js::Array<double>> x, js::Array<js::Opt<std::variant<bool, double, js::String>>> y, js::Obj<::rs::models::glmnet::CvGlmnetOptions> options) {
-  if (!js::options_known(options, ::rs::models::glmnet::CV_GLMNET_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmnet::CV_GLMNET_KEYS), js::arg_copy(js::String("cvGlmnet"))); }  // glmnet.ts:1571
-  if (js::Value __c76 = js::string_option(options, js::String("typeMeasure")); !js::is_undefined(__c76)) { ::rs::internal::checkOptions::checkOptionChoice(__c76, js::arg_copy(js::String("typeMeasure")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmnet::CV_GLMNET_TYPE_MEASURE_VALUES), js::arg_copy(js::String("cvGlmnet")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("auc"), js::String("class")}))); }  // glmnet.ts:1572
-  if (js::Value __c77 = js::string_option(options, js::String("typeMultinomial")); !js::is_undefined(__c77)) { ::rs::internal::checkOptions::checkOptionChoice(__c77, js::arg_copy(js::String("typeMultinomial")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmnet::CV_GLMNET_TYPE_MULTINOMIAL_VALUES), js::arg_copy(js::String("cvGlmnet"))); }  // glmnet.ts:1573
-  (x = js::na_numbers(x, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x); }));  // glmnet.ts:1574
-  (options = js::na_options(options, {"foldid", "lambda", "weights", "offset", "penaltyFactor", "lowerLimits", "upperLimits"}, [&]() -> js::Obj<::rs::models::glmnet::CvGlmnetOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::glmnet::CvGlmnetOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("foldid"), js::String("lambda"), js::String("weights"), js::String("offset"), js::String("penaltyFactor"), js::String("lowerLimits"), js::String("upperLimits")})); }));  // glmnet.ts:1575
-  (y = ::rs::internal::missing::naLabels<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(y));  // glmnet.ts:1576
-  (y = ::rs::internal::typed::plainArrays<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(y));  // glmnet.ts:1577
-  js::Opt<js::Obj<::rs::_anon::cvGlmnet_coded>> coded = js::cast<js::Opt<js::Obj<::rs::_anon::cvGlmnet_coded>>>(::rs::models::glmnet::glmnetLevels(js::cast<js::Array<js::Value>>(y), js::cast<js::Obj<::rs::models::glmnet::GlmnetOptions>>(options), js::arg_copy(js::String("cvGlmnet"))));  // glmnet.ts:1578
+  if (!js::options_known(options, ::rs::models::glmnet::CV_GLMNET_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmnet::CV_GLMNET_KEYS), js::arg_copy(js::String("cvGlmnet"))); }  // glmnet.ts:1664
+  if (js::Value __c84 = js::string_option(options, js::String("typeMeasure")); !js::is_undefined(__c84)) { ::rs::internal::checkOptions::checkOptionChoice(__c84, js::arg_copy(js::String("typeMeasure")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmnet::CV_GLMNET_TYPE_MEASURE_VALUES), js::arg_copy(js::String("cvGlmnet")), js::arg_copy(js::cast<js::Opt<js::Array<js::String>>>(js::Array<js::String>{js::String("auc"), js::String("class")}))); }  // glmnet.ts:1665
+  if (js::Value __c85 = js::string_option(options, js::String("typeMultinomial")); !js::is_undefined(__c85)) { ::rs::internal::checkOptions::checkOptionChoice(__c85, js::arg_copy(js::String("typeMultinomial")), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::models::glmnet::CV_GLMNET_TYPE_MULTINOMIAL_VALUES), js::arg_copy(js::String("cvGlmnet"))); }  // glmnet.ts:1666
+  (x = js::na_numbers(x, [&]() -> js::Array<js::Array<double>> { return ::rs::internal::missing::naNumbers<js::Array<js::Array<double>>>(x); }));  // glmnet.ts:1667
+  (options = js::na_options(options, {"foldid", "lambda", "weights", "offset", "penaltyFactor", "lowerLimits", "upperLimits"}, [&]() -> js::Obj<::rs::models::glmnet::CvGlmnetOptions> { return ::rs::internal::missing::naOptions<js::Obj<::rs::models::glmnet::CvGlmnetOptions>>(options, js::arg_copy(js::Array<js::String>{js::String("foldid"), js::String("lambda"), js::String("weights"), js::String("offset"), js::String("penaltyFactor"), js::String("lowerLimits"), js::String("upperLimits")})); }));  // glmnet.ts:1668
+  (y = ::rs::internal::missing::naLabels<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(y));  // glmnet.ts:1669
+  (y = ::rs::internal::typed::plainArrays<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(y));  // glmnet.ts:1670
+  js::Opt<js::Obj<::rs::_anon::cvGlmnet_coded>> coded = js::cast<js::Opt<js::Obj<::rs::_anon::cvGlmnet_coded>>>(::rs::models::glmnet::glmnetLevels(js::cast<js::Array<js::Value>>(y), js::cast<js::Obj<::rs::models::glmnet::GlmnetOptions>>(options), js::arg_copy(js::String("cvGlmnet"))));  // glmnet.ts:1671
   if (!js::is_undefined(coded)) {
     if (js::is_undefined(js::deref(js::opt_ref(coded), "order")->order)) {
-      return ::rs::models::glmnet::cvGlmnet(x, js::cast<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(js::cast<js::Array<double>>(js::deref(js::opt_ref(coded), "y")->y)), js::deref(js::opt_ref(coded), "options")->options);  // glmnet.ts:1580
-    }  // glmnet.ts:1580
-    return ::rs::internal::warnings::reported<js::Obj<::rs::models::glmnet::CvGlmnetResult>>(js::arg_copy(js::String("cvGlmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::glmnet::CvGlmnetResult>>(::rs::models::glmnet::cvGlmnetMultinomial(x, js::arg_copy(js::cast<js::Array<js::String>>(js::deref(js::opt_ref(coded), "y")->y)), js::arg_copy(js::deref(js::opt_ref(coded), "options")->options), js::cast<js::Opt<bool>>(false), js::arg_copy(js::deref(js::opt_ref(coded), "order")->order)), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{});  // glmnet.ts:1581
-  }  // glmnet.ts:1579
+      return ::rs::models::glmnet::cvGlmnet(x, js::cast<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(js::cast<js::Array<double>>(js::deref(js::opt_ref(coded), "y")->y)), js::deref(js::opt_ref(coded), "options")->options);  // glmnet.ts:1673
+    }  // glmnet.ts:1673
+    return ::rs::internal::warnings::reported<js::Obj<::rs::models::glmnet::CvGlmnetResult>>(js::arg_copy(js::String("cvGlmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::glmnet::CvGlmnetResult>>(::rs::models::glmnet::cvGlmnetMultinomial(x, js::arg_copy(js::cast<js::Array<js::String>>(js::deref(js::opt_ref(coded), "y")->y)), js::arg_copy(js::deref(js::opt_ref(coded), "options")->options), js::cast<js::Opt<bool>>(false), js::arg_copy(js::deref(js::opt_ref(coded), "order")->order)), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{});  // glmnet.ts:1674
+  }  // glmnet.ts:1672
   if ((((js::seq(js::deref(options, "family")->family, js::String("multinomial")) || y.some([&](js::Opt<std::variant<bool, double, js::String>> v) -> bool { return !js::is_number(v); }))) && ::rs::models::glmnet::hasMissingLabel(js::cast<js::Array<js::Value>>(y)))) {
-    throw js::RangeError(::rs::models::glmnet::MISSING_Y);  // glmnet.ts:1584
-  }  // glmnet.ts:1584
+    throw js::RangeError(::rs::models::glmnet::MISSING_Y);  // glmnet.ts:1677
+  }  // glmnet.ts:1677
   if (js::seq(js::deref(options, "family")->family, js::String("multinomial"))) {
-    return ::rs::internal::warnings::reported<js::Obj<::rs::models::glmnet::CvGlmnetResult>>(js::arg_copy(js::String("cvGlmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::glmnet::CvGlmnetResult>>([&]() -> js::Obj<::rs::models::glmnet::CvGlmnetResult> { auto __arg78 = x; auto __arg79 = js::arg_copy(js::cast<js::Array<js::String>>(y.map([](const auto& __v) { return js::to_string(__v); }))); auto __arg80 = options; auto __arg81 = js::cast<js::Opt<bool>>(y.every([&](js::Opt<std::variant<bool, double, js::String>> v) -> bool { return js::is_number(v); })); return ::rs::models::glmnet::cvGlmnetMultinomial(__arg78, __arg79, __arg80, __arg81); }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{});  // glmnet.ts:1585
-  }  // glmnet.ts:1585
+    return ::rs::internal::warnings::reported<js::Obj<::rs::models::glmnet::CvGlmnetResult>>(js::arg_copy(js::String("cvGlmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::models::glmnet::CvGlmnetResult>>([&]() -> js::Obj<::rs::models::glmnet::CvGlmnetResult> { auto __arg86 = x; auto __arg87 = js::arg_copy(js::cast<js::Array<js::String>>(y.map([](const auto& __v) { return js::to_string(__v); }))); auto __arg88 = options; auto __arg89 = js::cast<js::Opt<bool>>(y.every([&](js::Opt<std::variant<bool, double, js::String>> v) -> bool { return js::is_number(v); })); return ::rs::models::glmnet::cvGlmnetMultinomial(__arg86, __arg87, __arg88, __arg89); }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{});  // glmnet.ts:1678
+  }  // glmnet.ts:1678
   if (y.some([&](js::Opt<std::variant<bool, double, js::String>> v) -> bool { return !js::is_number(v); })) {
     if (!js::seq(js::deref(options, "family")->family, js::String("binomial"))) {
-      throw js::TypeError(js::String("non-numeric y is supported only for binomial or multinomial families"));  // glmnet.ts:1587
-    }  // glmnet.ts:1587
-    js::Array<js::String> classes = js::Array_from<js::String>(js::Set<js::String>(js::cast<js::Array<js::String>>(y.map([](const auto& __v) { return js::to_string(__v); })))).sort();  // glmnet.ts:1588
+      throw js::TypeError(js::String("non-numeric y is supported only for binomial or multinomial families"));  // glmnet.ts:1680
+    }  // glmnet.ts:1680
+    js::Array<js::String> classes = js::Array_from<js::String>(js::Set<js::String>(js::cast<js::Array<js::String>>(y.map([](const auto& __v) { return js::to_string(__v); })))).sort();  // glmnet.ts:1681
     if ((js::length(classes) != 2.0)) {
-      throw js::RangeError(js::String("binomial factor y must have exactly two classes"));  // glmnet.ts:1589
-    }  // glmnet.ts:1589
-    return ::rs::models::glmnet::cvGlmnet(x, js::cast<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(js::cast<js::Array<double>>(y.map([&](js::Opt<std::variant<bool, double, js::String>> v) -> double { return (js::seq(js::to_string(v), js::get_opt(classes, js::ii(1.0))) ? 1.0 : 0.0); }))), options);  // glmnet.ts:1590
-  }  // glmnet.ts:1586
-  js::Array<double> numericY = js::cast<js::Array<double>>(y);  // glmnet.ts:1592
+      throw js::RangeError(js::String("binomial factor y must have exactly two classes"));  // glmnet.ts:1682
+    }  // glmnet.ts:1682
+    return ::rs::models::glmnet::cvGlmnet(x, js::cast<js::Array<js::Opt<std::variant<bool, double, js::String>>>>(js::cast<js::Array<double>>(y.map([&](js::Opt<std::variant<bool, double, js::String>> v) -> double { return (js::seq(js::to_string(v), js::get_opt(classes, js::ii(1.0))) ? 1.0 : 0.0); }))), options);  // glmnet.ts:1683
+  }  // glmnet.ts:1679
+  js::Array<double> numericY = js::cast<js::Array<double>>(y);  // glmnet.ts:1685
   if ((!js::truthy(js::deref(options, "foldid")->foldid) || (js::length(js::deref(options, "foldid")->foldid) != js::length(numericY)))) {
-    throw js::RangeError(js::String("foldid is required and must match y"));  // glmnet.ts:1593
-  }  // glmnet.ts:1593
-  js::Array<double> foldid = js::Array_from<double>(js::deref(options, "foldid")->foldid);  // glmnet.ts:1594
-  js::Array<double> folds = js::Array_from<double>(js::Set<double>(foldid)).sort([&](double a, double b) -> double { return (a - b); });  // glmnet.ts:1594
+    throw js::RangeError(js::String("foldid is required and must match y"));  // glmnet.ts:1686
+  }  // glmnet.ts:1686
+  js::Array<double> foldid = js::Array_from<double>(js::deref(options, "foldid")->foldid);  // glmnet.ts:1687
+  js::Array<double> folds = js::Array_from<double>(js::Set<double>(foldid)).sort([&](double a, double b) -> double { return (a - b); });  // glmnet.ts:1687
   if (foldid.some(std::function<bool(double)>([](double v) { return js::Number::isNaN(v); }))) {
-    throw js::RangeError(::rs::models::glmnet::MISSING_FOLD);  // glmnet.ts:1596
-  }  // glmnet.ts:1596
+    throw js::RangeError(::rs::models::glmnet::MISSING_FOLD);  // glmnet.ts:1689
+  }  // glmnet.ts:1689
   if ((js::length(folds) < 3.0)) {
-    throw js::RangeError(js::String("at least three folds are required"));  // glmnet.ts:1597
-  }  // glmnet.ts:1597
-  js::Obj<::rs::models::glmnet::GlmnetScalarResult> fit = ::rs::models::glmnet::glmnetScalar(x, numericY, js::cast<js::Opt<js::Obj<::rs::models::glmnet::GlmnetOptions>>>(options));  // glmnet.ts:1598
-  js::Array<js::String> warnings = js::deref(fit, "warnings")->warnings.slice();  // glmnet.ts:1600
-  js::String measure = js::nullish<js::String>(js::deref(options, "typeMeasure")->typeMeasure, [&]() { return (((js::deref(fit, "family")->family == std::string_view("gaussian", 8)) ? js::String("mse") : js::String("deviance"))); });  // glmnet.ts:1603
+    throw js::RangeError(js::String("at least three folds are required"));  // glmnet.ts:1690
+  }  // glmnet.ts:1690
+  js::Obj<::rs::models::glmnet::GlmnetScalarResult> fit = ::rs::models::glmnet::glmnetScalar(x, numericY, js::cast<js::Opt<js::Obj<::rs::models::glmnet::GlmnetOptions>>>(options));  // glmnet.ts:1691
+  js::Array<js::String> warnings = js::deref(fit, "warnings")->warnings.slice();  // glmnet.ts:1693
+  js::String measure = js::nullish<js::String>(js::deref(options, "typeMeasure")->typeMeasure, [&]() { return (((js::deref(fit, "family")->family == std::string_view("gaussian", 8)) ? js::String("mse") : js::String("deviance"))); });  // glmnet.ts:1696
   if (((js::deref(fit, "family")->family == std::string_view("gaussian", 8)) && !js::Array<js::String>{js::String("mse"), js::String("deviance"), js::String("mae")}.includes(measure))) {
-    warnings.push(js::String("Only mse, deviance, mae available as type.measure for Gaussian models; mse used instead"));  // glmnet.ts:1605
-    (measure = js::String("mse"));  // glmnet.ts:1606
-  }  // glmnet.ts:1604
+    warnings.push(js::String("Only mse, deviance, mae available as type.measure for Gaussian models; mse used instead"));  // glmnet.ts:1698
+    (measure = js::String("mse"));  // glmnet.ts:1699
+  }  // glmnet.ts:1697
   else {
     if (((js::deref(fit, "family")->family == std::string_view("poisson", 7)) && !js::Array<js::String>{js::String("deviance"), js::String("mse"), js::String("mae")}.includes(measure))) {
-      warnings.push(js::String("Only deviance, mse, mae available as type.measure for Poisson models; deviance used instead"));  // glmnet.ts:1608
-      (measure = js::String("deviance"));  // glmnet.ts:1609
-    }  // glmnet.ts:1607
+      warnings.push(js::String("Only deviance, mse, mae available as type.measure for Poisson models; deviance used instead"));  // glmnet.ts:1701
+      (measure = js::String("deviance"));  // glmnet.ts:1702
+    }  // glmnet.ts:1700
   }
-  js::Array<js::Obj<::rs::_anon::cvGlmnet_foldFitsItem>> foldFits = js::Array<js::Obj<::rs::_anon::cvGlmnet_foldFitsItem>>{};  // glmnet.ts:1611
+  js::Array<js::Obj<::rs::_anon::cvGlmnet_foldFitsItem>> foldFits = js::Array<js::Obj<::rs::_anon::cvGlmnet_foldFitsItem>>{};  // glmnet.ts:1704
   for (double fold : js::arg_copy(folds)) {
-    js::Array<double> train = js::cast<js::Array<double>>(numericY.map([&](double _u, double i) -> double { return i; })).filter([&](double i) -> bool { return !js::seq(js::get_opt(foldid, i), fold); });  // glmnet.ts:1617
-    js::Array<double> test = js::cast<js::Array<double>>(numericY.map([&](double _u, double i) -> double { return i; })).filter([&](double i) -> bool { return js::seq(js::get_opt(foldid, i), fold); });  // glmnet.ts:1617
-    js::Array<js::Array<double>> subx = js::cast<js::Array<js::Array<double>>>(train.map([&](double i) -> js::Array<double> { return js::get(x, i); }));  // glmnet.ts:1618
-    js::Array<double> suby = js::cast<js::Array<double>>(train.map([&](double i) -> double { return js::get(numericY, i); }));  // glmnet.ts:1618
-    js::Obj<::rs::models::glmnet::GlmnetOptions> subOptions = [&]() { auto __o82 = js::make<::rs::models::glmnet::GlmnetOptions>(); js::spread_fields(__o82, options); if (js::is_undefined(js::deref(options, "weights")->weights)) {  } else { __o82->weights = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(train.map([&](double i) -> double { return js::get_elem<double>(js::deref(options, "weights")->weights, i); }))); } if (js::is_undefined(js::deref(options, "offset")->offset)) {  } else { __o82->offset = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(train.map([&](double i) -> double { return js::get_elem<double>(js::deref(options, "offset")->offset, i); }))); } return __o82; }();  // glmnet.ts:1619
-    js::Obj<::rs::models::glmnet::GlmnetScalarResult> sub = ::rs::models::glmnet::glmnetScalar(subx, suby, js::cast<js::Opt<js::Obj<::rs::models::glmnet::GlmnetOptions>>>(subOptions));  // glmnet.ts:1622
+    js::Array<double> train = js::cast<js::Array<double>>(numericY.map([&](double _u, double i) -> double { return i; })).filter([&](double i) -> bool { return !js::seq(js::get_opt(foldid, i), fold); });  // glmnet.ts:1710
+    js::Array<double> test = js::cast<js::Array<double>>(numericY.map([&](double _u, double i) -> double { return i; })).filter([&](double i) -> bool { return js::seq(js::get_opt(foldid, i), fold); });  // glmnet.ts:1710
+    js::Array<js::Array<double>> subx = js::cast<js::Array<js::Array<double>>>(train.map([&](double i) -> js::Array<double> { return js::get(x, i); }));  // glmnet.ts:1711
+    js::Array<double> suby = js::cast<js::Array<double>>(train.map([&](double i) -> double { return js::get(numericY, i); }));  // glmnet.ts:1711
+    js::Obj<::rs::models::glmnet::GlmnetOptions> subOptions = [&]() { auto __o90 = js::make<::rs::models::glmnet::GlmnetOptions>(); js::spread_fields(__o90, options); if (js::is_undefined(js::deref(options, "weights")->weights)) {  } else { __o90->weights = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(train.map([&](double i) -> double { return js::get_elem<double>(js::deref(options, "weights")->weights, i); }))); } if (js::is_undefined(js::deref(options, "offset")->offset)) {  } else { __o90->offset = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(train.map([&](double i) -> double { return js::get_elem<double>(js::deref(options, "offset")->offset, i); }))); } return __o90; }();  // glmnet.ts:1712
+    js::Obj<::rs::models::glmnet::GlmnetScalarResult> sub = ::rs::models::glmnet::glmnetScalar(subx, suby, js::cast<js::Opt<js::Obj<::rs::models::glmnet::GlmnetOptions>>>(subOptions));  // glmnet.ts:1715
     for (js::String w : js::arg_copy(js::deref(sub, "warnings")->warnings)) {
       if (!warnings.includes(w)) {
-        warnings.push(w);  // glmnet.ts:1623
-      }  // glmnet.ts:1623
-    }  // glmnet.ts:1623
-    foldFits.push([&]() { auto __o83 = js::make<::rs::_anon::cvGlmnet_foldFitsItem>(); __o83->test = test; __o83->fit = sub; return __o83; }());  // glmnet.ts:1624
-  }  // glmnet.ts:1616
-  js::Array<double> lambda = js::deref(fit, "lambda")->lambda.slice();  // glmnet.ts:1626
-  js::Array<js::Array<double>> predictions = js::Array_from_length<js::Array<double>>(js::length(numericY), [&]() -> js::Array<double> { return js::Array<double>::of_length(js::length(lambda)).fill(js::NaN); });  // glmnet.ts:1627
+        warnings.push(w);  // glmnet.ts:1716
+      }  // glmnet.ts:1716
+    }  // glmnet.ts:1716
+    foldFits.push([&]() { auto __o91 = js::make<::rs::_anon::cvGlmnet_foldFitsItem>(); __o91->test = test; __o91->fit = sub; return __o91; }());  // glmnet.ts:1717
+  }  // glmnet.ts:1709
+  js::Array<double> lambda = js::deref(fit, "lambda")->lambda.slice();  // glmnet.ts:1719
+  js::Array<js::Array<double>> predictions = js::Array_from_length<js::Array<double>>(js::length(numericY), [&]() -> js::Array<double> { return js::Array<double>::of_length(js::length(lambda)).fill(js::NaN); });  // glmnet.ts:1720
   for (js::Obj<::rs::_anon::cvGlmnet_foldFitsItem> foldFit : js::arg_copy(foldFits)) {
-    js::Array<js::Array<double>> pred = js::cast<js::Array<js::Array<double>>>([&]() -> std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>, js::Array<js::Array<js::String>>> { auto __arg85 = js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(js::deref(foldFit, "fit")->fit)); auto __arg86 = js::cast<js::Array<js::Array<double>>>(js::deref(foldFit, "test")->test.map([&](double i) -> js::Array<double> { return js::get(x, i); })); auto __arg87 = js::cast<js::Opt<js::Obj<::rs::models::glmnet::GlmnetPredictOptions>>>([&]() { auto __o84 = js::make<::rs::models::glmnet::GlmnetPredictOptions>(); __o84->s = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(lambda); __o84->type = js::cast<js::Opt<js::String>>(js::String("response")); if (js::is_undefined(js::deref(options, "offset")->offset)) {  } else { __o84->offset = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::deref(foldFit, "test")->test.map([&](double i) -> double { return js::get_elem<double>(js::deref(options, "offset")->offset, i); }))); } return __o84; }()); return ::rs::models::glmnet::glmnetPredict(__arg85, __arg86, __arg87); }());  // glmnet.ts:1629
+    js::Array<js::Array<double>> pred = js::cast<js::Array<js::Array<double>>>([&]() -> std::variant<js::Array<js::Array<double>>, js::Array<js::Array<js::Array<double>>>, js::Array<js::Array<js::String>>> { auto __arg93 = js::arg_copy(js::cast<std::variant<js::Obj<::rs::models::glmnet::GlmnetMultinomialResult>, js::Obj<::rs::models::glmnet::GlmnetScalarResult>>>(js::deref(foldFit, "fit")->fit)); auto __arg94 = js::cast<js::Array<js::Array<double>>>(js::deref(foldFit, "test")->test.map([&](double i) -> js::Array<double> { return js::get(x, i); })); auto __arg95 = js::cast<js::Opt<js::Obj<::rs::models::glmnet::GlmnetPredictOptions>>>([&]() { auto __o92 = js::make<::rs::models::glmnet::GlmnetPredictOptions>(); __o92->s = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(lambda); __o92->type = js::cast<js::Opt<js::String>>(js::String("response")); if (js::is_undefined(js::deref(options, "offset")->offset)) {  } else { __o92->offset = js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(js::deref(foldFit, "test")->test.map([&](double i) -> double { return js::get_elem<double>(js::deref(options, "offset")->offset, i); }))); } return __o92; }()); return ::rs::models::glmnet::glmnetPredict(__arg93, __arg94, __arg95); }());  // glmnet.ts:1722
     for (double i = 0.0; (i < js::length(js::deref(foldFit, "test")->test)); i++) {
       for (double k = 0.0; (k < js::length(lambda)); k++) {
-        (js::ref(js::ref_row(predictions, js::get(js::deref(foldFit, "test")->test, js::ii(i))), js::ii(k)) = js::get(js::get_row(pred, js::ii(k)), js::ii(i)));  // glmnet.ts:1630
-      }  // glmnet.ts:1630
-    }  // glmnet.ts:1630
-  }  // glmnet.ts:1628
-  bool grouped = js::nullish<bool>(js::deref(options, "grouped")->grouped, [&]() { return true; });  // glmnet.ts:1632
-  js::Array<js::Array<double>> foldScores = js::cast<js::Array<js::Array<double>>>(folds.map([&](double fold) -> js::Array<double> { return js::cast<js::Array<double>>(numericY.map([&](double _u, double i) -> double { return i; })).filter([&](double i) -> bool { return js::seq(js::get_opt(foldid, i), fold); }); }));  // glmnet.ts:1633
+        (js::ref(js::ref_row(predictions, js::get(js::deref(foldFit, "test")->test, js::ii(i))), js::ii(k)) = js::get(js::get_row(pred, js::ii(k)), js::ii(i)));  // glmnet.ts:1723
+      }  // glmnet.ts:1723
+    }  // glmnet.ts:1723
+  }  // glmnet.ts:1721
+  bool grouped = js::nullish<bool>(js::deref(options, "grouped")->grouped, [&]() { return true; });  // glmnet.ts:1725
+  js::Array<js::Array<double>> foldScores = js::cast<js::Array<js::Array<double>>>(folds.map([&](double fold) -> js::Array<double> { return js::cast<js::Array<double>>(numericY.map([&](double _u, double i) -> double { return i; })).filter([&](double i) -> bool { return js::seq(js::get_opt(foldid, i), fold); }); }));  // glmnet.ts:1726
   if (((measure == std::string_view("auc", 3)) && ((js::length(numericY) / js::length(folds)) < 10.0))) {
-    warnings.push(js::String("Too few (< 10) observations per fold for type.measure='auc' in cv.lognet; changed to type.measure='deviance'. Alternatively, use smaller value for nfolds"));  // glmnet.ts:1637
-    (measure = js::String("deviance"));  // glmnet.ts:1638
-  }  // glmnet.ts:1636
+    warnings.push(js::String("Too few (< 10) observations per fold for type.measure='auc' in cv.lognet; changed to type.measure='deviance'. Alternatively, use smaller value for nfolds"));  // glmnet.ts:1730
+    (measure = js::String("deviance"));  // glmnet.ts:1731
+  }  // glmnet.ts:1729
   else {
     if (((measure == std::string_view("auc", 3)) && ((foldScores.some([&](js::Array<double> rows) -> bool { return (js::length(rows) < 10.0); }) || foldScores.some([&](js::Array<double> rows) -> bool { return (!rows.some([&](double i) -> bool { return (js::get(numericY, i) >= 0.5); }) || !rows.some([&](double i) -> bool { return (js::get(numericY, i) < 0.5); })); }))))) {
-      (measure = js::String("deviance"));  // glmnet.ts:1643
-    }  // glmnet.ts:1639
+      (measure = js::String("deviance"));  // glmnet.ts:1736
+    }  // glmnet.ts:1732
   }
   if ((grouped && ((js::length(numericY) / js::length(folds)) < 3.0))) {
-    warnings.push(::rs::models::glmnet::GROUPED_ENFORCED);  // glmnet.ts:1646
-    (grouped = false);  // glmnet.ts:1647
-  }  // glmnet.ts:1645
-  double classes = (((js::deref(fit, "family")->family == std::string_view("binomial", 8)) && (((measure == std::string_view("mse", 3)) || (measure == std::string_view("mae", 3))))) ? 2.0 : 1.0);  // glmnet.ts:1652
+    warnings.push(::rs::models::glmnet::GROUPED_ENFORCED);  // glmnet.ts:1739
+    (grouped = false);  // glmnet.ts:1740
+  }  // glmnet.ts:1738
+  double classes = (((js::deref(fit, "family")->family == std::string_view("binomial", 8)) && (((measure == std::string_view("mse", 3)) || (measure == std::string_view("mae", 3))))) ? 2.0 : 1.0);  // glmnet.ts:1745
   auto loss = [&](double i, double k) -> double {
-  double observed = js::get(numericY, i);  // glmnet.ts:1654
-  double predicted = js::get(js::get_row(predictions, i), k);  // glmnet.ts:1654
+  double observed = js::get(numericY, i);  // glmnet.ts:1747
+  double predicted = js::get(js::get_row(predictions, i), k);  // glmnet.ts:1747
   if ((measure == std::string_view("mae", 3))) {
-    return (classes * js::Math::abs((predicted - observed)));  // glmnet.ts:1655
-  }  // glmnet.ts:1655
+    return (classes * js::Math::abs((predicted - observed)));  // glmnet.ts:1748
+  }  // glmnet.ts:1748
   if ((measure == std::string_view("class", 5))) {
-    return ((((predicted > 0.5)) == ((observed >= 0.5))) ? 0.0 : 1.0);  // glmnet.ts:1657
-  }  // glmnet.ts:1657
+    return ((((predicted > 0.5)) == ((observed >= 0.5))) ? 0.0 : 1.0);  // glmnet.ts:1750
+  }  // glmnet.ts:1750
   if (((measure == std::string_view("deviance", 8)) && (js::deref(fit, "family")->family == std::string_view("binomial", 8)))) {
-    double mu = js::Math::max(1e-15, js::Math::min((1.0 - 1e-15), predicted));  // glmnet.ts:1659
-    return (2.0 * (((((observed > 0.0) ? (observed * js::Math::log((observed / mu))) : 0.0)) + (((observed < 1.0) ? (((1.0 - observed)) * js::Math::log((((1.0 - observed)) / ((1.0 - mu))))) : 0.0)))));  // glmnet.ts:1660
-  }  // glmnet.ts:1658
+    double mu = js::Math::max(1e-15, js::Math::min((1.0 - 1e-15), predicted));  // glmnet.ts:1752
+    return (2.0 * (((((observed > 0.0) ? (observed * js::Math::log((observed / mu))) : 0.0)) + (((observed < 1.0) ? (((1.0 - observed)) * js::Math::log((((1.0 - observed)) / ((1.0 - mu))))) : 0.0)))));  // glmnet.ts:1753
+  }  // glmnet.ts:1751
   if (((measure == std::string_view("deviance", 8)) && (js::deref(fit, "family")->family == std::string_view("poisson", 7)))) {
-    double mu = js::Math::max(1e-15, predicted);  // glmnet.ts:1663
-    return (2.0 * (((observed == 0.0) ? mu : ((observed * js::Math::log((observed / mu))) - ((observed - mu))))));  // glmnet.ts:1664
-  }  // glmnet.ts:1662
-  return (classes * js::pow(((predicted - observed)), 2.0));  // glmnet.ts:1666
-};  // glmnet.ts:1653
-  js::Array<double> caseWeights = (js::is_undefined(js::deref(options, "weights")->weights) ? js::cast<js::Array<double>>(numericY.map([&]() -> double { return 1.0; })) : js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "weights")->weights)));  // glmnet.ts:1674
+    double mu = js::Math::max(1e-15, predicted);  // glmnet.ts:1756
+    return (2.0 * (((observed == 0.0) ? mu : ((observed * js::Math::log((observed / mu))) - ((observed - mu))))));  // glmnet.ts:1757
+  }  // glmnet.ts:1755
+  return (classes * js::pow(((predicted - observed)), 2.0));  // glmnet.ts:1759
+};  // glmnet.ts:1746
+  js::Array<double> caseWeights = (js::is_undefined(js::deref(options, "weights")->weights) ? js::cast<js::Array<double>>(numericY.map([&]() -> double { return 1.0; })) : js::Array_from<double>(js::cast<js::Array<double>>(js::deref(options, "weights")->weights)));  // glmnet.ts:1767
   auto weightedMean = [&](js::Array<double> values, js::Array<double> weights) -> double {
-  double total = 0.0;  // glmnet.ts:1676
-  double wsum = 0.0;  // glmnet.ts:1676
+  double total = 0.0;  // glmnet.ts:1769
+  double wsum = 0.0;  // glmnet.ts:1769
   for (double i = 0.0; (i < js::length(values)); i++) {
     if (!js::seq(js::get_opt(weights, js::ii(i)), 0.0)) {
-      (total += (js::get(weights, js::ii(i)) * js::get(values, js::ii(i))));  // glmnet.ts:1678
-      (wsum += js::get(weights, js::ii(i)));  // glmnet.ts:1678
-    }  // glmnet.ts:1678
-  }  // glmnet.ts:1678
-  return (total / wsum);  // glmnet.ts:1679
-};  // glmnet.ts:1675
+      (total += (js::get(weights, js::ii(i)) * js::get(values, js::ii(i))));  // glmnet.ts:1771
+      (wsum += js::get(weights, js::ii(i)));  // glmnet.ts:1771
+    }  // glmnet.ts:1771
+  }  // glmnet.ts:1771
+  return (total / wsum);  // glmnet.ts:1772
+};  // glmnet.ts:1768
   auto auc = [&](js::Array<double> indices, double k) -> double {
-  double concordant = 0.0;  // glmnet.ts:1682
-  double pairs = 0.0;  // glmnet.ts:1682
+  double concordant = 0.0;  // glmnet.ts:1775
+  double pairs = 0.0;  // glmnet.ts:1775
   for (double i : js::arg_copy(indices)) {
     if ((js::get(numericY, i) >= 0.5)) {
       for (double j : js::arg_copy(indices)) {
         if ((js::get(numericY, j) < 0.5)) {
-          double weight = (js::get(caseWeights, i) * js::get(caseWeights, j));  // glmnet.ts:1684
-          (pairs += weight);  // glmnet.ts:1685
+          double weight = (js::get(caseWeights, i) * js::get(caseWeights, j));  // glmnet.ts:1777
+          (pairs += weight);  // glmnet.ts:1778
           if ((js::get(js::get_row(predictions, i), k) > js::get(js::get_row(predictions, j), k))) {
-            (concordant += weight);  // glmnet.ts:1686
-          }  // glmnet.ts:1686
+            (concordant += weight);  // glmnet.ts:1779
+          }  // glmnet.ts:1779
           else {
             if (js::seq(js::get_opt(js::get(predictions, i), k), js::get_opt(js::get(predictions, j), k))) {
-              (concordant += (weight / 2.0));  // glmnet.ts:1687
-            }  // glmnet.ts:1687
+              (concordant += (weight / 2.0));  // glmnet.ts:1780
+            }  // glmnet.ts:1780
           }
-        }  // glmnet.ts:1683
-      }  // glmnet.ts:1683
-    }  // glmnet.ts:1683
-  }  // glmnet.ts:1683
-  return ((pairs == 0.0) ? js::NaN : (concordant / pairs));  // glmnet.ts:1689
-};  // glmnet.ts:1681
-  js::Array<double> cvm = js::Array<double>{};  // glmnet.ts:1691
-  js::Array<double> cvsd = js::Array<double>{};  // glmnet.ts:1691
+        }  // glmnet.ts:1776
+      }  // glmnet.ts:1776
+    }  // glmnet.ts:1776
+  }  // glmnet.ts:1776
+  return ((pairs == 0.0) ? js::NaN : (concordant / pairs));  // glmnet.ts:1782
+};  // glmnet.ts:1774
+  js::Array<double> cvm = js::Array<double>{};  // glmnet.ts:1784
+  js::Array<double> cvsd = js::Array<double>{};  // glmnet.ts:1784
   for (double k = 0.0; (k < js::length(lambda)); k++) {
     if (((measure == std::string_view("auc", 3)) || grouped)) {
-      js::Array<double> values = js::cast<js::Array<double>>(foldScores.map([&](js::Array<double> indices) -> double { return ((measure == std::string_view("auc", 3)) ? js::fn_of(auc, "auc")(indices, k) : js::fn_of(weightedMean, "weightedMean")(js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::fn_of(loss, "loss")(i, k); })), js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::get(caseWeights, i); })))); }));  // glmnet.ts:1694
-      js::Array<double> foldWeights = js::cast<js::Array<double>>(foldScores.map([&](js::Array<double> indices) -> double { return ::rs::models::glmnet::sum(js::arg_copy(js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::get(caseWeights, i); })))); }));  // glmnet.ts:1695
-      double m = js::fn_of(weightedMean, "weightedMean")(values, foldWeights);  // glmnet.ts:1696
-      cvm.push(m);  // glmnet.ts:1697
-      cvsd.push(js::Math::sqrt((js::fn_of(weightedMean, "weightedMean")(js::cast<js::Array<double>>(values.map([&](double v) -> double { return js::pow(((v - m)), 2.0); })), foldWeights) / ((js::length(foldWeights.filter([&](double v) -> bool { return (v > 0.0); })) - 1.0)))));  // glmnet.ts:1698
-    }  // glmnet.ts:1693
+      js::Array<double> values = js::cast<js::Array<double>>(foldScores.map([&](js::Array<double> indices) -> double { return ((measure == std::string_view("auc", 3)) ? js::fn_of(auc, "auc")(indices, k) : js::fn_of(weightedMean, "weightedMean")(js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::fn_of(loss, "loss")(i, k); })), js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::get(caseWeights, i); })))); }));  // glmnet.ts:1787
+      js::Array<double> foldWeights = js::cast<js::Array<double>>(foldScores.map([&](js::Array<double> indices) -> double { return ::rs::models::glmnet::sum(js::arg_copy(js::cast<js::Array<double>>(indices.map([&](double i) -> double { return js::get(caseWeights, i); })))); }));  // glmnet.ts:1788
+      double m = js::fn_of(weightedMean, "weightedMean")(values, foldWeights);  // glmnet.ts:1789
+      cvm.push(m);  // glmnet.ts:1790
+      cvsd.push(js::Math::sqrt((js::fn_of(weightedMean, "weightedMean")(js::cast<js::Array<double>>(values.map([&](double v) -> double { return js::pow(((v - m)), 2.0); })), foldWeights) / ((js::length(foldWeights.filter([&](double v) -> bool { return (v > 0.0); })) - 1.0)))));  // glmnet.ts:1791
+    }  // glmnet.ts:1786
     else {
-      js::Array<double> values = js::cast<js::Array<double>>(numericY.map([&](double _u, double i) -> double { return js::fn_of(loss, "loss")(i, k); }));  // glmnet.ts:1700
-      double m = js::fn_of(weightedMean, "weightedMean")(values, caseWeights);  // glmnet.ts:1701
-      cvm.push(m);  // glmnet.ts:1702
-      cvsd.push(js::Math::sqrt((js::fn_of(weightedMean, "weightedMean")(js::cast<js::Array<double>>(values.map([&](double v) -> double { return js::pow(((v - m)), 2.0); })), caseWeights) / ((js::length(values) - 1.0)))));  // glmnet.ts:1703
+      js::Array<double> values = js::cast<js::Array<double>>(numericY.map([&](double _u, double i) -> double { return js::fn_of(loss, "loss")(i, k); }));  // glmnet.ts:1793
+      double m = js::fn_of(weightedMean, "weightedMean")(values, caseWeights);  // glmnet.ts:1794
+      cvm.push(m);  // glmnet.ts:1795
+      cvsd.push(js::Math::sqrt((js::fn_of(weightedMean, "weightedMean")(js::cast<js::Array<double>>(values.map([&](double v) -> double { return js::pow(((v - m)), 2.0); })), caseWeights) / ((js::length(values) - 1.0)))));  // glmnet.ts:1796
     }
-  }  // glmnet.ts:1692
-  js::Array<double> worse = ((measure == std::string_view("auc", 3)) ? js::cast<js::Array<double>>(cvm.map([&](double v) -> double { return (-v); })) : cvm);  // glmnet.ts:1707
-  double min_ = 0.0;  // glmnet.ts:1708
+  }  // glmnet.ts:1785
+  js::Array<double> worse = ((measure == std::string_view("auc", 3)) ? js::cast<js::Array<double>>(cvm.map([&](double v) -> double { return (-v); })) : cvm);  // glmnet.ts:1800
+  double min_ = 0.0;  // glmnet.ts:1801
   for (double k = 1.0; (k < js::length(cvm)); k++) {
     if ((js::get(worse, js::ii(k)) < js::get(worse, js::ii(min_)))) {
-      (min_ = k);  // glmnet.ts:1708
-    }  // glmnet.ts:1708
-  }  // glmnet.ts:1708
-  double cutoff = (js::get(worse, js::ii(min_)) + js::get(cvsd, js::ii(min_)));  // glmnet.ts:1709
-  double one = min_;  // glmnet.ts:1711
+      (min_ = k);  // glmnet.ts:1801
+    }  // glmnet.ts:1801
+  }  // glmnet.ts:1801
+  double cutoff = (js::get(worse, js::ii(min_)) + js::get(cvsd, js::ii(min_)));  // glmnet.ts:1802
+  double one = min_;  // glmnet.ts:1804
   for (double k = (js::length(lambda) - 1.0); (k >= 0.0); k--) {
     if ((js::get(worse, js::ii(k)) <= cutoff)) {
-      (one = k);  // glmnet.ts:1711
-    }  // glmnet.ts:1711
-  }  // glmnet.ts:1711
-  return js::cast<js::Obj<::rs::models::glmnet::CvGlmnetResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::cvGlmnet_Anon>>(js::arg_copy(js::String("cvGlmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::cvGlmnet_Anon>>([&]() { auto __o88 = js::make<::rs::_anon::cvGlmnet_Anon>(); __o88->fit = fit; __o88->lambda = lambda; __o88->cvm = cvm; __o88->cvsd = cvsd; __o88->cvup = js::cast<js::Array<double>>(cvm.map([&](double v, double i) -> double { return (v + js::get(cvsd, js::ii(i))); })); __o88->cvlo = js::cast<js::Array<double>>(cvm.map([&](double v, double i) -> double { return (v - js::get(cvsd, js::ii(i))); })); __o88->nzero = js::deref(fit, "df")->df.slice(0.0, js::cast<js::Opt<double>>(js::length(lambda))); __o88->lambdaMin = js::get(lambda, js::ii(min_)); __o88->lambda1se = js::get(lambda, js::ii(one)); __o88->foldid = foldid; __o88->name = measure; __o88->warnings = warnings; if (js::truthy(js::deref(options, "keep")->keep)) { __o88->fitPreval = js::cast<js::Opt<js::Array<js::Array<double>>>>(predictions); } return __o88; }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // glmnet.ts:1712
+      (one = k);  // glmnet.ts:1804
+    }  // glmnet.ts:1804
+  }  // glmnet.ts:1804
+  return js::cast<js::Obj<::rs::models::glmnet::CvGlmnetResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::cvGlmnet_Anon>>(js::arg_copy(js::String("cvGlmnet")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::cvGlmnet_Anon>>([&]() { auto __o96 = js::make<::rs::_anon::cvGlmnet_Anon>(); __o96->fit = fit; __o96->lambda = lambda; __o96->cvm = cvm; __o96->cvsd = cvsd; __o96->cvup = js::cast<js::Array<double>>(cvm.map([&](double v, double i) -> double { return (v + js::get(cvsd, js::ii(i))); })); __o96->cvlo = js::cast<js::Array<double>>(cvm.map([&](double v, double i) -> double { return (v - js::get(cvsd, js::ii(i))); })); __o96->nzero = js::deref(fit, "df")->df.slice(0.0, js::cast<js::Opt<double>>(js::length(lambda))); __o96->lambdaMin = js::get(lambda, js::ii(min_)); __o96->lambda1se = js::get(lambda, js::ii(one)); __o96->foldid = foldid; __o96->name = measure; __o96->warnings = warnings; if (js::truthy(js::deref(options, "keep")->keep)) { __o96->fitPreval = js::cast<js::Opt<js::Array<js::Array<double>>>>(predictions); } return __o96; }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::models::glmnet::rowCount(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // glmnet.ts:1805
 }
 
 }  // namespace rs::models::glmnet

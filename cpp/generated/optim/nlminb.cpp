@@ -151,7 +151,7 @@ js::Obj<::rs::optim::nlminb::Run> minimise(const js::Array<double>& start, std::
   bool ranAway = false;  // nlminb.ts:266
   bool nonFinite = false;  // nlminb.ts:270
   bool sawNaN = false;  // nlminb.ts:270
-  js::Obj<::rs::optim::lbfgsb::LbfgsbResult> r = ::rs::optim::lbfgsb::lbfgsb(n, 5.0, x0, lower, upper, nbd, js::Math::max((((relTol * 0.0001)) / js::Number::EPSILON), 1.0), 0.0, [&](js::Array<double> x) -> js::Obj<::rs::_anon::lbfgsb_evaluateRet> {
+  js::Obj<::rs::optim::lbfgsb::LbfgsbResult> r = ::rs::optim::lbfgsb::lbfgsb(n, 5.0, x0, lower, upper, nbd, js::Math::max((((relTol * 0.0001)) / js::Number::EPSILON), 1.0), 0.0, [&](js::Array<double> x) -> js::Obj<::rs::_anon::MinimiserProblem_evaluateRet> {
   double fx = js::fn_of(f, "f")(x);  // nlminb.ts:272
   if (!js::Number::isFinite(fx)) {
     (nonFinite = true);  // nlminb.ts:274
@@ -165,13 +165,13 @@ js::Obj<::rs::optim::nlminb::Run> minimise(const js::Array<double>& start, std::
     double s2 = js::cast<double>(dx.reduce([&](double a, double v) -> double { return (a + (v * v)); }, 0.0));  // nlminb.ts:279
     if ((soft && (s2 > 0.0))) {
       double p = js::Math::max(js::Math::abs(prevF), 1.0);  // nlminb.ts:281
-      return [&]() { auto __o13 = js::make<::rs::_anon::lbfgsb_evaluateRet>(); __o13->f = (prevF + p); __o13->g = js::cast<js::Array<double>>(dx.map([&](double v) -> double { return ((((v * 2.0) * p)) / s2); })); return __o13; }();  // nlminb.ts:282
+      return [&]() { auto __o13 = js::make<::rs::_anon::MinimiserProblem_evaluateRet>(); __o13->f = (prevF + p); __o13->g = js::cast<js::Array<double>>(dx.map([&](double v) -> double { return ((((v * 2.0) * p)) / s2); })); return __o13; }();  // nlminb.ts:282
     }  // nlminb.ts:280
-    return [&]() { auto __o14 = js::make<::rs::_anon::lbfgsb_evaluateRet>(); __o14->f = js::Number::MAX_VALUE; __o14->g = js::Array<double>::of_length(n).fill(0.0); return __o14; }();  // nlminb.ts:284
+    return [&]() { auto __o14 = js::make<::rs::_anon::MinimiserProblem_evaluateRet>(); __o14->f = js::Number::MAX_VALUE; __o14->g = js::Array<double>::of_length(n).fill(0.0); return __o14; }();  // nlminb.ts:284
   }  // nlminb.ts:273
   (current = x.slice());  // nlminb.ts:286
   (currentF = fx);  // nlminb.ts:287
-  return [&]() { auto __o15 = js::make<::rs::_anon::lbfgsb_evaluateRet>(); __o15->f = fx; __o15->g = js::fn_of(grad, "grad")(x, fx); return __o15; }();  // nlminb.ts:288
+  return [&]() { auto __o15 = js::make<::rs::_anon::MinimiserProblem_evaluateRet>(); __o15->f = fx; __o15->g = js::fn_of(grad, "grad")(x, fx); return __o15; }();  // nlminb.ts:288
 }, [&]() -> bool {
   iterations++;  // nlminb.ts:290
   (lastRel = (js::Math::abs((prevF - currentF)) / js::Math::max(js::Math::abs(currentF), js::Math::abs(prevF), 1e-300)));  // nlminb.ts:291

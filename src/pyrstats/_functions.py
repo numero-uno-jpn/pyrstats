@@ -2335,6 +2335,10 @@ def binom_test(x: Any, n: Any = None, *, p: float | None = None, alternative: An
     """Exact test of a simple null hypothesis about the probability of success in Bernoulli trials. Equivalent to R's
     `binom.test()`.
 
+    The two-sided p-value sums the probabilities of the outcomes no more likely than the observed one, with a relative
+    tolerance of `1e-11` for rounding. R's is `1e-7`, which can add one that is slightly more likely, so that in rare
+    cases its p-value is larger (0.0517 for 0.0495 with `binom_test(1174, 3446, p=0.325)`).
+
     Parameters
     ----------
     x
@@ -3861,6 +3865,9 @@ def clmm(formula: str, data: Any, *, link: Any = None, threshold: Any = None, we
     ends at its bound in a term of several columns, the search is repeated from strong correlations of either sign, and the
     highest maximum is taken. A `convergence` of 1 is also in
     `warnings`.
+
+    With the cauchit link the Laplace approximation can have a peak that the likelihood does not have. Where the search ends
+    on one, the fit uses the expected information in place of the observed one, and `warnings` says so.
 
     Parameters
     ----------
@@ -7084,7 +7091,7 @@ def emmeans(object: Any, specs: Any, *, by: Any = None, weights: Any = None, adj
         The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula
         (`"pairwise ~ A"`), else of the means (as R's `adjust` given to emmeans).
     at
-        Values of variables: factor levels or covariate values (R's `at`).
+        Values of variables: factor levels or covariate values, one or several (R's `at`).
     cov_reduce
         How covariates are reduced: one for all, or per covariate (others by the mean). Default "mean". A two-sided formula string such as `"z ~ B"` (R's `cov.reduce = z ~ B`): the covariate is predicted by its regression on B at each row of the grid.
     cov_keep
@@ -7160,7 +7167,7 @@ def emmip_data(object: Any, formula: str, *, cis: bool | None = None, level: flo
     level
         The confidence level. Default 0.95.
     at
-        Values of variables: factor levels or covariate values (R's `at`).
+        Values of variables: factor levels or covariate values, one or several (R's `at`).
     nesting
         Nested factors (R's `nesting`): "B %in% A", "C %in% (A*B)" (several separated by commas, or an array), a record
         `{"B": "A", "C": ["A", "B"]}`, or null for none. Default: detected from the data (a factor whose every level occurs
@@ -7280,7 +7287,7 @@ def emtrends(fit: Any, specs: Any, *, var: str, delta_var: float | None = None, 
         The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula
         (`"pairwise ~ A"`), else of the means (as R's `adjust` given to emmeans).
     at
-        Values of variables: factor levels or covariate values (R's `at`).
+        Values of variables: factor levels or covariate values, one or several (R's `at`).
     cov_reduce
         How covariates are reduced: one for all, or per covariate (others by the mean). Default "mean". A two-sided formula string such as `"z ~ B"` (R's `cov.reduce = z ~ B`): the covariate is predicted by its regression on B at each row of the grid.
     cov_keep
@@ -8168,8 +8175,10 @@ def fisher_test(x: Any, *, alternative: Any = None, conf_int: bool | None = None
     Tests independence in an r x c contingency table with fixed margins. For 2 x 2 tables
     it also returns the conditional MLE of the odds ratio and its confidence interval,
     reproducing R's numbers (including R's root-finding tolerance). The two-sided p-value
-    sums the probabilities of tables no more likely than the observed one (relative
-    tolerance `1e-7`, as in R). Non-integer counts are rounded to the nearest integer
+    sums the probabilities of tables no more likely than the observed one; close
+    probabilities are compared in whole numbers, without a tolerance (one of `1e-11` is left for an odds ratio `or_` other
+    than 1 and for counts near 1e9 and above). R has a tolerance of `1e-7`, which can add tables that are slightly more likely, so that in rare
+    cases its p-value is larger (0.0525 for 0.0430 with `[[82, 83], [177, 260]]`). Non-integer counts are rounded to the nearest integer
     (ties to even), with R's warning ("'x' has been rounded to integer: Mean relative difference: 0.0625", the text of
     R's `all.equal` of the counts and the rounded counts; none where they differ by less than about 1.5e-8).
 
@@ -10661,7 +10670,7 @@ def joint_tests(fit: Any, *, by: Any = None, showconf: bool | None = None, at: A
         Add the row "(confounded)" where the terms' tests do not account for every estimable contrast of the grid (empty
         cells): the joint test of the rest (R's `showconf`). Default True.
     at
-        Values of variables: factor levels or covariate values (R's `at`).
+        Values of variables: factor levels or covariate values, one or several (R's `at`).
     cov_reduce
         How covariates are reduced: one for all, or per covariate (others by the mean). Default "mean". A two-sided formula string such as `"z ~ B"` (R's `cov.reduce = z ~ B`): the covariate is predicted by its regression on B at each row of the grid.
     cov_keep
@@ -12731,6 +12740,11 @@ def manova_summary(fit: Any, *, tol: float | None = None, intercept: bool | None
 def mantelhaen_test(strata: Any, *, alternative: Any = None, correct: bool | None = None, exact: bool | None = None, conf_level: float | None = None) -> Any:
     """Cochran-Mantel-Haenszel chi-squared test of conditional independence in a set of contingency tables, one per
     stratum. Equivalent to R's `mantelhaen.test()`. Takes the strata as R takes a three-dimensional array.
+
+    With `exact=True` the two-sided p-value sums the probabilities of the outcomes no more likely than the observed one;
+    close probabilities are compared in whole numbers, without a tolerance (one of `1e-11` is left where that would take
+    too long, as with two strata of 60,000). R has a tolerance of `1e-7`, which can add an outcome that is slightly more
+    likely, so that in rare cases its p-value is larger (0.0625 for 0.0450 in one table).
 
     Parameters
     ----------
@@ -16725,6 +16739,10 @@ def po_test(x: Any, *, demean: bool | None = None, lshort: bool | None = None) -
 
 def poisson_test(x: ArrayLike, *, t: ArrayLike | None = None, r: float | None = None, alternative: Any = None, conf_level: float | None = None) -> Any:
     """Exact test of a Poisson rate, or comparison of two Poisson rates. Equivalent to R's `poisson.test()`.
+
+    The two-sided p-value sums the probabilities of the counts no more likely than the observed one, with a relative
+    tolerance of `1e-11` for rounding. R's is `1e-7`, which can add one that is slightly more likely, so that in rare
+    cases its p-value is larger (0.0523 for 0.0471 with `poisson_test(96, r=117.3427)`).
 
     Parameters
     ----------
@@ -20881,7 +20899,7 @@ def ref_grid(fit: Any, *, at: Any = None, cov_reduce: Any = None, cov_keep: Any 
         A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme) or
         the result of `emmprep` (the object returned, not a copy).
     at
-        Values of variables: factor levels or covariate values (R's `at`).
+        Values of variables: factor levels or covariate values, one or several (R's `at`).
     cov_reduce
         How covariates are reduced: one for all, or per covariate (others by the mean). Default "mean". A two-sided formula string such as `"z ~ B"` (R's `cov.reduce = z ~ B`): the covariate is predicted by its regression on B at each row of the grid.
     cov_keep
@@ -23188,7 +23206,7 @@ def smooth_spline(x: ArrayLike, y: ArrayLike, *, w: ArrayLike | None = None, df:
     control_spar
         The control of the search for spar.
     tol
-        x values closer than this are one value. Default 1e-6 IQR(x).
+        The width of the bins about the mean of x: the x values in one bin are one value. Default 1e-6 IQR(x).
 
     rStats.js: smoothSpline
     """
@@ -23918,9 +23936,9 @@ def step(fit: Any, data: Any, *, scope: Any = None, direction: Literal["both", "
     scope
         The range of models: a one-sided formula for the largest (`"~ x1 + x2 + f"`), or `{ lower, upper }` (either may be
         left out: lower default no terms, upper default the start model). Without a scope only terms of the start
-        model can be dropped.
+        model can be dropped, and with `direction="both"` a dropped one can come back; with a lower formula alone none does.
     direction
-        `"both"` (default), `"backward"` or `"forward"`.
+        `"both"`, `"backward"` or `"forward"`. Default `"both"` with a `scope`, otherwise `"backward"`, as in R.
     k
         The weight of the equivalent degrees of freedom: 2 (default) for AIC, `Math.log(n)` for BIC.
     scale
@@ -23949,9 +23967,9 @@ def step_aic(fit: Any, data: Any, *, scope: Any = None, direction: Literal["both
     scope
         The range of models: a one-sided formula for the largest (`"~ x1 + x2 + f"`), or `{ lower, upper }` (either may be
         left out: lower default no terms, upper default the start model). Without a scope only terms of the start
-        model can be dropped.
+        model can be dropped, and with `direction="both"` a dropped one can come back; with a lower formula alone none does.
     direction
-        `"both"` (default), `"backward"` or `"forward"`.
+        `"both"`, `"backward"` or `"forward"`. Default `"both"` with a `scope`, otherwise `"backward"`, as in R.
     k
         The weight of the equivalent degrees of freedom: 2 (default) for AIC, `Math.log(n)` for BIC.
     scale
@@ -24065,7 +24083,7 @@ def stlm(y: ArrayLike, *, frequency: float, method: Literal["arima", "ets"] | No
 def struct_ts(x: ArrayLike, *, type: Literal["level", "BSM", "trend"] | None = None, frequency: float | None = None, init: ArrayLike | None = None, fixed: ArrayLike | None = None, optim_control: Any = None) -> Any:
     """Fits a basic structural model (local level, local linear trend, or with a dummy seasonal) by maximum likelihood.
     Equivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative where R's search
-    reaches the maximum; without `init`, `fixed` and `optim_control` a point whose log-likelihood is higher by more than 0.01
+    reaches the maximum; without `init`, `fixed` and `optim_control` a point whose log-likelihood is higher by more than 1e-5
     is looked for and returned.
 
     Parameters

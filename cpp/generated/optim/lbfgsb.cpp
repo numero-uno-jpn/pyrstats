@@ -393,7 +393,7 @@ js::Obj<::rs::_anon::call_Result> Dcsrch::call(double f, double g, double stpIn,
 }
 
 // lbfgsb.ts:317
-js::Obj<::rs::optim::lbfgsb::LbfgsbResult> lbfgsb(double n, double m, const js::Array<double>& x0, const js::Array<double>& lower, const js::Array<double>& upper, const js::Array<double>& nbd0, double factr, double pgtol, std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Array<double>)> evaluate, std::function<bool()> newX) {
+js::Obj<::rs::optim::lbfgsb::LbfgsbResult> lbfgsb(double n, double m, const js::Array<double>& x0, const js::Array<double>& lower, const js::Array<double>& upper, const js::Array<double>& nbd0, double factr, double pgtol, std::function<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>(js::Array<double>)> evaluate, std::function<bool()> newX) {
   auto vec = [&](double k) -> js::Float64Array { return js::Float64Array((k + 1.0)); };  // lbfgsb.ts:329
   js::Float64Array x = js::fn_of(vec, "vec")(n);  // lbfgsb.ts:330
   js::Float64Array l = js::fn_of(vec, "vec")(n);  // lbfgsb.ts:331
@@ -454,7 +454,7 @@ js::Obj<::rs::optim::lbfgsb::LbfgsbResult> lbfgsb(double n, double m, const js::
   double tol = (factr * ::rs::optim::lbfgsb::EPSMCH);  // lbfgsb.ts:388
   auto result = [&](js::String task) -> js::Obj<::rs::optim::lbfgsb::LbfgsbResult> { return ([&]() { auto __o7 = js::make<::rs::optim::lbfgsb::LbfgsbResult>(); __o7->x = js::Array_from<double>(js::cast<js::Float64Array>(x.subarray(1.0))); __o7->f = f; __o7->task = task; __o7->nfgv = nfgv; return __o7; }()); };  // lbfgsb.ts:390
   auto fg = [&]() -> void {
-  js::Obj<::rs::_anon::lbfgsb_evaluateRet> e = js::fn_of(evaluate, "evaluate")(js::Array_from<double>(js::cast<js::Float64Array>(x.subarray(1.0))));  // lbfgsb.ts:392
+  js::Obj<::rs::_anon::MinimiserProblem_evaluateRet> e = js::fn_of(evaluate, "evaluate")(js::Array_from<double>(js::cast<js::Float64Array>(x.subarray(1.0))));  // lbfgsb.ts:392
   (f = js::deref(e, "f")->f);  // lbfgsb.ts:393
   for (double i = 1.0; (i <= n); i++) {
     (js::ref(g, js::ii(i)) = js::get(js::deref(e, "g")->g, js::ii((i - 1.0))));  // lbfgsb.ts:394

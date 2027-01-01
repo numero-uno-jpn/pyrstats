@@ -21,6 +21,7 @@ extern js::Array<std::array<double, 2>> LOG_FACT;
 std::array<double, 2> logFact(double k);
 std::array<double, 2> dd2(double ah, double al, double bh, double bl);
 extern double RXC_WORK_LIMIT;
+extern double RESOLUTION;
 void rxcTooLarge();
 double fisherRxC(const js::Array<js::Array<double>>& t);
 

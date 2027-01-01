@@ -379,7 +379,7 @@ js::Opt<js::Obj<::rs::models::glmer::GlmerResult>> fitGlmer(const js::String& fo
   auto problemOf = [&](std::function<js::Obj<::rs::_anon::fitGlmer_safelyRet>(js::Array<double>)> f, double m) -> js::Obj<::rs::models::mixedMinimiser::MinimiserProblem> {
   auto state__cell = js::make_rc<js::String>(js::hole<js::String>());
   (*state__cell) = js::String("new");  // glmer.ts:790
-  return [&]() { auto __o47 = js::make<::rs::models::mixedMinimiser::MinimiserProblem>(); __o47->evaluate = [=](js::Array<double> x) mutable -> js::Obj<::rs::_anon::lbfgsb_evaluateRet> {
+  return [&]() { auto __o47 = js::make<::rs::models::mixedMinimiser::MinimiserProblem>(); __o47->evaluate = [=](js::Array<double> x) mutable -> js::Obj<::rs::_anon::MinimiserProblem_evaluateRet> {
   js::Opt<js::Obj<::rs::_anon::fitGlmer_safelyRet>> r = ((!js::is_undefined(minimum) && ((((*state__cell) == std::string_view("failed", 6)) || ((*failures__cell) > ::rs::models::glmer::PROFILE_FAILURES)))) ? js::cast<js::Opt<js::Obj<::rs::_anon::fitGlmer_safelyRet>>>(js::undefined) : js::fn_of(safely, "safely")([&]() -> js::Obj<::rs::_anon::fitGlmer_safelyRet> { return js::fn_of(f, "f")(x); }));  // glmer.ts:795
   if (!js::is_undefined(r)) {
     ((*state__cell) = js::String("started"));  // glmer.ts:796
@@ -390,7 +390,7 @@ js::Opt<js::Obj<::rs::models::glmer::GlmerResult>> fitGlmer(const js::String& fo
       ((*state__cell) = js::String("failed"));  // glmer.ts:799
     }  // glmer.ts:799
   }
-  return (js::is_undefined(r) ? [&]() { auto __o48 = js::make<::rs::_anon::lbfgsb_evaluateRet>(); __o48->f = js::Infinity; __o48->g = js::Array<double>::of_length(m).fill(js::NaN); return __o48; }() : [&]() { auto __o49 = js::make<::rs::_anon::lbfgsb_evaluateRet>(); __o49->f = js::deref(js::opt_ref(r), "deviance")->deviance; __o49->g = js::deref(js::opt_ref(r), "gradient")->gradient; return __o49; }());  // glmer.ts:801
+  return (js::is_undefined(r) ? [&]() { auto __o48 = js::make<::rs::_anon::MinimiserProblem_evaluateRet>(); __o48->f = js::Infinity; __o48->g = js::Array<double>::of_length(m).fill(js::NaN); return __o48; }() : [&]() { auto __o49 = js::make<::rs::_anon::MinimiserProblem_evaluateRet>(); __o49->f = js::deref(js::opt_ref(r), "deviance")->deviance; __o49->g = js::deref(js::opt_ref(r), "gradient")->gradient; return __o49; }());  // glmer.ts:801
 }; __o47->diagonal = js::array_lit<bool>{js::spread(diagonal), js::spread(js::Array<bool>::of_length((m - nTheta)).fill(false))}.a; __o47->columns = columns; __o47->settings = (js::is_undefined(minimum) ? ::rs::models::glmer::GLMER_SETTINGS : [&]() { auto __o50 = js::make<::rs::models::mixedMinimiser::MinimiserSettings>(); js::spread_fields(__o50, ::rs::models::glmer::GLMER_SETTINGS); __o50->stepTolerance = 1e-7; __o50->stepFloor = 0.000001; __o50->gradientTolerance = 1e-7; return __o50; }()); __o47->rejectNonFinite = true; __o47->failure = ::rs::models::glmer::OPTIMISATION_FAILED; __o47->robust = js::cast<js::Opt<bool>>(true); return __o47; }();  // glmer.ts:791
 };  // glmer.ts:789
   js::Obj<::rs::models::glmerDeviance::LastMode> lastJoint = [&]() { auto __o51 = js::make<::rs::models::glmerDeviance::LastMode>();  return __o51; }();  // glmer.ts:814

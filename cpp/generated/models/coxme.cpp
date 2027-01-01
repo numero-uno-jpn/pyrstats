@@ -871,7 +871,7 @@ js::Obj<::rs::models::coxme::CoxmeResult> fitCoxme(const js::String& formula, co
     columns.push(col);  // coxme.ts:1038
   }  // coxme.ts:1032
 });  // coxme.ts:1027
-    js::Obj<::rs::models::mixedMinimiser::MinimiserProblem> problem = [&]() { auto __o86 = js::make<::rs::models::mixedMinimiser::MinimiserProblem>(); __o86->evaluate = [&](js::Array<double> x) -> js::Obj<::rs::_anon::lbfgsb_evaluateRet> {
+    js::Obj<::rs::models::mixedMinimiser::MinimiserProblem> problem = [&]() { auto __o86 = js::make<::rs::models::mixedMinimiser::MinimiserProblem>(); __o86->evaluate = [&](js::Array<double> x) -> js::Obj<::rs::_anon::MinimiserProblem_evaluateRet> {
   double f0 = js::fn_of(criterion, "criterion")(x);  // coxme.ts:1043
   js::Float64Array centre = warm;  // coxme.ts:1044
   js::Array<double> g = js::cast<js::Array<double>>(x.map([&](double xj, double j) -> double {
@@ -886,7 +886,7 @@ js::Obj<::rs::models::coxme::CoxmeResult> fitCoxme(const js::String& formula, co
   (warm = centre);  // coxme.ts:1054
   return (((fp - fm)) / ((2.0 * h)));  // coxme.ts:1055
 }));  // coxme.ts:1045
-  return [&]() { auto __o87 = js::make<::rs::_anon::lbfgsb_evaluateRet>(); __o87->f = f0; __o87->g = g; return __o87; }();  // coxme.ts:1057
+  return [&]() { auto __o87 = js::make<::rs::_anon::MinimiserProblem_evaluateRet>(); __o87->f = f0; __o87->g = g; return __o87; }();  // coxme.ts:1057
 }; __o86->hessian = js::cast<js::Opt<std::function<js::Array<js::Array<double>>(js::Array<double>, js::Array<double>, double)>>>([&](js::Array<double> x, js::Array<double> set, double scale) -> js::Array<js::Array<double>> {
   js::Float64Array centre = warm;  // coxme.ts:1061
   auto at = [&](js::Map<double, double> dx) -> double {

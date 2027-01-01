@@ -30,6 +30,8 @@ extern double CLOGLOG_SETTLED;
 double separationScale(const js::String& link, double eta);
 extern js::Set<js::String> UNITLESS_ETA;
 js::Obj<::rs::models::glm::IrlsFit> irls(const js::Obj<::rs::models::glm::IrlsInput>& inp, const js::Obj<::rs::internal::warnings::Warnings>& warnings);
+extern double ROUNDING_OF_ROW;
+js::Obj<::rs::linalg::qr::QR> withoutCombinations(const js::Obj<::rs::linalg::qr::QR>& q, const js::Array<js::Array<double>>& x, double tol);
 extern double FAR_HALVINGS;
 extern double HUGE_PEARSON;
 js::Array<double> scoreStep(const js::Obj<::rs::linalg::qr::QR>& q, const js::Array<js::Array<double>>& xw, const js::Array<double>& pearson, const js::Array<double>& b);
@@ -37,6 +39,7 @@ js::Array<js::Array<double>> toRows(const std::variant<js::Array<double>, js::Ar
 void finalWarnings(const js::Obj<::rs::models::glm::IrlsFit>& fit, const js::Obj<::rs::models::glmFamily::Family>& fam, const js::Obj<::rs::internal::warnings::Warnings>& warnings, bool empty);
 js::Opt<js::Array<double>> constantStart(const js::Obj<::rs::models::glm::IrlsInput>& input);
 js::Obj<::rs::_anon::refit_Result> refit(const js::Obj<::rs::models::glm::GlmModel>& model, const js::Array<double>& cols, const js::Obj<::rs::internal::warnings::Warnings>& warnings, const js::Opt<js::Obj<::rs::_anon::refit_control>>& control__arg = {});
+js::Opt<js::Obj<::rs::_anon::refit_higher>> higherMaximum(const js::Obj<::rs::models::glm::IrlsInput>& input, const js::Obj<::rs::models::glm::IrlsFit>& first);
 std::variant<js::Obj<::rs::models::glm::GlmFormulaResult>, js::Obj<::rs::models::glm::GlmResult>> glm(std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array, js::String> x, std::variant<js::Array<double>, js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>, js::Float64Array> y, const js::Opt<std::variant<js::Obj<::rs::models::glm::GlmFormulaOptions>, js::Obj<::rs::models::glm::GlmOptions>>>& options__arg = {});
 js::Obj<::rs::internal::dataUsage::Usage> matrixUsage(const std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>& x, const std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>& y, const js::Obj<::rs::models::glm::GlmOptions>& options);
 template <class O>

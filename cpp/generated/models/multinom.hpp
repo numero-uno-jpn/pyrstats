@@ -11,6 +11,8 @@ extern std::array<js::String, 2> MULTINOM_PREDICT_KEYS;
 js::Obj<::rs::_anon::evaluate_Result3> evaluate(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& w, double K, const js::Array<double>& b, const js::Array<js::Array<double>>& penalty);
 js::Opt<js::Array<js::Array<double>>> spdInverse(const js::Array<js::Array<double>>& A);
 double smallestPivot(const js::Array<js::Array<double>>& A);
+js::Opt<js::Obj<::rs::_anon::leastSquares_Result>> leastSquares(const js::Array<js::Array<double>>& A, const js::Array<double>& r);
+extern double MOST_ROUNDS;
 js::Opt<js::Array<js::Array<double>>> orthogonalising(const js::Array<js::Array<double>>& x, const js::Array<double>& w);
 double norm2(const js::Array<double>& v);
 js::Array<double> estimable(const js::Array<js::Array<double>>& x, double intercept);

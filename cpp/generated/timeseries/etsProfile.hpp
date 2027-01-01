@@ -13,6 +13,8 @@ extern js::Array<double> ALPHA;
 extern js::Array<double> SHARE;
 extern js::Array<double> PHI;
 extern double KEEP;
+extern double HALVED;
+extern double FURTHER;
 bool stable(double m, bool trend, double al, double be, double ga, double ph, const js::Float64Array& p, const js::Float64Array& q);
 js::Opt<js::Obj<::rs::timeseries::etsProfile::ProfileFit>> profileFit(const js::Float64Array& y, const js::Obj<::rs::timeseries::etsProfile::ProfileModel>& model);
 

@@ -13,6 +13,6 @@ void dscal(double n, double da, const js::Float64Array& x, double xo);
 double dpofa(const js::Float64Array& a, double base, double lda, double n);
 double dtrsl(const js::Float64Array& t, double tb, double ldt, double n, const js::Float64Array& b, double bb, double job);
 void dcstep(const js::Obj<::rs::optim::lbfgsb::StepState>& s, double fp, double dp, double stpmin, double stpmax);
-js::Obj<::rs::optim::lbfgsb::LbfgsbResult> lbfgsb(double n, double m, const js::Array<double>& x0, const js::Array<double>& lower, const js::Array<double>& upper, const js::Array<double>& nbd0, double factr, double pgtol, std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Array<double>)> evaluate, std::function<bool()> newX);
+js::Obj<::rs::optim::lbfgsb::LbfgsbResult> lbfgsb(double n, double m, const js::Array<double>& x0, const js::Array<double>& lower, const js::Array<double>& upper, const js::Array<double>& nbd0, double factr, double pgtol, std::function<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>(js::Array<double>)> evaluate, std::function<bool()> newX);
 
 }  // namespace rs::optim::lbfgsb

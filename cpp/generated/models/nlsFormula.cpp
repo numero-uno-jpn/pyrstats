@@ -40,6 +40,7 @@ js::Array<js::Obj<::rs::models::nlsFormula::Token>> tokenize(const js::String& s
 // nlsFormula.ts:54 class ExpressionParser
 ExpressionParser::ExpressionParser(js::String source) {
   this->position = 0.0;
+  this->depth = js::make<::rs::models::formulaExpr::TreeDepth>(::rs::models::formulaExpr::EXPR_DEPTH, [=, this, __keep = this->weak_from_this().lock()](js::String text) mutable -> js::Caught { return js::cast<js::Caught>(js::SyntaxError(js::concat(js::String("invalid nonlinear expression: "), text))); });
   (this->tokens = ::rs::models::nlsFormula::tokenize(source));  // nlsFormula.ts:57
 }
 
@@ -68,221 +69,232 @@ std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj
 }
 
 std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> ExpressionParser::primary() {
-  js::Obj<::rs::models::nlsFormula::Token> token = this->take();  // nlsFormula.ts:70
+  js::Obj<::rs::models::nlsFormula::Token> token = this->take();  // nlsFormula.ts:71
+  js::deref(this->depth, "leaf")->leaf();  // nlsFormula.ts:72
   if ((js::deref(token, "kind")->kind == std::string_view("number", 6))) {
-    double value = js::to_number(js::deref(token, "text")->text);  // nlsFormula.ts:72
+    double value = js::to_number(js::deref(token, "text")->text);  // nlsFormula.ts:74
     if (!js::Number::isFinite(value)) {
-      throw js::SyntaxError(js::String("non-finite numeric literal"));  // nlsFormula.ts:73
-    }  // nlsFormula.ts:73
-    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o19 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression>(); __o19->type = js::String("number"); __o19->value = value; return __o19; }());  // nlsFormula.ts:74
-  }  // nlsFormula.ts:71
+      throw js::SyntaxError(js::String("non-finite numeric literal"));  // nlsFormula.ts:75
+    }  // nlsFormula.ts:75
+    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o19 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression>(); __o19->type = js::String("number"); __o19->value = value; return __o19; }());  // nlsFormula.ts:76
+  }  // nlsFormula.ts:73
   if ((js::deref(token, "kind")->kind == std::string_view("name", 4))) {
     if (!this->accept(js::String("("))) {
-      return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o20 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression2>(); __o20->type = js::String("variable"); __o20->name = js::deref(token, "text")->text; return __o20; }());  // nlsFormula.ts:77
-    }  // nlsFormula.ts:77
-    js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>> args = js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{};  // nlsFormula.ts:78
-    if (!this->accept(js::String(")"))) {
-      do {
-        args.push(this->expression(0.0));  // nlsFormula.ts:80
-      } while (this->accept(js::String(",")));  // nlsFormula.ts:80
-      if (!this->accept(js::String(")"))) {
-        throw js::SyntaxError(js::String("invalid nonlinear expression: missing ')'"));  // nlsFormula.ts:81
-      }  // nlsFormula.ts:81
+      return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o20 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression2>(); __o20->type = js::String("variable"); __o20->name = js::deref(token, "text")->text; return __o20; }());  // nlsFormula.ts:79
     }  // nlsFormula.ts:79
-    js::Opt<double> expected = js::nullish<js::Opt<double>>(js::get_opt(::rs::models::nlsFormula::FUNCTIONS, js::deref(token, "text")->text), [&]() { return [&]() -> js::Opt<double> { auto __o21 = js::get_opt(::rs::models::nlsFormula::SELF_START, js::deref(token, "text")->text); if (js::is_nullish(__o21)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::_anon::SELF_START_TValue>>(__o21), "args")->args); }(); });  // nlsFormula.ts:83
-    if (js::is_undefined(expected)) {
-      throw js::SyntaxError(js::concat(js::String("unsupported nonlinear function: "), js::deref(token, "text")->text));  // nlsFormula.ts:84
-    }  // nlsFormula.ts:84
-    if ((js::length(args) != js::cast<double>(expected))) {
-      throw js::SyntaxError(js::concat(js::concat(js::concat(js::deref(token, "text")->text, js::String(" expects ")), expected), js::String(" arguments")));  // nlsFormula.ts:85
-    }  // nlsFormula.ts:85
-    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o22 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression5>(); __o22->type = js::String("call"); __o22->name = js::deref(token, "text")->text; __o22->args = args; return __o22; }());  // nlsFormula.ts:86
-  }  // nlsFormula.ts:76
-  if ((js::deref(token, "text")->text == std::string_view("(", 1))) {
-    std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> value = this->expression(0.0);  // nlsFormula.ts:89
+    js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>> args = js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{};  // nlsFormula.ts:80
     if (!this->accept(js::String(")"))) {
-      throw js::SyntaxError(js::String("invalid nonlinear expression: missing ')'"));  // nlsFormula.ts:90
-    }  // nlsFormula.ts:90
-    return value;  // nlsFormula.ts:91
-  }  // nlsFormula.ts:88
+      double highest = 0.0;  // nlsFormula.ts:82
+      do {
+        args.push(this->expression(0.0));  // nlsFormula.ts:83
+        (highest = js::Math::max(highest, js::deref(this->depth, "height")->height));  // nlsFormula.ts:83
+      } while (this->accept(js::String(",")));  // nlsFormula.ts:83
+      if (!this->accept(js::String(")"))) {
+        throw js::SyntaxError(js::String("invalid nonlinear expression: missing ')'"));  // nlsFormula.ts:84
+      }  // nlsFormula.ts:84
+      js::deref(this->depth, "over")->over(highest);  // nlsFormula.ts:85
+    }  // nlsFormula.ts:81
+    js::Opt<double> expected = js::nullish<js::Opt<double>>(js::get_opt(::rs::models::nlsFormula::FUNCTIONS, js::deref(token, "text")->text), [&]() { return [&]() -> js::Opt<double> { auto __o21 = js::get_opt(::rs::models::nlsFormula::SELF_START, js::deref(token, "text")->text); if (js::is_nullish(__o21)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::_anon::SELF_START_TValue>>(__o21), "args")->args); }(); });  // nlsFormula.ts:87
+    if (js::is_undefined(expected)) {
+      throw js::SyntaxError(js::concat(js::String("unsupported nonlinear function: "), js::deref(token, "text")->text));  // nlsFormula.ts:88
+    }  // nlsFormula.ts:88
+    if ((js::length(args) != js::cast<double>(expected))) {
+      throw js::SyntaxError(js::concat(js::concat(js::concat(js::deref(token, "text")->text, js::String(" expects ")), expected), js::String(" arguments")));  // nlsFormula.ts:89
+    }  // nlsFormula.ts:89
+    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o22 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression5>(); __o22->type = js::String("call"); __o22->name = js::deref(token, "text")->text; __o22->args = args; return __o22; }());  // nlsFormula.ts:90
+  }  // nlsFormula.ts:78
+  if ((js::deref(token, "text")->text == std::string_view("(", 1))) {
+    std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> value = this->expression(0.0);  // nlsFormula.ts:93
+    if (!this->accept(js::String(")"))) {
+      throw js::SyntaxError(js::String("invalid nonlinear expression: missing ')'"));  // nlsFormula.ts:94
+    }  // nlsFormula.ts:94
+    return value;  // nlsFormula.ts:95
+  }  // nlsFormula.ts:92
   if (((js::deref(token, "text")->text == std::string_view("+", 1)) || (js::deref(token, "text")->text == std::string_view("-", 1)))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o23 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression3>(); __o23->type = js::String("unary"); __o23->op = js::deref(token, "text")->text; __o23->value = this->expression(4.0); return __o23; }());  // nlsFormula.ts:94
-  }  // nlsFormula.ts:93
-  throw js::SyntaxError(js::String("invalid nonlinear expression: expected a value"));  // nlsFormula.ts:96
+    std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> value = this->expression(4.0);  // nlsFormula.ts:98
+    js::deref(this->depth, "over")->over(js::deref(this->depth, "height")->height);  // nlsFormula.ts:99
+    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o23 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression3>(); __o23->type = js::String("unary"); __o23->op = js::deref(token, "text")->text; __o23->value = value; return __o23; }());  // nlsFormula.ts:100
+  }  // nlsFormula.ts:97
+  throw js::SyntaxError(js::String("invalid nonlinear expression: expected a value"));  // nlsFormula.ts:102
 }
 
 std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> ExpressionParser::expression(double minBinding) {
-  std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> left = this->primary();  // nlsFormula.ts:99
+  js::deref(this->depth, "enter")->enter();  // nlsFormula.ts:105
+  std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> left = this->primary();  // nlsFormula.ts:106
+  double height = js::deref(this->depth, "height")->height;  // nlsFormula.ts:106
   for (; ; ) {
-    js::String op = js::deref(this->peek(), "text")->text;  // nlsFormula.ts:101
-    double binding = (((op == std::string_view("+", 1)) || (op == std::string_view("-", 1))) ? 1.0 : (((op == std::string_view("*", 1)) || (op == std::string_view("/", 1))) ? 2.0 : ((op == std::string_view("^", 1)) ? 5.0 : (-1.0))));  // nlsFormula.ts:102
+    js::String op = js::deref(this->peek(), "text")->text;  // nlsFormula.ts:108
+    double binding = (((op == std::string_view("+", 1)) || (op == std::string_view("-", 1))) ? 1.0 : (((op == std::string_view("*", 1)) || (op == std::string_view("/", 1))) ? 2.0 : ((op == std::string_view("^", 1)) ? 5.0 : (-1.0))));  // nlsFormula.ts:109
     if ((binding <= minBinding)) {
       break;
-    }  // nlsFormula.ts:103
-    this->take();  // nlsFormula.ts:104
-    std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> right = this->expression(((op == std::string_view("^", 1)) ? (binding - 1.0) : binding));  // nlsFormula.ts:105
-    (left = js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o24 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression4>(); __o24->type = js::String("binary"); __o24->op = op; __o24->left = left; __o24->right = right; return __o24; }()));  // nlsFormula.ts:106
-  }  // nlsFormula.ts:100
-  return left;  // nlsFormula.ts:108
+    }  // nlsFormula.ts:110
+    this->take();  // nlsFormula.ts:111
+    std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> right = this->expression(((op == std::string_view("^", 1)) ? (binding - 1.0) : binding));  // nlsFormula.ts:112
+    (left = js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o24 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression4>(); __o24->type = js::String("binary"); __o24->op = op; __o24->left = left; __o24->right = right; return __o24; }()));  // nlsFormula.ts:113
+    (height = js::deref(this->depth, "link")->link(height));  // nlsFormula.ts:114
+  }  // nlsFormula.ts:107
+  js::deref(this->depth, "leave")->leave();  // nlsFormula.ts:116
+  (js::deref(this->depth, "height")->height = height);  // nlsFormula.ts:117
+  return left;  // nlsFormula.ts:118
 }
 
-// nlsFormula.ts:113
+// nlsFormula.ts:123
 js::Obj<::rs::models::nlsFormula::ParsedNlsFormula> parseNlsFormula(const js::String& formula) {
   const js::TextAt formula__at(formula);
   if (!js::is_string(formula)) {
-    throw js::TypeError(js::String("formula must be a string"));  // nlsFormula.ts:114
-  }  // nlsFormula.ts:114
-  double depth = 0.0;  // nlsFormula.ts:115
-  double split = (-1.0);  // nlsFormula.ts:115
+    throw js::TypeError(js::String("formula must be a string"));  // nlsFormula.ts:124
+  }  // nlsFormula.ts:124
+  double depth = 0.0;  // nlsFormula.ts:125
+  double split = (-1.0);  // nlsFormula.ts:125
   for (double i = 0.0; (i < js::length(formula)); i++) {
-    js::String c = js::get(formula__at, i);  // nlsFormula.ts:117
+    js::String c = js::get(formula__at, i);  // nlsFormula.ts:127
     if ((c == std::string_view("(", 1))) {
-      depth++;  // nlsFormula.ts:118
-    }  // nlsFormula.ts:118
+      depth++;  // nlsFormula.ts:128
+    }  // nlsFormula.ts:128
     else {
       if ((c == std::string_view(")", 1))) {
-        depth--;  // nlsFormula.ts:119
-      }  // nlsFormula.ts:119
+        depth--;  // nlsFormula.ts:129
+      }  // nlsFormula.ts:129
       else {
         if (((c == std::string_view("~", 1)) && (depth == 0.0))) {
           if ((split != (-1.0))) {
-            throw js::SyntaxError(js::String("formula must contain exactly one '~'"));  // nlsFormula.ts:121
-          }  // nlsFormula.ts:121
-          (split = i);  // nlsFormula.ts:122
-        }  // nlsFormula.ts:120
+            throw js::SyntaxError(js::String("formula must contain exactly one '~'"));  // nlsFormula.ts:131
+          }  // nlsFormula.ts:131
+          (split = i);  // nlsFormula.ts:132
+        }  // nlsFormula.ts:130
       }
     }
     if ((depth < 0.0)) {
-      throw js::SyntaxError(js::String("unbalanced parentheses in formula"));  // nlsFormula.ts:124
-    }  // nlsFormula.ts:124
-  }  // nlsFormula.ts:116
-  if ((depth != 0.0)) {
-    throw js::SyntaxError(js::String("unbalanced parentheses in formula"));  // nlsFormula.ts:126
+      throw js::SyntaxError(js::String("unbalanced parentheses in formula"));  // nlsFormula.ts:134
+    }  // nlsFormula.ts:134
   }  // nlsFormula.ts:126
+  if ((depth != 0.0)) {
+    throw js::SyntaxError(js::String("unbalanced parentheses in formula"));  // nlsFormula.ts:136
+  }  // nlsFormula.ts:136
   if ((split < 0.0)) {
-    throw js::SyntaxError(js::String("formula must be response ~ expression"));  // nlsFormula.ts:127
-  }  // nlsFormula.ts:127
-  js::String response = js::s_trim(js::s_slice(formula, 0.0, split));  // nlsFormula.ts:128
+    throw js::SyntaxError(js::String("formula must be response ~ expression"));  // nlsFormula.ts:137
+  }  // nlsFormula.ts:137
+  js::String response = js::s_trim(js::s_slice(formula, 0.0, split));  // nlsFormula.ts:138
   if (!js::truthy(response)) {
-    throw js::SyntaxError(js::String("formula has an empty response expression"));  // nlsFormula.ts:129
-  }  // nlsFormula.ts:129
-  std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> responseExpression = js::make<::rs::models::nlsFormula::ExpressionParser>(response)->parse();  // nlsFormula.ts:130
-  js::String rhs = js::s_trim(js::s_slice(formula, (split + 1.0)));  // nlsFormula.ts:131
+    throw js::SyntaxError(js::String("formula has an empty response expression"));  // nlsFormula.ts:139
+  }  // nlsFormula.ts:139
+  std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> responseExpression = js::make<::rs::models::nlsFormula::ExpressionParser>(response)->parse();  // nlsFormula.ts:140
+  js::String rhs = js::s_trim(js::s_slice(formula, (split + 1.0)));  // nlsFormula.ts:141
   if (!js::truthy(rhs)) {
-    throw js::SyntaxError(js::String("formula has an empty right-hand side"));  // nlsFormula.ts:132
-  }  // nlsFormula.ts:132
-  return [&]() { auto __o25 = js::make<::rs::models::nlsFormula::ParsedNlsFormula>(); __o25->response = response; __o25->responseExpression = responseExpression; __o25->expression = ::rs::models::nlsFormula::expandSelfStart(js::arg_copy(js::make<::rs::models::nlsFormula::ExpressionParser>(rhs)->parse())); return __o25; }();  // nlsFormula.ts:133
+    throw js::SyntaxError(js::String("formula has an empty right-hand side"));  // nlsFormula.ts:142
+  }  // nlsFormula.ts:142
+  return [&]() { auto __o25 = js::make<::rs::models::nlsFormula::ParsedNlsFormula>(); __o25->response = response; __o25->responseExpression = responseExpression; __o25->expression = ::rs::models::nlsFormula::expandSelfStart(js::arg_copy(js::make<::rs::models::nlsFormula::ExpressionParser>(rhs)->parse())); return __o25; }();  // nlsFormula.ts:143
 }
 
-// nlsFormula.ts:136
+// nlsFormula.ts:146
 std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> expandSelfStart(const std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>& expr) {
   if (js::truthy(js::logical_and<js::Opt<std::variant<bool, js::Obj<::rs::_anon::SELF_START_TValue>>>>((js::visit_ref<js::String>(expr, [&](const auto& __v26) -> const js::String& { return __v26->type; }) == std::string_view("call", 4)), [&]() { return js::cast<js::Opt<std::variant<bool, js::Obj<::rs::_anon::SELF_START_TValue>>>>(js::get_opt(::rs::models::nlsFormula::SELF_START, js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>>(expr), "name")->name)); }))) {
-    js::Obj<::rs::_anon::SELF_START_TValue> spec = js::get(::rs::models::nlsFormula::SELF_START, js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>>(expr), "name")->name);  // nlsFormula.ts:138
-    js::Map<js::String, std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>> replacements = js::Map<js::String, std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>();  // nlsFormula.ts:139
-    js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>>(expr), "args")->args.forEach([&](std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> arg, double i) -> js::Map<js::String, std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>> { return js::cast<js::Map<js::String, std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>>(replacements.set(js::concat(js::String("p"), i), ::rs::models::nlsFormula::expandSelfStart(arg))); });  // nlsFormula.ts:140
-    return ::rs::models::nlsFormula::substitute(js::arg_copy(js::make<::rs::models::nlsFormula::ExpressionParser>(js::deref(spec, "expression")->expression)->parse()), replacements);  // nlsFormula.ts:141
-  }  // nlsFormula.ts:137
+    js::Obj<::rs::_anon::SELF_START_TValue> spec = js::get(::rs::models::nlsFormula::SELF_START, js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>>(expr), "name")->name);  // nlsFormula.ts:148
+    js::Map<js::String, std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>> replacements = js::Map<js::String, std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>();  // nlsFormula.ts:149
+    js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>>(expr), "args")->args.forEach([&](std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> arg, double i) -> js::Map<js::String, std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>> { return js::cast<js::Map<js::String, std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>>(replacements.set(js::concat(js::String("p"), i), ::rs::models::nlsFormula::expandSelfStart(arg))); });  // nlsFormula.ts:150
+    return ::rs::models::nlsFormula::substitute(js::arg_copy(js::make<::rs::models::nlsFormula::ExpressionParser>(js::deref(spec, "expression")->expression)->parse()), replacements);  // nlsFormula.ts:151
+  }  // nlsFormula.ts:147
   if ((js::visit_ref<js::String>(expr, [&](const auto& __v27) -> const js::String& { return __v27->type; }) == std::string_view("call", 4))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o28 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression5>(); js::spread_fields(__o28, expr); __o28->args = js::cast<js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>>(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>>(expr), "args")->args.map(std::function<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>(std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>)>(::rs::models::nlsFormula::expandSelfStart))); return __o28; }());  // nlsFormula.ts:143
-  }  // nlsFormula.ts:143
-  if ((js::visit_ref<js::String>(expr, [&](const auto& __v29) -> const js::String& { return __v29->type; }) == std::string_view("unary", 5))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o30 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression3>(); js::spread_fields(__o30, expr); __o30->value = ::rs::models::nlsFormula::expandSelfStart(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>>(expr), "value")->value)); return __o30; }());  // nlsFormula.ts:144
-  }  // nlsFormula.ts:144
-  if ((js::visit_ref<js::String>(expr, [&](const auto& __v31) -> const js::String& { return __v31->type; }) == std::string_view("binary", 6))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o32 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression4>(); js::spread_fields(__o32, expr); __o32->left = ::rs::models::nlsFormula::expandSelfStart(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "left")->left)); __o32->right = ::rs::models::nlsFormula::expandSelfStart(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "right")->right)); return __o32; }());  // nlsFormula.ts:145
-  }  // nlsFormula.ts:145
-  return expr;  // nlsFormula.ts:146
-}
-
-// nlsFormula.ts:149
-std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> substitute(const std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>& expr, const js::Map<js::String, std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>& replacements) {
-  if ((js::visit_ref<js::String>(expr, [&](const auto& __v33) -> const js::String& { return __v33->type; }) == std::string_view("variable", 8))) {
-    return js::nullish<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>>(replacements.get(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>>(expr), "name")->name)), [&]() { return expr; });  // nlsFormula.ts:150
-  }  // nlsFormula.ts:150
-  if ((js::visit_ref<js::String>(expr, [&](const auto& __v34) -> const js::String& { return __v34->type; }) == std::string_view("call", 4))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o35 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression5>(); js::spread_fields(__o35, expr); __o35->args = js::cast<js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>>(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>>(expr), "args")->args.map([&](std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> x) -> std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> { return ::rs::models::nlsFormula::substitute(x, js::arg_copy(replacements)); })); return __o35; }());  // nlsFormula.ts:151
-  }  // nlsFormula.ts:151
-  if ((js::visit_ref<js::String>(expr, [&](const auto& __v36) -> const js::String& { return __v36->type; }) == std::string_view("unary", 5))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o37 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression3>(); js::spread_fields(__o37, expr); __o37->value = ::rs::models::nlsFormula::substitute(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>>(expr), "value")->value), replacements); return __o37; }());  // nlsFormula.ts:152
-  }  // nlsFormula.ts:152
-  if ((js::visit_ref<js::String>(expr, [&](const auto& __v38) -> const js::String& { return __v38->type; }) == std::string_view("binary", 6))) {
-    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o39 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression4>(); js::spread_fields(__o39, expr); __o39->left = ::rs::models::nlsFormula::substitute(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "left")->left), replacements); __o39->right = ::rs::models::nlsFormula::substitute(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "right")->right), replacements); return __o39; }());  // nlsFormula.ts:153
+    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o28 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression5>(); js::spread_fields(__o28, expr); __o28->args = js::cast<js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>>(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>>(expr), "args")->args.map(std::function<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>(std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>)>(::rs::models::nlsFormula::expandSelfStart))); return __o28; }());  // nlsFormula.ts:153
   }  // nlsFormula.ts:153
-  return expr;  // nlsFormula.ts:154
-}
-
-// nlsFormula.ts:157
-std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> num(double value) {
-  return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>(([&]() { auto __o40 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression>(); __o40->type = js::String("number"); __o40->value = value; return __o40; }()));  // nlsFormula.ts:157
-}
-
-// nlsFormula.ts:158
-std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> binary(const js::String& op, const std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>& left, const std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>& right) {
-  return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>(([&]() { auto __o41 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression4>(); __o41->type = js::String("binary"); __o41->op = op; __o41->left = left; __o41->right = right; return __o41; }()));  // nlsFormula.ts:158
+  if ((js::visit_ref<js::String>(expr, [&](const auto& __v29) -> const js::String& { return __v29->type; }) == std::string_view("unary", 5))) {
+    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o30 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression3>(); js::spread_fields(__o30, expr); __o30->value = ::rs::models::nlsFormula::expandSelfStart(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>>(expr), "value")->value)); return __o30; }());  // nlsFormula.ts:154
+  }  // nlsFormula.ts:154
+  if ((js::visit_ref<js::String>(expr, [&](const auto& __v31) -> const js::String& { return __v31->type; }) == std::string_view("binary", 6))) {
+    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o32 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression4>(); js::spread_fields(__o32, expr); __o32->left = ::rs::models::nlsFormula::expandSelfStart(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "left")->left)); __o32->right = ::rs::models::nlsFormula::expandSelfStart(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "right")->right)); return __o32; }());  // nlsFormula.ts:155
+  }  // nlsFormula.ts:155
+  return expr;  // nlsFormula.ts:156
 }
 
 // nlsFormula.ts:159
-std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> call(const js::String& name, const js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>& args) {
-  return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>(([&]() { auto __o42 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression5>(); __o42->type = js::String("call"); __o42->name = name; __o42->args = args; return __o42; }()));  // nlsFormula.ts:159
+std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> substitute(const std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>& expr, const js::Map<js::String, std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>& replacements) {
+  if ((js::visit_ref<js::String>(expr, [&](const auto& __v33) -> const js::String& { return __v33->type; }) == std::string_view("variable", 8))) {
+    return js::nullish<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>(js::cast<js::Opt<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>>(replacements.get(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>>(expr), "name")->name)), [&]() { return expr; });  // nlsFormula.ts:160
+  }  // nlsFormula.ts:160
+  if ((js::visit_ref<js::String>(expr, [&](const auto& __v34) -> const js::String& { return __v34->type; }) == std::string_view("call", 4))) {
+    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o35 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression5>(); js::spread_fields(__o35, expr); __o35->args = js::cast<js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>>(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>>(expr), "args")->args.map([&](std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> x) -> std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> { return ::rs::models::nlsFormula::substitute(x, js::arg_copy(replacements)); })); return __o35; }());  // nlsFormula.ts:161
+  }  // nlsFormula.ts:161
+  if ((js::visit_ref<js::String>(expr, [&](const auto& __v36) -> const js::String& { return __v36->type; }) == std::string_view("unary", 5))) {
+    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o37 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression3>(); js::spread_fields(__o37, expr); __o37->value = ::rs::models::nlsFormula::substitute(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>>(expr), "value")->value), replacements); return __o37; }());  // nlsFormula.ts:162
+  }  // nlsFormula.ts:162
+  if ((js::visit_ref<js::String>(expr, [&](const auto& __v38) -> const js::String& { return __v38->type; }) == std::string_view("binary", 6))) {
+    return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o39 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression4>(); js::spread_fields(__o39, expr); __o39->left = ::rs::models::nlsFormula::substitute(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "left")->left), replacements); __o39->right = ::rs::models::nlsFormula::substitute(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "right")->right), replacements); return __o39; }());  // nlsFormula.ts:163
+  }  // nlsFormula.ts:163
+  return expr;  // nlsFormula.ts:164
 }
 
-// nlsFormula.ts:162
+// nlsFormula.ts:167
+std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> num(double value) {
+  return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>(([&]() { auto __o40 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression>(); __o40->type = js::String("number"); __o40->value = value; return __o40; }()));  // nlsFormula.ts:167
+}
+
+// nlsFormula.ts:168
+std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> binary(const js::String& op, const std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>& left, const std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>& right) {
+  return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>(([&]() { auto __o41 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression4>(); __o41->type = js::String("binary"); __o41->op = op; __o41->left = left; __o41->right = right; return __o41; }()));  // nlsFormula.ts:168
+}
+
+// nlsFormula.ts:169
+std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> call(const js::String& name, const js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>& args) {
+  return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>(([&]() { auto __o42 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression5>(); __o42->type = js::String("call"); __o42->name = name; __o42->args = args; return __o42; }()));  // nlsFormula.ts:169
+}
+
+// nlsFormula.ts:172
 bool isZeroDerivative(const std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>& expr) {
   if ((js::visit_ref<js::String>(expr, [&](const auto& __v43) -> const js::String& { return __v43->type; }) == std::string_view("number", 6))) {
-    return (js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>(expr), "value")->value == 0.0);  // nlsFormula.ts:163
-  }  // nlsFormula.ts:163
+    return (js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>(expr), "value")->value == 0.0);  // nlsFormula.ts:173
+  }  // nlsFormula.ts:173
   if ((js::visit_ref<js::String>(expr, [&](const auto& __v44) -> const js::String& { return __v44->type; }) == std::string_view("unary", 5))) {
-    return ::rs::models::nlsFormula::isZeroDerivative(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>>(expr), "value")->value));  // nlsFormula.ts:164
-  }  // nlsFormula.ts:164
+    return ::rs::models::nlsFormula::isZeroDerivative(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>>(expr), "value")->value));  // nlsFormula.ts:174
+  }  // nlsFormula.ts:174
   if (((js::visit_ref<js::String>(expr, [&](const auto& __v45) -> const js::String& { return __v45->type; }) == std::string_view("binary", 6)) && (((js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "op")->op == std::string_view("+", 1)) || (js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "op")->op == std::string_view("-", 1)))))) {
-    return (::rs::models::nlsFormula::isZeroDerivative(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "left")->left)) && ::rs::models::nlsFormula::isZeroDerivative(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "right")->right)));  // nlsFormula.ts:165
-  }  // nlsFormula.ts:165
+    return (::rs::models::nlsFormula::isZeroDerivative(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "left")->left)) && ::rs::models::nlsFormula::isZeroDerivative(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "right")->right)));  // nlsFormula.ts:175
+  }  // nlsFormula.ts:175
   if (((js::visit_ref<js::String>(expr, [&](const auto& __v46) -> const js::String& { return __v46->type; }) == std::string_view("binary", 6)) && (js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "op")->op == std::string_view("*", 1)))) {
-    return (::rs::models::nlsFormula::isZeroDerivative(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "left")->left)) || ::rs::models::nlsFormula::isZeroDerivative(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "right")->right)));  // nlsFormula.ts:166
-  }  // nlsFormula.ts:166
+    return (::rs::models::nlsFormula::isZeroDerivative(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "left")->left)) || ::rs::models::nlsFormula::isZeroDerivative(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "right")->right)));  // nlsFormula.ts:176
+  }  // nlsFormula.ts:176
   if (((js::visit_ref<js::String>(expr, [&](const auto& __v47) -> const js::String& { return __v47->type; }) == std::string_view("binary", 6)) && (js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "op")->op == std::string_view("/", 1)))) {
-    return ::rs::models::nlsFormula::isZeroDerivative(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "left")->left));  // nlsFormula.ts:167
-  }  // nlsFormula.ts:167
-  return false;  // nlsFormula.ts:168
+    return ::rs::models::nlsFormula::isZeroDerivative(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "left")->left));  // nlsFormula.ts:177
+  }  // nlsFormula.ts:177
+  return false;  // nlsFormula.ts:178
 }
 
-// nlsFormula.ts:171
+// nlsFormula.ts:181
 std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> differentiateNls(const std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>& expr, const js::String& parameter) {
   {
     int __case49 = [&](const auto& __s48) -> int { int __case49 = -1; if (__s48 == std::string_view("number", 6)) __case49 = 0; else if (__s48 == std::string_view("variable", 8)) __case49 = 1; else if (__s48 == std::string_view("unary", 5)) __case49 = 2; else if (__s48 == std::string_view("binary", 6)) __case49 = 3; else if (__s48 == std::string_view("call", 4)) __case49 = 4; return __case49; }(js::visit_ref<js::String>(expr, [&](const auto& __v50) -> const js::String& { return __v50->type; }));
     switch (__case49) {
       case 0: {
-        return ::rs::models::nlsFormula::num(0.0);  // nlsFormula.ts:173
+        return ::rs::models::nlsFormula::num(0.0);  // nlsFormula.ts:183
       }
       case 1: {
-        return ::rs::models::nlsFormula::num(((js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>>(expr), "name")->name == parameter) ? 1.0 : 0.0));  // nlsFormula.ts:174
+        return ::rs::models::nlsFormula::num(((js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>>(expr), "name")->name == parameter) ? 1.0 : 0.0));  // nlsFormula.ts:184
       }
       case 2: {
-        return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o51 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression3>(); __o51->type = js::String("unary"); __o51->op = js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>>(expr), "op")->op; __o51->value = ::rs::models::nlsFormula::differentiateNls(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>>(expr), "value")->value), parameter); return __o51; }());  // nlsFormula.ts:175
+        return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o51 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression3>(); __o51->type = js::String("unary"); __o51->op = js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>>(expr), "op")->op; __o51->value = ::rs::models::nlsFormula::differentiateNls(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>>(expr), "value")->value), parameter); return __o51; }());  // nlsFormula.ts:185
       }
       case 3: {
         {
-          std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> u = js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "left")->left;  // nlsFormula.ts:177
-          std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> v = js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "right")->right;  // nlsFormula.ts:177
-          std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> du = ::rs::models::nlsFormula::differentiateNls(u, parameter);  // nlsFormula.ts:177
-          std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> dv = ::rs::models::nlsFormula::differentiateNls(v, parameter);  // nlsFormula.ts:177
+          std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> u = js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "left")->left;  // nlsFormula.ts:187
+          std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> v = js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "right")->right;  // nlsFormula.ts:187
+          std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> du = ::rs::models::nlsFormula::differentiateNls(u, parameter);  // nlsFormula.ts:187
+          std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> dv = ::rs::models::nlsFormula::differentiateNls(v, parameter);  // nlsFormula.ts:187
           {
             int __case53 = [&](const auto& __s52) -> int { int __case53 = -1; if (__s52 == std::string_view("+", 1)) __case53 = 0; else if (__s52 == std::string_view("-", 1)) __case53 = 1; else if (__s52 == std::string_view("*", 1)) __case53 = 2; else if (__s52 == std::string_view("/", 1)) __case53 = 3; else if (__s52 == std::string_view("^", 1)) __case53 = 4; return __case53; }(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "op")->op);
             switch (__case53) {
               case 0: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("+")), du, dv);  // nlsFormula.ts:179
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("+")), du, dv);  // nlsFormula.ts:189
               }
               case 1: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("-")), du, dv);  // nlsFormula.ts:180
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("-")), du, dv);  // nlsFormula.ts:190
               }
               case 2: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("+")), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), du, v)), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), u, dv)));  // nlsFormula.ts:181
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("+")), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), du, v)), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), u, dv)));  // nlsFormula.ts:191
               }
               case 3: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("-")), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), du, v)), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), u, dv)))), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), v, js::arg_copy(::rs::models::nlsFormula::num(2.0)))));  // nlsFormula.ts:182
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("-")), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), du, v)), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), u, dv)))), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), v, js::arg_copy(::rs::models::nlsFormula::num(2.0)))));  // nlsFormula.ts:192
               }
               case 4: {
-                return (::rs::models::nlsFormula::isZeroDerivative(dv) ? ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), v, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), u, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("-")), v, js::arg_copy(::rs::models::nlsFormula::num(1.0)))))))), du) : ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), u, v)), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("+")), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), dv, js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("log")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{u})))), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), v, du)), u))))));  // nlsFormula.ts:183
+                return (::rs::models::nlsFormula::isZeroDerivative(dv) ? ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), v, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), u, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("-")), v, js::arg_copy(::rs::models::nlsFormula::num(1.0)))))))), du) : ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), u, v)), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("+")), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), dv, js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("log")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{u})))), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), v, du)), u))))));  // nlsFormula.ts:193
               }
             }
           }
@@ -290,55 +302,55 @@ std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj
       }
       case 4: {
         {
-          std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> x = js::get(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>>(expr), "args")->args, js::ii(0.0));  // nlsFormula.ts:189
-          std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> dx = ::rs::models::nlsFormula::differentiateNls(x, parameter);  // nlsFormula.ts:190
+          std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> x = js::get(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>>(expr), "args")->args, js::ii(0.0));  // nlsFormula.ts:199
+          std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>> dx = ::rs::models::nlsFormula::differentiateNls(x, parameter);  // nlsFormula.ts:200
           {
             int __case55 = [&](const auto& __s54) -> int { int __case55 = -1; if (__s54 == std::string_view("exp", 3)) __case55 = 0; else if (__s54 == std::string_view("log", 3)) __case55 = 1; else if (__s54 == std::string_view("log10", 5)) __case55 = 2; else if (__s54 == std::string_view("log1p", 5)) __case55 = 3; else if (__s54 == std::string_view("sqrt", 4)) __case55 = 4; else if (__s54 == std::string_view("abs", 3)) __case55 = 5; else if (__s54 == std::string_view("sin", 3)) __case55 = 6; else if (__s54 == std::string_view("cos", 3)) __case55 = 7; else if (__s54 == std::string_view("tan", 3)) __case55 = 8; else if (__s54 == std::string_view("sinh", 4)) __case55 = 9; else if (__s54 == std::string_view("cosh", 4)) __case55 = 10; else if (__s54 == std::string_view("tanh", 4)) __case55 = 11; else if (__s54 == std::string_view("atan", 4)) __case55 = 12; else if (__s54 == std::string_view("asin", 4)) __case55 = 13; else if (__s54 == std::string_view("acos", 4)) __case55 = 14; return __case55; }(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>>(expr), "name")->name);
             switch (__case55) {
               case 0: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("exp")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})), dx);  // nlsFormula.ts:192
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("exp")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})), dx);  // nlsFormula.ts:202
               }
               case 1: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, x);  // nlsFormula.ts:193
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, x);  // nlsFormula.ts:203
               }
               case 2: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), x, js::arg_copy(::rs::models::nlsFormula::num(js::Math::LN10)))));  // nlsFormula.ts:194
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), x, js::arg_copy(::rs::models::nlsFormula::num(js::Math::LN10)))));  // nlsFormula.ts:204
               }
               case 3: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("+")), js::arg_copy(::rs::models::nlsFormula::num(1.0)), x)));  // nlsFormula.ts:195
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("+")), js::arg_copy(::rs::models::nlsFormula::num(1.0)), x)));  // nlsFormula.ts:205
               }
               case 4: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::num(2.0)), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("sqrt")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})))));  // nlsFormula.ts:196
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::num(2.0)), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("sqrt")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})))));  // nlsFormula.ts:206
               }
               case 5: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("sign")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})), dx);  // nlsFormula.ts:197
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("sign")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})), dx);  // nlsFormula.ts:207
               }
               case 6: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("cos")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})), dx);  // nlsFormula.ts:198
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("cos")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})), dx);  // nlsFormula.ts:208
               }
               case 7: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o56 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression3>(); __o56->type = js::String("unary"); __o56->op = js::String("-"); __o56->value = ::rs::models::nlsFormula::call(js::arg_copy(js::String("sin")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x}); return __o56; }())), dx);  // nlsFormula.ts:199
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o56 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression3>(); __o56->type = js::String("unary"); __o56->op = js::String("-"); __o56->value = ::rs::models::nlsFormula::call(js::arg_copy(js::String("sin")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x}); return __o56; }())), dx);  // nlsFormula.ts:209
               }
               case 8: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("cos")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})), js::arg_copy(::rs::models::nlsFormula::num(2.0)))));  // nlsFormula.ts:200
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("cos")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})), js::arg_copy(::rs::models::nlsFormula::num(2.0)))));  // nlsFormula.ts:210
               }
               case 9: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("cosh")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})), dx);  // nlsFormula.ts:201
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("cosh")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})), dx);  // nlsFormula.ts:211
               }
               case 10: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("sinh")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})), dx);  // nlsFormula.ts:202
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("*")), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("sinh")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})), dx);  // nlsFormula.ts:212
               }
               case 11: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("cosh")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})), js::arg_copy(::rs::models::nlsFormula::num(2.0)))));  // nlsFormula.ts:203
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("cosh")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{x})), js::arg_copy(::rs::models::nlsFormula::num(2.0)))));  // nlsFormula.ts:213
               }
               case 12: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("+")), js::arg_copy(::rs::models::nlsFormula::num(1.0)), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), x, js::arg_copy(::rs::models::nlsFormula::num(2.0)))))));  // nlsFormula.ts:204
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("+")), js::arg_copy(::rs::models::nlsFormula::num(1.0)), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), x, js::arg_copy(::rs::models::nlsFormula::num(2.0)))))));  // nlsFormula.ts:214
               }
               case 13: {
-                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("sqrt")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{::rs::models::nlsFormula::binary(js::arg_copy(js::String("-")), js::arg_copy(::rs::models::nlsFormula::num(1.0)), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), x, js::arg_copy(::rs::models::nlsFormula::num(2.0)))))})));  // nlsFormula.ts:205
+                return ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("sqrt")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{::rs::models::nlsFormula::binary(js::arg_copy(js::String("-")), js::arg_copy(::rs::models::nlsFormula::num(1.0)), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), x, js::arg_copy(::rs::models::nlsFormula::num(2.0)))))})));  // nlsFormula.ts:215
               }
               case 14: {
-                return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o57 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression3>(); __o57->type = js::String("unary"); __o57->op = js::String("-"); __o57->value = ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("sqrt")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{::rs::models::nlsFormula::binary(js::arg_copy(js::String("-")), js::arg_copy(::rs::models::nlsFormula::num(1.0)), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), x, js::arg_copy(::rs::models::nlsFormula::num(2.0)))))}))); return __o57; }());  // nlsFormula.ts:206
+                return js::cast<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>([&]() { auto __o57 = js::make<::rs::_anon::ParsedNlsFormula_responseExpression3>(); __o57->type = js::String("unary"); __o57->op = js::String("-"); __o57->value = ::rs::models::nlsFormula::binary(js::arg_copy(js::String("/")), dx, js::arg_copy(::rs::models::nlsFormula::call(js::arg_copy(js::String("sqrt")), js::Array<std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>>{::rs::models::nlsFormula::binary(js::arg_copy(js::String("-")), js::arg_copy(::rs::models::nlsFormula::num(1.0)), js::arg_copy(::rs::models::nlsFormula::binary(js::arg_copy(js::String("^")), x, js::arg_copy(::rs::models::nlsFormula::num(2.0)))))}))); return __o57; }());  // nlsFormula.ts:216
               }
             }
           }
@@ -346,59 +358,59 @@ std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj
       }
     }
   }
-  return ::rs::models::nlsFormula::num(js::Number::NaN);  // nlsFormula.ts:210
+  return ::rs::models::nlsFormula::num(js::Number::NaN);  // nlsFormula.ts:220
 }
 
-// nlsFormula.ts:214
+// nlsFormula.ts:224
 double evaluateNlsExpression(const std::variant<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>, js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>& expr, const js::Dict<double>& data, const js::Dict<double>& parameters) {
   {
     int __case59 = [&](const auto& __s58) -> int { int __case59 = -1; if (__s58 == std::string_view("number", 6)) __case59 = 0; else if (__s58 == std::string_view("variable", 8)) __case59 = 1; else if (__s58 == std::string_view("unary", 5)) __case59 = 2; else if (__s58 == std::string_view("binary", 6)) __case59 = 3; else if (__s58 == std::string_view("call", 4)) __case59 = 4; return __case59; }(js::visit_ref<js::String>(expr, [&](const auto& __v60) -> const js::String& { return __v60->type; }));
     switch (__case59) {
       case 0: {
-        return js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>(expr), "value")->value;  // nlsFormula.ts:220
+        return js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression>>(expr), "value")->value;  // nlsFormula.ts:230
       }
       case 1: {
         {
           if (((js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>>(expr), "name")->name == std::string_view("pi", 2)) && js::has_in(data, js::String("pi")))) {
-            return js::cast<double>(js::get_opt(data, js::String("pi")));  // nlsFormula.ts:222
-          }  // nlsFormula.ts:222
-          js::Opt<double> value = (js::has_in(parameters, js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>>(expr), "name")->name) ? js::get_opt(parameters, js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>>(expr), "name")->name) : js::get_opt(data, js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>>(expr), "name")->name));  // nlsFormula.ts:223
+            return js::cast<double>(js::get_opt(data, js::String("pi")));  // nlsFormula.ts:232
+          }  // nlsFormula.ts:232
+          js::Opt<double> value = (js::has_in(parameters, js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>>(expr), "name")->name) ? js::get_opt(parameters, js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>>(expr), "name")->name) : js::get_opt(data, js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>>(expr), "name")->name));  // nlsFormula.ts:233
           if (!js::is_undefined(value)) {
-            return js::cast<double>(value);  // nlsFormula.ts:224
-          }  // nlsFormula.ts:224
+            return js::cast<double>(value);  // nlsFormula.ts:234
+          }  // nlsFormula.ts:234
           if ((js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>>(expr), "name")->name == std::string_view("pi", 2))) {
-            return js::Math::PI;  // nlsFormula.ts:225
-          }  // nlsFormula.ts:225
-          throw js::Error(js::concat(js::String("unknown variable in nonlinear formula: "), js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>>(expr), "name")->name));  // nlsFormula.ts:226
+            return js::Math::PI;  // nlsFormula.ts:235
+          }  // nlsFormula.ts:235
+          throw js::Error(js::concat(js::String("unknown variable in nonlinear formula: "), js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression2>>(expr), "name")->name));  // nlsFormula.ts:236
         }
       }
       case 2: {
         {
-          double value = ::rs::models::nlsFormula::evaluateNlsExpression(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>>(expr), "value")->value), data, parameters);  // nlsFormula.ts:229
-          return ((js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>>(expr), "op")->op == std::string_view("-", 1)) ? (-value) : value);  // nlsFormula.ts:230
+          double value = ::rs::models::nlsFormula::evaluateNlsExpression(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>>(expr), "value")->value), data, parameters);  // nlsFormula.ts:239
+          return ((js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression3>>(expr), "op")->op == std::string_view("-", 1)) ? (-value) : value);  // nlsFormula.ts:240
         }
       }
       case 3: {
         {
-          double a = ::rs::models::nlsFormula::evaluateNlsExpression(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "left")->left), data, parameters);  // nlsFormula.ts:233
-          double b = ::rs::models::nlsFormula::evaluateNlsExpression(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "right")->right), data, parameters);  // nlsFormula.ts:233
+          double a = ::rs::models::nlsFormula::evaluateNlsExpression(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "left")->left), data, parameters);  // nlsFormula.ts:243
+          double b = ::rs::models::nlsFormula::evaluateNlsExpression(js::arg_copy(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "right")->right), data, parameters);  // nlsFormula.ts:243
           {
             int __case62 = [&](const auto& __s61) -> int { int __case62 = -1; if (__s61 == std::string_view("+", 1)) __case62 = 0; else if (__s61 == std::string_view("-", 1)) __case62 = 1; else if (__s61 == std::string_view("*", 1)) __case62 = 2; else if (__s61 == std::string_view("/", 1)) __case62 = 3; else if (__s61 == std::string_view("^", 1)) __case62 = 4; return __case62; }(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression4>>(expr), "op")->op);
             switch (__case62) {
               case 0: {
-                return (a + b);  // nlsFormula.ts:235
+                return (a + b);  // nlsFormula.ts:245
               }
               case 1: {
-                return (a - b);  // nlsFormula.ts:236
+                return (a - b);  // nlsFormula.ts:246
               }
               case 2: {
-                return (a * b);  // nlsFormula.ts:237
+                return (a * b);  // nlsFormula.ts:247
               }
               case 3: {
-                return (a / b);  // nlsFormula.ts:238
+                return (a / b);  // nlsFormula.ts:248
               }
               case 4: {
-                return js::pow(a, b);  // nlsFormula.ts:239
+                return js::pow(a, b);  // nlsFormula.ts:249
               }
             }
           }
@@ -406,57 +418,57 @@ double evaluateNlsExpression(const std::variant<js::Obj<::rs::_anon::ParsedNlsFo
       }
       case 4: {
         {
-          double x = ::rs::models::nlsFormula::evaluateNlsExpression(js::arg_copy(js::get(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>>(expr), "args")->args, js::ii(0.0))), data, parameters);  // nlsFormula.ts:243
+          double x = ::rs::models::nlsFormula::evaluateNlsExpression(js::arg_copy(js::get(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>>(expr), "args")->args, js::ii(0.0))), data, parameters);  // nlsFormula.ts:253
           {
             int __case64 = [&](const auto& __s63) -> int { int __case64 = -1; if (__s63 == std::string_view("exp", 3)) __case64 = 0; else if (__s63 == std::string_view("log", 3)) __case64 = 1; else if (__s63 == std::string_view("log10", 5)) __case64 = 2; else if (__s63 == std::string_view("log1p", 5)) __case64 = 3; else if (__s63 == std::string_view("sqrt", 4)) __case64 = 4; else if (__s63 == std::string_view("abs", 3)) __case64 = 5; else if (__s63 == std::string_view("sign", 4)) __case64 = 6; else if (__s63 == std::string_view("sin", 3)) __case64 = 7; else if (__s63 == std::string_view("cos", 3)) __case64 = 8; else if (__s63 == std::string_view("tan", 3)) __case64 = 9; else if (__s63 == std::string_view("sinh", 4)) __case64 = 10; else if (__s63 == std::string_view("cosh", 4)) __case64 = 11; else if (__s63 == std::string_view("tanh", 4)) __case64 = 12; else if (__s63 == std::string_view("atan", 4)) __case64 = 13; else if (__s63 == std::string_view("asin", 4)) __case64 = 14; else if (__s63 == std::string_view("acos", 4)) __case64 = 15; return __case64; }(js::deref(js::alt<js::Obj<::rs::_anon::ParsedNlsFormula_responseExpression5>>(expr), "name")->name);
             switch (__case64) {
               case 0: {
-                return js::Math::exp(x);  // nlsFormula.ts:245
+                return js::Math::exp(x);  // nlsFormula.ts:255
               }
               case 1: {
-                return js::Math::log(x);  // nlsFormula.ts:246
+                return js::Math::log(x);  // nlsFormula.ts:256
               }
               case 2: {
-                return js::Math::log10(x);  // nlsFormula.ts:247
+                return js::Math::log10(x);  // nlsFormula.ts:257
               }
               case 3: {
-                return js::Math::log1p(x);  // nlsFormula.ts:248
+                return js::Math::log1p(x);  // nlsFormula.ts:258
               }
               case 4: {
-                return js::Math::sqrt(x);  // nlsFormula.ts:249
+                return js::Math::sqrt(x);  // nlsFormula.ts:259
               }
               case 5: {
-                return js::Math::abs(x);  // nlsFormula.ts:250
+                return js::Math::abs(x);  // nlsFormula.ts:260
               }
               case 6: {
-                return js::Math::sign(x);  // nlsFormula.ts:251
+                return js::Math::sign(x);  // nlsFormula.ts:261
               }
               case 7: {
-                return js::Math::sin(x);  // nlsFormula.ts:252
+                return js::Math::sin(x);  // nlsFormula.ts:262
               }
               case 8: {
-                return js::Math::cos(x);  // nlsFormula.ts:253
+                return js::Math::cos(x);  // nlsFormula.ts:263
               }
               case 9: {
-                return js::Math::tan(x);  // nlsFormula.ts:254
+                return js::Math::tan(x);  // nlsFormula.ts:264
               }
               case 10: {
-                return js::Math::sinh(x);  // nlsFormula.ts:255
+                return js::Math::sinh(x);  // nlsFormula.ts:265
               }
               case 11: {
-                return js::Math::cosh(x);  // nlsFormula.ts:256
+                return js::Math::cosh(x);  // nlsFormula.ts:266
               }
               case 12: {
-                return js::Math::tanh(x);  // nlsFormula.ts:257
+                return js::Math::tanh(x);  // nlsFormula.ts:267
               }
               case 13: {
-                return js::Math::atan(x);  // nlsFormula.ts:258
+                return js::Math::atan(x);  // nlsFormula.ts:268
               }
               case 14: {
-                return js::Math::asin(x);  // nlsFormula.ts:259
+                return js::Math::asin(x);  // nlsFormula.ts:269
               }
               case 15: {
-                return js::Math::acos(x);  // nlsFormula.ts:260
+                return js::Math::acos(x);  // nlsFormula.ts:270
               }
             }
           }
@@ -464,11 +476,11 @@ double evaluateNlsExpression(const std::variant<js::Obj<::rs::_anon::ParsedNlsFo
       }
     }
   }
-  return js::Number::NaN;  // nlsFormula.ts:264
+  return js::Number::NaN;  // nlsFormula.ts:274
 }
 
 // ts2cpp: manual override
 #include "manual/models/nlsFormula/evaluateNlsWithGradient.cpp"
 
-js::Array<js::String> nlsSelfStartNames = js::module_init<js::Array<js::String>>([]() -> js::Array<js::String> { return js::Object_keys(::rs::models::nlsFormula::SELF_START); }, "nlsFormula.ts:290");  // nlsFormula.ts:290
+js::Array<js::String> nlsSelfStartNames = js::module_init<js::Array<js::String>>([]() -> js::Array<js::String> { return js::Object_keys(::rs::models::nlsFormula::SELF_START); }, "nlsFormula.ts:300");  // nlsFormula.ts:300
 }  // namespace rs::models::nlsFormula

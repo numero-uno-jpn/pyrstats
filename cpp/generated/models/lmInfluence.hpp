@@ -7,6 +7,7 @@ namespace rs::models::lmInfluence {
 
 extern std::array<js::String, 1> LM_RSTANDARD_KEYS;
 extern double EPS;
+js::Array<double> wholeLeverages(const js::Array<double>& h, const js::Array<double>& r, double s);
 void checkLmFit(const js::Obj<::rs::models::lm::LmResult>& fit);
 js::Obj<::rs::_anon::influenceRows_Result> influenceRows(const js::Obj<::rs::models::lm::LmResult>& fit);
 js::Array<double> lmHatvalues(const js::Obj<::rs::models::lm::LmResult>& fit);

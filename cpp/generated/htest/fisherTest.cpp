@@ -2,471 +2,493 @@
 namespace rs::htest::fisherTest {
 
 std::array<js::String, 7> FISHER_TEST_KEYS = js::module_init<std::array<js::String, 7>>([]() -> std::array<js::String, 7> { return std::array<js::String, 7>{js::String("alternative"), js::String("confInt"), js::String("confLevel"), js::String("or"), js::String("simulatePValue"), js::String("B"), js::String("midp")}; }, "fisherTest.ts:58");  // fisherTest.ts:58
-// fisherTest.ts:147
+// fisherTest.ts:149
 js::Obj<::rs::htest::fisherTest::FisherTestResult> fisherTest(js::Array<std::variant<js::Array<double>, js::Float64Array>> x, const js::Opt<js::Obj<::rs::htest::fisherTest::FisherTestOptions>>& options__arg) {
   js::Obj<::rs::htest::fisherTest::FisherTestOptions> options = js::defaulted<js::Obj<::rs::htest::fisherTest::FisherTestOptions>>(options__arg, [&]() { return [&]() { auto __o2 = js::make<::rs::htest::fisherTest::FisherTestOptions>();  return __o2; }(); });
-  if (!js::options_known(options, ::rs::htest::fisherTest::FISHER_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::fisherTest::FISHER_TEST_KEYS), js::arg_copy(js::String("fisherTest"))); }  // fisherTest.ts:149
-  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // fisherTest.ts:150
-  double nr = js::length(x);  // fisherTest.ts:151
+  if (!js::options_known(options, ::rs::htest::fisherTest::FISHER_TEST_KEYS)) { ::rs::internal::checkOptions::checkOptions(js::cast<js::Value>(options), js::cast<std::variant<js::Array<js::String>, js::Set<js::String>>>(::rs::htest::fisherTest::FISHER_TEST_KEYS), js::arg_copy(js::String("fisherTest"))); }  // fisherTest.ts:151
+  (x = js::na_numbers(x, [&]() -> js::Array<std::variant<js::Array<double>, js::Float64Array>> { return ::rs::internal::missing::naNumbers<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x); }));  // fisherTest.ts:152
+  double nr = js::length(x);  // fisherTest.ts:153
   if (((nr > 0.0) && x.every([&](std::variant<js::Array<double>, js::Float64Array> r) -> bool { return (!js::Array_isArray(r) && !js::is_typed_array(r)); }))) {
-    throw js::TypeError(js::String("if 'x' is not a matrix, 'y' must be given"));  // fisherTest.ts:153
-  }  // fisherTest.ts:153
-  double nc = ((nr == 0.0) ? 0.0 : js::length(js::get(x, js::ii(0.0))));  // fisherTest.ts:154
-  if (x.some([&](std::variant<js::Array<double>, js::Float64Array> r) -> bool { return (js::length(r) != nc); })) {
-    throw js::TypeError(js::String("all rows of the matrix must have the same length"));  // fisherTest.ts:155
+    throw js::TypeError(js::String("if 'x' is not a matrix, 'y' must be given"));  // fisherTest.ts:155
   }  // fisherTest.ts:155
+  double nc = ((nr == 0.0) ? 0.0 : js::length(js::get(x, js::ii(0.0))));  // fisherTest.ts:156
+  if (x.some([&](std::variant<js::Array<double>, js::Float64Array> r) -> bool { return (js::length(r) != nc); })) {
+    throw js::TypeError(js::String("all rows of the matrix must have the same length"));  // fisherTest.ts:157
+  }  // fisherTest.ts:157
   if (((nr < 2.0) || (nc < 2.0))) {
-    throw js::TypeError(js::String("'x' must have at least 2 rows and columns"));  // fisherTest.ts:156
-  }  // fisherTest.ts:156
-  js::Array<js::Array<double>> raw = js::cast<js::Array<js::Array<double>>>(x.map([&](std::variant<js::Array<double>, js::Float64Array> r) -> js::Array<double> { return js::Array_from<double>(r); }));  // fisherTest.ts:157
+    throw js::TypeError(js::String("'x' must have at least 2 rows and columns"));  // fisherTest.ts:158
+  }  // fisherTest.ts:158
+  js::Array<js::Array<double>> raw = js::cast<js::Array<js::Array<double>>>(x.map([&](std::variant<js::Array<double>, js::Float64Array> r) -> js::Array<double> { return js::Array_from<double>(r); }));  // fisherTest.ts:159
   if (js::cast<js::Array<double>>(raw.flat()).some([&](double v) -> bool { return ((!js::is_number(v) || js::Number::isNaN(v)) || (v < 0.0)); })) {
-    throw js::RangeError(js::String("all entries of 'x' must be non-negative and finite"));  // fisherTest.ts:160
-  }  // fisherTest.ts:159
+    throw js::RangeError(js::String("all entries of 'x' must be non-negative and finite"));  // fisherTest.ts:162
+  }  // fisherTest.ts:161
   if (js::cast<js::Array<double>>(raw.flat()).some([&](double v) -> bool { return (v == js::Infinity); })) {
-    throw js::RangeError(js::String("'x' has entries too large to be integer"));  // fisherTest.ts:162
-  }  // fisherTest.ts:162
-  js::Array<js::Array<double>> t = js::cast<js::Array<js::Array<double>>>(raw.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map(std::function<double(double)>(::rs::internal::integer::roundHalfEven))); }));  // fisherTest.ts:163
+    throw js::RangeError(js::String("'x' has entries too large to be integer"));  // fisherTest.ts:164
+  }  // fisherTest.ts:164
+  js::Array<js::Array<double>> t = js::cast<js::Array<js::Array<double>>>(raw.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(r.map(std::function<double(double)>(::rs::internal::integer::roundHalfEven))); }));  // fisherTest.ts:165
   if (js::cast<js::Array<double>>(t.flat()).some([&](double v) -> bool { return (v > 2147483647.0); })) {
-    throw js::RangeError(js::String("'x' has entries too large to be integer"));  // fisherTest.ts:165
-  }  // fisherTest.ts:165
-  js::Array<js::String> warnings = js::Array<js::String>{};  // fisherTest.ts:166
-  js::Opt<js::String> rounding = ::rs::htest::fisherTest::allEqualMessage(raw, t);  // fisherTest.ts:167
+    throw js::RangeError(js::String("'x' has entries too large to be integer"));  // fisherTest.ts:167
+  }  // fisherTest.ts:167
+  js::Array<js::String> warnings = js::Array<js::String>{};  // fisherTest.ts:168
+  js::Opt<js::String> rounding = ::rs::htest::fisherTest::allEqualMessage(raw, t);  // fisherTest.ts:169
   if (!js::is_null(rounding)) {
-    warnings.push(js::concat(js::String("'x' has been rounded to integer: "), rounding));  // fisherTest.ts:168
-  }  // fisherTest.ts:168
-  js::String method = js::String("Fisher's Exact Test for Count Data");  // fisherTest.ts:169
-  if ((!js::is_undefined(js::deref(options, "midp")->midp) && !js::is_boolean(js::deref(options, "midp")->midp))) {
-    throw js::TypeError(js::String("'midp' must be true or false"));  // fisherTest.ts:170
+    warnings.push(js::concat(js::String("'x' has been rounded to integer: "), rounding));  // fisherTest.ts:170
   }  // fisherTest.ts:170
-  if (((js::nullish<bool>(js::deref(options, "midp")->midp, [&]() { return false; })) && !(((nr == 2.0) && (nc == 2.0))))) {
-    throw js::RangeError(js::String("the mid-p version ('midp') needs a 2 x 2 table"));  // fisherTest.ts:171
-  }  // fisherTest.ts:171
-  if (((nr == 2.0) && (nc == 2.0))) {
-    return ::rs::internal::warnings::reported<js::Obj<::rs::htest::fisherTest::FisherTestResult>>(js::arg_copy(js::String("fisherTest")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::fisherTest::FisherTestResult>>([&]() { auto __o3 = js::make<::rs::htest::fisherTest::FisherTestResult>(); js::spread_fields(__o3, ::rs::htest::fisherTest::fisher2x2(t, options, method)); __o3->warnings = warnings; return __o3; }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::cellUsage(js::cast<js::Value>(x))))), js::Array<js::Value>{});  // fisherTest.ts:172
+  js::String method = js::String("Fisher's Exact Test for Count Data");  // fisherTest.ts:171
+  if ((!js::is_undefined(js::deref(options, "midp")->midp) && !js::is_boolean(js::deref(options, "midp")->midp))) {
+    throw js::TypeError(js::String("'midp' must be true or false"));  // fisherTest.ts:172
   }  // fisherTest.ts:172
-  js::String alternative = (js::nullish<js::String>(js::deref(options, "alternative")->alternative, [&]() { return js::String("two.sided"); }));  // fisherTest.ts:174
+  if (((js::nullish<bool>(js::deref(options, "midp")->midp, [&]() { return false; })) && !(((nr == 2.0) && (nc == 2.0))))) {
+    throw js::RangeError(js::String("the mid-p version ('midp') needs a 2 x 2 table"));  // fisherTest.ts:173
+  }  // fisherTest.ts:173
+  if (((nr == 2.0) && (nc == 2.0))) {
+    return ::rs::internal::warnings::reported<js::Obj<::rs::htest::fisherTest::FisherTestResult>>(js::arg_copy(js::String("fisherTest")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::htest::fisherTest::FisherTestResult>>([&]() { auto __o3 = js::make<::rs::htest::fisherTest::FisherTestResult>(); js::spread_fields(__o3, ::rs::htest::fisherTest::fisher2x2(t, options, method)); __o3->warnings = warnings; return __o3; }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::cellUsage(js::cast<js::Value>(x))))), js::Array<js::Value>{});  // fisherTest.ts:174
+  }  // fisherTest.ts:174
+  js::String alternative = (js::nullish<js::String>(js::deref(options, "alternative")->alternative, [&]() { return js::String("two.sided"); }));  // fisherTest.ts:176
   if (js::nullish<bool>(js::deref(options, "simulatePValue")->simulatePValue, [&]() { return false; })) {
-    double B = js::nullish<double>(js::deref(options, "B")->B, [&]() { return 2000.0; });  // fisherTest.ts:176
+    double B = js::nullish<double>(js::deref(options, "B")->B, [&]() { return 2000.0; });  // fisherTest.ts:178
     if (!(((js::Number::isInteger(B) && (B >= 1.0)) && (B < js::pow(2.0, 31.0))))) {
-      throw js::RangeError(js::String("'B' must be a positive integer"));  // fisherTest.ts:179
-    }  // fisherTest.ts:179
-    return js::cast<js::Obj<::rs::htest::fisherTest::FisherTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::fisherTest_Anon>>(js::arg_copy(js::String("fisherTest")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::fisherTest_Anon>>([&]() { auto __o4 = js::make<::rs::_anon::fisherTest_Anon>(); __o4->method = js::concat(method, ::rs::htest::core::simulate::simulatedMethod(B)); __o4->alternative = alternative; __o4->pValue = ::rs::htest::fisherTest::fisherSimulated(t, B); __o4->warnings = warnings; return __o4; }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::cellUsage(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // fisherTest.ts:180
-  }  // fisherTest.ts:175
-  return js::cast<js::Obj<::rs::htest::fisherTest::FisherTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::fisherTest_Anon>>(js::arg_copy(js::String("fisherTest")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::fisherTest_Anon>>([&]() { auto __o5 = js::make<::rs::_anon::fisherTest_Anon>(); __o5->method = method; __o5->alternative = alternative; __o5->pValue = ::rs::htest::fisherTest::fisherRxC(t); __o5->warnings = warnings; return __o5; }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::cellUsage(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // fisherTest.ts:182
+      throw js::RangeError(js::String("'B' must be a positive integer"));  // fisherTest.ts:181
+    }  // fisherTest.ts:181
+    return js::cast<js::Obj<::rs::htest::fisherTest::FisherTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::fisherTest_Anon>>(js::arg_copy(js::String("fisherTest")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::fisherTest_Anon>>([&]() { auto __o4 = js::make<::rs::_anon::fisherTest_Anon>(); __o4->method = js::concat(method, ::rs::htest::core::simulate::simulatedMethod(B)); __o4->alternative = alternative; __o4->pValue = ::rs::htest::fisherTest::fisherSimulated(t, B); __o4->warnings = warnings; return __o4; }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::cellUsage(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // fisherTest.ts:182
+  }  // fisherTest.ts:177
+  return js::cast<js::Obj<::rs::htest::fisherTest::FisherTestResult>>(::rs::internal::warnings::reported<js::Obj<::rs::_anon::fisherTest_Anon>>(js::arg_copy(js::String("fisherTest")), ::rs::internal::dataUsage::attachUsage<js::Obj<::rs::_anon::fisherTest_Anon>>([&]() { auto __o5 = js::make<::rs::_anon::fisherTest_Anon>(); __o5->method = method; __o5->alternative = alternative; __o5->pValue = ::rs::htest::fisherTest::fisherRxC(t); __o5->warnings = warnings; return __o5; }(), js::arg_copy(js::cast<std::variant<double, js::Obj<::rs::internal::dataUsage::DataUsage>, js::Obj<::rs::internal::dataUsage::Usage>>>(::rs::internal::dataUsage::cellUsage(js::cast<js::Value>(x))))), js::Array<js::Value>{}));  // fisherTest.ts:184
 }
 
-// fisherTest.ts:191
+// fisherTest.ts:193
 js::Opt<js::String> allEqualMessage(const js::Array<js::Array<double>>& target, const js::Array<js::Array<double>>& current) {
-  double tolerance = js::Math::sqrt(js::Number::EPSILON);  // fisherTest.ts:192
-  js::Array<double> t = js::Array<double>{};  // fisherTest.ts:193
-  js::Array<double> c = js::Array<double>{};  // fisherTest.ts:194
+  double tolerance = js::Math::sqrt(js::Number::EPSILON);  // fisherTest.ts:194
+  js::Array<double> t = js::Array<double>{};  // fisherTest.ts:195
+  js::Array<double> c = js::Array<double>{};  // fisherTest.ts:196
   for (double j = 0.0; (j < js::length(js::get(target, js::ii(0.0)))); j++) {
     for (double i = 0.0; (i < js::length(target)); i++) {
       if (!js::seq(js::get_opt(js::get(target, js::ii(i)), js::ii(j)), js::get_opt(js::get(current, js::ii(i)), js::ii(j)))) {
-        t.push(js::get(js::get_row(target, js::ii(i)), js::ii(j)));  // fisherTest.ts:198
-        c.push(js::get(js::get_row(current, js::ii(i)), js::ii(j)));  // fisherTest.ts:199
-      }  // fisherTest.ts:197
-    }  // fisherTest.ts:196
-  }  // fisherTest.ts:195
-  double n = js::length(t);  // fisherTest.ts:203
+        t.push(js::get(js::get_row(target, js::ii(i)), js::ii(j)));  // fisherTest.ts:200
+        c.push(js::get(js::get_row(current, js::ii(i)), js::ii(j)));  // fisherTest.ts:201
+      }  // fisherTest.ts:199
+    }  // fisherTest.ts:198
+  }  // fisherTest.ts:197
+  double n = js::length(t);  // fisherTest.ts:205
   if ((n == 0.0)) {
-    return js::cast<js::Opt<js::String>>(js::Null{});  // fisherTest.ts:204
-  }  // fisherTest.ts:204
-  double scale = 0.0;  // fisherTest.ts:205
-  for (double v : js::arg_copy(t)) {
-    (scale += (js::Math::abs(v) / n));  // fisherTest.ts:206
+    return js::cast<js::Opt<js::String>>(js::Null{});  // fisherTest.ts:206
   }  // fisherTest.ts:206
-  js::String what = js::String("relative");  // fisherTest.ts:207
-  if (!((js::Number::isFinite(scale) && (scale > tolerance)))) {
-    (scale = 1.0);  // fisherTest.ts:209
-    (what = js::String("absolute"));  // fisherTest.ts:210
+  double scale = 0.0;  // fisherTest.ts:207
+  for (double v : js::arg_copy(t)) {
+    (scale += (js::Math::abs(v) / n));  // fisherTest.ts:208
   }  // fisherTest.ts:208
-  double xy = 0.0;  // fisherTest.ts:212
+  js::String what = js::String("relative");  // fisherTest.ts:209
+  if (!((js::Number::isFinite(scale) && (scale > tolerance)))) {
+    (scale = 1.0);  // fisherTest.ts:211
+    (what = js::String("absolute"));  // fisherTest.ts:212
+  }  // fisherTest.ts:210
+  double xy = 0.0;  // fisherTest.ts:214
   for (double k = 0.0; (k < n); k++) {
-    (xy += (js::Math::abs((js::get(t, js::ii(k)) - js::get(c, js::ii(k)))) / ((n * scale))));  // fisherTest.ts:213
-  }  // fisherTest.ts:213
-  return ((js::Number::isNaN(xy) || (xy > tolerance)) ? js::cast<js::Opt<js::String>>(js::concat(js::String("Mean "), what, js::String(" difference: "), ::rs::htest::core::simulate::formatDigits(xy))) : js::cast<js::Opt<js::String>>(js::Null{}));  // fisherTest.ts:214
+    (xy += (js::Math::abs((js::get(t, js::ii(k)) - js::get(c, js::ii(k)))) / ((n * scale))));  // fisherTest.ts:215
+  }  // fisherTest.ts:215
+  return ((js::Number::isNaN(xy) || (xy > tolerance)) ? js::cast<js::Opt<js::String>>(js::concat(js::String("Mean "), what, js::String(" difference: "), ::rs::htest::core::simulate::formatDigits(xy))) : js::cast<js::Opt<js::String>>(js::Null{}));  // fisherTest.ts:216
 }
 
-// fisherTest.ts:218
+// fisherTest.ts:220
 double fisherSimulated(const js::Array<js::Array<double>>& t, double B) {
-  js::Array<js::Array<double>> keepRows = t.filter([&](js::Array<double> r) -> bool { return r.some([&](double v) -> bool { return (v > 0.0); }); });  // fisherTest.ts:219
-  js::Array<double> keepCols = js::cast<js::Array<double>>(js::get(t, js::ii(0.0)).map([&](double _u, double j) -> double { return j; })).filter([&](double j) -> bool { return t.some([&](js::Array<double> r) -> bool { return (js::get(r, j) > 0.0); }); });  // fisherTest.ts:220
+  js::Array<js::Array<double>> keepRows = t.filter([&](js::Array<double> r) -> bool { return r.some([&](double v) -> bool { return (v > 0.0); }); });  // fisherTest.ts:221
+  js::Array<double> keepCols = js::cast<js::Array<double>>(js::get(t, js::ii(0.0)).map([&](double _u, double j) -> double { return j; })).filter([&](double j) -> bool { return t.some([&](js::Array<double> r) -> bool { return (js::get(r, j) > 0.0); }); });  // fisherTest.ts:222
   if ((js::length(keepRows) <= 1.0)) {
-    throw js::RangeError(js::String("need 2 or more non-zero row marginals"));  // fisherTest.ts:221
-  }  // fisherTest.ts:221
+    throw js::RangeError(js::String("need 2 or more non-zero row marginals"));  // fisherTest.ts:223
+  }  // fisherTest.ts:223
   if ((js::length(keepCols) <= 1.0)) {
-    throw js::RangeError(js::String("need 2 or more non-zero column marginals"));  // fisherTest.ts:222
-  }  // fisherTest.ts:222
-  js::Array<js::Array<double>> x = js::cast<js::Array<js::Array<double>>>(keepRows.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(keepCols.map([&](double j) -> double { return js::get(r, j); })); }));  // fisherTest.ts:223
-  js::Array<double> sr = js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)); }));  // fisherTest.ts:224
-  js::Array<double> sc = js::cast<js::Array<double>>(js::get(x, js::ii(0.0)).map([&](double _u, double j) -> double { return js::cast<double>(x.reduce([&](double a, js::Array<double> r) -> double { return (a + js::get(r, js::ii(j))); }, 0.0)); }));  // fisherTest.ts:225
-  double nr = js::length(sr);  // fisherTest.ts:226
-  double nc = js::length(sc);  // fisherTest.ts:227
-  std::array<double, 2> acc = std::array<double, 2>{0.0, 0.0};  // fisherTest.ts:229
+    throw js::RangeError(js::String("need 2 or more non-zero column marginals"));  // fisherTest.ts:224
+  }  // fisherTest.ts:224
+  js::Array<js::Array<double>> x = js::cast<js::Array<js::Array<double>>>(keepRows.map([&](js::Array<double> r) -> js::Array<double> { return js::cast<js::Array<double>>(keepCols.map([&](double j) -> double { return js::get(r, j); })); }));  // fisherTest.ts:225
+  js::Array<double> sr = js::cast<js::Array<double>>(x.map([&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)); }));  // fisherTest.ts:226
+  js::Array<double> sc = js::cast<js::Array<double>>(js::get(x, js::ii(0.0)).map([&](double _u, double j) -> double { return js::cast<double>(x.reduce([&](double a, js::Array<double> r) -> double { return (a + js::get(r, js::ii(j))); }, 0.0)); }));  // fisherTest.ts:227
+  double nr = js::length(sr);  // fisherTest.ts:228
+  double nc = js::length(sc);  // fisherTest.ts:229
+  std::array<double, 2> acc = std::array<double, 2>{0.0, 0.0};  // fisherTest.ts:231
   for (double v : js::arg_copy(js::cast<js::Array<double>>(x.flat()))) {
-    (acc = ::rs::special::dd::ddAdd(acc, std::array<double, 2>{(-::rs::special::choose::lfactorial(v)), 0.0}));  // fisherTest.ts:230
-  }  // fisherTest.ts:230
-  double threshold = (acc[0] / ((1.0 + (64.0 * js::Number::EPSILON))));  // fisherTest.ts:231
-  double total = js::cast<double>(sr.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // fisherTest.ts:232
+    (acc = ::rs::special::dd::ddAdd(acc, std::array<double, 2>{(-::rs::special::choose::lfactorial(v)), 0.0}));  // fisherTest.ts:232
+  }  // fisherTest.ts:232
+  double threshold = (acc[0] / ((1.0 + (64.0 * js::Number::EPSILON))));  // fisherTest.ts:233
+  double total = js::cast<double>(sr.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // fisherTest.ts:234
   if ((total > ::rs::random::r2dtable::MAX_TABLE_TOTAL)) {
-    throw js::RangeError(js::String("the simulation needs a total count of at most 16777216 (2^24)"));  // fisherTest.ts:234
-  }  // fisherTest.ts:234
-  js::Float64Array fact = ::rs::random::r2dtable::logFactorialTable(total);  // fisherTest.ts:235
-  js::Int32Array table = js::Int32Array((nr * nc));  // fisherTest.ts:236
-  double count = 0.0;  // fisherTest.ts:237
-  double reps = js::Math::trunc(B);  // fisherTest.ts:238
+    throw js::RangeError(js::String("the simulation needs a total count of at most 16777216 (2^24)"));  // fisherTest.ts:236
+  }  // fisherTest.ts:236
+  js::Float64Array fact = ::rs::random::r2dtable::logFactorialTable(total);  // fisherTest.ts:237
+  js::Int32Array table = js::Int32Array((nr * nc));  // fisherTest.ts:238
+  double count = 0.0;  // fisherTest.ts:239
+  double reps = js::Math::trunc(B);  // fisherTest.ts:240
   for (double b = 0.0; (b < reps); b++) {
-    ::rs::random::r2dtable::rcont2(sr, sc, fact, table);  // fisherTest.ts:240
-    double s = 0.0;  // fisherTest.ts:241
+    ::rs::random::r2dtable::rcont2(sr, sc, fact, table);  // fisherTest.ts:242
+    double s = 0.0;  // fisherTest.ts:243
     for (double k = 0.0; (k < js::length(table)); k++) {
-      (s -= js::get(fact, js::get(table, js::ii(k))));  // fisherTest.ts:242
-    }  // fisherTest.ts:242
+      (s -= js::get(fact, js::get(table, js::ii(k))));  // fisherTest.ts:244
+    }  // fisherTest.ts:244
     if ((s <= threshold)) {
-      count++;  // fisherTest.ts:243
-    }  // fisherTest.ts:243
-  }  // fisherTest.ts:239
-  return js::Math::max(0.0, js::Math::min(1.0, (((1.0 + count)) / ((reps + 1.0)))));  // fisherTest.ts:245
+      count++;  // fisherTest.ts:245
+    }  // fisherTest.ts:245
+  }  // fisherTest.ts:241
+  return js::Math::max(0.0, js::Math::min(1.0, (((1.0 + count)) / ((reps + 1.0)))));  // fisherTest.ts:247
 }
 
-double SLACK = js::module_init<double>([]() -> double { return (1.0 + 1e-7); }, "fisherTest.ts:251");  // fisherTest.ts:251
-double ANCHOR = js::module_init<double>([]() -> double { return 16.0; }, "fisherTest.ts:254");  // fisherTest.ts:254
-double MAX_SUPPORT = js::module_init<double>([]() -> double { return js::pow(2.0, 24.0); }, "fisherTest.ts:260");  // fisherTest.ts:260
-// fisherTest.ts:263
+double SLACK = js::module_init<double>([]() -> double { return (1.0 + ::rs::htest::core::exactTies::TIE_SLACK); }, "fisherTest.ts:253");  // fisherTest.ts:253
+double ANCHOR = js::module_init<double>([]() -> double { return 16.0; }, "fisherTest.ts:256");  // fisherTest.ts:256
+double MAX_SUPPORT = js::module_init<double>([]() -> double { return js::pow(2.0, 24.0); }, "fisherTest.ts:262");  // fisherTest.ts:262
+// fisherTest.ts:265
 double accurateSum(const js::Float64Array& v, double from, double to) {
-  std::array<double, 2> acc = std::array<double, 2>{0.0, 0.0};  // fisherTest.ts:264
+  std::array<double, 2> acc = std::array<double, 2>{0.0, 0.0};  // fisherTest.ts:266
   {
-    const double __start6 = js::Math::max(0.0, from);  // fisherTest.ts:265
+    const double __start6 = js::Math::max(0.0, from);  // fisherTest.ts:267
     if (js::Number::isInteger(__start6)) for (double i = __start6; (i <= js::Math::min(to, (js::length(v) - 1.0))); i++) {
       if (!js::seq(js::get_opt(v, js::ii(i)), 0.0)) {
-        (acc = ::rs::special::dd::ddAdd(acc, std::array<double, 2>{js::get(v, js::ii(i)), 0.0}));  // fisherTest.ts:265
-      }  // fisherTest.ts:265
+        (acc = ::rs::special::dd::ddAdd(acc, std::array<double, 2>{js::get(v, js::ii(i)), 0.0}));  // fisherTest.ts:267
+      }  // fisherTest.ts:267
     }
     else for (double i = __start6; (i <= js::Math::min(to, (js::length(v) - 1.0))); i++) {
       if (!js::seq(js::get_opt(v, i), 0.0)) {
-        (acc = ::rs::special::dd::ddAdd(acc, std::array<double, 2>{js::get(v, i), 0.0}));  // fisherTest.ts:265
-      }  // fisherTest.ts:265
+        (acc = ::rs::special::dd::ddAdd(acc, std::array<double, 2>{js::get(v, i), 0.0}));  // fisherTest.ts:267
+      }  // fisherTest.ts:267
     }
   }
-  return acc[0];  // fisherTest.ts:266
+  return acc[0];  // fisherTest.ts:268
 }
 
-// fisherTest.ts:273 class OddsRatioDistribution
+// fisherTest.ts:275 class OddsRatioDistribution
 OddsRatioDistribution::OddsRatioDistribution(double m, double n, double k) {
   this->m = m;
   this->n = n;
   this->k = k;
-  (this->lo = js::Math::max(0.0, (k - n)));  // fisherTest.ts:284
-  (this->hi = js::Math::min(k, m));  // fisherTest.ts:285
-  (this->logCentral = js::Float64Array(((this->hi - this->lo) + 1.0)));  // fisherTest.ts:286
-  double anchor = 0.0;  // fisherTest.ts:289
-  double prod = 1.0;  // fisherTest.ts:290
+  (this->lo = js::Math::max(0.0, (k - n)));  // fisherTest.ts:286
+  (this->hi = js::Math::min(k, m));  // fisherTest.ts:287
+  (this->logCentral = js::Float64Array(((this->hi - this->lo) + 1.0)));  // fisherTest.ts:288
+  double anchor = 0.0;  // fisherTest.ts:291
+  double prod = 1.0;  // fisherTest.ts:292
   for (double i = this->lo; (i <= this->hi); i++) {
-    double j = (i - this->lo);  // fisherTest.ts:292
+    double j = (i - this->lo);  // fisherTest.ts:294
     if (((js::mod(j, ::rs::htest::fisherTest::ANCHOR) == 0.0) || !(((prod > 0.0) && (prod < js::Infinity))))) {
-      (anchor = ::rs::distributions::hypergeometric::dhyper1(i, m, n, k, true));  // fisherTest.ts:294
-      (prod = 1.0);  // fisherTest.ts:295
-      (js::ref(this->logCentral, j) = anchor);  // fisherTest.ts:296
-    }  // fisherTest.ts:293
+      (anchor = ::rs::distributions::hypergeometric::dhyper1(i, m, n, k, true));  // fisherTest.ts:296
+      (prod = 1.0);  // fisherTest.ts:297
+      (js::ref(this->logCentral, j) = anchor);  // fisherTest.ts:298
+    }  // fisherTest.ts:295
     else {
-      (js::ref(this->logCentral, j) = (anchor + js::Math::log(prod)));  // fisherTest.ts:297
+      (js::ref(this->logCentral, j) = (anchor + js::Math::log(prod)));  // fisherTest.ts:299
     }
-    (prod *= (((((m - i)) * ((k - i)))) / ((((i + 1.0)) * ((((n - k) + i) + 1.0))))));  // fisherTest.ts:298
-  }  // fisherTest.ts:291
+    (prod *= (((((m - i)) * ((k - i)))) / ((((i + 1.0)) * ((((n - k) + i) + 1.0))))));  // fisherTest.ts:300
+  }  // fisherTest.ts:293
+}
+
+double OddsRatioDistribution::nullLogAt(double x) {
+  return js::Math::abs(js::get(this->logCentral, (x - this->lo)));  // fisherTest.ts:306
 }
 
 js::Float64Array OddsRatioDistribution::density(double psi) {
-  double len = js::length(this->logCentral);  // fisherTest.ts:304
-  double lp = js::Math::log(psi);  // fisherTest.ts:305
-  js::Float64Array out = js::Float64Array(len);  // fisherTest.ts:306
-  double top = (-js::Infinity);  // fisherTest.ts:307
+  double len = js::length(this->logCentral);  // fisherTest.ts:311
+  double lp = js::Math::log(psi);  // fisherTest.ts:312
+  js::Float64Array out = js::Float64Array(len);  // fisherTest.ts:313
+  double top = (-js::Infinity);  // fisherTest.ts:314
   for (double j = 0.0; (j < len); j++) {
-    double v = (js::get(this->logCentral, js::ii(j)) + (((this->lo + j)) * lp));  // fisherTest.ts:309
-    (js::ref(out, js::ii(j)) = v);  // fisherTest.ts:310
+    double v = (js::get(this->logCentral, js::ii(j)) + (((this->lo + j)) * lp));  // fisherTest.ts:316
+    (js::ref(out, js::ii(j)) = v);  // fisherTest.ts:317
     if ((v > top)) {
-      (top = v);  // fisherTest.ts:311
-    }  // fisherTest.ts:311
-  }  // fisherTest.ts:308
+      (top = v);  // fisherTest.ts:318
+    }  // fisherTest.ts:318
+  }  // fisherTest.ts:315
   for (double j = 0.0; (j < len); j++) {
-    double e = (js::get(out, js::ii(j)) - top);  // fisherTest.ts:315
-    (js::ref(out, js::ii(j)) = ((e < (-746.0)) ? 0.0 : js::Math::exp(e)));  // fisherTest.ts:316
-  }  // fisherTest.ts:314
-  double total = ::rs::htest::fisherTest::accurateSum(out, 0.0, (len - 1.0));  // fisherTest.ts:318
+    double e = (js::get(out, js::ii(j)) - top);  // fisherTest.ts:322
+    (js::ref(out, js::ii(j)) = ((e < (-746.0)) ? 0.0 : js::Math::exp(e)));  // fisherTest.ts:323
+  }  // fisherTest.ts:321
+  double total = ::rs::htest::fisherTest::accurateSum(out, 0.0, (len - 1.0));  // fisherTest.ts:325
   for (double j = 0.0; (j < len); j++) {
     if (!js::seq(js::get_opt(out, js::ii(j)), 0.0)) {
-      (js::ref(out, js::ii(j)) = (js::get(out, js::ii(j)) / total));  // fisherTest.ts:319
-    }  // fisherTest.ts:319
-  }  // fisherTest.ts:319
-  return out;  // fisherTest.ts:320
+      (js::ref(out, js::ii(j)) = (js::get(out, js::ii(j)) / total));  // fisherTest.ts:326
+    }  // fisherTest.ts:326
+  }  // fisherTest.ts:326
+  return out;  // fisherTest.ts:327
 }
 
 double OddsRatioDistribution::mean(double psi) {
   if ((psi == 0.0)) {
-    return this->lo;  // fisherTest.ts:325
-  }  // fisherTest.ts:325
+    return this->lo;  // fisherTest.ts:332
+  }  // fisherTest.ts:332
   if ((psi == js::Infinity)) {
-    return this->hi;  // fisherTest.ts:326
-  }  // fisherTest.ts:326
-  js::Float64Array d = this->density(psi);  // fisherTest.ts:327
-  std::array<double, 2> acc = std::array<double, 2>{0.0, 0.0};  // fisherTest.ts:328
+    return this->hi;  // fisherTest.ts:333
+  }  // fisherTest.ts:333
+  js::Float64Array d = this->density(psi);  // fisherTest.ts:334
+  std::array<double, 2> acc = std::array<double, 2>{0.0, 0.0};  // fisherTest.ts:335
   for (double j = 0.0; (j < js::length(d)); j++) {
     if (!js::seq(js::get_opt(d, js::ii(j)), 0.0)) {
-      (acc = ::rs::special::dd::ddAdd(acc, std::array<double, 2>{(((this->lo + j)) * js::get(d, js::ii(j))), 0.0}));  // fisherTest.ts:329
-    }  // fisherTest.ts:329
-  }  // fisherTest.ts:329
-  return acc[0];  // fisherTest.ts:330
+      (acc = ::rs::special::dd::ddAdd(acc, std::array<double, 2>{(((this->lo + j)) * js::get(d, js::ii(j))), 0.0}));  // fisherTest.ts:336
+    }  // fisherTest.ts:336
+  }  // fisherTest.ts:336
+  return acc[0];  // fisherTest.ts:337
 }
 
 double OddsRatioDistribution::tail(double q, double psi, bool upper) {
   if ((psi == 1.0)) {
-    return (upper ? ::rs::distributions::hypergeometric::phyper1((q - 1.0), this->m, this->n, this->k, false, false) : ::rs::distributions::hypergeometric::phyper1(q, this->m, this->n, this->k, true, false));  // fisherTest.ts:336
-  }  // fisherTest.ts:335
+    return (upper ? ::rs::distributions::hypergeometric::phyper1((q - 1.0), this->m, this->n, this->k, false, false) : ::rs::distributions::hypergeometric::phyper1(q, this->m, this->n, this->k, true, false));  // fisherTest.ts:343
+  }  // fisherTest.ts:342
   if (((psi == 0.0) || (psi == js::Infinity))) {
-    double at = ((psi == 0.0) ? this->lo : this->hi);  // fisherTest.ts:339
-    return (((upper ? (q <= at) : (q >= at))) ? 1.0 : 0.0);  // fisherTest.ts:340
-  }  // fisherTest.ts:338
-  js::Float64Array d = this->density(psi);  // fisherTest.ts:342
-  double j = (q - this->lo);  // fisherTest.ts:343
-  return (upper ? ::rs::htest::fisherTest::accurateSum(d, j, (js::length(d) - 1.0)) : ::rs::htest::fisherTest::accurateSum(d, 0.0, j));  // fisherTest.ts:344
+    double at = ((psi == 0.0) ? this->lo : this->hi);  // fisherTest.ts:346
+    return (((upper ? (q <= at) : (q >= at))) ? 1.0 : 0.0);  // fisherTest.ts:347
+  }  // fisherTest.ts:345
+  js::Float64Array d = this->density(psi);  // fisherTest.ts:349
+  double j = (q - this->lo);  // fisherTest.ts:350
+  return (upper ? ::rs::htest::fisherTest::accurateSum(d, j, (js::length(d) - 1.0)) : ::rs::htest::fisherTest::accurateSum(d, 0.0, j));  // fisherTest.ts:351
 }
 
 double OddsRatioDistribution::midTail(double q, double psi, bool upper) {
   if ((psi == 1.0)) {
-    double half = (0.5 * ::rs::distributions::hypergeometric::dhyper1(q, this->m, this->n, this->k, false));  // fisherTest.ts:350
-    return (((upper ? ::rs::distributions::hypergeometric::phyper1(q, this->m, this->n, this->k, false, false) : ::rs::distributions::hypergeometric::phyper1((q - 1.0), this->m, this->n, this->k, true, false))) + half);  // fisherTest.ts:351
-  }  // fisherTest.ts:349
+    double half = (0.5 * ::rs::distributions::hypergeometric::dhyper1(q, this->m, this->n, this->k, false));  // fisherTest.ts:357
+    return (((upper ? ::rs::distributions::hypergeometric::phyper1(q, this->m, this->n, this->k, false, false) : ::rs::distributions::hypergeometric::phyper1((q - 1.0), this->m, this->n, this->k, true, false))) + half);  // fisherTest.ts:358
+  }  // fisherTest.ts:356
   if (((psi == 0.0) || (psi == js::Infinity))) {
-    double at = ((psi == 0.0) ? this->lo : this->hi);  // fisherTest.ts:354
+    double at = ((psi == 0.0) ? this->lo : this->hi);  // fisherTest.ts:361
     if ((q == at)) {
-      return 0.5;  // fisherTest.ts:355
-    }  // fisherTest.ts:355
-    return (((upper ? (q < at) : (q > at))) ? 1.0 : 0.0);  // fisherTest.ts:356
-  }  // fisherTest.ts:353
-  js::Float64Array d = this->density(psi);  // fisherTest.ts:358
-  double j = (q - this->lo);  // fisherTest.ts:359
-  return (((upper ? ::rs::htest::fisherTest::accurateSum(d, (j + 1.0), (js::length(d) - 1.0)) : ::rs::htest::fisherTest::accurateSum(d, 0.0, (j - 1.0)))) + (0.5 * js::get(d, j)));  // fisherTest.ts:360
+      return 0.5;  // fisherTest.ts:362
+    }  // fisherTest.ts:362
+    return (((upper ? (q < at) : (q > at))) ? 1.0 : 0.0);  // fisherTest.ts:363
+  }  // fisherTest.ts:360
+  js::Float64Array d = this->density(psi);  // fisherTest.ts:365
+  double j = (q - this->lo);  // fisherTest.ts:366
+  return (((upper ? ::rs::htest::fisherTest::accurateSum(d, (j + 1.0), (js::length(d) - 1.0)) : ::rs::htest::fisherTest::accurateSum(d, 0.0, (j - 1.0)))) + (0.5 * js::get(d, j)));  // fisherTest.ts:367
 }
 
-// fisherTest.ts:368
+// fisherTest.ts:376
 double twoSidedPValue(const js::Obj<::rs::htest::fisherTest::OddsRatioDistribution>& dist, double x, double psi) {
-  js::Float64Array dens = js::deref(dist, "density")->density(psi);  // fisherTest.ts:369
-  double cut = (js::get(dens, (x - js::deref(dist, "lo")->lo)) * ::rs::htest::fisherTest::SLACK);  // fisherTest.ts:370
-  std::array<double, 2> acc = std::array<double, 2>{0.0, 0.0};  // fisherTest.ts:371
+  js::Float64Array dens = js::deref(dist, "density")->density(psi);  // fisherTest.ts:377
+  double rounding = ((psi == 1.0) ? 0.0 : ((8.0 * js::Number::EPSILON) * js::Math::max((js::Math::abs(js::Math::log(psi)) * js::deref(dist, "hi")->hi), js::deref(dist, "nullLogAt")->nullLogAt(x))));  // fisherTest.ts:378
+  double cut = (js::get(dens, (x - js::deref(dist, "lo")->lo)) * js::Math::max(::rs::htest::fisherTest::SLACK, (1.0 + rounding)));  // fisherTest.ts:379
+  std::array<double, 2> acc = std::array<double, 2>{0.0, 0.0};  // fisherTest.ts:380
+  if ((psi == 1.0)) {
+    double low = (js::get(dens, (x - js::deref(dist, "lo")->lo)) * ((1.0 - ::rs::htest::core::exactTies::TIE_SLACK)));  // fisherTest.ts:383
+    for (double j = 0.0; (j < js::length(dens)); j++) {
+      double v = js::get(dens, js::ii(j));  // fisherTest.ts:385
+      if ((v == 0.0)) {
+        continue;
+      }  // fisherTest.ts:387
+      if (((v < low) || (((v <= cut) && ::rs::htest::core::exactTies::isHyperAtMost((js::deref(dist, "lo")->lo + j), x, js::deref(dist, "m")->m, js::deref(dist, "n")->n, js::deref(dist, "k")->k))))) {
+        (acc = ::rs::special::dd::ddAdd(acc, std::array<double, 2>{v, 0.0}));  // fisherTest.ts:388
+      }  // fisherTest.ts:388
+    }  // fisherTest.ts:384
+    return acc[0];  // fisherTest.ts:390
+  }  // fisherTest.ts:381
   for (double v : js::arg_copy(dens)) {
     if ((v <= cut)) {
-      (acc = ::rs::special::dd::ddAdd(acc, std::array<double, 2>{v, 0.0}));  // fisherTest.ts:372
-    }  // fisherTest.ts:372
-  }  // fisherTest.ts:372
-  return acc[0];  // fisherTest.ts:373
+      (acc = ::rs::special::dd::ddAdd(acc, std::array<double, 2>{v, 0.0}));  // fisherTest.ts:392
+    }  // fisherTest.ts:392
+  }  // fisherTest.ts:392
+  return acc[0];  // fisherTest.ts:393
 }
 
-// fisherTest.ts:382
+// fisherTest.ts:402
 double twoSidedPValueUnimodal(double x, double m, double n, double k) {
-  double lo = js::Math::max(0.0, (k - n));  // fisherTest.ts:383
-  double hi = js::Math::min(k, m);  // fisherTest.ts:384
-  auto d = [&](double i) -> double { return ::rs::distributions::hypergeometric::dhyper1(i, m, n, k, true); };  // fisherTest.ts:386
-  double cut = (js::fn_of(d, "d")(x) + js::Math::log(::rs::htest::fisherTest::SLACK));  // fisherTest.ts:387
-  double mode = js::Math::min(hi, js::Math::max(lo, js::Math::floor((((((k + 1.0)) * ((m + 1.0)))) / (((m + n) + 2.0))))));  // fisherTest.ts:389
+  double lo = js::Math::max(0.0, (k - n));  // fisherTest.ts:403
+  double hi = js::Math::min(k, m);  // fisherTest.ts:404
+  auto d = [&](double i) -> double { return ::rs::distributions::hypergeometric::dhyper1(i, m, n, k, true); };  // fisherTest.ts:406
+  double own = js::fn_of(d, "d")(x);  // fisherTest.ts:407
+  auto isAtMost = [&](double i) -> bool {
+  double more = (js::fn_of(d, "d")(i) - own);  // fisherTest.ts:410
+  return ((more < (-::rs::htest::core::exactTies::TIE_SLACK)) || (((more <= ::rs::htest::core::exactTies::TIE_SLACK) && ::rs::htest::core::exactTies::isHyperAtMost(i, x, m, n, k))));  // fisherTest.ts:411
+};  // fisherTest.ts:409
+  double mode = js::Math::min(hi, js::Math::max(lo, js::Math::floor((((((k + 1.0)) * ((m + 1.0)))) / (((m + n) + 2.0))))));  // fisherTest.ts:414
   while (((mode < hi) && (js::fn_of(d, "d")((mode + 1.0)) > js::fn_of(d, "d")(mode)))) {
-    mode++;  // fisherTest.ts:390
-  }  // fisherTest.ts:390
+    mode++;  // fisherTest.ts:415
+  }  // fisherTest.ts:415
   while (((mode > lo) && (js::fn_of(d, "d")((mode - 1.0)) > js::fn_of(d, "d")(mode)))) {
-    mode--;  // fisherTest.ts:391
-  }  // fisherTest.ts:391
+    mode--;  // fisherTest.ts:416
+  }  // fisherTest.ts:416
   auto risingLast = [&](double from, double to) -> double {
-  double a = from;  // fisherTest.ts:394
-  double b = (to + 1.0);  // fisherTest.ts:395
+  double a = from;  // fisherTest.ts:419
+  double b = (to + 1.0);  // fisherTest.ts:420
   while (((b - a) > 1.0)) {
-    double mid = (a + js::Math::floor((((b - a)) / 2.0)));  // fisherTest.ts:397
-    if ((js::fn_of(d, "d")(mid) <= cut)) {
-      (a = mid);  // fisherTest.ts:398
-    }  // fisherTest.ts:398
+    double mid = (a + js::Math::floor((((b - a)) / 2.0)));  // fisherTest.ts:422
+    if (js::fn_of(isAtMost, "isAtMost")(mid)) {
+      (a = mid);  // fisherTest.ts:423
+    }  // fisherTest.ts:423
     else {
-      (b = mid);  // fisherTest.ts:399
+      (b = mid);  // fisherTest.ts:424
     }
-  }  // fisherTest.ts:396
-  return a;  // fisherTest.ts:401
-};  // fisherTest.ts:393
+  }  // fisherTest.ts:421
+  return a;  // fisherTest.ts:426
+};  // fisherTest.ts:418
   auto fallingFirst = [&](double from, double to) -> double {
-  double a = (from - 1.0);  // fisherTest.ts:405
-  double b = (to + 1.0);  // fisherTest.ts:406
+  double a = (from - 1.0);  // fisherTest.ts:430
+  double b = (to + 1.0);  // fisherTest.ts:431
   while (((b - a) > 1.0)) {
-    double mid = (a + js::Math::floor((((b - a)) / 2.0)));  // fisherTest.ts:408
-    if ((js::fn_of(d, "d")(mid) <= cut)) {
-      (b = mid);  // fisherTest.ts:409
-    }  // fisherTest.ts:409
+    double mid = (a + js::Math::floor((((b - a)) / 2.0)));  // fisherTest.ts:433
+    if (js::fn_of(isAtMost, "isAtMost")(mid)) {
+      (b = mid);  // fisherTest.ts:434
+    }  // fisherTest.ts:434
     else {
-      (a = mid);  // fisherTest.ts:410
+      (a = mid);  // fisherTest.ts:435
     }
-  }  // fisherTest.ts:407
-  return b;  // fisherTest.ts:412
-};  // fisherTest.ts:404
-  double below = js::NaN;  // fisherTest.ts:415
-  double above = js::NaN;  // fisherTest.ts:416
+  }  // fisherTest.ts:432
+  return b;  // fisherTest.ts:437
+};  // fisherTest.ts:429
+  double below = js::NaN;  // fisherTest.ts:440
+  double above = js::NaN;  // fisherTest.ts:441
   if ((x <= mode)) {
-    (below = js::fn_of(risingLast, "risingLast")(x, mode));  // fisherTest.ts:418
-    (above = js::fn_of(fallingFirst, "fallingFirst")((mode + 1.0), hi));  // fisherTest.ts:419
-  }  // fisherTest.ts:417
+    (below = js::fn_of(risingLast, "risingLast")(x, mode));  // fisherTest.ts:443
+    (above = js::fn_of(fallingFirst, "fallingFirst")((mode + 1.0), hi));  // fisherTest.ts:444
+  }  // fisherTest.ts:442
   else {
-    (above = js::fn_of(fallingFirst, "fallingFirst")(mode, x));  // fisherTest.ts:421
-    (below = ((((mode - 1.0) < lo) || (js::fn_of(d, "d")(lo) > cut)) ? (lo - 1.0) : js::fn_of(risingLast, "risingLast")(lo, (mode - 1.0))));  // fisherTest.ts:422
+    (above = js::fn_of(fallingFirst, "fallingFirst")(mode, x));  // fisherTest.ts:446
+    (below = ((((mode - 1.0) < lo) || !js::fn_of(isAtMost, "isAtMost")(lo)) ? (lo - 1.0) : js::fn_of(risingLast, "risingLast")(lo, (mode - 1.0))));  // fisherTest.ts:447
   }
-  double lower = ((below < lo) ? 0.0 : ::rs::distributions::hypergeometric::phyper1(below, m, n, k, true, false));  // fisherTest.ts:424
-  double upper = ((above > hi) ? 0.0 : ::rs::distributions::hypergeometric::phyper1((above - 1.0), m, n, k, false, false));  // fisherTest.ts:425
-  return (lower + upper);  // fisherTest.ts:426
+  double lower = ((below < lo) ? 0.0 : ::rs::distributions::hypergeometric::phyper1(below, m, n, k, true, false));  // fisherTest.ts:449
+  double upper = ((above > hi) ? 0.0 : ::rs::distributions::hypergeometric::phyper1((above - 1.0), m, n, k, false, false));  // fisherTest.ts:450
+  return (lower + upper);  // fisherTest.ts:451
 }
 
-// fisherTest.ts:430
+// fisherTest.ts:455
 double oddsRatioRoot(std::function<double(double)> f, bool belowOne) {
-  return ::rs::internal::uniroot::logScaleRoot(f, belowOne);  // fisherTest.ts:431
+  return ::rs::internal::uniroot::logScaleRoot(f, belowOne);  // fisherTest.ts:456
 }
 
-// fisherTest.ts:434
+// fisherTest.ts:459
 js::Obj<::rs::htest::fisherTest::FisherTestResult> fisher2x2(const js::Array<js::Array<double>>& t, const js::Obj<::rs::htest::fisherTest::FisherTestOptions>& options, js::String method) {
-  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // fisherTest.ts:435
-  double or_ = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "or")->or_), [&]() { return 1.0; });  // fisherTest.ts:437
+  js::String alternative = ::rs::htest::types::matchAlternative(js::arg_copy(js::cast<js::Opt<std::variant<js::Null, js::String>>>(js::deref(options, "alternative")->alternative)));  // fisherTest.ts:460
+  double or_ = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "or")->or_), [&]() { return 1.0; });  // fisherTest.ts:462
   if (!((or_ >= 0.0))) {
-    throw js::RangeError(js::String("'or' must be a single number between 0 and Inf"));  // fisherTest.ts:438
-  }  // fisherTest.ts:438
-  double confLevel = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "confLevel")->confLevel), [&]() { return 0.95; });  // fisherTest.ts:439
+    throw js::RangeError(js::String("'or' must be a single number between 0 and Inf"));  // fisherTest.ts:463
+  }  // fisherTest.ts:463
+  double confLevel = js::nullish<double>(::rs::internal::missing::naNumber<js::Opt<double>>(js::deref(options, "confLevel")->confLevel), [&]() { return 0.95; });  // fisherTest.ts:464
   if (!(((confLevel > 0.0) && (confLevel < 1.0)))) {
-    throw js::RangeError(js::String("confLevel must be a single number between 0 and 1"));  // fisherTest.ts:440
-  }  // fisherTest.ts:440
-  auto __d7 = js::cast<std::array<std::array<double, 2>, 2>>(t);  // fisherTest.ts:441
+    throw js::RangeError(js::String("confLevel must be a single number between 0 and 1"));  // fisherTest.ts:465
+  }  // fisherTest.ts:465
+  auto __d7 = js::cast<std::array<std::array<double, 2>, 2>>(t);  // fisherTest.ts:466
   auto __d8 = __d7[0];
   double a = __d8[0];
   double b = __d8[1];
   auto __d9 = __d7[1];
   double c = __d9[0];
   double d = __d9[1];
-  double x = a;  // fisherTest.ts:442
-  double size = ((js::Math::min(a, d) + js::Math::min(b, c)) + 1.0);  // fisherTest.ts:444
+  double x = a;  // fisherTest.ts:467
+  double size = ((js::Math::min(a, d) + js::Math::min(b, c)) + 1.0);  // fisherTest.ts:469
   if ((size > ::rs::htest::fisherTest::MAX_SUPPORT)) {
-    throw js::RangeError(js::concat(js::String("the exact distribution of the 2 x 2 table has "), size, js::String(" values, more than 2^24")));  // fisherTest.ts:446
-  }  // fisherTest.ts:445
-  js::Obj<::rs::htest::fisherTest::OddsRatioDistribution> dist = js::make<::rs::htest::fisherTest::OddsRatioDistribution>((a + c), (b + d), (a + b));  // fisherTest.ts:448
-  auto __d10 = dist;  // fisherTest.ts:449
+    throw js::RangeError(js::concat(js::String("the exact distribution of the 2 x 2 table has "), size, js::String(" values, more than 2^24")));  // fisherTest.ts:471
+  }  // fisherTest.ts:470
+  js::Obj<::rs::htest::fisherTest::OddsRatioDistribution> dist = js::make<::rs::htest::fisherTest::OddsRatioDistribution>((a + c), (b + d), (a + b));  // fisherTest.ts:473
+  auto __d10 = dist;  // fisherTest.ts:474
   double lo = js::deref(__d10, "lo")->lo;
   double hi = js::deref(__d10, "hi")->hi;
-  bool midp = js::nullish<bool>(js::deref(options, "midp")->midp, [&]() { return false; });  // fisherTest.ts:450
-  double pValue = js::NaN;  // fisherTest.ts:452
+  bool midp = js::nullish<bool>(js::deref(options, "midp")->midp, [&]() { return false; });  // fisherTest.ts:475
+  double pValue = js::NaN;  // fisherTest.ts:477
   if (midp) {
     if ((alternative == std::string_view("less", 4))) {
-      (pValue = js::deref(dist, "midTail")->midTail(x, or_, false));  // fisherTest.ts:455
-    }  // fisherTest.ts:455
+      (pValue = js::deref(dist, "midTail")->midTail(x, or_, false));  // fisherTest.ts:480
+    }  // fisherTest.ts:480
     else {
       if ((alternative == std::string_view("greater", 7))) {
-        (pValue = js::deref(dist, "midTail")->midTail(x, or_, true));  // fisherTest.ts:456
-      }  // fisherTest.ts:456
+        (pValue = js::deref(dist, "midTail")->midTail(x, or_, true));  // fisherTest.ts:481
+      }  // fisherTest.ts:481
       else {
-        (pValue = js::Math::min(1.0, (2.0 * js::Math::min(js::deref(dist, "midTail")->midTail(x, or_, false), js::deref(dist, "midTail")->midTail(x, or_, true)))));  // fisherTest.ts:457
+        (pValue = js::Math::min(1.0, (2.0 * js::Math::min(js::deref(dist, "midTail")->midTail(x, or_, false), js::deref(dist, "midTail")->midTail(x, or_, true)))));  // fisherTest.ts:482
       }
     }
-    (method = ((alternative == std::string_view("two.sided", 9)) ? js::String("Central Fisher's Exact Test (mid-p version)") : js::String("One-sided Fisher's Exact Test (mid-p version)")));  // fisherTest.ts:458
-  }  // fisherTest.ts:453
+    (method = ((alternative == std::string_view("two.sided", 9)) ? js::String("Central Fisher's Exact Test (mid-p version)") : js::String("One-sided Fisher's Exact Test (mid-p version)")));  // fisherTest.ts:483
+  }  // fisherTest.ts:478
   else {
     if ((alternative == std::string_view("less", 4))) {
-      (pValue = js::deref(dist, "tail")->tail(x, or_, false));  // fisherTest.ts:459
-    }  // fisherTest.ts:459
+      (pValue = js::deref(dist, "tail")->tail(x, or_, false));  // fisherTest.ts:484
+    }  // fisherTest.ts:484
     else {
       if ((alternative == std::string_view("greater", 7))) {
-        (pValue = js::deref(dist, "tail")->tail(x, or_, true));  // fisherTest.ts:460
-      }  // fisherTest.ts:460
+        (pValue = js::deref(dist, "tail")->tail(x, or_, true));  // fisherTest.ts:485
+      }  // fisherTest.ts:485
       else {
         if ((or_ == 0.0)) {
-          (pValue = ((x == lo) ? 1.0 : 0.0));  // fisherTest.ts:461
-        }  // fisherTest.ts:461
+          (pValue = ((x == lo) ? 1.0 : 0.0));  // fisherTest.ts:486
+        }  // fisherTest.ts:486
         else {
           if ((or_ == js::Infinity)) {
-            (pValue = ((x == hi) ? 1.0 : 0.0));  // fisherTest.ts:462
-          }  // fisherTest.ts:462
+            (pValue = ((x == hi) ? 1.0 : 0.0));  // fisherTest.ts:487
+          }  // fisherTest.ts:487
           else {
-            (pValue = ::rs::htest::fisherTest::twoSidedPValue(dist, x, or_));  // fisherTest.ts:463
+            (pValue = ::rs::htest::fisherTest::twoSidedPValue(dist, x, or_));  // fisherTest.ts:488
           }
         }
       }
     }
   }
-  double estimate = js::NaN;  // fisherTest.ts:465
+  double estimate = js::NaN;  // fisherTest.ts:490
   if ((x == lo)) {
-    (estimate = 0.0);  // fisherTest.ts:466
-  }  // fisherTest.ts:466
+    (estimate = 0.0);  // fisherTest.ts:491
+  }  // fisherTest.ts:491
   else {
     if ((x == hi)) {
-      (estimate = js::Infinity);  // fisherTest.ts:467
-    }  // fisherTest.ts:467
+      (estimate = js::Infinity);  // fisherTest.ts:492
+    }  // fisherTest.ts:492
     else {
-      double mu1 = js::deref(dist, "mean")->mean(1.0);  // fisherTest.ts:469
-      (estimate = ((mu1 == x) ? 1.0 : ::rs::htest::fisherTest::oddsRatioRoot([&](double psi) -> double { return (js::deref(dist, "mean")->mean(psi) - x); }, (mu1 > x))));  // fisherTest.ts:470
+      double mu1 = js::deref(dist, "mean")->mean(1.0);  // fisherTest.ts:494
+      (estimate = ((mu1 == x) ? 1.0 : ::rs::htest::fisherTest::oddsRatioRoot([&](double psi) -> double { return (js::deref(dist, "mean")->mean(psi) - x); }, (mu1 > x))));  // fisherTest.ts:495
     }
   }
-  js::Obj<::rs::htest::fisherTest::FisherTestResult> result = [&]() { auto __o11 = js::make<::rs::htest::fisherTest::FisherTestResult>(); __o11->method = method; __o11->alternative = alternative; __o11->pValue = pValue; __o11->estimate = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(estimate); __o11->estimateNames = js::cast<js::Opt<std::variant<js::Array<js::String>, js::String>>>(js::String("odds ratio")); __o11->nullValue = js::cast<js::Opt<double>>(or_); __o11->nullValueName = js::cast<js::Opt<js::String>>(js::String("odds ratio")); __o11->warnings = js::Array<js::String>{}; return __o11; }();  // fisherTest.ts:473
+  js::Obj<::rs::htest::fisherTest::FisherTestResult> result = [&]() { auto __o11 = js::make<::rs::htest::fisherTest::FisherTestResult>(); __o11->method = method; __o11->alternative = alternative; __o11->pValue = pValue; __o11->estimate = js::cast<js::Opt<std::variant<double, js::Array<double>>>>(estimate); __o11->estimateNames = js::cast<js::Opt<std::variant<js::Array<js::String>, js::String>>>(js::String("odds ratio")); __o11->nullValue = js::cast<js::Opt<double>>(or_); __o11->nullValueName = js::cast<js::Opt<js::String>>(js::String("odds ratio")); __o11->warnings = js::Array<js::String>{}; return __o11; }();  // fisherTest.ts:498
   if (!(js::nullish<bool>(js::deref(options, "confInt")->confInt, [&]() { return true; }))) {
-    return result;  // fisherTest.ts:483
-  }  // fisherTest.ts:483
+    return result;  // fisherTest.ts:508
+  }  // fisherTest.ts:508
   auto upperLimit = [&](double level) -> double {
   if ((x == hi)) {
-    return js::Infinity;  // fisherTest.ts:488
-  }  // fisherTest.ts:488
+    return js::Infinity;  // fisherTest.ts:513
+  }  // fisherTest.ts:513
   if (midp) {
     if (((x == lo) && (level >= 0.5))) {
-      return 0.0;  // fisherTest.ts:490
-    }  // fisherTest.ts:490
-    double p1 = js::deref(dist, "midTail")->midTail(x, 1.0, false);  // fisherTest.ts:491
-    return ((p1 == level) ? 1.0 : ::rs::htest::fisherTest::oddsRatioRoot([&](double psi) -> double { return (js::deref(dist, "midTail")->midTail(x, psi, false) - level); }, (p1 < level)));  // fisherTest.ts:492
-  }  // fisherTest.ts:489
-  double p1 = js::deref(dist, "tail")->tail(x, 1.0, false);  // fisherTest.ts:494
-  return ((p1 == level) ? 1.0 : ::rs::htest::fisherTest::oddsRatioRoot([&](double psi) -> double { return (js::deref(dist, "tail")->tail(x, psi, false) - level); }, (p1 < level)));  // fisherTest.ts:495
-};  // fisherTest.ts:487
+      return 0.0;  // fisherTest.ts:515
+    }  // fisherTest.ts:515
+    double p1 = js::deref(dist, "midTail")->midTail(x, 1.0, false);  // fisherTest.ts:516
+    return ((p1 == level) ? 1.0 : ::rs::htest::fisherTest::oddsRatioRoot([&](double psi) -> double { return (js::deref(dist, "midTail")->midTail(x, psi, false) - level); }, (p1 < level)));  // fisherTest.ts:517
+  }  // fisherTest.ts:514
+  double p1 = js::deref(dist, "tail")->tail(x, 1.0, false);  // fisherTest.ts:519
+  return ((p1 == level) ? 1.0 : ::rs::htest::fisherTest::oddsRatioRoot([&](double psi) -> double { return (js::deref(dist, "tail")->tail(x, psi, false) - level); }, (p1 < level)));  // fisherTest.ts:520
+};  // fisherTest.ts:512
   auto lowerLimit = [&](double level) -> double {
   if ((x == lo)) {
-    return 0.0;  // fisherTest.ts:498
-  }  // fisherTest.ts:498
+    return 0.0;  // fisherTest.ts:523
+  }  // fisherTest.ts:523
   if (midp) {
     if (((x == hi) && (level >= 0.5))) {
-      return js::Infinity;  // fisherTest.ts:500
-    }  // fisherTest.ts:500
-    double p1 = js::deref(dist, "midTail")->midTail(x, 1.0, true);  // fisherTest.ts:501
-    return ((p1 == level) ? 1.0 : ::rs::htest::fisherTest::oddsRatioRoot([&](double psi) -> double { return (js::deref(dist, "midTail")->midTail(x, psi, true) - level); }, (p1 > level)));  // fisherTest.ts:502
-  }  // fisherTest.ts:499
-  double p1 = js::deref(dist, "tail")->tail(x, 1.0, true);  // fisherTest.ts:504
-  return ((p1 == level) ? 1.0 : ::rs::htest::fisherTest::oddsRatioRoot([&](double psi) -> double { return (js::deref(dist, "tail")->tail(x, psi, true) - level); }, (p1 > level)));  // fisherTest.ts:505
-};  // fisherTest.ts:497
-  std::array<double, 2> confInt = js::hole<std::array<double, 2>>();  // fisherTest.ts:507
+      return js::Infinity;  // fisherTest.ts:525
+    }  // fisherTest.ts:525
+    double p1 = js::deref(dist, "midTail")->midTail(x, 1.0, true);  // fisherTest.ts:526
+    return ((p1 == level) ? 1.0 : ::rs::htest::fisherTest::oddsRatioRoot([&](double psi) -> double { return (js::deref(dist, "midTail")->midTail(x, psi, true) - level); }, (p1 > level)));  // fisherTest.ts:527
+  }  // fisherTest.ts:524
+  double p1 = js::deref(dist, "tail")->tail(x, 1.0, true);  // fisherTest.ts:529
+  return ((p1 == level) ? 1.0 : ::rs::htest::fisherTest::oddsRatioRoot([&](double psi) -> double { return (js::deref(dist, "tail")->tail(x, psi, true) - level); }, (p1 > level)));  // fisherTest.ts:530
+};  // fisherTest.ts:522
+  std::array<double, 2> confInt = js::hole<std::array<double, 2>>();  // fisherTest.ts:532
   if ((alternative == std::string_view("less", 4))) {
-    (confInt = std::array<double, 2>{0.0, js::fn_of(upperLimit, "upperLimit")((1.0 - confLevel))});  // fisherTest.ts:508
-  }  // fisherTest.ts:508
+    (confInt = std::array<double, 2>{0.0, js::fn_of(upperLimit, "upperLimit")((1.0 - confLevel))});  // fisherTest.ts:533
+  }  // fisherTest.ts:533
   else {
     if ((alternative == std::string_view("greater", 7))) {
-      (confInt = std::array<double, 2>{js::fn_of(lowerLimit, "lowerLimit")((1.0 - confLevel)), js::Infinity});  // fisherTest.ts:509
-    }  // fisherTest.ts:509
+      (confInt = std::array<double, 2>{js::fn_of(lowerLimit, "lowerLimit")((1.0 - confLevel)), js::Infinity});  // fisherTest.ts:534
+    }  // fisherTest.ts:534
     else {
-      double alpha = (((1.0 - confLevel)) / 2.0);  // fisherTest.ts:511
-      (confInt = std::array<double, 2>{js::fn_of(lowerLimit, "lowerLimit")(alpha), js::fn_of(upperLimit, "upperLimit")(alpha)});  // fisherTest.ts:512
+      double alpha = (((1.0 - confLevel)) / 2.0);  // fisherTest.ts:536
+      (confInt = std::array<double, 2>{js::fn_of(lowerLimit, "lowerLimit")(alpha), js::fn_of(upperLimit, "upperLimit")(alpha)});  // fisherTest.ts:537
     }
   }
-  return [&]() { auto __o12 = js::make<::rs::htest::fisherTest::FisherTestResult>(); js::spread_fields(__o12, result); __o12->confInt = js::cast<js::Opt<std::array<double, 2>>>(confInt); __o12->confLevel = js::cast<js::Opt<double>>(confLevel); return __o12; }();  // fisherTest.ts:514
+  return [&]() { auto __o12 = js::make<::rs::htest::fisherTest::FisherTestResult>(); js::spread_fields(__o12, result); __o12->confInt = js::cast<js::Opt<std::array<double, 2>>>(confInt); __o12->confLevel = js::cast<js::Opt<double>>(confLevel); return __o12; }();  // fisherTest.ts:539
 }
 
-js::Array<std::array<double, 2>> LOG_FACT = js::module_init<js::Array<std::array<double, 2>>>([]() -> js::Array<std::array<double, 2>> { return js::Array<std::array<double, 2>>{std::array<double, 2>{0.0, 0.0}}; }, "fisherTest.ts:520");  // fisherTest.ts:520
-// fisherTest.ts:521
+js::Array<std::array<double, 2>> LOG_FACT = js::module_init<js::Array<std::array<double, 2>>>([]() -> js::Array<std::array<double, 2>> { return js::Array<std::array<double, 2>>{std::array<double, 2>{0.0, 0.0}}; }, "fisherTest.ts:545");  // fisherTest.ts:545
+// fisherTest.ts:546
 std::array<double, 2> logFact(double k) {
   for (double i = js::length(::rs::htest::fisherTest::LOG_FACT); (i <= k); i++) {
-    ::rs::htest::fisherTest::LOG_FACT.push(::rs::special::dd::ddAdd(js::get(::rs::htest::fisherTest::LOG_FACT, js::ii((i - 1.0))), ::rs::special::dd::ddLog(std::array<double, 2>{i, 0.0})));  // fisherTest.ts:522
-  }  // fisherTest.ts:522
-  return js::get(::rs::htest::fisherTest::LOG_FACT, k);  // fisherTest.ts:523
+    ::rs::htest::fisherTest::LOG_FACT.push(::rs::special::dd::ddAdd(js::get(::rs::htest::fisherTest::LOG_FACT, js::ii((i - 1.0))), ::rs::special::dd::ddLog(std::array<double, 2>{i, 0.0})));  // fisherTest.ts:547
+  }  // fisherTest.ts:547
+  return js::get(::rs::htest::fisherTest::LOG_FACT, k);  // fisherTest.ts:548
 }
 
-// fisherTest.ts:549
+// fisherTest.ts:578
 std::array<double, 2> dd2(double ah, double al, double bh, double bl) {
-  double s = (ah + bh);  // fisherTest.ts:550
-  double bb = (s - ah);  // fisherTest.ts:551
-  double e = ((((ah - ((s - bb))) + ((bh - bb))) + al) + bl);  // fisherTest.ts:552
-  double h = (s + e);  // fisherTest.ts:553
-  return std::array<double, 2>{h, (e - ((h - s)))};  // fisherTest.ts:554
+  double s = (ah + bh);  // fisherTest.ts:579
+  double bb = (s - ah);  // fisherTest.ts:580
+  double e = ((((ah - ((s - bb))) + ((bh - bb))) + al) + bl);  // fisherTest.ts:581
+  double h = (s + e);  // fisherTest.ts:582
+  return std::array<double, 2>{h, (e - ((h - s)))};  // fisherTest.ts:583
 }
 
-// fisherTest.ts:558 class LogSum
+// fisherTest.ts:587 class LogSum
 LogSum::LogSum() {
   this->scale = (-js::Infinity);
   this->hi = 0.0;
@@ -475,274 +497,316 @@ LogSum::LogSum() {
 
 void LogSum::add(double lh, double ll, double w) {
   if ((lh > this->scale)) {
-    double r = (js::Number::isFinite(this->scale) ? js::Math::exp((this->scale - lh)) : 0.0);  // fisherTest.ts:566
-    (this->hi *= r);  // fisherTest.ts:567
-    (this->lo *= r);  // fisherTest.ts:568
-    (this->scale = lh);  // fisherTest.ts:569
-  }  // fisherTest.ts:565
-  double v = ((w * js::Math::exp((lh - this->scale))) * ((1.0 + ll)));  // fisherTest.ts:571
-  double s = (this->hi + v);  // fisherTest.ts:572
-  double bb = (s - this->hi);  // fisherTest.ts:573
-  double e = (((this->hi - ((s - bb))) + ((v - bb))) + this->lo);  // fisherTest.ts:574
-  (this->hi = (s + e));  // fisherTest.ts:575
-  (this->lo = (e - ((this->hi - s))));  // fisherTest.ts:576
+    double r = (js::Number::isFinite(this->scale) ? js::Math::exp((this->scale - lh)) : 0.0);  // fisherTest.ts:595
+    (this->hi *= r);  // fisherTest.ts:596
+    (this->lo *= r);  // fisherTest.ts:597
+    (this->scale = lh);  // fisherTest.ts:598
+  }  // fisherTest.ts:594
+  double v = ((w * js::Math::exp((lh - this->scale))) * ((1.0 + ll)));  // fisherTest.ts:600
+  double s = (this->hi + v);  // fisherTest.ts:601
+  double bb = (s - this->hi);  // fisherTest.ts:602
+  double e = (((this->hi - ((s - bb))) + ((v - bb))) + this->lo);  // fisherTest.ts:603
+  (this->hi = (s + e));  // fisherTest.ts:604
+  (this->lo = (e - ((this->hi - s))));  // fisherTest.ts:605
 }
 
 double LogSum::value() {
-  return ((this->scale == (-js::Infinity)) ? 0.0 : (this->hi * js::Math::exp(this->scale)));  // fisherTest.ts:580
+  return ((this->scale == (-js::Infinity)) ? 0.0 : (this->hi * js::Math::exp(this->scale)));  // fisherTest.ts:609
 }
 
-double RXC_WORK_LIMIT = js::module_init<double>([]() -> double { return 100000000.0; }, "fisherTest.ts:596");  // fisherTest.ts:596
-// fisherTest.ts:598
+double RXC_WORK_LIMIT = js::module_init<double>([]() -> double { return 100000000.0; }, "fisherTest.ts:625");  // fisherTest.ts:625
+double RESOLUTION = js::module_init<double>([]() -> double { return 1e-20; }, "fisherTest.ts:628");  // fisherTest.ts:628
+// fisherTest.ts:630
 void rxcTooLarge() {
-  throw js::RangeError(js::concat(js::String("the exact test of this r x c table needs more than "), ::rs::htest::fisherTest::RXC_WORK_LIMIT, js::String(" steps of the network algorithm (R: FEXACT error, workspace too small); use simulatePValue: true for a Monte Carlo p-value")));  // fisherTest.ts:599
+  throw js::RangeError(js::concat(js::String("the exact test of this r x c table needs more than "), ::rs::htest::fisherTest::RXC_WORK_LIMIT, js::String(" steps of the network algorithm (R: FEXACT error, workspace too small); use simulatePValue: true for a Monte Carlo p-value")));  // fisherTest.ts:631
 }
 
-// fisherTest.ts:604
+// fisherTest.ts:636
 double fisherRxC(const js::Array<js::Array<double>>& t) {
-  double work = 0.0;  // fisherTest.ts:606
-  js::Array<js::Array<double>> rows = t.filter([&](js::Array<double> r) -> bool { return r.some([&](double v) -> bool { return (v > 0.0); }); });  // fisherTest.ts:608
+  double work = 0.0;  // fisherTest.ts:638
+  js::Array<js::Array<double>> rows = t.filter([&](js::Array<double> r) -> bool { return r.some([&](double v) -> bool { return (v > 0.0); }); });  // fisherTest.ts:640
   if ((js::length(rows) == 0.0)) {
-    throw js::RangeError(js::String("all entries of the table are zero"));  // fisherTest.ts:609
-  }  // fisherTest.ts:609
-  js::Array<bool> keep = js::cast<js::Array<bool>>(js::get(rows, js::ii(0.0)).map([&](double _u, double j) -> bool { return rows.some([&](js::Array<double> r) -> bool { return (js::get(r, js::ii(j)) > 0.0); }); }));  // fisherTest.ts:610
-  (rows = js::cast<js::Array<js::Array<double>>>(rows.map([&](js::Array<double> r) -> js::Array<double> { return r.filter([&](double _u, double j) -> js::Opt<bool> { return js::get_opt(keep, j); }); })));  // fisherTest.ts:611
+    throw js::RangeError(js::String("all entries of the table are zero"));  // fisherTest.ts:641
+  }  // fisherTest.ts:641
+  js::Array<bool> keep = js::cast<js::Array<bool>>(js::get(rows, js::ii(0.0)).map([&](double _u, double j) -> bool { return rows.some([&](js::Array<double> r) -> bool { return (js::get(r, js::ii(j)) > 0.0); }); }));  // fisherTest.ts:642
+  (rows = js::cast<js::Array<js::Array<double>>>(rows.map([&](js::Array<double> r) -> js::Array<double> { return r.filter([&](double _u, double j) -> js::Opt<bool> { return js::get_opt(keep, j); }); })));  // fisherTest.ts:643
   if (((js::length(rows) < 2.0) || (js::length(js::get(rows, js::ii(0.0))) < 2.0))) {
-    return 1.0;  // fisherTest.ts:612
-  }  // fisherTest.ts:612
+    return 1.0;  // fisherTest.ts:644
+  }  // fisherTest.ts:644
   if ((js::length(rows) > js::length(js::get(rows, js::ii(0.0))))) {
-    (rows = js::cast<js::Array<js::Array<double>>>(js::get(rows, js::ii(0.0)).map([&](double _u, double j) -> js::Array<double> { return js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })); })));  // fisherTest.ts:614
-  }  // fisherTest.ts:614
-  double nr = js::length(rows);  // fisherTest.ts:615
-  js::Array<double> rowSums = js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)); }));  // fisherTest.ts:616
-  js::Array<double> colSums = js::cast<js::Array<double>>(js::get(rows, js::ii(0.0)).map([&](double _u, double j) -> double { return js::cast<double>(rows.reduce([&](double a, js::Array<double> r) -> double { return (a + js::get(r, js::ii(j))); }, 0.0)); })).sort([&](double a, double b) -> double { return (b - a); });  // fisherTest.ts:618
-  double ncol = js::length(colSums);  // fisherTest.ts:619
-  double total = js::cast<double>(rowSums.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // fisherTest.ts:620
-  std::array<double, 2> K = ::rs::special::dd::ddNeg(::rs::htest::fisherTest::logFact(total));  // fisherTest.ts:623
+    (rows = js::cast<js::Array<js::Array<double>>>(js::get(rows, js::ii(0.0)).map([&](double _u, double j) -> js::Array<double> { return js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return js::get(r, js::ii(j)); })); })));  // fisherTest.ts:646
+  }  // fisherTest.ts:646
+  double nr = js::length(rows);  // fisherTest.ts:647
+  if ((nr > 1000.0)) {
+    ::rs::htest::fisherTest::rxcTooLarge();  // fisherTest.ts:649
+  }  // fisherTest.ts:649
+  js::Array<double> rowSums = js::cast<js::Array<double>>(rows.map([&](js::Array<double> r) -> double { return js::cast<double>(r.reduce([&](double a, double b) -> double { return (a + b); }, 0.0)); }));  // fisherTest.ts:650
+  js::Array<double> colSums = js::cast<js::Array<double>>(js::get(rows, js::ii(0.0)).map([&](double _u, double j) -> double { return js::cast<double>(rows.reduce([&](double a, js::Array<double> r) -> double { return (a + js::get(r, js::ii(j))); }, 0.0)); })).sort([&](double a, double b) -> double { return (b - a); });  // fisherTest.ts:652
+  double ncol = js::length(colSums);  // fisherTest.ts:653
+  double total = js::cast<double>(rowSums.reduce([&](double a, double b) -> double { return (a + b); }, 0.0));  // fisherTest.ts:654
+  std::array<double, 2> K = ::rs::special::dd::ddNeg(::rs::htest::fisherTest::logFact(total));  // fisherTest.ts:657
   for (double r : js::arg_copy(rowSums)) {
-    (K = ::rs::special::dd::ddAdd(K, ::rs::htest::fisherTest::logFact(r)));  // fisherTest.ts:624
-  }  // fisherTest.ts:624
+    (K = ::rs::special::dd::ddAdd(K, ::rs::htest::fisherTest::logFact(r)));  // fisherTest.ts:658
+  }  // fisherTest.ts:658
   for (double c : js::arg_copy(colSums)) {
-    (K = ::rs::special::dd::ddAdd(K, ::rs::htest::fisherTest::logFact(c)));  // fisherTest.ts:625
-  }  // fisherTest.ts:625
-  std::array<double, 2> obs = std::array<double, 2>{0.0, 0.0};  // fisherTest.ts:626
+    (K = ::rs::special::dd::ddAdd(K, ::rs::htest::fisherTest::logFact(c)));  // fisherTest.ts:659
+  }  // fisherTest.ts:659
+  std::array<double, 2> obs = std::array<double, 2>{0.0, 0.0};  // fisherTest.ts:660
+  double obsTag = 0.0;  // fisherTest.ts:661
   for (double v : js::arg_copy(js::cast<js::Array<double>>(rows.flat()))) {
-    (obs = ::rs::special::dd::ddSub(obs, ::rs::htest::fisherTest::logFact(v)));  // fisherTest.ts:627
-  }  // fisherTest.ts:627
-  std::array<double, 2> thr = ::rs::special::dd::ddAdd(obs, std::array<double, 2>{js::Math::log1p(1e-7), 0.0});  // fisherTest.ts:629
-  double margin = (1e-9 * ((1.0 + js::Math::abs(thr[0]))));  // fisherTest.ts:631
-  auto __d13 = thr;  // fisherTest.ts:632
-  double thrHi = __d13[0];
-  double thrLo = __d13[1];
-  js::Array<js::Map<std::variant<double, js::String>, js::Obj<::rs::htest::fisherTest::NetNode>>> levels = js::cast<js::Array<js::Map<std::variant<double, js::String>, js::Obj<::rs::htest::fisherTest::NetNode>>>>(js::Array_from_length<js::Map<js::Value, js::Value>>(ncol, [&]() -> js::Map<js::Value, js::Value> { return js::Map<js::Value, js::Value>(); }));  // fisherTest.ts:635
-  double radix = (js::Math_max_of(rowSums) + 1.0);  // fisherTest.ts:637
-  bool isShort = (js::pow(radix, nr) < js::Number::MAX_SAFE_INTEGER);  // fisherTest.ts:637
+    (obs = ::rs::special::dd::ddSub(obs, ::rs::htest::fisherTest::logFact(v)));  // fisherTest.ts:662
+    (obsTag = ::rs::htest::core::exactTies::addTags(obsTag, ::rs::htest::core::exactTies::factorialTag(v)));  // fisherTest.ts:662
+  }  // fisherTest.ts:662
+  auto __d13 = obs;  // fisherTest.ts:666
+  double obsHi = __d13[0];
+  double obsLo = __d13[1];
+  auto isAtMostObs = [&](double h, double l, double h2, double l2, double tag, double tag2) -> bool {
+  double s = (h + h2);  // fisherTest.ts:668
+  double bb = (s - h);  // fisherTest.ts:668
+  double more = ((s - obsHi) + ((((((h - ((s - bb))) + ((h2 - bb))) + l) + l2) - obsLo)));  // fisherTest.ts:668
+  return ((more < (-::rs::htest::fisherTest::RESOLUTION)) || (((more <= ::rs::htest::fisherTest::RESOLUTION) && (((more <= 0.0) || (::rs::htest::core::exactTies::addTags(tag, tag2) == obsTag))))));  // fisherTest.ts:669
+};  // fisherTest.ts:667
+  js::Array<js::Map<std::variant<double, js::String>, js::Obj<::rs::htest::fisherTest::NetNode>>> levels = js::cast<js::Array<js::Map<std::variant<double, js::String>, js::Obj<::rs::htest::fisherTest::NetNode>>>>(js::Array_from_length<js::Map<js::Value, js::Value>>(ncol, [&]() -> js::Map<js::Value, js::Value> { return js::Map<js::Value, js::Value>(); }));  // fisherTest.ts:673
+  double radix = (js::Math_max_of(rowSums) + 1.0);  // fisherTest.ts:675
+  bool isShort = (js::pow(radix, nr) < js::Number::MAX_SAFE_INTEGER);  // fisherTest.ts:675
   auto keyOf = [&](js::Array<double> R) -> std::variant<double, js::String> {
   if (!isShort) {
-    return js::cast<std::variant<double, js::String>>(R.join(js::String(",")));  // fisherTest.ts:639
-  }  // fisherTest.ts:639
-  double key = 0.0;  // fisherTest.ts:640
+    return js::cast<std::variant<double, js::String>>(R.join(js::String(",")));  // fisherTest.ts:677
+  }  // fisherTest.ts:677
+  double key = 0.0;  // fisherTest.ts:678
   for (double k = 0.0; (k < nr); k++) {
-    (key = ((key * radix) + js::get(R, js::ii(k))));  // fisherTest.ts:641
-  }  // fisherTest.ts:641
-  return js::cast<std::variant<double, js::String>>(key);  // fisherTest.ts:642
-};  // fisherTest.ts:638
-  std::function<js::Obj<::rs::htest::fisherTest::NetNode>(double, js::Array<double>, js::Opt<std::variant<double, js::String>>)> nodeOf = [&](double j, js::Array<double> R, js::Opt<std::variant<double, js::String>> key__arg) -> js::Obj<::rs::htest::fisherTest::NetNode> {
-  std::variant<double, js::String> key = js::defaulted<std::variant<double, js::String>>(key__arg, [&]() { return js::fn_of(keyOf, "keyOf")(R); });
-  js::Opt<js::Obj<::rs::htest::fisherTest::NetNode>> hit = js::cast<js::Opt<js::Obj<::rs::htest::fisherTest::NetNode>>>(js::get(levels, j).get(key));  // fisherTest.ts:645
-  if (!js::is_undefined(hit)) {
-    return js::cast<js::Obj<::rs::htest::fisherTest::NetNode>>(hit);  // fisherTest.ts:646
-  }  // fisherTest.ts:646
-  std::array<double, 2> KZ = ::rs::special::dd::ddAdd(K, ::rs::htest::fisherTest::logFact(js::cast<double>(R.reduce([&](double a, double b) -> double { return (a + b); }, 0.0))));  // fisherTest.ts:647
+    (key = ((key * radix) + js::get(R, js::ii(k))));  // fisherTest.ts:679
+  }  // fisherTest.ts:679
+  return js::cast<std::variant<double, js::String>>(key);  // fisherTest.ts:680
+};  // fisherTest.ts:676
+  js::Array<std::array<double, 2>> beyond = js::Array<std::array<double, 2>>::of_length((ncol + 1.0)).fill(std::array<double, 2>{0.0, 0.0});  // fisherTest.ts:686
+  for (double j = (ncol - 1.0); (j >= 0.0); j--) {
+    (js::ref(beyond, js::ii(j)) = ::rs::special::dd::ddAdd(js::get(beyond, js::ii((j + 1.0))), ::rs::htest::fisherTest::logFact(js::get(colSums, js::ii(j)))));  // fisherTest.ts:687
+  }  // fisherTest.ts:687
+  auto create = [&](double j, js::Array<double> R, std::variant<double, js::String> key) -> js::Obj<::rs::htest::fisherTest::NetNode> {
+  if ((((work += 25.0)) > ::rs::htest::fisherTest::RXC_WORK_LIMIT)) {
+    ::rs::htest::fisherTest::rxcTooLarge();  // fisherTest.ts:690
+  }  // fisherTest.ts:690
+  std::array<double, 2> KZ = ::rs::special::dd::ddAdd(K, ::rs::htest::fisherTest::logFact(js::cast<double>(R.reduce([&](double a, double b) -> double { return (a + b); }, 0.0))));  // fisherTest.ts:691
   for (double r : js::arg_copy(R)) {
-    (KZ = ::rs::special::dd::ddSub(KZ, ::rs::htest::fisherTest::logFact(r)));  // fisherTest.ts:648
-  }  // fisherTest.ts:648
-  {
-    const double __start14 = j;  // fisherTest.ts:649
-    if (js::Number::isInteger(__start14)) for (double jj = __start14; (jj < ncol); jj++) {
-      (KZ = ::rs::special::dd::ddSub(KZ, ::rs::htest::fisherTest::logFact(js::get(colSums, js::ii(jj)))));  // fisherTest.ts:649
-    }
-    else for (double jj = __start14; (jj < ncol); jj++) {
-      (KZ = ::rs::special::dd::ddSub(KZ, ::rs::htest::fisherTest::logFact(js::get(colSums, jj))));  // fisherTest.ts:649
-    }
-  }
-  js::Obj<::rs::htest::fisherTest::NetNode> node = [&]() { auto __o15 = js::make<::rs::htest::fisherTest::NetNode>(); __o15->R = R; __o15->KZ = KZ; __o15->max_ = 0.0; __o15->min_ = 0.0; __o15->edges = js::Array<js::Obj<::rs::_anon::NetNode_edgesItem>>{}; __o15->pastHi = js::Array<double>{}; __o15->pastLo = js::Array<double>{}; __o15->count = js::Array<double>{}; __o15->index = js::cast<js::Map<double, double>>(js::Map<js::Value, js::Value>()); return __o15; }();  // fisherTest.ts:650
-  js::cast<js::Map<std::variant<double, js::String>, js::Obj<::rs::htest::fisherTest::NetNode>>>(js::get(levels, j).set(key, node));  // fisherTest.ts:651
+    (KZ = ::rs::special::dd::ddSub(KZ, ::rs::htest::fisherTest::logFact(r)));  // fisherTest.ts:692
+  }  // fisherTest.ts:692
+  (KZ = ::rs::special::dd::ddSub(KZ, js::get(beyond, j)));  // fisherTest.ts:693
+  js::Obj<::rs::htest::fisherTest::NetNode> node = [&]() { auto __o14 = js::make<::rs::htest::fisherTest::NetNode>(); __o14->R = R; __o14->KZ = KZ; __o14->max_ = std::array<double, 2>{0.0, 0.0}; __o14->min_ = std::array<double, 2>{0.0, 0.0}; __o14->maxTag = 0.0; __o14->minTag = 0.0; __o14->edges = js::Array<js::Obj<::rs::_anon::NetNode_edgesItem>>{}; __o14->pastHi = js::Array<double>{}; __o14->pastLo = js::Array<double>{}; __o14->pastTag = js::Array<double>{}; __o14->count = js::Array<double>{}; __o14->index = js::cast<js::Map<double, double>>(js::Map<js::Value, js::Value>()); return __o14; }();  // fisherTest.ts:694
+  js::cast<js::Map<std::variant<double, js::String>, js::Obj<::rs::htest::fisherTest::NetNode>>>(js::get(levels, j).set(key, node));  // fisherTest.ts:695
+  return node;  // fisherTest.ts:696
+};  // fisherTest.ts:688
+  auto expand = [&](double j, js::Obj<::rs::htest::fisherTest::NetNode> node) -> void {
+  auto __d15 = node;  // fisherTest.ts:699
+  js::Array<double> R = js::deref(__d15, "R")->R;
   if ((j == (ncol - 1.0))) {
-    std::array<double, 2> v = std::array<double, 2>{0.0, 0.0};  // fisherTest.ts:654
+    std::array<double, 2> v = std::array<double, 2>{0.0, 0.0};  // fisherTest.ts:702
+    double tag = 0.0;  // fisherTest.ts:703
     for (double r : js::arg_copy(R)) {
-      (v = ::rs::special::dd::ddSub(v, ::rs::htest::fisherTest::logFact(r)));  // fisherTest.ts:655
-    }  // fisherTest.ts:655
-    (js::deref(node, "max")->max_ = (js::deref(node, "min")->min_ = v[0]));  // fisherTest.ts:656
-    js::deref(node, "edges")->edges.push([&]() { auto __o16 = js::make<::rs::_anon::NetNode_edgesItem>(); __o16->to = node; __o16->hi = v[0]; __o16->lo = v[1]; __o16->mult = 1.0; return __o16; }());  // fisherTest.ts:657
-    return node;  // fisherTest.ts:658
-  }  // fisherTest.ts:652
-  js::Map<js::Obj<::rs::htest::fisherTest::NetNode>, js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>> groups = js::Map<js::Obj<::rs::htest::fisherTest::NetNode>, js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>();  // fisherTest.ts:661
-  js::Array<js::Obj<::rs::_anon::NetNode_edgesItem>> edges = js::Array<js::Obj<::rs::_anon::NetNode_edgesItem>>{};  // fisherTest.ts:661
-  js::Array<double> tail = js::Array<double>::of_length((nr + 1.0)).fill(0.0);  // fisherTest.ts:662
+      (v = ::rs::special::dd::ddSub(v, ::rs::htest::fisherTest::logFact(r)));  // fisherTest.ts:704
+      (tag = ::rs::htest::core::exactTies::addTags(tag, ::rs::htest::core::exactTies::factorialTag(r)));  // fisherTest.ts:704
+    }  // fisherTest.ts:704
+    (js::deref(node, "max")->max_ = (js::deref(node, "min")->min_ = v));  // fisherTest.ts:705
+    (js::deref(node, "maxTag")->maxTag = (js::deref(node, "minTag")->minTag = tag));  // fisherTest.ts:706
+    js::deref(node, "edges")->edges.push([&]() { auto __o16 = js::make<::rs::_anon::NetNode_edgesItem>(); __o16->to = node; __o16->hi = v[0]; __o16->lo = v[1]; __o16->tag = tag; __o16->mult = 1.0; return __o16; }());  // fisherTest.ts:707
+    return;  // fisherTest.ts:708
+  }  // fisherTest.ts:700
+  js::Map<js::Obj<::rs::htest::fisherTest::NetNode>, js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>> groups = js::Map<js::Obj<::rs::htest::fisherTest::NetNode>, js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>();  // fisherTest.ts:711
+  js::Array<js::Obj<::rs::_anon::NetNode_edgesItem>> edges = js::Array<js::Obj<::rs::_anon::NetNode_edgesItem>>{};  // fisherTest.ts:711
+  js::Array<double> tail = js::Array<double>::of_length((nr + 1.0)).fill(0.0);  // fisherTest.ts:712
   for (double i = (nr - 1.0); (i >= 0.0); i--) {
-    (js::ref(tail, js::ii(i)) = (js::get(tail, js::ii((i + 1.0))) + js::get(R, js::ii(i))));  // fisherTest.ts:663
-  }  // fisherTest.ts:663
-  js::Array<double> xs = js::Array<double>::of_length(nr).fill(0.0);  // fisherTest.ts:664
-  js::Array<double> sorted = js::Array<double>::of_length(nr).fill(0.0);  // fisherTest.ts:664
-  std::function<void(double, double, std::array<double, 2>)> rec = [&](double i, double rest, std::array<double, 2> edge) -> void {
+    (js::ref(tail, js::ii(i)) = (js::get(tail, js::ii((i + 1.0))) + js::get(R, js::ii(i))));  // fisherTest.ts:713
+  }  // fisherTest.ts:713
+  js::Array<double> xs = js::Array<double>::of_length(nr).fill(0.0);  // fisherTest.ts:714
+  js::Array<double> sorted = js::Array<double>::of_length(nr).fill(0.0);  // fisherTest.ts:714
+  std::function<void(double, double, std::array<double, 2>, double)> rec = [&](double i, double rest, std::array<double, 2> edge, double tag) -> void {
   if ((i == (nr - 1.0))) {
     if ((((work += 10.0)) > ::rs::htest::fisherTest::RXC_WORK_LIMIT)) {
-      ::rs::htest::fisherTest::rxcTooLarge();  // fisherTest.ts:667
-    }  // fisherTest.ts:667
-    (js::ref(xs, i) = rest);  // fisherTest.ts:668
-    std::array<double, 2> e = ::rs::special::dd::ddSub(edge, ::rs::htest::fisherTest::logFact(rest));  // fisherTest.ts:669
+      ::rs::htest::fisherTest::rxcTooLarge();  // fisherTest.ts:717
+    }  // fisherTest.ts:717
+    (js::ref(xs, i) = rest);  // fisherTest.ts:718
+    std::array<double, 2> e = ::rs::special::dd::ddSub(edge, ::rs::htest::fisherTest::logFact(rest));  // fisherTest.ts:719
+    double eTag = ::rs::htest::core::exactTies::addTags(tag, ::rs::htest::core::exactTies::factorialTag(rest));  // fisherTest.ts:719
     for (double k = 0.0; (k < nr); k++) {
-      double left = (js::get(R, js::ii(k)) - js::get(xs, js::ii(k)));  // fisherTest.ts:672
-      double h = k;  // fisherTest.ts:673
+      double left = (js::get(R, js::ii(k)) - js::get(xs, js::ii(k)));  // fisherTest.ts:722
+      double h = k;  // fisherTest.ts:723
       for (; ((h > 0.0) && (js::get(sorted, js::ii((h - 1.0))) > left)); h--) {
-        (js::ref(sorted, js::ii(h)) = js::get(sorted, js::ii((h - 1.0))));  // fisherTest.ts:674
-      }  // fisherTest.ts:674
-      (js::ref(sorted, js::ii(h)) = left);  // fisherTest.ts:675
-    }  // fisherTest.ts:671
-    std::variant<double, js::String> key = js::fn_of(keyOf, "keyOf")(sorted);  // fisherTest.ts:677
-    js::Obj<::rs::htest::fisherTest::NetNode> to = js::nullish<js::Obj<::rs::htest::fisherTest::NetNode>>(js::cast<js::Opt<js::Obj<::rs::htest::fisherTest::NetNode>>>(js::get(levels, (j + 1.0)).get(key)), [&]() { return js::fn_of(nodeOf, "nodeOf")((j + 1.0), sorted.slice(), js::cast<js::Opt<std::variant<double, js::String>>>(key)); });  // fisherTest.ts:677
-    js::Opt<js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>> same = js::cast<js::Opt<js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>>(groups.get(to));  // fisherTest.ts:678
+        (js::ref(sorted, js::ii(h)) = js::get(sorted, js::ii((h - 1.0))));  // fisherTest.ts:724
+      }  // fisherTest.ts:724
+      (js::ref(sorted, js::ii(h)) = left);  // fisherTest.ts:725
+    }  // fisherTest.ts:721
+    std::variant<double, js::String> key = js::fn_of(keyOf, "keyOf")(sorted);  // fisherTest.ts:727
+    js::Obj<::rs::htest::fisherTest::NetNode> to = js::nullish<js::Obj<::rs::htest::fisherTest::NetNode>>(js::cast<js::Opt<js::Obj<::rs::htest::fisherTest::NetNode>>>(js::get(levels, (j + 1.0)).get(key)), [&]() { return js::fn_of(create, "create")((j + 1.0), sorted.slice(), key); });  // fisherTest.ts:727
+    js::Opt<js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>> same = js::cast<js::Opt<js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>>(groups.get(to));  // fisherTest.ts:728
     if (js::is_undefined(same)) {
-      js::cast<js::Map<js::Obj<::rs::htest::fisherTest::NetNode>, js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>>(groups.set(to, js::cast<js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>(((same = js::cast<js::Opt<js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>>(js::Map<js::Value, js::Value>()))))));  // fisherTest.ts:679
-    }  // fisherTest.ts:679
-    js::Opt<js::Obj<::rs::_anon::NetNode_edgesItem>> g = js::cast<js::Opt<js::Obj<::rs::_anon::NetNode_edgesItem>>>(js::cast<js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>(same).get(e[0]));  // fisherTest.ts:680
+      js::cast<js::Map<js::Obj<::rs::htest::fisherTest::NetNode>, js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>>(groups.set(to, js::cast<js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>(((same = js::cast<js::Opt<js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>>(js::Map<js::Value, js::Value>()))))));  // fisherTest.ts:729
+    }  // fisherTest.ts:729
+    js::Opt<js::Obj<::rs::_anon::NetNode_edgesItem>> g = js::cast<js::Opt<js::Obj<::rs::_anon::NetNode_edgesItem>>>(js::cast<js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>(same).get(eTag));  // fisherTest.ts:730
     if (js::is_undefined(g)) {
-      js::Obj<::rs::_anon::NetNode_edgesItem> edge = [&]() { auto __o17 = js::make<::rs::_anon::NetNode_edgesItem>(); __o17->to = to; __o17->hi = e[0]; __o17->lo = e[1]; __o17->mult = 1.0; return __o17; }();  // fisherTest.ts:681
-      js::cast<js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>(js::cast<js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>(same).set(e[0], edge));  // fisherTest.ts:681
-      edges.push(edge);  // fisherTest.ts:681
-    }  // fisherTest.ts:681
+      js::Obj<::rs::_anon::NetNode_edgesItem> edge = [&]() { auto __o17 = js::make<::rs::_anon::NetNode_edgesItem>(); __o17->to = to; __o17->hi = e[0]; __o17->lo = e[1]; __o17->tag = eTag; __o17->mult = 1.0; return __o17; }();  // fisherTest.ts:731
+      js::cast<js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>(js::cast<js::Map<double, js::Obj<::rs::_anon::NetNode_edgesItem>>>(same).set(eTag, edge));  // fisherTest.ts:731
+      edges.push(edge);  // fisherTest.ts:731
+    }  // fisherTest.ts:731
     else {
-      js::deref(js::cast<js::Obj<::rs::_anon::NetNode_edgesItem>>(g), "mult")->mult++;  // fisherTest.ts:682
+      js::deref(js::cast<js::Obj<::rs::_anon::NetNode_edgesItem>>(g), "mult")->mult++;  // fisherTest.ts:732
     }
-    return;  // fisherTest.ts:683
-  }  // fisherTest.ts:666
-  double from = js::Math::max(0.0, (rest - js::get(tail, (i + 1.0))));  // fisherTest.ts:685
-  double to = js::Math::min(js::get(R, i), rest);  // fisherTest.ts:686
+    return;  // fisherTest.ts:733
+  }  // fisherTest.ts:716
+  double from = js::Math::max(0.0, (rest - js::get(tail, (i + 1.0))));  // fisherTest.ts:735
+  double to = js::Math::min(js::get(R, i), rest);  // fisherTest.ts:736
   for (double v = from; (v <= to); v++) {
-    (js::ref(xs, i) = v);  // fisherTest.ts:688
-    js::fn_of(rec, "rec")((i + 1.0), (rest - v), ::rs::special::dd::ddSub(edge, ::rs::htest::fisherTest::logFact(v)));  // fisherTest.ts:689
-  }  // fisherTest.ts:687
-};  // fisherTest.ts:665
-  js::fn_of(rec, "rec")(0.0, js::get(colSums, j), std::array<double, 2>{0.0, 0.0});  // fisherTest.ts:692
-  (js::deref(node, "edges")->edges = edges);  // fisherTest.ts:693
-  (js::deref(node, "max")->max_ = ::rs::internal::extremes::maxOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::deref(node, "edges")->edges.map([&](js::Obj<::rs::_anon::NetNode_edgesItem> e) -> double { return (js::deref(e, "hi")->hi + js::deref(js::deref(e, "to")->to, "max")->max_); }))))));  // fisherTest.ts:694
-  (js::deref(node, "min")->min_ = ::rs::internal::extremes::minOf(js::arg_copy(js::cast<std::variant<js::Array<double>, js::Float64Array>>(js::cast<js::Array<double>>(js::deref(node, "edges")->edges.map([&](js::Obj<::rs::_anon::NetNode_edgesItem> e) -> double { return (js::deref(e, "hi")->hi + js::deref(js::deref(e, "to")->to, "min")->min_); }))))));  // fisherTest.ts:695
+    (js::ref(xs, i) = v);  // fisherTest.ts:738
+    js::fn_of(rec, "rec")((i + 1.0), (rest - v), ::rs::special::dd::ddSub(edge, ::rs::htest::fisherTest::logFact(v)), ::rs::htest::core::exactTies::addTags(tag, ::rs::htest::core::exactTies::factorialTag(v)));  // fisherTest.ts:739
+  }  // fisherTest.ts:737
+};  // fisherTest.ts:715
+  js::fn_of(rec, "rec")(0.0, js::get(colSums, j), std::array<double, 2>{0.0, 0.0}, 0.0);  // fisherTest.ts:742
+  (js::deref(node, "edges")->edges = edges);  // fisherTest.ts:743
+};  // fisherTest.ts:698
+  auto finish = [&](double j, js::Obj<::rs::htest::fisherTest::NetNode> node) -> void {
+  auto ends = [&](js::String of, double sign) -> std::array<double, 2> {
+  js::Opt<std::array<double, 2>> best = js::hole<js::Opt<std::array<double, 2>>>();  // fisherTest.ts:747
+  double tag = 0.0;  // fisherTest.ts:747
+  for (js::Obj<::rs::_anon::NetNode_edgesItem> e : js::arg_copy(js::deref(node, "edges")->edges)) {
+    std::array<double, 2> v = ::rs::htest::fisherTest::dd2(js::deref(e, "hi")->hi, js::deref(e, "lo")->lo, js::field_get<std::array<double, 2>>(js::deref(e, "to")->to, of)[0], js::field_get<std::array<double, 2>>(js::deref(e, "to")->to, of)[1]);  // fisherTest.ts:749
+    if ((js::is_undefined(best) || ((sign * (js::logical_or<double>((v[0] - js::cast<std::array<double, 2>>(best)[0]), [&]() { return (v[1] - js::cast<std::array<double, 2>>(best)[1]); }))) > 0.0))) {
+      (best = js::cast<js::Opt<std::array<double, 2>>>(v));  // fisherTest.ts:750
+      (tag = ::rs::htest::core::exactTies::addTags(js::deref(e, "tag")->tag, js::field_get<double>(js::deref(e, "to")->to, js::concat(of, js::String("Tag")))));  // fisherTest.ts:750
+    }  // fisherTest.ts:750
+  }  // fisherTest.ts:748
+  js::field_set(node, js::concat(of, js::String("Tag")), tag);  // fisherTest.ts:752
+  return js::cast<std::array<double, 2>>(best);  // fisherTest.ts:753
+};  // fisherTest.ts:746
+  (js::deref(node, "max")->max_ = js::fn_of(ends, "ends")(js::String("max"), 1.0));  // fisherTest.ts:755
+  (js::deref(node, "min")->min_ = js::fn_of(ends, "ends")(js::String("min"), (-1.0)));  // fisherTest.ts:756
   if ((j == (ncol - 2.0))) {
     js::Array<js::Obj<::rs::_anon::fisherRxC_valsItem>> vals = js::cast<js::Array<js::Obj<::rs::_anon::fisherRxC_valsItem>>>(js::deref(node, "edges")->edges.map([&](js::Obj<::rs::_anon::NetNode_edgesItem> e) -> js::Obj<::rs::_anon::fisherRxC_valsItem> {
-  js::Obj<::rs::_anon::NetNode_edgesItem> leaf = js::get(js::deref(js::deref(e, "to")->to, "edges")->edges, js::ii(0.0));  // fisherTest.ts:700
-  return [&]() { auto __o18 = js::make<::rs::_anon::fisherRxC_valsItem>(); __o18->v = ::rs::special::dd::ddAdd(std::array<double, 2>{js::deref(e, "hi")->hi, js::deref(e, "lo")->lo}, std::array<double, 2>{js::deref(leaf, "hi")->hi, js::deref(leaf, "lo")->lo}); __o18->mult = js::deref(e, "mult")->mult; return __o18; }();  // fisherTest.ts:701
-}));  // fisherTest.ts:699
-    vals.sort([&](js::Obj<::rs::_anon::fisherRxC_valsItem> a, js::Obj<::rs::_anon::fisherRxC_valsItem> b) -> double { return js::logical_or<double>((js::deref(a, "v")->v[0] - js::deref(b, "v")->v[0]), [&]() { return (js::deref(a, "v")->v[1] - js::deref(b, "v")->v[1]); }); });  // fisherTest.ts:703
-    double n = js::length(vals);  // fisherTest.ts:704
-    double vmax = js::deref(js::get(vals, js::ii((n - 1.0))), "v")->v[0];  // fisherTest.ts:705
-    js::Float64Array hi = js::Float64Array(n);  // fisherTest.ts:706
-    js::Float64Array lo = js::Float64Array(n);  // fisherTest.ts:707
-    js::Float64Array cum = js::Float64Array(n);  // fisherTest.ts:708
-    std::array<double, 2> acc = std::array<double, 2>{0.0, 0.0};  // fisherTest.ts:709
+  js::Obj<::rs::_anon::NetNode_edgesItem> leaf = js::get(js::deref(js::deref(e, "to")->to, "edges")->edges, js::ii(0.0));  // fisherTest.ts:761
+  return [&]() { auto __o18 = js::make<::rs::_anon::fisherRxC_valsItem>(); __o18->v = ::rs::special::dd::ddAdd(std::array<double, 2>{js::deref(e, "hi")->hi, js::deref(e, "lo")->lo}, std::array<double, 2>{js::deref(leaf, "hi")->hi, js::deref(leaf, "lo")->lo}); __o18->tag = ::rs::htest::core::exactTies::addTags(js::deref(e, "tag")->tag, js::deref(leaf, "tag")->tag); __o18->mult = js::deref(e, "mult")->mult; return __o18; }();  // fisherTest.ts:762
+}));  // fisherTest.ts:760
+    vals.sort([&](js::Obj<::rs::_anon::fisherRxC_valsItem> a, js::Obj<::rs::_anon::fisherRxC_valsItem> b) -> double { return js::logical_or<double>((js::deref(a, "v")->v[0] - js::deref(b, "v")->v[0]), [&]() { return (js::deref(a, "v")->v[1] - js::deref(b, "v")->v[1]); }); });  // fisherTest.ts:764
+    double n = js::length(vals);  // fisherTest.ts:765
+    double vmax = js::deref(js::get(vals, js::ii((n - 1.0))), "v")->v[0];  // fisherTest.ts:766
+    js::Float64Array hi = js::Float64Array(n);  // fisherTest.ts:767
+    js::Float64Array lo = js::Float64Array(n);  // fisherTest.ts:768
+    js::Float64Array cum = js::Float64Array(n);  // fisherTest.ts:769
+    js::Float64Array tags = js::Float64Array(n);  // fisherTest.ts:770
+    std::array<double, 2> acc = std::array<double, 2>{0.0, 0.0};  // fisherTest.ts:771
     vals.forEach([&](js::Obj<::rs::_anon::fisherRxC_valsItem> __p19, double i) -> void {
   std::array<double, 2> v = js::deref(__p19, "v")->v;
+  double tag = js::deref(__p19, "tag")->tag;
   double mult = js::deref(__p19, "mult")->mult;
-  (js::ref(hi, js::ii(i)) = v[0]);  // fisherTest.ts:711
-  (js::ref(lo, js::ii(i)) = v[1]);  // fisherTest.ts:712
-  std::array<double, 2> d = ::rs::special::dd::ddSub(v, std::array<double, 2>{vmax, 0.0});  // fisherTest.ts:713
-  (acc = ::rs::special::dd::ddAdd(acc, std::array<double, 2>{((mult * js::Math::exp(d[0])) * ((1.0 + d[1]))), 0.0}));  // fisherTest.ts:714
-  (js::ref(cum, js::ii(i)) = acc[0]);  // fisherTest.ts:715
-});  // fisherTest.ts:710
-    (js::deref(node, "dist")->dist = js::cast<js::Opt<js::Obj<::rs::_anon::NetNode_dist>>>([&]() { auto __o20 = js::make<::rs::_anon::NetNode_dist>(); __o20->hi = hi; __o20->lo = lo; __o20->cum = cum; __o20->vmax = vmax; __o20->kv = ::rs::special::dd::ddAdd(K, std::array<double, 2>{vmax, 0.0}); return __o20; }()));  // fisherTest.ts:717
-  }  // fisherTest.ts:696
-  return node;  // fisherTest.ts:719
-};  // fisherTest.ts:644
-  js::Obj<::rs::htest::fisherTest::NetNode> root = js::fn_of(nodeOf, "nodeOf")(0.0, js::array_lit<double>{js::spread(rowSums)}.a.sort([&](double a, double b) -> double { return (a - b); }), js::hole<js::Opt<std::variant<double, js::String>>>());  // fisherTest.ts:721
-  js::Obj<::rs::htest::fisherTest::LogSum> p = js::make<::rs::htest::fisherTest::LogSum>();  // fisherTest.ts:723
-  auto settle = [&](js::Obj<::rs::htest::fisherTest::NetNode> node, double ph, double pl, double count) -> bool {
-  if (((ph + js::deref(node, "max")->max_) <= (thrHi - margin))) {
-    auto __d21 = ::rs::htest::fisherTest::dd2(js::deref(node, "KZ")->KZ[0], js::deref(node, "KZ")->KZ[1], ph, pl);  // fisherTest.ts:730
+  (js::ref(tags, js::ii(i)) = tag);  // fisherTest.ts:773
+  (js::ref(hi, js::ii(i)) = v[0]);  // fisherTest.ts:774
+  (js::ref(lo, js::ii(i)) = v[1]);  // fisherTest.ts:775
+  std::array<double, 2> d = ::rs::special::dd::ddSub(v, std::array<double, 2>{vmax, 0.0});  // fisherTest.ts:776
+  (acc = ::rs::special::dd::ddAdd(acc, std::array<double, 2>{((mult * js::Math::exp(d[0])) * ((1.0 + d[1]))), 0.0}));  // fisherTest.ts:777
+  (js::ref(cum, js::ii(i)) = acc[0]);  // fisherTest.ts:778
+});  // fisherTest.ts:772
+    (js::deref(node, "dist")->dist = js::cast<js::Opt<js::Obj<::rs::_anon::NetNode_dist>>>([&]() { auto __o20 = js::make<::rs::_anon::NetNode_dist>(); __o20->hi = hi; __o20->lo = lo; __o20->tag = tags; __o20->cum = cum; __o20->vmax = vmax; __o20->kv = ::rs::special::dd::ddAdd(K, std::array<double, 2>{vmax, 0.0}); return __o20; }()));  // fisherTest.ts:780
+  }  // fisherTest.ts:757
+};  // fisherTest.ts:745
+  js::Array<double> start = js::array_lit<double>{js::spread(rowSums)}.a.sort([&](double a, double b) -> double { return (a - b); });  // fisherTest.ts:783
+  js::Obj<::rs::htest::fisherTest::NetNode> root = js::fn_of(create, "create")(0.0, start, js::fn_of(keyOf, "keyOf")(start));  // fisherTest.ts:783
+  for (double j = 0.0; (j < ncol); j++) {
+    for (js::Obj<::rs::htest::fisherTest::NetNode> node : js::arg_copy(js::cast<js::Iter<js::Obj<::rs::htest::fisherTest::NetNode>>>(js::get(levels, js::ii(j)).values()))) {
+      js::fn_of(expand, "expand")(j, node);  // fisherTest.ts:784
+    }  // fisherTest.ts:784
+  }  // fisherTest.ts:784
+  for (double j = (ncol - 2.0); (j >= 0.0); j--) {
+    for (js::Obj<::rs::htest::fisherTest::NetNode> node : js::arg_copy(js::cast<js::Iter<js::Obj<::rs::htest::fisherTest::NetNode>>>(js::get(levels, js::ii(j)).values()))) {
+      js::fn_of(finish, "finish")(j, node);  // fisherTest.ts:785
+    }  // fisherTest.ts:785
+  }  // fisherTest.ts:785
+  js::Obj<::rs::htest::fisherTest::LogSum> p = js::make<::rs::htest::fisherTest::LogSum>();  // fisherTest.ts:787
+  auto settle = [&](js::Obj<::rs::htest::fisherTest::NetNode> node, double ph, double pl, double tag, double count) -> bool {
+  if (js::fn_of(isAtMostObs, "isAtMostObs")(ph, pl, js::deref(node, "max")->max_[0], js::deref(node, "max")->max_[1], tag, js::deref(node, "maxTag")->maxTag)) {
+    auto __d21 = ::rs::htest::fisherTest::dd2(js::deref(node, "KZ")->KZ[0], js::deref(node, "KZ")->KZ[1], ph, pl);  // fisherTest.ts:794
     double lh = __d21[0];
     double ll = __d21[1];
-    js::deref(p, "add")->add(lh, ll, count);  // fisherTest.ts:731
-    return true;  // fisherTest.ts:732
-  }  // fisherTest.ts:729
-  if (((ph + js::deref(node, "min")->min_) > (thrHi + margin))) {
-    return true;  // fisherTest.ts:734
-  }  // fisherTest.ts:734
-  js::Opt<js::Obj<::rs::_anon::NetNode_dist>> dist = js::deref(node, "dist")->dist;  // fisherTest.ts:735
+    js::deref(p, "add")->add(lh, ll, count);  // fisherTest.ts:795
+    return true;  // fisherTest.ts:796
+  }  // fisherTest.ts:793
+  if (!js::fn_of(isAtMostObs, "isAtMostObs")(ph, pl, js::deref(node, "min")->min_[0], js::deref(node, "min")->min_[1], tag, js::deref(node, "minTag")->minTag)) {
+    return true;  // fisherTest.ts:798
+  }  // fisherTest.ts:798
+  js::Opt<js::Obj<::rs::_anon::NetNode_dist>> dist = js::deref(node, "dist")->dist;  // fisherTest.ts:799
   if (js::is_undefined(dist)) {
-    return false;  // fisherTest.ts:736
-  }  // fisherTest.ts:736
-  auto __d22 = ::rs::htest::fisherTest::dd2(thrHi, thrLo, (-ph), (-pl));  // fisherTest.ts:738
-  double ch = __d22[0];
-  double cl = __d22[1];
-  double a = 0.0;  // fisherTest.ts:739
-  double b = js::length(js::deref(js::opt_ref(dist), "hi")->hi);  // fisherTest.ts:740
+    return false;  // fisherTest.ts:800
+  }  // fisherTest.ts:800
+  double a = 0.0;  // fisherTest.ts:802
+  double b = js::length(js::deref(js::opt_ref(dist), "hi")->hi);  // fisherTest.ts:803
   while ((a < b)) {
-    double mid = js::shr(((a + b)), 1.0);  // fisherTest.ts:742
-    double vh = js::get(js::deref(js::opt_ref(dist), "hi")->hi, js::ii(mid));  // fisherTest.ts:743
-    if (((vh < ch) || (((vh == ch) && (js::get(js::deref(js::opt_ref(dist), "lo")->lo, js::ii(mid)) <= cl))))) {
-      (a = (mid + 1.0));  // fisherTest.ts:744
-    }  // fisherTest.ts:744
+    double mid = js::shr(((a + b)), 1.0);  // fisherTest.ts:805
+    if (js::fn_of(isAtMostObs, "isAtMostObs")(ph, pl, js::get(js::deref(js::opt_ref(dist), "hi")->hi, js::ii(mid)), js::get(js::deref(js::opt_ref(dist), "lo")->lo, js::ii(mid)), tag, js::get(js::deref(js::opt_ref(dist), "tag")->tag, js::ii(mid)))) {
+      (a = (mid + 1.0));  // fisherTest.ts:806
+    }  // fisherTest.ts:806
     else {
-      (b = mid);  // fisherTest.ts:745
+      (b = mid);  // fisherTest.ts:807
     }
-  }  // fisherTest.ts:741
+  }  // fisherTest.ts:804
   if ((a > 0.0)) {
-    auto __d23 = ::rs::htest::fisherTest::dd2(js::deref(js::opt_ref(dist), "kv")->kv[0], js::deref(js::opt_ref(dist), "kv")->kv[1], ph, pl);  // fisherTest.ts:748
-    double lh = __d23[0];
-    double ll = __d23[1];
-    js::deref(p, "add")->add(lh, ll, (count * js::get(js::deref(js::opt_ref(dist), "cum")->cum, js::ii((a - 1.0)))));  // fisherTest.ts:749
-  }  // fisherTest.ts:747
-  return true;  // fisherTest.ts:751
-};  // fisherTest.ts:728
-  if (!js::fn_of(settle, "settle")(root, 0.0, 0.0, 1.0)) {
-    js::deref(root, "pastHi")->pastHi.push(0.0);  // fisherTest.ts:755
-    js::deref(root, "pastLo")->pastLo.push(0.0);  // fisherTest.ts:756
-    js::deref(root, "count")->count.push(1.0);  // fisherTest.ts:757
-  }  // fisherTest.ts:754
+    auto __d22 = ::rs::htest::fisherTest::dd2(js::deref(js::opt_ref(dist), "kv")->kv[0], js::deref(js::opt_ref(dist), "kv")->kv[1], ph, pl);  // fisherTest.ts:810
+    double lh = __d22[0];
+    double ll = __d22[1];
+    js::deref(p, "add")->add(lh, ll, (count * js::get(js::deref(js::opt_ref(dist), "cum")->cum, js::ii((a - 1.0)))));  // fisherTest.ts:811
+  }  // fisherTest.ts:809
+  return true;  // fisherTest.ts:813
+};  // fisherTest.ts:792
+  if (!js::fn_of(settle, "settle")(root, 0.0, 0.0, 0.0, 1.0)) {
+    js::deref(root, "pastHi")->pastHi.push(0.0);  // fisherTest.ts:817
+    js::deref(root, "pastLo")->pastLo.push(0.0);  // fisherTest.ts:818
+    js::deref(root, "pastTag")->pastTag.push(0.0);  // fisherTest.ts:819
+    js::deref(root, "count")->count.push(1.0);  // fisherTest.ts:820
+  }  // fisherTest.ts:816
   for (double j = 0.0; (j < (ncol - 2.0)); j++) {
     for (js::Obj<::rs::htest::fisherTest::NetNode> node : js::arg_copy(js::cast<js::Iter<js::Obj<::rs::htest::fisherTest::NetNode>>>(js::get(levels, js::ii(j)).values()))) {
-      auto __d24 = node;  // fisherTest.ts:761
-      js::Array<double> pastHi = js::deref(__d24, "pastHi")->pastHi;
-      js::Array<double> pastLo = js::deref(__d24, "pastLo")->pastLo;
-      js::Array<double> count = js::deref(__d24, "count")->count;
+      auto __d23 = node;  // fisherTest.ts:824
+      js::Array<double> pastHi = js::deref(__d23, "pastHi")->pastHi;
+      js::Array<double> pastLo = js::deref(__d23, "pastLo")->pastLo;
+      js::Array<double> pastTag = js::deref(__d23, "pastTag")->pastTag;
+      js::Array<double> count = js::deref(__d23, "count")->count;
       if ((js::length(count) == 0.0)) {
         continue;
-      }  // fisherTest.ts:762
-      for (js::Obj<::rs::_anon::NetNode_edgesItem> __e25 : js::arg_copy(js::deref(node, "edges")->edges)) {
-        js::Obj<::rs::htest::fisherTest::NetNode> to = js::deref(__e25, "to")->to;
-        double eh = js::deref(__e25, "hi")->hi;
-        double el = js::deref(__e25, "lo")->lo;
-        double mult = js::deref(__e25, "mult")->mult;
+      }  // fisherTest.ts:825
+      for (js::Obj<::rs::_anon::NetNode_edgesItem> __e24 : js::arg_copy(js::deref(node, "edges")->edges)) {
+        js::Obj<::rs::htest::fisherTest::NetNode> to = js::deref(__e24, "to")->to;
+        double eh = js::deref(__e24, "hi")->hi;
+        double el = js::deref(__e24, "lo")->lo;
+        double et = js::deref(__e24, "tag")->tag;
+        double mult = js::deref(__e24, "mult")->mult;
         for (double i = 0.0; (i < js::length(count)); i++) {
-          auto __d26 = ::rs::htest::fisherTest::dd2(js::get(pastHi, js::ii(i)), js::get(pastLo, js::ii(i)), eh, el);  // fisherTest.ts:766
-          double h = __d26[0];
-          double l = __d26[1];
-          double c = (js::get(count, js::ii(i)) * mult);  // fisherTest.ts:767
+          auto __d25 = ::rs::htest::fisherTest::dd2(js::get(pastHi, js::ii(i)), js::get(pastLo, js::ii(i)), eh, el);  // fisherTest.ts:829
+          double h = __d25[0];
+          double l = __d25[1];
+          double tag = ::rs::htest::core::exactTies::addTags(js::get(pastTag, js::ii(i)), et);  // fisherTest.ts:829
+          double c = (js::get(count, js::ii(i)) * mult);  // fisherTest.ts:830
           if ((++work > ::rs::htest::fisherTest::RXC_WORK_LIMIT)) {
-            ::rs::htest::fisherTest::rxcTooLarge();  // fisherTest.ts:768
-          }  // fisherTest.ts:768
-          if (js::fn_of(settle, "settle")(to, h, l, c)) {
+            ::rs::htest::fisherTest::rxcTooLarge();  // fisherTest.ts:831
+          }  // fisherTest.ts:831
+          if (js::fn_of(settle, "settle")(to, h, l, tag, c)) {
             continue;
-          }  // fisherTest.ts:769
-          js::Opt<double> k = js::cast<js::Opt<double>>(js::deref(to, "index")->index.get(h));  // fisherTest.ts:771
+          }  // fisherTest.ts:832
+          js::Opt<double> k = js::cast<js::Opt<double>>(js::deref(to, "index")->index.get(tag));  // fisherTest.ts:834
           if (js::is_undefined(k)) {
             if ((((work += 10.0)) > ::rs::htest::fisherTest::RXC_WORK_LIMIT)) {
-              ::rs::htest::fisherTest::rxcTooLarge();  // fisherTest.ts:773
-            }  // fisherTest.ts:773
-            js::cast<js::Map<double, double>>(js::deref(to, "index")->index.set(h, js::length(js::deref(to, "count")->count)));  // fisherTest.ts:774
-            js::deref(to, "pastHi")->pastHi.push(h);  // fisherTest.ts:775
-            js::deref(to, "pastLo")->pastLo.push(l);  // fisherTest.ts:776
-            js::deref(to, "count")->count.push(c);  // fisherTest.ts:777
-          }  // fisherTest.ts:772
+              ::rs::htest::fisherTest::rxcTooLarge();  // fisherTest.ts:836
+            }  // fisherTest.ts:836
+            js::cast<js::Map<double, double>>(js::deref(to, "index")->index.set(tag, js::length(js::deref(to, "count")->count)));  // fisherTest.ts:837
+            js::deref(to, "pastHi")->pastHi.push(h);  // fisherTest.ts:838
+            js::deref(to, "pastLo")->pastLo.push(l);  // fisherTest.ts:839
+            js::deref(to, "pastTag")->pastTag.push(tag);  // fisherTest.ts:840
+            js::deref(to, "count")->count.push(c);  // fisherTest.ts:841
+          }  // fisherTest.ts:835
           else {
-            (js::ref(js::deref(to, "count")->count, js::cast<double>(k)) += c);  // fisherTest.ts:778
+            (js::ref(js::deref(to, "count")->count, js::cast<double>(k)) += c);  // fisherTest.ts:842
           }
-        }  // fisherTest.ts:764
-      }  // fisherTest.ts:763
-      (js::deref(node, "pastHi")->pastHi = (js::deref(node, "pastLo")->pastLo = (js::deref(node, "count")->count = js::Array<double>{})));  // fisherTest.ts:782
-      js::deref(node, "index")->index.clear();  // fisherTest.ts:783
-    }  // fisherTest.ts:760
-  }  // fisherTest.ts:759
-  return js::Math::min(1.0, js::deref(p, "value")->value());  // fisherTest.ts:786
+        }  // fisherTest.ts:827
+      }  // fisherTest.ts:826
+      (js::deref(node, "pastHi")->pastHi = (js::deref(node, "pastLo")->pastLo = (js::deref(node, "pastTag")->pastTag = (js::deref(node, "count")->count = js::Array<double>{}))));  // fisherTest.ts:846
+      js::deref(node, "index")->index.clear();  // fisherTest.ts:847
+    }  // fisherTest.ts:823
+  }  // fisherTest.ts:822
+  return js::Math::min(1.0, js::deref(p, "value")->value());  // fisherTest.ts:850
 }
 
 }  // namespace rs::htest::fisherTest

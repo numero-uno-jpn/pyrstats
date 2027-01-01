@@ -33,7 +33,11 @@ js::Obj<::rs::_anon::geeStep_Result> geeStep(const js::Array<js::Array<double>>&
 double scaleMoment(const js::Array<double>& pearson, const js::Array<double>& weights);
 bool changesWithin(const js::Array<double>& before, const js::Array<double>& after, double epsilon, const js::Opt<js::Array<double>>& noise__arg = {});
 js::Array<double> roundingNoise(const js::Array<double>& y, const js::Array<double>& mu, const js::Array<js::Array<double>>& naive, double alphaCount, double scale);
-js::Obj<::rs::_anon::fitIndependenceForQIC_Result> fitIndependenceForQIC(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& startBeta, const js::Array<double>& offset, const js::Array<double>& weights, const js::Obj<::rs::models::glmFamily::Family>& family, const js::Array<js::Array<double>>& clusterGroups, const js::Array<double>& waves, bool scaleFix, double scaleValue, double epsilon, double maxit, std::function<js::Array<double>(js::Array<double>)> toGiven);
+extern double SHORT_STEPS;
+js::Array<double> stepped(const js::Array<js::Array<double>>& x, const js::Array<double>& beta, const js::Array<double>& delta, bool short_);
+template <class T>
+T withShortSteps(double maxit, std::function<js::Opt<T>(bool, double)> fit);
+js::Opt<js::Obj<::rs::_anon::fitIndependenceForQIC_Result>> fitIndependenceForQIC(const js::Array<js::Array<double>>& x, const js::Array<double>& y, const js::Array<double>& startBeta, const js::Array<double>& offset, const js::Array<double>& weights, const js::Obj<::rs::models::glmFamily::Family>& family, const js::Array<js::Array<double>>& clusterGroups, const js::Array<double>& waves, bool scaleFix, double scaleValue, double epsilon, double maxit, std::function<js::Array<double>(js::Array<double>)> toGiven, bool short_);
 js::Obj<::rs::models::gee::GeeResult> geeglm(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, js::Obj<::rs::models::gee::GeeOptions> options);
 js::Obj<::rs::models::gee::GeeResult> geeglmFit(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Obj<::rs::models::gee::GeeOptions>& options, const js::Opt<js::Obj<::rs::_anon::geeglm_frame>>& frame__arg = {});
 js::Obj<::rs::models::gee::GeeVcovResult> geeVcov(const js::Obj<::rs::models::gee::GeeResult>& fit, const js::Opt<js::Obj<::rs::models::gee::GeeVcovOptions>>& options__arg = {});

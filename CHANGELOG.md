@@ -1,5 +1,30 @@
 # Changes
 
+## 0.3.1
+
+The functions of rStats.js 1.52.1 (its [changes](https://github.com/numero-uno-jpn/rStats.js/blob/main/CHANGELOG.md) list all
+the repairs of the methods).
+
+Errors of 0.3.0 itself, repaired. None of them gave an error message:
+
+- **`clmm` with a random slope alone, such as `(0 + t | s)`, could give a wrong standard deviation of the random effect, far
+  from the right one, where the values of `t` are large or small** (days, or thousands). If you used such a model, please fit
+  again.
+- **`lda_predict` with a data frame as `newdata`: an empty string among the numbers of a column was read as 0**, and the row got
+  a prediction. It is a missing value, and the prediction is NaN, as for None and NaN.
+- `survfit` with a column as `weights`: a row whose weight is an empty string was kept with the weight 0. The curve was right,
+  but `n`, `counts` and `data_usage` had one row more, and its time was among the times.
+
+Changes that come from rStats.js, among others:
+
+- **`step` and `step_aic` without a `scope` now go backward only, as in R.** They could take back a term already dropped. Give
+  `direction="both"` for the search as it was.
+- Standard errors of `clm`, `clmm`, `rlm`, `geeglm` and `emmeans` for data with an observation far from the others, nearly
+  collinear columns or covariates far from 0.
+- `glm`, `clm`, `clmm`, `polr`, `ets`, `struct_ts`, `multinom`, `arima` and `rma_mv` find a higher maximum of the likelihood on
+  some data.
+- `lmer` and `time_roc` work with more than 125,000 rows.
+
 ## 0.3.0
 
 The functions of rStats.js 1.52.0 (its [changes](https://github.com/numero-uno-jpn/rStats.js/blob/main/CHANGELOG.md) list all

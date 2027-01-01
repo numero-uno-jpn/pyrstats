@@ -715,12 +715,12 @@ js::Obj<::rs::optim::optim::OptimResult> optim(js::Array<double> par, std::funct
   return ((fl && fu) ? 2.0 : (fl ? 1.0 : (fu ? 3.0 : 0.0)));  // optim.ts:809
 }));  // optim.ts:806
           double iterations = 0.0;  // optim.ts:811
-          js::Obj<::rs::optim::lbfgsb::LbfgsbResult> r = ::rs::optim::lbfgsb::lbfgsb(n, lmm, start, lo, up, nbd, js::nullish<double>(js::deref(control, "factr")->factr, [&]() { return 10000000.0; }), js::nullish<double>(js::deref(control, "pgtol")->pgtol, [&]() { return 0.0; }), [&](js::Array<double> x) -> js::Obj<::rs::_anon::lbfgsb_evaluateRet> {
+          js::Obj<::rs::optim::lbfgsb::LbfgsbResult> r = ::rs::optim::lbfgsb::lbfgsb(n, lmm, start, lo, up, nbd, js::nullish<double>(js::deref(control, "factr")->factr, [&]() { return 10000000.0; }), js::nullish<double>(js::deref(control, "pgtol")->pgtol, [&]() { return 0.0; }), [&](js::Array<double> x) -> js::Obj<::rs::_anon::MinimiserProblem_evaluateRet> {
   double f = js::deref(s, "f")->f(x);  // optim.ts:822
   if (!js::Number::isFinite(f)) {
     throw js::Error(js::String("L-BFGS-B needs finite values of 'fn'"));  // optim.ts:823
   }  // optim.ts:823
-  return [&]() { auto __o31 = js::make<::rs::_anon::lbfgsb_evaluateRet>(); __o31->f = f; __o31->g = js::deref(s, "g")->g(x, js::cast<js::Opt<js::Array<double>>>(lo), js::cast<js::Opt<js::Array<double>>>(up)); return __o31; }();  // optim.ts:824
+  return [&]() { auto __o31 = js::make<::rs::_anon::MinimiserProblem_evaluateRet>(); __o31->f = f; __o31->g = js::deref(s, "g")->g(x, js::cast<js::Opt<js::Array<double>>>(lo), js::cast<js::Opt<js::Array<double>>>(up)); return __o31; }();  // optim.ts:824
 }, [&]() -> bool { return (++iterations > maxit); });  // optim.ts:812
           (message = js::cast<js::Opt<js::String>>(js::deref(r, "task")->task));  // optim.ts:828
           double code = (js::s_startsWith(js::deref(r, "task")->task, js::String("NEW_X")) ? 1.0 : (js::s_startsWith(js::deref(r, "task")->task, js::String("CONV")) ? 0.0 : (js::s_startsWith(js::deref(r, "task")->task, js::String("WARN")) ? 51.0 : 52.0)));  // optim.ts:829

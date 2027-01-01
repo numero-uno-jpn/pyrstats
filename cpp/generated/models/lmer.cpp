@@ -32,20 +32,20 @@ js::Array<js::Array<double>> columnsOfTheta(const js::Obj<::rs::models::mixedStr
 }
 
 // lmer.ts:313
-js::Obj<::rs::_anon::lbfgsb_evaluateRet> sparseCriterion(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta, bool reml) {
+js::Obj<::rs::_anon::MinimiserProblem_evaluateRet> sparseCriterion(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta, bool reml) {
   js::Obj<::rs::models::mixedDeviance::ProfiledDeviance> r = ::rs::models::mixedDeviance::profiledDeviance(s, theta, reml, js::cast<js::Opt<js::Obj<::rs::models::mixedDeviance::ProfiledDevianceOptions>>>([&]() { auto __o1 = js::make<::rs::models::mixedDeviance::ProfiledDevianceOptions>(); __o1->gradient = js::cast<js::Opt<bool>>(true); return __o1; }()));  // lmer.ts:314
-  return [&]() { auto __o2 = js::make<::rs::_anon::lbfgsb_evaluateRet>(); __o2->f = js::deref(r, "deviance")->deviance; __o2->g = js::cast<js::Array<double>>(js::deref(r, "gradient")->gradient); return __o2; }();  // lmer.ts:315
+  return [&]() { auto __o2 = js::make<::rs::_anon::MinimiserProblem_evaluateRet>(); __o2->f = js::deref(r, "deviance")->deviance; __o2->g = js::cast<js::Array<double>>(js::deref(r, "gradient")->gradient); return __o2; }();  // lmer.ts:315
 }
 
 // lmer.ts:319
-js::Obj<::rs::_anon::lbfgsb_evaluateRet> exactCriterion(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta, bool reml) {
+js::Obj<::rs::_anon::MinimiserProblem_evaluateRet> exactCriterion(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, const js::Array<double>& theta, bool reml) {
   js::Obj<::rs::models::mixedDeviance::ProfiledDeviance> r = ::rs::models::mixedDeviance::profiledDeviance(s, theta, reml, js::cast<js::Opt<js::Obj<::rs::models::mixedDeviance::ProfiledDevianceOptions>>>([&]() { auto __o3 = js::make<::rs::models::mixedDeviance::ProfiledDevianceOptions>(); __o3->gradient = js::cast<js::Opt<bool>>(true); __o3->exactAtLargeTheta = js::cast<js::Opt<bool>>(true); return __o3; }()));  // lmer.ts:320
-  return [&]() { auto __o4 = js::make<::rs::_anon::lbfgsb_evaluateRet>(); __o4->f = js::deref(r, "deviance")->deviance; __o4->g = js::cast<js::Array<double>>(js::deref(r, "gradient")->gradient); return __o4; }();  // lmer.ts:321
+  return [&]() { auto __o4 = js::make<::rs::_anon::MinimiserProblem_evaluateRet>(); __o4->f = js::deref(r, "deviance")->deviance; __o4->g = js::cast<js::Array<double>>(js::deref(r, "gradient")->gradient); return __o4; }();  // lmer.ts:321
 }
 
 // lmer.ts:325
-js::Obj<::rs::models::mixedMinimiser::MinimiserProblem> lmerProblem(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, bool reml, std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion) {
-  return [&]() { auto __o5 = js::make<::rs::models::mixedMinimiser::MinimiserProblem>(); __o5->evaluate = [=](js::Array<double> theta) mutable -> js::Obj<::rs::_anon::lbfgsb_evaluateRet> { return js::fn_of(criterion, "criterion")(s, theta, reml); }; __o5->diagonal = js::cast<js::Array<bool>>(js::deref(s, "lower")->lower.map([&](double b) -> bool { return (b == 0.0); })); __o5->columns = ::rs::models::lmer::columnsOfTheta(s); __o5->settings = (js::seq(criterion, std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)>(::rs::models::lmer::exactCriterion)) ? [&]() { auto __o6 = js::make<::rs::models::mixedMinimiser::MinimiserSettings>(); js::spread_fields(__o6, ::rs::models::mixedMinimiser::LMER_SETTINGS); __o6->stepTolerance = 1e-11; return __o6; }() : ::rs::models::mixedMinimiser::LMER_SETTINGS); __o5->rejectNonFinite = false; __o5->failure = ::rs::models::lmer::OPTIMISATION_FAILED; return __o5; }();  // lmer.ts:327
+js::Obj<::rs::models::mixedMinimiser::MinimiserProblem> lmerProblem(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, bool reml, std::function<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion) {
+  return [&]() { auto __o5 = js::make<::rs::models::mixedMinimiser::MinimiserProblem>(); __o5->evaluate = [=](js::Array<double> theta) mutable -> js::Obj<::rs::_anon::MinimiserProblem_evaluateRet> { return js::fn_of(criterion, "criterion")(s, theta, reml); }; __o5->diagonal = js::cast<js::Array<bool>>(js::deref(s, "lower")->lower.map([&](double b) -> bool { return (b == 0.0); })); __o5->columns = ::rs::models::lmer::columnsOfTheta(s); __o5->settings = (js::is_the_function(criterion, ::rs::models::lmer::exactCriterion) ? [&]() { auto __o6 = js::make<::rs::models::mixedMinimiser::MinimiserSettings>(); js::spread_fields(__o6, ::rs::models::mixedMinimiser::LMER_SETTINGS); __o6->stepTolerance = 1e-11; return __o6; }() : ::rs::models::mixedMinimiser::LMER_SETTINGS); __o5->rejectNonFinite = false; __o5->failure = ::rs::models::lmer::OPTIMISATION_FAILED; return __o5; }();  // lmer.ts:327
 }
 
 // lmer.ts:342
@@ -109,7 +109,7 @@ js::Opt<js::Array<double>> exchangedTerms(const js::Obj<::rs::models::mixedStruc
 }
 
 // lmer.ts:398
-js::Obj<::rs::_anon::minimiseCriterionScaled_Result> minimiseCriterionScaled(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, bool reml, std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion, const js::Opt<js::Array<double>>& start) {
+js::Obj<::rs::_anon::minimiseCriterionScaled_Result> minimiseCriterionScaled(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, bool reml, std::function<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion, const js::Opt<js::Array<double>>& start) {
   js::Obj<::rs::_anon::thetaColumnExponents_Result> e = ::rs::models::lmer::thetaColumnExponents(s);  // lmer.ts:399
   js::Obj<::rs::models::mixedStructure::MixedModelStructure> scaled = (js::deref(e, "z")->z.some([&](double v) -> bool { return (v != 0.0); }) ? ::rs::models::lmer::zColumnsScaled(s, js::cast<js::Obj<::rs::_anon::zColumnsScaled_e>>(e)) : s);  // lmer.ts:400
   js::Opt<js::Array<double>> from = [&]() -> js::Opt<js::Array<double>> { auto __o11 = start; if (js::is_nullish(__o11)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::cast<js::Array<double>>(__o11).map([&](double v, double k) -> double { return ::rs::internal::summary::ldexp(v, js::get(js::deref(e, "theta")->theta, k)); })); }();  // lmer.ts:401
@@ -119,10 +119,10 @@ js::Obj<::rs::_anon::minimiseCriterionScaled_Result> minimiseCriterionScaled(con
   }
   catch (...) {
     js::Caught err = js::Caught::current();
-    if ((!js::seq(criterion, std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)>(::rs::models::lmer::sparseCriterion)) || ((err).message != ::rs::models::lmer::OPTIMISATION_FAILED))) {
+    if ((!js::is_the_function(criterion, ::rs::models::lmer::sparseCriterion) || ((err).message != ::rs::models::lmer::OPTIMISATION_FAILED))) {
       js::rethrow(err);  // lmer.ts:408
     }  // lmer.ts:408
-    (best = ::rs::models::lmer::minimiseCriterion(scaled, reml, std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)>(::rs::models::lmer::exactCriterion), from));  // lmer.ts:409
+    (best = ::rs::models::lmer::minimiseCriterion(scaled, reml, std::function<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)>(::rs::models::lmer::exactCriterion), from));  // lmer.ts:409
   }
   return [&]() { auto __o12 = js::make<::rs::_anon::minimiseCriterionScaled_Result>(); __o12->theta = js::cast<js::Array<double>>(js::deref(best, "theta")->theta.map([&](double v, double k) -> double { return ::rs::internal::summary::ldexp(v, (-js::get(js::deref(e, "theta")->theta, js::ii(k)))); })); __o12->scaled = js::deref(best, "theta")->theta; return __o12; }();  // lmer.ts:411
 }
@@ -159,7 +159,7 @@ js::Opt<js::Array<double>> startTheta(const js::Value& start, double k) {
 }
 
 // lmer.ts:434
-js::Obj<::rs::_anon::MinimisationFailure_best> minimiseCriterion(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, bool reml, std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion, const js::Opt<js::Array<double>>& start) {
+js::Obj<::rs::_anon::MinimisationFailure_best> minimiseCriterion(const js::Obj<::rs::models::mixedStructure::MixedModelStructure>& s, bool reml, std::function<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion, const js::Opt<js::Array<double>>& start) {
   js::Array<js::Array<double>> blocks = js::cast<js::Array<js::Array<double>>>(js::deref(s, "terms")->terms.map([&](js::Obj<::rs::models::mixedStructure::RandomEffectsTerm> t) -> js::Array<double> {
   double nc = js::length(js::deref(t, "columns")->columns);  // lmer.ts:437
   return js::Array_from_length<double>((((nc * ((nc + 1.0)))) / 2.0), [&](js::Value _u, double i) -> double { return (js::deref(t, "thetaOffset")->thetaOffset + i); });  // lmer.ts:438
@@ -214,7 +214,7 @@ js::Obj<::rs::models::lmer::LmerResult> lmer(const js::String& formula, js::Dict
 
 // lmer.ts:542
 js::Obj<::rs::models::lmer::LmerResult> lmerFit(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, const js::Opt<js::Obj<::rs::models::lmer::LmerOptions>>& options) {
-  return ::rs::internal::warnings::reported<js::Obj<::rs::models::lmer::LmerResult>>(js::arg_copy(js::String("lmer")), ::rs::models::lmer::lmerWithCriterion(formula, data, options, std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)>(::rs::models::lmer::sparseCriterion)), js::Array<js::Value>{});  // lmer.ts:543
+  return ::rs::internal::warnings::reported<js::Obj<::rs::models::lmer::LmerResult>>(js::arg_copy(js::String("lmer")), ::rs::models::lmer::lmerWithCriterion(formula, data, options, std::function<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)>(::rs::models::lmer::sparseCriterion)), js::Array<js::Value>{});  // lmer.ts:543
 }
 
 js::String INTERNALS = js::module_init<js::String>([]() -> js::String { return js::String("lmerInternals"); }, "lmer.ts:599");  // lmer.ts:599
@@ -246,7 +246,7 @@ js::Array<js::Array<double>> minimisationColumns(const js::Array<js::Array<doubl
   }  // lmer.ts:631
   js::Obj<::rs::linalg::qr::QR> q = ::rs::linalg::qr::qr(js::cast<js::Array<std::variant<js::Array<double>, js::Float64Array>>>(x0));  // lmer.ts:632
   bool collinear = js::deref(q, "pivot")->pivot.slice(0.0, js::cast<js::Opt<double>>(p)).some([&](double col, double k) -> bool {
-  double norm = js::Math_hypot_of(js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return js::get(row, col); })));  // lmer.ts:634
+  double norm = ::rs::internal::summary::norm2(js::arg_copy(js::cast<js::Array<double>>(x.map([&](js::Array<double> row) -> double { return js::get(row, col); }))));  // lmer.ts:634
   return (js::Math::abs(js::get(js::get_row(js::deref(q, "qr")->qr, js::ii(k)), js::ii(k))) < (0.01 * norm));  // lmer.ts:635
 });  // lmer.ts:633
   return (collinear ? js::cast<js::Array<js::Array<double>>>(::rs::linalg::qr::qrQy(q, js::cast<std::variant<js::Array<double>, js::Array<std::variant<js::Array<double>, js::Float64Array>>, js::Float64Array>>(js::cast<js::Array<js::Array<double>>>(x.map([&](js::Array<double> _u, double i) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (((i == j) ? 1.0 : 0.0)); }); }))))) : x0);  // lmer.ts:637
@@ -331,7 +331,7 @@ js::Obj<::rs::models::lmer::LmerResult> mlRefit(const js::String& caller, const 
   auto __d38 = ::rs::models::lmer::lmerInternals(fit);  // lmer.ts:740
   js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>> snapshot = js::deref(__d38, "snapshot")->snapshot;
   js::Obj<::rs::models::lmer::LmerOptions> options = js::deref(__d38, "options")->options;
-  std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion = js::deref(__d38, "criterion")->criterion;
+  std::function<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion = js::deref(__d38, "criterion")->criterion;
   try {
     return ::rs::models::lmer::lmerWithCriterion(js::arg_copy(js::deref(fit, "formula")->formula), snapshot, js::cast<js::Opt<js::Obj<::rs::models::lmer::LmerOptions>>>([&]() { auto __o39 = js::make<::rs::models::lmer::LmerOptions>(); js::spread_fields(__o39, options); __o39->REML = js::cast<js::Opt<bool>>(false); return __o39; }()), criterion, extraStart);  // lmer.ts:742
   }
@@ -346,7 +346,7 @@ js::Obj<::rs::models::lmer::LmerResult> mlRefit(const js::String& caller, const 
 }
 
 // lmer.ts:754
-js::Obj<::rs::models::lmer::LmerResult> lmerWithCriterion(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, js::Opt<js::Obj<::rs::models::lmer::LmerOptions>> options, std::function<js::Obj<::rs::_anon::lbfgsb_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion, const js::Opt<js::Array<double>>& extraStart) {
+js::Obj<::rs::models::lmer::LmerResult> lmerWithCriterion(const js::String& formula, const js::Dict<std::variant<js::Array<js::Opt<std::variant<bool, double, js::String>>>, js::Float64Array>>& data, js::Opt<js::Obj<::rs::models::lmer::LmerOptions>> options, std::function<js::Obj<::rs::_anon::MinimiserProblem_evaluateRet>(js::Obj<::rs::models::mixedStructure::MixedModelStructure>, js::Array<double>, bool)> criterion, const js::Opt<js::Array<double>>& extraStart) {
   js::Obj<::rs::models::lmer::LmerOptions> given = js::nullish<js::Obj<::rs::models::lmer::LmerOptions>>(options, [&]() { return [&]() { auto __o40 = js::make<::rs::models::lmer::LmerOptions>();  return __o40; }(); });  // lmer.ts:755
   bool reml = ::rs::models::lmer::logicalOption(js::arg_copy(js::cast<js::Value>(js::deref(given, "REML")->REML)), true);  // lmer.ts:756
   (options = js::cast<js::Opt<js::Obj<::rs::models::lmer::LmerOptions>>>([&]() { auto __o41 = js::make<::rs::models::lmer::LmerOptions>(); js::spread_fields(__o41, given); __o41->REML = js::cast<js::Opt<bool>>(reml); return __o41; }()));  // lmer.ts:757

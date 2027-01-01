@@ -9,5 +9,5 @@ from . import _functions
 from ._functions import *  # noqa: F403
 from ._runtime import Function, Result, RStatsWarning
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 __all__ = ["Function", "Result", "RStatsWarning", *_functions.__all__]

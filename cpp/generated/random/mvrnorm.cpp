@@ -70,7 +70,7 @@ js::Obj<::rs::_anon::laev2_Result> laev2(double a, double b, double c) {
 }
 
 // mvrnorm.ts:73
-js::Obj<::rs::_anon::jacobiEigen_Result> jacobiEigen(const js::Array<js::Array<double>>& S) {
+js::Obj<::rs::_anon::symmetricEigen_Result> jacobiEigen(const js::Array<js::Array<double>>& S) {
   double p = js::length(S);  // mvrnorm.ts:74
   js::Array<js::Array<double>> a = js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (((i >= j) ? js::get(js::get_row(S, js::ii(i)), js::ii(j)) : js::get(js::get_row(S, js::ii(j)), js::ii(i)))); }); });  // mvrnorm.ts:76
   js::Array<js::Array<double>> v = js::Array_from_length<js::Array<double>>(p, [&](js::Value _u, double i) -> js::Array<double> { return js::Array_from_length<double>(p, [&](js::Value _u, double j) -> double { return (((i == j) ? 1.0 : 0.0)); }); });  // mvrnorm.ts:77
@@ -130,14 +130,14 @@ js::Obj<::rs::_anon::jacobiEigen_Result> jacobiEigen(const js::Array<js::Array<d
     (js::ref(js::ref_row(vectors, js::ii(r)), js::ii(c)) = (sg * js::get(js::get_row(v, js::ii(r)), k)));  // mvrnorm.ts:113
   }  // mvrnorm.ts:113
 });  // mvrnorm.ts:109
-  return [&]() { auto __o3 = js::make<::rs::_anon::jacobiEigen_Result>(); __o3->values = js::cast<js::Array<double>>(order.map([&](double k) -> double { return js::get(js::get_row(a, k), k); })); __o3->vectors = vectors; return __o3; }();  // mvrnorm.ts:115
+  return [&]() { auto __o3 = js::make<::rs::_anon::symmetricEigen_Result>(); __o3->values = js::cast<js::Array<double>>(order.map([&](double k) -> double { return js::get(js::get_row(a, k), k); })); __o3->vectors = vectors; return __o3; }();  // mvrnorm.ts:115
 }
 
 // mvrnorm.ts:122
-js::Obj<::rs::_anon::jacobiEigen_Result> symmetricEigen(const js::Array<js::Array<double>>& S) {
+js::Obj<::rs::_anon::symmetricEigen_Result> symmetricEigen(const js::Array<js::Array<double>>& S) {
   double p = js::length(S);  // mvrnorm.ts:123
   if ((p == 1.0)) {
-    return [&]() { auto __o4 = js::make<::rs::_anon::jacobiEigen_Result>(); __o4->values = js::Array<double>{js::get(js::get_row(S, js::ii(0.0)), js::ii(0.0))}; __o4->vectors = js::Array<js::Array<double>>{js::Array<double>{1.0}}; return __o4; }();  // mvrnorm.ts:124
+    return [&]() { auto __o4 = js::make<::rs::_anon::symmetricEigen_Result>(); __o4->values = js::Array<double>{js::get(js::get_row(S, js::ii(0.0)), js::ii(0.0))}; __o4->vectors = js::Array<js::Array<double>>{js::Array<double>{1.0}}; return __o4; }();  // mvrnorm.ts:124
   }  // mvrnorm.ts:124
   if ((p == 2.0)) {
     auto __d5 = ::rs::random::mvrnorm::laev2(js::get(js::get_row(S, js::ii(0.0)), js::ii(0.0)), js::get(js::get_row(S, js::ii(1.0)), js::ii(0.0)), js::get(js::get_row(S, js::ii(1.0)), js::ii(1.0)));  // mvrnorm.ts:127
@@ -145,7 +145,7 @@ js::Obj<::rs::_anon::jacobiEigen_Result> symmetricEigen(const js::Array<js::Arra
     double rt2 = js::deref(__d5, "rt2")->rt2;
     double cs1 = js::deref(__d5, "cs1")->cs1;
     double sn1 = js::deref(__d5, "sn1")->sn1;
-    return ((rt1 >= rt2) ? [&]() { auto __o6 = js::make<::rs::_anon::jacobiEigen_Result>(); __o6->values = js::Array<double>{rt1, rt2}; __o6->vectors = js::Array<js::Array<double>>{js::Array<double>{cs1, (-sn1)}, js::Array<double>{sn1, cs1}}; return __o6; }() : [&]() { auto __o7 = js::make<::rs::_anon::jacobiEigen_Result>(); __o7->values = js::Array<double>{rt2, rt1}; __o7->vectors = js::Array<js::Array<double>>{js::Array<double>{(-sn1), cs1}, js::Array<double>{cs1, sn1}}; return __o7; }());  // mvrnorm.ts:129
+    return ((rt1 >= rt2) ? [&]() { auto __o6 = js::make<::rs::_anon::symmetricEigen_Result>(); __o6->values = js::Array<double>{rt1, rt2}; __o6->vectors = js::Array<js::Array<double>>{js::Array<double>{cs1, (-sn1)}, js::Array<double>{sn1, cs1}}; return __o6; }() : [&]() { auto __o7 = js::make<::rs::_anon::symmetricEigen_Result>(); __o7->values = js::Array<double>{rt2, rt1}; __o7->vectors = js::Array<js::Array<double>>{js::Array<double>{(-sn1), cs1}, js::Array<double>{cs1, sn1}}; return __o7; }());  // mvrnorm.ts:129
   }  // mvrnorm.ts:125
   return ::rs::random::mvrnorm::jacobiEigen(S);  // mvrnorm.ts:133
 }

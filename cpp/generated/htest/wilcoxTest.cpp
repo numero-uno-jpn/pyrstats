@@ -539,531 +539,530 @@ js::Obj<::rs::htest::wilcoxTest::CIPart> conditionalCI(const js::Obj<::rs::inter
       js::fn_of(at, "at")(js::cast<double>(edge), 0.0);  // wilcoxTest.ts:764
     }  // wilcoxTest.ts:764
   }  // wilcoxTest.ts:762
-  js::Array<js::Obj<::rs::_anon::conditionalCI_runsItem>> finite = runs.filter([&](js::Obj<::rs::_anon::conditionalCI_runsItem> r) -> bool { return js::Number::isFinite(js::deref(r, "first")->first); });  // wilcoxTest.ts:768
-  runs.splice(0.0, js::cast<js::Opt<double>>(js::length(runs)), js::spread(finite));  // wilcoxTest.ts:769
-  double R = js::length(runs);  // wilcoxTest.ts:770
-  double last = js::Math::max(0.0, ((2.0 * R) - 1.0));  // wilcoxTest.ts:770
-  auto beyond = [&](double v) -> double { return ((js::Number::isFinite(v) ? js::Math::max(1.0, (js::Math::abs(v) * 0.000001)) : 1.0)); };  // wilcoxTest.ts:772
+  (runs = runs.filter([&](js::Obj<::rs::_anon::conditionalCI_runsItem> r) -> bool { return js::Number::isFinite(js::deref(r, "first")->first); }));  // wilcoxTest.ts:768
+  double R = js::length(runs);  // wilcoxTest.ts:769
+  double last = js::Math::max(0.0, ((2.0 * R) - 1.0));  // wilcoxTest.ts:769
+  auto beyond = [&](double v) -> double { return ((js::Number::isFinite(v) ? js::Math::max(1.0, (js::Math::abs(v) * 0.000001)) : 1.0)); };  // wilcoxTest.ts:771
   auto shiftAt = [&](bool upper, double i) -> std::array<double, 2> {
-  auto run = [&](double k) -> js::Obj<::rs::_anon::conditionalCI_runsItem> { return js::get(runs, (upper ? ((R - 1.0) - k) : k)); };  // wilcoxTest.ts:775
+  auto run = [&](double k) -> js::Obj<::rs::_anon::conditionalCI_runsItem> { return js::get(runs, (upper ? ((R - 1.0) - k) : k)); };  // wilcoxTest.ts:774
   if ((R == 0.0)) {
-    return std::array<double, 2>{0.0, 0.0};  // wilcoxTest.ts:776
-  }  // wilcoxTest.ts:776
+    return std::array<double, 2>{0.0, 0.0};  // wilcoxTest.ts:775
+  }  // wilcoxTest.ts:775
   if ((i == 0.0)) {
-    return (upper ? std::array<double, 2>{(js::deref(js::get(runs, js::ii((R - 1.0))), "last")->last + js::fn_of(beyond, "beyond")(js::deref(js::get(runs, js::ii((R - 1.0))), "last")->last)), 0.0} : std::array<double, 2>{(js::deref(js::get(runs, js::ii(0.0)), "first")->first - js::fn_of(beyond, "beyond")(js::deref(js::get(runs, js::ii(0.0)), "first")->first)), 0.0});  // wilcoxTest.ts:777
-  }  // wilcoxTest.ts:777
-  double k = js::sar(((i - 1.0)), 1.0);  // wilcoxTest.ts:778
-  js::Obj<::rs::_anon::conditionalCI_runsItem> own = js::fn_of(run, "run")(k);  // wilcoxTest.ts:778
-  return ((js::mod(i, 2.0) == 1.0) ? std::array<double, 2>{js::deref(own, "first")->first, js::deref(own, "error")->error} : (upper ? std::array<double, 2>{[&]() -> double { auto __arg51 = js::deref(js::fn_of(run, "run")((k + 1.0)), "last")->last; auto __arg52 = js::deref(own, "first")->first; return ::rs::internal::extremes::midpoint(__arg51, __arg52); }(), 0.0} : std::array<double, 2>{::rs::internal::extremes::midpoint(js::deref(own, "last")->last, js::deref(js::fn_of(run, "run")((k + 1.0)), "first")->first), 0.0}));  // wilcoxTest.ts:779
-};  // wilcoxTest.ts:774
-  auto far_ = [&](bool upper, js::Obj<::rs::htest::wilcoxTest::Shifted> __p53) -> bool { js::Array<double> scores = js::deref(__p53, "scores")->scores; double stat = js::deref(__p53, "stat")->stat; return (js::fn_of(bound, "bound")(scores, stat, !upper) <= a2); };  // wilcoxTest.ts:781
-  js::Array<bool> sides = js::array_lit<bool>{js::spread((((alternative == std::string_view("less", 4)) ? js::cast<js::Array<bool>>(js::Array<js::Undefined>{}) : js::Array<bool>{false}))), js::spread((((alternative == std::string_view("greater", 7)) ? js::cast<js::Array<bool>>(js::Array<js::Undefined>{}) : js::Array<bool>{true})))}.a;  // wilcoxTest.ts:782
-  double share = js::Math::min(1.0, (((((js::deref(scale, "mean")->mean + (js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::Math::min(a2, 1.0))))) * js::deref(scale, "sd")->sd)) + (0.1 * js::deref(scale, "sd")->sd)) + 3.0)) / js::length(A)));  // wilcoxTest.ts:786
-  double reach = js::Math::max(0.0, js::Math::min(((2.0 * R) - 2.0), js::Math::max(2.0, (2.0 * js::Math::ceil((share * R))))));  // wilcoxTest.ts:787
-  js::Set<js::String> counted = js::Set<js::String>();  // wilcoxTest.ts:788
-  double steps = 0.0;  // wilcoxTest.ts:789
+    return (upper ? std::array<double, 2>{(js::deref(js::get(runs, js::ii((R - 1.0))), "last")->last + js::fn_of(beyond, "beyond")(js::deref(js::get(runs, js::ii((R - 1.0))), "last")->last)), 0.0} : std::array<double, 2>{(js::deref(js::get(runs, js::ii(0.0)), "first")->first - js::fn_of(beyond, "beyond")(js::deref(js::get(runs, js::ii(0.0)), "first")->first)), 0.0});  // wilcoxTest.ts:776
+  }  // wilcoxTest.ts:776
+  double k = js::sar(((i - 1.0)), 1.0);  // wilcoxTest.ts:777
+  js::Obj<::rs::_anon::conditionalCI_runsItem> own = js::fn_of(run, "run")(k);  // wilcoxTest.ts:777
+  return ((js::mod(i, 2.0) == 1.0) ? std::array<double, 2>{js::deref(own, "first")->first, js::deref(own, "error")->error} : (upper ? std::array<double, 2>{[&]() -> double { auto __arg51 = js::deref(js::fn_of(run, "run")((k + 1.0)), "last")->last; auto __arg52 = js::deref(own, "first")->first; return ::rs::internal::extremes::midpoint(__arg51, __arg52); }(), 0.0} : std::array<double, 2>{::rs::internal::extremes::midpoint(js::deref(own, "last")->last, js::deref(js::fn_of(run, "run")((k + 1.0)), "first")->first), 0.0}));  // wilcoxTest.ts:778
+};  // wilcoxTest.ts:773
+  auto far_ = [&](bool upper, js::Obj<::rs::htest::wilcoxTest::Shifted> __p53) -> bool { js::Array<double> scores = js::deref(__p53, "scores")->scores; double stat = js::deref(__p53, "stat")->stat; return (js::fn_of(bound, "bound")(scores, stat, !upper) <= a2); };  // wilcoxTest.ts:780
+  js::Array<bool> sides = js::array_lit<bool>{js::spread((((alternative == std::string_view("less", 4)) ? js::cast<js::Array<bool>>(js::Array<js::Undefined>{}) : js::Array<bool>{false}))), js::spread((((alternative == std::string_view("greater", 7)) ? js::cast<js::Array<bool>>(js::Array<js::Undefined>{}) : js::Array<bool>{true})))}.a;  // wilcoxTest.ts:781
+  double share = js::Math::min(1.0, (((((js::deref(scale, "mean")->mean + (js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(js::Math::min(a2, 1.0))))) * js::deref(scale, "sd")->sd)) + (0.1 * js::deref(scale, "sd")->sd)) + 3.0)) / js::length(A)));  // wilcoxTest.ts:785
+  double reach = js::Math::max(0.0, js::Math::min(((2.0 * R) - 2.0), js::Math::max(2.0, (2.0 * js::Math::ceil((share * R))))));  // wilcoxTest.ts:786
+  js::Set<js::String> counted = js::Set<js::String>();  // wilcoxTest.ts:787
+  double steps = 0.0;  // wilcoxTest.ts:788
   auto spend = [&](double more) -> void {
-  (steps += more);  // wilcoxTest.ts:791
+  (steps += more);  // wilcoxTest.ts:790
   if ((steps > ::rs::htest::wilcoxTest::MAX_EXACT_STEPS)) {
-    js::rethrow(::rs::htest::wilcoxTest::tooLarge(js::arg_copy(js::String("interval"))));  // wilcoxTest.ts:792
-  }  // wilcoxTest.ts:792
-};  // wilcoxTest.ts:790
+    js::rethrow(::rs::htest::wilcoxTest::tooLarge(js::arg_copy(js::String("interval"))));  // wilcoxTest.ts:791
+  }  // wilcoxTest.ts:791
+};  // wilcoxTest.ts:789
   for (bool upper : js::arg_copy(sides)) {
     for (double i = 0.0; (i <= reach); i++) {
-      auto __d54 = js::fn_of(shiftAt, "shiftAt")(upper, i);  // wilcoxTest.ts:796
+      auto __d54 = js::fn_of(shiftAt, "shiftAt")(upper, i);  // wilcoxTest.ts:795
       double t = __d54[0];
       double tError = __d54[1];
-      js::fn_of(spend, "spend")((::rs::htest::wilcoxTest::EVAL_STEPS * nScores));  // wilcoxTest.ts:797
-      js::Obj<::rs::htest::wilcoxTest::Shifted> shifted = js::fn_of(at, "at")(t, tError);  // wilcoxTest.ts:798
+      js::fn_of(spend, "spend")((::rs::htest::wilcoxTest::EVAL_STEPS * nScores));  // wilcoxTest.ts:796
+      js::Obj<::rs::htest::wilcoxTest::Shifted> shifted = js::fn_of(at, "at")(t, tError);  // wilcoxTest.ts:797
       if ((!counted.has(js::deref(shifted, "key")->key) && !js::fn_of(far_, "far")(upper, shifted))) {
-        js::cast<js::Set<js::String>>(counted.add(js::deref(shifted, "key")->key));  // wilcoxTest.ts:800
-        js::fn_of(spend, "spend")(js::fn_of(cost, "cost")(js::deref(shifted, "scores")->scores));  // wilcoxTest.ts:801
-      }  // wilcoxTest.ts:799
-    }  // wilcoxTest.ts:795
-  }  // wilcoxTest.ts:794
-  (steps = 0.0);  // wilcoxTest.ts:805
-  js::Map<js::String, js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>> distributions = js::Map<js::String, js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>>();  // wilcoxTest.ts:806
+        js::cast<js::Set<js::String>>(counted.add(js::deref(shifted, "key")->key));  // wilcoxTest.ts:799
+        js::fn_of(spend, "spend")(js::fn_of(cost, "cost")(js::deref(shifted, "scores")->scores));  // wilcoxTest.ts:800
+      }  // wilcoxTest.ts:798
+    }  // wilcoxTest.ts:794
+  }  // wilcoxTest.ts:793
+  (steps = 0.0);  // wilcoxTest.ts:804
+  js::Map<js::String, js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>> distributions = js::Map<js::String, js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>>();  // wilcoxTest.ts:805
   auto tail = [&](bool upper, js::Obj<::rs::htest::wilcoxTest::Shifted> __p55) -> double {
   double stat = js::deref(__p55, "stat")->stat;
   js::Array<double> scores = js::deref(__p55, "scores")->scores;
   js::String key = js::deref(__p55, "key")->key;
-  js::Opt<js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>> d = js::cast<js::Opt<js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>>>(distributions.get(key));  // wilcoxTest.ts:808
+  js::Opt<js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>> d = js::cast<js::Opt<js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>>>(distributions.get(key));  // wilcoxTest.ts:807
   if (js::is_undefined(d)) {
-    js::fn_of(spend, "spend")(js::fn_of(cost, "cost")(scores));  // wilcoxTest.ts:810
-    (d = js::cast<js::Opt<js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>>>(js::fn_of(distribution, "distribution")(scores)));  // wilcoxTest.ts:811
+    js::fn_of(spend, "spend")(js::fn_of(cost, "cost")(scores));  // wilcoxTest.ts:809
+    (d = js::cast<js::Opt<js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>>>(js::fn_of(distribution, "distribution")(scores)));  // wilcoxTest.ts:810
     if ((distributions.size() >= 64.0)) {
-      distributions.delete_(js::cast<js::String>(js::prop(js::cast<js::Iter<js::String>>(distributions.keys()).next(), "value")));  // wilcoxTest.ts:813
-    }  // wilcoxTest.ts:813
-    js::cast<js::Map<js::String, js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>>>(distributions.set(key, js::cast<js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>>(d)));  // wilcoxTest.ts:814
-  }  // wilcoxTest.ts:809
-  return (upper ? ::rs::htest::core::scoreDistribution::lowerTail(js::cast<js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>>(d), stat) : ::rs::htest::core::scoreDistribution::upperTail(js::cast<js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>>(d), (stat - 0.25)));  // wilcoxTest.ts:816
-};  // wilcoxTest.ts:807
+      distributions.delete_(js::cast<js::String>(js::prop(js::cast<js::Iter<js::String>>(distributions.keys()).next(), "value")));  // wilcoxTest.ts:812
+    }  // wilcoxTest.ts:812
+    js::cast<js::Map<js::String, js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>>>(distributions.set(key, js::cast<js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>>(d)));  // wilcoxTest.ts:813
+  }  // wilcoxTest.ts:808
+  return (upper ? ::rs::htest::core::scoreDistribution::lowerTail(js::cast<js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>>(d), stat) : ::rs::htest::core::scoreDistribution::upperTail(js::cast<js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>>(d), (stat - 0.25)));  // wilcoxTest.ts:815
+};  // wilcoxTest.ts:806
   auto end = [&](bool upper) -> std::array<double, 2> {
-  js::Opt<js::Obj<::rs::htest::wilcoxTest::Shifted>> outside = js::hole<js::Opt<js::Obj<::rs::htest::wilcoxTest::Shifted>>>();  // wilcoxTest.ts:820
+  js::Opt<js::Obj<::rs::htest::wilcoxTest::Shifted>> outside = js::hole<js::Opt<js::Obj<::rs::htest::wilcoxTest::Shifted>>>();  // wilcoxTest.ts:819
   for (double i = 0.0; (i <= last); i++) {
-    auto __d56 = js::fn_of(shiftAt, "shiftAt")(upper, i);  // wilcoxTest.ts:822
+    auto __d56 = js::fn_of(shiftAt, "shiftAt")(upper, i);  // wilcoxTest.ts:821
     double t = __d56[0];
     double tError = __d56[1];
-    js::Obj<::rs::htest::wilcoxTest::Shifted> shifted = js::fn_of(at, "at")(t, tError);  // wilcoxTest.ts:823
+    js::Obj<::rs::htest::wilcoxTest::Shifted> shifted = js::fn_of(at, "at")(t, tError);  // wilcoxTest.ts:822
     if ((js::fn_of(far_, "far")(upper, shifted) || !((js::fn_of(tail, "tail")(upper, shifted) > a2)))) {
       if ((js::mod(i, 2.0) == 0.0)) {
-        (outside = js::cast<js::Opt<js::Obj<::rs::htest::wilcoxTest::Shifted>>>(shifted));  // wilcoxTest.ts:825
-      }  // wilcoxTest.ts:825
+        (outside = js::cast<js::Opt<js::Obj<::rs::htest::wilcoxTest::Shifted>>>(shifted));  // wilcoxTest.ts:824
+      }  // wilcoxTest.ts:824
       continue;
-    }  // wilcoxTest.ts:824
+    }  // wilcoxTest.ts:823
     if ((i == 0.0)) {
-      return std::array<double, 2>{(upper ? js::Infinity : (-js::Infinity)), 0.0};  // wilcoxTest.ts:828
-    }  // wilcoxTest.ts:828
-    js::Obj<::rs::_anon::conditionalCI_runsItem> run = js::get(runs, js::ii((upper ? ((R - 1.0) - (js::sar(((i - 1.0)), 1.0))) : js::sar(((i - 1.0)), 1.0))));  // wilcoxTest.ts:829
-    return std::array<double, 2>{(upper ? js::deref(run, "last")->last : js::deref(run, "first")->first), (js::is_undefined(outside) ? 0.0 : js::fn_of(tail, "tail")(upper, js::cast<js::Obj<::rs::htest::wilcoxTest::Shifted>>(outside)))};  // wilcoxTest.ts:830
-  }  // wilcoxTest.ts:821
-  return std::array<double, 2>{::rs::htest::wilcoxTest::sortedMedian(A), (js::is_undefined(outside) ? 0.0 : js::fn_of(tail, "tail")(upper, js::cast<js::Obj<::rs::htest::wilcoxTest::Shifted>>(outside)))};  // wilcoxTest.ts:833
-};  // wilcoxTest.ts:819
-  auto __d57 = ((alternative == std::string_view("less", 4)) ? std::array<double, 2>{(-js::Infinity), 0.0} : js::fn_of(end, "end")(false));  // wilcoxTest.ts:835
+      return std::array<double, 2>{(upper ? js::Infinity : (-js::Infinity)), 0.0};  // wilcoxTest.ts:827
+    }  // wilcoxTest.ts:827
+    js::Obj<::rs::_anon::conditionalCI_runsItem> run = js::get(runs, js::ii((upper ? ((R - 1.0) - (js::sar(((i - 1.0)), 1.0))) : js::sar(((i - 1.0)), 1.0))));  // wilcoxTest.ts:828
+    return std::array<double, 2>{(upper ? js::deref(run, "last")->last : js::deref(run, "first")->first), (js::is_undefined(outside) ? 0.0 : js::fn_of(tail, "tail")(upper, js::cast<js::Obj<::rs::htest::wilcoxTest::Shifted>>(outside)))};  // wilcoxTest.ts:829
+  }  // wilcoxTest.ts:820
+  return std::array<double, 2>{::rs::htest::wilcoxTest::sortedMedian(A), (js::is_undefined(outside) ? 0.0 : js::fn_of(tail, "tail")(upper, js::cast<js::Obj<::rs::htest::wilcoxTest::Shifted>>(outside)))};  // wilcoxTest.ts:832
+};  // wilcoxTest.ts:818
+  auto __d57 = ((alternative == std::string_view("less", 4)) ? std::array<double, 2>{(-js::Infinity), 0.0} : js::fn_of(end, "end")(false));  // wilcoxTest.ts:834
   double lower = __d57[0];
   double lowerTailP = __d57[1];
-  auto __d58 = ((alternative == std::string_view("greater", 7)) ? std::array<double, 2>{js::Infinity, 0.0} : js::fn_of(end, "end")(true));  // wilcoxTest.ts:836
+  auto __d58 = ((alternative == std::string_view("greater", 7)) ? std::array<double, 2>{js::Infinity, 0.0} : js::fn_of(end, "end")(true));  // wilcoxTest.ts:835
   double upper = __d58[0];
   double upperTailP = __d58[1];
-  return [&]() { auto __o59 = js::make<::rs::htest::wilcoxTest::CIPart>(); __o59->confInt = std::array<double, 2>{lower, upper}; __o59->confLevel = (1.0 - ((lowerTailP + upperTailP))); __o59->estimate = js::cast<js::Opt<double>>(::rs::htest::wilcoxTest::sortedMedian(A)); __o59->estimateNames = js::cast<js::Opt<js::String>>(estimateNames); return __o59; }();  // wilcoxTest.ts:837
+  return [&]() { auto __o59 = js::make<::rs::htest::wilcoxTest::CIPart>(); __o59->confInt = std::array<double, 2>{lower, upper}; __o59->confLevel = (1.0 - ((lowerTailP + upperTailP))); __o59->estimate = js::cast<js::Opt<double>>(::rs::htest::wilcoxTest::sortedMedian(A)); __o59->estimateNames = js::cast<js::Opt<js::String>>(estimateNames); return __o59; }();  // wilcoxTest.ts:836
 }
 
-// wilcoxTest.ts:849
+// wilcoxTest.ts:848
 double signedTailBound(const js::Array<double>& scores, double stat, bool upper) {
-  double total = 0.0;  // wilcoxTest.ts:850
-  double square = 0.0;  // wilcoxTest.ts:850
+  double total = 0.0;  // wilcoxTest.ts:849
+  double square = 0.0;  // wilcoxTest.ts:849
   for (double r : js::arg_copy(scores)) {
-    (total += r);  // wilcoxTest.ts:851
-    (square += (r * r));  // wilcoxTest.ts:851
-  }  // wilcoxTest.ts:851
-  double v = (upper ? stat : (total - stat));  // wilcoxTest.ts:853
-  double s = (((4.0 * ((v - (total / 2.0))))) / square);  // wilcoxTest.ts:853
+    (total += r);  // wilcoxTest.ts:850
+    (square += (r * r));  // wilcoxTest.ts:850
+  }  // wilcoxTest.ts:850
+  double v = (upper ? stat : (total - stat));  // wilcoxTest.ts:852
+  double s = (((4.0 * ((v - (total / 2.0))))) / square);  // wilcoxTest.ts:852
   if (!((s > 0.0))) {
-    return 1.0;  // wilcoxTest.ts:854
-  }  // wilcoxTest.ts:854
-  double log = ((-s) * v);  // wilcoxTest.ts:855
+    return 1.0;  // wilcoxTest.ts:853
+  }  // wilcoxTest.ts:853
+  double log = ((-s) * v);  // wilcoxTest.ts:854
   for (double r : js::arg_copy(scores)) {
-    (log += (((s * r) - js::Math::LN2) + js::Math::log1p(js::Math::exp(((-s) * r)))));  // wilcoxTest.ts:856
-  }  // wilcoxTest.ts:856
-  return js::Math::exp(log);  // wilcoxTest.ts:857
+    (log += (((s * r) - js::Math::LN2) + js::Math::log1p(js::Math::exp(((-s) * r)))));  // wilcoxTest.ts:855
+  }  // wilcoxTest.ts:855
+  return js::Math::exp(log);  // wilcoxTest.ts:856
 }
 
-// wilcoxTest.ts:864
+// wilcoxTest.ts:863
 double rankSumTailBound(const js::Array<double>& scores, double w, double m, bool upper) {
-  double N = js::length(scores);  // wilcoxTest.ts:865
-  double total = 0.0;  // wilcoxTest.ts:866
+  double N = js::length(scores);  // wilcoxTest.ts:864
+  double total = 0.0;  // wilcoxTest.ts:865
   for (double r : js::arg_copy(scores)) {
-    (total += r);  // wilcoxTest.ts:867
-  }  // wilcoxTest.ts:867
-  double sum = (w + (((m * ((m + 1.0)))) / 2.0));  // wilcoxTest.ts:868
-  bool own = ((2.0 * m) <= N);  // wilcoxTest.ts:868
-  double k = (own ? m : (N - m));  // wilcoxTest.ts:868
-  double x = (own ? sum : (total - sum));  // wilcoxTest.ts:868
-  double mean = (total / N);  // wilcoxTest.ts:869
-  double sign = ((upper == own) ? 1.0 : (-1.0));  // wilcoxTest.ts:869
-  double excess = (sign * ((x - (k * mean))));  // wilcoxTest.ts:869
-  double square = 0.0;  // wilcoxTest.ts:870
+    (total += r);  // wilcoxTest.ts:866
+  }  // wilcoxTest.ts:866
+  double sum = (w + (((m * ((m + 1.0)))) / 2.0));  // wilcoxTest.ts:867
+  bool own = ((2.0 * m) <= N);  // wilcoxTest.ts:867
+  double k = (own ? m : (N - m));  // wilcoxTest.ts:867
+  double x = (own ? sum : (total - sum));  // wilcoxTest.ts:867
+  double mean = (total / N);  // wilcoxTest.ts:868
+  double sign = ((upper == own) ? 1.0 : (-1.0));  // wilcoxTest.ts:868
+  double excess = (sign * ((x - (k * mean))));  // wilcoxTest.ts:868
+  double square = 0.0;  // wilcoxTest.ts:869
   for (double r : js::arg_copy(scores)) {
-    (square += js::pow(((r - mean)), 2.0));  // wilcoxTest.ts:871
-  }  // wilcoxTest.ts:871
-  double s = (((excess * N)) / ((k * square)));  // wilcoxTest.ts:872
+    (square += js::pow(((r - mean)), 2.0));  // wilcoxTest.ts:870
+  }  // wilcoxTest.ts:870
+  double s = (((excess * N)) / ((k * square)));  // wilcoxTest.ts:871
   if ((!((s > 0.0)) || !js::Number::isFinite(s))) {
-    return 1.0;  // wilcoxTest.ts:873
-  }  // wilcoxTest.ts:873
-  double mgf = 0.0;  // wilcoxTest.ts:874
+    return 1.0;  // wilcoxTest.ts:872
+  }  // wilcoxTest.ts:872
+  double mgf = 0.0;  // wilcoxTest.ts:873
   for (double r : js::arg_copy(scores)) {
-    (mgf += js::Math::exp(((sign * s) * ((r - mean)))));  // wilcoxTest.ts:875
-  }  // wilcoxTest.ts:875
-  return js::Math::exp((((-s) * excess) + (k * js::Math::log((mgf / N)))));  // wilcoxTest.ts:876
+    (mgf += js::Math::exp(((sign * s) * ((r - mean)))));  // wilcoxTest.ts:874
+  }  // wilcoxTest.ts:874
+  return js::Math::exp((((-s) * excess) + (k * js::Math::log((mgf / N)))));  // wilcoxTest.ts:875
 }
 
-// wilcoxTest.ts:886
+// wilcoxTest.ts:885
 js::Array<double> shiftedValues(const js::Array<double>& x, double t, double tError, const js::Obj<::rs::htest::wilcoxTest::Context>& ctx) {
-  js::Array<double> e = js::cast<js::Array<double>>(x.map([&](double v) -> double { return (v - t); }));  // wilcoxTest.ts:887
+  js::Array<double> e = js::cast<js::Array<double>>(x.map([&](double v) -> double { return (v - t); }));  // wilcoxTest.ts:886
   if (e.some([&](double v) -> bool { return js::Number::isNaN(v); })) {
-    throw js::Error(js::String("cannot compute the exact confidence interval: the shifted data have undefined values (infinite observations)"));  // wilcoxTest.ts:889
-  }  // wilcoxTest.ts:888
+    throw js::Error(js::String("cannot compute the exact confidence interval: the shifted data have undefined values (infinite observations)"));  // wilcoxTest.ts:888
+  }  // wilcoxTest.ts:887
   if ((js::Number::isFinite(t) && e.some([&](double v, double i) -> bool { return (!js::Number::isFinite(v) && js::Number::isFinite(js::get(x, js::ii(i)))); }))) {
-    return ::rs::htest::wilcoxTest::resolved(js::arg_copy(js::cast<js::Array<double>>(x.map([&](double v) -> double { return ((v / 2.0) - (t / 2.0)); }))), x, t, tError, ctx, js::cast<js::Opt<double>>(0.5));  // wilcoxTest.ts:892
-  }  // wilcoxTest.ts:891
-  return ::rs::htest::wilcoxTest::resolved(e, x, t, tError, ctx);  // wilcoxTest.ts:894
+    return ::rs::htest::wilcoxTest::resolved(js::arg_copy(js::cast<js::Array<double>>(x.map([&](double v) -> double { return ((v / 2.0) - (t / 2.0)); }))), x, t, tError, ctx, js::cast<js::Opt<double>>(0.5));  // wilcoxTest.ts:891
+  }  // wilcoxTest.ts:890
+  return ::rs::htest::wilcoxTest::resolved(e, x, t, tError, ctx);  // wilcoxTest.ts:893
 }
 
-// wilcoxTest.ts:902
+// wilcoxTest.ts:901
 js::Obj<::rs::htest::wilcoxTest::CIPart> signedRankConditionalCI(const js::Array<double>& x, const js::Obj<::rs::htest::wilcoxTest::Context>& ctx) {
-  double n = js::length(x);  // wilcoxTest.ts:903
+  double n = js::length(x);  // wilcoxTest.ts:902
   auto at = [&](double t, double tError) -> js::Obj<::rs::htest::wilcoxTest::Shifted> {
-  js::Array<double> e = ::rs::htest::wilcoxTest::shiftedValues(js::arg_copy(x), t, tError, js::arg_copy(ctx));  // wilcoxTest.ts:905
-  auto __d60 = ::rs::htest::wilcoxTest::ranksAndKey(js::cast<js::Array<double>>(e.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))));  // wilcoxTest.ts:906
+  js::Array<double> e = ::rs::htest::wilcoxTest::shiftedValues(js::arg_copy(x), t, tError, js::arg_copy(ctx));  // wilcoxTest.ts:904
+  auto __d60 = ::rs::htest::wilcoxTest::ranksAndKey(js::cast<js::Array<double>>(e.map(std::function<double(double)>([](double v) { return js::Math::abs(v); }))));  // wilcoxTest.ts:905
   js::Array<double> ranks = js::deref(__d60, "ranks")->ranks;
   js::String key = js::deref(__d60, "key")->key;
-  double v = 0.0;  // wilcoxTest.ts:907
-  double zeros = 0.0;  // wilcoxTest.ts:908
+  double v = 0.0;  // wilcoxTest.ts:906
+  double zeros = 0.0;  // wilcoxTest.ts:907
   for (double i = 0.0; (i < n); i++) {
     if ((js::get(e, js::ii(i)) > 0.0)) {
-      (v += js::get(ranks, js::ii(i)));  // wilcoxTest.ts:910
-    }  // wilcoxTest.ts:910
+      (v += js::get(ranks, js::ii(i)));  // wilcoxTest.ts:909
+    }  // wilcoxTest.ts:909
     else {
       if (js::seq(js::get_opt(e, js::ii(i)), 0.0)) {
-        zeros++;  // wilcoxTest.ts:911
-      }  // wilcoxTest.ts:911
+        zeros++;  // wilcoxTest.ts:910
+      }  // wilcoxTest.ts:910
     }
-  }  // wilcoxTest.ts:909
-  return [&]() { auto __o61 = js::make<::rs::htest::wilcoxTest::Shifted>(); __o61->stat = v; __o61->scores = ((zeros == 0.0) ? ranks : ranks.filter([&](double _u, double i) -> bool { return !js::seq(js::get_opt(e, js::ii(i)), 0.0); })); __o61->key = js::concat(zeros, js::String(";"), key); return __o61; }();  // wilcoxTest.ts:913
-};  // wilcoxTest.ts:904
-  return [&]() -> js::Obj<::rs::htest::wilcoxTest::CIPart> { auto __arg64 = js::arg_copy(::rs::htest::wilcoxTest::walshRounded(x, js::arg_copy(js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o62 = js::deref(ctx, "errors")->errors; if (js::is_nullish(__o62)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o62), "x")->x); }(), [&]() { return js::cast<js::Array<double>>(x.map([&]() -> double { return 0.0; })); })))); auto __arg65 = at; auto __arg66 = std::function<js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>(js::Array<double>)>(::rs::htest::core::scoreDistribution::signedScoreDistribution); auto __arg67 = [&](js::Array<double> s) -> double { return ::rs::htest::wilcoxTest::checkedCost(js::arg_copy(::rs::htest::core::scoreDistribution::signedScoreCost(s)), js::arg_copy(js::String("interval"))); }; auto __arg68 = std::function<double(js::Array<double>, double, bool)>(::rs::htest::wilcoxTest::signedTailBound); auto __arg69 = js::arg_copy([&]() { auto __o63 = js::make<::rs::_anon::weightedMeanSd_Result>(); __o63->mean = (((n * ((n + 1.0)))) / 4.0); __o63->sd = js::Math::sqrt(((((n * ((n + 1.0))) * (((2.0 * n) + 1.0)))) / 24.0)); return __o63; }()); auto __arg70 = n; auto __arg71 = ctx; auto __arg72 = js::arg_copy(js::String("(pseudo)median")); return ::rs::htest::wilcoxTest::conditionalCI(__arg64, __arg65, __arg66, __arg67, __arg68, __arg69, __arg70, __arg71, __arg72); }();  // wilcoxTest.ts:915
+  }  // wilcoxTest.ts:908
+  return [&]() { auto __o61 = js::make<::rs::htest::wilcoxTest::Shifted>(); __o61->stat = v; __o61->scores = ((zeros == 0.0) ? ranks : ranks.filter([&](double _u, double i) -> bool { return !js::seq(js::get_opt(e, js::ii(i)), 0.0); })); __o61->key = js::concat(zeros, js::String(";"), key); return __o61; }();  // wilcoxTest.ts:912
+};  // wilcoxTest.ts:903
+  return [&]() -> js::Obj<::rs::htest::wilcoxTest::CIPart> { auto __arg64 = js::arg_copy(::rs::htest::wilcoxTest::walshRounded(x, js::arg_copy(js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o62 = js::deref(ctx, "errors")->errors; if (js::is_nullish(__o62)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o62), "x")->x); }(), [&]() { return js::cast<js::Array<double>>(x.map([&]() -> double { return 0.0; })); })))); auto __arg65 = at; auto __arg66 = std::function<js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution>(js::Array<double>)>(::rs::htest::core::scoreDistribution::signedScoreDistribution); auto __arg67 = [&](js::Array<double> s) -> double { return ::rs::htest::wilcoxTest::checkedCost(js::arg_copy(::rs::htest::core::scoreDistribution::signedScoreCost(s)), js::arg_copy(js::String("interval"))); }; auto __arg68 = std::function<double(js::Array<double>, double, bool)>(::rs::htest::wilcoxTest::signedTailBound); auto __arg69 = js::arg_copy([&]() { auto __o63 = js::make<::rs::_anon::weightedMeanSd_Result>(); __o63->mean = (((n * ((n + 1.0)))) / 4.0); __o63->sd = js::Math::sqrt(((((n * ((n + 1.0))) * (((2.0 * n) + 1.0)))) / 24.0)); return __o63; }()); auto __arg70 = n; auto __arg71 = ctx; auto __arg72 = js::arg_copy(js::String("(pseudo)median")); return ::rs::htest::wilcoxTest::conditionalCI(__arg64, __arg65, __arg66, __arg67, __arg68, __arg69, __arg70, __arg71, __arg72); }();  // wilcoxTest.ts:914
 }
 
-// wilcoxTest.ts:932
+// wilcoxTest.ts:931
 js::Obj<::rs::htest::wilcoxTest::CIPart> signedRankNormalCI(const js::Array<double>& x0, const js::Obj<::rs::htest::wilcoxTest::Context>& ctx) {
-  auto __d73 = ctx;  // wilcoxTest.ts:933
+  auto __d73 = ctx;  // wilcoxTest.ts:932
   js::String alternative = js::deref(__d73, "alternative")->alternative;
   double confLevel = js::deref(__d73, "confLevel")->confLevel;
   js::Opt<double> tolRoot = js::deref(__d73, "tolRoot")->tolRoot;
-  bool correct = (js::deref(ctx, "correct")->correct >= 0.0);  // wilcoxTest.ts:934
-  double n = js::length(x0);  // wilcoxTest.ts:935
+  bool correct = (js::deref(ctx, "correct")->correct >= 0.0);  // wilcoxTest.ts:933
+  double n = js::length(x0);  // wilcoxTest.ts:934
   if ((n == 0.0)) {
-    return ::rs::htest::wilcoxTest::noInterval(alternative, js::NaN);  // wilcoxTest.ts:936
-  }  // wilcoxTest.ts:936
-  auto __d74 = ctx;  // wilcoxTest.ts:938
+    return ::rs::htest::wilcoxTest::noInterval(alternative, js::NaN);  // wilcoxTest.ts:935
+  }  // wilcoxTest.ts:935
+  auto __d74 = ctx;  // wilcoxTest.ts:937
   js::Opt<js::Obj<::rs::htest::wilcoxTest::Errors>> errors = js::deref(__d74, "errors")->errors;
-  js::Array<double> x = (js::truthy([&]() -> js::Opt<bool> { auto __o75 = errors; if (js::is_nullish(__o75)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o75), "computed")->computed); }()) ? ::rs::internal::roundingTies::tieRounded([&]() { auto __o76 = js::make<::rs::internal::roundingTies::Rounded>(); __o76->value = js::array_lit<double>{js::spread(x0)}.a; __o76->error = js::deref(js::opt_ref(errors), "x")->x; return __o76; }()) : x0);  // wilcoxTest.ts:939
-  double lo = ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // wilcoxTest.ts:940
-  double hi = ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // wilcoxTest.ts:941
+  js::Array<double> x = (js::truthy([&]() -> js::Opt<bool> { auto __o75 = errors; if (js::is_nullish(__o75)) return js::cast<js::Opt<bool>>(js::undefined); return js::cast<js::Opt<bool>>(js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o75), "computed")->computed); }()) ? ::rs::internal::roundingTies::tieRounded([&]() { auto __o76 = js::make<::rs::internal::roundingTies::Rounded>(); __o76->value = js::array_lit<double>{js::spread(x0)}.a; __o76->error = js::deref(js::opt_ref(errors), "x")->x; return __o76; }()) : x0);  // wilcoxTest.ts:938
+  double lo = ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // wilcoxTest.ts:939
+  double hi = ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x));  // wilcoxTest.ts:940
   auto shifted = [&](double d, bool tied) -> js::Array<double> {
-  js::Array<double> e = js::cast<js::Array<double>>(x.map([&](double v) -> double { return (v - d); }));  // wilcoxTest.ts:947
-  return ((tied ? ::rs::htest::wilcoxTest::resolved(e, x, d, js::nullish<double>([&]() -> js::Opt<double> { auto __o78 = [&]() -> js::Opt<js::Array<double>> { auto __o77 = errors; if (js::is_nullish(__o77)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o77), "x")->x); }(); if (js::is_nullish(__o78)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o78), x.indexOf(d)); }(), [&]() { return 0.0; }), js::arg_copy(ctx)) : e)).filter([&](double v) -> bool { return (v != 0.0); });  // wilcoxTest.ts:948
-};  // wilcoxTest.ts:946
-  bool constant = ((lo == hi) || (((js::Number::isFinite(lo) && js::Number::isFinite(hi)) && (js::length(js::fn_of(shifted, "shifted")(lo, true)) == 0.0))));  // wilcoxTest.ts:951
+  js::Array<double> e = js::cast<js::Array<double>>(x.map([&](double v) -> double { return (v - d); }));  // wilcoxTest.ts:946
+  return ((tied ? ::rs::htest::wilcoxTest::resolved(e, x, d, js::nullish<double>([&]() -> js::Opt<double> { auto __o78 = [&]() -> js::Opt<js::Array<double>> { auto __o77 = errors; if (js::is_nullish(__o77)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o77), "x")->x); }(); if (js::is_nullish(__o78)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o78), x.indexOf(d)); }(), [&]() { return 0.0; }), js::arg_copy(ctx)) : e)).filter([&](double v) -> bool { return (v != 0.0); });  // wilcoxTest.ts:947
+};  // wilcoxTest.ts:945
+  bool constant = ((lo == hi) || (((js::Number::isFinite(lo) && js::Number::isFinite(hi)) && (js::length(js::fn_of(shifted, "shifted")(lo, true)) == 0.0))));  // wilcoxTest.ts:950
   if ((((!js::Number::isFinite(lo) || !js::Number::isFinite(hi)) || (n == 1.0)) || constant)) {
     if ((js::Number::isFinite(lo) && constant)) {
-      js::deref(js::deref(ctx, "warnings")->warnings, "add")->add(js::String("cannot compute confidence interval when all observations are zero or tied"));  // wilcoxTest.ts:954
-    }  // wilcoxTest.ts:954
-    return ::rs::htest::wilcoxTest::noInterval(alternative, ::rs::internal::extremes::midpoint(lo, hi), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("midrange"))));  // wilcoxTest.ts:955
-  }  // wilcoxTest.ts:952
+      js::deref(js::deref(ctx, "warnings")->warnings, "add")->add(js::String("cannot compute confidence interval when all observations are zero or tied"));  // wilcoxTest.ts:953
+    }  // wilcoxTest.ts:953
+    return ::rs::htest::wilcoxTest::noInterval(alternative, ::rs::internal::extremes::midpoint(lo, hi), js::arg_copy(js::cast<js::Opt<js::String>>(js::String("midrange"))));  // wilcoxTest.ts:954
+  }  // wilcoxTest.ts:951
   auto stat = [&](double d, bool corr, js::Opt<bool> tied__arg) -> double {
   bool tied = js::defaulted<bool>(tied__arg, [&]() { return false; });
-  auto __d79 = ::rs::htest::wilcoxTest::signedRankStat(js::arg_copy(js::fn_of(shifted, "shifted")(d, tied)));  // wilcoxTest.ts:958
+  auto __d79 = ::rs::htest::wilcoxTest::signedRankStat(js::arg_copy(js::fn_of(shifted, "shifted")(d, tied)));  // wilcoxTest.ts:957
   double centre = std::get<1>(__d79);
   double sigma = std::get<2>(__d79);
-  return (((centre - ::rs::htest::wilcoxTest::correction(centre, alternative, corr))) / sigma);  // wilcoxTest.ts:959
-};  // wilcoxTest.ts:957
-  double sLo = js::fn_of(stat, "stat")(lo, correct, js::cast<js::Opt<bool>>(true));  // wilcoxTest.ts:961
-  double sHi = js::fn_of(stat, "stat")(hi, correct, js::cast<js::Opt<bool>>(true));  // wilcoxTest.ts:962
-  auto zUpper = [&](double p) -> double { return (-js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(p)))); };  // wilcoxTest.ts:963
+  return (((centre - ::rs::htest::wilcoxTest::correction(centre, alternative, corr))) / sigma);  // wilcoxTest.ts:958
+};  // wilcoxTest.ts:956
+  double sLo = js::fn_of(stat, "stat")(lo, correct, js::cast<js::Opt<bool>>(true));  // wilcoxTest.ts:960
+  double sHi = js::fn_of(stat, "stat")(hi, correct, js::cast<js::Opt<bool>>(true));  // wilcoxTest.ts:961
+  auto zUpper = [&](double p) -> double { return (-js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(p)))); };  // wilcoxTest.ts:962
   auto reachable = [&](double a) -> bool {
   if ((alternative == std::string_view("greater", 7))) {
-    return !((sLo < js::fn_of(zUpper, "zUpper")(a)));  // wilcoxTest.ts:965
-  }  // wilcoxTest.ts:965
+    return !((sLo < js::fn_of(zUpper, "zUpper")(a)));  // wilcoxTest.ts:964
+  }  // wilcoxTest.ts:964
   if ((alternative == std::string_view("less", 4))) {
-    return !((sHi > js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((a / 2.0)))))));  // wilcoxTest.ts:966
-  }  // wilcoxTest.ts:966
-  return (!((sLo < js::fn_of(zUpper, "zUpper")((a / 2.0)))) && !((sHi > js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((a / 2.0))))))));  // wilcoxTest.ts:967
-};  // wilcoxTest.ts:964
-  double a = (1.0 - confLevel);  // wilcoxTest.ts:969
-  bool enlarged = false;  // wilcoxTest.ts:970
+    return !((sHi > js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((a / 2.0)))))));  // wilcoxTest.ts:965
+  }  // wilcoxTest.ts:965
+  return (!((sLo < js::fn_of(zUpper, "zUpper")((a / 2.0)))) && !((sHi > js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((a / 2.0))))))));  // wilcoxTest.ts:966
+};  // wilcoxTest.ts:963
+  double a = (1.0 - confLevel);  // wilcoxTest.ts:968
+  bool enlarged = false;  // wilcoxTest.ts:969
   while ((!js::fn_of(reachable, "reachable")(a) && (a < 1.0))) {
-    (a *= 2.0);  // wilcoxTest.ts:972
-    (enlarged = true);  // wilcoxTest.ts:973
-  }  // wilcoxTest.ts:971
+    (a *= 2.0);  // wilcoxTest.ts:971
+    (enlarged = true);  // wilcoxTest.ts:972
+  }  // wilcoxTest.ts:970
   if (enlarged) {
-    js::deref(js::deref(ctx, "warnings")->warnings, "add")->add(js::String("requested conf.level not achievable"));  // wilcoxTest.ts:975
-  }  // wilcoxTest.ts:975
-  double tol = ::rs::htest::wilcoxTest::rootTolerance(tolRoot, lo, hi);  // wilcoxTest.ts:976
-  auto crossing = [&](double z, js::Opt<bool> corr__arg, js::Opt<std::array<double, 2>> ends__arg) -> double { bool corr = js::defaulted<bool>(corr__arg, [&]() { return correct; }); std::array<double, 2> ends = js::defaulted<std::array<double, 2>>(ends__arg, [&]() { return std::array<double, 2>{sLo, sHi}; }); return ::rs::internal::uniroot::uniroot([&](double d) -> double { return (js::fn_of(stat, "stat")(d, corr, js::hole<js::Opt<bool>>()) - z); }, lo, hi, js::cast<js::Opt<js::Obj<::rs::internal::uniroot::UnirootOptions>>>([&]() { auto __o80 = js::make<::rs::internal::uniroot::UnirootOptions>(); __o80->tol = js::cast<js::Opt<double>>(tol); __o80->fLower = js::cast<js::Opt<double>>([&]() -> double { auto __arg81 = (js::fn_of(stat, "stat")(lo, corr, js::hole<js::Opt<bool>>()) - z); auto __arg82 = (ends[0] - z); return ::rs::internal::roundingTies::startValue(__arg81, __arg82); }()); __o80->fUpper = js::cast<js::Opt<double>>([&]() -> double { auto __arg83 = (js::fn_of(stat, "stat")(hi, corr, js::hole<js::Opt<bool>>()) - z); auto __arg84 = (ends[1] - z); return ::rs::internal::roundingTies::startValue(__arg83, __arg84); }()); return __o80; }())); };  // wilcoxTest.ts:977
-  std::array<double, 2> confInt = js::hole<std::array<double, 2>>();  // wilcoxTest.ts:981
+    js::deref(js::deref(ctx, "warnings")->warnings, "add")->add(js::String("requested conf.level not achievable"));  // wilcoxTest.ts:974
+  }  // wilcoxTest.ts:974
+  double tol = ::rs::htest::wilcoxTest::rootTolerance(tolRoot, lo, hi);  // wilcoxTest.ts:975
+  auto crossing = [&](double z, js::Opt<bool> corr__arg, js::Opt<std::array<double, 2>> ends__arg) -> double { bool corr = js::defaulted<bool>(corr__arg, [&]() { return correct; }); std::array<double, 2> ends = js::defaulted<std::array<double, 2>>(ends__arg, [&]() { return std::array<double, 2>{sLo, sHi}; }); return ::rs::internal::uniroot::uniroot([&](double d) -> double { return (js::fn_of(stat, "stat")(d, corr, js::hole<js::Opt<bool>>()) - z); }, lo, hi, js::cast<js::Opt<js::Obj<::rs::internal::uniroot::UnirootOptions>>>([&]() { auto __o80 = js::make<::rs::internal::uniroot::UnirootOptions>(); __o80->tol = js::cast<js::Opt<double>>(tol); __o80->fLower = js::cast<js::Opt<double>>([&]() -> double { auto __arg81 = (js::fn_of(stat, "stat")(lo, corr, js::hole<js::Opt<bool>>()) - z); auto __arg82 = (ends[0] - z); return ::rs::internal::roundingTies::startValue(__arg81, __arg82); }()); __o80->fUpper = js::cast<js::Opt<double>>([&]() -> double { auto __arg83 = (js::fn_of(stat, "stat")(hi, corr, js::hole<js::Opt<bool>>()) - z); auto __arg84 = (ends[1] - z); return ::rs::internal::roundingTies::startValue(__arg83, __arg84); }()); return __o80; }())); };  // wilcoxTest.ts:976
+  std::array<double, 2> confInt = js::hole<std::array<double, 2>>();  // wilcoxTest.ts:980
   if ((a >= 1.0)) {
-    double med = ::rs::htest::wilcoxTest::sortedMedian(js::arg_copy(js::array_lit<double>{js::spread(x)}.a.sort(js::cast<js::Opt<std::function<double(double, double)>>>(std::function<double(double, double)>(::rs::htest::wilcoxTest::ascending)))));  // wilcoxTest.ts:983
-    (confInt = ::rs::htest::wilcoxTest::shape(alternative, med, med));  // wilcoxTest.ts:984
-  }  // wilcoxTest.ts:982
+    double med = ::rs::htest::wilcoxTest::sortedMedian(js::arg_copy(js::array_lit<double>{js::spread(x)}.a.sort(js::cast<js::Opt<std::function<double(double, double)>>>(std::function<double(double, double)>(::rs::htest::wilcoxTest::ascending)))));  // wilcoxTest.ts:982
+    (confInt = ::rs::htest::wilcoxTest::shape(alternative, med, med));  // wilcoxTest.ts:983
+  }  // wilcoxTest.ts:981
   else {
     if ((alternative == std::string_view("greater", 7))) {
-      (confInt = std::array<double, 2>{js::fn_of(crossing, "crossing")(js::fn_of(zUpper, "zUpper")(a), js::hole<js::Opt<bool>>(), js::hole<js::Opt<std::array<double, 2>>>()), js::Infinity});  // wilcoxTest.ts:985
-    }  // wilcoxTest.ts:985
+      (confInt = std::array<double, 2>{js::fn_of(crossing, "crossing")(js::fn_of(zUpper, "zUpper")(a), js::hole<js::Opt<bool>>(), js::hole<js::Opt<std::array<double, 2>>>()), js::Infinity});  // wilcoxTest.ts:984
+    }  // wilcoxTest.ts:984
     else {
       if ((alternative == std::string_view("less", 4))) {
-        (confInt = std::array<double, 2>{(-js::Infinity), js::fn_of(crossing, "crossing")(js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(a))), js::hole<js::Opt<bool>>(), js::hole<js::Opt<std::array<double, 2>>>())});  // wilcoxTest.ts:986
-      }  // wilcoxTest.ts:986
+        (confInt = std::array<double, 2>{(-js::Infinity), js::fn_of(crossing, "crossing")(js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(a))), js::hole<js::Opt<bool>>(), js::hole<js::Opt<std::array<double, 2>>>())});  // wilcoxTest.ts:985
+      }  // wilcoxTest.ts:985
       else {
-        (confInt = std::array<double, 2>{js::fn_of(crossing, "crossing")(js::fn_of(zUpper, "zUpper")((a / 2.0)), js::hole<js::Opt<bool>>(), js::hole<js::Opt<std::array<double, 2>>>()), js::fn_of(crossing, "crossing")(js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((a / 2.0))))), js::hole<js::Opt<bool>>(), js::hole<js::Opt<std::array<double, 2>>>())});  // wilcoxTest.ts:987
+        (confInt = std::array<double, 2>{js::fn_of(crossing, "crossing")(js::fn_of(zUpper, "zUpper")((a / 2.0)), js::hole<js::Opt<bool>>(), js::hole<js::Opt<std::array<double, 2>>>()), js::fn_of(crossing, "crossing")(js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((a / 2.0))))), js::hole<js::Opt<bool>>(), js::hole<js::Opt<std::array<double, 2>>>())});  // wilcoxTest.ts:986
       }
     }
   }
-  double estimate = js::fn_of(crossing, "crossing")(0.0, js::cast<js::Opt<bool>>(false), js::cast<js::Opt<std::array<double, 2>>>(std::array<double, 2>{js::fn_of(stat, "stat")(lo, false, js::cast<js::Opt<bool>>(true)), js::fn_of(stat, "stat")(hi, false, js::cast<js::Opt<bool>>(true))}));  // wilcoxTest.ts:988
-  return [&]() { auto __o85 = js::make<::rs::htest::wilcoxTest::CIPart>(); __o85->confInt = confInt; __o85->confLevel = (enlarged ? (1.0 - js::Math::min(1.0, a)) : confLevel); __o85->estimate = js::cast<js::Opt<double>>(estimate); __o85->estimateNames = js::cast<js::Opt<js::String>>(js::String("(pseudo)median")); return __o85; }();  // wilcoxTest.ts:989
+  double estimate = js::fn_of(crossing, "crossing")(0.0, js::cast<js::Opt<bool>>(false), js::cast<js::Opt<std::array<double, 2>>>(std::array<double, 2>{js::fn_of(stat, "stat")(lo, false, js::cast<js::Opt<bool>>(true)), js::fn_of(stat, "stat")(hi, false, js::cast<js::Opt<bool>>(true))}));  // wilcoxTest.ts:987
+  return [&]() { auto __o85 = js::make<::rs::htest::wilcoxTest::CIPart>(); __o85->confInt = confInt; __o85->confLevel = (enlarged ? (1.0 - js::Math::min(1.0, a)) : confLevel); __o85->estimate = js::cast<js::Opt<double>>(estimate); __o85->estimateNames = js::cast<js::Opt<js::String>>(js::String("(pseudo)median")); return __o85; }();  // wilcoxTest.ts:988
 }
 
-// wilcoxTest.ts:1000
+// wilcoxTest.ts:999
 std::tuple<double, double, double, bool> rankSumFromRanks(const js::Obj<::rs::_anon::rankSumFromRanks_arg0>& __param0, double nx) {
   js::Array<double> r = js::deref(__param0, "ranks")->ranks;
   js::Array<double> sizes = js::defaulted<js::Array<double>>(js::deref(__param0, "ties")->ties, [&]() { return ::rs::internal::summary::tieCounts(r); });
-  double N = js::length(r);  // wilcoxTest.ts:1001
-  double ny = (N - nx);  // wilcoxTest.ts:1002
-  double s = 0.0;  // wilcoxTest.ts:1003
+  double N = js::length(r);  // wilcoxTest.ts:1000
+  double ny = (N - nx);  // wilcoxTest.ts:1001
+  double s = 0.0;  // wilcoxTest.ts:1002
   for (double i = 0.0; (i < nx); i++) {
-    (s += js::get(r, js::ii(i)));  // wilcoxTest.ts:1004
-  }  // wilcoxTest.ts:1004
-  double W = (s - (((nx * ((nx + 1.0)))) / 2.0));  // wilcoxTest.ts:1005
-  double ties = 0.0;  // wilcoxTest.ts:1006
+    (s += js::get(r, js::ii(i)));  // wilcoxTest.ts:1003
+  }  // wilcoxTest.ts:1003
+  double W = (s - (((nx * ((nx + 1.0)))) / 2.0));  // wilcoxTest.ts:1004
+  double ties = 0.0;  // wilcoxTest.ts:1005
   for (double t : js::arg_copy(sizes)) {
-    (ties += (((t * t) * t) - t));  // wilcoxTest.ts:1007
-  }  // wilcoxTest.ts:1007
-  double sigma = js::Math::sqrt((((((nx * ny)) / 12.0)) * (((N + 1.0) - (ties / ((N * ((N - 1.0)))))))));  // wilcoxTest.ts:1008
-  return std::tuple<double, double, double, bool>{W, (W - (((nx * ny)) / 2.0)), sigma, (ties > 0.0)};  // wilcoxTest.ts:1009
+    (ties += (((t * t) * t) - t));  // wilcoxTest.ts:1006
+  }  // wilcoxTest.ts:1006
+  double sigma = js::Math::sqrt((((((nx * ny)) / 12.0)) * (((N + 1.0) - (ties / ((N * ((N - 1.0)))))))));  // wilcoxTest.ts:1007
+  return std::tuple<double, double, double, bool>{W, (W - (((nx * ny)) / 2.0)), sigma, (ties > 0.0)};  // wilcoxTest.ts:1008
 }
 
-// wilcoxTest.ts:1018
+// wilcoxTest.ts:1017
 js::Array<double> pooledRanksHalf(const js::Array<double>& h, const js::Array<double>& y) {
-  double nx = js::length(h);  // wilcoxTest.ts:1019
-  double N = (nx + js::length(y));  // wilcoxTest.ts:1020
+  double nx = js::length(h);  // wilcoxTest.ts:1018
+  double N = (nx + js::length(y));  // wilcoxTest.ts:1019
   auto cmpHalf = [&](double hv, double v) -> double {
-  double w = ((((hv == 0.0) || !js::Number::isFinite(hv)) || !js::Number::isFinite(v)) ? v : (v / 2.0));  // wilcoxTest.ts:1023
-  return ((hv < w) ? (-1.0) : ((hv > w) ? 1.0 : 0.0));  // wilcoxTest.ts:1024
-};  // wilcoxTest.ts:1022
+  double w = ((((hv == 0.0) || !js::Number::isFinite(hv)) || !js::Number::isFinite(v)) ? v : (v / 2.0));  // wilcoxTest.ts:1022
+  return ((hv < w) ? (-1.0) : ((hv > w) ? 1.0 : 0.0));  // wilcoxTest.ts:1023
+};  // wilcoxTest.ts:1021
   auto cmp = [&](double a, double b) -> double {
   if (((a < nx) && (b < nx))) {
-    return ((js::get(h, a) < js::get(h, b)) ? (-1.0) : ((js::get(h, a) > js::get(h, b)) ? 1.0 : 0.0));  // wilcoxTest.ts:1027
-  }  // wilcoxTest.ts:1027
+    return ((js::get(h, a) < js::get(h, b)) ? (-1.0) : ((js::get(h, a) > js::get(h, b)) ? 1.0 : 0.0));  // wilcoxTest.ts:1026
+  }  // wilcoxTest.ts:1026
   if (((a >= nx) && (b >= nx))) {
-    return ((js::get(y, (a - nx)) < js::get(y, (b - nx))) ? (-1.0) : ((js::get(y, (a - nx)) > js::get(y, (b - nx))) ? 1.0 : 0.0));  // wilcoxTest.ts:1028
-  }  // wilcoxTest.ts:1028
-  return ((a < nx) ? js::fn_of(cmpHalf, "cmpHalf")(js::get(h, a), js::get(y, (b - nx))) : (-js::fn_of(cmpHalf, "cmpHalf")(js::get(h, b), js::get(y, (a - nx)))));  // wilcoxTest.ts:1029
-};  // wilcoxTest.ts:1026
-  js::Array<double> idx = js::Array_from_length<double>(N, [&](js::Value _u, double i) -> double { return i; });  // wilcoxTest.ts:1031
-  idx.sort([&](double a, double b) -> double { return js::logical_or<double>(js::fn_of(cmp, "cmp")(a, b), [&]() { return (a - b); }); });  // wilcoxTest.ts:1032
-  js::Array<double> r = js::Array<double>::of_length(N);  // wilcoxTest.ts:1033
-  double i = 0.0;  // wilcoxTest.ts:1034
+    return ((js::get(y, (a - nx)) < js::get(y, (b - nx))) ? (-1.0) : ((js::get(y, (a - nx)) > js::get(y, (b - nx))) ? 1.0 : 0.0));  // wilcoxTest.ts:1027
+  }  // wilcoxTest.ts:1027
+  return ((a < nx) ? js::fn_of(cmpHalf, "cmpHalf")(js::get(h, a), js::get(y, (b - nx))) : (-js::fn_of(cmpHalf, "cmpHalf")(js::get(h, b), js::get(y, (a - nx)))));  // wilcoxTest.ts:1028
+};  // wilcoxTest.ts:1025
+  js::Array<double> idx = js::Array_from_length<double>(N, [&](js::Value _u, double i) -> double { return i; });  // wilcoxTest.ts:1030
+  idx.sort([&](double a, double b) -> double { return js::logical_or<double>(js::fn_of(cmp, "cmp")(a, b), [&]() { return (a - b); }); });  // wilcoxTest.ts:1031
+  js::Array<double> r = js::Array<double>::of_length(N);  // wilcoxTest.ts:1032
+  double i = 0.0;  // wilcoxTest.ts:1033
   while ((i < N)) {
-    double j = i;  // wilcoxTest.ts:1036
+    double j = i;  // wilcoxTest.ts:1035
     while ((((j + 1.0) < N) && (js::fn_of(cmp, "cmp")(js::get(idx, js::ii((j + 1.0))), js::get(idx, js::ii(i))) == 0.0))) {
-      j++;  // wilcoxTest.ts:1037
-    }  // wilcoxTest.ts:1037
-    double avg = ((((i + j) + 2.0)) / 2.0);  // wilcoxTest.ts:1038
+      j++;  // wilcoxTest.ts:1036
+    }  // wilcoxTest.ts:1036
+    double avg = ((((i + j) + 2.0)) / 2.0);  // wilcoxTest.ts:1037
     for (double k = i; (k <= j); k++) {
-      (js::ref(r, js::get(idx, js::ii(k))) = avg);  // wilcoxTest.ts:1039
-    }  // wilcoxTest.ts:1039
-    (i = (j + 1.0));  // wilcoxTest.ts:1040
-  }  // wilcoxTest.ts:1035
-  return r;  // wilcoxTest.ts:1042
+      (js::ref(r, js::get(idx, js::ii(k))) = avg);  // wilcoxTest.ts:1038
+    }  // wilcoxTest.ts:1038
+    (i = (j + 1.0));  // wilcoxTest.ts:1039
+  }  // wilcoxTest.ts:1034
+  return r;  // wilcoxTest.ts:1041
 }
 
-// wilcoxTest.ts:1051
+// wilcoxTest.ts:1050
 js::Obj<::rs::_anon::pooledRanksAndKey_Result> pooledRanksAndKey(const js::Array<double>& x, const js::Array<double>& y, double d, double dError, const js::Opt<js::Obj<::rs::htest::wilcoxTest::Errors>>& errors) {
-  js::Array<double> e = js::cast<js::Array<double>>(x.map([&](double v) -> double { return (v - d); }));  // wilcoxTest.ts:1052
+  js::Array<double> e = js::cast<js::Array<double>>(x.map([&](double v) -> double { return (v - d); }));  // wilcoxTest.ts:1051
   if (e.some([&](double v) -> bool { return js::Number::isNaN(v); })) {
-    js::Array<std::array<double, 2>> keep = js::cast<js::Array<std::array<double, 2>>>(e.map([&](double v, double i) -> std::array<double, 2> { return std::array<double, 2>{v, i}; })).filter([&](std::array<double, 2> __p86) -> bool { double v = __p86[0]; return !js::Number::isNaN(v); });  // wilcoxTest.ts:1054
-    js::Array<double> xk = js::cast<js::Array<double>>(keep.map([&](std::array<double, 2> __p87) -> double { double i = __p87[1]; return js::get(x, i); }));  // wilcoxTest.ts:1055
-    js::Array<double> rk = ::rs::htest::wilcoxTest::rank(js::arg_copy([&]() -> js::Array<double> { auto __arg91 = js::arg_copy(js::cast<js::Array<double>>(keep.map([&](std::array<double, 2> __p88) -> double { double v = __p88[0]; return v; }))); auto __arg92 = xk; auto __arg93 = y; auto __arg94 = d; auto __arg95 = dError; auto __arg96 = js::arg_copy(js::logical_and<js::Opt<js::Obj<::rs::htest::wilcoxTest::Errors>>>(errors, [&]() { return js::cast<js::Opt<js::Obj<::rs::htest::wilcoxTest::Errors>>>([&]() { auto __o89 = js::make<::rs::htest::wilcoxTest::Errors>(); js::spread_fields(__o89, errors); __o89->x = js::cast<js::Array<double>>(keep.map([&](std::array<double, 2> __p90) -> double { double i = __p90[1]; return js::get(js::deref(js::opt_ref(errors), "x")->x, i); })); return __o89; }()); })); return ::rs::htest::wilcoxTest::resolvedPooled(__arg91, __arg92, __arg93, __arg94, __arg95, __arg96); }()));  // wilcoxTest.ts:1056
-    js::Array<double> r = js::Array<double>::of_length((js::length(x) + js::length(y)));  // wilcoxTest.ts:1057
-    keep.forEach([&](std::array<double, 2> __p97, double k) -> double { double i = __p97[1]; return ((js::ref(r, i) = js::get(rk, js::ii(k)))); });  // wilcoxTest.ts:1058
-    y.forEach([&](double _u, double j) -> double { return ((js::ref(r, js::ii((js::length(x) + j))) = js::get(rk, js::ii((js::length(keep) + j))))); });  // wilcoxTest.ts:1059
-    double next = (js::length(keep) + js::length(y));  // wilcoxTest.ts:1060
+    js::Array<std::array<double, 2>> keep = js::cast<js::Array<std::array<double, 2>>>(e.map([&](double v, double i) -> std::array<double, 2> { return std::array<double, 2>{v, i}; })).filter([&](std::array<double, 2> __p86) -> bool { double v = __p86[0]; return !js::Number::isNaN(v); });  // wilcoxTest.ts:1053
+    js::Array<double> xk = js::cast<js::Array<double>>(keep.map([&](std::array<double, 2> __p87) -> double { double i = __p87[1]; return js::get(x, i); }));  // wilcoxTest.ts:1054
+    js::Array<double> rk = ::rs::htest::wilcoxTest::rank(js::arg_copy([&]() -> js::Array<double> { auto __arg91 = js::arg_copy(js::cast<js::Array<double>>(keep.map([&](std::array<double, 2> __p88) -> double { double v = __p88[0]; return v; }))); auto __arg92 = xk; auto __arg93 = y; auto __arg94 = d; auto __arg95 = dError; auto __arg96 = js::arg_copy(js::logical_and<js::Opt<js::Obj<::rs::htest::wilcoxTest::Errors>>>(errors, [&]() { return js::cast<js::Opt<js::Obj<::rs::htest::wilcoxTest::Errors>>>([&]() { auto __o89 = js::make<::rs::htest::wilcoxTest::Errors>(); js::spread_fields(__o89, errors); __o89->x = js::cast<js::Array<double>>(keep.map([&](std::array<double, 2> __p90) -> double { double i = __p90[1]; return js::get(js::deref(js::opt_ref(errors), "x")->x, i); })); return __o89; }()); })); return ::rs::htest::wilcoxTest::resolvedPooled(__arg91, __arg92, __arg93, __arg94, __arg95, __arg96); }()));  // wilcoxTest.ts:1055
+    js::Array<double> r = js::Array<double>::of_length((js::length(x) + js::length(y)));  // wilcoxTest.ts:1056
+    keep.forEach([&](std::array<double, 2> __p97, double k) -> double { double i = __p97[1]; return ((js::ref(r, i) = js::get(rk, js::ii(k)))); });  // wilcoxTest.ts:1057
+    y.forEach([&](double _u, double j) -> double { return ((js::ref(r, js::ii((js::length(x) + j))) = js::get(rk, js::ii((js::length(keep) + j))))); });  // wilcoxTest.ts:1058
+    double next = (js::length(keep) + js::length(y));  // wilcoxTest.ts:1059
     e.forEach([&](double v, double i) -> void {
   if (js::Number::isNaN(v)) {
-    (js::ref(r, js::ii(i)) = ++next);  // wilcoxTest.ts:1062
-  }  // wilcoxTest.ts:1062
-});  // wilcoxTest.ts:1061
-    return [&]() { auto __o98 = js::make<::rs::_anon::pooledRanksAndKey_Result>(); __o98->ranks = r; __o98->key = ::rs::htest::core::scoreDistribution::scoreKey(r); return __o98; }();  // wilcoxTest.ts:1064
-  }  // wilcoxTest.ts:1053
+    (js::ref(r, js::ii(i)) = ++next);  // wilcoxTest.ts:1061
+  }  // wilcoxTest.ts:1061
+});  // wilcoxTest.ts:1060
+    return [&]() { auto __o98 = js::make<::rs::_anon::pooledRanksAndKey_Result>(); __o98->ranks = r; __o98->key = ::rs::htest::core::scoreDistribution::scoreKey(r); return __o98; }();  // wilcoxTest.ts:1063
+  }  // wilcoxTest.ts:1052
   if ((js::Number::isFinite(d) && e.some([&](double v, double i) -> bool { return (!js::Number::isFinite(v) && js::Number::isFinite(js::get(x, js::ii(i)))); }))) {
-    js::Array<double> r = ::rs::htest::wilcoxTest::pooledRanksHalf(js::arg_copy(js::cast<js::Array<double>>(x.map([&](double v) -> double { return ((v / 2.0) - (d / 2.0)); }))), y);  // wilcoxTest.ts:1067
-    return [&]() { auto __o99 = js::make<::rs::_anon::pooledRanksAndKey_Result>(); __o99->ranks = r; __o99->key = ::rs::htest::core::scoreDistribution::scoreKey(r); return __o99; }();  // wilcoxTest.ts:1068
-  }  // wilcoxTest.ts:1066
-  return js::cast<js::Obj<::rs::_anon::pooledRanksAndKey_Result>>(::rs::htest::wilcoxTest::ranksAndKey(::rs::htest::wilcoxTest::resolvedPooled(e, x, y, d, dError, errors)));  // wilcoxTest.ts:1070
+    js::Array<double> r = ::rs::htest::wilcoxTest::pooledRanksHalf(js::arg_copy(js::cast<js::Array<double>>(x.map([&](double v) -> double { return ((v / 2.0) - (d / 2.0)); }))), y);  // wilcoxTest.ts:1066
+    return [&]() { auto __o99 = js::make<::rs::_anon::pooledRanksAndKey_Result>(); __o99->ranks = r; __o99->key = ::rs::htest::core::scoreDistribution::scoreKey(r); return __o99; }();  // wilcoxTest.ts:1067
+  }  // wilcoxTest.ts:1065
+  return js::cast<js::Obj<::rs::_anon::pooledRanksAndKey_Result>>(::rs::htest::wilcoxTest::ranksAndKey(::rs::htest::wilcoxTest::resolvedPooled(e, x, y, d, dError, errors)));  // wilcoxTest.ts:1069
 }
 
-// wilcoxTest.ts:1073
+// wilcoxTest.ts:1072
 js::Obj<::rs::htest::wilcoxTest::WilcoxTestResult> rankSum(const js::Array<double>& x, const js::Array<double>& y, js::Opt<bool> exactOpt, const js::Obj<::rs::htest::wilcoxTest::Context>& ctx) {
-  auto __d100 = ctx;  // wilcoxTest.ts:1079
+  auto __d100 = ctx;  // wilcoxTest.ts:1078
   js::String alternative = js::deref(__d100, "alternative")->alternative;
   double mu = js::deref(__d100, "mu")->mu;
-  double nx = js::length(x);  // wilcoxTest.ts:1080
-  double ny = js::length(y);  // wilcoxTest.ts:1081
-  bool exact = js::nullish<bool>(exactOpt, [&]() { return (((nx < 50.0) && (ny < 50.0))); });  // wilcoxTest.ts:1082
-  js::Obj<::rs::_anon::pooledRanksAndKey_Result> pooled = ::rs::htest::wilcoxTest::pooledRanksAndKey(x, y, mu, js::nullish<double>([&]() -> js::Opt<double> { auto __o101 = js::deref(ctx, "errors")->errors; if (js::is_nullish(__o101)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o101), "mu")->mu); }(), [&]() { return 0.0; }), js::arg_copy(js::deref(ctx, "errors")->errors));  // wilcoxTest.ts:1083
-  js::Array<double> r = js::deref(pooled, "ranks")->ranks;  // wilcoxTest.ts:1084
-  auto __d102 = ::rs::htest::wilcoxTest::rankSumFromRanks(js::cast<js::Obj<::rs::_anon::rankSumFromRanks_arg0>>(pooled), nx);  // wilcoxTest.ts:1085
+  double nx = js::length(x);  // wilcoxTest.ts:1079
+  double ny = js::length(y);  // wilcoxTest.ts:1080
+  bool exact = js::nullish<bool>(exactOpt, [&]() { return (((nx < 50.0) && (ny < 50.0))); });  // wilcoxTest.ts:1081
+  js::Obj<::rs::_anon::pooledRanksAndKey_Result> pooled = ::rs::htest::wilcoxTest::pooledRanksAndKey(x, y, mu, js::nullish<double>([&]() -> js::Opt<double> { auto __o101 = js::deref(ctx, "errors")->errors; if (js::is_nullish(__o101)) return js::cast<js::Opt<double>>(js::undefined); return js::cast<js::Opt<double>>(js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o101), "mu")->mu); }(), [&]() { return 0.0; }), js::arg_copy(js::deref(ctx, "errors")->errors));  // wilcoxTest.ts:1082
+  js::Array<double> r = js::deref(pooled, "ranks")->ranks;  // wilcoxTest.ts:1083
+  auto __d102 = ::rs::htest::wilcoxTest::rankSumFromRanks(js::cast<js::Obj<::rs::_anon::rankSumFromRanks_arg0>>(pooled), nx);  // wilcoxTest.ts:1084
   double W = std::get<0>(__d102);
   double dz = std::get<1>(__d102);
   double sigma = std::get<2>(__d102);
   bool ties = std::get<3>(__d102);
-  double pValue = js::NaN;  // wilcoxTest.ts:1087
-  js::String method = js::hole<js::String>();  // wilcoxTest.ts:1088
+  double pValue = js::NaN;  // wilcoxTest.ts:1086
+  js::String method = js::hole<js::String>();  // wilcoxTest.ts:1087
   if (exact) {
-    (method = js::String("Wilcoxon rank sum exact test"));  // wilcoxTest.ts:1090
+    (method = js::String("Wilcoxon rank sum exact test"));  // wilcoxTest.ts:1089
     if (!ties) {
       (pValue = ::rs::htest::wilcoxTest::rankSumExact<double>([&]() -> double {
   if ((alternative == std::string_view("less", 4))) {
-    return ::rs::distributions::wilcox::pwilcox1(W, nx, ny, true, false);  // wilcoxTest.ts:1093
-  }  // wilcoxTest.ts:1093
+    return ::rs::distributions::wilcox::pwilcox1(W, nx, ny, true, false);  // wilcoxTest.ts:1092
+  }  // wilcoxTest.ts:1092
   if ((alternative == std::string_view("greater", 7))) {
-    return ::rs::distributions::wilcox::pwilcox1((W - 1.0), nx, ny, false, false);  // wilcoxTest.ts:1094
-  }  // wilcoxTest.ts:1094
-  return js::Math::min((2.0 * ::rs::distributions::wilcox::pwilcox1(W, nx, ny, true, false)), (2.0 * ::rs::distributions::wilcox::pwilcox1((W - 1.0), nx, ny, false, false)), 1.0);  // wilcoxTest.ts:1096
-}));  // wilcoxTest.ts:1092
-    }  // wilcoxTest.ts:1091
+    return ::rs::distributions::wilcox::pwilcox1((W - 1.0), nx, ny, false, false);  // wilcoxTest.ts:1093
+  }  // wilcoxTest.ts:1093
+  return js::Math::min((2.0 * ::rs::distributions::wilcox::pwilcox1(W, nx, ny, true, false)), (2.0 * ::rs::distributions::wilcox::pwilcox1((W - 1.0), nx, ny, false, false)), 1.0);  // wilcoxTest.ts:1095
+}));  // wilcoxTest.ts:1091
+    }  // wilcoxTest.ts:1090
     else {
-      ::rs::htest::wilcoxTest::checkedCost(js::arg_copy(::rs::htest::core::scoreDistribution::rankSumScoreCost(r, nx)), js::arg_copy(js::String("distribution")));  // wilcoxTest.ts:1099
-      js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution> dist = ::rs::htest::core::scoreDistribution::rankSumScoreDistribution(r, nx);  // wilcoxTest.ts:1100
+      ::rs::htest::wilcoxTest::checkedCost(js::arg_copy(::rs::htest::core::scoreDistribution::rankSumScoreCost(r, nx)), js::arg_copy(js::String("distribution")));  // wilcoxTest.ts:1098
+      js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution> dist = ::rs::htest::core::scoreDistribution::rankSumScoreDistribution(r, nx);  // wilcoxTest.ts:1099
       if ((alternative == std::string_view("less", 4))) {
-        (pValue = ::rs::htest::core::scoreDistribution::lowerTail(dist, W));  // wilcoxTest.ts:1101
-      }  // wilcoxTest.ts:1101
+        (pValue = ::rs::htest::core::scoreDistribution::lowerTail(dist, W));  // wilcoxTest.ts:1100
+      }  // wilcoxTest.ts:1100
       else {
         if ((alternative == std::string_view("greater", 7))) {
-          (pValue = ::rs::htest::core::scoreDistribution::upperTail(dist, (W - 0.25)));  // wilcoxTest.ts:1102
-        }  // wilcoxTest.ts:1102
+          (pValue = ::rs::htest::core::scoreDistribution::upperTail(dist, (W - 0.25)));  // wilcoxTest.ts:1101
+        }  // wilcoxTest.ts:1101
         else {
-          (pValue = js::Math::min((2.0 * ::rs::htest::core::scoreDistribution::lowerTail(dist, W)), (2.0 * ::rs::htest::core::scoreDistribution::upperTail(dist, (W - 0.25))), 1.0));  // wilcoxTest.ts:1103
+          (pValue = js::Math::min((2.0 * ::rs::htest::core::scoreDistribution::lowerTail(dist, W)), (2.0 * ::rs::htest::core::scoreDistribution::upperTail(dist, (W - 0.25))), 1.0));  // wilcoxTest.ts:1102
         }
       }
     }
-  }  // wilcoxTest.ts:1089
+  }  // wilcoxTest.ts:1088
   else {
-    (method = js::concat(js::String("Wilcoxon rank sum test"), ((js::deref(ctx, "correct")->correct >= 0.0) ? js::String(" with continuity correction") : js::String(""))));  // wilcoxTest.ts:1106
-    double terms = (ties ? js::Math::min(js::deref(ctx, "correct")->correct, 0.0) : js::deref(ctx, "correct")->correct);  // wilcoxTest.ts:1108
-    bool allTied = r.every([&](double v) -> bool { return js::seq(v, js::get_opt(r, js::ii(0.0))); });  // wilcoxTest.ts:1111
-    double z = (((dz - ::rs::htest::wilcoxTest::correction(dz, alternative, (terms >= 0.0)))) / sigma);  // wilcoxTest.ts:1112
-    (pValue = (allTied ? 1.0 : ::rs::htest::wilcoxTest::normalP(z, alternative, js::cast<js::Opt<double>>(((terms >= 1.0) ? ::rs::htest::wilcoxTest::edgeworthRankSum(z, nx, ny, terms) : 0.0)))));  // wilcoxTest.ts:1113
+    (method = js::concat(js::String("Wilcoxon rank sum test"), ((js::deref(ctx, "correct")->correct >= 0.0) ? js::String(" with continuity correction") : js::String(""))));  // wilcoxTest.ts:1105
+    double terms = (ties ? js::Math::min(js::deref(ctx, "correct")->correct, 0.0) : js::deref(ctx, "correct")->correct);  // wilcoxTest.ts:1107
+    bool allTied = r.every([&](double v) -> bool { return js::seq(v, js::get_opt(r, js::ii(0.0))); });  // wilcoxTest.ts:1110
+    double z = (((dz - ::rs::htest::wilcoxTest::correction(dz, alternative, (terms >= 0.0)))) / sigma);  // wilcoxTest.ts:1111
+    (pValue = (allTied ? 1.0 : ::rs::htest::wilcoxTest::normalP(z, alternative, js::cast<js::Opt<double>>(((terms >= 1.0) ? ::rs::htest::wilcoxTest::edgeworthRankSum(z, nx, ny, terms) : 0.0)))));  // wilcoxTest.ts:1112
   }
-  js::Obj<::rs::htest::wilcoxTest::WilcoxTestResult> result = [&]() { auto __o103 = js::make<::rs::htest::wilcoxTest::WilcoxTestResult>(); __o103->method = method; __o103->alternative = alternative; __o103->statistic = W; __o103->statisticName = js::String("W"); __o103->pValue = pValue; __o103->nullValue = mu; __o103->nullValueName = js::cast<js::Opt<js::String>>(js::String("location shift")); __o103->warnings = js::deref(js::deref(ctx, "warnings")->warnings, "list")->list; return __o103; }();  // wilcoxTest.ts:1116
+  js::Obj<::rs::htest::wilcoxTest::WilcoxTestResult> result = [&]() { auto __o103 = js::make<::rs::htest::wilcoxTest::WilcoxTestResult>(); __o103->method = method; __o103->alternative = alternative; __o103->statistic = W; __o103->statisticName = js::String("W"); __o103->pValue = pValue; __o103->nullValue = mu; __o103->nullValueName = js::cast<js::Opt<js::String>>(js::String("location shift")); __o103->warnings = js::deref(js::deref(ctx, "warnings")->warnings, "list")->list; return __o103; }();  // wilcoxTest.ts:1115
   if (!js::deref(ctx, "confInt")->confInt) {
-    return result;  // wilcoxTest.ts:1126
-  }  // wilcoxTest.ts:1126
-  js::Obj<::rs::htest::wilcoxTest::CIPart> ci = (!exact ? ::rs::htest::wilcoxTest::rankSumNormalCI(x, y, ctx) : (ties ? ::rs::htest::wilcoxTest::rankSumConditionalCI(x, y, ctx) : ::rs::htest::wilcoxTest::rankSumExact<js::Obj<::rs::htest::wilcoxTest::CIPart>>([&]() -> js::Obj<::rs::htest::wilcoxTest::CIPart> { return ::rs::htest::wilcoxTest::rankSumExactCI(js::arg_copy(x), js::arg_copy(y), js::arg_copy(ctx)); })));  // wilcoxTest.ts:1127
-  return [&]() { auto __o104 = js::make<::rs::htest::wilcoxTest::WilcoxTestResult>(); js::spread_fields(__o104, result); js::spread_fields(__o104, ci); return __o104; }();  // wilcoxTest.ts:1132
+    return result;  // wilcoxTest.ts:1125
+  }  // wilcoxTest.ts:1125
+  js::Obj<::rs::htest::wilcoxTest::CIPart> ci = (!exact ? ::rs::htest::wilcoxTest::rankSumNormalCI(x, y, ctx) : (ties ? ::rs::htest::wilcoxTest::rankSumConditionalCI(x, y, ctx) : ::rs::htest::wilcoxTest::rankSumExact<js::Obj<::rs::htest::wilcoxTest::CIPart>>([&]() -> js::Obj<::rs::htest::wilcoxTest::CIPart> { return ::rs::htest::wilcoxTest::rankSumExactCI(js::arg_copy(x), js::arg_copy(y), js::arg_copy(ctx)); })));  // wilcoxTest.ts:1126
+  return [&]() { auto __o104 = js::make<::rs::htest::wilcoxTest::WilcoxTestResult>(); js::spread_fields(__o104, result); js::spread_fields(__o104, ci); return __o104; }();  // wilcoxTest.ts:1131
 }
 
-// wilcoxTest.ts:1139
+// wilcoxTest.ts:1138
 template <class T>
 T rankSumExact(std::function<T()> f) {
   try {
-    return js::fn_of(f, "f")();  // wilcoxTest.ts:1141
+    return js::fn_of(f, "f")();  // wilcoxTest.ts:1140
   }
   catch (...) {
     js::Caught e = js::Caught::current();
     if ((js::is_error(e, "RangeError") && js::s_startsWith(e.message, js::String("wilcox:")))) {
-      throw js::RangeError(js::concat(e.message, js::String(": use exact: false")));  // wilcoxTest.ts:1143
-    }  // wilcoxTest.ts:1143
-    js::rethrow(e);  // wilcoxTest.ts:1144
+      throw js::RangeError(js::concat(e.message, js::String(": use exact: false")));  // wilcoxTest.ts:1142
+    }  // wilcoxTest.ts:1142
+    js::rethrow(e);  // wilcoxTest.ts:1143
   }
   return js::cast<T>(js::undefined);  // (the end of the function)
 }
 
-// wilcoxTest.ts:1149
+// wilcoxTest.ts:1148
 js::Array<double> differences(const js::Array<double>& x, const js::Array<double>& y) {
-  js::Array<double> diffs = js::Array<double>{};  // wilcoxTest.ts:1150
+  js::Array<double> diffs = js::Array<double>{};  // wilcoxTest.ts:1149
   for (double xi : js::arg_copy(x)) {
     for (double yj : js::arg_copy(y)) {
-      diffs.push((xi - yj));  // wilcoxTest.ts:1151
-    }  // wilcoxTest.ts:1151
-  }  // wilcoxTest.ts:1151
-  return diffs.sort(js::cast<js::Opt<std::function<double(double, double)>>>(std::function<double(double, double)>(::rs::htest::wilcoxTest::ascending)));  // wilcoxTest.ts:1152
+      diffs.push((xi - yj));  // wilcoxTest.ts:1150
+    }  // wilcoxTest.ts:1150
+  }  // wilcoxTest.ts:1150
+  return diffs.sort(js::cast<js::Opt<std::function<double(double, double)>>>(std::function<double(double, double)>(::rs::htest::wilcoxTest::ascending)));  // wilcoxTest.ts:1151
 }
 
-// wilcoxTest.ts:1156
+// wilcoxTest.ts:1155
 js::Obj<::rs::internal::roundingTies::Rounded> differencesRounded(const js::Array<double>& x, const js::Array<double>& y, const js::Opt<js::Obj<::rs::htest::wilcoxTest::Errors>>& errors) {
-  js::Obj<::rs::internal::roundingTies::Rounded> all = [&]() { auto __o105 = js::make<::rs::internal::roundingTies::Rounded>(); __o105->value = js::Array<double>{}; __o105->error = js::Array<double>{}; return __o105; }();  // wilcoxTest.ts:1157
-  js::Obj<::rs::internal::roundingTies::Rounded> xr = [&]() { auto __o106 = js::make<::rs::internal::roundingTies::Rounded>(); __o106->value = js::array_lit<double>{js::spread(x)}.a; __o106->error = js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o107 = errors; if (js::is_nullish(__o107)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o107), "x")->x); }(), [&]() { return js::cast<js::Array<double>>(x.map([&]() -> double { return 0.0; })); }); return __o106; }();  // wilcoxTest.ts:1158
+  js::Obj<::rs::internal::roundingTies::Rounded> all = [&]() { auto __o105 = js::make<::rs::internal::roundingTies::Rounded>(); __o105->value = js::Array<double>{}; __o105->error = js::Array<double>{}; return __o105; }();  // wilcoxTest.ts:1156
+  js::Obj<::rs::internal::roundingTies::Rounded> xr = [&]() { auto __o106 = js::make<::rs::internal::roundingTies::Rounded>(); __o106->value = js::array_lit<double>{js::spread(x)}.a; __o106->error = js::nullish<js::Array<double>>([&]() -> js::Opt<js::Array<double>> { auto __o107 = errors; if (js::is_nullish(__o107)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o107), "x")->x); }(), [&]() { return js::cast<js::Array<double>>(x.map([&]() -> double { return 0.0; })); }); return __o106; }();  // wilcoxTest.ts:1157
   y.forEach([&](double yj, double j) -> void {
-  auto __d108 = ::rs::internal::roundingTies::minus(xr, yj, js::cast<js::Opt<double>>(js::nullish<double>([&]() -> js::Opt<double> { auto __o110 = [&]() -> js::Opt<js::Array<double>> { auto __o109 = errors; if (js::is_nullish(__o109)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o109), "y")->y; }(); if (js::is_nullish(__o110)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o110), js::ii(j)); }(), [&]() { return 0.0; })));  // wilcoxTest.ts:1160
+  auto __d108 = ::rs::internal::roundingTies::minus(xr, yj, js::cast<js::Opt<double>>(js::nullish<double>([&]() -> js::Opt<double> { auto __o110 = [&]() -> js::Opt<js::Array<double>> { auto __o109 = errors; if (js::is_nullish(__o109)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o109), "y")->y; }(); if (js::is_nullish(__o110)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o110), js::ii(j)); }(), [&]() { return 0.0; })));  // wilcoxTest.ts:1159
   js::Array<double> value = js::deref(__d108, "value")->value;
   js::Array<double> error = js::deref(__d108, "error")->error;
   value.forEach([&](double v, double i) -> void {
-  js::deref(all, "value")->value.push(v);  // wilcoxTest.ts:1162
-  js::deref(all, "error")->error.push(js::get(error, js::ii(i)));  // wilcoxTest.ts:1163
-});  // wilcoxTest.ts:1161
-});  // wilcoxTest.ts:1159
-  return ::rs::htest::wilcoxTest::sortedRounded(all);  // wilcoxTest.ts:1166
+  js::deref(all, "value")->value.push(v);  // wilcoxTest.ts:1161
+  js::deref(all, "error")->error.push(js::get(error, js::ii(i)));  // wilcoxTest.ts:1162
+});  // wilcoxTest.ts:1160
+});  // wilcoxTest.ts:1158
+  return ::rs::htest::wilcoxTest::sortedRounded(all);  // wilcoxTest.ts:1165
 }
 
-// wilcoxTest.ts:1170
+// wilcoxTest.ts:1169
 js::Obj<::rs::htest::wilcoxTest::CIPart> rankSumExactCI(const js::Array<double>& x, const js::Array<double>& y, const js::Obj<::rs::htest::wilcoxTest::Context>& ctx) {
-  double nx = js::length(x);  // wilcoxTest.ts:1171
-  double ny = js::length(y);  // wilcoxTest.ts:1172
-  return ::rs::htest::wilcoxTest::orderStatisticCI(js::arg_copy(::rs::htest::wilcoxTest::differences(x, y)), [&](double q) -> double { return ::rs::distributions::wilcox::pwilcox1(q, nx, ny, true, false); }, [&](double p) -> double { return ::rs::distributions::wilcox::qwilcox1(p, nx, ny, true, false); }, ctx, js::arg_copy(js::String("difference in location")));  // wilcoxTest.ts:1173
+  double nx = js::length(x);  // wilcoxTest.ts:1170
+  double ny = js::length(y);  // wilcoxTest.ts:1171
+  return ::rs::htest::wilcoxTest::orderStatisticCI(js::arg_copy(::rs::htest::wilcoxTest::differences(x, y)), [&](double q) -> double { return ::rs::distributions::wilcox::pwilcox1(q, nx, ny, true, false); }, [&](double p) -> double { return ::rs::distributions::wilcox::qwilcox1(p, nx, ny, true, false); }, ctx, js::arg_copy(js::String("difference in location")));  // wilcoxTest.ts:1172
 }
 
-// wilcoxTest.ts:1186
+// wilcoxTest.ts:1185
 js::Obj<::rs::htest::wilcoxTest::CIPart> rankSumConditionalCI(const js::Array<double>& x, const js::Array<double>& y, const js::Obj<::rs::htest::wilcoxTest::Context>& ctx) {
-  double nx = js::length(x);  // wilcoxTest.ts:1187
-  double ny = js::length(y);  // wilcoxTest.ts:1188
+  double nx = js::length(x);  // wilcoxTest.ts:1186
+  double ny = js::length(y);  // wilcoxTest.ts:1187
   auto at = [&](double t, double tError) -> js::Obj<::rs::htest::wilcoxTest::Shifted> {
-  auto __d111 = ::rs::htest::wilcoxTest::pooledRanksAndKey(js::arg_copy(x), js::arg_copy(y), t, tError, js::arg_copy(js::deref(ctx, "errors")->errors));  // wilcoxTest.ts:1190
+  auto __d111 = ::rs::htest::wilcoxTest::pooledRanksAndKey(js::arg_copy(x), js::arg_copy(y), t, tError, js::arg_copy(js::deref(ctx, "errors")->errors));  // wilcoxTest.ts:1189
   js::Array<double> ranks = js::deref(__d111, "ranks")->ranks;
   js::String key = js::deref(__d111, "key")->key;
-  double w = 0.0;  // wilcoxTest.ts:1191
+  double w = 0.0;  // wilcoxTest.ts:1190
   for (double i = 0.0; (i < nx); i++) {
-    (w += js::get(ranks, js::ii(i)));  // wilcoxTest.ts:1192
-  }  // wilcoxTest.ts:1192
-  return [&]() { auto __o112 = js::make<::rs::htest::wilcoxTest::Shifted>(); __o112->stat = (w - (((nx * ((nx + 1.0)))) / 2.0)); __o112->scores = ranks; __o112->key = key; return __o112; }();  // wilcoxTest.ts:1193
-};  // wilcoxTest.ts:1189
-  return [&]() -> js::Obj<::rs::htest::wilcoxTest::CIPart> { auto __arg114 = js::arg_copy(::rs::htest::wilcoxTest::differencesRounded(x, y, js::arg_copy(js::deref(ctx, "errors")->errors))); auto __arg115 = at; auto __arg116 = [&](js::Array<double> s) -> js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution> { return ::rs::htest::core::scoreDistribution::rankSumScoreDistribution(s, nx); }; auto __arg117 = [&](js::Array<double> s) -> double { return ::rs::htest::wilcoxTest::checkedCost(js::arg_copy(::rs::htest::core::scoreDistribution::rankSumScoreCost(s, nx)), js::arg_copy(js::String("interval"))); }; auto __arg118 = [&](js::Array<double> s, double w, bool upper) -> double { return ::rs::htest::wilcoxTest::rankSumTailBound(s, w, nx, upper); }; auto __arg119 = js::arg_copy([&]() { auto __o113 = js::make<::rs::_anon::weightedMeanSd_Result>(); __o113->mean = (((nx * ny)) / 2.0); __o113->sd = js::Math::sqrt(((((nx * ny) * (((nx + ny) + 1.0)))) / 12.0)); return __o113; }()); auto __arg120 = (nx + ny); auto __arg121 = ctx; auto __arg122 = js::arg_copy(js::String("difference in location")); return ::rs::htest::wilcoxTest::conditionalCI(__arg114, __arg115, __arg116, __arg117, __arg118, __arg119, __arg120, __arg121, __arg122); }();  // wilcoxTest.ts:1195
+    (w += js::get(ranks, js::ii(i)));  // wilcoxTest.ts:1191
+  }  // wilcoxTest.ts:1191
+  return [&]() { auto __o112 = js::make<::rs::htest::wilcoxTest::Shifted>(); __o112->stat = (w - (((nx * ((nx + 1.0)))) / 2.0)); __o112->scores = ranks; __o112->key = key; return __o112; }();  // wilcoxTest.ts:1192
+};  // wilcoxTest.ts:1188
+  return [&]() -> js::Obj<::rs::htest::wilcoxTest::CIPart> { auto __arg114 = js::arg_copy(::rs::htest::wilcoxTest::differencesRounded(x, y, js::arg_copy(js::deref(ctx, "errors")->errors))); auto __arg115 = at; auto __arg116 = [&](js::Array<double> s) -> js::Obj<::rs::htest::core::scoreDistribution::ScoreDistribution> { return ::rs::htest::core::scoreDistribution::rankSumScoreDistribution(s, nx); }; auto __arg117 = [&](js::Array<double> s) -> double { return ::rs::htest::wilcoxTest::checkedCost(js::arg_copy(::rs::htest::core::scoreDistribution::rankSumScoreCost(s, nx)), js::arg_copy(js::String("interval"))); }; auto __arg118 = [&](js::Array<double> s, double w, bool upper) -> double { return ::rs::htest::wilcoxTest::rankSumTailBound(s, w, nx, upper); }; auto __arg119 = js::arg_copy([&]() { auto __o113 = js::make<::rs::_anon::weightedMeanSd_Result>(); __o113->mean = (((nx * ny)) / 2.0); __o113->sd = js::Math::sqrt(((((nx * ny) * (((nx + ny) + 1.0)))) / 12.0)); return __o113; }()); auto __arg120 = (nx + ny); auto __arg121 = ctx; auto __arg122 = js::arg_copy(js::String("difference in location")); return ::rs::htest::wilcoxTest::conditionalCI(__arg114, __arg115, __arg116, __arg117, __arg118, __arg119, __arg120, __arg121, __arg122); }();  // wilcoxTest.ts:1194
 }
 
-// wilcoxTest.ts:1212
+// wilcoxTest.ts:1211
 js::Obj<::rs::htest::wilcoxTest::CIPart> rankSumNormalCI(const js::Array<double>& x, const js::Array<double>& y, const js::Obj<::rs::htest::wilcoxTest::Context>& ctx) {
-  auto __d123 = ctx;  // wilcoxTest.ts:1213
+  auto __d123 = ctx;  // wilcoxTest.ts:1212
   js::String alternative = js::deref(__d123, "alternative")->alternative;
   double confLevel = js::deref(__d123, "confLevel")->confLevel;
   js::Opt<double> tolRoot = js::deref(__d123, "tolRoot")->tolRoot;
-  bool correct = (js::deref(ctx, "correct")->correct >= 0.0);  // wilcoxTest.ts:1214
-  double nx = js::length(x);  // wilcoxTest.ts:1215
-  double lo = (::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x)) - ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y)));  // wilcoxTest.ts:1216
-  double hi = (::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x)) - ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y)));  // wilcoxTest.ts:1217
+  bool correct = (js::deref(ctx, "correct")->correct >= 0.0);  // wilcoxTest.ts:1213
+  double nx = js::length(x);  // wilcoxTest.ts:1214
+  double lo = (::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x)) - ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y)));  // wilcoxTest.ts:1215
+  double hi = (::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x)) - ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y)));  // wilcoxTest.ts:1216
   if ((!js::Number::isFinite(lo) || !js::Number::isFinite(hi))) {
-    throw js::Error(js::String("cannot compute the confidence interval because the differences are not finite"));  // wilcoxTest.ts:1219
-  }  // wilcoxTest.ts:1218
+    throw js::Error(js::String("cannot compute the confidence interval because the differences are not finite"));  // wilcoxTest.ts:1218
+  }  // wilcoxTest.ts:1217
   if ((lo == hi)) {
-    throw js::Error(js::String("cannot compute the confidence interval because all observations are tied"));  // wilcoxTest.ts:1224
-  }  // wilcoxTest.ts:1224
-  auto __d124 = ctx;  // wilcoxTest.ts:1227
+    throw js::Error(js::String("cannot compute the confidence interval because all observations are tied"));  // wilcoxTest.ts:1223
+  }  // wilcoxTest.ts:1223
+  auto __d124 = ctx;  // wilcoxTest.ts:1226
   js::Opt<js::Obj<::rs::htest::wilcoxTest::Errors>> errors = js::deref(__d124, "errors")->errors;
-  auto error = [&](js::Array<double> v, js::Opt<js::Array<double>> e, double at) -> double { return js::nullish<double>([&]() -> js::Opt<double> { auto __o125 = e; if (js::is_nullish(__o125)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o125), v.indexOf(at)); }(), [&]() { return 0.0; }); };  // wilcoxTest.ts:1228
-  double loError = ((js::fn_of(error, "error")(x, [&]() -> js::Opt<js::Array<double>> { auto __o126 = errors; if (js::is_nullish(__o126)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o126), "x")->x); }(), ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x))) + js::fn_of(error, "error")(y, [&]() -> js::Opt<js::Array<double>> { auto __o127 = errors; if (js::is_nullish(__o127)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o127), "y")->y; }(), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y)))) + ::rs::internal::roundingTies::subtractionError(::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x)), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y))));  // wilcoxTest.ts:1229
-  double hiError = ((js::fn_of(error, "error")(x, [&]() -> js::Opt<js::Array<double>> { auto __o128 = errors; if (js::is_nullish(__o128)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o128), "x")->x); }(), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x))) + js::fn_of(error, "error")(y, [&]() -> js::Opt<js::Array<double>> { auto __o129 = errors; if (js::is_nullish(__o129)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o129), "y")->y; }(), ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y)))) + ::rs::internal::roundingTies::subtractionError(::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x)), ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y))));  // wilcoxTest.ts:1230
+  auto error = [&](js::Array<double> v, js::Opt<js::Array<double>> e, double at) -> double { return js::nullish<double>([&]() -> js::Opt<double> { auto __o125 = e; if (js::is_nullish(__o125)) return js::cast<js::Opt<double>>(js::undefined); return js::get_opt(js::cast<js::Array<double>>(__o125), v.indexOf(at)); }(), [&]() { return 0.0; }); };  // wilcoxTest.ts:1227
+  double loError = ((js::fn_of(error, "error")(x, [&]() -> js::Opt<js::Array<double>> { auto __o126 = errors; if (js::is_nullish(__o126)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o126), "x")->x); }(), ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x))) + js::fn_of(error, "error")(y, [&]() -> js::Opt<js::Array<double>> { auto __o127 = errors; if (js::is_nullish(__o127)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o127), "y")->y; }(), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y)))) + ::rs::internal::roundingTies::subtractionError(::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x)), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y))));  // wilcoxTest.ts:1228
+  double hiError = ((js::fn_of(error, "error")(x, [&]() -> js::Opt<js::Array<double>> { auto __o128 = errors; if (js::is_nullish(__o128)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::cast<js::Opt<js::Array<double>>>(js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o128), "x")->x); }(), ::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x))) + js::fn_of(error, "error")(y, [&]() -> js::Opt<js::Array<double>> { auto __o129 = errors; if (js::is_nullish(__o129)) return js::cast<js::Opt<js::Array<double>>>(js::undefined); return js::deref(js::cast<js::Obj<::rs::htest::wilcoxTest::Errors>>(__o129), "y")->y; }(), ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y)))) + ::rs::internal::roundingTies::subtractionError(::rs::internal::extremes::maxOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(x)), ::rs::internal::extremes::minOf(js::cast<std::variant<js::Array<double>, js::Float64Array>>(y))));  // wilcoxTest.ts:1229
   auto stat = [&](double d, bool corr, js::Opt<bool> tied__arg) -> double {
   bool tied = js::defaulted<bool>(tied__arg, [&]() { return false; });
-  js::Array<double> e = js::cast<js::Array<double>>(x.map([&](double v) -> double { return (v - d); }));  // wilcoxTest.ts:1232
-  js::Array<double> pooled = (tied ? ::rs::htest::wilcoxTest::resolvedPooled(e, js::arg_copy(x), js::arg_copy(y), d, ((d == lo) ? loError : hiError), errors) : js::array_lit<double>{js::spread(e), js::spread(y)}.a);  // wilcoxTest.ts:1233
-  auto __d130 = ::rs::htest::wilcoxTest::rankSumFromRanks(js::cast<js::Obj<::rs::_anon::rankSumFromRanks_arg0>>(::rs::htest::wilcoxTest::ranked(pooled)), nx);  // wilcoxTest.ts:1234
+  js::Array<double> e = js::cast<js::Array<double>>(x.map([&](double v) -> double { return (v - d); }));  // wilcoxTest.ts:1231
+  js::Array<double> pooled = (tied ? ::rs::htest::wilcoxTest::resolvedPooled(e, js::arg_copy(x), js::arg_copy(y), d, ((d == lo) ? loError : hiError), errors) : js::array_lit<double>{js::spread(e), js::spread(y)}.a);  // wilcoxTest.ts:1232
+  auto __d130 = ::rs::htest::wilcoxTest::rankSumFromRanks(js::cast<js::Obj<::rs::_anon::rankSumFromRanks_arg0>>(::rs::htest::wilcoxTest::ranked(pooled)), nx);  // wilcoxTest.ts:1233
   double centre = std::get<1>(__d130);
   double sigma = std::get<2>(__d130);
-  return (((centre - ::rs::htest::wilcoxTest::correction(centre, alternative, corr))) / sigma);  // wilcoxTest.ts:1235
-};  // wilcoxTest.ts:1231
-  js::Map<bool, std::array<double, 2>> ends = js::Map<bool, std::array<double, 2>>();  // wilcoxTest.ts:1238
+  return (((centre - ::rs::htest::wilcoxTest::correction(centre, alternative, corr))) / sigma);  // wilcoxTest.ts:1234
+};  // wilcoxTest.ts:1230
+  js::Map<bool, std::array<double, 2>> ends = js::Map<bool, std::array<double, 2>>();  // wilcoxTest.ts:1237
   auto crossing = [&](double z, bool corr) -> double {
-  auto __d131 = js::nullish<std::array<double, 2>>(js::cast<js::Opt<std::array<double, 2>>>(ends.get(corr)), [&]() { return std::array<double, 2>{js::fn_of(stat, "stat")(lo, corr, js::cast<js::Opt<bool>>(true)), js::fn_of(stat, "stat")(hi, corr, js::cast<js::Opt<bool>>(true))}; });  // wilcoxTest.ts:1240
+  auto __d131 = js::nullish<std::array<double, 2>>(js::cast<js::Opt<std::array<double, 2>>>(ends.get(corr)), [&]() { return std::array<double, 2>{js::fn_of(stat, "stat")(lo, corr, js::cast<js::Opt<bool>>(true)), js::fn_of(stat, "stat")(hi, corr, js::cast<js::Opt<bool>>(true))}; });  // wilcoxTest.ts:1239
   double sLo = __d131[0];
   double sHi = __d131[1];
-  js::cast<js::Map<bool, std::array<double, 2>>>(ends.set(corr, std::array<double, 2>{sLo, sHi}));  // wilcoxTest.ts:1241
-  double fLo = (sLo - z);  // wilcoxTest.ts:1242
-  double fHi = (sHi - z);  // wilcoxTest.ts:1243
+  js::cast<js::Map<bool, std::array<double, 2>>>(ends.set(corr, std::array<double, 2>{sLo, sHi}));  // wilcoxTest.ts:1240
+  double fLo = (sLo - z);  // wilcoxTest.ts:1241
+  double fHi = (sHi - z);  // wilcoxTest.ts:1242
   if ((js::Number::isNaN(fLo) || js::Number::isNaN(fHi))) {
-    throw js::Error(js::String("cannot compute the confidence interval because all observations are tied"));  // wilcoxTest.ts:1245
-  }  // wilcoxTest.ts:1244
+    throw js::Error(js::String("cannot compute the confidence interval because all observations are tied"));  // wilcoxTest.ts:1244
+  }  // wilcoxTest.ts:1243
   if ((fLo <= 0.0)) {
-    return lo;  // wilcoxTest.ts:1247
-  }  // wilcoxTest.ts:1247
+    return lo;  // wilcoxTest.ts:1246
+  }  // wilcoxTest.ts:1246
   if ((fHi >= 0.0)) {
-    return hi;  // wilcoxTest.ts:1248
-  }  // wilcoxTest.ts:1248
-  double tol = ::rs::htest::wilcoxTest::rootTolerance(tolRoot, lo, hi);  // wilcoxTest.ts:1249
-  return ::rs::internal::uniroot::uniroot([&](double d) -> double { return (js::fn_of(stat, "stat")(d, corr, js::hole<js::Opt<bool>>()) - z); }, lo, hi, js::cast<js::Opt<js::Obj<::rs::internal::uniroot::UnirootOptions>>>([&]() { auto __o132 = js::make<::rs::internal::uniroot::UnirootOptions>(); __o132->tol = js::cast<js::Opt<double>>(tol); __o132->fLower = js::cast<js::Opt<double>>(::rs::internal::roundingTies::startValue((js::fn_of(stat, "stat")(lo, corr, js::hole<js::Opt<bool>>()) - z), fLo)); __o132->fUpper = js::cast<js::Opt<double>>(::rs::internal::roundingTies::startValue((js::fn_of(stat, "stat")(hi, corr, js::hole<js::Opt<bool>>()) - z), fHi)); return __o132; }()));  // wilcoxTest.ts:1250
-};  // wilcoxTest.ts:1239
-  double a = (1.0 - confLevel);  // wilcoxTest.ts:1252
-  std::array<double, 2> confInt = js::hole<std::array<double, 2>>();  // wilcoxTest.ts:1253
+    return hi;  // wilcoxTest.ts:1247
+  }  // wilcoxTest.ts:1247
+  double tol = ::rs::htest::wilcoxTest::rootTolerance(tolRoot, lo, hi);  // wilcoxTest.ts:1248
+  return ::rs::internal::uniroot::uniroot([&](double d) -> double { return (js::fn_of(stat, "stat")(d, corr, js::hole<js::Opt<bool>>()) - z); }, lo, hi, js::cast<js::Opt<js::Obj<::rs::internal::uniroot::UnirootOptions>>>([&]() { auto __o132 = js::make<::rs::internal::uniroot::UnirootOptions>(); __o132->tol = js::cast<js::Opt<double>>(tol); __o132->fLower = js::cast<js::Opt<double>>(::rs::internal::roundingTies::startValue((js::fn_of(stat, "stat")(lo, corr, js::hole<js::Opt<bool>>()) - z), fLo)); __o132->fUpper = js::cast<js::Opt<double>>(::rs::internal::roundingTies::startValue((js::fn_of(stat, "stat")(hi, corr, js::hole<js::Opt<bool>>()) - z), fHi)); return __o132; }()));  // wilcoxTest.ts:1249
+};  // wilcoxTest.ts:1238
+  double a = (1.0 - confLevel);  // wilcoxTest.ts:1251
+  std::array<double, 2> confInt = js::hole<std::array<double, 2>>();  // wilcoxTest.ts:1252
   if ((alternative == std::string_view("greater", 7))) {
-    (confInt = std::array<double, 2>{js::fn_of(crossing, "crossing")((-js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(a)))), correct), js::Infinity});  // wilcoxTest.ts:1254
-  }  // wilcoxTest.ts:1254
+    (confInt = std::array<double, 2>{js::fn_of(crossing, "crossing")((-js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(a)))), correct), js::Infinity});  // wilcoxTest.ts:1253
+  }  // wilcoxTest.ts:1253
   else {
     if ((alternative == std::string_view("less", 4))) {
-      (confInt = std::array<double, 2>{(-js::Infinity), js::fn_of(crossing, "crossing")(js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(a))), correct)});  // wilcoxTest.ts:1255
-    }  // wilcoxTest.ts:1255
+      (confInt = std::array<double, 2>{(-js::Infinity), js::fn_of(crossing, "crossing")(js::cast<double>(::rs::distributions::normal::qnorm(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>(a))), correct)});  // wilcoxTest.ts:1254
+    }  // wilcoxTest.ts:1254
     else {
-      (confInt = std::array<double, 2>{js::fn_of(crossing, "crossing")((-js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((a / 2.0)))))), correct), js::fn_of(crossing, "crossing")(js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((a / 2.0))))), correct)});  // wilcoxTest.ts:1256
+      (confInt = std::array<double, 2>{js::fn_of(crossing, "crossing")((-js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((a / 2.0)))))), correct), js::fn_of(crossing, "crossing")(js::cast<double>(::rs::distributions::normal::qnorm(js::arg_copy(js::cast<std::variant<double, js::Array<double>, js::Float64Array>>((a / 2.0))))), correct)});  // wilcoxTest.ts:1255
     }
   }
-  return [&]() { auto __o133 = js::make<::rs::htest::wilcoxTest::CIPart>(); __o133->confInt = confInt; __o133->confLevel = confLevel; __o133->estimate = js::cast<js::Opt<double>>(js::fn_of(crossing, "crossing")(0.0, false)); __o133->estimateNames = js::cast<js::Opt<js::String>>(js::String("difference in location")); return __o133; }();  // wilcoxTest.ts:1257
+  return [&]() { auto __o133 = js::make<::rs::htest::wilcoxTest::CIPart>(); __o133->confInt = confInt; __o133->confLevel = confLevel; __o133->estimate = js::cast<js::Opt<double>>(js::fn_of(crossing, "crossing")(0.0, false)); __o133->estimateNames = js::cast<js::Opt<js::String>>(js::String("difference in location")); return __o133; }();  // wilcoxTest.ts:1256
 }
 
 }  // namespace rs::htest::wilcoxTest
